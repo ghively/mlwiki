@@ -1,0 +1,3325 @@
+{
+ "chunk": "retrieval-embeddings-2",
+ "family": "Retrieval & embeddings",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Sparse retrieval encoders",
+   "does": "Turn text into weighted keyword vectors (often with learned term expansion) that live in an ordinary inverted index, so you get meaning-aware matching with keyword-search infrastructure.",
+   "uses": [
+    "Hybrid search next to dense vectors in OpenSearch, Qdrant, Milvus, Elasticsearch-style engines",
+    "Explainable retrieval where you can see which terms matched",
+    "Cheap first-stage retrieval on CPU-only servers",
+    "Domain or language specific search where BM25 misses synonyms"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The English workhorses are still BERT-sized SPLADE-family models: NAVER's SPLADE-v3 and SPLADE++ are the reference but carry a non-commercial licence, while OpenSearch's neural-sparse v2/v3 line (Apache-2.0, 23M to 167M) and IBM's 30M Granite sparse are the commercially usable picks. The big 2025-2026 shift is inference-free sparse (queries are only tokenised and looked up, so no query-time model) and, at the other end, LLM-backbone sparse retrievers (SPLADE-Code 0.6B/8B, LACONIC 1B/3B/8B) plus sparse-autoencoder variants (SAE-SPLADE, SPLARE, MILCO). Sentence Transformers v5 added a SparseEncoder class, which made fine-tuning and publishing language-specific SPLADE models easy, so Korean, Polish, Japanese, French, Dutch and Portuguese models now exist. Qdrant's BM42 claim was publicly walked back by Qdrant itself after an evaluation bug, and miniCOIL is its more modest follow-up. Open problems: SPLADE trained on web data can lose to plain BM25 on out-of-domain corpora, tooling support lags (Hugging Face TEI cannot serve the v3 pooling), and many 2026 releases have unclear licences. Lexical baselines matter as much as the neural encoders: bm25s has largely replaced rank_bm25 in small Python stacks because it precomputes scores and can memory-map its index, and most sparse encoders are run beside BM25 rather than instead of it. Note that many naver SPLADE checkpoints are non-commercial, so Apache models (Splade_PP_en_v2, OpenSearch, Granite, Atto) are what commercial users reach for.",
+   "entries": [
+    {
+     "name": "SPLADE-v3",
+     "org": "NAVER Labs Europe",
+     "kind": "neural-model",
+     "params": "~110M (BERT-base)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial; HF repo auto-gated)",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "The reference learned-sparse model: a BERT masked-language-model head turns text into weights over the 30k WordPiece vocabulary, expanding queries and documents with related terms.",
+     "good_at": "Strong English first-stage retrieval, interpretable term weights, works with Lucene/PISA-style inverted indexes.",
+     "weak_at": "Non-commercial licence blocks product use; needs a query encoder at search time; can underperform BM25 outside web-like domains.",
+     "people_say": "Hub discussions are mostly about loading it (ModuleNotFoundError via transformers, pipeline errors, asking how to get only the embedding step) and a community-made SPLADE-Index package to search it quickly. The licence is the recurring practical objection in vendor guides.",
+     "links": {
+      "hf": "https://huggingface.co/naver/splade-v3",
+      "repo": "https://github.com/naver/splade"
+     },
+     "community_links": [
+      "https://huggingface.co/naver/splade-v3/discussions/8",
+      "https://huggingface.co/naver/splade-v3/discussions/7"
+     ]
+    },
+    {
+     "name": "SPLADE-v3-DistilBERT",
+     "org": "NAVER Labs Europe",
+     "kind": "neural-model",
+     "params": "~67M (DistilBERT)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "A DistilBERT-sized SPLADE-v3 for cheaper query encoding.",
+     "good_at": "Lighter than SPLADE-v3 with similar behaviour; ungated download.",
+     "weak_at": "Same non-commercial licence; IBM's 30M Granite sparse model is now smaller and Apache-2.0.",
+     "people_say": "Users ask for a multilingual SPLADE trained beyond English, and report unsatisfying retrieval after adapting it to Chinese. Others find MS MARCO evaluation via the BEIR notebook very slow, and ask for an ONNX export tutorial and a commercial license.",
+     "links": {
+      "hf": "https://huggingface.co/naver/splade-v3-distilbert",
+      "repo": "https://github.com/naver/splade"
+     },
+     "community_links": [
+      "https://github.com/naver/splade/issues/28",
+      "https://github.com/naver/splade/issues/44",
+      "https://github.com/naver/splade/issues/9",
+      "https://github.com/naver/splade/issues/47",
+      "https://github.com/naver/splade/issues/52"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SPLADE++ (CoCondenser-EnsembleDistil / SelfDistil)",
+     "org": "NAVER Labs Europe",
+     "kind": "neural-model",
+     "params": "~110M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2022-05",
+     "status": "superseded",
+     "does": "The 2022 SPLADE++ checkpoints that most tutorials and engines still default to.",
+     "good_at": "Very widely supported (Pyserini, Sentence Transformers, vector databases); hundreds of thousands of downloads.",
+     "weak_at": "Superseded by SPLADE-v3 and the OpenSearch v3 models; non-commercial.",
+     "people_say": "Still the checkpoint most blog posts and examples use; Qdrant's Splade_PP_en_v1 and others are Apache-2.0 re-trainings made because of this licence.",
+     "links": {
+      "hf": "https://huggingface.co/naver/splade-cocondenser-ensembledistil",
+      "repo": "https://github.com/naver/splade"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Splade_PP_en_v1 (FastEmbed build)",
+     "org": "Prithivi Da / Qdrant",
+     "kind": "neural-model",
+     "params": "~110M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "An independently trained, Apache-2.0 SPLADE++ English model shipped as ONNX in Qdrant's FastEmbed.",
+     "good_at": "Commercial-friendly SPLADE with a one-line CPU/ONNX path.",
+     "weak_at": "English only; older than the OpenSearch v3 models.",
+     "people_say": "Recommended on Hacker News as an open-source SPLADE variant.",
+     "links": {
+      "hf": "https://huggingface.co/Qdrant/Splade_PP_en_v1",
+      "repo": "https://github.com/qdrant/fastembed"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40687597"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenSearch neural-sparse doc-v3-gte",
+     "org": "OpenSearch Project",
+     "kind": "neural-model",
+     "params": "137M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "An inference-free sparse model: documents are encoded by a GTE-based network, queries are only tokenised and looked up in a learned table, so search needs no neural step.",
+     "good_at": "Commercially usable, near-zero query latency, runs on a plain inverted index.",
+     "weak_at": "Hugging Face Text Embeddings Inference cannot serve it (v3 uses a log1p-ReLU pooling TEI lacks); English only.",
+     "people_say": "A model-card thread reports it unexpectedly strong on a long-memory benchmark for 137M parameters; another thread shows a SageMaker/TEI deployment failing and the maintainer pointing people to ml-commons instead.",
+     "links": {
+      "hf": "https://huggingface.co/opensearch-project/opensearch-neural-sparse-encoding-doc-v3-gte"
+     },
+     "community_links": [
+      "https://huggingface.co/opensearch-project/opensearch-neural-sparse-encoding-doc-v3-gte/discussions/2",
+      "https://huggingface.co/opensearch-project/opensearch-neural-sparse-encoding-doc-v3-gte/discussions/3"
+     ]
+    },
+    {
+     "name": "OpenSearch neural-sparse doc-v3-distill",
+     "org": "OpenSearch Project",
+     "kind": "neural-model",
+     "params": "67M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "active",
+     "does": "A distilled inference-free sparse encoder: half the size of the GTE version, with a lookup-table query side.",
+     "good_at": "Smallest of the v3 line; cheap indexing on CPU.",
+     "weak_at": "Slightly less accurate than the 137M version per the vendor's own comparison.",
+     "people_say": "Recommended in OpenSearch docs as the lightweight option; little independent discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/opensearch-project/opensearch-neural-sparse-encoding-doc-v3-distill"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenSearch neural-sparse asym-v1",
+     "org": "OpenSearch Project",
+     "kind": "neural-model",
+     "params": "~41M query tower + 137M document tower",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A two-tower sparse model: a small bert-medium query encoder (ONNX available for CPU) plus the GTE document encoder, trading a little query latency for better matching than the inference-free v3.",
+     "good_at": "Best relevance of the OpenSearch sparse line by the vendor's own card; ONNX query encoder runs on CPU with the tokenizers library.",
+     "weak_at": "Higher query cost and more term activations than the inference-free models; very new, almost no third-party feedback yet.",
+     "people_say": "Too new for community feedback; the model card is the only source.",
+     "links": {
+      "hf": "https://huggingface.co/opensearch-project/opensearch-neural-sparse-encoding-asym-v1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenSearch neural-sparse multilingual-v1",
+     "org": "OpenSearch Project",
+     "kind": "neural-model",
+     "params": "167M",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Multilingual learned-sparse encoder for cross-language keyword-plus-semantic search.",
+     "good_at": "One Apache-2.0 sparse model for many languages.",
+     "weak_at": "Larger and older than the English v3 models; language coverage details are in the card.",
+     "people_say": "Gets steady downloads but little public discussion.",
+     "links": {
+      "hf": "https://huggingface.co/opensearch-project/opensearch-neural-sparse-encoding-multilingual-v1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenSearch neural-sparse doc-v2-mini",
+     "org": "OpenSearch Project",
+     "kind": "neural-model",
+     "params": "22.7M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "A very small inference-free sparse document encoder; GGUF conversions exist from the community.",
+     "good_at": "Tiny footprint; runs comfortably on CPU or small boards.",
+     "weak_at": "Older v2 recipe, lower quality than v3.",
+     "people_say": "Community GGUF conversions of the v2 mini and distill models exist, showing people run it outside OpenSearch.",
+     "links": {
+      "hf": "https://huggingface.co/opensearch-project/opensearch-neural-sparse-encoding-doc-v2-mini"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Granite Embedding 30M Sparse",
+     "org": "IBM Granite",
+     "kind": "neural-model",
+     "params": "30M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "A 6-layer RoBERTa-style sparse bi-encoder (50k vocabulary, 512 tokens) trained on data that excludes MS MARCO to keep the licence clean.",
+     "good_at": "Smallest well-documented Apache-2.0 SPLADE-style model; interpretable term matches; Milvus and Sentence Transformers support.",
+     "weak_at": "English only, 512 token limit; labelled experimental.",
+     "people_say": "The card itself points out its Milvus example encodes queries with the document function, a thing to double-check; otherwise little discussion.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-embedding-30m-sparse"
+     },
+     "community_links": [
+      "https://huggingface.co/ibm-granite/granite-embedding-30m-sparse/discussions/3"
+     ]
+    },
+    {
+     "name": "miniCOIL v1",
+     "org": "Qdrant",
+     "kind": "neural-model",
+     "params": "small (4-dim per word stem on top of a small encoder)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "BM25-style term scoring where each word stem gets a tiny 4-dimensional context vector, so the sparse score understands word sense; words outside its vocabulary fall back to BM25.",
+     "good_at": "Light, fast, ONNX, no expansion bloat; easy to add to Qdrant hybrid search.",
+     "weak_at": "English; vocabulary-limited; no term expansion so it cannot fix pure vocabulary mismatch.",
+     "people_say": "Described on Hacker News as a contextualized per-word embedding with 4 to 8 dimensions per word, keeping word sense while staying very small.",
+     "links": {
+      "hf": "https://huggingface.co/Qdrant/minicoil-v1",
+      "home": "https://qdrant.tech/articles/minicoil/",
+      "repo": "https://github.com/qdrant/fastembed"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44006339"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BM42",
+     "org": "Qdrant",
+     "kind": "neural-model",
+     "params": "~22M (all-MiniLM-L6-v2 attention weights)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (FastEmbed)",
+     "released": "2024-07",
+     "status": "superseded",
+     "does": "Keeps BM25 IDF but replaces term frequency with the CLS-token attention weights of a small transformer, with subwords merged into words.",
+     "good_at": "Cheap contextual keyword weights for short documents.",
+     "weak_at": "Qdrant's own article now says the benchmark had an evaluation bug and BM42 does not beat well-tuned BM25 from other vendors; described as experimental.",
+     "people_say": "Launch drew immediate scepticism; Qdrant added a correction notice at the top of the post that BM25 (tantivy) comes out best after the fix.",
+     "links": {
+      "home": "https://qdrant.tech/articles/bm42/",
+      "repo": "https://github.com/qdrant/bm42_eval"
+     },
+     "community_links": [
+      "https://qdrant.tech/articles/bm42/"
+     ]
+    },
+    {
+     "name": "BGE-M3 (sparse head)",
+     "org": "BAAI",
+     "kind": "neural-model",
+     "params": "~568M",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-01",
+     "status": "maintained",
+     "does": "One XLM-RoBERTa model that outputs dense, sparse (lexical weights) and multi-vector representations at once, 8k context, 100+ languages.",
+     "good_at": "Multilingual sparse-plus-dense from one checkpoint; MIT; supported in FlagEmbedding, Milvus, Qdrant and others.",
+     "weak_at": "Its sparse side is a by-product, so dedicated SPLADE models can do better; larger than BERT-base sparse encoders.",
+     "people_say": "Practitioners use BGE-M3 as the local embedder in memory and search tools, often served through Ollama, and one user rates it well above an alternative for retrieval. Its 8,192-token input window is also noted.",
+     "links": {
+      "hf": "https://huggingface.co/BAAI/bge-m3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47078119",
+      "https://news.ycombinator.com/item?id=46083076",
+      "https://news.ycombinator.com/item?id=44465263"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SPLADE-Code 0.6B",
+     "org": "NAVER Labs Europe",
+     "kind": "neural-model",
+     "params": "0.6B (596M, Qwen3-based)",
+     "footprint_gb": 1.3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A learned-sparse retriever for code search with a 152k-term vocabulary, usable through Sentence Transformers SparseEncoder or plain Transformers.",
+     "good_at": "Explainable code retrieval where you can decode which terms drove a match; sparse index friendly.",
+     "weak_at": "Non-commercial; needs trust_remote_code; very large vocabulary makes vectors heavier than BERT-sized SPLADE.",
+     "people_say": "The Hub PR that added Sentence Transformers support shows early users hitting meta-tensor and FlashAttention install errors on older torch, fixed after reworking weight tying.",
+     "links": {
+      "hf": "https://huggingface.co/naver/splade-code-06B"
+     },
+     "community_links": [
+      "https://huggingface.co/naver/splade-code-06B/discussions/1"
+     ]
+    },
+    {
+     "name": "SPLADE-Code 8B",
+     "org": "NAVER Labs Europe",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2026-02",
+     "status": "active",
+     "does": "The large sibling of SPLADE-Code for code retrieval; bf16 needs about 16 GB, so it only fits a 16 GB budget with 8-bit or lower quantisation, and I did not find an official quantised build.",
+     "good_at": "Highest-quality learned-sparse code retriever listed here.",
+     "weak_at": "Does not fit 16 GB at bf16; non-commercial; remote code.",
+     "people_say": "Maintainer offered to apply the same Sentence Transformers port to the 8B model; no usage reports found.",
+     "links": {
+      "hf": "https://huggingface.co/naver/splade-code-8B"
+     },
+     "community_links": [
+      "https://huggingface.co/naver/splade-code-06B/discussions/1"
+     ]
+    },
+    {
+     "name": "LACONIC (1B / 3B / 8B)",
+     "org": "UT Salt Lake / Waterloo (utahnlp)",
+     "kind": "neural-model",
+     "params": "1.2B / 3B / 8B (Llama 3 base)",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "not stated on the HF cards (Llama 3 base model terms probably apply; check)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Learned sparse retrievers built by converting Llama 3 into a bidirectional encoder with a two-phase training curriculum; the paper says the 8B index uses about 74 percent less memory than an equivalent dense model.",
+     "good_at": "LLM-quality sparse retrieval with compact indexes; 1B variant is small enough for a laptop.",
+     "weak_at": "Licence unclear; heavy for CPU-only indexing; very little tooling yet.",
+     "people_say": "Only a paper and sparse downloads so far; no practitioner threads found.",
+     "links": {
+      "hf": "https://huggingface.co/utahnlp/laconic-1b",
+      "paper": "https://arxiv.org/abs/2601.01684"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Atto sparse embeddings (17M / 28M)",
+     "org": "NeuML",
+     "kind": "neural-model",
+     "params": "17.8M and 28M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Contextual SPLADE-style models that pool into an 8192-dimension sparse vector (not tied to a word vocabulary), made to work with txtai 9.0 sparse scoring.",
+     "good_at": "Extremely small; Apache; integrates with txtai.",
+     "weak_at": "Lower quality than SlideOn-class siblings per NeuML's own numbers; very new.",
+     "people_say": "Brand new (Nov 2026); no community feedback yet.",
+     "links": {
+      "hf": "https://huggingface.co/NeuML/atto-17m-8192d-sparse-embeddings"
+     },
+     "community_links": []
+    },
+    {
+     "name": "splade-tiny / mini / small",
+     "org": "rasyosef (community)",
+     "kind": "neural-model",
+     "params": "4.4M (tiny) up to small",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Very small SPLADE models trained from tiny BERT backbones, plus the SPLADE-Index Python search library by the same author.",
+     "good_at": "Tiny; handy for demos, edge boxes and teaching.",
+     "weak_at": "Lower recall than BERT-base models.",
+     "people_say": "Reasonable download counts for such a niche; mostly used as a tiny baseline.",
+     "links": {
+      "hf": "https://huggingface.co/rasyosef/splade-tiny",
+      "repo": "https://github.com/rasyosef/splade-index"
+     },
+     "community_links": []
+    },
+    {
+     "name": "KURE-Sparse-nano / splade-ko-v1 / PIXIE-Splade (v1.0, v1.5 and Preview, Korean+English)",
+     "org": "nlpai-lab, yjoonjang, TelePIX",
+     "kind": "neural-model",
+     "params": "149M (ModernBERT)",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A cluster of Korean learned-sparse encoders on ModernBERT-style backbones, including an inference-free KURE variant. PIXIE-Splade-v1.5 (Jan to Apr 2026 releases) is a 149M ModernBERT sparse encoder for Korean and English, Apache-2.0.",
+     "good_at": "Korean (and some English) hybrid search with commercial-safe licences.",
+     "weak_at": "Korean-focused; young models.",
+     "people_say": "Korean is the best-served non-English language for sparse models on the Hub right now; splade-ko-v1 has solid download numbers.",
+     "links": {
+      "hf": "https://huggingface.co/nlpai-lab/KURE-Sparse-nano",
+      "hf_pixie15": "https://huggingface.co/telepix/PIXIE-Splade-v1.5"
+     },
+     "community_links": []
+    },
+    {
+     "name": "polish-splade and Bielik-SPLADE",
+     "org": "sdadas, SpeakLeash",
+     "kind": "neural-model",
+     "params": "82M (50M variant also)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (polish-splade); Gemma terms (Bielik-SPLADE)",
+     "released": "2023-10",
+     "status": "active",
+     "does": "Polish SPLADE retrievers; Bielik-SPLADE (Nov 2026) comes in 50M/82M plus ONNX INT8 builds and a static variant.",
+     "good_at": "Polish retrieval with CPU-friendly INT8 builds.",
+     "weak_at": "Bielik builds carry Gemma terms; Polish only.",
+     "people_say": "Fresh releases with almost no discussion yet.",
+     "links": {
+      "hf": "https://huggingface.co/sdadas/polish-splade"
+     },
+     "community_links": []
+    },
+    {
+     "name": "japanese-splade-v2 and sae-splade-ja-30m",
+     "org": "hotchpotch, mahiyama",
+     "kind": "neural-model",
+     "params": "136M and 36.7M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-12",
+     "status": "active",
+     "does": "Japanese SPLADE; the newer one swaps the MLM head for a sparse autoencoder on a 30M ModernBERT-ja backbone.",
+     "good_at": "Small Japanese sparse retrieval under MIT.",
+     "weak_at": "Japanese only; the SAE one is brand new (Nov 2026).",
+     "people_say": "No notable community discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/hotchpotch/japanese-splade-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sentence-Transformers SPLADE models (French, Dutch, Portuguese)",
+     "org": "Sentence Transformers community, AxelPCG",
+     "kind": "neural-model",
+     "params": "~110M",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Example/community SPLADE checkpoints (splade-camembert-base-v2, splade-robbert-dutch-base-v1, splade-pt-br) produced with the SparseEncoder trainer.",
+     "good_at": "Show how to train a SPLADE for any language in an afternoon.",
+     "weak_at": "Quality varies; some are demos.",
+     "people_say": "The Portuguese model shows hundreds of thousands of downloads which looks like automated pulls rather than users, so treat download counts here with caution.",
+     "links": {
+      "hf": "https://huggingface.co/sparse-encoder/splade-camembert-base-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MILCO-650M",
+     "org": "omai-research",
+     "kind": "neural-model",
+     "params": "~650M",
+     "footprint_gb": 1.4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A multilingual (100+ languages) learned-sparse model aimed at cross-lingual retrieval, shipped with custom code.",
+     "good_at": "Cross-language sparse retrieval under Apache-2.0.",
+     "weak_at": "Custom code, new, little documentation outside the card.",
+     "people_say": "Some traction (about 15k downloads) but no discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/omai-research/milco-650m"
+     },
+     "community_links": []
+    },
+    {
+     "name": "uniCOIL and doc2query-T5 (Anserini/Pyserini lineage)",
+     "org": "Castorini (Waterloo)",
+     "kind": "neural-model",
+     "params": "BERT-base / T5-base",
+     "footprint_gb": 0.9,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (doc2query-T5); uniCOIL card has no licence tag",
+     "released": "2021",
+     "status": "superseded",
+     "does": "The pre-SPLADE sparse recipes: uniCOIL learns one weight per term, doc2query-T5 appends predicted queries to documents before BM25.",
+     "good_at": "Reproducible baselines that run in Lucene.",
+     "weak_at": "Replaced by SPLADE-family models in practice.",
+     "people_say": "Still used mostly as research baselines and in tutorials.",
+     "links": {
+      "hf": "https://huggingface.co/castorini/unicoil-msmarco-passage",
+      "repo": "https://github.com/castorini/pyserini"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sentence Transformers SparseEncoder",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Since v5 it has a SparseEncoder class to load, train and evaluate SPLADE and inference-free sparse models with encode_query/encode_document and a decode helper to inspect terms.",
+     "good_at": "De-facto standard interface; nearly every 2025-2026 sparse model card uses it.",
+     "weak_at": "Not an index: you still need Qdrant, OpenSearch, PISA, Seismic and so on to search.",
+     "people_say": "Maintainers regularly open pull requests adding SparseEncoder support to other organisations' sparse models.",
+     "links": {
+      "repo": "https://github.com/huggingface/sentence-transformers"
+     },
+     "community_links": [
+      "https://huggingface.co/naver/splade-code-06B/discussions/1"
+     ]
+    },
+    {
+     "name": "FastEmbed",
+     "org": "Qdrant",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "ONNX-based, CPU-first Python library with SPLADE++, BM25, BM42 and miniCOIL sparse embedders.",
+     "good_at": "Install-and-go CPU embedding without PyTorch.",
+     "weak_at": "Tied to Qdrant's model choices.",
+     "people_say": "Widely used glue; its BM42 default drew criticism before Qdrant corrected the benchmark.",
+     "links": {
+      "repo": "https://github.com/qdrant/fastembed"
+     },
+     "community_links": [
+      "https://qdrant.tech/articles/bm42/"
+     ]
+    },
+    {
+     "name": "Pyserini / Anserini",
+     "org": "Castorini (Waterloo)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "Lucene-based research toolkits that index and search BM25, SPLADE and uniCOIL representations with reproducible recipes.",
+     "good_at": "Gold-standard reproducibility; sparse and dense under one API.",
+     "weak_at": "Java/Lucene stack; research ergonomics rather than production.",
+     "people_say": "Standard in IR research papers.",
+     "links": {
+      "repo": "https://github.com/castorini/pyserini"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Seismic",
+     "org": "TusKANNy (ISTI-CNR)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "Approximate retrieval index for learned sparse vectors (Rust, Python bindings) built for very large collections.",
+     "good_at": "Fast approximate search over SPLADE-sized vectors on CPU.",
+     "weak_at": "Research-grade project with a small user base.",
+     "people_say": "Referenced by Elastic/OpenSearch-style sparse ANN work; no forum threads found.",
+     "links": {
+      "repo": "https://github.com/tusKANNy/seismic"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PISA and BMP (block-max pruning)",
+     "org": "PISA engine contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "PISA is an academic inverted-index engine; BMP adds exact block-max pruning that makes learned sparse retrieval much faster on CPU.",
+     "good_at": "Raw CPU speed for SPLADE-style vectors; V-SPLADE's card recommends PISA or Pyserini for serving.",
+     "weak_at": "C++ research code, command-line first.",
+     "people_say": "BMP was shown on Hacker News as a fast exact learned-sparse retriever but drew no comments.",
+     "links": {
+      "repo": "https://github.com/pisa-engine/BMP"
+     },
+     "community_links": []
+    },
+    {
+     "name": "bm25s",
+     "org": "Xing Han Lu (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "Pure-Python BM25 that precomputes per-token scores into scipy sparse matrices, with several BM25 variants (Lucene default), stemming, memory-mapped indexes, a CLI and a built-in MCP server.",
+     "good_at": "Very fast lexical search with a tiny dependency footprint; index can stay on disk; saves and loads indexes through the Hugging Face Hub.",
+     "weak_at": "Lexical only, no semantic matching; no distributed serving; not a full search engine (no filters, no live updates).",
+     "people_say": "Repo README positions it as a drop-in replacement for rank_bm25 for people who found that library too slow; used as the lexical half of small hybrid-search stacks. I read the README only, not user threads.",
+     "links": {
+      "repo": "https://github.com/xhluca/bm25s"
+     },
+     "community_links": []
+    },
+    {
+     "name": "rank_bm25",
+     "org": "Dorian Brown (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "stale",
+     "does": "Small pure-Python collection of BM25 variants (Okapi, BM25L, BM25+, BM25-Adpt, BM25T) that scores a list of tokenised documents against a query.",
+     "good_at": "Ten lines to get a lexical baseline; ubiquitous in tutorials and RAG demos.",
+     "weak_at": "No preprocessing, scores every document per query so it slows down on large corpora; the README itself points to retriv for production scale.",
+     "people_say": "README says to use retriv for large-scale work; many newer projects switch to bm25s for speed. Treat as the classic baseline, not a serving tool.",
+     "links": {
+      "repo": "https://github.com/dorianbrown/rank_bm25"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Splade_PP_en_v2",
+     "org": "prithivida",
+     "kind": "neural-model",
+     "params": "~110M (BERT-base)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "Apache-licensed SPLADE++-style document encoder (BERT-base, ONNX weights included) for English passage retrieval; the follow-up to Splade_PP_en_v1.",
+     "good_at": "Permissive licence for commercial use where naver SPLADE models are non-commercial; ONNX ready for CPU serving.",
+     "weak_at": "English only; older training recipe than newer inference-free and SAE-based sparse models.",
+     "people_say": "Shows a few hundred thousand Hub downloads, so it is a common drop-in for hybrid pipelines; I did not find a thread comparing it directly to v1.",
+     "links": {
+      "hf": "https://huggingface.co/prithivida/Splade_PP_en_v2",
+      "paper": "https://arxiv.org/abs/2205.04733"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NeuML pubmedbert-base-splade",
+     "org": "NeuML",
+     "kind": "neural-model",
+     "params": "109.5M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "A biomedical SPLADE encoder trained on PubMedBERT with Sentence Transformers SpladeLoss, for sparse search over medical abstracts.",
+     "good_at": "Domain vocabulary expansion for biomedical text; plugs into txtai and Sentence Transformers SparseEncoder.",
+     "weak_at": "Biomedical English only; single-author project.",
+     "people_say": "Tens of thousands of downloads and used in a hybrid-RAG demo Space; limited discussion elsewhere.",
+     "links": {
+      "hf": "https://huggingface.co/NeuML/pubmedbert-base-splade"
+     },
+     "community_links": []
+    },
+    {
+     "name": "efficient-splade (VI-BT-large doc + query)",
+     "org": "NAVER Labs",
+     "kind": "neural-model",
+     "params": "~340M doc / query encoders",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2022-07",
+     "status": "superseded",
+     "does": "The SIGIR 2022 'efficient SPLADE' pair: a heavy document encoder and a separate lightweight query encoder so queries are cheap at serving time.",
+     "good_at": "Showed that query-side cost can be cut sharply; still downloaded widely.",
+     "weak_at": "Non-commercial; English; replaced by SPLADE-v3 and inference-free sparse models.",
+     "people_say": "Still has tens of thousands of monthly downloads, mostly via older tutorials; practitioners now point to v3 or OpenSearch inference-free models.",
+     "links": {
+      "hf": "https://huggingface.co/naver/efficient-splade-VI-BT-large-doc"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/naver and opensearch-project org pages",
+    "Sentence Transformers releases (SparseEncoder)",
+    "Qdrant and OpenSearch blogs",
+    "arXiv cs.IR (SPLARE, SAE-SPLADE, LACONIC follow-ups)",
+    "r/LocalLLaMA and r/Rag for hybrid-search threads (Reddit was not reachable from this session)"
+   ],
+   "gap": "No permissively licensed learned-sparse model that clearly beats SPLADE-v3 on English; SPLARE (NAVER, ICLR 2026) reports 2B and 7B sparse-autoencoder retrievers but I only found a third-party ONNX port, not the official weights. Elasticsearch ELSER is not included because its licence and distribution are not an open-weights release. Little independent evidence on out-of-domain behaviour."
+  },
+  {
+   "name": "Visual document retrieval (swept only)",
+   "does": "Find the right page of a PDF, slide deck or scan from a text question by embedding the page image directly, with no OCR step.",
+   "uses": [
+    "RAG over PDFs with charts, tables and slides",
+    "Searching scanned archives and invoices",
+    "Visual page search inside self-hosted knowledge bases"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The ColPali family (PaliGemma-3B, then ColQwen2 and ColQwen2.5) made late-interaction page-image retrieval practical in 2024; 2025-2026 brought smaller and newer backbones: ColSmol (256M/500M), ColModernVBERT (250M), ColQwen3/ColQwen3.5, Nemotron ColEmbed and Nemotron-3.5-Embed, IBM Granite vision embeddings, and Tencent EVIE with token compression. Two trends matter for 16 GB machines: tiny encoders (250M) that match older 3B models, and cheap serving tricks such as inference-free sparse (V-SPLADE) or distilling the query side into a 70M text-only encoder (NanoVDR). Licences are a minefield: several strong models are non-commercial (Nemotron ColEmbed, Jina v4 via the Qwen Research licence) or carry base-model terms (Gemma). The practical problem people hit is index size and scale: multi-vector stores are large, brute-force scoring does not scale past a few tens of thousands of pages, and ColPali code has version-sensitive setup. Recent HF uploads show the Qwen3.5 generation of ColQwen retrievers (Argus, athrael-soju's 4.5B, 0.8B/2B adapters, vLLM-ready builds) arriving alongside GGUF conversions of ColQwen2 and Ops-ColQwen3, so quantized local serving is becoming realistic.",
+   "entries": [
+    {
+     "name": "ColPali v1.3",
+     "org": "Illuin / vidore",
+     "kind": "neural-model",
+     "params": "3B (PaliGemma)",
+     "footprint_gb": 6.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT on the card (base PaliGemma/Gemma terms also apply)",
+     "released": "2024-11",
+     "status": "superseded",
+     "does": "The original ColBERT-style visual retriever: a vision-language model turns each page image into about a thousand patch vectors scored with late interaction.",
+     "good_at": "Proved OCR-free page retrieval; huge adoption, easy colpali-engine API.",
+     "weak_at": "Larger and older than ColQwen2.5/ColSmol; PaliGemma terms; big multi-vector index.",
+     "people_say": "An early GitHub issue shows people getting poor results locally versus the hosted demo until PEFT/loading details were fixed, and an MPS issue after a transformers update; the repo later added support for newer backbones.",
+     "links": {
+      "hf": "https://huggingface.co/vidore/colpali-v1.3",
+      "repo": "https://github.com/illuin-tech/colpali"
+     },
+     "community_links": [
+      "https://github.com/illuin-tech/colpali/issues/17",
+      "https://github.com/illuin-tech/colpali/issues/209"
+     ]
+    },
+    {
+     "name": "ColQwen2 v1.0",
+     "org": "Illuin / vidore",
+     "kind": "neural-model",
+     "params": "2.2B (Qwen2-VL-2B)",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "ColPali recipe on Qwen2-VL-2B with dynamic image resolution, so it reads pages at their native aspect ratio.",
+     "good_at": "Smaller than ColPali, Apache-2.0, millions of downloads.",
+     "weak_at": "Superseded by ColQwen2.5 and Qwen3-based versions.",
+     "people_say": "Users report that results from the hosted demo did not match a locally run setup of the ColPali-style pipeline.",
+     "links": {
+      "hf": "https://huggingface.co/vidore/colqwen2-v1.0",
+      "repo": "https://github.com/illuin-tech/colpali"
+     },
+     "community_links": [
+      "https://github.com/illuin-tech/colpali/issues/17"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ColQwen2.5 v0.2",
+     "org": "Illuin / vidore",
+     "kind": "neural-model",
+     "params": "3B (Qwen2.5-VL-3B)",
+     "footprint_gb": 6.5,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT on the card (Qwen2.5-VL-3B base terms apply)",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "The Qwen2.5-VL generation of the ColPali recipe.",
+     "good_at": "A solid, widely supported mid-size choice.",
+     "weak_at": "The 3B base model has its own research licence, so commercial use needs checking.",
+     "people_say": "Users report that results from the hosted demo did not match a locally run setup of the ColPali-style pipeline.",
+     "links": {
+      "hf": "https://huggingface.co/vidore/colqwen2.5-v0.2",
+      "repo": "https://github.com/illuin-tech/colpali"
+     },
+     "community_links": [
+      "https://github.com/illuin-tech/colpali/issues/17"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ColSmol (256M and 500M)",
+     "org": "Illuin / vidore",
+     "kind": "neural-model",
+     "params": "256M / 500M (SmolVLM)",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "ColPali recipe on SmolVLM so page retrieval fits a laptop.",
+     "good_at": "Runs on small GPUs or CPU; ONNX and quantised community builds exist.",
+     "weak_at": "Less accurate than 3B models, English-leaning.",
+     "people_say": "A go-to for demos and low-resource setups.",
+     "links": {
+      "hf": "https://huggingface.co/vidore/colSmol-500M",
+      "repo": "https://github.com/illuin-tech/colpali"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ColModernVBERT",
+     "org": "ModernVBERT",
+     "kind": "neural-model",
+     "params": "250M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-09",
+     "status": "active",
+     "does": "A compact ModernBERT-plus-SigLIP vision encoder trained for late-interaction page retrieval; also exists as a bi-encoder (BiModernVBERT).",
+     "good_at": "Tiny and MIT; Qdrant ships an ONNX build; Core ML build exists.",
+     "weak_at": "English plus a handful of languages.",
+     "people_say": "Referenced as the baseline that newer small models are compared against, including V-SPLADE.",
+     "links": {
+      "hf": "https://huggingface.co/ModernVBERT/colmodernvbert",
+      "paper": "https://arxiv.org/abs/2510.01149"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ColUltraVBERT",
+     "org": "athrael-soju (community)",
+     "kind": "neural-model",
+     "params": "254M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A multilingual (en, es, de, fr, it, pt) small late-interaction page retriever built on UltraVBERT, also available as a bi-encoder.",
+     "good_at": "Small, European-language coverage.",
+     "weak_at": "Single-author project; custom code.",
+     "people_say": "Too new for feedback.",
+     "links": {
+      "hf": "https://huggingface.co/athrael-soju/ColUltraVBERT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ColFlor",
+     "org": "ahmed-masry (community)",
+     "kind": "neural-model",
+     "params": "174M (Florence-2)",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "ColPali recipe on Florence-2, one of the first sub-200M page retrievers.",
+     "good_at": "Very small.",
+     "weak_at": "Superseded by ColModernVBERT and ColSmol; custom code.",
+     "people_say": "Still downloaded in large numbers; a demo Space exists.",
+     "links": {
+      "hf": "https://huggingface.co/ahmed-masry/ColFlor"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ColNomic Embed Multimodal (3B / 7B)",
+     "org": "Nomic AI",
+     "kind": "neural-model",
+     "params": "3B / 7B (Qwen2.5-VL)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "7B Apache-2.0; 3B card shows no licence (Qwen2.5-VL-3B research terms likely)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Multilingual (en, it, fr, de, es) late-interaction page retriever, with matching single-vector Nomic Embed Multimodal models.",
+     "good_at": "Commercially usable 7B; 4-bit MLX and GGUF builds exist.",
+     "weak_at": "7B is heavy; 3B licence unclear.",
+     "people_say": "Community GGUF and MLX 4-bit conversions suggest local users run it despite the size.",
+     "links": {
+      "hf": "https://huggingface.co/nomic-ai/colnomic-embed-multimodal-7b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Tomoro ColQwen3 Embed 4B",
+     "org": "Tomoro AI",
+     "kind": "neural-model",
+     "params": "4.4B (Qwen3-VL-4B); 8B sibling",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Multilingual late-interaction embedder for text, images and video on Qwen3-VL, with official AWQ 4-bit builds.",
+     "good_at": "Apache-2.0, quantised builds exist, heavy download numbers.",
+     "weak_at": "Custom code; 4B bf16 needs around 9 GB.",
+     "people_say": "Large download count (hundreds of thousands) shows real adoption.",
+     "links": {
+      "hf": "https://huggingface.co/TomoroAI/tomoro-colqwen3-embed-4b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Ops-ColQwen3-4B",
+     "org": "OpenSearch-AI",
+     "kind": "neural-model",
+     "params": "4.4B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "OpenSearch's ColQwen3-based multilingual page retriever, wired into its multimodal search work.",
+     "good_at": "Apache-2.0 with OpenSearch integration; a community GGUF exists.",
+     "weak_at": "Custom code; mid-size.",
+     "people_say": "Moderate adoption; no threads found.",
+     "links": {
+      "hf": "https://huggingface.co/OpenSearch-AI/Ops-Colqwen3-4B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ColQwen3.5 4.5B (v3/v4)",
+     "org": "athrael-soju (community)",
+     "kind": "neural-model",
+     "params": "4.5B (Qwen3.5-4B)",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "A LoRA model-soup ColPali-style retriever on Qwen3.5, with vLLM builds from the vLLM org.",
+     "good_at": "Nearly a million downloads on v3 and an active line of releases.",
+     "weak_at": "Single-author; 9 GB at bf16.",
+     "people_say": "Showing up in several leaderboard Spaces; no threads found.",
+     "links": {
+      "hf": "https://huggingface.co/athrael-soju/colqwen3.5-4.5B-v3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Nemotron ColEmbed VL v2 (3B / 4B / 8B)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "3B to 8B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 on the 4B card (non-commercial)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Multilingual late-interaction page retrievers from NVIDIA, successors to the llama-nemoretriever-colembed 1B/3B of 2025.",
+     "good_at": "Multilingual page retrieval at several sizes.",
+     "weak_at": "Non-commercial; tuned for NVIDIA Ampere and newer.",
+     "people_say": "Some adoption; the card says research use only.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/nemotron-colembed-vl-4b-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Nemotron-3.5-Embed (1B / 8B)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "1.55B / 8.4B (Ministral 3 base)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "OpenMDW-1.1 (open model licence; Ministral bases are Apache-2.0)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A single-vector multimodal bi-encoder that embeds a page image, text, or both, for 34 text languages; BF16, NVFP4 and community GGUF builds, plus matching Nemotron-3.5-Rerank models.",
+     "good_at": "Small 1B tier with GGUF for llama.cpp; open licence; no multi-vector index bloat.",
+     "weak_at": "Single vector gives up some fine page detail versus late interaction; very new.",
+     "people_say": "GGUF conversions already pulled by thousands within weeks; no threads yet.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-BF16"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Jina Embeddings v4",
+     "org": "Jina AI",
+     "kind": "neural-model",
+     "params": "3.75B (Qwen2.5-VL-3B)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Qwen Research License (non-commercial); the card says the correct licence is Qwen Research",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "A universal embedder for text, images and visual documents that outputs both single-vector and multi-vector forms, with task LoRA adapters and GGUF text builds.",
+     "good_at": "One model for text, code and page images; Matryoshka sizes.",
+     "weak_at": "Non-commercial licence; 8 GB at bf16.",
+     "people_say": "Practitioners say Jina Embeddings v4 works well for search: one tested it against API embedders and found v3 and v4 performed well, and another uses v4 as the embedding step in a local CLI file search tool that also runs Whisper and other models.",
+     "links": {
+      "hf": "https://huggingface.co/jinaai/jina-embeddings-v4"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47764705",
+      "https://news.ycombinator.com/item?id=44713607"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "vdr-2b-multi-v1 and DSE-Qwen2-2B",
+     "org": "LlamaIndex, Tevatron (MrLight)",
+     "kind": "neural-model",
+     "params": "2.2B (Qwen2-VL-2B)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Single-vector (dense) page retrievers: DSE embeds screenshots into one vector, and LlamaIndex's multilingual vdr-2b fine-tunes it for en/it/fr/de/es.",
+     "good_at": "Compact single-vector index, vLLM and GGUF builds.",
+     "weak_at": "Single vector cannot match late interaction on dense pages.",
+     "people_say": "vdr-2b-multi was announced on Hacker News and is widely used in LlamaIndex pipelines.",
+     "links": {
+      "hf": "https://huggingface.co/llamaindex/vdr-2b-multi-v1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Granite Vision 3.3 2B embedding and granite-embedding-748m-vision-r2",
+     "org": "IBM Granite",
+     "kind": "neural-model",
+     "params": "2.98B and 748M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "IBM's visual-document embedders; the new 748M r2 is multilingual (23 languages), multi-vector and late-interaction.",
+     "good_at": "Apache-2.0 and a small 748M multilingual option.",
+     "weak_at": "r2 is days old (Dec 2026) with custom code.",
+     "people_say": "No threads found yet.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EVIE-4.5B / OmniEVIE-4B",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "4.5B (Qwen3.5)",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Late-interaction retrievers with Matryoshka vector sizes and training-free token compression to shrink the index; OmniEVIE extends to video and mixed modalities.",
+     "good_at": "Index-size reduction features; OpenVINO INT4 community build exists.",
+     "weak_at": "Large for a 16 GB card at bf16; brand new.",
+     "people_say": "OmniEVIE has a lot of likes quickly (over a hundred) but little discussion.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/EVIE-4.5B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NetraEmbed",
+     "org": "Cognitive Lab",
+     "kind": "neural-model",
+     "params": "4.3B (Gemma 3 4B)",
+     "footprint_gb": 8.6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Gemma terms",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "A Gemma-3-based dense page retriever with Matryoshka sizes covering 22 languages including many Indic scripts.",
+     "good_at": "Indic and other multilingual pages.",
+     "weak_at": "Gemma licence; 4B.",
+     "people_say": "Moderate adoption; Indic-language niche.",
+     "links": {
+      "hf": "https://huggingface.co/Cognitive-Lab/NetraEmbed"
+     },
+     "community_links": []
+    },
+    {
+     "name": "V-SPLADE (quality / efficient)",
+     "org": "NAVER Labs Europe",
+     "kind": "neural-model",
+     "params": "~0.25-0.33B (ModernVBERT)",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Encodes page images directly into learned-sparse vectors; queries are an inference-free word lookup, so search runs on a plain inverted index (Pyserini or PISA) without a GPU.",
+     "good_at": "Cheap CPU serving and fast indexing compared with OCR or captioning pipelines.",
+     "weak_at": "English only; custom code; needs a GPU to index pages.",
+     "people_say": "A Hugging Face team-built demo Space exists; no forum feedback found.",
+     "links": {
+      "hf": "https://huggingface.co/naver/v-splade-quality",
+      "repo": "https://github.com/naver/v-splade"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NanoVDR",
+     "org": "nanovdr",
+     "kind": "neural-model",
+     "params": "69M query encoder (DistilBERT/BERT/ModernBERT variants)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Distils a 2B vision-language retriever into a text-only query encoder, so at query time you embed text on CPU; documents are still indexed once with the teacher (Qwen3-VL-Embedding-2B).",
+     "good_at": "Fast CPU queries against an existing page index.",
+     "weak_at": "Index side still needs the 2B teacher; English baseline with a multilingual ML variant.",
+     "people_say": "Very new; Spaces and a blog post exist, no threads.",
+     "links": {
+      "hf": "https://huggingface.co/nanovdr/NanoVDR-Q-DistilBERT-Qwen3VL2B-2048",
+      "paper": "https://arxiv.org/abs/2603.12824"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "VisRAG-Ret",
+     "org": "OpenBMB",
+     "kind": "neural-model",
+     "params": "3.4B (MiniCPM-V-2)",
+     "footprint_gb": 7,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "superseded",
+     "does": "The retriever half of the VisRAG pipeline; embeds page images with MiniCPM-V.",
+     "good_at": "Early open page retriever; its training data is reused by newer models.",
+     "weak_at": "Older and bigger than current small options.",
+     "people_say": "Mostly cited through its training datasets.",
+     "links": {
+      "hf": "https://huggingface.co/openbmb/VisRAG-Ret"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-VL-Embedding (2B / 8B)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "2.1B / 8B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "General multimodal embedding models (text, images, documents) that many newer document retrievers use as teacher or baseline; GGUF and FP8 builds exist.",
+     "good_at": "Permissive licence, many quantised builds, simple single-vector use through Sentence Transformers.",
+     "weak_at": "Not specialised for page layout like ColPali-style models.",
+     "people_say": "One developer built an offline semantic video search CLI on Qwen3-VL-Embedding that runs on Apple Silicon (MPS) and NVIDIA CUDA, noting the 8B model needs a lot of RAM while the 2B model suits smaller machines. Other commenters only asked whether it could serve as a local alternative to hosted embedding APIs.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-VL-Embedding-2B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47587873",
+      "https://news.ycombinator.com/item?id=47513178"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "colpali-engine and Byaldi",
+     "org": "Illuin; AnswerDotAI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT; Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "colpali-engine trains and runs the Col* family; Byaldi is a thin wrapper to index and search pages in a few lines.",
+     "good_at": "Fast way to try page retrieval locally.",
+     "weak_at": "Byaldi has been quiet since early 2025; in-memory scoring does not scale to large corpora.",
+     "people_say": "A Hacker News user on a ColQwen RAG project said the unindexed approach would not scale past about 10k pages; the author answered they use bit-array Hamming approximation instead.",
+     "links": {
+      "repo": "https://github.com/illuin-tech/colpali"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43208013",
+      "https://github.com/illuin-tech/colpali/issues/17"
+     ]
+    },
+    {
+     "name": "Argus-ColQwen3.5 (2B / 4B / 9B)",
+     "org": "DataScience-UIBK (Univ. of Innsbruck)",
+     "kind": "neural-model",
+     "params": "~2B / 4.7B / ~9B (mixture-of-experts)",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "ColQwen3.5-based late-interaction page retriever with query-conditioned expert routing, released in several sizes with bf16 variants; needs custom code.",
+     "good_at": "Apache licence at sizes that fit 8-16 GB cards; ViDoRe-style training data (colpali train set plus multilingual vdr).",
+     "weak_at": "Needs trust_remote_code custom architecture; the 9B size needs quantization on a 16 GB card; small community so far.",
+     "people_say": "Few discussions yet; downloads are in the low hundreds to a couple thousand per size, so it is early.",
+     "links": {
+      "hf": "https://huggingface.co/DataScience-UIBK/Argus-Colqwen3.5-4b-v0",
+      "paper": "https://arxiv.org/abs/2606.04300"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ColQwen3.5-0.8B / 2B Embedding (leo-vnuuet)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "0.8B / 2B (LoRA adapters)",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "PEFT adapters on Qwen3.5 0.8B and 2B that give ColPali-style multi-vector, Matryoshka page embeddings.",
+     "good_at": "Smallest Qwen3.5-based visual-document retrievers; tiny enough for 4 GB GPUs.",
+     "weak_at": "Individual contributor; adapters need the Qwen3.5 base model loaded alongside.",
+     "people_say": "Low downloads, a handful of likes; mostly an indicator that sub-1B ColQwen3.5 variants are being tried.",
+     "links": {
+      "hf": "https://huggingface.co/leo-vnuuet/ColQwen3.5-0.8B-Embedding"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LCO-Embedding-Omni (3B / 7B, GGUF builds)",
+     "org": "LCO-Embedding (GGUF by marksverdhei)",
+     "kind": "neural-model",
+     "params": "3B / 7B",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Qwen2.5-Omni based embedding model that maps text, images (including page screenshots) and audio into one single-vector space; community GGUF quants run in llama.cpp.",
+     "good_at": "One model for text, image and audio retrieval through llama.cpp; quantized builds fit 4-8 GB.",
+     "weak_at": "Single-vector rather than late interaction, so fine page-level detail is coarser than ColPali-style models; GGUF multimodal support in tooling is still uneven.",
+     "people_say": "Several thousand downloads on the 3B GGUF; read as an early practical route to omni-modal embeddings in llama.cpp.",
+     "links": {
+      "hf": "https://huggingface.co/marksverdhei/LCO-Embedding-Omni-3B-GGUF",
+      "paper": "https://arxiv.org/abs/2510.11693"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "vidore org and the ViDoRe leaderboard Space",
+    "Illuin Technology blog",
+    "athrael-soju, nvidia, tencent and ibm-granite model pages",
+    "Qdrant and Vespa multi-vector docs",
+    "Hacker News ColPali threads"
+   ],
+   "gap": "Few sub-1B models with clear commercial licences and strong multilingual support; no mature, scalable open multi-vector store recipe for 100k+ pages on a single 16 GB box; Reddit discussion could not be read from this session."
+  },
+  {
+   "name": "Music and audio embeddings / similarity",
+   "does": "Map audio clips or whole songs to vectors so similar sounds, genres, moods or text descriptions land near each other.",
+   "uses": [
+    "Self-hosted music library playlists and radio (similar songs)",
+    "Text-to-music or text-to-sound search",
+    "Feature extractor for tagging, genre or mood classifiers",
+    "Dataset dedupe and clustering of audio"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two families dominate: contrastive audio-text models (LAION-CLAP, now CLAP2 with five sizes from 27M to 340M, plus MuQ-MuLan) and self-supervised music encoders (MERT v1 and v2, MuQ). Most of the music-specific encoders are non-commercial (MERT and MuQ weights are CC-BY-NC) while the CLAP line and Google's EmbeddingGemma 2, which now takes audio alongside text, image and video, are Apache-2.0. Older general-purpose embedders such as AST, PANNs, VGGish, YAMNet, OpenL3 and Essentia's Discogs-EffNet/MAEST/MusiCNN are still the practical choice for CPU, phone and self-hosted music servers like AudioMuse-AI. Classic signal processing (librosa MFCC, chroma, tempo) remains a legitimate baseline. Open issues: unclear provenance of some community CLAP checkpoints, licence limits on music data, and heavy memory use when analysing whole libraries. Non-neural fingerprinting (Chromaprint, Olaf) is still the standard for 'is this the same recording' while embeddings answer 'what sounds alike'; the two are complementary and the fingerprint tools are the only ones that run on microcontrollers.",
+   "entries": [
+    {
+     "name": "LAION-CLAP (clap-htsat-fused)",
+     "org": "LAION",
+     "kind": "neural-model",
+     "params": "153.6M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Contrastive language-audio pretraining: embeds audio clips and text into one space for zero-shot classification and audio-text retrieval.",
+     "good_at": "The default open audio-text embedder; native in Transformers; huge adoption (hundreds of millions of downloads).",
+     "weak_at": "Fixed-length clips; music side is weaker than dedicated music models; repo quiet since 2025.",
+     "people_say": "Users ask how to fine-tune it and reproduce results; a GitHub thread shows confusion over which checkpoint (original or the Transformers-format larger_clap_music) is which, with maintainers saying they did not upload the latter.",
+     "links": {
+      "hf": "https://huggingface.co/laion/clap-htsat-fused",
+      "repo": "https://github.com/LAION-AI/CLAP"
+     },
+     "community_links": [
+      "https://github.com/LAION-AI/CLAP/issues/172",
+      "https://github.com/LAION-AI/CLAP/issues/59"
+     ]
+    },
+    {
+     "name": "larger_clap_music / larger_clap_general / music_and_speech",
+     "org": "LAION (community-converted)",
+     "kind": "neural-model",
+     "params": "~190M",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-10",
+     "status": "maintained",
+     "does": "Larger CLAP variants trained on music, general audio or music-plus-speech mixes; used inside Flux-style audio tools.",
+     "good_at": "Music-specific CLAP embeddings through the Transformers API; OpenVINO int8 build exists.",
+     "weak_at": "Provenance is murky (the maintainers said they did not upload that Hub copy).",
+     "people_say": "Well used (over a million downloads for the music version) but users report different results from the original LAION checkpoints. gorse-io published GGUF conversions of the larger_clap and CLAP2 models in late 2026, so they can be served by llama.cpp-style runtimes.",
+     "links": {
+      "hf": "https://huggingface.co/laion/larger_clap_music",
+      "gguf": "https://huggingface.co/gorse-io/larger_clap_music-GGUF"
+     },
+     "community_links": [
+      "https://github.com/LAION-AI/CLAP/issues/172"
+     ]
+    },
+    {
+     "name": "CLAP2 (xxs / xs / small / medium / large)",
+     "org": "LAION",
+     "kind": "neural-model",
+     "params": "27.3M, 48.3M, 103.9M, 152.8M, 340.1M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (code MIT)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A new family of audio-text contrastive models trained from scratch on LAION-Audio-XL (366M audio-text pairs) with a variable-length audio tower so clips of any length need no cropping.",
+     "good_at": "Five sizes, the tiny one is under 30M; GGUF and ONNX community conversions already exist.",
+     "weak_at": "English text; just released (Dec 2026), few independent evaluations.",
+     "people_say": "Thousands of downloads in its first days; no threads yet.",
+     "links": {
+      "hf": "https://huggingface.co/laion/clap2-large-audioxl-s1B",
+      "repo": "https://github.com/LAION-AI/clap2"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MERT v1 (95M / 330M)",
+     "org": "m-a-p (Multimodal Art Projection)",
+     "kind": "neural-model",
+     "params": "95M / 330M",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2023-06",
+     "status": "maintained",
+     "does": "A self-supervised music understanding encoder (pitch and timbre teachers) that gives frame-level features for tagging, key, beat, emotion and similarity.",
+     "good_at": "Very popular music feature extractor (millions of downloads); many Spaces build on it.",
+     "weak_at": "Non-commercial; 24 kHz, about 30 s windows; custom code.",
+     "people_say": "Used as the backbone in many community music-emotion, genre and AI-music-detection projects.",
+     "links": {
+      "hf": "https://huggingface.co/m-a-p/MERT-v1-95M",
+      "paper": "https://arxiv.org/abs/2306.00107"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MERT v2 (30s and FullSong)",
+     "org": "m-a-p",
+     "kind": "neural-model",
+     "params": "632M (FullSong)",
+     "footprint_gb": 1.4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A bidirectional music encoder; the FullSong variant handles whole songs of 30 to 360 seconds, released alongside the YuE2 music generator.",
+     "good_at": "Full-song context for structure-aware embeddings.",
+     "weak_at": "Non-commercial; pinned to specific torch/transformers versions.",
+     "people_say": "Over 10k downloads in a couple of months; few threads.",
+     "links": {
+      "hf": "https://huggingface.co/m-a-p/MERT-v2-FullSong"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MuQ (large-msd-iter)",
+     "org": "Tencent AI Lab (OpenMuQ)",
+     "kind": "neural-model",
+     "params": "333M",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "weights CC-BY-NC-4.0, code MIT",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Self-supervised music representation model using mel residual vector quantisation targets, trained on the Million Song Dataset; the backbone for several recent music generators and structure analysers.",
+     "good_at": "Strong, widely used (millions of downloads); GGUF conversion exists.",
+     "weak_at": "Non-commercial weights; in-house training data not released.",
+     "people_say": "On GitHub people asked about the training data; the team said their in-house dataset will not be released and suggested Million Song, music4all and MTG-Jamendo instead.",
+     "links": {
+      "hf": "https://huggingface.co/OpenMuQ/MuQ-large-msd-iter",
+      "repo": "https://github.com/tencent-ailab/MuQ"
+     },
+     "community_links": [
+      "https://github.com/tencent-ailab/MuQ/issues/1"
+     ]
+    },
+    {
+     "name": "MuQ-MuLan-large",
+     "org": "Tencent AI Lab (OpenMuQ)",
+     "kind": "neural-model",
+     "params": "large (not stated on the card)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "A joint music-text embedding (MuLan-style) built on MuQ, so you can search songs with text prompts in English or Chinese.",
+     "good_at": "Text-to-music retrieval and conditioning for music generators (DiffRhythm and others use it).",
+     "weak_at": "Non-commercial; the forward pass detaches gradients by default per a GitHub request.",
+     "people_say": "Used as a conditioning encoder in many music-generation demos.",
+     "links": {
+      "hf": "https://huggingface.co/OpenMuQ/MuQ-MuLan-large",
+      "repo": "https://github.com/tencent-ailab/MuQ"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EmbeddingGemma 2",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "740M total (270M text + 170M vision + 300M audio)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A multimodal embedder with text, code, images, video and audio in one 768-dim space; the audio encoder loads on its own so you can skip modalities you do not need; handles minutes of audio in an 8k context.",
+     "good_at": "Permissive, runs on phones and laptops, Matryoshka sizes.",
+     "weak_at": "General audio rather than music-specific; community audio probes and ONNX ports are still appearing.",
+     "people_say": "Users praise EmbeddingGemma 2 for speed and breadth: one embedded all of Hacker News on a laptop iGPU via OpenVINO for a combined meaning and keyword search, and another says it has been blowing their mind. Commenters also note it is a multimodal embedding model rather than a decision model.",
+     "links": {
+      "hf": "https://huggingface.co/google/embeddinggemma-2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50290768",
+      "https://news.ycombinator.com/item?id=50199218",
+      "https://news.ycombinator.com/item?id=50135748",
+      "https://news.ycombinator.com/item?id=50071960"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Essentia and MTG pretrained models (Discogs-EffNet, MAEST, MusiCNN)",
+     "org": "Music Technology Group, UPF",
+     "kind": "library",
+     "params": "small CNNs and a transformer (sizes not listed on the models page)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "mcu"
+     ],
+     "licence": "Essentia library AGPL-3.0; MTG models CC-BY-NC-SA-4.0 with a commercial licence on request",
+     "released": "2019",
+     "status": "active",
+     "does": "C++/Python audio analysis library with pretrained embedding extractors: Discogs-EffNet and MAEST (trained on Discogs styles), MSD-MusiCNN, plus wrappers for VGGish, YAMNet and OpenL3.",
+     "good_at": "Battle-tested, CPU-friendly, ships many ready classifiers on top of the embeddings (genre, mood, instrument).",
+     "weak_at": "NC-SA model licence; AGPL library; TensorFlow-era packaging.",
+     "people_say": "Self-hosted music projects originally built on Essentia models (AudioMuse-AI later exported MusiCNN straight to ONNX to drop the dependency).",
+     "links": {
+      "repo": "https://github.com/MTG/essentia",
+      "home": "https://essentia.upf.edu/models.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenL3",
+     "org": "MARL (NYU)",
+     "kind": "neural-model",
+     "params": "~4M audio branch (not stated in the repo summary I read)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "stale",
+     "does": "Self-supervised audio (and image) embeddings learned from audio-visual correspondence, available in music and environmental variants.",
+     "good_at": "Simple, MIT-licensed general-purpose audio embedding with tunable output size.",
+     "weak_at": "Repo untouched since 2023; older than CLAP and MERT.",
+     "people_say": "Still shows up as a baseline in audio-embedding benchmarks.",
+     "links": {
+      "repo": "https://github.com/marl/openl3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PANNs (CNN14 and friends)",
+     "org": "Qiuqiang Kong et al.",
+     "kind": "neural-model",
+     "params": "CNN14 ~80M; MobileNetV2, CNN6, CNN10 smaller",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "stale",
+     "does": "Large-scale AudioSet-pretrained audio tagging CNNs whose penultimate layer is a general audio embedding; a LiteRT build exists for mobile.",
+     "good_at": "Light, mature, runs on CPU and phones.",
+     "weak_at": "Superseded for quality by transformer and CLAP-style models.",
+     "people_say": "Common drop-in for sound-event features in hobby projects.",
+     "links": {
+      "repo": "https://github.com/qiuqiangkong/audioset_tagging_cnn"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Audio Spectrogram Transformer (AST)",
+     "org": "MIT",
+     "kind": "neural-model",
+     "params": "86.6M",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2021",
+     "status": "maintained",
+     "does": "ViT-style transformer over mel spectrograms fine-tuned on AudioSet; its pooled features are widely used as general audio embeddings.",
+     "good_at": "Extremely popular (billions of downloads reported on the Hub), easy in Transformers.",
+     "weak_at": "Sound-event oriented rather than musical; fixed 10-second windows.",
+     "people_say": "Appears as the backbone behind many community genre, speech-emotion and deepfake demos.",
+     "links": {
+      "hf": "https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593",
+      "paper": "https://arxiv.org/abs/2104.01778"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BEATs",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "~90M",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (unilm repository)",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Audio pre-training with acoustic tokenizers; checkpoints serve as general audio feature extractors.",
+     "good_at": "Strong general audio representation at base-model size.",
+     "weak_at": "Weights are distributed through the unilm repo, not as a clean HF model; research-style packaging.",
+     "people_say": "Used as the audio backbone in several captioning and bioacoustics projects.",
+     "links": {
+      "repo": "https://github.com/microsoft/unilm"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CLaMP 3",
+     "org": "Shangda Wu et al. (sander-wood)",
+     "kind": "neural-model",
+     "params": "not stated in what I read",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT (code)",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Aligns sheet music, MIDI-like symbolic scores, audio and text in one space across many languages for music retrieval.",
+     "good_at": "Cross-modal music retrieval including notation and unseen languages.",
+     "weak_at": "Research code; heavy pipeline.",
+     "people_say": "Niche; a GGUF conversion exists but few users.",
+     "links": {
+      "hf": "https://huggingface.co/sander-wood/clamp3",
+      "repo": "https://github.com/sanderwood/clamp3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VGGish and YAMNet",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "~72M and ~3.7M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017",
+     "status": "stale",
+     "does": "AudioSet-trained CNN embedders from the TensorFlow model garden; YAMNet is a MobileNet-sized event classifier whose embeddings are used as cheap features.",
+     "good_at": "Tiny and everywhere (TFLite, Essentia, Edge Impulse).",
+     "weak_at": "Dated; music similarity quality is poor versus MERT or CLAP.",
+     "people_say": "Still the first thing many TinyML projects try.",
+     "links": {
+      "home": "https://essentia.upf.edu/models.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "librosa",
+     "org": "librosa community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "ISC",
+     "released": "2015",
+     "status": "active",
+     "does": "Python library for classic audio features: MFCC, chroma, spectral contrast, tempo and beat tracking, used for hand-built similarity.",
+     "good_at": "Transparent, no model weights, good baseline and preprocessing for neural models.",
+     "weak_at": "Hand features capture timbre and rhythm but not high-level musical meaning.",
+     "people_say": "AudioMuse-AI maintainers' own write-ups mention librosa in the audio stack.",
+     "links": {
+      "repo": "https://github.com/librosa/librosa"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AudioMuse-AI",
+     "org": "NeptuneHub (community)",
+     "kind": "tool-app",
+     "params": "bundles MusiCNN, CLAP/DCLAP and other models (about 2.2 GB of models)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Self-hosted sonic analysis that builds similar-song playlists, instant mixes and text search for Navidrome, Jellyfin, LMS/Lyrion, Emby and Plex without relying on tags.",
+     "good_at": "Turns a local library into a recommender without cloud services; Docker, Helm and native builds; tested down to a Raspberry Pi 5 with 8 GB.",
+     "weak_at": "CPU- and RAM-hungry during analysis; QEMU virtual CPUs without AVX2 will not start it.",
+     "people_say": "GitHub issues show real-world friction: out-of-memory errors in ONNX runtime on a worker that were fixed by resetting memory per track, server freezes during analysis and CLAP loading problems; the maintainer fixes quickly and falls back to CPU if a long track fills a 6 GB GPU.",
+     "links": {
+      "repo": "https://github.com/NeptuneHub/AudioMuse-AI",
+      "home": "https://neptunehub.github.io/AudioMuse-AI/"
+     },
+     "community_links": [
+      "https://github.com/NeptuneHub/AudioMuse-AI/issues/225",
+      "https://github.com/NeptuneHub/AudioMuse-AI/issues/302",
+      "https://github.com/NeptuneHub/AudioMuse-AI/issues/452"
+     ]
+    },
+    {
+     "name": "Chromaprint / fpcalc (AcoustID)",
+     "org": "AcoustID (Lukas Lalinsky)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "LGPL-2.1 overall (original code MIT; FFT backend licence also applies to binaries)",
+     "released": "2010",
+     "status": "maintained",
+     "does": "Classic non-neural audio fingerprint library behind AcoustID: turns audio into a compact fingerprint for identifying a recording or finding duplicate files.",
+     "good_at": "Exact-recording identification and de-duplication of music libraries; runs anywhere; tagging tools like MusicBrainz Picard use it.",
+     "weak_at": "Identifies the same recording, not 'sounds similar'; fragile to heavy pitch or tempo changes.",
+     "people_say": "Treated as the default fingerprinting tool for self-hosted libraries; I read the repo and licence file, not user threads.",
+     "links": {
+      "repo": "https://github.com/acoustid/chromaprint",
+      "home": "https://acoustid.org/chromaprint"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Olaf",
+     "org": "Joren Six (IPEM Ghent)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "browser",
+      "phone"
+     ],
+     "licence": "AGPL-3.0 (README warns about patents on the underlying technique)",
+     "released": "2020",
+     "status": "maintained",
+     "does": "C library for content-based audio search using landmark fingerprints; includes a CLI, Python wrapper, REST API, an ESP32 and Teensy build and a roughly 75 KB WebAssembly build.",
+     "good_at": "Live and offline audio identification on tiny hardware, in the browser, or in a Docker container.",
+     "weak_at": "Landmark matching is robust to noise but not to heavy time-stretch; AGPL; the maintainer says issue responses can take months.",
+     "people_say": "Its README is candid that development comes in bursts; a JOSS paper documents it. No independent threads read.",
+     "links": {
+      "repo": "https://github.com/JorenSix/Olaf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LCO-Embedding-Omni (audio route)",
+     "org": "LCO-Embedding",
+     "kind": "neural-model",
+     "params": "3B / 7B",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Omni-modal embedding model that also embeds audio clips next to text and images; GGUF quants exist.",
+     "good_at": "Text-to-audio retrieval with a single local model.",
+     "weak_at": "General audio; not tuned for music similarity, and tooling for audio inputs in llama.cpp is young.",
+     "people_say": "Early; downloads in the hundreds to few thousand.",
+     "links": {
+      "hf": "https://huggingface.co/marksverdhei/LCO-Embedding-Omni-3B-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/laion, m-a-p and OpenMuQ",
+    "MTG (UPF) Essentia releases",
+    "ISMIR proceedings",
+    "NeptuneHub/AudioMuse-AI releases",
+    "r/selfhosted, r/musicservers, r/navidrome (Reddit not reachable from this session)"
+   ],
+   "gap": "No permissively licensed (Apache/MIT) music-specific encoder at MERT/MuQ quality: the strongest music encoders are all non-commercial, and CLAP2 plus EmbeddingGemma 2 are general audio models. No open benchmark-free 'what sounds similar to human listeners' dataset."
+  },
+  {
+   "name": "Command-line embeddings",
+   "does": "Embed shell and operating-system command lines so that commands doing the same thing but written differently land close together.",
+   "uses": [
+    "Threat hunting: find variants of a known-bad command",
+    "Clustering and de-duplicating EDR command-line logs",
+    "Alert triage and noise reduction",
+    "Shell history search"
+   ],
+   "maturity": "early",
+   "state_of_play": "There is essentially one dedicated open model family: CyCraft's CmdCaliper (small 33M, base 110M, large 335M, EMNLP 2024) plus its CyPHER synthetic dataset, built on gte-small and focused on Windows command lines; the Hub weights are auto-gated and the GitHub project is small and quiet. Security teams otherwise fall back on general small text embedders (gte-small, bge-small), security-text models such as Cisco's SecureBERT 2.0 bi-encoder, or classical similarity (character n-gram TF-IDF, edit distance, fuzzy hashes). Recent work uses embeddings to cluster obfuscated command-line detections and an LLM to filter clusters, and CyCraft's earlier Black Hat talk noted embeddings alone do not explain why two commands match. Linux and macOS shell command embeddings, and PowerShell-specific ones, are essentially absent.",
+   "entries": [
+    {
+     "name": "CmdCaliper-small",
+     "org": "CyCraft",
+     "kind": "neural-model",
+     "params": "33.4M (gte-small based)",
+     "footprint_gb": 0.15,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "BSD per the paper and GitHub project; HF repo is auto-gated (contact-sharing form)",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "A sentence-embedding model fine-tuned on LLM-generated pairs of equivalent command lines, so similar commands with different syntax embed close together.",
+     "good_at": "Retrieving similar or known-malicious command lines; tiny and CPU-friendly; works in Sentence Transformers.",
+     "weak_at": "Focused on Windows commands; gated download; last updated November 2024; authors only report their own evaluations.",
+     "people_say": "No independent practitioner threads found. The authors and a CyCraft Black Hat 2023 talk say the same action can be written many ways so rules miss variants, and that embeddings alone do not explain why two commands match.",
+     "links": {
+      "hf": "https://huggingface.co/CyCraftAI/CmdCaliper-small",
+      "repo": "https://github.com/cycraft-corp/CmdCaliper",
+      "paper": "https://arxiv.org/abs/2411.01176"
+     },
+     "community_links": [
+      "https://i.blackhat.com/BH-US-23/Presentations/US-23-Huang-IRonMAN.pdf"
+     ]
+    },
+    {
+     "name": "CmdCaliper-base / CmdCaliper-large",
+     "org": "CyCraft",
+     "kind": "neural-model",
+     "params": "109.5M / 335.1M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "BSD per the paper and GitHub project; HF repos auto-gated",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "Larger variants of CmdCaliper; the base model is the most downloaded of the three.",
+     "good_at": "Slightly better matching than small; still fits any laptop.",
+     "weak_at": "Same gating and Windows focus; large is rarely used.",
+     "people_say": "Base has several thousand downloads; the large model almost none.",
+     "links": {
+      "hf": "https://huggingface.co/CyCraftAI/CmdCaliper-base",
+      "repo": "https://github.com/cycraft-corp/CmdCaliper"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SecureBERT 2.0 bi-encoder",
+     "org": "Cisco AI",
+     "kind": "neural-model",
+     "params": "149M (ModernBERT)",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "A cybersecurity-domain sentence embedder (with cross-encoder, NER and code-vulnerability siblings) for retrieving security documents and code.",
+     "good_at": "Open, Apache-2.0, security vocabulary, high download count.",
+     "weak_at": "Not trained specifically on command lines, so use it as a candidate to test, not a proven choice.",
+     "people_say": "Heavily downloaded on the Hub (hundreds of thousands) but no threads about command-line use found.",
+     "links": {
+      "hf": "https://huggingface.co/cisco-ai/SecureBERT2.0-biencoder",
+      "paper": "https://arxiv.org/abs/2510.00240"
+     },
+     "community_links": []
+    },
+    {
+     "name": "gte-small and bge-small-en-v1.5 (baselines)",
+     "org": "Alibaba DAMO; BAAI",
+     "kind": "neural-model",
+     "params": "33.4M each",
+     "footprint_gb": 0.15,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "General small text embedders that CmdCaliper-small started from; people use them directly on commands when they cannot get CmdCaliper.",
+     "good_at": "Fast, ONNX and Core ML builds, MIT.",
+     "weak_at": "Not aware of shell syntax, flags or obfuscation.",
+     "people_say": "Used by the CmdCaliper authors as the comparison and starting point.",
+     "links": {
+      "hf": "https://huggingface.co/thenlper/gte-small"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Character n-gram TF-IDF (scikit-learn)",
+     "org": "scikit-learn community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2010",
+     "status": "active",
+     "does": "Vectorise command lines as weighted character n-grams and compare with cosine similarity or nearest neighbours.",
+     "good_at": "No training, interpretable, surprisingly robust to small edits and flag reordering.",
+     "weak_at": "Fails on semantically equivalent but textually different commands, which is the whole point of embedding models.",
+     "people_say": "The usual baseline the learned models are meant to beat.",
+     "links": {
+      "repo": "https://github.com/scikit-learn/scikit-learn"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RapidFuzz",
+     "org": "Max Bachmann",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "active",
+     "does": "Fast Levenshtein, Jaro-Winkler and token-set string similarity in Python.",
+     "good_at": "Cheap near-duplicate matching of command lines at log scale.",
+     "weak_at": "Pure string distance.",
+     "people_say": "A default first pass before reaching for embeddings.",
+     "links": {
+      "repo": "https://github.com/rapidfuzz/RapidFuzz"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TLSH and ssdeep (fuzzy hashes)",
+     "org": "Trend Micro; ssdeep project",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "TLSH Apache-2.0 with BSD-3 dual option; ssdeep GPL-2.0",
+     "released": "2013",
+     "status": "maintained",
+     "does": "Locality-sensitive digests that give a distance between two byte strings, used for near-duplicate malware, scripts and long command lines.",
+     "good_at": "Compact fingerprints and instant comparison with no model.",
+     "weak_at": "Poor on very short strings; no semantics.",
+     "people_say": "Standard in malware triage pipelines.",
+     "links": {
+      "repo": "https://github.com/trendmicro/tlsh"
+     },
+     "community_links": []
+    },
+    {
+     "name": "McFly (shell history ranking)",
+     "org": "Andrew Cantino (community)",
+     "kind": "tool-app",
+     "params": "tiny neural network",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "active",
+     "does": "Replaces Ctrl-R with a history search that ranks matches using a small neural network over context features such as directory and recent commands.",
+     "good_at": "Fast, local, no cloud.",
+     "weak_at": "Not an embedding model: the network is static and its maintainer says it does not add a lot.",
+     "people_say": "In an issue the author confirmed the network was trained once on his own data and never updates, calling it a way to tune a search algorithm that works fairly well.",
+     "links": {
+      "repo": "https://github.com/cantino/mcfly"
+     },
+     "community_links": [
+      "https://github.com/cantino/mcfly/issues/418"
+     ]
+    }
+   ],
+   "watch": [
+    "huggingface.co/CyCraftAI",
+    "cycraft-corp/CmdCaliper on GitHub",
+    "Cisco AI SecureBERT releases",
+    "EMNLP, NLPAICS and RAID paper tracks",
+    "Sigma and detection-engineering communities"
+   ],
+   "gap": "No open, ungated embedding model trained on Linux/macOS shell commands or PowerShell; no independent evaluation or user thread on CmdCaliper in production; the CLinker repo from CyCraft is gated with no documentation I could read."
+  },
+  {
+   "name": "Graph ML and graph foundation models",
+   "does": "Learn from data shaped like networks (nodes and edges) such as knowledge graphs, social graphs, citation graphs and tabular data with relations, and analyse graphs with classic algorithms.",
+   "uses": [
+    "Node classification and regression on a graph without retraining (fraud rings, accounts, products)",
+    "Knowledge-graph link prediction and completion",
+    "Community detection and centrality on networks",
+    "Recommendation and relational data modelling"
+   ],
+   "maturity": "research-only",
+   "state_of_play": "Graph foundation models are real but narrow: ULTRA (about 170k parameters) does zero-shot knowledge-graph link prediction on any graph, Flock extends that idea with random walks, GraphAny does training-free node classification, and GraphPFN (ICML 2026) brings the prior-data-fitted-network idea to node tasks on top of a tabular model whose weights have their own licence. Most graph foundation models need a CUDA GPU and old pinned PyTorch versions, and zero-shot claims are contested because several evaluate on the pretraining graph. For everyday work the standard stack is PyTorch Geometric for GNNs (DGL now looks stale and NVIDIA's PhysicsNeMo is migrating from DGL to PyG), PyKEEN for knowledge-graph embeddings, and non-neural libraries (NetworkX, igraph, rustworkx, NetworKit, cuGraph) for algorithms. Note that the Hub graph-ml tag is noisy: it contains weather models, chat finetunes and personal projects (for example a hypergraph model of one private legal case) that are not general graph tools.",
+   "entries": [
+    {
+     "name": "GraphPFN-1.3",
+     "org": "Yandex Research",
+     "kind": "neural-model",
+     "params": "adapter weights on top of LimiX (size not stated)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 for the adapter; the required LimiX base weights carry a separate licence (some LimiX releases non-commercial)",
+     "released": "2026-07",
+     "status": "active",
+     "does": "A prior-data-fitted graph foundation model for node classification and regression: pretrained only on synthetic graphs (stochastic block models plus causal models), then used in-context or finetuned on your graph.",
+     "good_at": "No per-graph training needed in in-context mode; Apache adapter; tabular node features handled by the PFN.",
+     "weak_at": "Needs a CUDA GPU, Python 3.11 and torch below 2.5 (DGL pin); fiddly set-up; memory figures and graph size limits are not documented.",
+     "people_say": "Tens of thousands of downloads but almost no discussion; a single early GitHub issue asks about split files. A 2026 comparison paper calls it the strongest node-classification foundation model in its set.",
+     "links": {
+      "hf": "https://huggingface.co/eremeev-d/graphpfn-1.3",
+      "repo": "https://github.com/yandex-research/graphpfn"
+     },
+     "community_links": [
+      "https://github.com/yandex-research/graphpfn/issues/1"
+     ]
+    },
+    {
+     "name": "ULTRA",
+     "org": "DeepGraphLearning (Galkin et al.)",
+     "kind": "neural-model",
+     "params": "~169k (about 2 MB checkpoint)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-10",
+     "status": "maintained",
+     "does": "A foundation model for knowledge-graph reasoning: one tiny pretrained network predicts links on any multi-relational graph without per-graph training, by learning relative relation representations.",
+     "good_at": "Absurdly small; runs on CPU; zero-shot link prediction on new graphs; UltraQuery extends to logical queries.",
+     "weak_at": "Custom rspmm kernel only accelerates some message functions; GPU set-up depends on PyG versions; one-hop training means complex queries need score thresholds.",
+     "people_say": "Issues show people hitting PyG version mismatches and unable to get the Hugging Face loader onto GPU; the maintainer points to the distributed-launch route.",
+     "links": {
+      "hf": "https://huggingface.co/mgalkin/ultra_50g",
+      "repo": "https://github.com/DeepGraphLearning/ULTRA",
+      "paper": "https://arxiv.org/abs/2310.04562"
+     },
+     "community_links": [
+      "https://github.com/DeepGraphLearning/ULTRA/issues/31",
+      "https://github.com/DeepGraphLearning/ULTRA/issues/30"
+     ]
+    },
+    {
+     "name": "Flock",
+     "org": "jw9730 (ICLR 2026)",
+     "kind": "neural-model",
+     "params": "not stated in what I saw",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "A knowledge-graph foundation model that learns on random walks instead of ULTRA-style relation graphs, aiming at better transfer across graphs.",
+     "good_at": "Newer approach in the same lightweight regime as ULTRA.",
+     "weak_at": "Research repo with few stars; I did not find hosted weights.",
+     "people_say": "No community threads found.",
+     "links": {
+      "repo": "https://github.com/jw9730/flock"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GraphAny",
+     "org": "Deep Graph Learning",
+     "kind": "neural-model",
+     "params": "tiny (training-free linear GNN combination)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Fully inductive node classification: combines several analytical linear graph models with attention learned once, so it can label nodes on a graph it never saw.",
+     "good_at": "Runs on CPU or a 16 GB GPU for all its benchmark datasets.",
+     "weak_at": "A 2026 paper notes its zero-shot evaluation pretrains on a real graph (ogbn-arxiv), unlike the synthetic-prior models.",
+     "people_say": "Used as the standard zero-shot baseline in several 2026 comparisons.",
+     "links": {
+      "repo": "https://github.com/DeepGraphLearning/GraphAny"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenGraph and AnyGraph",
+     "org": "HKU Data Intelligence Lab (HKUDS)",
+     "kind": "neural-model",
+     "params": "small graph transformers",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "OpenGraph Apache-2.0; AnyGraph none stated",
+     "released": "2024",
+     "status": "stale",
+     "does": "Early open graph foundation models trained across many graphs for zero-shot recommendation and node tasks.",
+     "good_at": "Historic reference points for cross-graph transfer.",
+     "weak_at": "Repos untouched since late 2024; AnyGraph has no licence file.",
+     "people_say": "Cited in surveys; little hands-on discussion.",
+     "links": {
+      "repo": "https://github.com/HKUDS/OpenGraph"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Graphormer",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "tens of millions",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "maintained",
+     "does": "A graph transformer with centrality and spatial encodings, mostly used for molecular property prediction; a Transformers-format PCQM4Mv2 checkpoint exists.",
+     "good_at": "Well-known graph-level baseline with Hugging Face support.",
+     "weak_at": "Molecule-centred; not a general graph foundation model.",
+     "people_say": "One user reported that after following the install guide and running the example scripts, Graphormer produced no response.",
+     "links": {
+      "hf": "https://huggingface.co/clefourrier/graphormer-base-pcqm4mv2",
+      "repo": "https://github.com/microsoft/Graphormer"
+     },
+     "community_links": [
+      "https://github.com/microsoft/Graphormer/issues/100"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GraphGPS",
+     "org": "Rampasek et al.",
+     "kind": "neural-model",
+     "params": "recipe (configurable)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "A recipe that mixes message passing with global attention for scalable graph transformers.",
+     "good_at": "Reference implementation for graph transformers.",
+     "weak_at": "Not updated since mid-2024.",
+     "people_say": "Used as a baseline in graph transformer papers.",
+     "links": {
+      "repo": "https://github.com/rampasek/GraphGPS"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PyTorch Geometric (PyG)",
+     "org": "PyG team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "The dominant GNN library: layers, datasets, samplers and utilities including LLM-graph helpers.",
+     "good_at": "Largest ecosystem; most graph foundation models are built on it; NVIDIA PhysicsNeMo now recommends it over DGL.",
+     "weak_at": "Memory use on big graphs needs sampling or sparse tensors; extension wheels must match torch/CUDA versions.",
+     "people_say": "Out-of-memory questions on large graphs are the classic issue; maintainers answer with sparse-tensor aggregation and neighbour sampling.",
+     "links": {
+      "repo": "https://github.com/pyg-team/pytorch_geometric",
+      "home": "https://docs.nvidia.com/physicsnemo/latest/resources/dgl_to_pyg_migration.html"
+     },
+     "community_links": [
+      "https://github.com/pyg-team/pytorch_geometric/issues/2730"
+     ]
+    },
+    {
+     "name": "Deep Graph Library (DGL)",
+     "org": "DMLC",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "stale",
+     "does": "GNN library on PyTorch, TensorFlow or MXNet backends.",
+     "good_at": "Large existing code base and tutorials; GraphPFN still depends on it.",
+     "weak_at": "Last commits mid-2025 and no official support for newer PyTorch; NVIDIA PhysicsNeMo is moving examples to PyG.",
+     "people_say": "NVIDIA wrote a DGL-to-PyG migration guide, which is the strongest public signal that users are leaving it.",
+     "links": {
+      "repo": "https://github.com/dmlc/dgl",
+      "home": "https://docs.nvidia.com/physicsnemo/latest/resources/dgl_to_pyg_migration.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PyKEEN and DGL-KE",
+     "org": "PyKEEN community; AWS Labs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT; Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "Libraries for training and evaluating knowledge-graph embedding models (TransE, RotatE and many more).",
+     "good_at": "PyKEEN is the broad, well-maintained option; DGL-KE targets big graphs.",
+     "weak_at": "Per-graph training, unlike ULTRA's zero-shot approach; OpenKE has been idle since 2024.",
+     "people_say": "Standard choice for KG embedding experiments.",
+     "links": {
+      "repo": "https://github.com/pykeen/pykeen"
+     },
+     "community_links": []
+    },
+    {
+     "name": "node2vec / DeepWalk / Karate Club",
+     "org": "Grover and Leskovec; Rozemberczki",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (node2vec); GPL-3.0 (Karate Club)",
+     "released": "2016",
+     "status": "stale",
+     "does": "Random-walk and matrix-factorisation node embeddings that need no GPU and no labels.",
+     "good_at": "Simple, fast baselines that are still hard to beat on small graphs.",
+     "weak_at": "Reference repos idle since 2022 to 2024; no node features.",
+     "people_say": "Still the first recipe in most 'embed my graph' tutorials.",
+     "links": {
+      "repo": "https://github.com/aditya-grover/node2vec"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NetworkX",
+     "org": "NetworkX developers",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2005",
+     "status": "active",
+     "does": "Pure-Python graph algorithms: shortest paths, PageRank, centrality, community detection and more.",
+     "good_at": "Easiest API and the widest algorithm coverage.",
+     "weak_at": "Slow on millions of edges; backends such as cuGraph are the speed-up route.",
+     "people_say": "Default tool for prototyping.",
+     "links": {
+      "repo": "https://github.com/networkx/networkx"
+     },
+     "community_links": []
+    },
+    {
+     "name": "igraph and leidenalg",
+     "org": "igraph team; Vincent Traag",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0 (python-igraph); GPL-3.0 (leidenalg)",
+     "released": "2006",
+     "status": "active",
+     "does": "C-core graph library with Leiden and Louvain community detection.",
+     "good_at": "Much faster than pure Python; standard for community detection.",
+     "weak_at": "GPL licences matter for commercial code.",
+     "people_say": "Typical answer to NetworkX being too slow.",
+     "links": {
+      "repo": "https://github.com/igraph/python-igraph"
+     },
+     "community_links": []
+    },
+    {
+     "name": "rustworkx and NetworKit",
+     "org": "Qiskit; NetworKit team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0; MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "High-performance graph libraries in Rust (rustworkx) and C++ (NetworKit) for large networks.",
+     "good_at": "Large graphs on CPU without a GPU.",
+     "weak_at": "Smaller algorithm catalogue than NetworkX.",
+     "people_say": "Frequently suggested as the fast, permissive alternative.",
+     "links": {
+      "repo": "https://github.com/Qiskit/rustworkx"
+     },
+     "community_links": []
+    },
+    {
+     "name": "cuGraph",
+     "org": "NVIDIA RAPIDS",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "active",
+     "does": "GPU-accelerated graph analytics with a NetworkX-compatible backend.",
+     "good_at": "Large graph algorithms on a single NVIDIA GPU.",
+     "weak_at": "NVIDIA only; graph must fit GPU memory.",
+     "people_say": "Common recommendation when NetworkX runs out of time.",
+     "links": {
+      "repo": "https://github.com/rapidsai/cugraph"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Graph-LLM hybrids (G-Retriever, GraphGPT)",
+     "org": "XiaoxinHe et al.; HKUDS",
+     "kind": "neural-model",
+     "params": "GNN plus a 7B LLM",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (G-Retriever); Apache-2.0 (GraphGPT)",
+     "released": "2024",
+     "status": "stale",
+     "does": "Combine a graph encoder with an LLM for question answering over textual graphs and instruction-tuned graph tasks.",
+     "good_at": "Research reference for graph-RAG.",
+     "weak_at": "Need a 7B-class LLM (quantised builds would be required for 16 GB); repos idle since 2024-2025.",
+     "people_say": "Mostly cited in surveys.",
+     "links": {
+      "repo": "https://github.com/XiaoxinHe/G-Retriever"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GFM-checkpoints (graph foundation model benchmark)",
+     "org": "smufang (community)",
+     "kind": "neural-model",
+     "params": "multiple research checkpoints",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A collection of pretrained graph foundation model checkpoints released with a few-shot benchmark paper (arXiv 2603.10033).",
+     "good_at": "Lets you compare several graph foundation models from one place.",
+     "weak_at": "Research collection with no documentation I could read.",
+     "people_say": "No community threads.",
+     "links": {
+      "hf": "https://huggingface.co/smufang/GFM-checkpoints",
+      "paper": "https://arxiv.org/abs/2603.10033"
+     },
+     "community_links": []
+    },
+    {
+     "name": "graspologic",
+     "org": "Microsoft / JHU NeuroData",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Python package of graph statistics: spectral embeddings, graph matching, hypothesis tests and Leiden community detection.",
+     "good_at": "Statistical analysis of networks, spectral embedding without a GPU; used inside Microsoft GraphRAG's Leiden step.",
+     "weak_at": "Not deep learning; Python 3.9-3.12 stated in README.",
+     "people_say": "I only read the repo page; the GraphRAG link is widely known but not verified here.",
+     "links": {
+      "repo": "https://github.com/graspologic-org/graspologic"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co graph-ml tag",
+    "DeepGraphLearning, yandex-research and HKUDS GitHub orgs",
+    "Michael Galkin's graph foundation model writing and the LoG conference",
+    "PyG releases and NVIDIA PhysicsNeMo docs",
+    "arXiv cs.LG graph foundation model papers"
+   ],
+   "gap": "Almost every graph foundation model needs a CUDA GPU with pinned older PyTorch; no CPU-friendly, pip-installable, permissively licensed model for general node classification exists; TRIX (knowledge graph foundation model) is described in papers but I found no repo or weights; evaluation of 'zero-shot' claims is disputed."
+  },
+  {
+   "name": "3D point-cloud encoders",
+   "does": "Turn 3D scans (points from lidar, depth cameras or photogrammetry) into features for classification, segmentation, detection and retrieval.",
+   "uses": [
+    "Semantic segmentation of indoor scans and outdoor lidar",
+    "Robotics perception and mapping",
+    "Shape retrieval and open-vocabulary 3D search",
+    "Pretrained backbones for 3D downstream tasks"
+   ],
+   "maturity": "research-only",
+   "state_of_play": "The frontier is the Pointcept family: Point Transformer V3, then self-supervised pretrained encoders Sonata (CVPR 2025), Concerto (NeurIPS 2025) and Utonia (ICML 2026, one encoder for indoor, outdoor, remote sensing and object clouds). Code is permissive but the pretrained weights of Sonata, Concerto and Utonia are CC-BY-NC because of dataset licences, and the PTv3 GitHub repo itself carries a CC-BY-NC LICENSE file even though the Hub card says MIT. They all want CUDA, spconv and FlashAttention, which is why a new third-party zoo, torch-pointcloud (2026), re-publishes them with one API. Older pillars (PointNet, PointNet++, DGCNN, KPConv, PointNeXt, Point-MAE, Point-BERT) are smaller and permissive. For classic geometry and registration, Open3D, PCL and KISS-ICP remain the standard non-neural tools.",
+   "entries": [
+    {
+     "name": "Utonia",
+     "org": "Pointcept",
+     "kind": "neural-model",
+     "params": "137M (small and tiny configs defined but not released)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "weights CC-BY-NC-4.0; code Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "A single self-supervised point-transformer encoder trained across remote sensing, outdoor lidar, indoor RGB-D, object CAD and video-lifted clouds.",
+     "good_at": "One checkpoint for many sensor types; frozen features feed robot policies and vision-language models.",
+     "weak_at": "Non-commercial weights; needs spconv and FlashAttention (can disable); card says build tiny/small versions by distilling yourself.",
+     "people_say": "On GitHub users ask for smaller models and one is trying to deploy PTv3-style models on Jetson Orin where ONNX/TensorRT export fails; the authors said channel counts follow from RoPE needing divisibility by six and that distilled versions may come.",
+     "links": {
+      "hf": "https://huggingface.co/Pointcept/Utonia",
+      "repo": "https://github.com/Pointcept/Utonia",
+      "paper": "https://arxiv.org/abs/2603.03283"
+     },
+     "community_links": [
+      "https://github.com/Pointcept/Utonia/issues/12"
+     ]
+    },
+    {
+     "name": "Concerto",
+     "org": "Pointcept",
+     "kind": "neural-model",
+     "params": "38.6M (small); tiny, base, large exist",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 weights; code Apache-2.0",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "Joint 2D-3D self-supervised encoder that learns spatial features from images and point clouds together.",
+     "good_at": "Small checkpoint sizes (tiny to large).",
+     "weak_at": "Non-commercial; GPU-only kernels.",
+     "people_say": "A user who fine-tuned a segmentation head on KITTI over the concerto_large_outdoor model found the outdoor semantic segmentation results poor.",
+     "links": {
+      "hf": "https://huggingface.co/Pointcept/Concerto",
+      "repo": "https://github.com/Pointcept/Concerto",
+      "paper": "https://arxiv.org/abs/2510.23607"
+     },
+     "community_links": [
+      "https://github.com/Pointcept/Concerto/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Sonata",
+     "org": "Pointcept / Meta",
+     "kind": "neural-model",
+     "params": "108.5M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "weights CC-BY-NC-4.0 (Hub card of Pointcept/Sonata says MIT; conflicting); code Apache-2.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Self-supervised pretraining of point representations by self-distillation, giving frozen features that linear probing can use.",
+     "good_at": "Reliable frozen features for indoor/outdoor segmentation; FlashAttention optional.",
+     "weak_at": "Licence conflict between Hub card and upstream mirror; GPU-only.",
+     "people_say": "A GitHub user asked whether pretrained weights or training code for the outdoor segmentation model would be released.",
+     "links": {
+      "hf": "https://huggingface.co/Pointcept/Sonata",
+      "repo": "https://github.com/facebookresearch/sonata",
+      "paper": "https://arxiv.org/abs/2503.16429"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/sonata/issues/10"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Point Transformer V3 (PTv3)",
+     "org": "Pointcept",
+     "kind": "neural-model",
+     "params": "46.2M (base)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Hub card says MIT; GitHub LICENSE file is CC-BY-NC-4.0 (conflict, check before use)",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "A serialised-attention point transformer that became the default backbone for 3D semantic segmentation.",
+     "good_at": "Fast and accurate segmentation; used inside Sonata, Concerto and Utonia.",
+     "weak_at": "Memory hungry at default settings and unfriendly to deployment (cannot be exported to ONNX/TensorRT easily).",
+     "people_say": "GitHub issues: out-of-memory on a single GPU until FlashAttention is enabled or patch size is cut to 128 or 256; RAM crashes on large outdoor scenes fixed by switching transforms; someone measured 50 s inference instead of the paper's 40 ms on an A100.",
+     "links": {
+      "hf": "https://huggingface.co/Pointcept/PointTransformerV3",
+      "repo": "https://github.com/Pointcept/PointTransformerV3",
+      "paper": "https://arxiv.org/abs/2312.10035"
+     },
+     "community_links": [
+      "https://github.com/Pointcept/PointTransformerV3/issues/20",
+      "https://github.com/Pointcept/PointTransformerV3/issues/9",
+      "https://github.com/Pointcept/PointTransformerV3/issues/92"
+     ]
+    },
+    {
+     "name": "Point Transformer (v1)",
+     "org": "Zhao et al.; qq456cvb port",
+     "kind": "neural-model",
+     "params": "~4M to 10M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT (PyTorch port)",
+     "released": "2021",
+     "status": "superseded",
+     "does": "Vector self-attention on local point neighbourhoods; the first widely used point transformer.",
+     "good_at": "Small, permissive, easy to read.",
+     "weak_at": "Superseded by PTv3 on accuracy and speed.",
+     "people_say": "The existing catalogue card for 'Point Transformer' refers to this MIT code, not PTv3.",
+     "links": {
+      "repo": "https://github.com/qq456cvb/Point-Transformers"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PointNet and PointNet++",
+     "org": "Charles Qi et al. (Stanford); yanx27 PyTorch port",
+     "kind": "neural-model",
+     "params": "~1.6M to 3.5M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (PyTorch port); original repo has a custom licence",
+     "released": "2017",
+     "status": "stale",
+     "does": "The foundational point-set networks: shared MLPs with max pooling, then hierarchical local grouping.",
+     "good_at": "Tiny, trains on CPU, useful teaching and baseline models; pretrained checkpoints are mirrored on the Hub.",
+     "weak_at": "Far behind modern transformers on large scenes.",
+     "people_say": "Still the first thing people run on ModelNet40 or S3DIS.",
+     "links": {
+      "repo": "https://github.com/yanx27/Pointnet_Pointnet2_pytorch"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PointNeXt / OpenPoints",
+     "org": "Guocheng Qian et al.",
+     "kind": "neural-model",
+     "params": "1M to 40M+",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "PointNet++ with better training recipes and scaling; the OpenPoints library reproduces many point-based methods.",
+     "good_at": "Strong convolution-free point backbone, permissive licence.",
+     "weak_at": "Overtaken by PTv3 on large benchmarks.",
+     "people_say": "Users report trouble adapting PointNeXt: one found it performed very poorly as a Point-RCNN backbone compared with PointNet++, and another found the ShapeNetPart config omits the random rotation the paper describes.",
+     "links": {
+      "repo": "https://github.com/guochengqian/PointNeXt"
+     },
+     "community_links": [
+      "https://github.com/guochengqian/PointNeXt/issues/78",
+      "https://github.com/guochengqian/PointNeXt/issues/59"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "KPConv-PyTorch",
+     "org": "Hugues Thomas",
+     "kind": "neural-model",
+     "params": "~15M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Kernel point convolution: continuous convolution kernels over local point neighbourhoods.",
+     "good_at": "Good local geometry features; deformable variant.",
+     "weak_at": "Older; slower than sparse-voxel methods.",
+     "people_say": "Users hit data-preparation problems when training on their own point-cloud data, such as a calibration convergence error on Toronto3D and an 'only empty input spheres' error. One also could not reproduce the documented S3DIS results with the pretrained model.",
+     "links": {
+      "repo": "https://github.com/HuguesTHOMAS/KPConv-PyTorch"
+     },
+     "community_links": [
+      "https://github.com/HuguesTHOMAS/KPConv-PyTorch/issues/156",
+      "https://github.com/HuguesTHOMAS/KPConv-PyTorch/issues/169",
+      "https://github.com/HuguesTHOMAS/KPConv-PyTorch/issues/141"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Point-MAE and Point-BERT",
+     "org": "Pang et al.; Yu et al.",
+     "kind": "neural-model",
+     "params": "~29M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Self-supervised pretraining of object-level point clouds by masking and reconstructing patches or tokens; Hub mirrors exist via torch-pointcloud.",
+     "good_at": "Small, easy pretrained backbones for ShapeNet/ModelNet-scale objects.",
+     "weak_at": "Object-level only, not scenes.",
+     "people_say": "Users mostly report setup and reproduction friction: a missing pointnet2_ops module for part segmentation, a chamfer extension that would not import, a corrupted modelnet40_8k pretrain file, and an attempt to reproduce the ModelNet40 results that did not match.",
+     "links": {
+      "hf": "https://huggingface.co/torch-pointcloud/point-mae-base.pretrain.yatian-pang",
+      "repo": "https://github.com/Pang-Yatian/Point-MAE"
+     },
+     "community_links": [
+      "https://github.com/Pang-Yatian/Point-MAE/issues/3",
+      "https://github.com/Pang-Yatian/Point-MAE/issues/17",
+      "https://github.com/Pang-Yatian/Point-MAE/issues/7",
+      "https://github.com/Pang-Yatian/Point-MAE/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Uni3D",
+     "org": "BAAI",
+     "kind": "neural-model",
+     "params": "tiny to giant (largest about 1B)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (code); weight card has no licence tag",
+     "released": "2023-10",
+     "status": "maintained",
+     "does": "Aligns point clouds with images and text using a plain ViT initialised from vision models, giving open-vocabulary 3D recognition.",
+     "good_at": "Text-to-shape retrieval; scales from small to giant.",
+     "weak_at": "Giant is too big for 16 GB without care; shape-level not scene-level.",
+     "people_say": "A GitHub user asked how the Sketchfab-sourced point-cloud dataset was built, specifically what transformation limited it to about 10,000 points.",
+     "links": {
+      "hf": "https://huggingface.co/BAAI/Uni3D",
+      "repo": "https://github.com/baaivision/Uni3D"
+     },
+     "community_links": [
+      "https://github.com/baaivision/Uni3D/issues/24"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenShape / ULIP",
+     "org": "OpenShape authors; Salesforce (ULIP)",
+     "kind": "neural-model",
+     "params": "PointBERT backbones aligned to CLIP",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (OpenShape code); BSD-3-Clause (ULIP, archived)",
+     "released": "2023",
+     "status": "stale",
+     "does": "Align 3D shapes with CLIP text and image embeddings for zero-shot 3D classification and text-to-3D retrieval.",
+     "good_at": "Open-vocabulary 3D search with small PointBERT backbones.",
+     "weak_at": "Older; ULIP repo archived.",
+     "people_say": "Superseded by Uni3D in most comparisons.",
+     "links": {
+      "hf": "https://huggingface.co/OpenShape/openshape-pointbert-vitl14-rgb",
+      "repo": "https://github.com/Colin97/OpenShape_code"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PointLLM",
+     "org": "PointLLM authors",
+     "kind": "neural-model",
+     "params": "7B or 13B LLM plus point encoder",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not stated in the repository metadata I saw",
+     "released": "2023-08",
+     "status": "maintained",
+     "does": "A language model that reads point clouds and answers questions or captions them.",
+     "good_at": "3D captioning and question answering in research settings.",
+     "weak_at": "Needs a 7B LLM (4-bit would be required for 16 GB); licence unclear.",
+     "people_say": "Cited widely, little hands-on feedback found.",
+     "links": {
+      "repo": "https://github.com/Sage-PhysicalAI/PointLLM"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pointcept (training codebase)",
+     "org": "Pointcept",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "active",
+     "does": "The research codebase behind PTv3, Sonata, Concerto and Utonia, with configs for ScanNet, S3DIS, nuScenes, Waymo and more.",
+     "good_at": "One place for most state-of-the-art point-cloud perception models.",
+     "weak_at": "Research code: custom-dataset recipes and memory tuning are the top GitHub questions.",
+     "people_say": "Top issues: how to add a custom dataset, running out of GPU memory on large validation clouds (maintainer: split the cloud or increase grid size), multi-GPU testing.",
+     "links": {
+      "repo": "https://github.com/Pointcept/Pointcept"
+     },
+     "community_links": [
+      "https://github.com/Pointcept/Pointcept/issues/108",
+      "https://github.com/Pointcept/Pointcept/issues/91"
+     ]
+    },
+    {
+     "name": "torch-pointcloud (model zoo)",
+     "org": "Arthur Dujardin (community)",
+     "kind": "library",
+     "params": "mirrors checkpoints of many models",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "per checkpoint (mirrors upstream licences; Sonata, Concerto, Utonia are CC-BY-NC)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A pip-installable library and Hub organisation re-publishing PTv3, Sonata, Concerto, Utonia, Point-MAE, Point-BERT, PointNet++, DGCNN, KPConv, 3DETR, CenterPoint and PointPillars checkpoints with a single create_model call.",
+     "good_at": "Cleaner entry point than juggling each research repo.",
+     "weak_at": "Brand new, low download counts; kernels still need spconv and FlashAttention for big models.",
+     "people_say": "No threads yet; each model card states the upstream licence prominently.",
+     "links": {
+      "hf": "https://huggingface.co/torch-pointcloud/ptv3-base.scannet20.pointcept",
+      "repo": "https://github.com/arthurdjn/pytorch-pointcloud"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenPCDet and mmdetection3d",
+     "org": "OpenMMLab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Toolboxes for lidar 3D object detection (PointPillars, CenterPoint, PV-RCNN and others).",
+     "good_at": "Standard way to train and run lidar detectors; Autoware ships ONNX CenterPoint models.",
+     "weak_at": "mmdetection3d has been idle since mid-2024.",
+     "people_say": "Standard in autonomous driving research.",
+     "links": {
+      "repo": "https://github.com/open-mmlab/OpenPCDet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Open3D",
+     "org": "Intel ISL / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "active",
+     "does": "Library for point clouds and meshes: filtering, normals, registration (ICP, RANSAC), features (FPFH), visualisation, plus an ML extension.",
+     "good_at": "Classical pipeline in Python and C++ with no model downloads.",
+     "weak_at": "Open3D-ML lags behind current research.",
+     "people_say": "Default choice for non-neural point-cloud processing.",
+     "links": {
+      "repo": "https://github.com/isl-org/Open3D"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Point Cloud Library (PCL)",
+     "org": "Open Perception",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD",
+     "released": "2011",
+     "status": "active",
+     "does": "C++ library of classical point-cloud algorithms: filtering, segmentation, registration, feature descriptors, surface reconstruction.",
+     "good_at": "Mature and ROS-friendly.",
+     "weak_at": "C++-heavy; no learned encoders.",
+     "people_say": "Still the standard in robotics stacks.",
+     "links": {
+      "repo": "https://github.com/PointCloudLibrary/pcl"
+     },
+     "community_links": []
+    },
+    {
+     "name": "KISS-ICP",
+     "org": "Photogrammetry and Robotics Lab, Bonn",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "A lidar odometry pipeline that registers consecutive scans with point-to-point ICP and adaptive thresholds, no learning.",
+     "good_at": "Works across lidar types with minimal tuning.",
+     "weak_at": "Odometry only; not an encoder.",
+     "people_say": "Described by its authors as a pipeline that just works.",
+     "links": {
+      "repo": "https://github.com/PRBonn/kiss-icp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "small_gicp",
+     "org": "Kenji Koide",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "Header-only C++ (with Python bindings) point-cloud registration: ICP, point-to-plane, GICP and VGICP with parallel downsampling and kd-tree building via OpenMP or TBB.",
+     "good_at": "Fast CPU-only scan matching and odometry; runs on Linux, macOS and Windows; optional PCL bindings.",
+     "weak_at": "No GPU path; performance numbers are author-reported.",
+     "people_say": "Author reports it is faster than PCL's GICP; I could not read independent threads.",
+     "links": {
+      "repo": "https://github.com/koide3/small_gicp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CloudCompare",
+     "org": "Daniel Girardeau-Montaut and contributors",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2004",
+     "status": "active",
+     "does": "Free desktop application for viewing, editing, filtering, registering and measuring 3D point clouds and meshes.",
+     "good_at": "Interactive cleanup and inspection of lidar and photogrammetry scans; plugins for many formats.",
+     "weak_at": "GPL; manual workflow; not a deep-learning tool by itself.",
+     "people_say": "Very large user base (4.9k stars, active tracker); the standard free viewer people mention.",
+     "links": {
+      "repo": "https://github.com/CloudCompare/CloudCompare"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PDAL",
+     "org": "PDAL community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-style (see LICENSE.txt in repo)",
+     "released": "2011",
+     "status": "active",
+     "does": "Library and CLI for reading, converting and filtering point-cloud data, described as 'GDAL for point cloud data'.",
+     "good_at": "Pipelines for LAS/LAZ and EPT data; ground classification and tiling on a laptop.",
+     "weak_at": "Data-wrangling, not learning; steep pipeline-JSON learning curve.",
+     "people_say": "Mature project with a long commit history and CI on all major platforms.",
+     "links": {
+      "repo": "https://github.com/PDAL/PDAL",
+      "home": "https://pdal.io"
+     },
+     "community_links": []
+    },
+    {
+     "name": "spconv",
+     "org": "Yan Yan (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Sparse convolution library with tensor-core support that underlies many point-cloud and voxel detectors (OpenPCDet, mmdetection3d).",
+     "good_at": "Fast sparse 3D convolutions on CUDA; prebuilt wheels per CUDA version.",
+     "weak_at": "Needs CUDA 11+; the CPU wheel is debug-only; many 3D backbones depend on it, which blocks CPU deployment.",
+     "people_say": "Frequent practical blocker in 3D-detection install threads; 186 open issues at the time of reading.",
+     "links": {
+      "repo": "https://github.com/traveller59/spconv"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DGCNN / 3DETR / FCAF3D checkpoints (torch-pointcloud)",
+     "org": "torch-pointcloud",
+     "kind": "neural-model",
+     "params": "small (1-30M)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "per checkpoint (mirrors upstream)",
+     "released": "2026-08",
+     "status": "active",
+     "does": "The torch-pointcloud Hub org mirrors classic point-cloud models (DGCNN, 3DETR, FCAF3D, PointNet++, PointNeXt) with uniform loading.",
+     "good_at": "One place to fetch older backbones and 3D detectors for classification and indoor detection.",
+     "weak_at": "Mirrors upstream licences per checkpoint; some need spconv or mmdet3d.",
+     "people_say": "Download counts in the low thousands per checkpoint, 2026-08 upload wave.",
+     "links": {
+      "hf": "https://huggingface.co/torch-pointcloud/dgcnn.modelnet40-1024.an-tao"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/Pointcept and torch-pointcloud",
+    "github.com/Pointcept",
+    "CVPR/ICCV 3D vision tracks",
+    "r/computervision and r/robotics (Reddit not reachable from this session)",
+    "Autoware Foundation model zoo on the Hub"
+   ],
+   "gap": "No permissively licensed pretrained foundation encoder: the best (Sonata, Concerto, Utonia) are CC-BY-NC. No CPU, ONNX or TensorRT-ready PTv3-class model (confirmed as an open request on GitHub). No small distilled Utonia released yet."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Knowledge-graph embeddings and link prediction",
+   "family": "Retrieval & embeddings",
+   "why": "ULTRA, Flock, PyKEEN and DGL-KE are a distinct, tiny-footprint niche (zero-shot link prediction) that does not fit generic graph ML.",
+   "examples": [
+    "ULTRA",
+    "Flock",
+    "PyKEEN",
+    "DGL-KE"
+   ]
+  },
+  {
+   "name": "Classic graph algorithms and community detection",
+   "family": "Time series, tabular & classic ML",
+   "why": "NetworkX, igraph, rustworkx, NetworKit, cuGraph and Leiden are the non-neural graph stack and need their own entries beside neural graph ML.",
+   "examples": [
+    "NetworkX",
+    "igraph / leidenalg",
+    "rustworkx",
+    "NetworKit",
+    "cuGraph"
+   ]
+  },
+  {
+   "name": "Learned-sparse and late-interaction indexing engines",
+   "family": "Retrieval & embeddings",
+   "why": "Models are only half the story: Seismic, PISA/BMP, Pyserini, SPLADE-Index and multi-vector stores decide whether a 16 GB machine can serve them.",
+   "examples": [
+    "Seismic",
+    "PISA",
+    "BMP",
+    "SPLADE-Index",
+    "Pyserini"
+   ]
+  },
+  {
+   "name": "Interpretable sparse-autoencoder retrievers",
+   "family": "Retrieval & embeddings",
+   "why": "SAE-SPLADE, SPLARE, MILCO and DCLAP concept features swap the MLM head for sparse autoencoders, a new design with several 2026 releases.",
+   "examples": [
+    "SPLARE",
+    "SAE-SPLADE",
+    "sae-splade-ja-30m",
+    "MILCO-650M"
+   ]
+  },
+  {
+   "name": "Query-side distillation for retrieval",
+   "family": "Retrieval & embeddings",
+   "why": "NanoVDR and inference-free sparse models (OpenSearch v3, V-SPLADE) replace the heavy query encoder with a tiny or zero-cost one, a recurring trick for CPU serving.",
+   "examples": [
+    "NanoVDR",
+    "OpenSearch neural-sparse doc-v3",
+    "V-SPLADE"
+   ]
+  },
+  {
+   "name": "Self-hosted music library sonic analysis",
+   "family": "Audio & music",
+   "why": "AudioMuse-AI and similar servers package MusiCNN/CLAP embeddings into playlists for Navidrome, Jellyfin and Lyrion; a tool-app category beyond raw embedding models.",
+   "examples": [
+    "AudioMuse-AI",
+    "Essentia",
+    "Plexamp sonic analysis (closed)"
+   ]
+  },
+  {
+   "name": "3D lidar object detection and point-cloud registration",
+   "family": "3D & spatial",
+   "why": "OpenPCDet, CenterPoint, PointPillars and classical ICP/FPFH registration (Open3D, PCL, KISS-ICP) are widely used and separate from point-cloud encoders.",
+   "examples": [
+    "OpenPCDet",
+    "CenterPoint",
+    "PointPillars",
+    "Open3D",
+    "KISS-ICP"
+   ]
+  },
+  {
+   "name": "Open-vocabulary 3D shape and scene search",
+   "family": "3D & spatial",
+   "why": "Uni3D, OpenShape and ULIP align 3D shapes with text for retrieval and zero-shot classification and are not point-cloud segmentation backbones.",
+   "examples": [
+    "Uni3D",
+    "OpenShape",
+    "ULIP"
+   ]
+  },
+  {
+   "name": "Fuzzy hashing and near-duplicate digests",
+   "family": "Security",
+   "why": "TLSH and ssdeep are the standard non-neural similarity tools for scripts and malware and complement command-line embeddings.",
+   "examples": [
+    "TLSH",
+    "ssdeep",
+    "RapidFuzz"
+   ]
+  },
+  {
+   "name": "Audio fingerprinting and recording identification",
+   "family": "Audio & music",
+   "why": "Chromaprint, Olaf, Panako, Dejavu and neural fingerprinters answer 'which recording is this' and run on microcontrollers; distinct from similarity embeddings.",
+   "examples": [
+    "Chromaprint",
+    "Olaf",
+    "Panako",
+    "Dejavu"
+   ]
+  },
+  {
+   "name": "Lexical search libraries (BM25)",
+   "family": "Retrieval & embeddings",
+   "why": "bm25s, rank_bm25, Tantivy, Lucene and SQLite FTS5 are the baseline every hybrid stack uses and warrant their own comparison.",
+   "examples": [
+    "bm25s",
+    "rank_bm25",
+    "Tantivy",
+    "SQLite FTS5"
+   ]
+  },
+  {
+   "name": "Point-cloud data processing and viewers",
+   "family": "3D & spatial",
+   "why": "CloudCompare, PDAL, laspy and Potree handle real lidar workflows without any neural model.",
+   "examples": [
+    "CloudCompare",
+    "PDAL",
+    "laspy",
+    "Potree"
+   ]
+  },
+  {
+   "name": "Sparse-convolution and 3D backbone runtimes",
+   "family": "3D & spatial",
+   "why": "spconv, MinkowskiEngine and torchsparse decide whether 3D models run on a given GPU or CPU.",
+   "examples": [
+    "spconv",
+    "MinkowskiEngine",
+    "torchsparse"
+   ]
+  }
+ ]
+}

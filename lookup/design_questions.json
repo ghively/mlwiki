@@ -1,0 +1,22 @@
+[
+ {"q": "build something offline that turns meeting recordings into notes saying who said what",
+  "needs": [["Speech-to-text (offline", "Rich transcription", "Joint transcription", "Meeting transcription"], ["Speaker diarization", "Joint transcription"], ["Summarization", "Meeting transcription", "long-document summarisation"]]},
+ {"q": "which small local models and tools should I combine to fact-check documents against their sources",
+  "needs": [["Claim extraction"], ["Hallucination and grounding"], ["Rerankers", "Text embeddings", "Hybrid search", "keyword search ranking"], ["Judges and reward", "Decision / pick-one"]]},
+ {"q": "scan paper receipts into a spreadsheet and hide personal details before sharing it",
+  "needs": [["Document OCR", "CPU-only OCR", "Classic OCR"], ["Receipt and invoice"], ["PII detection"]]},
+ {"q": "explore a pile of unlabelled text, find the groups in it and draw them",
+  "needs": [["Text embeddings", "lookup-table"], ["Clustering and dimensionality"], ["Topic modelling", "Keyword and keyphrase"]]},
+ {"q": "a voice assistant on a small computer with no cloud",
+  "needs": [["Wake word"], ["Speech-to-text (offline", "Streaming speech-to-text", "Constrained-phrase", "Tiny speech recognition"], ["Intent classification", "Rule and template intent", "function calling", "Tiny tool callers"], ["Text-to-speech", "Tiny text-to-speech"]]},
+ {"q": "tell me when a person or car shows up on my camera and blur faces in the saved clips",
+  "needs": [["Object detection", "Motion and background", "Person detection", "NVR"], ["Multi-object tracking", "re-identification"], ["anonymisation and redaction"]]},
+ {"q": "clean up a messy customer list and match the same people across two files",
+  "needs": [["Fuzzy string matching", "Address parsing"], ["Record linkage"], ["data validation"]]},
+ {"q": "protect an agent that reads web pages and runs shell commands",
+  "needs": [["main-content extraction", "HTML to Markdown"], ["Prompt-injection", "jailbreak"], ["Shell-command risk", "action monitors", "Policy-as-code", "sandboxing"]]},
+ {"q": "forecast weekly sales, flag strange days and say how sure the forecast is",
+  "needs": [["statistical forecasting", "Time-series foundation", "time-series forecasters"], ["Time-series anomaly", "anomaly detection", "Change-point"], ["Conformal prediction"]]},
+ {"q": "search my archive of scanned PDFs by meaning",
+  "needs": [["Document OCR", "CPU-only OCR", "Classic OCR"], ["Semantic chunking"], ["Text embeddings", "Visual document retrieval"], ["Rerankers", "Vector indexes"]]}
+]

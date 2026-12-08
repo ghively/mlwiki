@@ -1,0 +1,3757 @@
+{
+ "chunk": "vision-4",
+ "family": "Vision",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "NSFW image detection",
+   "does": "Flags nudity, sexual content or other unsafe imagery in a picture, either as a whole-image label or as boxes around exposed body parts.",
+   "uses": [
+    "Upload moderation for self-hosted apps and forums",
+    "Kids' devices and photo-library filters",
+    "Gating AI image generators and dataset cleaning",
+    "Blurring or censoring detected regions"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Two families dominate self-hosting: small ViT/EVA/EfficientNet classifiers on the Hub that return a safe/NSFW (or graded) label, and NudeNet, a YOLO detector that returns labelled boxes for exposed body parts and can censor them. Practitioners commonly stack one of each (a classifier as fast gate, the detector for detail), and tune thresholds on their own uploads because every model was trained on a vendor's private dataset. The newest releases are tiny (3 to 28M parameters) multi-class models that also cover drawings, hentai or gore, and general-purpose safety VLMs (ShieldGemma 2, LlavaGuard) that apply a written policy and explain the call. Licence is the main trap: NudeNet and any YOLO-derived detector are AGPL-3.0, one popular classifier is non-commercial no-derivatives, and several cards give no data provenance. Nothing here is a benchmark-grade product; all models make mistakes on art, black-and-white and borderline images, so they suit triage rather than final decisions.",
+   "entries": [
+    {
+     "name": "NudeNet (v3)",
+     "org": "notAI-tech",
+     "kind": "neural-model",
+     "params": "3M (320n) / 26M (640m)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2020-08",
+     "status": "maintained",
+     "does": "YOLOv8-based detector that returns labelled boxes for exposed and covered body parts (plus faces, feet, armpits) and can censor the regions it finds. v3 runs on ONNX Runtime, so no TensorFlow is needed.",
+     "good_at": "Fine-grained, per-region output that lets you write your own policy; runs in about tens of milliseconds on CPU; also runs fully client-side in a browser demo.",
+     "weak_at": "AGPL-3.0 obliges you to publish source if you serve it over a network; label taxonomy is body-part based, not a single 'is this NSFW' score; maintainer says he is looking for co-maintainers; the current weights date from mid-2024.",
+     "people_say": "A 2026 production guide calls it the most capable open-source option for granular body-part detection and notes the 320n model is only about 7 MB. An early issue reported the Python path detected less than the in-browser demo until a preprocessing (aspect ratio) bug was fixed. Several self-hosted moderation stacks pair it with a whole-image classifier.",
+     "links": {
+      "repo": "https://github.com/notAI-tech/NudeNet",
+      "home": "https://nudenet.notai.tech/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=24261775",
+      "https://github.com/notAI-tech/NudeNet/issues/117",
+      "https://mrcloudbook.com/nsfw-detection-in-production-nudenet-fastapi-docker-2026/",
+      "https://github.com/arritgashi/nudity-detector"
+     ]
+    },
+    {
+     "name": "Falconsai/nsfw_image_detection",
+     "org": "Falconsai",
+     "kind": "neural-model",
+     "params": "86M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-10",
+     "status": "maintained",
+     "does": "Fine-tuned ViT-base that labels an image 'normal' or 'nsfw'. The most downloaded NSFW model on the Hub; ONNX conversions exist for browser and edge use.",
+     "good_at": "Dead-simple binary gate through the transformers image-classification pipeline; permissive licence; ONNX builds available.",
+     "weak_at": "Only two classes, so no graded 'suggestive' level; trained on an undisclosed 80k-image set; accuracy figures on the card are the vendor's own.",
+     "people_say": "Treated as the default quick option in blog guides, which recommend it when you do not need bounding boxes. Other model authors (Freepik, Marqo, Owen Elliott) use it as the baseline they compare against, and a vendor claims it misses 'low' level suggestive content.",
+     "links": {
+      "hf": "https://huggingface.co/Falconsai/nsfw_image_detection",
+      "home": "https://github.com/Falcons-ai/basic_nsfw_detection_solution"
+     },
+     "community_links": [
+      "https://mrcloudbook.com/nsfw-detection-in-production-nudenet-fastapi-docker-2026/",
+      "https://huggingface.co/Freepik/nsfw_image_detector"
+     ]
+    },
+    {
+     "name": "Freepik/nsfw_image_detector",
+     "org": "Freepik",
+     "kind": "neural-model",
+     "params": "86M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "EVA02-base classifier that scores four levels (neutral, low, medium, high) instead of a yes/no, trained on 100,000 synthetically labelled images including AI-generated content.",
+     "good_at": "Graded output lets you set different cut-offs per audience; handles AI-generated images explicitly; MIT licence.",
+     "weak_at": "Larger and slower than the tiny classifiers; labels are synthetic (model-generated) so the 'medium' and 'low' boundaries are fuzzy.",
+     "people_say": "Adopted quickly (hundreds of thousands of downloads). A Hub discussion titled 'NSFW Levels Clarification [Potential Bug]' shows people asking what the middle levels actually mean.",
+     "links": {
+      "hf": "https://huggingface.co/Freepik/nsfw_image_detector"
+     },
+     "community_links": [
+      "https://huggingface.co/Freepik/nsfw_image_detector/discussions/3"
+     ]
+    },
+    {
+     "name": "Marqo/nsfw-image-detection-384",
+     "org": "Marqo",
+     "kind": "neural-model",
+     "params": "5.6M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "A very small timm classifier (384 px input) for NSFW vs SFW, billed by its authors as roughly 18 to 20 times smaller than the other open models.",
+     "good_at": "Tiny footprint, fast on CPU, ONNX versions exist; trained on 220k images covering photos, drawings and AI art.",
+     "weak_at": "Binary only; proprietary training data; the card warns NSFW is subjective and to use at your own risk.",
+     "people_say": "Hundreds of thousands of downloads. A Hub discussion asks about licensing and data provenance for commercial use, which the card does not answer.",
+     "links": {
+      "hf": "https://huggingface.co/Marqo/nsfw-image-detection-384"
+     },
+     "community_links": [
+      "https://huggingface.co/Marqo/nsfw-image-detection-384/discussions/6"
+     ]
+    },
+    {
+     "name": "AdamCodd/vit-base-nsfw-detector",
+     "org": "AdamCodd",
+     "kind": "neural-model",
+     "params": "86M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-01",
+     "status": "maintained",
+     "does": "ViT-base binary NSFW classifier, fine-tuned for better handling of drawn and AI art than the first generation of Hub models; ONNX included.",
+     "good_at": "Permissive licence and ONNX export; common companion model in stacks.",
+     "weak_at": "Documented weak spot: a Hub thread reports black-and-white images being labelled SFW. Training/eval data not clearly documented.",
+     "people_say": "Hub discussions ask what the training set was and report the pipeline and direct-model predictions disagreeing, so treat it as something to validate on your own data.",
+     "links": {
+      "hf": "https://huggingface.co/AdamCodd/vit-base-nsfw-detector"
+     },
+     "community_links": [
+      "https://huggingface.co/AdamCodd/vit-base-nsfw-detector/discussions/7",
+      "https://huggingface.co/AdamCodd/vit-base-nsfw-detector/discussions/2"
+     ]
+    },
+    {
+     "name": "viddexa nsfw-detection-2 (nano / mini)",
+     "org": "viddexa",
+     "kind": "neural-model",
+     "params": "4M (nano) / 18M (mini)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Mobile-friendly EfficientNet classifiers (from the NSFW video-frame work of Akyon) that separate safe, porn, hentai, drawing and sexy classes, meant for images or sampled video frames.",
+     "good_at": "Five classes including drawn content; small enough for phones and edge boxes; used through the 'moderators' toolkit.",
+     "weak_at": "Little community validation so far; downloads are in the hundreds to low thousands.",
+     "people_say": "No substantial forum threads found; adoption is still small.",
+     "links": {
+      "hf": "https://huggingface.co/viddexa/nsfw-detection-2-mini"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OwenElliott image-safety-classifier (xs / s / m / l)",
+     "org": "OwenElliott",
+     "kind": "neural-model",
+     "params": "3M to 28M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Four SwiftFormer-based classifiers that label an image NSFW, NSFL (gore) or SFW; the smallest is about 3M parameters. CoreML builds exist.",
+     "good_at": "One of the few open models with an explicit gore class; very small; MIT.",
+     "weak_at": "Proprietary scraped training set (about 320k images) and NSFW labels partly bootstrapped from other models; only three classes.",
+     "people_say": "Compares itself against Marqo and Falconsai on its own data. A third-party DINOv3-based 'Aegis' classifier and ONNX/CoreML ports already build on it; no deep community threads yet.",
+     "links": {
+      "hf": "https://huggingface.co/OwenElliott/image-safety-classifier-s"
+     },
+     "community_links": []
+    },
+    {
+     "name": "giacomoarienti/nsfw-classifier",
+     "org": "giacomoarienti",
+     "kind": "neural-model",
+     "params": "86M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-ND-4.0 (non-commercial, no derivatives)",
+     "released": "2023-09",
+     "status": "maintained",
+     "does": "ViT-base five-class classifier (drawings, hentai, neutral, porn, sexy) that remains widely downloaded.",
+     "good_at": "Five labels (sexy vs porn vs hentai) in one pass.",
+     "weak_at": "Licence is non-commercial and forbids derivatives, so it cannot be fine-tuned and shipped in a product; easy to miss because it is so popular.",
+     "people_say": "Frequently pulled in as a default by tutorials; the licence is the main caution.",
+     "links": {
+      "hf": "https://huggingface.co/giacomoarienti/nsfw-classifier"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NSFWJS",
+     "org": "Infinite Red",
+     "kind": "library",
+     "params": "about 2M to 25M depending on model",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "browser",
+      "cpu",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2019-02",
+     "status": "maintained",
+     "does": "TensorFlow.js library that classifies images client-side in the browser or Node, so images never leave the device.",
+     "good_at": "Privacy-friendly in-browser moderation; ships several MobileNet/Inception-sized models; MIT.",
+     "weak_at": "Models are older and coarser than the 2024-2026 Hub classifiers; five-class output tuned to 2019 data.",
+     "people_say": "Long-lived and widely embedded (9,000+ GitHub stars, last push October 2026), mostly as a drop-in client-side filter.",
+     "links": {
+      "repo": "https://github.com/infinitered/nsfwjs"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenNSFW2",
+     "org": "bhky (community)",
+     "kind": "library",
+     "params": "about 25M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021-11",
+     "status": "maintained",
+     "does": "Keras/TensorFlow reimplementation of Yahoo's open_nsfw ResNet-50 model returning a single 0 to 1 NSFW probability, with a video helper.",
+     "good_at": "Keeps the classic Yahoo model usable on current TensorFlow; includes video frame aggregation.",
+     "weak_at": "Model dates from 2016 training data; a single score with no body-part detail.",
+     "people_say": "Used as a lightweight, no-GPU-needed baseline; the original Yahoo repo is archived.",
+     "links": {
+      "repo": "https://github.com/bhky/opennsfw2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "yahoo/open_nsfw",
+     "org": "Yahoo",
+     "kind": "neural-model",
+     "params": "about 25M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2016-08",
+     "status": "superseded",
+     "does": "The original Caffe ResNet-50 NSFW scorer that started the open-source wave; archived since 2018.",
+     "good_at": "Historical baseline and the ancestor of most Keras/TF ports.",
+     "weak_at": "Caffe-only, unmaintained, trained on pre-2016 imagery.",
+     "people_say": "Superseded by ports such as OpenNSFW2 and by the Hub transformer classifiers.",
+     "links": {
+      "repo": "https://github.com/yahoo/open_nsfw"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GantMan nsfw_model",
+     "org": "GantMan",
+     "kind": "neural-model",
+     "params": "about 3M to 25M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "unclear (no standard licence detected in repo)",
+     "released": "2019-01",
+     "status": "stale",
+     "does": "Keras MobileNet/Inception classifier with five classes (drawings, hentai, neutral, porn, sexy); the model behind the original NSFWJS.",
+     "good_at": "Small and simple; five classes.",
+     "weak_at": "Last pushed early 2024; no explicit licence for the weights.",
+     "people_say": "Still cited in tutorials but largely replaced by newer Hub models.",
+     "links": {
+      "repo": "https://github.com/GantMan/nsfw_model"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Bumble Private Detector",
+     "org": "Bumble",
+     "kind": "neural-model",
+     "params": "unknown (EfficientNetV2-class)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-10",
+     "status": "stale",
+     "does": "TensorFlow SavedModel trained to detect lewd images, released by the dating company that built it for unsolicited-photo blurring.",
+     "good_at": "Production-origin model with a permissive licence.",
+     "weak_at": "Repo untouched since late 2023; TensorFlow only; trained for a dating-app context.",
+     "people_say": "No recent community threads found.",
+     "links": {
+      "repo": "https://github.com/bumble-tech/private-detector"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LAION CLIP-based NSFW Detector",
+     "org": "LAION",
+     "kind": "neural-model",
+     "params": "tiny MLP head on CLIP ViT-L/14 embeddings",
+     "footprint_gb": 1.7,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unclear (no standard licence detected in repo)",
+     "released": "2022-03",
+     "status": "stale",
+     "does": "A small classifier head on CLIP image embeddings used to filter the LAION datasets; cheap if you already compute CLIP embeddings.",
+     "good_at": "Almost free when CLIP embeddings already exist in your pipeline.",
+     "weak_at": "Needs the large CLIP encoder otherwise; unmaintained since 2023.",
+     "people_say": "Mostly cited in dataset-curation work rather than app moderation.",
+     "links": {
+      "repo": "https://github.com/LAION-AI/CLIP-based-NSFW-Detector"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Stable Diffusion Safety Checker",
+     "org": "CompVis / Stability",
+     "kind": "neural-model",
+     "params": "about 0.3B (CLIP ViT-L/14 based)",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not stated on the model card",
+     "released": "2022",
+     "status": "maintained",
+     "does": "CLIP-based filter bundled in diffusers Stable Diffusion pipelines that blanks generated images matching a set of unsafe concept embeddings.",
+     "good_at": "Already wired into the diffusers pipelines.",
+     "weak_at": "Works against fixed concept embeddings, not general moderation; card says 'more information needed' for licence and training details.",
+     "people_say": "Forks commonly remove the checker, which one commenter says is trivial to disable because it is a separate step rather than part of the model weights. The pipeline blanks flagged images and sets an nsfw_content_detected flag.",
+     "links": {
+      "hf": "https://huggingface.co/CompVis/stable-diffusion-safety-checker"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=33658857",
+      "https://news.ycombinator.com/item?id=32710118",
+      "https://news.ycombinator.com/item?id=32554525"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ShieldGemma 2 (4B)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "4.3B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Gemma terms (gated, manual approval)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Gemma 3-based image safety model that checks an image against a written policy (sexually explicit, dangerous content, violence) and answers yes or no per policy; also used to check generated images.",
+     "good_at": "Policy-conditioned: change the policy text without retraining; GGUF community builds exist for llama.cpp.",
+     "weak_at": "Gated weights and Gemma terms; 4B is far heavier than the tiny classifiers; yes/no output only, no boxes.",
+     "people_say": "Announced as Google's multimodal responsible-AI tool; community discussion is thin and mostly about conversions.",
+     "links": {
+      "hf": "https://huggingface.co/google/shieldgemma-2-4b-it"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43343147"
+     ]
+    },
+    {
+     "name": "LlavaGuard v1.2 (0.5B / 7B)",
+     "org": "AIML-TUDA (TU Darmstadt)",
+     "kind": "neural-model",
+     "params": "0.9B / 8B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "research-use, gated (no SPDX licence on card)",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "LLaVA-OneVision-based safety VLM that rates an image against a supplied policy and returns a category, rating and written rationale as JSON.",
+     "good_at": "Explains why an image was flagged; policy is editable text.",
+     "weak_at": "Gated and aimed at researchers; legality caveats in the gate form; slower than a classifier.",
+     "people_say": "Mainly seen in research and safety-benchmark work; limited practitioner threads.",
+     "links": {
+      "hf": "https://huggingface.co/AIML-TUDA/LlavaGuard-v1.2-0.5B-OV-hf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EraX-NSFW-V1.0",
+     "org": "EraX AI",
+     "kind": "neural-model",
+     "params": "YOLO11-class detector",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 per card (built on Ultralytics YOLO11, which is AGPL-3.0 - check)",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "YOLO11 detector for NSFW regions with sample code to mask the regions or the whole image, for pre-publication image and video control.",
+     "good_at": "Box output like NudeNet but on a newer YOLO generation, with masking code.",
+     "weak_at": "Licence statement conflicts with the AGPL base model; very few downloads and no updates since 2024.",
+     "people_say": "No substantial community threads found.",
+     "links": {
+      "hf": "https://huggingface.co/erax-ai/EraX-NSFW-V1.0"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Skin-colour thresholding with OpenCV",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "Apache-2.0 (OpenCV)",
+     "released": "unknown",
+     "status": "superseded",
+     "does": "Pre-deep-learning approach: threshold skin-tone pixels in YCbCr/HSV, measure how much of the frame they cover and where, and flag high ratios.",
+     "good_at": "Runs anywhere in microseconds with no model file; a crude pre-filter before a classifier.",
+     "weak_at": "Heavy false positives on beaches, faces, wood and sepia; misses many skin tones and everything non-photographic.",
+     "people_say": "Considered obsolete for moderation; only used as a cheap first-stage filter.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PDQ perceptual hashing",
+     "org": "Meta (ThreatExchange)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "BSD-style (see repo LICENSE)",
+     "released": "2019-08",
+     "status": "active",
+     "does": "256-bit perceptual image hash (with a companion video hash, TMK+PDQF) for matching a known list of unwanted images even after resizing or recompression; it does not classify new images.",
+     "good_at": "Exact-ish matching against hash lists such as the ones trust-and-safety teams share; near-zero compute.",
+     "weak_at": "Only finds images you already hold hashes for; useless for new content.",
+     "people_say": "Standard building block in open trust-and-safety tooling (the ThreatExchange repo was active in December 2026).",
+     "links": {
+      "repo": "https://github.com/meta/ThreatExchange"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co image-classification search 'nsfw' sorted by recent",
+    "notAI-tech/NudeNet releases",
+    "Marqo, Freepik, viddexa and OwenElliott orgs on the Hub",
+    "Google ShieldGemma and AIML-TUDA LlavaGuard",
+    "GitHub topic nsfw-detection"
+   ],
+   "gap": "No maintained, permissively licensed body-part detector exists that is free of the AGPL Ultralytics lineage, no open training data for any of the classifiers, and little open coverage of video (frame-level classifiers only), age estimation or culture-specific policy."
+  },
+  {
+   "name": "Image upscaling (super-resolution)",
+   "does": "Enlarges a low-resolution image 2x to 8x and fills in plausible fine detail, either with a fast feed-forward network or with a one-step diffusion model.",
+   "uses": [
+    "Old and family photos for print",
+    "Game textures and pixel/anime art",
+    "Cleaning AI-generated images before delivery",
+    "Video frames and anime episodes",
+    "Phone and web apps that upscale on-device"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The workhorse is still the ESRGAN family: Real-ESRGAN, plus community-trained SwinIR, HAT, DAT, SPAN and RealPLKSR weights shared on OpenModelDB and loaded through chaiNNer, Upscayl or Spandrel. These are small (1 to 30M parameters), fast and faithful; their weakness is that they sharpen but cannot recover large lost structure. In 2025-26 one-step diffusion upscalers took the quality end: SeedVR2 (3B and 7B, Apache-2.0, ComfyUI nodes with GGUF and block-swap so it fits 8 to 16 GB) and, newest, Kandinsky ImageSR 2.0 (MIT, November 2026, quantised and pruned variants within days). Diffusion models invent detail, so they can change content; practitioners keep a GAN upscaler as the safe option and use a diffusion one when the source is badly degraded. Real-ESRGAN's own repo has seen no commits since mid-2024, and the paid Topaz tools are still what many people say is ahead for video, which is the main open gap.",
+   "entries": [
+    {
+     "name": "Real-ESRGAN",
+     "org": "xinntao (Tencent ARC)",
+     "kind": "neural-model",
+     "params": "17M (x4plus); 1.2M (general-x4v3)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2021-07",
+     "status": "maintained",
+     "does": "GAN-trained 2x/4x upscaler designed for real-world blur, noise and JPEG damage; ships x4plus (photos), an anime variant, anime-video and a tiny 'general' model.",
+     "good_at": "Reliable general photo and illustration upscaling that does not invent new objects; runs on almost anything (ncnn-vulkan, ONNX, CoreML, LiteRT and GGUF ports exist, plus an in-browser WebGPU demo).",
+     "weak_at": "Cannot restore large lost structure or faces; plasticky textures on some photos; upstream repo has had no commit since August 2024.",
+     "people_say": "A Hacker News commenter says they have used it for years to enlarge family-album prints and that 'Real-ESRGAN is still the best algorithm' short of paid Topaz; others note it behaves like 'an AI-flavoured sharpen' rather than a CSI-style enhance. A thread notes the ncnn fork is not being actively maintained upstream.",
+     "links": {
+      "repo": "https://github.com/xinntao/Real-ESRGAN",
+      "hf": "https://huggingface.co/Comfy-Org/Real-ESRGAN"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39887931"
+     ]
+    },
+    {
+     "name": "Upscayl",
+     "org": "Upscayl",
+     "kind": "tool-app",
+     "params": "n/a (runs Real-ESRGAN-class ncnn models)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2022-07",
+     "status": "active",
+     "does": "Free desktop app for Linux, macOS and Windows that batch-upscales images using Vulkan-accelerated ncnn models, with a custom-models folder and about six bundled models.",
+     "good_at": "Point-and-click workflow, custom model loading, image-format control; actively maintained (last push December 2026).",
+     "weak_at": "Quality is bounded by the Real-ESRGAN-class models it runs; no diffusion upscaling; needs a Vulkan GPU.",
+     "people_say": "On Hacker News users call it 'bloody useful' for portraits, illustrations and old scans, while others say its quality is behind the cutting edge and the paid Topaz. The maintainer says it relies on community models and a custom-models repo.",
+     "links": {
+      "repo": "https://github.com/upscayl/upscayl",
+      "home": "https://www.upscayl.org/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39887931",
+      "https://news.ycombinator.com/item?id=32628761"
+     ]
+    },
+    {
+     "name": "chaiNNer",
+     "org": "chaiNNer-org",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2021-09",
+     "status": "active",
+     "does": "Node-based GUI for chaining image-processing steps, built around loading any ESRGAN-style model (PyTorch, ONNX, NCNN) and tiling large images.",
+     "good_at": "Lets you load community models from OpenModelDB, chain denoise, upscale, face-fix and colour steps, and batch the lot.",
+     "weak_at": "Steeper learning curve than Upscayl; Windows is the best-supported platform.",
+     "people_say": "The usual front end for people who collect OpenModelDB weights; its model-loading code was split out as the Spandrel library.",
+     "links": {
+      "repo": "https://github.com/chaiNNer-org/chaiNNer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Spandrel",
+     "org": "chaiNNer-org",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-11",
+     "status": "active",
+     "does": "Python library that detects the architecture of a PyTorch super-resolution, restoration or inpainting checkpoint and loads it with one call.",
+     "good_at": "Single loader for ESRGAN, SwinIR, HAT, DAT, SPAN and dozens of others; used by chaiNNer and ComfyUI.",
+     "weak_at": "Inference only; you still supply tiling and pre/post-processing.",
+     "people_say": "Quiet infrastructure: referenced by downstream tools rather than discussed.",
+     "links": {
+      "repo": "https://github.com/chaiNNer-org/spandrel"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SwinIR",
+     "org": "Jingyun Liang et al.",
+     "kind": "neural-model",
+     "params": "12M to 28M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-08",
+     "status": "stale",
+     "does": "Swin-Transformer image restoration network covering classical SR, real-world SR (GAN), denoising and JPEG artifact removal.",
+     "good_at": "Clean, natural-looking real-world results; one codebase for several restoration tasks; widely available in WebUIs.",
+     "weak_at": "Slower than ESRGAN-class nets and memory hungry at large tile sizes; no upstream updates since 2024.",
+     "people_say": "An itch.io user calls it very high quality and guides list SwinIR then CodeFormer as a standard photo-restoration chain.",
+     "links": {
+      "repo": "https://github.com/JingyunLiang/SwinIR"
+     },
+     "community_links": [
+      "https://localaimaster.com/blog/ai-image-upscaling-local"
+     ]
+    },
+    {
+     "name": "Swin2SR",
+     "org": "mv-lab / caidas",
+     "kind": "neural-model",
+     "params": "1M (lightweight) to about 12M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-12",
+     "status": "maintained",
+     "does": "SwinV2 upscaler built into Hugging Face transformers (classical, lightweight and real-world x4 variants), with transformers.js builds for browsers.",
+     "good_at": "Easiest upscaler to call from transformers; browser-capable via Xenova ports.",
+     "weak_at": "Not as sharp as Real-ESRGAN on real-world photos; limited community attention.",
+     "people_say": "A contributor removed unnecessary input padding from the Swin2SR code for images whose sides already match the window size.",
+     "links": {
+      "repo": "https://github.com/mv-lab/swin2sr",
+      "hf": "https://huggingface.co/caidas/swin2SR-realworld-sr-x4-64-bsrgan-psnr"
+     },
+     "community_links": [
+      "https://github.com/mv-lab/swin2sr/pull/19"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "HAT (Hybrid Attention Transformer)",
+     "org": "XPixelGroup",
+     "kind": "neural-model",
+     "params": "about 21M",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-04",
+     "status": "stale",
+     "does": "Transformer SR network that activates more pixels via channel and window attention; community 'RealHAT-GAN' weights are popular sharper variants.",
+     "good_at": "High-fidelity results on clean-ish sources; strong community-trained weights on OpenModelDB.",
+     "weak_at": "Heavy and slow versus CNNs; research repo has been quiet since 2024.",
+     "people_say": "A Hugging Face demo of favourite non-diffusion upscalers lists a RealHAT-GAN variant among its picks.",
+     "links": {
+      "repo": "https://github.com/XPixelGroup/HAT"
+     },
+     "community_links": [
+      "https://huggingface.co/spaces/luca115/best_upscaling_models/blob/main/app.py"
+     ]
+    },
+    {
+     "name": "DAT (Dual Aggregation Transformer)",
+     "org": "zhengchen1999",
+     "kind": "neural-model",
+     "params": "about 15M",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-11",
+     "status": "maintained",
+     "does": "ICCV 2023 SR transformer that aggregates spatial and channel information; DAT2-class community models are common on OpenModelDB.",
+     "good_at": "Strong detail on photos at moderate size.",
+     "weak_at": "Slower than SPAN/ESRGAN; few ready-made one-click apps.",
+     "people_say": "One user asked about DAT's inference speed and whether it could be deployed on an embedded board.",
+     "links": {
+      "repo": "https://github.com/zhengchen1999/DAT"
+     },
+     "community_links": [
+      "https://github.com/zhengchen1999/DAT/issues/14"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SPAN (Swift Parameter-free Attention Network)",
+     "org": "hongyuanyu",
+     "kind": "neural-model",
+     "params": "about 0.5M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "Tiny attention network built for efficient super-resolution; community 2x/4x 'Nomos' SPAN weights make it a fast, real-time-capable option, including CoreML conversions.",
+     "good_at": "Very fast, tiny weights, good for video and batch work.",
+     "weak_at": "Less detail than the transformer models; quality depends on which community checkpoint you pick.",
+     "people_say": "A GitHub user says the SPAN implementation performs impressively at its fast speed and low memory use. Another reports that the img_range default of 255 is wrong for the BasicSR version, which normalises inputs to 0-1 and should use 1.",
+     "links": {
+      "repo": "https://github.com/hongyuanyu/SPAN",
+      "hf": "https://huggingface.co/Phips/4xNomosUni_span_multijpg"
+     },
+     "community_links": [
+      "https://github.com/hongyuanyu/SPAN/issues/6"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Phhofm community models (Nomos, RealPLKSR, etc.)",
+     "org": "Philip Hofmann (community)",
+     "kind": "neural-model",
+     "params": "0.5M to 30M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "per model (repo declares none; check each OpenModelDB listing)",
+     "released": "2023-04",
+     "status": "active",
+     "does": "Hundreds of self-trained upscalers for photos, anime, JPEG repair and web images across SPAN, DAT, RealPLKSR and ESRGAN architectures, listed on OpenModelDB.",
+     "good_at": "Task-specific weights (photo, screenshots, compressed web images) with documented training sets.",
+     "weak_at": "Licences differ per model; names are cryptic; you must test a few per source type.",
+     "people_say": "The repo opens by saying the author tried over 600 models before training his own; OpenModelDB is where users go to compare and download them.",
+     "links": {
+      "repo": "https://github.com/Phhofm/models",
+      "home": "https://github.com/OpenModelDB/open-model-database"
+     },
+     "community_links": [
+      "https://localaimaster.com/blog/ai-image-upscaling-local"
+     ]
+    },
+    {
+     "name": "waifu2x / nunif",
+     "org": "nagadomi",
+     "kind": "neural-model",
+     "params": "0.3M to 5M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2015-05",
+     "status": "maintained",
+     "does": "The original small-CNN upscaler and denoiser for anime-style art; nunif is the author's current PyTorch successor and waifu2x-ncnn-vulkan is the portable GPU build.",
+     "good_at": "Fast, clean line art, JPEG-noise removal; runs on tiny hardware.",
+     "weak_at": "Poor on real photographs compared with Real-ESRGAN-class models.",
+     "people_say": "A Hacker News commenter says the Video2X/waifu2x GUI stack ships models tuned towards anime.",
+     "links": {
+      "repo": "https://github.com/nagadomi/nunif",
+      "home": "https://github.com/nihui/waifu2x-ncnn-vulkan"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39887931"
+     ]
+    },
+    {
+     "name": "Real-CUGAN",
+     "org": "bilibili",
+     "kind": "neural-model",
+     "params": "about 1M to 4M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "see repo (no machine-readable licence)",
+     "released": "2021-05",
+     "status": "stale",
+     "does": "Anime upscaler from bilibili's AI lab with selectable denoise levels, widely bundled in video tools.",
+     "good_at": "Clean anime and cartoon upscaling with adjustable denoise.",
+     "weak_at": "Anime-focused; the repo has not been updated since August 2023.",
+     "people_say": "Shipped inside Waifu2x-Extension-GUI and Video2X rather than discussed on its own.",
+     "links": {
+      "repo": "https://github.com/bilibili/ailab"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Anime4K",
+     "org": "bloc97",
+     "kind": "neural-model",
+     "params": "tiny (GLSL shader nets)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "browser",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2019-08",
+     "status": "maintained",
+     "does": "Real-time anime upscaling as GLSL shaders for mpv and other players; no separate model runtime.",
+     "good_at": "Runs live on integrated GPUs during playback with no preprocessing.",
+     "weak_at": "Anime only; less detailed than offline neural upscalers.",
+     "people_say": "Users praise Anime4K as a real-time upscaler that runs as a GLSL shader in mpv, with one saying it gives good results and adds decent denoise and deblur to compressed streaming video. One reports it helps bitrate-starved streams look nicer, and another says it looks close to Blu-ray when given a Blu-ray source. A macOS player author found the shaders drew heavy power on a laptop and built a distilled version to reduce that.",
+     "links": {
+      "repo": "https://github.com/bloc97/Anime4K"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50676568",
+      "https://news.ycombinator.com/item?id=40038535",
+      "https://news.ycombinator.com/item?id=37120801",
+      "https://news.ycombinator.com/item?id=39124268"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "APISR",
+     "org": "Kiteretsu77",
+     "kind": "neural-model",
+     "params": "about 1M to 5M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "CVPR 2024 anime super-resolution trained on frames that mimic how real anime production compresses video.",
+     "good_at": "Cleans compression artefacts on anime frames.",
+     "weak_at": "GPL-3.0; anime only.",
+     "people_say": "A GitHub user reported an AssertionError when running train.py because the tmp folder held multiple input and output folders, which the script expected to be only one.",
+     "links": {
+      "repo": "https://github.com/Kiteretsu77/APISR"
+     },
+     "community_links": [
+      "https://github.com/Kiteretsu77/APISR/issues/12"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SeedVR2 (3B / 7B)",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "3B / 7B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "One-step diffusion-transformer restorer for images and video, trained with adversarial post-training; community ComfyUI nodes add GGUF, FP8 and block-swap so the 7B model is reported to run on 8 GB cards.",
+     "good_at": "Restores badly degraded or AI-generated sources with sharp, coherent detail in a single step; Apache-2.0.",
+     "weak_at": "Diffusion invents detail; reported sharpening artefacts at video transitions with the 7B; long videos exhaust CPU RAM; Apple MPS VAE decoding can use a lot of memory.",
+     "people_say": "GitHub issues on the main ComfyUI node report 7B artefacts in v2.5 (#249), out-of-memory on long video (#130) and heavy MPS VRAM use on VAE decode (#363); maintainers keep shipping VRAM fixes. The Hub mirrors have close to a million downloads.",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance-Seed/SeedVR2-3B",
+      "repo": "https://github.com/ByteDance-Seed/SeedVR",
+      "paper": "http://arxiv.org/abs/2506.05301"
+     },
+     "community_links": [
+      "https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler/issues/249",
+      "https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler/issues/130",
+      "https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler/issues/363"
+     ]
+    },
+    {
+     "name": "Kandinsky ImageSR 2.0",
+     "org": "KandinskyLab",
+     "kind": "neural-model",
+     "params": "4B (pruned 2.7B community variant)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "One-step diffusion upscaler for x1 enhancement and x2/x4 upscaling with a 'creativity' dial; official GGUF Q8_0, INT8 and W4A8 builds plus ComfyUI node.",
+     "good_at": "Very new, MIT-licensed, with quantised official builds; a community pruned version cuts weights from 8.0 to 4.5 GB (2.2 GB int8) for 8 to 12 GB GPUs and Apple MLX.",
+     "weak_at": "Under a week old at the time of research, so real-world failure modes are not yet documented; diffusion can alter content.",
+     "people_say": "Hub likes are already in the hundreds and a community author calls it 'an outstanding image upscaler' and published a pruned, healed variant within days.",
+     "links": {
+      "hf": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
+      "repo": "https://github.com/kandinskylab/kandinsky-image-sr"
+     },
+     "community_links": [
+      "https://huggingface.co/lvladikov/Kandinsky-ImageSR-2.0-Prune-2.7B"
+     ]
+    },
+    {
+     "name": "AuraSR v2",
+     "org": "fal",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 on the Hub card (GitHub repo states CC-BY-SA-4.0 - check)",
+     "released": "2024-07",
+     "status": "stale",
+     "does": "GAN-based 4x upscaler (GigaGAN-style) aimed at AI-generated images.",
+     "good_at": "Quick upscaling of generated art.",
+     "weak_at": "Conflicting licence statements; no updates since 2024; tiles at seams in some tools.",
+     "people_say": "Hub likes in the hundreds but low recent downloads; largely overtaken by SeedVR2 and Kandinsky.",
+     "links": {
+      "hf": "https://huggingface.co/fal/AuraSR-v2",
+      "repo": "https://github.com/fal-ai/aura-sr"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SUPIR",
+     "org": "Fanghua Yu et al.",
+     "kind": "neural-model",
+     "params": "SDXL-sized (about 2.6B UNet plus adapter)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "custom repo licence (check; research/non-commercial terms)",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "Diffusion-based photo-realistic restoration and upscaler built on SDXL that can follow a text prompt describing the image.",
+     "good_at": "Dramatic recovery from very low-quality photos when given a prompt.",
+     "weak_at": "Heavy and slow (community fp8 / pruned checkpoints and tiling are needed to fit 12 to 16 GB); hallucinates details; superseded by one-step models.",
+     "people_say": "Community pruned checkpoints (e.g. Kijai's on the Hub) exist because the original is too large for most cards.",
+     "links": {
+      "repo": "https://github.com/Fanghua-Yu/SUPIR",
+      "hf": "https://huggingface.co/Kijai/SUPIR_pruned"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Stable Diffusion x4 Upscaler",
+     "org": "Stability AI",
+     "kind": "neural-model",
+     "params": "0.47B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "CreativeML OpenRAIL++-M",
+     "released": "2022-11",
+     "status": "superseded",
+     "does": "Latent-diffusion 4x upscaler that accepts a text prompt; the first widely used diffusion upscaler.",
+     "good_at": "Prompt-guided upscaling in diffusers.",
+     "weak_at": "Slow multi-step sampling, memory hungry at higher resolution, replaced by one-step models.",
+     "people_say": "Still referenced in tutorials but rarely recommended now.",
+     "links": {
+      "hf": "https://huggingface.co/stabilityai/stable-diffusion-x4-upscaler"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Video2X",
+     "org": "k4yt3x",
+     "kind": "tool-app",
+     "params": "n/a (wraps Real-ESRGAN, Real-CUGAN, Anime4K, RIFE)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2018-02",
+     "status": "maintained",
+     "does": "Framework that upscales video frame by frame and can interpolate frames, using ncnn/Vulkan back ends.",
+     "good_at": "Open, scriptable video workflow with no per-frame licence cost.",
+     "weak_at": "Per-frame GAN upscaling can flicker; AGPL.",
+     "people_say": "A Hacker News commenter says that for video nothing open has matched the clarity and consistency of paid Topaz.",
+     "links": {
+      "repo": "https://github.com/k4yt3x/video2x"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39887931"
+     ]
+    },
+    {
+     "name": "Topaz Gigapixel / Photo / Video",
+     "org": "Topaz Labs",
+     "kind": "tool-app",
+     "params": "n/a (proprietary)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "proprietary, paid (runs locally)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Commercial local desktop upscaling and restoration suite; included because open-source users compare everything against it.",
+     "good_at": "Polished UI and, per users, the best consistency on video.",
+     "weak_at": "Paid and closed; not part of the open catalogue beyond reference.",
+     "people_say": "Repeatedly named on Hacker News as the quality bar open tools are measured against, particularly for video.",
+     "links": {},
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39887931"
+     ]
+    },
+    {
+     "name": "OpenCV dnn_superres (EDSR / ESPCN / FSRCNN / LapSRN)",
+     "org": "OpenCV",
+     "kind": "library",
+     "params": "0.02M to 40M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "maintained",
+     "does": "OpenCV contrib module that runs small pretrained SR networks on CPU with no deep-learning framework.",
+     "good_at": "Dependency-light upscaling inside existing C++/Python OpenCV pipelines; ESPCN/FSRCNN are real-time on CPU.",
+     "weak_at": "Weaker than Real-ESRGAN on real-world degradation.",
+     "people_say": "A practical fallback when you cannot install PyTorch.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv_contrib"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Bicubic / Lanczos resampling (Pillow, ImageMagick, OpenCV)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "various permissive (Pillow HPND, OpenCV Apache-2.0)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Mathematical interpolation that enlarges an image without adding detail; the baseline everything else is compared with.",
+     "good_at": "Deterministic, instant, never hallucinates; fine for modest scale factors.",
+     "weak_at": "Soft and blurry beyond 2x; cannot recover texture.",
+     "people_say": "A Hacker News commenter reminds that 'you cannot recover signal that is already lost' and that every learned upscaler is hallucinating to some degree.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39887931"
+     ]
+    },
+    {
+     "name": "AMD FidelityFX Super Resolution 1.0",
+     "org": "AMD",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2021-07",
+     "status": "stale",
+     "does": "Hand-written spatial upscaler (edge-adaptive upsampling plus sharpening) used in games and players; no neural network.",
+     "good_at": "Millisecond-cost real-time upscaling on any GPU.",
+     "weak_at": "Cannot add real detail; source repo last updated in 2022 (FSR 2/3 are temporal and separate).",
+     "people_say": "Mentioned mainly as the cheap real-time alternative to learned upscalers.",
+     "links": {
+      "repo": "https://github.com/GPUOpen-Effects/FidelityFX-FSR"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "OpenModelDB (openmodeldb.info) new uploads",
+    "kandinskylab and ByteDance-Seed on Hugging Face",
+    "numz/ComfyUI-SeedVR2_VideoUpscaler releases",
+    "chaiNNer-org/spandrel for newly supported architectures",
+    "Phhofm/models and Upscayl releases",
+    "r/StableDiffusion, r/comfyui and r/upscaling (not readable from this research tool)"
+   ],
+   "gap": "No open video upscaler that matches paid tools on temporal consistency; no standard way to judge hallucination in diffusion upscalers; most pretrained weights have unclear per-model licences."
+  },
+  {
+   "name": "Face restoration",
+   "does": "Repairs blurry, noisy or damaged faces in photos and video frames, usually by borrowing a learned prior of what faces look like, then pastes the result back into the image.",
+   "uses": [
+    "Old family photos and scans",
+    "Low-resolution CCTV or phone stills",
+    "Fixing faces in AI-generated images",
+    "Last step of an upscaling chain"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Face restoration is a 2021-2023 generation of small models that still dominates because nothing has clearly replaced them: GFPGAN (Apache-2.0), CodeFormer (non-commercial), RestoreFormer++ and GPEN. Almost every tool (Real-ESRGAN's face_enhance option, AUTOMATIC1111, ComfyUI, FaceFusion, chaiNNer) wraps one of them via the facexlib alignment library. They work at 512 pixels on aligned crops, so large faces must be shrunk first and results can look over-smooth or 'beautified'. The newer research direction is diffusion-based, one-step restoration (DiffBIR, PMRF, OSDFace, general restorers like SeedVR2), which can give sharper results but invents identity details; usable open weights are still few. Licences are a trap: CodeFormer is non-commercial, GPEN's biggest model was withdrawn for 'commercial issues', and many research repos declare nothing. Most upstream repos have been quiet since 2022-2024.",
+   "entries": [
+    {
+     "name": "GFPGAN",
+     "org": "Tencent ARC",
+     "kind": "neural-model",
+     "params": "tens of millions (v1.3/1.4 'clean' variant)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (with listed third-party components)",
+     "released": "2021-03",
+     "status": "maintained",
+     "does": "Uses a pretrained StyleGAN2 face prior to restore degraded faces in one forward pass; v1.4 is the usual download. LiteRT, TFLite and CoreML ports exist for phones.",
+     "good_at": "Fast, natural-looking restoration with permissive licence; integrated in the Real-ESRGAN 'face_enhance' flag and most WebUIs.",
+     "weak_at": "Occasional artefacts around eyes and mouth and invented details such as glasses; 512 px face crops; colorises by default; hard to export (ONNX/TensorRT threads are among the most commented issues).",
+     "people_say": "Over 37k GitHub stars; a PetaPixel article headlined it as a free fix for old photos. Issues show users asking for a non-colourising variant, ONNX/TensorRT export and faster inference, and CUDA extension build trouble is a recurring complaint.",
+     "links": {
+      "repo": "https://github.com/TencentARC/GFPGAN",
+      "hf": "https://huggingface.co/litert-community/GFPGAN-v1.4-LiteRT"
+     },
+     "community_links": [
+      "https://github.com/TencentARC/GFPGAN/issues/11",
+      "https://github.com/TencentARC/GFPGAN/issues/334",
+      "https://news.ycombinator.com/item?id=32265430"
+     ]
+    },
+    {
+     "name": "CodeFormer",
+     "org": "S-Lab, NTU (Shangchen Zhou et al.)",
+     "kind": "neural-model",
+     "params": "about 94M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "S-Lab License 1.0 (non-commercial)",
+     "released": "2022-06",
+     "status": "maintained",
+     "does": "Codebook-lookup transformer that restores faces robustly, with a fidelity weight 'w' that trades faithfulness to the input against cleanliness; also handles face colorisation and inpainting.",
+     "good_at": "More robust than GFPGAN on very low-quality inputs; the fidelity slider is a practical control; very widely used in diffusion UIs.",
+     "weak_at": "Non-commercial licence; output is capped at 512 px per face and can look smoothed or lose texture; benchmarks in later papers say it can leave degradation behind or over-smooth.",
+     "people_say": "A long-running issue (#25) shows users finding the restored face softer than the rest of a high-resolution image, and the author replying that most face models fix 512-pixel input and output, so downscale first; another asks for tiled background enhancement like GFPGAN has. Issues also ask for AMD (ONNX) and Apple M1 support.",
+     "links": {
+      "repo": "https://github.com/sczhou/CodeFormer",
+      "paper": "https://arxiv.org/pdf/2206.11253",
+      "home": "https://shangchenzhou.com/projects/CodeFormer/"
+     },
+     "community_links": [
+      "https://github.com/sczhou/CodeFormer/issues/25",
+      "https://github.com/sczhou/CodeFormer/issues/6",
+      "https://github.com/sczhou/CodeFormer/issues/252"
+     ]
+    },
+    {
+     "name": "RestoreFormer / RestoreFormer++",
+     "org": "Wenzhe Zhou et al.",
+     "kind": "neural-model",
+     "params": "tens of millions",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-03",
+     "status": "stale",
+     "does": "Transformer that uses cross-attention between degraded features and a learned face dictionary; ++ adds a multi-scale dictionary. MLX, OpenVINO, CoreML and web ports exist.",
+     "good_at": "Permissive licence and strong in its own evaluation; ports to Apple and Intel runtimes.",
+     "weak_at": "Later comparison papers note it can introduce obvious artefacts under heavy degradation; repos untouched since 2024.",
+     "people_say": "Offered as an alternative face model in FaceFusion/ComfyUI chains; no substantial forum threads found.",
+     "links": {
+      "repo": "https://github.com/wzhouxiff/RestoreFormerPlusPlus",
+      "paper": "https://arxiv.org/pdf/2201.06374"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GPEN",
+     "org": "Alibaba DAMO Academy (Yang Tao et al.)",
+     "kind": "neural-model",
+     "params": "tens to hundreds of millions (256 to 2048 px variants)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unclear (no LICENSE file; README says one 2048 px model was taken down for commercial reasons)",
+     "released": "2021-04",
+     "status": "maintained",
+     "does": "GAN-prior-embedded network with variants that restore faces at 256, 512, 1024 and 2048 pixels, plus colorisation and inpainting.",
+     "good_at": "Higher-resolution face models (1024/2048 via ModelScope) and the bundled sharp 'selfie' model; can run on CPU.",
+     "weak_at": "Unclear licensing; the author withdrew GPEN-BFR-2048 'due to commercial issues' then re-released variants through ModelScope.",
+     "people_say": "A GitHub user says a Windows-edited copy of GPEN runs slower than the Linux version, and shares a standalone Windows package that needs only the NVIDIA driver and no Python, MSVC or CUDA install.",
+     "links": {
+      "repo": "https://github.com/yangxy/GPEN",
+      "paper": "https://arxiv.org/abs/2105.06070"
+     },
+     "community_links": [
+      "https://github.com/yangxy/GPEN/issues/74"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "VQFR",
+     "org": "Tencent ARC",
+     "kind": "neural-model",
+     "params": "tens of millions",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "see repo (no machine-readable licence)",
+     "released": "2022-05",
+     "status": "stale",
+     "does": "Vector-quantised dictionary face restorer (ECCV 2022 oral) that keeps more high-frequency detail than GFPGAN.",
+     "good_at": "Sharper detail than earlier GAN-prior models on mild degradation.",
+     "weak_at": "Artefacts under heavy degradation per later comparisons; not updated since December 2022.",
+     "people_say": "No substantial community threads found.",
+     "links": {
+      "repo": "https://github.com/TencentARC/VQFR"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PMRF (Posterior-Mean Rectified Flow)",
+     "org": "Guy Ohayon et al.",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "ICLR 2025 blind face restoration that predicts the posterior mean and then applies a rectified-flow step to reach realistic output with few steps.",
+     "good_at": "Research-grade realism with an MIT licence; weights on the Hub.",
+     "weak_at": "Small user base; no one-click tool; memory need not documented in what was read.",
+     "people_say": "Low download counts so far; mostly appears in recent benchmark comparisons.",
+     "links": {
+      "repo": "https://github.com/ohayonguy/PMRF",
+      "hf": "https://huggingface.co/ohayonguy/PMRF_blind_face_image_restoration"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DiffBIR",
+     "org": "XPixelGroup / Xinqi Lin et al.",
+     "kind": "neural-model",
+     "params": "SD 2.1-sized UNet plus restoration modules",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-08",
+     "status": "maintained",
+     "does": "Two-stage blind image and face restoration: a cleaner removes degradations, then a Stable Diffusion prior regenerates detail; includes a dedicated face-restoration mode.",
+     "good_at": "Strong results on heavily degraded faces and whole images; tiled inference keeps memory moderate.",
+     "weak_at": "Slow multi-step sampling and generative hallucination of identity.",
+     "people_say": "Frequently cited as the diffusion baseline in NTIRE-style face restoration comparisons.",
+     "links": {
+      "repo": "https://github.com/XPixelGroup/DiffBIR",
+      "hf": "https://huggingface.co/lxq007/DiffBIR"
+     },
+     "community_links": []
+    },
+    {
+     "name": "facexlib",
+     "org": "xinntao",
+     "kind": "library",
+     "params": "n/a (detection, parsing, alignment)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021-03",
+     "status": "stale",
+     "does": "Face detection, alignment and parsing helpers used by GFPGAN, CodeFormer and Real-ESRGAN to find faces and paste restored crops back seamlessly.",
+     "good_at": "Gives the restoration models their crop-and-paste pipeline; MIT.",
+     "weak_at": "Last pushed early 2024; pulls older dependencies.",
+     "people_say": "Infrastructure: appears in the install errors people report for GFPGAN/CodeFormer rather than in praise.",
+     "links": {
+      "repo": "https://github.com/xinntao/facexlib"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ADetailer",
+     "org": "Bing-su (community)",
+     "kind": "tool-app",
+     "params": "YOLO face/hand detectors plus your SD checkpoint",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2023-04",
+     "status": "active",
+     "does": "Extension for Stable Diffusion UIs that detects faces or hands in a generated image with a small YOLO model, masks them and re-inpaints at higher detail.",
+     "good_at": "The common way to repair faces in AI art; works at the full resolution of the inpaint patch rather than 512 px.",
+     "weak_at": "Re-generates rather than restores, so it only suits AI-generated images; AGPL; needs a diffusion checkpoint loaded.",
+     "people_say": "Active as of November 2026 and installed by default in many SD UI recipes.",
+     "links": {
+      "repo": "https://github.com/Bing-su/adetailer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "scikit-image Wiener / Richardson-Lucy deconvolution",
+     "org": "scikit-image",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Classical deblurring that reverses a known blur kernel (Wiener filter, Richardson-Lucy) without any learned face prior.",
+     "good_at": "Truthful and deterministic when the blur kernel is known (focus or motion blur); no hallucination.",
+     "weak_at": "Needs the kernel; amplifies noise; cannot invent missing facial detail.",
+     "people_say": "Used as a first pass before neural restoration or when authenticity matters.",
+     "links": {
+      "repo": "https://github.com/scikit-image/scikit-image"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "sczhou/CodeFormer and TencentARC/GFPGAN issues for forks and ports",
+    "NTIRE real-world face restoration challenge reports and their code repos",
+    "OSDFace and HonestFace (one-step diffusion; check whether weights have been released)",
+    "Hugging Face image-to-image models tagged face-restoration",
+    "ComfyUI face-restore nodes (facerestore_cf, ReActor)"
+   ],
+   "gap": "No actively maintained, permissively licensed face restorer that beats CodeFormer on very low-quality inputs; one-step diffusion face restorers (OSDFace, HonestFace) were not confirmed to have released weights; almost no video-consistent face restorer is available as a simple tool."
+  },
+  {
+   "name": "Video understanding (action recognition)",
+   "does": "Labels what is happening in a short video clip (a person falling, cooking, a sports move) or turns the clip into an embedding other systems can search and classify.",
+   "uses": [
+    "Fall and accident detection",
+    "Sports and fitness analysis",
+    "Tagging and searching video libraries",
+    "Anomaly detection on camera feeds",
+    "Robotics perception"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Classic supervised action classifiers (TSM, SlowFast, X3D, TimeSformer, VideoMAE) are mature and tiny but trained on fixed label sets such as Kinetics, and many of their public weights are non-commercial. Since 2025 the centre of gravity moved to self-supervised video encoders (Meta's V-JEPA 2, Google's VideoPrism, InternVideo2, NVIDIA's Cosmos-Embed) that you attach a small probe to, and to small video LLMs that answer 'what is happening' in words. For many real deployments the practical answer is still a pipeline: motion/object detection (Frigate, OpenCV) plus pose landmarks (MediaPipe) plus a hand-written rule or small classifier. The open gap is a permissively licensed, small, general model that does open-vocabulary action detection with timing on live streams.",
+   "entries": [
+    {
+     "name": "V-JEPA 2 (ViT-L / ViT-g)",
+     "org": "Meta FAIR",
+     "kind": "neural-model",
+     "params": "326M (ViT-L) / 1.0B (ViT-g)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT (ViT-L card); Apache-2.0 (ViT-g card)",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Self-supervised video encoder trained to predict masked video in embedding space; used for classification probes, retrieval, as a video encoder for VLMs and in robot planning. Transformers has a video-classification pipeline; fine-tuned heads exist for SSv2 and Diving48.",
+     "good_at": "Strong frozen features for motion and physical dynamics; permissive licences; official HF support; 64-frame input.",
+     "weak_at": "Encoder only: you need to train or pick a classification head; no text interface; needs a recent transformers install.",
+     "people_say": "The Hacker News launch thread debated the 'world model' framing, with one commenter calling the physical-reasoning claims overstated and another asking how a 65 to 80 percent robot success rate compares with alternatives. Community conversions of V-JEPA 2.1 appeared on the Hub in July 2026.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/vjepa2-vitl-fpc64-256",
+      "repo": "https://github.com/facebookresearch/vjepa2",
+      "home": "https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44248165"
+     ]
+    },
+    {
+     "name": "X-CLIP",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "197M (base) / 576M (large)",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2022-08",
+     "status": "maintained",
+     "does": "Extends CLIP to video so you can classify a clip against free-text action labels (zero-shot) without training.",
+     "good_at": "Open-vocabulary action labels from a list of phrases; small; MIT; in transformers.",
+     "weak_at": "Short clips only; 2022-era accuracy; the VideoX repo it came from is archived.",
+     "people_say": "A GitHub user asked the authors for simple inference code to run a video demo, to test open-set video recognition. The only mentions are of this request.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/xclip-base-patch32",
+      "repo": "https://github.com/microsoft/VideoX"
+     },
+     "community_links": [
+      "https://github.com/microsoft/VideoX/issues/57"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "VideoMAE / VideoMAE V2",
+     "org": "Nanjing University (MCG-NJU) / OpenGVLab",
+     "kind": "neural-model",
+     "params": "22M (small) to 86M (base); V2 up to 1B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "weights CC-BY-NC-4.0 (non-commercial); V2 code MIT",
+     "released": "2022-07",
+     "status": "maintained",
+     "does": "Masked-autoencoder video transformers pre-trained on video, with Kinetics-400 and Something-Something v2 fine-tuned classifiers in transformers.",
+     "good_at": "Data-efficient fine-tuning for your own action classes; the default video-classification example on the Hub.",
+     "weak_at": "Public checkpoints are non-commercial; fixed 16-frame clips.",
+     "people_say": "Users ask for pretrained AVA-Kinetics weights, batched feature extraction (one notes it uses only about 7 GB of VRAM), and scripts for temporal action detection and finetuning. Others find the pretraining data format confusing.",
+     "links": {
+      "hf": "https://huggingface.co/MCG-NJU/videomae-base-finetuned-kinetics",
+      "repo": "https://github.com/OpenGVLab/VideoMAEv2"
+     },
+     "community_links": [
+      "https://github.com/OpenGVLab/VideoMAEv2/issues/20",
+      "https://github.com/OpenGVLab/VideoMAEv2/issues/29",
+      "https://github.com/OpenGVLab/VideoMAEv2/issues/51",
+      "https://github.com/OpenGVLab/VideoMAEv2/issues/37"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TimeSformer",
+     "org": "Meta FAIR",
+     "kind": "neural-model",
+     "params": "about 121M (base)",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2022-10",
+     "status": "superseded",
+     "does": "Divided space-time attention video transformer with Kinetics-400/600 classifiers in transformers.",
+     "good_at": "Early, simple reference model with permissive tooling.",
+     "weak_at": "Non-commercial weights; older accuracy-per-parameter.",
+     "people_say": "Mostly used in tutorials and research baselines.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/timesformer-base-finetuned-k400"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ViViT",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "about 89M (base)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-11",
+     "status": "superseded",
+     "does": "Video Vision Transformer with Kinetics-400 classifier in transformers.",
+     "good_at": "Permissive licence; easy to run.",
+     "weak_at": "Superseded by self-supervised encoders; no recent updates.",
+     "people_say": "Tutorial-level model; no major threads.",
+     "links": {
+      "hf": "https://huggingface.co/google/vivit-b-16x2-kinetics400"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VideoPrism",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "base about 100M-class (ViT-B); large variants exist",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Foundational video encoder (JAX/Flax) with video-text variants for classification, retrieval and captioning probes.",
+     "good_at": "Apache-2.0 general-purpose encoder with video-text alignment; actively updated (November 2026).",
+     "weak_at": "JAX-first; fewer ready-made classifiers than the Hugging Face ecosystem.",
+     "people_say": "A commenter complains that the VideoPrism models are internal to Google, with no weights or API released. A GitHub issue asks the team to publish the models on Hugging Face.",
+     "links": {
+      "hf": "https://huggingface.co/google/videoprism-base-f16r288",
+      "repo": "https://github.com/google-deepmind/videoprism"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40308606",
+      "https://github.com/google-deepmind/videoprism/issues/10"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "InternVideo2 (1B)",
+     "org": "OpenGVLab (Shanghai AI Lab)",
+     "kind": "neural-model",
+     "params": "1B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (gated on the Hub)",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "Video foundation model family with 1B video-text encoder for recognition, retrieval and as the vision tower of VideoChat-Flash.",
+     "good_at": "Strong general video representation; Apache-2.0 repo, actively touched in 2026.",
+     "weak_at": "Gated weights; custom code; bigger than classic classifiers.",
+     "people_say": "A user found the InternVideo2 Stage 2 1B checkpoint did not work well for zero-shot video-text retrieval out of the box and needed code edits to load. Others ask for guidance on feature extraction from raw video, finetuned 1B retrieval results, and why the CLIP variant was not used for temporal grounding.",
+     "links": {
+      "hf": "https://huggingface.co/OpenGVLab/InternVideo2-Stage2_1B-224p-f4",
+      "repo": "https://github.com/OpenGVLab/InternVideo"
+     },
+     "community_links": [
+      "https://github.com/OpenGVLab/InternVideo/issues/107",
+      "https://github.com/OpenGVLab/InternVideo/issues/182",
+      "https://github.com/OpenGVLab/InternVideo/issues/136",
+      "https://github.com/OpenGVLab/InternVideo/issues/129"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NVIDIA Cosmos-Embed1 (anomaly-detection head)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "1.2B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA Open Model License",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Video-text embedding model (448p) with a variant fine-tuned for video anomaly detection.",
+     "good_at": "Out-of-the-box anomaly scoring for camera feeds; embeddings for video search.",
+     "weak_at": "NVIDIA licence rather than OSI; GPU oriented.",
+     "people_say": "No substantial community threads found yet.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Cosmos-Embed1-448p-anomaly-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hiera",
+     "org": "Meta FAIR",
+     "kind": "neural-model",
+     "params": "28M (tiny) to 214M (large)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-05",
+     "status": "stale",
+     "does": "Simple hierarchical vision transformer with MAE-pretrained image and video (Kinetics) variants.",
+     "good_at": "Fast and small; good fine-tuning base.",
+     "weak_at": "Not updated since March 2024.",
+     "people_say": "Used as a backbone in other work (for example SAM 2); little direct discussion.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/hiera"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MMAction2",
+     "org": "OpenMMLab",
+     "kind": "library",
+     "params": "n/a (model zoo: TSN, TSM, SlowFast, VideoSwin, UniFormer, PoseC3D)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-07",
+     "status": "maintained",
+     "does": "Toolbox with training and inference for dozens of action-recognition, temporal-localisation and skeleton-based models.",
+     "good_at": "One place to train a small classifier on your own actions, including skeleton-based PoseC3D.",
+     "weak_at": "OpenMMLab dependency stack is fiddly; last push March 2026.",
+     "people_say": "5,000+ GitHub stars; the default research toolbox for non-LLM action recognition.",
+     "links": {
+      "repo": "https://github.com/open-mmlab/mmaction2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PySlowFast / PyTorchVideo",
+     "org": "Meta FAIR",
+     "kind": "library",
+     "params": "n/a (SlowFast, X3D, MViT; X3D-XS is about 3M)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-08",
+     "status": "maintained",
+     "does": "Reference codebases and Torch Hub model zoos for efficient video classifiers (X3D, SlowFast, MViT) with mobile-friendly variants.",
+     "good_at": "Tiny efficient classifiers (X3D) that run on CPU and phones; Apache-2.0 code.",
+     "weak_at": "Pretrained label sets are Kinetics-style; PyTorchVideo has seen sparse updates (last push October 2026).",
+     "people_say": "Referenced as the standard efficient baselines in later papers.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/pytorchvideo",
+      "home": "https://github.com/facebookresearch/SlowFast"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TSM (Temporal Shift Module)",
+     "org": "MIT HAN Lab",
+     "kind": "neural-model",
+     "params": "about 24M (ResNet-50)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2019-03",
+     "status": "stale",
+     "does": "Shifts part of the channels across time inside a 2D CNN to get video modelling at 2D cost, suited to edge devices.",
+     "good_at": "Very cheap online action recognition; MIT.",
+     "weak_at": "2019 accuracy; repo last updated mid-2024.",
+     "people_say": "Classic edge-video baseline; no recent threads.",
+     "links": {
+      "repo": "https://github.com/mit-han-lab/temporal-shift-module"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MediaPipe pose / holistic + rule or small classifier",
+     "org": "Google",
+     "kind": "library",
+     "params": "about 3M to 7M (pose landmarker)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-06",
+     "status": "active",
+     "does": "Real-time body, hand and face landmark detection; feeding landmark sequences into a hand-written rule (angle thresholds) or small classifier gives fall, squat, gesture and exercise-rep recognition.",
+     "good_at": "Runs at full frame rate on phones, browsers and CPUs; privacy-friendly (skeletons, not pixels); Apache-2.0; active (December 2026).",
+     "weak_at": "Single-person oriented; no object context; rules need tuning per camera angle.",
+     "people_say": "38k GitHub stars; the default route for lightweight fitness and fall-detection projects.",
+     "links": {
+      "repo": "https://github.com/google-ai-edge/mediapipe"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenPose",
+     "org": "CMU Perceptual Computing Lab",
+     "kind": "neural-model",
+     "params": "about 25M-class",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "academic / non-commercial (commercial use needs a paid licence)",
+     "released": "2017-04",
+     "status": "superseded",
+     "does": "Multi-person 2D pose keypoint detector long used as the first stage of skeleton-based action recognition.",
+     "good_at": "Multi-person, whole-body keypoints; huge historical footprint.",
+     "weak_at": "Non-commercial licence; heavier and slower than MediaPipe or RTMPose; repo last pushed August 2024.",
+     "people_say": "34k GitHub stars but largely replaced in new projects by MediaPipe and MMPose.",
+     "links": {
+      "repo": "https://github.com/CMU-Perceptual-Computing-Lab/openpose"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Frigate NVR",
+     "org": "Blake Blackshear (community)",
+     "kind": "tool-app",
+     "params": "n/a (runs YOLO-class detectors on Coral/OpenVINO/TensorRT)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2019-01",
+     "status": "active",
+     "does": "Self-hosted network video recorder with real-time object detection and motion zones; events such as person, car or package are the practical 'action' layer for many home setups, with optional generative descriptions.",
+     "good_at": "Turns camera streams into timed events locally, with accelerator support; huge community.",
+     "weak_at": "Detects objects and motion, not fine-grained actions; you add pose or a VLM for that.",
+     "people_say": "38k GitHub stars and active daily (last push December 2026); the usual starting point for local camera analytics.",
+     "links": {
+      "repo": "https://github.com/blakeblackshear/frigate"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Frame differencing and optical flow (OpenCV)",
+     "org": "OpenCV",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Background subtraction (MOG2/KNN), frame differencing, Farneback or Lucas-Kanade optical flow to detect that motion happened, where and how fast; older systems fed dense-trajectory features into an SVM.",
+     "good_at": "Runs on microcontrollers and old Raspberry Pis; no training needed for 'something moved' triggers.",
+     "weak_at": "Cannot name an action; shadows, light changes and trees cause false motion.",
+     "people_say": "Still the cheap first stage in front of neural detectors, as in Frigate's motion detection.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VideoMamba",
+     "org": "OpenGVLab",
+     "kind": "neural-model",
+     "params": "~74M (tiny/small/middle variants)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "State-space-model video backbone for action recognition with linear cost in frame count.",
+     "good_at": "Longer clips at modest memory; Kinetics and Something-Something style classification.",
+     "weak_at": "Fewer ready-made fine-tunes and tooling than VideoMAE; research code.",
+     "people_say": "No practitioner threads read in this pass; it appears mainly as a research baseline.",
+     "links": {
+      "hf": "https://huggingface.co/OpenGVLab/VideoMamba",
+      "paper": "https://arxiv.org/abs/2403.06977"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "facebookresearch/vjepa2 and google-deepmind/videoprism releases",
+    "Hugging Face models tagged video-classification (sorted by recent)",
+    "MCG-NJU and OpenGVLab orgs",
+    "open-mmlab/mmaction2 and mmpose",
+    "Frigate and Home Assistant communities for edge action recognition"
+   ],
+   "gap": "No small, permissively licensed, open-vocabulary action detector that gives start and end times on a live stream; most classifier weights are non-commercial and tied to Kinetics label sets; small video LLMs are now the stop-gap but are heavier."
+  },
+  {
+   "name": "Video question answering (small video LLMs)",
+   "does": "Takes a video (and sometimes its soundtrack) plus a text question and answers in words, by sampling frames into a small vision-language model.",
+   "uses": [
+    "Summarising camera, meeting or lecture recordings",
+    "Searching a video library in plain language",
+    "Describing what happened in a clip for alerts",
+    "Robotics and egocentric video reasoning"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "General small vision-language models now take video natively: Qwen3-VL and Qwen3.5 (0.8B to 9B, Apache-2.0), Gemma 4 E2B/E4B/12B (Apache-2.0, video plus audio), SmolVLM2 (256M, 500M, 2.2B), InternVL3.5, MiniCPM-V 4.5 and Molmo2 (open data, video pointing and tracking). Specialist video models add token compression for long video (VideoChat-Flash, VideoLLaMA3), streaming and proactive replies (VideoChat3, MOSS-VL-Realtime) and audio-visual input (Tencent's WeMM-Video, released the same week as this research). llama.cpp merged video input in June 2026 by shelling out to ffmpeg, which finally gives a simple local route (a known gotcha: MP4 files whose index atom is at the end silently yield zero frames). Everything samples sparse frames, so fast or fine-grained events are missed, and models are trusted for gist, not exact timing or counting. Memory is dominated by the number of frames, not the model weights.",
+   "entries": [
+    {
+     "name": "SmolVLM2 (256M / 500M / 2.2B video)",
+     "org": "Hugging Face",
+     "kind": "neural-model",
+     "params": "256M / 500M / 2.2B",
+     "footprint_gb": 1.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "The smallest video-capable VLMs: video, multi-image and text input with the 500M model needing about 1.8 GB of GPU RAM for video inference. MLX, GGUF and ONNX builds exist.",
+     "good_at": "Tiny footprint and many runtimes; fine for 'what is happening in this clip' on laptops and phones; ngxson's real-time webcam demo runs it through llama.cpp.",
+     "weak_at": "Short, shallow answers; weaker than 4B+ models on long videos and reasoning; its own fine-tuning notebooks have open 'broken' issues.",
+     "people_say": "A Hacker News post on the real-time webcam demo and several local-video guides name it the lightest laptop option, while noting it ranks low on video leaderboards. GitHub issues show users struggling with the video fine-tuning notebooks (#79, #82).",
+     "links": {
+      "hf": "https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+      "repo": "https://github.com/huggingface/smollm"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43974939",
+      "https://github.com/huggingface/smollm/issues/79",
+      "https://github.com/huggingface/smollm/issues/82",
+      "https://tinyweights.dev/posts/best-local-vision-language-models-2026/"
+     ]
+    },
+    {
+     "name": "Qwen3-VL (2B / 4B / 8B)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "2.1B / 4.4B / 8.8B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "Dense vision-language family with native video input, timestamp-aware reasoning and long-video context; GGUF/MLX builds and Ollama support make the small sizes the common local choice.",
+     "good_at": "Strong all-round small VLM including OCR, grounding and video; Apache-2.0; heavily used locally.",
+     "weak_at": "Frame budget still limits long clips on small cards; one user reports it knows which GUI element to click but returns inaccurate pixel coordinates.",
+     "people_say": "The Hacker News launch thread is full of praise (one commenter's first tests suggested the multimodal claims hold up), one commenter uses the 30B variant locally daily for OCR and classification, and the two-hour-video article drew requests for a free 'summarise this video' recipe. Local-video search projects built on it already exist.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct",
+      "repo": "https://github.com/QwenLM/Qwen3-VL"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45352672",
+      "https://news.ycombinator.com/item?id=46094606"
+     ]
+    },
+    {
+     "name": "Qwen3.5 (0.8B / 2B / 4B / 9B)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "0.8B to 9B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Natively multimodal small models whose model card shows video_url input; the 0.8B and 2B sizes are among the smallest models that accept video at all.",
+     "good_at": "Smallest sizes run on phones and CPUs; huge adoption (millions of downloads); the base for RynnBrain and Fara agents.",
+     "weak_at": "Video is a feature of a general model, not a specialist, so long-video quality at 0.8B is limited.",
+     "people_say": "Users find the small Qwen3.5 models usable on everyday laptops and mini-PCs, but quality is limited. One reports the 0.8B model hallucinated a fact confidently, even with a verify prompt, and another says a 9B model on an NPU was slow and its answers could not be trusted. Larger MoE variants are reported running with CPU offload on used server hardware.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.5-4B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50681419",
+      "https://news.ycombinator.com/item?id=50604696",
+      "https://news.ycombinator.com/item?id=50611398"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Gemma 4 (E2B / E4B / 12B)",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "effective 2B / 4B / 12B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Open multimodal family whose card lists video understanding (frame sequences) and native audio on E2B, E4B and 12B; QAT q4_0 GGUF builds are official.",
+     "good_at": "Video plus audio in one small model; official quantised releases; Apache-2.0.",
+     "weak_at": "Video is handled as sampled frames with the same limits as other VLMs; audio-visual claims were not independently tested here.",
+     "people_say": "One commenter says a fine-tuning team trained a post-training model from Gemma 4 base models and found it a strong base for that recipe. Another mentions running self-hosted Gemma 4 in production for tool calling and evals.",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-4-E4B-it"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50690695",
+      "https://news.ycombinator.com/item?id=50718075"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LFM3-VL-2B",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "npu"
+     ],
+     "licence": "LFM Open License 1.0 (custom; see card)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "On-device vision-language model that is Liquid's first to accept video, sampling at 2 fps with 4 to 768 frames by default; GGUF available; also reads charts and app screens.",
+     "good_at": "Designed for phones and edge devices; native-resolution input.",
+     "weak_at": "Custom licence; card says not recommended for coding or complex reasoning; only a few weeks old.",
+     "people_say": "Users say LFM3-VL-2B is a very strong OCR model for its size and that its output format improves a lot after fine-tuning. One user found it gave better text-only answers than the LFM3-1.7B model, though they suspected a quantisation issue.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM3-VL-2B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50264926",
+      "https://news.ycombinator.com/item?id=50265767"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "WeMM-Video (2B / 4B / 9B, GGUF)",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "1B / 4B / 9B language models (about 3.3B / 5.6B / 10.5B total)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Bilingual Chinese/English omni-modal model that takes text, images, audio and video (with or without the soundtrack) and answers in text; Q4_K_M GGUF bundles of three files run on a native runtime, with CPU validated and CUDA optional.",
+     "good_at": "Audio and video together in a small local bundle; Apache-2.0.",
+     "weak_at": "Very new (uploaded 1 December 2026); needs its own runtime rather than stock llama.cpp; three GGUF files must stay on the same revision; no independent reports yet.",
+     "people_say": "Too new for community threads; the 35B-A3B sibling is larger than this catalogue's limit.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/WeMM-Video-2B-GGUF"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MiniCPM-V 4.5",
+     "org": "OpenBMB",
+     "kind": "neural-model",
+     "params": "8.7B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "8B vision-language model with strong video and high-resolution image handling, packaged with GGUF, Ollama and llama.cpp support for local use.",
+     "good_at": "Good OCR and video summaries at 8B with broad runtime support; actively updated in November 2026.",
+     "weak_at": "Larger than the 2B-class models; video token budget grows quickly.",
+     "people_say": "Users ask whether MiniCPM-V runs under Ollama and llama.cpp. For an earlier release, one user found the F16 GGUF gave worse output than the online demo. Another reports that with audio and video given together the model ignored the audio.",
+     "links": {
+      "hf": "https://huggingface.co/openbmb/MiniCPM-V-4_5",
+      "repo": "https://github.com/OpenBMB/MiniCPM-V"
+     },
+     "community_links": [
+      "https://github.com/OpenBMB/MiniCPM-V/issues/97",
+      "https://github.com/OpenBMB/MiniCPM-V/issues/447",
+      "https://github.com/OpenBMB/MiniCPM-V/issues/848"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "InternVL3.5 (1B to 8B)",
+     "org": "OpenGVLab",
+     "kind": "neural-model",
+     "params": "1B to 8B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Open VLM family with image, multi-image and video input; HF-native versions for transformers.",
+     "good_at": "Full size ladder from 1B to 8B; HF-native format.",
+     "weak_at": "Less aggressive video token compression than VideoChat-Flash.",
+     "people_say": "Commenters praise InternVL3.5 as a coherent vision-language model with sizes from 1B up, and a fine-tuning toolkit supports the InternVL-Chat line. Users ask for llama.cpp support and for training code, and report deployment errors with lmdeploy and vLLM. One LoRA finetune had loss stuck near 1 and produced blank output.",
+     "links": {
+      "hf": "https://huggingface.co/OpenGVLab/InternVL3_5-2B",
+      "repo": "https://github.com/OpenGVLab/InternVL"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45033159",
+      "https://github.com/OpenGVLab/InternVL/issues/522",
+      "https://github.com/OpenGVLab/InternVL/issues/1124",
+      "https://github.com/OpenGVLab/InternVL/issues/1173"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "VideoChat-Flash (2B / 7B)",
+     "org": "OpenGVLab",
+     "kind": "neural-model",
+     "params": "2.1B / 7B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (weights); MIT (repo)",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Video LLM using hierarchical token compression so long videos fit in small context; the 2B uses Qwen2.5 with a 448-pixel InternVideo2-style encoder.",
+     "good_at": "Long-video input at modest token cost; ICLR 2026 paper.",
+     "weak_at": "NVIDIA-oriented custom code; small user base (thousands of downloads).",
+     "people_say": "GitHub users mostly report problems running VideoChat-Flash: a transformers version mismatch in config_class, a tensor mismatch in multi-GPU training, evaluation that outputs only exclamation marks, and a finetuning error. Others ask how the NIAH results were reproduced.",
+     "links": {
+      "hf": "https://huggingface.co/OpenGVLab/VideoChat-Flash-Qwen2_5-2B_res448",
+      "repo": "https://github.com/OpenGVLab/VideoChat-Flash"
+     },
+     "community_links": [
+      "https://github.com/OpenGVLab/VideoChat-Flash/issues/8",
+      "https://github.com/OpenGVLab/VideoChat-Flash/issues/68",
+      "https://github.com/OpenGVLab/VideoChat-Flash/issues/20",
+      "https://github.com/OpenGVLab/VideoChat-Flash/issues/35"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "VideoChat3 (4B)",
+     "org": "MCG-NJU (Nanjing University)",
+     "kind": "neural-model",
+     "params": "4.5B",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Fully open video MLLM for general, long-form and streaming understanding; it can move between staying silent, standing by (giving the next frame a bigger visual budget) and responding.",
+     "good_at": "Proactive streaming behaviour; fully open recipe.",
+     "weak_at": "Only bf16 weights seen (about 9 GB); frame and context limits not stated on the card.",
+     "people_say": "Small but growing (32 likes); no community threads read.",
+     "links": {
+      "hf": "https://huggingface.co/MCG-NJU/VideoChat3-4B",
+      "paper": "https://arxiv.org/pdf/2607.14935"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "VideoLLaMA3 (2B / 7B)",
+     "org": "Alibaba DAMO Academy",
+     "kind": "neural-model",
+     "params": "2.0B / 8B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "stale",
+     "does": "Image and video VLM with frame-token reduction for long clips.",
+     "good_at": "Compact 2B model aimed at video.",
+     "weak_at": "Repo last updated August 2025; small downloads.",
+     "people_say": "No substantial community threads read.",
+     "links": {
+      "hf": "https://huggingface.co/DAMO-NLP-SG/VideoLLaMA3-2B",
+      "repo": "https://github.com/DAMO-NLP-SG/VideoLLaMA3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Molmo2 (4B / 8B)",
+     "org": "Allen Institute for AI",
+     "kind": "neural-model",
+     "params": "4B / 8B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Open-weights and open-data VLMs supporting image, multi-image and video understanding plus grounding; training sets include video captions, QA, pointing and tracking.",
+     "good_at": "Fully open data; video pointing and tracking datasets released.",
+     "weak_at": "No small GGUF builds seen; bf16 4B needs about 8 GB.",
+     "people_say": "Users describe Molmo2 as fully open, with training on public data, and as competitive with proprietary models on several benchmarks. One team is experimenting with it to analyse images for agents, finding it promising.",
+     "links": {
+      "hf": "https://huggingface.co/allenai/Molmo2-4B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46591384",
+      "https://news.ycombinator.com/item?id=46463632"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MOSS-VL-Realtime",
+     "org": "OpenMOSS",
+     "kind": "neural-model",
+     "params": "11B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Streaming video-language model that watches frames as they arrive, can answer at any timestamp, stay silent when nothing changes and revise earlier answers; 256K text context.",
+     "good_at": "True realtime/streaming behaviour with timestamped frames.",
+     "weak_at": "Bf16 weights (about 23 GB); fits 16 GB only if someone produces a 4-bit build, which was not seen; 8 GB figure is an estimate.",
+     "people_say": "Over 100 likes in weeks; no community reports read.",
+     "links": {
+      "hf": "https://huggingface.co/OpenMOSS-Team/MOSS-VL-Realtime",
+      "paper": "https://arxiv.org/pdf/2608.15045"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RynnBrain 1.1 (2B / 9B)",
+     "org": "Alibaba DAMO Academy",
+     "kind": "neural-model",
+     "params": "2.2B / 9B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Embodied-AI model on Qwen3.5 for egocentric video understanding, grounding, planning and navigation.",
+     "good_at": "Robotics-flavoured video reasoning in a 2B body.",
+     "weak_at": "Specialised for embodied scenes, not general web video; custom code.",
+     "people_say": "About 60k recent downloads of the 2B; community discussion not found.",
+     "links": {
+      "hf": "https://huggingface.co/Alibaba-DAMO-Academy/RynnBrain1.1-2B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Keye-VL-8B",
+     "org": "Kuaishou Kling",
+     "kind": "neural-model",
+     "params": "8.7B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Video-centric 8B VLM from a short-video company, tuned for video comprehension.",
+     "good_at": "Short-video content understanding.",
+     "weak_at": "Preview release; custom code.",
+     "people_say": "No substantial community threads read.",
+     "links": {
+      "hf": "https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LLaVA-Video / LLaVA-NeXT-Video (7B)",
+     "org": "LMMs-Lab / ByteDance",
+     "kind": "neural-model",
+     "params": "7B-8B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "superseded",
+     "does": "Earlier open video VLMs trained on synthetic video instruction data; the LLaVA-NeXT-Video HF-native version is still a common transformers example.",
+     "good_at": "Well documented and easy in transformers.",
+     "weak_at": "Outclassed by Qwen3-VL and Gemma 4 at the same size.",
+     "people_say": "Superseded in most guides.",
+     "links": {
+      "hf": "https://huggingface.co/lmms-lab/LLaVA-Video-7B-Qwen2",
+      "repo": "https://github.com/EvolvingLMMs-Lab/LLaVA-NeXT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Perception-LM 3B",
+     "org": "Meta FAIR",
+     "kind": "neural-model",
+     "params": "3.5B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "FAIR Noncommercial Research License (gated)",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Open research VLM trained with large human-annotated video data for fine-grained video question answering.",
+     "good_at": "Fine-grained video QA data and recipe.",
+     "weak_at": "Non-commercial, gated; limited community use.",
+     "people_say": "Very few downloads; mainly a research reference.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/Perception-LM-3B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 3n (E2B / E4B)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "5.4B raw / 2B effective (E2B)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "phone",
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Gemma terms (gated)",
+     "released": "2025-06",
+     "status": "superseded",
+     "does": "Mobile-first multimodal model that accepts image, video and audio; many MLX and GGUF community builds.",
+     "good_at": "Phone-friendly; widely quantised.",
+     "weak_at": "Superseded by Gemma 4; gated Gemma terms.",
+     "people_say": "Dozens of conversions on the Hub show how widely it was run locally.",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-3n-E2B-it"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ffmpeg / PySceneDetect frame sampling + local VLM or ASR",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "BSD-3-Clause (PySceneDetect); ffmpeg is LGPL/GPL",
+     "released": "2014-06",
+     "status": "active",
+     "does": "Classical shot-boundary and keyframe detection that reduces a video to a few key frames before captioning, or to a transcript from speech-to-text, so a tiny model can answer from text.",
+     "good_at": "Makes any small VLM scale to hour-long video; cheap and deterministic.",
+     "weak_at": "Misses actions between key frames; transcripts miss silent events.",
+     "people_say": "llama.cpp's own video support shells out to ffmpeg for decoding rather than bundling it, and a Hacker News post describes summarising videos with local models via keyframes.",
+     "links": {
+      "repo": "https://github.com/Breakthrough/PySceneDetect"
+     },
+     "community_links": [
+      "https://www.karanbirsingh.com/understanding-video/index.html",
+      "https://github.com/ggml-org/llama.cpp/pull/24269",
+      "https://github.com/ggml-org/llama.cpp/issues/24394"
+     ]
+    },
+    {
+     "name": "LLaVA-OneVision-1.5 (4B / 8B)",
+     "org": "lmms-lab",
+     "kind": "neural-model",
+     "params": "4.7B / 8.5B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Fully open image and video VLM family with open training data and recipe.",
+     "good_at": "Open data and reproducible training; handles images and video clips; 4B fits in about 6 GB quantised.",
+     "weak_at": "Custom code needed in transformers; fewer GGUF builds than Qwen.",
+     "people_say": "Hub downloads (370K for 8B) show it is used, but I read no forum threads about it.",
+     "links": {
+      "hf": "https://huggingface.co/lmms-lab/LLaVA-OneVision-1.5-8B-Instruct",
+      "paper": "https://arxiv.org/abs/2509.23661"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kimi-VL-A3B (Instruct / Thinking)",
+     "org": "Moonshot AI",
+     "kind": "neural-model",
+     "params": "16.4B total MoE, ~3B active",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Mixture-of-experts vision-language model that activates only about 3B parameters per token; tagged for video, long context and screen agents.",
+     "good_at": "Fast generation for its quality because few parameters are active; long context; MIT licence.",
+     "weak_at": "All 16B weights must be in memory, so quantised it needs around 10 GB; custom code.",
+     "people_say": "A WebGPU GGUF demo space exists, showing people run it in-browser; no forum thread read.",
+     "links": {
+      "hf": "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct",
+      "paper": "https://arxiv.org/abs/2504.07491"
+     },
+     "community_links": []
+    },
+    {
+     "name": "InternVideo2.5 Chat (8B)",
+     "org": "OpenGVLab",
+     "kind": "neural-model",
+     "params": "8.4B",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Long-video chat model with a video-text-to-text pipeline tag; built on InternVL.",
+     "good_at": "Long-video question answering and temporal grounding.",
+     "weak_at": "8B bf16 does not fit 16 GB comfortably; needs quantising.",
+     "people_say": "Several community Spaces (crowd analysis, sign language) build on it.",
+     "links": {
+      "hf": "https://huggingface.co/OpenGVLab/InternVideo2_5_Chat_8B",
+      "paper": "https://arxiv.org/abs/2501.12386"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Tarsier2 (7B)",
+     "org": "ByteDance / omni-research",
+     "kind": "neural-model",
+     "params": "8.3B",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (gated download)",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Video captioning and description model focused on detailed, accurate video descriptions.",
+     "good_at": "Detailed video captions.",
+     "weak_at": "Gated on Hugging Face; narrow focus on description.",
+     "people_say": "Heavily downloaded (about 0.9M) but I read no forum thread.",
+     "links": {
+      "hf": "https://huggingface.co/omni-research/Tarsier2-7b-0115",
+      "paper": "https://arxiv.org/abs/2501.07888"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Qwen2.5-VL-3B",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "3.8B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Qwen RESEARCH LICENSE (3B is not Apache-2.0; Hub metadata did not state one)",
+     "released": "2025-04",
+     "status": "superseded",
+     "does": "Earlier small Qwen VLM that takes images and video; still the base of many GUI and video fine-tunes.",
+     "good_at": "Wide tooling support and many fine-tunes (UI-TARS, OpenCUA are built on the 7B sibling).",
+     "weak_at": "Superseded by Qwen3-VL and Qwen3.5.",
+     "people_say": "Used as the base for many specialist fine-tunes; 100M+ downloads.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Hugging Face video-text-to-text listing",
+    "ggml-org/llama.cpp mtmd video issues and PRs",
+    "Qwen, OpenGVLab, DAMO-NLP-SG, Tencent and Liquid AI orgs",
+    "ngxson (llama.cpp multimodal) and huggingface/smollm",
+    "r/LocalLLaMA (not readable from this research tool)"
+   ],
+   "gap": "No small model reliably handles fine-grained timing, counting or hour-long video within 16 GB; streaming/proactive models above 8B lack quantised builds; independent local tests of the brand-new WeMM-Video and LFM3-VL are still missing."
+  },
+  {
+   "name": "Screen and GUI parsing",
+   "does": "Reads a screenshot and returns the clickable parts (buttons, fields, icons, text) as boxes and labels, or goes further and returns the pixel to click for an instruction.",
+   "uses": [
+    "Computer-use and browser agents",
+    "UI test automation",
+    "Accessibility tools and screen readers",
+    "Turning screens into structured data for a language model"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two designs coexist. Parsers (OmniParser, IBM's ScreenParser, classic UIED) detect elements and label them so a separate language model can decide what to do. End-to-end grounding or agent VLMs (UI-TARS-1.5, Holo1.5, GUI-Actor, ShowUI, OS-Atlas, UGround, UI-Venus, MAI-UI, Microsoft's Fara1.5) take a screenshot and an instruction and output coordinates or actions directly; in the last year the best of these are 2B to 9B and fit a consumer GPU. Microsoft retrained OmniParser's icon detector in July 2026 and re-licensed it MIT, removing its old AGPL (Ultralytics) catch. Practitioners say general VLMs know what to click but often miss the exact pixel, which is why grounding-tuned models exist, and OmniParser users report setup and speed problems on Mac CPUs. The non-neural alternatives are still strong: OS accessibility trees give exact elements for free where apps expose them, and OCR (Tesseract, PaddleOCR) handles text.",
+   "entries": [
+    {
+     "name": "OmniParser (V2 / V3 detector)",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "YOLOv9-E detector plus Florence-2-based captioner (about 0.25B)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT (icon detector v3 and caption models); older Ultralytics detectors AGPL-3.0",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "Pure-vision screen parser: finds interactable regions, captions them with a small vision model, adds OCR text, and returns a structured element list that any LLM can reason over; OmniTool wires it to a Windows 11 VM.",
+     "good_at": "Turns any screenshot into a labelled list for a text-only or tool-calling LLM; small enough for a laptop GPU; the repo now states MIT for both detector and captioner.",
+     "weak_at": "Slow on CPU (users on M3 Macs waited hours); Chinese OCR errors and install snags (PaddleOCR pins, Florence-2 fix); the pipeline needs a separate reasoning model.",
+     "people_say": "The two Hacker News launch threads were warm but practical. GitHub issues are mostly install and speed: several users report no output on a MacBook M3 and one on Windows says they waited 12 hours, while OmniTool VM boot problems dominate the comment counts.",
+     "links": {
+      "repo": "https://github.com/microsoft/OmniParser",
+      "hf": "https://huggingface.co/microsoft/OmniParser-v2.0",
+      "home": "https://microsoft.github.io/OmniParser/",
+      "paper": "https://arxiv.org/abs/2408.00203"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43061423",
+      "https://news.ycombinator.com/item?id=41948433",
+      "https://github.com/microsoft/OmniParser/issues/187",
+      "https://github.com/microsoft/OmniParser/issues/27"
+     ]
+    },
+    {
+     "name": "ScreenParser (docling-project)",
+     "org": "IBM Research and ETH Zurich",
+     "kind": "neural-model",
+     "params": "about 25M (YOLO11-L)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 on the card (built on Ultralytics YOLO11, normally AGPL-3.0 - check)",
+     "released": "2026-02",
+     "status": "active",
+     "does": "YOLO11-L detector with 55 UI element classes (button, navigation bar, table, chart, text input and more) trained at 1280 px on over a million web screenshots (ScreenParse v2).",
+     "good_at": "Dense, many-class element detection for web pages with an open dataset behind it.",
+     "weak_at": "Web-centric, not mobile or desktop apps; licence statement versus YOLO11 base needs checking.",
+     "people_say": "Small adoption so far (about a thousand downloads); no community threads found.",
+     "links": {
+      "hf": "https://huggingface.co/docling-project/ScreenParser",
+      "paper": "https://arxiv.org/abs/2602.14276"
+     },
+     "community_links": []
+    },
+    {
+     "name": "advnt-screen-parser",
+     "org": "arthuryeti",
+     "kind": "neural-model",
+     "params": "unknown (object detector)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Object-detection model for screen elements uploaded in late November 2026.",
+     "good_at": "Another open detector option.",
+     "weak_at": "No documented training data or evaluation was read; AGPL; zero downloads at time of research.",
+     "people_say": "Brand new; no discussion.",
+     "links": {
+      "hf": "https://huggingface.co/arthuryeti/advnt-screen-parser"
+     },
+     "community_links": []
+    },
+    {
+     "name": "UI-TARS-1.5 (7B) and UI-TARS 2B-SFT",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "8.3B (7B) / 2.4B (2B)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Native GUI agent VLM that reads a screenshot and emits grounded actions with its own reasoning; the 7B is the most downloaded open GUI model, with GGUF builds, and a desktop app exists.",
+     "good_at": "Strong open baseline for both grounding and multi-step agent control; 7B quantises to about 5 GB; Apache-2.0.",
+     "weak_at": "Repos archived in 2026, so no further updates; later models such as Holo1.5 and UI-Venus report stronger grounding.",
+     "people_say": "Over 600 likes and 228k recent downloads for the 7B. Comparison papers use it as the small open baseline against newer grounding models such as GUI-Actor and Holo1.5.",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B",
+      "repo": "https://github.com/bytedance/UI-TARS",
+      "home": "https://seed-tars.com/1.5/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43719311",
+      "https://news.ycombinator.com/item?id=42806473"
+     ]
+    },
+    {
+     "name": "Holo1.5 (3B / 7B)",
+     "org": "H Company",
+     "kind": "neural-model",
+     "params": "3.8B / 8.3B (72B also exists but is too large)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "7B Apache-2.0; 3B inherits the Qwen research licence; 72B non-commercial",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "Qwen2.5-VL-based models specialised in UI localisation and UI question answering across web, desktop and mobile, aimed at computer-use agents such as Surfer-H.",
+     "good_at": "Accurate element localisation for its size; 7B is fully Apache-2.0.",
+     "weak_at": "Licences differ by size; smaller community than UI-TARS.",
+     "people_say": "Hacker News post at release; the 7B appears in grounding comparison papers alongside UI-TARS-1.5-7B.",
+     "links": {
+      "hf": "https://huggingface.co/Hcompany/Holo1.5-7B",
+      "repo": "https://github.com/hcompai/hai-cookbook"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45247631"
+     ]
+    },
+    {
+     "name": "GUI-Actor (2B / 3B / 7B)",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "2B / 3.8B / 8.4B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Coordinate-free GUI grounding: instead of generating pixel numbers, an attention head points at the target region; a 2B verifier model re-checks candidates.",
+     "good_at": "Avoids the pixel-coordinate errors that plague generic VLMs; MIT; sizes from 2B.",
+     "weak_at": "Grounding only (no agent loop); needs Qwen2-VL/2.5-VL runtime.",
+     "people_say": "A 2026 grounding paper lists it as a coordinate-free specialist compared with UI-TARS-1.5-7B; no practitioner threads read.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/GUI-Actor-3B-Qwen2.5-VL",
+      "repo": "https://github.com/microsoft/GUI-Actor"
+     },
+     "community_links": [
+      "https://arxiv.org/pdf/2610.05185"
+     ]
+    },
+    {
+     "name": "ShowUI-2B",
+     "org": "Show Lab (NUS)",
+     "kind": "neural-model",
+     "params": "2B (Qwen2-VL base)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "CVPR 2025 vision-language-action model for GUI agents with UI-guided token selection to cut compute; Q4 GGUF builds exist.",
+     "good_at": "Very small and fast for grounding and navigation on web and mobile screens.",
+     "weak_at": "Older than 2026 releases; MIT.",
+     "people_say": "Reproduction reports are mostly negative: evaluation on Mind2Web and AITW scores come out well below the reported figures, with many format-wrong warnings. A GGUF build on Hugging Face inference endpoints produced odd output, and the test notebook hit a runtime error in generate.",
+     "links": {
+      "hf": "https://huggingface.co/showlab/ShowUI-2B",
+      "repo": "https://github.com/showlab/ShowUI"
+     },
+     "community_links": [
+      "https://github.com/showlab/ShowUI/issues/65",
+      "https://github.com/showlab/ShowUI/issues/68",
+      "https://github.com/showlab/ShowUI/issues/51",
+      "https://github.com/showlab/ShowUI/issues/43"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OS-Atlas (4B / 7B)",
+     "org": "OS-Copilot (Shanghai AI Lab)",
+     "kind": "neural-model",
+     "params": "4.1B / 8.3B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "Foundation action models for GUI grounding across web, desktop and mobile, trained on a large cross-platform element dataset.",
+     "good_at": "Multi-platform grounding data and recipe.",
+     "weak_at": "Repo last pushed April 2025; superseded by newer grounding models.",
+     "people_say": "Mostly cited in later comparison papers.",
+     "links": {
+      "hf": "https://huggingface.co/OS-Copilot/OS-Atlas-Base-7B",
+      "repo": "https://github.com/OS-Copilot/OS-Atlas"
+     },
+     "community_links": []
+    },
+    {
+     "name": "UGround-V1 (2B / 7B)",
+     "org": "OSU NLP Group",
+     "kind": "neural-model",
+     "params": "2.2B / 8.3B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "stale",
+     "does": "Universal visual grounding model that converts a text description of a screen element into its coordinates, used with a separate planner LLM.",
+     "good_at": "Pairs with any planner model; GGUF builds exist.",
+     "weak_at": "Grounding only; older.",
+     "people_say": "Referenced in agent papers; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/osunlp/UGround-V1-2B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "UI-Venus 1.5 (2B / 8B) and UI-Venus-2 (9B)",
+     "org": "inclusionAI (Ant Group)",
+     "kind": "neural-model",
+     "params": "2.4B to 9B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "End-to-end GUI agent family covering grounding and navigation, with dense 2B/8B, a 30B-A3B MoE and a newer 9B with bartowski GGUF builds.",
+     "good_at": "Recent, claims state-of-the-art grounding for its size class; small 2B member.",
+     "weak_at": "The 30B-A3B member exceeds the size limit; vendor benchmark claims only.",
+     "people_say": "Users report that the 7B Navi variant formats actions less consistently than the 72B version, and some struggle to reproduce the paper's AndroidControl scores. Others ask whether the models cover desktop actions, since the action space looks mobile-only.",
+     "links": {
+      "hf": "https://huggingface.co/inclusionAI/UI-Venus-1.5-2B",
+      "repo": "https://github.com/inclusionAI/UI-Venus"
+     },
+     "community_links": [
+      "https://github.com/inclusionAI/UI-Venus/issues/17",
+      "https://github.com/inclusionAI/UI-Venus/issues/9",
+      "https://github.com/inclusionAI/UI-Venus/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MAI-UI (2B / 8B)",
+     "org": "Alibaba Tongyi",
+     "kind": "neural-model",
+     "params": "2.1B / 8.8B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Foundation GUI agents that add user interaction and MCP tool calls to navigation and use a device-cloud routing design; 32B and 235B siblings exist but are too large.",
+     "good_at": "Agent loop plus grounding; served with vLLM; GGUF builds.",
+     "weak_at": "Training and deployment pipeline is heavy; community validation is light.",
+     "people_say": "Nearly 200 Hub likes for the 8B.",
+     "links": {
+      "hf": "https://huggingface.co/Tongyi-MAI/MAI-UI-8B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Fara1.5 (4B / 9B)",
+     "org": "Microsoft Research",
+     "kind": "neural-model",
+     "params": "4B / 9.4B (27B also exists but is too large)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Vision-only web computer-use agent fine-tuned from Qwen3.5; it reads browser screenshots and emits click, type, scroll and search tool calls, and is trained to stop and ask before payments, sign-ins or other irreversible steps.",
+     "good_at": "End-to-end web tasks from screenshots alone; MIT; small models with GGUF builds.",
+     "weak_at": "Must be used with Microsoft's harness (Magentic-Lite or the fara CLI); web-browser focused.",
+     "people_say": "Windows users have hit problems running it, including a headful launch that tried to start Xvfb and a vllm dependency that failed to build; fixes for the Windows path were merged. One commenter reports a GGUF build of the model running well in a third-party chat app.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/Fara1.5-9B",
+      "repo": "https://github.com/microsoft/fara"
+     },
+     "community_links": [
+      "https://github.com/microsoft/fara/pull/19",
+      "https://github.com/microsoft/fara/pull/40",
+      "https://github.com/microsoft/fara/issues/21",
+      "https://github.com/microsoft/fara/issues/86"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AgentCPM-GUI (8B)",
+     "org": "OpenBMB",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "On-device GUI agent for operating Android apps, tuned with reinforcement fine-tuning for efficient task execution.",
+     "good_at": "Mobile app control with compact action outputs.",
+     "weak_at": "Android-focused; 8B is heavy for actual phones.",
+     "people_say": "Users report install trouble, with the DeepSpeed build failing, and the stack does not support Apple Silicon Macs. Training users see an RFT run stall at low GPU utilization, and others note that the thought text sometimes disagrees with the predicted tap point.",
+     "links": {
+      "repo": "https://github.com/OpenBMB/AgentCPM-GUI"
+     },
+     "community_links": [
+      "https://github.com/OpenBMB/AgentCPM-GUI/issues/26",
+      "https://github.com/OpenBMB/AgentCPM-GUI/issues/7",
+      "https://github.com/OpenBMB/AgentCPM-GUI/issues/64",
+      "https://github.com/OpenBMB/AgentCPM-GUI/issues/6"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Qwen3-VL as a general screen reader",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "2B to 8B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "General multimodal model that people use out of the box to describe screens and suggest the next action; for a locally hosted agent it is the usual fallback when no GUI-tuned model is installed.",
+     "good_at": "Reads screens, tables and small text well and understands instructions.",
+     "weak_at": "Pixel-exact click coordinates are unreliable without grounding-specific tuning.",
+     "people_say": "A Hacker News user uploading Citrix screenshots says it knows what to click but struggles to return accurate pixel coordinates.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46094606"
+     ]
+    },
+    {
+     "name": "UIED (UI Element Detection)",
+     "org": "Mulong Xie",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-02",
+     "status": "stale",
+     "does": "Detects GUI elements with old-fashioned computer vision (edge and connected-component analysis plus text detection) rather than a neural detector.",
+     "good_at": "No GPU or training; deterministic boxes on clean UIs.",
+     "weak_at": "Struggles with gradients, images and dark-mode themes; unmaintained since 2023.",
+     "people_say": "Cited as a pre-neural baseline in later GUI work.",
+     "links": {
+      "repo": "https://github.com/MulongXie/UIED"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OS accessibility trees (AT-SPI, UI Automation, AXUIElement)",
+     "org": "OS vendors",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "built into the OS",
+     "released": "unknown",
+     "status": "active",
+     "does": "Operating-system APIs that expose the real element tree (role, name, state, bounds) of an app without looking at pixels.",
+     "good_at": "Exact, cheap and reliable where an app implements it; no model needed.",
+     "weak_at": "Games, canvases, remote desktops and Electron apps often expose little; trees can be huge.",
+     "people_say": "Agent builders combine it with vision parsing because pure-vision models misread small controls.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "PaddleOCR / Tesseract (text layer)",
+     "org": "PaddlePaddle / Tesseract community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2014-08",
+     "status": "active",
+     "does": "OCR engines that supply the text and boxes in most screen-parsing pipelines, including OmniParser.",
+     "good_at": "Fast, accurate text extraction; 100+ languages in PaddleOCR; Apache-2.0.",
+     "weak_at": "Do not understand icons or layout; Chinese edge cases and version pinning cause issues in OmniParser.",
+     "people_say": "PaddleOCR (about 94k GitHub stars) and Tesseract (about 78k) are the defaults; OmniParser contributors had to patch PaddleOCR 2.9+ argument changes.",
+     "links": {
+      "repo": "https://github.com/PaddlePaddle/PaddleOCR",
+      "home": "https://github.com/tesseract-ocr/tesseract"
+     },
+     "community_links": [
+      "https://github.com/microsoft/OmniParser/pull/349"
+     ]
+    },
+    {
+     "name": "OpenCUA-7B",
+     "org": "XLANG Lab (HKU)",
+     "kind": "neural-model",
+     "params": "8.3B",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Open computer-use agent and GUI grounding model fine-tuned from Qwen2.5-VL-7B on the AgentNet dataset.",
+     "good_at": "Open data and recipe; grounding plus action planning.",
+     "weak_at": "Needs quantising for 16 GB; custom code.",
+     "people_say": "About 460K downloads; no forum thread read.",
+     "links": {
+      "hf": "https://huggingface.co/xlangai/OpenCUA-7B",
+      "paper": "https://arxiv.org/abs/2508.09123"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Magma-8B",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "8.9B",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Multimodal agent foundation model for UI navigation and robot manipulation, using set-of-mark and trace-of-mark prompting.",
+     "good_at": "UI action prediction and robotics in one model.",
+     "weak_at": "Older than the UI-TARS and Qwen3-VL family; custom code.",
+     "people_say": "Several community UI-agent Spaces use it alongside OmniParser.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/Magma-8B",
+      "paper": "https://arxiv.org/abs/2502.13130"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CogAgent-9B (20241220)",
+     "org": "Zhipu AI (zai-org)",
+     "kind": "neural-model",
+     "params": "13.9B listed on the Hub",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Custom (other)",
+     "released": "2024-12",
+     "status": "stale",
+     "does": "GUI agent VLM built on GLM-4V-9B that reads screenshots and emits actions.",
+     "good_at": "Bilingual English and Chinese GUI tasks.",
+     "weak_at": "Non-standard licence; older; the Hub shows 13.9B stored parameters so it needs quantising.",
+     "people_say": "Low download count (about 18K) next to UI-TARS, which suggests most people moved on.",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/cogagent-9b-20241220",
+      "paper": "https://arxiv.org/abs/2312.08914"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Florence-2 (base 0.23B / large 0.77B)",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "231M / 770M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Small vision foundation model for captioning, detection and grounding; the OmniParser captioner is a fine-tune of it.",
+     "good_at": "Tiny, fast, MIT; good starting point for UI-element captioning or detection fine-tunes.",
+     "weak_at": "Not a GUI agent by itself; needs fine-tuning for screens.",
+     "people_say": "Practitioners praise Florence-2 as surprisingly capable for its size and easy to fine-tune for a specific document type. One commenter found its captions more descriptive than LLaVA's, while another notes the base model is small enough for a browser demo but not very smart.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/Florence-2-base",
+      "paper": "https://arxiv.org/abs/2311.06242"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42978179",
+      "https://news.ycombinator.com/item?id=41774036",
+      "https://news.ycombinator.com/item?id=47659383"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "microsoft/OmniParser releases",
+    "Hugging Face image-text-to-text models tagged GUI or computer-use",
+    "ScreenSpot-Pro and OSWorld-G leaderboards (for new model names only)",
+    "ByteDance Seed, H Company, inclusionAI, Tongyi and Microsoft Research orgs",
+    "docling-project/screenparse dataset"
+   ],
+   "gap": "No small permissively licensed model gives pixel-accurate grounding on desktop apps with tiny icons; OmniParser-style parsers still need a separate planner; speed on CPU-only machines is poor."
+  },
+  {
+   "name": "Image-to-3D (single object)",
+   "does": "Turns one photo of an object into a 3D mesh (sometimes with textures or PBR materials) that can be used in a game engine, a 3D printer or an AR viewer.",
+   "uses": [
+    "Game props and indie assets",
+    "3D printing from a single picture",
+    "AR product views",
+    "Concept-art to blockout meshes"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Microsoft's TRELLIS family (v1 and the 4B TRELLIS.2, MIT) and Tencent's Hunyuan3D (2.0, 2mini, 2.1; licence excludes the EU, UK and South Korea) lead the open field, with TripoSR, TripoSG, Step1X-3D, Stable Fast 3D/SPAR3D and InstantMesh as older or lighter alternatives. The official TRELLIS.2 README asks for a 24 GB NVIDIA card, but the 2026 GGML ports (trellis.cpp, trellis2cpp, Pixal3D GGUFs) run it on 16 GB CUDA/Vulkan/ROCm cards, and an M-series Mac at under 6 GB peak at low resolution, so it now fits this catalogue; Hunyuan3D-2.1 needs about 10 GB for shape and 29 GB with texture, so only shape-only and low-VRAM modes qualify. TencentARC's Pixal3D (SIGGRAPH 2026, MIT) is the newest entrant. Meta's SAM 3D Objects (mask-prompted, gated) needs 32 GB and is out of scope. Quality opinions are mixed: some users find open models still behind commercial services such as Meshy and clean-up in Blender is expected; textures and topology are the weak points.",
+   "entries": [
+    {
+     "name": "TRELLIS.2 (4B)",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "4B (three flow transformers about 1.3B each)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT (weights and code; dependencies such as nvdiffrast carry NVIDIA licences, RMBG-2.0 and DINOv3 their own terms)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Native structured-latent image-to-3D model producing textured meshes with PBR material maps at up to 1024-cube resolution. Official code is CUDA-only and wants 24 GB; GGML ports and quantised weights bring it to 16 GB cards and Macs.",
+     "good_at": "Best open detail and PBR output of the permissively licensed models; measured as light as about 8.7 GiB peak on an AMD unified-memory system at a 40k-face budget; strong community (13k stars).",
+     "weak_at": "Official path needs a 24 GB+ NVIDIA GPU and fails on bf16 or Windows in places; dependency licences complicate commercial use; peak memory varies by input.",
+     "people_say": "GitHub issues are full of Windows install steps, CUDA 13/RTX 5090 problems and requests for non-CUDA backends; one asks whether nvdiffrast's NVIDIA licence blocks commercial use. A Japanese benchmark on an AMD Ryzen AI Max system found it faster and about three times lighter than Hunyuan3D-2.1 at 40k faces but one input failed at 1M faces. On Hacker News one user called TRELLIS 'in the useless tier' next to Meshy.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/TRELLIS.2-4B",
+      "repo": "https://github.com/microsoft/TRELLIS.2"
+     },
+     "community_links": [
+      "https://github.com/microsoft/TRELLIS.2/issues/4",
+      "https://github.com/microsoft/TRELLIS.2/issues/22",
+      "https://github.com/microsoft/TRELLIS.2/issues/74",
+      "https://hawkymisc.github.io/blog/trellis2-vs-hunyuan3d-gfx1151.html",
+      "https://news.ycombinator.com/item?id=47828896"
+     ]
+    },
+    {
+     "name": "trellis.cpp",
+     "org": "pwilkin (community)",
+     "kind": "tool-app",
+     "params": "n/a (GGML port of TRELLIS.2-4B)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Standalone C++/GGML implementation of the full TRELLIS.2 pipeline (background removal to UV-textured GLB) with CUDA, Vulkan, ROCm and Metal back ends, a resident HTTP server, a 'Trellis Studio' desktop installer and quantised model sets; also a media backend for Lemonade.",
+     "good_at": "No Python or PyTorch at runtime; the 1024 cascade fits a 16 GB card via FlashAttention; res-512 on an Apple M5 peaked at 5.6 GB RSS in about nine minutes.",
+     "weak_at": "Full weight download is about 16.5 GB on disk; young project with fast-moving releases; some steps (background removal) are CUDA-only.",
+     "people_say": "423 GitHub stars within months and a Hugging Face conversion repo with over 200k downloads; sibling ports (trellis2cpp by LocalAI, pixal3d.cpp) show others building on it.",
+     "links": {
+      "repo": "https://github.com/pwilkin/trellis.cpp",
+      "hf": "https://huggingface.co/ilintar/trellis2-gguf"
+     },
+     "community_links": [
+      "https://huggingface.co/LocalAI-io/TRELLIS.2-4B-GGUF"
+     ]
+    },
+    {
+     "name": "TRELLIS (v1, image-large)",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "about 1.2B",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "CVPR 2025 structured 3D latents model producing meshes, radiance fields or Gaussians from an image; about 2.4M Hub downloads.",
+     "good_at": "The permissive default for a 16 GB card; Gaussian and mesh outputs; a normal-map variant improves geometry detail.",
+     "weak_at": "Texture detail and resolution lower than TRELLIS.2; Linux/NVIDIA only officially.",
+     "people_say": "A vi3w licence guide still calls it the safest permissive choice for 16 GB.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/TRELLIS-image-large",
+      "repo": "https://github.com/microsoft/TRELLIS"
+     },
+     "community_links": [
+      "https://vi3w.in/guides/best-open-source-3d-ai-2027"
+     ]
+    },
+    {
+     "name": "trellis-mac",
+     "org": "shivampkumar (community)",
+     "kind": "tool-app",
+     "params": "n/a (PyTorch/MPS port of TRELLIS.2)",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-04",
+     "status": "maintained",
+     "does": "Runs TRELLIS.2 natively on Apple Silicon by replacing CUDA-only sparse convolution and attention kernels with pure-PyTorch versions.",
+     "good_at": "Opened Mac access to image-to-3D; the Show HN reached over 200 points.",
+     "weak_at": "Slow compared with CUDA; RAM need was a top question (an 8 GB Mac asking whether to buy 24 or 32 GB).",
+     "people_say": "Hacker News commenters praised the porting effort, noted MPS has long been possible but demos skip it for speed, and one user said TRELLIS quality is 'useless tier' compared with Meshy.",
+     "links": {
+      "repo": "https://github.com/shivampkumar/trellis-mac"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47828896"
+     ]
+    },
+    {
+     "name": "Pixal3D",
+     "org": "Tencent ARC",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "browser"
+     ],
+     "licence": "MIT (with DINOv3 terms)",
+     "released": "2026-08",
+     "status": "active",
+     "does": "SIGGRAPH 2026 pixel-aligned 3D generation from images that builds on the TRELLIS.2 architecture, with a multiview, camera-aware backbone; GGUF q8_0 builds run in trellis.cpp and a pixal3d.cpp fork adds a WebGPU/WASM browser target.",
+     "good_at": "Newest permissive model in the TRELLIS line with ComfyUI nodes and GGML support within weeks.",
+     "weak_at": "Little independent testing yet; memory need not documented in what was read.",
+     "people_say": "Hub q8_0 GGUF repos already have over 100k downloads combined; ComfyUI and multi-view workflow repos appeared the same month.",
+     "links": {
+      "repo": "https://github.com/TencentARC/Pixal3D",
+      "hf": "https://huggingface.co/vegax87/Pixal3D"
+     },
+     "community_links": [
+      "https://github.com/raven38/pixal3d.cpp"
+     ]
+    },
+    {
+     "name": "Hunyuan3D-2mini (0.6B shape)",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "0.6B (shape); separate texture model",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Tencent Hunyuan Community License (Hub tag \"other\"; not valid in the EU, UK and South Korea)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Smaller shape-generation model in the Hunyuan3D 2 line; about 6 GB for shape alone and about 16 GB with the texture model using --low_vram_mode.",
+     "good_at": "Lowest memory of the Hunyuan line; runs on Windows, Linux and macOS; Turbo variants give meshes in seconds.",
+     "weak_at": "Regional licence restrictions; texture stage is the heavy part.",
+     "people_say": "On Hacker News the licence exclusion of the EU, UK and South Korea drew immediate complaints, and questions about whether it runs on a single 4090.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hunyuan3D-2mini",
+      "repo": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42786040"
+     ]
+    },
+    {
+     "name": "Hunyuan3D-2.0 / 2mv (multi-view)",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "unknown (shape and texture models)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Tencent Hunyuan Community License (not valid in the EU, UK and South Korea)",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Two-stage diffusion pipeline (shape then texture) for image-to-3D; the 2mv variant accepts several views of the same object.",
+     "good_at": "Large community, ComfyUI nodes and a Turbo mode giving shapes in about a second on a 4090.",
+     "weak_at": "Texture stage needs about 16 GB; licence exclusions; Windows install issues.",
+     "people_say": "A Hacker News researcher who tried to replicate the project page examples found real-world results more modest than the showcase, and the Hunyuan3D-2.1 GitHub has a 30-comment thread asking Tencent to open 2.5.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hunyuan3D-2",
+      "repo": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42786040",
+      "https://news.ycombinator.com/item?id=43419237",
+      "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/issues/111"
+     ]
+    },
+    {
+     "name": "Hunyuan3D-2.1",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "unknown (shape and texture models)",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Tencent Hunyuan Community License (not valid in the EU, UK and South Korea)",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Adds production-ready PBR material generation; about 10 GB for shape, 21 GB for texture and 29 GB for both, with a low-VRAM mode.",
+     "good_at": "Best open texture quality from multi-view diffusion; PBR maps.",
+     "weak_at": "Only the shape stage fits 16 GB comfortably; texture stage does not; repo last pushed October 2025 and users keep asking for the newer 2.5.",
+     "people_say": "A benchmark on AMD unified memory measured about 29 GiB peak (versus under 9 GiB for TRELLIS.2 at the same face count) and twice the run time; issue threads are dominated by Windows installation.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hunyuan3D-2.1",
+      "repo": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1"
+     },
+     "community_links": [
+      "https://hawkymisc.github.io/blog/trellis2-vs-hunyuan3d-gfx1151.html",
+      "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/issues/12",
+      "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/issues/111"
+     ]
+    },
+    {
+     "name": "TripoSR",
+     "org": "Stability AI and VAST/Tripo",
+     "kind": "neural-model",
+     "params": "unknown (sub-2B feed-forward transformer)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "Feed-forward transformer that reconstructs a vertex-coloured mesh from one image in well under a second on a good GPU.",
+     "good_at": "Very fast and light, MIT, simple to embed; many ports (ComfyUI, Blender add-ons).",
+     "weak_at": "Low-resolution geometry and vertex colours rather than real textures; torchmcubes build problems are a frequent complaint.",
+     "people_say": "The most commented issues are build errors for torchmcubes (#48, #3) and requests for higher texture resolution and real UV texturing (#22, #76).",
+     "links": {
+      "hf": "https://huggingface.co/stabilityai/TripoSR",
+      "repo": "https://github.com/VAST-AI-Research/TripoSR",
+      "home": "https://stability.ai/news/triposr-3d-generation"
+     },
+     "community_links": [
+      "https://github.com/VAST-AI-Research/TripoSR/issues/48",
+      "https://github.com/VAST-AI-Research/TripoSR/issues/22",
+      "https://news.ycombinator.com/item?id=39597578"
+     ]
+    },
+    {
+     "name": "TripoSG",
+     "org": "VAST AI Research",
+     "kind": "neural-model",
+     "params": "1.4B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Rectified-flow shape generator that produces high-fidelity untextured meshes; needs roughly 8 GB or more.",
+     "good_at": "Permissive licence and clean geometry for the memory.",
+     "weak_at": "Shape only; no texture stage; development paused since April 2025.",
+     "people_say": "Licence guides list it as the permissive mid-range option behind TRELLIS.",
+     "links": {
+      "hf": "https://huggingface.co/VAST-AI/TripoSG",
+      "repo": "https://github.com/VAST-AI-Research/TripoSG"
+     },
+     "community_links": [
+      "https://vi3w.in/guides/best-open-source-3d-ai-2027"
+     ]
+    },
+    {
+     "name": "Stable Fast 3D (SF3D) and SPAR3D",
+     "org": "Stability AI",
+     "kind": "neural-model",
+     "params": "1.0B (SF3D) / 2.0B (SPAR3D)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Stability AI Community License (free under a revenue threshold); weights gated",
+     "released": "2024-07",
+     "status": "stale",
+     "does": "Fast feed-forward mesh generators: SF3D gives UV-unwrapped textured meshes with lighting separated out; SPAR3D adds a point-cloud stage for edit-before-mesh control.",
+     "good_at": "UV-unwrapped, textured output in seconds; SF3D has over 1,600 Hub likes.",
+     "weak_at": "Gated weights and revenue-capped licence; no commits since early 2025; VRAM need not confirmed here.",
+     "people_say": "Popular on the Hub but quieter than TRELLIS and Hunyuan3D since their releases.",
+     "links": {
+      "hf": "https://huggingface.co/stabilityai/stable-fast-3d",
+      "repo": "https://github.com/Stability-AI/stable-fast-3d"
+     },
+     "community_links": [
+      "https://vi3w.in/guides/best-open-source-3d-ai-2027"
+     ]
+    },
+    {
+     "name": "Step1X-3D",
+     "org": "StepFun",
+     "kind": "neural-model",
+     "params": "unknown (separate geometry and texture models)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Two-part geometry plus texture generation pipeline with controllable style; Apache-2.0 repo.",
+     "good_at": "Fully permissive licence for a textured pipeline.",
+     "weak_at": "Memory requirement and quality were not verified in this pass; small community compared with TRELLIS.",
+     "people_say": "Listed in licence guides as an Apache-2.0 option; little independent feedback found.",
+     "links": {
+      "hf": "https://huggingface.co/stepfun-ai/Step1X-3D",
+      "repo": "https://github.com/stepfun-ai/Step1X-3D"
+     },
+     "community_links": [
+      "https://vi3w.in/guides/best-open-source-3d-ai-2027"
+     ]
+    },
+    {
+     "name": "InstantMesh",
+     "org": "Tencent ARC",
+     "kind": "neural-model",
+     "params": "unknown (multi-view diffusion plus reconstruction model)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "Generates six views with a diffusion model then reconstructs a mesh with a large reconstruction model in about ten seconds.",
+     "good_at": "Permissive licence; widely integrated in 3D pipelines (over 500k downloads).",
+     "weak_at": "Slower and softer than newer TRELLIS/Hunyuan models; last pushed January 2025.",
+     "people_say": "Appears in licence guides alongside Step1X-3D as an Apache-2.0 option.",
+     "links": {
+      "hf": "https://huggingface.co/TencentARC/InstantMesh",
+      "repo": "https://github.com/TencentARC/InstantMesh"
+     },
+     "community_links": [
+      "https://vi3w.in/guides/best-open-source-3d-ai-2027"
+     ]
+    },
+    {
+     "name": "Hi3DGen / Stable3DGen (normal bridging)",
+     "org": "Stable-X",
+     "kind": "neural-model",
+     "params": "TRELLIS-sized",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-03",
+     "status": "stale",
+     "does": "Uses estimated normal maps as an intermediate to give TRELLIS-style generation sharper surface detail; a normal-conditioned TRELLIS checkpoint is on the Hub.",
+     "good_at": "Improved geometric detail on top of an MIT stack.",
+     "weak_at": "Work-in-progress repo; last pushed July 2025.",
+     "people_say": "Modest adoption (about 20k Hub downloads of the normal checkpoint).",
+     "links": {
+      "repo": "https://github.com/Stable-X/Stable3DGen",
+      "hf": "https://huggingface.co/Stable-X/trellis-normal-v0-1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LGM and Wonder3D (earlier generation)",
+     "org": "ashawkey / xxlong0",
+     "kind": "neural-model",
+     "params": "0.4B (LGM) / about 1B (Wonder3D)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (LGM); MIT code but AGPL-3.0 on the Hub weights (Wonder3D)",
+     "released": "2023-10",
+     "status": "superseded",
+     "does": "Earlier multi-view or Gaussian-splat single-image methods (Large Multi-View Gaussian Model, Wonder3D cross-domain diffusion).",
+     "good_at": "Gaussian output (LGM) and normal+colour views (Wonder3D) for research.",
+     "weak_at": "Superseded by TRELLIS/Hunyuan; Wonder3D weight licence conflicts with its repo licence.",
+     "people_say": "Mostly cited as baselines in 2025-26 papers.",
+     "links": {
+      "repo": "https://github.com/xxlong0/Wonder3D",
+      "hf": "https://huggingface.co/ashawkey/LGM"
+     },
+     "community_links": []
+    },
+    {
+     "name": "COLMAP and Meshroom (photogrammetry)",
+     "org": "COLMAP authors / AliceVision",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD (COLMAP); MPL-2.0 (AliceVision/Meshroom - verify); OpenMVS is AGPL-3.0",
+     "released": "2014-08",
+     "status": "active",
+     "does": "Structure-from-motion and multi-view stereo that rebuilds an object from dozens of overlapping photos with no learned prior; not single-image, but the standard non-neural way to get an accurate mesh.",
+     "good_at": "Faithful, measurable geometry and textures when you can take 30-100 photos; both active in December 2026; runs on CPU with optional GPU.",
+     "weak_at": "Needs many well-lit photos; fails on shiny, textureless or moving objects.",
+     "people_say": "A Hacker News commenter asked whether any learned model helps photogrammetry for a 48-photo statue set where classic tools struggled.",
+     "links": {
+      "repo": "https://github.com/colmap/colmap",
+      "home": "https://github.com/alicevision/Meshroom"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42786040"
+     ]
+    },
+    {
+     "name": "Direct3D-S2",
+     "org": "wushuang98 / NJU-3DV",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Sparse SDF volume diffusion for high-resolution mesh generation from one image; the Hub repo was updated November 2026.",
+     "good_at": "Fine geometry at high resolution with relatively low training cost; MIT.",
+     "weak_at": "Geometry only (no texture); the smallest practical VRAM is not stated on the card so the footprint is an estimate.",
+     "people_say": "Several community demo Spaces; no forum thread read.",
+     "links": {
+      "hf": "https://huggingface.co/wushuang98/Direct3D-S2",
+      "paper": "https://arxiv.org/abs/2505.17412"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PartCrafter",
+     "org": "wgsxm",
+     "kind": "neural-model",
+     "params": "1.4B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Generates a 3D object as separate meshes for each part from one image.",
+     "good_at": "Part-separated meshes ready for editing.",
+     "weak_at": "Part quality varies on cluttered images.",
+     "people_say": "Many community Spaces; no forum thread read.",
+     "links": {
+      "hf": "https://huggingface.co/wgsxm/PartCrafter",
+      "paper": "https://arxiv.org/abs/2506.05573"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hunyuan3D-Part (P3-SAM + X-Part)",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Not stated on the Hub card",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "Segments a 3D mesh into parts and generates part-level geometry; built on Hunyuan3D-2.1.",
+     "good_at": "Splitting a generated or scanned mesh into editable parts.",
+     "weak_at": "Card gives no licence; footprint estimated.",
+     "people_say": "About 24 community Spaces exist.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hunyuan3D-Part",
+      "paper": "https://arxiv.org/abs/2509.06784"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Zero123++ (v1.2)",
+     "org": "Sudo AI",
+     "kind": "neural-model",
+     "params": "866M",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Not stated on the Hub card (check repo)",
+     "released": "2023-10",
+     "status": "stale",
+     "does": "Turns one image into six consistent views, which feed a reconstruction model such as InstantMesh.",
+     "good_at": "Consistent multi-view images from one photo; 1.4M downloads because InstantMesh depends on it.",
+     "weak_at": "Only a front stage; needs a reconstructor.",
+     "people_say": "Widely used as a component in other 3D pipelines.",
+     "links": {
+      "hf": "https://huggingface.co/sudo-ai/zero123plus-v1.2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Unique3D (multi-view diffuser)",
+     "org": "Tsinghua / AVAR",
+     "kind": "neural-model",
+     "params": "860M (mv stage)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (diffusers port)",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "Image-to-3D pipeline that makes orthographic views, upscales them and reconstructs a textured mesh.",
+     "good_at": "Sharp textures from a single image.",
+     "weak_at": "Multi-stage pipeline with several models to load.",
+     "people_say": "Low downloads for the diffusers port.",
+     "links": {
+      "hf": "https://huggingface.co/Luffuly/unique3d-mvimage-diffuser",
+      "paper": "https://arxiv.org/abs/2405.20343"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenLRM (mix-large-1.1)",
+     "org": "3DTopia / zxhezexin",
+     "kind": "neural-model",
+     "params": "452M",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2024-03",
+     "status": "stale",
+     "does": "Open reimplementation of the Large Reconstruction Model, a feed-forward single-image-to-3D model.",
+     "good_at": "Small and fast.",
+     "weak_at": "Non-commercial licence; quality behind TRELLIS and Hunyuan3D.",
+     "people_say": "Historic baseline.",
+     "links": {
+      "hf": "https://huggingface.co/zxhezexin/openlrm-mix-large-1.1",
+      "paper": "https://arxiv.org/abs/2311.04400"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TripoSF",
+     "org": "VAST-AI",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Sparse-voxel representation VAE for very high-resolution 3D shapes; the Hub card lists it as image-to-3D reconstruction.",
+     "good_at": "High resolution geometry.",
+     "weak_at": "Card documents the VAE rather than a full image pipeline; footprint estimated.",
+     "people_say": "Commenters describe its VAE as a sparse-voxel, surface-only representation based on Flexicubes, which cuts memory enough to reconstruct shapes at very high resolution.",
+     "links": {
+      "hf": "https://huggingface.co/VAST-AI/TripoSF",
+      "paper": "https://arxiv.org/abs/2503.21732"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43612877"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "microsoft/TRELLIS.2 and pwilkin/trellis.cpp releases",
+    "Tencent-Hunyuan and TencentARC orgs on Hugging Face",
+    "Hugging Face image-to-3d listing sorted by recent",
+    "ComfyUI core 3D nodes",
+    "Stability AI and VAST AI Research",
+    "r/StableDiffusion and r/3Dprinting (not readable from this research tool)"
+   ],
+   "gap": "No open model yet produces game-ready topology, clean UVs and reliable textures from one photo; SAM 3D Objects (32 GB, gated) and Hunyuan3D-2.1 full texture (29 GB) are too big; Step1X-3D, SF3D and InstantMesh memory needs were not verified here."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Content moderation for images beyond nudity (violence, gore, weapons, self-harm)",
+   "family": "Vision",
+   "why": "NSFW detectors only cover sexual content; OwenElliott's NSFL class, ShieldGemma 2 and LlavaGuard show a real separate need with its own small models.",
+   "examples": [
+    "ShieldGemma 2",
+    "LlavaGuard",
+    "OwenElliott image-safety-classifier"
+   ]
+  },
+  {
+   "name": "Perceptual hashing and near-duplicate image detection",
+   "family": "Vision",
+   "why": "PDQ, pHash and similar hashes are small classical methods used for matching known images, deduplication and trust-and-safety lists, and do not fit any current vision category.",
+   "examples": [
+    "PDQ / TMK+PDQF (Meta ThreatExchange)",
+    "pHash",
+    "imagehash",
+    "dHash"
+   ]
+  },
+  {
+   "name": "AI-generated image and deepfake detection",
+   "family": "Vision",
+   "why": "Many deepfake video classifiers appear on the Hub video-classification listing (EfficientNet/GCViT detectors); no matching category exists.",
+   "examples": [
+    "KoreaPeter ms-eff-gcvit-deepfake models",
+    "deepclip",
+    "UnivFD-style CLIP detectors"
+   ]
+  },
+  {
+   "name": "Image restoration (denoise, deblur, JPEG artifact removal)",
+   "family": "Vision",
+   "why": "A Hacker News user asked for models that clean old low-resolution photos rather than only upscale; the same tools (SCUNet, SwinIR, Swin2SR, KAIR) are a separate task from super-resolution.",
+   "examples": [
+    "SCUNet",
+    "KAIR / DnCNN / FFDNet",
+    "SwinIR denoise",
+    "Restormer"
+   ]
+  },
+  {
+   "name": "Video super-resolution and restoration",
+   "family": "Vision",
+   "why": "SeedVR2, Kandinsky 6.0 Video SR, Video2X and Real-ESRGAN video models work frame-to-frame with temporal consistency and different memory limits from image upscalers.",
+   "examples": [
+    "SeedVR2",
+    "Kandinsky 6.0 VSR",
+    "Video2X",
+    "RealBasicVSR"
+   ]
+  },
+  {
+   "name": "Feed-forward multi-view 3D reconstruction and camera estimation",
+   "family": "Vision",
+   "why": "The Hub 'image-to-3d' tag is dominated by VGGT, MapAnything, Pi3, MASt3R and Depth Anything 3, which reconstruct scenes and camera poses from several photos rather than generating an object from one.",
+   "examples": [
+    "VGGT-1B",
+    "MapAnything",
+    "Pi3 / Pi3X",
+    "MASt3R",
+    "Depth Anything 3"
+   ]
+  },
+  {
+   "name": "Single-image 3D scene or Gaussian-splat view synthesis",
+   "family": "Vision",
+   "why": "Apple's SHARP and Meta's SAM 3D produce splats or posed scenes from one photo; they are scene-level, not single-object.",
+   "examples": [
+    "Apple SHARP",
+    "LGM",
+    "SAM 3D Objects (too large)"
+   ]
+  },
+  {
+   "name": "GUI action and computer-use agent models",
+   "family": "Vision",
+   "why": "Grounding and agent VLMs (UI-TARS, Fara, Holo, UI-Venus, MAI-UI) are a growing separate category from screen parsers; they output actions, not element lists.",
+   "examples": [
+    "Fara1.5",
+    "UI-TARS-1.5",
+    "MAI-UI",
+    "Holo1.5"
+   ]
+  },
+  {
+   "name": "3D mesh texturing and PBR material generation",
+   "family": "Vision",
+   "why": "The texture stage of Hunyuan3D and TRELLIS.2 is the memory-heavy part and is increasingly released as its own model.",
+   "examples": [
+    "Hunyuan3D-Paint",
+    "TRELLIS.2 texture flow",
+    "MaterialAnything"
+   ]
+  },
+  {
+   "name": "Video embeddings and video-text retrieval",
+   "family": "Vision",
+   "why": "VideoPrism, Cosmos-Embed1, Qwen3-VL-Embedding and X-CLIP are used for searching video libraries and are separate from classification or question answering.",
+   "examples": [
+    "VideoPrism",
+    "Cosmos-Embed1",
+    "Qwen3-VL-Embedding",
+    "X-CLIP"
+   ]
+  },
+  {
+   "name": "Streaming and proactive video understanding",
+   "family": "Vision",
+   "why": "MOSS-VL-Realtime and VideoChat3 answer continuously from live frames and decide when to speak, a different problem from offline video Q&A.",
+   "examples": [
+    "MOSS-VL-Realtime",
+    "VideoChat3"
+   ]
+  },
+  {
+   "name": "Document and diagram-to-structure vision (charts, tables as images)",
+   "family": "Vision",
+   "why": "Florence-2 and Granite-vision style small VLMs are used to turn charts and screenshots into structured data, partly overlapping Documents.",
+   "examples": [
+    "Florence-2",
+    "Granite Vision"
+   ]
+  },
+  {
+   "name": "3D part segmentation and part-level generation",
+   "family": "Vision",
+   "why": "Hunyuan3D-Part and PartCrafter show part-level 3D is becoming its own task.",
+   "examples": [
+    "Hunyuan3D-Part",
+    "PartCrafter"
+   ]
+  },
+  {
+   "name": "Object detection and tracking for video (YOLO-class, RT-DETR, ByteTrack)",
+   "family": "Vision",
+   "why": "Action recognition pipelines and Frigate depend on small detectors and trackers; confirm another Vision chunk covers them.",
+   "examples": [
+    "Ultralytics YOLO",
+    "RT-DETR",
+    "ByteTrack",
+    "supervision"
+   ]
+  }
+ ]
+}

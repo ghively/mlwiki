@@ -1,0 +1,4232 @@
+{
+ "chunk": "vision-2",
+ "family": "Vision",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Semantic and panoptic segmentation",
+   "does": "Labels every pixel of an image with a class (road, sky, person) and, for panoptic models, also separates individual objects of countable classes.",
+   "uses": [
+    "Self-driving and robotics research",
+    "Land cover and scene parsing",
+    "Photo editing masks by class",
+    "Fine-tuning for custom classes (defects, crops, clothing)"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The classic closed-vocabulary field is mature and mostly lives in libraries (Hugging Face transformers, segmentation_models.pytorch, PaddleSeg, Detectron2) rather than in new flagship checkpoints. SegFormer remains by far the most downloaded small checkpoint family because b0 is about four million parameters and is the usual fine-tuning base, but its NVIDIA licence is non-commercial. Mask2Former and OneFormer are the mainstream universal (semantic plus instance plus panoptic) models and their original repos are now dormant or archived. The newest thread is plain-ViT models: EoMT (CVPR 2025) shows that a ViT with query tokens needs no decoder, and it now supports DINOv3 backbones, with PMT and VidEoMT follow-ups for frozen encoders and video. Open-vocabulary segmentation (CLIPSeg, CAT-Seg) works for ad-hoc concepts but is not accurate enough for production labelling; promptable models such as SAM 3 sit in a different catalog category. Classical methods (random-forest pixel classifiers in ilastik, watershed, GrabCut, superpixels) are still the pragmatic answer when you have ten labelled images and no GPU. Beyond the generic models, most downloaded segmenters are narrow fine-tunes (clothes, faces, anime) and instance-segmentation heads on detectors (RF-DETR Seg, Ultralytics YOLO-seg). Mobile-class research (TopFormer, EfficientViT-Seg) is frozen: both repos stopped receiving updates.",
+   "entries": [
+    {
+     "name": "SegFormer",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "3.7M (b0) to 82M (b5)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "NVIDIA Source Code License (non-commercial); Hugging Face cards say 'other'",
+     "released": "2021-05",
+     "status": "maintained",
+     "does": "Hierarchical transformer encoder with a light all-MLP decoder that outputs a per-pixel class map; checkpoints exist for ADE20K, Cityscapes and many community fine-tunes.",
+     "good_at": "Tiny b0/b1 sizes that run on CPU or in the browser; the default starting point for fine-tuning on your own classes; huge ecosystem of community checkpoints (clothes, faces, aerial).",
+     "weak_at": "Non-commercial licence on the NVIDIA originals; no instance separation; fixed class list unless retrained.",
+     "people_say": "Users share tutorials for training SegFormer on custom data with PyTorch Lightning and have asked for a port to Hugging Face Transformers.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512",
+      "repo": "https://github.com/NVlabs/SegFormer",
+      "paper": "https://arxiv.org/abs/2105.15203"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=32194078",
+      "https://github.com/NVlabs/SegFormer/issues/20"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Mask2Former",
+     "org": "Meta FAIR",
+     "kind": "neural-model",
+     "params": "47M (Swin-T) to 216M (Swin-L)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT (code, repo archived); Hugging Face checkpoint cards say 'other'",
+     "released": "2021-12",
+     "status": "stale",
+     "does": "Masked-attention mask transformer that handles semantic, instance and panoptic segmentation with one architecture; the long-time reference universal segmenter.",
+     "good_at": "Panoptic output on COCO, ADE20K, Cityscapes and Mapillary Vistas with ready checkpoints in transformers; strong accuracy for its size.",
+     "weak_at": "Repo was archived in 2024; heavier and slower than EoMT-style plain-ViT models; training needs the Detectron2 stack.",
+     "people_say": "No thread read. It is still among the most downloaded segmentation checkpoints on the Hub (the Mapillary and ADE variants have hundreds of thousands of downloads) because transformers ships it, even though the source repo is archived.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/mask2former-swin-tiny-coco-instance",
+      "repo": "https://github.com/facebookresearch/Mask2Former",
+      "paper": "https://arxiv.org/abs/2112.01527"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OneFormer",
+     "org": "SHI Labs",
+     "kind": "neural-model",
+     "params": "about 0.2-0.3B (Swin-L/DiNAT-L)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2022-11",
+     "status": "stale",
+     "does": "One model trained once that switches between semantic, instance and panoptic output through a text task token.",
+     "good_at": "Single checkpoint covers all three tasks on ADE20K, Cityscapes and COCO; permissive MIT licence.",
+     "weak_at": "Large backbones only in the official release; last repo activity in late 2024.",
+     "people_say": "No thread read. Many Hugging Face Spaces (room painters, interior tools, tree-canopy demos) build on the ADE20K Swin-L checkpoint, which suggests it is the go-to for scene-parsing demos.",
+     "links": {
+      "hf": "https://huggingface.co/shi-labs/oneformer_ade20k_swin_large",
+      "repo": "https://github.com/SHI-Labs/OneFormer",
+      "paper": "https://arxiv.org/abs/2211.06220"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EoMT (Encoder-only Mask Transformer)",
+     "org": "TU Eindhoven / RWTH Aachen / Polytechnic of Turin",
+     "kind": "neural-model",
+     "params": "ViT-S/B/L/g; L is 317M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Segmentation with a plain Vision Transformer only: queries are fed as extra tokens, so no adapter or pixel decoder is needed; supports DINOv2 and DINOv3 backbones for semantic, instance and panoptic output.",
+     "good_at": "Much faster than Mask2Former-style models at similar quality; simple architecture; actively extended (PMT for frozen encoders, VidEoMT for video); transformers integration for DINOv2 versions.",
+     "weak_at": "Needs a large pre-trained ViT and fairly long training; DINOv3 backbones carry the DINOv3 licence; validation at high resolution can run out of memory on 24 GB cards.",
+     "people_say": "Users in the issue tracker ask for Hugging Face checkpoints (since added) and report out-of-memory during validation on a 4090; the maintainer's advice is a smaller model or lower resolution.",
+     "links": {
+      "hf": "https://huggingface.co/tue-mps/coco_panoptic_eomt_large_640",
+      "repo": "https://github.com/tue-mps/eomt",
+      "paper": "https://arxiv.org/abs/2503.19108"
+     },
+     "community_links": [
+      "https://github.com/tue-mps/eomt/issues/12"
+     ]
+    },
+    {
+     "name": "DINOv3 backbones with segmentation heads",
+     "org": "Meta FAIR",
+     "kind": "neural-model",
+     "params": "ViT-S to ViT-L distilled (21M-300M); the 7B teacher does not fit",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "DINOv3 License (custom; read before commercial use)",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Self-supervised image features whose frozen patch tokens give strong dense predictions; the repo ships a linear segmentation recipe, a foreground-segmentation notebook and a training-free segmentation tracking notebook.",
+     "good_at": "Very good frozen features: a linear head trained on a few images gives usable semantic masks; distilled small models are practical.",
+     "weak_at": "The released ADE20K Mask2Former segmentor sits on the 7B backbone, which does not fit in 16 GB; custom licence.",
+     "people_say": "Users are trying to use DINOv3 as a backbone for Mask2Former and detectors. The default forward returns only the CLS token, so dense feature maps need extra work, and people ask for detection examples and self-supervised fine-tuning on custom data.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/dinov3"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/dinov3/issues/112",
+      "https://github.com/facebookresearch/dinov3/issues/83",
+      "https://github.com/facebookresearch/dinov3/issues/23",
+      "https://github.com/facebookresearch/dinov3/issues/25"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PIDNet",
+     "org": "academic (Xu et al.)",
+     "kind": "neural-model",
+     "params": "about 7M-37M (S/M/L)",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2022-06",
+     "status": "maintained",
+     "does": "Three-branch real-time network (detail, context, boundary) for street-scene semantic segmentation on Cityscapes and CamVid.",
+     "good_at": "Real-time frame rates on embedded GPUs; small and simple to export.",
+     "weak_at": "Road-scene classes only unless retrained; no panoptic output.",
+     "people_say": "A GitHub user asks how to display the segmentation images produced by test.py after training, and how to save them.",
+     "links": {
+      "repo": "https://github.com/XuJiacong/PIDNet"
+     },
+     "community_links": [
+      "https://github.com/XuJiacong/PIDNet/issues/79"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DDRNet",
+     "org": "academic (Hong et al.)",
+     "kind": "neural-model",
+     "params": "about 6M-40M",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2021-01",
+     "status": "stale",
+     "does": "Deep dual-resolution network aimed at real-time Cityscapes/CamVid segmentation.",
+     "good_at": "Fast on edge hardware; still used as a baseline in embedded pipelines.",
+     "weak_at": "Superseded by PIDNet and plain-ViT models; repo inactive since 2023.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/ydhongHIT/DDRNet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BiSeNet / BiSeNetV2 (CoinCheung implementation)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "about 3M-13M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Two-path real-time segmentation networks with ready training code and deployment recipes (TensorRT, ncnn, OpenVINO, ONNX).",
+     "good_at": "Small, fast, and easy to deploy on constrained devices; actively maintained community repo.",
+     "weak_at": "Lower accuracy than transformer models; community implementation rather than the original paper code.",
+     "people_say": "Users report reproducing BiSeNetV2 on Cityscapes with mixed results: one matched or beat the paper's number without pretrained weights, while another reproduction fell short of the paper. Others hit errors training with tools/train_amp.py and on custom datasets, and report questions about the OpenVINO output dimensions.",
+     "links": {
+      "repo": "https://github.com/CoinCheung/BiSeNet"
+     },
+     "community_links": [
+      "https://github.com/CoinCheung/BiSeNet/issues/173",
+      "https://github.com/CoinCheung/BiSeNet/issues/52",
+      "https://github.com/CoinCheung/BiSeNet/issues/313",
+      "https://github.com/CoinCheung/BiSeNet/issues/212",
+      "https://github.com/CoinCheung/BiSeNet/issues/210"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PaddleSeg (PP-LiteSeg, PP-MobileSeg, PP-HumanSeg)",
+     "org": "Baidu PaddlePaddle",
+     "kind": "library",
+     "params": "from about 1M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Segmentation toolkit and model zoo with lightweight real-time networks, human-segmentation models and export to Paddle Lite and ONNX.",
+     "good_at": "Mobile and edge deployment, big zoo with permissive licence, strong in China-region toolchains.",
+     "weak_at": "Paddle framework is less common in Western stacks; fewer English community write-ups.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/PaddlePaddle/PaddleSeg"
+     },
+     "community_links": []
+    },
+    {
+     "name": "segmentation_models.pytorch",
+     "org": "community (qubvel-org)",
+     "kind": "library",
+     "params": "n/a (hundreds of encoder choices)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "PyTorch library that pairs decoders (U-Net, FPN, DeepLabV3+, UPerNet, Segformer-style) with 500+ pre-trained encoders for custom semantic segmentation.",
+     "good_at": "The quickest way to train a custom segmentation model on your own masks; active releases; good ONNX export.",
+     "weak_at": "Ships architectures, not ready general-purpose checkpoints; you supply the labelled data.",
+     "people_say": "No thread read for this entry; repo is actively committed (late November 2026) and widely used in Kaggle-style pipelines.",
+     "links": {
+      "repo": "https://github.com/qubvel-org/segmentation_models.pytorch"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MMSegmentation",
+     "org": "OpenMMLab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "stale",
+     "does": "Large benchmark toolbox with dozens of segmentation architectures (UperNet, DeepLabV3+, SegFormer, PIDNet and more) and config-driven training.",
+     "good_at": "Reproducible reference implementations and a big zoo of configs.",
+     "weak_at": "Last pushed in August 2024; tied to the OpenMMLab dependency stack that is awkward to install on new CUDA versions.",
+     "people_say": "No thread read for this entry; repo activity has stopped, so expect to pin old PyTorch versions.",
+     "links": {
+      "repo": "https://github.com/open-mmlab/mmsegmentation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Detectron2 (Mask2Former / Panoptic FPN host)",
+     "org": "Meta FAIR",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-10",
+     "status": "maintained",
+     "does": "Detection and segmentation platform that hosts Panoptic FPN, Mask2Former, Panoptic-DeepLab and MaskDINO-style research code.",
+     "good_at": "Mature, well-documented panoptic training pipeline.",
+     "weak_at": "Heavy install and aging code; new research is moving to transformers-native or plain-ViT repos.",
+     "people_say": "No thread read for this entry; repo still receives commits in 2026.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/detectron2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepLabV3+ (PyTorch port)",
+     "org": "community (VainF)",
+     "kind": "neural-model",
+     "params": "about 6M-60M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "stale",
+     "does": "Pretrained DeepLabV3 and V3+ with ResNet and MobileNet backbones for Pascal VOC and Cityscapes.",
+     "good_at": "Simple baseline that runs on a CPU; MobileNet variant is phone-sized.",
+     "weak_at": "Dated accuracy; repo untouched since 2022.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/VainF/DeepLabV3Plus-Pytorch"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MediaPipe Image Segmenter",
+     "org": "Google",
+     "kind": "library",
+     "params": "about 1M-6M models",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone",
+      "browser",
+      "cpu",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "On-device segmentation task with small bundled models (selfie, hair, multi-class) for Android, iOS, web and Python.",
+     "good_at": "Runs at video rate on phones and in the browser; zero-setup SDK.",
+     "weak_at": "Few classes; not meant for scene-parsing accuracy; Google-defined model set.",
+     "people_say": "No thread read for this entry; the repo is one of the most active in this catalog (commits on the day of research).",
+     "links": {
+      "repo": "https://github.com/google-ai-edge/mediapipe"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Core ML DETR semantic segmentation",
+     "org": "Apple",
+     "kind": "neural-model",
+     "params": "about 43M (DETR ResNet-50)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "Apple-converted DETR-ResNet50 semantic segmentation packaged as a Core ML model.",
+     "good_at": "Direct drop-in for iOS and macOS apps using the Neural Engine.",
+     "weak_at": "Single fixed model; older architecture.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "hf": "https://huggingface.co/apple/coreml-detr-semantic-segmentation"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CLIPSeg",
+     "org": "University of Gottingen (CIDAS)",
+     "kind": "neural-model",
+     "params": "150M",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-12",
+     "status": "stale",
+     "does": "Produces a binary mask for any text phrase or example image by adding a small decoder on top of CLIP.",
+     "good_at": "Zero-shot masks for arbitrary words with no training; very easy to use from transformers; extremely widely embedded in inpainting pipelines.",
+     "weak_at": "Coarse, low-resolution masks; unreliable on small objects and abstract phrases. The original repo has not been pushed since January 2024; use the transformers port.",
+     "people_say": "No thread read for this entry. The Hub shows well over a hundred million downloads, so it is probably the most-deployed open-vocabulary mask generator, mainly as a quick text-to-mask step inside larger workflows.",
+     "links": {
+      "hf": "https://huggingface.co/CIDAS/clipseg-rd64-refined",
+      "repo": "https://github.com/timojl/clipseg",
+      "paper": "https://arxiv.org/abs/2112.10003"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CAT-Seg",
+     "org": "KAIST CVLab",
+     "kind": "neural-model",
+     "params": "about 0.15B-0.5B (CLIP ViT-B/L based)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "Open-vocabulary semantic segmentation through cost aggregation over CLIP image-text similarity.",
+     "good_at": "Segments by arbitrary class names without per-class training and gives dense class maps (not just one mask).",
+     "weak_at": "Repo inactive since April 2024; heavy research stack.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/cvlab-kaist/CAT-Seg"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ilastik",
+     "org": "ilastik team (EMBL/HCI)",
+     "kind": "tool-app",
+     "params": "n/a (random forest)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL (free, open source)",
+     "released": "2011",
+     "status": "active",
+     "does": "Interactive pixel-classification app: you paint a few brush strokes and a random forest on hand-crafted filters labels the rest of the image or volume.",
+     "good_at": "Works with a handful of labels, no GPU, great for microscopy and odd domains where no pre-trained model exists.",
+     "weak_at": "Hand-crafted features cap accuracy on complex natural scenes; GUI-centred, not a library for pipelines.",
+     "people_say": "No thread read for this entry; the repo is committed to on the day of research, so it is clearly still maintained.",
+     "links": {
+      "repo": "https://github.com/ilastik/ilastik"
+     },
+     "community_links": []
+    },
+    {
+     "name": "scikit-image segmentation (watershed, SLIC, Felzenszwalb, random walker)",
+     "org": "scikit-image community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2009",
+     "status": "active",
+     "does": "Classical algorithms that cut an image into regions or superpixels using colour and edge statistics, no training.",
+     "good_at": "Instant, deterministic, no model download; good for pre-segmentation and label propagation.",
+     "weak_at": "Does not know what objects are; fails on texture and lighting changes.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/scikit-image/scikit-image"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenCV GrabCut and watershed",
+     "org": "OpenCV",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2000",
+     "status": "active",
+     "does": "Classic box-or-scribble guided foreground extraction (GrabCut) and marker-based watershed implemented in the standard CV library.",
+     "good_at": "Everywhere, tiny, and still a sensible baseline for clean backgrounds.",
+     "weak_at": "Needs user hints; breaks on cluttered scenes.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EfficientViT-Seg",
+     "org": "MIT HAN Lab",
+     "kind": "neural-model",
+     "params": "from about 5M (B0) to about 50M (L2)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (repo licence; check each checkpoint card)",
+     "released": "2022-05",
+     "status": "stale",
+     "does": "Lightweight ReLU-linear-attention segmentation backbone with pretrained Cityscapes and ADE20K models and export scripts.",
+     "good_at": "Built for speed on GPUs and edge devices; the same family also gave EfficientViT-SAM.",
+     "weak_at": "The authors announced in September 2025 they no longer maintain the codebase and moved work to DC-Gen; closed class lists.",
+     "people_say": "No forum thread read. The repo README itself says the codebase is no longer maintained, so expect to pin old dependencies.",
+     "links": {
+      "repo": "https://github.com/mit-han-lab/efficientvit",
+      "paper": "https://arxiv.org/abs/2205.14756"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TopFormer",
+     "org": "HUST / Tencent",
+     "kind": "neural-model",
+     "params": "about 5M-14M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "phone"
+     ],
+     "licence": "repo licence not recognised by GitHub; check the repo before commercial use",
+     "released": "2022-04",
+     "status": "stale",
+     "does": "Token pyramid transformer designed for mobile semantic segmentation on ADE20K, Cityscapes and similar sets.",
+     "good_at": "Mobile-class size and a clean MMSegmentation-based training recipe.",
+     "weak_at": "Repo untouched since October 2022; ImageNet pretraining code was never released; ncnn/TNN deployment questions went unanswered.",
+     "people_say": "Issue tracker threads ask for the ImageNet pretraining code and for help running the TNN mobile export; the authors have not been active since 2022.",
+     "links": {
+      "repo": "https://github.com/hustvl/TopFormer",
+      "paper": "https://arxiv.org/abs/2204.05525"
+     },
+     "community_links": [
+      "https://github.com/hustvl/TopFormer/issues/32",
+      "https://github.com/hustvl/TopFormer/issues/24"
+     ]
+    },
+    {
+     "name": "RF-DETR Seg",
+     "org": "Roboflow",
+     "kind": "neural-model",
+     "params": "several sizes (nano to large); exact counts not read",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Instance segmentation variants of the RF-DETR real-time detector, in the same repo with a DINOv2 backbone and ONNX/TensorRT export.",
+     "good_at": "Permissive licence, actively committed to on the day of research, easy fine-tuning on custom datasets.",
+     "weak_at": "Instance masks for countable objects, not full-scene semantic labelling; footprint and parameter counts not verified here.",
+     "people_say": "Users note that the Apache 2.0 variants can be configured above 800x800, and that the largest 2XL variant uses a PML 1.0 license and a different backbone rather than a different resolution. One argues that downscaling hurts recall for odd-shaped objects, and a pull request adds Albumentations augmentation wrappers.",
+     "links": {
+      "repo": "https://github.com/roboflow/rf-detr"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48663168",
+      "https://news.ycombinator.com/item?id=48645898",
+      "https://github.com/roboflow/rf-detr/pull/263"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Ultralytics YOLO segmentation (YOLO11 / YOLO26 -seg)",
+     "org": "Ultralytics",
+     "kind": "library",
+     "params": "from about 3M (nano)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "npu"
+     ],
+     "licence": "AGPL-3.0 (paid enterprise licence for closed-source use)",
+     "released": "2023",
+     "status": "active",
+     "does": "Instance segmentation heads on the YOLO detectors with the most polished train/export workflow (ONNX, TensorRT, Core ML, TFLite, NCNN, OpenVINO).",
+     "good_at": "Fast and easy to train on a few hundred labelled images and to deploy almost anywhere.",
+     "weak_at": "AGPL is a trap for closed products; instance masks only, not stuff classes.",
+     "people_say": "No thread read for this entry; the repo is the most-starred project in this section and receives commits daily.",
+     "links": {
+      "repo": "https://github.com/ultralytics/ultralytics"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SegFormer clothes and face-parsing fine-tunes",
+     "org": "community (mattmdjaga, jonathandinu)",
+     "kind": "neural-model",
+     "params": "27M (b2 clothes); 85M (face parsing)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "mattmdjaga: card says other; jonathandinu: not stated",
+     "released": "2022-11",
+     "status": "maintained",
+     "does": "Community SegFormer fine-tunes that label garment parts and face regions (skin, hair, eyes, lips), the common first step in try-on and portrait-editing pipelines.",
+     "good_at": "Tiny, CPU-friendly and used by hundreds of thousands of downloads.",
+     "weak_at": "Licences are unclear on the cards; fixed small label sets; trained on limited datasets.",
+     "people_say": "No thread read. The Hub shows the clothes model at over 300k downloads and 500 likes, the face-parsing model at over 130k downloads.",
+     "links": {
+      "hf": "https://huggingface.co/mattmdjaga/segformer_b2_clothes"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Face parsing (BiSeNet, yakhyo and zllrunning ports)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "about 13M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "maintained",
+     "does": "BiSeNet trained on CelebAMask-HQ to label 19 face regions; ONNX-ready ports are maintained.",
+     "good_at": "Real-time and tiny; widely embedded in face swap, restoration and makeup tools.",
+     "weak_at": "CelebAMask-HQ training data has research-only terms; frontal faces only.",
+     "people_say": "A GitHub user asks how to pull the light-blue face region out of the parser's colour-coded output.",
+     "links": {
+      "repo": "https://github.com/yakhyo/face-parsing"
+     },
+     "community_links": [
+      "https://github.com/yakhyo/face-parsing/issues/10"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Self-Correction Human Parsing (SCHP)",
+     "org": "academic (Li et al.)",
+     "kind": "neural-model",
+     "params": "about 60M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "stale",
+     "does": "Human body-part and clothing parsing network pretrained on LIP, ATR and Pascal-Person-Part.",
+     "good_at": "Standard parser behind many virtual try-on datasets.",
+     "weak_at": "Repo untouched since August 2024; trained on older datasets.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/GoGoDuck912/Self-Correction-Human-Parsing"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/tue-mps",
+    "github.com/tue-mps (EoMT, PMT, VidEoMT)",
+    "facebookresearch/dinov3",
+    "nvidia and shi-labs orgs on Hugging Face",
+    "r/computervision",
+    "Papers With Code semantic segmentation tracker"
+   ],
+   "gap": "No permissively licensed small general-purpose panoptic model with a recent checkpoint refresh; mobile-class models (TopFormer, EfficientViT-Seg) are unmaintained. Training-free DINO-feature segmentation is still only lightly covered."
+  },
+  {
+   "name": "Background removal and matting",
+   "does": "Separates a subject from its background in a single image and outputs a mask or a soft alpha matte with fine edges such as hair.",
+   "uses": [
+    "Product photos and stickers",
+    "Portrait cut-outs and ID photos",
+    "Masks for inpainting and 3D generation pipelines",
+    "Browser-side cut-out tools"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "BiRefNet (MIT) is the practical default: Cloudflare picked it for their image service and it is the engine inside many ComfyUI nodes, with lite, high-resolution, portrait and matting variants. Bria's RMBG line is widely used but its weights are non-commercial, and RMBG-3.0 (Nov 2026) switched to a four-step diffusion transformer that outputs true soft alpha at the cost of a much larger download (about 4-15 GB depending on quantisation). BEN2 and BEN3 give MIT base models while the best versions sit behind a paid API, and FeyNoBg (Jul 2026) fine-tunes a BiRefNet-style network. Trimap-based matting is moving to generative backbones: PixelMatte (Nov 2026) uses a 7-8B pixel-space diffusion transformer, which is borderline for 16 GB. Older U2-Net/IS-Net models inside rembg remain the lightest option for CPU and browsers. Classical alpha-matting libraries (PyMatting, GrabCut) are still shipped inside rembg for edge refinement. Fine-tunes keep appearing on top of BiRefNet: Lucida (MIT, July 2026) targets glass, logos and illustrations, and anime-seg remains the standard for cartoons. Always check each Hub card: Bria cards are gated and non-commercial.",
+   "entries": [
+    {
+     "name": "BiRefNet",
+     "org": "Nankai / Aalto / Shanghai AI Lab (ZhengPeng7)",
+     "kind": "neural-model",
+     "params": "221M (standard and HR)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2024-01",
+     "status": "active",
+     "does": "Bilateral-reference network for dichotomous image segmentation that outputs sharp masks for salient objects, camouflaged objects and background removal; many variants (general, HR, portrait, dynamic-resolution, matting).",
+     "good_at": "Best fine-edge masks among MIT-licensed models; high-resolution variant; used in rembg, ComfyUI nodes, Transformers.js ONNX builds and Cloudflare's service.",
+     "weak_at": "Heaviest of the commonly used open models (slow on small GPUs); video use gives per-frame flicker and a white outline unless foreground colour estimation is applied; very low-contrast hair still fails.",
+     "people_say": "Cloudflare chose it over U2-Net, IS-Net and SAM for accuracy and noted it is the heaviest and slowest. Users of ComfyUI video workflows report a halo outline on portraits and the maintainer points them to the fast-foreground-estimation option; others report the refine step running slowly on server CPUs.",
+     "links": {
+      "hf": "https://huggingface.co/ZhengPeng7/BiRefNet",
+      "repo": "https://github.com/ZhengPeng7/BiRefNet",
+      "paper": "https://arxiv.org/abs/2401.03407",
+      "home": "https://www.birefnet.top"
+     },
+     "community_links": [
+      "https://blog.cloudflare.com/background-removal/",
+      "https://github.com/ZhengPeng7/BiRefNet/issues/264",
+      "https://github.com/ZhengPeng7/BiRefNet/issues/226"
+     ]
+    },
+    {
+     "name": "BiRefNet lite and matting variants",
+     "org": "Nankai / Aalto / Shanghai AI Lab (ZhengPeng7)",
+     "kind": "neural-model",
+     "params": "44M (lite); 221M (HR-matting, portrait, dynamic)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2024-2026",
+     "status": "active",
+     "does": "A 44M 'lite' backbone for speed and memory, plus matting-trained checkpoints (HR-matting, matting, dynamic-matting, portrait) that output soft alpha instead of hard masks.",
+     "good_at": "Lite runs in the browser through ONNX and Transformers.js; the matting checkpoints give soft hair edges without a trimap.",
+     "weak_at": "Lite loses fine detail; matting variants have fewer downloads and less community tuning.",
+     "people_say": "No thread read specific to the variants. Hub counts show lite at over a million downloads and matting checkpoints in the tens of thousands, so people use both. The maintainer published ONNX exports of all weights after a contributor offered a Core ML port, and the contributor warned that ONNX on iOS may only use the CPU.",
+     "links": {
+      "hf": "https://huggingface.co/ZhengPeng7/BiRefNet_lite",
+      "repo": "https://github.com/ZhengPeng7/BiRefNet"
+     },
+     "community_links": [
+      "https://github.com/ZhengPeng7/BiRefNet/issues/45"
+     ]
+    },
+    {
+     "name": "RMBG-2.0",
+     "org": "Bria AI",
+     "kind": "neural-model",
+     "params": "221M",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple",
+      "browser"
+     ],
+     "licence": "Bria RMBG licence (CC-BY-NC 4.0, non-commercial; commercial deal sold separately); gated download",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "BiRefNet-architecture model trained by Bria on its own licensed data, aimed at general background removal.",
+     "good_at": "Strong on many product and people images; easy transformers and Transformers.js support.",
+     "weak_at": "Non-commercial licence; weaker than BiRefNet in some tests on 2D anime art; leaves shadows or drops patches between limbs in some cases.",
+     "people_say": "In the model's discussion thread one user said it started from BiRefNet, Bria replied it was trained from random weights with the same architecture, and testers say it beats BiRefNet in some areas but not on anime characters. Others note BiRefNet is MIT while this one is not.",
+     "links": {
+      "hf": "https://huggingface.co/briaai/RMBG-2.0"
+     },
+     "community_links": [
+      "https://huggingface.co/briaai/RMBG-2.0/discussions/9"
+     ]
+    },
+    {
+     "name": "RMBG-1.4",
+     "org": "Bria AI",
+     "kind": "neural-model",
+     "params": "44M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser",
+      "apple"
+     ],
+     "licence": "Bria RMBG 1.4 licence (non-commercial)",
+     "released": "2024-01",
+     "status": "superseded",
+     "does": "Earlier small Bria background-removal model, an IS-Net derivative with Transformers.js and ONNX support.",
+     "good_at": "Small enough for in-browser use; huge install base.",
+     "weak_at": "Superseded by 2.0; non-commercial licence.",
+     "people_say": "No thread read; the Hub shows it at tens of millions of downloads, driven by browser demos and ComfyUI nodes.",
+     "links": {
+      "hf": "https://huggingface.co/briaai/RMBG-1.4"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RMBG-3.0",
+     "org": "Bria AI",
+     "kind": "neural-model",
+     "params": "diffusion transformer (Fibo 2.0 Edit Turbo, 4 steps); file sizes 4.3 GB (NVFP4), 7.6 GB (FP8), 15.1 GB (BF16)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Bria FIBO / CC-BY-NC 4.0 (non-commercial); gated",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Diffusion-based matting model that outputs a continuous 8-bit alpha matte rather than a hard mask; runs in ComfyUI with a Qwen3-VL 4B text encoder and FLUX.2 VAE alongside.",
+     "good_at": "Per the quantiser's notes, much stronger on fine hair or fur, glass, mesh fences and motion blur than RMBG-2.0.",
+     "weak_at": "Several GB to download and a multi-component pipeline; footprint of roughly 12 GB with FP8 weights plus encoder and VAE; non-commercial; NVFP4 build targets RTX 50-series.",
+     "people_say": "Users of the ComfyUI-RMBG node pack report the node hanging with no log output, a 'get_text_config' error, mask dimension errors when feeding inpainting crops, and ComfyUI failing to open on RTX 50-series cards.",
+     "links": {
+      "hf": "https://huggingface.co/briaai/RMBG-3.0",
+      "repo": "https://github.com/1038lab/ComfyUI-RMBG"
+     },
+     "community_links": [
+      "https://github.com/1038lab/ComfyUI-RMBG/issues/108",
+      "https://github.com/1038lab/ComfyUI-RMBG/issues/34",
+      "https://github.com/1038lab/ComfyUI-RMBG/issues/58",
+      "https://github.com/1038lab/ComfyUI-RMBG/issues/140"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BEN2 (Background Erase Network 2)",
+     "org": "Prama LLC (BackgroundErase)",
+     "kind": "neural-model",
+     "params": "95M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT (open base model; the stronger commercial model is API-only)",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Confidence-guided matting: a base segmenter plus a refiner that re-processes pixels the base model is unsure about.",
+     "good_at": "Small, MIT, strong hair edges for its size; image and video scripts included.",
+     "weak_at": "The open model is explicitly the 'base' of a commercial product; training data partly proprietary.",
+     "people_say": "A GitHub user has asked for ONNX support for BEN2.",
+     "links": {
+      "hf": "https://huggingface.co/PramaLLC/BEN2",
+      "repo": "https://github.com/PramaLLC/BEN2",
+      "paper": "https://arxiv.org/abs/2501.06230"
+     },
+     "community_links": [
+      "https://github.com/PramaLLC/BEN2/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BEN3",
+     "org": "Prama LLC (BackgroundErase)",
+     "kind": "neural-model",
+     "params": "unknown (DINOv3 encoder based)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT on the open multi-hypothesis generator; full fusion model is commercial/API",
+     "released": "2026-12",
+     "status": "active",
+     "does": "Next-generation open generator for image and video background removal built on multi-hypothesis segmentation with a DINOv3 encoder, with transparent-video output.",
+     "good_at": "Supports single images, batches and transparent video in one package; MIT-licensed open part.",
+     "weak_at": "Just released (the research date is the release week); the better fusion network is not open; footprint not documented.",
+     "people_say": "Too new for community threads; it is already trending on the Hub and ComfyUI conversions are appearing.",
+     "links": {
+      "hf": "https://huggingface.co/PramaLLC/BEN3",
+      "repo": "https://github.com/PramaLLC/BEN3",
+      "paper": "https://arxiv.org/abs/2611.38399"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FeyNoBg and nobg library",
+     "org": "Feyn",
+     "kind": "neural-model",
+     "params": "263M",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 per the Hugging Face card (a launch-thread commenter said the weights were first announced as cc-by-nc-4.0, so check the current licence file)",
+     "released": "2026-07",
+     "status": "active",
+     "does": "BiRefNet-derived background removal and matting model plus an Apache-2.0 library (nobg) that can also drive SAM3 and BiRefNet.",
+     "good_at": "Soft edges and high-resolution input; library makes training and swapping models easy.",
+     "weak_at": "Young project with limited independent testing; licence history unclear.",
+     "people_say": "On the Show HN thread a user confirmed it processed a 1920x2880 photo cleanly; another asked why BiRefNet's MIT weights were extended under a non-commercial licence, which the card now lists as Apache-2.0.",
+     "links": {
+      "hf": "https://huggingface.co/feyninc/FeyNoBg",
+      "repo": "https://github.com/feyninc/nobg",
+      "home": "https://usefeyn.com/blog/feynobg/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49072462"
+     ]
+    },
+    {
+     "name": "rembg",
+     "org": "community (danielgatis)",
+     "kind": "library",
+     "params": "wraps U2-Net, IS-Net, BiRefNet, SAM and others",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "active",
+     "does": "pip-installable CLI, library and HTTP server that bundles several background-removal models and optional alpha matting.",
+     "good_at": "One-line install and batch jobs on CPU; the de facto script tool; many third-party GUIs wrap it.",
+     "weak_at": "Default models struggle with hair and transparent objects; GPU install is a frequent pain point (onnxruntime-gpu versions, CUDA mismatches).",
+     "people_say": "A production write-up says it is fine for a one-off script but painful at scale, and edge quality is its ceiling. The issue tracker's most-discussed threads are GPU installs that silently fall back to the CPU.",
+     "links": {
+      "repo": "https://github.com/danielgatis/rembg"
+     },
+     "community_links": [
+      "https://github.com/danielgatis/rembg/issues/707",
+      "https://dev.to/om_prakash_3311f8a4576605/birefnet-vs-rembg-vs-u2net-which-background-removal-model-actually-works-in-production-d2f"
+     ]
+    },
+    {
+     "name": "U2-Net and U2-Netp",
+     "org": "academic (Qin et al.)",
+     "kind": "neural-model",
+     "params": "176M (full); 4.7M (U2-Netp)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-05",
+     "status": "superseded",
+     "does": "Nested U-structure salient-object segmentation; the tiny U2-Netp is the model behind many lightweight cut-out tools.",
+     "good_at": "Very fast and small; runs in a phone or browser.",
+     "weak_at": "Coarse edges, trained on salient objects rather than product or people photos; misses parts of garments in complex scenes.",
+     "people_say": "Cloudflare's evaluation found it lightweight and fast but it captured only a logo on a T-shirt in one test; a vendor blog describes it as fast, low-VRAM and acceptable for general use.",
+     "links": {
+      "repo": "https://github.com/xuebinqin/U-2-Net"
+     },
+     "community_links": [
+      "https://blog.cloudflare.com/background-removal/"
+     ]
+    },
+    {
+     "name": "IS-Net / DIS",
+     "org": "academic (Qin et al.)",
+     "kind": "neural-model",
+     "params": "about 44M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-03",
+     "status": "superseded",
+     "does": "Dichotomous image segmentation model and dataset that gave the field its fine-detail benchmark; its weights power several rembg models.",
+     "good_at": "Cleaner boundaries than U2-Net on cluttered backgrounds at small size.",
+     "weak_at": "Misses thin parts such as bicycle spokes; repo static since 2024.",
+     "people_say": "Cloudflare's testing says it gives cleaner boundaries than U2-Net on cluttered scenes but still missed fine details.",
+     "links": {
+      "repo": "https://github.com/xuebinqin/DIS"
+     },
+     "community_links": [
+      "https://blog.cloudflare.com/background-removal/"
+     ]
+    },
+    {
+     "name": "InSPyReNet / transparent-background",
+     "org": "community (plemeri)",
+     "kind": "neural-model",
+     "params": "about 70M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2022-09",
+     "status": "maintained",
+     "does": "Image-pyramid salient-object model packaged as a CLI and library with video support and a 'fast' mode.",
+     "good_at": "Good edge quality at modest size; MIT; handles video.",
+     "weak_at": "Less tuned for hair than BiRefNet; mostly one maintainer.",
+     "people_say": "One HN user says InSPyReNet has been the most successful background remover they tried and rarely fails compared with remove-bg-style tools. Users report the checkpoint download hitting Google Drive quota limits, a server that barely handled two concurrent requests, and a broadcast error on RGBA images.",
+     "links": {
+      "repo": "https://github.com/plemeri/transparent-background"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41367875",
+      "https://github.com/plemeri/transparent-background/issues/19",
+      "https://github.com/plemeri/transparent-background/issues/4",
+      "https://github.com/plemeri/transparent-background/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ormbg (Open Remove Background Model)",
+     "org": "community (schirrmacher)",
+     "kind": "neural-model",
+     "params": "about 44M (ISNet based)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "ISNet-style model trained to be a permissively licensed alternative to RMBG-1.4, with an ONNX build for Transformers.js.",
+     "good_at": "Commercial-friendly licence and browser support.",
+     "weak_at": "Repo untouched since mid 2024; quality trails BiRefNet.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "hf": "https://huggingface.co/onnx-community/ormbg-ONNX",
+      "repo": "https://github.com/schirrmacher/ormbg"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MODNet",
+     "org": "academic (Ke et al.)",
+     "kind": "neural-model",
+     "params": "about 7M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-11",
+     "status": "stale",
+     "does": "Trimap-free real-time portrait matting from a single RGB image.",
+     "good_at": "Tiny and fast; runs in the browser through Transformers.js.",
+     "weak_at": "Portraits only; edges softer than modern models; repo inactive since 2024.",
+     "people_say": "No thread read; Xenova's browser build is still downloaded over a hundred thousand times.",
+     "links": {
+      "hf": "https://huggingface.co/Xenova/modnet",
+      "repo": "https://github.com/ZHKKKe/MODNet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sapiens2 human matting (1B)",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "1.54B total (1.46B backbone); safetensors metadata",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Sapiens2 licence (custom, read before commercial use)",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Per-pixel human matting from the Sapiens2 family that outputs a soft alpha and pre-multiplied foreground colour at 1024x768.",
+     "good_at": "Human-specific matting with foreground colour, an MLX conversion exists for Apple silicon.",
+     "weak_at": "Humans only; needs the Sapiens2 repo install; licence is not OSI.",
+     "people_say": "No thread read for this entry; community conversions (MLX bf16, ComfyUI packs) appeared quickly.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/sapiens2-matting-1b",
+      "repo": "https://github.com/facebookresearch/sapiens2",
+      "paper": "https://arxiv.org/abs/2604.21681"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PixelMatte",
+     "org": "academic (White-YC et al.)",
+     "kind": "neural-model",
+     "params": "7B (PRX) and 8B (HiDream) pixel-space diffusion transformers",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (weights), derived from MIT/Apache base models",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Trimap-conditioned matting by a pixel-space diffusion transformer in a single network pass with no VAE and no text encoder; inputs up to 2048 short side for the 8B model.",
+     "good_at": "High-fidelity alpha for hard cases when you can supply a trimap.",
+     "weak_at": "BF16 weights are about 14-16 GB so it only fits 16 GB barely and needs a quantised build (none published yet); needs a trimap.",
+     "people_say": "Too new for community discussion; the repo has over a hundred stars within a week of release.",
+     "links": {
+      "hf": "https://huggingface.co/WhiteYC/PixelMatte",
+      "repo": "https://github.com/White-YC/pixelmatte",
+      "paper": "https://arxiv.org/abs/2611.34929"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ViTMatte",
+     "org": "HUST Vision Lab",
+     "kind": "neural-model",
+     "params": "about 25M (S) to 100M (B)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-05",
+     "status": "stale",
+     "does": "Trimap-based image matting using a plain pre-trained Vision Transformer.",
+     "good_at": "Clean alpha when a decent trimap exists; small model.",
+     "weak_at": "Requires a trimap from another tool; research code.",
+     "people_say": "Issue 10 reports running ViTMatte-B on Distinctions-646 out of memory even on an A100 80 GB; the maintainer says the paper uses a grid-sample trick that lives in the Matte-Anything repo, and notes results depend heavily on the trimap you feed it.",
+     "links": {
+      "repo": "https://github.com/hustvl/ViTMatte"
+     },
+     "community_links": [
+      "https://github.com/hustvl/ViTMatte/issues/10"
+     ]
+    },
+    {
+     "name": "Matting Anything (MAM)",
+     "org": "SHI Labs",
+     "kind": "neural-model",
+     "params": "SAM-sized",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-06",
+     "status": "stale",
+     "does": "Adds a matting head to SAM so you can click or box an instance and get an alpha matte.",
+     "good_at": "Instance-level promptable alpha.",
+     "weak_at": "Based on the first SAM; superseded by SAM 2/3 pipelines and by matting-specific models.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/SHI-Labs/Matting-Anything"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Background Matting V2",
+     "org": "University of Washington (Lin et al.)",
+     "kind": "neural-model",
+     "params": "about 9M-20M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020-12",
+     "status": "stale",
+     "does": "Real-time high-resolution matting that needs a second photo of the empty background.",
+     "good_at": "Excellent edges when you can take a clean-plate photo; real-time at 4K.",
+     "weak_at": "The clean plate requirement rules out most casual use.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/PeterL1n/BackgroundMattingV2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "withoutBG open weights",
+     "org": "withoutBG",
+     "kind": "neural-model",
+     "params": "unknown (plus a 2.5 MB stroke-edit network)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 SDK; check the weights licence on the project site",
+     "released": "2025",
+     "status": "active",
+     "does": "Python SDK that runs open weights locally and an optional cloud model; version 1.4 adds a smart brush where two strokes repair a cut-out.",
+     "good_at": "Interactive repair of bad cut-outs; same API local or cloud.",
+     "weak_at": "Cloud model is paid and described by the vendor as sharper on hair; open weights lighter.",
+     "people_say": "A GitHub user praises the withoutBG Python SDK and asks for an official Docker image.",
+     "links": {
+      "repo": "https://github.com/withoutbg/withoutbg"
+     },
+     "community_links": [
+      "https://github.com/withoutbg/withoutbg-python/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Transformers.js background-removal pipeline (BiRefNet-lite, MODNet, RMBG)",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "browser",
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (library); each model has its own licence",
+     "released": "2024",
+     "status": "active",
+     "does": "JavaScript library that runs ONNX background-removal models directly in the browser through WebGPU or WASM with no upload.",
+     "good_at": "Privacy-preserving, zero-install cut-out tools; examples repo includes remove-background demos.",
+     "weak_at": "Large models are slow in the browser; first-load downloads are tens to hundreds of MB.",
+     "people_say": "A Show HN commenter noted browser-based remove-background tools as the privacy-friendly alternative to hosted APIs; the examples repo is widely forked.",
+     "links": {
+      "repo": "https://github.com/huggingface/transformers.js-examples"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49072462"
+     ]
+    },
+    {
+     "name": "imgly background-removal-js",
+     "org": "IMG.LY",
+     "kind": "library",
+     "params": "ISNet-based",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "AGPL-3.0 (commercial licence from the vendor)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Browser and Node package that removes backgrounds locally with bundled ISNet models.",
+     "good_at": "Drop-in npm package for web apps; private by design.",
+     "weak_at": "AGPL licence is a trap for closed-source products; last push mid-2025.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/imgly/background-removal-js"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ComfyUI-RMBG",
+     "org": "community (1038lab)",
+     "kind": "tool-app",
+     "params": "bundle of many models",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "GPL-3.0 (node code); each bundled model keeps its own licence, often non-commercial",
+     "released": "2025",
+     "status": "active",
+     "does": "ComfyUI node pack that wraps RMBG-1.4/2.0/3.0, BEN, BiRefNet, SAM and segmentation models for background removal and masking.",
+     "good_at": "Single place to compare many cut-out models inside ComfyUI workflows; ships quantised RMBG-3.0.",
+     "weak_at": "Licences differ per model and are easy to miss.",
+     "people_say": "No thread read; repo has over two thousand stars and daily commits.",
+     "links": {
+      "repo": "https://github.com/1038lab/ComfyUI-RMBG"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PyMatting",
+     "org": "community (Germer et al.)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Classical alpha-matting solvers (closed-form, KNN, large-kernel, random walk) that turn a trimap into an alpha matte and estimate foreground colour.",
+     "good_at": "No GPU, deterministic, and is the edge-refinement step inside rembg.",
+     "weak_at": "Needs a trimap; installation can break on new Python versions because of the numba dependency.",
+     "people_say": "The rembg issue tracker has threads where installing on Python 3.12 failed because pymatting pulled in a numba version that did not support it.",
+     "links": {
+      "repo": "https://github.com/pymatting/pymatting"
+     },
+     "community_links": [
+      "https://github.com/danielgatis/rembg/issues/771"
+     ]
+    },
+    {
+     "name": "Lucida",
+     "org": "community (egeorcun)",
+     "kind": "neural-model",
+     "params": "221M",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-07",
+     "status": "active",
+     "does": "BiRefNet_HR fine-tune aimed at camouflaged objects, glass, text and logos, glows and illustrations, shipped with its own benchmark and a changelog of reverted builds.",
+     "good_at": "MIT-licensed soft-alpha model for the cases general models fail on (illustrations, stickers, text).",
+     "weak_at": "Author-run benchmark only; solid parts of mixed transparent objects and frame-cropped subjects were known failures; a v13 build was reverted after real-world layered artwork regressed.",
+     "people_say": "Issues show the author quickly publishing fixes (v6 raised mean alpha on solid parts of a transparent test object) while users report failures on halftone and print-design images; v14 was still awaited.",
+     "links": {
+      "hf": "https://huggingface.co/egeorcun/lucida",
+      "repo": "https://github.com/egeorcun/lucida"
+     },
+     "community_links": [
+      "https://github.com/egeorcun/lucida/issues/1",
+      "https://github.com/egeorcun/lucida/issues/2"
+     ]
+    },
+    {
+     "name": "anime-segmentation (anime-seg)",
+     "org": "community (SkyTNT)",
+     "kind": "neural-model",
+     "params": "51M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-08",
+     "status": "maintained",
+     "does": "ISNet/U2-Net trained for cut-outs of anime characters; the standard open choice for illustrations.",
+     "good_at": "Handles flat-colour characters that photo-trained models butcher; ONNX exports in common use.",
+     "weak_at": "Anime only; repo last pushed May 2025.",
+     "people_say": "A user reported local results worse than the hosted demo; the author found he had forgotten model.eval() and fixed it, a reminder to check eval mode when results look soft.",
+     "links": {
+      "hf": "https://huggingface.co/skytnt/anime-seg",
+      "repo": "https://github.com/SkyTNT/anime-segmentation"
+     },
+     "community_links": [
+      "https://github.com/SkyTNT/anime-segmentation/issues/12"
+     ]
+    },
+    {
+     "name": "BEN (v1, Background Erase Network)",
+     "org": "Prama LLC",
+     "kind": "neural-model",
+     "params": "unknown (card gives no count)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "superseded",
+     "does": "First open Confidence Guided Matting release, kept as the permissive ancestor of BEN2 and BEN3.",
+     "good_at": "Apache-2.0 weights from the same group.",
+     "weak_at": "Superseded by BEN2 and BEN3.",
+     "people_say": "No thread read; the Hub shows it with under a hundred downloads, so almost everyone moved to BEN2.",
+     "links": {
+      "hf": "https://huggingface.co/PramaLLC/BEN",
+      "paper": "https://arxiv.org/abs/2501.06230"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VRMBG-3.0",
+     "org": "Bria AI",
+     "kind": "neural-model",
+     "params": "221M (safetensors metadata)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Bria licence (card says other); gated; treat as non-commercial",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Bria video-oriented background-removal build of the RMBG-3.0 line; the card is behind a manual access gate so details could not be read.",
+     "good_at": "Same size class as RMBG-2.0 so it fits in 16 GB easily.",
+     "weak_at": "Gated; capability claims not verified here.",
+     "people_say": "No thread read; the card is gated.",
+     "links": {
+      "hf": "https://huggingface.co/briaai/VRMBG-3.0"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "ZhengPeng7/BiRefNet",
+    "briaai and PramaLLC on Hugging Face",
+    "danielgatis/rembg",
+    "1038lab/ComfyUI-RMBG",
+    "Hacker News Show HN posts for background removal",
+    "r/comfyui and r/StableDiffusion",
+    "huggingface.co/egeorcun",
+    "SkyTNT/anime-segmentation"
+   ],
+   "gap": "No permissively licensed small model matches the soft-alpha quality of RMBG-3.0-style diffusion matting; the diffusion matting models are 4-16 GB. Independent, licence-aware comparisons are rare (most benchmarks come from vendors)."
+  },
+  {
+   "name": "Video matting",
+   "does": "Removes or isolates the subject in video frame by frame with soft alpha and temporal stability.",
+   "uses": [
+    "Streaming and virtual backgrounds",
+    "VFX rotoscoping and green screen keying",
+    "Video editing cut-outs",
+    "VR passthrough compositing"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Video matting split into two styles. Trimap-free recurrent networks such as RobustVideoMatting (2021, GPL-3.0) need no mask and are still the real-time choice. Mask-guided memory models (MatAnyone, MatAnyone 2, VideoMaMa) take a first-frame mask, often from SAM 2, and propagate stable alpha; the MatAnyone family is small (about 35M weights) but non-commercial. VideoMaMa (CVPR 2026) borrows a video-diffusion prior; the original needed about 80 GB but the Sammie-Roto app runs it in 6-16 GB with lower resolution. The biggest community event was Corridor Digital's CorridorKey (March 2026, then 2.0 in autumn), a neural green-screen keyer that unmixes foreground colour and alpha, with fairly tight licence terms. Generative video matting (GVM) needs around 80 GB and is out of scope. Per-frame still-image models (BiRefNet, BEN3) flicker and are usually used only to generate hints.",
+   "entries": [
+    {
+     "name": "RobustVideoMatting (RVM)",
+     "org": "ByteDance / academic (Lin et al.)",
+     "kind": "neural-model",
+     "params": "about 4M (MobileNetV3) / 14M (ResNet50)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple",
+      "browser",
+      "phone"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2021-08",
+     "status": "stale",
+     "does": "Recurrent real-time human matting with no trimap and no first-frame mask; exports exist for ONNX, CoreML, TensorFlow.js and TensorFlow.",
+     "good_at": "Real-time on modest GPUs and in the browser; no prompts needed; the standard webcam background tool.",
+     "weak_at": "Humans only; edges softer than newer models; confused by complex or harmonised frames; repo inactive since April 2024; GPL.",
+     "people_say": "No thread read; ComfyUI and VR-matting projects still ship it as the fast option next to MatAnyone 2, which suggests it remains the default when you need no mask.",
+     "links": {
+      "repo": "https://github.com/PeterL1n/RobustVideoMatting"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MatAnyone",
+     "org": "NTU S-Lab / SenseTime (Yang et al.)",
+     "kind": "neural-model",
+     "params": "about 35M",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "S-Lab License 1.0 (non-commercial)",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Memory-propagation video matting guided by a first-frame mask; gives temporally consistent alpha including fine detail.",
+     "good_at": "Stable alpha across long clips, handles harmonised or multi-person scenes better than RVM according to its authors, available as ComfyUI nodes and ONNX/CoreML ports.",
+     "weak_at": "Needs a clean first-frame mask (quality depends on SAM or manual input); non-commercial licence.",
+     "people_say": "Users praise the matting quality as very impressive but report that it runs out of GPU and system memory on long 1080p videos, over about a minute on an RTX 3090, and ask for chunked processing. Hard-coded .cuda() calls block use on Mac and AMD, and users ask when the training code will be released.",
+     "links": {
+      "hf": "https://huggingface.co/PeiqingYang/MatAnyone",
+      "repo": "https://github.com/pq-yang/MatAnyone",
+      "paper": "https://arxiv.org/abs/2501.14677"
+     },
+     "community_links": [
+      "https://github.com/pq-yang/MatAnyone/issues/11",
+      "https://github.com/pq-yang/MatAnyone/issues/20",
+      "https://github.com/pq-yang/MatAnyone/issues/10"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MatAnyone 2",
+     "org": "NTU S-Lab / SenseTime (Yang et al.)",
+     "kind": "neural-model",
+     "params": "about 35M",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "S-Lab License 1.0 (non-commercial)",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Successor trained with a learned matte-quality evaluator; keeps the mask-guided memory design of MatAnyone with better detail.",
+     "good_at": "Best open mask-guided video matting that fits easily in consumer VRAM; integrated in Sammie-Roto, ComfyUI nodes and VR tools.",
+     "weak_at": "Non-commercial; still needs an initial mask; early issue threads asked for GPU use in the interactive demo.",
+     "people_say": "Issue tracker threads ask when the code and model release would complete and how to run the interactive demo on GPU; adopters are mostly Sammie-Roto and VR-video users.",
+     "links": {
+      "hf": "https://huggingface.co/PeiqingYang/MatAnyone2",
+      "repo": "https://github.com/pq-yang/MatAnyone2"
+     },
+     "community_links": [
+      "https://github.com/pq-yang/MatAnyone2/issues/5"
+     ]
+    },
+    {
+     "name": "VideoMaMa",
+     "org": "KAIST / Adobe Research",
+     "kind": "neural-model",
+     "params": "1.5B (Stable Video Diffusion based)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Stability AI Community Licence for the weights; code licence unstated",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Mask-guided video matting that uses a video-diffusion prior to convert rough masks into fine alpha.",
+     "good_at": "Fine matting quality for hair and motion blur from coarse masks.",
+     "weak_at": "Originally needed about 80 GB; fits 6-16 GB only through third-party memory tricks and lower resolution; Stability community licence has revenue limits.",
+     "people_say": "The Sammie-Roto author reports processing full-HD video in 16 GB VRAM and as little as 6 GB at lower resolution; another user asks for a resolution-versus-VRAM table because 4K mattes were not being exported.",
+     "links": {
+      "hf": "https://huggingface.co/SammyLim/VideoMaMa",
+      "repo": "https://github.com/cvlab-kaist/VideoMaMa"
+     },
+     "community_links": [
+      "https://github.com/cvlab-kaist/VideoMaMa/issues/19",
+      "https://github.com/cvlab-kaist/VideoMaMa/issues/14"
+     ]
+    },
+    {
+     "name": "VideoMaMa++",
+     "org": "KAIST / Adobe Research",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not stated in repo metadata",
+     "released": "2026-10",
+     "status": "active",
+     "does": "NeurIPS 2026 follow-up that focuses on temporal consistency with a preserve-and-refine design.",
+     "good_at": "Intended to fix flicker in VideoMaMa outputs.",
+     "weak_at": "Very new; memory requirement undocumented in what was read.",
+     "people_say": "Too new for community discussion.",
+     "links": {
+      "repo": "https://github.com/cvlab-kaist/VideoMaMa-PlusPlus"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CorridorKey (v1)",
+     "org": "Corridor Digital (Niko Pueringer)",
+     "kind": "neural-model",
+     "params": "unknown (native 2048x2048 backbone)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-SA 4.0 with additional terms (Corridor Key Licence 1.0)",
+     "released": "2026-03",
+     "status": "superseded",
+     "does": "Neural green and blue screen keyer that unmixes edge pixels into true foreground colour and linear alpha, with EXR output for VFX pipelines.",
+     "good_at": "Handles motion blur, hair and transparent edges that classic keyers need hours to fix; 16 and 32-bit EXR in and out.",
+     "weak_at": "Runs best with an alpha hint; optional GVM and VideoMaMa hint generators need huge VRAM; early release had rough installs and quality inconsistencies on Mac.",
+     "people_say": "On GitHub a Mac user ran it on a 36 GB MacBook at about seven seconds a frame using the MPS device; another reports inconsistent quality on an M5 Pro with 24 GB.",
+     "links": {
+      "repo": "https://github.com/nikopueringer/CorridorKey"
+     },
+     "community_links": [
+      "https://github.com/nikopueringer/CorridorKey/issues/41",
+      "https://github.com/nikopueringer/CorridorKey/issues/184"
+     ]
+    },
+    {
+     "name": "CorridorKey 2.0",
+     "org": "Corridor Digital (Zachary Harris, Niko Pueringer)",
+     "kind": "neural-model",
+     "params": "unknown; weights 2.66 GB plus three frozen foundation models (about 5 GB download)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Corridor Key Licence 2.0 (free for commercial or personal work except large organisations; an HN commenter cites a revenue limit of USD 20 million)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Second-generation green and blue screen keyer; given a clip it predicts a matte and clean foreground for every frame at native resolution, HDR and EXR capable.",
+     "good_at": "Needs only 4 GB VRAM for up to 1440p and 6 GB for 4K; paid plugin and standalone app exist for editors.",
+     "weak_at": "RTX 30-series or newer NVIDIA only; large-company licence limits; plugin is a paid one-time purchase.",
+     "people_say": "On Hacker News people praised the free tier for small users and the one-time price of the plugin, while others wished it were fully open source or ran on weaker GPUs.",
+     "links": {
+      "hf": "https://huggingface.co/nikopueringer/CorridorKey2.0",
+      "repo": "https://github.com/nikopueringer/CorridorKey2.0",
+      "home": "https://corridorkey.com"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50251127"
+     ]
+    },
+    {
+     "name": "Sammie-Roto 2",
+     "org": "community (Zarxrax)",
+     "kind": "tool-app",
+     "params": "bundles SAM 2, MatAnyone, MatAnyone 2, VideoMaMa, MiniMax-Remover",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "GPL-3.0 (app); bundled models carry their own, often non-commercial, licences",
+     "released": "2025",
+     "status": "active",
+     "does": "Cross-platform desktop GUI for AI rotoscoping: click-segment with SAM 2, propagate alpha with MatAnyone or VideoMaMa, optionally remove objects.",
+     "good_at": "Makes the research models usable by non-programmers and tuned to low VRAM.",
+     "weak_at": "Model licences must be checked per use; mostly one maintainer.",
+     "people_say": "The author says it processes 1080p video in 16 GB VRAM and as little as 6 GB at lower resolution, any clip length.",
+     "links": {
+      "repo": "https://github.com/Zarxrax/Sammie-Roto-2"
+     },
+     "community_links": [
+      "https://github.com/cvlab-kaist/VideoMaMa/issues/19"
+     ]
+    },
+    {
+     "name": "Matting Anything 2 (MAM2)",
+     "org": "academic (ICLR 2026)",
+     "kind": "neural-model",
+     "params": "SAM2 Hiera-L plus MEMatte refiner; checkpoint about 1.0 GB plus 117 MB",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not stated on the model card",
+     "released": "2026",
+     "status": "active",
+     "does": "Promptable video matting from points, boxes or masks using SAM 2 components and a trimap-to-alpha refiner.",
+     "good_at": "Click-to-matte without a separate segmentation step; web demo included.",
+     "weak_at": "Weights labelled experimental; licence and memory not documented.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "hf": "https://huggingface.co/Chenyi007/Matting-Anything-2"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "mu-Matting (alphaMatte4K)",
+     "org": "academic (CVPR 2026)",
+     "kind": "neural-model",
+     "params": "unknown (Sapiens-style backbone plus sparse refiner)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not stated in repo metadata",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Resolution-agnostic two-stage human video matting with a coarse alpha predictor and a sparse-3D-convolution refiner trained on a new 4K dataset.",
+     "good_at": "Aims at hair and translucent-edge precision in 4K video.",
+     "weak_at": "Old CUDA 11.8 and spconv 1.2 stack; barely any community.",
+     "people_say": "No thread read for this entry; the repo is small (single-digit stars).",
+     "links": {
+      "repo": "https://github.com/kadatec/mu-Matting",
+      "paper": "https://openaccess.thecvf.com/content/CVPR2026/html/Chen_alphaMatte4K__muMatting_Dataset_and_Model_for_Ultra-Micro_Precision_Alpha_CVPR_2026_paper.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Background Matting V2 (video use)",
+     "org": "University of Washington (Lin et al.)",
+     "kind": "neural-model",
+     "params": "about 9M-20M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020-12",
+     "status": "stale",
+     "does": "Real-time 4K matting that uses a photo of the empty background as a hint, popular for fixed-camera streams.",
+     "good_at": "Clean edges for locked-off cameras.",
+     "weak_at": "Needs a clean plate and a static camera.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/PeterL1n/BackgroundMattingV2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ComfyUI-MatAnyone nodes",
+     "org": "community (FuouM, KytraScript)",
+     "kind": "tool-app",
+     "params": "wraps MatAnyone / MatAnyone 2",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (node code); model weights are non-commercial",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "ComfyUI nodes that run MatAnyone and MatAnyone 2 on a clip given a first-frame mask.",
+     "good_at": "Fits into existing ComfyUI video workflows alongside SAM 2.",
+     "weak_at": "Clean seed mask is still on the user; two separate node packs.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/FuouM/ComfyUI-MatAnyone"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "pq-yang/MatAnyone2",
+    "cvlab-kaist/VideoMaMa",
+    "nikopueringer/CorridorKey2.0",
+    "Zarxrax/Sammie-Roto-2",
+    "CVPR and NeurIPS video matting papers",
+    "r/comfyui and r/VFX"
+   ],
+   "gap": "No small, permissively licensed, mask-free video matting model has appeared since RVM (GPL, 2021). Generative video matting (GVM) needs around 80 GB and is out of scope. Real-time VTuber/streaming matting beyond RVM and MODNet has little open competition."
+  },
+  {
+   "name": "Relative depth estimation",
+   "does": "Predicts how far each pixel is from the camera in relative terms (near versus far) from a single image or video, without real-world units.",
+   "uses": [
+    "3D photo and parallax effects",
+    "Depth-of-field and bokeh editing",
+    "ControlNet depth conditioning",
+    "Video-to-stereo conversion"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Depth Anything V2 Small (25M, Apache-2.0) is by far the most downloaded depth model and the standard on-device choice, with ports to Core ML, ONNX, Qualcomm AI Hub, LiteRT and ggml. Depth Anything 3 (Nov 2025) unified depth, camera pose and Gaussians; its Small and Base are Apache-2.0 and Large/Giant are non-commercial. Diffusion-based estimators (Marigold, Lotus, GenPercept, Pixel-Perfect Depth) give sharper edges at higher compute; Marigold V2 (Sep 2026) rebuilt the idea on a Qwen-Image-Edit LoRA and needs about 17 GB at 1024 square, just over the 16 GB line. Video depth has its own track (Video Depth Anything, DepthCrafter). Open problems: temporal flicker, transparent and reflective surfaces, and sky or far-field handling. MiDaS and DPT are archived but remain widely embedded.",
+   "entries": [
+    {
+     "name": "Depth Anything V2 Small",
+     "org": "HKU / TikTok (Yang et al.)",
+     "kind": "neural-model",
+     "params": "24.8M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Distilled relative-depth ViT-S that is the default light model; outputs inverse-depth-like maps.",
+     "good_at": "Fast on CPU and phone, sharp for its size, huge port ecosystem (Core ML, Qualcomm AI Hub, ONNX/Transformers.js, TensorRT, ggml).",
+     "weak_at": "Relative only (affine-invariant disparity); can flicker on video; Base and Large are non-commercial.",
+     "people_say": "Praised as real-time on consumer hardware, and one HN user says its depth maps beat iPhone LiDAR and TrueDepth on reflective or transparent surfaces. Users report distortion when converting its output to point clouds, that the output is not metric distance without extra work, and that fine-tuning for metric depth on sparse labels disappointed.",
+     "links": {
+      "hf": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf",
+      "repo": "https://github.com/DepthAnything/Depth-Anything-V2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41131973",
+      "https://news.ycombinator.com/item?id=43051712",
+      "https://github.com/DepthAnything/Depth-Anything-V2/issues/128",
+      "https://github.com/DepthAnything/Depth-Anything-V2/issues/93",
+      "https://github.com/DepthAnything/Depth-Anything-V2/issues/99"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Depth Anything V2 Base / Large / Giant",
+     "org": "HKU / TikTok (Yang et al.)",
+     "kind": "neural-model",
+     "params": "97M / 335M / 1.3B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Larger V2 checkpoints with more detail than Small.",
+     "good_at": "Strong general relative depth, widely used in ControlNet and 3D photo tools.",
+     "weak_at": "Non-commercial licence; Giant weights are not freely downloadable.",
+     "people_say": "Users ask how to fine-tune it on their own data and how to get real distances from its output. Reported problems include distorted point clouds when depth is converted, poor metric fine-tuning with sparse labels even at very low learning rates, and output that is always saved as 8-bit.",
+     "links": {
+      "hf": "https://huggingface.co/depth-anything/Depth-Anything-V2-Large",
+      "repo": "https://github.com/DepthAnything/Depth-Anything-V2"
+     },
+     "community_links": [
+      "https://github.com/DepthAnything/Depth-Anything-V2/issues/128",
+      "https://github.com/DepthAnything/Depth-Anything-V2/issues/99",
+      "https://github.com/DepthAnything/Depth-Anything-V2/issues/93",
+      "https://github.com/DepthAnything/Depth-Anything-V2/issues/8",
+      "https://github.com/DepthAnything/Depth-Anything-V2/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Depth Anything V1",
+     "org": "HKU / TikTok",
+     "kind": "neural-model",
+     "params": "25M-335M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0 (small), CC-BY-NC (large)",
+     "released": "2024-01",
+     "status": "superseded",
+     "does": "First Depth Anything model trained on a large pseudo-labelled corpus.",
+     "good_at": "Still embedded in many tools and Xenova browser builds.",
+     "weak_at": "Superseded by V2 and DA3.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "hf": "https://huggingface.co/LiheYoung/depth-anything-small-hf",
+      "repo": "https://github.com/LiheYoung/Depth-Anything"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Depth Anything 3 Small and Base",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "34M (Small), 135M (Base)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Any-view geometry model that also does single-image depth plus camera pose using a depth-ray representation; the smallest variants run on CPU and phones (LiteRT, ggml GGUF ports).",
+     "good_at": "Relative depth that predicts depth directly rather than disparity; outputs pose and confidence; Apache-2.0 at the small sizes.",
+     "weak_at": "Not designed for temporal consistency on video; Large and Giant are non-commercial; one report says the 1.1 refresh is needed for street scenes.",
+     "people_say": "An independent write-up calls the small checkpoints the only commercially licensable option in its comparison; a user on the project tracker found DA3 metric outputs only matched real scale after applying the focal-length scaling step.",
+     "links": {
+      "hf": "https://huggingface.co/depth-anything/DA3-SMALL",
+      "repo": "https://github.com/ByteDance-Seed/Depth-Anything-3",
+      "paper": "https://arxiv.org/abs/2511.10647"
+     },
+     "community_links": [
+      "https://www.orcarouter.ai/blog/depth-pro-2-vs-depth-anything-3",
+      "https://github.com/ByteDance-Seed/Depth-Anything-3/issues/244"
+     ]
+    },
+    {
+     "name": "Depth Anything 3 Mono-Large",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "334M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Dedicated monocular relative-depth model of the DA3 family, with sky segmentation.",
+     "good_at": "Highest-quality Apache-licensed monocular relative depth in the family.",
+     "weak_at": "Single-image only; no pose output.",
+     "people_say": "Reported problems with the Depth Anything 3 family include depth-map artifacts, Gaussian splatting that fails or misaligns when fed its outputs or extrinsics, and duplicate point clouds across cameras.",
+     "links": {
+      "hf": "https://huggingface.co/depth-anything/DA3MONO-LARGE",
+      "repo": "https://github.com/ByteDance-Seed/Depth-Anything-3"
+     },
+     "community_links": [
+      "https://github.com/ByteDance-Seed/Depth-Anything-3/issues/22",
+      "https://github.com/ByteDance-Seed/Depth-Anything-3/issues/125",
+      "https://github.com/ByteDance-Seed/Depth-Anything-3/issues/117",
+      "https://github.com/ByteDance-Seed/Depth-Anything-3/issues/136",
+      "https://github.com/ByteDance-Seed/Depth-Anything-3/issues/46",
+      "https://github.com/ByteDance-Seed/Depth-Anything-3/issues/14"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Depth Anything 3 Large / Giant / Nested",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "0.41B (Large), 1.15B (Giant), 1.7B total (Nested)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0 (the -1.1 Large card on Hugging Face lists Apache-2.0 while the README table says CC-BY-NC; verify)",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Flagship any-view models producing depth, pose, Gaussian splats and, for the nested version, metric scale; includes a streaming mode for long videos under 12 GB.",
+     "good_at": "Multi-view geometry quality comparable to VGGT-class models; streaming for ultra-long videos.",
+     "weak_at": "Non-commercial; the first-release checkpoints are deprecated in favour of -1.1 builds retrained after a bug fix.",
+     "people_say": "The project's tracker has questions about merging separately reconstructed scenes and exporting 3D Gaussians; the README itself says to prefer -1.1 checkpoints.",
+     "links": {
+      "hf": "https://huggingface.co/depth-anything/DA3NESTED-GIANT-LARGE-1.1",
+      "repo": "https://github.com/ByteDance-Seed/Depth-Anything-3"
+     },
+     "community_links": [
+      "https://github.com/ByteDance-Seed/Depth-Anything-3/issues/159"
+     ]
+    },
+    {
+     "name": "Video Depth Anything",
+     "org": "ByteDance",
+     "kind": "neural-model",
+     "params": "28M (Small), 382M (Large)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (Small), CC-BY-NC-4.0 (Large)",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Extends Depth Anything with a temporal head so long videos get consistent depth; metric and streaming variants were added later.",
+     "good_at": "Super-long video consistency at small sizes; MLX conversions exist.",
+     "weak_at": "Large is non-commercial; last repo update October 2025.",
+     "people_say": "One user asked whether it can handle live video streams or only pre-recorded clips.",
+     "links": {
+      "hf": "https://huggingface.co/depth-anything/Video-Depth-Anything-Small",
+      "repo": "https://github.com/DepthAnything/Video-Depth-Anything"
+     },
+     "community_links": [
+      "https://github.com/DepthAnything/Video-Depth-Anything/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DepthCrafter",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "about 1.5B (Stable Video Diffusion based)",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Tencent custom licence ('other'; commercial enquiries via the authors)",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Video diffusion model that produces temporally consistent depth sequences for open-world videos.",
+     "good_at": "Smooth depth over long clips; about 9 GB at 512x256 resolution.",
+     "weak_at": "About 26 GB at 1024x576 so only low resolution fits; slower than Depth Anything video models.",
+     "people_say": "Users report that background depth drifts over time on long videos of 300 to 800 frames, and that their reproduction of the paper's benchmark results came out different. Others ask how to batch single-frame grayscale depth PNG export and how fast it runs on a consumer GPU.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/DepthCrafter",
+      "repo": "https://github.com/Tencent/DepthCrafter"
+     },
+     "community_links": [
+      "https://github.com/Tencent/DepthCrafter/issues/26",
+      "https://github.com/Tencent/DepthCrafter/issues/30",
+      "https://github.com/Tencent/DepthCrafter/issues/34",
+      "https://github.com/Tencent/DepthCrafter/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Marigold depth v1.1",
+     "org": "ETH Zurich (PRS-ETH)",
+     "kind": "neural-model",
+     "params": "866M (Stable Diffusion 2 based)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "OpenRAIL++ (LCM v1.0 variant is Apache-2.0)",
+     "released": "2023-12",
+     "status": "maintained",
+     "does": "Repurposes a text-to-image diffusion model to produce sharp affine-invariant depth; companion models give surface normals and intrinsic image decomposition.",
+     "good_at": "Fine edge detail and strong zero-shot generalisation; diffusers integration; companion normals/albedo models.",
+     "weak_at": "Slow (multi-step diffusion, ensembling) compared with ViT models; fp16 can lower quality.",
+     "people_say": "Users ask for the training code and report running out of memory on an RTX 4090 at the paper's batch size, very slow training iterations, and training runs that stall. One user compared its depth against ZoeDepth and other models as a colored point cloud.",
+     "links": {
+      "hf": "https://huggingface.co/prs-eth/marigold-depth-v1-1",
+      "repo": "https://github.com/prs-eth/Marigold"
+     },
+     "community_links": [
+      "https://github.com/prs-eth/Marigold/issues/1",
+      "https://github.com/prs-eth/Marigold/issues/26",
+      "https://github.com/prs-eth/Marigold/issues/94",
+      "https://github.com/prs-eth/Marigold/issues/95",
+      "https://github.com/prs-eth/Marigold/issues/6",
+      "https://github.com/prs-eth/Marigold/issues/151"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Marigold V2",
+     "org": "HUAWEI Bayer Lab / EPFL / University of Bologna",
+     "kind": "neural-model",
+     "params": "LoRA adapters on frozen Qwen-Image-Edit-2509 (about 20B base, quantised to 4-bit on load)",
+     "footprint_gb": 17,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (adapters; base model has its own licence)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Depth, normals and albedo estimation from a diffusion transformer built on Qwen-Image-Edit, presented at SIGGRAPH Asia 2026.",
+     "good_at": "State-of-the-art sharpness among open diffusion-based estimators according to its authors; one framework for depth, normals and albedo.",
+     "weak_at": "Borderline for the 16 GB limit: about 17 GB at 1024x1024 and 29 GB at 2048x2048 (lower resolution fits); several minutes of quantisation on first load; Linux and CUDA only.",
+     "people_say": "No thread read; many community Spaces (CPU, 4K, depth-studio variants) appeared within weeks of release.",
+     "links": {
+      "hf": "https://huggingface.co/huawei-bayerlab/marigold-v2-0",
+      "repo": "https://github.com/huawei-bayerlab/marigold-v2",
+      "paper": "https://arxiv.org/abs/2609.08084"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pixel-Perfect Depth",
+     "org": "academic (Xu et al.)",
+     "kind": "neural-model",
+     "params": "500M",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "Pixel-space diffusion transformer that avoids VAE artefacts and produces flying-pixel-free depth, with metric point clouds produced via MoGe.",
+     "good_at": "Clean object boundaries and point clouds without edge smear.",
+     "weak_at": "Relative depth only on its own; memory not documented.",
+     "people_say": "Authors claim more detail than Depth Anything V2 and MoGe-2 and more robustness than Depth Pro; no independent thread read.",
+     "links": {
+      "hf": "https://huggingface.co/gangweix/Pixel-Perfect-Depth",
+      "repo": "https://github.com/gangweiX/Pixel-Perfect-Depth"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lotus (v1)",
+     "org": "HKUST / EnVision-Research",
+     "kind": "neural-model",
+     "params": "Stable Diffusion sized (about 0.9B)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Diffusion-based dense predictor for depth and normals trained to predict annotations directly in one or few steps.",
+     "good_at": "One-step inference faster than Marigold; detailed outputs.",
+     "weak_at": "Lotus-2 needs a GPU with at least 40 GB and the FLUX.1-dev weights, so it is out of scope here.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/EnVision-Research/Lotus"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GenPercept",
+     "org": "Zhejiang University (aim-uofa)",
+     "kind": "neural-model",
+     "params": "Stable Diffusion sized",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2024-03",
+     "status": "stale",
+     "does": "One-step diffusion-based perception model for depth, normals and segmentation.",
+     "good_at": "Single-step speed.",
+     "weak_at": "Last update January 2025; overtaken by newer estimators.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/aim-uofa/GenPercept"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TIPSv2 DPT heads",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "406M (L/14 with heads); B/14 86M vision tower",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Depth, surface-normal and ADE20K segmentation heads on a frozen vision-language encoder (TIPSv2), showing a single patch-text backbone can serve dense tasks.",
+     "good_at": "One backbone for depth, normals and semantic segmentation; permissive licence; B/L/SO400m/g sizes.",
+     "weak_at": "Heads trained on NYU only (indoor); not a general depth model.",
+     "people_say": "One user found its features less detailed and noisier than DINO's.",
+     "links": {
+      "hf": "https://huggingface.co/google/tipsv2-l14-dpt",
+      "repo": "https://github.com/google-deepmind/tips",
+      "paper": "https://arxiv.org/abs/2604.12012"
+     },
+     "community_links": [
+      "https://github.com/google-deepmind/tips/issues/29"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MiDaS",
+     "org": "Intel ISL",
+     "kind": "neural-model",
+     "params": "from about 21M (small) to 345M (BEiT-L)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2019-07",
+     "status": "superseded",
+     "does": "The classic zero-shot relative depth family (v3.1 includes BEiT, Swin, LeViT and small variants).",
+     "good_at": "Mature, tiny mobile variants, supported by almost every tool.",
+     "weak_at": "Repo archived in 2024; softer than Depth Anything V2.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/isl-org/MiDaS"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DPT (Dense Prediction Transformer)",
+     "org": "Intel ISL",
+     "kind": "neural-model",
+     "params": "343M (large)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 / MIT",
+     "released": "2021-03",
+     "status": "superseded",
+     "does": "ViT-based dense prediction architecture that also underlies many later depth heads.",
+     "good_at": "Reference implementation in transformers; still the head design in many modern models.",
+     "weak_at": "Superseded for depth quality.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "hf": "https://huggingface.co/Intel/dpt-large",
+      "repo": "https://github.com/isl-org/DPT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "depth-anything.cpp",
+     "org": "community (mudler)",
+     "kind": "library",
+     "params": "ports DA V2 and DA3 (S/B/L/G, metric, nested); q4_k build of the small model is 99 MB",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT (model licences follow the originals)",
+     "released": "2026-06",
+     "status": "active",
+     "does": "From-scratch C++17/ggml port with single-file GGUF models, quantisation down to q4_k, and CUDA, Metal and Vulkan backends and no Python.",
+     "good_at": "Dependency-free deployment and low memory; CPU speed said to beat PyTorch on the author's machine.",
+     "weak_at": "One-maintainer project; benchmark claims are the author's own.",
+     "people_say": "Mentioned by the author as faster than PyTorch on CPU; no independent thread read.",
+     "links": {
+      "hf": "https://huggingface.co/mudler/depth-anything.cpp-gguf",
+      "repo": "https://github.com/mudler/depth-anything.cpp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "On-device Depth Anything ports (Core ML, Qualcomm AI Hub, LiteRT, ONNX)",
+     "org": "Apple, Qualcomm, Google AI Edge community, ONNX community",
+     "kind": "neural-model",
+     "params": "25M (Small)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "apple",
+      "phone",
+      "npu",
+      "browser",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 / MIT (per port)",
+     "released": "2024-2026",
+     "status": "active",
+     "does": "Ready-converted Depth Anything V2 and DA3 Small builds for Neural Engine, Snapdragon NPUs, LiteRT/TFLite and browser ONNX.",
+     "good_at": "No conversion work; vendor-optimised for each NPU.",
+     "weak_at": "Only the small models; per-port licences.",
+     "people_say": "No thread read for this entry; Apple's Core ML build is among the most liked depth repos on the Hub.",
+     "links": {
+      "hf": "https://huggingface.co/apple/coreml-depth-anything-v2-small"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Monodepth2",
+     "org": "Niantic",
+     "kind": "neural-model",
+     "params": "about 14M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Niantic non-commercial licence",
+     "released": "2019-02",
+     "status": "stale",
+     "does": "Self-supervised monocular depth trained from video with no depth labels.",
+     "good_at": "Tiny; can be trained on your own unlabeled video.",
+     "weak_at": "Quality far behind foundation depth models; non-commercial.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/nianticlabs/monodepth2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Distill-Any-Depth",
+     "org": "Westlake University / collaborators",
+     "kind": "neural-model",
+     "params": "small, base and large variants",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Monocular depth model trained by distilling several teacher depth models; same DPT/DINOv2 shape as Depth Anything, in several sizes.",
+     "good_at": "Permissive licence and multiple sizes; good fine-detail relative depth.",
+     "weak_at": "Less ecosystem tooling than Depth Anything (no first-party transformers or Core ML builds read).",
+     "people_say": "No thread read; the Hub card has a few dozen likes and the model is an occasional ComfyUI alternative to Depth Anything V2.",
+     "links": {
+      "hf": "https://huggingface.co/xingyang1/Distill-Any-Depth",
+      "paper": "https://arxiv.org/abs/2502.19204"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "depth-anything org on Hugging Face",
+    "ByteDance-Seed/Depth-Anything-3",
+    "prs-eth (Marigold)",
+    "huawei-bayerlab",
+    "r/computervision",
+    "r/StableDiffusion (ControlNet depth)"
+   ],
+   "gap": "Open diffusion-based depth models are heading above 16 GB (Marigold V2, Lotus-2, iris-z on FLUX.2 are all too large or borderline); no small distilled version of them exists yet. Temporal consistency for small ViT models is still weak."
+  },
+  {
+   "name": "Metric depth estimation",
+   "does": "Estimates real distances in metres for every pixel from a single image or video (sometimes with extra hints like focal length or a sparse depth).",
+   "uses": [
+    "Measuring rooms and objects from photos",
+    "Robot and drone perception",
+    "AR placement and occlusion",
+    "Point clouds from a single camera"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The field moved to models that output a full geometry package (point map, normals, field of view): MoGe-2 (MIT) and the September 2026 MoGe-3 (MIT, with ViT-L and ViT-G sizes) lead the permissive options, while Apple's Depth Pro 2 (November 2026) adds sharp edges and video stability but is research-only at every size. Depth Anything 3 Metric-Large (Apache) is the commercially usable alternative and needs the focal length applied by hand. Independent studies are blunt: metric scale is the failure mode (shapes are usually right, absolute scale is wrong), the scale drifts outside the training resolution, and a Jetson benchmark found stereo vastly more accurate than monocular models, which also scatter points at depth edges. Practitioners on Hacker News echo this: scale cannot be recovered from a single arbitrary image without priors. In practice use known camera intrinsics, EXIF focal length, a LiDAR hint (Prompt Depth Anything) or stereo where accuracy matters.",
+   "entries": [
+    {
+     "name": "Depth Pro 2",
+     "org": "Apple",
+     "kind": "neural-model",
+     "params": "24M (S), 97M (B), 334M (L), 872M (H+); plus 23.5M focal estimator",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "apple",
+      "nvidia",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apple AMLR (research use only)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Sharp, temporally steady metric depth for a photo, a video file or a live feed from one network, with Core ML exports and a shared focal-length estimator.",
+     "good_at": "Crisp edges, video and live-stream modes with fixed buffering, tiny S size (97 MB download) for laptops, Apple Silicon support.",
+     "weak_at": "Research-only licence at every size; no camera pose or confidence output; sky is infinite depth and must be clipped; a wrong focal length scales all depths; the repo ships inference code only.",
+     "people_say": "A third-party write-up praises the video modes and Apple-silicon exports but flags the research-only licence and the missing confidence map. A separate Jetson benchmark reported the first Depth Pro was by far the slowest monocular model on that board.",
+     "links": {
+      "hf": "https://huggingface.co/apple/DepthPro2",
+      "repo": "https://github.com/apple-aiml-research/ml-depth-pro-2",
+      "paper": "https://arxiv.org/abs/2611.26603",
+      "home": "https://apple-aiml-research.github.io/ml-depth-pro-2/"
+     },
+     "community_links": [
+      "https://www.orcarouter.ai/blog/depth-pro-2-vs-depth-anything-3",
+      "https://arxiv.org/abs/2610.27199"
+     ]
+    },
+    {
+     "name": "Depth Pro (v1)",
+     "org": "Apple",
+     "kind": "neural-model",
+     "params": "952M",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apple AMLR (research use only)",
+     "released": "2024-10",
+     "status": "superseded",
+     "does": "First Depth Pro release: sharp metric depth with a focal-length estimate, advertised as under a second on a GPU for a 2.25 MP image.",
+     "good_at": "Strong edge sharpness; transformers support (DepthPro-hf).",
+     "weak_at": "Slow and heavy compared with newer models; research-only; superseded by Depth Pro 2.",
+     "people_say": "Hacker News readers asked whether it handles lens distortion, pointed out that false-colour depth maps hide artefacts (reproject to 3D to judge), and argued that metric depth from one arbitrary image cannot be immune to scale error.",
+     "links": {
+      "hf": "https://huggingface.co/apple/DepthPro-hf",
+      "repo": "https://github.com/apple/ml-depth-pro"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41738022"
+     ]
+    },
+    {
+     "name": "Depth Anything 3 Metric-Large",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "334M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Monocular metric depth in the DA3 family; to get metres you multiply the network output by the focal length in pixels divided by 300.",
+     "good_at": "Commercially usable, fast (tens of milliseconds on an Orin class GPU per the Jetson benchmark), sky segmentation included.",
+     "weak_at": "Needs intrinsics to scale correctly; users report scale errors on small objects until the focal scaling is applied.",
+     "people_say": "A user measuring a small object got a result about 70 percent too large until another user pointed to the README's focal-length scaling step; the Jetson benchmark found it faster than Depth Pro though still far from stereo accuracy.",
+     "links": {
+      "hf": "https://huggingface.co/depth-anything/DA3METRIC-LARGE",
+      "repo": "https://github.com/ByteDance-Seed/Depth-Anything-3"
+     },
+     "community_links": [
+      "https://github.com/ByteDance-Seed/Depth-Anything-3/issues/244",
+      "https://arxiv.org/abs/2610.27199"
+     ]
+    },
+    {
+     "name": "MoGe-2",
+     "org": "Microsoft Research",
+     "kind": "neural-model",
+     "params": "ViT-S, ViT-B, ViT-L (about 35M-331M)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple",
+      "browser",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Metric-scale point maps, depth, normals and camera field of view from a single image in one forward pass.",
+     "good_at": "Strong geometry and sharp details, accepts optional known FOV, MIT licence, many ports (LiteRT, ExecuTorch, MLX, WebGPU, ComfyUI).",
+     "weak_at": "Metric scale is a learned guess; users report point clouds larger than real distances.",
+     "people_say": "A GitHub user measuring real-world distances with the ViT-L normal model got clouds 'larger than real life' and asked what was wrong; a Pixal3D tracker lists MoGe-2 as the reference FOV estimator.",
+     "links": {
+      "hf": "https://huggingface.co/Ruicheng/moge-2-vitl-normal",
+      "repo": "https://github.com/microsoft/MoGe",
+      "paper": "https://arxiv.org/abs/2507.02546"
+     },
+     "community_links": [
+      "https://github.com/microsoft/MoGe/issues/75"
+     ]
+    },
+    {
+     "name": "MoGe-3",
+     "org": "Microsoft Research",
+     "kind": "neural-model",
+     "params": "ViT-L and ViT-G",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Adds a sparse-voxel refinement stage so thin structures and small objects keep fine 3D detail.",
+     "good_at": "Drop-in API replacement for MoGe-2 with a refine_steps option; MLX and LiteRT ports appeared quickly.",
+     "weak_at": "New sparse-convolution dependency (FlexGEMM) that currently needs Triton; users asked for a long time about weight release.",
+     "people_say": "On the project tracker users asked for a weights timeline and whether it is a drop-in for MoGe-2; the maintainers answered it keeps API compatibility with a few extra arguments.",
+     "links": {
+      "hf": "https://huggingface.co/Ruicheng/moge-3-vitl",
+      "repo": "https://github.com/microsoft/MoGe",
+      "paper": "https://arxiv.org/abs/2607.17967"
+     },
+     "community_links": [
+      "https://github.com/microsoft/MoGe/issues/156"
+     ]
+    },
+    {
+     "name": "Depth Anything V2 Metric (Indoor / Outdoor)",
+     "org": "HKU / TikTok",
+     "kind": "neural-model",
+     "params": "25M / 97M / 335M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (Small), CC-BY-NC-4.0 (Base, Large)",
+     "released": "2024-08",
+     "status": "maintained",
+     "does": "V2 fine-tuned on Hypersim (indoor, 20 m cap) or Virtual KITTI (outdoor, 80 m cap) for metric depth.",
+     "good_at": "Easy to run; GGUF, LiteRT and Core ML ports; small version commercially usable.",
+     "weak_at": "Domain-specific: indoor and outdoor are separate models; scale degrades off-domain.",
+     "people_say": "Users report that fine-tuning metric depth on sparse labels gave poor evaluation results even at very low learning rates, and that depth-to-point-cloud conversion came out distorted. A quoted paper figure in one Hacker News thread says its depth caused misalignment in novel view synthesis compared with Depth Pro.",
+     "links": {
+      "hf": "https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf",
+      "repo": "https://github.com/DepthAnything/Depth-Anything-V2"
+     },
+     "community_links": [
+      "https://github.com/DepthAnything/Depth-Anything-V2/issues/99",
+      "https://github.com/DepthAnything/Depth-Anything-V2/issues/128",
+      "https://news.ycombinator.com/item?id=41744246"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Video Depth Anything Metric",
+     "org": "ByteDance",
+     "kind": "neural-model",
+     "params": "Small, Base, Large",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0 for Large (smaller sizes per model card)",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Metric variants of Video Depth Anything with a streaming mode.",
+     "good_at": "Temporally smooth metric depth on long videos; MLX ports exist.",
+     "weak_at": "Large is non-commercial.",
+     "people_say": "One user asked whether it can handle live video streams or only pre-recorded clips.",
+     "links": {
+      "hf": "https://huggingface.co/depth-anything/Metric-Video-Depth-Anything-Large",
+      "repo": "https://github.com/DepthAnything/Video-Depth-Anything"
+     },
+     "community_links": [
+      "https://github.com/DepthAnything/Video-Depth-Anything/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "UniDepth V2",
+     "org": "ETH Zurich (Piccinelli et al.)",
+     "kind": "neural-model",
+     "params": "34M (ViT-S), 354M (ViT-L)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Metric depth that also predicts camera intrinsics, so it works without a known focal length.",
+     "good_at": "Self-contained: depth and calibration in one model; popular as a baseline.",
+     "weak_at": "Non-commercial; last repo activity May 2025.",
+     "people_say": "Used as the intrinsics source in a spatial-memory agent paper, but the independent Jetson benchmark lists it among monocular methods well behind stereo in accuracy.",
+     "links": {
+      "hf": "https://huggingface.co/lpiccinelli/unidepth-v2-vitl14",
+      "repo": "https://github.com/lpiccinelli-eth/UniDepth"
+     },
+     "community_links": [
+      "https://arxiv.org/abs/2610.27199"
+     ]
+    },
+    {
+     "name": "UniK3D",
+     "org": "ETH Zurich (Piccinelli et al.)",
+     "kind": "neural-model",
+     "params": "about 0.35B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA 4.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Monocular 3D point estimation for any camera model, including fisheye and 360 degree panoramas.",
+     "good_at": "Handles non-pinhole cameras that most models cannot.",
+     "weak_at": "Non-commercial share-alike.",
+     "people_say": "One user ported it to ONNX and built a Gradio app that exports 3D meshes, and another thought it may be the best option for single images. Users report frame-to-frame flicker in depth video and a 'Scale went less than 1' error when training on the example datasets.",
+     "links": {
+      "repo": "https://github.com/lpiccinelli-eth/UniK3D"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44980927",
+      "https://news.ycombinator.com/item?id=43724659",
+      "https://github.com/lpiccinelli-eth/UniK3D/issues/6",
+      "https://github.com/lpiccinelli-eth/UniK3D/issues/16"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Metric3D v2",
+     "org": "academic (Yin et al.)",
+     "kind": "neural-model",
+     "params": "ViT-S, ViT-L, ViT-giant2",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "BSD-2-Clause (code)",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "Zero-shot metric depth and surface normals after normalising for camera focal length.",
+     "good_at": "BSD licence on the code; good for pipelines with known intrinsics.",
+     "weak_at": "Needs known or estimated focal length; giant model large; last update March 2025.",
+     "people_say": "Appears as a named baseline in the Jetson benchmark where monocular models are seen as less accurate than stereo.",
+     "links": {
+      "repo": "https://github.com/YvanYin/Metric3D"
+     },
+     "community_links": [
+      "https://arxiv.org/abs/2610.27199"
+     ]
+    },
+    {
+     "name": "ZoeDepth",
+     "org": "Intel ISL",
+     "kind": "neural-model",
+     "params": "345M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-02",
+     "status": "superseded",
+     "does": "MiDaS backbone with metric bins heads, one of the first widely used metric depth models.",
+     "good_at": "Still available in transformers; many tutorials.",
+     "weak_at": "Repo archived May 2025; superseded by newer metric models.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "hf": "https://huggingface.co/Intel/zoedepth-nyu-kitti",
+      "repo": "https://github.com/isl-org/ZoeDepth"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Prompt Depth Anything",
+     "org": "ByteDance / academic",
+     "kind": "neural-model",
+     "params": "ViT-S (about 25M) and ViT-L (about 340M)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Uses a low-resolution depth hint (such as an iPhone LiDAR frame) as a prompt to produce 4K metric depth.",
+     "good_at": "Real metric scale from LiDAR-class sensors with sharp upsampled depth.",
+     "weak_at": "Needs the sparse depth input; not a pure single-image model.",
+     "people_say": "One user found scene reconstruction results suboptimal on Waymo street scenes and asked whether they were running the pipeline the same way the project does.",
+     "links": {
+      "hf": "https://huggingface.co/depth-anything/promptda_vitl",
+      "repo": "https://github.com/DepthAnything/PromptDA"
+     },
+     "community_links": [
+      "https://github.com/DepthAnything/PromptDA/issues/8"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Marigold-DC",
+     "org": "ETH Zurich (PRS-ETH)",
+     "kind": "neural-model",
+     "params": "Stable Diffusion sized",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Zero-shot depth completion that guides Marigold with sparse depth measurements to get dense metric depth.",
+     "good_at": "Fills in sparse LiDAR or SfM depth with detailed structure.",
+     "weak_at": "Slow diffusion sampling; needs the sparse hints.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/prs-eth/marigold-dc"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PaGeR (panoramic metric depth)",
+     "org": "ETH Zurich (PRS-ETH)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Metric depth (and normals) for equirectangular 360 panoramas, built from multi-view foundation models.",
+     "good_at": "Handles the whole panorama at high resolution in one pass.",
+     "weak_at": "Non-commercial; memory undocumented in what was read.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "hf": "https://huggingface.co/prs-eth/PaGeR-metric-depth",
+      "repo": "https://github.com/prs-eth/PaGeR",
+      "paper": "https://arxiv.org/abs/2605.26368"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenCV StereoSGBM / StereoBM",
+     "org": "OpenCV",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2008",
+     "status": "active",
+     "does": "Classical semi-global block matching that computes disparity and thus metric depth from a calibrated stereo pair.",
+     "good_at": "No training, real-time on CPU, accuracy limited only by calibration and texture.",
+     "weak_at": "Fails on textureless, reflective or repeated patterns; needs good rectification.",
+     "people_say": "A 2026 Jetson benchmark found classical and learned stereo far more accurate than monocular deep models for metric depth.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     },
+     "community_links": [
+      "https://arxiv.org/abs/2610.27199"
+     ]
+    },
+    {
+     "name": "libSGM (CUDA semi-global matching)",
+     "org": "Fixstars",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2016",
+     "status": "stale",
+     "does": "GPU implementation of semi-global matching for fast disparity from a stereo pair.",
+     "good_at": "Tens of frames per second with strong accuracy per watt on Jetson-class boards according to the Jetson benchmark.",
+     "weak_at": "Last push mid 2024; needs a rectified stereo rig.",
+     "people_say": "A Jetson depth benchmark rates it a strong, lighter alternative to NVIDIA's ESS network for stereo at 30 fps.",
+     "links": {
+      "repo": "https://github.com/fixstars/libSGM"
+     },
+     "community_links": [
+      "https://arxiv.org/abs/2610.27199"
+     ]
+    },
+    {
+     "name": "LingBot-Depth",
+     "org": "Robbyant (Ant Group)",
+     "kind": "neural-model",
+     "params": "ViT-L/14 (about 0.3B)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Masked depth modelling: turns incomplete or noisy RGB-D sensor depth (holes from glass, mirrors, IR failure) into complete metric depth; a depth-completion variant takes sparse SfM depth.",
+     "good_at": "Repairs depth-camera holes with metric scale; Apache-2.0 code and weights on Hugging Face and ModelScope.",
+     "weak_at": "Large for a robot (a user measured about one second per frame on an RTX 3060 12 GB); needs a sensor depth input.",
+     "people_say": "On the issue tracker one user asked for distilled ViT-small/base versions for robots after measuring about one second of latency on a 3060; the maintainers said a small model was in progress, and others joined asking for it. Many ask for the 3M-image RGB-D dataset.",
+     "links": {
+      "hf": "https://huggingface.co/robbyant/lingbot-depth",
+      "repo": "https://github.com/Robbyant/lingbot-depth"
+     },
+     "community_links": [
+      "https://github.com/Robbyant/lingbot-depth/issues/20",
+      "https://github.com/Robbyant/lingbot-depth/issues/11"
+     ]
+    }
+   ],
+   "watch": [
+    "microsoft/MoGe",
+    "apple-aiml-research",
+    "depth-anything org",
+    "prs-eth",
+    "lpiccinelli-eth",
+    "arXiv cs.CV metric depth benchmarks",
+    "r/computervision and r/robotics",
+    "Robbyant on Hugging Face (LingBot-Depth)"
+   ],
+   "gap": "No small open model recovers trustworthy absolute scale on arbitrary scenes: independent studies show scale error dominates failures. Permissive licences are scarce (MoGe, DA3 Metric, Metric3D code); Depth Pro 2 and UniDepth are non-commercial."
+  },
+  {
+   "name": "Single-image camera calibration",
+   "does": "Recovers camera intrinsics (focal length, field of view, sometimes lens distortion) and orientation (roll, pitch, gravity direction) from one image.",
+   "uses": [
+    "Metric measurement from photos",
+    "Matching renders to photos",
+    "AR anchoring",
+    "Pre-step for depth and SfM pipelines"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Dedicated single-image calibrators are few: GeoCalib (ECCV 2024, Apache-2.0) combines a network that predicts a perspective field with a classical optimiser and is the best-supported open choice. Perspective Fields (2023) is older and non-commercial. Most new capability now arrives as a side output of depth or geometry models: Depth Pro 2 ships a 23.5M focal estimator, MoGe-2/3 and UniDepth V2 output FOV or intrinsics, and VGGT/DA3-style models predict intrinsics for sets of views. Classical routes (checkerboard or ChArUco calibration with OpenCV, vanishing-point and line-based methods, EXIF focal length) remain the gold standard for accuracy when you control the camera. Edited, cropped or phone-processed images remain a weak spot for learned methods.",
+   "entries": [
+    {
+     "name": "GeoCalib",
+     "org": "ETH Zurich CVG",
+     "kind": "neural-model",
+     "params": "small (a few tens of millions)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "active",
+     "does": "Estimates focal length and gravity direction from one image by fitting a neural-predicted perspective field with a Levenberg-Marquardt optimiser; supports priors, simple radial distortion and multi-image shared intrinsics.",
+     "good_at": "Strong accuracy with known gravity or focal priors; clean API (calibrate()); handles radial distortion models.",
+     "weak_at": "Custom-trained checkpoints were not loadable for inference at one point; default model is pinhole only without extras.",
+     "people_say": "On the issue tracker a user asked how to run inference with their own trained checkpoint; the maintainers said only the original weights were supported and offered a workaround.",
+     "links": {
+      "repo": "https://github.com/cvg/GeoCalib",
+      "paper": "https://arxiv.org/abs/2409.06704"
+     },
+     "community_links": [
+      "https://github.com/cvg/GeoCalib/issues/14"
+     ]
+    },
+    {
+     "name": "Perspective Fields",
+     "org": "Adobe Research / University of Michigan",
+     "kind": "neural-model",
+     "params": "about 50M-100M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Adobe Research License (non-commercial)",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "Predicts a per-pixel up-vector and latitude field from which roll, pitch and field of view are derived (ParamNet).",
+     "good_at": "Works across paintings, photos and renders; the representation GeoCalib builds on.",
+     "weak_at": "Non-commercial; repo untouched since late 2024.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/jinlinyi/PerspectiveFields"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Depth Pro 2 focal-length estimator",
+     "org": "Apple",
+     "kind": "neural-model",
+     "params": "23.5M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "apple",
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apple AMLR (research use only)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Small shared network that predicts the focal length when the image has no EXIF value; used by every Depth Pro 2 size.",
+     "good_at": "94 MB download, runs anywhere Depth Pro 2 does.",
+     "weak_at": "Research-only licence; no pose or distortion output.",
+     "people_say": "The repo says a wrong focal length rescales all depths proportionally, so people are told to prefer EXIF values when present.",
+     "links": {
+      "hf": "https://huggingface.co/apple/DepthPro2-focal",
+      "repo": "https://github.com/apple-aiml-research/ml-depth-pro-2"
+     },
+     "community_links": [
+      "https://www.orcarouter.ai/blog/depth-pro-2-vs-depth-anything-3"
+     ]
+    },
+    {
+     "name": "MoGe-2 / MoGe-3 field-of-view output",
+     "org": "Microsoft Research",
+     "kind": "neural-model",
+     "params": "35M-1B depending on size",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Returns normalised camera intrinsics and horizontal FOV together with its point map, and accepts a known FOV to improve geometry.",
+     "good_at": "Permissive licence; a feature request in a 3D project names MoGe-2 as the reference single-image FOV estimator.",
+     "weak_at": "No gravity or distortion estimate; FOV accuracy depends on scene.",
+     "people_say": "A Pixal3D tracker issue asks for an in-browser single-image FOV estimator and names MoGe-2 as the current reference.",
+     "links": {
+      "hf": "https://huggingface.co/Ruicheng/moge-2-vits-normal",
+      "repo": "https://github.com/microsoft/MoGe"
+     },
+     "community_links": [
+      "https://github.com/raven38/pixal3d.cpp/issues/12"
+     ]
+    },
+    {
+     "name": "UniDepth V2 intrinsics head",
+     "org": "ETH Zurich",
+     "kind": "neural-model",
+     "params": "34M-354M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Predicts a camera representation alongside depth so intrinsics come out of a single image.",
+     "good_at": "Used by third-party agents as a convenient focal-length source.",
+     "weak_at": "Non-commercial.",
+     "people_say": "Users report a segfault when running the demo script, an AssertionError during inference, and install trouble on newer CUDA and PyTorch that one user fixed by swapping in an older xformers component. Others ask how to fine-tune it and what data the released V2 model was trained on.",
+     "links": {
+      "hf": "https://huggingface.co/lpiccinelli/unidepth-v2-vitl14",
+      "repo": "https://github.com/lpiccinelli-eth/UniDepth"
+     },
+     "community_links": [
+      "https://github.com/lpiccinelli-eth/UniDepth/issues/1",
+      "https://github.com/lpiccinelli-eth/UniDepth/issues/45",
+      "https://github.com/lpiccinelli-eth/UniDepth/issues/107",
+      "https://github.com/lpiccinelli-eth/UniDepth/issues/117",
+      "https://github.com/lpiccinelli-eth/UniDepth/issues/100"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "WildCamera",
+     "org": "academic (Zhu et al.)",
+     "kind": "neural-model",
+     "params": "ConvNeXt/ViT scale",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "In-the-wild monocular intrinsic calibration that can also detect crops and resizes of the image.",
+     "good_at": "Accounts for image editing such as cropping, useful for web photos.",
+     "weak_at": "Repo inactive since end 2023.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/ShngJZ/WildCamera"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepCalib",
+     "org": "academic (Bogdan et al.)",
+     "kind": "neural-model",
+     "params": "small CNN",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "no licence stated",
+     "released": "2018",
+     "status": "stale",
+     "does": "CNN that estimates focal length and a distortion parameter for wide field-of-view and fisheye cameras.",
+     "good_at": "Handles fisheye, which most newer models ignore.",
+     "weak_at": "Old, no licence file, built for video frames.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/alexvbogdan/DeepCalib"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepSingleImageCalibration",
+     "org": "ETH Zurich (thesis, Savio)",
+     "kind": "neural-model",
+     "params": "small CNN",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "no licence stated",
+     "released": "2023",
+     "status": "stale",
+     "does": "Estimates roll, tilt, focal length (via field of view) and first radial distortion coefficient; suggested as a gravity prior for SfM and SLAM.",
+     "good_at": "Covers distortion plus orientation in one network.",
+     "weak_at": "Thesis code, few stars, no licence.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/AlanSavio25/DeepSingleImageCalibration"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OnlinefR",
+     "org": "York University (ElderLab)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "no licence stated",
+     "released": "2021",
+     "status": "stale",
+     "does": "MATLAB method that estimates focal length and rotation angle from one image using line segment cues, no neural network.",
+     "good_at": "No training or GPU; useful for surveillance cameras with straight lines.",
+     "weak_at": "Needs scenes with clear lines; MATLAB.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/ElderLab-York-University/OnlinefR"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenCV camera calibration (checkerboard, ChArUco, fisheye)",
+     "org": "OpenCV",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2000",
+     "status": "active",
+     "does": "Target-based calibration (calibrateCamera and the fisheye module) that solves intrinsics and distortion from several photos of a board.",
+     "good_at": "Most accurate route when you control the camera; the standard everyone benchmarks against.",
+     "weak_at": "Needs a printed target and many views; not a single-image method.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     },
+     "community_links": []
+    },
+    {
+     "name": "camera_calibration (generic camera models)",
+     "org": "community (Schops)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019",
+     "status": "stale",
+     "does": "Accurate calibration with generic, non-parametric camera models from dense pattern images.",
+     "good_at": "Very precise for unusual lenses.",
+     "weak_at": "Needs special calibration patterns; last updated mid 2024.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/puzzlepaint/camera_calibration"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "cvg/GeoCalib",
+    "microsoft/MoGe",
+    "apple-aiml-research",
+    "arXiv cs.CV camera calibration",
+    "r/computervision"
+   ],
+   "gap": "Thin category. No small, permissive, maintained model estimates gravity, intrinsics and lens distortion together for arbitrary cropped images; GeoCalib is the only actively maintained dedicated option, and newer capability is mostly bundled inside depth models."
+  },
+  {
+   "name": "Multi-view 3D reconstruction",
+   "does": "Builds a 3D scene (camera poses and dense points or depth) from several ordinary photos or a video, either with classic SfM/MVS pipelines or with a single feed-forward transformer.",
+   "uses": [
+    "Room and object scans",
+    "Photogrammetry and mapping",
+    "Initialising Gaussian-splat or NeRF training",
+    "Robot and AR mapping"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "VGGT (CVPR 2025 best paper) made feed-forward reconstruction mainstream: one pass predicts cameras, depth and point maps for tens of images, and a crowd of follow-ups appeared. Meta's own VGGT-Omega (2026) and the Apache-licensed MapAnything (which optionally takes intrinsics, poses or depth) lead the Meta side; Pi3 (BSD) and Pi3X/Pi4 (non-commercial) from the community; NVIDIA's VGG-T3 (linear scaling) and DVLT (a 117M looped transformer); ByteDance's Depth Anything 3; Tencent's HunyuanWorld-Mirror; and streaming models such as LingBot-Map for long video. Almost all weights are non-commercial: MapAnything-Apache, Pi3 and LingBot-Map v1 are the main permissive exceptions. Classical stacks (COLMAP, OpenMVG/OpenMVS, Meshroom, OpenSfM, hloc) remain more accurate and the safer choice for large photo sets, though much slower and needing more images. Practitioners treat feed-forward models as great initialisers or for quick previews, and report scale or pose mismatches on out-of-domain scenes and out-of-memory at 16 GB with careless preprocessing.",
+   "entries": [
+    {
+     "name": "VGGT-1B",
+     "org": "Meta AI / Oxford VGG",
+     "kind": "neural-model",
+     "params": "1.26B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "VGGT License v1 (non-commercial); a gated commercial checkpoint exists",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Feed-forward transformer that predicts camera parameters, depth, point maps and 3D tracks for one to hundreds of images in a single forward pass.",
+     "good_at": "Fast, accurate for typical scenes, huge ecosystem (HF downloads near 900k, GGUF and MLX conversions); a memory bug fix in May 2026 lets it process two to three times more frames in the same VRAM.",
+     "weak_at": "Non-commercial; memory grows with frames; OOM on 16 GB cards in the stock COLMAP demo due to square resizing; mediocre on some outputs per HN testers.",
+     "people_say": "On Hacker News a tester said the HF demo missed about half the features of the input; others praised that it replaces slow COLMAP initialisation. On GitHub users hit 16 GB OOM in demo_colmap and found the cause was resizing to 518x518 instead of preserving aspect ratio.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/VGGT-1B",
+      "repo": "https://github.com/facebookresearch/vggt",
+      "paper": "https://arxiv.org/abs/2503.11651"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43470651",
+      "https://github.com/facebookresearch/vggt/issues/470"
+     ]
+    },
+    {
+     "name": "VGGT-1B-Commercial",
+     "org": "Meta AI",
+     "kind": "neural-model",
+     "params": "1.26B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "VGGT acceptable-use licence (gated, manual approval)",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Same architecture as VGGT-1B with weights licensed for commercial use under an acceptable-use policy.",
+     "good_at": "The legitimate route to commercial VGGT use.",
+     "weak_at": "Gated with manual approval.",
+     "people_say": "One user found its monocular depth almost state of the art even though it is not trained for that task. Users ask how to get absolute scale from ground-truth poses, why Gaussian splatting results lag when they use its COLMAP-exported poses, and how to run it on videos of 1.5k+ frames.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/VGGT-1B-Commercial",
+      "repo": "https://github.com/facebookresearch/vggt"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/vggt/issues/45",
+      "https://github.com/facebookresearch/vggt/issues/67",
+      "https://github.com/facebookresearch/vggt/issues/79",
+      "https://github.com/facebookresearch/vggt/issues/37"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "VGGT-Omega",
+     "org": "Meta AI",
+     "kind": "neural-model",
+     "params": "1.14B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "FAIR Noncommercial Research License (gated manual)",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Successor to VGGT announced in May 2026; community GGUF and MLX bf16 conversions already exist.",
+     "good_at": "Official next step of VGGT with a project page; Apple-silicon MLX builds.",
+     "weak_at": "Gated non-commercial; limited public detail read.",
+     "people_say": "No thread read; GGUF and MLX conversions show community effort to run it on consumer hardware.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/VGGT-Omega",
+      "repo": "https://github.com/facebookresearch/vggt",
+      "home": "https://vggt-omega.github.io/"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MapAnything",
+     "org": "Meta Reality Labs / CMU",
+     "kind": "neural-model",
+     "params": "1.23B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (map-anything-apache) or CC-BY-NC-4.0 (map-anything)",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Universal feed-forward metric 3D reconstruction that accepts images plus optional intrinsics, poses, depth or partial reconstructions and supports many tasks with one model.",
+     "good_at": "Permissively licensed variant; metric scale; flexible inputs; used in room-scanner demos; over a hundred thousand monthly downloads of the Apache variant.",
+     "weak_at": "Pose input scale must match its metric prior; known to struggle with toy-scale objects and aerial domains; trajectory drift on sharp turns.",
+     "people_say": "A user supplying ground-truth poses got incoherent clouds and a maintainer explained the model expects pose scale to match its internal metric prior, and that toy objects and aerial scenes are outside its training metric data.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/map-anything-apache",
+      "repo": "https://github.com/facebookresearch/map-anything",
+      "paper": "https://arxiv.org/abs/2509.13414"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/map-anything/issues/93"
+     ]
+    },
+    {
+     "name": "Pi3 (pi-cubed)",
+     "org": "community (yyfz)",
+     "kind": "neural-model",
+     "params": "959M",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "BSD-2-Clause (weights), BSD-3-Clause (code)",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Permutation-equivariant visual geometry model that needs no fixed reference view and outputs points and poses.",
+     "good_at": "Permissive licence, strong results, close to 400k downloads; ICLR 2026.",
+     "weak_at": "The Pi3X refresh and Pi4 moved to non-commercial licences.",
+     "people_say": "One user asked whether the training code would be released.",
+     "links": {
+      "hf": "https://huggingface.co/yyfz233/Pi3",
+      "repo": "https://github.com/yyfz/Pi3"
+     },
+     "community_links": [
+      "https://github.com/yyfz/Pi3/issues/16"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Pi3X",
+     "org": "community (yyfz)",
+     "kind": "neural-model",
+     "params": "1.36B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Larger Pi3 refresh with extra conditioning, popular on the Hub (over a hundred thousand downloads).",
+     "good_at": "Improved accuracy over Pi3.",
+     "weak_at": "Non-commercial.",
+     "people_say": "One user asked whether the training code would be released.",
+     "links": {
+      "hf": "https://huggingface.co/yyfz233/Pi3X",
+      "repo": "https://github.com/yyfz/Pi3"
+     },
+     "community_links": [
+      "https://github.com/yyfz/Pi3/issues/16"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Pi4",
+     "org": "community (yyfz)",
+     "kind": "neural-model",
+     "params": "499M",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Foundation model for 4D scene geometry and motion with point-tracking output from video.",
+     "good_at": "Handles moving scenes, not just static geometry.",
+     "weak_at": "Very new, non-commercial.",
+     "people_say": "Too new for threads.",
+     "links": {
+      "hf": "https://huggingface.co/yyfz233/Pi4",
+      "repo": "https://github.com/yyfz/Pi4"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Depth Anything 3 (any-view mode)",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "34M (Small) to 1.15B (Giant); nested 1.7B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (Small, Base); CC-BY-NC-4.0 (Large, Giant, Nested)",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Predicts consistent depth, pose and Gaussian splats from any number of views with a plain transformer; includes a streaming mode that handles long videos in under 12 GB.",
+     "good_at": "Small Apache variants usable commercially; Blender add-on, COLMAP-style exports and a gallery UI.",
+     "weak_at": "Users ask how to merge separately reconstructed scenes; the Gaussian export had a bug in means calculation reported on the tracker.",
+     "people_say": "The tracker contains questions on merging reconstructed scenes and a bug report about Gaussian means; the README says DA3-Large reaches VGGT-comparable results.",
+     "links": {
+      "hf": "https://huggingface.co/depth-anything/DA3-BASE",
+      "repo": "https://github.com/ByteDance-Seed/Depth-Anything-3"
+     },
+     "community_links": [
+      "https://github.com/ByteDance-Seed/Depth-Anything-3/issues/159"
+     ]
+    },
+    {
+     "name": "VGG-T3",
+     "org": "NVIDIA / University of Toronto / Vector Institute",
+     "kind": "neural-model",
+     "params": "1.21B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA OneWay Noncommercial",
+     "released": "2026-05",
+     "status": "active",
+     "does": "VGGT variant whose cost grows linearly with the number of images, for large photo sets and long videos.",
+     "good_at": "Scales to many images where quadratic memory kills VGGT.",
+     "weak_at": "Non-commercial; research release.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/vgg-ttt",
+      "repo": "https://github.com/nv-dvl/vgg-ttt",
+      "paper": "https://arxiv.org/abs/2602.23361"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DVLT (Deja View Looping Transformer)",
+     "org": "NVIDIA / ETH Zurich / University of Toronto",
+     "kind": "neural-model",
+     "params": "117M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA OneWay Noncommercial licence for weights; code mostly Apache-2.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Weight-tied looped transformer that applies one shared block K times (8-16) over a DINOv2 init to output depth, ray maps and camera parameters from unposed images.",
+     "good_at": "Tiny at 117M and exposes iteration count as a compute-quality dial from one checkpoint.",
+     "weak_at": "Non-commercial research-and-development only.",
+     "people_say": "One user asked for a runtime comparison against VGGT, worried that the multi-step iterative refinement would make latency a bottleneck.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/dvlt",
+      "repo": "https://github.com/nv-tlabs/dvlt",
+      "paper": "https://arxiv.org/abs/2605.30215"
+     },
+     "community_links": [
+      "https://github.com/nv-tlabs/dvlt/issues/8"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SURGE",
+     "org": "academic (Knaebel et al.)",
+     "kind": "neural-model",
+     "params": "366M",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (weights); MIT code",
+     "released": "2026-06",
+     "status": "active",
+     "does": "DINOv2-large based feed-forward reconstruction model for depth and 3D from images (NeurIPS 2026).",
+     "good_at": "Compact (366M) with ready HF weights.",
+     "weak_at": "Little information beyond the paper; non-commercial weights.",
+     "people_say": "One user asked how the paper's PGM loss handles occlusion boundaries, since it omits pairs near them.",
+     "links": {
+      "hf": "https://huggingface.co/karimknaebel/surge-large",
+      "repo": "https://github.com/karimknaebel/surge",
+      "paper": "https://arxiv.org/abs/2605.31577"
+     },
+     "community_links": [
+      "https://github.com/karimknaebel/surge/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LingBot-Map",
+     "org": "Robbyant (Ant Group)",
+     "kind": "neural-model",
+     "params": "about 1.2B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (v1)",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Streaming feed-forward 3D reconstruction with paged KV-cache attention that stays stable over sequences exceeding ten thousand frames at about 20 FPS at 518x378.",
+     "good_at": "Long-video streaming with drift correction; Apache-2.0 on v1; very popular (about 19k GitHub stars).",
+     "weak_at": "Frame rate depends on newer GPUs; v2 weights are non-commercial.",
+     "people_say": "One user reported loop-closure drift when reconstructing a circular drone flight: the point cloud showed duplicate layers and the end point did not align with the start.",
+     "links": {
+      "hf": "https://huggingface.co/robbyant/lingbot-map",
+      "repo": "https://github.com/robbyant/lingbot-map"
+     },
+     "community_links": [
+      "https://github.com/Robbyant/lingbot-map/issues/60"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LingBot-Map 2.0 (base streaming)",
+     "org": "Robbyant (Ant Group)",
+     "kind": "neural-model",
+     "params": "1.16B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Second generation geometric streaming base model released the first days of December 2026.",
+     "good_at": "Newest streaming reconstruction model with a Space.",
+     "weak_at": "Non-commercial; brand new.",
+     "people_say": "Too new for threads.",
+     "links": {
+      "hf": "https://huggingface.co/robbyant/lingbot-map-v2-base-streaming",
+      "repo": "https://github.com/Robbyant/lingbot-map-v2"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "HunyuanWorld-Mirror (WorldMirror)",
+     "org": "Tencent Hunyuan",
+     "kind": "neural-model",
+     "params": "1.26B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Tencent HunyuanWorld-Mirror Community Licence (not valid in the EU, UK and South Korea)",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Universal feed-forward reconstruction that accepts optional priors (poses, intrinsics, depth) and outputs depth, normals, cameras and 3D Gaussians.",
+     "good_at": "Many output types in one model; ICML 2026; popular on the Hub.",
+     "weak_at": "Geographic exclusions in the licence.",
+     "people_say": "Users report poor Gaussian splat output from the latest code, while the video output from the same run looks normal. One got it running on Windows with a small server-name and onnxruntime change, and a commenter says it is slower than alternatives but better suited to level-design meshes than a quick pinhole export. One user says loading their own intrinsics and extrinsics made results worse than no priors.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/HunyuanWorld-Mirror",
+      "repo": "https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror",
+      "paper": "https://arxiv.org/abs/2510.10726"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46403413",
+      "https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror/issues/40",
+      "https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror/issues/15",
+      "https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror/issues/39"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SOLV3R",
+     "org": "academic (Kwak et al.)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "other (see model card)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Feed-forward multi-view structure-from-motion model producing camera poses and point clouds with a Gradio demo.",
+     "good_at": "Recent entry with weights and demo on the Hub.",
+     "weak_at": "Very little documentation was read.",
+     "people_say": "Too new for threads.",
+     "links": {
+      "hf": "https://huggingface.co/jgkwak/solv3r",
+      "paper": "https://arxiv.org/abs/2611.02857"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LoGeR",
+     "org": "academic (Junyi42 reimplementation)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "no licence stated",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Long-context geometric reconstruction with hybrid memory for long videos.",
+     "good_at": "Targets very long sequences.",
+     "weak_at": "Reimplementation; licence and memory undocumented.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "hf": "https://huggingface.co/Junyi42/LoGeR",
+      "repo": "https://github.com/Junyi42/LoGeR",
+      "paper": "https://arxiv.org/abs/2603.03269"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ZipSplat",
+     "org": "academic (Veichta et al.)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Feed-forward Gaussian-splat reconstruction and novel view synthesis from image sets.",
+     "good_at": "Direct splats without per-scene optimisation; strong HF download volume (over 40k).",
+     "weak_at": "Non-commercial.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "hf": "https://huggingface.co/veichta/zipsplat",
+      "paper": "https://arxiv.org/abs/2606.05102"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DUSt3R",
+     "org": "Naver Labs Europe",
+     "kind": "neural-model",
+     "params": "571M",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-SA 4.0",
+     "released": "2023-12",
+     "status": "superseded",
+     "does": "Pairwise pointmap regression plus global alignment that started the feed-forward reconstruction wave.",
+     "good_at": "Still the base for many SLAM and mapping systems.",
+     "weak_at": "Pairwise only; slower and less accurate than VGGT-style models; non-commercial.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "hf": "https://huggingface.co/naver/DUSt3R_ViTLarge_BaseDecoder_512_dpt",
+      "repo": "https://github.com/naver/dust3r"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MASt3R and MASt3R-SfM / MASt3R-SLAM",
+     "org": "Naver Labs Europe; Imperial College (SLAM)",
+     "kind": "neural-model",
+     "params": "689M",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA 4.0",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "DUSt3R extension with dense local features for matching and a metric variant; MASt3R-SLAM adds real-time dense SLAM.",
+     "good_at": "Reliable matching and metric scale; used as the front end for other pipelines (for example SpatialLM's video examples).",
+     "weak_at": "Non-commercial share-alike.",
+     "people_say": "Users report good SfM reconstructions but weak Gaussian splatting PSNR when MASt3R output is used as training input, and ask how to convert its poses and point clouds into COLMAP or NeRF formats. Others ask how to set up scene graphs for sets of over 100 images and how to run at 256x256 to fit memory limits.",
+     "links": {
+      "hf": "https://huggingface.co/naver/MASt3R_ViTLarge_BaseDecoder_512_catmlpdpt_metric",
+      "repo": "https://github.com/naver/mast3r"
+     },
+     "community_links": [
+      "https://github.com/naver/mast3r/issues/100",
+      "https://github.com/naver/mast3r/issues/32",
+      "https://github.com/naver/mast3r/issues/21",
+      "https://github.com/naver/mast3r/issues/35"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CUT3R",
+     "org": "academic (Wang et al.)",
+     "kind": "neural-model",
+     "params": "about 0.8B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA 4.0",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Continuous 3D perception model with a persistent state that updates as new frames arrive.",
+     "good_at": "Online reconstruction of video streams.",
+     "weak_at": "Non-commercial.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/CUT3R/CUT3R"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "StreamVGGT",
+     "org": "academic (Zheng et al.)",
+     "kind": "neural-model",
+     "params": "about 1.2B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA 4.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Streaming 4D visual geometry transformer that caches keys and values to process frames causally.",
+     "good_at": "Causal streaming variant of VGGT; ICLR 2026.",
+     "weak_at": "Non-commercial.",
+     "people_say": "A user following the training instructions hit a tensor shape mismatch in the loss on VKITTI and WOD data.",
+     "links": {
+      "repo": "https://github.com/wzzheng/StreamVGGT"
+     },
+     "community_links": [
+      "https://github.com/wzzheng/StreamVGGT/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Fast3R",
+     "org": "Meta FAIR",
+     "kind": "neural-model",
+     "params": "about 0.6B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "FAIR non-commercial (repo archived)",
+     "released": "2025-01",
+     "status": "stale",
+     "does": "Reconstructs a thousand or more images in one forward pass.",
+     "good_at": "Large image counts.",
+     "weak_at": "Repository archived in May 2025.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/fast3r"
+     },
+     "community_links": []
+    },
+    {
+     "name": "COLMAP",
+     "org": "community (Schonberger et al.)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "BSD-3-Clause (some optional dependencies GPL)",
+     "released": "2016",
+     "status": "active",
+     "does": "Standard structure-from-motion and multi-view stereo pipeline: feature matching, incremental or global mapping (GLOMAP folded in), bundle adjustment and dense fusion.",
+     "good_at": "Accuracy and robustness with many photos; the reference everyone compares to; baseline for NeRF and Gaussian-splat datasets.",
+     "weak_at": "Slow and needs many well-overlapping images; failures are hard to debug.",
+     "people_say": "On a Hacker News VGGT thread a commenter says COLMAP does a great job on accuracy but is slow and needs many images with known calibration, which is why feed-forward models are attractive as initialisers.",
+     "links": {
+      "repo": "https://github.com/colmap/colmap"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43470651"
+     ]
+    },
+    {
+     "name": "GLOMAP (global SfM)",
+     "org": "ETH Zurich / COLMAP team",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2024-07",
+     "status": "superseded",
+     "does": "Global structure-from-motion that runs much faster than incremental COLMAP; now exposed as the 'global' mapper inside COLMAP.",
+     "good_at": "Speed on large unordered image sets.",
+     "weak_at": "Standalone repo is deprecated.",
+     "people_say": "The repo's own notice says it has fully migrated to COLMAP.",
+     "links": {
+      "repo": "https://github.com/colmap/glomap",
+      "paper": "https://arxiv.org/abs/2407.20219"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenMVG and OpenMVS",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MPL-2.0 (OpenMVG); AGPL-3.0 (OpenMVS)",
+     "released": "2012",
+     "status": "active",
+     "does": "OpenMVG provides SfM and multiple-view geometry; OpenMVS creates dense point clouds, meshes and textures from it.",
+     "good_at": "Modular C++ libraries used inside many products.",
+     "weak_at": "OpenMVS's AGPL licence affects closed-source use.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/cdcseacave/openMVS"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Meshroom / AliceVision",
+     "org": "AliceVision",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MPL-2.0",
+     "released": "2017",
+     "status": "active",
+     "does": "Free node-based photogrammetry application built on the AliceVision framework, producing textured meshes from photos.",
+     "good_at": "Graphical pipeline with no coding; actively updated.",
+     "weak_at": "Dense stage wants an NVIDIA GPU with CUDA; slower than feed-forward approaches.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/alicevision/Meshroom"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenSfM",
+     "org": "Mapillary",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2014",
+     "status": "active",
+     "does": "Python/C++ SfM pipeline used for street-level and drone imagery (basis of OpenDroneMap's pipeline).",
+     "good_at": "Handles GPS-tagged large collections; BSD.",
+     "weak_at": "Less accurate and polished than COLMAP in difficult scenes.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/mapillary/OpenSfM"
+     },
+     "community_links": []
+    },
+    {
+     "name": "hloc (Hierarchical-Localization) with LightGlue",
+     "org": "ETH Zurich CVG",
+     "kind": "library",
+     "params": "n/a (plus learned matchers)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "Toolbox that swaps learned features and matchers (SuperPoint, LightGlue and others) into COLMAP-style SfM and visual localisation.",
+     "good_at": "Best route to more robust SfM on hard image sets while staying in the COLMAP ecosystem.",
+     "weak_at": "Several third-party model licences to check.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/cvg/Hierarchical-Localization"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ORB-SLAM3",
+     "org": "University of Zaragoza",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2020",
+     "status": "stale",
+     "does": "Feature-based real-time visual, visual-inertial and multi-map SLAM.",
+     "good_at": "Runs on CPU in real time and gives sparse maps and poses.",
+     "weak_at": "Sparse output only; last push mid 2024; GPL.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/UZ-SLAMLab/ORB_SLAM3"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "facebookresearch/vggt and map-anything",
+    "yyfz (Pi3, Pi4)",
+    "robbyant (LingBot-Map)",
+    "nv-dvl and nv-tlabs",
+    "ByteDance-Seed/Depth-Anything-3",
+    "colmap/colmap",
+    "r/computervision",
+    "r/GaussianSplatting",
+    "Hacker News 3D reconstruction threads"
+   ],
+   "gap": "Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, LingBot-Map v1, DA3 Small/Base). Reliable scale on out-of-domain scenes and robust handling of many images in 16 GB remain open problems."
+  },
+  {
+   "name": "Room layout estimation",
+   "does": "Recovers the structure of a room (wall corners, floor and ceiling, doors and windows) from a panorama, a point cloud or a scan.",
+   "uses": [
+    "Floor plans from scans",
+    "Renovation and real-estate tours",
+    "Robot navigation and scene understanding",
+    "Furniture or object placement in AR"
+   ],
+   "maturity": "early",
+   "state_of_play": "Two separate lines coexist. Single 360 panorama methods (LayoutNet, DuLa-Net, HorizonNet, AtlantaNet, LED2-Net, LGT-Net, DOPNet) are small, MIT-licensed and mostly frozen: the field is research-grade with repos that are years old, and some pretrained-model download links have broken. Point-cloud methods are newer and more capable: SpatialLM (Manycore, 2025) fine-tunes a small LLM (0.5B Qwen or 1B Llama) to emit walls, doors, windows and object boxes as text from a point cloud, and Meta's SceneScript does something similar for Project Aria. RoomFormer targets floor plans from point-density maps. Apple's RoomPlan is the practical consumer tool but is closed and needs a LiDAR iPhone or iPad. Datasets (Structured3D, Zillow Indoor, SpatialLM-Dataset) are better documented than the models.",
+   "entries": [
+    {
+     "name": "SpatialLM",
+     "org": "Manycore Research",
+     "kind": "neural-model",
+     "params": "0.5B (Qwen2.5 base) and 1B (Llama 3.2 base)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "SpatialLM1.1-Qwen-0.5B: CC-BY-NC-4.0; Llama-1B variants follow the Llama 3.2 community licence",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Point-cloud LLM that outputs structured scene text: walls, doors, windows and oriented object boxes with categories; SpatialLM1.1 adds a Sonata point encoder and user-specified categories.",
+     "good_at": "Works with point clouds from video (via MASt3R-SLAM), RGB-D or LiDAR; small enough for a single consumer GPU; very popular (about 5k GitHub stars).",
+     "weak_at": "CUDA 12.4 stack with custom dependencies; the Qwen weights are non-commercial; users cannot reproduce some published scores.",
+     "people_say": "Users on the tracker ask how to reproduce the Structured3D fine-tuning results and the ScanNet object-detection numbers; the maintainers clarified training used only 90-degree rotations and slight scaling as augmentation.",
+     "links": {
+      "hf": "https://huggingface.co/manycore-research/SpatialLM1.1-Qwen-0.5B",
+      "repo": "https://github.com/manycore-research/SpatialLM",
+      "paper": "https://arxiv.org/abs/2506.07491",
+      "home": "https://manycore-research.github.io/SpatialLM"
+     },
+     "community_links": [
+      "https://github.com/manycore-research/SpatialLM/issues/79"
+     ]
+    },
+    {
+     "name": "HorizonNet",
+     "org": "academic (Sun et al.)",
+     "kind": "neural-model",
+     "params": "about 80M (ResNet-50 plus RNN)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT (weights licence not stated)",
+     "released": "2019-01",
+     "status": "maintained",
+     "does": "Predicts room layout from a 360 panorama as three 1D sequences (floor-wall, ceiling-wall boundary, corners) with Manhattan post-processing and a pano-stretch augmentation.",
+     "good_at": "Small, fast, and the best-known baseline with open code.",
+     "weak_at": "Needs pano pre-alignment by vanishing points; non-Manhattan rooms are hard; pretrained download links have broken at least once.",
+     "people_say": "Users report corners are wrong if you run inference on non-rectified panoramas without the vanishing-point pre-processing, and that the pretrained model download links stopped working.",
+     "links": {
+      "repo": "https://github.com/sunset1995/HorizonNet",
+      "paper": "https://arxiv.org/abs/1901.03861"
+     },
+     "community_links": [
+      "https://github.com/sunset1995/HorizonNet/issues/22"
+     ]
+    },
+    {
+     "name": "LGT-Net",
+     "org": "academic (Jiang et al.)",
+     "kind": "neural-model",
+     "params": "about 130M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "Transformer-based panoramic layout estimation that models geometry relations and horizon-depth with a SWG-Transformer.",
+     "good_at": "Stronger than HorizonNet according to later comparisons; MIT.",
+     "weak_at": "Small community; requires panorama input.",
+     "people_say": "A user reports an evaluation error on one sample, a wrong depth length, and asks whether the label annotation or the dataloader is at fault.",
+     "links": {
+      "repo": "https://github.com/zhigangjiang/LGT-Net",
+      "paper": "https://arxiv.org/abs/2203.01824"
+     },
+     "community_links": [
+      "https://github.com/zhigangjiang/LGT-Net/issues/6"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DOPNet",
+     "org": "academic (Shen et al.)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-06",
+     "status": "maintained",
+     "does": "Disentangles orthogonal planes for panoramic layout estimation with cross-scale distortion awareness.",
+     "good_at": "Recent CVPR 2023 architecture with open code.",
+     "weak_at": "Little community use.",
+     "people_say": "A user reports poor inference results from the pretrained model on custom data, and the same poor output on the pano_s2d3d data, which they read as an untrained model.",
+     "links": {
+      "repo": "https://github.com/zhijieshen-bjtu/DOPNet",
+      "paper": "https://arxiv.org/abs/2303.00971"
+     },
+     "community_links": [
+      "https://github.com/zhijieshen-bjtu/DOPNet/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LED2-Net",
+     "org": "academic (Wang et al.)",
+     "kind": "neural-model",
+     "params": "ResNet-50 scale",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021-06",
+     "status": "stale",
+     "does": "Monocular 360 layout estimation with differentiable depth rendering of the layout.",
+     "good_at": "Handles layout as depth so it also gives a room depth map.",
+     "weak_at": "Repo quiet since early 2024.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/fuenwang/LED2-Net"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AtlantaNet",
+     "org": "CRS4",
+     "kind": "neural-model",
+     "params": "ResNet-50 scale",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020-08",
+     "status": "stale",
+     "does": "Infers 3D layout from a single 360 image under the Atlanta (non-Manhattan vertical-wall) assumption.",
+     "good_at": "Handles non-Manhattan rooms.",
+     "weak_at": "Dated; limited upkeep.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/crs4/AtlantaNet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HoHoNet",
+     "org": "academic (Sun et al.)",
+     "kind": "neural-model",
+     "params": "ResNet-50 scale",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021-02",
+     "status": "stale",
+     "does": "360 indoor holistic understanding from latent horizontal features: layout, depth and semantic segmentation from one network.",
+     "good_at": "Multi-task panorama understanding.",
+     "weak_at": "Repo untouched since 2023.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/sunset1995/HoHoNet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LayoutNet and LayoutNet v2",
+     "org": "academic (Zou et al.)",
+     "kind": "neural-model",
+     "params": "small CNN",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018-03",
+     "status": "superseded",
+     "does": "Original deep panoramic layout network; v2 also compares DuLa-Net and HorizonNet in one framework.",
+     "good_at": "Historical baseline with a comparative study.",
+     "weak_at": "Superseded; Torch (Lua) original.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/zouchuhang/LayoutNetv2",
+      "paper": "https://arxiv.org/abs/1910.04099"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DuLa-Net",
+     "org": "academic (Yang et al.)",
+     "kind": "neural-model",
+     "params": "small CNN",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "no licence stated",
+     "released": "2018-11",
+     "status": "superseded",
+     "does": "Uses a dual projection (panorama and ceiling view) to estimate Manhattan room layouts.",
+     "good_at": "Historical baseline.",
+     "weak_at": "Demo code only, no licence.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/SunDaDenny/DuLa-Net",
+      "paper": "https://arxiv.org/abs/1811.11977"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SceneScript",
+     "org": "Meta Reality Labs",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC 4.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Autoregressive model that writes a structured scene description (walls, doors, windows, boxes) from Project Aria point clouds.",
+     "good_at": "Accurate room geometry from semi-dense SLAM point clouds.",
+     "weak_at": "Accuracy drops when the point cloud comes from only a few images; non-commercial.",
+     "people_say": "A 2026 layout paper reports it is very accurate with semi-dense SLAM points but degrades when points come from only about ten images per room.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/scenescript"
+     },
+     "community_links": [
+      "https://arxiv.org/html/2608.03323"
+     ]
+    },
+    {
+     "name": "RoomFormer",
+     "org": "academic (Yue et al.)",
+     "kind": "neural-model",
+     "params": "about 40M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "Single-stage floor-plan reconstruction from point-density images using two-level queries for rooms and corners.",
+     "good_at": "Very fast according to later comparisons; outputs vector polygons.",
+     "weak_at": "Struggles with sparse low-density point clouds.",
+     "people_say": "A 2026 multi-room layout paper calls it by far the fastest baseline but says it struggles with relatively low-density point clouds.",
+     "links": {
+      "repo": "https://github.com/ywyue/RoomFormer"
+     },
+     "community_links": [
+      "https://arxiv.org/html/2608.03323"
+     ]
+    },
+    {
+     "name": "PolyLayout",
+     "org": "academic",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "unknown (code release not confirmed)",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Estimates multi-room Manhattan layouts as 3D polygons and refines them jointly across rooms from sparse point clouds.",
+     "good_at": "Reported to work from low-density SLAM-style point clouds.",
+     "weak_at": "No confirmed code or weights found.",
+     "people_say": "The paper positions SpatialLM as its closest related approach; no community discussion found.",
+     "links": {
+      "paper": "https://arxiv.org/abs/2608.03323"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Apple RoomPlan",
+     "org": "Apple",
+     "kind": "tool-app",
+     "params": "n/a (closed on-device models)",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone",
+      "apple"
+     ],
+     "licence": "closed source Apple framework, free to use in iOS apps; needs a LiDAR iPhone or iPad",
+     "released": "2022-06",
+     "status": "active",
+     "does": "iOS/iPadOS framework and scan UI that detects walls, doors, windows and furniture from camera plus LiDAR and returns a parametric room model exportable as USDZ; multi-room scanning was added in 2023.",
+     "good_at": "The practical working option for scanning rooms on a phone with parametric output.",
+     "weak_at": "Closed, Apple devices with LiDAR only; no access to the model.",
+     "people_say": "No community thread read; Hacker News carried the WWDC announcement threads.",
+     "links": {
+      "home": "https://developer.apple.com/augmented-reality/roomplan"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "manycore-research (SpatialLM, SpatialGen)",
+    "facebookresearch/scenescript and projectaria_tools",
+    "ywyue/RoomFormer",
+    "arXiv cs.CV indoor layout",
+    "r/computervision"
+   ],
+   "gap": "No maintained open small model turns a casual RGB video or a few photos directly into a clean floor plan with doors and windows; panorama layout models are frozen research code and the point-cloud ones need a good point cloud first. Permissive licences are rare (SpatialLM Qwen is non-commercial)."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Stereo matching and disparity",
+   "family": "Vision",
+   "why": "A 2026 Jetson benchmark found stereo vastly more accurate than monocular metric depth; learned stereo (FoundationStereo, Fast-FoundationStereo, NVIDIA ESS) and classical SGM are the accurate route when two cameras exist.",
+   "examples": [
+    "FoundationStereo",
+    "Fast-FoundationStereo",
+    "NVIDIA ESS (Isaac ROS)",
+    "RAFT-Stereo",
+    "IGEV",
+    "OpenCV StereoSGBM",
+    "libSGM"
+   ]
+  },
+  {
+   "name": "Surface normal estimation and intrinsic image decomposition",
+   "family": "Vision",
+   "why": "Marigold, Lotus, MoGe and Marigold V2 output normals and albedo/shading, which feed relighting and 3D pipelines but are not covered by depth categories.",
+   "examples": [
+    "Marigold normals v1.1",
+    "Marigold IID",
+    "Marigold V2 normals/albedo",
+    "MoGe-2 normal",
+    "Lotus"
+   ]
+  },
+  {
+   "name": "Green-screen keying (neural chroma key)",
+   "family": "Vision",
+   "why": "CorridorKey and CorridorKey 2.0 are a distinct community-driven tool category (foreground colour unmixing for VFX) with its own licensing issues and a tiny VRAM floor.",
+   "examples": [
+    "CorridorKey",
+    "CorridorKey 2.0",
+    "RVM",
+    "BEN3 video"
+   ]
+  },
+  {
+   "name": "Gaussian splat and NeRF training from posed photos",
+   "family": "Vision",
+   "why": "Brush, gsplat, LichtFeld Studio, nerfstudio and the reference 3DGS code are what people run after SfM; none is in the catalog yet.",
+   "examples": [
+    "Brush",
+    "gsplat",
+    "LichtFeld Studio",
+    "nerfstudio",
+    "3D Gaussian Splatting reference",
+    "ZipSplat (feed-forward)"
+   ]
+  },
+  {
+   "name": "Depth completion and LiDAR-prompted depth",
+   "family": "Vision",
+   "why": "Prompt Depth Anything and Marigold-DC turn sparse sensor depth into dense metric depth, a different task from monocular estimation.",
+   "examples": [
+    "Prompt Depth Anything",
+    "Marigold-DC"
+   ]
+  },
+  {
+   "name": "Panoramic (360) depth and geometry",
+   "family": "Vision",
+   "why": "PaGeR, UniK3D and layout models (HoHoNet, LED2-Net) target equirectangular images, which standard pinhole depth models do not handle.",
+   "examples": [
+    "PaGeR",
+    "UniK3D",
+    "HoHoNet",
+    "LED2-Net"
+   ]
+  },
+  {
+   "name": "Video depth with temporal consistency",
+   "family": "Vision",
+   "why": "Video Depth Anything, DepthCrafter and Depth Pro 2's video mode have a different failure mode (flicker) and different resource needs from single-image depth.",
+   "examples": [
+    "Video Depth Anything",
+    "DepthCrafter",
+    "Depth Pro 2 video mode",
+    "Metric Video Depth Anything"
+   ]
+  },
+  {
+   "name": "Visual relocalisation and relative camera pose",
+   "family": "Vision",
+   "why": "Metric relative pose from two images (MASt3R, MicKey, hloc) is a standalone task used in AR and robotics, separate from full reconstruction.",
+   "examples": [
+    "MicKey",
+    "MASt3R",
+    "hloc",
+    "LightGlue"
+   ]
+  },
+  {
+   "name": "Human-centric dense prediction",
+   "family": "Vision",
+   "why": "Meta's Sapiens/Sapiens2 family gives human matting, depth, normals, segmentation and pose in one backbone, matching no single existing category.",
+   "examples": [
+    "Sapiens",
+    "Sapiens2 matting",
+    "Sapiens2 normals"
+   ]
+  },
+  {
+   "name": "Floor-plan raster parsing",
+   "family": "Vision",
+   "why": "Converting scanned 2D floor-plan drawings to vector layouts (CubiCasa5K, floorplan-to-3D-walls models) is a related but separate task from 3D layout estimation.",
+   "examples": [
+    "CubiCasa5K models",
+    "Yytsi/floorplan-to-3d-walls",
+    "RoomFormer"
+   ]
+  },
+  {
+   "name": "Face and human parsing",
+   "family": "Vision",
+   "why": "Garment, body-part and face-region parsers (SegFormer clothes, BiSeNet face parsing, SCHP) have heavy download counts and feed try-on and portrait pipelines.",
+   "examples": [
+    "segformer_b2_clothes",
+    "face-parsing BiSeNet",
+    "SCHP"
+   ]
+  },
+  {
+   "name": "Canopy height and vegetation mapping from RGB/EO",
+   "family": "Geospatial",
+   "why": "DINOv3 satellite canopy-height DPT heads (gated) and Prithvi/TerraMind tiny models are small dense-prediction models for the earth-observation family.",
+   "examples": [
+    "facebook/dinov3-vitl16-chmv2-dpt-head",
+    "TerraMind-1.0-tiny",
+    "Prithvi-EO-1.0-100M"
+   ]
+  },
+  {
+   "name": "Medical image segmentation",
+   "family": "Science, bio and medical",
+   "why": "MedSAM2, nnU-Net and TotalSegmentator are small specialist segmenters with their own datasets and licences.",
+   "examples": [
+    "MedSAM2",
+    "nnU-Net",
+    "TotalSegmentator"
+   ]
+  },
+  {
+   "name": "Document layout segmentation",
+   "family": "Documents and text",
+   "why": "PP-DocLayoutV3 is among the most-liked image-segmentation checkpoints on the Hub and is a separate task from scene segmentation.",
+   "examples": [
+    "PP-DocLayoutV3"
+   ]
+  },
+  {
+   "name": "Industrial anomaly segmentation",
+   "family": "Vision",
+   "why": "PatchCore-style models trained per product line show up in the segmentation tag and need only normal images.",
+   "examples": [
+    "PatchCore",
+    "Anomalib"
+   ]
+  },
+  {
+   "name": "Stereo video conversion (2D to 3D)",
+   "family": "Generation",
+   "why": "StereoCrafter and StereoCrafter2 (17B weights, too big) show the task; smaller depth-warp pipelines exist.",
+   "examples": [
+    "StereoCrafter",
+    "StereoCrafter2"
+   ]
+  }
+ ]
+}

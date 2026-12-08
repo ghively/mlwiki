@@ -1,0 +1,2542 @@
+{
+ "chunk": "new-runtimes-and-serving",
+ "family": "Runtimes, tooling & serving",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)",
+   "does": "Give a point-and-click or browser interface for downloading, loading and chatting with local open-weight models, usually on top of llama.cpp.",
+   "uses": [
+    "chat with a local model without a terminal",
+    "serve an OpenAI-compatible endpoint for other apps",
+    "roleplay and long-form story writing",
+    "private document chat (RAG)",
+    "ship one-file model demos"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Nearly every desktop app is a wrapper around llama.cpp (with MLX added on Mac in LM Studio and a few others), so model support follows llama.cpp releases. LM Studio is the polished closed-source freeware default, Jan is the open-source (Apache-2.0) alternative, KoboldCpp is the single-file power-user and roleplay option that now bundles image, speech and music generation, and SillyTavern is a pure front end for character chat that needs a separate backend. GPT4All, once the beginner default, has had no release since 2024 on the page I read and users openly ask whether it is dead. Newer entrants (Unsloth Studio, Lemonade, Atomic Chat, the 'Llama' menu-bar app) are being listed alongside the older apps in the Hugging Face 'Use this model' menu. Open problems are model-template and KV-cache regressions after each new architecture lands, and the fact that most apps give little guidance on whether a model will actually fit.",
+   "entries": [
+    {
+     "name": "LM Studio",
+     "org": "LM Studio (company)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "closed-source freeware; the Hugging Face docs page says free for personal and commercial use (older write-ups say commercial use needed a paid licence, so read the current terms); CLI 'lms' is MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "Desktop app with a Hugging Face model browser, chat UI, side-by-side comparison and a local OpenAI-compatible server. Runs GGUF through llama.cpp and MLX models on Apple silicon.",
+     "good_at": "Easiest path from zero to a running local model; clear controls for GPU offload and context length; developer API and CLI.",
+     "weak_at": "Not open source; needs a desktop session so it is awkward on headless boxes; being an Electron app it carries a noticeable baseline memory cost.",
+     "people_say": "Comparison write-ups praise the model browser and live tokens-per-second feedback and call the UI more polished than Jan's. Users file feature requests for newer KV-cache compression types and ask for a free-form extra-parameters field so they can pass llama-server flags the UI does not expose.",
+     "links": {
+      "home": "https://lmstudio.ai/",
+      "repo": "https://github.com/lmstudio-ai/lms"
+     },
+     "community_links": [
+      "https://dev.to/synsun/running-local-llms-in-2026-ollama-lm-studio-and-jan-compared-121c",
+      "https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/1719"
+     ]
+    },
+    {
+     "name": "Jan",
+     "org": "Jan (janhq)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (GitHub's licence detector reports it as undetermined, the README says Apache 2.0)",
+     "released": "2023-08",
+     "status": "active",
+     "does": "Open-source desktop chat app built on Tauri and llama.cpp, with a local server on port 1337, MCP tool support, custom assistants and optional cloud providers in the same UI.",
+     "good_at": "Open, auditable code; local-first storage with no account; engine variants for CPU, Vulkan, CUDA, ROCm and Metal.",
+     "weak_at": "UI is described as rougher than LM Studio's and hardware tuning is less granular; occasional regressions in model download between versions.",
+     "people_say": "Reviewers value it for privacy and for being Apache-licensed but say it is still maturing. A Linux user reported model downloads stalling in one release and confirmed it fixed in a later one.",
+     "links": {
+      "home": "https://jan.ai",
+      "repo": "https://github.com/janhq/jan"
+     },
+     "community_links": [
+      "https://dev.to/synsun/running-local-llms-in-2026-ollama-lm-studio-and-jan-compared-121c",
+      "https://github.com/janhq/jan/issues/7728"
+     ]
+    },
+    {
+     "name": "GPT4All",
+     "org": "Nomic",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "Cross-platform desktop chat app with a LocalDocs feature for private chat over your own files, plus a Python package.",
+     "good_at": "Low hardware floor and simple setup; LocalDocs was an early easy RAG feature.",
+     "weak_at": "The README's newest dated release is mid-2024 and the repo shows no commits after May 2025, so new architectures and newer model families are not supported promptly.",
+     "people_say": "An issue titled 'Development stopped?' has dozens of replies, and one commenter says they are migrating to Unsloth Studio and deleting GPT4All and LM Studio.",
+     "links": {
+      "repo": "https://github.com/nomic-ai/gpt4all"
+     },
+     "community_links": [
+      "https://github.com/nomic-ai/gpt4all/issues/3558"
+     ]
+    },
+    {
+     "name": "KoboldCpp",
+     "org": "LostRuins (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "AGPL-3.0 (bundled ggml, llama.cpp, stable-diffusion.cpp etc. keep their MIT/Apache licences)",
+     "released": "2023-03",
+     "status": "active",
+     "does": "Single-file launcher around llama.cpp with the KoboldAI Lite web UI, story and adventure modes, and bundled image, video, Whisper speech-to-text, TTS and ACE-Step music generation plus MCP tool support.",
+     "good_at": "Zero-install single binary; very wide backend choice (CPU, Vulkan, CUDA, ROCm, Metal, Termux on Android); good long-form writing features such as world info and memory.",
+     "weak_at": "Intel Macs need a source build; Docker is expert-only; GPU-layer autofit is only an estimate and may need hand tuning.",
+     "people_say": "Active maintainer who answers bug threads quickly; users report that context shift plus quantised KV cache broke on new Gemma releases until later builds, and the maintainer asks reporters to test the rolling build first.",
+     "links": {
+      "repo": "https://github.com/LostRuins/koboldcpp"
+     },
+     "community_links": [
+      "https://github.com/LostRuins/koboldcpp/issues/2088"
+     ]
+    },
+    {
+     "name": "llamafile",
+     "org": "Mozilla.ai",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (changes to llama.cpp and whisper.cpp are MIT)",
+     "released": "2023-09",
+     "status": "maintained",
+     "does": "Packs model weights and a llama.cpp-based runtime into a single executable that runs on most operating systems via Cosmopolitan Libc; also ships whisperfile for speech-to-text.",
+     "good_at": "Distribute one file to a non-technical user and it just runs; good for offline demos and USB-stick deployment.",
+     "weak_at": "Windows refuses executables over 4 GB so big models need external weights; since 0.10 the build system was changed and some classic-edition features may be missing.",
+     "people_say": "Older issue threads are mostly about GPU detection (AMD HIP, LLaVA loading, embedded kernels) rather than the packaging idea itself. I did not read recent practitioner threads for the 0.10 line.",
+     "links": {
+      "repo": "https://github.com/mozilla-ai/llamafile"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SillyTavern",
+     "org": "SillyTavern community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2023-02",
+     "status": "active",
+     "does": "Locally hosted Node.js front end for character chat with lorebooks (World Info), visual novel mode, image and TTS hooks and auto-translate; it does not run models itself but connects to KoboldCpp, Ooba, Tabby, OpenAI-style APIs and others.",
+     "good_at": "Deep roleplay and prompt-management controls; works with almost any backend; runs on Termux.",
+     "weak_at": "Steep learning curve; needs a separate inference backend; reasoning-model handling has produced bugs (for example duplicated think blocks after swiping).",
+     "people_say": "Seen as the power-user front end of choice for roleplay; the issue tracker is dominated by feature requests (swipes on every message, RAG docs) and reasoning-block handling bugs.",
+     "links": {
+      "repo": "https://github.com/SillyTavern/SillyTavern"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Open WebUI",
+     "org": "Open WebUI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "custom Open WebUI licence that requires keeping the Open WebUI branding (earlier contributions under their original licences); not a plain OSI licence",
+     "released": "2023-10",
+     "status": "active",
+     "does": "Self-hosted browser UI that talks to Ollama and any OpenAI-compatible server, with accounts, RAG, tools and agent support; Docker images come in main, slim, cuda and ollama-bundled variants.",
+     "good_at": "Multi-user home or team chat front end for a local server; large feature set.",
+     "weak_at": "Branding clause in the licence; the full image carries local embedding dependencies so it is heavier than a plain chat page.",
+     "people_say": "Very widely deployed in self-hosting circles; I did not read a specific thread this pass.",
+     "links": {
+      "repo": "https://github.com/open-webui/open-webui"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Ollama",
+     "org": "Ollama",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-06",
+     "status": "active",
+     "does": "Headless-friendly local model server with a one-line pull-and-run CLI, a stable REST and OpenAI-compatible API and a desktop app; can pull GGUF straight from the Hugging Face Hub.",
+     "good_at": "Scriptable, stable, lightweight; the default backend many other tools expect.",
+     "weak_at": "No GUI of its own beyond the basic app; RamaLama's README notes Ollama's model files are no longer compatible with plain llama.cpp.",
+     "people_say": "Comparison posts praise its CLI and stable API and say the lack of a rich GUI forces a terminal or a third-party front end.",
+     "links": {
+      "repo": "https://github.com/ollama/ollama",
+      "home": "https://ollama.com"
+     },
+     "community_links": [
+      "https://dev.to/synsun/running-local-llms-in-2026-ollama-lm-studio-and-jan-compared-121c"
+     ]
+    },
+    {
+     "name": "TextGen (formerly text-generation-webui, 'oobabooga')",
+     "org": "oobabooga (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2022-12",
+     "status": "maintained",
+     "does": "Now packaged as an offline desktop app with portable builds; switches between llama.cpp, ik_llama.cpp, Transformers, ExLlamaV3 and TensorRT-LLM backends without restarting and adds LoRA training and a diffusers image tab.",
+     "good_at": "The one front end that exposes many backends and quant formats including EXL3 and Transformers loaders, plus LoRA training.",
+     "weak_at": "Portable builds only cover GGUF; EXL3, Transformers and training need the full install of about 10 GB.",
+     "people_say": "Long-standing tinkerer favourite; I did not read a current thread for the renamed project.",
+     "links": {
+      "repo": "https://github.com/oobabooga/textgen"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AnythingLLM",
+     "org": "Mintplex Labs",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-06",
+     "status": "active",
+     "does": "Local-first desktop and Docker app for chatting with your documents and running agents; connects to bundled or external local model servers.",
+     "good_at": "Out-of-the-box document workspace without wiring a vector store yourself.",
+     "weak_at": "Relies on an external runtime for heavy models; timeouts have been reported when paired with other local servers on long prompts.",
+     "people_say": "A Lemonade user hit repeated curl timeouts when AnythingLLM sent large prompts, fixed by raising the server's global timeout.",
+     "links": {
+      "repo": "https://github.com/Mintplex-Labs/anything-llm"
+     },
+     "community_links": [
+      "https://github.com/lemonade-sdk/lemonade/issues/1364"
+     ]
+    },
+    {
+     "name": "LocalAI",
+     "org": "Ettore Di Giacinto (mudler) and community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "active",
+     "does": "Self-hosted drop-in OpenAI-style API engine that serves LLMs, vision, voice, image and video models on whatever hardware is available.",
+     "good_at": "One server covering several modalities behind a familiar API.",
+     "weak_at": "Broad scope means many backends of varying maturity.",
+     "people_say": "I did not read a specific practitioner thread for it in this pass.",
+     "links": {
+      "repo": "https://github.com/mudler/LocalAI"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lemonade",
+     "org": "Lemonade SDK (AMD-backed open project)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Local AI server and model manager that serves OpenAI, Anthropic and Ollama style APIs over llama.cpp, vLLM, FastFlowLM and Ryzen AI NPU engines, plus whisper.cpp, Kokoro and stable-diffusion.cpp for speech and images.",
+     "good_at": "Best route to AMD Ryzen AI NPU and hybrid models; one server for chat, speech, image and classification.",
+     "weak_at": "Many backends are marked experimental; GPU support lists are limited to specific architectures.",
+     "people_say": "Linux NPU support was a long-running request, and users have reported timeouts on large prompts and an NPU-detection regression inside Docker after a major release.",
+     "links": {
+      "repo": "https://github.com/lemonade-sdk/lemonade",
+      "home": "https://lemonade-server.ai"
+     },
+     "community_links": [
+      "https://github.com/lemonade-sdk/lemonade/issues/1364"
+     ]
+    },
+    {
+     "name": "Unsloth Studio (Unsloth Desktop)",
+     "org": "Unsloth",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 per the repository metadata (check the repo for the licence of the UI components)",
+     "released": "2026",
+     "status": "active",
+     "does": "Local UI from the fine-tuning project to run and train LLMs and diffusion models; supports GGUF, MLX and Unsloth's own models and appears in the Hugging Face 'Use this model' menu.",
+     "good_at": "Joins running and fine-tuning in one app and ships Unsloth's Dynamic GGUF quantisations.",
+     "weak_at": "Young product; I did not verify packaging details beyond the repo and the Hub docs.",
+     "people_say": "One user in the GPT4All thread says they are switching to it from GPT4All and LM Studio.",
+     "links": {
+      "repo": "https://github.com/unslothai/unsloth",
+      "home": "https://unsloth.ai/docs"
+     },
+     "community_links": [
+      "https://github.com/nomic-ai/gpt4all/issues/3558"
+     ]
+    }
+   ],
+   "watch": [
+    "r/LocalLLaMA",
+    "github.com/ggml-org/llama.cpp releases",
+    "huggingface.co/docs/hub/local-apps",
+    "lmstudio-ai/lmstudio-bug-tracker",
+    "r/SillyTavernAI",
+    "LostRuins/koboldcpp releases"
+   ],
+   "gap": ""
+  },
+  {
+   "name": "OCI and container model registries (Docker Model Runner, Docker Hub ai/, RamaLama)",
+   "does": "Package model weights as OCI artifacts so ordinary container registries can store, version and distribute them, and run them with container-style tooling.",
+   "uses": [
+    "pull a model with the same auth and mirroring as container images",
+    "ship models to Kubernetes and CI",
+    "run models in rootless containers",
+    "version models together with datasets and code"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Docker Model Runner (DMR) stores models as OCI artifacts on Docker Hub (a curated ai/ namespace), GHCR or any OCI registry, and runs them with llama.cpp, vLLM or Diffusers; the artifact format keeps one uncompressed raw file per layer so it can be memory-mapped. RamaLama takes the opposite approach, running models inside rootless Podman or Docker containers and pulling from Hugging Face, ModelScope, Ollama or OCI registries. A CNCF-hosted ModelPack spec and the KitOps ModelKit format compete to be the vendor-neutral standard, and Docker has said it wants to harmonise with ModelPack. Open problems are that runtime config, LoRA adapters and multimodal projectors are not yet part of the Docker artifact, that the formats are still changing, and that Windows crash reports on DMR dominate its issue list.",
+   "entries": [
+    {
+     "name": "Docker Model Runner (DMR)",
+     "org": "Docker",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (the model-runner repo)",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Docker CLI plugin and API (docker model pull/run) that pulls models from Docker Hub, any OCI registry or Hugging Face and serves them through llama.cpp, vLLM (NVIDIA only) or Diffusers.",
+     "good_at": "Fits existing Docker workflows, Compose files and registry access controls; also available as a standalone dmr binary.",
+     "weak_at": "The API is unauthenticated, so anything that can reach it can pull and run models; on Mac and Windows engines run in a sandbox rather than a container; default context is small unless set.",
+     "people_say": "The main issue thread on Windows and WSL2 is a pile of 'llama.cpp terminated unexpectedly' crashes with differing causes. A maintainer reply there says model-runner is being deprecated in favour of a successor repo; I could not confirm that elsewhere, so treat it as unverified.",
+     "links": {
+      "repo": "https://github.com/docker/model-runner",
+      "home": "https://docs.docker.com/ai/model-runner/"
+     },
+     "community_links": [
+      "https://github.com/docker/model-runner/issues/479"
+     ]
+    },
+    {
+     "name": "Docker Hub ai/ model catalog",
+     "org": "Docker",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "per-model licences carried as a licence layer in each artifact",
+     "released": "2025",
+     "status": "active",
+     "does": "A curated namespace on Docker Hub of ready-to-run quantised models such as small SmolLM and Qwen variants, pulled with tags like ai/smollm2:360M-Q4_K_M.",
+     "good_at": "One-command pulls of small, pre-quantised GGUF models with predictable tags.",
+     "weak_at": "Curated rather than exhaustive; most people still pull from Hugging Face directly.",
+     "people_say": "Docker says it intends to keep a first-class AI catalog on Hub; I found no independent practitioner opinion in this pass.",
+     "links": {
+      "home": "https://docs.docker.com/ai/model-runner/",
+      "paper": "https://www.docker.com/blog/oci-artifacts-for-ai-model-packaging/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RamaLama",
+     "org": "containers (Red Hat ecosystem, community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2024-07",
+     "status": "active",
+     "does": "Detects your GPU, pulls a matching container image and runs models in rootless Podman or Docker containers with no network access for run; engines are llama.cpp, vLLM and MLX (Mac, no container).",
+     "good_at": "Safer by default sandboxing; handles many accelerators (CUDA, ROCm, Vulkan, Intel, Ascend, Moore Threads); several transports including Hugging Face, ModelScope and OCI.",
+     "weak_at": "README warns to expect breaking changes; the Ollama transport is slated for removal; needs a container engine for several commands.",
+     "people_say": "One long Fedora issue describes a chat session crashing after a handful of prompts and later producing garbage output on a Gemma 3 4B model, with fixes found through runtime flags.",
+     "links": {
+      "repo": "https://github.com/containers/ramalama"
+     },
+     "community_links": [
+      "https://github.com/containers/ramalama/issues/1914"
+     ]
+    },
+    {
+     "name": "ModelPack specification",
+     "org": "CNCF (ModelPack, LF Projects)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "active",
+     "does": "A vendor-neutral spec for packaging, distributing and running AI models in cloud-native environments on top of the OCI image spec, treating model files as opaque binaries so a model can be an OCI volume source in Kubernetes.",
+     "good_at": "Aims to be the shared standard so tools stop inventing media types.",
+     "weak_at": "No stated adoption by runtimes on its own page; the page names Harbor, Hugging Face, KitOps, Kubeflow, Ollama and ORAS only as hoped-for integrations.",
+     "people_say": "Docker's packaging post names ModelPack only as something to harmonise with; I found no practitioner threads.",
+     "links": {
+      "repo": "https://github.com/modelpack/model-spec"
+     },
+     "community_links": [
+      "https://www.docker.com/blog/oci-artifacts-for-ai-model-packaging/"
+     ]
+    },
+    {
+     "name": "KitOps / ModelKit",
+     "org": "KitOps (CNCF project, Jozu)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-02",
+     "status": "active",
+     "does": "CLI (kit) that bundles weights, datasets, code, prompts and config into a versioned ModelKit stored in any OCI registry, pullable layer by layer; also supports the ModelPack format.",
+     "good_at": "Treating a whole ML project (not just weights) as one signed, versioned OCI artifact.",
+     "weak_at": "Policy, scanning and audit features belong to the separate commercial Jozu Hub.",
+     "people_say": "No practitioner thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/kitops-ml/kitops"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ORAS",
+     "org": "ORAS project (CNCF)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-12",
+     "status": "active",
+     "does": "General OCI registry client for pushing and pulling arbitrary artifacts (including model files) to and from container registries.",
+     "good_at": "Plain, registry-agnostic transport for any file type.",
+     "weak_at": "No model awareness; you define the layout and metadata yourself.",
+     "people_say": "No practitioner thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/oras-project/oras"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Podman AI Lab",
+     "org": "Podman Desktop (Red Hat ecosystem)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-12",
+     "status": "active",
+     "does": "Podman Desktop extension for working with LLMs locally using containers: model catalog, playgrounds and recipe applications.",
+     "good_at": "Container-native desktop route for people already on Podman.",
+     "weak_at": "Small community compared with LM Studio or Ollama.",
+     "people_say": "No practitioner thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/containers/podman-desktop-extension-ai-lab"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "docker/model-runner",
+    "containers/ramalama",
+    "modelpack/model-spec",
+    "kitops-ml/kitops",
+    "Docker Hub ai/ namespace",
+    "r/docker and r/selfhosted"
+   ],
+   "gap": "The registry story is still split between Docker's media types, ModelPack and KitOps; there is no widely adopted, runtime-neutral way to ship runtime config, LoRA adapters and multimodal projectors alongside a GGUF."
+  },
+  {
+   "name": "Hardware-fit and memory estimators (hf-mem, llmfit, Hub hardware panel)",
+   "does": "Estimate whether a given model and quantisation will fit in your RAM or VRAM, and roughly how fast it will run, without downloading or loading it.",
+   "uses": [
+    "pick a quant before a multi-gigabyte download",
+    "size a GPU purchase",
+    "plan context length against KV-cache cost",
+    "check whether a model fits across a multi-GPU or offload split"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two approaches exist: tools that read just the file metadata (safetensors headers, GGUF metadata, ONNX graph) over HTTP range requests and compute weights, KV cache and overhead (hf-mem, gguf-parser-go), and catalogue tools that detect your hardware and rank a database of models (llmfit). The Hugging Face Hub shows file sizes per quantisation and a 'Hardware compatibility' section on GGUF pages that asks you to log in and add your hardware. All of them are estimates, and their own docs say engine and kernel choices change real use. Open problems are unified-memory machines, integrated-versus-discrete GPU detection, MoE offload and NPUs.",
+   "entries": [
+    {
+     "name": "hf-mem",
+     "org": "community (Alvaro Bartolome)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-12",
+     "status": "active",
+     "does": "CLI and Python library that reads only the metadata of Hub model files (safetensors, GGUF, ONNX) with HTTP range requests and estimates weights, KV cache and runtime overhead; can check against a stated GPU memory.",
+     "good_at": "Fast, no download; covers Transformers, Diffusers and Sentence Transformers models; accounts for sliding-window and recurrent attention in the KV estimate.",
+     "weak_at": "No ONNX overhead estimate; encoder-decoder models such as Whisper have no KV estimate; pickle formats unsupported; real usage depends on the engine.",
+     "people_say": "Early users asked for GGUF support, which was added after a thread noting GGUF files mix several tensor types; a commenter pointed to a separate estimate-vram tool as an alternative.",
+     "links": {
+      "repo": "https://github.com/alvarobartt/hf-mem"
+     },
+     "community_links": [
+      "https://github.com/alvarobartt/hf-mem/issues/22"
+     ]
+    },
+    {
+     "name": "llmfit",
+     "org": "community (Alex Jones)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Terminal UI, CLI, web dashboard and REST API that detect your CPU, RAM and GPU (CUDA, Apple silicon, ROCm, oneAPI), then score a model catalogue on fit, speed, quality and context and pick the best quantisation that fits.",
+     "good_at": "One command to see which models suit this machine; plan mode estimates what hardware a model would need; can substitute your own measured benchmarks for estimates.",
+     "weak_at": "Scores come from a database and a bandwidth model, not from running models; breaks down on very low-end devices; hardware detection bugs on newer unified-memory and mixed iGPU/dGPU machines.",
+     "people_say": "Early issues show it misreporting an NVIDIA GB10 box as no-GPU and picking an integrated instead of a discrete GPU, both fixed in later releases. A reviewer calls it a useful first filter but says to test on your own workload.",
+     "links": {
+      "repo": "https://github.com/AlexsJones/llmfit"
+     },
+     "community_links": [
+      "https://github.com/AlexsJones/llmfit/issues/17",
+      "https://github.com/AlexsJones/llmfit/issues/303",
+      "https://betterstack.com/community/guides/ai/llmfit-llm/"
+     ]
+    },
+    {
+     "name": "gguf-parser-go",
+     "org": "GPUStack",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-05",
+     "status": "active",
+     "does": "Go library and CLI that reads GGUF metadata (local, remote, Hugging Face, ModelScope or the Ollama library) and estimates host RAM, VRAM and remote-device memory, with unified-memory and non-unified-memory views and layer-offload options.",
+     "good_at": "Detailed splits for context size, flash attention, multi-GPU tensor splits and RPC offload; also understands embedding, reranker, LoRA and diffusion GGUFs.",
+     "weak_at": "Needs explicit offload settings (the automatic setting cannot be resolved offline); split GGUF files need all parts for metadata.",
+     "people_say": "Used underneath GPUStack's own scheduling; I read no independent practitioner thread.",
+     "links": {
+      "repo": "https://github.com/gpustack/gguf-parser-go"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hugging Face Hub hardware compatibility panel and quant size list",
+     "org": "Hugging Face",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "free hosted feature",
+     "released": "2024",
+     "status": "active",
+     "does": "GGUF model pages list each quantisation grouped by bit width with its file size and a 'Hardware compatibility' section that invites you to log in and add your hardware; the Hub also has a GGUF metadata and tensor viewer and a 'Use this model' menu that only offers apps compatible with the files.",
+     "good_at": "Zero-install size comparison where people already download models.",
+     "weak_at": "I could not see the hardware-matching logic in the page text; file size is not the same as run-time memory once KV cache and context are added.",
+     "people_say": "No practitioner thread read in this pass.",
+     "links": {
+      "home": "https://huggingface.co/docs/hub/gguf",
+      "repo": "https://huggingface.co/docs/hub/local-apps"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "alvarobartt/hf-mem",
+    "AlexsJones/llmfit",
+    "gpustack/gguf-parser-go",
+    "huggingface.co/docs/hub",
+    "r/LocalLLaMA 'will it fit' threads"
+   ],
+   "gap": "No estimator I read models NPUs, hybrid MoE with experts on CPU, or measured speed across engines well; all of them are estimates that disagree with real usage by an engine-dependent margin."
+  },
+  {
+   "name": "Model-swap and routing proxies for local servers (llama-swap, llama.cpp router mode)",
+   "does": "Sit in front of one or more local inference servers and load, unload or route to the right model per request so many models share limited VRAM.",
+   "uses": [
+    "one endpoint for many local models on one GPU",
+    "idle auto-unload to free VRAM",
+    "mix llama.cpp, vLLM, image and speech backends behind one API",
+    "failover between local and cloud"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "llama-swap is a single Go binary with one YAML file that starts and stops upstream servers on demand and can sit in front of llama.cpp, vLLM, stable-diffusion.cpp, audio.cpp and ComfyUI. llama.cpp's own llama-server gained router mode (a models directory or INI preset, a cap on loaded models and an optional memory margin that evicts least-recently-used models). A commenter in an NVIDIA forum thread says llama-swap is still more flexible if you launch other backends. A newer feature request tracked in llama-swap asks for memory-constrained scheduling with per-model RAM declarations. Open problems are scheduling by real memory budget, multi-GPU placement, and reload latency when workloads alternate.",
+   "entries": [
+    {
+     "name": "llama-swap",
+     "org": "community (Benson Wong, mostlygeek)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-10",
+     "status": "active",
+     "does": "Single Go binary proxy with a YAML config that starts the right upstream server when a request names a model and stops it when idle; has a web UI with playground, logs and metrics, profiles, a matrix DSL for concurrent models and OpenAI and Anthropic style endpoints.",
+     "good_at": "Mixes any OpenAI-compatible backend (llama.cpp, vLLM, image and audio servers) behind one endpoint; per-model process isolation; hot config reload.",
+     "weak_at": "Only one model runs at a time unless you build a matrix or groups config; users find the combination rules daunting and have asked for memory-aware scheduling; container networking has caveats (loopback binding, nginx buffering).",
+     "people_say": "Home tinkerers say it replaced juggling many llama.cpp command lines. A feature thread asks for per-model RAM declarations because hand-written groups are only close enough, and Unraid users report a hot-reload tip and a Home Assistant port confusion (use the proxy port with the /v1 path).",
+     "links": {
+      "repo": "https://github.com/mostlygeek/llama-swap"
+     },
+     "community_links": [
+      "https://github.com/mostlygeek/llama-swap/issues/1004",
+      "https://forums.unraid.net/topic/197997-support-llama-swap-hot-model-swapping-for-llamacpp/",
+      "https://forums.developer.nvidia.com/t/new-router-mode-in-llama-cpp/354815"
+     ]
+    },
+    {
+     "name": "llama.cpp router mode (llama-server)",
+     "org": "ggml-org",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "llama-server can start with no model, read a models directory or INI preset, load models on request and unload least-recently-used ones; flags cap the number of resident models (default four) and optionally keep a memory margin free.",
+     "good_at": "Zero extra dependencies; one binary and one config for a single-user setup.",
+     "weak_at": "Only works with llama.cpp itself so it cannot front vLLM or SGLang; one write-up rates it experimental and says alternating requests trigger a reload each time.",
+     "people_say": "In the NVIDIA forum thread a commenter says llama-swap is still more flexible but router mode is good enough when you do not need other backends. One Unraid user said they switched to router mode instead.",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.cpp",
+      "home": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md"
+     },
+     "community_links": [
+      "https://forums.developer.nvidia.com/t/new-router-mode-in-llama-cpp/354815",
+      "https://dev.to/rosgluk/llama-server-router-mode-dynamic-model-switching-without-restarts-1h0j",
+      "https://forums.unraid.net/topic/197997-support-llama-swap-hot-model-swapping-for-llamacpp/"
+     ]
+    },
+    {
+     "name": "LiteLLM proxy",
+     "org": "BerriAI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT-style open core with a separate enterprise directory (GitHub metadata reports the licence as unrecognised; read the repo licence file)",
+     "released": "2023-07",
+     "status": "active",
+     "does": "AI gateway that exposes 100+ providers, including local OpenAI-compatible servers, behind one OpenAI-format API with keys, budgets and routing.",
+     "good_at": "Routing and auth across local and cloud backends; mature ecosystem.",
+     "weak_at": "Does not load or unload models itself, so it pairs with llama-swap or router mode rather than replacing them.",
+     "people_say": "I did not read a practitioner thread in this pass; it is a gateway, not a swapper.",
+     "links": {
+      "repo": "https://github.com/BerriAI/litellm"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Olla",
+     "org": "community (thushan)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Lightweight proxy and load balancer for LLM back ends with routing and automatic failover across several local servers.",
+     "good_at": "Spreading load across several LAN inference boxes.",
+     "weak_at": "Small project; not a model loader.",
+     "people_say": "No practitioner thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/thushan/olla"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lemonade server router features",
+     "org": "Lemonade SDK",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Model aliases and active-standby failover, several modalities served simultaneously, and an experimental option to offload to OpenAI-compatible cloud providers alongside local models.",
+     "good_at": "Routing across NPU, GPU and CPU engines on AMD hardware.",
+     "weak_at": "Cloud offload is experimental and many backends are marked experimental.",
+     "people_say": "Users have reported global timeout settings only taking effect after a service restart.",
+     "links": {
+      "repo": "https://github.com/lemonade-sdk/lemonade"
+     },
+     "community_links": [
+      "https://github.com/lemonade-sdk/lemonade/issues/1364"
+     ]
+    }
+   ],
+   "watch": [
+    "mostlygeek/llama-swap releases",
+    "ggml-org/llama.cpp tools/server",
+    "r/LocalLLaMA",
+    "forums.unraid.net llama-swap thread"
+   ],
+   "gap": "No proxy yet schedules models by real VRAM and RAM budget across several GPUs out of the box; llama-swap has the feature under discussion and llama.cpp only offers a simple memory margin."
+  },
+  {
+   "name": "Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)",
+   "does": "Shrink model weights (and sometimes experts or activations) to fewer bits so larger models fit in 16 GB or less.",
+   "uses": [
+    "make a 7-30B model fit a consumer GPU or laptop",
+    "build a GGUF for llama.cpp",
+    "produce vLLM-ready FP8 or INT4 checkpoints",
+    "4-bit diffusion models",
+    "trim Mixture-of-Experts models by removing experts"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "GGUF with its K-quant and IQ-quant family is the de facto local-inference format, and Unsloth's per-layer Dynamic GGUFs plus ik_llama.cpp's extra IQK and trellis quants push quality at low bits. For GPU serving, vLLM's llm-compressor (which adopted the deprecated AutoAWQ), GPTQModel, Intel's AutoRound, NVIDIA Model Optimizer and AMD Quark all emit INT4, FP8 and microscaling FP4 formats for their own hardware; NNCF does the same for OpenVINO on Intel. ExLlamaV3's EXL3 uses a trellis method for very low bit rates on NVIDIA cards, SVDQuant/Nunchaku does 4-bit for diffusion transformers, and REAP removes whole experts from MoE models rather than lowering bits. Open problems are kernels (some schemes such as MXFP4 have none yet), new-architecture support after each model release, and calibration data that flatters wiki-style text.",
+   "entries": [
+    {
+     "name": "GGUF format with llama.cpp quant types (K-quants, IQ-quants, MXFP4, NVFP4)",
+     "org": "ggml-org (Georgi Gerganov and community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2023-08",
+     "status": "active",
+     "does": "Single-file, memory-mappable model format carrying tensors plus metadata and tokenizer, with block quantisation types from legacy Q4_0 through K-quants, importance-matrix IQ-quants, ternary and microscaling 4-bit types.",
+     "good_at": "Runs almost anywhere llama.cpp runs; huge ecosystem of ready-made quants; imatrix IQ types preserve usability down to about 2-3 bits per weight.",
+     "weak_at": "Tensors limited to four dimensions and short names; tokenizer embedding can be less exact than the original; no standard way yet to embed LoRA metadata or a compute graph.",
+     "people_say": "Practitioners treat 'which GGUF quant' as the main local-model decision. New architectures routinely hit eval bugs (Gemma 4 'unused' tokens, full prompt reprocessing on sliding-window and recurrent models) in the first weeks.",
+     "links": {
+      "repo": "https://github.com/ggml-org/ggml",
+      "home": "https://github.com/ggml-org/ggml/blob/master/docs/gguf.md"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/llama.cpp/issues/21831",
+      "https://github.com/ggml-org/llama.cpp/issues/21321"
+     ]
+    },
+    {
+     "name": "Unsloth Dynamic GGUFs",
+     "org": "Unsloth",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "weights follow the base model licence",
+     "released": "2024",
+     "status": "active",
+     "does": "GGUF quantisations that choose a different quant type for each layer, calibrated on hand-curated chat-oriented data; Dynamic 2.0 works on dense and MoE models and later v3 versions exist.",
+     "good_at": "Quality at a given file size and early, fast quants for brand-new models; the default 'which GGUF' answer in many threads.",
+     "weak_at": "Unsloth itself warns that Wikipedia-style calibration can flatter a quant and that text-only calibration helps instruct models less; some files with f16 tensors do not load in ik_llama.cpp.",
+     "people_say": "Their own page is candid about evaluation caveats; community usage is broad because the Hub menu and several apps default to their repos.",
+     "links": {
+      "home": "https://unsloth.ai/docs/basics/unsloth-dynamic-2.0-ggufs",
+      "repo": "https://github.com/unslothai/unsloth"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ik_llama.cpp (IQK and trellis quants)",
+     "org": "community (Iwan Kawrakow)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-06",
+     "status": "active",
+     "does": "llama.cpp fork adding IQ*_K quants, trellis-based IQ*_KT types and heavy CPU and hybrid CPU-GPU Mixture-of-Experts optimisations (experts resident in CPU RAM, dynamic expert cache).",
+     "good_at": "Squeezing big MoE models onto one consumer GPU plus lots of RAM at high quality per bit.",
+     "weak_at": "Maintainers will not fix ROCm, Vulkan, Metal or old NVIDIA issues; some options such as run-time repacking misbehave with CPU experts; its quants are not loadable by mainline llama.cpp.",
+     "people_say": "Issue threads with a hundred comments cover RoPE-cache quality problems on GLM, illegal-memory-access crashes and requests for tool-calling support on new thinking models.",
+     "links": {
+      "repo": "https://github.com/ikawrakow/ik_llama.cpp"
+     },
+     "community_links": [
+      "https://github.com/ikawrakow/ik_llama.cpp/issues/893"
+     ]
+    },
+    {
+     "name": "AWQ (llm-awq)",
+     "org": "MIT Han Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-06",
+     "status": "maintained",
+     "does": "Activation-aware weight quantisation that protects the few weights that matter most to produce 4-bit weight-only checkpoints; the reference implementation behind a format widely supported by vLLM, SGLang and MLX.",
+     "good_at": "Strong 4-bit quality with small calibration sets; broad runtime support.",
+     "weak_at": "Reference repo last pushed July 2025; day-to-day quantising has moved to llm-compressor and AutoRound.",
+     "people_say": "The popular AutoAWQ wrapper was archived and deprecated in May 2025 with a pointer to llm-compressor; MLX-LM now supports AWQ on Mac.",
+     "links": {
+      "repo": "https://github.com/mit-han-lab/llm-awq",
+      "paper": "https://arxiv.org/abs/2306.00978"
+     },
+     "community_links": [
+      "https://github.com/casper-hansen/AutoAWQ"
+     ]
+    },
+    {
+     "name": "AutoAWQ",
+     "org": "community (Casper Hansen)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-08",
+     "status": "superseded",
+     "does": "Easy Python wrapper for 4-bit AWQ quantising and fast inference, now officially deprecated and archived.",
+     "good_at": "Was the easiest way to make AWQ checkpoints; many existing Hub checkpoints were made with it.",
+     "weak_at": "Read-only since May 2025; last tested with Transformers 4.51.",
+     "people_say": "The deprecation notice says it was adopted by the vLLM project (llm-compressor) and recommends that or MLX-LM.",
+     "links": {
+      "repo": "https://github.com/casper-hansen/AutoAWQ"
+     },
+     "community_links": [
+      "https://github.com/casper-hansen/AutoAWQ"
+     ]
+    },
+    {
+     "name": "GPTQ and GPTQModel",
+     "org": "IST Austria (GPTQ) and ModelCloud (GPTQModel)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu",
+      "npu"
+     ],
+     "licence": "GPTQ reference Apache-2.0; GPTQModel Apache-2.0 with an optional AGPL-3.0 kernel",
+     "released": "2022-10",
+     "status": "maintained",
+     "does": "GPTQ is the classic second-order post-training weight quantiser; GPTQModel is the actively maintained toolkit covering GPTQ, AWQ, QQQ, GGUF and EoRA accuracy-recovery adapters, with Marlin kernels on Ampere or newer.",
+     "good_at": "Broadest hardware list (CUDA, ROCm, Intel XPU, Ascend, Apple silicon via MLX, CPU) and very large format coverage.",
+     "weak_at": "The reference GPTQ repo was last pushed in March 2024; GPTQModel releases carry breaking changes and strict Transformers and PyTorch version pins.",
+     "people_say": "I did not read a practitioner thread in this pass; the README itself notes that external engines accept only specific method and format combinations.",
+     "links": {
+      "repo": "https://github.com/ModelCloud/GPTQModel",
+      "paper": "https://arxiv.org/abs/2210.17323"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AutoRound",
+     "org": "Intel",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-01",
+     "status": "active",
+     "does": "Post-training quantisation toolkit using signed gradient descent rounding (SignRound) for low-bit and mixed-bit LLM and VLM quants, exporting to AutoRound, AutoAWQ, AutoGPTQ, llm-compressor and GGUF formats.",
+     "good_at": "Good low-bit (even 2-bit) quality for the tuning effort; runs on Intel CPUs, XPUs, Gaudi and NVIDIA; MoE and VLM support; GGUF export.",
+     "weak_at": "Some schemes lack real kernels (MXFP4); several features such as RRQ and AutoScheme are experimental; a low-GPU-memory mode trades speed for VRAM.",
+     "people_say": "Issue threads include Windows triton setup and a hang while packing a large MoE model, typical of quantising new architectures.",
+     "links": {
+      "repo": "https://github.com/intel/auto-round"
+     },
+     "community_links": [
+      "https://github.com/intel/auto-round/issues/1701"
+     ]
+    },
+    {
+     "name": "llm-compressor",
+     "org": "vLLM project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-06",
+     "status": "active",
+     "does": "Library for quantising and sparsifying models for vLLM: RTN, GPTQ, AWQ, SmoothQuant, AutoRound, rotation methods, FP8, NVFP4 and MXFP formats, KV-cache and attention quantisation and REAP expert pruning; saves in compressed-tensors format.",
+     "good_at": "Standard production route to vLLM-ready INT4, INT8 and FP8 models; handles very large models through sequential onloading.",
+     "weak_at": "Output is meant for vLLM, so other runtimes may not load it; users have hit confusing size results and per-model AWQ and GPTQ failures on new architectures.",
+     "people_say": "One user reported an AWQ run that produced larger files; a maintainer replied that the compressed-tensors format is built for vLLM, and the user said vLLM crashed for them on prosumer hardware.",
+     "links": {
+      "repo": "https://github.com/vllm-project/llm-compressor"
+     },
+     "community_links": [
+      "https://github.com/vllm-project/llm-compressor/issues/1566"
+     ]
+    },
+    {
+     "name": "NNCF (OpenVINO weight compression)",
+     "org": "Intel (OpenVINO)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-05",
+     "status": "active",
+     "does": "Neural Network Compression Framework whose weight-compression path produces INT4 and INT8 LLMs for OpenVINO and is the backend for Hugging Face Optimum Intel exports such as --weight-format int4.",
+     "good_at": "Best route to small LLMs on Intel CPUs, integrated GPUs and NPUs.",
+     "weak_at": "Some paths (TorchFX, activation sparsity) are experimental; telemetry is on by default.",
+     "people_say": "No practitioner thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/openvinotoolkit/nncf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AMD Quark",
+     "org": "AMD",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "amd",
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Cross-platform quantisation toolkit for PyTorch and ONNX models covering INT4, INT8, OCP FP8, MXFP4/6/8 and block-floating-point formats with AWQ, GPTQ and Qronos algorithms; can export ONNX, safetensors or a GGUF Q4_1.",
+     "good_at": "Quantising for AMD GPUs and OCP microscaling formats; FP8 KV-cache quantisation.",
+     "weak_at": "Project says it is not yet set up to take community issues or pull requests; ROCm builds are Linux-only.",
+     "people_say": "No practitioner thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/amd/Quark"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NVIDIA Model Optimizer",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-04",
+     "status": "active",
+     "does": "Library for PTQ and quantisation-aware training or distillation, FP8 and NVFP4 checkpoints, pruning, distillation, sparsity and speculative-decoding draft training, for deployment on TensorRT-LLM, vLLM and SGLang.",
+     "good_at": "Blackwell-class NVFP4 and FP8 workflows with an official pipeline to NVIDIA runtimes.",
+     "weak_at": "Pre-1.0 so breaking changes land in minor releases; few pre-quantised checkpoints published.",
+     "people_say": "No practitioner thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/NVIDIA/Model-Optimizer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ExLlamaV3 and the EXL3 format",
+     "org": "community (turboderp)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Inference and conversion library for the EXL3 format, a streamlined variant of QTIP trellis quantisation that can hit fractional bits-per-weight targets and supports 2-8 bit KV cache quantisation.",
+     "good_at": "High quality at very low bit rates on one or several consumer NVIDIA GPUs; MoE expert offload to CPU RAM.",
+     "weak_at": "NVIDIA-only with a CUDA build step; conversion of 70B-class models takes hours; some architectures unsupported (for example Gemma 4 small models at the time I read).",
+     "people_say": "A multi-GPU user running a flash MoE model reported VRAM use creeping up between minor releases and having to lower context or experts offloaded.",
+     "links": {
+      "repo": "https://github.com/turboderp-org/exllamav3",
+      "paper": "https://arxiv.org/abs/2406.11235"
+     },
+     "community_links": [
+      "https://github.com/turboderp-org/exllamav3/issues/388"
+     ]
+    },
+    {
+     "name": "SVDQuant (DeepCompressor)",
+     "org": "MIT Han Lab and Nunchaku team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "Post-training 4-bit weight and activation quantisation for diffusion transformers that absorbs outliers into a small low-rank branch; DeepCompressor is the toolbox that produces the checkpoints Nunchaku runs.",
+     "good_at": "Makes 12-20B image models usable on 16 GB-class GPUs without CPU offload.",
+     "weak_at": "Needs its own kernels and per-model quantised checkpoints; new models wait for the team to quantise them.",
+     "people_say": "Open requests on the Nunchaku tracker ask for SVDQuant of newer Qwen-Image releases, showing users wait on the team for each new model.",
+     "links": {
+      "repo": "https://github.com/nunchux-ai/deepcompressor",
+      "paper": "https://arxiv.org/abs/2411.05007"
+     },
+     "community_links": [
+      "https://github.com/nunchux-ai/nunchaku/issues/954"
+     ]
+    },
+    {
+     "name": "REAP (Router-weighted Expert Activation Pruning)",
+     "org": "Cerebras Research",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "One-shot method that scores each expert by router weight and activation size and deletes the least useful ones from sparse Mixture-of-Experts models, shrinking memory without lowering bit width; also available inside llm-compressor.",
+     "good_at": "Turns big MoE coding and agent models into smaller ones that can then be quantised again; pruned checkpoints for GLM, Qwen3-Coder, MiniMax and others are on the Hub.",
+     "weak_at": "Some architectures need patched model code to return router logits; the project reports accuracy still drops, and results are mostly on coding and multiple-choice style tasks.",
+     "people_say": "Issue threads are mainly requests to support more models (such as gpt-oss) and reproduction questions on Qwen3-30B.",
+     "links": {
+      "repo": "https://github.com/CerebrasResearch/reap",
+      "paper": "https://arxiv.org/abs/2510.13999"
+     },
+     "community_links": [
+      "https://github.com/CerebrasResearch/reap/issues/7"
+     ]
+    },
+    {
+     "name": "bitnet.cpp (1-bit and ternary models)",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "2.4B (BitNet b1.58 2B4T)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Inference framework with kernels for 1.58-bit ternary LLMs on CPU and GPU, plus official BitNet 2B4T and tiny BitNet embedding models; built on llama.cpp.",
+     "good_at": "Very low memory and energy for models trained natively in ternary.",
+     "weak_at": "Only a few natively trained ternary models exist; kernel support is uneven across ARM and x86; NPU support not available yet.",
+     "people_say": "Users ask for a persistent server mode and report build and library-path problems on odd setups such as proot Debian.",
+     "links": {
+      "repo": "https://github.com/microsoft/BitNet"
+     },
+     "community_links": [
+      "https://github.com/microsoft/BitNet/issues/206"
+     ]
+    },
+    {
+     "name": "bitsandbytes, HQQ, TorchAO, optimum-quanto",
+     "org": "bitsandbytes foundation; Dropbox / Mobius Labs; PyTorch; Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "bitsandbytes MIT; HQQ Apache-2.0; optimum-quanto Apache-2.0; TorchAO not detected by GitHub (check repo)",
+     "released": "2021-06",
+     "status": "active",
+     "does": "PyTorch-native quantisation backends: bitsandbytes gives 8-bit and 4-bit (NF4) loading and QLoRA; HQQ is calibration-free; TorchAO provides PyTorch-native quantisation for training and inference; optimum-quanto is the Hugging Face backend used by diffusers and the transformers quantised KV cache.",
+     "good_at": "Load-time quantisation with no separate conversion step; QLoRA fine-tuning on one 16-24 GB GPU.",
+     "weak_at": "Generally slower or less portable than purpose-built formats such as GGUF or EXL3 for pure inference.",
+     "people_say": "I did not read a practitioner thread for these four in this pass; kvpress's docs name optimum-quanto as the way to quantise the cache.",
+     "links": {
+      "repo": "https://github.com/bitsandbytes-foundation/bitsandbytes"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "vllm-project/llm-compressor",
+    "intel/auto-round",
+    "ggml-org/llama.cpp discussions",
+    "unsloth.ai/docs",
+    "turboderp-org/exllamav3",
+    "r/LocalLLaMA",
+    "Hugging Face org pages for quantisers"
+   ],
+   "gap": ""
+  },
+  {
+   "name": "Mobile and edge LLM runtimes with NPU delegates (LiteRT-LM, ExecuTorch, MLC, Cactus)",
+   "does": "Run small language models on phones, SBCs and laptops, using the GPU or vendor NPU through a delegate or compiled bundle.",
+   "uses": [
+    "offline assistants on Android and iOS",
+    "on-device function calling",
+    "privacy-preserving chat and transcription",
+    "Snapdragon, Tensor and MediaTek NPU inference"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Google's LiteRT-LM (the successor to the MediaPipe LLM path) runs Gemma, Llama, Phi and Qwen bundles with GPU and NPU backends and has stable Python, Kotlin and C++ APIs. PyTorch's ExecuTorch exports to backend-specific files for XNNPACK, Core ML, Qualcomm, MediaTek and Vulkan and now has LLM runners and an experimental local server. MLC LLM compiles models for WebGPU, Metal, Vulkan and OpenCL, Cactus has been rebuilt around its own tiny task models, and Alibaba's MNN, mllm and Qualcomm's GenieX add NPU paths. The user-facing apps are Google AI Edge Gallery and PocketPal. Open problems are NPU bundles that silently drop prefill chunks, precision bugs on mobile GPUs, per-device compile steps and narrow NPU model coverage.",
+   "entries": [
+    {
+     "name": "LiteRT-LM",
+     "org": "Google AI Edge",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "phone",
+      "cpu",
+      "npu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Cross-platform runtime for language-model pipelines on Android, iOS, web, desktop and IoT with GPU and NPU backends (Qualcomm, MediaTek, Google Tensor) and multimodal inputs; Gemma family, Llama, Phi-4 and Qwen bundles.",
+     "good_at": "Official route for Gemma on phones with first-party NPU support; stable Python, Kotlin and C++ APIs.",
+     "weak_at": "Swift and JavaScript APIs are early preview; NPU handwritten components are off by default; NPU needs vendor runtime libraries on the device.",
+     "people_say": "Open threads report Gemma 3 NPU bundles losing every prefill chunk after the first on Qualcomm and Intel NPUs (Gemma 4 fine), and an iOS GPU float16 bug that duplicates digits at a few thousand tokens of context unless float32 or CPU is used.",
+     "links": {
+      "repo": "https://github.com/google-ai-edge/LiteRT-LM",
+      "home": "https://developers.google.com/edge/litert/next/litert_lm_npu"
+     },
+     "community_links": [
+      "https://github.com/google-ai-edge/LiteRT-LM/issues/3508",
+      "https://github.com/google-ai-edge/LiteRT-LM/issues/3913"
+     ]
+    },
+    {
+     "name": "ExecuTorch",
+     "org": "PyTorch (Meta)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "phone",
+      "cpu",
+      "npu",
+      "mcu",
+      "browser"
+     ],
+     "licence": "BSD-style (GitHub shows no SPDX id; see the repo LICENSE)",
+     "released": "2022-02",
+     "status": "active",
+     "does": "PyTorch on-device runtime that exports models to .pte files with backends for XNNPACK CPU, Core ML, Qualcomm, MediaTek, Samsung Exynos, Arm VGF and Vulkan, with LLM runners for C++, Python, Android and Apple and an experimental OpenAI-compatible server.",
+     "good_at": "Broadest list of vendor delegates and platform targets from phone down to MCUs; text-generation export with quantisation and speculative decoding.",
+     "weak_at": "A .pte is tied to one backend so each target needs its own export; several backends (MLX on iOS, WebGPU, Cortex-M, ESP32) are experimental; depends on torch.export coverage.",
+     "people_say": "Its tracker is dominated by release-tracker threads; I did not read a user thread on LLM deployment.",
+     "links": {
+      "repo": "https://github.com/pytorch/executorch"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MLC LLM",
+     "org": "MLC AI (community, CMU and others)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "phone",
+      "nvidia",
+      "amd",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-04",
+     "status": "maintained",
+     "does": "ML-compiler-based deployment engine that builds models for CUDA, ROCm, Vulkan, Metal, OpenCL (Adreno, Mali) and WebGPU with an OpenAI-compatible MLCEngine for REST, Python, JS, iOS and Android.",
+     "good_at": "One compile pipeline from browser WebGPU to Android and iOS.",
+     "weak_at": "Per-model compile and prebuilt-weight steps; the project's early survey and build-error threads show friction for new models; no NPU delegate listed in its support table.",
+     "people_say": "The most-commented threads are an early hardware and speed survey plus Android build and model-request issues, suggesting a steep setup curve.",
+     "links": {
+      "repo": "https://github.com/mlc-ai/mlc-llm"
+     },
+     "community_links": [
+      "https://github.com/mlc-ai/mlc-llm/issues/15"
+     ]
+    },
+    {
+     "name": "Cactus",
+     "org": "Cactus Compute",
+     "kind": "library",
+     "params": "tiny task models",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "phone",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Python package and runtime centred on its own compact task models: Needle 3 for tool calling, structured extraction and embeddings, Whistle for speech transcription and Mirage for image description, plus an MLX adapter for a Nemotron-H checkpoint on Apple silicon.",
+     "good_at": "Tiny models for on-device function calling and extraction; fine-tuning extras.",
+     "weak_at": "The version I read does not mention NPUs or a general model zoo; MLX path supports only specific checkpoints; telemetry is on by default.",
+     "people_say": "Its tracker has a proposal for a pure-Rust and WASM port for browsers and embedded use; I read no user comparison threads.",
+     "links": {
+      "repo": "https://github.com/cactus-compute/cactus"
+     },
+     "community_links": [
+      "https://github.com/cactus-compute/cactus/issues/32"
+     ]
+    },
+    {
+     "name": "MNN and MNN-LLM",
+     "org": "Alibaba",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "phone",
+      "cpu",
+      "nvidia",
+      "apple",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-04",
+     "status": "active",
+     "does": "Lightweight inference engine used in many Alibaba apps; MNN-LLM runs Qwen, Llama and others on phones with OpenCL, Metal, Vulkan, CUDA and NPU backends (Core ML, Qualcomm QNN and Hexagon, MediaTek NeuroPilot); includes the MNN Chat Android and iOS apps and a 300M mobile model.",
+     "good_at": "Mature mobile engine with wide NPU coverage and ready chat apps.",
+     "weak_at": "Several NPU backends are flagged buggy or unoptimised; community discussion is mostly in Chinese.",
+     "people_say": "Its tracker's top threads are older build and Vulkan accuracy questions, many in Chinese; I read no recent LLM-specific user threads.",
+     "links": {
+      "repo": "https://github.com/alibaba/MNN"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mllm",
+     "org": "UbiquitousLearning (academic)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "phone",
+      "cpu",
+      "npu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-08",
+     "status": "active",
+     "does": "Inference engine for multimodal LLMs on mobile and edge with a Python-like eager API, quantisation and a Qualcomm QNN NPU path (full-graph ahead-of-time mode added in 2026); tested on Snapdragon 8 Elite phones.",
+     "good_at": "Research-grade NPU execution of small Qwen models on Snapdragon.",
+     "weak_at": "NPU model list is narrow compared with the CPU list and you must install the proprietary QNN SDK yourself; v1 is being retired for v2.",
+     "people_say": "No practitioner thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/UbiquitousLearning/mllm"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GenieX (Qualcomm; formerly the Nexa SDK)",
+     "org": "Qualcomm (Nexa team)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "phone",
+      "npu",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause (subject to Qualcomm's Terms of Use per the README)",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Developer-preview runtime for Snapdragon laptops, phones and Linux boards that runs GGUF models on NPU, GPU or CPU via llama.cpp and pre-compiled Qualcomm AI Hub bundles on the NPU, exposed as CLI, Python, Kotlin, Docker and an OpenAI-compatible server.",
+     "good_at": "Easiest official path to the Hexagon NPU on Snapdragon X and 8 Elite devices.",
+     "weak_at": "Snapdragon only; Q4_0 is recommended for best NPU support; still marked developer preview.",
+     "people_say": "Earlier Nexa SDK users hit NPU activation failures because a licence server was unreachable; a maintainer reply says the licence and activation step was dropped entirely.",
+     "links": {
+      "repo": "https://github.com/qualcomm/GenieX"
+     },
+     "community_links": [
+      "https://github.com/qualcomm/GenieX/issues/1073"
+     ]
+    },
+    {
+     "name": "Google AI Edge Gallery",
+     "org": "Google AI Edge",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "phone",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Android, iOS and macOS app for trying on-device generative models (Gemma, FunctionGemma 270M, EmbeddingGemma) with chat, audio scribe, image questions, agent skills and benchmarking, running on LiteRT-LM.",
+     "good_at": "Quickest way to see what a phone can run; good demos of small function-calling models.",
+     "weak_at": "Labelled an experimental beta; Android without Google Play needs a side-loaded APK.",
+     "people_say": "No practitioner thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/google-ai-edge/gallery"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PocketPal AI",
+     "org": "community (Asghar Ghorbani)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "MIT (store builds offer an optional one-time paid Plus unlock for hands-free voice and the local API server)",
+     "released": "2024-08",
+     "status": "active",
+     "does": "React Native phone app that runs GGUF models through llama.cpp (llama.rn), Whisper speech input and on-device TTS voices, with Hugging Face search, benchmarks and optional Qualcomm Hexagon or Apple Neural Engine use on supported devices.",
+     "good_at": "Free, open, easiest way to run GGUF models on iOS and Android.",
+     "weak_at": "Model choice limited by phone memory; web search and remote servers send data off-device when switched on.",
+     "people_say": "No practitioner thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/a-ghorbani/pocketpal-ai"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "google-ai-edge/LiteRT-LM",
+    "pytorch/executorch",
+    "qualcomm/GenieX",
+    "alibaba/MNN",
+    "r/LocalLLaMA and r/androidapps",
+    "Qualcomm AI Hub"
+   ],
+   "gap": "Reliable, vendor-neutral NPU coverage is still missing: each runtime supports a few NPUs and a few models, and the open threads show silent correctness bugs on NPU and mobile GPU paths."
+  },
+  {
+   "name": "Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)",
+   "does": "Run image and video diffusion models on consumer GPUs or Macs by quantising, offloading or streaming weights so models bigger than VRAM still work.",
+   "uses": [
+    "generate images with 12-20B models on 8-16 GB GPUs",
+    "run video models such as Wan and LTX on low VRAM",
+    "Apple-silicon native image generation",
+    "C++ or Vulkan diffusion without Python"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "ComfyUI is the common host: it manages VRAM and RAM automatically and streams weights, with GGUF and 4-bit SVDQuant (Nunchaku) loaders as add-ons. WanGP aims at video generation for the 'GPU poor', stable-diffusion.cpp offers a dependency-free C++ stack on CUDA, Vulkan, Metal and CPU, and mflux does MLX-native generation on Macs. Diffusers provides the library-level offload ladder from model offload to group offload to disk, and DiffSynth-Studio moves parameters between disk, RAM and VRAM. Open problems are crashes and memory spikes after updates, LoRA slowdowns, 4-bit checkpoints lagging behind each new base model, and a split of effort between GGUF and native quantised formats.",
+   "entries": [
+    {
+     "name": "ComfyUI (memory management and offload)",
+     "org": "Comfy Org",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu",
+      "npu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023-01",
+     "status": "active",
+     "does": "Node-graph diffusion app with automatic VRAM and RAM management, model offloading and asynchronous weight streaming; its README claims large models can run on about 4 GB VRAM plus 8 GB RAM.",
+     "good_at": "Widest model and hardware support (NVIDIA, AMD ROCm, Intel Arc, Apple silicon, Ascend); huge custom-node ecosystem.",
+     "weak_at": "Custom nodes frequently cause breakage; the README advises removing performance flags if things get worse; GGUF is recommended against in favour of native quantised formats.",
+     "people_say": "The README itself pushes native int8 and similar formats over GGUF for speed; GGUF node users on AMD have reported very slow per-step speeds.",
+     "links": {
+      "repo": "https://github.com/Comfy-Org/ComfyUI"
+     },
+     "community_links": [
+      "https://github.com/city96/ComfyUI-GGUF/issues/48"
+     ]
+    },
+    {
+     "name": "ComfyUI-GGUF",
+     "org": "community (city96)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "maintained",
+     "does": "Custom nodes that load GGUF-quantised Flux, SD3.5 and T5 text-encoder files into native ComfyUI workflows so large transformer models fit smaller GPUs.",
+     "good_at": "Low-bit variable-rate quants of DiT models on low-end GPUs.",
+     "weak_at": "Described as WIP with experimental LoRA support; cannot quantise conv-heavy UNets; last pushed January 2026; some users see slow speeds on AMD.",
+     "people_say": "Issue threads cover slow steps on AMD, text-encoder loader errors for Qwen Image Edit and requests to support newer LTX and Gemma text encoders.",
+     "links": {
+      "repo": "https://github.com/city96/ComfyUI-GGUF"
+     },
+     "community_links": [
+      "https://github.com/city96/ComfyUI-GGUF/issues/48"
+     ]
+    },
+    {
+     "name": "Nunchaku (SVDQuant 4-bit)",
+     "org": "Nunchaku team (MIT Han Lab alumni)",
+     "kind": "library",
+     "params": "12-20B image models",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "active",
+     "does": "4-bit inference engine for diffusion transformers implementing SVDQuant, with ComfyUI nodes and LoRA support; covers FLUX.1 variants, Qwen-Image and Edit, SANA and Z-Image-Turbo, with NVFP4 on RTX 50-series and INT4 on older cards.",
+     "good_at": "Fits a 12B-class image model on a 16 GB laptop-class GPU without CPU offload; layer-wise offload lets FLUX run in a few GiB.",
+     "weak_at": "NVIDIA-only; needs matching wheels and CUDA versions; each new base model waits for a quantised release.",
+     "people_say": "Recent tracker items include a Windows wheel for CUDA 13, a ComfyUI installer failing on a missing CUDA field, and a request for SVDQuant of the newest Qwen-Image release.",
+     "links": {
+      "repo": "https://github.com/nunchux-ai/nunchaku",
+      "paper": "https://arxiv.org/abs/2411.05007"
+     },
+     "community_links": [
+      "https://github.com/nunchux-ai/nunchaku/issues/954",
+      "https://github.com/nunchux-ai/nunchaku/issues/953"
+     ]
+    },
+    {
+     "name": "WanGP (Wan2GP)",
+     "org": "community (DeepBeepMeep)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "free to use locally; GitHub reports the licence as unrecognised, see the repo LICENSE",
+     "released": "2025-02",
+     "status": "active",
+     "does": "Browser app for video, image, audio, TTS and 3D generation for 'GPU poor' users: Wan 2.1 and 2.2, LTX, Hunyuan, Qwen Image, Flux and many more, with aggressive offload; some models run in about 4 GB VRAM and 8 GB is enough to start.",
+     "good_at": "Longest practical video generation on 8 GB cards through chunking and sliding windows; very fast support for new models.",
+     "weak_at": "Some features Windows-only; LoRAs slow generation; some workflows need a whole video in RAM and a few models want tens of GB of RAM.",
+     "people_say": "A well-known thread describes random Python crashes and 20-40 minute PC freezes with big memory spikes after one update (traced to a UI sound feature); another long thread is a VRAM error after an update.",
+     "links": {
+      "repo": "https://github.com/deepbeepmeep/WanGP"
+     },
+     "community_links": [
+      "https://github.com/deepbeepmeep/WanGP/issues/743",
+      "https://github.com/deepbeepmeep/WanGP/issues/113"
+     ]
+    },
+    {
+     "name": "stable-diffusion.cpp",
+     "org": "community (leejet)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-08",
+     "status": "active",
+     "does": "Pure C/C++ diffusion inference on ggml for SD1.x to SD3.5, SDXL, FLUX.1 and FLUX.2, Qwen Image, Z-Image and video models like Wan2.x, LTX and HunyuanVideo 1.5; CUDA, Vulkan, Metal, OpenCL, SYCL and CPU backends with VAE tiling, flash attention and .gguf weights.",
+     "good_at": "No Python stack; runs on whatever GPU Vulkan sees; many apps (llama-swap, KoboldCpp, Lemonade) embed it.",
+     "weak_at": "README warns API and command-line options change often; ROCm is not listed; memory guidance lives in separate docs.",
+     "people_say": "Its busiest threads ask for Flux support, direct conv2d in ggml and CUDA problems; downstream apps treat it as the standard C++ diffusion backend.",
+     "links": {
+      "repo": "https://github.com/leejet/stable-diffusion.cpp"
+     },
+     "community_links": [
+      "https://github.com/leejet/stable-diffusion.cpp/issues/323"
+     ]
+    },
+    {
+     "name": "mflux",
+     "org": "community (Filip Strand; now mflux-community)",
+     "kind": "library",
+     "params": "0.4B to 20B image models",
+     "footprint_gb": 8,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "MIT (model weights keep their own terms; one listed model is non-commercial)",
+     "released": "2024-08",
+     "status": "active",
+     "does": "MLX-native generation and editing on Apple silicon for FLUX, Z-Image, Qwen Image, FIBO and many newer image models, with quantisation flags like -q 8, LoRA and ControlNet support.",
+     "good_at": "Best Mac-native image generation CLI and library with fast support for new models.",
+     "weak_at": "Mac-focused (NVIDIA only briefly mentioned); some models are inference-only without LoRA training.",
+     "people_say": "A mid-2026 thread asked if the project was abandoned; the answer was that it was transferred from the author's personal account to a community organisation. Another thread suggests defaulting to pre-quantised models.",
+     "links": {
+      "repo": "https://github.com/mflux-community/mflux"
+     },
+     "community_links": [
+      "https://github.com/mflux-community/mflux/issues/477",
+      "https://github.com/mflux-community/mflux/issues/845"
+     ]
+    },
+    {
+     "name": "FramePack",
+     "org": "lllyasviel",
+     "kind": "tool-app",
+     "params": "13B video model",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "stale",
+     "does": "Next-frame-section video diffusion with a compressed constant-length context, so generation memory does not grow with video length; desktop app needing at least 6 GB of GPU memory.",
+     "good_at": "Long video on laptop-class GPUs.",
+     "weak_at": "NVIDIA RTX 30/40/50 only; TeaCache and sage attention change results; the newest news item is from July 2025 and 470 issues are open.",
+     "people_say": "The author warns that look-alike sites with FramePack-like names are spam or fake; I read no user threads.",
+     "links": {
+      "repo": "https://github.com/lllyasviel/FramePack"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Diffusers offload and quantisation tools",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-05",
+     "status": "active",
+     "does": "Library-level memory ladder: model CPU offload, sequential CPU offload (very slow), group offload with CUDA streams and optional disk offload, VAE slicing and tiling, layerwise fp8 casting and quantisation backends.",
+     "good_at": "Reliable, documented building blocks that most other tools reuse.",
+     "weak_at": "Sequential offload is extremely slow; group offload needs about twice the model size in RAM with streams; some VAEs (Wan) do not support tiling or slicing.",
+     "people_say": "The docs themselves call plain CPU offload extremely slow and often impractical, which is why people turn to quantised checkpoints.",
+     "links": {
+      "repo": "https://github.com/huggingface/diffusers",
+      "home": "https://huggingface.co/docs/diffusers/optimization/memory"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DiffSynth-Studio",
+     "org": "ModelScope community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-12",
+     "status": "active",
+     "does": "Engine for inference and training of image, video and audio diffusion models with a VRAM manager that moves parameters between disk, RAM and VRAM, plus NF4 and INT8 quantisation; covers FLUX, Qwen-Image, Z-Image, Wan, LTX and ACE-Step.",
+     "good_at": "Layer-level disk offload and training support on low-VRAM cards; fast model coverage.",
+     "weak_at": "Small core team so issue replies may be slow; models download from ModelScope by default.",
+     "people_say": "Project's own examples claim a 3.5-bit image model on about 4 GB VRAM; I did not verify that or read user threads.",
+     "links": {
+      "repo": "https://github.com/modelscope/DiffSynth-Studio"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Draw Things",
+     "org": "Draw Things",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "apple",
+      "phone"
+     ],
+     "licence": "freeware app; page does not say whether it is open source; optional paid cloud tier",
+     "released": "2023",
+     "status": "active",
+     "does": "Free image and image-to-video generation app for iPhone, iPad and Mac with infinite canvas, style transfer and local LoRA training; listed in the Hugging Face local apps menu.",
+     "good_at": "Best polished on-device Apple app for image generation.",
+     "weak_at": "Closed licence status unclear; Apple-only.",
+     "people_say": "No practitioner thread read in this pass.",
+     "links": {
+      "home": "https://drawthings.ai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Stable Diffusion WebUI Forge",
+     "org": "lllyasviel",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2024-01",
+     "status": "stale",
+     "does": "Optimised fork of the AUTOMATIC1111 web UI that added low-VRAM memory management and early Flux support.",
+     "good_at": "Was the easy low-VRAM way to run Flux before ComfyUI quantisation matured.",
+     "weak_at": "Last push in July 2025 per GitHub metadata, so newer models are not supported.",
+     "people_say": "I read no thread; GitHub metadata shows activity stopped mid-2025.",
+     "links": {
+      "repo": "https://github.com/lllyasviel/stable-diffusion-webui-forge"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Comfy-Org/ComfyUI",
+    "deepbeepmeep/WanGP",
+    "nunchux-ai/nunchaku",
+    "leejet/stable-diffusion.cpp",
+    "mflux-community/mflux",
+    "r/StableDiffusion",
+    "r/comfyui",
+    "r/LocalLLaMA"
+   ],
+   "gap": ""
+  },
+  {
+   "name": "Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)",
+   "does": "Run speech recognition, text-to-speech, voice conversion and music generation locally in lightweight C++ or ONNX runtimes instead of Python stacks.",
+   "uses": [
+    "offline transcription",
+    "local TTS and voice cloning",
+    "voice activity detection and diarisation",
+    "text-to-music on a consumer GPU",
+    "audio endpoints behind a local OpenAI-style API"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "whisper.cpp is the long-standing C++ speech-to-text engine and sherpa-onnx covers ASR, TTS, VAD and diarisation across phones, SBCs and NPUs. In 2026 audio.cpp arrived as a ggml-based engine that claims a hundred-plus model families (TTS, ASR, VAD, voice conversion, separation, music) with its own GGUF bundles on Hugging Face, and acestep.cpp ported ACE-Step 1.5 music generation to ggml; KoboldCpp, llama-swap and Lemonade all route to them. Older ggml TTS ports like TTS.cpp have stalled. Open problems are that audio GGUFs are not interchangeable with llama.cpp or whisper.cpp files, CUDA is the only well-optimised backend, and model licences vary per family.",
+   "entries": [
+    {
+     "name": "audio.cpp",
+     "org": "community (0xShug0)",
+     "kind": "library",
+     "params": "many families, up to billions",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "browser",
+      "npu"
+     ],
+     "licence": "Apache-2.0 per KoboldCpp's list of bundled components; model weights keep their own licences (see the repo's model_licenses doc)",
+     "released": "2026",
+     "status": "active",
+     "does": "Pure C++ ggml engine with CLI, server and WebUI for TTS (Qwen3-TTS, Kokoro, VibeVoice and others), ASR (Qwen3-ASR, Parakeet, Moonshine), VAD, voice conversion, source separation and music (ACE-Step, Stable Audio); official GGUF bundles on Hugging Face under audio-cpp.",
+     "good_at": "One engine and one server for dozens of audio models, with Q8 and Q4 packages and CPU offload for some models; backends include CUDA, Vulkan, Metal, WebGPU and CPU.",
+     "weak_at": "CUDA is the optimised path while others are mainly for portability; HIP is test-grade; existing llama.cpp or whisper.cpp GGUFs are not compatible; some features (ANE engine, pipelines) are experimental.",
+     "people_say": "A maintainer feature-tracker thread shows contributors picking up items like thread control, and users report voice-cloning and max-token problems with specific TTS families and ask for non-WAV browser uploads.",
+     "links": {
+      "repo": "https://github.com/0xShug0/audio.cpp"
+     },
+     "community_links": [
+      "https://github.com/0xShug0/audio.cpp/issues/484"
+     ]
+    },
+    {
+     "name": "acestep.cpp",
+     "org": "community (ServeurpersoCom)",
+     "kind": "library",
+     "params": "0.6B to 4B LM plus a DiT",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT (ACE-Step weights belong to ACE Studio and StepFun)",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Portable C++17 ggml server with browser UI for the ACE-Step 1.5 music generator: lyrics and a text prompt in, stereo 48 kHz MP3 or WAV out; the default Q8_0 set is about 4.2 GB for the 4B LM, 2.4 GB for the DiT and small text-encoder and VAE files.",
+     "good_at": "Runs music generation without Python on CUDA, Vulkan (AMD and Intel), Metal or CPU; loads models on first request so the server idles at zero VRAM.",
+     "weak_at": "The README gives no memory requirements; ROCm has no build script; some users get wrong audio codes in certain setups.",
+     "people_say": "Early threads include a patch to get it working on an old AMD MI50 through Vulkan and discussions about NVIDIA Jetson, showing people running it on unusual hardware.",
+     "links": {
+      "repo": "https://github.com/ServeurpersoCom/acestep.cpp",
+      "hf": "https://huggingface.co/Serveurperso/ACE-Step-1.5-GGUF"
+     },
+     "community_links": [
+      "https://github.com/ServeurpersoCom/acestep.cpp/issues/3"
+     ]
+    },
+    {
+     "name": "whisper.cpp",
+     "org": "ggml-org",
+     "kind": "library",
+     "params": "tiny to large Whisper",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2022-09",
+     "status": "active",
+     "does": "C/C++ port of OpenAI's Whisper speech recognition with Metal, Core ML (Apple Neural Engine), CUDA, Vulkan, ROCm, OpenVINO and Ryzen AI NPU encoder offload, integer quantisation and WebAssembly, iOS and Android builds.",
+     "good_at": "Runs from a Raspberry Pi to a browser; the tiny model needs roughly a few hundred MB and large about 4 GB.",
+     "weak_at": "Inference only; the CLI expects 16-bit WAV so other formats need conversion.",
+     "people_say": "Widely embedded (Telegram bots, subtitle tools, KoboldCpp, Lemonade); I read no specific thread.",
+     "links": {
+      "repo": "https://github.com/ggml-org/whisper.cpp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "sherpa-onnx",
+     "org": "k2-fsa (Next-gen Kaldi)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "npu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-09",
+     "status": "active",
+     "does": "ONNX Runtime toolkit for streaming and offline ASR, TTS, VAD, speaker diarisation and identification, keyword spotting, speech enhancement and source separation with APIs in twelve languages.",
+     "good_at": "Widest platform list: Android, iOS, HarmonyOS, Raspberry Pi, Jetson, RISC-V boards and NPUs from Rockchip, Qualcomm, Ascend and others.",
+     "weak_at": "Platform coverage varies by feature; models are distributed separately; no microcontroller targets.",
+     "people_say": "No practitioner thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/k2-fsa/sherpa-onnx"
+     },
+     "community_links": []
+    },
+    {
+     "name": "faster-whisper",
+     "org": "SYSTRAN",
+     "kind": "library",
+     "params": "tiny to large Whisper",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-02",
+     "status": "active",
+     "does": "Whisper transcription on the CTranslate2 engine with int8 and float16 modes for faster, lighter use than the reference Python code.",
+     "good_at": "Common default for server-side and batch transcription in Python.",
+     "weak_at": "CUDA-centred; Python dependency stack.",
+     "people_say": "Used by many subtitle tools alongside whisper.cpp (a batch subtitle GUI offers both); I read no thread.",
+     "links": {
+      "repo": "https://github.com/SYSTRAN/faster-whisper"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Piper (piper1-gpl)",
+     "org": "Open Home Foundation",
+     "kind": "library",
+     "params": "small VITS-style voices",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Fast local neural text-to-speech with espeak-ng phonemisation, pip install, Python and C/C++ APIs.",
+     "good_at": "Real-time voice on tiny hardware and in Home Assistant setups.",
+     "weak_at": "The Open Home Foundation is publicly looking for maintainers; GPL licence matters for embedding.",
+     "people_say": "No practitioner thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/OHF-Voice/piper1-gpl"
+     },
+     "community_links": []
+    },
+    {
+     "name": "kokoro-onnx",
+     "org": "community (thewh1teagle)",
+     "kind": "library",
+     "params": "82M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "ONNX runtime wrapper for Kokoro text-to-speech.",
+     "good_at": "Small, quick CPU TTS with a pip install.",
+     "weak_at": "Single model; last push September 2026 per GitHub metadata.",
+     "people_say": "No practitioner thread read; Kokoro is also bundled in KoboldCpp, Lemonade, PocketPal and audio.cpp, indicating wide adoption.",
+     "links": {
+      "repo": "https://github.com/thewh1teagle/kokoro-onnx"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TTS.cpp",
+     "org": "community (mmwillet)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT (a binary with eSpeak NG enabled becomes GPL-3.0-or-later)",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "GGML text-to-speech for Parler TTS, Kokoro, Dia and Orpheus, with GGUF conversion and quantisation for the Parler models.",
+     "good_at": "Early proof that TTS can run in ggml with Metal.",
+     "weak_at": "Proof of concept supported only on macOS and Linux CPU, needs a patched ggml, last push October 2025; audio.cpp covers its models and many more.",
+     "people_say": "No practitioner thread read.",
+     "links": {
+      "repo": "https://github.com/mmwillet/TTS.cpp"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "0xShug0/audio.cpp",
+    "ServeurpersoCom/acestep.cpp",
+    "huggingface.co/audio-cpp",
+    "ggml-org/whisper.cpp",
+    "k2-fsa/sherpa-onnx",
+    "r/LocalLLaMA"
+   ],
+   "gap": "No single audio runtime has a stable format and a clear licence matrix across families; audio.cpp is the closest but is young and CUDA-first."
+  },
+  {
+   "name": "Embedding and reranker serving runtimes (TEI, FastEmbed, llama.cpp rerank)",
+   "does": "Serve text embedding and reranking models behind a fast API or library so search and RAG pipelines can run locally.",
+   "uses": [
+    "local RAG indexing",
+    "semantic search",
+    "rerank retrieved passages",
+    "batch embedding on CPU",
+    "OpenAI-style /v1/embeddings endpoints"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Hugging Face's Text Embeddings Inference is a Rust server with dynamic batching and CPU, CUDA and Metal builds; Qdrant's FastEmbed is a light ONNX library that needs no PyTorch; Infinity serves embeddings, rerankers and classifiers, though its new Rust v3 server needs Ampere or newer GPUs and has a restricted licence on new code. llama-server also exposes embedding and reranking endpoints that accept TEI-style and Jina-style requests, so one GGUF stack can cover chat, embeddings and rerank. Open problems are keeping up with new architectures (Qwen3-Embedding broke Infinity until dependencies moved), CPU speed against plain sentence-transformers, and memory growth with long inputs.",
+   "entries": [
+    {
+     "name": "Text Embeddings Inference (TEI)",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-10",
+     "status": "active",
+     "does": "Rust server for embedding and sequence-classification (reranker) models with token-based dynamic batching, safetensors and ONNX loading, OpenTelemetry, Prometheus and optional OpenAI-compatible routes.",
+     "good_at": "Production-grade serving of BERT-family, Qwen3, ModernBERT and Gemma3 embedders; small fast-booting images.",
+     "weak_at": "No Volta; Turing and Blackwell images are experimental; classification support is limited to listed model types; CPU speed has been questioned.",
+     "people_say": "An early thread reported slow CPU inference and a commenter later found sentence-transformers about twice as fast than TEI on both AMD and Intel CPUs; other threads asked for bge-m3 and ModernBERT support.",
+     "links": {
+      "repo": "https://github.com/huggingface/text-embeddings-inference"
+     },
+     "community_links": [
+      "https://github.com/huggingface/text-embeddings-inference/issues/31"
+     ]
+    },
+    {
+     "name": "FastEmbed",
+     "org": "Qdrant",
+     "kind": "library",
+     "params": "e.g. bge-small 33M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-07",
+     "status": "active",
+     "does": "Python library on ONNX Runtime for dense, sparse (SPLADE++), late-interaction (ColBERT, ColPali), image embeddings and cross-encoder reranking without PyTorch; fastembed-gpu adds CUDA and CoreML works on Apple silicon.",
+     "good_at": "Lightweight, no GPU needed, default bge-small model; good fit for serverless and containers.",
+     "weak_at": "Only listed models work out of the box; CoreML compiles per token length and falls back to CPU for small batches; GPU setup can need troubleshooting.",
+     "people_say": "A container user reports memory growing until the pod is killed when embedding many texts with a small bge model, echoing an older report of high memory on large texts.",
+     "links": {
+      "repo": "https://github.com/qdrant/fastembed"
+     },
+     "community_links": [
+      "https://github.com/qdrant/fastembed/issues/222"
+     ]
+    },
+    {
+     "name": "llama.cpp embeddings and reranking endpoints",
+     "org": "ggml-org",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "llama-server --embedding serves /v1/embeddings with selectable normalisation, and with a reranker GGUF serves /rerank and /v1/rerank accepting TEI-style texts or Jina-style documents with top_n.",
+     "good_at": "Same GGUF stack and quantisation for chat, embedding and rerank; Jina format also supports multimodal inputs.",
+     "weak_at": "Bidirectional encoder rerankers must fit the entire prompt in the micro-batch size; multimodal support is experimental.",
+     "people_say": "No practitioner thread read on this feature in this pass.",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.cpp",
+      "home": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Infinity",
+     "org": "community (Michael Feil)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT for the Python packages; original v3 Rust-server contributions under a custom 'Infinity Restricted MIT' source-available licence",
+     "released": "2023-10",
+     "status": "maintained",
+     "does": "REST server for embeddings, rerankers, sequence and token classification and SPLADE sparse vectors; the Python v2 server has multiple backends, while the 2026 Rust v3 server uses LibTorch.",
+     "good_at": "One server for many model types including CLIP-style multimodal in v2.",
+     "weak_at": "The v3 Docker image needs an NVIDIA GPU of compute capability SM80 or newer; each GPU must hold a full replica; dependency lag on new architectures.",
+     "people_say": "A thread says Qwen3-Embedding does not work because of outdated transformers; users share pip-upgrade workarounds, and one asks whether to migrate to vLLM for embedding and reranking.",
+     "links": {
+      "repo": "https://github.com/michaelfeil/infinity"
+     },
+     "community_links": [
+      "https://github.com/michaelfeil/infinity/issues/611"
+     ]
+    },
+    {
+     "name": "rerankers (AnswerDotAI)",
+     "org": "Answer.AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "One Python API over cross-encoders, FlashRank (ONNX), ColBERT, T5 and LLM pointwise and listwise rerankers, and several hosted APIs.",
+     "good_at": "Swap rerankers with one line; FlashRank is fast on CPU.",
+     "weak_at": "README calls it beta; last push December 2025.",
+     "people_say": "No practitioner thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/AnswerDotAI/rerankers"
+     },
+     "community_links": []
+    },
+    {
+     "name": "sentence-transformers",
+     "org": "Hugging Face (UKP Lab origin)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-07",
+     "status": "active",
+     "does": "The standard Python library for loading, using and training embedding, reranker and sparse-encoder models.",
+     "good_at": "Reference behaviour and training; surprisingly strong CPU throughput according to a TEI thread.",
+     "weak_at": "Not a production server with batching and metrics out of the box.",
+     "people_say": "A TEI user found it faster than TEI on CPU.",
+     "links": {
+      "repo": "https://github.com/huggingface/sentence-transformers"
+     },
+     "community_links": [
+      "https://github.com/huggingface/text-embeddings-inference/issues/31"
+     ]
+    },
+    {
+     "name": "FlagEmbedding (BGE)",
+     "org": "BAAI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-08",
+     "status": "active",
+     "does": "Toolkit and model family (BGE embeddings, bge-m3, rerankers) for retrieval and RAG.",
+     "good_at": "Source of widely served models like bge-m3, requested in TEI, FastEmbed and others.",
+     "weak_at": "Not itself a serving runtime.",
+     "people_say": "bge-m3 support is among the most-commented feature requests in both the TEI and FastEmbed trackers.",
+     "links": {
+      "repo": "https://github.com/FlagOpen/FlagEmbedding"
+     },
+     "community_links": [
+      "https://github.com/huggingface/text-embeddings-inference/issues/141",
+      "https://github.com/qdrant/fastembed/issues/107"
+     ]
+    },
+    {
+     "name": "BitNet embedding models (bitnet.cpp)",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "0.6B and 270M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "Two official 1-bit embedding models for bitnet.cpp, currently running only on x86 CPUs.",
+     "good_at": "Extremely small embedding footprint.",
+     "weak_at": "x86 only, no ARM kernels; very new.",
+     "people_say": "One commenter describes the Microsoft bitnet-embedding model as a small multilingual embedding model built for search and RAG that runs efficiently on CPU. Users of bitnet.cpp report build failures, such as setup_env.py failing to compile on macOS.",
+     "links": {
+      "repo": "https://github.com/microsoft/BitNet"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48995002",
+      "https://github.com/microsoft/BitNet/issues/202",
+      "https://github.com/microsoft/BitNet/issues/25"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "huggingface/text-embeddings-inference",
+    "qdrant/fastembed",
+    "ggml-org/llama.cpp tools/server",
+    "r/LocalLLaMA and r/Rag"
+   ],
+   "gap": ""
+  },
+  {
+   "name": "KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)",
+   "does": "Shrink or evict the attention key-value cache, or skip attention work, so long contexts fit in limited memory.",
+   "uses": [
+    "longer context on a 16 GB GPU",
+    "multi-turn chat with a bounded cache",
+    "faster prefill on long prompts",
+    "reusing computed context across requests"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The practical, widely used tool is plain KV-cache quantisation in llama.cpp (cache types such as q8_0 and q4_0) and ExLlama, and users report it conflicts with features such as context shift on some new models. Research methods (SnapKV, H2O, StreamingLLM, KIVI, DuoAttention, MInference) mostly ship as pinned monkey-patches for Llama and Mistral, while NVIDIA's kvpress gathers many of them behind one transformers pipeline. LMCache moves KV between GPU, CPU RAM and disk, and in 2026 Google's TurboQuant sparked a wave of community KV forks and a long llama.cpp request; upstream llama.cpp merged only Hadamard rotation and maintainers argue the options are not yet worth the cost. Open problems are quality on retrieval-heavy tasks, interplay with sliding-window and recurrent architectures, and maintained support for new models.",
+   "entries": [
+    {
+     "name": "llama.cpp KV-cache quantisation (cache-type-k / cache-type-v)",
+     "org": "ggml-org",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "llama-server flags --cache-type-k and --cache-type-v store the cache as f16, bf16, q8_0, q4_0, q4_1, iq4_nl, q5_0 or q5_1, plus context shift and slot save and restore.",
+     "good_at": "Simple, supported everywhere; roughly halves or quarters cache memory at a quality cost chosen by the user.",
+     "weak_at": "Quantised cache can break context shift or other features on new architectures; the default is full-precision f16.",
+     "people_say": "A KoboldCpp thread reports Gemma 4 crashing with context shift under a quantised cache while Gemma 3 worked. A maintainer-side view in the TurboQuant thread is that mainline Q4 improved over time and the alternatives were not worth their cost for most users.",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.cpp",
+      "home": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md"
+     },
+     "community_links": [
+      "https://github.com/LostRuins/koboldcpp/issues/2088",
+      "https://github.com/ggml-org/llama.cpp/issues/20977"
+     ]
+    },
+    {
+     "name": "TurboQuant and community forks (turboquant_plus)",
+     "org": "Google Research (method); community implementations",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "turboquant_plus Apache-2.0; other community ports vary (one is GPL-3.0)",
+     "released": "2026-03",
+     "status": "active",
+     "does": "KV-cache compression from Google's ICLR 2026 TurboQuant method; community repos add 2-4 bit cache types to llama.cpp, vLLM and MLX and report that value compression is cheap while key compression drives quality loss.",
+     "good_at": "Much longer context on Apple silicon and consumer GPUs for users willing to use a fork.",
+     "weak_at": "Upstream llama.cpp merged only the Hadamard rotation piece; forks add maintenance burden; critics call some implementations slow.",
+     "people_say": "A long feature thread in LM Studio's tracker asks for it; the llama.cpp request closed with a maintainer-side comment preferring mainline Q4 and pointing to a research thread comparing options.",
+     "links": {
+      "repo": "https://github.com/TheTom/turboquant_plus",
+      "home": "https://research.google/blog/turboquant-redefining-ai-efficiency-with-extreme-compression/"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/llama.cpp/issues/20977",
+      "https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/1719"
+     ]
+    },
+    {
+     "name": "kvpress",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "active",
+     "does": "Hugging Face transformers pipeline that applies many KV compression 'presses' (SnapKV, StreamingLLM, Expected Attention, TOVA, PyramidKV, DuoAttention, KVzip and more) during prefill, with an experimental decoding-time press and an evaluation CLI.",
+     "good_at": "One place to try and compare compression methods on Llama, Mistral, Phi-3, Qwen and Gemma 3.",
+     "weak_at": "Research-oriented; some presses depend on architecture and do not combine; some need extra memory during prefill; pull requests only on request.",
+     "people_say": "Its tracker is mostly requests to add more methods (head-specific budgets, CriticalKV) and questions about positional embeddings after compression.",
+     "links": {
+      "repo": "https://github.com/NVIDIA/kvpress"
+     },
+     "community_links": [
+      "https://github.com/NVIDIA/kvpress/issues/16"
+     ]
+    },
+    {
+     "name": "SnapKV",
+     "org": "FasterDecoding (university researchers)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-03",
+     "status": "stale",
+     "does": "KV compression method that keeps the positions the end of the prompt attends to most; the repo is a monkey-patch for Llama, Mistral and Mixtral.",
+     "good_at": "Simple prefill-time compression and the base of several later methods.",
+     "weak_at": "Pinned to transformers 4.37 and flash-attn 2.4; GQA and long-bench reproduction questions on the tracker; last push July 2025.",
+     "people_say": "Issues ask about group-query attention, positional indexes and failure to run LongBench with newer libraries.",
+     "links": {
+      "repo": "https://github.com/FasterDecoding/SnapKV",
+      "paper": "https://arxiv.org/abs/2404.14469"
+     },
+     "community_links": [
+      "https://github.com/FasterDecoding/SnapKV/issues/22"
+     ]
+    },
+    {
+     "name": "StreamingLLM (attention sinks)",
+     "org": "MIT Han Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-09",
+     "status": "stale",
+     "does": "Keeps a few initial 'sink' tokens plus a recent window and drops the middle so models trained with a finite window can stream indefinitely without fine-tuning.",
+     "good_at": "Endless multi-round chat with bounded memory; the idea was folded into Transformers, TensorRT-LLM and others.",
+     "weak_at": "Does not extend the context window or give long-term memory; middle content is lost so it is poor for document recall; the repo pins transformers 4.33 and was last pushed July 2024.",
+     "people_say": "The README FAQ stresses it is not a context extension; threads compare it to Mistral's sliding window and ask about confusing results in the paper.",
+     "links": {
+      "repo": "https://github.com/mit-han-lab/streaming-llm",
+      "paper": "https://arxiv.org/abs/2309.17453"
+     },
+     "community_links": [
+      "https://github.com/mit-han-lab/streaming-llm/issues/24"
+     ]
+    },
+    {
+     "name": "H2O (Heavy-Hitter Oracle)",
+     "org": "academic (Rice, Stanford, others)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "no licence file detected",
+     "released": "2023-06",
+     "status": "stale",
+     "does": "Evicts KV entries that accumulate little attention, keeping heavy hitters and recent tokens.",
+     "good_at": "Early influential eviction policy; reused in kvpress-style comparisons.",
+     "weak_at": "Repo last pushed August 2024 and has no licence.",
+     "people_say": "I read no practitioner thread.",
+     "links": {
+      "repo": "https://github.com/FMInference/H2O",
+      "paper": "https://arxiv.org/abs/2306.14048"
+     },
+     "community_links": []
+    },
+    {
+     "name": "KIVI",
+     "org": "academic (Rice, Stevens, Meta)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "Tuning-free 2-bit KV quantisation that quantises keys per channel and values per token, with a CUDA implementation and Llama 3 support added in 2025.",
+     "good_at": "Large memory reduction for the cache with no fine-tuning; later work reuses its key and value asymmetry.",
+     "weak_at": "Requires building a separate CUDA extension; research code for Llama, Mistral and Falcon families.",
+     "people_say": "No practitioner thread read; the community TurboQuant work independently finds that value compression is cheaper than key compression, the same asymmetry KIVI used.",
+     "links": {
+      "repo": "https://github.com/jy-yuan/KIVI",
+      "paper": "https://arxiv.org/abs/2402.02750"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DuoAttention",
+     "org": "MIT Han Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "Splits attention heads into retrieval heads that keep the full cache and streaming heads that keep only sinks and recent tokens, found by a light optimisation on synthetic data.",
+     "good_at": "Cuts both decoding memory and latency for long contexts with little reported loss, in the authors' tests.",
+     "weak_at": "Each new model needs its own head pattern; setup needs specific CUDA, flash-attn and block-sparse versions; demo targets an A100.",
+     "people_say": "No practitioner thread read.",
+     "links": {
+      "repo": "https://github.com/mit-han-lab/duo-attention",
+      "paper": "https://arxiv.org/abs/2410.10819"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MInference",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-05",
+     "status": "active",
+     "does": "Dynamic sparse attention that speeds up the prefill of very long prompts; kernels were merged into SGLang and vLLM and it is integrated with Qwen2.5-1M.",
+     "good_at": "Prefill latency on long prompts rather than memory; works with many decoder LLMs through sparse-head configs.",
+     "weak_at": "Speed gains are for prefill not decoding; weaker on retrieval-type tasks; out-of-memory errors are possible and tensor-parallel vLLM needs manual patching.",
+     "people_say": "No practitioner thread read.",
+     "links": {
+      "repo": "https://github.com/microsoft/MInference",
+      "paper": "https://arxiv.org/abs/2407.02490"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LMCache",
+     "org": "LMCache project (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "active",
+     "does": "KV-cache management layer that stores and reuses cache across requests, sessions and engine instances, offloading to CPU memory, local disk or remote stores and supporting non-prefix reuse (CacheBlend).",
+     "good_at": "Cuts repeated prefill work in multi-turn chat and RAG; cache survives an engine crash when run as a daemon.",
+     "weak_at": "Aimed at vLLM-style serving rather than single-user local apps.",
+     "people_say": "No practitioner thread read.",
+     "links": {
+      "repo": "https://github.com/LMCache/LMCache"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ExLlama cache quantisation",
+     "org": "community (turboderp)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "active",
+     "does": "ExLlamaV3 supports quantised KV cache from 2 to 8 bits alongside its EXL3 weights.",
+     "good_at": "Long context on 24 GB-class NVIDIA cards.",
+     "weak_at": "NVIDIA only; VRAM behaviour has changed between minor releases for some users.",
+     "people_say": "Users running big MoE models on mixed GPUs track VRAM changes between releases in the project's issues.",
+     "links": {
+      "repo": "https://github.com/turboderp-org/exllamav3"
+     },
+     "community_links": [
+      "https://github.com/turboderp-org/exllamav3/issues/388"
+     ]
+    }
+   ],
+   "watch": [
+    "NVIDIA/kvpress",
+    "ggml-org/llama.cpp issues on KV cache",
+    "LMCache/LMCache",
+    "mit-han-lab",
+    "r/LocalLLaMA"
+   ],
+   "gap": "No KV-compression method has settled as a trusted default beyond llama.cpp's q8_0 and q4_0 cache types; most research methods are pinned patches for old Llama and Mistral models and have no packaged local runtime."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Speculative decoding and multi-token-prediction drafters for local servers",
+   "family": "Runtimes, tooling & serving",
+   "why": "LiteRT-LM lists multi-token-prediction drafters for Gemma 4, llama.cpp renamed its speculative flags to --spec-* and has requests for new draft schemes, and NVIDIA Model Optimizer trains draft modules; this is a distinct, fast-moving way to speed small local models.",
+   "examples": [
+    "llama.cpp speculative decoding",
+    "Gemma 4 MTP drafters in LiteRT-LM",
+    "NVIDIA Model Optimizer draft training",
+    "EAGLE-style draft heads"
+   ]
+  },
+  {
+   "name": "Single-GPU fine-tuning and adapter toolkits",
+   "family": "Runtimes, tooling & serving",
+   "why": "Unsloth, TextGen's LoRA training, bitsandbytes QLoRA and Draw Things local LoRA training all appeared in this sweep and are how people specialise small models within 16 GB.",
+   "examples": [
+    "Unsloth",
+    "TRL",
+    "bitsandbytes QLoRA",
+    "ai-toolkit",
+    "OneTrainer"
+   ]
+  },
+  {
+   "name": "NPU-first local AI servers and vendor AI hubs",
+   "family": "Runtimes, tooling & serving",
+   "why": "Lemonade, GenieX and whisper.cpp's Ryzen AI offload show a growing set of servers built around AMD, Qualcomm and Intel NPUs; they deserve their own category separate from desktop front ends.",
+   "examples": [
+    "Lemonade (Ryzen AI, FastFlowLM)",
+    "Qualcomm GenieX and AI Hub",
+    "OpenVINO NPU path via NNCF",
+    "Rockchip RKNN toolchains"
+   ]
+  },
+  {
+   "name": "High-throughput GPU serving engines usable on one consumer GPU",
+   "family": "Runtimes, tooling & serving",
+   "why": "vLLM, SGLang and TensorRT-LLM appear throughout as the target of quantisers (llm-compressor, Model Optimizer, AutoRound) and in Docker Model Runner, but no catalog category covers them as runtimes.",
+   "examples": [
+    "vLLM",
+    "SGLang",
+    "TensorRT-LLM",
+    "TabbyAPI"
+   ]
+  },
+  {
+   "name": "Local agent harnesses and coding CLIs for local models",
+   "family": "Runtimes, tooling & serving",
+   "why": "The Hugging Face local-apps menu now lists Pi, Hermes Agent and OpenClaw as apps that point at a local llama.cpp or MLX server; these are consumers of the runtimes in this family.",
+   "examples": [
+    "Pi coding agent",
+    "Hermes Agent",
+    "OpenClaw",
+    "Open WebUI agents"
+   ]
+  }
+ ]
+}

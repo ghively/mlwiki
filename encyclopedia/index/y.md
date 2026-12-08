@@ -1,0 +1,71 @@
+# Y
+
+67 entries. [All letters](../INDEX.md) · [families](../README.md)
+
+- [yahoo/open_nsfw](../vision/nsfw-image-detection.md#yahooopen_nsfw) — NSFW image detection
+- [YAKE](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#yake) — Bookmark and note auto-tagging
+- [YAKE](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#yake) — Classic NLP pipelines
+- [YAKE (Yet Another Keyword Extractor)](../documents-text/keyword-and-keyphrase-extraction.md#yake-yet-another-keyword-extractor) — Keyword and keyphrase extraction
+- [YAMNet](../ecosystems-hubs-catalogs/kaggle-models.md#yamnet) — Kaggle Models
+- [YAMNet](../speech-audio/sound-event-tagging.md#yamnet) — Sound-event tagging
+- [YAMNet](../tiny-tinyml-on-device/tiny-audio-event-tagging-and-denoise.md#yamnet) — Tiny audio event tagging and denoise
+- [yanekyuk bert-uncased-keyword-extractor](../documents-text/keyword-and-keyphrase-extraction.md#yanekyuk-bert-uncased-keyword-extractor) — Keyword and keyphrase extraction
+- [YaneuraOu](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#yaneuraou) — Game-tree search engines (chess, Go)
+- [YARA](../security-ops/detection-rule-generation-sigma-yara-suricata.md#yara) — Detection-rule generation (Sigma, YARA, Suricata)
+- [YARA and YARA-X](../security-ops/malware-classification.md#yara-and-yara-x) — Malware classification
+- [yara-signator](../security-ops/detection-rule-generation-sigma-yara-suricata.md#yara-signator) — Detection-rule generation (Sigma, YARA, Suricata)
+- [YARA-X](../security-ops/detection-rule-generation-sigma-yara-suricata.md#yara-x) — Detection-rule generation (Sigma, YARA, Suricata)
+- [YARA-X](../security-ops/malware-and-file-scanning-static.md#yara-x) — Malware and file scanning (static)
+- [yarGen](../security-ops/detection-rule-generation-sigma-yara-suricata.md#yargen) — Detection-rule generation (Sigma, YARA, Suricata)
+- [YASA](../science-bio-medical/biosignals-sleep-ecg-ppg.md#yasa) — Biosignals: sleep, ECG, PPG
+- [YaTC (Yet Another Traffic Classifier)](../security-ops/encrypted-traffic-classification-et-bert-netmamba-flowpic.md#yatc-yet-another-traffic-classifier) — Encrypted traffic classification (ET-BERT, NetMamba, FlowPic)
+- [Yauaa (User-Agent Analyzer)](../documents-text/rule-based-entity-extraction-dates-quantities-and-regex-fst.md#yauaa-user-agent-analyzer) — Rule-based entity extraction: dates, quantities and regex/FST
+- [YDF / Yggdrasil Decision Forests](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#ydf--yggdrasil-decision-forests) — Gradient-boosted trees for tables
+- [yfinance](../time-series-tabular-classic-ml/financial-candlestick-models.md#yfinance) — Financial candlestick models
+- [YingLong](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#yinglong) — Time-series foundation models (zero-shot forecasting)
+- [YLearn](../time-series-tabular-classic-ml/causal-discovery-learning-cause-and-effect-graphs-from-data.md#ylearn) — Causal discovery: learning cause-and-effect graphs from data
+- [YOLACT / YOLACT++](../vision/instance-segmentation-closed-set-real-time-yolo-seg-rtmdet-ins-mask-r-.md#yolact--yolact) — Instance segmentation (closed-set, real-time: YOLO-seg, RTMDet-Ins, Mask R-CNN class)
+- [YOLO and DETR detectors on AI Hub (YOLO26, YOLOv11, v8, YOLOX, YOLO-World, RF-DETR, D-FINE, RTMDet)](../ecosystems-hubs-catalogs/qualcomm-ai-hub.md#yolo-and-detr-detectors-on-ai-hub-yolo26-yolov11-v8-yolox-yolo-world-rf-detr-d-fine-rtmdet) — Qualcomm AI Hub
+- [YOLO fire and smoke fine-tunes (rabahdev, fireviewer and others)](../vision/fire-and-smoke-detection.md#yolo-fire-and-smoke-fine-tunes-rabahdev-fireviewer-and-others) — Fire and smoke detection
+- [YOLO plate-detector fine-tunes (yolov11, yolov5, rtdetr)](../vision/licence-plate-recognition.md#yolo-plate-detector-fine-tunes-yolov11-yolov5-rtdetr) — Licence plate recognition
+- [YOLO-NAS](../vision/object-detection.md#yolo-nas) — Object detection
+- [YOLO-Pro](../ecosystems-hubs-catalogs/edge-impulse.md#yolo-pro) — Edge Impulse
+- [YOLO-World](../vision/open-vocabulary-detection.md#yolo-world) — Open-vocabulary detection
+- [YOLO11 / YOLO26 document layout (Armaggheddon)](../documents-text/layout-and-table-structure-detection.md#yolo11--yolo26-document-layout-armaggheddon) — Layout and table structure detection
+- [yolo11l-food-segmentation](../long-tail-domains/meal-photo-calorie-estimation.md#yolo11l-food-segmentation) — Meal photo calorie estimation
+- [YOLO11m-Car-Damage-Detector](../long-tail-domains/car-damage-and-vehicle-diagnostics.md#yolo11m-car-damage-detector) — Car damage and vehicle diagnostics
+- [YOLOE (segmentation variants)](../vision/instance-segmentation-closed-set-real-time-yolo-seg-rtmdet-ins-mask-r-.md#yoloe-segmentation-variants) — Instance segmentation (closed-set, real-time: YOLO-seg, RTMDet-Ins, Mask R-CNN class)
+- [YOLOE and YOLOE-26](../vision/open-vocabulary-detection.md#yoloe-and-yoloe-26) — Open-vocabulary detection
+- [YOLOP and YOLOPv2](../robotics-games-simulation/lane-and-road-scene-perception-lane-detection-traffic-sign-recognition.md#yolop-and-yolopv2) — Lane and road-scene perception (lane detection, traffic sign recognition)
+- [yolos-base-signature-detection](../documents-text/marks-signatures-stamps-and-checkbox-detection.md#yolos-base-signature-detection) — Marks, signatures, stamps and checkbox detection
+- [yolos-tiny-signature-detection](../documents-text/marks-signatures-stamps-and-checkbox-detection.md#yolos-tiny-signature-detection) — Marks, signatures, stamps and checkbox detection
+- [YOLOv10 and YOLOv12 (academic forks)](../vision/object-detection.md#yolov10-and-yolov12-academic-forks) — Object detection
+- [yolov11n-car-damage](../long-tail-domains/car-damage-and-vehicle-diagnostics.md#yolov11n-car-damage) — Car damage and vehicle diagnostics
+- [YOLOv13](../vision/object-detection.md#yolov13) — Object detection
+- [YOLOv5 custom learning block](../ecosystems-hubs-catalogs/edge-impulse.md#yolov5-custom-learning-block) — Edge Impulse
+- [YOLOv5-seg](../vision/instance-segmentation-closed-set-real-time-yolo-seg-rtmdet-ins-mask-r-.md#yolov5-seg) — Instance segmentation (closed-set, real-time: YOLO-seg, RTMDet-Ins, Mask R-CNN class)
+- [YOLOv6 (and YOLOv6Lite)](../vision/object-detection.md#yolov6-and-yolov6lite) — Object detection
+- [YOLOv8 building and solar-panel segmenters](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#yolov8-building-and-solar-panel-segmenters) — Aerial building and feature segmentation
+- [YOLOv8 human detection (thermal)](../vision/thermal-and-infrared-image-analysis.md#yolov8-human-detection-thermal) — Thermal and infrared image analysis
+- [YOLOv8-face / YOLO5Face](../vision/visual-anonymisation-and-redaction.md#yolov8-face--yolo5face) — Visual anonymisation and redaction
+- [YOLOv8-pose rule-based fall detector (ncnn)](../tiny-tinyml-on-device/fall-detection.md#yolov8-pose-rule-based-fall-detector-ncnn) — Fall detection
+- [yolov8m-braille (snoop2head)](../long-tail-domains/braille-ocr.md#yolov8m-braille-snoop2head) — Braille OCR
+- [YOLOv8s barcode detector (Piero2411)](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#yolov8s-barcode-detector-piero2411) — Barcode, QR code and machine-readable-zone reading
+- [yolov8s-signature-detector](../documents-text/marks-signatures-stamps-and-checkbox-detection.md#yolov8s-signature-detector) — Marks, signatures, stamps and checkbox detection
+- [YOLOv9 (and YOLOv7)](../vision/object-detection.md#yolov9-and-yolov7) — Object detection
+- [YOLOX (nano, tiny, S, M, L, X)](../vision/object-detection.md#yolox-nano-tiny-s-m-l-x) — Object detection
+- [YOLOX-Nano / Tiny](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#yolox-nano--tiny) — Tiny object detection (CPU/NPU)
+- [YourMT3+](../speech-audio/audio-to-midi-transcription.md#yourmt3) — Audio-to-MIDI transcription
+- [YuE (7B stage-1 plus 1B stage-2, bf16)](../generation-video-music-sound/instrumental-music-generation.md#yue-7b-stage-1-plus-1b-stage-2-bf16) — Instrumental music generation
+- [YuE (v1, 7B)](../generation-video-music-sound/song-generation-with-vocals.md#yue-v1-7b) — Song generation (with vocals)
+- [YuE (v1, with exllamav2)](../generation-video-music-sound/cover-remix-and-repaint-of-existing-songs.md#yue-v1-with-exllamav2) — Cover, remix and repaint of existing songs
+- [YuE and YuE2](../speech-audio/singing-voice-synthesis.md#yue-and-yue2) — Singing voice synthesis
+- [YuE2 community fine-tunes (OpenBeats-1, Ruach Studio merges, genre LoRAs)](../generation-video-music-sound/song-generation-with-vocals.md#yue2-community-fine-tunes-openbeats-1-ruach-studio-merges-genre-loras) — Song generation (with vocals)
+- [YuE2-3B](../generation-video-music-sound/song-generation-with-vocals.md#yue2-3b) — Song generation (with vocals)
+- [YuE2-3B](../generation-video-music-sound/cover-remix-and-repaint-of-existing-songs.md#yue2-3b) — Cover, remix and repaint of existing songs
+- [YuE2-RS-FTW-4.6B](../generation-video-music-sound/instrumental-music-generation.md#yue2-rs-ftw-46b) — Instrumental music generation
+- [Yume 1.5 (5B)](../robotics-games-simulation/world-models-and-interactive-video.md#yume-15-5b) — World models and interactive video
+- [YuNet (face detector in OpenCV Zoo)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#yunet-face-detector-in-opencv-zoo) — Classic feature detection and image processing (OpenCV)
+- [YuNet (libfacedetection)](../tiny-tinyml-on-device/face-detection-on-microcontrollers.md#yunet-libfacedetection) — Face detection on microcontrollers
+- [YuNet (OpenCV Zoo)](../vision/visual-anonymisation-and-redaction.md#yunet-opencv-zoo) — Visual anonymisation and redaction
+- [YuNet (OpenCV Zoo)](../vision/face-recognition-and-clustering.md#yunet-opencv-zoo) — Face recognition and clustering

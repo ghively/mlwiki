@@ -1,0 +1,4867 @@
+{
+"coreneuralnetworkarchitecturesmlpcnnlstmtransformerautoencoder/transformer": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyrerankers/jinarerankerv2v3v35": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"texttoimagegeneral/qwenimageq80gguf": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50730270"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"neuralnetworktrainingtoolkitslightningflaxoptaxeinops/pytorchlightning": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48994963",
+"https://news.ycombinator.com/item?id=48059413",
+"https://news.ycombinator.com/item?id=47970986"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageeditingandinpainting/qwenimageedit2511": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49023998",
+"https://news.ycombinator.com/item?id=46047753"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"relativedepthestimation/marigoldv2": {
+"rules": 2,
+"links": [
+"https://github.com/huawei-bayerlab/marigold-v2/issues/11",
+"https://github.com/huawei-bayerlab/marigold-v2/issues/9"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"documentocrandparsingsmallvlms/glmocr": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49421088",
+"https://news.ycombinator.com/item?id=48937089",
+"https://news.ycombinator.com/item?id=49577756"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"subjectdrivenandmultireferenceimagegenerationunousodreamo/uso": {
+"rules": 2,
+"links": [
+"https://github.com/bytedance/USO/issues/14",
+"https://github.com/bytedance/USO/issues/26",
+"https://github.com/bytedance/USO/issues/5"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagefeaturebackbones/tipsv2": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47896073"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"pixelartandsprites/pixelartstyleloraforzimageturbo": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"amdryzenaivitisai/npuimagegenerationbundlesamdsdturboamdnpusdxlturboamdnpusdxlbasesd15controlnetcannyandnitro": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"openvocabularydetection/florence2phrasegroundingandopenvocabularydetection": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47659383",
+"https://news.ycombinator.com/item?id=42978179"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"causaldiscoverylearningcauseandeffectgraphsfromdata/avici": {
+"rules": 2,
+"links": [
+"https://github.com/larslorch/avici/issues/5"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytoolcallers/falconh1tinytoolcalling90m": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ocrqualityestimationandpostcorrection/ocrpostcorrectionrijhwanietal": {
+"rules": 2,
+"links": [
+"https://github.com/shrutirij/ocr-post-correction/issues/4",
+"https://github.com/shrutirij/ocr-post-correction/issues/3",
+"https://github.com/shrutirij/ocr-post-correction/issues/2"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"rerankers/qwen3vlreranker2b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"fastpreviewdecoders/pidpixeldiffusiondecoder": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageeditingandinpainting/flux1kontextdevbf16": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44507671",
+"https://news.ycombinator.com/item?id=44388441"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"biosignalssleepecgppg/sleepfm": {
+"rules": 2,
+"links": [
+"https://github.com/zou-group/sleepfm-clinical/issues/11",
+"https://github.com/zou-group/sleepfm-clinical/issues/10"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyimagebackbonesandzeroshot/smolvlm256m": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49768096",
+"https://news.ycombinator.com/item?id=49767472",
+"https://news.ycombinator.com/item?id=43432415"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"schemadrivenstructuredinformationextraction/readerlmv2": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=43864473"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"texttoimagegeneral/anima": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"medicalimagesegmentation/totalsegmentatorctandmr": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48583755",
+"https://github.com/wasserth/TotalSegmentator/issues/250",
+"https://github.com/wasserth/TotalSegmentator/issues/106",
+"https://github.com/wasserth/TotalSegmentator/issues/37",
+"https://github.com/wasserth/TotalSegmentator/issues/44"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"medicalimagingzeroshot/titan": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytrainabletexttoimage/tesserasmall": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"sourcecodevulnerabilitydetection/codebertbasefinetuneddetectinsecurecode": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"mediapipetaskbundles/mediapipetexttospeechkokoro82mpocketttsphonon31m": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"toxicityandprofanitydetection/llamaguard31bandshieldgemma2b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"npcdialoguefinetunes/gigaxnpcllm38b7b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"musicandaudioembeddingssimilarity/muqlargemsditer": {
+"rules": 2,
+"links": [
+"https://github.com/tencent-ailab/MuQ/issues/5",
+"https://github.com/tencent-ailab/MuQ/issues/12",
+"https://github.com/tencent-ailab/MuQ/issues/13"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyaudioeventtagginganddenoise/laionclapclaphtsatfused": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"localaudiomodelruntimesaudiocppggufbundlesacestepcpp/qwenaudio31jevtiny": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"deeplearningframeworkspytorchtensorflowjaxkerasmlx/candle": {
+"rules": 2,
+"links": [
+"https://github.com/huggingface/candle/issues/353"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"promptablesegmentationcutoutbyclickortext/mask2formerswintinstance": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"fastpreviewdecoders/taef1": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"decisionpickoneofnencoders/autotrustdecidermini9b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"mealphotocalorieestimation/yolo11lfoodsegmentation": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"barcodeqrcodeandmachinereadablezonereading/yolov8sbarcodedetectorpiero2411": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"machinetranslation/translategemma4b12b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49311345",
+"https://news.ycombinator.com/item?id=47851124",
+"https://news.ycombinator.com/item?id=47585755"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"texttoimagegeneral/flux2devq4kmgguf": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49038315",
+"https://news.ycombinator.com/item?id=48998203",
+"https://news.ycombinator.com/item?id=49038190"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiviewandturnaroundimagegenerationfor3dpipelines/wonder3dwonder3d": {
+"rules": 2,
+"links": [
+"https://github.com/xxlong0/Wonder3D/issues/12",
+"https://github.com/xxlong0/Wonder3D/issues/146",
+"https://github.com/xxlong0/Wonder3D/issues/99",
+"https://github.com/xxlong0/Wonder3D/issues/47",
+"https://github.com/xxlong0/Wonder3D/issues/30"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"qualcommaihub/stablediffusionv15v21andcontrolnetcannyonaihub": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"treatmenteffectsandquasiexperimentsgrfmatchitcausalimpactsyntheticcontrol/statspai": {
+"rules": 2,
+"links": [
+"https://github.com/brycewang-stanford/StatsPAI/issues/57",
+"https://github.com/brycewang-stanford/StatsPAI/issues/54",
+"https://github.com/brycewang-stanford/StatsPAI/issues/53",
+"https://github.com/brycewang-stanford/StatsPAI/issues/52",
+"https://github.com/brycewang-stanford/StatsPAI/issues/51"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"topicmodelling/allminilml6v2defaultbertopicencoder": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49886037",
+"https://news.ycombinator.com/item?id=49833068"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"morphologicalanalysersandlanguagespecifictokenisers/stanza": {
+"rules": 2,
+"links": [
+"https://github.com/stanfordnlp/stanza/issues/1549",
+"https://github.com/stanfordnlp/stanza/issues/1654",
+"https://github.com/stanfordnlp/stanza/issues/1523"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"selfhostedsuitemodelstoresimmichnextcloudrecognizejellyfinplugins/immichvitb32openaismartsearch": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"creativewritingandroleplay/rocinantex12bv1": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"coreneuralnetworkarchitecturesmlpcnnlstmtransformerautoencoder/residualnetworkresnet": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50411120",
+"https://news.ycombinator.com/item?id=46453920",
+"https://news.ycombinator.com/item?id=47452081"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"domainspecificclipencodersspeciesfashionmedicalremotesensingpathology/medsiglip448": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"speechenhancementisolationandechocancellation/sgmsescorebaseddiffusionenhancement": {
+"rules": 2,
+"links": [
+"https://github.com/sp-uhh/sgmse/issues/6",
+"https://github.com/sp-uhh/sgmse/issues/30",
+"https://github.com/sp-uhh/sgmse/issues/5",
+"https://github.com/sp-uhh/sgmse/issues/33"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"deeplearningframeworkspytorchtensorflowjaxkerasmlx/fluxjl": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=41798011",
+"https://news.ycombinator.com/item?id=41131915"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"texttospeech/vieneutts": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"textto3d/qwen354bglb3dcoderandqwen317bglb3dcoderccore": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"htmltomarkdownconversion/readerlmv2": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=43864473"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinylanguagemodels100600m/qwen3508b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50681419"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"fontgeneration/fontdiffuser": {
+"rules": 2,
+"links": [
+"https://github.com/yeungchenwa/FontDiffuser/issues/40",
+"https://github.com/yeungchenwa/FontDiffuser/issues/67",
+"https://github.com/yeungchenwa/FontDiffuser/issues/26",
+"https://github.com/yeungchenwa/FontDiffuser/issues/62",
+"https://github.com/yeungchenwa/FontDiffuser/issues/25"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoeditinginpaintingandcameraredirection/minimaxremover": {
+"rules": 2,
+"links": [
+"https://github.com/zibojia/MiniMax-Remover/issues/17",
+"https://github.com/zibojia/MiniMax-Remover/issues/47",
+"https://github.com/zibojia/MiniMax-Remover/issues/32",
+"https://github.com/zibojia/MiniMax-Remover/issues/18",
+"https://github.com/zibojia/MiniMax-Remover/issues/33"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworklibrariesandtoolkits/jraph": {
+"rules": 2,
+"links": [
+"https://github.com/google-deepmind/jraph/pull/37",
+"https://github.com/google-deepmind/jraph/issues/31"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallcodingagents/gemma426ba4bitudq4km": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50337615",
+"https://news.ycombinator.com/item?id=49151178"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"summarization/phi4miniinstruct": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytexttospeech/chatterbox": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"coreneuralnetworkarchitecturesmlpcnnlstmtransformerautoencoder/autoencoder": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=9518982",
+"https://news.ycombinator.com/item?id=9314495",
+"https://news.ycombinator.com/item?id=9302761",
+"https://news.ycombinator.com/item?id=9248240"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"lowresourceanddialectspeechrecognition/xlsrandw2vbert20pretrainedencoders": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"huggingfacehub/florence2base": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47659383"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"speakertraitsagegenderemotionfromvoice/whisperlargev3speechemotionclassifierfirdhokk": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagedenoiseandlowlightenhancement/realesrgan": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47335064",
+"https://news.ycombinator.com/item?id=44987329",
+"https://github.com/xinntao/Real-ESRGAN/issues/403"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworkarchitecturesgcngraphsagegatginmessagepassing/relationalgraphconvolutionalnetworkrgcn": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworklibrariesandtoolkits/e3nn": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46706520",
+"https://news.ycombinator.com/item?id=46705109"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"opticalmusicrecognitionsheetmusictomusicxml/legatosmall": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"alternativearchitecturescontinuoustimespikingstatespaceandliquidnetworks/neuraltangents": {
+"rules": 2,
+"links": [
+"https://github.com/google/neural-tangents/issues/55",
+"https://github.com/google/neural-tangents/issues/30"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagetexttranslationtranslatetextinsideimagestranslategemmahymt3/translategemma27bitq4kmq5km": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"texttomotion3dcharacteranimation/dartcontroldart": {
+"rules": 2,
+"links": [
+"https://github.com/zkf1997/DART/issues/11",
+"https://github.com/zkf1997/DART/issues/1",
+"https://github.com/zkf1997/DART/issues/3",
+"https://github.com/zkf1997/DART/issues/19",
+"https://github.com/zkf1997/DART/issues/15"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"mlweatherprediction/prithviwxc": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=41645156"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"treatmenteffectsandquasiexperimentsgrfmatchitcausalimpactsyntheticcontrol/diddifferenceindifferences": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"desktopdictationapps/nemotron35asrstreaming06b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50532784"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"rerankers/qwen3reranker8bbf16": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44753164"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagefeaturebackbones/timmmobilenetv4efficientvitbackbones": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"machinetranslation/indictrans2distilled200m1b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagefeaturebackbones/jinaembeddingsv5omnismall": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"texttoimagegeneral/qwenimage21": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50730270",
+"https://news.ycombinator.com/item?id=50378847"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyspeechrecognitioncpuphone/parakeettdt06bv3": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50568802",
+"https://news.ycombinator.com/item?id=50074285",
+"https://news.ycombinator.com/item?id=50015975"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiplechoiceandfillmaskberteratasks/neobert": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"summarization/llama321b3binstruct": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49825362"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"longcontextspecialists/seedoss36binstructq4km": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"fromscratchsmalllmtrainingrecipesnanochatnanogptllama2csmollmrecipes/tinyllama": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48597608",
+"https://github.com/jzhang38/TinyLlama/issues/24",
+"https://github.com/jzhang38/TinyLlama/issues/48"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ingredientparsing/foodbasebertner": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"songgenerationwithvocals/minimaxmusic3": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"landcoverfloodandchangedetectionfromsatelliteimagery/terramindbaseflood": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"huggingfacehub/bgesmallenv15": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48813994",
+"https://news.ycombinator.com/item?id=47306582",
+"https://news.ycombinator.com/item?id=46748307",
+"https://news.ycombinator.com/item?id=45160130",
+"https://news.ycombinator.com/item?id=43965384",
+"https://news.ycombinator.com/item?id=42613891"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"speakertraitsagegenderemotionfromvoice/speechbrainemotiondiarizationwavlmlarge": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"subtitlegeneration/whisperlargev3turbo": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50034097",
+"https://news.ycombinator.com/item?id=50015742",
+"https://news.ycombinator.com/item?id=48536021"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"zeroshotandfewshottextclassification/mdebertav3xnliandbgem3zeroshotv20multilingual": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"localcodingagentharnessesandchattemplatecompatibilityopenhandsaideropencodeqwencode/gptoss20basalocalagentmodel": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"proteinandbiomoleculardesign/esmcesmc": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"agentdefenceframeworks/gptosssafeguard20b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49819683",
+"https://news.ycombinator.com/item?id=48366696"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"deeplearningframeworkspytorchtensorflowjaxkerasmlx/burn": {
+"rules": 2,
+"links": [
+"https://github.com/tracel-ai/burn/pull/3608",
+"https://github.com/tracel-ai/burn/pull/2293",
+"https://github.com/tracel-ai/burn/pull/1085"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualgroundingandpointingreferringexpressionstoboxesorpoints/qwen3627bq4km": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50337717",
+"https://news.ycombinator.com/item?id=50134730",
+"https://news.ycombinator.com/item?id=50066138"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageforgerylocalisationandtamperdetectiontruforclaimphotoandreceipteditdetection/mesorch": {
+"rules": 2,
+"links": [
+"https://github.com/scu-zjz/Mesorch/issues/7",
+"https://github.com/scu-zjz/Mesorch/issues/14",
+"https://github.com/scu-zjz/Mesorch/issues/13",
+"https://github.com/scu-zjz/Mesorch/issues/16",
+"https://github.com/scu-zjz/Mesorch/issues/3"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"mlweatherprediction/fourcastnet3andmakani": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46332715",
+"https://github.com/NVIDIA/makani/pull/132",
+"https://github.com/NVIDIA/makani/issues/65"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallvisionlanguagemodelsimagechat/qwen3635ba3bq4kmmoe": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50757521",
+"https://news.ycombinator.com/item?id=50589356"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"speechtranslationspeechtotextandspeechtospeech/voxtralsmall24b8bit": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44575140",
+"https://news.ycombinator.com/item?id=44574396",
+"https://news.ycombinator.com/item?id=44573897",
+"https://news.ycombinator.com/item?id=44573882"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"causaldiscoverylearningcauseandeffectgraphsfromdata/ylearn": {
+"rules": 2,
+"links": [
+"https://github.com/DataCanvasIO/YLearn/issues/31",
+"https://github.com/DataCanvasIO/YLearn/issues/27",
+"https://github.com/DataCanvasIO/YLearn/issues/32",
+"https://github.com/DataCanvasIO/YLearn/issues/56",
+"https://github.com/DataCanvasIO/YLearn/issues/44"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keywordspottingonmicrocontrollers/silerovad": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50287289",
+"https://news.ycombinator.com/item?id=49373052",
+"https://news.ycombinator.com/item?id=50373463"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"medicalimagingzeroshot/hoptimus0andhoptimus1": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"objectdetection/ultralyticsyolo26yolo11yolov8andyolov5": {
+"rules": 2,
+"links": [
+"https://github.com/ultralytics/ultralytics/issues/1429",
+"https://github.com/ultralytics/ultralytics/issues/3432"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"lmstudiocatalog/rnj18b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47076799",
+"https://news.ycombinator.com/item?id=46680651"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ollamalibrary/nomicembedtext": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47353339",
+"https://news.ycombinator.com/item?id=48841008"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nsfwimagedetection/giacomoarientinsfwclassifier": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyimagebackbonesandzeroshot/moondream2": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45392782",
+"https://news.ycombinator.com/item?id=45392508"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytoolcallers/lfm2350mextract": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworkarchitecturesgcngraphsagegatginmessagepassing/chebnetspectralgraphconvolution": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"theoremprovinglean4/goedelproverv232bq4km": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44675803"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"toolfunctioncallingsmallllms/qwen35smallfamily08b2b4b9bandqwen34binstruct2507": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"proteinandbiomoleculardesign/saprot": {
+"rules": 2,
+"links": [
+"https://github.com/westlake-repl/SaProt/issues/2",
+"https://github.com/westlake-repl/SaProt/issues/68",
+"https://github.com/westlake-repl/SaProt/issues/72",
+"https://github.com/westlake-repl/SaProt/issues/3"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"openvocabularydetection/qwen3vlandqwen35groundingwithboxesandpoints": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"fillinthemiddlecodecompletion/qwen25coder32bq4km": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47433484",
+"https://news.ycombinator.com/item?id=47165459"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"texttospeech/voxtral4btts": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallmathreasoners/qwen25mathprm7b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"speechenhancementisolationandechocancellation/speechbrainsepformerandmetricganenhancementseparationmodels": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"petbreedandanimalpose/bioclip2": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47635829",
+"https://github.com/Imageomics/bioclip-2/issues/22"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"coreneuralnetworkarchitecturesmlpcnnlstmtransformerautoencoder/longshorttermmemorylstm": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=9711881",
+"https://news.ycombinator.com/item?id=9009111",
+"https://news.ycombinator.com/item?id=9770307"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"browserruntimeswebllmtransformersjslitertlm/kokoro82monnxtransformersjs": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keywordspottingonmicrocontrollers/tflitemicromicrospeech": {
+"rules": 2,
+"links": [
+"https://github.com/tensorflow/tflite-micro/pull/281",
+"https://github.com/tensorflow/tflite-micro/pull/3624"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"coreneuralnetworkarchitecturesmlpcnnlstmtransformerautoencoder/generativeadversarialnetworkgan": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50392291",
+"https://news.ycombinator.com/item?id=50242848",
+"https://news.ycombinator.com/item?id=49458980"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiplechoiceandfillmaskberteratasks/biomedbertpubmedbertandbioclinicalbert": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"piidetectionandscrubbing/lfm2350mpiiextractjp": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoquestionansweringsmallvideollms/kimivla3binstructthinking": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"guiactionandcomputeruseagentmodelsuitarsfaraholouivenusmaiui/guiowl152b4b8binstructandthink": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageandvideodeepfakedetection/deepfakedetectorv2andaivsdeepfakevsreal": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"neuralnetworktrainingtoolkitslightningflaxoptaxeinops/optax": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45248105"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"toolfunctioncallingsmallllms/phi4miniinstruct": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"semanticandpanopticsegmentation/segformerclothesandfaceparsingfinetunes": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"memoryextractionandqueryexpansion/hsembed1hsrerank1andhsdate1": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"kidssafetextfiltering/llamaguard38b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"encoderbasemodels/robertabase": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44608537",
+"https://news.ycombinator.com/item?id=38710470"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"treecrownsandaerialwildlifecounting/deepforesttreecrownmodel": {
+"rules": 2,
+"links": [
+"https://github.com/weecology/DeepForest/pull/1089",
+"https://github.com/weecology/DeepForest/pull/1125",
+"https://github.com/weecology/DeepForest/pull/1057",
+"https://github.com/weecology/DeepForest/pull/1210",
+"https://github.com/weecology/DeepForest/pull/768"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"cpuonlyocr/ocrianano1withliteparse": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50616047"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"namedentityandrelationextraction/nunerzeroandnunerv2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"texttoimagegeneral/stablediffusionxl10illustriousnoobaixl": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"subtitletranslationandmatching/gemma431bitq4km": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"neuralnetworktrainingtoolkitslightningflaxoptaxeinops/skorch": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=30474281",
+"https://news.ycombinator.com/item?id=30491568"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"chartandfiguretodatatable/qwen3vl32binstructq4km": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"voicecloningandexpressivespeech/chatterbox05bandchatterboxturbo350m": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46751679",
+"https://github.com/resemble-ai/chatterbox/issues/193"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"diffusionlanguagemodels/diffusiongemma26ba4bit": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48517108",
+"https://news.ycombinator.com/item?id=48480481"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"sentimentandemotionclassification/pysentimientomodelsrobertuitobertweetbasesentimentanalysis": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyjailbreakguardclassifiers/llamaguard412b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"historicalarchivalandnonlatinscriptocrhtr/trocrbasehandwrittenhistswe2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ondevicetranslation/nllb200distilled600mand13b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49286971",
+"https://news.ycombinator.com/item?id=48903099",
+"https://news.ycombinator.com/item?id=44384757"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"safetyandcontentmoderationguards/llamaguard412bbf16": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"coreneuralnetworkarchitecturesmlpcnnlstmtransformerautoencoder/unet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallcodingagents/qwen3627bq4km": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50337717",
+"https://news.ycombinator.com/item?id=50134730"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nvidiangcrivatao/parakeettdt06bv3andv2": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50015975",
+"https://news.ycombinator.com/item?id=50074285"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"toxicityandprofanitydetection/ibmgraniteguardianhap38m": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"kidssafetextfiltering/llamaguard412bbf16": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"coreneuralnetworkarchitecturesmlpcnnlstmtransformerautoencoder/multilayerperceptronmlp": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=9712005",
+"https://news.ycombinator.com/item?id=8785862",
+"https://news.ycombinator.com/item?id=8720837"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"texttocad/qwen359bopenscadinstruct": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"speechtotextofflinetranscription/qwen3asr17b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50373463",
+"https://news.ycombinator.com/item?id=49661536"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"decisionpickoneofnencoders/liquidaid1omni600m2b3b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nvrcameraaidescriptions/embeddinggemmaandqwen3vlembeddingfrigatesemanticsearch": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"coreneuralnetworkarchitecturesmlpcnnlstmtransformerautoencoder/gatedrecurrentunitgru": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=16650350",
+"https://news.ycombinator.com/item?id=23461679"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"judgesandrewardmodels/ztcjudge4b9b27bprobesonqwen35": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"fastpreviewdecoders/ostrish3imagevae": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"worldmodelsandinteractivevideo/yume155b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"airqualitywildfireandoceanwaveforecasting/prithvieo20300mburnscars": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworkarchitecturesgcngraphsagegatginmessagepassing/temporalgraphnetworktgn": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"bookandlongdocumentsummarisation/rwkv7g1": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"zeroshotimageclassificationandimagesearchclip/nomicembedvisionv15": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44118975"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageandvideodeepfakedetection/aivshumanimagedetector": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"sarimageryanalysisandshipdetection/marinevesselyolomodelsforsentinel2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"6dofobjectposeestimationfoundationposeandsimilar/cosypose": {
+"rules": 2,
+"links": [
+"https://github.com/yannlabb/cosypose/issues/17",
+"https://github.com/yannlabb/cosypose/issues/25",
+"https://github.com/yannlabb/cosypose/issues/1",
+"https://github.com/yannlabb/cosypose/issues/2",
+"https://github.com/yannlabb/cosypose/issues/18"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"neuralnetworktrainingtoolkitslightningflaxoptaxeinops/einops": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49707205",
+"https://news.ycombinator.com/item?id=44000605",
+"https://news.ycombinator.com/item?id=43999255"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"lateinteractionretrievalcolbert/reasonmoderncolbert": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"abliterateduncensoredbuilds/gptoss20babliteratedneoimatrixdavidau": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"diffusionlanguagemodels/wedlm8binstruct": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47085351",
+"https://github.com/Tencent/WeDLM/issues/19",
+"https://github.com/Tencent/WeDLM/issues/4"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"portraitanimation/ditto": {
+"rules": 2,
+"links": [
+"https://github.com/antgroup/ditto-talkinghead/pull/74",
+"https://github.com/antgroup/ditto-talkinghead/issues/2"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"photoandfootagerestorationandcolourisation/realesrgan": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44987329",
+"https://github.com/xinntao/Real-ESRGAN/pull/650",
+"https://github.com/xinntao/Real-ESRGAN/issues/403"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"subtitletranslationandmatching/opusmtmarian": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=31106812",
+"https://news.ycombinator.com/item?id=25995828"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multimodalembeddingstextimageaudio/nemotron35embed1b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"chemistryllms/txgemma2b9bpredictandchat": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"promptinjectiondetection/horizonlabspromptinjectionguardsmallbaselarge": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"documentmanagementaipaperlesspipelines/dotsocr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"zeroshotimageclassificationandimagesearchclip/siglip2baselargeso400mgiantnaflex": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47711904"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"guiactionandcomputeruseagentmodelsuitarsfaraholouivenusmaiui/holo24b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallcodingagents/qwen3635ba3budq4km": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50757521",
+"https://news.ycombinator.com/item?id=50589356"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nvidiangcrivatao/magpiettsmultilingual357mandlegacyfastpitchplushifigan": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"controllabletextrewritinganddetoxificationcoeditparadetoxstyle/chatgptparaphraseront5base": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"treatmenteffectsandquasiexperimentsgrfmatchitcausalimpactsyntheticcontrol/causallib": {
+"rules": 2,
+"links": [
+"https://github.com/BiomedSciAI/causallib/issues/42",
+"https://github.com/BiomedSciAI/causallib/issues/5",
+"https://github.com/BiomedSciAI/causallib/issues/67",
+"https://github.com/BiomedSciAI/causallib/issues/55"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"qualcommaihub/segmentationonaihubmobilesamedgetamfastsammask2formerdeeplabv3ffnet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"treatmenteffectsandquasiexperimentsgrfmatchitcausalimpactsyntheticcontrol/synthdid": {
+"rules": 2,
+"links": [
+"https://github.com/synth-inference/synthdid/pull/42",
+"https://github.com/synth-inference/synthdid/issues/70",
+"https://github.com/synth-inference/synthdid/issues/91",
+"https://github.com/synth-inference/synthdid/issues/78"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nvidiangcrivatao/canaryfamilycanary1bv2canaryqwen25bcanary1bflashcanary180mflash": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"treecrownsandaerialwildlifecounting/deepforestbirddetector": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"hardwaredescriptionverilogrtlcoders/vericoderqwen14bandgemma12b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"classicocrengines/mangaocr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"financialcandlestickmodels/kronostokenizerbaseand2k": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"deeptimeseriesforecasterstrainedperdatasetneuralforecastpytorchforecastingtimeserieslibrary/temporalfusiontransformertft": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=39787591",
+"https://news.ycombinator.com/item?id=35563852"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"readabilityandtextqualityscoringreadabilityformulasfinewebedustylequalityclassifiers/ultrafinewebclassifier": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"causaldiscoverylearningcauseandeffectgraphsfromdata/causalts": {
+"rules": 2,
+"links": [
+"https://github.com/bloomberg/causal-ts/issues/45",
+"https://github.com/bloomberg/causal-ts/issues/56",
+"https://github.com/bloomberg/causal-ts/issues/182",
+"https://github.com/bloomberg/causal-ts/pull/199",
+"https://github.com/bloomberg/causal-ts/pull/217"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"roomlayoutestimation/roomformer": {
+"rules": 2,
+"links": [
+"https://github.com/ywyue/RoomFormer/issues/22",
+"https://github.com/ywyue/RoomFormer/issues/19",
+"https://github.com/ywyue/RoomFormer/issues/10",
+"https://github.com/ywyue/RoomFormer/issues/20",
+"https://github.com/ywyue/RoomFormer/issues/28"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworkarchitecturesgcngraphsagegatginmessagepassing/graphsage": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=29272352",
+"https://news.ycombinator.com/item?id=26014864"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"modeleditingandsteeringcontrolvectorsabliterationtoolchainsweightedits/creativewritingcontrolvectorsjukofyork": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"falldetection/humanfalldetectionyolo11finetune": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"2dpuppetrigginglive2dstyle/seethrough": {
+"rules": 2,
+"links": [
+"https://github.com/shitagaki-lab/see-through/issues/8",
+"https://github.com/shitagaki-lab/see-through/pull/4",
+"https://github.com/shitagaki-lab/see-through/issues/1",
+"https://github.com/shitagaki-lab/see-through/pull/33",
+"https://github.com/shitagaki-lab/see-through/issues/25"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"featurematching/gim": {
+"rules": 2,
+"links": [
+"https://github.com/xuelunshen/gim/issues/12",
+"https://github.com/xuelunshen/gim/issues/71",
+"https://github.com/xuelunshen/gim/issues/61"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"textandimagetovideogeneration/stablevideodiffusionimg2vidxt": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=40159780",
+"https://news.ycombinator.com/item?id=39936108"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"abliterateduncensoredbuilds/gemma431bituncensoredhereticq4km": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"subtitletranslationandmatching/translategemma4b12b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinysuperresolution/realesrganx4plus": {
+"rules": 2,
+"links": [
+"https://github.com/xinntao/Real-ESRGAN/issues/233",
+"https://github.com/xinntao/Real-ESRGAN/issues/403"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"mediapipetaskbundles/mediapipeuniversalembedderandsemanticretrieverembeddinggemma2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"petbreedandanimalpose/vitfinetunesonoxfordiiitpets37breeds": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworkarchitecturesgcngraphsagegatginmessagepassing/graphattentionnetworkgat": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46332481",
+"https://news.ycombinator.com/item?id=42470817",
+"https://news.ycombinator.com/item?id=22523771"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ondevicetranslation/hymt218band7b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48991840"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"screenandguiparsing/showui2b": {
+"rules": 2,
+"links": [
+"https://github.com/showlab/ShowUI/issues/68",
+"https://github.com/showlab/ShowUI/issues/65",
+"https://github.com/showlab/ShowUI/issues/51",
+"https://github.com/showlab/ShowUI/issues/43"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"abliterateduncensoredbuilds/inkling2miniuncensoredatomicchat": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"texttovideo/hunyuanvideo13bfp8": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=43954561"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"conditioningadapterscontrolnetipadaptert2iadapterposeanddepthcontrol/ipadapterfaceidandplusplusv2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"autonomousdrivingvlaanddrivingworldmodelsalpamayocosmosderivatives/opendrivevla05b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"treatmenteffectsandquasiexperimentsgrfmatchitcausalimpactsyntheticcontrol/linearmodels": {
+"rules": 2,
+"links": [
+"https://github.com/bashtage/linearmodels/issues/130",
+"https://github.com/bashtage/linearmodels/issues/176",
+"https://github.com/bashtage/linearmodels/issues/477"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multimodalembeddingstextimageaudio/pplxembedv2late06b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"desktopdictationapps/voxtralmini4brealtime": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50178093",
+"https://news.ycombinator.com/item?id=50170351",
+"https://news.ycombinator.com/item?id=46959788",
+"https://news.ycombinator.com/item?id=46891463"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyspeechrecognitioncpuphone/parakeettdt06bv2english": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48895258",
+"https://news.ycombinator.com/item?id=48587153",
+"https://news.ycombinator.com/item?id=50071469"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"webmaincontentextractionandboilerplateremoval/readerlmv2": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=43864473"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallmathreasoners/qwen330ba3bthinking2507q4km": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49165158",
+"https://news.ycombinator.com/item?id=44815442",
+"https://news.ycombinator.com/item?id=44735733"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"creativewritingandroleplay/cydonia24bv43": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"subtitlegeneration/qwen3forcedaligner06b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworklibrariesandtoolkits/pytorchgeometrictemporal": {
+"rules": 2,
+"links": [
+"https://github.com/benedekrozemberczki/pytorch_geometric_temporal/issues/87",
+"https://github.com/benedekrozemberczki/pytorch_geometric_temporal/issues/93"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"toxicityandprofanitydetection/koalaaitextmoderation": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiplechoiceandfillmaskberteratasks/debertav3xsmalltolargeandmdebertav3": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"textembeddings/allminilml6v2": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49886037",
+"https://news.ycombinator.com/item?id=49833068"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ollamalibrary/qwen35smallsizes08b9b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48557626"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagetaggingmultilabel/ramandtag2text": {
+"rules": 2,
+"links": [
+"https://github.com/xinyu1205/recognize-anything/issues/11",
+"https://github.com/xinyu1205/recognize-anything/issues/8",
+"https://github.com/xinyu1205/recognize-anything/issues/143",
+"https://github.com/xinyu1205/recognize-anything/issues/211",
+"https://github.com/xinyu1205/recognize-anything/issues/173"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"deeplearningframeworkspytorchtensorflowjaxkerasmlx/pytorch": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50753053",
+"https://news.ycombinator.com/item?id=50755824"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"rerankers/gtererankermodernbertbase": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"causaldiscoverylearningcauseandeffectgraphsfromdata/dagma": {
+"rules": 2,
+"links": [
+"https://github.com/kevinsbello/dagma/issues/4",
+"https://github.com/kevinsbello/dagma/issues/1",
+"https://github.com/kevinsbello/dagma/issues/3"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"treatmenteffectsandquasiexperimentsgrfmatchitcausalimpactsyntheticcontrol/causalpfn": {
+"rules": 2,
+"links": [
+"https://github.com/vdblm/CausalPFN/issues/2",
+"https://github.com/vdblm/CausalPFN/issues/12",
+"https://github.com/vdblm/CausalPFN/issues/1"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"treatmenteffectsandquasiexperimentsgrfmatchitcausalimpactsyntheticcontrol/rdrobust": {
+"rules": 2,
+"links": [
+"https://github.com/rdpackages/rdrobust/issues/20",
+"https://github.com/rdpackages/rdrobust/pull/11"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"pixelartandsprites/pixelartloraforflux2klein4b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"screenandguiparsing/magma8b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"mediapipetaskbundles/mediapipeposelandmarkerblazeposeghumlitefullheavy": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"roomlayoutestimation/hohonet": {
+"rules": 2,
+"links": [
+"https://github.com/sunset1995/HoHoNet/issues/5",
+"https://github.com/sunset1995/HoHoNet/issues/4",
+"https://github.com/sunset1995/HoHoNet/issues/8",
+"https://github.com/sunset1995/HoHoNet/issues/6",
+"https://github.com/sunset1995/HoHoNet/issues/3"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"controllabletextrewritinganddetoxificationcoeditparadetoxstyle/t5grammarcorrectionfinetunesvennifypszemraj": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyimagebackbonesandzeroshot/siglip2base": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47711904"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworklibrariesandtoolkits/city2graph": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46008502"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"modelquantisationformatsandtoolkitsggufawqnncfautoroundamdquarkllmcompressorsvdquantreapexpertpruning/qwen330ba3bq4kmgguf": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50611398",
+"https://news.ycombinator.com/item?id=50679137",
+"https://news.ycombinator.com/item?id=50679408"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"earthobservationfoundationmodels/tesseraandgeotessera": {
+"rules": 2,
+"links": [
+"https://github.com/ucam-eo/tessera/issues/11"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"textembeddings/qwen3embedding06b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47619455",
+"https://news.ycombinator.com/item?id=47585050"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"objectdetection/rfdetrnanoto2xlsegandkeypoint": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48644088",
+"https://news.ycombinator.com/item?id=48643402",
+"https://news.ycombinator.com/item?id=48643825"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"alternativearchitecturescontinuoustimespikingstatespaceandliquidnetworks/lava": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"safetyandcontentmoderationguards/shieldstral103b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49184167"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"captchaandvisualchallengesolvingthreatmodelbesidebotdefence/trocrbaseprintedcaptchaocr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"proteinandbiomoleculardesign/ankhankh3": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videotovideoandvideoupscaling/lucyeditdev": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageupscalingsuperresolution/kandinskyimagesr20": {
+"rules": 2,
+"links": [
+"https://github.com/kandinskylab/kandinsky-image-sr/issues/4",
+"https://github.com/kandinskylab/kandinsky-image-sr/issues/1"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"neuralrenderingforgamesonmobilearmneuralsupersamplingneuralframerateupscaling/armneuralframerateupscalingnfru": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"captchaandvisualchallengesolvingthreatmodelbesidebotdefence/magecaptchasolver": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallomnianytoanymodelswithtextimageandaudioinandspeechout/minicpmo26": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"textembeddings/gtemultilingualbasegtemodernbertbase": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualdocumentretrieval/nemotron35embed1b8b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"audiocaptioning/lpmusiccaps": {
+"rules": 2,
+"links": [
+"https://github.com/seungheondoh/lp-music-caps/issues/3",
+"https://github.com/seungheondoh/lp-music-caps/issues/12",
+"https://github.com/seungheondoh/lp-music-caps/issues/9",
+"https://github.com/seungheondoh/lp-music-caps/issues/4"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"personreidentificationandtracking/megadescriptoranimalreidentification": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"streamingspeechtotext/voxtralmini4brealtime": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50170351",
+"https://news.ycombinator.com/item?id=46959788"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytexttospeech/sesamecsm1b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=43758257",
+"https://news.ycombinator.com/item?id=43754670"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"coreneuralnetworkarchitecturesmlpcnnlstmtransformerautoencoder/hopfieldnetwork": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=9255758",
+"https://news.ycombinator.com/item?id=9171227",
+"https://news.ycombinator.com/item?id=9170293",
+"https://news.ycombinator.com/item?id=9169953"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"documentmanagementaipaperlesspipelines/glmocr": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49577756",
+"https://news.ycombinator.com/item?id=49421088",
+"https://news.ycombinator.com/item?id=48937089"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"aitextslopdetection/voislopdetect380mand4bsibling": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"deeplearningframeworkspytorchtensorflowjaxkerasmlx/mindspore": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=40108827",
+"https://news.ycombinator.com/item?id=40107964",
+"https://news.ycombinator.com/item?id=40110953",
+"https://news.ycombinator.com/item?id=40108306"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"meetingtranscriptionandnotesappsdiarizationplusasrplussummaryincludinglfm2transcriptstylemodels/vibevoiceasrandbitnetbuild": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46890241",
+"https://news.ycombinator.com/item?id=46732777"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"mealphotocalorieestimation/smallvlmspromptedformealsqwen3vl4bgemma4e4b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"schemadrivenstructuredinformationextraction/qwen330ba3binstruct2507q4km": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46522661",
+"https://news.ycombinator.com/item?id=46537097",
+"https://news.ycombinator.com/item?id=48566516"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"toolfunctioncallingsmallllms/smollm33b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46351354",
+"https://news.ycombinator.com/item?id=44507822",
+"https://news.ycombinator.com/item?id=44504715"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagetovideo/wan22i2va14bggufq4kmq8": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"alternativearchitecturescontinuoustimespikingstatespaceandliquidnetworks/hopfieldlayers": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=27009197",
+"https://github.com/ml-jku/hopfield-layers/issues/7",
+"https://github.com/ml-jku/hopfield-layers/issues/14",
+"https://github.com/ml-jku/hopfield-layers/issues/13",
+"https://github.com/ml-jku/hopfield-layers/issues/22"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageandvideodeepfakedetection/mseffgcvitdeepfakevideodetectors": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"dictationtranscriptcleanupandrewritemodels/qwen306bdictationpolish": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"chordrecognition/chordminionnxmusetric": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"petbreedandanimalpose/siglip2asapetbreedbackboneorzeroshotclassifier": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47711904"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tutoringandquestiongeneration/qwen332bq4km": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50449829",
+"https://news.ycombinator.com/item?id=50110478"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"promptinjectiondetection/sguardjailbreakfilter2b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"treatmenteffectsandquasiexperimentsgrfmatchitcausalimpactsyntheticcontrol/grfgeneralizedrandomforests": {
+"rules": 2,
+"links": [
+"https://github.com/grf-labs/grf/pull/418",
+"https://github.com/grf-labs/grf/pull/388",
+"https://github.com/grf-labs/grf/pull/647",
+"https://github.com/grf-labs/grf/pull/603"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"securitydomainandoffensivesecurityllms/whiterabbitneov37bnowdeephatv17b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"huggingfacehub/whisperkitcoremlmodels": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"neuralnetworktrainingtoolkitslightningflaxoptaxeinops/equinox": {
+"rules": 2,
+"links": [
+"https://github.com/patrick-kidger/equinox/pull/568",
+"https://github.com/patrick-kidger/equinox/pull/1028"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"textsimplificationandgenerationfromtables/coeditlargexlxxl": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"timeseriesfoundationmodelszeroshotforecasting/chronos2small": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytexttospeech/supertonic3": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48962841",
+"https://news.ycombinator.com/item?id=48830831",
+"https://news.ycombinator.com/item?id=48830559"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworkarchitecturesgcngraphsagegatginmessagepassing/graphconvolutionalnetworkgcn": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50418525",
+"https://news.ycombinator.com/item?id=45327706",
+"https://news.ycombinator.com/item?id=44575869"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"deeplearningframeworkspytorchtensorflowjaxkerasmlx/tinygrad": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50698706",
+"https://news.ycombinator.com/item?id=50658736",
+"https://news.ycombinator.com/item?id=50712842"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"safetyandcontentmoderationguards/wildguard7b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"opticalmusicrecognitionsheetmusictomusicxml/clarityomr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworkarchitecturesgcngraphsagegatginmessagepassing/graphattentionnetworkv2gatv2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphmlandgraphfoundationmodels/graphpfn13": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworklibrariesandtoolkits/stellargraph": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=22564851"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"neuralnetworktrainingtoolkitslightningflaxoptaxeinops/flax": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"alternativearchitecturescontinuoustimespikingstatespaceandliquidnetworks/xlstm": {
+"rules": 2,
+"links": [
+"https://github.com/NX-AI/xlstm/issues/44",
+"https://github.com/NX-AI/xlstm/issues/54",
+"https://github.com/NX-AI/xlstm/issues/25",
+"https://news.ycombinator.com/item?id=48635265",
+"https://news.ycombinator.com/item?id=48970911"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"shelfpricetagandnutritionlabelextraction/qwen3vl30ba3binstructq4km": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46130801",
+"https://news.ycombinator.com/item?id=46008969"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"solarpvandhomeenergyforecasting/chronos2": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46375288"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"creativewritingandroleplay/qwen34brpgroleplayv2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallcodingagents/gemma431bitq4km": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49527182",
+"https://news.ycombinator.com/item?id=49100850",
+"https://news.ycombinator.com/item?id=48886223",
+"https://news.ycombinator.com/item?id=48727874"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"pixelartandsprites/pixelartredmondsd15sdxlflux2klein9bloras": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiplechoiceandfillmaskberteratasks/robertabaselarge": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"agentdefenceframeworks/qwen3guardgen06b4b8b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47986922"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keypointandposeestimation/rtmwrtmowholebodyandonestagertmmodels": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"personreidentificationandtracking/samurai": {
+"rules": 2,
+"links": [
+"https://github.com/yangchris11/samurai/issues/105",
+"https://github.com/yangchris11/samurai/issues/3",
+"https://github.com/yangchris11/samurai/issues/94",
+"https://github.com/yangchris11/samurai/issues/32"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"musicandaudioembeddingssimilarity/muqmulanlarge": {
+"rules": 2,
+"links": [
+"https://github.com/tencent-ailab/MuQ/issues/5",
+"https://github.com/tencent-ailab/MuQ/issues/13",
+"https://github.com/tencent-ailab/MuQ/issues/7"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"promptenhancersandtextencoderllmsforimageandvideogenerators/magicpromptstablediffusion": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multilingualsmallchat/gemma431bitq4km": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49527182",
+"https://news.ycombinator.com/item?id=49100850",
+"https://news.ycombinator.com/item?id=48886223",
+"https://news.ycombinator.com/item?id=48727874"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinylanguagemodels100600m/qwen306b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50681419",
+"https://news.ycombinator.com/item?id=50651074",
+"https://news.ycombinator.com/item?id=50555403"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"namedentityandrelationextraction/glineroriginalv21family": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50264803",
+"https://github.com/urchade/GLiNER/issues/54"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"coreneuralnetworkarchitecturesmlpcnnlstmtransformerautoencoder/recurrentneuralnetworkrnn": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=9995618",
+"https://news.ycombinator.com/item?id=9800273"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"backgroundremovalandmatting/ben2backgrounderasenetwork2": {
+"rules": 2,
+"links": [
+"https://github.com/PramaLLC/BEN2/issues/4",
+"https://github.com/PramaLLC/BEN2/issues/10",
+"https://github.com/PramaLLC/BEN2/issues/6",
+"https://github.com/PramaLLC/BEN2/issues/8"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"texttocad/qwen25coder7bcadquery": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"proteinandbiomoleculardesign/esm2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"pathologyandhistologyfoundationmodels/titan": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tabularfoundationmodels/tabstar": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallvisionlanguagemodelsimagechat/qwen354band9b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49926910",
+"https://news.ycombinator.com/item?id=49531294"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"piidetectionandscrubbing/openmedpiiclinicalmodelssuperclinicalclinicale5languagespecific": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ebooktoaudiobook/vibevoice7bbf16": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"receiptandinvoiceextractiontojson/qwen3vl32binstructq4km": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageandvideodeepfakedetection/communityforensicsdeepfakedetvit": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"codeembeddingsandcodesearch/sfrembeddingcode400m2b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"causaldiscoverylearningcauseandeffectgraphsfromdata/pytetrad": {
+"rules": 2,
+"links": [
+"https://github.com/cmu-phil/py-tetrad/issues/16",
+"https://github.com/cmu-phil/py-tetrad/issues/7",
+"https://github.com/cmu-phil/py-tetrad/issues/22"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallvisionlanguagemodelsimagechat/gemma426ba4bitudq4kmmoe": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nvidiangcrivatao/nemotronretrievalllamanemotronembed1bv2nemotron35rerank1b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"alternativearchitecturescontinuoustimespikingstatespaceandliquidnetworks/torchdiffeqneuralodes": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=33835778",
+"https://news.ycombinator.com/item?id=27928624",
+"https://news.ycombinator.com/item?id=22232726"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"biosignalssleepecgppg/cbramod": {
+"rules": 2,
+"links": [
+"https://github.com/wjq-learning/CBraMod/issues/2",
+"https://github.com/wjq-learning/CBraMod/issues/12",
+"https://github.com/wjq-learning/CBraMod/issues/13",
+"https://github.com/wjq-learning/CBraMod/issues/18",
+"https://github.com/wjq-learning/CBraMod/issues/1"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"competitiveprogrammingreasoners14bandunderrltrained/olympiccoder32bq4km": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=43539711"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multilingualsmallchat/translategemma27bitq4km": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageeditingandinpainting/bfsbestfaceheadswaploras": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageeditingandinpainting/qwenimageedit2511q8equivalent": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49023998",
+"https://news.ycombinator.com/item?id=46047753"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageupscalingsuperresolution/realesrgan": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44987329",
+"https://news.ycombinator.com/item?id=44759340",
+"https://news.ycombinator.com/item?id=47335064",
+"https://github.com/xinntao/Real-ESRGAN/issues/233",
+"https://github.com/xinntao/Real-ESRGAN/issues/275",
+"https://github.com/xinntao/Real-ESRGAN/pull/650"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"neuralaudiocodecsandvocoders/spectrostream": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dpointcloudencoders/utonia": {
+"rules": 2,
+"links": [
+"https://github.com/Pointcept/Utonia/issues/12",
+"https://github.com/Pointcept/Utonia/issues/7",
+"https://github.com/Pointcept/Utonia/issues/20",
+"https://github.com/Pointcept/Utonia/issues/13",
+"https://github.com/Pointcept/Utonia/issues/14"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multimodalembeddingstextimageaudio/laionclaphtsatfusedlargerclap": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"causaldiscoverylearningcauseandeffectgraphsfromdata/tetrad": {
+"rules": 2,
+"links": [
+"https://github.com/cmu-phil/tetrad/issues/1692",
+"https://github.com/cmu-phil/tetrad/issues/106"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"modelquantisationformatsandtoolkitsggufawqnncfautoroundamdquarkllmcompressorsvdquantreapexpertpruning/qwen3coder30ba3binstructq4kmgguf": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50181243",
+"https://news.ycombinator.com/item?id=49918498",
+"https://news.ycombinator.com/item?id=50178271",
+"https://news.ycombinator.com/item?id=48522459"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ocrqualityestimationandpostcorrection/byt5ocrcorrectionmodelsenglishdutch": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"voiceandsingingconversion/sovitssvcfork": {
+"rules": 2,
+"links": [
+"https://github.com/voicepaw/so-vits-svc-fork/issues/438",
+"https://github.com/voicepaw/so-vits-svc-fork/issues/180",
+"https://github.com/voicepaw/so-vits-svc-fork/issues/270",
+"https://github.com/voicepaw/so-vits-svc-fork/issues/133",
+"https://github.com/voicepaw/so-vits-svc-fork/issues/104"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"treatmenteffectsandquasiexperimentsgrfmatchitcausalimpactsyntheticcontrol/syntheticcontrolmethods": {
+"rules": 2,
+"links": [
+"https://github.com/OscarEngelbrektson/SyntheticControlMethods/issues/15",
+"https://github.com/OscarEngelbrektson/SyntheticControlMethods/issues/3",
+"https://github.com/OscarEngelbrektson/SyntheticControlMethods/issues/2",
+"https://github.com/OscarEngelbrektson/SyntheticControlMethods/issues/25",
+"https://github.com/OscarEngelbrektson/SyntheticControlMethods/issues/27"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyspeechrecognitioncpuphone/wav2vec20base960h": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"handwritingrecognition/arabichandwrittenocrqwen25vlfinetune": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"treecrownsandaerialwildlifecounting/deepforestlivestockdetector": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanactivityrecognitionimu/mantis8mandmantisv24m": {
+"rules": 2,
+"links": [
+"https://github.com/vfeofanov/mantis/issues/21",
+"https://github.com/vfeofanov/mantis/issues/3",
+"https://github.com/vfeofanov/mantis/issues/14"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"talkingheadvideo/ltx23audiotovideotalkingandsingingavatars": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"screenandguiparsing/maiui2b8b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"modelrouters/tcandonrouter": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"solarpvandhomeenergyforecasting/sundial": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"toxicityandprofanitydetection/snlprobertatoxicityclassifierandtextdetoxclassifiers": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"localdiffusionandvideogenerationruntimesandoffloadstablediffusioncppmfluxnunchakuwan2gpcomfyuioffload/ltx2322budq4kmgguf": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ondevicetranslation/madlad4003bmt": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44380230",
+"https://news.ycombinator.com/item?id=40133979",
+"https://news.ycombinator.com/item?id=38717319"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dhumanposemeshrecoveryandmarkerlessmotioncapture/gvhmr": {
+"rules": 2,
+"links": [
+"https://github.com/zju3dv/GVHMR/issues/10",
+"https://github.com/zju3dv/GVHMR/issues/9",
+"https://github.com/zju3dv/GVHMR/issues/49"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyrerankers/gtemultilingualrerankerbase": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"readabilityandtextqualityscoringreadabilityformulasfinewebedustylequalityclassifiers/nvidiaqualityclassifierdeberta": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"zeroshotandfewshottextclassification/qwen3rerankeraszeroshotclassifier": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyobjectdetectioncpunpu/rtdetrv2r18": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"receiptandinvoiceextractiontojson/qwen3vl30ba3binstructq4km": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46130801",
+"https://news.ycombinator.com/item?id=46008969"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"languageidentification/xlmrobertabaselanguagedetection": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ollamalibrary/qwen3embedding": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50058950",
+"https://news.ycombinator.com/item?id=49739903",
+"https://news.ycombinator.com/item?id=48841008"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"toolfunctioncallingsmallllms/gemma431bitq4km": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"roomlayoutestimation/layoutnetandlayoutnetv2": {
+"rules": 2,
+"links": [
+"https://github.com/zouchuhang/LayoutNetv2/issues/7",
+"https://github.com/zouchuhang/LayoutNetv2/issues/12",
+"https://github.com/zouchuhang/LayoutNetv2/issues/5",
+"https://github.com/zouchuhang/LayoutNetv2/issues/6",
+"https://github.com/zouchuhang/LayoutNetv2/issues/3"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"neuralnetworktrainingtoolkitslightningflaxoptaxeinops/pytorchignite": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=23820682",
+"https://news.ycombinator.com/item?id=20621660",
+"https://news.ycombinator.com/item?id=24241837",
+"https://news.ycombinator.com/item?id=24538527"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"clinicalandbiomedicaltextnlpincludingdeidentification/sapbertandpubmedbertembeddings": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"phishingurldetection/cybersectonyphishingemaildetectiondistilbertandonnxcopies": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"deeplearningframeworkspytorchtensorflowjaxkerasmlx/micrograd": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49810637",
+"https://news.ycombinator.com/item?id=49302979",
+"https://news.ycombinator.com/item?id=48612267",
+"https://news.ycombinator.com/item?id=48570370"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"meetingtranscriptionandnotesappsdiarizationplusasrplussummaryincludinglfm2transcriptstylemodels/nemotron3diarization": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50170608"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"pathologyandhistologyfoundationmodels/provgigapath": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45910400"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"financellms/wiroaifinanceqwen15b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"texttovideo/sulphur2communityltx23finetune": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"toolfunctioncallingsmallllms/qwen3coder30ba3binstructq4km": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49918498",
+"https://news.ycombinator.com/item?id=50178271"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"deeplearningframeworkspytorchtensorflowjaxkerasmlx/apachemxnet": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=25775760",
+"https://news.ycombinator.com/item?id=21740965"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"intentclassificationvoiceassistants/glinergliner2smallandtiny": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47284370",
+"https://news.ycombinator.com/item?id=47273334"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"judgesandrewardmodels/qwen25mathprm7b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"medicalimagingzeroshot/stardist": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49651280",
+"https://news.ycombinator.com/item?id=49009471"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ollamalibrary/layadecisionmodel": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"kidssafetextfiltering/llamaguard412b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"abliterateduncensoredbuilds/huihuiqwen3635ba3babliteratedmtpgguf": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerecognitionandclustering/yunetopencvzoo": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45946601"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nsfwimagedetection/stablediffusionsafetychecker": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"backgroundtaskmodelsforchatapps/smollm33b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46351354",
+"https://news.ycombinator.com/item?id=44507822",
+"https://news.ycombinator.com/item?id=44504715"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageeditingandinpainting/qwenimage21editmodes": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50730270",
+"https://news.ycombinator.com/item?id=50378847"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"toolfunctioncallingsmallllms/qwen3635ba3budq4km": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50757521",
+"https://news.ycombinator.com/item?id=50589356"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"languagespecificretrievalmodels/ruriv3reranker310m": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageclassification/regnetandrepvggtimm": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"texttospeech/sanotts": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49818772"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallaudiollmsandspeechtospeech/voxtralmini3b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49471856"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"applecoremlmodelsandfoundationmodelsadapters/depthanythingv2smallcoremlandbertsquadandupdatabledrawingclassifier": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"documentmanagementaipaperlesspipelines/unlimitedocrunlimitedocr2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"piidetectionandscrubbing/nvidiaglinerpii": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"safetyandcontentmoderationguards/shieldgemma24bimagesafety": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"texttomidiandsymbolicmusic/midigpt": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"causaldiscoverylearningcauseandeffectgraphsfromdata/gcastletrustworthyai": {
+"rules": 2,
+"links": [
+"https://github.com/huawei-noah/trustworthyAI/issues/180",
+"https://github.com/huawei-noah/trustworthyAI/issues/179"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"subtitletranslationandmatching/seamlessm4tv2large": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=40752351"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"causaldiscoverylearningcauseandeffectgraphsfromdata/causalitylab": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualdocumentretrieval/granitevision332bembeddingandgraniteembedding748mvisionr2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"timeseriesanomalyimputationandclassification/momentanomalyclassificationimputationheads": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"featurematching/matchanythingeloftr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"chartandfiguretodatatable/pymupdfchart010": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworkarchitecturesgcngraphsagegatginmessagepassing/simplifiedgraphconvolutionsgc": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"texttoimagegeneral/minimaxh3image": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50740237"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallcodingagents/qwen3coder30ba3binstruct": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49918498",
+"https://news.ycombinator.com/item?id=50178271"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"agentdefenceframeworks/protectaidebertav3smallpromptinjectionv2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"legaltextmodels/saul7bsaullm": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallvisionlanguagemodelsimagechat/gemma4e2bande4b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallcodingagents/qwen359b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50604696",
+"https://news.ycombinator.com/item?id=50514378",
+"https://news.ycombinator.com/item?id=50443570"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"toolfunctioncallingsmallllms/qwen3627bq4km": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50337717",
+"https://news.ycombinator.com/item?id=50134730",
+"https://news.ycombinator.com/item?id=50066138"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"backgroundtaskmodelsforchatapps/qwen3508b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50681419",
+"https://news.ycombinator.com/item?id=50471963"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"cveseverityandexploitprediction/securebert20codevulnerabilitydetection": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"solarpvandhomeenergyforecasting/moirai20small": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyimagebackbonesandzeroshot/resnet18andclassiccnnstimmtorchvision": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"coreneuralnetworkarchitecturesmlpcnnlstmtransformerautoencoder/mixtureofexperts": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50679408"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"bookandlongdocumentsummarisation/qwen330ba3binstruct2507q4km": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48566516",
+"https://news.ycombinator.com/item?id=46537097",
+"https://news.ycombinator.com/item?id=46522661"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"deeplearningframeworkspytorchtensorflowjaxkerasmlx/paddlepaddle": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49421763",
+"https://news.ycombinator.com/item?id=48830200"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"toolandskillretrievalforagents/infretrieverv115btool": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"textgenerationevaluationmetricsrougebertscoresarieassetextstat/alignscore": {
+"rules": 2,
+"links": [
+"https://github.com/yuh-zha/AlignScore/issues/12",
+"https://github.com/yuh-zha/AlignScore/issues/23",
+"https://github.com/yuh-zha/AlignScore/issues/8",
+"https://github.com/yuh-zha/AlignScore/issues/17",
+"https://github.com/yuh-zha/AlignScore/issues/15"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"topicmodelling/model2vecpotionbase8m": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44023356",
+"https://news.ycombinator.com/item?id=47203790"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"decisionpickoneofnencoders/zeroshotnliclassifiersdebertav3zeroshotmodernbertzeroshotbartmnli": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"answerverifiersandprocessrewardmodelsmathverifygeneralverifiersteplevelprms/xverify05bto32b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallmathreasoners/qwen359bthinking": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50604696",
+"https://news.ycombinator.com/item?id=50514378",
+"https://news.ycombinator.com/item?id=50493666",
+"https://news.ycombinator.com/item?id=50443570"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"subtitlegeneration/parakeettdt06bv3": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50568802",
+"https://news.ycombinator.com/item?id=50074285"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"causaldiscoverylearningcauseandeffectgraphsfromdata/causaldiscoverytoolbox": {
+"rules": 2,
+"links": [
+"https://github.com/FenTechSolutions/CausalDiscoveryToolbox/issues/70",
+"https://github.com/FenTechSolutions/CausalDiscoveryToolbox/issues/64",
+"https://github.com/FenTechSolutions/CausalDiscoveryToolbox/issues/82",
+"https://github.com/FenTechSolutions/CausalDiscoveryToolbox/issues/44",
+"https://github.com/FenTechSolutions/CausalDiscoveryToolbox/issues/120"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"semanticchunkingforsearch/chonky": {
+"rules": 2,
+"links": [
+"https://github.com/mirth/chonky/pull/3"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"virtualtryoncatvtonidmvtonclass/qwenimageedittryonlorafoxbazealpha": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"speechtotextofflinetranscription/whisperlargev3turbo": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50034097",
+"https://news.ycombinator.com/item?id=48536021"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"localdiffusionandvideogenerationruntimesandoffloadstablediffusioncppmfluxnunchakuwan2gpcomfyuioffload/wan22t2vi2va14bq80gguftwoexperts": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"texttospeech/indicparlertts": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"modelscope/zimageturbo": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50081234"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"classicocrengines/gotocr20": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"textto3d/qwen354b3dcoderccore": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"threatintelextractionsecuritynerandattckmapping/securebertv1andsecurebert": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyspeechrecognitioncpuphone/nemotron35asrstreaming06b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50532784"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytrainabletexttoimage/sdturbosdxlturbo": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworklibrariesandtoolkits/tensorflowgnn": {
+"rules": 2,
+"links": [
+"https://github.com/tensorflow/gnn/issues/7",
+"https://github.com/tensorflow/gnn/issues/24",
+"https://github.com/tensorflow/gnn/issues/5",
+"https://news.ycombinator.com/item?id=29270836"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"causaldiscoverylearningcauseandeffectgraphsfromdata/notears": {
+"rules": 2,
+"links": [
+"https://github.com/xunzheng/notears/issues/3",
+"https://github.com/xunzheng/notears/issues/5",
+"https://github.com/xunzheng/notears/issues/6",
+"https://github.com/xunzheng/notears/issues/7",
+"https://github.com/xunzheng/notears/issues/8"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"languagespecificretrievalmodels/userbgem3andbertarubertminifrida": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"huggingfacehub/msmarcominilml6v2crossencoder": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"musicandaudioembeddingssimilarity/audiospectrogramtransformerast": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"picostorymodels10m/tinystoriesinstruct1m3m8m28m33m": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"coreneuralnetworkarchitecturesmlpcnnlstmtransformerautoencoder/diffusionmodel": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"pixelartandsprites/pixelartxllora": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=39476043"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"neuralaudiocodecsandvocoders/mossaudiotokenizernanoandfull": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"desktopdictationapps/parakeettdt06bv3asdictationengine": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50568802",
+"https://news.ycombinator.com/item?id=50074285",
+"https://news.ycombinator.com/item?id=50015975"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"documentmanagementaipaperlesspipelines/qwen359b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50604696",
+"https://news.ycombinator.com/item?id=50514378"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytexttospeech/dia16b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=43766084",
+"https://news.ycombinator.com/item?id=43758250"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tabularfoundationmodels/tabiclv1v2": {
+"rules": 2,
+"links": [
+"https://github.com/soda-inria/tabicl/pull/179",
+"https://github.com/soda-inria/tabicl/pull/144",
+"https://github.com/soda-inria/tabicl/pull/173"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"promptinjectiondetection/mmbert32kjailbreakdetectorvllmsemanticrouter": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"photogrammetryphotosto3d/pi3": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"guiactionandcomputeruseagentmodelsuitarsfaraholouivenusmaiui/holo427bq4km": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"bookandlongdocumentsummarisation/qwen3535ba3bq4km": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49918498",
+"https://news.ycombinator.com/item?id=49483277"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"summarization/qwen34binstruct2507": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49918498",
+"https://news.ycombinator.com/item?id=44816148",
+"https://news.ycombinator.com/item?id=48518769",
+"https://news.ycombinator.com/item?id=47295692"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"theoremprovinglean4/kiminaautoformalizer7b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageeditingandinpainting/qwenimageedit2509q80gguf": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dhumanposemeshrecoveryandmarkerlessmotioncapture/4dhumanshmr20": {
+"rules": 2,
+"links": [
+"https://github.com/shubham-goel/4D-Humans/issues/33",
+"https://github.com/shubham-goel/4D-Humans/issues/55",
+"https://github.com/shubham-goel/4D-Humans/issues/21",
+"https://github.com/shubham-goel/4D-Humans/issues/14",
+"https://github.com/shubham-goel/4D-Humans/issues/140"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"socalerttriage/securebert20basenerbiencodercrossencoder": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"backgroundremovalandmatting/rmbg20": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"conditioningadapterscontrolnetipadaptert2iadapterposeanddepthcontrol/ipadapter": {
+"rules": 2,
+"links": [
+"https://github.com/tencent-ailab/IP-Adapter/issues/255",
+"https://github.com/tencent-ailab/IP-Adapter/issues/187",
+"https://github.com/tencent-ailab/IP-Adapter/issues/140"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"treatmenteffectsandquasiexperimentsgrfmatchitcausalimpactsyntheticcontrol/sensemakr": {
+"rules": 2,
+"links": [
+"https://github.com/carloscinelli/sensemakr/issues/8",
+"https://github.com/carloscinelli/sensemakr/pull/53",
+"https://github.com/carloscinelli/sensemakr/issues/3",
+"https://github.com/carloscinelli/sensemakr/issues/51",
+"https://github.com/carloscinelli/sensemakr/issues/14"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"soundeventtagging/astaudiospectrogramtransformer": {
+"rules": 2,
+"links": [
+"https://github.com/YuanGongND/ast/issues/62",
+"https://github.com/YuanGongND/ast/issues/84",
+"https://github.com/YuanGongND/ast/issues/91"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"rerankers/mxbairerankxsmallv1": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytrainabletexttoimage/sana15sana16b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"audiodeepfakeandaimusicdetection/communitywav2vec2andastdeepfakeclassifiersmelodymachinemothecreator": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"alternativearchitecturescontinuoustimespikingstatespaceandliquidnetworks/diffrax": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=42669775",
+"https://news.ycombinator.com/item?id=41525716"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallaudiollmsandspeechtospeech/gemma4e2be4baudioinput": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49329901",
+"https://news.ycombinator.com/item?id=49017798",
+"https://news.ycombinator.com/item?id=48816443"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinylanguagemodels100600m/qwen317b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48619045"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinysuperresolution/realesrgancompactmodelsrealesrgeneralx4v3realesranimevideov3": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"hashembeddings/glove6bquantizedneuml": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"alternativearchitecturescontinuoustimespikingstatespaceandliquidnetworks/rwkv": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50660049",
+"https://news.ycombinator.com/item?id=50334451",
+"https://news.ycombinator.com/item?id=49270667"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multilingualsmallchat/inkling2minigsqrcogguf": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinylanguagemodels100600m/smollm217binstruct": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=42344779",
+"https://news.ycombinator.com/item?id=42040965",
+"https://news.ycombinator.com/item?id=42025143"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"blenderbpyand3dscriptingcoders/wvyblender5m": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"summarization/smollm33b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46351354",
+"https://news.ycombinator.com/item?id=44507822",
+"https://news.ycombinator.com/item?id=44504715"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"shelfpricetagandnutritionlabelextraction/qwen3vl2b4bandsimilarsmallvlmsforlabels": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"schemadrivenstructuredinformationextraction/glinerv1family": {
+"rules": 2,
+"links": [
+"https://github.com/urchade/GLiNER/issues/54",
+"https://github.com/urchade/GLiNER/issues/184"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageto3dsingleobject/hunyuan3d21shapetexture": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"identitypreservingportraits/flux1kontextdev": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44507671",
+"https://news.ycombinator.com/item?id=44388441"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"dictationtranscriptcleanupandrewritemodels/s1mini": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49471673"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"opticalmusicrecognitionsheetmusictomusicxml/rokotomr2b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyjailbreakguardclassifiers/unitarytoxicbert": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"texttoimagegeneral/flux1devbf16transformer": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"neuralnetworktrainingtoolkitslightningflaxoptaxeinops/huggingfaceaccelerate": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47090517",
+"https://news.ycombinator.com/item?id=42131340"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"languagespecificretrievalmodels/vietnamesedocumentembedding": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"biosignalssleepecgppg/revebase69mlarge390m": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanomalydetectionforindustrialinspectionanomalibpatchcorepadimefficientadwinclip/anomalyclip": {
+"rules": 2,
+"links": [
+"https://github.com/zqhang/AnomalyCLIP/issues/16",
+"https://github.com/zqhang/AnomalyCLIP/issues/36",
+"https://github.com/zqhang/AnomalyCLIP/issues/82",
+"https://github.com/zqhang/AnomalyCLIP/issues/15"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytitlegeneration/t5articleandabstracttitlegenerators": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"financellms/ovhaillmqwenopenfinancer8bandllamaopenfinance8b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"coreneuralnetworkarchitecturesmlpcnnlstmtransformerautoencoder/variationalautoencodervae": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47553809",
+"https://news.ycombinator.com/item?id=47473106"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"threatintelextractionsecuritynerandattckmapping/secbertandsecroberta": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallvisionlanguagemodelsimagechat/qwen3508band2b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49885809"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nvidiangcrivatao/nemotron35bolte4b4gbandnemotron3nano4b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"qualcommaihub/mediapipemodelportsonaihubfacehandposeselfiesegmentation": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ondevicetranslation/seamlessm4tv2largespeechandtexttranslation": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=40752351"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworkarchitecturesgcngraphsagegatginmessagepassing/heterogeneousgraphtransformerhgt": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"meetingtranscriptionandnotesappsdiarizationplusasrplussummaryincludinglfm2transcriptstylemodels/mosstranscribediarize": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48898868",
+"https://news.ycombinator.com/item?id=48895704"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"lmstudiocatalog/qwen352b4b9binlmstudio": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48873369"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"kidssafetextfiltering/wildguard7b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"openvocabularydetection/owlv2andowlvit": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"promptcompressionandcontextpruning/xprovencexprovencererankerbgem3v2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"openvocabularydetection/mirage": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"encoderbasemodels/xlmrobertabase": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=26361210",
+"https://news.ycombinator.com/item?id=35985960",
+"https://news.ycombinator.com/item?id=25989590"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"exerciseposeandrepcounting/ultralyticsyoloposeyolo11andyolo26withaigymrepcounting": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytitlegeneration/summarizationbasedheadlinemodelspegasusxsumbartxsumfalconsaitextsummarization": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"zeroshotimageclassificationandimagesearchclip/qwen3vlembedding2b8bandreranker": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"dnarnaandgenomiclanguagemodels/gpn": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworklibrariesandtoolkits/torchdrug": {
+"rules": 2,
+"links": [
+"https://github.com/DeepGraphLearning/torchdrug/issues/8",
+"https://github.com/DeepGraphLearning/torchdrug/issues/116",
+"https://github.com/DeepGraphLearning/torchdrug/issues/131",
+"https://github.com/DeepGraphLearning/torchdrug/issues/191",
+"https://github.com/DeepGraphLearning/torchdrug/issues/48"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"identitypreservingportraits/qwenimageedit2511": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49023998",
+"https://news.ycombinator.com/item?id=46047753"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallaudiollmsandspeechtospeech/phi4multimodalinstruct": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyaudioeventtagginganddenoise/audiospectrogramtransformerastaudioset": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"pixelartandsprites/pixelartspriteloraforflux2klein4blimbicnation": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"metricdepthestimation/depthpro2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"toolandskillretrievalforagents/skillvenusembedding06b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"treatmenteffectsandquasiexperimentsgrfmatchitcausalimpactsyntheticcontrol/zepid": {
+"rules": 2,
+"links": [
+"https://github.com/pzivich/zEpid/issues/101",
+"https://github.com/pzivich/zEpid/pull/131"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"clinicalandbiomedicaltextnlpincludingdeidentification/medgemma27btextitq4km": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"cveseverityandexploitprediction/vlaiseverityclassifiercircl": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"cheminformaticstoolkits/chemberta": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=39326176",
+"https://github.com/seyonechithrananda/bert-loves-chemistry/issues/60"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"treatmenteffectsandquasiexperimentsgrfmatchitcausalimpactsyntheticcontrol/matchit": {
+"rules": 2,
+"links": [
+"https://github.com/kosukeimai/MatchIt/issues/163",
+"https://github.com/kosukeimai/MatchIt/issues/185",
+"https://github.com/kosukeimai/MatchIt/issues/184",
+"https://github.com/kosukeimai/MatchIt/issues/128"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"shelfpricetagandnutritionlabelextraction/qwen3vl32binstructq4km": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"desktopdictationapps/coheretranscribe032026": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47591143",
+"https://news.ycombinator.com/item?id=48897176",
+"https://news.ycombinator.com/item?id=47789836"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"sarimageryanalysisandshipdetection/sarclip": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualdocumentretrieval/vdr2bmultiv1anddseqwen22b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"clinicalandbiomedicaltextnlpincludingdeidentification/openmednermodelsdiseasechemicalpharmaanatomyoncologygenomicandmore": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"zeroshotimageclassificationandimagesearchclip/marqofashionsiglipandfashionclip": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"qualcommaihub/ocrtranslationandembeddingsonaihubeasyocrtrocropusmtpairsminilmv2openaiclipsiglip2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"toolfunctioncallingsmallllms/gemma426ba4bitudq4km": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagetovideo/scail2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"falldetection/humanfalldetectionopenpifpaflstm": {
+"rules": 2,
+"links": [
+"https://github.com/taufeeque9/HumanFallDetection/issues/13",
+"https://github.com/taufeeque9/HumanFallDetection/issues/9",
+"https://github.com/taufeeque9/HumanFallDetection/issues/6",
+"https://github.com/taufeeque9/HumanFallDetection/issues/20",
+"https://github.com/taufeeque9/HumanFallDetection/issues/15"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"deeplearningframeworkspytorchtensorflowjaxkerasmlx/jax": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageandvideodeepfakedetection/aide": {
+"rules": 2,
+"links": [
+"https://github.com/shilinyan99/AIDE/issues/24",
+"https://github.com/shilinyan99/AIDE/issues/8",
+"https://github.com/shilinyan99/AIDE/issues/1"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiobjecttrackingdetectoragnosticsortfamilybytetrackboxmotnorfairroboflowtrackers/samurai": {
+"rules": 2,
+"links": [
+"https://github.com/yangchris11/samurai/issues/3",
+"https://github.com/yangchris11/samurai/issues/105",
+"https://github.com/yangchris11/samurai/issues/94",
+"https://github.com/yangchris11/samurai/issues/32"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"embodiedreasoningdroneanddrivingscenevlmsrobobrainrynnbrainuavvlms/unifolmer14b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"landcoverfloodandchangedetectionfromsatelliteimagery/segformerlandcoverfinetunesdeepglobelovedaopenearthmap": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"huggingfacehub/chronos2": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46375288"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"sentimentandemotionclassification/financialsentimentalternativesfintwitbertdistilrobertafinancialnews": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoeditinginpaintingandcameraredirection/wan22vacefuna14b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"taskdistilledspecialistsmalllmsteachertostudentsingletask270m4bmodels/lfm2350mextract": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"backgroundtaskmodelsforchatapps/granite40microandhtiny": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"earthobservationfoundationmodels/dinov3satellitebackbonessat493m": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"legaltextmodels/inlegalbertandincaselawbert": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"voicecloningandexpressivespeech/sesamecsm1b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=43758257",
+"https://news.ycombinator.com/item?id=43754670"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiview3dreconstruction/pi3picubed": {
+"rules": 2,
+"links": [
+"https://github.com/yyfz/Pi3/issues/16",
+"https://github.com/yyfz/Pi3/issues/60",
+"https://github.com/yyfz/Pi3/issues/90"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"zeroshotandfewshottextclassification/gliner25multi": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"bookmarkandnoteautotagging/wd14taggerswdswinv2wdeva02largewdvitv3": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"worldmodelsandinteractivevideo/matrixgame30basemodelbf16textencoderoffloaded": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"namedentityandrelationextraction/xlmrobertalargenerhrlandwikineural": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"timeseriesfoundationmodelszeroshotforecasting/moirai20small": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyrerankers/gtererankermodernbertbase": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"claimextraction/sami92xlmrlargeclaimdetection": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworkarchitecturesgcngraphsagegatginmessagepassing/messagepassingneuralnetworkmpnn": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerecognitionandclustering/insightfaceantelopev2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"deeplearningframeworkspytorchtensorflowjaxkerasmlx/keras": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=9532873"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videotovideoandvideoupscaling/openh3regenerate2k": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoquestionansweringsmallvideollms/qwen3635ba3bq4kmmoe": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50757521",
+"https://news.ycombinator.com/item?id=50589356"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageeditingandinpainting/qwenimageeditmultipleanglesrelighttextureapplyloras": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"medicalimagingzeroshot/medgemma27bmultimodalq4kmmmproj": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"lowresourceanddialectspeechrecognition/kotobawhisperv2xjapanese": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"treatmenteffectsandquasiexperimentsgrfmatchitcausalimpactsyntheticcontrol/tfcausalimpact": {
+"rules": 2,
+"links": [
+"https://github.com/WillianFuks/tfcausalimpact/issues/98",
+"https://github.com/WillianFuks/tfcausalimpact/issues/55",
+"https://github.com/WillianFuks/tfcausalimpact/issues/21"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"aitextslopdetection/superannotateaidetector": {
+"rules": 2,
+"links": [
+"https://github.com/superannotateai/generated_text_detector/issues/2"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"hashembeddings/sentencetransformersstaticembeddingmodels": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"bookmarkandnoteautotagging/bartlargemnlianddebertav3zeroshotclassifiers": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"huggingfacehub/allminilml6v2": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49886037",
+"https://news.ycombinator.com/item?id=49833068"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"generatedimagepreferenceandrewardscorerspickscoreimagerewardhps/cafeaestheticandaestheticshadow": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"songgenerationwithvocals/songgenerationv2levomediumlarge": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ondevicetranslation/translategemma4band12b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49311345",
+"https://news.ycombinator.com/item?id=47585755"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"extractivequestionansweringlegacy/xlmrobertabasesquad2andlarge": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"entitylinkingandknowledgegraphtripleextraction/triplex": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyspeechrecognitioncpuphone/voxtralmini4brealtime": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50170351",
+"https://news.ycombinator.com/item?id=50178093"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"sparseretrievalencoders/spladeppenv2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"neuralnetworktrainingtoolkitslightningflaxoptaxeinops/composer": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworklibrariesandtoolkits/spektral": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=25515188",
+"https://news.ycombinator.com/item?id=19730607",
+"https://github.com/danielegrattarola/spektral/issues/42"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"namedentityandrelationextraction/nvidiaglinerpii": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"localvlmruntimesandimagetokenbudgetingmmprojubatchvisionflags/gemma426ba4bitudq4kmgguf": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"robotvisionlanguageactionpolicies/minicpmrobotmanipminicpmrobottrack": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"semanticandpanopticsegmentation/rfdetrseg": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45988930",
+"https://github.com/roboflow/rf-detr/pull/539"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"machinetranslation/seamlessm4tv2large": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=40752351"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dprintfailuredetection/forgetti": {
+"rules": 2,
+"links": [
+"https://github.com/willuhmjs/forgetti/issues/1",
+"https://github.com/willuhmjs/forgetti/issues/12"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"textembeddings/graniteembeddingenglishr2smallenglishr2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"texttosql/omnisql32bq4km": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"texttosql/qwen3coder30ba3binstructq4km": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50181243",
+"https://news.ycombinator.com/item?id=50178271",
+"https://news.ycombinator.com/item?id=49918498",
+"https://news.ycombinator.com/item?id=48522459"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"localvlmruntimesandimagetokenbudgetingmmprojubatchvisionflags/gemma431bitq4kmgguf": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"loopsandsamples/riffusion": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47837943",
+"https://news.ycombinator.com/item?id=45731761",
+"https://news.ycombinator.com/item?id=49986760"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"promptinjectiondetection/wolfdefenderedgesmallbase": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"summarization/lfm2512binstructandlfm25350m230m": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48545654",
+"https://news.ycombinator.com/item?id=46685081"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"promptinjectiondetection/promptinjectionsentinelqualifireroguesecurity": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"kidssafetextfiltering/ruberttinytoxicity": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"judgesandrewardmodels/glider": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualdocumentretrieval/colnomicembedmultimodal3b7b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ruleandtemplateintentenginesforvoiceandcommandcontrolhassilrhinogrammars/snipsnlu": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=18553298",
+"https://news.ycombinator.com/item?id=17883568",
+"https://news.ycombinator.com/item?id=17704628",
+"https://news.ycombinator.com/item?id=17180223",
+"https://news.ycombinator.com/item?id=16696090",
+"https://github.com/snipsco/snips-nlu/pull/13"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyrerankers/hsrerank1": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"legalllms/saullm7binstruct": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworklibrariesandtoolkits/opengraphbenchmarkogb": {
+"rules": 2,
+"links": [
+"https://github.com/snap-stanford/ogb/issues/73",
+"https://github.com/snap-stanford/ogb/issues/92",
+"https://github.com/snap-stanford/ogb/pull/421",
+"https://news.ycombinator.com/item?id=28072825"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoeditinginpaintingandcameraredirection/wan22vacefuna14bfp8gguf": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"browserruntimeswebllmtransformersjslitertlm/xenovaallminilml6v2onnx": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiplechoiceandfillmaskberteratasks/xlmrobertabaselarge": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=35985960"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"machinetranslation/madlad4003b7b10bmt": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=40133979",
+"https://news.ycombinator.com/item?id=38717319",
+"https://news.ycombinator.com/item?id=44380230"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallmathreasoners/qwen34bthinking2507": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44865355"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"semanticchunkingforsearch/wtpsplitsatandwtp": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=43673879",
+"https://news.ycombinator.com/item?id=43671297",
+"https://github.com/segment-any-text/wtpsplit/issues/26",
+"https://github.com/segment-any-text/wtpsplit/issues/130"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"textembeddings/snowflakearcticembedlv20": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keywordandkeyphraseextraction/ml6teamkeyphraseextractionkbirinspec": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"2dtostereo3dvideo/stereospace": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"neuralstyletransfer/magentaarbitraryimagestylization": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"qualcommaihub/posefaceandfeaturematchingonaihubrtmposemovenethrnetlitehrneteyegazesuperpointlightglue": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"deeplearningframeworkspytorchtensorflowjaxkerasmlx/tensorflow": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50749536",
+"https://news.ycombinator.com/item?id=50743081",
+"https://news.ycombinator.com/item?id=50742758"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"transliterationromanisationanddiacriticrestoration/dictabertlargecharmenaked": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagedenoiseandlowlightenhancement/restormer": {
+"rules": 2,
+"links": [
+"https://github.com/swz30/Restormer/issues/97",
+"https://github.com/swz30/Restormer/issues/90",
+"https://github.com/swz30/Restormer/issues/92",
+"https://github.com/swz30/Restormer/issues/33",
+"https://github.com/swz30/Restormer/issues/121"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworklibrariesandtoolkits/graphscope": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=41119519",
+"https://news.ycombinator.com/item?id=35957347",
+"https://news.ycombinator.com/item?id=29459741"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageupscalingsuperresolution/seedvr27bfp16": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"subtitlegeneration/qwen3asr17band06b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50013705",
+"https://news.ycombinator.com/item?id=50373463",
+"https://news.ycombinator.com/item?id=49705783"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"alternativearchitecturescontinuoustimespikingstatespaceandliquidnetworks/norse": {
+"rules": 2,
+"links": [
+"https://github.com/norse/norse/pull/133",
+"https://github.com/norse/norse/pull/178",
+"https://github.com/norse/norse/pull/106"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"fillinthemiddlecodecompletion/qwen3coder30ba3binstruct": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50181243",
+"https://news.ycombinator.com/item?id=49918498",
+"https://news.ycombinator.com/item?id=50178271"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyrerankers/msmarcominilml6v2l4l2andtinybertl2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"aestheticscoringandphotoculling/clipvitb32aestheticpredictorlitert": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworklibrariesandtoolkits/cogdl": {
+"rules": 2,
+"links": [
+"https://github.com/THUDM/CogDL/issues/241",
+"https://github.com/THUDM/CogDL/issues/396",
+"https://github.com/THUDM/CogDL/issues/366",
+"https://github.com/THUDM/CogDL/issues/339"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"timeseriesfoundationmodelszeroshotforecasting/moment": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"texttomidiandsymbolicmusic/moonbeammidifoundationmodel": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"subtitletranslationandmatching/nllb200distilled600m": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48903099",
+"https://news.ycombinator.com/item?id=44384757"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"featurematching/xfeatacceleratedfeatures": {
+"rules": 2,
+"links": [
+"https://github.com/verlab/accelerated_features/issues/34",
+"https://github.com/verlab/accelerated_features/issues/32",
+"https://github.com/verlab/accelerated_features/pull/5",
+"https://github.com/verlab/accelerated_features/issues/100"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"alternativearchitecturescontinuoustimespikingstatespaceandliquidnetworks/mambastatespacemodels": {
+"rules": 2,
+"links": [
+"https://github.com/state-spaces/mamba/issues/55",
+"https://github.com/state-spaces/mamba/issues/169"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"graphneuralnetworkarchitecturesgcngraphsagegatginmessagepassing/graphisomorphismnetworkgin": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"spellingandgrammarchecking/flant5largegrammarsynthesisandbasesmallxl": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"treatmenteffectsandquasiexperimentsgrfmatchitcausalimpactsyntheticcontrol/causalimpact": {
+"rules": 2,
+"links": [
+"https://github.com/google/CausalImpact/issues/22",
+"https://github.com/google/CausalImpact/issues/32",
+"https://github.com/google/CausalImpact/issues/11",
+"https://github.com/google/CausalImpact/pull/29"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tutoringandquestiongeneration/qwen3527bq4km": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50343478",
+"https://news.ycombinator.com/item?id=49165158"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"summarization/gemma3270mandt5gemma2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"hallucinationandgroundingchecks/tamarillogroundednessguardtinysmallbase": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"coreneuralnetworkarchitecturesmlpcnnlstmtransformerautoencoder/convolutionalneuralnetworkcnn": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=9973006",
+"https://news.ycombinator.com/item?id=9960015",
+"https://news.ycombinator.com/item?id=9952991",
+"https://news.ycombinator.com/item?id=9951902",
+"https://news.ycombinator.com/item?id=9916748"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagetexttranslationtranslatetextinsideimagestranslategemmahymt3/qwen3vl32binstructq4km": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinylanguagemodels100600m/smollm2135m360m": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=43716768"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"textembeddings/multilinguale5smallbaselarge": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"eegandbraincomputerinterfacemodels/otherbraindecodehostedeegfoundationmodelsbrainbertdiverduinbrantbaristaeegdinoneurorvq": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"solarpvandhomeenergyforecasting/totodatadog": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiview3dreconstruction/lingbotmap": {
+"rules": 2,
+"links": [
+"https://github.com/Robbyant/lingbot-map/issues/27",
+"https://github.com/Robbyant/lingbot-map/issues/60",
+"https://github.com/Robbyant/lingbot-map/issues/78",
+"https://github.com/Robbyant/lingbot-map/issues/99"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"alternativearchitecturescontinuoustimespikingstatespaceandliquidnetworks/ncpsliquidandclosedformnetworks": {
+"rules": 2,
+"links": [
+"https://github.com/mlech26l/ncps/issues/38",
+"https://github.com/mlech26l/ncps/issues/29",
+"https://github.com/mlech26l/ncps/issues/21",
+"https://github.com/mlech26l/ncps/issues/64"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"summarization/qwen35smallinstruct08b2b4b9b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keypointandposeestimation/vitpose": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49702489"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallmathreasoners/qwen354bthinking": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50501942"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyjailbreakguardclassifiers/shieldgemma2b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyspeechrecognitioncpuphone/whisperlargev3turbo": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50034097",
+"https://news.ycombinator.com/item?id=50015742",
+"https://news.ycombinator.com/item?id=48536021"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"speculativedecodingdrafters/lfm25dsparksidecars12b26b8ba1b24ba2b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"musicstemseparation/samaudiotextpromptedseparation": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47500177"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytexttospeech/f5tts": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50069868",
+"https://news.ycombinator.com/item?id=48663553"
+],
+"checked": "2026-12-04",
+"by": "claude-haiku-5-5/b39b302b"
+}
+}

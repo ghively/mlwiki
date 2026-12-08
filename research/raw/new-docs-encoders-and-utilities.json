@@ -1,0 +1,1867 @@
+{
+ "chunk": "new-docs-encoders-and-utilities",
+ "family": "Documents & text",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Encoder base models",
+   "does": "Encoder-only (BERT-style) transformers that you fine-tune for classification, tagging, retrieval and reranking, instead of prompting a large generative model.",
+   "uses": [
+    "text classification and intent routing",
+    "named-entity recognition and token tagging",
+    "embedding and reranker backbones",
+    "guardrail and fact-check classifiers",
+    "low-resource and regional-language NLP"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "BERT, RoBERTa, DistilBERT and DeBERTa-v3 are still the default fine-tuning bases and are by far the most downloaded, but a 'modern encoder' generation arrived from late 2024: ModernBERT (long context, RoPE, alternating local/global attention), then Ettin (paired encoder/decoder suite at six sizes, 17M to 1B), EuroBERT (15 European and major world languages), NeoBERT (English, deeper-narrower design) and mmBERT (1800+ languages, small and base). Most of these are MIT or Apache-2.0 and fit comfortably on a consumer GPU or even CPU for inference. Regional and domain spin-offs follow the ModernBERT recipe (Japanese, German, French, clinical). Older regional families (AfroXLMR for African languages, IndicBERT v2 for Indian languages) remain the practical choice where the new multilingual models are not proven yet. Open problems: the new models often need flash-attention or trust_remote_code to behave, long-context training/resume tooling is rough, and for structured tasks like NER and POS tagging the new multilingual encoders are described by their own authors as roughly on par with XLM-R rather than clearly better.",
+   "entries": [
+    {
+     "name": "ModernBERT (base, large)",
+     "org": "Answer.AI, LightOn and collaborators",
+     "kind": "neural-model",
+     "params": "149M (base), 395M (large)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "active",
+     "does": "English-and-code encoder with 8,192-token native context, rotary position embeddings, alternating local/global attention and unpadding, meant as a drop-in replacement for BERT-style backbones.",
+     "good_at": "Long documents, retrieval/reranking backbones, classification and entity extraction after fine-tuning; efficient on modest GPUs.",
+     "weak_at": "Out of the box it only fills masked words, so it must be fine-tuned; English and code only; best speed needs Flash Attention 2 on a supporting GPU.",
+     "people_say": "The release blog pitches it as a slot-in BERT replacement and says you must fine-tune it for downstream tasks. In the training repo's issues, people doing continued pretraining report that resuming is painful (dataloader 'spinning' on resume took many hours for one user) and the maintainers point big pretraining jobs to the training repo.",
+     "links": {
+      "hf": "https://huggingface.co/answerdotai/ModernBERT-base",
+      "repo": "https://github.com/AnswerDotAI/ModernBERT",
+      "paper": "https://arxiv.org/abs/2412.13663",
+      "home": "https://huggingface.co/blog/modernbert"
+     },
+     "community_links": [
+      "https://github.com/AnswerDotAI/ModernBERT/issues/246",
+      "https://github.com/AnswerDotAI/ModernBERT/issues/245"
+     ]
+    },
+    {
+     "name": "mmBERT (small, base)",
+     "org": "Johns Hopkins CLSP",
+     "kind": "neural-model",
+     "params": "140M (small), 307M (base) total",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Massively multilingual ModernBERT-architecture encoder trained over three phases with annealed language learning, adding languages progressively up to more than 1,800 and extending context to 8,192 tokens.",
+     "good_at": "Fine-tuning for classification, retrieval and reranking in many languages, including low-resource ones; faster and longer-context than XLM-R.",
+     "weak_at": "On structured tasks such as NER and POS tagging the authors say it is about the same as XLM-R, likely due to tokenizer differences; fine-tuning can silently fail without the right attention backend.",
+     "people_say": "A user whose classification run stalled at chance level asked for official fine-tuning recipes; the authors suggested the attention backend and a specific flash-attention install, and pointed to the ModernBERT and Ettin repos for continued pretraining. Community fine-tunes already exist for NER, intent and jailbreak classification and hallucination detection.",
+     "links": {
+      "hf": "https://huggingface.co/jhu-clsp/mmBERT-base",
+      "repo": "https://github.com/JHU-CLSP/mmBERT",
+      "paper": "https://arxiv.org/abs/2509.06888",
+      "home": "https://huggingface.co/blog/mmbert"
+     },
+     "community_links": [
+      "https://huggingface.co/jhu-clsp/mmBERT-base/discussions/11"
+     ]
+    },
+    {
+     "name": "Ettin encoders (17M to 1B)",
+     "org": "Johns Hopkins CLSP",
+     "kind": "neural-model",
+     "params": "17M, 32M, 68M, 150M, 400M, 1B",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "active",
+     "does": "A suite of English encoders and matching decoders trained with identical data, architecture and recipe (ModernBERT-style) so you can compare architectures fairly; the six encoder sizes cover tiny to 1B.",
+     "good_at": "Picking exactly the size you need for classification, embedding or reranker fine-tuning; open training data and intermediate checkpoints; tiny 17M and 32M sizes for CPU or edge.",
+     "weak_at": "English only; smaller community and tooling than ModernBERT or BERT; the model card's own claims of beating ModernBERT come from the authors.",
+     "people_say": "Used by others as a base for rerankers and embedding models (cross-encoder rerankers at 17M, 32M and 68M exist on the Hub). ModernBERT maintainers reference Ettin's pre-chunking data preparation when explaining how they trained.",
+     "links": {
+      "hf": "https://huggingface.co/jhu-clsp/ettin-encoder-150m",
+      "repo": "https://github.com/JHU-CLSP/ettin-encoder-vs-decoder",
+      "paper": "https://arxiv.org/abs/2507.11412"
+     },
+     "community_links": [
+      "https://github.com/AnswerDotAI/ModernBERT/issues/248"
+     ]
+    },
+    {
+     "name": "EuroBERT (210m, 610m, 2.1B)",
+     "org": "EuroBERT consortium (Nicolas-BZRD et al.)",
+     "kind": "neural-model",
+     "params": "210M, 610M, 2.1B (counts include embeddings; the 210m page shows 310M)",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (model weights; the GitHub repo licence is not machine-detected)",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Multilingual encoder for 15 languages (English, French, German, Spanish, Chinese, Italian, Russian, Polish, Portuguese, Japanese, Vietnamese, Dutch, Arabic, Turkish, Hindi) plus maths and code, up to 8,192 tokens.",
+     "good_at": "Retrieval, classification and regression in major European and world languages, long inputs.",
+     "weak_at": "Needs trust_remote_code; only 15 languages; the Hub parameter count differs from the model name, which confuses people.",
+     "people_say": "A user asked why the 210m page lists 310M parameters; a maintainer replied the count includes embeddings and head, and the non-embedding part is roughly 110M. Other threads ask for ONNX versions and QA/token-classification heads, suggesting people want easier downstream use.",
+     "links": {
+      "hf": "https://huggingface.co/EuroBERT/EuroBERT-210m",
+      "repo": "https://github.com/Nicolas-BZRD/EuroBERT",
+      "paper": "https://arxiv.org/abs/2503.05500"
+     },
+     "community_links": [
+      "https://huggingface.co/EuroBERT/EuroBERT-210m/discussions/23"
+     ]
+    },
+    {
+     "name": "NeoBERT",
+     "org": "Chandar Lab (Mila / Polytechnique Montreal)",
+     "kind": "neural-model",
+     "params": "245M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "English encoder pretrained from scratch on RefinedWeb with a modern architecture, positioned as a plug-and-play replacement for base-size encoders with a longer context window.",
+     "good_at": "Embedding and fine-tuning experiments at base size; used as a base for rerankers and NER experiments.",
+     "weak_at": "Requires trust_remote_code and xformers (plus flash-attn for unpadding); fewer integrations than ModernBERT; English only.",
+     "people_say": "Hub discussions are mostly integration fixes: missing sequence-classification and token-classification heads, gradient-checkpointing support, NaN outputs, and tokenizer unused-token handling.",
+     "links": {
+      "hf": "https://huggingface.co/chandar-lab/NeoBERT",
+      "repo": "https://github.com/chandar-lab/NeoBERT",
+      "paper": "https://arxiv.org/abs/2502.19587"
+     },
+     "community_links": [
+      "https://huggingface.co/chandar-lab/NeoBERT/discussions"
+     ]
+    },
+    {
+     "name": "AfroXLMR (mini, small, base, large)",
+     "org": "Davlan (David Adelani) and Masakhane collaborators",
+     "kind": "neural-model",
+     "params": "118M (mini), 278M (base), 560M (large)",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2022-04",
+     "status": "maintained",
+     "does": "XLM-RoBERTa adapted by multilingual adaptive fine-tuning to 17 African languages plus English, French and Arabic, with several vocabulary-reduced variants.",
+     "good_at": "NER, sentiment and other classification in Hausa, Igbo, Yoruba, Swahili, Amharic, Zulu, Xhosa, Somali and related languages; the base for several MasakhaNER and AfriSenti models.",
+     "weak_at": "Older architecture (512 token context, no long-context tricks); covers about 20 languages, far fewer than newer massive multilingual encoders.",
+     "people_say": "No active forum thread read; the Hub shows steady downloads and many community fine-tunes for African-language NER and sentiment, so it is the common starting point for that niche.",
+     "links": {
+      "hf": "https://huggingface.co/Davlan/afro-xlmr-base"
+     },
+     "community_links": []
+    },
+    {
+     "name": "IndicBERT v2",
+     "org": "AI4Bharat",
+     "kind": "neural-model",
+     "params": "about 278M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2022-11",
+     "status": "maintained",
+     "does": "Multilingual BERT-style encoder pretrained on Indian-language corpora covering 23 Indian languages plus English, with variants trained with extra translation-language-modelling objectives.",
+     "good_at": "Fine-tuning for Indic classification, NER and QA; covers scripts and languages (Assamese, Bodo, Dogri, Konkani, Santali, Manipuri) that general models skip.",
+     "weak_at": "512-token BERT-era design; older than mmBERT and EuroBERT-style recipes; the original v1 ALBERT repo is gated.",
+     "people_say": "A user wants to continue training IndicBERT v2 on languages outside its 24-language list and asked how to set language codes for that. Another reports that access to the monolingual datasets is denied.",
+     "links": {
+      "hf": "https://huggingface.co/ai4bharat/IndicBERTv2-MLM-only",
+      "repo": "https://github.com/AI4Bharat/IndicBERT"
+     },
+     "community_links": [
+      "https://github.com/AI4Bharat/IndicBERT/issues/1",
+      "https://github.com/AI4Bharat/IndicBERT/issues/17"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "XLM-RoBERTa base",
+     "org": "Meta AI (FacebookAI)",
+     "kind": "neural-model",
+     "params": "279M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Multilingual masked-language-model encoder over 100 languages that has been the default multilingual fine-tuning base for years.",
+     "good_at": "Reliable multilingual classification and NER with huge tooling support, ONNX exports and many ready-made fine-tunes.",
+     "weak_at": "512-token context; older training data; much of its parameter budget is a large embedding table.",
+     "people_say": "Practitioners describe it as a solid multilingual base for fine-tuning: one user fine-tunes a multi-task XLM-RoBERTa base on a consumer RTX 2060. Others distill it into much smaller models (including ALBERT-based ones) for syntax tasks like POS tagging and parsing, reporting almost no accuracy loss and fast CPU inference. Its tokenizer is cited as handling many languages more evenly than GPT-style tokenizers, but out of the box for semantic search one user found it far slower than fastText without better results.",
+     "links": {
+      "hf": "https://huggingface.co/FacebookAI/xlm-roberta-base"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=26361210",
+      "https://news.ycombinator.com/item?id=25989590",
+      "https://news.ycombinator.com/item?id=25317634",
+      "https://news.ycombinator.com/item?id=35985960",
+      "https://news.ycombinator.com/item?id=29563538"
+     ],
+     "voices_by": "claude-sonnet-5-5/f6441a07",
+     "voices_checked": "2026-12-05"
+    },
+    {
+     "name": "DeBERTa-v3 (small, base) and mDeBERTa-v3",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "about 140M to 280M depending on variant",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "BERT-family encoder with disentangled attention and ELECTRA-style replaced-token-detection pretraining; mDeBERTa is the multilingual version.",
+     "good_at": "Strong accuracy per parameter on classification and NLI fine-tuning; the long-time Kaggle favourite; heavily used for zero-shot NLI classifiers.",
+     "weak_at": "512-token style context, slower per token than flash-attention-friendly modern encoders, and finicky in half precision.",
+     "people_say": "The ModernBERT blog compares its speed against DeBERTa (claims about twice as fast); practitioners still pick DeBERTa-v3 when accuracy on short text matters more than speed or length.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/deberta-v3-base"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BERT base and DistilBERT",
+     "org": "Google; Hugging Face (DistilBERT)",
+     "kind": "neural-model",
+     "params": "110M (BERT base), 67M (DistilBERT)",
+     "footprint_gb": 0.15,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "superseded",
+     "does": "The original bidirectional encoder and its distilled, smaller and faster version; still the most downloaded encoders on the Hub.",
+     "good_at": "Simple baselines, tiny deployments (DistilBERT), browser or phone inference via ONNX, enormous tooling and tutorials.",
+     "weak_at": "512-token limit, old pretraining data and architecture; newer encoders are meant to replace them.",
+     "people_say": "ModernBERT, Ettin and NeoBERT are all marketed as drop-in replacements for these; their Hub download counts are still far above the newcomers.",
+     "links": {
+      "hf": "https://huggingface.co/google-bert/bert-base-uncased"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RoBERTa base",
+     "org": "Meta AI (FacebookAI)",
+     "kind": "neural-model",
+     "params": "125M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "maintained",
+     "does": "BERT retrained longer on more data with dynamic masking; still a common English base for text classifiers.",
+     "good_at": "Solid English classification and tagging baselines with huge ecosystem support.",
+     "weak_at": "512 tokens; superseded in recipe by modern encoders.",
+     "people_say": "No specific thread read; remains among the most-downloaded encoders on the Hub.",
+     "links": {
+      "hf": "https://huggingface.co/FacebookAI/roberta-base"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ModernBERT-ja (SB Intuitions)",
+     "org": "SB Intuitions",
+     "kind": "neural-model",
+     "params": "130M, 310M (also 30M and 70M variants exist)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "active",
+     "does": "Japanese ModernBERT trained on a Japanese-heavy corpus with long context.",
+     "good_at": "Japanese classification, retrieval and fill-mask fine-tuning.",
+     "weak_at": "Japanese-centric; limited English and code.",
+     "people_say": "Hub downloads show real use (tens of thousands for the 310M model); no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/sbintuitions/modernbert-ja-130m"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ModernGBERT (134M, 1B)",
+     "org": "LSX, University of Wuerzburg",
+     "kind": "neural-model",
+     "params": "134M, 1B",
+     "footprint_gb": 0.35,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "research-only RAIL-M (not an OSI open licence)",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "German ModernBERT-architecture encoders pretrained on German web text with 8,192 context.",
+     "good_at": "German classification and retrieval research.",
+     "weak_at": "Licence blocks commercial use; German only.",
+     "people_say": "No thread read; note the research-only licence before building on it.",
+     "links": {
+      "hf": "https://huggingface.co/LSX-UniWue/ModernGBERT_1B",
+      "paper": "https://arxiv.org/abs/2505.13136"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ModernCamemBERT",
+     "org": "Almanach (Inria)",
+     "kind": "neural-model",
+     "params": "about 136M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "French ModernBERT-style encoder; a downstream NER fine-tune (CATIE-AQ Moderncamembert_4entities) also exists.",
+     "good_at": "French classification and NER.",
+     "weak_at": "French only; small download counts so less proven.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/almanach/moderncamembert-cv2-base"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BioClinical-ModernBERT",
+     "org": "Thomas Sounack et al.",
+     "kind": "neural-model",
+     "params": "150M (base)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "ModernBERT continued-pretrained on biomedical and clinical text; ModernBERT maintainers link its tutorial as the model for domain continued pretraining.",
+     "good_at": "Clinical and biomedical NER and classification with long notes.",
+     "weak_at": "Domain-specific; check data-use terms for your own clinical text.",
+     "people_say": "ModernBERT maintainers point people who want to continue pretraining on their own data to this project's tutorial.",
+     "links": {
+      "hf": "https://huggingface.co/thomas-sounack/BioClinical-ModernBERT-base"
+     },
+     "community_links": [
+      "https://github.com/AnswerDotAI/ModernBERT/issues/245"
+     ]
+    }
+   ],
+   "watch": [
+    "huggingface.co/jhu-clsp",
+    "huggingface.co/answerdotai",
+    "github.com/AnswerDotAI/ModernBERT",
+    "huggingface.co/EuroBERT",
+    "huggingface.co/chandar-lab",
+    "r/LocalLLaMA and r/MachineLearning for new encoder releases",
+    "EuroEval leaderboard Space on the Hub"
+   ],
+   "gap": "No open modern (ModernBERT-style) encoder for most non-European, non-Japanese languages other than mmBERT; African and Indic languages still rely on 2022-era models. Fine-tuning recipes and continued-pretraining tooling are thin."
+  },
+  {
+   "name": "Text-to-regex and spreadsheet formula generation",
+   "does": "Turns a plain-language description (and for formulas, a sheet schema) into a regular expression or a spreadsheet formula, or infers a regex from example strings.",
+   "uses": [
+    "writing regexes from a description in a browser tool",
+    "Excel or Sheets formula suggestion offline",
+    "deriving a regex from sample strings",
+    "data-cleaning scripts without a cloud API"
+   ],
+   "maturity": "early",
+   "state_of_play": "This is a thin niche. The classic non-neural answer is grex, which builds a regex from example strings. On the neural side there is a scatter of tiny hobby fine-tunes of small LLMs (Qwen3 0.6B to 1.7B, Llama 3.2 1B, T5, Granite 350M) with very low download counts, most from 2025 and 2026 hackathon-style projects. Research systems from Microsoft (FLAME, a 60M spreadsheet-formula model) and the 2016 DeepRegex paper established the task, but no ready-to-run weights from them were found. Authors of the better small models say plainly that they are good on simple requests and often wrong on hard ones (lookarounds, backreferences, numeric ranges), so output must always be tested; a general small coding LLM is the usual fallback.",
+   "entries": [
+    {
+     "name": "regex-sft Qwen3 ONNX (0.6B, 0.8B, 1.7B)",
+     "org": "maximedubourg (community)",
+     "kind": "neural-model",
+     "params": "0.6B, 0.8B, 1.7B",
+     "footprint_gb": 0.65,
+     "runs_on": [
+      "browser",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Qwen3 LoRA fine-tunes that answer an English description with a single JavaScript regex literal, exported to ONNX for Transformers.js on WebGPU, with a 4-bit variant of about 0.65 GB for the 0.6B model.",
+     "good_at": "Simple and intermediate regex requests running fully in the browser with no server.",
+     "weak_at": "The card says nearly always wrong on hard requests (lookarounds, backreferences, numeric ranges); 4-bit loses some on the hardest ones; JavaScript regex dialect only.",
+     "people_say": "No forum discussion found; the card itself urges testing every result because mistakes are often almost-right regexes.",
+     "links": {
+      "hf": "https://huggingface.co/maximedubourg/regex-sft-qwen3-0.6b-onnx"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Regex-AI-Llama-3.2-1B",
+     "org": "mishl (community)",
+     "kind": "neural-model",
+     "params": "1B",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Llama 3.2 community licence",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "Llama-3.2-1B-Instruct fine-tuned with Unsloth on the phongo/RegEx dataset to emit regexes from natural-language descriptions; GGUF quantizations exist.",
+     "good_at": "Quick local regex drafts via llama.cpp or Ollama.",
+     "weak_at": "Small base model; Llama licence terms; little evidence of quality testing.",
+     "people_say": "Very few downloads and no discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/mishl/Regex-AI-Llama-3.2-1B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "t5-small-finetuned-en-to-regex",
+     "org": "rymaju (community)",
+     "kind": "neural-model",
+     "params": "about 60M (T5-small)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-11",
+     "status": "stale",
+     "does": "A T5-small fine-tuned to translate English descriptions to regexes, in the line of the 2016 DeepRegex task.",
+     "good_at": "Tiny demonstration model.",
+     "weak_at": "Not documented, 2022-era, and likely limited to simple patterns.",
+     "people_say": "No discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/rymaju/t5-small-finetuned-en-to-regex",
+      "paper": "https://arxiv.org/abs/1608.03000"
+     },
+     "community_links": []
+    },
+    {
+     "name": "grex",
+     "org": "Peter M. Stahl (pemistahl)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-10",
+     "status": "maintained",
+     "does": "Rust library, command-line tool, Python package and web demo that generate a regular expression automatically from a set of example strings, no neural network.",
+     "good_at": "Deterministic, fast regex derivation from sample data; no GPU or model download.",
+     "weak_at": "Needs example strings rather than a description; produces generalizations that you still have to review.",
+     "people_say": "Very popular on GitHub; the maintainer said in a thread that he is busy and prefers pull requests to handing over maintenance, so releases are slow.",
+     "links": {
+      "repo": "https://github.com/pemistahl/grex",
+      "home": "https://pemistahl.github.io/grex-js/"
+     },
+     "community_links": [
+      "https://github.com/pemistahl/grex/issues/312"
+     ]
+    },
+    {
+     "name": "FormulaLM (Qwen3-1.7B GGUF)",
+     "org": "abubakar56 (community)",
+     "kind": "neural-model",
+     "params": "1.7B",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "QLoRA fine-tune of Qwen3-1.7B that, given a spreadsheet schema and a plain-English request, outputs a single Excel formula starting with an equals sign; GGUF files and Ollama Modelfiles included for CPU-only laptops.",
+     "good_at": "Offline Excel formula drafting on a laptop; the author evaluates by actually executing formulas against pandas ground truth rather than string match.",
+     "weak_at": "Hackathon-era single-author project; the author's own results are much weaker on an independent spreadsheet benchmark than on their own test set.",
+     "people_say": "No outside discussion found; the card is candid about the gap between in-house and independent tests.",
+     "links": {
+      "hf": "https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-gguf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "excel-formula-t5",
+     "org": "leonfromwork (community)",
+     "kind": "neural-model",
+     "params": "223M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not stated",
+     "released": "2025-09",
+     "status": "stale",
+     "does": "T5 fine-tune for generating Excel formulas from descriptions; GGUF conversion available from mradermacher.",
+     "good_at": "Small enough for CPU.",
+     "weak_at": "Almost no documentation or licence; negligible usage.",
+     "people_say": "No discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/leonfromwork/excel-formula-t5"
+     },
+     "community_links": []
+    },
+    {
+     "name": "granite-excel-formula-qlora",
+     "org": "benkemp (community)",
+     "kind": "neural-model",
+     "params": "350M base (adapter)",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not stated (base: IBM Granite 4.0 H 350M)",
+     "released": "2025-11",
+     "status": "stale",
+     "does": "LoRA adapter on IBM Granite 4.0 H 350M for Excel formula generation.",
+     "good_at": "Shows a sub-400M route to formula generation.",
+     "weak_at": "Model card is an unfilled template; no evaluation or licence.",
+     "people_say": "No discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/benkemp/granite-excel-formula-qlora"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/datasets/s2e-lab/RegexEval (regex evaluation set from real user descriptions with ReDoS focus)",
+    "huggingface.co/datasets/qgallouedec/guess-the-regex",
+    "arXiv for spreadsheet-formula models (FLAME, 2301.13779)",
+    "r/excel and r/regex for what users actually ask"
+   ],
+   "gap": "No well-documented open spreadsheet-formula model: Microsoft's FLAME (60M) is described in a paper (https://arxiv.org/abs/2301.13779) but open weights were not found. No mature open text-to-regex model with a published, reproducible evaluation; best results come from general small coding LLMs plus a test-string loop."
+  },
+  {
+   "name": "Keyboard next-word prediction and autocorrect language models",
+   "does": "Small on-device language models and dictionary or edit-distance engines that predict the next word, rank candidate corrections and fix typos while you type on a phone keyboard.",
+   "uses": [
+    "offline Android and iOS keyboards",
+    "autocorrect and next-word suggestions",
+    "spell checking inside apps and editors",
+    "text-entry research"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Most open keyboards (HeliBoard, OpenBoard, AnySoftKeyboard, FlorisBoard) still rely on dictionary, n-gram and edit-distance prediction. The notable change is FUTO Keyboard, which ships a tiny transformer language model (about 36M parameters, GGUF) alongside the AOSP engine to rank corrections and next words; the official docs say the transformer works for English only. Community members have trained and shared FUTO-compatible models for French, Russian and German, and a long-running issue asks for more languages, though a maintainer warned that the prediction system is being reworked and custom-trained models may stop working. Outside keyboards, classical tools such as SymSpell, JamSpell and the Python Norvig-style libraries remain the practical choices for spell correction, while neural spell checkers like NeuSpell have gone quiet.",
+   "entries": [
+    {
+     "name": "FUTO Keyboard (transformer LM)",
+     "org": "FUTO",
+     "kind": "tool-app",
+     "params": "about 36M (community description of the official English model)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "FUTO Source First License 1.1: source-available; you may use it for any purpose but may modify or redistribute only non-commercially. Paid app per docs ($6.99 via FUTO Pay or $11.99 via Google Play, 'pay it if you like it'); no licence key.",
+     "released": "2024-05",
+     "status": "active",
+     "does": "Android keyboard forked from AOSP LatinIME that runs a small transformer language model on-device to improve next-word prediction and autocorrect, fully offline, with adjustable transformer strength and correction threshold.",
+     "good_at": "Privacy-first offline prediction and autocorrect for English, tunable strength, optional offline voice input with Whisper-family and other models.",
+     "weak_at": "Transformer LM only for English in the official docs; slow on low-end phones (docs advise turning it off); custom-trained models may break after the planned prediction rework; not OSI open source.",
+     "people_say": "A pinned issue asks for transformer models for more languages and has dozens of comments; community members post their own trained models. A maintainer cautions that the prediction system is being reworked, so custom transformers may stop working. Bug reports exist on nearby-key typo correction with the transformer enabled.",
+     "links": {
+      "repo": "https://github.com/futo-org/android-keyboard",
+      "home": "https://keyboard.futo.org/"
+     },
+     "community_links": [
+      "https://github.com/futo-org/android-keyboard/issues/1212",
+      "https://github.com/futo-org/android-keyboard/issues/2431"
+     ]
+    },
+    {
+     "name": "Community FUTO keyboard LMs (French, Russian, German)",
+     "org": "community (baltoche, soKKett, VerbalJungle and others)",
+     "kind": "neural-model",
+     "params": "about 36M to 41M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "varies: CC-BY-SA-4.0 (fr, ru), MIT (de)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Llama-style transformer LMs in GGUF format trained from scratch to match FUTO's official English model, so FUTO Keyboard can use them for next-word prediction and autocorrect in other languages.",
+     "good_at": "Fills the multilingual gap that the official app does not cover yet; small enough for phones.",
+     "weak_at": "Single-author models of unknown quality; may break if FUTO changes its architecture; training data provenance varies.",
+     "people_say": "Posted as working examples in the multi-language transformer issue (Russian 36M, German 40.7M with QWERTZ autocorrect); other users request Hungarian and Polish.",
+     "links": {
+      "hf": "https://huggingface.co/soKKett/futo-keyboard-lm-ru",
+      "repo": "https://github.com/VerbalJungle/FUTO-Transformer-DE"
+     },
+     "community_links": [
+      "https://github.com/futo-org/android-keyboard/issues/1212"
+     ]
+    },
+    {
+     "name": "Onit Keyboard LM (English)",
+     "org": "getonit (community)",
+     "kind": "neural-model",
+     "params": "40M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "40M-parameter English decoder-only model with 16K BPE vocabulary, exported to CoreML fp16 for next-word prediction in an iOS keyboard.",
+     "good_at": "A clear open recipe (architecture, data, training run) for an iOS-sized prediction model.",
+     "weak_at": "English only; expects prompts without trailing whitespace; trained on subtitle and curated text, not real typing logs.",
+     "people_say": "Little discussion; the card notes it replaced a bilingual model that leaked French tokens into English suggestions.",
+     "links": {
+      "hf": "https://huggingface.co/getonit/Keyboard-LM"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "HeliBoard",
+     "org": "Helium314 and contributors",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022-03",
+     "status": "active",
+     "does": "Privacy-focused open-source Android keyboard based on AOSP and OpenBoard, with no internet permission and user-loadable dictionaries for suggestions and spell check.",
+     "good_at": "Offline prediction from dictionaries, customisable layouts, widespread F-Droid use; FUTO's docs say its AOSP dictionaries are compatible.",
+     "weak_at": "No neural language model; suggestion quality depends on dictionary quality.",
+     "people_say": "Users like that HeliBoard is customizable and open source under GPL3, and one says it offers symbol keys without shifting. Several find its autocorrect unreliable: it garbles text after a missed space or a long unfamiliar word and sometimes turns 'a' into 'and', and one user switched to Gboard.",
+     "links": {
+      "repo": "https://github.com/Helium314/HeliBoard"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49591777",
+      "https://news.ycombinator.com/item?id=49594027",
+      "https://news.ycombinator.com/item?id=49591956",
+      "https://news.ycombinator.com/item?id=49592222"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FlorisBoard",
+     "org": "florisboard community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-04",
+     "status": "active",
+     "does": "Open-source Android keyboard project with dictionary-based suggestions.",
+     "good_at": "Permissive licence and active development.",
+     "weak_at": "No neural prediction model.",
+     "people_say": "Users call FlorisBoard a nice FOSS option with a one-handed mode that works well, though some features are still in progress. The main complaint is the lack of swipe gesture typing, which one user called a dealbreaker.",
+     "links": {
+      "repo": "https://github.com/florisboard/florisboard"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49374605",
+      "https://news.ycombinator.com/item?id=47236214",
+      "https://news.ycombinator.com/item?id=45299246"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AnySoftKeyboard",
+     "org": "AnySoftKeyboard community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2012-04",
+     "status": "active",
+     "does": "Long-running open-source Android keyboard with dictionary prediction and many language packs.",
+     "good_at": "Wide language-pack support and a long history.",
+     "weak_at": "Classical prediction only.",
+     "people_say": "Users like AnySoftKeyboard's alternative-layout support for Dvorak and Workman and its one-touch toggle to switch off autocorrect briefly. Another notes it has glide typing with long-press symbols and a split or corner layout for large screens.",
+     "links": {
+      "repo": "https://github.com/AnySoftKeyboard/AnySoftKeyboard"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46772496",
+      "https://news.ycombinator.com/item?id=41802099",
+      "https://news.ycombinator.com/item?id=41003715"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenBoard",
+     "org": "OpenBoard team",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2019-12",
+     "status": "stale",
+     "does": "AOSP-based open Android keyboard that HeliBoard forked from.",
+     "good_at": "Simple, privacy-respecting baseline.",
+     "weak_at": "Repo has seen no pushes since mid-2024.",
+     "people_say": "Users have moved to HeliBoard for maintenance; no thread read.",
+     "links": {
+      "repo": "https://github.com/openboard-team/openboard"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SymSpell (and symspellpy)",
+     "org": "Wolf Garbe; symspellpy by mammothb",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2014-03",
+     "status": "active",
+     "does": "Spelling correction and fuzzy search using the Symmetric Delete algorithm: it only generates deletes, pre-computes them, and so is vastly faster than classic edit-distance candidate generation; symspellpy is the Python port.",
+     "good_at": "Very fast single-word correction and word segmentation from a frequency dictionary; ports to many languages.",
+     "weak_at": "Not context-aware by itself; needs a good frequency dictionary; memory grows with edit distance and dictionary size.",
+     "people_say": "Practitioners use SymSpell as the spelling-correction step, such as a custom implementation in a locally hosted proofreading tool and the Urik on-device keyboard. Its author disputed a rival's accuracy comparison, saying the maximum edit distance must be set to 3 to correct distance-3 typos.",
+     "links": {
+      "repo": "https://github.com/wolfgarbe/SymSpell",
+      "home": "https://seekstorm.com/blog/1000x-spelling-correction/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50487403",
+      "https://news.ycombinator.com/item?id=46221227",
+      "https://news.ycombinator.com/item?id=46910564"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "JamSpell",
+     "org": "bakwc",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2017-11",
+     "status": "stale",
+     "does": "C++ context-aware spell checker using an n-gram language model with bindings for Python and other languages; the paid JamSpellPro adds a gradient-boosted ranker.",
+     "good_at": "Uses surrounding words to choose among candidates; fast.",
+     "weak_at": "Open version unchanged since 2024; you must train or download a model per language; the improved Pro version is not the open release.",
+     "people_say": "No specific thread read.",
+     "links": {
+      "repo": "https://github.com/bakwc/JamSpell"
+     },
+     "community_links": []
+    },
+    {
+     "name": "autocorrect (Python)",
+     "org": "filyp",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "2020-05",
+     "status": "maintained",
+     "does": "Norvig-style Python spell corrector with built-in word lists for twelve languages; Speller can fix whole sentences.",
+     "good_at": "One-line install and use; many languages.",
+     "weak_at": "Word-level frequency correction without context; LGPL licence.",
+     "people_say": "One contributor tried adding a Spanish word list by following the README steps, but the Speller did not work properly with it.",
+     "links": {
+      "repo": "https://github.com/filyp/autocorrect"
+     },
+     "community_links": [
+      "https://github.com/filyp/autocorrect/pull/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "pyspellchecker",
+     "org": "barrust",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018-02",
+     "status": "maintained",
+     "does": "Pure-Python Levenshtein-based spell checker using frequency word lists.",
+     "good_at": "Dependency-free simple correction.",
+     "weak_at": "Slower than SymSpell on large dictionaries; no context.",
+     "people_say": "Users report several breakages: a 0.2.0 release that did not run on Python 3, a 'dictionary language does not exist' error after packaging to an exe, and jsonDecode errors on initialization. A user with a small custom corpus found it preferred less frequent words over high-frequency ones, and Windows encoding problems with German text persisted in 0.5.1.",
+     "links": {
+      "repo": "https://github.com/barrust/pyspellchecker"
+     },
+     "community_links": [
+      "https://github.com/barrust/pyspellchecker/issues/24",
+      "https://github.com/barrust/pyspellchecker/issues/64",
+      "https://github.com/barrust/pyspellchecker/issues/68",
+      "https://github.com/barrust/pyspellchecker/issues/114",
+      "https://github.com/barrust/pyspellchecker/issues/53"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Hunspell and Nuspell",
+     "org": "Hunspell and Nuspell projects",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "LGPL-2.1 (Hunspell), LGPL-3.0 (Nuspell)",
+     "released": "2015",
+     "status": "active",
+     "does": "Affix-and-dictionary spell checkers behind LibreOffice, Firefox and many Linux apps; Nuspell is a C++ rewrite compatible with Hunspell dictionaries.",
+     "good_at": "Rich morphology support for agglutinative languages and a huge catalogue of dictionaries.",
+     "weak_at": "Rule-based; suggestions are not ranked by context.",
+     "people_say": "Users report Hunspell 1.4.1 ran much slower than 1.3.3 on large directories of HTML files, and bug reports cover wrong Hungarian suffix handling, Nepali ICONV rules and a missing get_wordchars call needed for 1.4 compatibility.",
+     "links": {
+      "repo": "https://github.com/hunspell/hunspell"
+     },
+     "community_links": [
+      "https://github.com/hunspell/hunspell/issues/406",
+      "https://github.com/hunspell/hunspell/issues/403",
+      "https://github.com/hunspell/hunspell/issues/431"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NeuSpell",
+     "org": "neuspell (Jain et al.)",
+     "kind": "neural-model",
+     "params": "varies by checkpoint (BERT-class)",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020-07",
+     "status": "stale",
+     "does": "Toolkit of neural spelling-correction models (BERT, ELMo and CNN-LSTM variants) with checkpoints and noising tools.",
+     "good_at": "Context-aware correction in sentences.",
+     "weak_at": "Last updated 2023; too heavy for keyboards.",
+     "people_say": "No specific thread read.",
+     "links": {
+      "repo": "https://github.com/neuspell/neuspell"
+     },
+     "community_links": []
+    },
+    {
+     "name": "spelling-correction-english-base",
+     "org": "oliverguhr (community)",
+     "kind": "neural-model",
+     "params": "139M",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-05",
+     "status": "stale",
+     "does": "Seq2seq model that rewrites noisy English text into corrected text; sibling German and multilingual models exist.",
+     "good_at": "Sentence-level correction of typos and casing.",
+     "weak_at": "Hub downloads are low; too large for per-keystroke use.",
+     "people_say": "Liked on the Hub (dozens of likes); no discussion read.",
+     "links": {
+      "hf": "https://huggingface.co/oliverguhr/spelling-correction-english-base"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/futo-org/android-keyboard",
+    "github.com/Helium314/HeliBoard",
+    "r/FUTO and r/androidapps for keyboard news",
+    "Hugging Face tag futo-keyboard",
+    "github.com/wolfgarbe/SymSpell"
+   ],
+   "gap": "No open multilingual on-device keyboard LM maintained by a vendor; FUTO's official transformer is English-only per its docs and community models are single-author. No standard training recipe, test set or licence for keyboard LMs."
+  },
+  {
+   "name": "Web main-content extraction and boilerplate removal",
+   "does": "Takes raw HTML and returns just the main text or article, dropping navigation, ads, footers and other boilerplate, often as Markdown or JSON.",
+   "uses": [
+    "building web corpora and LLM training sets",
+    "RAG ingestion of web pages",
+    "read-it-later and web clippers",
+    "news and article scraping"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Heuristic extractors remain the workhorses: Trafilatura (Python, very active), Mozilla Readability.js (the Firefox Reader View engine), jusText, readability-lxml and newer arrivals like Defuddle (made for the Obsidian Web Clipper). In late 2025 and 2026 small language models entered the field: MinerU-HTML fine-tunes a sub-1B model (Qwen3 or Qwen3.5, Hunyuan) to label which HTML blocks are main content, and Jina's ReaderLM-v2 (1.5B) rewrites HTML to Markdown but under a non-commercial licence. The MinerU-HTML authors report their small model beating the heuristic extractors on their own benchmark, a claim worth testing on your own pages. Open problems are very large HTML pages (memory and speed), JavaScript-rendered pages, code blocks, tables and nested lists, and non-English or unusual sites.",
+   "entries": [
+    {
+     "name": "Trafilatura",
+     "org": "Adrien Barbaresi (adbar)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-04",
+     "status": "active",
+     "does": "Python package and CLI that discovers, downloads and extracts main text, comments and metadata from web pages, using a cascade of heuristics with fallback extractors.",
+     "good_at": "Balanced precision and recall on articles, metadata extraction, crawling helpers and output in text, XML, JSON or Markdown; widely used for corpora building.",
+     "weak_at": "Can over-include footers or miss list items and code blocks on some pages; heuristic, so unusual layouts fail.",
+     "people_say": "In an early issue the maintainer says it beats readability-lxml on average per his own and an external benchmark, while the user found it picked up footers more often and the fallback sometimes returned nothing. The issue tracker shows steady fixes for code blocks, lists and precision/recall settings.",
+     "links": {
+      "repo": "https://github.com/adbar/trafilatura",
+      "home": "https://trafilatura.readthedocs.io/"
+     },
+     "community_links": [
+      "https://github.com/adbar/trafilatura/issues/25"
+     ]
+    },
+    {
+     "name": "Readability.js (Mozilla)",
+     "org": "Mozilla",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015-02",
+     "status": "maintained",
+     "does": "Standalone JavaScript library behind Firefox Reader View that extracts an article's title, byline and main content from a DOM.",
+     "good_at": "Clean article extraction in the browser or Node; the reference implementation many other tools port.",
+     "weak_at": "Article-oriented; removes uncertain elements aggressively on non-article pages; Defuddle was written as a more forgiving alternative.",
+     "people_say": "Defuddle's README positions itself as a replacement that removes fewer uncertain elements; issues like adjacent tags merging text show the usual heuristic edge cases.",
+     "links": {
+      "repo": "https://github.com/mozilla/readability"
+     },
+     "community_links": [
+      "https://github.com/mozilla/readability/issues/939"
+     ]
+    },
+    {
+     "name": "jusText",
+     "org": "Michal Belica (original by Jan Pomikalek)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2013-02",
+     "status": "maintained",
+     "does": "Removes boilerplate (navigation, headers, footers) and keeps mainly text with full sentences; designed for building web corpora; ports exist for C++, Go, Java and JavaScript.",
+     "good_at": "Building linguistic corpora from web pages with sentence-level paragraph classification and language-specific stoplists.",
+     "weak_at": "Drops short or non-sentence content such as headings, lists and tables; in the MinerU-HTML authors' benchmark it ranks low for full-content extraction.",
+     "people_say": "One user found jusText gave the best out-of-the-box results when compared with readability and other boilerplate removers. A pull request sped it up with lru_cache and added Python 3.10 support.",
+     "links": {
+      "repo": "https://github.com/miso-belica/jusText",
+      "home": "http://nlp.fi.muni.cz/projects/justext/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40033917",
+      "https://github.com/miso-belica/jusText/pull/39"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MinerU-HTML",
+     "org": "OpenDataLab (Shanghai AI Lab)",
+     "kind": "neural-model",
+     "params": "0.5B (Hunyuan) to 0.85B (Qwen3.5); earlier 0.75B Qwen3 release",
+     "footprint_gb": 1.1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (code and the original model); v1.1 checkpoint licences are not shown on the Hub",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Small-language-model pipeline that simplifies HTML, asks a fine-tuned model to label which blocks are main content, then extracts it (with Trafilatura as fallback); v1.1 models use a compact output format and regex-constrained decoding so vLLM can run them.",
+     "good_at": "Content on messy pages where heuristics fail; good code, formula and table retention by the authors' account; also produced the AICC web corpus.",
+     "weak_at": "Needs a GPU for good speed; very large HTML inputs can crash small GPUs; occasionally mislabels sidebars or spam as main content; template-aware pipeline is not released.",
+     "people_say": "Issues include a user on 2x T4 whose runs crashed on huge HTML pages (maintainers asked for logs and noted their hosted demo uses a 24 GB card) and a CSDN report of noise leaking through that the maintainers say v1.1 resolves. The README benchmark is the authors' own.",
+     "links": {
+      "hf": "https://huggingface.co/opendatalab/MinerU-HTML-v1.1-qwen3.5-0.8B-compact",
+      "repo": "https://github.com/opendatalab/MinerU-HTML"
+     },
+     "community_links": [
+      "https://github.com/opendatalab/MinerU-HTML/issues/37",
+      "https://github.com/opendatalab/MinerU-HTML/issues/35"
+     ]
+    },
+    {
+     "name": "ReaderLM-v2",
+     "org": "Jina AI",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": 1.1,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "1.5B model that converts raw HTML into Markdown or JSON directly, handling long pages; GGUF quantizations exist.",
+     "good_at": "Convert-and-structure in one pass, including JSON with a schema.",
+     "weak_at": "Slow on long HTML (minutes in one thread), occasional empty or endlessly repeating output with vLLM, and a non-commercial licence; ranks low in the MinerU-HTML authors' extraction benchmark.",
+     "people_say": "A thread reports several minutes for 20-40 KB HTML; vLLM gave a 5-10x speedup but some pages produced empty or repetitive output, and Jina said they were researching better decoding.",
+     "links": {
+      "hf": "https://huggingface.co/jinaai/ReaderLM-v2"
+     },
+     "community_links": [
+      "https://huggingface.co/jinaai/ReaderLM-v2/discussions/12"
+     ]
+    },
+    {
+     "name": "reader-lm (0.5B, 1.5B)",
+     "org": "Jina AI",
+     "kind": "neural-model",
+     "params": "0.5B, 1.5B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2024-09",
+     "status": "superseded",
+     "does": "First-generation HTML-to-Markdown small models from Jina, superseded by ReaderLM-v2.",
+     "good_at": "Small enough for laptops; many GGUF conversions exist.",
+     "weak_at": "Superseded; non-commercial licence.",
+     "people_say": "Well liked on release (hundreds of Hub likes); newer extraction work compares against the successor instead.",
+     "links": {
+      "hf": "https://huggingface.co/jinaai/reader-lm-1.5b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Jina Reader (open-source branch)",
+     "org": "Jina AI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (code); the hosted r.jina.ai API is a cloud service with rate limits",
+     "released": "2024-04",
+     "status": "active",
+     "does": "Service that converts a URL into LLM-friendly Markdown; the open repo is the stateless branch of the codebase behind r.jina.ai and can run locally with optional bucket caching.",
+     "good_at": "Quick URL-to-Markdown for agents, including search wrapper.",
+     "weak_at": "The convenient path is the hosted API, which is not local; the open branch strips the SaaS storage layer.",
+     "people_say": "Very popular repository; no specific self-hosting thread was read.",
+     "links": {
+      "repo": "https://github.com/jina-ai/reader"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Defuddle",
+     "org": "Steph Ango (kepano)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "active",
+     "does": "JavaScript library that extracts main content as cleaned HTML or Markdown, written for the Obsidian Web Clipper; more forgiving than Readability, with consistent footnote, math and code handling and schema.org metadata.",
+     "good_at": "Web clipping and Markdown output with fewer dropped elements; runs in browsers and Node.",
+     "weak_at": "Described by its author as a work in progress; issues report figures, captions and nested lists losing content, and failures on script-heavy single-page apps.",
+     "people_say": "Issue tracker has reports of main-content sections omitted and empty output on huge Angular pages; the author asks reporters for a URL and expected output.",
+     "links": {
+      "repo": "https://github.com/kepano/defuddle"
+     },
+     "community_links": [
+      "https://github.com/kepano/defuddle/issues/283"
+     ]
+    },
+    {
+     "name": "readability-lxml",
+     "org": "Yuri Baburov (buriy)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2011-05",
+     "status": "maintained",
+     "does": "Python port of the original Readability algorithm using lxml, the long-time default Python article extractor.",
+     "good_at": "Simple article extraction with small dependencies.",
+     "weak_at": "Older heuristics; Trafilatura reports better averages in its own benchmarks.",
+     "people_say": "Used as the comparison baseline in Trafilatura's discussions.",
+     "links": {
+      "repo": "https://github.com/buriy/python-readability"
+     },
+     "community_links": [
+      "https://github.com/adbar/trafilatura/issues/25"
+     ]
+    },
+    {
+     "name": "Resiliparse",
+     "org": "ChatNoir / Webis",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-06",
+     "status": "active",
+     "does": "Fast C++-backed Python toolkit for web archive processing that includes an HTML main-content extraction routine.",
+     "good_at": "Large-scale web-archive pipelines where throughput matters.",
+     "weak_at": "Extraction is a side feature of a broader toolkit.",
+     "people_say": "One benchmark of web text extraction tools picked the plain-text extractor from Resiliparse as its clear winner. A user found that calling its plain-text extraction in parallel ran far slower than sequential calls, and requests ask for Linux ARM wheels and typed stubs.",
+     "links": {
+      "repo": "https://github.com/chatnoir-eu/chatnoir-resiliparse"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44073557",
+      "https://github.com/chatnoir-eu/chatnoir-resiliparse/issues/23",
+      "https://github.com/chatnoir-eu/chatnoir-resiliparse/pull/34"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "magic-html",
+     "org": "OpenDataLab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "Python main-content extractor for articles, forums and other page types, from the MinerU team and used in their earlier corpus work.",
+     "good_at": "Handles forum and QA-style pages as well as articles.",
+     "weak_at": "Less documented in English; superseded in the same team's work by MinerU-HTML.",
+     "people_say": "A user reported that GeneralExtractor raised an error on a WeChat article URL.",
+     "links": {
+      "repo": "https://github.com/opendatalab/magic-html"
+     },
+     "community_links": [
+      "https://github.com/opendatalab/magic-html/issues/6"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "newspaper4k",
+     "org": "Andrei Paraschiv (AndyTheFactory)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-10",
+     "status": "active",
+     "does": "Maintained fork of newspaper3k for news article crawling, extraction, and metadata parsing.",
+     "good_at": "News-site scraping workflows with built-in crawling and NLP helpers.",
+     "weak_at": "Extraction accuracy lags Trafilatura in public comparisons; news-focused.",
+     "people_say": "One user found newspaper4k more accurate than newspaper3k, especially for non-English languages, and another said trafilatura, newspaper4k and readability-based solutions work best out of the box for dropping ads and boilerplate. An issue asks whether the project is still maintained.",
+     "links": {
+      "repo": "https://github.com/AndyTheFactory/newspaper4k"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37131934",
+      "https://news.ycombinator.com/item?id=40035347",
+      "https://github.com/AndyTheFactory/newspaper4k/issues/460"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Goose3",
+     "org": "goose3 community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2016-12",
+     "status": "maintained",
+     "does": "Python article extractor derived from the original Goose.",
+     "good_at": "Article text plus top image and metadata.",
+     "weak_at": "Ranks low in recent extraction comparisons.",
+     "people_say": "Users say goose3 works well for article extraction, and one found it succeeded more often than trafilatura and newspaper3k. Another uses it to scrape article information, and a feature request asks it to strip footnote markers such as [1] from Wikipedia articles.",
+     "links": {
+      "repo": "https://github.com/goose3/goose3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40029033",
+      "https://news.ycombinator.com/item?id=37871943",
+      "https://github.com/goose3/goose3/issues/105"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BoilerPy3",
+     "org": "jmriebold (port of Boilerpipe)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-08",
+     "status": "stale",
+     "does": "Python port of the Java Boilerpipe boilerplate-removal algorithms with several extractor presets.",
+     "good_at": "Simple, fast block classification.",
+     "weak_at": "No release activity since 2024; weaker than newer extractors.",
+     "people_say": "No specific thread read.",
+     "links": {
+      "repo": "https://github.com/jmriebold/BoilerPy3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "go-trafilatura and go-readability",
+     "org": "Markus Mobius; go-shiori",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (go-trafilatura), MIT (go-readability)",
+     "released": "2021-04",
+     "status": "maintained",
+     "does": "Go ports of Trafilatura and Readability for single-binary deployments; the go-shiori go-readability repo is archived on GitHub.",
+     "good_at": "Fast static binaries with no Python.",
+     "weak_at": "go-readability is archived; ports lag the originals.",
+     "people_say": "The Go port's maintainer says its extraction is comparable to the Python version. Issues ask it to catch up with newer upstream trafilatura releases, report leftover HTML tags in extracted output, and note that the v2.0.0 tag was rejected by Go because its module path lacked the /v2 suffix.",
+     "links": {
+      "repo": "https://github.com/markusmobius/go-trafilatura"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44069666",
+      "https://github.com/markusmobius/go-trafilatura/issues/7",
+      "https://github.com/markusmobius/go-trafilatura/issues/6",
+      "https://github.com/markusmobius/go-trafilatura/issues/22"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Dragnet",
+     "org": "Dragnet team",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Machine-learning (scikit-learn) block classifier for main-content extraction from a research line before neural methods.",
+     "good_at": "Trainable on your own labelled pages.",
+     "weak_at": "Dated Python dependencies and little recent activity.",
+     "people_say": "No specific thread read.",
+     "links": {
+      "repo": "https://github.com/dragnet-org/dragnet"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/adbar/trafilatura",
+    "github.com/opendatalab/MinerU-HTML and WebMainBench",
+    "github.com/kepano/defuddle",
+    "huggingface.co/jinaai",
+    "r/LocalLLaMA and r/webscraping for RAG ingestion threads"
+   ],
+   "gap": "No independent, neutral benchmark across heuristic extractors and the new small-model extractors; the main published comparison is by one of the contenders. The scrapinghub article-extraction benchmark is archived."
+  },
+  {
+   "name": "Fuzzy string matching and text clean-up utilities",
+   "does": "Fast, non-neural libraries that compare strings approximately, search many keywords at once, and repair or normalise broken text (mojibake, encodings, Unicode).",
+   "uses": [
+    "deduplicating names and addresses",
+    "keyword extraction and replacement at scale",
+    "fixing garbled text and unknown encodings",
+    "command palettes and fuzzy finders",
+    "data-cleaning pipelines"
+   ],
+   "maturity": "mature",
+   "state_of_play": "RapidFuzz (C++ core with Python API) has largely replaced the GPL fuzzywuzzy, which is archived, and TheFuzz is its thin successor from the same lineage. For multi-keyword search, the old FlashText idea is now often replaced by pyahocorasick or the Rust-backed ahocorasick-rs, with FlashText itself unmaintained since 2025. ftfy fixes mojibake heuristically, while charset-normalizer and chardet guess encodings. Most of these are MIT, BSD or Apache; watch GPL-licensed pieces (Levenshtein, Unidecode, the old fuzzywuzzy). Open problems are Unicode edge cases: combining marks, normalisation forms and non-Latin scripts get mangled by default preprocessing in several libraries.",
+   "entries": [
+    {
+     "name": "RapidFuzz",
+     "org": "Max Bachmann (rapidfuzz)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020-02",
+     "status": "active",
+     "does": "Fast fuzzy string matching in Python and C++ built on Levenshtein distance, with a fuzzywuzzy-compatible ratio and process API plus distance metrics and edit operations.",
+     "good_at": "Speed on large candidate lists, many metrics, batch comparison and score cutoffs; the default recommendation for fuzzy matching.",
+     "weak_at": "Default preprocessing strips combining marks, which breaks scripts such as Hindi, Tamil and Sinhala unless you change the processor; Python fallback and C++ paths have had small behavioural differences.",
+     "people_say": "Maintainer is responsive; an open issue shows the combining-mark problem and the maintainer explains it was inherited from fuzzywuzzy's preprocessing.",
+     "links": {
+      "repo": "https://github.com/rapidfuzz/RapidFuzz",
+      "home": "https://rapidfuzz.github.io/RapidFuzz"
+     },
+     "community_links": [
+      "https://github.com/rapidfuzz/RapidFuzz/issues/515"
+     ]
+    },
+    {
+     "name": "TheFuzz",
+     "org": "SeatGeek",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021-03",
+     "status": "maintained",
+     "does": "Renamed continuation of fuzzywuzzy offering ratio, partial ratio and process.extract helpers.",
+     "good_at": "Familiar API for older code.",
+     "weak_at": "Slower than RapidFuzz; little recent development (last push in early 2025).",
+     "people_say": "Issues are mostly about processor edge cases such as empty strings after preprocessing.",
+     "links": {
+      "repo": "https://github.com/seatgeek/thefuzz"
+     },
+     "community_links": [
+      "https://github.com/seatgeek/thefuzz/issues/94"
+     ]
+    },
+    {
+     "name": "fuzzywuzzy",
+     "org": "SeatGeek",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "unknown",
+     "status": "superseded",
+     "does": "The original Python fuzzy matching library; repository is archived.",
+     "good_at": "Historical default in countless tutorials.",
+     "weak_at": "Archived, slow and GPL-licensed.",
+     "people_say": "Superseded by TheFuzz and RapidFuzz.",
+     "links": {
+      "repo": "https://github.com/seatgeek/fuzzywuzzy"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Levenshtein (python-Levenshtein)",
+     "org": "Max Bachmann (rapidfuzz)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0-or-later",
+     "released": "2021-05",
+     "status": "active",
+     "does": "Edit-distance and string-similarity functions built on RapidFuzz's C++ core, the maintained successor to the old python-Levenshtein.",
+     "good_at": "Fast Levenshtein, Jaro and edit operations.",
+     "weak_at": "GPL licence can block commercial use; RapidFuzz exposes similar metrics under MIT.",
+     "people_say": "No specific thread read.",
+     "links": {
+      "repo": "https://github.com/rapidfuzz/Levenshtein"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "jellyfish",
+     "org": "James Turk",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2010-07",
+     "status": "active",
+     "does": "Approximate and phonetic string matching: Jaro-Winkler, Soundex, Metaphone, NYSIIS.",
+     "good_at": "Phonetic encodings for name matching.",
+     "weak_at": "English-centric phonetics.",
+     "people_say": "No specific thread read.",
+     "links": {
+      "repo": "https://github.com/jamesturk/jellyfish"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "textdistance",
+     "org": "life4",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2017-05",
+     "status": "stale",
+     "does": "Pure-Python collection of more than thirty string-distance algorithms behind a uniform API.",
+     "good_at": "Trying many metrics quickly.",
+     "weak_at": "Slow unless optional backends are installed; no release since spring 2025.",
+     "people_say": "No specific thread read.",
+     "links": {
+      "repo": "https://github.com/life4/textdistance"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FlashText",
+     "org": "Vikash Singh (vi3k6i5)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2017-08",
+     "status": "stale",
+     "does": "Replaces or extracts many keywords from text in one pass using the FlashText trie algorithm, described in an arXiv paper.",
+     "good_at": "Easy keyword extraction and replacement much faster than looping regexes.",
+     "weak_at": "Not updated since 2025-04; edge cases with Unicode normalisation such as combining letters; word-boundary based so no substring matching.",
+     "people_say": "A user reported a dotted-i combined letter not matching; another reader pointed out the strings were normalised differently, showing you must normalise input first.",
+     "links": {
+      "repo": "https://github.com/vi3k6i5/flashtext",
+      "paper": "https://arxiv.org/abs/1711.00046"
+     },
+     "community_links": [
+      "https://github.com/vi3k6i5/flashtext/issues/143"
+     ]
+    },
+    {
+     "name": "pyahocorasick",
+     "org": "Wojciech Mula",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause (some utilities public domain)",
+     "released": "2013-05",
+     "status": "active",
+     "does": "C implementation of the Aho-Corasick automaton for exact or approximate multi-pattern string search, usable as a dict-like trie and picklable.",
+     "good_at": "Counting or finding very large keyword sets in streams; a testimonial in its README describes searching a library of over 100,000 DNA guides.",
+     "weak_at": "Recent issues report memory-safety bugs in unpickling and edge-case string handling, so be careful with untrusted pickles; no word-boundary mode by default.",
+     "people_say": "Open issues include a heap overflow in unpickling an automaton and a heap-corruption report with mixed BMP and non-BMP strings, so treat pickles as untrusted.",
+     "links": {
+      "repo": "https://github.com/WojciechMula/pyahocorasick"
+     },
+     "community_links": [
+      "https://github.com/WojciechMula/pyahocorasick/issues/226"
+     ]
+    },
+    {
+     "name": "ahocorasick-rs",
+     "org": "G-Research",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-04",
+     "status": "active",
+     "does": "Python wrapper of the Rust aho-corasick crate, presented as a faster alternative to pyahocorasick with matching-algorithm and memory/speed tuning options.",
+     "good_at": "Fast multi-pattern search over strings and bytes with leftmost-longest and overlapping modes.",
+     "weak_at": "Exact matching only.",
+     "people_say": "Users report a 'state identifier overflow' error when building an automaton from a very large pattern list, where pyahocorasick handled the same input. Other reports cover bogus values from find_matches_as_indexes, a panic on Korean text in find_matches_as_strings, and no pickle support.",
+     "links": {
+      "repo": "https://github.com/G-Research/ahocorasick_rs"
+     },
+     "community_links": [
+      "https://github.com/G-Research/ahocorasick_rs/issues/62",
+      "https://github.com/G-Research/ahocorasick_rs/issues/83",
+      "https://github.com/G-Research/ahocorasick_rs/issues/51",
+      "https://github.com/G-Research/ahocorasick_rs/issues/41"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ftfy",
+     "org": "Robyn Speer (rspeer)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2012-08",
+     "status": "maintained",
+     "does": "Fixes text for you: detects and repairs mojibake (text decoded with the wrong encoding), curly quotes and other Unicode oddities with explainable heuristics.",
+     "good_at": "Repairing garbled scraped text; explains each fix applied.",
+     "weak_at": "Heuristic, so it can miss rare encodings; last release in autumn 2024; Apache licence conflicts with GPL-2.0-only projects.",
+     "people_say": "A user asked for dual-licensing under GPLv2 because ClamAV is GPL-2.0-only; other issues are rare mojibake cases and dependency breakages.",
+     "links": {
+      "repo": "https://github.com/rspeer/python-ftfy",
+      "home": "https://ftfy.readthedocs.org"
+     },
+     "community_links": [
+      "https://github.com/rspeer/python-ftfy/issues/239"
+     ]
+    },
+    {
+     "name": "charset-normalizer",
+     "org": "Ahmed Tahri (jawah)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-08",
+     "status": "active",
+     "does": "Encoding detector and decoder that picks the most plausible charset for bytes, used by the requests library.",
+     "good_at": "Fast, permissively licensed encoding detection.",
+     "weak_at": "Detection is probabilistic on short inputs.",
+     "people_say": "Users list it among go-to text utilities alongside ftfy and unidecode. A common issue is a RequestsDependencyWarning caused by an outdated charset_normalizer install, which users fix by upgrading the package.",
+     "links": {
+      "repo": "https://github.com/jawah/charset_normalizer"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=22041957",
+      "https://news.ycombinator.com/item?id=36525847"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "chardet",
+     "org": "chardet maintainers",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "0BSD (current repo licence per GitHub)",
+     "released": "2012-07",
+     "status": "active",
+     "does": "The classic Python character-encoding detector, a port of Mozilla's universal detector.",
+     "good_at": "Familiar standard tool.",
+     "weak_at": "Older heuristics; licence history has changed (LGPL earlier).",
+     "people_say": "One user found chardet over 99 percent confident that single-byte text was ISO-8859-2 when it was not. Another calls it quite good at guessing the intended encoding of a chunk of text, and the original author has publicly disputed the maintainers' right to relicense it.",
+     "links": {
+      "repo": "https://github.com/chardet/chardet"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=8188598",
+      "https://news.ycombinator.com/item?id=8188529",
+      "https://github.com/chardet/chardet/issues/327"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "clean-text",
+     "org": "Johannes Filter (jfilter)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-12",
+     "status": "maintained",
+     "does": "Python helper that bundles ftfy, optional Unidecode and regex replacements to normalise text, strip URLs, emails and phone numbers.",
+     "good_at": "One-call cleaning of scraped text.",
+     "weak_at": "Optional GPL Unidecode dependency pulls in GPL terms if installed.",
+     "people_say": "A user reported that a German-style phone number with a two-digit area code was not recognized, while a US-style number was caught.",
+     "links": {
+      "repo": "https://github.com/jfilter/clean-text"
+     },
+     "community_links": [
+      "https://github.com/jfilter/clean-text/issues/10"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "anyascii and Unidecode",
+     "org": "Hunter WB (anyascii); Tomaz Solc (Unidecode)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "ISC (anyascii), GPL-2.0-or-later (Unidecode)",
+     "released": "2020-01",
+     "status": "active",
+     "does": "Transliterate Unicode text to plain ASCII; anyascii is the permissively licensed alternative to GPL Unidecode.",
+     "good_at": "ASCII-safe slugs and search keys.",
+     "weak_at": "Lossy; transliterations differ between libraries.",
+     "people_say": "Users asked for an exception list so some characters stay untouched, and for a replacement-character option instead of dropping unmappable characters. One reported that the NuGet package did not target .NET Standard 2.1.",
+     "links": {
+      "repo": "https://github.com/anyascii/anyascii"
+     },
+     "community_links": [
+      "https://github.com/anyascii/anyascii/issues/11",
+      "https://github.com/anyascii/anyascii/issues/2",
+      "https://github.com/anyascii/anyascii/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "regex (Python module)",
+     "org": "Matthew Barnett (mrab)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 AND CNRI-Python",
+     "released": "unknown",
+     "status": "active",
+     "does": "Drop-in superset of Python's re module with approximate (fuzzy) matching, Unicode properties and nested sets.",
+     "good_at": "Fuzzy substring matching with error limits inside a regex.",
+     "weak_at": "Slower than RapidFuzz for scoring many candidates.",
+     "people_say": "No specific thread read.",
+     "links": {},
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "fzf",
+     "org": "Junegunn Choi",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2013-10",
+     "status": "active",
+     "does": "General-purpose command-line fuzzy finder written in Go for filtering any list interactively.",
+     "good_at": "Interactive fuzzy selection in shells and editors.",
+     "weak_at": "A finder, not a library for scoring pairs.",
+     "people_say": "Users pipe any command's output into fzf, as in anycommand $(fzf), and bind it to a key to pick a file to open in vim, which works in tmux. One critic argues fzf mostly handles character omission rather than true fuzzy matching, and another compares it with QFC as a path-specific completer.",
+     "links": {
+      "repo": "https://github.com/junegunn/fzf"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9507942",
+      "https://news.ycombinator.com/item?id=9506909",
+      "https://news.ycombinator.com/item?id=9916841",
+      "https://news.ycombinator.com/item?id=9945596"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Fuse.js, uFuzzy and nucleo",
+     "org": "Kiro Risk (Fuse); Leon Sorokin (uFuzzy); Helix project (nucleo)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (Fuse.js), MIT (uFuzzy), MPL-2.0 (nucleo)",
+     "released": "2012",
+     "status": "active",
+     "does": "In-browser (Fuse.js, uFuzzy) and Rust (nucleo) fuzzy search libraries for search-as-you-type and command palettes.",
+     "good_at": "Client-side fuzzy search with no server.",
+     "weak_at": "Not meant for large-scale record linkage.",
+     "people_say": "Users report that the includeMatches option changes the shape of results, and that ranking can miss the obvious match, such as a versioned label query. Another request asked for highlighting of matched query text in results.",
+     "links": {
+      "repo": "https://github.com/krisk/Fuse"
+     },
+     "community_links": [
+      "https://github.com/krisk/Fuse/issues/229",
+      "https://github.com/krisk/Fuse/issues/569",
+      "https://github.com/krisk/Fuse/issues/6"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/rapidfuzz",
+    "github.com/G-Research/ahocorasick_rs",
+    "github.com/rspeer/python-ftfy",
+    "r/Python for library comparisons"
+   ],
+   "gap": "No single permissively licensed, maintained library covers fuzzy matching, keyword search and Unicode repair together; Unicode correctness across scripts (combining marks, normalisation forms) is the main open weakness."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Record linkage and entity resolution",
+   "family": "Documents & text",
+   "why": "Dedupe (MIT) and Splink (MIT) do probabilistic matching of records across tables; they sit between fuzzy string matching and data cleaning and are in wide use.",
+   "examples": [
+    "Splink",
+    "dedupe",
+    "recordlinkage"
+   ]
+  },
+  {
+   "name": "Spell and grammar correction engines",
+   "family": "Documents & text",
+   "why": "LanguageTool (LGPL, 20+ languages), GECToR (Apache-2.0), Hunspell and neural spell checkers form a distinct category from keyboards and fuzzy matching.",
+   "examples": [
+    "LanguageTool",
+    "GECToR",
+    "Hunspell",
+    "NeuSpell"
+   ]
+  },
+  {
+   "name": "HTML to Markdown conversion for LLMs",
+   "family": "Documents & text",
+   "why": "markitdown, html2text and Crawl4AI convert whole pages and documents to Markdown for RAG; adjacent to but different from main-content extraction.",
+   "examples": [
+    "markitdown",
+    "Crawl4AI",
+    "html2text"
+   ]
+  },
+  {
+   "name": "Address and name parsing",
+   "family": "Documents & text",
+   "why": "libpostal (MIT) and similar CRF/neural parsers normalise postal addresses and person names, a utility-grade task not covered by fuzzy matching.",
+   "examples": [
+    "libpostal",
+    "usaddress",
+    "nameparser"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,383 @@
+{
+ "chunk": "band32-speech-audio",
+ "family": "Speech & audio",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Small audio LLMs and speech-to-speech",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "In the 17-22 GB band these are 7-10B audio-language models at bf16, plus a few larger MoE/dense ones that need 4-bit quantisation. Footprints for bf16 are computed from parameter count (2 bytes per parameter); quantised-runtime support is thinner for audio than for text LLMs.",
+   "entries": [
+    {
+     "name": "Kimi-Audio-7B-Instruct (bf16)",
+     "org": "Moonshot AI",
+     "kind": "neural-model",
+     "params": "9.8B",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Open audio foundation model that takes speech/audio in and returns text or speech, covering ASR, audio QA, captioning and spoken conversation.",
+     "good_at": "One model for recognition, audio understanding and spoken chat.",
+     "weak_at": "Needs a CUDA-style stack; little quantised or Apple support.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GLM-4-Voice-9B (bf16)",
+     "org": "Zhipu AI (zai-org)",
+     "kind": "neural-model",
+     "params": "9.5B",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "GLM-4 licence (see repo)",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "End-to-end Chinese/English spoken chatbot: speech tokens in, speech tokens out, with emotion and speed control.",
+     "good_at": "Low-latency spoken dialogue in Chinese and English.",
+     "weak_at": "Two extra components (tokenizer, decoder) to host; heavy for 24 GB with long context.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/glm-4-voice-9b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Fun-Audio-Chat-8B (bf16)",
+     "org": "FunAudioLLM (Alibaba Tongyi)",
+     "kind": "neural-model",
+     "params": "9.5B",
+     "footprint_gb": 19,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Voice-chat model handling speech understanding and spoken replies end to end.",
+     "good_at": "Permissive licence for a speech-to-speech chat model.",
+     "weak_at": "Young release, small community.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/FunAudioLLM/Fun-Audio-Chat-8B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Step-Audio-2-mini (bf16)",
+     "org": "StepFun",
+     "kind": "neural-model",
+     "params": "8.3B",
+     "footprint_gb": 17,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Open end-to-end audio model for speech understanding and speech-to-speech conversation, with tool calling.",
+     "good_at": "Strong open licence; speech and paralinguistic understanding.",
+     "weak_at": "bf16 sits just above 16 GB; quantised paths are not mainstream.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/stepfun-ai/Step-Audio-2-mini"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Step-Audio-R1 (33B, 4-bit estimate)",
+     "org": "StepFun",
+     "kind": "neural-model",
+     "params": "33.5B",
+     "footprint_gb": 21,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Audio reasoning model built on a 32B-class LLM that reasons over speech, sound and music before answering.",
+     "good_at": "Deliberate audio reasoning; open weights.",
+     "weak_at": "bf16 is ~67 GB; 21 GB assumes 4-bit quantisation, which I did not find verified for this model.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/stepfun-ai/Step-Audio-R1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LLaMA-Omni (Llama-3.1-8B-Omni, bf16)",
+     "org": "ICTNLP",
+     "kind": "neural-model",
+     "params": "9.1B",
+     "footprint_gb": 18,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "other (see repo)",
+     "released": "2024-09",
+     "status": "stale",
+     "does": "Speech-interaction model on Llama 3.1 8B that streams text and speech responses from speech input.",
+     "good_at": "Early, simple low-latency speech-to-speech design.",
+     "weak_at": "Older; licence terms need checking before reuse.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/ICTNLP/Llama-3.1-8B-Omni"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Small omni (any-to-any) models with text, image and audio in and speech out",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Qwen's omni line is the main option at this size; the 7B is a bf16 fit for a 24 GB GPU and the 30B MoE needs 4-bit to land in band.",
+   "entries": [
+    {
+     "name": "Qwen2.5-Omni-7B (bf16)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "10.7B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "other (Qwen licence, see repo)",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Thinker-talker omni model: text, image, audio and video in; text and streaming speech out.",
+     "good_at": "Realtime-style multimodal chat with speech output.",
+     "weak_at": "bf16 is ~21.5 GB plus context; tight on 24 GB with video input.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen2.5-Omni-7B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-Omni-30B-A3B-Instruct (4-bit estimate)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "35.3B (3B active)",
+     "footprint_gb": 21,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "other (see repo)",
+     "released": "2025-09",
+     "status": "active",
+     "does": "MoE omni model: text, image, audio, video in; text and speech out, with only about 3B parameters active per token.",
+     "good_at": "Fast for its size because few parameters are active; broad modality coverage.",
+     "weak_at": "bf16 is ~70 GB; 21 GB assumes a 4-bit quant; speech-output path is poorly supported outside the reference stack.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Audio question (\"decision\") models",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Two 8B audio-language models sit at roughly 17 GB in bf16.",
+   "entries": [
+    {
+     "name": "Audio Flamingo 3 (bf16)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "8.3B",
+     "footprint_gb": 17,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "other (NVIDIA non-commercial, see repo)",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Audio-language model answering questions about speech, sound and music, including long audio.",
+     "good_at": "Long-audio understanding and reasoning across speech, sound and music.",
+     "weak_at": "Non-commercial licence.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/audio-flamingo-3-hf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen2-Audio-7B-Instruct (bf16)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "8.4B",
+     "footprint_gb": 17,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-07",
+     "status": "superseded",
+     "does": "Audio chat and analysis model for voice conversation and audio question answering.",
+     "good_at": "Permissive licence; widely supported in transformers.",
+     "weak_at": "Superseded by Qwen2.5-Omni and Qwen3-Omni.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Speech translation, speech-to-text and speech-to-speech",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Mistral's 24B Voxtral is the only large dedicated option here; 4-bit drops it under 16 GB, so the in-band footprint is 8-bit.",
+   "entries": [
+    {
+     "name": "Voxtral Small 24B (8-bit)",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "24.3B",
+     "footprint_gb": 26,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Speech-understanding LLM: transcription, translation and audio question answering, with function calling from voice.",
+     "good_at": "Long audio context, many languages, Apache-2.0.",
+     "weak_at": "bf16 is ~48 GB; 8-bit is ~26 GB (estimate); a 4-bit quant is under 16 GB and falls in the core tier.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Voxtral-Small-24B-2507"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Speech-to-text (offline transcription)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Granite Speech is an 8B bf16 option aimed at accurate English-plus transcription.",
+   "entries": [
+    {
+     "name": "Granite Speech 3.3 8B (bf16)",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "8.6B",
+     "footprint_gb": 18,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Speech-to-text and speech translation model built on Granite 3.3 8B.",
+     "good_at": "Apache-2.0 enterprise-oriented ASR with translation.",
+     "weak_at": "Much heavier than small dedicated ASR models for the same job.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-speech-3.3-8b"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Text-to-speech",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "VibeVoice 7B is the main large TTS at this size.",
+   "entries": [
+    {
+     "name": "VibeVoice-7B (bf16)",
+     "org": "Microsoft (community mirror vibevoice)",
+     "kind": "neural-model",
+     "params": "9.3B",
+     "footprint_gb": 19,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "Long-form, multi-speaker conversational speech synthesis (podcast-style) up to roughly an hour.",
+     "good_at": "Natural multi-speaker long-form dialogue.",
+     "weak_at": "Large for TTS; risk of misuse led to repo takedowns and mirrors; verify provenance.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/vibevoice/VibeVoice-7B"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Voice cloning and expressive speech",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Llasa-8B gives zero-shot cloning on a Llama backbone but with a non-commercial licence.",
+   "entries": [
+    {
+     "name": "Llasa-8B (bf16)",
+     "org": "HKUST Audio",
+     "kind": "neural-model",
+     "params": "8.6B",
+     "footprint_gb": 18,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Llama-based TTS using the X-codec2 speech codec, with zero-shot voice cloning and scaling-oriented training.",
+     "good_at": "Expressive TTS and cloning from short reference audio.",
+     "weak_at": "Non-commercial licence; needs codec model alongside.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/HKUST-Audio/Llasa-8B"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  }
+ ],
+ "new_categories": []
+}

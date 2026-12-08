@@ -1,0 +1,3387 @@
+{
+ "chunk": "classic-cv-audio-signal-search-engines-p-2",
+ "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Classic speech recognition (Kaldi-era)",
+   "does": "Turns speech into text with pre-transformer pipelines (acoustic model + pronunciation lexicon + n-gram language model + decoder graph) that run in tens of megabytes and let you change the vocabulary or grammar.",
+   "uses": [
+    "Fixed voice commands for home automation and kiosks",
+    "Offline dictation on a Raspberry Pi, phone or old laptop",
+    "Voice coding and accessibility with per-application command grammars",
+    "Forced alignment of known transcripts to audio for subtitles and phonetics research",
+    "Training a recogniser for a language or domain that big end-to-end models handle badly"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The practical centre of gravity is Vosk, which packages Kaldi-trained models behind a small API with a ~50 MB small model per language and bigger server models; PocketSphinx and Julius are the older, even smaller engines. Kaldi itself is still the toolkit behind most of this ecosystem (Vosk, Montreal Forced Aligner, Gentle, Speech-to-Phrase v1, kaldi-active-grammar) but its repository is in slow maintenance: recent traffic is build fixes for new compilers, CUDA and ROCm rather than new recipes. The research energy moved to next-gen Kaldi (k2, icefall, sherpa-onnx), which trains small Zipformer transducers that run on Cortex-A7-class boards, and to compact end-to-end models. The classic stack survives where you need a closed vocabulary or a runtime-editable grammar: Home Assistant moved its Speech-to-Phrase from Kaldi to a constrained CTC decoder in late 2026, which is a signal that even the niche is migrating. Mozilla DeepSpeech and Coqui STT, the first open end-to-end attempts, are discontinued. Open problems: no one maintains modern open Kaldi-style recipes for many languages, model licences vary wildly (Vosk lists Apache, AGPL, GPL, LGPL and non-commercial models side by side), and accuracy on noisy, accented or far-field audio is clearly below current Whisper-class models.",
+   "entries": [
+    {
+     "name": "Vosk (vosk-api)",
+     "org": "Alpha Cephei",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Offline streaming speech-recognition API built on Kaldi, with bindings for Python, Java, Node.js, C#, C++, Rust, Go and others, for Android, iOS, Raspberry Pi and servers. Its selling point is small models, a zero-latency streaming interface, speaker identification and a reconfigurable vocabulary.",
+     "good_at": "Easy install and API across many languages and platforms; small models for roughly twenty languages; runs on a Pi or phone; speaker ID add-on model.",
+     "weak_at": "Accuracy trails current end-to-end models on noisy or accented audio; background noise can come out as phantom words; fine-tuning or training custom models is a Kaldi-expert job; latest GitHub release tag is from 2024 even though the repo is still being committed to.",
+     "people_say": "The most-commented issues on the tracker are about getting bindings working (C#, React Native, Unity, Node.js, Go on Windows), microphone sensitivity and latency, background noise being transcribed as text, requests for domain-specific grammars, and for a fine-tuning script that has been open for years. Users treat it as the default 'works on a Pi' option and file build problems on Windows and Apple Silicon more often than accuracy complaints.",
+     "links": {
+      "repo": "https://github.com/alphacep/vosk-api",
+      "home": "https://alphacephei.com/vosk/"
+     },
+     "community_links": [
+      "https://github.com/alphacep/vosk-api/issues?q=is%3Aissue+sort%3Acomments-desc",
+      "https://github.com/alphacep/vosk-api/issues/74",
+      "https://github.com/alphacep/vosk-api/issues/185"
+     ]
+    },
+    {
+     "name": "Vosk models (small and big, 20+ languages)",
+     "org": "Alpha Cephei and community contributors",
+     "kind": "neural-model",
+     "params": "n/a (Kaldi chain/nnet3 models; ~40-50 MB small, ~1-2 GB big)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "apple"
+     ],
+     "licence": "Mostly Apache-2.0, but per model: some are AGPL, GPL-3.0, LGPL-3.0, MIT or CC-BY-NC-SA (non-commercial). Check each model.",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "The actual acoustic/language models Vosk loads: a roughly 40-50 MB 'small' model per language (the page says about 300 MB of RAM at runtime, with dynamic vocabulary) and 'big' server models that the page says can need up to 16 GB. Also a 13 MB speaker-identification model and punctuation/casing add-ons.",
+     "good_at": "Covers many languages including smaller ones (Esperanto, Breton, Kazakh, Georgian, Tajik, Telugu, Ukrainian); some 'lgraph' big models allow a dynamic graph in about 100-300 MB; small models are fast on phones and Pis.",
+     "weak_at": "Licences are a patchwork and some good models are non-commercial or copyleft; big models are static and heavy; small models are noticeably less accurate than big ones; some entries are marked older or not recommended on the page itself.",
+     "people_say": "Issue-tracker threads ask for a smaller or faster large model (a Hindi full model latency thread is still open) and for how to retrain or fine-tune. Practitioners pick the small model for devices and the 'lgraph' variant when they need a custom vocabulary without a full rebuild.",
+     "links": {
+      "home": "https://alphacephei.com/vosk/models",
+      "repo": "https://github.com/alphacep/vosk-api",
+      "hf": "https://huggingface.co/alphacep/vosk-model-small-streaming-ru"
+     },
+     "community_links": [
+      "https://github.com/alphacep/vosk-api/issues?q=is%3Aissue+sort%3Acomments-desc",
+      "https://github.com/alphacep/vosk-api/issues/1297"
+     ]
+    },
+    {
+     "name": "Vosk Server",
+     "org": "Alpha Cephei",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "WebSocket, gRPC and WebRTC speech-recognition server wrapping Vosk and Kaldi, so one box can serve many clients over the network.",
+     "good_at": "Drop-in self-hosted streaming ASR endpoint with a Docker route; pairs with Vosk's small or big models.",
+     "weak_at": "Thin project: last commits are from mid-2025, and it inherits all Vosk model limits (no modern punctuation by default, noisy audio).",
+     "people_say": "Issues on the main Vosk tracker show people deploying it behind MRCP and on cloud VMs; most questions are deployment plumbing, not recognition quality.",
+     "links": {
+      "repo": "https://github.com/alphacep/vosk-server"
+     },
+     "community_links": [
+      "https://github.com/alphacep/vosk-api/issues?q=is%3Aissue+sort%3Acomments-desc"
+     ]
+    },
+    {
+     "name": "Kaldi",
+     "org": "Kaldi community (Johns Hopkins, Daniel Povey and others)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0 (per COPYING)",
+     "released": "2011",
+     "status": "maintained",
+     "does": "The reference C++ speech-recognition toolkit: HMM-GMM and nnet3/chain neural acoustic models, WFST decoding, i-vectors and x-vectors, and recipes for dozens of corpora. Cross-compiles to Android and WebAssembly.",
+     "good_at": "Exact control over every stage; well-understood recipes; the base for Vosk, Montreal Forced Aligner, Gentle, kaldi-active-grammar and many research systems; decoding graphs run on plain CPUs.",
+     "weak_at": "Steep learning curve (shell-script recipes, OpenFst and BLAS builds); no new modern architectures; new development has moved to k2/icefall; the public repo mostly gets build-system and compiler-compatibility fixes now.",
+     "people_say": "The most-discussed issues are about the build system, official Docker images, macOS build failures and ML platform support. A long-running 'Versioning' thread and recent open PRs for CUDA 13, ROCm 7 and OpenFst 1.8.4 show a small group keeping it compiling rather than extending it.",
+     "links": {
+      "repo": "https://github.com/kaldi-asr/kaldi",
+      "home": "https://kaldi-asr.org"
+     },
+     "community_links": [
+      "https://github.com/kaldi-asr/kaldi/issues/3086",
+      "https://github.com/kaldi-asr/kaldi/issues/3284",
+      "https://github.com/kaldi-asr/kaldi/issues/4981",
+      "https://github.com/kaldi-asr/kaldi/pull/4987"
+     ]
+    },
+    {
+     "name": "PocketSphinx",
+     "org": "Carnegie Mellon University (CMUSphinx)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "BSD-style (CMU licence; see the repo LICENSE, GitHub shows no SPDX id)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Small speaker-independent continuous speech recognizer in C with Python bindings; supports keyword spotting, JSGF grammars and an alignment mode. The README calls its algorithms old but 'still useful' because of compactness and efficiency. Version 5.1.1 uses CMake and no longer needs SphinxBase.",
+     "good_at": "Tiny memory and CPU use; wake-word and keyword spotting; grammar-constrained command recognition; runs on boards where Kaldi will not build.",
+     "weak_at": "Low open-vocabulary accuracy compared with Vosk or any modern model; JSGF and timestamp behaviour has been a source of confusion; install on small ARM boards can fail.",
+     "people_say": "Top issues cover install failures (Raspberry Pi Zero 2 W), missing hello-world documentation, JSGF grammars not behaving as expected, wrong timestamps and 'failed to reach final state in alignment'. One old tutorial comparison summarised it as less accurate than Vosk but lighter on memory.",
+     "links": {
+      "repo": "https://github.com/cmusphinx/pocketsphinx"
+     },
+     "community_links": [
+      "https://github.com/cmusphinx/pocketsphinx/issues?q=is%3Aissue+sort%3Acomments-desc"
+     ]
+    },
+    {
+     "name": "Sphinx4",
+     "org": "Carnegie Mellon University (CMUSphinx)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-style (see repo LICENSE; GitHub shows no SPDX id)",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Pure-Java speech recognition library from the same CMUSphinx family, useful when you need a JVM-only recogniser.",
+     "good_at": "No native dependencies; embeddable in Java applications.",
+     "weak_at": "Last commit October 2022; open-vocabulary accuracy is far behind current options.",
+     "people_say": "Mentioned in older toolkit roundups as the Java option; no recent community activity was found this session.",
+     "links": {
+      "repo": "https://github.com/cmusphinx/sphinx4"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SphinxTrain and CMUdict",
+     "org": "Carnegie Mellon University (CMUSphinx)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-style (see repo LICENSE files; GitHub shows no SPDX id)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "SphinxTrain trains CMU Sphinx acoustic models; CMUdict is the long-used English pronunciation lexicon that most Kaldi-era recipes start from.",
+     "good_at": "Training small acoustic models from your own data; supplying pronunciations for English word lists.",
+     "weak_at": "Training pipeline is dated compared with Kaldi or icefall; lexicon covers English only.",
+     "people_say": "Reports are mostly about building from source: a makefile error on Ubuntu when the libsphinxbase library is missing, the sphinx3_align binary not being built for forced alignment, a segfault in the map_adapt adaptation tool, and a failed build on Raspberry Pi 2.",
+     "links": {
+      "repo": "https://github.com/cmusphinx/sphinxtrain"
+     },
+     "community_links": [
+      "https://github.com/cmusphinx/sphinxtrain/issues/2",
+      "https://github.com/cmusphinx/sphinxtrain/issues/13",
+      "https://github.com/cmusphinx/sphinxtrain/issues/6",
+      "https://github.com/cmusphinx/sphinxtrain/issues/7"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Julius",
+     "org": "Kawahara Lab (Kyoto University) and Nagoya Institute of Technology",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "1997",
+     "status": "maintained",
+     "does": "Small-footprint large-vocabulary decoder using word n-grams and context-dependent HMMs, with a two-pass tree-trellis search; also does grammar-based and isolated-word recognition and supports DNN-based decoding. Standard model formats from HTK and SRILM.",
+     "good_at": "Japanese dictation (a Japanese dictation kit with a 60k-word 3-gram LM and GMM/DNN acoustic models is provided); grammar-based command recognition; real-time on very small machines.",
+     "weak_at": "No ready-made English model in the project; models are user-contributed (VoxForge, JuliusModels); latest release is 4.6 from September 2020; docs migration to markdown is unfinished.",
+     "people_say": "One report describes Julius 4.4 failing to configure on a Raspberry Pi 2 under Raspbian because its SIMD AVX check did not pass.",
+     "links": {
+      "repo": "https://github.com/julius-speech/julius"
+     },
+     "community_links": [
+      "https://github.com/julius-speech/julius/issues/40"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "HTK (Hidden Markov Model Toolkit)",
+     "org": "Cambridge University Engineering Department",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Cambridge HTK licence: source is free to download after registration, but redistribution and commercial terms are restricted; not an OSI open-source licence. Not verified this session (the HTK site returned 503).",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "The classic toolkit for building HMM-based speech recognisers that defined the pre-Kaldi era; Julius and many models and file formats descend from it.",
+     "good_at": "Textbook-style training of HMM-GMM systems; large legacy of tutorials and compatible model formats.",
+     "weak_at": "Restrictive licence and a dated toolchain; superseded in practice by Kaldi.",
+     "people_say": "Not researched in forums this session. Julius's README still lists HTK model compatibility as a feature.",
+     "links": {
+      "home": "https://htk.eng.cam.ac.uk/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Speech-to-Phrase",
+     "org": "Open Home Foundation (Home Assistant voice team)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "A fast local speech-to-text system that does not transcribe freely but picks which of the known phrases was said, built from sentence templates plus your Home Assistant device, area and floor names. Version 1.4.3 (Kaldi-based, 21 languages) lives in the old repo; development has moved to OHF-Voice/apps as a rewrite with a constrained CTC decoder, sentences taken from home-assistant-intents, and a web UI to pick which commands to recognise.",
+     "good_at": "Reliable recognition of a limited set of smart-home commands on low-power hardware; personalised to your entity names; many languages.",
+     "weak_at": "Not general speech recognition; new sentences and languages now go to home-assistant/intents; the rewrite currently serves only some languages (ca, cs, de, en, es, fr, it, nl) with the rest waiting for sentences or models.",
+     "people_say": "The repo's own banner explains the move away from Kaldi and tracks per-language status in an issue; this is a live example of the classic-ASR niche shrinking to closed-vocabulary command use.",
+     "links": {
+      "repo": "https://github.com/OHF-Voice/speech-to-phrase",
+      "home": "https://github.com/OHF-Voice/apps/tree/main/speech-to-phrase"
+     },
+     "community_links": [
+      "https://github.com/OHF-Voice/speech-to-phrase/issues/149"
+     ]
+    },
+    {
+     "name": "kaldi-active-grammar",
+     "org": "daanzu (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Python package that lets Kaldi decode with grammars that can be switched active or inactive at decode time (no huge up-front graph compile), built for context-based command-and-control in the Dragonfly voice-coding framework.",
+     "good_at": "Per-application command grammars with fast switching; personal models can be trained or fine-tuned with the companion training scripts and models.",
+     "weak_at": "AGPL licence; small-maintainer project; the companion training repo (kaldi_ag_training) has had no commits since January 2022.",
+     "people_say": "Used for command-and-control grammars with Dragonfly and Caster. Reports include Kaldi stalling and no longer accepting speech with a moderately complex Caster grammar, and a 2.0.0 build crashing with Illegal instruction on Linux where 1.8.0 did not. People also ask how to fine-tune the models and whether it runs on ARM Raspberry Pi boards.",
+     "links": {
+      "repo": "https://github.com/daanzu/kaldi-active-grammar"
+     },
+     "community_links": [
+      "https://github.com/daanzu/kaldi-active-grammar/issues/22",
+      "https://github.com/daanzu/kaldi-active-grammar/issues/50",
+      "https://github.com/daanzu/kaldi-active-grammar/issues/33",
+      "https://github.com/daanzu/kaldi-active-grammar/issues/24"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Dragonfly2 (and Caster)",
+     "org": "dictation-toolbox (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0 (Dragonfly); Caster licence not detected by GitHub",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Python framework that treats voice commands and grammars as Python objects and plugs into several engines: Dragon NaturallySpeaking (proprietary), Windows Speech Recognition, Kaldi and CMU PocketSphinx. Caster is a Dragonfly-based voice programming and accessibility toolkit.",
+     "good_at": "Programming and controlling a desktop by voice with a fully open engine behind it (Kaldi or PocketSphinx).",
+     "weak_at": "On Linux it needs X11; under Wayland the input-action, application-context and Window classes do not work; 1.0.0 is still at release-candidate stage.",
+     "people_say": "Used as a Python framework for voice-coding grammars, with Caster built on top of it. Kaldi backend reports include a macOS segfault when running Caster, Dragonfly and Kaldi together, and held-key actions sometimes typing a plain key on Windows.",
+     "links": {
+      "repo": "https://github.com/dictation-toolbox/dragonfly"
+     },
+     "community_links": [
+      "https://github.com/dictation-toolbox/dragonfly/issues/286",
+      "https://github.com/dictation-toolbox/dragonfly/issues/182",
+      "https://github.com/dictation-toolbox/dragonfly/pull/78"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Montreal Forced Aligner (MFA)",
+     "org": "Montreal Corpus Tools",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Command-line forced aligner built on Kaldi: given audio and its transcript it returns word and phone boundaries, with pretrained acoustic models and dictionaries for many languages and the ability to train your own.",
+     "good_at": "Phonetics research, subtitle timing and speech dataset preparation; conda-forge install; pretrained models in many languages via a separate models repo.",
+     "weak_at": "Needs the transcript; heavy conda environment; the 1.x versions are legacy and the README tells users to move to 3.x.",
+     "people_say": "One user who trained a custom acoustic model reports alignments that are mostly excellent, including pauses, with a bad result on one file that had leading silence. Other reports are about setup and runtime bugs: a DLL load failure for _kalpy on Windows, missing database tables when using the japanese_mfa models, and a multiprocessing error on a two-speaker recording.",
+     "links": {
+      "repo": "https://github.com/MontrealCorpusTools/Montreal-Forced-Aligner"
+     },
+     "community_links": [
+      "https://github.com/MontrealCorpusTools/Montreal-Forced-Aligner/issues/386",
+      "https://github.com/MontrealCorpusTools/Montreal-Forced-Aligner/issues/731",
+      "https://github.com/MontrealCorpusTools/Montreal-Forced-Aligner/issues/548",
+      "https://github.com/MontrealCorpusTools/Montreal-Forced-Aligner/issues/590"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Gentle",
+     "org": "community (originally Robert Ochshorn)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Forced aligner built on Kaldi with a simple web and API front-end for aligning English text to audio.",
+     "good_at": "Quick English alignment with a friendly interface and a Docker route.",
+     "weak_at": "English-focused; the repo has been moved between owners, so check which fork you install.",
+     "people_say": "Complaints are mostly install and runtime problems: a missing ext/m3 file, a macOS DMG that does nothing when opened, server mode stalling partway through longer files, permission errors on Cygwin, and a source install on Ubuntu 18.04 that never produces a makefile. Users also ask for non-English language support.",
+     "links": {
+      "repo": "https://github.com/strob/gentle"
+     },
+     "community_links": [
+      "https://github.com/strob/gentle/issues/187",
+      "https://github.com/strob/gentle/issues/141",
+      "https://github.com/strob/gentle/issues/186",
+      "https://github.com/strob/gentle/issues/178",
+      "https://github.com/strob/gentle/issues/249"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "aeneas",
+     "org": "ReadBeyond (Alberto Pettarin)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2017",
+     "status": "stale",
+     "does": "Python/C library and command-line tool that aligns text to audio with MFCC features and dynamic time warping against synthetic speech (default eSpeak), outputting SRT, WebVTT, SMIL, JSON and other sync maps; confirmed on 38 languages.",
+     "good_at": "No acoustic model to train; works for any language eSpeak can read; light on CPU and RAM; good for audiobook-to-text sync.",
+     "weak_at": "Coarser alignment than Kaldi-based aligners; AGPL; latest listed version 1.7.3 is from March 2017; Python 2.7/3.5-era packaging.",
+     "people_say": "Still the go-to non-neural aligner for EPUB3 and audiobook workflows according to its README audience; the repo shows about 2.9k stars and many open issues.",
+     "links": {
+      "repo": "https://github.com/ReadBeyond/aeneas"
+     },
+     "community_links": []
+    },
+    {
+     "name": "voice2json and Rhasspy 3",
+     "org": "Michael Hansen (synesthesiam)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "superseded",
+     "does": "Command-line toolkit for offline speech and intent recognition on Linux that wrapped PocketSphinx, Kaldi and Julius behind sentence templates; Rhasspy 3 was a voice-assistant toolkit built around the Wyoming protocol.",
+     "good_at": "Turning a plain-text list of command sentences into a working offline recogniser and intent parser.",
+     "weak_at": "Both repositories are archived (voice2json in March 2024, Rhasspy 3 in December 2023); the idea lives on as Home Assistant's Speech-to-Phrase.",
+     "people_say": "Referenced as the way to get Kaldi-quality command recognition without Kaldi expertise; the Wyoming protocol repo is still active.",
+     "links": {
+      "repo": "https://github.com/synesthesiam/voice2json",
+      "home": "https://voice2json.readthedocs.io"
+     },
+     "community_links": []
+    },
+    {
+     "name": "kaldi-gstreamer-server and PyKaldi",
+     "org": "Tanel Alumae; PyKaldi contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause (kaldi-gstreamer-server); Apache-2.0 (PyKaldi)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "kaldi-gstreamer-server is a real-time full-duplex ASR server on Kaldi and GStreamer; PyKaldi is a Python wrapper that exposes Kaldi's C++ classes.",
+     "good_at": "Embedding Kaldi in Python pipelines (PyKaldi) or serving it over websockets (the server).",
+     "weak_at": "Superseded for serving by Vosk Server; PyKaldi installs depend on a matching Kaldi build; the server's last commit was mid-2024.",
+     "people_say": "Mostly install friction: building the _clif and kaldi shared libraries failed when packaging a wheel and during setup.py install, and CentOS needed cmake3 instead of cmake. One user asked how to run a pretrained Zamia model from Python.",
+     "links": {
+      "repo": "https://github.com/pykaldi/pykaldi"
+     },
+     "community_links": [
+      "https://github.com/pykaldi/pykaldi/issues/72",
+      "https://github.com/pykaldi/pykaldi/issues/84",
+      "https://github.com/pykaldi/pykaldi/issues/46",
+      "https://github.com/pykaldi/pykaldi/issues/79"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "KenLM",
+     "org": "Kenneth Heafield",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-2.1 (GitHub does not auto-detect; check the repo)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Fast, memory-efficient n-gram language model library that many ASR decoders (including CTC beam-search decoders) use to bias output towards likely word sequences.",
+     "good_at": "Compact binary n-gram models that load quickly and query fast; the standard way to add a domain language model to an acoustic model.",
+     "weak_at": "Plain n-gram statistics only; last repo push March 2025.",
+     "people_say": "Praised for speed and for training on a CPU; one commenter says KenLM language models for speech recognition are trained on disk with CPU on a modest server. Critics note it is a purely statistical n-gram model that transformer-style models beat on noisy text. Building it from source on macOS has been fiddly for some users.",
+     "links": {
+      "repo": "https://github.com/kpu/kenlm"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=31166239",
+      "https://news.ycombinator.com/item?id=31306726",
+      "https://github.com/kpu/kenlm/issues/35"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "icefall and k2 (next-gen Kaldi)",
+     "org": "k2-fsa (Xiaomi Next-gen Kaldi team)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "active",
+     "does": "k2 is a differentiable FSA/FST library for PyTorch; icefall is the recipe collection built on it and Lhotse, covering about twenty corpora with CTC, MMI and transducer models (TDNN-LSTM, Conformer, Zipformer) and some TTS recipes, with export to ONNX, TorchScript and ncnn.",
+     "good_at": "Training small, efficient streaming Zipformer transducers and deploying them with sherpa; the active successor to Kaldi's research role.",
+     "weak_at": "Training the larger recipes needs real GPUs (multi-V100 or A100 runs in the README); not a drop-in for old Kaldi recipes.",
+     "people_say": "Users report GPU memory problems in decoding, with CUDA out-of-memory errors that persisted after lowering max-duration on a V100. Another contributor reports that one epoch of a recipe on two V100s took about two days, far slower than a comparable ESPnet setup. The project keeps adding corpus recipes, though one bilingual Japanese/English model was reported to perform worse on English.",
+     "links": {
+      "repo": "https://github.com/k2-fsa/icefall",
+      "home": "https://github.com/k2-fsa/k2"
+     },
+     "community_links": [
+      "https://github.com/k2-fsa/icefall/issues/70",
+      "https://github.com/k2-fsa/icefall/pull/396",
+      "https://github.com/k2-fsa/icefall/pull/2015"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "sherpa-onnx",
+     "org": "k2-fsa (Next-gen Kaldi)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "browser",
+      "mcu",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "active",
+     "does": "Runtime that runs speech-to-text, TTS, diarization, VAD, enhancement and source separation locally with onnxruntime. Supports streaming Zipformer transducers, Paraformer, CTC, NeMo Parakeet, Whisper, Moonshine and SenseVoice, with 12 language bindings.",
+     "good_at": "Deploying small streaming recognisers on x86, arm32/arm64, RISC-V, Android, iOS, WebAssembly, and NPUs (Rockchip, Qualcomm, Ascend, Axera, OpenVINO). The README names a 20M-parameter English and a 14M Chinese streaming Zipformer as suitable for a Cortex-A7 CPU.",
+     "weak_at": "Per-model licences are not stated in the main README; no bare microcontroller target is listed, only Linux-class boards.",
+     "people_say": "Used for offline on-device speech recognition, for example cross-compiling it for an RK3568 embedded Linux board to run SenseVoice-small locally. Recent pull requests add TTS and speech denoiser support.",
+     "links": {
+      "repo": "https://github.com/k2-fsa/sherpa-onnx"
+     },
+     "community_links": [
+      "https://github.com/k2-fsa/sherpa-onnx/issues/1430",
+      "https://github.com/k2-fsa/sherpa-onnx/pull/3276"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "WeNet",
+     "org": "WeNet community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "active",
+     "does": "Production-first end-to-end speech recognition toolkit (U2-style CTC/attention models) with streaming and non-streaming modes and on-device runtimes.",
+     "good_at": "Getting a trained E2E model into production on servers or phones with small runtimes.",
+     "weak_at": "It is end-to-end rather than Kaldi-style; arguably outside this category and overlaps with the modern speech category.",
+     "people_say": "A pull request adds contextual biasing by freezing the pretrained model and training only the biasing parameters; its description notes that enabling dynamic chunk during this fine-tuning reduces the biasing effect.",
+     "links": {
+      "repo": "https://github.com/wenet-e2e/wenet"
+     },
+     "community_links": [
+      "https://github.com/wenet-e2e/wenet/pull/1982"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Mozilla DeepSpeech",
+     "org": "Mozilla",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "MPL-2.0",
+     "released": "2017",
+     "status": "superseded",
+     "does": "Offline TensorFlow-based end-to-end speech-to-text engine based on Baidu's Deep Speech paper, once pitched as running in real time from a Raspberry Pi 4 up to GPU servers.",
+     "good_at": "Historically a simple offline engine with a Raspberry Pi path.",
+     "weak_at": "Discontinued: the repo was archived on 19 June 2025 and is read-only.",
+     "people_say": "Its fall-off is the reason people moved to Vosk, then to Whisper-class models.",
+     "links": {
+      "repo": "https://github.com/mozilla/DeepSpeech"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Coqui STT",
+     "org": "Coqui",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "MPL-2.0",
+     "released": "2021",
+     "status": "stale",
+     "does": "DeepSpeech continuation with a training pipeline, streaming inference, multiple transcript candidates with confidences, a small-footprint acoustic model and multi-language bindings.",
+     "good_at": "Small streaming models and models still downloadable from the coqui-ai/STT-models releases.",
+     "weak_at": "The repo says it is no longer actively maintained and the hosted model zoo was shut down; the maintainers point people to Whisper.",
+     "people_say": "Mentioned mostly as a cautionary tale after the company wound down.",
+     "links": {
+      "repo": "https://github.com/coqui-ai/STT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Talon Voice",
+     "org": "Talon (Ryan Hileman)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Proprietary freeware under an EULA; extra features and better support sold through the Talon+ Patreon tier. Not open source.",
+     "released": "unknown",
+     "status": "active",
+     "does": "Hands-free input tool for macOS, Windows and Linux (X11): voice commands and dictation, mouse control by head movement, pop and hiss sounds for click and scroll, and user commands in .talon files.",
+     "good_at": "Voice coding and accessibility with a large community command set.",
+     "weak_at": "Closed source; the project page does not say whether recognition runs locally or which engine it uses, and only X11 is listed on Linux.",
+     "people_say": "Commonly named in voice-coding discussions alongside Dragonfly and Caster; the GitHub repo is only an issue tracker. Included because people widely use it, not because it fits the open-source rule.",
+     "links": {
+      "home": "https://talonvoice.com/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenFst",
+     "org": "Google / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2007",
+     "status": "maintained",
+     "does": "C++ library for weighted finite-state transducers, the graph machinery under Kaldi decoders, lexicon and grammar compilation.",
+     "good_at": "Composing lexicons, grammars and language models into decoding graphs; very stable.",
+     "weak_at": "Not a recogniser on its own; steep learning curve and C++ only (Pynini wraps it).",
+     "people_say": "Treated as plumbing: people meet it when a Kaldi or Vosk graph build fails, not by choice.",
+     "links": {
+      "home": "https://www.openfst.org/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SRILM",
+     "org": "SRI International",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "SRILM research licence: free for non-profit research, commercial use needs a paid licence",
+     "released": "1995",
+     "status": "stale",
+     "does": "Toolkit for building and querying n-gram language models, long the default for ASR rescoring.",
+     "good_at": "Rich smoothing options and tooling for classic n-gram LMs.",
+     "weak_at": "Not open source; commercial use restricted; most open projects switched to KenLM.",
+     "people_say": "Usually mentioned as the licence-restricted ancestor of KenLM.",
+     "links": {
+      "home": "http://www.speech.sri.com/projects/srilm/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Allosaurus",
+     "org": "Xinjian Li (CMU)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2020-02",
+     "status": "stale",
+     "does": "Pretrained universal phone recogniser that outputs phones (not words) for audio in more than 2000 languages.",
+     "good_at": "Phonetic transcription for languages with no ASR model; field linguistics and pronunciation work.",
+     "weak_at": "Phone-level output is noisy; fixed phone duration output reported; last code push 2024; GPL-3.",
+     "people_say": "Issues show linguists asking how to prepare audio for best results and how to fine-tune, plus a report that phone duration is always the same constant.",
+     "links": {
+      "repo": "https://github.com/xinjli/allosaurus"
+     },
+     "community_links": [
+      "https://github.com/xinjli/allosaurus/issues/50",
+      "https://github.com/xinjli/allosaurus/issues/38"
+     ]
+    },
+    {
+     "name": "wav2letter / Flashlight ASR recipes",
+     "org": "Meta AI (flashlight)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD (wav2letter++ licence file)",
+     "released": "2017-11",
+     "status": "stale",
+     "does": "Early convolutional end-to-end speech recognition toolkit from Facebook AI, since folded into the Flashlight ML library; an alternative lineage to Kaldi.",
+     "good_at": "Historic reference for CTC and ASG training and beam-search decoding with an LM.",
+     "weak_at": "Superseded by transformer and transducer toolkits; repository now mostly a pointer.",
+     "people_say": "Rarely recommended today; cited as background for the move from Kaldi to end-to-end systems.",
+     "links": {
+      "repo": "https://github.com/flashlight/wav2letter"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Praat",
+     "org": "Paul Boersma and David Weenink (Univ. of Amsterdam)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "1993",
+     "status": "active",
+     "does": "Desktop program for analysing, annotating and synthesising speech: pitch, formants, spectrograms and TextGrid annotation, with its own scripting language.",
+     "good_at": "Phonetic measurement and annotation; TextGrid files are the lingua franca of forced aligners such as MFA.",
+     "weak_at": "Dated interface and idiosyncratic scripting; not a recogniser.",
+     "people_say": "Linguists still treat it as the standard tool for spectrograms and phonetic analysis, and one commenter says it still has much the same interface it had about 20 years ago. A research team used its signal processing through an API to extract prosody features. Users have asked for a C library interface.",
+     "links": {
+      "home": "https://www.fon.hum.uva.nl/praat/",
+      "repo": "https://github.com/praat/praat.github.io"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50160328",
+      "https://news.ycombinator.com/item?id=46834426",
+      "https://news.ycombinator.com/item?id=5889033",
+      "https://github.com/praat/praat.github.io/issues/229"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/alphacep/vosk-api and alphacephei.com/vosk/models (new models and licences)",
+    "github.com/k2-fsa (icefall, k2, sherpa-onnx)",
+    "github.com/OHF-Voice/apps (Speech-to-Phrase rewrite)",
+    "github.com/kaldi-asr/kaldi pull requests",
+    "huggingface.co models tagged zipformer, kaldi, vosk",
+    "r/speechtech and the Home Assistant voice forum",
+    "github.com/dictation-toolbox"
+   ],
+   "gap": "No maintained, permissively licensed, modern Kaldi-style recipes for most languages; Vosk's best models are server-sized or restrictively licensed; keyword spotting and constrained-grammar recognisers with a friendly toolchain are mostly archived (voice2json). Community discussion (Reddit, Hacker News) was not searched this session because the web-search quota ran out. Second pass: web search quota was also exhausted, so only GitHub primary data (licences, dates, issues) was checked."
+  },
+  {
+   "name": "Game-tree search engines (chess, Go)",
+   "does": "Play board games by searching move trees (alpha-beta or Monte Carlo tree search) guided by a small evaluation network or handcrafted rules, and ship with GUI protocols (UCI, GTP) so any front-end can drive them.",
+   "uses": [
+    "Chess and Go analysis, training and sparring partners",
+    "Engine-vs-engine testing and tournaments",
+    "Bots for Lichess and other servers",
+    "Variant games: xiangqi, shogi, Chess960 and fairy chess",
+    "Reference code for research on search and self-play"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Stockfish (alpha-beta search with a small NNUE evaluation net that runs on a CPU) and Lc0 (AlphaZero-style MCTS with a transformer or CNN policy/value network that wants a GPU) are the two reference chess engines; Stockfish 19 was tagged in September 2026. A busy field of open NNUE engines (Berserk, Viridithas, Stormphrax, Reckless, Caissa) trains its nets on its own self-play data with the bullet trainer, and Stockfish derivatives cover variants (Fairy-Stockfish, Pikafish for xiangqi, YaneuraOu for shogi). In Go, KataGo is the live, well-documented engine with human-style and CPU options; Leela Zero is no longer updated and GNU Go and Pachi are the lightweight classics. Everything is tiny by LLM standards: a strong chess engine plus net fits in well under 1 GB, and even the biggest published Lc0 networks need about 4 GB of GPU memory. Open questions are mostly licence and ethics rather than capability: Ethereal went commercial with NNUE, Lc0 network redistribution terms are still being asked about, and Stockfish contributors debate better ways to limit playing strength.",
+   "entries": [
+    {
+     "name": "Stockfish",
+     "org": "Stockfish community",
+     "kind": "tool-app",
+     "params": "NNUE net, tens of MB",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2008",
+     "status": "active",
+     "does": "Free UCI chess engine derived from Glaurung 2.1: alpha-beta search plus an efficiently updatable neural network (NNUE) evaluation embedded in the binary. Tested continuously on the Fishtest distributed framework; Stockfish 19 was tagged on 2026-09-05.",
+     "good_at": "Fast on ordinary CPUs; tiny memory (hash size is adjustable); runs in browsers and on Android; endgame tablebase support; the default analysis engine for Lichess (via fishnet) and most GUIs.",
+     "weak_at": "Not a GUI by itself; built-in strength limiting is crude (a 'Better strength limiting' discussion is open); different feel from human play.",
+     "people_say": "Discussions show people asking about the Android APK and NNUE, GPL clarifications for web-worker and proprietary-app use, how to train another engine's NNUE on Stockfish-labelled positions, and a 'Rethink the Search' vision thread for a future version. A recent thread reports evaluations in a dev build feeling less stable than the previous release.",
+     "links": {
+      "repo": "https://github.com/official-stockfish/Stockfish",
+      "home": "https://stockfishchess.org"
+     },
+     "community_links": [
+      "https://github.com/official-stockfish/Stockfish/discussions",
+      "https://github.com/official-stockfish/Stockfish/issues/2728"
+     ]
+    },
+    {
+     "name": "Leela Chess Zero (Lc0)",
+     "org": "LCZero community",
+     "kind": "tool-app",
+     "params": "networks from ~10M to a few hundred M",
+     "footprint_gb": 1.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2018",
+     "status": "active",
+     "does": "UCI chess engine that uses a neural network (policy plus value) with Monte Carlo tree search, AlphaZero-style, trained by distributed self-play. Backends include CUDA, ONNX/DirectX12, OpenCL and CPU; v0.32.1 is the latest tagged release (November 2025).",
+     "good_at": "Positional and strategic play; the same engine runs the Maia human-like networks; works on a modest GPU, and the smallest listed network is only about 30-40 MB.",
+     "weak_at": "Wants a GPU for good speed; building from source needs Meson and a backend library; macOS installs have given users trouble.",
+     "people_say": "Discussions are about picking a build for a non-GPU Windows machine, a request for docs on plugging in a different network, an Apple M3 install failure, and licence questions for redistributing specific networks. The best-networks page advises the largest net your hardware can hold and suggests a smaller minibatch if the GPU runs out of memory.",
+     "links": {
+      "repo": "https://github.com/LeelaChessZero/lc0",
+      "home": "https://lczero.org"
+     },
+     "community_links": [
+      "https://github.com/LeelaChessZero/lc0/discussions"
+     ]
+    },
+    {
+     "name": "Lc0 networks (BT4, BT3, T-series)",
+     "org": "LCZero community",
+     "kind": "neural-model",
+     "params": "256x10 to 1024x15 (filters x blocks)",
+     "footprint_gb": 1.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Not stated on the networks page; users have opened discussions asking for the redistribution terms of specific nets",
+     "released": "2023",
+     "status": "active",
+     "does": "The weights Lc0 plays with. The best-networks page lists BT4 (1024x15, about 365 MB, about 4 GB GPU memory), BT3 and T82 (768x15), t3 and T1 (512x15, about 140-155 MB, about 1.8 GB) and T1-256x10-distilled (about 30-40 MB, about 1.6 GB) for small GPU or CPU.",
+     "good_at": "Choosing a net to match your hardware: the small distilled nets suit CPU or a weak GPU; the largest transformer nets give the best play.",
+     "weak_at": "Licence terms for redistributing individual nets are unclear in the public discussions; some GUIs need ONNX-converted versions.",
+     "people_say": "Hugging Face holds community mirrors of BT4, BT3 and T82 nets. Discussion titles #2430 and #2493 show people asking whether they can redistribute T1-256x10 and a T70 net in a browser chess site.",
+     "links": {
+      "home": "https://lczero.org/play/networks/bestnets/",
+      "hf": "https://huggingface.co/shermansiu/lc0_BT4-1024x15x32h-swa-6147500"
+     },
+     "community_links": [
+      "https://github.com/LeelaChessZero/lc0/discussions"
+     ]
+    },
+    {
+     "name": "Fairy-Stockfish",
+     "org": "Fabian Fichter and contributors",
+     "kind": "tool-app",
+     "params": "NNUE for chess; handcrafted for most variants",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2018",
+     "status": "active",
+     "does": "Stockfish-derived engine for chess variants and chess-like games (xiangqi, shogi, janggi, makruk, S-Chess, crazyhouse, bughouse and user-defined rules), speaking UCI, UCCI, USI, UCI-cyclone and CECP/XBoard.",
+     "good_at": "One engine for dozens of variants; powers play on pychess, lishogi and Lichess variant bots; user-defined rules via a config file.",
+     "weak_at": "No GUI; the last tagged release is old (fairy_sf_14, 2021) even though the repo is still pushed to, so many people build from source.",
+     "people_say": "Users value its breadth of variants and language bindings. Requests include Xiangqi rank numbering that matches the 0-9 UCI convention used by Cyclone, and support for more variants such as Gemini and Cambodian chess. A pull request exposes game-end checks in ffish.js.",
+     "links": {
+      "repo": "https://github.com/fairy-stockfish/Fairy-Stockfish"
+     },
+     "community_links": [
+      "https://github.com/fairy-stockfish/Fairy-Stockfish/issues/194",
+      "https://github.com/fairy-stockfish/Fairy-Stockfish/issues/173",
+      "https://github.com/fairy-stockfish/Fairy-Stockfish/issues/39",
+      "https://github.com/fairy-stockfish/Fairy-Stockfish/pull/362"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Pikafish",
+     "org": "Pikafish community",
+     "kind": "tool-app",
+     "params": "NNUE",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022",
+     "status": "active",
+     "does": "Free and strong UCI xiangqi (Chinese chess) engine derived from Stockfish, with its own Fishtest-style testing and a Discord community; release dated 2026-09-06.",
+     "good_at": "Xiangqi analysis and play on CPUs.",
+     "weak_at": "Xiangqi only; no GUI; needs a UCI-compatible xiangqi front-end.",
+     "people_say": "GUI authors report that it does not identify itself as a Xiangqi engine through UCI_Variant or UCCI, so a GUI cannot tell it apart. A Windows user had trouble matching the nnue file to the code. One pull request reports a speedup on AVX512F-only CPUs.",
+     "links": {
+      "repo": "https://github.com/official-pikafish/Pikafish"
+     },
+     "community_links": [
+      "https://github.com/official-pikafish/Pikafish/issues/94",
+      "https://github.com/official-pikafish/Pikafish/issues/42",
+      "https://github.com/official-pikafish/Pikafish/pull/62"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "YaneuraOu",
+     "org": "yaneurao and contributors",
+     "kind": "tool-app",
+     "params": "NNUE",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2015",
+     "status": "active",
+     "does": "USI shogi engine whose NNUE evaluation ancestor inspired the Stockfish NNUE move; version 9.40 was released in June 2026.",
+     "good_at": "Strong open shogi engine on ordinary CPUs; educational code base.",
+     "weak_at": "Shogi only; documentation is largely Japanese.",
+     "people_say": "Shogi users discuss its tsume (mate-search) and opening-book tools. One issue reports that mate search returns no mate for positions that are mate, and another reports odd principal variations when using a dlshogi model.",
+     "links": {
+      "repo": "https://github.com/yaneurao/YaneuraOu"
+     },
+     "community_links": [
+      "https://github.com/yaneurao/YaneuraOu/issues/116",
+      "https://github.com/yaneurao/YaneuraOu/pull/115",
+      "https://github.com/yaneurao/YaneuraOu/issues/276",
+      "https://github.com/yaneurao/YaneuraOu/pull/39"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Berserk",
+     "org": "Jay Honnold",
+     "kind": "tool-app",
+     "params": "NNUE (16 king buckets plus threat inputs)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2021",
+     "status": "active",
+     "does": "UCI chess engine in C with an NNUE trained with the bullet trainer (earlier networks used the author's own trainers); release tag 14 on 2026-05-24; built with make pgo CC=clang.",
+     "good_at": "Compact, readable C code; competitive with the top open engines; frequent TCEC and CCC participant.",
+     "weak_at": "Needs compiling or a prebuilt binary for your CPU; the older Berserk trainer is deprecated.",
+     "people_say": "Complaints center on regressions: a time-management problem in 11.1 that cost the author games they would otherwise win, a version 13 that misses a win that 12.1 finds, and a Windows console that stayed silent until a key was pressed.",
+     "links": {
+      "repo": "https://github.com/jhonnold/berserk"
+     },
+     "community_links": [
+      "https://github.com/jhonnold/berserk/issues/485",
+      "https://github.com/jhonnold/berserk/issues/565",
+      "https://github.com/jhonnold/berserk/issues/518"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Viridithas",
+     "org": "Cosmo Bobak",
+     "kind": "tool-app",
+     "params": "NNUE",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 for code after v20; MIT up to v20.0.0; embedded networks CC0",
+     "released": "2022",
+     "status": "active",
+     "does": "UCI engine in Rust, started in April 2022, with networks trained on its own games and rescored positions, using the bullet trainer since v11; Syzygy tablebases through Fathom; release v20.0.0 on 2026-06-27.",
+     "good_at": "Rust code base; CC0 networks you can reuse freely; works in En Croissant and Nibbler.",
+     "weak_at": "Licence changed from MIT to AGPL-3.0 after v20.0.0; the README says networks are self-play only but the history includes Lichess Elite positions rescored by the engine.",
+     "people_say": "A tournament runner asks for an Android build, and another user asks for a UCI Hash option because the engine uses a fixed large hash. One report says version 19.0.1 fails to compile on Windows because an embedded network file is missing, and a bug report says the threadpool has a use-after-drop that segfaults.",
+     "links": {
+      "repo": "https://github.com/cosmobobak/viridithas"
+     },
+     "community_links": [
+      "https://github.com/cosmobobak/viridithas/issues/436",
+      "https://github.com/cosmobobak/viridithas/issues/5",
+      "https://github.com/cosmobobak/viridithas/issues/403",
+      "https://github.com/cosmobobak/viridithas/issues/369"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Stormphrax",
+     "org": "Ciekce",
+     "kind": "tool-app",
+     "params": "NNUE trained from zero knowledge",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023",
+     "status": "active",
+     "does": "UCI engine with a focus on Chess960; its networks are trained from random weights on self-generated data and the author states it will never use third-party data. Builds exist for avx512, avx2-bmi2, zen2, Apple M1 and ARMv8.4; default hash is 64 MiB; v8.0.0 is dated 2026-06-27.",
+     "good_at": "Chess960; clean provenance for its networks; builds for many CPU families including Apple silicon.",
+     "weak_at": "Described by its author as work in progress.",
+     "people_say": "Users asked for non-AVX2 CPU support to be restored after it was dropped, and for an Android build so the engine can run in Android chess tournaments.",
+     "links": {
+      "repo": "https://github.com/Ciekce/Stormphrax"
+     },
+     "community_links": [
+      "https://github.com/Ciekce/Stormphrax/issues/263",
+      "https://github.com/Ciekce/Stormphrax/issues/344"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Reckless",
+     "org": "Codedelivery service (community)",
+     "kind": "tool-app",
+     "params": "NNUE",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2023",
+     "status": "active",
+     "does": "Competitive Rust chess engine that appears in CCC and TCEC; versions run from v0.1.0 (May 2023) to v0.9.0 (March 2026) with AVX-512, AVX2 and generic builds; uses Fathom for Syzygy.",
+     "good_at": "Strong open engine in Rust with prebuilt binaries per CPU generation.",
+     "weak_at": "Needs Rust 1.88 or newer and Clang to build with tablebase support; AGPL.",
+     "people_say": "No forum thread read this session.",
+     "links": {
+      "repo": "https://github.com/codedeliveryservice/Reckless"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Caissa",
+     "org": "Michal Witanowski",
+     "kind": "tool-app",
+     "params": "NNUE-style net with 32 king buckets",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "active",
+     "does": "UCI engine in C++20 supporting chess, Fischer Random and Double Fischer Random; networks (.pnn files) are trained by the author's own CUDA trainer on self-play data and swapped at runtime via EvalFile; Syzygy up to 7 pieces.",
+     "good_at": "Permissive MIT licence; builds for BMI2, AVX2, AVX-512, POPCNT and ARM NEON.",
+     "weak_at": "Single-author project.",
+     "people_say": "Users have reported a Linux compile failure from the source, and a Windows log warning that appeared while the engine still ran. One reader asked about the license terms for the neural network files, another shared an Android build workflow, and a CuteChess game ended on a connection stall.",
+     "links": {
+      "repo": "https://github.com/Witek902/Caissa"
+     },
+     "community_links": [
+      "https://github.com/Witek902/Caissa/issues/2",
+      "https://github.com/Witek902/Caissa/issues/14",
+      "https://github.com/Witek902/Caissa/issues/30",
+      "https://github.com/Witek902/Caissa/issues/29",
+      "https://github.com/Witek902/Caissa/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Ethereal",
+     "org": "Andrew Grant",
+     "kind": "tool-app",
+     "params": "NNUE",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0 in the repository, but the README says Ethereal became commercial with the NNUE release and a copy must be purchased; check before relying on either",
+     "released": "2018",
+     "status": "stale",
+     "does": "Alpha-beta UCI engine by the author of OpenBench; aims to be both strong and a readable reference for other authors.",
+     "good_at": "Clean reference code; OpenBench is a widely used Fishtest-style testing tool from the same author.",
+     "weak_at": "Licence situation is confusing; last repo push August 2024.",
+     "people_say": "Credited by other engines (Viridithas lists it); the commercial switch was explained in the README as due to rising training costs.",
+     "links": {
+      "repo": "https://github.com/AndyGrant/Ethereal"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sunfish",
+     "org": "Thomas Ahle",
+     "kind": "tool-app",
+     "params": "n/a (hand-written evaluation tables)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "See repo LICENSE (GitHub does not detect an SPDX id)",
+     "released": "2014",
+     "status": "maintained",
+     "does": "A complete chess engine in a few lines of Python, written to be read; plays via UCI and is popular for Lichess bot tutorials.",
+     "good_at": "Teaching, hacking and minimal bots; runs anywhere Python runs.",
+     "weak_at": "Weak next to any serious engine; slow.",
+     "people_say": "Readers value it as a small engine written to be read, but reports include a missing threefold-repetition draw that gives away wins, a confusing board printout with swapped colours, and an experimental NNUE version whose README did not match the folder layout.",
+     "links": {
+      "repo": "https://github.com/thomasahle/sunfish"
+     },
+     "community_links": [
+      "https://github.com/thomasahle/sunfish/issues/7",
+      "https://github.com/thomasahle/sunfish/issues/53",
+      "https://github.com/thomasahle/sunfish/issues/97"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "KataGo",
+     "org": "David Wu (lightvector) and the KataGo community",
+     "kind": "tool-app",
+     "params": "nets from ~10 blocks/384 channels to 40 blocks/768 channels",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT-style custom licence (copyright 2025 David J Wu; third-party libraries keep their own licences; GitHub shows no SPDX id)",
+     "released": "2019",
+     "status": "active",
+     "does": "Go engine trained AlphaZero-style with many enhancements; estimates score and territory, not just win rate; supports handicap games, multiple board sizes and rules, and the JSON analysis engine. Backends include OpenCL, CUDA, TensorRT, ROCm, ONNX and a CPU-only Eigen build; v1.18.2 was released 2026-08-30; distributed training is ongoing at katagotraining.org.",
+     "good_at": "The strongest open Go engine; runs on modest GPUs or CPU with small nets (b10c384 ships inside KaTrain); great analysis and human-style play via the human SL net.",
+     "weak_at": "Setup choices (backend, net) confuse beginners; the biggest nets want a real GPU.",
+     "people_say": "Threads show demand for an Android binary (long-running issue where a user built one for a Go app), a 'strong 10b net' that people shared and benchmarked against Leela Zero, ROCm and MIGraphX pull requests for AMD, and macOS Metal support.",
+     "links": {
+      "repo": "https://github.com/lightvector/KataGo",
+      "home": "https://katagotraining.org/"
+     },
+     "community_links": [
+      "https://github.com/lightvector/KataGo/issues/321",
+      "https://github.com/lightvector/KataGo/issues/88",
+      "https://github.com/lightvector/KataGo/pull/1235"
+     ]
+    },
+    {
+     "name": "Leela Zero",
+     "org": "Gian-Carlo Pascutto and community",
+     "kind": "tool-app",
+     "params": "any (40-block reference, 12-block mini)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "GPL-3.0-or-later with an extra permission for NVIDIA CUDA, cuDNN and TensorRT",
+     "released": "2017",
+     "status": "superseded",
+     "does": "A faithful open reimplementation of AlphaGo Zero (MCTS without rollouts, residual network) speaking GTP, driven through GUIs such as Lizzie or Sabaki.",
+     "good_at": "Historic reference; simple to read; OpenCL runs on most GPUs.",
+     "weak_at": "No weights in the repo; last push May 2024; KataGo has overtaken it in strength and features; CPU-only mode is slow.",
+     "people_say": "KataGo's own thread about a stronger 10-block net was benchmarked against Leela Zero; most people now run KataGo instead.",
+     "links": {
+      "repo": "https://github.com/leela-zero/leela-zero"
+     },
+     "community_links": [
+      "https://github.com/lightvector/KataGo/issues/88"
+     ]
+    },
+    {
+     "name": "Pachi",
+     "org": "Petr Baudis and contributors",
+     "kind": "tool-app",
+     "params": "optional small policy network",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-2.0 (Autotest framework MIT)",
+     "released": "2007",
+     "status": "active",
+     "does": "Go program that is both a modular framework and an engine: MCTS with patterns and a policy network used at the root; release 12.90 dated 2026-04-15.",
+     "good_at": "Dan-level play on modest hardware including a Raspberry Pi with its network; tiny and hackable.",
+     "weak_at": "Clearly weaker than KataGo; the README's strength claims are dated.",
+     "people_say": "Mac Go users have named Pachi as an open-source opponent they can compile and play against in GoGui, alongside GnuGo and Fuego. A pull request reworking seki handling is a large patch that touches several branches.",
+     "links": {
+      "repo": "https://github.com/pasky/pachi"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9173015",
+      "https://news.ycombinator.com/item?id=9169716",
+      "https://github.com/pasky/pachi/pull/44"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GNU Go",
+     "org": "GNU Project",
+     "kind": "tool-app",
+     "params": "n/a (pattern and rule based)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "1999",
+     "status": "stale",
+     "does": "The classic free Go program using hand-written pattern databases and reading, speaking GTP. Listed from prior knowledge; the project page could not be fetched this session.",
+     "good_at": "Instant on any hardware; good baseline for beginners and bot testing.",
+     "weak_at": "Far weaker than neural engines; no major release for many years.",
+     "people_say": "Not researched this session.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "Minigo",
+     "org": "Google/community",
+     "kind": "neural-model",
+     "params": "configurable",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "stale",
+     "does": "Open-source implementation of AlphaGo Zero on TensorFlow; the repo was archived and last pushed in March 2021.",
+     "good_at": "Readable reference for self-play training pipelines.",
+     "weak_at": "Archived; superseded by KataGo for practical play.",
+     "people_say": "Not researched this session.",
+     "links": {
+      "repo": "https://github.com/tensorflow/minigo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Edax",
+     "org": "Richard Delorme and contributors",
+     "kind": "tool-app",
+     "params": "evaluation weights file (data/eval.dat)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2013",
+     "status": "maintained",
+     "does": "Othello (Reversi) engine with bitboards, multithreading, midgame evaluation, opening-book learning, a text interface and GGS support; version 4.6 drops assembly in favour of intrinsics and requires 64-bit with popcount.",
+     "good_at": "Very strong Othello analysis on a normal PC; opening book learning.",
+     "weak_at": "Needs the eval.dat weights beside the executable; Othello only.",
+     "people_say": "Othello players point to Edax as a stronger opponent than simple bots, and a reader planned to try it. A Mac user reported that the Linux executable gave an exec format error and that building from source with clang was needed.",
+     "links": {
+      "repo": "https://github.com/abulmo/edax-reversi"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=12778400",
+      "https://news.ycombinator.com/item?id=12785269",
+      "https://github.com/abulmo/edax-reversi/issues/11"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Macondo",
+     "org": "Cesar Del Solar and contributors",
+     "kind": "tool-app",
+     "params": "optional small ONNX policy nets",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Crossword board-game solver in Go (Scrabble, Words with Friends, Lexulous) with a move generator, Monte Carlo simulation and endgame solver; an optional neural network runs on ONNX Runtime on CPU or Triton on GPU, with models downloaded from Hugging Face.",
+     "good_at": "Strong Scrabble bot and analyzer without any cloud dependency.",
+     "weak_at": "GPU route is not trivial to run locally; Go build with protobuf generation.",
+     "people_say": "One user compared move-generation approaches and found the suggested reordering much slower in their test. Another reported that the endgame solver ranked a play with a lower value above a higher one.",
+     "links": {
+      "repo": "https://github.com/domino14/macondo"
+     },
+     "community_links": [
+      "https://github.com/domino14/macondo/issues/375",
+      "https://github.com/domino14/macondo/issues/429"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "postflop-solver",
+     "org": "b-inary",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2022",
+     "status": "stale",
+     "does": "Rust library that solves postflop poker spots with discounted CFR and multithreading, used as the backend of the WASM Postflop and Desktop Postflop GUIs.",
+     "good_at": "Free poker GTO solving; bunching effect for up to four folded players.",
+     "weak_at": "The author suspended development in October 2023 to focus on a commercial solver; breaking changes without version bumps; RAM needs are not stated and large trees are memory-hungry.",
+     "people_say": "About 386 stars; it is the main open solver people cite.",
+     "links": {
+      "repo": "https://github.com/b-inary/postflop-solver"
+     },
+     "community_links": []
+    },
+    {
+     "name": "python-chess",
+     "org": "Niklas Fiekas",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0-or-later",
+     "released": "2012",
+     "status": "active",
+     "does": "Python chess library: move generation and validation, FEN/EPD/SAN, PGN reading and writing, Polyglot opening books, Syzygy, Gaviota and ChessTB tablebases, and asyncio UCI/XBoard engine communication; supports many variants. Python 3.11 or newer.",
+     "good_at": "Gluing engines, datasets and bots together; the base for lichess-bot and many training pipelines.",
+     "weak_at": "GPL licence; pure Python, so not for engine internals.",
+     "people_say": "Users reading large lichess PGN databases found the parser slow. Other reports cover an invalid ponder move error during engine communication, and extra Date and Round headers appearing when writing PGN files that did not need them.",
+     "links": {
+      "repo": "https://github.com/niklasf/python-chess"
+     },
+     "community_links": [
+      "https://github.com/niklasf/python-chess/issues/80",
+      "https://github.com/niklasf/python-chess/issues/570",
+      "https://github.com/niklasf/python-chess/issues/212"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Syzygy endgame tablebases",
+     "org": "Ronald de Man",
+     "kind": "classical-method",
+     "params": "n/a (precomputed endgame data)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Free data; no SPDX id (probing code is separately licensed, for example Fathom under MIT)",
+     "released": "2013",
+     "status": "active",
+     "does": "Perfect-play endgame databases (win/draw/loss and distance-to-zero) that engines probe at runtime through Fathom or python-chess; supported by Caissa up to 7 pieces.",
+     "good_at": "Exact endgame results with tiny RAM use because files are memory-mapped.",
+     "weak_at": "Disk space is the cost: the 6-piece sets are around 150 GB and 7-piece sets are far larger, so only 3-5 piece sets are casual-friendly (sizes from prior knowledge).",
+     "people_say": "Practitioners note the tables respect the 50-move rule but do not always give the fewest moves to mate, and that they ignore threefold repetition. One suggested a fast drive array to serve the 7-piece set.",
+     "links": {},
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46792454",
+      "https://news.ycombinator.com/item?id=20779186"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "searchless_chess (DeepMind)",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "9M, 136M, 270M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Code Apache-2.0; weights CC-BY-4.0; datasets CC0 and CC-BY-4.0",
+     "released": "2024",
+     "status": "stale",
+     "does": "Transformer trained on Stockfish action values to choose chess moves in one forward pass with no search; research artifact accompanying a NeurIPS 2024 paper.",
+     "good_at": "Showing how far pure supervised distillation goes; trivially embeddable in a model-serving stack.",
+     "weak_at": "Research code (JAX, Python 3.10) with only a dozen commits; stronger play still needs a conventional engine.",
+     "people_say": "Referred to in chess-LLM threads as the proof that search-free play is possible; no thread read here.",
+     "links": {
+      "repo": "https://github.com/google-deepmind/searchless_chess"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenSpiel",
+     "org": "Google DeepMind",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "Collection of game environments and algorithms for RL and search/planning in n-player, zero-sum, cooperative and general-sum games with perfect or imperfect information, with a C++ core and Python API; includes CFR and other classic algorithms.",
+     "good_at": "Prototyping and comparing game-solving algorithms across many games.",
+     "weak_at": "A research framework, not a ready engine; hardware needs are not stated.",
+     "people_say": "Researchers point to it as a starting point for poker and CFR experiments. A contributor added a Battleship game meant to match an existing generator used in correlated-equilibrium papers.",
+     "links": {
+      "repo": "https://github.com/google-deepmind/open_spiel"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=28444012",
+      "https://github.com/google-deepmind/open_spiel/pull/376",
+      "https://news.ycombinator.com/item?id=34804408"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "mctx",
+     "org": "Google DeepMind",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Monte Carlo tree search in JAX, including AlphaZero and MuZero-style search, vectorised for accelerators.",
+     "good_at": "Fast batched MCTS inside JAX training loops.",
+     "weak_at": "JAX only; library, not a game engine.",
+     "people_say": "JAX users reported that Stochastic MuZero search produced invalid actions and outcomes, and asked about training with different simulation counts. A pull request adds the ability to continue search from a saved tree for AlphaZero-style use.",
+     "links": {
+      "repo": "https://github.com/google-deepmind/mctx"
+     },
+     "community_links": [
+      "https://github.com/google-deepmind/mctx/issues/88",
+      "https://github.com/google-deepmind/mctx/issues/37",
+      "https://github.com/google-deepmind/mctx/pull/86"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "fastchess and cutechess",
+     "org": "Disservin; cutechess community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (fastchess); GPL-3.0 (cutechess)",
+     "released": "2023",
+     "status": "active",
+     "does": "Command-line tournament managers that run engine-versus-engine matches; fastchess is C++17, scales to hundreds of threads, includes a UCI compliance checker and a quick two-engine mode; cutechess is the older GUI/CLI/library.",
+     "good_at": "Testing and tuning engines, running gauntlets and comparing nets.",
+     "weak_at": "Setup needs books and time controls to be meaningful.",
+     "people_say": "Engine testers reported fastchess stalling after playouts when running fixed-node time controls. Pull requests add opening names and ECO codes to PGN output and fix increment handling to match cutechess and FIDE rules.",
+     "links": {
+      "repo": "https://github.com/Disservin/fastchess"
+     },
+     "community_links": [
+      "https://github.com/Disservin/fastchess/issues/981",
+      "https://github.com/Disservin/fastchess/pull/895",
+      "https://github.com/Disservin/fastchess/pull/633"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "En Croissant",
+     "org": "Francisco Salgueiro",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023",
+     "status": "active",
+     "does": "Cross-platform (Tauri) chess GUI: stores and analyses Lichess and chess.com games, multi-engine analysis with any UCI engine, repertoire training with spaced repetition and simple engine management.",
+     "good_at": "A modern local front-end for Stockfish, Lc0, Viridithas and Maia.",
+     "weak_at": "Many open issues; Maia needs manual engine setup.",
+     "people_say": "A Maia-3 user posted their En Croissant engine config, showing it is the GUI people reach for.",
+     "links": {
+      "repo": "https://github.com/franciscoBSalgueiro/en-croissant"
+     },
+     "community_links": [
+      "https://github.com/CSSLab/maia3/issues/15"
+     ]
+    },
+    {
+     "name": "KaTrain",
+     "org": "Sander Land",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "Desktop Go review and play tool using KataGo: finds the costliest moves, instant feedback, SGF reviews and several opponent styles including a calibrated rank bot and human-like bots using a separate model. Ships with KataGo and the b10c384h6nbt model.",
+     "good_at": "The easiest way to try KataGo with handicaps and teaching features.",
+     "weak_at": "Some downloads need manual selection of CPU-only builds.",
+     "people_say": "Go players call it a good front end for KataGo, with a pip install that makes setup easy and move-by-move review of whole games. Packaging is a complaint, since its Kivy dependency is hard to package and upgrade on rolling-release Linux distributions, and users have asked for rank-calibrated AI settings.",
+     "links": {
+      "repo": "https://github.com/sanderland/katrain"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39973470",
+      "https://news.ycombinator.com/item?id=23490853",
+      "https://news.ycombinator.com/item?id=40895852",
+      "https://github.com/sanderland/katrain/issues/44"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Sabaki",
+     "org": "Yichuan Shen",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2015",
+     "status": "active",
+     "does": "Electron Go board and SGF editor that talks to GTP engines such as KataGo, with score estimation, guess mode and autoplay.",
+     "good_at": "A clean GUI for any GTP engine.",
+     "weak_at": "Electron footprint.",
+     "people_say": "Go players call it the most skinnable Go app, and it is a common front end for connecting KataGo or Leela Zero. Some say its Electron base shows in performance, and one streamer remarked on the slowdown during game reviews.",
+     "links": {
+      "repo": "https://github.com/SabakiHQ/Sabaki"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=24253911",
+      "https://news.ycombinator.com/item?id=24253088",
+      "https://news.ycombinator.com/item?id=16268550"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Obsidian",
+     "org": "Gabriele Lombardo",
+     "kind": "classical-method",
+     "params": "NNUE",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023-09",
+     "status": "maintained",
+     "does": "Open-source UCI chess engine using a NNUE evaluation network, a strong contributor to the Stockfish-alternative field.",
+     "good_at": "Strong play on a single CPU core; small binary.",
+     "weak_at": "Fewer features than Stockfish; no GPU; last push October 2025.",
+     "people_say": "One user asked how the engine's +1.00 evaluation maps to a win rate, which is a question about its score scale.",
+     "links": {
+      "repo": "https://github.com/gab8192/Obsidian"
+     },
+     "community_links": [
+      "https://github.com/gab8192/Obsidian/issues/24"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Alexandria",
+     "org": "Zuppa and PGG106",
+     "kind": "classical-method",
+     "params": "NNUE",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022-05",
+     "status": "active",
+     "does": "Open UCI engine with a NNUE evaluation, actively developed and used as a teaching and testing base.",
+     "good_at": "Strong and portable; builds for ARM and Android requested.",
+     "weak_at": "Build errors on new compilers and Arm64 macOS crashes show in the tracker.",
+     "people_say": "Issues are mostly build, GUI-compat and platform reports (Arm64 macOS crash, Android build).",
+     "links": {
+      "repo": "https://github.com/PGG106/Alexandria"
+     },
+     "community_links": [
+      "https://github.com/PGG106/Alexandria/issues/576",
+      "https://github.com/PGG106/Alexandria/issues/626"
+     ]
+    },
+    {
+     "name": "Integral",
+     "org": "Aron Petkovski",
+     "kind": "classical-method",
+     "params": "NNUE",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "No licence file detected by GitHub; check before reuse",
+     "released": "2023-10",
+     "status": "active",
+     "does": "Neural-network UCI chess engine in C++.",
+     "good_at": "Strong play from a compact code base.",
+     "weak_at": "Unclear licence; small community.",
+     "people_say": "Users reported illegal moves in Arena with an early 2.0 build, and MinGW builds on Windows hit linker errors. Android users asked for an APK, and a contributor shared makefile changes that cross-compile for Android.",
+     "links": {
+      "repo": "https://github.com/aronpetko/integral"
+     },
+     "community_links": [
+      "https://github.com/aronpetko/integral/issues/5",
+      "https://github.com/aronpetko/integral/issues/160",
+      "https://github.com/aronpetko/integral/issues/231",
+      "https://github.com/aronpetko/integral/issues/250"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Seer",
+     "org": "Connor McMonigle",
+     "kind": "classical-method",
+     "params": "NNUE",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2020-06",
+     "status": "maintained",
+     "does": "UCI chess engine with a NNUE evaluation trained with its own pipeline.",
+     "good_at": "Strong engine with a documented training approach.",
+     "weak_at": "Single-author project.",
+     "people_say": "Appears in engine-tournament lists as a mid-to-high open engine.",
+     "links": {
+      "repo": "https://github.com/connormcmonigle/seer-nnue"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Koivisto",
+     "org": "Luecx",
+     "kind": "classical-method",
+     "params": "NNUE",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2020-05",
+     "status": "stale",
+     "does": "UCI chess engine with a NNUE evaluation by the author of the CudAD trainer.",
+     "good_at": "Historically strong; the trainer lineage is reused by others.",
+     "weak_at": "Repository inactive since mid-2024.",
+     "people_say": "Treated as a milestone of the NNUE wave.",
+     "links": {
+      "repo": "https://github.com/Luecx/Koivisto"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RubiChess",
+     "org": "Andreas Matthies",
+     "kind": "classical-method",
+     "params": "NNUE",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2017-07",
+     "status": "active",
+     "does": "Long-running UCI chess engine, later with NNUE evaluation.",
+     "good_at": "Very portable, builds for many platforms.",
+     "weak_at": "Not at Stockfish strength.",
+     "people_say": "Android users had trouble running Termux builds outside Termux and asked for static linking, and Mac users reported a clang build error. In cutechess round-robins, one tester saw illegal-move losses where the engine resubmitted the previous move.",
+     "links": {
+      "repo": "https://github.com/Matthies/RubiChess"
+     },
+     "community_links": [
+      "https://github.com/Matthies/RubiChess/issues/480",
+      "https://github.com/Matthies/RubiChess/issues/316",
+      "https://github.com/Matthies/RubiChess/issues/99"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Rapfi",
+     "org": "dhbloo and contributors",
+     "kind": "classical-method",
+     "params": "NNUE-style",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2019-02",
+     "status": "active",
+     "does": "Gomoku/Renju engine with a mixed (pattern + small network) evaluation, used in Gomocup-style play.",
+     "good_at": "Among the strongest open Gomoku/Renju engines; runs on a normal CPU.",
+     "weak_at": "Documentation partly Chinese; GUI integration (Yixin-Board on Linux) asked about.",
+     "people_say": "Issues are in English and Chinese: custom rules requests, GUI integration, and an odd opening-position behaviour.",
+     "links": {
+      "repo": "https://github.com/dotb1ue/rapfi"
+     },
+     "community_links": [
+      "https://github.com/dotb1ue/rapfi/issues/28",
+      "https://github.com/dotb1ue/rapfi/issues/16"
+     ]
+    },
+    {
+     "name": "Egaroucid",
+     "org": "Takuto Yamana (Nyanyan)",
+     "kind": "classical-method",
+     "params": "pattern-based eval",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2021-12",
+     "status": "active",
+     "does": "Othello/Reversi engine with a learned pattern evaluation, desktop and web versions.",
+     "good_at": "Very strong Othello play with a friendly GUI; web build available.",
+     "weak_at": "Single-game; evaluation retrains iterate continuously.",
+     "people_say": "The issue tracker is dominated by long threads on evaluation function updates and overfitting, showing steady data-driven tuning.",
+     "links": {
+      "repo": "https://github.com/Nyanyan/Egaroucid"
+     },
+     "community_links": [
+      "https://github.com/Nyanyan/Egaroucid/issues/151",
+      "https://github.com/Nyanyan/Egaroucid/issues/210"
+     ]
+    },
+    {
+     "name": "DeepLearningShogi (dlshogi)",
+     "org": "Tadao Yamaoka",
+     "kind": "neural-model",
+     "params": "ResNet-style",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2017-04",
+     "status": "active",
+     "does": "Shogi engine combining a policy-value network with MCTS, alongside the NNUE-based YaneuraOu family.",
+     "good_at": "Strong shogi engine with open training code.",
+     "weak_at": "Needs a GPU for best strength; Japanese-language documentation.",
+     "people_say": "The comments are GitHub issue reports from users running dlshogi. One user saw random crashes mid-game with two V100 GPUs against YaneuraOu, roughly once per game. Another found the Shogidokoro app on Mac failed to start because dlshogi did not support the USI_Hash option, and a third suspected the DataLoader gave different training losses than the older training script.",
+     "links": {
+      "repo": "https://github.com/TadaoYamaoka/DeepLearningShogi"
+     },
+     "community_links": [
+      "https://github.com/TadaoYamaoka/DeepLearningShogi/issues/10",
+      "https://github.com/TadaoYamaoka/DeepLearningShogi/issues/81",
+      "https://github.com/TadaoYamaoka/DeepLearningShogi/issues/39"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Connect Four solver (Pascal Pons)",
+     "org": "Pascal Pons",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2016-05",
+     "status": "stale",
+     "does": "Perfect-play solver for Connect Four with a famous step-by-step tutorial on alpha-beta and bitboards.",
+     "good_at": "Exact solving of any position; excellent teaching material.",
+     "weak_at": "Single game; no changes since 2021.",
+     "people_say": "Widely cited as the tutorial on writing a strong solver.",
+     "links": {
+      "repo": "https://github.com/PascalPons/connect4"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pgx",
+     "org": "Sotetsu Koyamada et al.",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-08",
+     "status": "maintained",
+     "does": "JAX-based collection of vectorised board-game environments (chess, Go, shogi, backgammon and more) for fast self-play.",
+     "good_at": "Very fast simulation of many games on GPU for RL research.",
+     "weak_at": "Environments only; no strong pre-trained players; last push March 2025.",
+     "people_say": "Used as a drop-in for mctx-based self-play experiments.",
+     "links": {
+      "repo": "https://github.com/sotetsuk/pgx"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GNU Backgammon (gnubg)",
+     "org": "GNU project",
+     "kind": "tool-app",
+     "params": "small NN",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "1999",
+     "status": "maintained",
+     "does": "Backgammon engine and analyser with a neural-network evaluation, the open standard for backgammon analysis.",
+     "good_at": "Match and money-game analysis at expert level; bearoff databases.",
+     "weak_at": "Old GUI.",
+     "people_say": "Recommended on backgammon forums as the free analyser. Not verified this session by thread.",
+     "links": {
+      "home": "https://www.gnu.org/software/gnubg/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TexasSolver",
+     "org": "Zhouyuxuan (bupticybee)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2020-01",
+     "status": "active",
+     "does": "Open Texas hold-em postflop solver using counterfactual regret minimisation, a free alternative to commercial solvers.",
+     "good_at": "Free postflop solving with a GUI and console mode.",
+     "weak_at": "Memory grows with tree size; slow loading and unclear output format are recurring complaints.",
+     "people_say": "Issues show users asking about console solver speed, output format and building from source.",
+     "links": {
+      "repo": "https://github.com/bupticybee/TexasSolver"
+     },
+     "community_links": [
+      "https://github.com/bupticybee/TexasSolver/issues/102",
+      "https://github.com/bupticybee/TexasSolver/issues/197"
+     ]
+    }
+   ],
+   "watch": [
+    "github.com/official-stockfish/Stockfish and the Fishtest instance",
+    "github.com/LeelaChessZero/lc0 and lczero.org network pages",
+    "github.com/lightvector/KataGo releases and katagotraining.org",
+    "talkchess.com and the Computer Chess Club forum",
+    "r/chess, r/chessprogramming, r/baduk and the computer Go Discord",
+    "OpenBench and SweHosting instances where engine authors test",
+    "Lichess bot lists (lichess.org/player/bots)",
+    "github.com/AndyGrant/OpenBench (engine testing)",
+    "github.com/official-stockfish/fishtest",
+    "Computer Othello and Gomocup communities (Egaroucid, Rapfi)"
+   ],
+   "gap": "Reliable GNU Backgammon, checkers and Scrabble engine coverage was thin because the web-search quota ran out; GNU Go was listed from prior knowledge. Engine licences for network files (Lc0 nets) remain unclear. Hacker News and Reddit threads were not searched."
+  },
+  {
+   "name": "Human-like game engines",
+   "does": "Predict or choose the move a human of a given skill would play, or play at a chosen human strength with human-style mistakes, instead of playing perfectly.",
+   "uses": [
+    "Sparring partners that feel like a 1200 or 1800 player",
+    "Coaching and blunder analysis against realistic opponents",
+    "Believable game NPCs and Lichess bots",
+    "Personalised opponent models from a player's own games",
+    "Research on human decision making"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The University of Toronto CSSLab's Maia line is the centre: Maia-1 (nine Lc0 networks, one per rating band, run with 'go nodes 1'), Maia-2 (one rating-conditioned network) and Maia-3 (the Chessformer transformer family at 5M, 23M and 79M parameters, released May 2026 and now the lab's recommendation for new projects), plus Maia4All for adapting Maia-2 to an individual player from a few games. Allie (CMU) is a mixture-of-experts language-style model that predicts moves, think time and resignations from the game so far, ratings and clocks, and is MIT-licensed. Toby 2.0 (November 2026) fine-tunes Leela on over-the-board games and adds Stockfish to keep blunder rates realistic. Go has a human-style net for KataGo. Tiny chess language models (LFM2.5-230M-Chess, chess-llama, chessformer) also appear and are used as toy opponents. Licences are a recurring trap: Maia-1 weights follow the repo's GPL-3.0 with no separate model licence, Maia-3 code is AGPL-3.0, Toby is AGPL-3.0, Allie is MIT. Open problems: calibration to a stated Elo is loose (users report Maia-3 playing weaker or more repetitively than the setting), and the only practical way to host many such bots is the lichess-bot bridge.",
+   "entries": [
+    {
+     "name": "Maia-1 (Maia chess networks)",
+     "org": "University of Toronto CSSLab",
+     "kind": "neural-model",
+     "params": "small CNN, ~few M (nine Lc0 networks)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "GPL-3.0 (the maintainers said the repo licence applies to the weights too)",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Nine Lc0-format networks that predict the move a human around 1100 to 1900 strength would make; run them in Lc0 with 'go nodes 1' so no search is done. The lab hosts maia1, maia5 and maia9 as Lichess bots.",
+     "good_at": "Human-like moves at a chosen rating band; trivial hardware; works in any UCI GUI that can load Lc0.",
+     "weak_at": "Plays as the average player of that band, so can be stronger than the label; needs Lc0 and the 'nodes 1' setting; older than Maia-2 and Maia-3.",
+     "people_say": "Issues show people unsure how to set nodes to 1 in En Croissant and Scid vs PC and enthusiastic when it works; a commercial-game developer and a GPL project asked whether the weights are covered by the repo licence and were told to follow the GPL-3.0 and 'follow your upstream licences'.",
+     "links": {
+      "repo": "https://github.com/CSSLab/maia-chess",
+      "paper": "https://arxiv.org/abs/2006.01855",
+      "home": "https://maiachess.com"
+     },
+     "community_links": [
+      "https://github.com/CSSLab/maia-chess/issues/75",
+      "https://github.com/CSSLab/maia-chess/issues/76"
+     ]
+    },
+    {
+     "name": "Maia-2",
+     "org": "University of Toronto CSSLab",
+     "kind": "neural-model",
+     "params": "unknown (small)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "A single skill-aware model that predicts human moves and an expected result across Elo levels, conditioned on both players' ratings; pip install maia2; separate Rapid and Blitz checkpoints. The repo now says Maia-3 is recommended for new projects.",
+     "good_at": "One model for all rating bands with a Python API; runs on CUDA, Apple MPS or CPU; ChessNets ports exist on Hugging Face.",
+     "weak_at": "Its expected-score output is not a calibrated win probability; uses only the current position, not game history.",
+     "people_say": "The relevant reports are GitHub issues: users found the pretrained Rapid and Blitz nets give near-zero probability to en passant captures even when obvious, and show odd opening play such as shuffling knights back and forth when picking the top move. A fix PR notes that illegal-move masking before the softmax was done by multiplication, so illegal moves kept non-zero probability instead of being fully masked.",
+     "links": {
+      "repo": "https://github.com/CSSLab/maia2",
+      "hf": "https://huggingface.co/shermansiu/maia2-rapid",
+      "paper": "https://arxiv.org/abs/2409.20553"
+     },
+     "community_links": [
+      "https://github.com/CSSLab/maia2/issues/7",
+      "https://github.com/CSSLab/maia2/issues/5",
+      "https://github.com/CSSLab/maia2/pull/9"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Maia-3 (Chessformer)",
+     "org": "University of Toronto CSSLab",
+     "kind": "neural-model",
+     "params": "5M, 23M, 79M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "AGPL-3.0 (code); the Hugging Face model cards carry no licence tag, so check before redistributing",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Family of chess transformers on the Chessformer architecture (square tokens, geometric attention bias) that predict human moves across skill levels and run as a UCI engine (maia3-5m, maia3-23m, maia3-79m aliases); the paper says it surpasses prior human-move prediction with under a quarter of the parameters.",
+     "good_at": "The current best human-move model; the 5M net is meant for first tries and CPU; community ONNX, LiteRT (phone) and web conversions already exist.",
+     "weak_at": "Users report it can play monotonously and not match the Elo you set; batch-1 inference has a slow Python loop in the promotion head and fp16 autocast makes it slower; seeded sampling repeats across restarts.",
+     "people_say": "A user running the 79M model at a 2600 setting against Stockfish reported games that were very similar to each other and did not match the stated level. Another measured an RTX 5080 at batch 1 and proposed vectorising the promotion head and using fp32 for roughly 2x speed.",
+     "links": {
+      "repo": "https://github.com/CSSLab/maia3",
+      "hf": "https://huggingface.co/UofTCSSLab/Maia3-79M",
+      "paper": "https://arxiv.org/abs/2605.19091",
+      "home": "https://www.maiachess.com/"
+     },
+     "community_links": [
+      "https://github.com/CSSLab/maia3/issues/15",
+      "https://github.com/CSSLab/maia3/issues/20",
+      "https://github.com/CSSLab/maia3/issues/17"
+     ]
+    },
+    {
+     "name": "Maia4All",
+     "org": "University of Toronto CSSLab",
+     "kind": "neural-model",
+     "params": "Maia-2 backbone plus one 128-dimensional embedding per player",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Research code that adapts Maia-2 to an individual player from a few hundred to a hundred thousand positions by fitting a single embedding with the backbone frozen; a prototype variant initialises it from a matching network.",
+     "good_at": "Building an opponent that plays like a particular person from a small sample of their games.",
+     "weak_at": "One commit, 5 stars; the released backbone has 5 residual blocks while the paper's appendix lists 12; needs CUDA PyTorch for the documented workflows.",
+     "people_say": "The README itself calls it a 'clean, reproducible extension rather than an exact replay' of the original run.",
+     "links": {
+      "repo": "https://github.com/CSSLab/maia4all",
+      "hf": "https://huggingface.co/datasets/lilvjosephtang/maia4all"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Allie (2.0 and 2.1)",
+     "org": "Yiming Zhang (CMU)",
+     "kind": "neural-model",
+     "params": "5.6B mixture of experts (2.0); 2.1 is larger, size not stated in the card excerpt read",
+     "footprint_gb": 6.4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Predicts the next human move plus think time and how the game ends from the game so far, both ratings, time control and clocks; play(elo=1200) samples a move as a 1200 player would. Original Allie pairs this with a time-adaptive MCTS to calibrate skill.",
+     "good_at": "Models human timing and resignation as well as moves; CPU int8 uses about 6.4 GB for 2.0 with a few ms per move on a big server CPU; Lichess bot package included.",
+     "weak_at": "Billions of parameters, far larger than Maia; custom code with trust_remote_code; the cards say research and code were produced by AI agents under the author's direction.",
+     "people_say": "A 2B Allie 1.0 GGUF conversion has been downloaded a few hundred times; no forum thread read.",
+     "links": {
+      "hf": "https://huggingface.co/yimingzhang/allie-2.1",
+      "repo": "https://github.com/y0mingzhang/allie",
+      "paper": "https://arxiv.org/abs/2410.03893"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Toby 2.0",
+     "org": "Yosha87",
+     "kind": "tool-app",
+     "params": "371 MB network (toby2_b.pt)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 (bundled Stockfish 19 GPL-3.0, network GPL-3.0-or-later)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "UCI engine that predicts the move humans of a given rating and time control will play and each move's win/draw/loss chance, by combining a Leela-derived network fine-tuned on over-the-board games with Stockfish 19 to keep blunder rates realistic.",
+     "good_at": "Rating- and time-control-aware human moves and WDL; works as a UCI engine in ChessBase, Nibbler or Siby.",
+     "weak_at": "Accurate mode needs an NVIDIA GPU (only some cards on Linux); no official macOS package; the author notes WDL estimates are a little optimistic for the side to move at high ratings and too many draws are predicted in online rapid and blitz; very new, 12 stars.",
+     "people_say": "No outside discussion found; the README compares itself favourably with Maia-3 on held-out classical games.",
+     "links": {
+      "repo": "https://github.com/Yosha87/Toby"
+     },
+     "community_links": []
+    },
+    {
+     "name": "KataGo human SL net",
+     "org": "David Wu (lightvector)",
+     "kind": "neural-model",
+     "params": "b18c384nbt",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT-style KataGo licence",
+     "released": "2024",
+     "status": "active",
+     "does": "Supervised network (b18c384nbt-humanv0.bin.gz, from the v1.15.0 release) that KataGo loads alongside a normal net to imitate human play at a chosen rank; the 5-kyu example config shows the setup.",
+     "good_at": "Human-style play and analysis in Go, including imitating a given rank or playing in a human style while staying strong.",
+     "weak_at": "Needs both nets and config tweaks; documented mostly through the config file and the Analysis Engine guide.",
+     "people_say": "KaTrain exposes it as 'Human-like' and 'Simple Style' opponents; no forum thread read here.",
+     "links": {
+      "repo": "https://github.com/lightvector/KataGo"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Stockfish strength limiting (UCI_LimitStrength, Skill Level)",
+     "org": "Stockfish community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Built-in options in Stockfish that weaken it to a target rating or skill level by adding controlled randomness and shallower search, the cheap alternative to a learned human-like model. Option details could not be opened this session (the wiki page failed), so listed from prior knowledge.",
+     "good_at": "Zero extra download; works anywhere Stockfish does.",
+     "weak_at": "Mistakes are random-looking rather than human-looking; a 'Better strength limiting' discussion shows contributors want it improved.",
+     "people_say": "The open Stockfish discussion suggests the limiter is considered weak; Maia-style models exist because of this gap.",
+     "links": {
+      "repo": "https://github.com/official-stockfish/Stockfish"
+     },
+     "community_links": [
+      "https://github.com/official-stockfish/Stockfish/discussions"
+     ]
+    },
+    {
+     "name": "LFM2.5-230M-Chess",
+     "org": "Maxime Labonne (built on Liquid AI's LFM2.5-230M)",
+     "kind": "neural-model",
+     "params": "230M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Liquid AI LFM licence (lfm1.0), not an OSI licence; check terms",
+     "released": "2026",
+     "status": "active",
+     "does": "A 230M language model fine-tuned by Stockfish distillation to play chess: every move is a single token, the position is an 80-token prompt, the model predicts its own win probability then a move token, and the host masks logits to legal moves so it never plays illegally. ONNX and demo-Space versions exist.",
+     "good_at": "A tiny chess opponent that runs in a browser; legal by construction.",
+     "weak_at": "Not human-calibrated; it is a distilled engine, not a human-behaviour model; non-OSI licence.",
+     "people_say": "The author's write-up and demo are the main discussion; no independent thread read.",
+     "links": {
+      "hf": "https://huggingface.co/mlabonne/LFM2.5-230M-Chess"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-04"
+    },
+    {
+     "name": "chess-llama (23M) and chessformer (231M)",
+     "org": "lazy-guy12; nsarrazin",
+     "kind": "neural-model",
+     "params": "23M; 231M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "No licence stated (chess-llama); MIT (chessformer)",
+     "released": "2024",
+     "status": "stale",
+     "does": "Small decoder-only transformers trained on Lichess games to play in UCI move text: chess-llama is a 23M Llama trained on 3M Lichess Elite games in 18 hours on one L4 GPU, runs in the browser via transformers.js and beats Stockfish at its lowest skill level; chessformer is a 231M GPT-2 trained on checkmate games.",
+     "good_at": "Cheap human-flavoured opponents and good teaching examples of small-LLM game training.",
+     "weak_at": "Plays at beginner-to-club level and can be erratic; no maintenance after 2025.",
+     "people_say": "The chess-llama author's blog post and browser demo drove its likes (24).",
+     "links": {
+      "hf": "https://huggingface.co/lazy-guy12/chess-llama"
+     },
+     "community_links": []
+    },
+    {
+     "name": "lichess-bot",
+     "org": "lichess-bot-devs",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0-or-later",
+     "released": "2019",
+     "status": "active",
+     "does": "Bridge between the Lichess Bot API and UCI, XBoard or 'homemade' Python engines, with matchmaking, tournaments, opening books, tablebases and PGN saving; Docker supported.",
+     "good_at": "Putting Maia, Allie or any custom engine on Lichess as a public bot; the Maia maintainers added documentation for setting 'go nodes 1' in it.",
+     "weak_at": "Bot accounts and hosting are up to you; configuration is YAML.",
+     "people_say": "A pull request on the Maia repo documents how to set nodes to 1 in lichess-bot and GUIs.",
+     "links": {
+      "repo": "https://github.com/lichess-bot-devs/lichess-bot"
+     },
+     "community_links": [
+      "https://github.com/CSSLab/maia-chess/pull/78"
+     ]
+    }
+   ],
+   "watch": [
+    "github.com/CSSLab (maia-chess, maia2, maia3, maia4all)",
+    "huggingface.co/UofTCSSLab and yimingzhang/allie-*",
+    "maiachess.com and the Maia Discord",
+    "lichess.org/team/maia-bots",
+    "arXiv search for human-aligned chess and human move prediction",
+    "r/chess and r/chessprogramming"
+   ],
+   "gap": "No open human-like engine for Go beyond KataGo's human SL net; no open human-like shogi, xiangqi or backgammon models found; Maia weights carry no explicit model licence. Reddit and Hacker News reaction to Maia-3 and Allie was not searched."
+  },
+  {
+   "name": "Puzzle solvers",
+   "does": "Solve logic and combinatorial puzzles (Sudoku, Rubik's Cube, nonograms, crosswords, constraint puzzles) exactly with constraint solvers, SAT, dedicated search algorithms or, rarely, small learned models.",
+   "uses": [
+    "Solving, rating and generating Sudoku and similar grid puzzles",
+    "Rubik's Cube and other twisty-puzzle solving",
+    "Crossword solving with retrieval models",
+    "Describing a puzzle as constraints and letting a solver find all solutions",
+    "Teaching search, SAT and constraint programming"
+   ],
+   "maturity": "mature",
+   "state_of_play": "For anything that can be written as constraints, an exact solver beats a neural net: OR-Tools CP-SAT, Z3, clingo (answer-set programming) and python-constraint2 solve Sudoku, zebra puzzles and scheduling puzzles instantly, and tdoku is a specialised C++ Sudoku solver that claims to be among the fastest. Rubik's Cube is dominated by Kociemba's two-phase algorithm (ports in Python, Java and C) and, for optimal solving, specialised research solvers. Rating Sudoku difficulty and explaining solutions by technique is the job of Sudoku Explainer-style tools. Neural approaches exist mainly as research: DeepCubeA learns a heuristic for A* on twisty and sliding puzzles, the Berkeley Crossword Solver uses a retriever plus belief propagation (needs a GPU), and tiny recursive models such as HRM and TRM (27M and 7M parameters) are reported on Sudoku-Extreme and mazes but take hours of GPU training and the TRM repo is now archived; the catalog has a separate 'Tiny recursive puzzle solvers' category for those. Open problems: cryptic crosswords, fully general puzzle benchmarks, and keeping research code usable.",
+   "entries": [
+    {
+     "name": "OR-Tools (CP-SAT)",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2010",
+     "status": "active",
+     "does": "Optimisation suite whose CP-SAT constraint solver handles Sudoku, scheduling, packing and routing puzzles via a Python API (pip install ortools).",
+     "good_at": "Exact answers, proofs of infeasibility, enumerating solutions, and multi-core search; very active project.",
+     "weak_at": "Can return UNKNOWN on hard large models; no browser build yet (a request for an emscripten version is open).",
+     "people_say": "Discussion titles show users asking for better unsat reports, enumerating all solutions on a subset of variables, scheduling interval granularity, whether a high-core server is worth it and how to model 3D bin packing; none is about Sudoku.",
+     "links": {
+      "repo": "https://github.com/google/or-tools",
+      "home": "https://developers.google.com/optimization/"
+     },
+     "community_links": [
+      "https://github.com/google/or-tools/discussions"
+     ]
+    },
+    {
+     "name": "Z3",
+     "org": "Microsoft Research",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT (PyPI; GitHub shows no SPDX id)",
+     "released": "2008",
+     "status": "active",
+     "does": "SMT solver with Python bindings (pip install z3-solver) used to solve puzzles and configuration problems by stating logical constraints.",
+     "good_at": "Quick to model puzzles with mixed arithmetic and logic; strong for verification.",
+     "weak_at": "Not tuned for big scheduling problems (use CP-SAT).",
+     "people_say": "The discussion board is mostly bot-generated reports and questions about quantifier handling and interpolation, with a user showcase of a proof checker; the project is very busy.",
+     "links": {
+      "repo": "https://github.com/Z3Prover/z3"
+     },
+     "community_links": [
+      "https://github.com/Z3Prover/z3/discussions"
+     ]
+    },
+    {
+     "name": "clingo (Answer Set Programming)",
+     "org": "Potassco (University of Potsdam)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2008",
+     "status": "active",
+     "does": "Grounder and conflict-driven solver for logic programs; you write declarative rules and clingo returns answer sets, which suits puzzles like Sudoku, planning and configuration. The repo contains the C++ library plus Python and Lua bindings.",
+     "good_at": "Declarative puzzle encodings, optimisation and explaining all solutions; very compact programs.",
+     "weak_at": "Grounding can blow up on large instances; modelling style differs from imperative code.",
+     "people_say": "Users building propagators asked about multithreaded use, where thread-specific literals caused trouble, and about grounding a base program separately so it can be reused across runs.",
+     "links": {
+      "repo": "https://github.com/potassco/clingo"
+     },
+     "community_links": [
+      "https://github.com/potassco/clingo/issues/166",
+      "https://github.com/potassco/clingo/issues/613"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "python-constraint2",
+     "org": "Floris-Jan Willemsen (successor to Sebastien Celles)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "unknown",
+     "status": "active",
+     "does": "Pure-Python library for constraint satisfaction over finite domains with optimised backtracking, min-conflicts and parallel solvers, constraints writable as strings; install the python-constraint2 package (the original is no longer updated).",
+     "good_at": "Small puzzles, magic squares and eight-rooks style problems in a few lines.",
+     "weak_at": "Slower than CP-SAT or SAT on hard instances; string constraints are in beta.",
+     "people_say": "A Kernel Tuner developer says it works well for enumerating all solutions but wanted it faster, and a pull request speeds it up and modernizes the code. Other reports cover MinConflicts returning no solution for a 4x4 magic square within 1000 steps, and a Python 3 incompatibility with dict keys.",
+     "links": {
+      "repo": "https://github.com/python-constraint/python-constraint"
+     },
+     "community_links": [
+      "https://github.com/python-constraint/python-constraint/pull/76",
+      "https://github.com/python-constraint/python-constraint/issues/43",
+      "https://github.com/python-constraint/python-constraint/issues/34"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "tdoku",
+     "org": "Tom Dillon",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2019",
+     "status": "stale",
+     "does": "C/C++ Sudoku solver and generator with a benchmark suite for comparing many solvers. The main solver is DPLL-based with heavy SIMD use (up to AVX-512); also solves pencilmark (Sukaku) puzzles.",
+     "good_at": "The author describes it as the fastest known solver on hard puzzles; good reference benchmarks against minisat approaches and other solvers.",
+     "weak_at": "Speed depends on recent Intel SIMD; last pushed July 2024 with few commits.",
+     "people_say": "The repo's value is the benchmark harness comparing solvers; about 286 stars.",
+     "links": {
+      "repo": "https://github.com/t-dillon/tdoku"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sudoku Explainer (Sukaku Explainer fork)",
+     "org": "Nicolas Juillerat; SudokuMonster fork",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-2.1",
+     "released": "2007",
+     "status": "stale",
+     "does": "Java solver and rater that solves Sudoku with logical techniques, rates difficulty (the fork adds explainer, pearl and diamond ratings and Sukaku pencilmark puzzles), with a GUI and command-line mode.",
+     "good_at": "Explaining and rating puzzles by the human techniques needed.",
+     "weak_at": "Java app; last pushed 2021; 19 open issues.",
+     "people_say": "About 110 stars; popular among puzzle designers for difficulty ratings.",
+     "links": {
+      "repo": "https://github.com/SudokuMonster/SukakuExplainer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Norvig's Sudoku solver (pytudes)",
+     "org": "Peter Norvig",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2006",
+     "status": "maintained",
+     "does": "The well-known short Python essay and code that solves any Sudoku with constraint propagation plus search; lives in the pytudes collection.",
+     "good_at": "Teaching constraint propagation; a dozen lines to copy.",
+     "weak_at": "Slower than specialised solvers; educational rather than production.",
+     "people_say": "pytudes has about 24k stars and is still updated; the essay is the usual reference answer to 'how do I write a Sudoku solver'.",
+     "links": {
+      "repo": "https://github.com/norvig/pytudes"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Kociemba two-phase solver (RubikTwoPhase, kociemba, min2phase)",
+     "org": "Herbert Kociemba; community ports",
+     "kind": "classical-method",
+     "params": "n/a (80 MB of lookup tables for the Python version)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "GPL-3.0 (hkociemba Python), GPL-2.0 (muodov port), GPL and MIT text in min2phase (unclear which applies where)",
+     "released": "1992",
+     "status": "maintained",
+     "does": "Two-phase algorithm that solves any 3x3 Rubik's Cube in a few seconds in near-optimal length. Kociemba's Python version builds about 80 MB of tables on first run (half an hour or more) and says it works even on a Raspberry Pi 3; min2phase is the optimised Java version with ~200 ms init; the muodov ports give pure Python and C.",
+     "good_at": "Practical Rubik's Cube solving on tiny hardware; webcam facelet detection extras in the Python repo.",
+     "weak_at": "Copyleft licences; not guaranteed optimal; table-building time.",
+     "people_say": "People embed it in their own apps and robots, but report problems: a CUBOTino robot user got a sub-optimal or incorrect solution, one scrambled state returned an empty solution, and table loading failed with an EOFError on a deployed server. Others asked for the table files to be moved into a subfolder and for a webcam front end.",
+     "links": {
+      "repo": "https://github.com/hkociemba/RubiksCube-TwophaseSolver"
+     },
+     "community_links": [
+      "https://github.com/hkociemba/RubiksCube-TwophaseSolver/issues/15",
+      "https://github.com/hkociemba/RubiksCube-TwophaseSolver/issues/14",
+      "https://github.com/hkociemba/RubiksCube-TwophaseSolver/issues/11",
+      "https://github.com/hkociemba/RubiksCube-TwophaseSolver/issues/7",
+      "https://github.com/hkociemba/RubiksCube-TwophaseSolver/issues/4",
+      "https://github.com/hkociemba/RubiksCube-TwophaseSolver/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "rubiks-cube-NxNxN-solver and cube20src",
+     "org": "dwalton76; Tomas Rokicki and collaborators",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT; GPL-3.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A generic solver for NxNxN cubes (any size) and the research code used to establish the maximum number of moves needed for a 3x3 cube.",
+     "good_at": "Bigger cubes and reproducing God's-number style computations.",
+     "weak_at": "The NxNxN solver is a hobby project with large precomputed tables; cube20src is research code.",
+     "people_say": "One user says they have found no other open-source tool with similar capability for very large cubes. Users report problems, though: the prebuilt lookup tables on S3 stopped being available, the Kociemba stage broke for one user, and the code does not run on Windows because it imports the Unix-only resource module.",
+     "links": {
+      "repo": "https://github.com/dwalton76/rubiks-cube-NxNxN-solver"
+     },
+     "community_links": [
+      "https://github.com/dwalton76/rubiks-cube-NxNxN-solver/issues/74",
+      "https://github.com/dwalton76/rubiks-cube-NxNxN-solver/issues/91",
+      "https://github.com/dwalton76/rubiks-cube-NxNxN-solver/issues/92",
+      "https://github.com/dwalton76/rubiks-cube-NxNxN-solver/issues/73"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DeepCubeA",
+     "org": "Forest Agostinelli",
+     "kind": "neural-model",
+     "params": "not stated in the README",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "stale",
+     "does": "Deep reinforcement learning that learns a cost-to-go heuristic by approximate value iteration and uses it in weighted A* to solve Rubik's Cube, the 15, 24, 35 and 48 puzzles, Lights Out and Sokoban; pretrained models included.",
+     "good_at": "A neural heuristic search for sliding and twisty puzzles; adding a new puzzle means implementing an environment class.",
+     "weak_at": "Training used 1-4 GPUs and 20-30 CPUs; tested on Python 3.7; a newer successor project (deepxube) learns domain-independent heuristics for pathfinding problems.",
+     "people_say": "About 217 stars, one open issue.",
+     "links": {
+      "repo": "https://github.com/forestagostinelli/DeepCubeA"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pynogram",
+     "org": "Ivan Ivanov (tsionyx)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017",
+     "status": "stale",
+     "does": "Python nonogram (picross) solver for black-and-white and colour puzzles that shows the board updating live in the terminal; reads local files, webpbn.com IDs and nonograms.org IDs.",
+     "good_at": "Solving and visualising nonograms of any size from public sources.",
+     "weak_at": "README still references Python 2.7 and Travis CI; last push July 2024; algorithm not described in README.",
+     "people_say": "About 32 stars; small niche tool.",
+     "links": {
+      "repo": "https://github.com/tsionyx/pynogram"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Berkeley Crossword Solver",
+     "org": "Berkeley NLP (Albert Xu and colleagues)",
+     "kind": "neural-model",
+     "params": "BERT-based DPR retriever; sizes not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "Automated crossword solver from the ACL 2022 paper: a dense retriever suggests answers for clues, then belief propagation fits them into the grid. Training code, pretrained models, FAISS embeddings and a clue-answer dataset are included.",
+     "good_at": "American-style crosswords with a retrieval approach; open dataset (CrosswordQA) for training.",
+     "weak_at": "Needs a GPU; dependency conflicts (two Transformers versions); the segmenter and local-search models are marked 'coming soon'; not for cryptics; the original Dr.Fill solver is retired.",
+     "people_say": "About 129 stars and four open issues; the README warns the environment is fragile.",
+     "links": {
+      "repo": "https://github.com/albertkx/Berkeley-Crossword-Solver"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Simon Tatham's Portable Puzzle Collection",
+     "org": "Simon Tatham",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT (from prior knowledge; the project page could not be opened this session)",
+     "released": "2004",
+     "status": "active",
+     "does": "A collection of small single-player puzzle games with built-in solvers and generators for each puzzle, in C with ports to desktop, Android and the web. Listed from prior knowledge.",
+     "good_at": "Reference implementations of puzzle generators and solvers in compact C code.",
+     "weak_at": "Not verified in this session; not a general-purpose solver.",
+     "people_say": "Not researched this session.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "SWI-Prolog (CLP(FD))",
+     "org": "SWI-Prolog community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "1987",
+     "status": "active",
+     "does": "Prolog system with a finite-domain constraint library, the classic route to solving logic and number puzzles in a few lines.",
+     "good_at": "Sudoku, N-queens and scheduling puzzles in declarative code.",
+     "weak_at": "Slower than CP-SAT on big problems.",
+     "people_say": "Users point to its clpfd library as the route to solving logic and number puzzles, and one built a rules-based poker agent on it and found constraint satisfaction helpful. People also note its bidirectional C interface and the useful libraries available for it, while a bug report says clpfd's put_attr inside verify_attributes can give wrong results.",
+     "links": {
+      "repo": "https://github.com/SWI-Prolog/swipl-devel",
+      "home": "https://www.swi-prolog.org/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9247875",
+      "https://news.ycombinator.com/item?id=9248743",
+      "https://news.ycombinator.com/item?id=9248404",
+      "https://news.ycombinator.com/item?id=9250868",
+      "https://github.com/SWI-Prolog/swipl-devel/issues/108"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Choco-solver",
+     "org": "Choco team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2011-11",
+     "status": "active",
+     "does": "Java constraint-programming library with many global constraints.",
+     "good_at": "Rich constraint set, JVM integration.",
+     "weak_at": "Smaller community than OR-Tools.",
+     "people_say": "Contributors add research-grade propagators, such as literature filtering algorithms for the cumulative constraint and a bimodal AllDifferent explanation tied to a 2025 paper, and the cumulative implementation was replaced with a newer timetabling and overload-checking version. A beginner asked whether QuickXplain is already available in it.",
+     "links": {
+      "repo": "https://github.com/chocoteam/choco-solver"
+     },
+     "community_links": [
+      "https://github.com/chocoteam/choco-solver/pull/631",
+      "https://github.com/chocoteam/choco-solver/pull/1173",
+      "https://github.com/chocoteam/choco-solver/issues/509",
+      "https://github.com/chocoteam/choco-solver/pull/1165"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/Z3Prover/z3, github.com/google/or-tools, github.com/potassco",
+    "The MiniZinc Challenge results and the SAT Competition",
+    "ARC Prize and the HRM/TRM follow-up papers (for the neural side)",
+    "r/sudoku and the Sudoku Programmers forum",
+    "speedsolving.com for twisty puzzle solvers"
+   ],
+   "gap": "Maze/Sokoban/Minesweeper/Wordle solvers and jigsaw solvers were not surveyed because the web-search quota ran out; the existing separate 'Constraint, SAT and optimisation solvers' category covers Kissat, CaDiCaL, MiniZinc and Gecode in more depth. Cryptic crosswords remain unsolved as an open model. HRM and TRM (27M, 7M) are only mentioned here, since the catalog has a separate tiny-recursive category."
+  },
+  {
+   "name": "Pathfinding and classic game AI",
+   "does": "Move characters and make game decisions with classic algorithms: A* and jump-point search on grids, navigation meshes, steering and collision avoidance, behaviour trees, planners and multi-agent path planning.",
+   "uses": [
+    "NPC movement through levels (grid and navmesh pathfinding)",
+    "Crowd and collision avoidance for many agents",
+    "Behaviour trees for NPC and robot decisions",
+    "Multi-agent path finding in warehouses and strategy games",
+    "Robot navigation stacks and classical planning"
+   ],
+   "maturity": "mature",
+   "state_of_play": "This is the most settled category: Recast and Detour are the industry-standard navmesh generator and path query library behind Unity, Unreal, Godot and O3DE navigation, while grid pathfinding libraries (PathFinding.js, EasyStar.js, the Rust pathfinding crate and Godot's built-in AStarGrid2D) cover simpler games. Behaviour trees have become the default decision structure, with BehaviorTree.CPP (used widely in ROS 2 robotics), py_trees and Beehave for Godot. Local collision avoidance (RVO2/ORCA) and multi-agent path finding (PIBT, LaCAM) handle crowds and fleets, and Fast Downward is the standard classical planner for goal-driven AI. Everything runs on a CPU in kilobytes to megabytes. The main concerns are maintenance and edge cases: Recast's top issues are crashes and hangs in Detour path queries and a past call for new maintainers, PathFinding.js has an old CI setup, and some research code (LaCAM2) points users to refactored successors. Learned game AI (ML-Agents, Godot RL Agents) exists but is a separate story.",
+   "entries": [
+    {
+     "name": "Recast Navigation (Recast and Detour)",
+     "org": "Mikko Mononen and community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Zlib",
+     "released": "2009",
+     "status": "active",
+     "does": "Industry-standard navigation-mesh toolset in C++: Recast builds navmeshes from level geometry, Detour does pathfinding and queries, DetourTileCache handles streaming and DetourCrowd moves agents.",
+     "good_at": "Runtime navigation for 3D games and simulation; tiled navmeshes for large or dynamic worlds; powers AI navigation in Unity, Unreal, Godot and O3DE according to its README.",
+     "weak_at": "Single meshes suit only simple static cases; tiles are more complex to use; known bug classes include crashes and infinite loops in path queries and triangle-order sensitivity in rasterisation.",
+     "people_say": "The most-commented issues are rasterization speed and determinism depending on triangle order, crashes in findPath and closestPointOnDetailEdges, an infinite loop in find path, and a closed thread asking for new maintainers.",
+     "links": {
+      "repo": "https://github.com/recastnavigation/recastnavigation"
+     },
+     "community_links": [
+      "https://github.com/recastnavigation/recastnavigation/issues?q=is%3Aissue+sort%3Acomments-desc"
+     ]
+    },
+    {
+     "name": "Godot AStarGrid2D and NavigationServer",
+     "org": "Godot Engine",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT (Godot engine; from prior knowledge, the docs page did not state it)",
+     "released": "2023",
+     "status": "active",
+     "does": "Godot's built-in grid A* (AStarGrid2D with Euclidean, Manhattan, Octile and Chebyshev heuristics and four diagonal modes) and NavigationServer2D/3D with navmeshes (NavigationRegion, NavigationLink) plus agent avoidance via NavigationAgent and NavigationObstacle.",
+     "good_at": "Zero-dependency navigation inside Godot for tile maps or navmeshes.",
+     "weak_at": "Only inside Godot; links need custom movement scripts; obstacles influence avoidance, not pathfinding.",
+     "people_say": "Not researched in forum threads this session.",
+     "links": {
+      "home": "https://docs.godotengine.org/en/stable/classes/class_astargrid2d.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PathFinding.js",
+     "org": "Xueqiao Xu",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2011",
+     "status": "stale",
+     "does": "Grid-pathfinding library for JavaScript with A*, Dijkstra, Breadth-First, IDA*, Jump Point, Orthogonal Jump Point and Best-First, plus bidirectional variants and several heuristics.",
+     "good_at": "Quick grid pathfinding on the web with a choice of algorithms, including jump point search for speed.",
+     "weak_at": "findPath modifies the grid so you must clone it; Travis-era CI badge; many open issues and PRs; no recent releases.",
+     "people_say": "About 8.7k stars; the README notes its demo is deliberately slowed so it is not a speed indicator.",
+     "links": {
+      "repo": "https://github.com/qiao/PathFinding.js"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EasyStar.js",
+     "org": "Bryce Neal",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2012",
+     "status": "maintained",
+     "does": "Asynchronous A* pathfinding for JavaScript, about 7 KB, with diagonals, tile and point costs, directional conditions and path cancellation; has a Phaser plugin.",
+     "good_at": "Keeping the game loop smooth by spreading path search across frames (setIterationsPerCalculation).",
+     "weak_at": "Grid-only; findPath only queues a request and you must call calculate() yourself.",
+     "people_say": "Contributors have added features games need, such as directional tile conditions, cancelling a path request when an actor dies or changes destination, and TypeScript typings. A benchmark suite covers maze-like and open-field searches.",
+     "links": {
+      "repo": "https://github.com/prettymuchbryce/easystarjs"
+     },
+     "community_links": [
+      "https://github.com/prettymuchbryce/easystarjs/pull/39",
+      "https://github.com/prettymuchbryce/easystarjs/pull/47",
+      "https://github.com/prettymuchbryce/easystarjs/pull/38",
+      "https://github.com/prettymuchbryce/easystarjs/pull/48"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "pathfinding (Rust crate)",
+     "org": "Samuel Tardieu and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "mcu"
+     ],
+     "licence": "Apache-2.0 or MIT",
+     "released": "2016",
+     "status": "active",
+     "does": "Rust crate with A*, Dijkstra, BFS, DFS, Edmonds-Karp max-flow and Kuhn-Munkres assignment, generic over node types.",
+     "good_at": "Embedding generic graph search in Rust games and tools.",
+     "weak_at": "No navmesh or 3D support; general graph algorithms rather than game-specific ones.",
+     "people_say": "Contributors have added bidirectional BFS, a Kruskal algorithm and IDDFS, and one said they wrote bidirectional BFS for a side project because the crate lacked it. A change made compilation faster by building ndarray only when Edmonds-Karp is used.",
+     "links": {
+      "repo": "https://github.com/evenfurther/pathfinding"
+     },
+     "community_links": [
+      "https://github.com/evenfurther/pathfinding/pull/641",
+      "https://github.com/evenfurther/pathfinding/pull/176",
+      "https://github.com/evenfurther/pathfinding/pull/19",
+      "https://github.com/evenfurther/pathfinding/pull/133"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "A* Pathfinding Project",
+     "org": "Aron Granberg",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Proprietary Unity asset: free edition plus a paid Pro edition on the Unity Asset Store; exact terms were not on the page opened",
+     "released": "2010",
+     "status": "active",
+     "does": "Pathfinding package for Unity with grid and recast navmesh graphs, navmesh cutting for dynamic obstacles and local avoidance (some features are Pro only).",
+     "good_at": "A fast, popular alternative to Unity's built-in navigation.",
+     "weak_at": "Unity only; paid for the full feature set.",
+     "people_say": "Reviews call the full version pretty expensive and mention it for navmesh cutting and recast graphs.",
+     "links": {
+      "home": "https://arongranberg.com/astar/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BehaviorTree.CPP",
+     "org": "Davide Faconti and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "active",
+     "does": "C++17 behaviour-tree framework mainly for robotics and games: XML-defined trees loaded at runtime, asynchronous and concurrent nodes, typed dataflow and logging; Groot2 is the visual editor; version 4.9 current with a 3.8 branch for fixes only.",
+     "good_at": "Robot and game decision logic with ROS 2 build support and tooling.",
+     "weak_at": "Commercial support is through the primary author; learning curve for XML and ports.",
+     "people_say": "Robotics users migrating from ROS SMACH ask how preemption and master-action semantics map onto it, and a v3.8 user hit port remapping errors inside nested subtrees. Contributors have proposed a delay decorator and a rework of how ports work with abstract blackboards.",
+     "links": {
+      "repo": "https://github.com/BehaviorTree/BehaviorTree.CPP",
+      "home": "https://www.behaviortree.dev"
+     },
+     "community_links": [
+      "https://github.com/BehaviorTree/BehaviorTree.CPP/issues/563",
+      "https://github.com/BehaviorTree/BehaviorTree.CPP/issues/106",
+      "https://github.com/BehaviorTree/BehaviorTree.CPP/issues/41",
+      "https://github.com/BehaviorTree/BehaviorTree.CPP/pull/182"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "py_trees",
+     "org": "Splintered Reality (Daniel Stonier)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-style (the page opened did not state the licence; check the repo)",
+     "released": "2014",
+     "status": "active",
+     "does": "Python behaviour trees with sequences, selectors, parallels, decorators, blackboards, a ports API with XML parsing and ASCII or dot rendering; ROS 2 integration is in the separate py_trees_ros.",
+     "good_at": "Medium-sized decision engines for robots and simulations in Python.",
+     "weak_at": "Linux and Mac tested; Windows 'YMMV'.",
+     "people_say": "Contributors added typed input and output ports with an experimental XML parser meant to read BehaviorTree.CPP-compatible files, plus new parallel policies and a ForEach decorator. One PR reworked decorators to stop running children on success or failure, which changes earlier behaviour.",
+     "links": {
+      "repo": "https://github.com/splintered-reality/py_trees"
+     },
+     "community_links": [
+      "https://github.com/splintered-reality/py_trees/pull/487",
+      "https://github.com/splintered-reality/py_trees/pull/125",
+      "https://github.com/splintered-reality/py_trees/pull/498",
+      "https://github.com/splintered-reality/py_trees/pull/476"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Beehave",
+     "org": "bitbrain",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "active",
+     "does": "Godot behaviour-tree addon where trees are nodes in the scene tree, with a runtime debug view and performance monitors; branches for Godot 3.x, 4.0, 4.1 and 4.5+.",
+     "good_at": "NPC and boss AI inside Godot.",
+     "weak_at": "Tied to Godot version branches.",
+     "people_say": "One user says they have been enjoying it for creating AI, but found it messy to reuse its nodes for player controls and asked for a parallel composite. Others asked for a random composite and reported a parse error on first load in Godot 4.2.1.",
+     "links": {
+      "repo": "https://github.com/bitbrain/beehave"
+     },
+     "community_links": [
+      "https://github.com/bitbrain/beehave/issues/58",
+      "https://github.com/bitbrain/beehave/issues/74",
+      "https://github.com/bitbrain/beehave/issues/270",
+      "https://github.com/bitbrain/beehave/pull/134"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RVO2 (ORCA collision avoidance)",
+     "org": "Jur van den Berg, Jamie Snape and others (UNC)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2011",
+     "status": "maintained",
+     "does": "C++98 library implementing Optimal Reciprocal Collision Avoidance in 2D so many agents avoid each other without communicating; OpenMP parallelism and Bazel, CMake and Meson builds.",
+     "good_at": "Smooth crowd movement for dozens to thousands of agents; the algorithm used in many game engines.",
+     "weak_at": "2D only; no global pathfinding on its own; the page opened did not show a release date.",
+     "people_say": "Contributors mostly maintain its build and CI, adding Bazel, CMake and Meson builds across many Linux, macOS and Windows targets and generating its export header from a template.",
+     "links": {
+      "repo": "https://github.com/snape/RVO2"
+     },
+     "community_links": [
+      "https://github.com/snape/RVO2/pull/51",
+      "https://github.com/snape/RVO2/pull/91",
+      "https://github.com/snape/RVO2/pull/84"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LaCAM2 and PIBT2 (multi-agent path finding)",
+     "org": "Keisuke Okumura",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "stale",
+     "does": "C++17 MAPF solvers on grids: LaCAM2 (eventually optimal scalable MAPF from the IJCAI-23 paper) and PIBT2 (Priority Inheritance with Backtracking, with HCA*, Push and Swap and TP). Its demo plans 400 agents on a 32x32 grid.",
+     "good_at": "Planning for hundreds of agents, with a minimal Python port (pypibt) available.",
+     "weak_at": "LaCAM2's README recommends the refactored lacam0 instead; PIBT2's latest dated updates are from 2023; tests are not comprehensive.",
+     "people_say": "About 123 stars for PIBT2; these are research codes used by MAPF benchmark papers.",
+     "links": {
+      "repo": "https://github.com/Kei18/lacam2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HOG2 and the Moving AI benchmarks",
+     "org": "Nathan Sturtevant (Moving AI Lab)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (code); Open Data Commons Attribution License (benchmark data)",
+     "released": "2010",
+     "status": "maintained",
+     "does": "HOG2 is a pathfinding and search testbed and visualisation suite with a tile-based simulator for RTS-like environments; the Moving AI site distributes standard grid, 3D voxel and multi-agent benchmark maps.",
+     "good_at": "Comparing and visualising pathfinding algorithms on shared maps.",
+     "weak_at": "Docs are partly outdated and Windows build instructions are a TODO.",
+     "people_say": "Users have hit Windows problems from asterisks in build file names and asked whether A* stopping silently after 10M expansions in TemplateAStar was intended. Most maps were removed from the repo, with a proposal to fetch them by script instead.",
+     "links": {
+      "repo": "https://github.com/nathansttt/hog2",
+      "home": "https://movingai.com/benchmarks/"
+     },
+     "community_links": [
+      "https://github.com/MovingAILab/hog2/issues/83",
+      "https://github.com/MovingAILab/hog2/issues/62",
+      "https://github.com/MovingAILab/hog2/issues/119"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PythonRobotics",
+     "org": "Atsushi Sakai",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2016",
+     "status": "active",
+     "does": "Python sample code and textbook for robotics algorithms, including grid search (Dijkstra, A*, D*, D* Lite), PRM, RRT variants, state lattice, potential fields and trajectory planning.",
+     "good_at": "Readable reference implementations of path-planning algorithms.",
+     "weak_at": "Teaching code, not a production library; requires a recent Python and cvxpy.",
+     "people_say": "Contributors have added algorithms such as particle swarm path planning, dynamic movement primitives, a cubature Kalman filter and ICP for 3D point clouds, and fixed an RRT* bug.",
+     "links": {
+      "repo": "https://github.com/AtsushiSakai/PythonRobotics"
+     },
+     "community_links": [
+      "https://github.com/AtsushiSakai/PythonRobotics/pull/1279",
+      "https://github.com/AtsushiSakai/PythonRobotics/pull/526",
+      "https://github.com/AtsushiSakai/PythonRobotics/pull/410",
+      "https://github.com/AtsushiSakai/PythonRobotics/pull/401",
+      "https://github.com/AtsushiSakai/PythonRobotics/pull/465"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Nav2",
+     "org": "Open Navigation LLC and ROS community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (from prior knowledge; the page opened did not name it)",
+     "released": "2019",
+     "status": "active",
+     "does": "ROS 2 navigation framework with NavFn, Smac and Theta* planners plus behaviour-tree packages (nav2_behavior_tree, nav2_bt_navigator).",
+     "good_at": "Full robot navigation stack with behaviour-tree orchestration.",
+     "weak_at": "Needs ROS 2; heavy for pure games.",
+     "people_say": "Contributors have added a collision monitor node, costmap filters for keep-out zones and speed limits, a noise filtering layer, a 3D point cloud map server and a lazy Theta* planner.",
+     "links": {
+      "repo": "https://github.com/ros-navigation/navigation2",
+      "home": "https://nav2.org"
+     },
+     "community_links": [
+      "https://github.com/ros-navigation/navigation2/pull/2982",
+      "https://github.com/ros-navigation/navigation2/pull/1882",
+      "https://github.com/ros-navigation/navigation2/pull/2567",
+      "https://github.com/ros-navigation/navigation2/pull/1839"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Fast Downward",
+     "org": "AIBasel / Malte Helmert and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0-or-later",
+     "released": "2003",
+     "status": "active",
+     "does": "Domain-independent classical planner (used for goal-oriented NPC planning ideas and research): you describe actions and goals and it searches for an action sequence; C++ with Python driver.",
+     "good_at": "Goal-driven planning research and as the reference for GOAP-like ideas.",
+     "weak_at": "Not made for real-time games; GPL; academic input format.",
+     "people_say": "Maintainers advise using the latest release rather than main; copyright notices run through 2026.",
+     "links": {
+      "repo": "https://github.com/aibasel/downward"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LimboAI",
+     "org": "limbonaut",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2023-07",
+     "status": "active",
+     "does": "Godot 4 module and GDExtension adding behaviour trees and hierarchical state machines with a visual editor.",
+     "good_at": "Visual tree editor, blackboard, tight Godot integration.",
+     "weak_at": "Godot-only; GDExtension binaries missing on some Linux setups.",
+     "people_say": "Issues show it is actively used; typical problems are missing .so on Linux and editor features.",
+     "links": {
+      "repo": "https://github.com/limbonaut/limboai"
+     },
+     "community_links": [
+      "https://github.com/limbonaut/limboai/issues/119"
+     ]
+    },
+    {
+     "name": "GOAP (crashkonijn)",
+     "org": "Kees (crashkonijn)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-09",
+     "status": "active",
+     "does": "Multi-threaded goal-oriented action planning (GOAP) system for Unity, which fills the GOAP gap noted by the first pass.",
+     "good_at": "Planner with sensors, goals and actions; multi-threaded.",
+     "weak_at": "Unity only; GC-allocation and heuristics questions recur.",
+     "people_say": "Issues cover GC pressure, heuristics changes and sensor bugs, which suggests production use.",
+     "links": {
+      "repo": "https://github.com/crashkonijn/GOAP"
+     },
+     "community_links": [
+      "https://github.com/crashkonijn/GOAP/issues/152",
+      "https://github.com/crashkonijn/GOAP/issues/170"
+     ]
+    },
+    {
+     "name": "gdx-ai",
+     "org": "libGDX community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2014-09",
+     "status": "stale",
+     "does": "Java game-AI library: A*, steering behaviours, behaviour trees, state machines and formation movement for libGDX.",
+     "good_at": "One package of several classic game-AI building blocks.",
+     "weak_at": "Last push October 2024.",
+     "people_say": "Long-standing Java default for game AI.",
+     "links": {
+      "repo": "https://github.com/libgdx/gdx-ai"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OMPL (Open Motion Planning Library)",
+     "org": "Rice University / Kavraki Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2010",
+     "status": "active",
+     "does": "Sampling-based motion planning library (RRT, PRM and variants) used under MoveIt.",
+     "good_at": "Large algorithm collection with Python bindings.",
+     "weak_at": "Needs a collision checker supplied by the user.",
+     "people_say": "Contributors have added informed RRT* and informed sampling, multilevel planning, and Python bindings that cover most of the C++ API.",
+     "links": {
+      "repo": "https://github.com/ompl/ompl",
+      "home": "https://ompl.kavrakilab.org/"
+     },
+     "community_links": [
+      "https://github.com/ompl/ompl/pull/56",
+      "https://github.com/ompl/ompl/pull/49",
+      "https://github.com/ompl/ompl/pull/791",
+      "https://github.com/ompl/ompl/pull/1442"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Pyperplan",
+     "org": "Albert-Ludwigs-Universitat Freiburg (aibasel)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2020-02",
+     "status": "maintained",
+     "does": "Lightweight PDDL planner written in pure Python for teaching and experiments.",
+     "good_at": "Readable code; supports several heuristics.",
+     "weak_at": "Slow compared to Fast Downward.",
+     "people_say": "Users note it lacks a setup.py for installation, negative preconditions and the :equality keyword. One report says enforced hill-climbing with hadd returns unsolvable on an airport task where other configurations find a solution.",
+     "links": {
+      "repo": "https://github.com/aibasel/pyperplan"
+     },
+     "community_links": [
+      "https://github.com/aibasel/pyperplan/issues/4",
+      "https://github.com/aibasel/pyperplan/issues/3",
+      "https://github.com/aibasel/pyperplan/issues/13",
+      "https://github.com/aibasel/pyperplan/issues/8"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Unified Planning",
+     "org": "AIPlan4EU",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-03",
+     "status": "active",
+     "does": "Python library offering one modelling API over many planning engines (Fast Downward, ENHSP, Tamer and others).",
+     "good_at": "Writes a problem once and swaps solvers.",
+     "weak_at": "Engines carry their own licences.",
+     "people_say": "Contributors have added PDDL3 trajectory constraints, a multi-agent problem model, quantifier removal and a result object that reports solver progress.",
+     "links": {
+      "repo": "https://github.com/aiplan4eu/unified-planning"
+     },
+     "community_links": [
+      "https://github.com/aiplan4eu/unified-planning/pull/209",
+      "https://github.com/aiplan4eu/unified-planning/pull/207",
+      "https://github.com/aiplan4eu/unified-planning/pull/36",
+      "https://github.com/aiplan4eu/unified-planning/pull/94"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OSRM",
+     "org": "Project OSRM",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2011-09",
+     "status": "active",
+     "does": "Fast C++ road-routing engine using contraction hierarchies on OpenStreetMap data.",
+     "good_at": "Very fast queries once data is preprocessed.",
+     "weak_at": "Preprocessing a large region is memory-hungry; planet-scale does not fit 16 GB.",
+     "people_say": "Contributors have added Windows compatibility patches, distance output for the table service, and travel-mode handling so instructions can say when to push a bike or take a ferry.",
+     "links": {
+      "repo": "https://github.com/Project-OSRM/osrm-backend"
+     },
+     "community_links": [
+      "https://github.com/Project-OSRM/osrm-backend/pull/998",
+      "https://github.com/Project-OSRM/osrm-backend/pull/2764",
+      "https://github.com/Project-OSRM/osrm-backend/pull/1154",
+      "https://github.com/Project-OSRM/osrm-backend/pull/3211"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Valhalla",
+     "org": "Valhalla project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2016-01",
+     "status": "active",
+     "does": "Open-source routing engine with tiled graph data that runs from disk, supporting many travel modes.",
+     "good_at": "Low RAM use thanks to tiles; multimodal, isochrones.",
+     "weak_at": "Setup is more involved than OSRM.",
+     "people_say": "Contributors have added full Windows support, on-demand elevation tile fetching, a Dijkstra expansion view for debugging routes, and Node.js bindings for embedding it in Node applications.",
+     "links": {
+      "repo": "https://github.com/valhalla/valhalla"
+     },
+     "community_links": [
+      "https://github.com/valhalla/valhalla/pull/6105",
+      "https://github.com/valhalla/valhalla/pull/3391",
+      "https://github.com/valhalla/valhalla/pull/3206",
+      "https://github.com/valhalla/valhalla/pull/5621"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GraphHopper",
+     "org": "GraphHopper GmbH",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2012-02",
+     "status": "active",
+     "does": "Java routing engine for OpenStreetMap with flexible and speed modes, also usable on Android.",
+     "good_at": "Easy to embed; good docs.",
+     "weak_at": "Planet-scale needs more than 16 GB.",
+     "people_say": "Users of this routing engine have written custom weighting profiles, first through YAML configuration and later through Janino scripting. The move to Janino came with a breaking change to the profile format, which was also the case when the format changed in version 3.0.",
+     "links": {
+      "repo": "https://github.com/graphhopper/graphhopper"
+     },
+     "community_links": [
+      "https://github.com/graphhopper/graphhopper/pull/1841",
+      "https://github.com/graphhopper/graphhopper/pull/2209"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/recastnavigation/recastnavigation",
+    "godotengine/godot release notes (navigation changes)",
+    "github.com/Kei18 and the MAPF benchmark at movingai.com",
+    "behaviortree.dev and ROS Discourse",
+    "r/gamedev, r/godot, r/roguelikedev",
+    "github.com/limbonaut/limboai",
+    "github.com/crashkonijn/GOAP",
+    "github.com/aiplan4eu",
+    "github.com/valhalla/valhalla and Project-OSRM"
+   ],
+   "gap": "A Unity GOAP library (crashkonijn/GOAP) and Godot behaviour trees (LimboAI) were added in pass two; no verified open utility-AI library and no HTN library were found. Road-routing engines were added here as large-graph pathfinding."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Forced alignment and phonetic segmentation",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "Montreal Forced Aligner, Gentle and aeneas solve a different job than ASR (align known text to audio) and are heavily used for subtitles, audiobooks and phonetics research.",
+   "examples": [
+    "Montreal Forced Aligner",
+    "Gentle",
+    "aeneas",
+    "WhisperX-style aligners"
+   ]
+  },
+  {
+   "name": "Constrained-vocabulary and grammar-based speech recognition",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "Speech-to-Phrase, kaldi-active-grammar, voice2json and PocketSphinx JSGF recognise a fixed command set from a grammar, a distinct niche from open dictation.",
+   "examples": [
+    "Speech-to-Phrase",
+    "kaldi-active-grammar",
+    "voice2json",
+    "PocketSphinx keyword/JSGF mode"
+   ]
+  },
+  {
+   "name": "Language-model and lexicon tooling for speech decoders",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "KenLM, SRILM, CMUdict and OpenFst are small components people reuse across ASR systems.",
+   "examples": [
+    "KenLM",
+    "SRILM",
+    "CMUdict",
+    "OpenFst"
+   ]
+  },
+  {
+   "name": "Endgame tablebases and opening books",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "Syzygy and Gaviota tablebases and Polyglot books are precomputed game knowledge that engines and python-chess use; they are neither models nor engines.",
+   "examples": [
+    "Syzygy tablebases",
+    "Gaviota",
+    "Polyglot books",
+    "Fathom"
+   ]
+  },
+  {
+   "name": "Board games beyond chess and Go (Othello, shogi, xiangqi, Scrabble, backgammon, variants)",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "Edax, YaneuraOu, Pikafish, Fairy-Stockfish and Macondo are strong open engines in other games.",
+   "examples": [
+    "Edax",
+    "YaneuraOu",
+    "Pikafish",
+    "Fairy-Stockfish",
+    "Macondo",
+    "GNU Backgammon"
+   ]
+  },
+  {
+   "name": "Imperfect-information game solvers (poker and CFR)",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "postflop-solver and OpenSpiel's CFR algorithms are a separate class from alpha-beta and MCTS engines.",
+   "examples": [
+    "postflop-solver",
+    "OpenSpiel CFR",
+    "TexasSolver"
+   ]
+  },
+  {
+   "name": "Game-playing frameworks and MCTS libraries",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "OpenSpiel and mctx are building blocks rather than engines.",
+   "examples": [
+    "OpenSpiel",
+    "mctx",
+    "Minigo"
+   ]
+  },
+  {
+   "name": "Engine testing and tournament tooling",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "fastchess, cutechess, Fishtest and OpenBench are how open engines are developed and compared.",
+   "examples": [
+    "fastchess",
+    "cutechess",
+    "Fishtest",
+    "OpenBench"
+   ]
+  },
+  {
+   "name": "Multi-agent path finding and crowd avoidance",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "LaCAM, PIBT and RVO2/ORCA are distinct from single-agent pathfinding.",
+   "examples": [
+    "LaCAM2",
+    "PIBT2",
+    "RVO2",
+    "CBSH2-RTC"
+   ]
+  },
+  {
+   "name": "Classical AI planning (PDDL planners)",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "Fast Downward and similar planners are the symbolic counterpart to GOAP and HTN planning.",
+   "examples": [
+    "Fast Downward",
+    "LAMA",
+    "pyhop"
+   ]
+  },
+  {
+   "name": "Behaviour trees and decision-making frameworks",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "BehaviorTree.CPP, py_trees and Beehave are widely used and are not pathfinding.",
+   "examples": [
+    "BehaviorTree.CPP",
+    "py_trees",
+    "Beehave",
+    "utility AI libraries"
+   ]
+  },
+  {
+   "name": "Robot motion planning (sampling-based)",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "RRT, PRM and D* Lite in PythonRobotics, OMPL and Nav2 are a classical field of their own.",
+   "examples": [
+    "OMPL",
+    "PythonRobotics",
+    "Nav2"
+   ]
+  },
+  {
+   "name": "Road routing and map matching engines",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "OSRM, Valhalla and GraphHopper are classical graph-search engines that run on a regional extract in small RAM.",
+   "examples": [
+    "OSRM",
+    "Valhalla",
+    "GraphHopper",
+    "Pelias"
+   ]
+  },
+  {
+   "name": "Voice activity detection and classic audio DSP",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "WebRTC VAD, RNNoise, aubio and librosa-style signal processing belong with audio signal methods.",
+   "examples": [
+    "WebRTC VAD",
+    "RNNoise",
+    "aubio",
+    "Essentia"
+   ]
+  },
+  {
+   "name": "Phonetics and speech analysis tools",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "Praat and Allosaurus serve linguists, not dictation.",
+   "examples": [
+    "Praat",
+    "Allosaurus",
+    "Parselmouth"
+   ]
+  },
+  {
+   "name": "Gomoku, Othello and other abstract-game engines",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "Rapfi and Egaroucid are top open engines in games outside chess and Go.",
+   "examples": [
+    "Rapfi",
+    "Egaroucid",
+    "Edax"
+   ]
+  },
+  {
+   "name": "Prolog and logic programming systems",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "SWI-Prolog and similar rule engines are non-neural reasoning tools.",
+   "examples": [
+    "SWI-Prolog",
+    "Souffle",
+    "clingo"
+   ]
+  }
+ ]
+}

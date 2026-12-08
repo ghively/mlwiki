@@ -1,0 +1,3270 @@
+{
+ "chunk": "new-retrieval-infrastructure",
+ "family": "Retrieval & embeddings",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Vector indexes and local vector databases",
+   "does": "Store embedding vectors (dense, sparse or multi-vector) and return the nearest ones to a query quickly, either as an in-process library or as a small database.",
+   "uses": [
+    "local RAG over documents and notes",
+    "agent memory and skill search",
+    "semantic search inside an app or a SQLite/Postgres database",
+    "deduplication and recommendation by similarity"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Graph indexes (HNSW) and quantised flat scans are the working tools, and nearly every option below runs comfortably in well under 16 GB for personal-scale corpora. In the Ask HN thread on local RAG, people name a long list: faiss with pickle, SQLite with FTS5 and sqlite-vec, Chroma, Qdrant, LanceDB, USearch and pgvector, and several say plain BM25 gets them most of the way. The split is between libraries (FAISS, hnswlib, USearch, Voyager, Annoy), embedded databases (sqlite-vec, LanceDB, Chroma, DuckDB) and servers (Qdrant, pgvector in Postgres). Recent movement is disk-resident and compressed indexes (DiskANN rewrite, RaBitQ-style codes, quantised scans in sqlite-vector), SQLite getting an official vector module (vec1), and multi-vector and learned-sparse engines (NextPlaid, Seismic, PISA) becoming usable on a laptop. Open problems are filtered search quality in graph indexes, keeping vector ids in sync with a separate document store, and updates and deletes on static or approximate indexes.",
+   "entries": [
+    {
+     "name": "FAISS",
+     "org": "Meta (FAIR)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2017-02",
+     "status": "active",
+     "does": "C++ library with Python bindings for exact and approximate nearest-neighbour search: flat, IVF, product-quantised, scalar-quantised, HNSW and NSG indexes, with optional GPU backends (CUDA, ROCm, NVIDIA cuVS).",
+     "good_at": "The widest menu of index and compression types, billion-scale compressed search in RAM, GPU acceleration, and being the reference everything else is compared with.",
+     "weak_at": "It is a library, not a database: no metadata filtering, persistence or document store, so you manage ids and payloads yourself. The HNSW index does not support removing vectors.",
+     "people_say": "In the Ask HN local-RAG thread the common pattern is faiss-cpu with pickle for small corpora. Another HN reply in the same thread warns that keeping vectors in faiss and text in SQLite can silently drift out of sync when chunks change but ids do not.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/faiss",
+      "home": "https://github.com/facebookresearch/faiss/wiki/Faiss-indexes"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46616529"
+     ]
+    },
+    {
+     "name": "hnswlib",
+     "org": "nmslib community (Yury Malkov and contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-07",
+     "status": "maintained",
+     "does": "Header-only C++ implementation of HNSW with Python bindings: incremental adds, mark-as-deleted, label filters, save/load, multithreaded queries.",
+     "good_at": "Small, dependency-free, simple API, and a long-standing default inside other tools (Chroma started on it and Voyager is a fork).",
+     "weak_at": "All in RAM. Python wheels have a history of failing to build on some platforms. Release cadence is slow and filtering from Python is limited by the GIL.",
+     "people_say": "The most-commented issues are about pip install failing to build wheels (missing C++ build tools, old Python versions). Third-party trackers rate releases as inactive, while the repository still receives commits.",
+     "links": {
+      "repo": "https://github.com/nmslib/hnswlib"
+     },
+     "community_links": [
+      "https://github.com/nmslib/hnswlib/issues/442"
+     ]
+    },
+    {
+     "name": "USearch",
+     "org": "Unum Cloud",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-02",
+     "status": "active",
+     "does": "Compact HNSW-style proximity-graph index with a C ABI and bindings for around fourteen languages, storing vectors as f32, bf16, i8 or packed bits, with user-defined metrics and a disk-resident (NVMe) mode.",
+     "good_at": "Tiny dependency-free build, low-precision storage, many language bindings, and use inside other databases (it is named as a backend by ClickHouse and DuckDB among others).",
+     "weak_at": "Fewer index families than FAISS (no IVF), and the speed claims on its own pages are the authors' own measurements.",
+     "people_say": "Mentioned in the Ask HN local-RAG thread as an embedded vector store people drop in. A paper from a competing embedded-search project reported hnswlib as faster and more accurate than USearch in one single-core test, so benchmark on your own data.",
+     "links": {
+      "repo": "https://github.com/unum-cloud/usearch",
+      "paper": "https://arxiv.org/pdf/2606.19458"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46616529"
+     ]
+    },
+    {
+     "name": "sqlite-vec",
+     "org": "Alex Garcia (asg017), sponsored by Mozilla Builders and others",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0 OR MIT",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "Pure-C, dependency-free SQLite extension that stores float, int8 and binary vectors in vec0 virtual tables and runs KNN queries in SQL, next to ordinary tables and FTS5 full-text indexes.",
+     "good_at": "The lowest-friction start for single-user local RAG: one extension, one file, runs on Linux, macOS, Windows, Raspberry Pi and WASM, and combines naturally with FTS5 for hybrid search.",
+     "weak_at": "Pre-v1 (expect breaking changes) and brute-force scanning in the stable releases, so it suits tens to hundreds of thousands of vectors rather than millions. Approximate-index code exists in the repo but only ships in alpha builds.",
+     "people_say": "Frequently named as the go-to for small local setups (SQLite plus vec0 plus FTS5). A 2025 issue asked whether the project was abandoned after a long quiet stretch; the reply pointed to the maintainer's Discord saying a release was coming, and a 2026 release series followed. A community fork exists adding distance constraints.",
+     "links": {
+      "repo": "https://github.com/asg017/sqlite-vec",
+      "home": "https://alexgarcia.xyz/blog/2024/sqlite-vec-hybrid-search/index.html"
+     },
+     "community_links": [
+      "https://github.com/asg017/sqlite-vec/issues/226",
+      "https://news.ycombinator.com/item?id=46616529"
+     ]
+    },
+    {
+     "name": "sqlite-vector",
+     "org": "SQLite Cloud (sqliteai)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "SQLite extension that keeps vectors as plain BLOB columns in ordinary tables and scans them through a compact quantised copy (int8, uint8, 1-bit, or low-bit TURBO modes), so there is no index to build or rebuild when rows change.",
+     "good_at": "No preindexing, updates need no rebuild, default memory use is small, and prebuilt binaries cover iOS, Android, Windows, Linux, macOS and WASM.",
+     "weak_at": "Still a scan, so cost grows with row count. Its own benchmark uses random data, which the page itself calls a worst case. Younger and less widely used than sqlite-vec.",
+     "people_say": "One HN user reports good success with it for SQLite semantic search when they want an off-the-shelf option, and another says it is better than sqlite-vec. A GitHub issue reports random failures when quantize runs from concurrent HTTP requests, raising a thread-safety question.",
+     "links": {
+      "repo": "https://github.com/sqliteai/sqlite-vector"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47048947",
+      "https://news.ycombinator.com/item?id=47873027",
+      "https://news.ycombinator.com/item?id=49512238",
+      "https://github.com/sqliteai/sqlite-vector/issues/25"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "vec1 (SQLite official vector module)",
+     "org": "SQLite project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "SQLite public-domain blessing (check the project page)",
+     "released": "2026",
+     "status": "active",
+     "does": "A vector-search module documented on sqlite.org that, per its description, uses an inverted-file index with asymmetric distance computation and optimised product quantisation.",
+     "good_at": "Official home and the SQLite team's stability record; a compressed approximate index rather than a brute-force scan.",
+     "weak_at": "Very new, thinly documented outside sqlite.org, and I could only see a search-result summary of the page, so treat the details as unverified.",
+     "people_say": "Appeared next to sqlite-vec and sqlite-vector in search results for SQLite vector search; no practitioner threads found yet.",
+     "links": {
+      "home": "https://sqlite.org/vec1/doc/trunk/doc/vec1.md"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "sqlite-vss",
+     "org": "Alex Garcia (asg017)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-01",
+     "status": "superseded",
+     "does": "Earlier SQLite vector extension built on Faiss; replaced by the author's own sqlite-vec.",
+     "good_at": "Gave SQLite users approximate search through Faiss indexes before sqlite-vec existed.",
+     "weak_at": "Last commit in May 2024, depends on Faiss which made builds and portability painful, and the author moved on to sqlite-vec.",
+     "people_say": "Mostly referenced as the thing sqlite-vec replaced.",
+     "links": {
+      "repo": "https://github.com/asg017/sqlite-vss"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pgvector",
+     "org": "Andrew Kane and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "PostgreSQL License",
+     "released": "2021-04",
+     "status": "active",
+     "does": "Postgres extension adding vector, halfvec, bit and sparsevec types with HNSW and IVFFlat indexes, exact search, and iterative index scans so filtered queries keep scanning until enough rows are found.",
+     "good_at": "Vectors next to relational data with joins, transactions and ordinary backups; works with Postgres full-text search for hybrid queries; half-precision and bit indexes cut size.",
+     "weak_at": "HNSW indexes want to fit in RAM and slow down when paged from disk; builds need enough maintenance memory, and Docker's small default shared memory trips parallel builds. Approximate indexes filter after the scan unless iterative scans are on.",
+     "people_say": "Recommended when you already run Postgres and want to avoid a second database; used with docling and Ollama in several HN replies. The most-discussed issues are raising the indexable dimension limit and filtered-query behaviour (iterative scans).",
+     "links": {
+      "repo": "https://github.com/pgvector/pgvector"
+     },
+     "community_links": [
+      "https://github.com/pgvector/pgvector/issues/678",
+      "https://news.ycombinator.com/item?id=46616529"
+     ]
+    },
+    {
+     "name": "pgvectorscale",
+     "org": "Timescale",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "PostgreSQL License",
+     "released": "2023-07",
+     "status": "maintained",
+     "does": "Postgres extension that adds a DiskANN-style streaming index with statistical binary quantisation on top of pgvector.",
+     "good_at": "Larger-than-RAM vector sets inside Postgres with lower memory pressure than in-memory HNSW.",
+     "weak_at": "Postgres only, and the headline comparisons with Qdrant come from Timescale's own benchmarks.",
+     "people_say": "One commenter says their team uses it. Its author said its recall was unpredictable, which led to a partition-based successor index, and another commenter calls it unmaintained.",
+     "links": {
+      "repo": "https://github.com/timescale/pgvectorscale"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50093878",
+      "https://news.ycombinator.com/item?id=50090761",
+      "https://news.ycombinator.com/item?id=50090420"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Qdrant",
+     "org": "Qdrant",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-05",
+     "status": "active",
+     "does": "Rust vector search engine with payload filtering, dense, sparse and multi-vector (ColBERT-style) fields, hybrid fusion, scalar, product, binary and TurboQuant compression, and an in-process Edge mode.",
+     "good_at": "Filtered search, strong memory control (compressed vectors in RAM, originals on disk), and one engine for dense, sparse and late-interaction queries.",
+     "weak_at": "A separate service to run (Docker, volume, monitoring), and the default container has no authentication and listens on all interfaces.",
+     "people_say": "Praised in forum comments for performance and for running locally in memory or on a directory, similar to SQLite; one HN user wires it to a personal-documents MCP server. Docker's tiny default /dev/shm is a known gotcha during large index builds.",
+     "links": {
+      "repo": "https://github.com/qdrant/qdrant",
+      "home": "https://qdrant.tech/documentation/guides/quantization/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46616529"
+     ]
+    },
+    {
+     "name": "LanceDB",
+     "org": "LanceDB",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-02",
+     "status": "active",
+     "does": "Embedded, in-process retrieval library on the Lance columnar format: vector, full-text and SQL queries over data on local disk or object storage, with Python, TypeScript and Rust SDKs.",
+     "good_at": "No server to run, versioned tables, multimodal data alongside vectors, hybrid search with RRF as the default fusion, and integrations with LangChain, LlamaIndex, Pandas and DuckDB.",
+     "weak_at": "Enterprise features (distributed search) are commercial. Release tags move quickly (0.43 betas at the time of writing).",
+     "people_say": "Used by local RAG projects named in the Ask HN thread (haiku.rag, an Ollama plus nomic-embed-text demo, Kiln). An independent GitHub study found LanceDB faster for vector search and Elasticsearch faster for full-text.",
+     "links": {
+      "repo": "https://github.com/lancedb/lancedb",
+      "home": "https://docs.lancedb.com/search/hybrid-search"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46616529"
+     ]
+    },
+    {
+     "name": "Chroma",
+     "org": "Chroma",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-10",
+     "status": "active",
+     "does": "Python and JavaScript package that runs in-process or as a small server, storing documents, metadata and embeddings with filter options.",
+     "good_at": "Fastest path to a working prototype with a few lines of code, and widely supported by RAG frameworks.",
+     "weak_at": "Hybrid search is mainly pitched for the hosted Chroma Cloud service; for the local package the common advice is to pair it with a separate BM25 index.",
+     "people_say": "Several Ask HN replies use ChromaDB with Ollama and nomic-embed-text, or with docling, for personal projects; one says it worked well but was untested at scale.",
+     "links": {
+      "repo": "https://github.com/chroma-core/chroma"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46616529"
+     ]
+    },
+    {
+     "name": "DiskANN (DiskANN3 rewrite)",
+     "org": "Microsoft Research",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020-06",
+     "status": "active",
+     "does": "Composable vector-indexing library with in-memory and disk providers, attribute-filter hooks, range and paginated search, and PQ, MinMax, scalar and spherical quantisers. The older C++ code sits on a separate unmaintained branch.",
+     "good_at": "Larger-than-memory indexes on a single SSD machine and filtered search.",
+     "weak_at": "Aimed at database builders rather than end users; bindings for the new rewrite are not documented on its page, and the older diskannpy package refers to the legacy code.",
+     "people_say": "Mostly encountered inside other products (pgvectorscale, LEANN's backend); LEANN notes it must be built from source with MKL, Boost and protobuf.",
+     "links": {
+      "repo": "https://github.com/microsoft/DiskANN"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Annoy",
+     "org": "Spotify",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2013-04",
+     "status": "maintained",
+     "does": "Random-projection-tree nearest-neighbour index that builds once, saves to a file, and is memory-mapped read-only by many processes.",
+     "good_at": "Tiny memory footprint at serve time, shared mapped files, simple API.",
+     "weak_at": "Indexes are immutable after building, and graph indexes generally beat it on recall versus speed.",
+     "people_say": "A pull request adds multithreaded index builds, and its author reports the C++, Python and Lua tests passing locally, with the Go build still unfinished.",
+     "links": {
+      "repo": "https://github.com/spotify/annoy"
+     },
+     "community_links": [
+      "https://github.com/spotify/annoy/pull/495"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Voyager",
+     "org": "Spotify",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-04",
+     "status": "active",
+     "does": "HNSW nearest-neighbour library derived from hnswlib with Python and Java bindings that share an index format; used in production at Spotify.",
+     "good_at": "Easy install (pip), cross-language index compatibility, battle-tested at music-recommendation scale.",
+     "weak_at": "In-memory only, Windows support is x86-64 only, and free-threaded Python builds are not supported yet.",
+     "people_say": "Mentioned as the hnswlib descendant with a friendlier API; few independent threads found.",
+     "links": {
+      "repo": "https://github.com/spotify/voyager"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ScaNN",
+     "org": "Google Research",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Approximate nearest-neighbour search library using anisotropic vector quantisation with partitioning and re-scoring, shipped inside the google-research repository.",
+     "good_at": "Fast CPU maximum-inner-product search with compact codes.",
+     "weak_at": "Lives inside a very large research monorepo with fewer ecosystem integrations than FAISS or hnswlib, and I did not open its page, so details are from general knowledge.",
+     "people_say": "Usually cited in benchmark and comparison lists rather than in hands-on local-RAG threads.",
+     "links": {
+      "repo": "https://github.com/google-research/google-research"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DuckDB vss extension",
+     "org": "DuckDB Labs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-01",
+     "status": "maintained",
+     "does": "DuckDB extension that adds HNSW indexes (via USearch) over array columns so vector search can sit beside analytical SQL.",
+     "good_at": "Vector search in the same engine as columnar analytics and Parquet files.",
+     "weak_at": "I did not open its documentation; from general knowledge, index persistence has been marked experimental.",
+     "people_say": "Users describe the DuckDB VSS extension as fine for quick approximate-nearest-neighbour work inside DuckDB, with one reporting single-digit millisecond lookups thanks to the columnar store. Another notes its HNSW index is managed by DuckDB and is not designed to be shared as a standalone file.",
+     "links": {
+      "repo": "https://github.com/duckdb/duckdb-vss"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45232956",
+      "https://news.ycombinator.com/item?id=46500539",
+      "https://news.ycombinator.com/item?id=49383467"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Seismic",
+     "org": "Bruch, Nardini, Rulli and Venturini (ISTI-CNR, TusKANNy)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-04",
+     "status": "active",
+     "does": "Rust search engine with Python bindings for learned sparse embeddings (SPLADE-style), organising inverted lists into geometric blocks with summary vectors and checking candidates against a forward index.",
+     "good_at": "Approximate retrieval over learned sparse vectors at very low latency on one CPU thread, with a packed variant to save memory.",
+     "weak_at": "Approximate by design, small user base, and the PyPI package name differs from the project name (pyseismic-lsr).",
+     "people_say": "Referenced in the research literature and by sparse-retrieval practitioners; no forum threads found in this pass.",
+     "links": {
+      "repo": "https://github.com/TusKANNy/seismic",
+      "paper": "https://arxiv.org/abs/2404.18812v1"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PISA",
+     "org": "PISA engine contributors (academic)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-09",
+     "status": "maintained",
+     "does": "C++ text search engine for large collections built for efficiency research, with many index-compression methods (such as partitioned Elias-Fano) and dynamic-pruning query processors.",
+     "good_at": "Fast, compact inverted-index retrieval used as the baseline engine for BM25 and learned-sparse efficiency studies.",
+     "weak_at": "A research tool: command-line pipeline, little packaging for application developers, and its page does not mention learned-sparse support explicitly.",
+     "people_say": "Cited in efficiency papers; no practitioner threads found in this pass.",
+     "links": {
+      "repo": "https://github.com/pisa-engine/pisa"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NextPlaid and fast-plaid",
+     "org": "LightOn",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (NextPlaid); MIT (fast-plaid)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Local multi-vector (ColBERT-style) search: fast-plaid is the PLAID engine, NextPlaid adds a REST server with memory-mapped incremental indexes, optional 2- or 4-bit product quantisation and bundled ONNX encoders, and ColGREP is a code-search CLI built on it.",
+     "good_at": "Late-interaction search without a separate inference server, small RAM footprint because indexes are paged from disk, and agent integrations for Claude Code, Codex and others.",
+     "weak_at": "Young project; some agent integrations are marked basic, and multi-vector indexes are still larger than single-vector ones.",
+     "people_say": "Contributors have been adding Windows CUDA support to the colgrep code-search CLI and tuning its GPU batching. Recent work adds an asymmetric residual scoring option that speeds up rescoring without changing retrieval quality.",
+     "links": {
+      "repo": "https://github.com/lightonai/next-plaid",
+      "home": "https://github.com/lightonai/fast-plaid"
+     },
+     "community_links": [
+      "https://github.com/lightonai/next-plaid/pull/36",
+      "https://github.com/lightonai/next-plaid/pull/169"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ann-benchmarks",
+     "org": "Erik Bernhardsson and contributors",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2015-05",
+     "status": "maintained",
+     "does": "Harness that runs many nearest-neighbour libraries on shared datasets so you can compare recall against speed yourself.",
+     "good_at": "Reproducible side-by-side comparison on standard datasets, including most libraries on this list.",
+     "weak_at": "Standard datasets are not your embeddings, and parameter defaults differ between libraries, so matching settings matters.",
+     "people_say": "Commenters point to ann-benchmarks as the place to compare nearest-neighbour libraries on recall versus speed. Complaints are that each algorithm runs on a single core in Docker and that it tests algorithms rather than full database stacks, so concurrent writes and filtering are not covered.",
+     "links": {
+      "repo": "https://github.com/erikbern/ann-benchmarks"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44139605",
+      "https://news.ycombinator.com/item?id=45801170",
+      "https://news.ycombinator.com/item?id=49353037"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/unum-cloud/usearch",
+    "github.com/asg017/sqlite-vec and sqlite.org/vec1",
+    "github.com/lancedb/lancedb",
+    "github.com/qdrant/qdrant releases",
+    "github.com/pgvector/pgvector",
+    "github.com/microsoft/DiskANN",
+    "r/LocalLLaMA and r/selfhosted RAG threads",
+    "Ask HN local-RAG threads"
+   ],
+   "gap": "No single embedded engine does filtered approximate search, incremental updates and hybrid ranking well in one file; sqlite-vec is still brute-force in stable form and vec1 is brand new. Independent, like-for-like benchmark threads for local-scale corpora are rare; most comparisons come from vendors."
+  },
+  {
+   "name": "Hybrid search fusion",
+   "does": "Combine keyword (BM25) ranking and dense or sparse vector ranking into one result list, using rank-based or score-based fusion.",
+   "uses": [
+    "personal and team document search",
+    "RAG retrieval where exact terms and meaning both matter",
+    "code and log search",
+    "product and help-centre search"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Almost every local search stack now offers keyword plus vector fusion, and reciprocal rank fusion with a constant of about 60 is the usual default because it needs no score calibration. Research on fusion functions argues that a tuned convex combination of normalised scores can beat RRF, and several engines (Weaviate, Qdrant) ship score-based options alongside RRF. Practitioners in the Ask HN local-RAG thread are blunt that BM25 alone often goes a long way, especially for code, and that vector search adds noise without a reranker. The practical pipeline is lexical first (FTS5, BM25, ripgrep), vectors added where words fail, and a small reranker on the fused top few dozen. Open problems are tuning weights without labelled queries and keeping a lexical index and a vector index in sync.",
+   "entries": [
+    {
+     "name": "Reciprocal Rank Fusion (RRF)",
+     "org": "Cormack, Clarke and Buettcher (University of Waterloo)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "n/a (published method)",
+     "released": "2009",
+     "status": "active",
+     "does": "Scores each document as the sum over result lists of one divided by (k plus its rank), with k conventionally 60, so documents ranked well by several retrievers rise to the top without any score normalisation.",
+     "good_at": "Zero training, zero calibration, works across lists with incompatible score scales, and a few lines of SQL or Python.",
+     "weak_at": "Throws away score magnitudes, is sensitive to its parameters, and a tuned score combination can beat it when you have labelled queries.",
+     "people_say": "The default in the sqlite-vec hybrid recipe, plpgsql_bm25 and LanceDB. A fusion-function study found a convex combination beat RRF in and out of domain, and that RRF is parameter-sensitive.",
+     "links": {
+      "paper": "http://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46616529",
+      "https://alexgarcia.xyz/blog/2024/sqlite-vec-hybrid-search/index.html"
+     ]
+    },
+    {
+     "name": "Convex combination and score-based fusion (relative score, DBSF)",
+     "org": "Bruch, Gai and Ingber (analysis); Weaviate and Qdrant (products)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "n/a (published method)",
+     "released": "2022",
+     "status": "active",
+     "does": "Normalises keyword and vector scores (min-max, or distribution-based) and takes a weighted sum, with one weight (alpha) between pure keyword and pure vector search.",
+     "good_at": "Keeps score magnitudes, needs only a small set of labelled queries to tune one parameter, and is largely indifferent to which normaliser you pick.",
+     "weak_at": "Needs normalisation choices and some labelled data; scores from different models or corpora drift.",
+     "people_say": "Weaviate made relative-score fusion its default from v1.24 and requires it for autocut; Qdrant offers distribution-based score fusion beside RRF.",
+     "links": {
+      "paper": "https://arxiv.org/abs/2210.11934",
+      "home": "https://docs.weaviate.io/weaviate/search/hybrid"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ranx",
+     "org": "Elias Bassani",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020-06",
+     "status": "maintained",
+     "does": "Python library for ranking evaluation, comparison and fusion, with dozens of fusion algorithms (CombSUM, CombMNZ, RRF, Borda, Condorcet and more), normalisation strategies and an automatic fusion-weight optimiser.",
+     "good_at": "Trying many fusion methods on your own ranked lists and tuning weights against judgments.",
+     "weak_at": "Offline experimentation tool, not a serving engine, and its last commit is from August 2025.",
+     "people_say": "One user praises ranx for its broad set of fusion algorithms but asks for a way to plug a custom training function into its fusion-weight optimiser.",
+     "links": {
+      "repo": "https://github.com/AmenRa/ranx",
+      "home": "https://amenra.github.io/ranx/fusion"
+     },
+     "community_links": [
+      "https://github.com/AmenRa/ranx/issues/32"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SQLite FTS5",
+     "org": "SQLite project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "public domain",
+     "released": "2015",
+     "status": "active",
+     "does": "Full-text search virtual table built into SQLite with a bm25() ranking function, column weights, phrase, prefix and NEAR queries, and unicode, porter-stemming and trigram tokenizers.",
+     "good_at": "Free, already installed, tiny, and a strong lexical half for hybrid search or for agents that write their own queries.",
+     "weak_at": "No semantic matching, and its query syntax does not combine cleanly with vector extensions.",
+     "people_say": "Named repeatedly in the Ask HN local-RAG thread as the first thing to try; one commenter says agents write good SQL against it, and another wires FTS5 plus sqlite-vec plus a local reranking LLM.",
+     "links": {
+      "home": "https://www.sqlite.org/fts5.html"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46616529"
+     ]
+    },
+    {
+     "name": "SQLite FTS5 plus sqlite-vec RRF recipe",
+     "org": "Alex Garcia",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "n/a (blog recipe, sqlite-vec is Apache-2.0 or MIT)",
+     "released": "2024",
+     "status": "maintained",
+     "does": "A single SQL query that runs a vec0 KNN search and an FTS5 search, full-outer-joins them and sums weighted 1/(k+rank) scores, with separate weights for keyword and vector sides.",
+     "good_at": "Hybrid search in one file with no extra service, with the weights exposed as query parameters.",
+     "weak_at": "No highlighting for vector hits, FTS5 operators do not combine well with vector search, and metadata filtering in sqlite-vec was missing when it was written.",
+     "people_say": "Cited as the reference recipe for hybrid search on SQLite and echoed by HN users running vec0 plus FTS5.",
+     "links": {
+      "home": "https://alexgarcia.xyz/blog/2024/sqlite-vec-hybrid-search/index.html"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46616529"
+     ]
+    },
+    {
+     "name": "bm25s",
+     "org": "Xing Han Lu",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-04",
+     "status": "active",
+     "does": "BM25 in pure Python on NumPy (optional Numba) that precomputes per-token scores in sparse matrices, with memory-mapped indexes, several BM25 variants, stemming, a CLI and an MCP server.",
+     "good_at": "Quick, dependency-light lexical half of a hybrid pipeline with no Java or PyTorch, and disk-friendly large indexes.",
+     "weak_at": "Index must be rebuilt for changed corpora in a batch style, and tokenisation for non-space languages needs a custom tokenizer.",
+     "people_say": "Common recommendation in RAG write-ups as the replacement for rank_bm25; HN commenters report BM25 carrying many deployments.",
+     "links": {
+      "repo": "https://github.com/xhluca/bm25s"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46616529"
+     ]
+    },
+    {
+     "name": "rank_bm25",
+     "org": "Dorian Brown",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-01",
+     "status": "maintained",
+     "does": "Small pure-Python collection of BM25 variants (Okapi, L, Plus) that scores every document per query.",
+     "good_at": "Easiest BM25 to read and embed in a tutorial or notebook.",
+     "weak_at": "Scores the whole corpus per query, so it gets slow on large collections; the sparse-matrix libraries are far faster.",
+     "people_say": "Users like rank_bm25 as a light, quick pure-Python BM25 for prototypes and small corpora. It is slow at scale, with one GitHub report of very slow retrieval over about 20 million Wikipedia documents, and a commenter suggests BM25S as a much faster alternative.",
+     "links": {
+      "repo": "https://github.com/dorianbrown/rank_bm25"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=31232847",
+      "https://news.ycombinator.com/item?id=44970646",
+      "https://github.com/dorianbrown/rank_bm25/issues/25"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Tantivy",
+     "org": "Quickwit (open-source community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2016-01",
+     "status": "active",
+     "does": "Lucene-inspired full-text search library in Rust with BM25, phrase and range queries, facets, JSON fields and multithreaded incremental indexing; Python bindings exist as tantivy-py.",
+     "good_at": "Fast embeddable lexical engine and the base of ParadeDB and Quickwit.",
+     "weak_at": "A library rather than a server; stemming covers Latin-script languages out of the box, with third-party tokenizers for Chinese, Japanese and Korean.",
+     "people_say": "Developers building local search over coding-agent transcripts have used Tantivy as their index, and one switched from SQLite to it for a large speed gain. A commenter in another thread notes that Tantivy itself has no vector search, so hybrid setups need a separate system.",
+     "links": {
+      "repo": "https://github.com/quickwit-oss/tantivy"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49389642",
+      "https://news.ycombinator.com/item?id=50469132"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Qdrant hybrid queries (prefetch, RRF, weighted RRF, DBSF)",
+     "org": "Qdrant",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "A query API where nested prefetch sub-queries (dense, sparse, BM25 text, multi-vector) feed a final fusion step by RRF, weighted RRF or distribution-based score fusion, or a ColBERT-style rescoring.",
+     "good_at": "Dense plus sparse plus late-interaction in one server-side query, with weights per sub-query.",
+     "weak_at": "Prefetch limits must cover the final limit plus offset, and it needs a running Qdrant.",
+     "people_say": "Users note that Qdrant's Query API covers dense and sparse hybrid retrieval with fusion, and that fastembed handles embedding creation. One commenter argues that dense-plus-sparse hybrid gains are small and do not solve exact-match queries.",
+     "links": {
+      "home": "https://qdrant.tech/documentation/concepts/hybrid-queries/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42317210",
+      "https://news.ycombinator.com/item?id=40982038"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LanceDB hybrid search",
+     "org": "LanceDB",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Embedded hybrid queries that merge full-text and vector results with reciprocal rank fusion by default, with a separate reranking page for model-based rerankers.",
+     "good_at": "Hybrid search with no server, using the same table for both indexes.",
+     "weak_at": "Docs page names RRF only; other rerankers are on a separate page I did not verify.",
+     "people_say": "Kiln and haiku.rag are built on LanceDB and expose vector, BM25 and hybrid options.",
+     "links": {
+      "home": "https://docs.lancedb.com/search/hybrid-search"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46616529"
+     ]
+    },
+    {
+     "name": "Weaviate hybrid search",
+     "org": "Weaviate",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause (check repository licence file)",
+     "released": "2016-03",
+     "status": "active",
+     "does": "Server-side hybrid query combining BM25 and vector search with an alpha weight and a choice of ranked fusion or relative-score fusion (default since v1.24).",
+     "good_at": "Explicit control over fusion type and weighting, with score-based fusion that also supports cutting results by score.",
+     "weak_at": "A heavier service than an embedded library, and I did not verify its licence text in this pass.",
+     "people_say": "Users value Weaviate's built-in hybrid search with adjustable keyword-versus-vector weights, since running BM25 and vector search as separate systems is hard to keep in sync. One user reported they could not get the LangChain hybrid retriever to work asynchronously.",
+     "links": {
+      "repo": "https://github.com/weaviate/weaviate",
+      "home": "https://docs.weaviate.io/weaviate/search/hybrid"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=35054487",
+      "https://news.ycombinator.com/item?id=36017768",
+      "https://news.ycombinator.com/item?id=37313463"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Meilisearch hybrid search",
+     "org": "Meilisearch",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT (Community Edition); Business Source License or commercial for Enterprise features",
+     "released": "2018-04",
+     "status": "active",
+     "does": "Single-binary search engine that combines typo-tolerant keyword search with semantic search for hybrid ranking.",
+     "good_at": "Simple self-hosted site and app search with instant results and a hybrid option.",
+     "weak_at": "Its repository page links vector search to an experimental doc, and enterprise features are not allowed in production without a commercial agreement.",
+     "people_say": "Commenters call Meilisearch's hybrid search strong out of the box. One says the main gap is high availability, since without clustering it is hard to run serious production workloads. The team says reranking is not built in yet, and one user pointed out a mismatch between the site's RRF description and the team's statement.",
+     "links": {
+      "repo": "https://github.com/meilisearch/meilisearch"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43683120",
+      "https://news.ycombinator.com/item?id=38753767",
+      "https://news.ycombinator.com/item?id=43689132"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Typesense",
+     "org": "Typesense",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "GPL-3.0 (server); Apache-2.0 (client libraries)",
+     "released": "2017-01",
+     "status": "active",
+     "does": "In-memory fuzzy search engine whose semantic and hybrid search can generate embeddings inside the server using built-in models such as S-BERT and E5.",
+     "good_at": "Low latency and small footprint (a fresh server uses tens of MB; its own page reports about 165 MB for a million short titles).",
+     "weak_at": "Everything lives in RAM, and the GPL server licence matters if you embed it in a product.",
+     "people_say": "Users run Typesense for BM25 keyword retrieval in RAG-style setups, and one prefers it over SQLite text search. Complaints include a team wanting to retire it for ParadeDB but being unable to install it on CloudSQL, and a GitHub issue reporting that clustering ignores the nodes setting.",
+     "links": {
+      "repo": "https://github.com/typesense/typesense"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49745354",
+      "https://news.ycombinator.com/item?id=49631594",
+      "https://news.ycombinator.com/item?id=50515257",
+      "https://github.com/typesense/typesense/issues/465"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ParadeDB (pg_search)",
+     "org": "ParadeDB",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 (community); commercial enterprise edition",
+     "released": "2023-06",
+     "status": "active",
+     "does": "Postgres extension that brings Tantivy-powered BM25 full-text indexes, facets and aggregations, and vector retrieval, to Postgres tables.",
+     "good_at": "Real BM25 inside Postgres, so hybrid queries combine it with pgvector in SQL.",
+     "weak_at": "AGPL community edition, and enterprise features need a commercial agreement.",
+     "people_say": "Vendor staff say ParadeDB's BM25 indexes stay in sync with inserts, updates and deletes on the underlying Postgres table without extra steps, and that indexes can be built concurrently. One commenter asked whether it works alongside TimescaleDB hypertables and a custom Postgres image.",
+     "links": {
+      "repo": "https://github.com/paradedb/paradedb"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50520081",
+      "https://news.ycombinator.com/item?id=50521231",
+      "https://news.ycombinator.com/item?id=50520060"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "plpgsql_bm25",
+     "org": "András Jankovics (jankovicsandras)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Unlicense",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "BM25 written in PL/pgSQL (several variants, stopword filters in many languages) plus a bundled function that fuses it with pgvector by RRF.",
+     "good_at": "Hybrid search on stock Postgres with just SQL files, no extension to compile.",
+     "weak_at": "Small one-person project with documentation still on its roadmap.",
+     "people_say": "Shared in the Ask HN thread when someone asked for BM25 plus vector without half a dozen microservices.",
+     "links": {
+      "repo": "https://github.com/jankovicsandras/plpgsql_bm25"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46616529"
+     ]
+    },
+    {
+     "name": "haiku.rag",
+     "org": "Yiorgis Gozadinos (ggozad)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-10",
+     "status": "active",
+     "does": "Agentic RAG tool for local and self-hosted document search with hybrid retrieval and reranking on an embedded LanceDB store, using docling for parsing.",
+     "good_at": "A ready-made local pipeline: parse, chunk, hybrid search, rerank, with local models via Ollama.",
+     "weak_at": "Opinionated stack; relies on you supplying embedding and chat models.",
+     "people_say": "Recommended in the Ask HN thread for convenience, built-in evaluation, and pairing qwen3-embedding with a local gpt-oss model.",
+     "links": {
+      "repo": "https://github.com/ggozad/haiku.rag"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46616529"
+     ]
+    },
+    {
+     "name": "Lexical-first retrieval (BM25 and trigram or ripgrep before vectors)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "n/a (pattern)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Run exact or BM25 search first, let an agent or reranker widen it, and add embeddings only where keywords fail.",
+     "good_at": "Code, logs, identifiers and anything where exact terms matter; snappy, no re-embedding on every edit.",
+     "weak_at": "Misses paraphrases and cross-language matches that dense retrieval finds.",
+     "people_say": "Several HN commenters say BM25 plus trigram or ripgrep beats embeddings for code, that embeddings need constant re-indexing, and that vector search adds noise without a reranker; another says static embedding models are a fast middle ground.",
+     "links": {},
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46616529"
+     ]
+    }
+   ],
+   "watch": [
+    "Ask HN local-RAG threads",
+    "r/LocalLLaMA retrieval threads",
+    "github.com/AmenRa/ranx",
+    "Qdrant, Weaviate and LanceDB release notes",
+    "github.com/xhluca/bm25s"
+   ],
+   "gap": "Nothing learns fusion weights automatically for small local corpora without labelled queries; the choice between RRF and tuned score fusion is still manual and mostly folk wisdom."
+  },
+  {
+   "name": "Embedding compression",
+   "does": "Shrink stored embeddings or the indexes over them by truncating dimensions, using fewer bits per value, quantising with codebooks, or collapsing many vectors into one.",
+   "uses": [
+    "fitting millions of vectors into laptop RAM",
+    "cheaper and faster vector search",
+    "keeping a quantised copy in RAM and originals on disk",
+    "making late-interaction retrieval practical"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The standard recipe is a quantised first pass plus a full-precision rescoring pass: 8-bit scalar quantisation gives about four times smaller vectors with little loss, and binary quantisation about thirty-two times, if you rescore. Matryoshka-trained models let you cut a vector to a leading prefix, and many recent embedders ship with it. Newer data-oblivious quantisers (RaBitQ, TurboQuant) with error guarantees have moved from papers into engines such as Qdrant, FAISS, DiskANN and Lucene. MUVERA turns multi-vector sets into single fixed-size vectors so ordinary vector indexes can search them. How well a given model survives binary quantisation varies a lot, and one model in the original embedding-quantisation study fell far behind, so test each model.",
+   "entries": [
+    {
+     "name": "Matryoshka Representation Learning (and sentence-transformers MatryoshkaLoss)",
+     "org": "Kusupati et al. (University of Washington, Google); sentence-transformers",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "paper; MatryoshkaLoss is Apache-2.0 in sentence-transformers",
+     "released": "2022-05",
+     "status": "active",
+     "does": "Trains an embedding so its leading dimensions are useful on their own; at inference you truncate to 64, 128, 256 and so on, and pay only for the stored vector.",
+     "good_at": "Cheap storage and search at lower dimension, shortlist-then-rerank with full vectors, and easy fine-tuning by wrapping a base loss.",
+     "weak_at": "Only helps models trained for it, saves storage rather than model compute, and truncated vectors need normalising again for cosine.",
+     "people_say": "Practitioners cite Matryoshka embeddings as a cheap way to cut storage: truncating a vector to a shorter prefix, as offered by Gemini's output_dimensionality parameter and OpenAI's shortened embeddings, keeps much of the quality. One author compared it against quantization for RAG storage costs.",
+     "links": {
+      "paper": "https://arxiv.org/abs/2205.13147",
+      "home": "https://sbert.net/examples/sentence_transformer/training/matryoshka/README.html"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47350946",
+      "https://news.ycombinator.com/item?id=44747991",
+      "https://news.ycombinator.com/item?id=39213959",
+      "https://news.ycombinator.com/item?id=42713483"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Embedding quantization in sentence-transformers (binary and int8)",
+     "org": "Hugging Face, mixedbread.ai",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-03",
+     "status": "active",
+     "does": "quantize_embeddings turns float32 vectors into binary (about 32 times smaller, searched by Hamming distance) or int8 (about 4 times smaller, using calibration ranges), with a rescoring step against the full-precision query.",
+     "good_at": "Simple big memory cut and faster CPU search; the original blog showed a 41-million-text index in single-digit GB.",
+     "weak_at": "Binary needs rescoring for good quality and one tested model lost much more than the rest; int8 depends on the calibration set.",
+     "people_say": "The blog advises testing every model. Qdrant, sqlite-vec, pgvector and USearch all adopted similar binary or int8 modes.",
+     "links": {
+      "home": "https://huggingface.co/blog/embedding-quantization",
+      "repo": "https://github.com/huggingface/sentence-transformers"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FAISS product, scalar and binary quantisation (PQ, OPQ, SQ, IVFPQ)",
+     "org": "Meta (FAIR)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2017-02",
+     "status": "active",
+     "does": "Splits vectors into sub-vectors and stores each as a short code (a 128-dimension float vector of 512 bytes can become 16 bytes), alongside scalar quantisers and binary codes; combined with IVF or HNSW.",
+     "good_at": "Compression ratios of tens to hundreds with an index that never keeps raw vectors, the basis of billion-scale RAM search.",
+     "weak_at": "Training the codebook needs representative data and tuning, and recall drops are larger than with rescored scalar or binary schemes.",
+     "people_say": "Recent contributor work adds GPU and other hardware paths to FAISS, including ROCm support, a move from RAFT to cuVS, an Intel ScalableVectorSearch index, and a RaBitQ fast-scan index.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/faiss",
+      "home": "https://github.com/facebookresearch/faiss/wiki/Faiss-indexes"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/faiss/pull/3462",
+      "https://github.com/facebookresearch/faiss/pull/3549",
+      "https://github.com/facebookresearch/faiss/pull/4548"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Qdrant quantization (scalar, product, binary, 1.5/2-bit, TurboQuant)",
+     "org": "Qdrant",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "Per-collection quantisation of stored vectors with oversampling and rescoring, keeping compressed copies in RAM and optional originals on disk; options go from about 4 times to about 64 times smaller.",
+     "good_at": "Clear guidance by target ratio, asymmetric binary-store with 8-bit queries, and 2-bit variants for small vectors.",
+     "weak_at": "Rescoring from disk adds reads; product quantisation is slower and less accurate.",
+     "people_say": "Qdrant staff say they run billions of vectors across clusters and recommend starting with existing infrastructure before adopting a dedicated vector store. A developer building a competing tool said Qdrant's quantization support made it the fairer comparison point.",
+     "links": {
+      "home": "https://qdrant.tech/documentation/guides/quantization/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37245682",
+      "https://news.ycombinator.com/item?id=38420931",
+      "https://news.ycombinator.com/item?id=41605480"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TurboQuant",
+     "org": "Google Research (Zandieh, Daliri, Hadian, Mirrokni)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "paper (third-party implementations in Rust, Go, Swift and WASM have their own licences)",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Data-independent online quantiser: randomly rotates vectors, applies per-coordinate scalar quantisers, then adds a 1-bit residual correction to get unbiased inner-product estimates close to the theoretical limit.",
+     "good_at": "No training or codebook, usable at 1 to 8 bits per value, works as an online step as vectors arrive.",
+     "weak_at": "Handles the Manhattan (L1) metric poorly per Qdrant's guide; many implementations are small community ports.",
+     "people_say": "Local-inference users run TurboQuant-style KV cache quantization in a llama.cpp fork to fit very long contexts on older GPUs, with one reporting about 195k context on a 9B model. Another found they got better speed by disabling it when using multi-token prediction.",
+     "links": {
+      "paper": "https://arxiv.org/abs/2504.19874"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49952938",
+      "https://news.ycombinator.com/item?id=50129914",
+      "https://news.ycombinator.com/item?id=49496431"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RaBitQ and RaBitQ-Library",
+     "org": "NTU VectorDB group (Jianyang Gao, Cheng Long and others)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-04",
+     "status": "active",
+     "does": "Encodes vectors as compact 1 to 9-bit codes with a theoretical error bound on distance estimates, packaged with IVF-RaBitQ and HNSW-RaBitQ indexes.",
+     "good_at": "Error-bounded estimates at tiny code sizes, and broad adoption of the technique across engines (Milvus, FAISS, cuVS, DiskANN, Lucene, Qdrant, LanceDB and others per its page).",
+     "weak_at": "Research-grade library with a narrow API; most users meet it inside another engine.",
+     "people_say": "Requests on the RaBitQ-Library tracker ask for Windows and macOS builds and for AVX256 support, since Extended RaBitQ currently needs AVX512. Contributors have added Rust bindings and a Python quantisation module so codes can be stored in other systems.",
+     "links": {
+      "repo": "https://github.com/VectorDB-NTU/RaBitQ-Library"
+     },
+     "community_links": [
+      "https://github.com/VectorDB-NTU/RaBitQ-Library/issues/110",
+      "https://github.com/VectorDB-NTU/RaBitQ-Library/issues/28",
+      "https://github.com/VectorDB-NTU/RaBitQ-Library/pull/15",
+      "https://github.com/VectorDB-NTU/RaBitQ-Library/pull/210"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "pgvector halfvec and bit types",
+     "org": "pgvector",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "PostgreSQL License",
+     "released": "2024",
+     "status": "active",
+     "does": "Half-precision and 1-bit column types with HNSW and IVFFlat support, so index size drops without leaving Postgres.",
+     "good_at": "Quantised storage and binary re-ranking patterns inside SQL.",
+     "weak_at": "You manage the rescoring query yourself.",
+     "people_say": "Users ask for pgvector's HNSW to filter well, since a restrictive filter can leave too few results after the index scan; contributors have worked on iterative and streaming index scans to address this. A commenter highlighted halfvec and bit types as a way to shrink index size, and an issue questions the 2000-dimension cap on HNSW and IVFFlat.",
+     "links": {
+      "repo": "https://github.com/pgvector/pgvector"
+     },
+     "community_links": [
+      "https://github.com/pgvector/pgvector/issues/259",
+      "https://github.com/pgvector/pgvector/pull/282",
+      "https://github.com/pgvector/pgvector/issues/678",
+      "https://github.com/pgvector/pgvector/issues/461",
+      "https://news.ycombinator.com/item?id=40021662"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "sqlite-vector quantised scans",
+     "org": "SQLite Cloud",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "vector_quantize() builds a compact copy (uint8, int8, 1-bit or 2 to 4-bit TURBO modes) that scans read instead of raw vectors, with exact search still available.",
+     "good_at": "Compression without an index structure, on phones and in the browser too.",
+     "weak_at": "Scan cost still grows with row count; benchmark data is random vectors.",
+     "people_say": "Few independent reports.",
+     "links": {
+      "repo": "https://github.com/sqliteai/sqlite-vector"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MUVERA (fixed-dimensional encodings)",
+     "org": "Google Research (Dhulipala, Hadian, Jayaram, Lee, Mirrokni)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (reference C++ in google/graph-mining, now archived)",
+     "released": "2024-05",
+     "status": "active",
+     "does": "Encodes a set of token vectors (queries and documents) into one fixed-size vector whose dot product approximates multi-vector similarity, so ordinary single-vector ANN indexes can retrieve candidates for ColBERT-style models.",
+     "good_at": "Makes multi-vector retrieval fit standard vector databases with far lower latency.",
+     "weak_at": "Approximate and produces large encodings by default (hundreds of thousands of dimensions in the Python port's example unless projected); candidates still need exact multi-vector rescoring.",
+     "people_say": "Weaviate, Qdrant and others added support; the paper was revised in 2026.",
+     "links": {
+      "paper": "https://arxiv.org/abs/2405.19504",
+      "repo": "https://github.com/google/graph-mining"
+     },
+     "community_links": []
+    },
+    {
+     "name": "muvera-py",
+     "org": "Sionic AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (per README)",
+     "released": "2025",
+     "status": "maintained",
+     "does": "Unofficial Python port of MUVERA that turns multi-vector embeddings into fixed-dimensional encodings using SimHash partitioning.",
+     "good_at": "Lets you try MUVERA on your own ColBERT outputs without compiling the C++ code.",
+     "weak_at": "Small project; indexing was slow in its example, recall fell relative to native ColBERT, and parts of the guide are pseudocode.",
+     "people_say": "Most visible Python implementation by stars among several community ports (Rust and others).",
+     "links": {
+      "repo": "https://github.com/sionic-ai/muvera-py",
+      "paper": "https://arxiv.org/pdf/2405.19504"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LEANN",
+     "org": "Yichuan Wang and collaborators (UC Berkeley and others)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Personal-device RAG index that stores a pruned graph instead of all embeddings and recomputes embeddings only for nodes visited during a search.",
+     "good_at": "Very small indexes for email, browser history, chat exports and code, with a Claude Code MCP server.",
+     "weak_at": "Recomputation costs query-time compute, some personal-data connectors are macOS-only, and the DiskANN backend needs a source build.",
+     "people_say": "Popular on GitHub with a large star count; its README flags that cloud embedding providers send data off the device.",
+     "links": {
+      "repo": "https://github.com/StarTrail-org/LEANN",
+      "paper": "https://arxiv.org/abs/2506.08276"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PLAID residual compression (ColBERT)",
+     "org": "Stanford Future Data Systems",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020-05",
+     "status": "maintained",
+     "does": "ColBERTv2 stores each token vector as a centroid id plus a few-bit residual, and PLAID searches centroid interactions first.",
+     "good_at": "The original way to make late-interaction indexes practical in disk and RAM.",
+     "weak_at": "Stanford repository last pushed October 2025; newer engines (fast-plaid, NextPlaid) reimplement it.",
+     "people_say": "Superseded in practice by faster reimplementations.",
+     "links": {
+      "repo": "https://github.com/stanford-futuredata/ColBERT"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "arXiv cs.IR and cs.DB vector-quantisation papers",
+    "Qdrant, FAISS and DiskANN release notes",
+    "sentence-transformers release notes",
+    "huggingface.co/blog (embedding quantization follow-ups)"
+   ],
+   "gap": "No standard way to know in advance whether a given embedding model survives binary or very low-bit quantisation; practitioners have to measure per model and per corpus."
+  },
+  {
+   "name": "Embedding fine-tuning and distillation toolkits",
+   "does": "Train, adapt or shrink embedding, reranker and late-interaction models on your own domain or language, including distilling them into tiny lookup-table models.",
+   "uses": [
+    "domain-specific search",
+    "new-language retrievers",
+    "CPU-only or browser embedding",
+    "teaching a general model your jargon"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Sentence Transformers is the hub: one trainer interface for dense, sparse and cross-encoder models, with contrastive, cached and Matryoshka losses and distillation examples. Specialist trainers sit beside it: PyLate for ColBERT-style models, FlagEmbedding and Tevatron for embedder, reranker and LLM-based retrievers, and Model2Vec with Tokenlearn for static embeddings that run on a CPU without PyTorch. Language-specific models in this catalog follow a repeatable recipe: start from a strong multilingual or English base, distil or fine-tune with large synthetic or mined query-document pairs, and use a stronger reranker to pick positives and negatives. Open problems are hard-negative mining quality, small-data domains, and cheap evaluation.",
+   "entries": [
+    {
+     "name": "sentence-transformers",
+     "org": "Hugging Face (Tom Aarsen, maintained for UKP Lab)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-07",
+     "status": "active",
+     "does": "Python library to use and train SentenceTransformer, SparseEncoder and CrossEncoder models, with a trainer, many losses (MultipleNegativesRanking, cached, Matryoshka, SPLADE/CSR), distillation examples and embedding quantisation helpers.",
+     "good_at": "One interface for fine-tuning dense, sparse and reranking models, strong docs and examples, and a de facto standard that other toolkits build on.",
+     "weak_at": "Training large LLM-based embedders needs bigger GPUs and tuning; major versions bring migration work.",
+     "people_say": "The Korean KURE and Polish MMLW authors both document training with its losses and pipelines.",
+     "links": {
+      "repo": "https://github.com/huggingface/sentence-transformers",
+      "home": "https://www.sbert.net/docs/sentence_transformer/training_overview.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Model2Vec",
+     "org": "MinishLab",
+     "kind": "library",
+     "params": "2M to 128M (static)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2024-07",
+     "status": "active",
+     "does": "Distils a sentence-transformer into a static token-embedding table by passing the vocabulary through it, with no training data needed, then optionally fine-tunes for classification, similarity or regression.",
+     "good_at": "Distillation in about thirty seconds on CPU, models of about 8 to 30 MB, and inference that needs little more than NumPy.",
+     "weak_at": "Static vectors cannot model word order or context, so they trail the source transformer on hard retrieval.",
+     "people_say": "HN commenters say static embedding models are fast and a good middle ground between BM25 and full transformers, but would need code-specific training.",
+     "links": {
+      "repo": "https://github.com/MinishLab/model2vec"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46616529"
+     ]
+    },
+    {
+     "name": "Tokenlearn",
+     "org": "MinishLab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "Two-step pre-training for Model2Vec: featurise a dataset into mean token embeddings from a sentence transformer, then train a static model to reproduce them; it produced the potion models, and v2 produced potion-multilingual-128M.",
+     "good_at": "Better static models than distillation alone and a path to train your own domain or language table.",
+     "weak_at": "Small project (about a hundred stars) with assumptions about the tokenizer's padding id.",
+     "people_say": "Used by MinishLab for its public model releases; few independent reports.",
+     "links": {
+      "repo": "https://github.com/MinishLab/tokenlearn"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PyLate",
+     "org": "LightOn (Antoine Chaffin, Raphael Sourty)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-05",
+     "status": "active",
+     "does": "Library on top of sentence-transformers for training and running ColBERT-style late-interaction models, with contrastive, cached and distillation training, PLAID, WARP and other retrieval backends, and a reranking function; published at CIKM 2025.",
+     "good_at": "Adds a ColBERT projection to most pre-trained models, multi-GPU training with large effective batches, and indexless reranking.",
+     "weak_at": "Late-interaction indexes are bigger than single-vector ones, and the page does not list which models were trained with it.",
+     "people_say": "Behind GTE-ModernColBERT and other small ColBERT releases in the catalog; few forum threads read.",
+     "links": {
+      "repo": "https://github.com/lightonai/pylate"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FlagEmbedding",
+     "org": "BAAI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-08",
+     "status": "maintained",
+     "does": "Toolkit for the BGE family: fine-tuning scripts for embedders and rerankers (including hard-negative mining and instruction support), BGE-M3 dense, sparse and multi-vector retrieval, and LLM-based rerankers.",
+     "good_at": "End-to-end recipe from mining negatives to training and evaluating, and the toolkit ToolRet used to train its tool-retrieval models.",
+     "weak_at": "Large open-issue backlog and repository activity is slower than Sentence Transformers.",
+     "people_say": "KURE-v1 and several Vietnamese and Indic models start from BGE-M3 and train it with sentence-transformers or FlagEmbedding-style pipelines.",
+     "links": {
+      "repo": "https://github.com/FlagOpen/FlagEmbedding"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Tevatron",
+     "org": "Tevatron (Luyu Gao, Xueguang Ma and community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-09",
+     "status": "active",
+     "does": "Unified toolkit to train dense retrievers, including multimodal and billion-parameter LLM retrievers, with LoRA, DeepSpeed, FlashAttention and vLLM encoding.",
+     "good_at": "Fine-tuning LLM-backbone embedders with parameter-efficient methods and multilingual or multimodal data.",
+     "weak_at": "Aimed at researchers; 16 GB is a floor for LoRA on mid-size backbones, not a guarantee.",
+     "people_say": "Linked from the LACONIC sparse retrieval work; no forum threads read.",
+     "links": {
+      "repo": "https://github.com/texttron/tevatron"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LEAF and mdbr-leaf-ir / mdbr-leaf-mt",
+     "org": "MongoDB Research",
+     "kind": "neural-model",
+     "params": "23M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "A distillation framework that keeps a small student aligned with its larger teacher so documents can be embedded by the teacher and queries by the student; leaf-ir and leaf-mt are the 23M models, Matryoshka-trained.",
+     "good_at": "CPU-friendly query-side embedding, interchangeable with the teacher's document vectors, ONNX builds available.",
+     "weak_at": "English-focused and trained for retrieval or multi-task respectively; the LEAF paper's size ranking is the authors' own claim.",
+     "people_say": "MongoDB staff pitched it in the Ask HN local-RAG thread as a CPU-only-friendly retrieval embedder.",
+     "links": {
+      "hf": "https://huggingface.co/MongoDB/mdbr-leaf-ir",
+      "paper": "https://arxiv.org/abs/2509.12539"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46616529"
+     ]
+    },
+    {
+     "name": "contrastors",
+     "org": "Nomic AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-01",
+     "status": "stale",
+     "does": "PyTorch toolkit for contrastive pre-training and fine-tuning of embedding models, the code behind Nomic's embedding releases.",
+     "good_at": "A transparent recipe for contrastive training from scratch.",
+     "weak_at": "Last push in March 2025 and narrower docs than Sentence Transformers.",
+     "people_say": "Referenced for reproducing nomic-embed; little recent discussion.",
+     "links": {
+      "repo": "https://github.com/nomic-ai/contrastors"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MTEB (evaluation harness)",
+     "org": "Embedding Benchmark community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-04",
+     "status": "active",
+     "does": "Evaluation framework for embedding models across tasks, languages and modalities; used to check a fine-tune did not break general ability.",
+     "good_at": "Standard way to test your own tuned model on a held-out retrieval or classification suite.",
+     "weak_at": "Public tasks may not resemble your data; do not rely on them as a substitute for a domain eval set.",
+     "people_say": "Used on nearly every model card here, though cards' own claims vary in care.",
+     "links": {
+      "repo": "https://github.com/embeddings-benchmark/mteb"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Distil-then-contrastive recipe (MMLW, stella-pl, KURE)",
+     "org": "sdadas (Polish); Korea University NLP&AI Lab",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "n/a (training recipe)",
+     "released": "2023",
+     "status": "active",
+     "does": "Adapt an English or multilingual teacher to a language by multilingual knowledge distillation on millions of translated pairs, then contrastive fine-tuning on mined queries with positives and negatives chosen by a strong reranker.",
+     "good_at": "Produces small local-language retrievers that beat generic multilingual ones on that language's tasks.",
+     "weak_at": "Depends on a licensed or encumbered teacher or reranker (several Polish models carry the Gemma licence) and on good translated data.",
+     "people_say": "Documented on the MMLW, stella-pl and KURE model cards; Korean users have asked on the KURE page how the guide model for CachedGISTEmbedLoss was chosen.",
+     "links": {
+      "hf": "https://huggingface.co/sdadas/mmlw-retrieval-roberta-large-v2"
+     },
+     "community_links": [
+      "https://huggingface.co/nlpai-lab/KURE-v1/discussions"
+     ]
+    }
+   ],
+   "watch": [
+    "github.com/huggingface/sentence-transformers releases",
+    "github.com/MinishLab",
+    "github.com/lightonai/pylate",
+    "huggingface.co/blog (Tom Aarsen)",
+    "r/LocalLLaMA fine-tuning threads"
+   ],
+   "gap": "No single toolkit gives an easy, well-supported path to fine-tune embedder, reranker and late-interaction models together on a 16 GB card with automatic hard-negative mining and a small evaluation set."
+  },
+  {
+   "name": "Language-specific retrieval models",
+   "does": "Embedding and reranking models trained for one language or script so they retrieve better than generic multilingual models in that language.",
+   "uses": [
+    "Japanese, Korean, Russian, Polish, Vietnamese and other local-language RAG",
+    "legal and government search",
+    "fine-tuning starting points for narrow domains"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The best-served languages have whole families: Ruri v3 and Japanese rerankers for Japanese, KURE for Korean, FRIDA and USER2 for Russian, and MMLW, stella-pl and Polish rerankers for Polish. Most start from BGE-M3, ModernBERT variants or a large LLM teacher, and many ship ONNX or quantised builds for CPU. Indic languages are thinner: the dedicated models are older sentence-similarity models from L3Cube or fresh BGE-M3 fine-tunes, and people mostly use general multilingual models. Watch the licence column, since several Polish models inherit the Gemma terms and one Indic decision model carries a research-mixed licence.",
+   "entries": [
+    {
+     "name": "Ruri v3 (30m / 70m / 130m / 310m)",
+     "org": "Nagoya University (cl-nagoya, Hayato Tsukagoshi)",
+     "kind": "neural-model",
+     "params": "37M to 315M",
+     "footprint_gb": 0.15,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Japanese general text embedding family built on ModernBERT-Ja with an 8192-token context and a 100K SentencePiece vocabulary, so no external word segmenter is needed.",
+     "good_at": "Japanese retrieval, classification and clustering via prefixes for each use, with sizes from very small to mid.",
+     "weak_at": "Japanese only; needs transformers 4.48 or newer; prefixes must be added by you.",
+     "people_say": "By far the most downloaded Japanese embedder family in this pass; ONNX conversions of the 30m model exist, and the Hugging Face threads are quiet.",
+     "links": {
+      "hf": "https://huggingface.co/cl-nagoya/ruri-v3-310m",
+      "paper": "https://arxiv.org/abs/2409.07737"
+     },
+     "community_links": [
+      "https://huggingface.co/cl-nagoya/ruri-v3-310m/discussions"
+     ]
+    },
+    {
+     "name": "ruri-v3-reranker-310m",
+     "org": "Nagoya University (cl-nagoya)",
+     "kind": "neural-model",
+     "params": "315M",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Japanese cross-encoder reranker from the Ruri v3 line.",
+     "good_at": "Rescoring top candidates from Ruri or any Japanese retriever.",
+     "weak_at": "Larger than the small Japanese rerankers and slower on CPU.",
+     "people_say": "Used as the stronger step above the lighter hotchpotch rerankers.",
+     "links": {
+      "hf": "https://huggingface.co/cl-nagoya/ruri-v3-reranker-310m"
+     },
+     "community_links": []
+    },
+    {
+     "name": "japanese-reranker v2 (tiny / xsmall / small / base)",
+     "org": "Yuichi Tateno (hotchpotch)",
+     "kind": "neural-model",
+     "params": "29M to 132M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Very small Japanese rerankers fine-tuned from Ruri v3 pre-trained encoders, with ONNX and int8 variants for AVX2, AVX-512 and ARM.",
+     "good_at": "Reranking on CPU or Apple silicon without a GPU.",
+     "weak_at": "The smaller sizes trade some ranking quality for speed by the author's own comparison, and inputs are truncated at 512 tokens in the examples.",
+     "people_say": "The Hugging Face threads are mostly contributed quantised ONNX exports, which suggests CPU users are the audience.",
+     "links": {
+      "hf": "https://huggingface.co/hotchpotch/japanese-reranker-xsmall-v2"
+     },
+     "community_links": [
+      "https://huggingface.co/hotchpotch/japanese-reranker-xsmall-v2/discussions"
+     ]
+    },
+    {
+     "name": "PLaMo-Embedding-1B",
+     "org": "Preferred Networks",
+     "kind": "neural-model",
+     "params": "1B",
+     "footprint_gb": 2.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Japanese embedding model with a 4096-token limit and 2048-dimension output, with separate encode_query and encode_document methods.",
+     "good_at": "Higher-capacity Japanese embeddings with commercial-friendly licence.",
+     "weak_at": "Needs trust_remote_code, was trained at 1024-token context, and a user reported it cannot load in Transformers.js.",
+     "people_say": "Heavily downloaded; open issues on its page are about browser and batching support.",
+     "links": {
+      "hf": "https://huggingface.co/pfnet/plamo-embedding-1b"
+     },
+     "community_links": [
+      "https://huggingface.co/pfnet/plamo-embedding-1b/discussions"
+     ]
+    },
+    {
+     "name": "static-embedding-japanese",
+     "org": "Yuichi Tateno (hotchpotch)",
+     "kind": "neural-model",
+     "params": "static (tens of M)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Japanese static embedding model (lookup-table style) with an ONNX build for JavaScript.",
+     "good_at": "Instant CPU or browser embedding for Japanese.",
+     "weak_at": "Static vectors cannot match transformer embedders on hard retrieval.",
+     "people_say": "Liked by users (dozens of likes) but little download or discussion data.",
+     "links": {
+      "hf": "https://huggingface.co/hotchpotch/static-embedding-japanese"
+     },
+     "community_links": []
+    },
+    {
+     "name": "KURE-v1",
+     "org": "Korea University NLP&AI Lab",
+     "kind": "neural-model",
+     "params": "0.57B",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Korean and English retrieval embedder fine-tuned from BGE-M3 on about two million Korean query-document-hard-negative examples with CachedGISTEmbedLoss; 1024-dimension vectors, 8192-token inputs.",
+     "good_at": "Korean retrieval with a permissive licence and a GGUF community build.",
+     "weak_at": "Performance claims are the authors' own on mostly Korean data; the card says little about training sources.",
+     "people_say": "Korean users on its Hugging Face page ask about fine-tuning, dataset construction and the guide model; an open request asks for an ARM64 ONNX build.",
+     "links": {
+      "hf": "https://huggingface.co/nlpai-lab/KURE-v1"
+     },
+     "community_links": [
+      "https://huggingface.co/nlpai-lab/KURE-v1/discussions"
+     ]
+    },
+    {
+     "name": "KURE-v3",
+     "org": "Korea University NLP&AI Lab",
+     "kind": "neural-model",
+     "params": "1.1B",
+     "footprint_gb": 2.3,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Newer Korean-English retriever fine-tuned from NVIDIA's Nemotron-3-Embed-1B, with 2048-dimension vectors, Matryoshka truncation down to 256, and 8192-token context.",
+     "good_at": "Larger Korean embedder with flexible vector size.",
+     "weak_at": "Roughly double the size of v1 and new, with little independent feedback.",
+     "people_say": "Very few downloads or comments so far.",
+     "links": {
+      "hf": "https://huggingface.co/nlpai-lab/KURE-v3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "KURE-Reranker (nano / base)",
+     "org": "Korea University NLP&AI Lab",
+     "kind": "neural-model",
+     "params": "149M (nano), 1.7B (base)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Korean-English cross-encoder rerankers released with the KURE-v3 and KURE-Sparse family.",
+     "good_at": "A small nano option for CPU and a larger base option for GPUs.",
+     "weak_at": "Base is large for 16 GB if run in full precision; very new.",
+     "people_say": "Little community discussion yet.",
+     "links": {
+      "hf": "https://huggingface.co/nlpai-lab/KURE-Reranker-base"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FRIDA",
+     "org": "Sber AI (ai-forever)",
+     "kind": "neural-model",
+     "params": "0.8B",
+     "footprint_gb": 1.7,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Russian-focused general text embedder built on the encoder half of FRED-T5, with task prefixes for search, paraphrase and several categorise modes; 512-token limit.",
+     "good_at": "Russian retrieval, clustering and classification with a permissive licence; ONNX exports and a GGUF build exist.",
+     "weak_at": "English quality is unverified, 512-token limit, and the model card's citation is a placeholder.",
+     "people_say": "Very heavily downloaded; the community threads are about missing prompts in the sentence-transformers config and contributed int8 ONNX files.",
+     "links": {
+      "hf": "https://huggingface.co/ai-forever/FRIDA",
+      "paper": "https://arxiv.org/abs/2309.10931"
+     },
+     "community_links": [
+      "https://huggingface.co/ai-forever/FRIDA/discussions"
+     ]
+    },
+    {
+     "name": "FRIDA-Decisions",
+     "org": "Sber AI",
+     "kind": "neural-model",
+     "params": "0.8B",
+     "footprint_gb": 1.7,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A FRIDA encoder fine-tuned on about 1.4 million examples across 151 question types so one forward pass answers choice, score, true/false and ranking questions over Russian text, with options written in the request instead of retraining.",
+     "good_at": "Fast structured judgments and candidate ranking on a consumer GPU without text generation.",
+     "weak_at": "Only returns declared options, Russian-focused, and new.",
+     "people_say": "Gained a few dozen likes quickly; no usage threads yet.",
+     "links": {
+      "hf": "https://huggingface.co/ai-forever/FRIDA-Decisions"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FRIDA-Embeddings-V2-2B",
+     "org": "Sber AI",
+     "kind": "neural-model",
+     "params": "2.2B",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Larger successor-style Russian and English embedding model from the FRIDA team.",
+     "good_at": "Higher capacity for Russian and English retrieval.",
+     "weak_at": "Barely documented in this pass; 2.2B parameters needs about 4.5 GB in half precision.",
+     "people_say": "Only a few hundred downloads so far.",
+     "links": {
+      "hf": "https://huggingface.co/ai-forever/FRIDA-Embeddings-V2-2B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "USER2 (small / base)",
+     "org": "deepvk",
+     "kind": "neural-model",
+     "params": "34M and 149M",
+     "footprint_gb": 0.15,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "active",
+     "does": "Russian sentence encoders on RuModernBERT with 8192-token context, Matryoshka truncation from 768 down to 32 dimensions, and prefixes for classification, clustering and retrieval.",
+     "good_at": "Small, fast Russian retrieval and clustering with ONNX files available.",
+     "weak_at": "Russian only; one user reported a Triton import error when loading.",
+     "people_say": "USER2-base has over a million downloads; its threads are an ONNX contribution and a Triton import error.",
+     "links": {
+      "hf": "https://huggingface.co/deepvk/USER2-base"
+     },
+     "community_links": [
+      "https://huggingface.co/deepvk/USER2-base/discussions"
+     ]
+    },
+    {
+     "name": "USER-bge-m3 and BERTA / rubert-mini-frida",
+     "org": "deepvk; Sergey Zh (sergeyzh)",
+     "kind": "neural-model",
+     "params": "32M to 359M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (USER-bge-m3); MIT (BERTA, rubert-mini-frida)",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "Russian embedding options: USER-bge-m3 is a BGE-M3 adaptation, BERTA a 128M Russian-English encoder, and rubert-mini-frida a 32M model distilled from FRIDA.",
+     "good_at": "Small Russian embedders for CPU use, including a GGUF build of BERTA.",
+     "weak_at": "Smaller community and thinner documentation than FRIDA.",
+     "people_say": "USER-bge-m3 is the most downloaded of the three and is a common Russian baseline.",
+     "links": {
+      "hf": "https://huggingface.co/deepvk/USER-bge-m3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MMLW retrieval models (roberta-base, roberta-large-v2, e5-small)",
+     "org": "Slawomir Dadas (sdadas)",
+     "kind": "neural-model",
+     "params": "118M to 435M",
+     "footprint_gb": 0.25,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (original base and e5-small); Gemma terms (roberta-large-v2)",
+     "released": "2023-10",
+     "status": "maintained",
+     "does": "Polish retrieval encoders distilled from English teachers on millions of translated pairs and then fine-tuned contrastively; queries need a [query]: prefix.",
+     "good_at": "Polish retrieval at base size on CPU or a large size for GPUs.",
+     "weak_at": "Missing the query prefix hurts results; the larger v2 inherits Gemma licence terms.",
+     "people_say": "The original mmlw-retrieval-roberta-large remains the most downloaded Polish retriever in this pass.",
+     "links": {
+      "hf": "https://huggingface.co/sdadas/mmlw-retrieval-roberta-large-v2"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "stella-pl-retrieval (8k and mini-8k)",
+     "org": "Slawomir Dadas",
+     "kind": "neural-model",
+     "params": "1.5B (8k)",
+     "footprint_gb": 3.1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Gemma terms",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Polish retriever adapted from stella_en_1.5B_v5, stretched to an 8192-token context with 1024-dimension vectors; requires trust_remote_code.",
+     "good_at": "Long Polish documents.",
+     "weak_at": "Gemma licence terms, custom code, and the base is a 1.5B model.",
+     "people_say": "Modest downloads; used by Polish RAG builders who need the 8k context.",
+     "links": {
+      "hf": "https://huggingface.co/sdadas/stella-pl-retrieval-8k"
+     },
+     "community_links": []
+    },
+    {
+     "name": "polish-reranker (roberta-v3, bge-v2 and others)",
+     "org": "Slawomir Dadas",
+     "kind": "neural-model",
+     "params": "443M and 568M",
+     "footprint_gb": 0.9,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Gemma terms",
+     "released": "2024-09",
+     "status": "active",
+     "does": "General Polish cross-encoder rerankers for RAG, trained by distilling a Gemma-based multilingual reranker with RankNet loss; roberta-v3 extends the context to 8192 tokens.",
+     "good_at": "Polish reranking, with an ONNX quantised third-party build for CPU.",
+     "weak_at": "Gemma licence terms limit reuse; the base models are not tiny.",
+     "people_say": "polish-reranker-bge-v2 has more than a hundred thousand downloads, the most for any Polish reranker.",
+     "links": {
+      "hf": "https://huggingface.co/sdadas/polish-reranker-roberta-v3"
+     },
+     "community_links": [
+      "https://huggingface.co/sdadas/polish-reranker-bge-v2/discussions"
+     ]
+    },
+    {
+     "name": "IndicSBERT (L3Cube MahaNLP)",
+     "org": "L3Cube Pune",
+     "kind": "neural-model",
+     "params": "about 240M (Hindi variant)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "Sentence-similarity encoders for ten Indian languages plus English, trained on STS and NLI data, with monolingual variants such as Hindi.",
+     "good_at": "Indian-language similarity and cross-lingual matching with a simple SBERT interface.",
+     "weak_at": "Built for similarity, not passage retrieval, and unchanged since 2023.",
+     "people_say": "The Hindi-similarity model alone has over a hundred thousand downloads; the card has no limitations section and its snippets contain a placeholder model name.",
+     "links": {
+      "hf": "https://huggingface.co/l3cube-pune/indic-sentence-similarity-sbert",
+      "paper": "https://arxiv.org/abs/2304.11434"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Llama-Karmx-Indic-Embedding-bge-m3",
+     "org": "karmx",
+     "kind": "neural-model",
+     "params": "0.57B",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (note: name tied to Llama 3.3 community licence by data provenance)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "BGE-M3 fine-tuned by listwise distillation from bge-reranker-v2-m3 for ten Indian languages (Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia), with int8 and fp16 ONNX files.",
+     "good_at": "Indic RAG on CPU through the int8 ONNX file of about 570 MB.",
+     "weak_at": "Trained on only about 28,500 questions in one pass; licence notes mix MIT with Llama-generated data.",
+     "people_say": "Little community feedback yet.",
+     "links": {
+      "hf": "https://huggingface.co/karmx/Llama-Karmx-Indic-Embedding-bge-m3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EmbeddingGemma Multimodal JEV (Indic)",
+     "org": "sulabhkatiyar",
+     "kind": "neural-model",
+     "params": "0.75B",
+     "footprint_gb": 1.6,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "research-mixed (some share-alike, some non-commercial, plus base-model terms)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A compact decision model on EmbeddingGemma that answers yes/no, choice and score questions over English and Indian-language text, images or short speech in one pass, instead of generating text.",
+     "good_at": "Cheap classification and ranking-style judgments in many Indian languages including speech.",
+     "weak_at": "Non-commercial mix in the licence, speech clips are cropped at 11.2 seconds, and questions must be text.",
+     "people_say": "Early, with only a handful of downloads.",
+     "links": {
+      "hf": "https://huggingface.co/sulabhkatiyar/embedding-gemma-multimodal-jev-indic"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Vietnamese_Embedding_v2",
+     "org": "AITeamVN",
+     "kind": "neural-model",
+     "params": "0.57B",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Vietnamese retrieval embedder fine-tuned from BGE-M3 on about 1.1 million query-positive-negative triplets, with 2048-token inputs and 1024-dimension vectors.",
+     "good_at": "Vietnamese retrieval including legal-style text.",
+     "weak_at": "The card's evaluation covers one legal dataset, its base-model description is inconsistent, and legal performance is somewhat below the earlier phase.",
+     "people_say": "Several Vietnamese BGE-M3 fine-tunes exist; this one has the most likes among them.",
+     "links": {
+      "hf": "https://huggingface.co/AITeamVN/Vietnamese_Embedding_v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "vietnamese-document-embedding",
+     "org": "dangvantuan",
+     "kind": "neural-model",
+     "params": "305M",
+     "footprint_gb": 0.65,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "maintained",
+     "does": "Vietnamese long-document embedding model, the most downloaded Vietnamese embedder in this pass.",
+     "good_at": "Vietnamese documents longer than a sentence.",
+     "weak_at": "Older than the BGE-M3 fine-tunes.",
+     "people_say": "Widely downloaded; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/dangvantuan/vietnamese-document-embedding"
+     },
+     "community_links": []
+    },
+    {
+     "name": "persian-embeddings",
+     "org": "heydariAI",
+     "kind": "neural-model",
+     "params": "0.56B",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "Persian and English embedding model, with a GGUF build from another user.",
+     "good_at": "A working Persian embedder when no larger family exists.",
+     "weak_at": "Little documentation was read in this pass.",
+     "people_say": "Modest community interest.",
+     "links": {
+      "hf": "https://huggingface.co/heydariAI/persian-embeddings"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Arabic Matryoshka embeddings and GATE-AraBert-v1",
+     "org": "Omartificial Intelligence Space and others",
+     "kind": "neural-model",
+     "params": "135M and up",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "Arabic embedding models, many trained with Matryoshka truncation on Arabic NLI and triplet data; GATE-AraBert is a 135M AraBERT-based model.",
+     "good_at": "Small Arabic embedders for similarity and retrieval, truncatable to save space.",
+     "weak_at": "Mostly NLI and similarity trained; passage-retrieval quality should be tested on your data.",
+     "people_say": "A handful of community models share the Arabic Matryoshka naming; downloads are in the low thousands.",
+     "links": {
+      "hf": "https://huggingface.co/Omartificial-Intelligence-Space/GATE-AraBert-v1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "turkish-embedding-model",
+     "org": "trmteb",
+     "kind": "neural-model",
+     "params": "111M",
+     "footprint_gb": 0.25,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not stated on the model page",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Turkish sentence embedding model with an ONNX conversion by another user.",
+     "good_at": "Small CPU-friendly Turkish embeddings.",
+     "weak_at": "No licence stated on the card.",
+     "people_say": "Small community; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/trmteb/turkish-embedding-model"
+     },
+     "community_links": []
+    },
+    {
+     "name": "bge-large-zh-v1.5 (and the BGE Chinese line)",
+     "org": "BAAI",
+     "kind": "neural-model",
+     "params": "about 330M",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-09",
+     "status": "superseded",
+     "does": "Chinese text embedding model with GGUF and ONNX community builds; the multilingual BGE-M3 has largely replaced it.",
+     "good_at": "Long-standing Chinese retrieval baseline with many conversions.",
+     "weak_at": "Superseded by BGE-M3 and Qwen3-Embedding for new projects.",
+     "people_say": "Still downloaded in the hundreds of thousands, mostly by existing pipelines.",
+     "links": {
+      "hf": "https://huggingface.co/BAAI/bge-large-zh-v1.5",
+      "paper": "https://arxiv.org/abs/2401.03462"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/cl-nagoya and huggingface.co/hotchpotch",
+    "huggingface.co/nlpai-lab",
+    "huggingface.co/ai-forever and huggingface.co/deepvk",
+    "huggingface.co/sdadas",
+    "ai4bharat and L3Cube-Pune on Hugging Face",
+    "MTEB language leaderboards"
+   ],
+   "gap": "No strong, current, permissively licensed Indic retriever or reranker family comparable to Ruri or KURE exists; Indic users fall back on BGE-M3 or multilingual-e5. Several language families (Polish, one Indic) carry Gemma or research-mixed licences."
+  },
+  {
+   "name": "Tool and skill retrieval for agents",
+   "does": "Pick the few tools, MCP servers or skills relevant to a request out of a large catalogue, so the agent loads only those into context.",
+   "uses": [
+    "MCP servers with dozens or hundreds of tools",
+    "Hermes and Claude Code skill libraries",
+    "function-calling routers",
+    "multi-agent routing"
+   ],
+   "maturity": "early",
+   "state_of_play": "Most working setups embed tool or skill descriptions with a small local embedder, search by cosine similarity, and return the top three to five; that is also what the vLLM semantic router, semantic-router and .NET MCP routers do. A benchmark paper (ToolRet) argues that models strong on ordinary retrieval do poorly on tool retrieval, and released a large training set; a few retrievers trained on it now exist, along with one 33M MCP-specific encoder and an 0.6B skill embedder. Skill libraries have their own tools: SkillFinder indexes tens of thousands of public skills with FAISS and Ollama, hermes-skill-search uses a 45 MB model, and Graph of Skills adds dependency structure. A research finding repeated by the projects is that description quality, and indexing more than just the front matter, matters more than the embedder. Flat search is said to degrade beyond about a thousand tools, and hierarchical retrieval is future work.",
+   "entries": [
+    {
+     "name": "ToolRet benchmark, ToolRet-train and trained retrievers",
+     "org": "Shi et al. (mangopy)",
+     "kind": "library",
+     "params": "n/a (bge and e5 base and large fine-tunes)",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (code)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Benchmark for tool retrieval (ACL Findings 2025), plus a roughly 200k-example training set and BGE and E5 models fine-tuned on it; training uses FlagEmbedding.",
+     "good_at": "Measuring and improving a retriever on heterogeneous tools; shows that general retrievers need tool-specific training.",
+     "weak_at": "Evaluation harness, not a drop-in service; the trained checkpoints have very few downloads.",
+     "people_say": "The paper's headline is that retrieval models are not tool-savvy; there is no strong community thread yet.",
+     "links": {
+      "repo": "https://github.com/mangopy/tool-retrieval-benchmark",
+      "paper": "https://arxiv.org/abs/2503.01763",
+      "hf": "https://huggingface.co/mangopy/ToolRet-trained-bge-large-en-v1.5",
+      "home": "https://mangopy.github.io/tool-retrieval-benchmark"
+     },
+     "community_links": []
+    },
+    {
+     "name": "INF-Retriever-v1-1.5B-Tool",
+     "org": "INF TECH (infly)",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": 3.1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "LLM-based dense retriever fine-tuned from inf-retriever-v1-1.5b on about 34,700 ToolRet training pairs plus about 87,700 synthesised scene-style queries with mined hard negatives.",
+     "good_at": "Tool retrieval from long, scenario-style queries.",
+     "weak_at": "Needs an instruction prefix on queries; new, with little community use.",
+     "people_say": "Only a few downloads so far.",
+     "links": {
+      "hf": "https://huggingface.co/infly/inf-retriever-v1-1.5b-tool"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MCP ToolRank 33M",
+     "org": "Christian Engel",
+     "kind": "neural-model",
+     "params": "33M",
+     "footprint_gb": 0.15,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "bge-small fine-tuned on tool name-and-description text to retrieve MCP tools, with a 34 MB int8 ONNX file and a gateway CLI that offers BM25 plus an optional ToolRank hybrid.",
+     "good_at": "Millisecond-level routing on CPU for MCP tool catalogues.",
+     "weak_at": "Trained on a limited set of tool families, evaluated on answerable queries only, and its own card says gains on some sets are within noise.",
+     "people_say": "Very new with a few hundred downloads.",
+     "links": {
+      "hf": "https://huggingface.co/christianengel/mcp-toolrank-33m"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ToolBench dense retriever (ToolBench_IR_bert_based_uncased)",
+     "org": "ToolBench / OpenBMB",
+     "kind": "neural-model",
+     "params": "about 110M (BERT base)",
+     "footprint_gb": 0.25,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not stated on the model page (ToolBench code is Apache-2.0)",
+     "released": "2023-07",
+     "status": "stale",
+     "does": "BERT-based sentence encoder trained with in-batch negatives for the ToolBench API retrieval step.",
+     "good_at": "Historic baseline for API retrieval in ToolBench and StableToolBench experiments.",
+     "weak_at": "Older, 256-token limit, and the card lacks dataset and licence detail.",
+     "people_say": "Superseded by stronger general embedders and ToolRet-trained models.",
+     "links": {
+      "hf": "https://huggingface.co/ToolBench/ToolBench_IR_bert_based_uncased",
+      "repo": "https://github.com/OpenBMB/ToolBench"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ToolGen",
+     "org": "Reason-Wang (ICLR 2025)",
+     "kind": "neural-model",
+     "params": "3B to 8B (LLMs with tool tokens)",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not stated in the repository page",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "Adds about 47,000 tool tokens to an LLM vocabulary so the model retrieves and calls tools by generating them, trained in memorisation, retrieval and agent-tuning stages; Llama 3 8B and Qwen2.5 1.5B and 3B checkpoints.",
+     "good_at": "A single model that both finds and invokes tools, without an external index.",
+     "weak_at": "The tool set is baked into the vocabulary, so adding tools means retraining, and running it needs ToolBench keys and a StableToolBench deployment.",
+     "people_say": "One user hit a KeyError for 'llama-3' in fastchat's conversation.py when running the ToolGen code with the provided requirements. The ToolGen issue tracker is where that setup problem was raised.",
+     "links": {
+      "repo": "https://github.com/Reason-Wang/ToolGen",
+      "hf": "https://huggingface.co/reasonwang/ToolGen-Llama-3-8B-Tool-Retriever"
+     },
+     "community_links": [
+      "https://github.com/Reason-Wang/ToolGen/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Skill-Venus-Embedding-0.6B",
+     "org": "inclusionAI",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 1.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Qwen3-Embedding-0.6B fine-tuned on queries from agent execution traces paired with skills, labelled by relevance, use in next actions and observed task progress; targets mid-task skill search as well as whole-request matching.",
+     "good_at": "Skill retrieval while an agent is working, with skills formatted as name, description and body.",
+     "weak_at": "Needs transformers 5.3 or newer and a query instruction prefix from its config; no hosted provider.",
+     "people_say": "GGUF builds appeared within weeks of release.",
+     "links": {
+      "hf": "https://huggingface.co/inclusionAI/Skill-Venus-Embedding-0.6B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SkillFinder",
+     "org": "yya007",
+     "kind": "tool-app",
+     "params": "n/a (uses qwen3-embedding 0.6B)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Local semantic search over about 42,000 deduplicated agent skills from several public sources, using FAISS and Ollama with qwen3-embedding:0.6b, packaged as a Claude Code plugin or npm tool.",
+     "good_at": "Finding skills to install by describing the task, with no API calls.",
+     "weak_at": "Only indexes public skills with a description and at least ten stars, and needs Ollama.",
+     "people_say": "Small project with few stars; the README claims searches take under 200 ms on CPU.",
+     "links": {
+      "repo": "https://github.com/yya007/SkillFinder"
+     },
+     "community_links": []
+    },
+    {
+     "name": "hermes-skill-search",
+     "org": "aldow3n-a11y",
+     "kind": "tool-app",
+     "params": "n/a (45 MB all-minilm:l6-v2)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Hermes Agent plugin that gives the agent a skill_search tool backed by a small Ollama embedding model and a SQLite index, so the skill catalogue need not sit in every system prompt.",
+     "good_at": "Cutting the roughly 8 to 12 thousand tokens per session that a 200-skill catalogue costs, with query times around 130 ms.",
+     "weak_at": "Hermes-specific, tiny user base, and the author's model comparison used only nine queries.",
+     "people_say": "The README says all-minilm-l6 tied for best score with a 30M granite embedder on its small test.",
+     "links": {
+      "repo": "https://github.com/aldow3n-a11y/hermes-skill-search"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Graph of Skills",
+     "org": "David Liu (davidliuk), EMNLP 2026",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Builds a skill graph offline from SKILL.md files, seeds candidates by embeddings and lexical match, reranks by dependencies and co-occurrence, and returns a capped bundle through a CLI or an MCP server.",
+     "good_at": "Returning prerequisites and related skills, not only the nearest ones, for massive skill libraries.",
+     "weak_at": "Graph building calls an LLM and an embedding API, and the documented embedding providers are hosted services.",
+     "people_say": "The README says documentation quality is the main limit and that dropping descriptions hurts retrieval more than dropping I/O fields.",
+     "links": {
+      "repo": "https://github.com/davidliuk/graph-of-skills"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SkillFlow",
+     "org": "research paper",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "paper",
+     "released": "2025",
+     "status": "active",
+     "does": "Frames skill acquisition as information retrieval over roughly 35,000 SKILL.md files indexed from GitHub, arguing that loading many irrelevant skills hurts agents.",
+     "good_at": "A clear case for retrieval over a skill corpus.",
+     "weak_at": "I only saw the search listing, not the paper body, so details are limited.",
+     "people_say": "Cited by skill-search projects; a separate paper reports that hiding a skill's body and exposing only name and description degrades routing.",
+     "links": {
+      "paper": "https://arxiv.org/pdf/2504.06188"
+     },
+     "community_links": []
+    },
+    {
+     "name": "k3-agentic-skills (EmbeddingGemma skill indexer)",
+     "org": "Fandry96",
+     "kind": "tool-app",
+     "params": "n/a (EmbeddingGemma-300M)",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (per README)",
+     "released": "2026-04",
+     "status": "maintained",
+     "does": "A skill pack with an optional local indexer that embeds skill files with EmbeddingGemma-300M using Matryoshka truncation and searches them by task description on CPU.",
+     "good_at": "Tiny, offline skill search using a general-purpose embedder.",
+     "weak_at": "Small project, inconsistent skill counts, and the speed and RAM figures are unbacked author claims.",
+     "people_say": "Few reports.",
+     "links": {
+      "repo": "https://github.com/Fandry96/k3-agentic-skills"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AgentSkillSearch",
+     "org": "MaxLogic",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "none stated",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Windows desktop app that scans local SKILL.md files, indexes them with SQLite FTS5, and optionally reranks with Ollama embeddings (mxbai-embed-large by default).",
+     "good_at": "Lexical-first search over your own skills with a semantic option and graceful fallback.",
+     "weak_at": "Windows only, no licence stated, and a very small project.",
+     "people_say": "Three stars; no discussion.",
+     "links": {
+      "repo": "https://github.com/MaxLogic/AgentSkillSearch"
+     },
+     "community_links": []
+    },
+    {
+     "name": "semantic-router",
+     "org": "Aurelio Labs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-10",
+     "status": "maintained",
+     "does": "Routing layer that matches a request to routes by semantic similarity, using local FastEmbed or Hugging Face encoders, with saved routers and optional production indexes.",
+     "good_at": "Fast intent and tool routing with a fully local mode.",
+     "weak_at": "Two release lines (the 0.x line is bug-fix only), and its page does not state whether the default index is in memory.",
+     "people_say": "Widely used as the reference semantic router.",
+     "links": {
+      "repo": "https://github.com/aurelio-labs/semantic-router"
+     },
+     "community_links": []
+    },
+    {
+     "name": "vLLM Semantic Router (semantic tool selection)",
+     "org": "vLLM project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Decision layer that embeds each tool description, compares it with the query by cosine similarity, and adds only the top few tools above a threshold to the request.",
+     "good_at": "Filtering hundreds of tools to a handful before the LLM sees them.",
+     "weak_at": "Flat similarity search degrades past roughly a thousand tools, K and the threshold need tuning, and its blog gives no measured filtering ratio of its own.",
+     "people_say": "The blog recommends starting with 10 to 20 tools and monitoring metrics.",
+     "links": {
+      "repo": "https://github.com/vllm-project/semantic-router",
+      "home": "https://vllm-sr.ai/blog/semantic-tool-selection/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ElBruno.ModelContextProtocol (MCPToolRouter)",
+     "org": "Bruno Capuano (elbruno)",
+     "kind": "library",
+     "params": "n/a (about 90 MB local ONNX embedder)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-03",
+     "status": "active",
+     "does": ".NET library that indexes MCP tool definitions and routes prompts to the relevant tools with local ONNX embeddings, optionally splitting the prompt into action phrases with a small local LLM.",
+     "good_at": "No external API calls and low milliseconds per query in embeddings-only mode.",
+     "weak_at": ".NET only, young, and several samples need Azure OpenAI credentials.",
+     "people_say": "Eight stars; the claimed token savings come from the README, not independent measurement.",
+     "links": {
+      "repo": "https://github.com/elbruno/ElBruno.ModelContextProtocol"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Keyword or BM25 tool selection",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "n/a (pattern)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Index tool names and descriptions with BM25 or an inverted index and inject only the top-K per turn, with no embeddings.",
+     "good_at": "Free, deterministic, works when tool names are distinctive; one skill-pack repo uses a plain stdlib inverted index this way.",
+     "weak_at": "Misses paraphrases and relies on descriptions sharing words with the request.",
+     "people_say": "A Towards Data Science article is titled as showing keyword search tying an 8B embedding model at picking agent tools, but I could not read its body to verify that claim.",
+     "links": {
+      "repo": "https://github.com/moonlight-lupin/agent-skills",
+      "home": "https://towardsdatascience.com/keyword-search-tied-an-8b-embedding-model-at-picking-agent-tools/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gorilla and BFCL tooling",
+     "org": "UC Berkeley (Shishir Patil et al.)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-05",
+     "status": "maintained",
+     "does": "Project for training and evaluating LLMs on function and tool calls, including retriever-aware API selection.",
+     "good_at": "Reference datasets and models for API selection.",
+     "weak_at": "Mostly an evaluation and model project rather than a drop-in retriever; I did not open its documentation in this pass.",
+     "people_say": "Common citation in tool-calling work.",
+     "links": {
+      "repo": "https://github.com/ShishirPatil/gorilla"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/mangopy/tool-retrieval-benchmark",
+    "huggingface.co/inclusionAI",
+    "github.com/vllm-project/semantic-router",
+    "github.com/aurelio-labs/semantic-router",
+    "MCP and agent-skills community repos",
+    "arXiv cs.IR and cs.AI tool-retrieval papers"
+   ],
+   "gap": "No widely adopted open tool or skill retriever with a stable licence, wide tool coverage and a simple local install; the best choices are small fine-tunes with few users. Public evidence that retrieval beats a good BM25 baseline is thin."
+  },
+  {
+   "name": "Knowledge-graph embeddings and link prediction",
+   "does": "Learn vectors or graph-neural-network scorers for the entities and relations of a knowledge graph so that missing links (head, relation, tail) can be predicted.",
+   "uses": [
+    "completing and cleaning knowledge graphs",
+    "recommendation and entity linking features",
+    "biomedical link prediction",
+    "zero-shot link prediction on a new graph"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The classic embedding models (TransE, DistMult, ComplEx, RotatE and relatives) are well covered by a few maintained libraries: PyKEEN (40 models, many datasets and losses), LibKGE for reproducible research, AmpliGraph on TensorFlow, and DGL-KE for very large graphs. The big recent change is ULTRA, a foundation model of about 170k parameters that does zero-shot link prediction on graphs it never saw, with larger-pre-trained checkpoints on Hugging Face and a complex-query variant. Several older toolkits (OpenKE, GraphVite, PyTorch-BigGraph, NeuralKG) are stale or archived. Open problems are scaling GNN-style methods to very large graphs on small GPUs and getting fair, reproducible comparisons.",
+   "entries": [
+    {
+     "name": "PyKEEN",
+     "org": "PyKEEN team (Hoyt, Ali et al.)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020-02",
+     "status": "active",
+     "does": "PyTorch library for training and evaluating knowledge-graph embeddings, with 40 built-in models, 34 scoring functions, 37 standard datasets plus inductive ones, 15 losses, several negative samplers and Optuna-based hyperparameter search.",
+     "good_at": "Reproducible, configurable experiments and the broadest model zoo of the maintained libraries.",
+     "weak_at": "Recent stable releases need Python 3.11 or newer, and multi-GPU scaling is not its focus.",
+     "people_say": "The default recommendation for KGE work; active repository with thousands of commits.",
+     "links": {
+      "repo": "https://github.com/pykeen/pykeen"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ULTRA (foundation model for KG reasoning)",
+     "org": "DeepGraphLearning (Mikhail Galkin, Jian Tang and collaborators)",
+     "kind": "neural-model",
+     "params": "about 0.17M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-10",
+     "status": "maintained",
+     "does": "GNN that learns relative relation representations so one checkpoint can predict links on any knowledge graph with no retraining, plus fine-tuning; the 3g and 4g checkpoints are about 2 MB each and a 50-graph checkpoint is on Hugging Face.",
+     "good_at": "Zero-shot link prediction on unseen graphs and inductive settings, with a complex-query extension called UltraQuery.",
+     "weak_at": "Needs PyTorch Geometric and a custom kernel compiled with nvcc on GPUs; the fast kernel covers only TransE and DistMult message functions; shipped checkpoints were pre-trained on 4 A100s.",
+     "people_say": "A user reported a TypeError ('propagate() got an unexpected keyword argument input') when running the ULTRA demo on a GPU.",
+     "links": {
+      "repo": "https://github.com/DeepGraphLearning/ULTRA",
+      "hf": "https://huggingface.co/mgalkin/ultra_50g"
+     },
+     "community_links": [
+      "https://github.com/DeepGraphLearning/ULTRA/issues/30"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DGL-KE",
+     "org": "AWS Labs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-03",
+     "status": "maintained",
+     "does": "Library on Deep Graph Library for training TransE, TransR, RESCAL, DistMult, ComplEx and RotatE on graphs with tens of millions of nodes using multi-GPU and distributed training.",
+     "good_at": "Very large graphs on multi-GPU or multi-machine setups.",
+     "weak_at": "Needs DGL; its README suggests AWS GraphStorm if you only need TransE, DistMult or RotatE; far more machinery than a laptop needs.",
+     "people_say": "Used mostly in scale-oriented benchmarks; the README claims large speed-ups over competitors, which I did not verify.",
+     "links": {
+      "repo": "https://github.com/awslabs/dgl-ke"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GraphStorm",
+     "org": "AWS Labs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-12",
+     "status": "active",
+     "does": "Enterprise graph-ML framework for billion-scale graphs; DGL-KE's README points users to it for TransE, DistMult and RotatE.",
+     "good_at": "Scaling graph learning in cloud pipelines.",
+     "weak_at": "Aimed at cloud-scale teams, so heavy for local small-graph work.",
+     "people_say": "Mentioned here mainly because DGL-KE's own page redirects users to it.",
+     "links": {
+      "repo": "https://github.com/awslabs/graphstorm"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LibKGE",
+     "org": "Uni Mannheim (uma-pi1)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-02",
+     "status": "maintained",
+     "does": "Config-driven PyTorch library for knowledge graph embeddings with RESCAL, TransE, DistMult, ComplEx, ConvE, TuckER, RotatE and more, with grid, random and Bayesian hyperparameter search.",
+     "good_at": "Fair, reproducible comparisons because settings that affect outcomes are explicit.",
+     "weak_at": "Research-oriented and last pushed in April 2026.",
+     "people_say": "Cited for careful baselines.",
+     "links": {
+      "repo": "https://github.com/uma-pi1/kge"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AmpliGraph",
+     "org": "Accenture Labs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-01",
+     "status": "maintained",
+     "does": "TensorFlow 2 and Keras-style KGE library (TransE, DistMult, ComplEx, HolE, RotatE) with discovery helpers; v2.2 is the latest stable on its page.",
+     "good_at": "Keras-style API for TensorFlow users and knowledge-discovery utilities.",
+     "weak_at": "Python 3.9 to 3.11 only per its page, and ConvE and ConvKB were dropped in 2.0.",
+     "people_say": "A user asked what inputs it accepts, and the maintainers answered that any knowledge graph works, read from CSV or RDF, with the main use case filling gaps in an existing graph. A GitHub issue asks for support for predicting unseen entities.",
+     "links": {
+      "repo": "https://github.com/Accenture/AmpliGraph"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=19579460",
+      "https://news.ycombinator.com/item?id=19581179",
+      "https://github.com/Accenture/AmpliGraph/issues/82"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NeuralKG",
+     "org": "ZJU KG Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-01",
+     "status": "stale",
+     "does": "Open-source library covering several families of KG representation learning, from translational models to GNN and rule-based ones.",
+     "good_at": "Broad coverage of method families in one place.",
+     "weak_at": "Last pushed in March 2024.",
+     "people_say": "Mentioned in SIGIR 2022 as a toolkit; little recent discussion.",
+     "links": {
+      "repo": "https://github.com/zjukg/NeuralKG"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GraphVite",
+     "org": "DeepGraphLearning",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-07",
+     "status": "stale",
+     "does": "High-performance GPU graph embedding system that handled node and KG embedding at scale.",
+     "good_at": "Fast multi-GPU embedding for its time.",
+     "weak_at": "Last pushed June 2024, pinned to older CUDA stacks.",
+     "people_say": "Historic reference; newer work uses PyKEEN or DGL-KE.",
+     "links": {
+      "repo": "https://github.com/DeepGraphLearning/graphvite"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenKE",
+     "org": "THUNLP",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "none stated",
+     "released": "2017-10",
+     "status": "stale",
+     "does": "Early open-source package for knowledge embedding implementing TransE, TransH, TransR, RESCAL and others.",
+     "good_at": "Original reference implementations used in many baselines.",
+     "weak_at": "Last pushed January 2024 and no licence stated.",
+     "people_say": "Still cited, rarely recommended for new work.",
+     "links": {
+      "repo": "https://github.com/thunlp/OpenKE"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PyTorch-BigGraph",
+     "org": "Meta (FAIR)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "other (check repository)",
+     "released": "2018-10",
+     "status": "superseded",
+     "does": "Partitioned graph embedding for very large graphs, archived in 2024.",
+     "good_at": "Out-of-core embedding of billion-edge graphs.",
+     "weak_at": "Archived and read-only.",
+     "people_say": "Listed for completeness as an archived tool.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/PyTorch-BigGraph"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/DeepGraphLearning/ULTRA",
+    "huggingface.co/mgalkin",
+    "github.com/pykeen/pykeen",
+    "Logic and Graphs Learning (LoG) and NeurIPS graph foundation model papers",
+    "r/MachineLearning graph learning threads"
+   ],
+   "gap": "Zero-shot graph foundation models like ULTRA are small and fast, but there is no easy packaged service with a simple API; KG tooling is mostly research code that needs a PyTorch Geometric or DGL stack."
+  },
+  {
+   "name": "Learning-to-rank and personalised reranking",
+   "does": "Train a model, usually boosted trees, to re-order search or recommendation candidates using features and relevance labels or click logs, optionally personalised per user.",
+   "uses": [
+    "search relevance tuning in Elasticsearch, OpenSearch and Solr",
+    "e-commerce and content ranking from click data",
+    "personalised feeds and listings",
+    "reranking RAG candidates with tabular features"
+   ],
+   "maturity": "mature",
+   "state_of_play": "LambdaMART-style gradient-boosted trees remain the workhorse: LightGBM (lambdarank, rank_xendcg), XGBoost (rank:ndcg, rank:pairwise, unbiased LambdaMART) and CatBoost (YetiRank and pairwise losses) all train on a CPU in minutes and run in a few MB. Search engines expose them through plugins (Elasticsearch and OpenSearch LTR, Solr). Neural rankers exist (allRank, TF-Ranking, Rax) but are less used. Click logs are biased by position, so unbiased LTR toolkits (ULTRA) and Baidu's large click dataset exist, and a reproducibility study on that dataset is a sobering read on how much those methods help in practice. Personalisation is thin: Metarank is the main open service, and most teams add user features to a normal ranker.",
+   "entries": [
+    {
+     "name": "LightGBM (lambdarank and rank_xendcg)",
+     "org": "Microsoft, now lightgbm-org",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2016-08",
+     "status": "active",
+     "does": "Gradient-boosted tree library whose lambdarank objective implements LambdaMART and rank_xendcg a faster NDCG-style alternative, with label gains, truncation level and a position-bias regularisation parameter for click data.",
+     "good_at": "Fast CPU training on query-grouped data, the usual first model for tabular reranking.",
+     "weak_at": "Labels must be small integers (a common error is a label larger than the gain table), and it needs hand-built features.",
+     "people_say": "A frequent GitHub error report is the label-gain mismatch ('label 72 is not less than the number of label mappings').",
+     "links": {
+      "repo": "https://github.com/lightgbm-org/LightGBM",
+      "home": "https://lightgbm.readthedocs.io/en/latest/Parameters.html"
+     },
+     "community_links": [
+      "https://github.com/lightgbm-org/LightGBM/issues/4808"
+     ]
+    },
+    {
+     "name": "XGBoost ranking (rank:ndcg, rank:pairwise, rank:map)",
+     "org": "DMLC community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2014-02",
+     "status": "active",
+     "does": "Gradient-boosted trees with ranking objectives, configurable pair construction, GPU training and an experimental Unbiased LambdaMART mode for click data (since 2.0).",
+     "good_at": "GPU-accelerated ranking and a built-in position-bias correction option.",
+     "weak_at": "The unbiased option is experimental, and the difference between rank:ndcg and rank:pairwise confuses new users.",
+     "people_say": "A long GitHub thread explains rank:ndcg as the pairwise loss weighted by the change in NDCG, in answer to a user surprised it scored lower than pairwise.",
+     "links": {
+      "repo": "https://github.com/dmlc/xgboost",
+      "home": "https://xgboost.readthedocs.io/en/stable/tutorials/learning_to_rank.html"
+     },
+     "community_links": [
+      "https://github.com/dmlc/xgboost/issues/4177"
+     ]
+    },
+    {
+     "name": "CatBoost ranking (YetiRank, PairLogit, QuerySoftMax)",
+     "org": "Yandex",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-07",
+     "status": "active",
+     "does": "Gradient boosting with built-in ranking losses (YetiRank, YetiRankPairwise, PairLogit, QueryRMSE, QuerySoftMax and a LambdaMart mode), several of which train on GPU.",
+     "good_at": "Strong defaults, categorical feature handling and a ranking loss tailored to search.",
+     "weak_at": "LambdaMart and StochasticRank modes are CPU only, and some documented losses have tripped users in the Python wrapper.",
+     "people_say": "Early users asked for a ranking tutorial; maintainers answered with the list of modes and told them to pass query ids as group_id.",
+     "links": {
+      "repo": "https://github.com/catboost/catboost",
+      "home": "https://catboost.ai/docs/en/concepts/loss-functions-ranking"
+     },
+     "community_links": [
+      "https://github.com/catboost/catboost/issues/358"
+     ]
+    },
+    {
+     "name": "LambdaMART",
+     "org": "Burges et al. (Microsoft Research)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "n/a (published method)",
+     "released": "2010",
+     "status": "active",
+     "does": "Boosted regression trees trained with lambda gradients that weight each pair's loss by the change in an IR metric such as NDCG, so the model optimises ranking quality directly.",
+     "good_at": "Still a top baseline for feature-based ranking and tiny at serving time.",
+     "weak_at": "Needs engineered features and labelled judgments or click-derived labels.",
+     "people_say": "XGBoost and LightGBM users regularly discuss which objective is the real LambdaMART.",
+     "links": {},
+     "community_links": [
+      "https://github.com/dmlc/xgboost/issues/4177"
+     ]
+    },
+    {
+     "name": "Elasticsearch Learning to Rank plugin",
+     "org": "OpenSource Connections (o19s)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2016-12",
+     "status": "maintained",
+     "does": "Stores features as query templates inside Elasticsearch, logs feature scores for training sets, stores linear, XGBoost or RankLib models, and applies them to rerank results.",
+     "good_at": "Production reranking inside a search engine with trained models.",
+     "weak_at": "Prebuilt plugins track specific Elasticsearch versions (officially x.y.1 releases), and it is a JVM stack.",
+     "people_say": "The maintainer says much of the work is plugin support and packaging rather than machine learning, and says the plugin was built with the Wikimedia Foundation and a client. A commenter notes that Elasticsearch, OpenSearch and Solr each have their own learning-to-rank plugins.",
+     "links": {
+      "repo": "https://github.com/o19s/elasticsearch-learning-to-rank"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=23013807",
+      "https://news.ycombinator.com/item?id=23642263",
+      "https://news.ycombinator.com/item?id=30782896"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenSearch Learning to Rank base",
+     "org": "OpenSearch project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-05",
+     "status": "active",
+     "does": "Fork of the Elasticsearch LTR plugin for OpenSearch.",
+     "good_at": "Gives OpenSearch users the same feature store and model hosting.",
+     "weak_at": "Small star count and I did not open its documentation.",
+     "people_say": "Updated in December 2026 per the repository.",
+     "links": {
+      "repo": "https://github.com/opensearch-project/opensearch-learning-to-rank-base"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RankyMcRankFace (RankLib fork)",
+     "org": "OpenSource Connections",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "see repository LICENSE",
+     "released": "2021",
+     "status": "maintained",
+     "does": "API-compatible hardened fork of RankLib published to Maven, faster at reading models for the Elasticsearch and OpenSearch LTR plugins, and prints per-feature impact during training.",
+     "good_at": "A JVM LTR trainer that plugs straight into the plugins.",
+     "weak_at": "Small repository and the licence is not stated on the page.",
+     "people_say": "Users like that the fork is published to Maven and improves on RankLib. One reports a large speedup in training time, but found that MAP, P@K and NDCG results differed from RankLib.",
+     "links": {
+      "repo": "https://github.com/o19s/RankyMcRankFace"
+     },
+     "community_links": [
+      "https://github.com/o19s/RankyMcRankFace/issues/9",
+      "https://github.com/o19s/RankyMcRankFace/pull/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "allRank",
+     "org": "Allegro",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-10",
+     "status": "stale",
+     "does": "PyTorch framework for neural learning-to-rank with losses such as ListNet, ListMLE, RankNet, LambdaLoss, ApproxNDCG and NeuralNDCG, fully connected and Transformer-like scorers, and click-model simulation.",
+     "good_at": "Experimenting with listwise neural losses via a config file.",
+     "weak_at": "Last commit August 2024.",
+     "people_say": "Used in papers more than in production.",
+     "links": {
+      "repo": "https://github.com/allegro/allRank"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Rax",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-01",
+     "status": "maintained",
+     "does": "JAX library of ranking losses, metrics (MRR, NDCG) and loss-building transformations that compose with JAX code.",
+     "good_at": "Writing neural rankers in JAX with proven loss implementations.",
+     "weak_at": "No published releases listed on its page; small community.",
+     "people_say": "Used as the implementation base in the Baidu-ULTR reproducibility code.",
+     "links": {
+      "repo": "https://github.com/google/rax"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TensorFlow Ranking",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-12",
+     "status": "superseded",
+     "does": "TensorFlow library for neural learning-to-rank, now an archived repository.",
+     "good_at": "Large-scale neural ranking in the TensorFlow ecosystem when it was active.",
+     "weak_at": "Archived; last push March 2024.",
+     "people_say": "Superseded by Rax and PyTorch tools for new work.",
+     "links": {
+      "repo": "https://github.com/tensorflow/ranking"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ULTRA (Unbiased Learning to Rank Algorithms toolbox)",
+     "org": "Qingyao Ai and the ULTR community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-11",
+     "status": "stale",
+     "does": "Toolbox of algorithms that learn rankers from biased click logs (naive, DLA, IPW, regression EM, pairwise debiasing, online methods) with click simulators and propensity estimation.",
+     "good_at": "Researching position-bias correction with ready-made simulators.",
+     "weak_at": "Last pushed in 2023; a PyTorch port has under a hundred stars.",
+     "people_say": "Still the reference toolbox in ULTR papers.",
+     "links": {
+      "repo": "https://github.com/ULTR-Community/ULTRA_pytorch"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Baidu-ULTR dataset and reproducibility study",
+     "org": "Baidu; Philipp Hager et al. (SIGIR 2024)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (reproducibility code); dataset terms on the dataset page",
+     "released": "2022",
+     "status": "maintained",
+     "does": "A very large real click dataset from Baidu and a reproducibility study with Jax and Rax implementations of unbiased LTR methods and datasets on Hugging Face.",
+     "good_at": "A real-world testbed for click-based reranking research.",
+     "weak_at": "Large and heavy for 16 GB; the study's conclusions were not shown on the page I read.",
+     "people_say": "The paper is titled as lessons from Baidu's large-scale search dataset, i.e. a critical look at how much unbiased methods help in practice.",
+     "links": {
+      "repo": "https://github.com/philipphager/ultr-reproducibility",
+      "home": "https://github.com/ChuXiaokai/baidu_ultr_dataset",
+      "paper": "https://dl.acm.org/doi/10.1145/3626772.3657892"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Metarank",
+     "org": "Metarank (Roman Grebennikov)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-08",
+     "status": "maintained",
+     "does": "Open-source personalised ranking service that learns a LambdaMART model from ranking and click events and reranks items per user and session, with automatic feature generation, retraining and A/B model serving.",
+     "good_at": "Personalised reranking for search, feeds and recommendations from click logs without writing a training pipeline.",
+     "weak_at": "Needs Redis for production state, some docs are unfinished, and the page has no stability statement.",
+     "people_say": "A commenter was skeptical that machine learning is needed for content ranking in small, well-defined contexts, arguing rules-based systems are easier to specify. Another reported CORS errors on the demo page, and a GitHub user hit a scala.MatchError when following the RankLens tutorial.",
+     "links": {
+      "repo": "https://github.com/metarank/metarank"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=30779615",
+      "https://news.ycombinator.com/item?id=30782010",
+      "https://github.com/metarank/metarank/issues/310"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Gorse",
+     "org": "Gorse",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-08",
+     "status": "active",
+     "does": "Open-source recommender engine with classical and LLM rankers and multimodal content.",
+     "good_at": "A complete recommender service that ranks per user.",
+     "weak_at": "Recommendation rather than search reranking, and I did not read its docs.",
+     "people_say": "Nearly ten thousand GitHub stars.",
+     "links": {
+      "repo": "https://github.com/gorse-io/gorse"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/lightgbm-org/LightGBM",
+    "github.com/dmlc/xgboost",
+    "github.com/o19s (OpenSource Connections)",
+    "github.com/metarank/metarank",
+    "SIGIR and ECIR unbiased LTR papers",
+    "r/MachineLearning and r/elasticsearch"
+   ],
+   "gap": "There is no small open pretrained reranker that learns from your click logs out of the box; click-based personalised reranking still means building features and training boosted trees yourself, with Metarank as the main packaged option."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Retrieval evaluation harnesses and judgment tooling",
+   "family": "Retrieval & embeddings",
+   "why": "MTEB, BEIR, ranx, pytrec_eval, ranxhub and Kiln-style eval generators are how every retriever, fusion and fine-tune is checked, and they are libraries in their own right rather than models.",
+   "examples": [
+    "MTEB",
+    "BEIR",
+    "ranx",
+    "PyTerrier",
+    "NanoBEIR evaluators in PyLate"
+   ]
+  },
+  {
+   "name": "Semantic routers and intent routing",
+   "family": "Agents and orchestration",
+   "why": "Embedding-based decision layers that pick a route, tool or model per request are a distinct small-model use that overlaps tool retrieval but also covers model routing and guardrails.",
+   "examples": [
+    "semantic-router (Aurelio)",
+    "vLLM Semantic Router",
+    "FRIDA-Decisions style decision models"
+   ]
+  },
+  {
+   "name": "Decision models (one-pass structured judgment encoders)",
+   "family": "Retrieval & embeddings",
+   "why": "FRIDA-Decisions and the EmbeddingGemma JEV Indic model answer many typed questions over text in one encoder pass without generating text, which fits neither embedders nor rerankers cleanly.",
+   "examples": [
+    "FRIDA-Decisions",
+    "EmbeddingGemma Multimodal JEV (Indic)",
+    "Jev bag-of-decisions rerankers"
+   ]
+  },
+  {
+   "name": "Recommender systems and collaborative filtering",
+   "family": "Time series, tabular and classic ML",
+   "why": "Gorse, RecBole, LightFM and the Microsoft Recommenders library are small CPU-friendly systems that share techniques with learning-to-rank but are not covered by search categories.",
+   "examples": [
+    "Gorse",
+    "RecBole",
+    "LightFM",
+    "recommenders-team/recommenders",
+    "implicit"
+   ]
+  },
+  {
+   "name": "Query expansion, rewriting and document expansion",
+   "family": "Retrieval & embeddings",
+   "why": "doc2query, HyDE-style hypothetical documents and LLM query rewriting are small models and methods that sit before the index in lexical and hybrid pipelines.",
+   "examples": [
+    "doc2query-T5",
+    "HyDE",
+    "multi-query expansion in llmemory"
+   ]
+  },
+  {
+   "name": "Document chunking and parsing for retrieval",
+   "family": "Documents and text",
+   "why": "Chunking strategies and parsers (docling and header-aware splitters) were named in nearly every local-RAG setup and decide retrieval quality before any index or embedder is chosen.",
+   "examples": [
+    "docling",
+    "header and hash-based markdown splitters",
+    "late chunking"
+   ]
+  }
+ ]
+}

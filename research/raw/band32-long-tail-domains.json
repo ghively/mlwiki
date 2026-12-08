@@ -1,0 +1,655 @@
+{
+ "chunk": "band32-long-tail-domains",
+ "family": "Long-tail domains",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Text-to-CAD",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Dedicated text-to-CadQuery models are mostly 7B and under; the one 32B fine-tune found lands in the band at Q4.",
+   "entries": [
+    {
+     "name": "berkelium-qwen3-32b-cadquery-v1 (merged, Q4_K_M)",
+     "org": "community (Mhaquehaque)",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 21.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "other (see card)",
+     "released": "2026-10",
+     "status": "maintained",
+     "does": "Qwen3-32B fine-tuned to write CadQuery scripts from text prompts; community GGUF of the merged weights.",
+     "good_at": "Generating parametric CadQuery code for simple parts.",
+     "weak_at": "Single community fine-tune; no peer review; output needs checking by running the script.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/mradermacher/berkelium-qwen3-32b-cadquery-v1-merged-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": "No well-documented 20-30B text-to-CAD model from a lab."
+  },
+  {
+   "name": "Subtitle translation and matching",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "TranslateGemma 27B is the purpose-built translation model that needs the 32 GB class; general Gemma and Qwen models cover the rest.",
+   "entries": [
+    {
+     "name": "TranslateGemma 27B-it (Q4_K_M)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 18,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Gemma terms",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Translation-tuned Gemma model covering many languages; 16.5 GB Q4_K_M file.",
+     "good_at": "Sentence-level translation across many language pairs, keeping line structure.",
+     "weak_at": "Needs context for dialogue tone; larger than the 4B/12B siblings.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/bullerwins/translategemma-27b-it-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 3 27B-it (Q4_K_M)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 18,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Gemma terms",
+     "released": "2025-03",
+     "status": "superseded",
+     "does": "General multilingual instruction model, often used for translation prompts.",
+     "good_at": "Multilingual rewriting and translation.",
+     "weak_at": "Not translation-specific; superseded by Gemma 4.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/gemma-3-27b-it-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 4 31B-it (Q4_K_M)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "31B",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Dense multimodal instruction model; a general LLM used here as the capable local base for text tasks.",
+     "good_at": "Long context, multilingual text, image input, strong instruction following.",
+     "weak_at": "Needs 20+ GB with context; slower than MoE options.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Book and long-document summarisation",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Large-MoE models with long context are the sweet spot: 26-35B total weights, few active parameters, so a 32 GB Mac reads long texts at usable speed.",
+   "entries": [
+    {
+     "name": "Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "30B (3B active)",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "MoE instruction LLM with long native context; 18.6 GB Q4_K_M file.",
+     "good_at": "Fast long-document reading and summarising.",
+     "weak_at": "Older than Qwen3.5; no vision.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 4 26B-A4B-it (UD-Q4_K_M)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "26B (4B active)",
+     "footprint_gb": 18,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "MoE multimodal instruction model; only ~4B parameters active per token, so fast for its size.",
+     "good_at": "Speed on 32 GB machines, long documents, multilingual text.",
+     "weak_at": "All 26B of weights must still fit in memory.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3.5-35B-A3B (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "35B (3B active)",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "MoE LLM with about 3B active parameters; 22 GB Q4_K_M file.",
+     "good_at": "Fast generation on unified memory, long documents.",
+     "weak_at": "Leaves little headroom on 32 GB with long context.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3.5-35B-A3B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 4 31B-it (Q4_K_M)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "31B",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Dense multimodal instruction model; a general LLM used here as the capable local base for text tasks.",
+     "good_at": "Long context, multilingual text, image input, strong instruction following.",
+     "weak_at": "Needs 20+ GB with context; slower than MoE options.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": "KV-cache growth at very long context is the real limit on 32 GB, not the weights."
+  },
+  {
+   "name": "Legal text models",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Purpose-built legal LLMs found are either small or 54B+ (SaulLM-54B/141B, out of band); in the 32 GB class general 27-32B models with retrieval are the practical choice.",
+   "entries": [
+    {
+     "name": "Qwen3.5-27B (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 18,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Dense general LLM; 16.7 GB Q4_K_M file plus context.",
+     "good_at": "Reasoning, instruction following, multilingual text.",
+     "weak_at": "Slower per token than the A3B MoE variants.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3.5-27B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-32B (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 21.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Dense LLM with a thinking mode; 19.8 GB Q4_K_M file.",
+     "good_at": "Step-by-step explanations, rubric-style judging, reasoning.",
+     "weak_at": "Slow on Apple Silicon versus MoE; thinking mode costs tokens.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-32B-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "SaulLM-54B (too large for this band at Q4)"
+   ],
+   "gap": "No open legal-specific model in the 17-28 GB range was verified."
+  },
+  {
+   "name": "Kids-safe text filtering",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Llama Guard 4 is the one safety classifier that lands in the band at full bf16 precision.",
+   "entries": [
+    {
+     "name": "Llama Guard 4 12B (bf16)",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 25,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Llama 4 community licence",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Multimodal safety classifier that labels prompts and replies against a hazard taxonomy.",
+     "good_at": "Moderating text and images against a configurable policy.",
+     "weak_at": "Policy is adult-oriented, not tuned for children; heavy next to 1-4B filters.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/meta-llama/Llama-Guard-4-12B"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": "Quantised GGUFs exist but a smaller footprint would drop it below the band."
+  },
+  {
+   "name": "Ebook to audiobook",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "VibeVoice 7B is the long-form multi-speaker option that needs the 32 GB class at bf16.",
+   "entries": [
+    {
+     "name": "VibeVoice 7B (bf16)",
+     "org": "Microsoft (community mirror)",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "Long-form speech synthesis with multiple speakers in one pass.",
+     "good_at": "Podcast-style or chaptered narration with consistent voices.",
+     "weak_at": "Heavy for its output; the original Microsoft release was restricted, so rely on mirrors; CUDA-centric.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/vibevoice/VibeVoice-7B"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Meal photo calorie estimation",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Large vision-language models give better portion and ingredient reasoning than small ones; both Qwen3-VL options fit a 32 GB machine.",
+   "entries": [
+    {
+     "name": "Qwen3-VL-32B-Instruct (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Dense vision-language model; 19.8 GB Q4_K_M file (vision projector extra).",
+     "good_at": "Reading photos, labels, tables and documents; structured output.",
+     "weak_at": "Heavy for 32 GB once image tokens are added.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-VL-30B-A3B-Instruct (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "30B (3B active)",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "MoE vision-language model; 18.6 GB Q4_K_M file.",
+     "good_at": "Faster image understanding than the dense 32B.",
+     "weak_at": "Less accurate than the dense 32B on fine detail.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": "No open model is trained for calorie regression at this size."
+  },
+  {
+   "name": "Shelf price-tag and nutrition-label extraction",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Large VLMs read cluttered shelf photos and small print more reliably than small ones.",
+   "entries": [
+    {
+     "name": "Qwen3-VL-32B-Instruct (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Dense vision-language model; 19.8 GB Q4_K_M file (vision projector extra).",
+     "good_at": "Reading photos, labels, tables and documents; structured output.",
+     "weak_at": "Heavy for 32 GB once image tokens are added.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-VL-30B-A3B-Instruct (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "30B (3B active)",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "MoE vision-language model; 18.6 GB Q4_K_M file.",
+     "good_at": "Faster image understanding than the dense 32B.",
+     "weak_at": "Less accurate than the dense 32B on fine detail.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Retail product recognition and shelf analytics",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "General large VLMs handle open-vocabulary products; detectors remain smaller and faster.",
+   "entries": [
+    {
+     "name": "Qwen3-VL-32B-Instruct (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Dense vision-language model; 19.8 GB Q4_K_M file (vision projector extra).",
+     "good_at": "Reading photos, labels, tables and documents; structured output.",
+     "weak_at": "Heavy for 32 GB once image tokens are added.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Tutoring and question generation",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Dense 27-32B reasoning models give the best step-by-step explanations in the 32 GB class.",
+   "entries": [
+    {
+     "name": "Qwen3-32B (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 21.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Dense LLM with a thinking mode; 19.8 GB Q4_K_M file.",
+     "good_at": "Step-by-step explanations, rubric-style judging, reasoning.",
+     "weak_at": "Slow on Apple Silicon versus MoE; thinking mode costs tokens.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-32B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3.5-27B (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 18,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Dense general LLM; 16.7 GB Q4_K_M file plus context.",
+     "good_at": "Reasoning, instruction following, multilingual text.",
+     "weak_at": "Slower per token than the A3B MoE variants.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3.5-27B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 4 31B-it (Q4_K_M)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "31B",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Dense multimodal instruction model; a general LLM used here as the capable local base for text tasks.",
+     "good_at": "Long context, multilingual text, image input, strong instruction following.",
+     "weak_at": "Needs 20+ GB with context; slower than MoE options.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Automated essay and short-answer grading",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Grading uses general 27-32B LLMs with a rubric prompt; no dedicated open grader was found in the band.",
+   "entries": [
+    {
+     "name": "Qwen3-32B (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 21.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Dense LLM with a thinking mode; 19.8 GB Q4_K_M file.",
+     "good_at": "Step-by-step explanations, rubric-style judging, reasoning.",
+     "weak_at": "Slow on Apple Silicon versus MoE; thinking mode costs tokens.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-32B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3.5-27B (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 18,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Dense general LLM; 16.7 GB Q4_K_M file plus context.",
+     "good_at": "Reasoning, instruction following, multilingual text.",
+     "weak_at": "Slower per token than the A3B MoE variants.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3.5-27B-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": "No purpose-trained open essay grader at this size."
+  }
+ ],
+ "new_categories": []
+}

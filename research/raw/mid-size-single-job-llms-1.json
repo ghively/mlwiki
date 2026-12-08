@@ -1,0 +1,4123 @@
+{
+ "chunk": "mid-size-single-job-llms-1",
+ "family": "Mid-size single-job LLMs",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Fill-in-the-middle code completion",
+   "does": "Completes code at the cursor using both the text before and after it, so inline suggestions fit the surrounding code.",
+   "uses": [
+    "Editor tab-completion in VS Code, Vim/Neovim and JetBrains",
+    "Offline or private completion on a laptop",
+    "Completion fine-tuned on a private codebase"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Local FIM is settled technology: llama.cpp ships one-flag presets (1.5B, 3B, 7B and 30B-A3B) built on Qwen2.5-Coder and Qwen3-Coder, and llama.vim and llama.vscode are the reference clients. The community default is still Qwen2.5-Coder, with Seed-Coder-8B-Base and JetBrains Mellum-4b-base as the open alternatives. General chat models are not trained for FIM; maintainers said so in the Qwen3 era and the answer was to wait for a Coder release. Mellum2 (12B MoE) is an agentic assistant family, not a FIM model, so it does not belong in this list. The action in 2026 moved to next-edit models, which predict whole rewritten blocks from recent edits and sit on top of or beside FIM.",
+   "entries": [
+    {
+     "name": "Qwen2.5-Coder 1.5B (base)",
+     "org": "Qwen (Alibaba)",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Base code model trained with fill-in-the-middle tokens. llama.cpp ships a one-flag preset for it, so it is the default pick for editors on small GPUs or laptops.",
+     "good_at": "Fast, low-latency single-line and short-block completion on 8 GB cards, Apple laptops and even CPU.",
+     "weak_at": "Weaker on long multi-line blocks and unusual languages; a 2024 model with no newer small FIM successor from Qwen.",
+     "people_say": "The llama.vim README recommends the 1.5B preset for machines with under 8 GB VRAM. One HF thread reports that an independent EvalPlus run came in well below what the paper claims, so treat vendor quality claims with care.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B",
+      "repo": "https://github.com/QwenLM/Qwen2.5-Coder",
+      "paper": "https://arxiv.org/abs/2409.12186"
+     },
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B/discussions/9"
+     ]
+    },
+    {
+     "name": "Qwen2.5-Coder 3B (base)",
+     "org": "Qwen (Alibaba)",
+     "kind": "neural-model",
+     "params": "3.1B",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "qwen-research (non-commercial research licence)",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "The middle size of the Qwen2.5-Coder base family, used as the FIM model for 8-16 GB GPUs.",
+     "good_at": "Noticeably better multi-line completions than 1.5B while still real-time on a mid GPU.",
+     "weak_at": "Licence differs from its siblings: it is the research licence, not Apache, so it is a trap for commercial tools.",
+     "people_say": "Practitioners use the 3B as a local autocomplete model, and one describes it as a good compromise for that job in a Continue setup on an Ollama server. In one tester's bug-fixing check it fixed far more bugs than a newer MoE model they tried.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen2.5-Coder-3B",
+      "repo": "https://github.com/QwenLM/Qwen2.5-Coder"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45773720",
+      "https://news.ycombinator.com/item?id=48330346",
+      "https://news.ycombinator.com/item?id=47633504"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Qwen2.5-Coder 7B (base)",
+     "org": "Qwen (Alibaba)",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "The 7B base model that most local FIM setups treat as the quality default; llama.cpp has a built-in preset for it.",
+     "good_at": "Best completion quality of the small FIM family that still fits a 16 GB GPU or an Apple laptop with spare memory.",
+     "weak_at": "Slower per keystroke than 1.5B/3B and wants a GPU or a fast Apple chip for real-time use.",
+     "people_say": "Recommended in the llama.vim README for cards with more than 16 GB. In a llama.vscode issue a user reports Qwen 2.5 Coder works fine for FIM while general Qwen3 models only think and produce nothing; the maintainer replied that Qwen3 chat models are not meant for FIM.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B",
+      "gguf": "https://huggingface.co/ggml-org/Qwen2.5-Coder-7B-Q8_0-GGUF",
+      "repo": "https://github.com/QwenLM/Qwen2.5-Coder"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/llama.vscode/issues/55"
+     ]
+    },
+    {
+     "name": "Qwen3-Coder-30B-A3B-Instruct",
+     "org": "Qwen (Alibaba)",
+     "kind": "neural-model",
+     "params": "30.5B (3.3B active)",
+     "footprint_gb": 16.0,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Mixture-of-experts coder with few active parameters. llama.cpp has a FIM preset for it, and it also doubles as an agent model (see Small coding agents). Only fits 16 GB at 3-bit quantization or with experts offloaded to system RAM. Note: Q4_K_M is about 18 GB; fitting 16 GB needs a 3-bit quant or offloading some experts to system RAM.",
+     "good_at": "High-quality FIM and agent use at small-model speed because only about 3B parameters run per token.",
+     "weak_at": "The smallest GGUFs are 3-bit (about 13 GB), which costs some accuracy; not a laptop-class FIM model like the 1.5B.",
+     "people_say": "Users on 16 GB cards report the UD-IQ3_XXS build works very well with a quantized KV cache and long context, and one reports it is surprisingly usable on an old 8 GB Tesla P4 with lots of system RAM. Tool-calling template fixes have gone through several rounds on the Unsloth GGUF repo.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "gguf": "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/discussions/19",
+      "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/discussions/18",
+      "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/discussions/10"
+     ]
+    },
+    {
+     "name": "Seed-Coder-8B-Base",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "8.2B",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "8B code base model with native fill-in-the-middle tokens (<[fim-prefix]>, <[fim-suffix]>, <[fim-middle]>). Also the starting point Zed used for Zeta 2 and 2.1.",
+     "good_at": "Clean MIT licence and strong general code ability for its size; handy as a base for your own completion fine-tune.",
+     "weak_at": "Little community tooling for it as a plain FIM server compared with Qwen2.5-Coder; most people meet it through Zeta.",
+     "people_say": "Forum chatter is thin: HF threads mostly ask for training data and intermediate checkpoints. Its main real-world footprint is as the base model under Zed's Zeta 2/2.1.",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Base",
+      "paper": "https://arxiv.org/abs/2506.03524"
+     },
+     "community_links": [
+      "https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Base/discussions/3",
+      "https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Base/discussions/4"
+     ]
+    },
+    {
+     "name": "Mellum-4b-base",
+     "org": "JetBrains",
+     "kind": "neural-model",
+     "params": "4.0B",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "JetBrains' first open code-completion model: a 4B LLaMA-style base trained on about 4T tokens with an 8K context, with Python and Kotlin fine-tunes alongside.",
+     "good_at": "Purpose-built for code completion with open weights, GGUF builds and a permissive licence.",
+     "weak_at": "Not what JetBrains IDEs ship for local completion; context is short at 8K; the later Mellum2 family moved to agentic assistants instead of FIM.",
+     "people_say": "On HF a user asked why it runs so much slower in Ollama than the local model inside IntelliJ; JetBrains replied the bundled local models are a different, much smaller 100-400M family. Another thread asked for VS Code support, which JetBrains said was coming.",
+     "links": {
+      "hf": "https://huggingface.co/JetBrains/Mellum-4b-base",
+      "gguf": "https://huggingface.co/JetBrains/Mellum-4b-base-gguf"
+     },
+     "community_links": [
+      "https://huggingface.co/JetBrains/Mellum-4b-base/discussions/9",
+      "https://huggingface.co/JetBrains/Mellum-4b-base/discussions/7"
+     ]
+    },
+    {
+     "name": "JetBrains bundled local completion models",
+     "org": "JetBrains",
+     "kind": "neural-model",
+     "params": "0.1B-0.4B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "bundled with JetBrains IDEs; weights not published separately",
+     "released": "unknown",
+     "status": "active",
+     "does": "Tiny full-line completion models that JetBrains IDEs download and run locally for inline suggestions.",
+     "good_at": "Very low latency and memory use; works on CPU inside the IDE without any server.",
+     "weak_at": "Not downloadable as standalone weights in the places I found; cannot be reused in other editors.",
+     "people_say": "A JetBrains staff reply on HF states the local in-IDE models are around 100-400M parameters, far smaller than Mellum-4b.",
+     "links": {
+      "home": "https://www.jetbrains.com/ai-assistant/"
+     },
+     "community_links": [
+      "https://huggingface.co/JetBrains/Mellum-4b-base/discussions/9"
+     ]
+    },
+    {
+     "name": "StarCoder2 3B / 7B",
+     "org": "BigCode (ServiceNow, Hugging Face, NVIDIA)",
+     "kind": "neural-model",
+     "params": "3.0B / 7.2B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "bigcode-openrail-m",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "Open code base models with FIM trained on permissively licensed data, available at 3B, 7B and 15B.",
+     "good_at": "Clear data provenance and a long-standing licence that many enterprises accept.",
+     "weak_at": "A 2024 design; newer Qwen and Seed code models are generally preferred for completion quality. The OpenRAIL-M licence carries use restrictions.",
+     "people_say": "No recent forum threads about it as a current pick were found; HF discussions are mostly card corrections.",
+     "links": {
+      "hf": "https://huggingface.co/bigcode/starcoder2-3b",
+      "repo": "https://github.com/bigcode-project/starcoder2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CodeGemma 2B",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "2.5B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Gemma terms of use",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "A 2B code-completion model from Google trained specifically for fill-in-the-middle, meant to be fast enough for IDE use.",
+     "good_at": "Small and fast with a purpose-built FIM format.",
+     "weak_at": "Gated behind the Gemma licence click-through on HF; older than Qwen2.5-Coder and generally behind it for quality.",
+     "people_say": "HF threads are mostly access requests for the gated repo; no recent comparisons found.",
+     "links": {
+      "hf": "https://huggingface.co/google/codegemma-2b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepSeek-Coder 1.3B base",
+     "org": "DeepSeek",
+     "kind": "neural-model",
+     "params": "1.3B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "DeepSeek model licence (custom)",
+     "released": "2023-10",
+     "status": "superseded",
+     "does": "An early small open code model with FIM support that many first-generation local completion setups used.",
+     "good_at": "Very small and runs anywhere.",
+     "weak_at": "Superseded by Qwen2.5-Coder 1.5B for quality; custom licence terms.",
+     "people_say": "Mostly mentioned historically; HF discussions are export bots and tiny fixes.",
+     "links": {
+      "hf": "https://huggingface.co/deepseek-ai/deepseek-coder-1.3b-base"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CUDA-Autocomplete",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple",
+      "amd"
+     ],
+     "licence": "NVIDIA Open Model Licence (base: Apache-2.0)",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Qwen2.5-Coder-7B fine-tuned for CUDA, taking a prefix and suffix and producing several lines. Built for NVIDIA's Nsight Copilot extension in VS Code and Cursor.",
+     "good_at": "Domain specialist for CUDA kernels and GPU code completion.",
+     "weak_at": "Narrow domain; licence is NVIDIA's own, not Apache.",
+     "people_say": "Very little community discussion yet; it is mostly seen as the model behind Nsight Copilot.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/CUDA-Autocomplete"
+     },
+     "community_links": []
+    },
+    {
+     "name": "llama.vim",
+     "org": "ggml-org (llama.cpp)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-10",
+     "status": "active",
+     "does": "Vim/Neovim plugin that talks to a local llama.cpp server for FIM completions, with context reuse and speculative suggestion caching. Ships VRAM-based model presets (1.5B, 3B, 7B, 30B).",
+     "good_at": "The reference local FIM client: simple, fast and tuned together with the llama.cpp server.",
+     "weak_at": "Needs a running llama-server; editor support is limited to Vim and Neovim.",
+     "people_say": "On Hacker News a user says they run it with Qwen3 Coder as long as infill is supported. Its issue tracker shows complaints such as GPU staying busy outside insert mode and suggestions overlapping existing text.",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.vim",
+      "hf": "https://huggingface.co/collections/ggml-org/llamavim-6720fece33898ac10544ecf9"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46713106"
+     ]
+    },
+    {
+     "name": "llama.vscode",
+     "org": "ggml-org (llama.cpp)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-12",
+     "status": "active",
+     "does": "VS Code extension for local FIM completion, chat and agent features on top of llama.cpp.",
+     "good_at": "Same tuned FIM backend as llama.vim for VS Code users.",
+     "weak_at": "Users report confusion about when completions fire: it triggers on edits, not on cursor moves, and a status-bar toggle can silently disable it.",
+     "people_say": "Issue #8 shows a user getting almost no auto-suggestions until maintainers explained triggering and the 'Auto' setting. Issue #55 records the maintainer saying general Qwen3 models are not meant for FIM and a Coder release is needed.",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.vscode"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/llama.vscode/issues/8",
+      "https://github.com/ggml-org/llama.vscode/issues/55"
+     ]
+    },
+    {
+     "name": "minuet-ai.nvim",
+     "org": "community (milanglacier)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Neovim plugin that offers as-you-type completion from many LLM back ends, including local servers that support FIM.",
+     "good_at": "Works with the blink/nvim-cmp ecosystem and many providers.",
+     "weak_at": "GPL licence; quality depends entirely on the model you point it at.",
+     "people_say": "No forum thread read in this pass; popularity (about 1.5k stars) suggests it is a common Neovim choice.",
+     "links": {
+      "repo": "https://github.com/milanglacier/minuet-ai.nvim"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Continue (autocomplete)",
+     "org": "Continue",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-05",
+     "status": "active",
+     "does": "Open-source IDE extension for VS Code and JetBrains that can use a local Ollama or llama.cpp model for tab autocomplete.",
+     "good_at": "Broad editor support and many model back ends.",
+     "weak_at": "Autocomplete quality and setup polish have been uneven for local models.",
+     "people_say": "A Hacker News commenter says using Qwen 2.5 Coder for autocomplete with Continue was 'a mess' in both JetBrains and VS Code.",
+     "links": {
+      "repo": "https://github.com/continuedev/continue"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46713106"
+     ]
+    },
+    {
+     "name": "Tabby",
+     "org": "TabbyML",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "mixed open-source terms (see repo LICENSE; GitHub shows no single SPDX id)",
+     "released": "2023-03",
+     "status": "maintained",
+     "does": "Self-hosted AI coding assistant server with completion, chat and repository indexing; can run on a laptop GPU with small FIM models.",
+     "good_at": "A complete self-hosted server rather than just a plugin.",
+     "weak_at": "Heavier to operate than a plain llama-server; licence has parts outside Apache.",
+     "people_say": "No thread read in this pass; widely starred (about 34k) but the last repo push I saw was mid-2026.",
+     "links": {
+      "repo": "https://github.com/TabbyML/tabby"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Tree-sitter plus language servers",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "MIT (tree-sitter)",
+     "released": "2013",
+     "status": "active",
+     "does": "The non-neural baseline: incremental parsing and language-server completion that propose names and signatures deterministically.",
+     "good_at": "Always correct syntax and symbol names, zero GPU cost; also provides cheap context (scope, imports) to feed a small FIM model.",
+     "weak_at": "Cannot write logic or multi-line bodies.",
+     "people_say": "No thread read; included as the standard comparison point for what a model must beat.",
+     "links": {
+      "repo": "https://github.com/tree-sitter/tree-sitter"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Codestral 22B v0.1",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "22.2B",
+     "footprint_gb": 13.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Mistral Non-Production Licence (non-commercial; research and testing only)",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "22B code model trained on 80+ languages with native fill-in-the-middle; fits 16 GB only at roughly 4-bit.",
+     "good_at": "Broad language coverage and FIM that editors support out of the box.",
+     "weak_at": "Licence forbids commercial use; the newer Codestral 25.01 was not released as open weights; heavy for as-you-type completion on 16 GB.",
+     "people_say": "The HF card has a thread asking why Codestral 25.01 is local only for enterprise customers, and a user report that it did not work; people mostly treat it as legacy next to Qwen2.5-Coder.",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Codestral-22B-v0.1"
+     },
+     "community_links": [
+      "https://huggingface.co/mistralai/Codestral-22B-v0.1/discussions/54",
+      "https://huggingface.co/mistralai/Codestral-22B-v0.1/discussions/55"
+     ]
+    },
+    {
+     "name": "DeepSeek-Coder-V2-Lite (Base and Instruct)",
+     "org": "DeepSeek",
+     "kind": "neural-model",
+     "params": "15.7B total (2.4B active)",
+     "footprint_gb": 10.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "DeepSeek Model Licence (commercial use allowed, with use restrictions)",
+     "released": "2024-06",
+     "status": "superseded",
+     "does": "16B mixture-of-experts coder with fill-in-the-middle on the base model; only 2.4B parameters are active, so it is fast on CPU or modest GPUs.",
+     "good_at": "Fast for its quality because of the small active set; 300+ languages; usable with llama.cpp.",
+     "weak_at": "Older than Qwen2.5-Coder and Qwen3-Coder; custom licence; HF thread notes the tokenizer config claims 16k context against a 163k config span.",
+     "people_say": "Still seen in older Continue and Ollama setups; most recent threads have moved to Qwen coders.",
+     "links": {
+      "hf": "https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct"
+     },
+     "community_links": [
+      "https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct/discussions/26"
+     ]
+    }
+   ],
+   "watch": [
+    "ggml-org on GitHub (llama.vim, llama.vscode, llama.cpp FIM presets)",
+    "JetBrains and Qwen and ByteDance-Seed orgs on Hugging Face",
+    "r/LocalLLaMA",
+    "Hacker News Show HN posts for editor plugins"
+   ],
+   "gap": "No small (under 8B) FIM model from the Qwen3 or Qwen3.5 generation; no recent small FIM models with an open training-data recipe beyond Seed-Coder and Mellum; local Continue-style autocomplete setup is still fiddly."
+  },
+  {
+   "name": "Next-edit prediction",
+   "does": "Predicts the next edit you are about to make from your recent changes, not just the cursor position, and suggests it as a jump-and-apply.",
+   "uses": [
+    "Tab-to-jump edit suggestions in editors",
+    "Repeated refactors across a file",
+    "Local replacement for paid Cursor-style tab models"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Open next-edit models went from one (Zed's Zeta, early 2025) to a real field in 2026: Sweep's 0.5B/1.5B/7B family and Zed's Zeta 2 and 2.1 on Seed-Coder-8B, all Apache-2.0 and runnable locally as GGUF. Plugins appeared within days for Neovim, VS Code, Emacs and Zed. People like the idea and the speed but are lukewarm on quality at 1.5B and ask for 7-20B models; training data is not released, which a Hacker News commenter called out. Cursor's and Copilot's own models are closed and out of scope here.",
+   "entries": [
+    {
+     "name": "sweep-next-edit 1.5B",
+     "org": "Sweep",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Qwen2.5-Coder-based model that predicts your next edit: given the file, recent diffs and cursor, it rewrites the code block you are likely to change. Released as a Q8_0 GGUF with a run script.",
+     "good_at": "Fast local edit suggestions, sub-second on a laptop with speculative decoding according to the vendor; plugins exist for JetBrains, Neovim, VS Code and Emacs.",
+     "weak_at": "Quality is modest at 1.5B; 8K context; reported as over-eager on C#; needs its custom prompt format (<|file_sep|> blocks).",
+     "people_say": "The Show HN thread was very positive about running an open next-edit model locally, with Neovim and VS Code plugin authors integrating it the same day. Others said suggestions were good but not impressive for a 1.5B model and asked for a 10-20B version; one found ollama run did not work as documented and needed ollama pull hf.co/....",
+     "links": {
+      "hf": "https://huggingface.co/sweepai/sweep-next-edit-1.5B",
+      "home": "https://blog.sweep.dev/posts/oss-next-edit"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46713106",
+      "https://huggingface.co/sweepai/sweep-next-edit-1.5B/discussions/3",
+      "https://huggingface.co/sweepai/sweep-next-edit-1.5B/discussions/1"
+     ]
+    },
+    {
+     "name": "sweep-next-edit 0.5B",
+     "org": "Sweep",
+     "kind": "neural-model",
+     "params": "0.5B",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "The smaller sibling of the 1.5B model, also shipped as Q8_0 GGUF, for very constrained machines.",
+     "good_at": "Tiny and quick; runs almost anywhere.",
+     "weak_at": "Less accurate than 1.5B; same custom prompt format.",
+     "people_say": "Covered inside the same Show HN discussion; no separate threads for the 0.5B were found.",
+     "links": {
+      "hf": "https://huggingface.co/sweepai/sweep-next-edit-0.5B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46713106"
+     ]
+    },
+    {
+     "name": "sweep-next-edit v2 7B",
+     "org": "Sweep",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Second-generation Sweep model on Qwen2.5-Coder-7B with a transformers inference script, a prefill strategy for the updated block and retrieval chunks from other files.",
+     "good_at": "Bigger context handling and better edits than the 1.5B; community GGUF (about 4.7 GB at Q4) and MLX/NVFP4 builds exist.",
+     "weak_at": "Needs a 6-8 GB GPU or an Apple laptop; the official card only documents the HF transformers path.",
+     "people_say": "Answers the Show HN request for a larger model; community quantizations appeared within days. No dedicated forum thread found yet.",
+     "links": {
+      "hf": "https://huggingface.co/sweepai/sweep-next-edit-v2-7B",
+      "gguf": "https://huggingface.co/henrik3/sweep-next-edit-v2-7B-GGUF"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46713106"
+     ]
+    },
+    {
+     "name": "Zeta (v1)",
+     "org": "Zed Industries",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "superseded",
+     "does": "First open edit-prediction model from Zed, a Qwen2.5-Coder-7B fine-tune trained on the open zeta dataset with SFT and DPO.",
+     "good_at": "Open dataset and recipe; the first widely used open next-edit model.",
+     "weak_at": "Replaced by Zeta 2 and 2.1; larger than Sweep's small models.",
+     "people_say": "Hacker News commenters note Zed already let people point edit prediction at custom models before Sweep's release.",
+     "links": {
+      "hf": "https://huggingface.co/zed-industries/zeta",
+      "dataset": "https://huggingface.co/datasets/zed-industries/zeta"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46713106"
+     ]
+    },
+    {
+     "name": "Zeta 2",
+     "org": "Zed Industries",
+     "kind": "neural-model",
+     "params": "8.2B",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "superseded",
+     "does": "Edit-prediction model fine-tuned from Seed-Coder-8B-Base with an SPM-style FIM prompt and numbered region markers. Bartowski GGUFs run it in llama.cpp (Q4_K_M about 5.2 GB).",
+     "good_at": "Handles multi-region edits in one pass.",
+     "weak_at": "Superseded by Zeta 2.1 two months later.",
+     "people_say": "No separate threads found.",
+     "links": {
+      "hf": "https://huggingface.co/zed-industries/zeta-2",
+      "gguf": "https://huggingface.co/bartowski/zed-industries_zeta-2-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Zeta 2.1",
+     "org": "Zed Industries",
+     "kind": "neural-model",
+     "params": "8.2B",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Current Zed edit-prediction model (model version 0323-multi-region-filtered-r3) from Seed-Coder-8B-Base. Takes related files, edit history and an editable region, and returns the rewritten region between marker tokens.",
+     "good_at": "Open weights from the editor maker, multi-region rewrites, third-party editor ports such as the zetacode VS Code extension.",
+     "weak_at": "Recommended inference settings are not documented; the one HF thread asking for them has no answer.",
+     "people_say": "The only community thread on HF is a user asking for recommended settings for GGUF/MLX use, unanswered at the time of reading. Zed users in the Sweep thread discuss pointing Zed at local models.",
+     "links": {
+      "hf": "https://huggingface.co/zed-industries/zeta-2.1"
+     },
+     "community_links": [
+      "https://huggingface.co/zed-industries/zeta-2.1/discussions/1"
+     ]
+    },
+    {
+     "name": "lfm3-1.7b-sweep-sft",
+     "org": "community (Walltim3)",
+     "kind": "neural-model",
+     "params": "1.7B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "other (Liquid AI LFM licence base; see card)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A community SFT of Liquid AI's LFM3-1.7B-Base for Sweep-style next-edit prompts.",
+     "good_at": "Shows the Sweep recipe being ported to a different small base.",
+     "weak_at": "Empty model card; unclear training data and no published quality evidence.",
+     "people_say": "No discussion found; notable only for several thousand downloads in its first weeks.",
+     "links": {
+      "hf": "https://huggingface.co/Walltim3/lfm3-1.7b-sweep-sft"
+     },
+     "community_links": []
+    },
+    {
+     "name": "cursortab.nvim",
+     "org": "community (cursortab)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Neovim plugin for edit completion that can use Sweep's next-edit model; its author integrated it on the day of the Sweep release.",
+     "good_at": "Brings a Cursor-style tab-to-jump workflow to Neovim with local models.",
+     "weak_at": "Neovim only.",
+     "people_say": "The plugin author posted in the Sweep Show HN thread that integration worked well.",
+     "links": {
+      "repo": "https://github.com/cursortab/cursortab.nvim"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46713106"
+     ]
+    },
+    {
+     "name": "vscode-nes",
+     "org": "Sweep",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "no licence stated",
+     "released": "2026-02",
+     "status": "active",
+     "does": "VS Code extension for Sweep next-edit suggestions.",
+     "good_at": "Official VS Code route for the Sweep models.",
+     "weak_at": "Very young; no licence file.",
+     "people_say": "Several Hacker News commenters asked how to try Sweep in VS Code and wrote their own rough extensions.",
+     "links": {
+      "repo": "https://github.com/sweepai/vscode-nes"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46713106"
+     ]
+    },
+    {
+     "name": "Zed editor edit prediction",
+     "org": "Zed Industries",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "mixed (GPL, AGPL and Apache parts; see repo)",
+     "released": "2021-02",
+     "status": "active",
+     "does": "Open-source Rust editor with built-in edit prediction that can use Zeta models.",
+     "good_at": "First-class next-edit UX; open model and open dataset.",
+     "weak_at": "Default hosted prediction is a paid cloud service; local-model wiring was reported as restrictive.",
+     "people_say": "A commenter could not make LM Studio work as Zed's autocomplete provider because it was hard-wired to a few providers; another says it works well with the Sweep model.",
+     "links": {
+      "repo": "https://github.com/zed-industries/zed"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46713106"
+     ]
+    },
+    {
+     "name": "ast-grep",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022-07",
+     "status": "active",
+     "does": "Tree-sitter based structural search and rewrite tool: the deterministic way to apply a repeated edit across a codebase.",
+     "good_at": "Exact, auditable mass edits with no model at all.",
+     "weak_at": "You must write the pattern; it does not guess your next edit.",
+     "people_say": "No thread read; included as the classical alternative for repetitive edits.",
+     "links": {
+      "repo": "https://github.com/ast-grep/ast-grep"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "sweepai and zed-industries on Hugging Face",
+    "cursortab/cursortab.nvim and editor-plugin repos",
+    "Hacker News Show HN posts",
+    "r/LocalLLaMA"
+   ],
+   "gap": "No open next-edit model with a released training set; nothing between 1.5B and 7B from Sweep and no model tuned on non-Python/TypeScript stacks (a commenter called C# undertrained)."
+  },
+  {
+   "name": "Small coding agents",
+   "does": "Models and harnesses that read a repository, edit several files, run commands and tests, and iterate until a task is done.",
+   "uses": [
+    "Local Claude-Code-style agents",
+    "Cheap sub-agents inside a larger workflow",
+    "Offline bug fixing and refactoring"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "A real small-agent tier now exists: Devstral Small 2 (24B) tops what fits in 16 GB at 4-bit, while 3B-active MoE models (Qwen3-Coder-30B-A3B at 3-bit, Mellum2.1, GLM-4.7-Flash REAP, gpt-oss-20b) give fast loops, and 4-9B models (OmniCoder, Qwen3.5-9B, Jan-Code-4B) cover 8 GB cards. Most pain is not intelligence but plumbing: chat templates, tool-call parsing and server updates, visible in the Unsloth threads for Devstral and Qwen3-Coder. Fine-tunes on agent trajectories from stronger models are the dominant recipe. Models like Nemotron 3.5 Lightning (30B) and the full GLM-4.7-Flash need more than 16 GB even at 4-bit and are left out.",
+   "entries": [
+    {
+     "name": "Devstral Small 2 (24B)",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "24B",
+     "footprint_gb": 15.0,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Agentic software-engineering model that explores a repo, edits multiple files and drives tools. The 24B is the largest model in this list that still fits 16 GB, at 4-bit (about 14 GB) with a small context.",
+     "good_at": "Strong tool-use habits for repo work; works with Mistral Vibe, OpenHands-style harnesses and Claude Code-style front ends over an OpenAI-compatible server.",
+     "weak_at": "Tight on 16 GB once context grows; early GGUFs had chat-template and looping problems.",
+     "people_say": "Unsloth's GGUF repo has a long run of template threads: missing system prompt fixed, Jinja errors that crash Kilo Code and similar agents with HTTP 500, and a llama.cpp update that sharply cut looping. A user says BF16 vs Q8 is a tiny difference for coding.",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512",
+      "gguf": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/discussions/5",
+      "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/discussions/9",
+      "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/discussions/10",
+      "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/discussions/7"
+     ]
+    },
+    {
+     "name": "Qwen3-Coder-30B-A3B-Instruct",
+     "org": "Qwen (Alibaba)",
+     "kind": "neural-model",
+     "params": "30.5B (3.3B active)",
+     "footprint_gb": 16.0,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Mixture-of-experts coder with a purpose-built function-call format for Qwen Code and Cline-style agents; only about 3B parameters active so it is fast. Fits 16 GB only at 3-bit or with CPU expert offload. Note: Q4_K_M is about 18 GB; fitting 16 GB needs a 3-bit quant or offloading some experts to system RAM.",
+     "good_at": "Fast agent loops and long contexts on one consumer GPU; widely used with OpenCode and Qwen Code.",
+     "weak_at": "3-bit quants lose some accuracy; tool-call parsing differs by server and needed repeated template fixes.",
+     "people_say": "A 50-comment thread on the Unsloth GGUF repo covers the August 2025 tool-calling fix; later a user said a 2026 quant refresh behaved worse than the old one. Others report the 3-bit build running great on a 16 GB card.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "gguf": "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/discussions/10",
+      "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/discussions/21",
+      "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/discussions/19"
+     ]
+    },
+    {
+     "name": "Mellum2.1 Instruct (12B-A2.5B)",
+     "org": "JetBrains",
+     "kind": "neural-model",
+     "params": "12.1B (2.5B active)",
+     "footprint_gb": 9.0,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "JetBrains MoE (64 experts, 8 active, 131K context) that answers directly without a visible chain of thought, trained with reinforcement learning inside real repositories with shell and file tools. Meant for fast sub-agents, tool loops and small fixes. Q4_K_M GGUF is about 8 GB; an MTP head is shipped for speculative decoding.",
+     "good_at": "Fast, cheap agent turns on a single mid-range GPU or Apple laptop; Apache-2.0 with MTP support in llama.cpp.",
+     "weak_at": "Text only; for hard multi-step tasks JetBrains points to the Thinking variant.",
+     "people_say": "HF threads praise the speed and ask for MTP weights (delivered as a separate repo). The Mellum2 line is new, so long-run reports are thin.",
+     "links": {
+      "hf": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct",
+      "gguf": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/JetBrains/Mellum2-12B-A2.5B-Instruct/discussions/5",
+      "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking/discussions/2"
+     ]
+    },
+    {
+     "name": "Mellum2.1 Thinking (12B-A2.5B)",
+     "org": "JetBrains",
+     "kind": "neural-model",
+     "params": "12.1B (2.5B active)",
+     "footprint_gb": 9.0,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "The reasoning sibling of Mellum2.1 for complex repository work, running commands and calling tools, trained with RL on sandboxed real repos.",
+     "good_at": "Better on long, hard agentic tasks than the Instruct model; large GGUF download count shows real local use.",
+     "weak_at": "Longer outputs; one user reported GPU offload not working on AMD with Vulkan or ROCm and falling back to about 2 tokens per second.",
+     "people_say": "The AMD report (Oct 2026) is the main complaint; users also thank JetBrains for a consumer-friendly model and ask about image input, which it lacks.",
+     "links": {
+      "hf": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking",
+      "gguf": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking/discussions/3",
+      "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking/discussions/1"
+     ]
+    },
+    {
+     "name": "OmniCoder-9B",
+     "org": "Tesslate",
+     "kind": "neural-model",
+     "params": "9.4B",
+     "footprint_gb": 6.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "maintained",
+     "does": "Qwen3.5-9B fine-tuned on about 425K agentic coding trajectories from stronger models, teaching read-before-write habits and tool use.",
+     "good_at": "Small enough for an 8-12 GB GPU while behaving like a coding agent; Q4 GGUF is about 5 GB.",
+     "weak_at": "A promised v2 was pulled and never re-uploaded; coding-only; trajectories came from closed models.",
+     "people_say": "Users on HF say it runs far faster than stock Qwen3.5-9B for them and ask for MTP builds; several threads ask what happened to v2.",
+     "links": {
+      "hf": "https://huggingface.co/Tesslate/OmniCoder-9B",
+      "gguf": "https://huggingface.co/Tesslate/OmniCoder-9B-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/Tesslate/OmniCoder-9B/discussions/16",
+      "https://huggingface.co/Tesslate/OmniCoder-9B/discussions/14"
+     ]
+    },
+    {
+     "name": "Qwopus3.5-9B-Coder",
+     "org": "community (Jackrong)",
+     "kind": "neural-model",
+     "params": "9.7B",
+     "footprint_gb": 7.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Community Qwen3.5-9B derivative tuned for agentic coding, tool calling and reasoning, with MTP and Flash GGUF variants.",
+     "good_at": "Popular local build aimed at 16 GB machines at 8-bit.",
+     "weak_at": "Single-author fine-tune; distillation sources are not independently verified.",
+     "people_say": "High like counts on its GGUF repos suggest wide local use; no long threads read.",
+     "links": {
+      "hf": "https://huggingface.co/Jackrong/Qwopus3.5-9B-Coder"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3.5-9B",
+     "org": "Qwen (Alibaba)",
+     "kind": "neural-model",
+     "params": "9.7B",
+     "footprint_gb": 7.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "General multimodal model with thinking mode that many people use directly as a local coding agent because it is the best all-rounder in its size class.",
+     "good_at": "Reliable tool calling and long context in about 6 GB at Q4; the base for several specialist fine-tunes (OmniCoder, Estragon, Qwopus).",
+     "weak_at": "Quantization can break the thinking-close behavior; needs different sampling settings for code and math.",
+     "people_say": "HF threads cover MTP speculative decoding that nearly doubled serving throughput, benchmark of Q4_K_M on an Intel iGPU laptop, and a claim that standard 4-bit breaks thinking closure on coding tasks.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "gguf": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen3.5-9B/discussions/80",
+      "https://huggingface.co/Qwen/Qwen3.5-9B/discussions/77",
+      "https://huggingface.co/Qwen/Qwen3.5-9B/discussions/78"
+     ]
+    },
+    {
+     "name": "Jan-Code-4B",
+     "org": "Jan (Menlo Research)",
+     "kind": "neural-model",
+     "params": "4.4B",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "maintained",
+     "does": "Code-tuned 4B built on Jan-v3-4B, pitched as a practical local coding model and a lightweight worker for agent workflows.",
+     "good_at": "Q4 GGUF is under 3 GB so it fits phones, 4 GB GPUs and CPU-only laptops.",
+     "weak_at": "Small model; limited public evidence beyond the card.",
+     "people_say": "The only HF thread is a hidden compliance-audit post; no real user reports read.",
+     "links": {
+      "hf": "https://huggingface.co/janhq/Jan-code-4b",
+      "gguf": "https://huggingface.co/janhq/Jan-code-4b-gguf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GLM-4.7-Flash REAP 23B-A3B",
+     "org": "Cerebras (pruned from Z.ai GLM-4.7-Flash)",
+     "kind": "neural-model",
+     "params": "23B (about 3B active)",
+     "footprint_gb": 13.0,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Expert-pruned version of the 30B-A3B GLM-4.7-Flash agent model. The pruning cuts it to 23B so a 4-bit build (about 13-14 GB) fits 16 GB; the unpruned model does not.",
+     "good_at": "Strong agent behaviour per active parameter and MIT licence.",
+     "weak_at": "Pruned experts mean some knowledge is dropped; the full GLM-4.7-Flash needs more than 16 GB even at 4-bit.",
+     "people_say": "The Show HN thread for Sweep lists GLM-4.7-Flash as the other small-model release people are excited about. The Unsloth and Cerebras repos have high download counts.",
+     "links": {
+      "hf": "https://huggingface.co/cerebras/GLM-4.7-Flash-REAP-23B-A3B",
+      "gguf": "https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46713106"
+     ]
+    },
+    {
+     "name": "gpt-oss-20b",
+     "org": "OpenAI",
+     "kind": "neural-model",
+     "params": "21B (3.6B active)",
+     "footprint_gb": 13.0,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Open-weight MoE reasoning model that ships in MXFP4 so it fits about 13 GB; widely used as a local agent brain in Codex-style and OpenCode-style tools.",
+     "good_at": "Fast on 16 GB cards, native tool use and adjustable reasoning effort.",
+     "weak_at": "Not coding-specialised; aging next to the 2026 Qwen3.5 and Mellum2.1 releases.",
+     "people_say": "Users report it fits on a 16 GB consumer GPU and runs fast there, while on an 8 GB Mac it runs very slowly. One builder runs a fleet of agent characters on it, and another used it as the teacher for distilling a smaller model.",
+     "links": {
+      "hf": "https://huggingface.co/openai/gpt-oss-20b"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50472778",
+      "https://news.ycombinator.com/item?id=50679137",
+      "https://news.ycombinator.com/item?id=50365849"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SWE-agent-LM-7B",
+     "org": "SWE-bench / Princeton-Stanford",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "stale",
+     "does": "Qwen2.5-Coder-7B-Instruct fine-tuned on about 5K SWE-agent trajectories from the SWE-smith dataset; fully open (model, data, toolkit).",
+     "good_at": "Reproducible small SWE-agent baseline and a template for training your own.",
+     "weak_at": "Superseded by 2026 agent models; mostly of research interest now.",
+     "people_say": "No substantial community thread read.",
+     "links": {
+      "hf": "https://huggingface.co/SWE-bench/SWE-agent-LM-7B",
+      "repo": "https://github.com/SWE-bench/SWE-smith",
+      "paper": "https://arxiv.org/abs/2504.21798"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SWE-Dev-7B",
+     "org": "Z.ai (THUDM)",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "stale",
+     "does": "Qwen2.5-Coder-7B-Instruct fine-tuned on the SWE-Dev training set to act as a software-engineering agent; community GGUFs exist.",
+     "good_at": "Early small SWE model.",
+     "weak_at": "Older; superseded.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/SWE-Dev-7B",
+      "repo": "https://github.com/THUDM/SWE-Dev",
+      "paper": "https://arxiv.org/abs/2506.07636"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LFM2.5-8B-A1B",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "8.5B (1B active)",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "npu"
+     ],
+     "licence": "lfm1.0 (Liquid AI open licence; read terms)",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Liquid AI's small MoE with about 1B active parameters; community coder and agentic fine-tunes exist.",
+     "good_at": "Very fast on CPU and phones.",
+     "weak_at": "Smaller active size than Qwen/Mellum; agent behaviour depends on the community tune you pick.",
+     "people_say": "Odd output is often blamed on the serving template, and vLLM setups pair it with a qwen3 reasoning parser and an lfm2 tool-call parser. One developer wrote a single-GPU CUDA inference engine for it on an RTX 3060, and another extended its context to 128K. Its license is flagged as restrictive for organisations above a revenue threshold.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM2.5-8B-A1B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49258097",
+      "https://news.ycombinator.com/item?id=48430101",
+      "https://news.ycombinator.com/item?id=48337105",
+      "https://news.ycombinator.com/item?id=48319375"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenHands",
+     "org": "OpenHands (All Hands AI)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-03",
+     "status": "active",
+     "does": "Open-source coding-agent platform (sandboxed runtime, browser, shell) that can be pointed at any OpenAI-compatible local model.",
+     "good_at": "Full agent scaffold with a sandbox, widely used for SWE research.",
+     "weak_at": "Heavy; prompts assume capable models and small models struggle with long tool chains.",
+     "people_say": "Not read in a thread; its star count (about 95k) shows broad adoption.",
+     "links": {
+      "repo": "https://github.com/OpenHands/OpenHands"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SWE-agent and SWE-smith",
+     "org": "SWE-bench team (Princeton, Stanford)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "SWE-agent is a minimal issue-fixing agent; SWE-smith generates training trajectories to fine-tune small models like SWE-agent-LM.",
+     "good_at": "Cleanest route to train your own small agent model.",
+     "weak_at": "Research-oriented; setup needs Docker.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/SWE-agent/SWE-agent",
+      "repo2": "https://github.com/SWE-bench/SWE-smith"
+     },
+     "community_links": []
+    },
+    {
+     "name": "aider",
+     "org": "Aider-AI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-05",
+     "status": "maintained",
+     "does": "Terminal pair-programming tool that edits files via diffs and git commits; works with Ollama and llama.cpp servers.",
+     "good_at": "Mature edit formats designed for models that cannot do tool calling well, which suits small local models.",
+     "weak_at": "Last repo push I saw was May 2026, so slower than newer harnesses.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/Aider-AI/aider"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenCode",
+     "org": "Anomaly",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Open-source terminal coding agent with a TUI that supports local OpenAI-compatible servers. Appears in user reports for Qwen3-Coder and Mellum2.1.",
+     "good_at": "Fast-moving and widely used; one HF user tested a quant refresh with it.",
+     "weak_at": "Local-model tool-call quirks vary with the server and chat template.",
+     "people_say": "A user on the Unsloth Qwen3-Coder repo says the refreshed quant seemed fine in OpenCode.",
+     "links": {
+      "repo": "https://github.com/anomalyco/opencode"
+     },
+     "community_links": [
+      "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/discussions/20"
+     ]
+    },
+    {
+     "name": "Qwen Code and Mistral Vibe",
+     "org": "Qwen / Mistral AI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (both)",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Vendor terminal agents: Qwen Code for the Qwen3-Coder family and Mistral Vibe for Devstral. Both accept any OpenAI-compatible local endpoint.",
+     "good_at": "Tuned prompts and tool formats for their own models.",
+     "weak_at": "Prompt templates favour the vendor's model.",
+     "people_say": "Devstral users in the Unsloth threads connect Mistral Vibe or Claude Code to llama-server and hit the Jinja template errors there.",
+     "links": {
+      "repo": "https://github.com/QwenLM/qwen-code",
+      "repo2": "https://github.com/mistralai/mistral-vibe"
+     },
+     "community_links": [
+      "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/discussions/9"
+     ]
+    },
+    {
+     "name": "Ministral 3 (3B, 8B, 14B Instruct)",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "3B / 8B / 14B (with vision)",
+     "footprint_gb": 9.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Dense small models from Mistral with image input; the 14B at 4-bit fits in about 9-10 GB, the 8B in about 6 GB, and official GGUFs are shipped. Reasoning variants also exist.",
+     "good_at": "Permissive licence, official GGUFs, solid tool calling and general coding for the size; multilingual.",
+     "weak_at": "Not a coding specialist; Devstral and Qwen coders are stronger at long agentic edits.",
+     "people_say": "HF threads are mostly template fixes (stray think tokens, system-prompt dates), which is the usual early-release plumbing noise; downloads of the 14B are high.",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512"
+     },
+     "community_links": [
+      "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512/discussions/8"
+     ]
+    },
+    {
+     "name": "NextCoder (7B, 14B)",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "7.6B / 14.8B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-05",
+     "status": "stale",
+     "does": "Qwen2.5-Coder fine-tunes trained with a selective-editing method so they follow code-edit instructions (fix, refactor, change this function) more faithfully.",
+     "good_at": "Instruction-driven code edits; MIT licence; GGUF builds exist.",
+     "weak_at": "Little community discussion; trailing the Qwen3-era coders; no agent-harness tuning.",
+     "people_say": "Almost no threads beyond a video walkthrough; adoption looks light.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/NextCoder-7B"
+     },
+     "community_links": [
+      "https://huggingface.co/microsoft/NextCoder-7B/discussions/4"
+     ]
+    },
+    {
+     "name": "OlympicCoder 7B",
+     "org": "Hugging Face (Open-R1)",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "stale",
+     "does": "Reasoning model fine-tuned on competitive-programming traces (C++ and Python) as part of the Open-R1 project.",
+     "good_at": "Contest-style algorithm problems with long visible reasoning.",
+     "weak_at": "Tends to overthink, sometimes skips the opening think tag, and is not tuned for repo edits.",
+     "people_say": "HF threads report it overthinking, spending ~10k tokens debugging two JS functions, and a load crash for one user.",
+     "links": {
+      "hf": "https://huggingface.co/open-r1/OlympicCoder-7B"
+     },
+     "community_links": [
+      "https://huggingface.co/open-r1/OlympicCoder-7B/discussions/3",
+      "https://huggingface.co/open-r1/OlympicCoder-7B/discussions/2"
+     ]
+    }
+   ],
+   "watch": [
+    "JetBrains, Qwen, Mistral, Tesslate, Liquid AI and Cerebras orgs on Hugging Face",
+    "Unsloth GGUF repo discussions (best source of template and tool-call bugs)",
+    "r/LocalLLaMA",
+    "SWE-bench and SWE-smith repos",
+    "OpenCode, OpenHands, aider, Qwen Code and Mistral Vibe issue trackers"
+   ],
+   "gap": "No 16-GB-class dense model that is clearly as capable as the best 30B-A3B MoEs at agentic work; small models still struggle with long tool chains and need harness-specific templates."
+  },
+  {
+   "name": "Engine-verified language coders",
+   "does": "Code models tuned for one engine, framework or DSL and trained or scored by actually running the real compiler or engine rather than by text similarity.",
+   "uses": [
+    "Godot/GDScript help",
+    "Rust, Houdini VEX or Roblox Luau specialists",
+    "Reward models for reinforcement-learning on code"
+   ],
+   "maturity": "early",
+   "state_of_play": "The only clearly engine-judged open small coder I found is Estragon-9B, a one-person Godot project that uses headless Godot as the reinforcement-learning reward and as the eval judge, and it publishes its harness. Other single-language specialists exist (Strand-Rust-Coder, Houdini VEX, Roblox Luau) but mostly verify by peer-model ranking or by author claims. In neighbouring categories the same pattern shows up with Blender (Spark-X2.6 and Maris3D) and Lean (Goedel-Code-Prover), where a real checker gates training. The practical middle path many people use is a general 9B coder plus an engine MCP server so the agent sees real errors. Larger Godot models such as Godoter-27B (16.5 GB at Q4) do not fit 16 GB and are left out.",
+   "entries": [
+    {
+     "name": "Estragon-9B",
+     "org": "Blugart (solo author)",
+     "kind": "neural-model",
+     "params": "9.0B",
+     "footprint_gb": 8.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Qwen3.5-9B fine-tuned (about 20K parse-checked SFT pairs, then GRPO) as a Godot 4.7 / GDScript specialist. The reward is a headless Godot binary that must parse the file and pass runtime assertions in the engine. Non-thinking model: thinking must be switched off.",
+     "good_at": "Writes current Godot 4 GDScript instead of mixing in Godot 3 syntax; the build, eval harness and task sets are all open.",
+     "weak_at": "Single author; the benchmark is the author's own. 4-bit loses noticeable accuracy compared with Q5_K_M or Q8, so use 5-bit or higher (6.5 GB). Ollama cannot disable thinking at model level, so you must pass --think=false.",
+     "people_say": "No third-party forum threads found yet. The project README states the motivation plainly: small local models write confidently wrong GDScript, usually Godot 3 syntax with Godot 4 sprinkled in, because training data is contaminated with pre-4.0 code.",
+     "links": {
+      "hf": "https://huggingface.co/Blugart/estragon-9b",
+      "gguf": "https://huggingface.co/Blugart/estragon-9b-gguf",
+      "repo": "https://github.com/blugart-dev/estragon"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma-4-E4B Godot (bekoozkan)",
+     "org": "community (bekoozkan)",
+     "kind": "neural-model",
+     "params": "8.0B total (4B effective)",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Google Gemma-4-E4B-it fine-tuned for Godot and GDScript questions. Only an F16 GGUF and a multimodal projector are published, so quantize it yourself to fit modest cards.",
+     "good_at": "Small effective size once quantized and keeps Gemma's image input.",
+     "weak_at": "No stated engine check, thin card, and the only published file is the 16 GB F16 build.",
+     "people_say": "No community discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/bekoozkan/godot-gemma-4-e4b-it-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Strand-Rust-Coder-14B-v1",
+     "org": "Fortytwo Network",
+     "kind": "neural-model",
+     "params": "14.8B",
+     "footprint_gb": 10.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "Qwen2.5-Coder-14B fine-tuned on about 191K synthetic Rust examples produced and ranked by several models through the maker's peer-consensus 'swarm inference'. GGUF builds exist.",
+     "good_at": "Rust-specific idioms such as Result/Option and ownership patterns, with a 4-bit build around 9 GB.",
+     "weak_at": "The card describes peer validation by models, not a compiler run on every example, so it is only loosely engine-verified; older Qwen2.5 base.",
+     "people_say": "Over 200 likes on HF but no substantial threads read.",
+     "links": {
+      "hf": "https://huggingface.co/Fortytwo-Network/Strand-Rust-Coder-14B-v1",
+      "gguf": "https://huggingface.co/Fortytwo-Network/Strand-Rust-Coder-14B-v1-GGUF",
+      "home": "https://huggingface.co/blog/Fortytwo-Network/strand-rust-coder-tech-report"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-8B Houdini VEX v11",
+     "org": "community (Anshul Vashist)",
+     "kind": "neural-model",
+     "params": "8.2B",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Qwen3-8B fine-tuned for SideFX Houdini VEX, with a stated compiler-in-the-loop pass against SideFX's vcc compiler to remove syntax errors and invented function signatures. Has a direct mode and a thinking mode.",
+     "good_at": "Rare coverage of a closed-engine DSL used in film and games; compiler checks reduce hallucinated functions.",
+     "weak_at": "Marketing-heavy card with no independent evaluation; single author.",
+     "people_say": "No community discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/anshulVashist/Qwen3-8B-Houdini-VEX-v11"
+     },
+     "community_links": []
+    },
+    {
+     "name": "R1-Distill-Qwen-14B Roblox Luau",
+     "org": "TorpedoSoftware",
+     "kind": "neural-model",
+     "params": "14.8B",
+     "footprint_gb": 10.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-03",
+     "status": "stale",
+     "does": "DeepSeek-R1-Distill-Qwen-14B fine-tuned on a Roblox API dump and a large Luau code corpus. Smaller 1B and 0.5B Luau models also exist.",
+     "good_at": "Domain knowledge of Roblox services and Luau idioms.",
+     "weak_at": "No engine verification stated; reasoning base is older.",
+     "people_say": "Low download counts; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/TorpedoSoftware/R1-Distill-Qwen-14B-Roblox-Luau"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Godot Engine headless mode",
+     "org": "Godot Foundation",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2014-01",
+     "status": "active",
+     "does": "Run Godot without a window to parse scripts, execute assertions and use the exit code as a pass/fail judge. Estragon uses it as its reward and eval judge.",
+     "good_at": "A free, exact verifier: either the GDScript runs and passes its assertions or it does not.",
+     "weak_at": "You must write the assertions; slower per sample than a text metric.",
+     "people_say": "No thread read; the pattern is documented in the Estragon repo.",
+     "links": {
+      "repo": "https://github.com/godotengine/godot"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Godot MCP servers (godot-mcp and godot-ai)",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (both)",
+     "released": "2025",
+     "status": "active",
+     "does": "Model Context Protocol servers that let a coding agent launch the editor, run a project and read errors, giving any local model an engine feedback loop.",
+     "good_at": "Turns a general small coder into an engine-checked one without fine-tuning.",
+     "weak_at": "Needs an agent that handles MCP tools; small models may mis-call them.",
+     "people_say": "No threads read; star counts (about 6.9k and 3.8k) show broad use.",
+     "links": {
+      "repo": "https://github.com/Coding-Solo/godot-mcp",
+      "repo2": "https://github.com/hi-godot/godot-ai"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GDScript Toolkit (gdlint, gdformat)",
+     "org": "community (Scony)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-11",
+     "status": "maintained",
+     "does": "Parser, linter and formatter for GDScript: a cheap non-neural syntax check before the engine is launched.",
+     "good_at": "Fast first gate to throw away invalid model output.",
+     "weak_at": "Does not catch runtime or API-version errors.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/Scony/godot-gdscript-toolkit"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Blugart/estragon repo",
+    "r/godot and r/LocalLLaMA",
+    "Hugging Face searches for GDScript, VEX, Luau and Verilog fine-tunes",
+    "Godot and Blender MCP server repos"
+   ],
+   "gap": "No open small model for Unity C#, Unreal Blueprints or C++, shader languages, or game-engine DSLs beyond Godot with real engine-in-the-loop training; Verilog and Dafny/Verus specialists I found had broken or empty model cards."
+  },
+  {
+   "name": "Blender / bpy and 3D scripting coders",
+   "does": "Models that write Blender Python (bpy), CAD scripts or 3D scene code from a description, ideally checked by running Blender.",
+   "uses": [
+    "Procedural modelling from text",
+    "Scene edits and animation scripts",
+    "Parametric CAD parts for 3D printing"
+   ],
+   "maturity": "early",
+   "state_of_play": "For two years BlenderLLM (7.6B, Dec 2024) was the only dedicated open model and users find it knows the parts but fumbles geometry and placement. In November 2026 several new small models appeared within weeks: Maris3D (0.5B planner plus a tool-calling add-on), Spark-X2.6-4B-Blender (trained on scripts that were executed in headless Blender), WVY-Blender-5m (5M parameters) and a browser SmolLM2 model. Adjacent work covers Three.js scenes (CCORE) and parametric CAD (CadQuery, OpenSCAD). In practice most people run a general coder with an MCP server (blender-mcp, with its token-heavy tool list) rather than a dedicated model. Benchmarks and datasets such as BlendNet, BlenderBench and Qwen's BlenderWorld exist, but the newest ones target frontier models.",
+   "entries": [
+    {
+     "name": "BlenderLLM",
+     "org": "FreedomIntelligence (CUHK Shenzhen)",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "stale",
+     "does": "Qwen2.5-Coder-7B-Instruct fine-tuned on the BlendNet dataset and then self-improved, so it writes CAD-style bpy scripts that build objects from text.",
+     "good_at": "The original open Blender script model; community GGUFs (including a 3-bit one) run it on 8 GB cards.",
+     "weak_at": "Per a user test, it knows what parts a thing should have but is weak at modelling parts and placing, rotating and materialling them correctly; repo inactive since December 2024.",
+     "people_say": "On HF a user tried a three-legged stool, Roman column, pyramid of cubes, scissors and a bicycle on Blender 5.2.2: parts were right but geometry, positions and rotations were not. GitHub issues ask about generation quality and outdated benchmarks.",
+     "links": {
+      "hf": "https://huggingface.co/FreedomIntelligence/BlenderLLM",
+      "repo": "https://github.com/FreedomIntelligence/BlenderLLM",
+      "paper": "https://arxiv.org/abs/2412.14203"
+     },
+     "community_links": [
+      "https://huggingface.co/FreedomIntelligence/BlenderLLM/discussions/2",
+      "https://github.com/FreedomIntelligence/BlenderLLM/issues/2"
+     ]
+    },
+    {
+     "name": "Maris3D SLM Blender 0.5B",
+     "org": "slm4apps",
+     "kind": "neural-model",
+     "params": "0.5B (+23 MB adapter)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Qwen2.5-Coder-0.5B based planner for a Blender add-on. The model only answers in words (which things, how many, materials, positions); the app turns that into exact Blender tool calls, builds the scene, reads it back and checks it, so the model never writes numbers. Preview 0.02B model trained from scratch also published.",
+     "good_at": "Runs offline on a 4-core laptop CPU in under 1 GB; supports follow-up edits such as recolour or move; one-command installer.",
+     "weak_at": "Not a general bpy coder: limited to what the app's tools can do; full-scene success is modest per its own card; the card says the fine-tune leaves no refusal behaviour.",
+     "people_say": "Brand-new (November 2026) with no HF threads yet, and only a handful of GitHub stars.",
+     "links": {
+      "hf": "https://huggingface.co/slm4apps/Maris3D-Blender",
+      "repo": "https://github.com/slm4apps/maris3d"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Spark-X2.6-4B-Blender",
+     "org": "community (IIAJIbICH)",
+     "kind": "neural-model",
+     "params": "4.1B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Full fine-tune of a 4B base that writes Blender 5.x Python scripts for clean quad-dominant meshes: hard-surface props, furniture, products and organic base meshes. Training scripts were executed headless in Blender and kept only if they ran and produced geometry, and RL reward mixes run success, topology and fidelity.",
+     "good_at": "Engine-verified training (real Blender runs) and attention to mesh quality, not just runnable scripts; GGUF available.",
+     "weak_at": "Author-run evaluation only; weaker on prompts unlike its training distribution (the card shows a much lower success rate on one outside test set).",
+     "people_say": "No community threads yet; a few GGUF downloads in the first weeks.",
+     "links": {
+      "hf": "https://huggingface.co/IIAJIbICH/Spark-X2.6-4B-Blender",
+      "gguf": "https://huggingface.co/mradermacher/Spark-X2.6-4B-Blender-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "WVY-Blender-5m",
+     "org": "Starpower Technology",
+     "kind": "neural-model",
+     "params": "5.25M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "no licence stated on card",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A 5-million-parameter language model trained from scratch that predicts scene instructions from a plain description; a bundled builder script turns them into editable animated Blender scenes with geometry, materials, keyframes, lighting and camera. 21 MB checkpoint.",
+     "good_at": "Extremely small and fast; supports follow-up edits to an existing scene; demo renders are real Blender output.",
+     "weak_at": "Fixed vocabulary of scene instructions, not free-form bpy; no licence stated.",
+     "people_say": "Gathered over 50 likes in its first weeks; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/StarpowerTechnology/WVY-Blender-5m"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RS Blender Quick build (SmolLM2-360M)",
+     "org": "Reasoning School (researchase)",
+     "kind": "neural-model",
+     "params": "0.36B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "browser",
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "SmolLM2-360M fine-tune that runs in the browser (transformers.js) and writes a short build description which the course's Violet add-on compiles into Blender Python and runs as one undo step.",
+     "good_at": "Private, in-browser model for simple scene building from a sentence.",
+     "weak_at": "Built for one course's compiler; not a general bpy generator.",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/researchase/rs-blender-build-smollm2-360m"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3.5-4B 3D-Coder and GLB-3D-Coder",
+     "org": "CCORE",
+     "kind": "neural-model",
+     "params": "4.5B",
+     "footprint_gb": 4.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Two 4B fine-tunes of Qwen3.5-4B for Three.js scene generation. The GLB version writes a page with an Export GLB button for importing into Godot or Blender. This is adjacent to bpy, not bpy itself.",
+     "good_at": "Fast small 3D-scene coder with vision input (via the Qwen vision projector) and a published dataset of tested examples.",
+     "weak_at": "Writes JavaScript, not Blender Python; users report loops, runtime errors and token-heavy outputs.",
+     "people_say": "HF threads: Q8 GGUF falling into loops (maker suggests raising temperature to 0.6-0.9); an AK-47 prompt gave runtime errors and animation problems; requests for Gemma 4 and C# or C++ variants.",
+     "links": {
+      "hf": "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder",
+      "hf2": "https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder"
+     },
+     "community_links": [
+      "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder/discussions/21",
+      "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder/discussions/19",
+      "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder/discussions/23"
+     ]
+    },
+    {
+     "name": "Qwen2.5-Coder-7B CadQuery",
+     "org": "community (yuvit-batra)",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "apple",
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "cc-by-nc-sa-4.0 (non-commercial)",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Qwen2.5-Coder-7B LoRA tuned on an Apple M4 Max to turn part descriptions into executable CadQuery scripts that build valid solids for STEP/STL export; MLX 4-bit and GGUF builds.",
+     "good_at": "Parametric CAD output that opens in standard CAD tools; strict prompt contract.",
+     "weak_at": "Non-commercial licence; mechanical parts, not artistic Blender scenes.",
+     "people_say": "No community discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/yuvit-batra/qwen2.5-coder-7b-cadquery-gguf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenSCAD-Code Qwen3.5 Preview",
+     "org": "community (prithivMLmods)",
+     "kind": "neural-model",
+     "params": "9.7B",
+     "footprint_gb": 7.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Qwen3.5-9B experimental fine-tune for turning ideas into OpenSCAD code, trained on a 50K code-to-3D set; GGUF and NVFP4 builds.",
+     "good_at": "Text-to-parametric-3D with a mainstream base.",
+     "weak_at": "Preview quality; no engine check stated.",
+     "people_say": "No threads read.",
+     "links": {
+      "hf": "https://huggingface.co/prithivMLmods/OpenSCAD-Code-Qwen3.5-Preview"
+     },
+     "community_links": []
+    },
+    {
+     "name": "blender-mcp (ahujasid)",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Community plugin connecting Blender to any LLM through MCP so the model can create objects, set materials and run Python; the dominant way people drive Blender with models, local ones included.",
+     "good_at": "Works with any OpenAI-compatible or MCP-capable client; huge adoption (about 37k stars).",
+     "weak_at": "Many tools means large tool-schema context, which is hard on small local models.",
+     "people_say": "A leaner alternative, frugal-blender-mcp, advertises 4 tools instead of 31 and a few hundred tokens of fixed context, which targets exactly this problem.",
+     "links": {
+      "repo": "https://github.com/ahujasid/blender-mcp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Blender Lab MCP distributions (bpy-dev)",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Independent distribution of Blender Lab MCP with standalone bpy, runtime API documentation lookup and benchmarks, plus similar servers such as blenderwright (MIT, hundreds of tools).",
+     "good_at": "API-doc lookup helps small models avoid outdated bpy calls.",
+     "weak_at": "Fast-moving and fragmented; check which Blender version each supports.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/bpy-dev/blender-mcp",
+      "repo2": "https://github.com/HoldMyBeer-gg/blenderwright"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VIGA (Vision-as-Inverse-Graphics Agent)",
+     "org": "Fugtemypt123 (academic)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Research agent that writes Blender Python, renders, looks at the image and fixes scripts in a loop; ships the 27-task BlenderBench of scene-editing tasks.",
+     "good_at": "Shows the render-and-compare loop that small models need.",
+     "weak_at": "Designed around strong vision-language models; heavy for 16 GB.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/Fugtemypt123/VIGA",
+      "dataset": "https://huggingface.co/datasets/DietCoke4671/BlenderBench"
+     },
+     "community_links": []
+    },
+    {
+     "name": "fake-bpy-module",
+     "org": "community (nutti)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2017-10",
+     "status": "active",
+     "does": "Type stubs for the Blender Python API so editors and linters can complete and check bpy code without Blender installed.",
+     "good_at": "Free correctness check for generated scripts: catches renamed or removed bpy functions.",
+     "weak_at": "Stubs lag new Blender builds slightly.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/nutti/fake-bpy-module"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "slm4apps/maris3d, Starpower, researchase and IIAJIbICH on Hugging Face",
+    "FreedomIntelligence BlenderLLM and BlendNet",
+    "agmmnn/awesome-blender (AI/MCP list)",
+    "blender-mcp and Blender Lab MCP repos",
+    "r/blender and r/LocalLLaMA"
+   ],
+   "gap": "No general open bpy coder under 16 GB that is both current for Blender 4.x/5.x APIs and checked by real renders at scale; no small open model for geometry nodes or shader-node graphs; the 26B CCORE Inkling 3D coder is too big for this catalog."
+  },
+  {
+   "name": "Commit message and PR review models",
+   "does": "Writes commit messages and pull-request descriptions from a diff, and reviews changes by flagging problems or drafting review comments.",
+   "uses": [
+    "Commit-message hooks",
+    "PR summaries and automated first-pass review",
+    "Commit-quality filtering"
+   ],
+   "maturity": "early",
+   "state_of_play": "There is no widely recognised small specialist model for this job. The common setup is a CLI (opencommit, aicommits, aicommit2, lumen) or a PR action pointed at a general 7-9B local model through Ollama or LM Studio. Dedicated models are tiny hobby or research fine-tunes: Distil Labs' 0.6B TypeScript commit bot, a few Qwen and Gemma commit-message tunes, JetBrains Research and Microsoft's 2022-23 CodeT5-style baselines, and one classifier-style reviewer that outputs probabilities. User reports are consistent: local models work for short diffs, but context limits and wrong-diff messages hurt, and some users still found hosted GPT-3.5 better. Rule-based tools (commitlint, git-cliff, Semgrep, reviewdog) remain the dependable baseline. A 32B code-review fine-tune exists but does not fit 16 GB.",
+   "entries": [
+    {
+     "name": "distil-commit-bot TS (Qwen3-0.6B)",
+     "org": "Distil Labs",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "A 0.6B model distilled to write commit messages for TypeScript repositories, run locally with Ollama and a small watcher script.",
+     "good_at": "Tiny and private; designed to watch a repo and propose messages.",
+     "weak_at": "TypeScript only; small context; distilled from larger models.",
+     "people_say": "Low download counts; no community threads read.",
+     "links": {
+      "hf": "https://huggingface.co/distil-labs/distil-commit-bot-ts-Qwen3-0.6B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "git-commit-message (reasoning version)",
+     "org": "Tavernari",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "not stated on card",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "Turns a diff into a commit message and shows its reasoning first. Beta; also published through the Ollama library.",
+     "good_at": "Explains why it chose a message, in a fixed structured format.",
+     "weak_at": "Beta, unclear size and licence on the card.",
+     "people_say": "Dozens of likes on HF; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/Tavernari/git-commit-message"
+     },
+     "community_links": []
+    },
+    {
+     "name": "git-commit-message-splitter (Qwen3 4B / 14B)",
+     "org": "Tavernari",
+     "kind": "neural-model",
+     "params": "4B / 14B",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Unsloth fine-tunes of Qwen3-4B-Instruct-2507 and Qwen3-14B that, per their name, split changes into separate commits; community GGUFs exist.",
+     "good_at": "Small enough for any laptop at 4B.",
+     "weak_at": "Model cards are only Unsloth boilerplate, so the exact task format is undocumented.",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/Tavernari/git-commit-message-splitter-Qwen3-4B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "git-commit-3B",
+     "org": "community (CyrusCheungkf)",
+     "kind": "neural-model",
+     "params": "3.1B",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "qwen-research (non-commercial research licence)",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Qwen2.5-Coder-3B-Instruct fine-tuned on the CommitBench dataset to write commit messages from diffs, with a long system prompt about describing why and how.",
+     "good_at": "Uses a public benchmark dataset so results can be reproduced.",
+     "weak_at": "Non-commercial licence; no independent evaluation.",
+     "people_say": "No threads read.",
+     "links": {
+      "hf": "https://huggingface.co/CyrusCheungkf/git-commit-3B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "git-diff-to-commit (Gemma 3 270M)",
+     "org": "community (hks350d)",
+     "kind": "neural-model",
+     "params": "0.27B",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "apple",
+      "cpu"
+     ],
+     "licence": "Gemma terms of use",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Gemma-3-270M-it LoRA tuned with MLX on macOS to turn a unified git diff into a short English commit message.",
+     "good_at": "Extremely small and fast on Apple silicon.",
+     "weak_at": "Diffs are truncated to about 3,000 characters and a 2,048-token window; English only.",
+     "people_say": "No threads read.",
+     "links": {
+      "hf": "https://huggingface.co/hks350d/git-diff-to-commit-gemma-3-270m"
+     },
+     "community_links": []
+    },
+    {
+     "name": "JetBrains CMG CodeReviewer models",
+     "org": "JetBrains Research",
+     "kind": "neural-model",
+     "params": "0.2B",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-08",
+     "status": "stale",
+     "does": "Research commit-message-generation models built on CodeReviewer, with and without commit history, from JetBrains Research's work on commit message generation.",
+     "good_at": "Compact research baselines with a documented method.",
+     "weak_at": "Quality well behind current small LLMs; older training data.",
+     "people_say": "A few HF likes; no discussion.",
+     "links": {
+      "hf": "https://huggingface.co/JetBrains-Research/cmg-codereviewer-with-history"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CodeReviewer",
+     "org": "Microsoft Research",
+     "kind": "neural-model",
+     "params": "0.2B",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-07",
+     "status": "stale",
+     "does": "T5-style model pre-trained on code changes and review comments for review tasks: estimating whether a change needs comments, generating a review comment, and refining code.",
+     "good_at": "Task-specific and tiny; the standard academic code-review baseline.",
+     "weak_at": "A 2022 design; comments tend to be generic compared with instruction-tuned coders.",
+     "people_say": "Still the most-liked code-review model on HF but rarely discussed as a practical tool.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/codereviewer",
+      "paper": "https://arxiv.org/abs/2203.09095"
+     },
+     "community_links": []
+    },
+    {
+     "name": "commit-message-quality-codebert",
+     "org": "community (saridormi)",
+     "kind": "neural-model",
+     "params": "0.12B",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "CodeBERT-based classifier that rates the quality of commit messages, useful for filtering training data or linting messages.",
+     "good_at": "Tiny and fast; a rare quality judge for commit messages.",
+     "weak_at": "Classifier only; does not generate text.",
+     "people_say": "No threads read.",
+     "links": {
+      "hf": "https://huggingface.co/saridormi/commit-message-quality-codebert"
+     },
+     "community_links": []
+    },
+    {
+     "name": "d1-3B Code Review Decisions",
+     "org": "community (yannelli)",
+     "kind": "neural-model",
+     "params": "3.1B",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "other (Liquid AI d1 licence; read terms)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Liquid AI d1-3B tuned for JavaScript and TypeScript review. It reads a snippet and the task once and outputs probabilities for 13 typed questions: which of 10 review flaws are present, whether any flaw exists, the most important one and mergeability. Does not generate text.",
+     "good_at": "A different design: fast structured verdicts instead of free-text comments.",
+     "weak_at": "JS/TS only; trained on a synthetic dataset; no free-text review.",
+     "people_say": "Few downloads; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/yannelli/d1-3b-code-review-decisions"
+     },
+     "community_links": []
+    },
+    {
+     "name": "opencommit (oco)",
+     "org": "community (di-sukharev)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "CLI that writes commit messages from the staged diff; supports local models through Ollama as well as cloud APIs.",
+     "good_at": "Popular (about 7.5k stars), conventional-commit support, easy local setup.",
+     "weak_at": "Issue reports show the model sometimes writes a message unrelated to the diff, and prompt bugs affected a lot of messages.",
+     "people_say": "Issue #252: users saw commit messages about files that were not in the diff, one tracing it to the translation file being used as inspiration. Issue #66 collects rate-limit errors from cloud use.",
+     "links": {
+      "repo": "https://github.com/di-sukharev/opencommit"
+     },
+     "community_links": [
+      "https://github.com/di-sukharev/opencommit/issues/252",
+      "https://github.com/di-sukharev/opencommit/issues/66"
+     ]
+    },
+    {
+     "name": "aicommits",
+     "org": "Nutlope",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "CLI that generates commit messages; now supports Ollama, LM Studio and any OpenAI-compatible endpoint.",
+     "good_at": "Simple and widely used (about 9k stars).",
+     "weak_at": "Small local context windows limit large diffs.",
+     "people_say": "A feature thread asked for Ollama; users made it work through LM Studio and noted that most local models have short context (about 32k at best) so big diffs fail, and one said GPT-3.5 still worked a lot better than the local LLM.",
+     "links": {
+      "repo": "https://github.com/Nutlope/aicommits"
+     },
+     "community_links": [
+      "https://github.com/Nutlope/aicommits/issues/256"
+     ]
+    },
+    {
+     "name": "aicommit2",
+     "org": "community (tak-bro)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "Reactive CLI that asks several providers at once, including Ollama, for commit messages; also handles Jujutsu and YADM.",
+     "good_at": "Fan-out to local and cloud models for comparison.",
+     "weak_at": "Quality still depends on the model you choose.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/tak-bro/aicommit2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "lumen",
+     "org": "community (jnsahaj)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "CLI with diff viewer, AI commit messages and change summaries; Ollama is a supported local provider.",
+     "good_at": "Combines review reading with message generation.",
+     "weak_at": "Defaults to a general model (llama3.2 per README) not a specialist.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/jnsahaj/lumen"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PR-Agent",
+     "org": "PR-Agent project (originated at Qodo)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-07",
+     "status": "active",
+     "does": "Open-source pull-request reviewer, describer and improver that runs as a GitHub Action, CLI or app and can be pointed at different model back ends.",
+     "good_at": "Mature PR workflow (describe, review, improve) with active development.",
+     "weak_at": "Prompts are written for strong hosted models; local small models may be weak at long diffs.",
+     "people_say": "Recent pull requests focus on adding hosted model support and credential isolation, not on small local models.",
+     "links": {
+      "repo": "https://github.com/The-PR-Agent/pr-agent"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Ollama PR-review GitHub Actions (gitfox, ollama-pr-review-action)",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT / not stated",
+     "released": "2026",
+     "status": "active",
+     "does": "Small GitHub Actions that run a review of a pull request through a local Ollama model on a self-hosted runner.",
+     "good_at": "No API keys or cloud dependency.",
+     "weak_at": "Tiny projects with few stars; quality depends on the local model.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/xCaptaiN09/gitfox",
+      "repo2": "https://github.com/ray5273/ollama-pr-review-action"
+     },
+     "community_links": []
+    },
+    {
+     "name": "commitlint, Commitizen and git-cliff",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (commitlint, Commitizen) / Apache-2.0 (git-cliff)",
+     "released": "2016",
+     "status": "active",
+     "does": "Rule-based tooling for the conventional-commit convention: lint messages, guide authors with prompts, and build changelogs from commit history.",
+     "good_at": "Deterministic, instant and free; the standard baseline any model must beat.",
+     "weak_at": "Cannot write messages from a diff.",
+     "people_say": "No threads read; the biggest repos here have about 19k (commitlint) and 12k (git-cliff) stars.",
+     "links": {
+      "repo": "https://github.com/conventional-changelog/commitlint",
+      "repo2": "https://github.com/orhun/git-cliff",
+      "repo3": "https://github.com/commitizen-tools/commitizen"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Semgrep and reviewdog",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-2.1 (Semgrep) / MIT (reviewdog)",
+     "released": "2016",
+     "status": "active",
+     "does": "Static-analysis rule engine (Semgrep) and a bridge (reviewdog) that posts linter output as PR review comments: the non-neural code-review stack.",
+     "good_at": "Reproducible findings with no model; reviewdog works with any linter.",
+     "weak_at": "Only finds what rules describe; no judgment on design or intent.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/semgrep/semgrep",
+      "repo2": "https://github.com/reviewdog/reviewdog"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "JetBrains Research and Microsoft CodeBERT repos",
+    "Distil Labs on Hugging Face",
+    "CommitBench dataset and Maxscha work",
+    "opencommit, aicommits and PR-Agent issue trackers",
+    "r/LocalLLaMA"
+   ],
+   "gap": "No actively maintained open small model trained on real review comments, no evaluation people trust, and no open model for PR-description generation; the one code-review fine-tune I found (Qwen2.5-Coder-32B) is too large."
+  },
+  {
+   "name": "Small math reasoners",
+   "does": "Small models trained to solve competition and school maths step by step, often with long chains of thought, and the tools that check or replace their arithmetic.",
+   "uses": [
+    "Tutoring and homework checking",
+    "Competition-style problem solving",
+    "Reward models and verifiers for RL"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Small maths ability now comes mostly from general thinking models (Qwen3.5 at 9B and 4B, Qwen3-4B-Thinking) rather than maths-only releases. The specialist wave of 2025 left usable recipes and checkpoints: DeepScaleR and ProRL at 1.5B, Phi-4-mini-reasoning at 3.8B, Polaris-4B, OpenReasoning-Nemotron and AceReason at 7B, R1-0528-Qwen3-8B, Olmo-3-7B-Think. Most are distillations or RL runs on Qwen or DeepSeek bases and are English-centric. Practical problems people report are tokenizer and chat-template quirks, very long thinking, and 4-bit quantization damaging the end-of-thinking behaviour. Nemotron-3.5-Lightning (30B-A3B) is popular for maths but its smallest GGUF is about 19 GB, so it is left out. Exact tools (SymPy, Z3) and answer checkers (Math-Verify) remain the standard way to avoid arithmetic errors.",
+   "entries": [
+    {
+     "name": "Qwen3.5-9B (thinking)",
+     "org": "Qwen (Alibaba)",
+     "kind": "neural-model",
+     "params": "9.7B",
+     "footprint_gb": 7.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "General multimodal model with a thinking mode; the strongest all-round small model many people simply use for maths too. Q4 GGUF is under 6 GB.",
+     "good_at": "Long step-by-step reasoning plus tool calling in 6-8 GB; a base for many specialist tunes.",
+     "weak_at": "Thinking can run very long; 4-bit quantization can break the end-of-thinking behaviour; code and maths want different sampling settings.",
+     "people_say": "An HF thread claims standard 4-bit breaks thinking closure and that even 16-bit needs two incompatible presence-penalty profiles for code and for maths. Others report MTP speculative decoding nearly doubling throughput and give iGPU laptop benchmarks.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "gguf": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen3.5-9B/discussions/80",
+      "https://huggingface.co/Qwen/Qwen3.5-9B/discussions/77",
+      "https://huggingface.co/Qwen/Qwen3.5-9B/discussions/78"
+     ]
+    },
+    {
+     "name": "Qwen3.5-4B (thinking)",
+     "org": "Qwen (Alibaba)",
+     "kind": "neural-model",
+     "params": "4.7B",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Smaller sibling with the same thinking mode; Q4 is about 2.7 GB. Also available at 2B and 0.8B.",
+     "good_at": "Fits almost any laptop or 4-6 GB GPU while keeping step-by-step reasoning.",
+     "weak_at": "Long thinking traces slow it down; less reliable on olympiad-level problems than the 9B.",
+     "people_say": "Very widely downloaded (millions); a thread on the 9B repo benchmarks the 0.8B-9B ladder on an Intel Iris Xe laptop.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.5-4B",
+      "gguf": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen3.5-9B/discussions/78"
+     ]
+    },
+    {
+     "name": "Qwen3-4B-Thinking-2507",
+     "org": "Qwen (Alibaba)",
+     "kind": "neural-model",
+     "params": "4.0B",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Thinking-only update of Qwen3-4B with deeper reasoning in logic, maths, science and coding.",
+     "good_at": "Strong reasoning in 3 GB; the basis for several RL recipes such as Polaris.",
+     "weak_at": "Superseded by Qwen3.5-4B; verbose.",
+     "people_say": "Recommended as a local option alongside a cloud CLI with a free tier. The 2507 update is said to have surpassed the older 14B Qwen, though slow reasoning is a trade-off when quick answers are wanted.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507",
+      "gguf": "https://huggingface.co/unsloth/Qwen3-4B-Thinking-2507-GGUF"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45178495",
+      "https://news.ycombinator.com/item?id=44865355"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Phi-4-mini-reasoning",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "3.8B",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "3.8B model trained on synthetic reasoning-dense data and fine-tuned specifically for maths, with 128K context.",
+     "good_at": "Cleanly licensed maths specialist that fits on a phone-class device.",
+     "weak_at": "Math-focused only; unusual tokenizer without think tokens, which confuses some tools.",
+     "people_say": "HF threads: users ask why the tokenizer has no <think> tokens unlike Phi-4-reasoning, and ask for recommended sampling settings. Quantized GGUF and MLX builds are popular.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/Phi-4-mini-reasoning",
+      "gguf": "https://huggingface.co/unsloth/Phi-4-mini-reasoning-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/microsoft/Phi-4-mini-reasoning/discussions/2",
+      "https://huggingface.co/microsoft/Phi-4-mini-reasoning/discussions/1"
+     ]
+    },
+    {
+     "name": "Phi-4-reasoning (14B)",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "14.7B",
+     "footprint_gb": 10.0,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "14B reasoning model; a 4-bit build is about 9 GB.",
+     "good_at": "Wider maths and science reasoning than the mini model while still fitting 12 GB.",
+     "weak_at": "Slow on small GPUs; older than Qwen3.5.",
+     "people_say": "In one agent-style test, GPT-OSS 20B handled an ill-posed prompt better than Phi-4 Reasoning 14B. Default Ollama settings with temperature at 0 caused bad behaviour until the sampling was changed, and the phi4 reasoning build was reported to write buggy code in one test.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/Phi-4-reasoning"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44834571",
+      "https://news.ycombinator.com/item?id=44392540",
+      "https://news.ycombinator.com/item?id=43859587",
+      "https://news.ycombinator.com/item?id=44238042"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DeepScaleR-1.5B-Preview",
+     "org": "Agentica Project",
+     "kind": "neural-model",
+     "params": "1.8B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "DeepSeek-R1-Distill-Qwen-1.5B improved with reinforcement learning on maths problems, with a released recipe and datasets.",
+     "good_at": "Surprisingly capable maths for 1.5B; easy to run on CPU.",
+     "weak_at": "English-centric maths data: a user found German prompts handled badly; no tool use and no non-maths skill.",
+     "people_say": "A user calls it a 'genuinely impressive little model' that beat larger R1 distills for reasoning and speed; others ask for tool-integrated reasoning (the authors said an internal version exists), non-maths versions, and note the poor non-English handling.",
+     "links": {
+      "hf": "https://huggingface.co/agentica-org/DeepScaleR-1.5B-Preview",
+      "repo": "https://github.com/agentica-project/rllm"
+     },
+     "community_links": [
+      "https://huggingface.co/agentica-org/DeepScaleR-1.5B-Preview/discussions/16",
+      "https://huggingface.co/agentica-org/DeepScaleR-1.5B-Preview/discussions/17",
+      "https://huggingface.co/agentica-org/DeepScaleR-1.5B-Preview/discussions/19"
+     ]
+    },
+    {
+     "name": "Nemotron-Research-Reasoning-Qwen-1.5B (ProRL)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "1.8B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "R1-Distill-1.5B trained with prolonged reinforcement learning across maths, code and logic tasks; a BroRL checkpoint followed in Nov 2025.",
+     "good_at": "Generalist small reasoner that goes beyond maths.",
+     "weak_at": "Non-commercial licence.",
+     "people_say": "No thread read; community GGUFs exist.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Nemotron-Research-Reasoning-Qwen-1.5B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenReasoning-Nemotron (1.5B, 7B, 14B)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "1.5B / 7B / 14B",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Qwen2.5 models distilled with supervised fine-tuning only from DeepSeek-R1-0528 traces for maths, code and science; up to 64K output tokens.",
+     "good_at": "Clear open licence with commercial use; three sizes that fit from phones to 12 GB GPUs.",
+     "weak_at": "SFT-only (no RL), so it follows the teacher's style; the 32B sibling is out of scope.",
+     "people_say": "NVIDIA confirmed on HF that these are SFT-only; others asked for the 5M-sample training set (promised).",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/OpenReasoning-Nemotron-7B"
+     },
+     "community_links": [
+      "https://huggingface.co/nvidia/OpenReasoning-Nemotron-7B/discussions/3",
+      "https://huggingface.co/nvidia/OpenReasoning-Nemotron-7B/discussions/2"
+     ]
+    },
+    {
+     "name": "AceReason-Nemotron-1.1-7B",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "NVIDIA licence (other; read terms)",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "7B maths and code reasoner trained with a mix of SFT and reinforcement learning; datasets and eval code are published.",
+     "good_at": "Open recipe on both the SFT and RL data.",
+     "weak_at": "NVIDIA licence rather than a standard open one.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/AceReason-Nemotron-1.1-7B",
+      "paper": "https://arxiv.org/abs/2506.13284"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepSeek-R1-0528-Qwen3-8B",
+     "org": "DeepSeek",
+     "kind": "neural-model",
+     "params": "8.2B",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Qwen3-8B post-trained on traces from the large R1-0528 model; one of the most downloaded small reasoners.",
+     "good_at": "Popular, MIT, easy to run via Unsloth, LM Studio and MLX builds.",
+     "weak_at": "Long thinking; superseded by Qwen3.5-class models for many tasks.",
+     "people_say": "Praised as the best small local model for programming in one comparison, and described as quite comparable to much larger models in real-world use. Slower than smaller models on simple factual questions, and often confused with the full R1 model in app listings.",
+     "links": {
+      "hf": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44499376",
+      "https://news.ycombinator.com/item?id=44136132",
+      "https://news.ycombinator.com/item?id=44805481",
+      "https://news.ycombinator.com/item?id=46280774"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Polaris-4B-Preview",
+     "org": "POLARIS Project",
+     "kind": "neural-model",
+     "params": "4.0B",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "stale",
+     "does": "Qwen3-4B post-trained with a scaled reinforcement-learning recipe aimed at advanced maths reasoning.",
+     "good_at": "Open recipe for training your own small reasoner.",
+     "weak_at": "Preview release; overtaken by Qwen3.5.",
+     "people_say": "Over 140 likes; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/POLARIS-Project/Polaris-4B-Preview",
+      "repo": "https://github.com/ChenxinAn-fdu/POLARIS"
+     },
+     "community_links": []
+    },
+    {
+     "name": "JustRL-DeepSeek-1.5B",
+     "org": "THUNLP",
+     "kind": "neural-model",
+     "params": "1.8B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "R1-Distill-1.5B trained with a deliberately simple single-stage RL recipe as a counterpoint to complicated pipelines.",
+     "good_at": "Minimal, reproducible recipe.",
+     "weak_at": "Research artefact; maths-only.",
+     "people_say": "The simple recipe is praised, but people trying to reproduce it report training metrics that do not match the paper. One notes the entropy metric may be wrong under verl 0.9.",
+     "links": {
+      "hf": "https://huggingface.co/hbx/JustRL-DeepSeek-1.5B",
+      "repo": "https://github.com/thunlp/JustRL"
+     },
+     "community_links": [
+      "https://github.com/thunlp/JustRL/issues/3",
+      "https://github.com/thunlp/JustRL/issues/4",
+      "https://github.com/thunlp/JustRL/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Olmo-3-7B-Think",
+     "org": "Allen Institute for AI",
+     "kind": "neural-model",
+     "params": "7.3B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "maintained",
+     "does": "Fully open 7B reasoning model: data, code and checkpoints are released.",
+     "good_at": "Most transparent small reasoner; trained on open Dolma 3/Dolci data.",
+     "weak_at": "Less specialised for maths than the dedicated recipes.",
+     "people_say": "Users who ran it in LM Studio report that its thinking output can wander off-topic. Its fully open release is the main point discussed, and one team fine-tuned it on an ethics dataset.",
+     "links": {
+      "hf": "https://huggingface.co/allenai/Olmo-3-7B-Think"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46003372",
+      "https://news.ycombinator.com/item?id=46569210"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MiMo-7B-RL",
+     "org": "Xiaomi",
+     "kind": "neural-model",
+     "params": "7.8B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "stale",
+     "does": "7B model trained from scratch for reasoning with RL on maths and code.",
+     "good_at": "MIT-licensed from-scratch reasoning base.",
+     "weak_at": "Older; superseded by newer 4-9B models.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/XiaomiMiMo/MiMo-7B-RL"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Fathom-R1-14B",
+     "org": "Fractal AI Research",
+     "kind": "neural-model",
+     "params": "14.8B",
+     "footprint_gb": 10.0,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-05",
+     "status": "stale",
+     "does": "R1-Distill-14B tuned for competition maths under a 16K context, advertised as a very low-cost training recipe.",
+     "good_at": "Maths-focused 14B that fits 12 GB at 4-bit.",
+     "weak_at": "Short context by design; older.",
+     "people_say": "Over 280 likes; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/FractalAIResearch/Fathom-R1-14B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Intern-S1-mini",
+     "org": "InternLM (Shanghai AI Lab)",
+     "kind": "neural-model",
+     "params": "8.5B",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Science-oriented multimodal reasoning model (chemistry, materials, maths) at 8B.",
+     "good_at": "Handles science figures and formulas as well as text.",
+     "weak_at": "Not a pure maths model.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/internlm/Intern-S1-mini"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen2.5-Math 1.5B Instruct",
+     "org": "Qwen (Alibaba)",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "superseded",
+     "does": "Maths-only 1.5B model with chain-of-thought and tool-integrated reasoning (it can call Python).",
+     "good_at": "Tool-integrated reasoning avoids arithmetic slips.",
+     "weak_at": "Superseded by the reasoning-trained small models above.",
+     "people_say": "A DeepScaleR user asked for TIR 'like Qwen2.5-Math-Instruct' because it avoids arithmetic errors.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen2.5-Math-1.5B-Instruct"
+     },
+     "community_links": [
+      "https://huggingface.co/agentica-org/DeepScaleR-1.5B-Preview/discussions/19"
+     ]
+    },
+    {
+     "name": "Qwen2.5-Math-PRM-7B",
+     "org": "Qwen (Alibaba)",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Qwen licence (other; read terms)",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Process reward model that scores each step of a maths solution, used to pick better samples or train reasoners.",
+     "good_at": "Step-level verification rather than whole-answer checking.",
+     "weak_at": "Needs a separate generator; Qwen2.5-Math format.",
+     "people_say": "Large download count (hundreds of thousands) shows it is a common building block.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen2.5-Math-PRM-7B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mathstral-7B and DeepSeekMath-7B",
+     "org": "Mistral AI / DeepSeek",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (Mathstral) / DeepSeek licence (DeepSeekMath)",
+     "released": "2024-02",
+     "status": "superseded",
+     "does": "First-generation open 7B maths models (DeepSeekMath Feb 2024, Mathstral July 2024).",
+     "good_at": "Historic baselines still found in older tutorials.",
+     "weak_at": "Outclassed by current reasoning-trained models.",
+     "people_say": "No recent threads; still widely mirrored as GGUF.",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Mathstral-7B-v0.1",
+      "hf2": "https://huggingface.co/deepseek-ai/deepseek-math-7b-rl"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SymPy",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2010-04",
+     "status": "active",
+     "does": "Pure-Python computer algebra: exact symbolic solving, calculus, linear algebra and equation manipulation.",
+     "good_at": "Exact answers, no hallucination; the standard tool a math model should call instead of doing arithmetic itself.",
+     "weak_at": "Cannot read word problems or choose a strategy.",
+     "people_say": "Cited by users as the cure for small-model arithmetic errors (requests for tool-integrated reasoning in the DeepScaleR threads).",
+     "links": {
+      "repo": "https://github.com/sympy/sympy"
+     },
+     "community_links": [
+      "https://huggingface.co/agentica-org/DeepScaleR-1.5B-Preview/discussions/19"
+     ]
+    },
+    {
+     "name": "Z3 SMT solver",
+     "org": "Microsoft Research",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2015-03",
+     "status": "active",
+     "does": "Satisfiability-modulo-theories solver that proves or refutes arithmetic, logic and constraint statements.",
+     "good_at": "Decisive on integer/real arithmetic and discrete puzzles.",
+     "weak_at": "Needs the problem formalised first; undecidable cases time out.",
+     "people_say": "No thread read; commonly paired with LLMs that translate a word problem into constraints.",
+     "links": {
+      "repo": "https://github.com/Z3Prover/z3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Math-Verify",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Python library that checks whether a model's final math answer equals the reference, handling different notations.",
+     "good_at": "Reliable answer checking for evaluation and RL rewards.",
+     "weak_at": "Checks the final answer, not the reasoning.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/huggingface/Math-Verify"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenMath-Nemotron (1.5B, 7B, 14B)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "1.5B / 7.6B / 14.8B",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Qwen2.5-Math fine-tunes trained on NVIDIA's OpenMathReasoning set, with chain-of-thought and tool-integrated (Python) modes; a 14B Kaggle variant was built for the AIMO competition.",
+     "good_at": "Competition maths with optional code execution; permissive licence.",
+     "weak_at": "Maths only; long outputs; superseded by the OpenReasoning-Nemotron line for new work.",
+     "people_say": "Little forum discussion; the Kaggle 14B variant is mentioned in AIMO write-ups.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/OpenMath-Nemotron-7B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Skywork-OR1 (Math-7B, 7B)",
+     "org": "Skywork (Kunlun)",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "apple"
+     ],
+     "licence": "unconfirmed (card metadata empty; check the repo)",
+     "released": "2025-05",
+     "status": "stale",
+     "does": "RL-trained reasoning models from DeepSeek-R1-Distill-Qwen, aimed at maths and code, with open training data and code.",
+     "good_at": "Maths and code reasoning at 7B with an open RL recipe.",
+     "weak_at": "Licence not stated in metadata; long outputs; overtaken by Qwen3 thinking models.",
+     "people_say": "A user posted an M1 Max test on the card; otherwise sparse discussion.",
+     "links": {
+      "hf": "https://huggingface.co/Skywork/Skywork-OR1-7B"
+     },
+     "community_links": [
+      "https://huggingface.co/Skywork/Skywork-OR1-7B/discussions/1"
+     ]
+    },
+    {
+     "name": "Light-R1-14B-DS",
+     "org": "Qihoo 360",
+     "kind": "neural-model",
+     "params": "14.8B",
+     "footprint_gb": 9.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "stale",
+     "does": "DeepSeek-R1-Distill-Qwen-14B further trained with a curriculum of SFT, DPO and RL on maths; released with data and code.",
+     "good_at": "Competition maths at 14B on a single 16 GB card at 4-bit.",
+     "weak_at": "Maths-specific; long reasoning chains; ageing.",
+     "people_say": "Liked on HF (dozens of likes) but little thread discussion.",
+     "links": {
+      "hf": "https://huggingface.co/qihoo360/Light-R1-14B-DS"
+     },
+     "community_links": []
+    },
+    {
+     "name": "rStar2-Agent 14B",
+     "org": "Microsoft Research (weights by community reproducers)",
+     "kind": "neural-model",
+     "params": "14.8B",
+     "footprint_gb": 9.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-08",
+     "status": "research-only",
+     "does": "14B model trained with agentic RL to write and run Python while reasoning about maths; the HF repo is a reproduction release, not an official Microsoft upload.",
+     "good_at": "Tool-using maths reasoning; shorter chains than plain thinking models.",
+     "weak_at": "Needs a Python sandbox in the loop; unofficial weights; little tooling.",
+     "people_say": "Few likes and almost no discussion; treat as a research artefact.",
+     "links": {
+      "hf": "https://huggingface.co/rstar2-reproduce/rStar2-Agent-14B",
+      "paper": "https://arxiv.org/abs/2508.20722"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Magistral Small 2509 (24B)",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "24B (with vision)",
+     "footprint_gb": 14.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Mistral's open reasoning model built on Mistral Small; fits 16 GB only at around 4-bit with a short context.",
+     "good_at": "Multilingual reasoning with a visible thinking trace; Apache licence; official and Unsloth GGUFs.",
+     "weak_at": "Tight fit in 16 GB; a vLLM example bug left the answer unset; not maths-only.",
+     "people_say": "HF threads cover a vLLM inference bug and wanting JSON-schema enforcement; widely downloaded in GGUF.",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Magistral-Small-2509"
+     },
+     "community_links": [
+      "https://huggingface.co/mistralai/Magistral-Small-2509/discussions/9",
+      "https://huggingface.co/mistralai/Magistral-Small-2509/discussions/8"
+     ]
+    },
+    {
+     "name": "Ministral 3 14B and 8B Reasoning",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "8B / 14B",
+     "footprint_gb": 9.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Reasoning variants of the Ministral 3 dense family; 14B at 4-bit about 9-10 GB.",
+     "good_at": "Thinking mode with a permissive licence and vision input.",
+     "weak_at": "Newer, less independent testing on maths than Qwen3.5 thinking models.",
+     "people_say": "One user runs the Ministral 3 14B reasoning model on a MacBook alongside Qwen3 8B, and uses a Ministral variant as the default on an RTX 3090 rig.",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Ministral-3-14B-Reasoning-2512"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46861755"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NVIDIA Nemotron Nano 9B v2",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "8.9B",
+     "footprint_gb": 6.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "NVIDIA Open Model License (commercial use allowed, custom terms)",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Hybrid Mamba-Transformer 9B with a switchable reasoning mode and long context at low memory use; native in recent transformers and llama.cpp.",
+     "good_at": "Reasoning and tool use with a small KV cache thanks to Mamba layers; good for long inputs on 16 GB.",
+     "weak_at": "Custom NVIDIA licence rather than Apache; hybrid architecture needed engine support at launch.",
+     "people_say": "Very heavily downloaded; the card's recent threads are about vLLM tool parsers and dropping remote code.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2"
+     },
+     "community_links": [
+      "https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2/discussions/40"
+     ]
+    }
+   ],
+   "watch": [
+    "Qwen, NVIDIA, Microsoft, Agentica and Allen AI orgs on Hugging Face",
+    "Unsloth GGUF repos for template fixes",
+    "r/LocalLLaMA",
+    "MathArena (for discovering models; scores not copied here)"
+   ],
+   "gap": "No new small maths-only model from 2026 that clearly beats general 4-9B thinking models; no open small model that reliably writes natural-language proofs; multilingual maths is weak."
+  },
+  {
+   "name": "Tiny recursive puzzle solvers",
+   "does": "Very small neural networks, often under 30M parameters, that solve logic puzzles like Sudoku, mazes and ARC grids by repeatedly refining an answer in a loop.",
+   "uses": [
+    "Puzzle and reasoning research",
+    "ARC Prize experiments",
+    "Learning how iterative reasoning works on a single GPU"
+   ],
+   "maturity": "research-only",
+   "state_of_play": "HRM (27M, mid 2025) and TRM (7M, Oct 2025) showed that tiny networks trained from scratch on a single task family can beat large language models on Sudoku, mazes and ARC, which made the idea very popular. ARC Prize ran its own HRM analysis, and a December 2025 paper on the TRM checkpoint (arXiv 2512.11847) concludes the ARC result comes from task-specific conditioning and heavy test-time compute rather than deep internal reasoning; GitHub issues also question parameter counting and train/test overlap. In 2026 independent projects pushed further, such as the looped mdlARC transformers and the NVARC competition recipe, and an April 2026 paper (arXiv 2604.18839) proposes a diffusion-style variant. Exact solvers (Z3, CP-SAT, SAT) remain far faster and perfect for Sudoku. Everything here is research-grade; no product or standard library exists.",
+   "entries": [
+    {
+     "name": "TRM (Tiny Recursive Model)",
+     "org": "Samsung SAIL Montreal",
+     "kind": "neural-model",
+     "params": "7M",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "A tiny network (about 7M parameters for Sudoku and maze) that recursively refines its own answer and a latent state, instead of generating text. Trained per task from scratch.",
+     "good_at": "Solves hard Sudoku, mazes and many ARC puzzles with a model small enough to train and run on one GPU.",
+     "weak_at": "Each model is task-specific; the ARC version relies on per-puzzle embeddings and heavy test-time augmentation, so it does not generalise like an LLM. Repo is temporarily read-only.",
+     "people_say": "GitHub issues raise the question that the 7M figure excludes a very large puzzle-embedding table for ARC (about 435M if counted), ask how it handles unseen puzzles, and discuss an overlap of train and test puzzles that the author says comes from how ARC splits tasks. People praise the simplicity versus HRM.",
+     "links": {
+      "repo": "https://github.com/SamsungSAILMontreal/TinyRecursiveModels",
+      "paper": "https://arxiv.org/abs/2510.04871"
+     },
+     "community_links": [
+      "https://github.com/SamsungSAILMontreal/TinyRecursiveModels/issues/18",
+      "https://github.com/SamsungSAILMontreal/TinyRecursiveModels/issues/15"
+     ]
+    },
+    {
+     "name": "HRM (Hierarchical Reasoning Model)",
+     "org": "Sapient Intelligence",
+     "kind": "neural-model",
+     "params": "27M",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "superseded",
+     "does": "27M-parameter model with a fast low-level and slow high-level recurrent module, trained on Sudoku-Extreme, maze and ARC; checkpoints published.",
+     "good_at": "Sparked the tiny-reasoner trend; checkpoints for Sudoku and ARC-2 exist.",
+     "weak_at": "Hard to reproduce: FlashAttention version and adam-atan2 build problems; ARC Prize built an analysis repo to replicate it and probe what drives the ARC results.",
+     "people_say": "Issues are dominated by install failures (adam_atan2_backend missing) and reproduction on A100 vs H100, with one user fixing it by downgrading flash-attn. The ARC Prize team published an analysis repo that reproduced and dissected the results.",
+     "links": {
+      "repo": "https://github.com/sapientinc/HRM",
+      "hf": "https://huggingface.co/sapientinc/HRM-checkpoint-sudoku-extreme",
+      "paper": "https://arxiv.org/abs/2506.21734"
+     },
+     "community_links": [
+      "https://github.com/sapientinc/HRM/issues/82",
+      "https://github.com/arcprize/hierarchical-reasoning-model-analysis"
+     ]
+    },
+    {
+     "name": "looped mdlARC",
+     "org": "community (mvakde)",
+     "kind": "neural-model",
+     "params": "1M-100M",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT-0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Small transformers trained only on ARC puzzles with no pretrained language model; the 2026 version loops its weights. Earlier versions (28M, 75M) are tagged in the repo.",
+     "good_at": "Reports strong ARC results from tiny models trained for a few dollars, with a public data-efficiency study.",
+     "weak_at": "Trained per benchmark; claims are the author's own and measured on Kaggle's limited-compute setup.",
+     "people_say": "Users who tried to reproduce it found the repo's reported score close, but reported much weaker results on ARC v2. Others asked for the dataset generation code and a license file.",
+     "links": {
+      "repo": "https://github.com/mvakde/mdlARC",
+      "home": "https://mvakde.github.io/blog/looped-mdlarc/"
+     },
+     "community_links": [
+      "https://github.com/mvakde/mdlARC/issues/14",
+      "https://github.com/mvakde/mdlARC/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NVARC (ARC Prize 2025 solution)",
+     "org": "NVIDIA Kaggle Grandmasters (Sorokin, Puget)",
+     "kind": "neural-model",
+     "params": "4B (plus TRM)",
+     "footprint_gb": 12.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "no licence stated",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "Competition solution combining a Qwen3-4B model with test-time training, an improved ARC Prize 2024-winner pipeline, an improved TRM and 103K synthetic puzzles. Released as code plus Kaggle datasets.",
+     "good_at": "Open recipe from a competition winner that fits 4 small GPUs; synthetic data pipeline is reusable.",
+     "weak_at": "Training and test-time adaptation need real GPUs; tuned to ARC-AGI-2.",
+     "people_say": "No threads read; the mdlARC README refers to it as the previous year's winner.",
+     "links": {
+      "repo": "https://github.com/1ytic/NVARC"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "tiny-recursive-model (lucidrains)",
+     "org": "community (lucidrains)",
+     "kind": "library",
+     "params": "7M-class",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "Clean unofficial PyTorch implementation of TRM for those who find the official repo hard to use.",
+     "good_at": "Readable reference code.",
+     "weak_at": "Unofficial; check against the paper.",
+     "people_say": "Practitioners cite the Tiny Recursive Model as a sign that small recursive networks can improve performance on puzzle tasks. Users of this PyTorch port have asked about reimplementing a follow-up paper and about how to shape the y and z tensors in the forward pass.",
+     "links": {
+      "repo": "https://github.com/lucidrains/tiny-recursive-model"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45774235",
+      "https://news.ycombinator.com/item?id=48338183",
+      "https://github.com/lucidrains/tiny-recursive-model/issues/4",
+      "https://github.com/lucidrains/tiny-recursive-model/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "nano-trm and other TRM re-implementations",
+     "org": "community",
+     "kind": "library",
+     "params": "7M-class",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT / Apache-2.0",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "Further independent TRM re-implementations, for example nano-trm (olivkoch) and a reproduction repo (pramodith).",
+     "good_at": "Useful for learning and for verifying the paper's claims.",
+     "weak_at": "Quality varies.",
+     "people_say": "The official repo's 'from scratch implementation' issue (16 comments) shows steady demand for these.",
+     "links": {
+      "repo": "https://github.com/olivkoch/nano-trm",
+      "repo2": "https://github.com/pramodith/tiny-recursion-models"
+     },
+     "community_links": [
+      "https://github.com/SamsungSAILMontreal/TinyRecursiveModels/issues/18"
+     ]
+    },
+    {
+     "name": "MLX ports of TRM and HRM",
+     "org": "community",
+     "kind": "library",
+     "params": "7M-27M",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "MIT / not stated",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "MLX implementations of TRM (mlx-trm) and HRM (hrm-mlx) for Apple silicon.",
+     "good_at": "Train and run tiny reasoners on a Mac without CUDA or the flash-attn build issues.",
+     "weak_at": "Smaller communities and less testing.",
+     "people_say": "HRM's GPU install problems make Apple ports an attractive route; no threads read.",
+     "links": {
+      "repo": "https://github.com/stockeh/mlx-trm",
+      "repo2": "https://github.com/kmkofficial/hrm-mlx"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Published TRM / HRM checkpoints",
+     "org": "ARC Prize, Sapient, alphaXiv, community",
+     "kind": "neural-model",
+     "params": "7M-27M",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "mixed (see each repo)",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "Pretrained weights on HF for Sudoku-Extreme, maze and ARC, including ARC Prize's verification checkpoint for TRM and Sapient's HRM checkpoints.",
+     "good_at": "Lets you try the models without weeks of training.",
+     "weak_at": "Checkpoints are task-specific.",
+     "people_say": "The ARC Prize verification checkpoint is the one researchers used to analyse TRM (see the paper analyses of the ARC checkpoint).",
+     "links": {
+      "hf": "https://huggingface.co/arcprize/trm_arc_prize_verification",
+      "hf2": "https://huggingface.co/alphaXiv/trm-model-sudoku"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CGAR (curriculum-guided adaptive recursion)",
+     "org": "community (Kaleemullahqasim)",
+     "kind": "neural-model",
+     "params": "7M-class",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Training method (curriculum-guided adaptive recursion) that the repo says makes training of tiny recursive models faster.",
+     "good_at": "Aims to cut the compute cost of reproducing TRM-style results.",
+     "weak_at": "Small community; one author.",
+     "people_say": "No threads found.",
+     "links": {
+      "repo": "https://github.com/Kaleemullahqasim/CGAR",
+      "hf": "https://huggingface.co/Kaleemullah/trm-cgar-sudoku"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Z3 and OR-Tools CP-SAT",
+     "org": "Microsoft Research / Google",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (Z3) / Apache-2.0 (OR-Tools)",
+     "released": "2015",
+     "status": "active",
+     "does": "General constraint and SMT solvers that solve Sudoku and many logic puzzles exactly in milliseconds on a CPU.",
+     "good_at": "Exact and instant for Sudoku, scheduling and constraint puzzles, with no training.",
+     "weak_at": "You have to write the rules; useless on ARC-style perception puzzles with no formal rules.",
+     "people_say": "No thread read; frequently cited as the sanity check for neural Sudoku claims.",
+     "links": {
+      "repo": "https://github.com/Z3Prover/z3",
+      "repo2": "https://github.com/google/or-tools"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PySAT and CaDiCaL",
+     "org": "community / Armin Biere",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (both)",
+     "released": "2016",
+     "status": "active",
+     "does": "SAT solver toolkit (PySAT) and the state-of-the-art CaDiCaL solver for puzzle and logic problems encoded as Boolean clauses.",
+     "good_at": "Fast, proofable solving.",
+     "weak_at": "Encoding effort.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/pysathq/pysat",
+      "repo2": "https://github.com/arminbiere/cadical"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ARC-DSL and re-arc",
+     "org": "community (Michael Hodel)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "A hand-written domain-specific language for ARC transformations and generators that create unlimited new ARC-like tasks; the basis for program-search and synthetic-data approaches.",
+     "good_at": "Symbolic route to ARC and a source of training data for neural models.",
+     "weak_at": "Search space explodes; requires writing or learning programs per task.",
+     "people_say": "No thread read; the NVARC and mdlARC projects use synthetic-puzzle data in the same spirit.",
+     "links": {
+      "repo": "https://github.com/michaelhodel/arc-dsl",
+      "repo2": "https://github.com/michaelhodel/re-arc"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "SamsungSAILMontreal/TinyRecursiveModels and sapientinc/HRM issues",
+    "ARC Prize leaderboard and blog",
+    "mvakde/mdlARC and 1ytic/NVARC",
+    "arXiv search for 'tiny recursive' and 'looped transformer'",
+    "r/MachineLearning"
+   ],
+   "gap": "No tiny recursive model that generalises across puzzle families without per-task training; no maintained general-purpose library or inference package; ARC-AGI-3 (interactive) solvers I found rely on frontier multimodal models and so are excluded."
+  },
+  {
+   "name": "Theorem proving (Lean 4)",
+   "does": "Writes or suggests formal proofs in Lean 4 that the Lean compiler can check, either whole proofs from a statement or one tactic at a time.",
+   "uses": [
+    "Formal verification of maths and code",
+    "Autoformalizing problem statements",
+    "Proof search and proof golfing inside Lean editors"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Open 7-8B provers matured quickly: DeepSeek-Prover-V2-7B, Kimina distills (8B down to 0.6B), Goedel-Prover-V2-8B, BFS-Prover-V2-7B and StepFun-Prover, then in 2026 OProver-8B (retrieval plus compiler-feedback rounds), Pythagoras-4B and Goedel-Code-Prover-8B (verifying code). Mistral's Leanstral (119B-A6B, Apache-2.0, March and July 2026) is open but far too large for 16 GB. Almost all models target competition-style statements (MiniF2F-like), likely with test contamination, and pin older Lean or Mathlib versions. Practitioners on the Lean Zulip say Lean-specific models are of limited practical use today and prefer general coding models plus a compile-and-retry loop; tools like LLMLean and Lean Copilot wrap that. Classical automation (simp, omega, Aesop) remains the first thing to try.",
+   "entries": [
+    {
+     "name": "Goedel-Prover-V2 8B",
+     "org": "Goedel-LM (Princeton and collaborators)",
+     "kind": "neural-model",
+     "params": "8.2B",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Qwen3-8B-Base trained with expert iteration and compiler-feedback self-correction to write whole Lean 4 proofs from a formal statement. A 32B sibling exists but is out of scope.",
+     "good_at": "Strong competition-style formal proofs; Q4 GGUF is about 5 GB.",
+     "weak_at": "Pinned to an older Lean/Mathlib setup (Lean 4.9 in the repo); weak on theorems outside competition style; training data overlap with MiniF2F is likely.",
+     "people_say": "On the Lean Zulip a user ran it locally: it proved a sequence-constancy theorem, but failed on set-extensionality and a list isSuffixOf theorem. HF threads are only card edits.",
+     "links": {
+      "hf": "https://huggingface.co/Goedel-LM/Goedel-Prover-V2-8B",
+      "gguf": "https://huggingface.co/mradermacher/Goedel-Prover-V2-8B-GGUF",
+      "repo": "https://github.com/Goedel-LM/Goedel-Prover-V2"
+     },
+     "community_links": [
+      "https://leanprover-community.github.io/archive/stream/219941-Machine-Learning-for-Theorem-Proving/topic/great.208b.20models.20for.20generating.20lean.20proofs.3F.html"
+     ]
+    },
+    {
+     "name": "Goedel-Code-Prover 8B",
+     "org": "Goedel-LM",
+     "kind": "neural-model",
+     "params": "8.2B",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Qwen3-8B model for verifying code in Lean 4: it splits a verification goal into lemmas, proves each in an edit-compile-fix loop with the Lean compiler, and assembles them. Trained with reinforcement learning against online Lean verification.",
+     "good_at": "A rare open small model for proving code correct, not just maths.",
+     "weak_at": "Needs the surrounding hierarchical search harness; evaluated on only a few benchmarks.",
+     "people_say": "Low downloads so far; no forum threads found.",
+     "links": {
+      "hf": "https://huggingface.co/Goedel-LM/Goedel-Code-Prover-8B",
+      "repo": "https://github.com/goedelcodeprover/Goedel-Code-Prover",
+      "paper": "https://arxiv.org/abs/2603.19329"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kimina-Prover-Distill 8B",
+     "org": "Project Numina and Kimi (Moonshot)",
+     "kind": "neural-model",
+     "params": "8.2B",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Qwen3-8B distilled from the large Kimina-Prover into a thinking-style whole-proof model.",
+     "good_at": "Good proofs at 8B with a reasoning trace.",
+     "weak_at": "Distillation dataset not released; competition-math focused.",
+     "people_say": "An HF thread asks whether the distillation dataset will be released; no answer found.",
+     "links": {
+      "hf": "https://huggingface.co/project-numina/Kimina-Prover-Distill-8B"
+     },
+     "community_links": [
+      "https://huggingface.co/project-numina/Kimina-Prover-Distill-1.7B/discussions/1"
+     ]
+    },
+    {
+     "name": "Kimina-Prover 1.7B and 0.6B (Distill and RL)",
+     "org": "Project Numina and Kimi (Moonshot)",
+     "kind": "neural-model",
+     "params": "1.7B / 0.6B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "The smallest open Lean 4 whole-proof models, available as distilled and RL-tuned checkpoints on Qwen3 bases.",
+     "good_at": "Run on a CPU or phone; a cheap way to sample many proof attempts.",
+     "weak_at": "Much weaker on hard theorems than the 7-8B models.",
+     "people_say": "Same thread asking for the distillation dataset; otherwise quiet.",
+     "links": {
+      "hf": "https://huggingface.co/project-numina/Kimina-Prover-Distill-1.7B",
+      "hf2": "https://huggingface.co/project-numina/Kimina-Prover-RL-0.6B"
+     },
+     "community_links": [
+      "https://huggingface.co/project-numina/Kimina-Prover-Distill-1.7B/discussions/1"
+     ]
+    },
+    {
+     "name": "DeepSeek-Prover-V2 7B",
+     "org": "DeepSeek",
+     "kind": "neural-model",
+     "params": "6.9B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "DeepSeek model licence (card metadata blank; see repo)",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "7B model built on DeepSeek-Prover-V1.5-Base, trained with recursive subgoal decomposition data from the 671B model, writing whole Lean 4 proofs.",
+     "good_at": "Widely mirrored with GGUF and MLX builds; the default small prover for many people.",
+     "weak_at": "Chat template had a tool-calling crash bug; mostly competition-style problems.",
+     "people_say": "HF threads: users ask whether the 7B is a distillation of the 671B, and a PR fixes a chat-template crash that would break tool-calling users.",
+     "links": {
+      "hf": "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V2-7B",
+      "repo": "https://github.com/deepseek-ai/DeepSeek-Prover-V2"
+     },
+     "community_links": [
+      "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V2-7B/discussions/3",
+      "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V2-7B/discussions/6"
+     ]
+    },
+    {
+     "name": "DeepSeek-Prover-V1.5-RL (7B)",
+     "org": "DeepSeek",
+     "kind": "neural-model",
+     "params": "6.9B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "DeepSeek model licence",
+     "released": "2024-08",
+     "status": "superseded",
+     "does": "Earlier 7B prover with proof-assistant feedback RL and a tree-search variant.",
+     "good_at": "Historic baseline; many tutorials use it.",
+     "weak_at": "Outclassed by V2 and later models.",
+     "people_say": "No recent threads.",
+     "links": {
+      "hf": "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1.5-RL"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BFS-Prover-V2 7B",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "Tactic-by-tactic prover for Lean 4 meant to be used with best-first tree search, in 7B (and a 32B sibling).",
+     "good_at": "Step-level proving fits interactive and search-based workflows better than whole-proof models.",
+     "weak_at": "Needs a search harness; V1-7B is the earlier version.",
+     "people_say": "No threads of substance.",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance-Seed/BFS-Prover-V2-7B",
+      "repo": "https://github.com/ByteDance-Seed/BFS-Prover-V2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "StepFun-Prover-Preview 7B",
+     "org": "StepFun",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "stale",
+     "does": "Prover trained with tool-integrated reasoning: it interacts with a Lean environment during generation.",
+     "good_at": "Early example of interleaving proof attempts with compiler feedback.",
+     "weak_at": "Preview release; superseded by later agentic provers.",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/stepfun-ai/StepFun-Prover-Preview-7B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OProver 8B",
+     "org": "m-a-p (Multimodal Art Projection)",
+     "kind": "neural-model",
+     "params": "8.2B",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Agentic whole-proof prover: it retrieves compiler-verified proofs from memory, writes an attempt, runs the Lean compiler and revises on failure over several rounds; the same loop is used in training. 32B sibling also exists.",
+     "good_at": "Reported by its authors to beat much larger earlier provers; retrieval plus compiler feedback is built into the model.",
+     "weak_at": "Needs the surrounding loop and a memory of proofs; authors' own evaluation only.",
+     "people_say": "Early days (hundreds of downloads); no independent reports yet.",
+     "links": {
+      "hf": "https://huggingface.co/m-a-p/OProver-8B",
+      "gguf": "https://huggingface.co/mradermacher/OProver-8B-GGUF",
+      "paper": "https://arxiv.org/abs/2605.17283"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pythagoras-Prover 4B",
+     "org": "Pythagoras-LM",
+     "kind": "neural-model",
+     "params": "4.4B",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Qwen3-4B-based family of compute-efficient Lean provers; a diffusion variant and a 32B sibling exist.",
+     "good_at": "Authors claim it beats far larger earlier provers while fitting 4-6 GB GPUs; GGUF available.",
+     "weak_at": "Claims are the authors' own; paper link on the card is still a placeholder.",
+     "people_say": "A Lean-focused web search surfaces it as a notable small prover; no independent threads yet.",
+     "links": {
+      "hf": "https://huggingface.co/Pythagoras-LM/Pythagoras-Prover-4B",
+      "gguf": "https://huggingface.co/tinyopsec/Pythagoras-Prover-4B-GGUF",
+      "repo": "https://github.com/Pythagoras-LM/Pythagoras-Prover"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Leanabell-Prover-V2 7B",
+     "org": "stoney0062",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "stale",
+     "does": "Prover continued from Kimina or DeepSeek bases using post-training with verifier feedback; community GGUFs exist.",
+     "good_at": "Open training approach based on verifier feedback.",
+     "weak_at": "Few downloads and no maintenance signal.",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/stoney0062/Leanabell-Prover-V2-KM"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kimina-Autoformalizer 7B",
+     "org": "Project Numina",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Turns natural-language problem statements into Lean 4 theorem statements, the step before proving.",
+     "good_at": "Open autoformalizer to produce training or evaluation problems.",
+     "weak_at": "Statements may compile yet differ in meaning from the original; human review needed.",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/project-numina/Kimina-Autoformalizer-7B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DaVinci-Prover-8B-midtrain",
+     "org": "davinci-prover",
+     "kind": "neural-model",
+     "params": "8.2B",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Continued-pretraining checkpoint of Qwen3-8B-Base on a 33B-token Lean-focused mix with 32K sequences; a fine-tuned 9B SFT checkpoint is also listed.",
+     "good_at": "A base to build your own prover on.",
+     "weak_at": "Intermediate checkpoint, not a ready prover; sparse card.",
+     "people_say": "No threads yet.",
+     "links": {
+      "hf": "https://huggingface.co/davinci-prover/davinci-prover-8B-midtrain"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Aletheia-Prover-0.5B",
+     "org": "Moissanite Labs (Foundation-0)",
+     "kind": "neural-model",
+     "params": "0.5B",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Qwen2.5-0.5B micro-specialist for two jobs: detecting Lean 4 soundness and trust-boundary bypasses (sorry, axiom, native_decide, unsafe and others) in strict JSON, and proposing tactics verified against a live Lean checker.",
+     "good_at": "Tiny auditor to guard against fake proofs in AI-generated Lean code.",
+     "weak_at": "Narrow scope on pure Init tactics; not a general prover.",
+     "people_say": "Few downloads; no discussion.",
+     "links": {
+      "hf": "https://huggingface.co/ahrazzle/aletheia-prover-0.5b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LeanDojo ReProver (ByT5 tactic generator)",
+     "org": "LeanDojo team (Caltech, NVIDIA and others)",
+     "kind": "neural-model",
+     "params": "0.3B",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-06",
+     "status": "stale",
+     "does": "Small ByT5 model that suggests the next Lean tactic and a retriever for premises; built into Lean Copilot as its default local model.",
+     "good_at": "Runs on CPU in seconds, so it works for interactive step suggestions.",
+     "weak_at": "Far weaker than 2025-26 models; trained on older Mathlib.",
+     "people_say": "On Zulip an expert said Lean-specific next-step models are hard to use in practice and recommended general coding models with a feedback loop.",
+     "links": {
+      "hf": "https://huggingface.co/kaiyuy/leandojo-lean4-tacgen-byt5-small",
+      "repo": "https://github.com/lean-dojo/LeanDojo"
+     },
+     "community_links": [
+      "https://leanprover-community.github.io/archive/stream/219941-Machine-Learning-for-Theorem-Proving/topic/Best.20open-source.2Fopen-access.20models.20for.20proving.20Lean.20thms.3F.html"
+     ]
+    },
+    {
+     "name": "LLMLean-Optimize-9B",
+     "org": "CMU L3 Lab",
+     "kind": "neural-model",
+     "params": "9B (LoRA adapter)",
+     "footprint_gb": 7.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "not stated on adapter card (base Qwen3.5-9B: Apache-2.0)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Qwen3.5-9B LoRA that rewrites existing Lean 4 proofs to be shorter or cleaner, trained on verified rewrites from Mathlib, Batteries and other projects; available through LM Studio for LLMLean.",
+     "good_at": "Practical task (proof golfing) with Lean-verified training data; runs locally.",
+     "weak_at": "Training data was distilled from a closed teacher model; very new.",
+     "people_say": "A few hundred downloads for the GGUF; no threads.",
+     "links": {
+      "hf": "https://huggingface.co/l3lab/llmlean-optimize-9B-v0.1",
+      "gguf": "https://huggingface.co/l3lab/llmlean-optimize-9B-v0.1-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lean Copilot",
+     "org": "LeanDojo team",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-09",
+     "status": "active",
+     "does": "Lean 4 package that runs LLMs inside Lean to suggest tactics and premises and search for proofs, with built-in small models downloaded from Hugging Face.",
+     "good_at": "Native in the Lean editor flow; works locally.",
+     "weak_at": "Default models are old; setup needs Lake and downloads.",
+     "people_say": "Zulip participants cited Lean Copilot and LLMLean as the integrations to try rather than standalone models.",
+     "links": {
+      "repo": "https://github.com/lean-dojo/LeanCopilot"
+     },
+     "community_links": [
+      "https://leanprover-community.github.io/archive/stream/219941-Machine-Learning-for-Theorem-Proving/topic/Best.20open-source.2Fopen-access.20models.20for.20proving.20Lean.20thms.3F.html"
+     ]
+    },
+    {
+     "name": "LLMLean",
+     "org": "CMU L3 Lab",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-03",
+     "status": "active",
+     "does": "Lean 4 tools (llmstep, llmqed, llmoptimize) that call an LLM on your laptop or in the cloud and check suggestions with Lean.",
+     "good_at": "Local-first design with an LM Studio route for local models.",
+     "weak_at": "Requires a current Lean version (4.35 at last read).",
+     "people_say": "Named on Zulip as the integration worth using.",
+     "links": {
+      "repo": "https://github.com/cmu-l3/llmlean"
+     },
+     "community_links": [
+      "https://leanprover-community.github.io/archive/stream/219941-Machine-Learning-for-Theorem-Proving/topic/Best.20open-source.2Fopen-access.20models.20for.20proving.20Lean.20thms.3F.html"
+     ]
+    },
+    {
+     "name": "Lean 4 verifiers and servers (kimina-lean-server, lean-lsp-mcp)",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (both)",
+     "released": "2025",
+     "status": "maintained",
+     "does": "Infrastructure that lets a model check proofs: a batch Lean server with client SDK, and an MCP server exposing the Lean language server's goals, errors and types to agents.",
+     "good_at": "The checking side that makes small provers usable in loops.",
+     "weak_at": "Version drift with Lean and Mathlib.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/project-numina/kimina-lean-server",
+      "repo2": "https://github.com/oOo0oOo/lean-lsp-mcp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lean 4 built-in automation (simp, omega, decide) and Aesop",
+     "org": "Lean FRO and community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "active",
+     "does": "Non-neural proof automation: simplifier, linear-arithmetic and decision procedures, plus the Aesop white-box proof search, all shipped with Lean 4 and Mathlib.",
+     "good_at": "Solves a large share of routine goals instantly, with checked proofs and no GPU.",
+     "weak_at": "Fails on creative steps that learned provers guess.",
+     "people_say": "Lean experts on Zulip point out that general automation plus an LLM feedback loop is what users actually rely on.",
+     "links": {
+      "repo": "https://github.com/leanprover/lean4",
+      "repo2": "https://github.com/leanprover-community/aesop",
+      "repo3": "https://github.com/leanprover-community/mathlib4"
+     },
+     "community_links": [
+      "https://leanprover-community.github.io/archive/stream/219941-Machine-Learning-for-Theorem-Proving/topic/Best.20open-source.2Fopen-access.20models.20for.20proving.20Lean.20thms.3F.html"
+     ]
+    }
+   ],
+   "watch": [
+    "Lean Zulip Machine Learning for Theorem Proving stream",
+    "project-numina, Goedel-LM, ByteDance-Seed, m-a-p and deepseek-ai on Hugging Face",
+    "lean-dojo, cmu-l3 and leanprover-community repos",
+    "arXiv cs.AI/cs.LO 'Lean 4 prover'"
+   ],
+   "gap": "No small open prover reliable on current Mathlib and Lean versions or on research-level (non-competition) mathematics; no open small model that writes proofs in natural language and formalizes them end to end; training sets for the best models are mostly unreleased."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Text-to-SQL and database query coders",
+   "family": "Mid-size single-job LLMs",
+   "why": "Small single-job models whose output can be verified by executing the query against a real database; hugely common local use and a natural fit for the engine-verified pattern.",
+   "examples": [
+    "defog/sqlcoder-7b-2",
+    "distil-labs/distil-qwen3-4b-text2sql"
+   ]
+  },
+  {
+   "name": "Hardware description (Verilog/RTL) coders",
+   "family": "Mid-size single-job LLMs",
+   "why": "Testbench and simulator can verify generated RTL, giving a checkable reward like Godot or Lean; the examples I found had broken or empty cards, so the area is open.",
+   "examples": [
+    "shailja/fine-tuned-codegen-2B-Verilog",
+    "VeriReason Verilog GRPO line (repo returned 401 when checked)"
+   ]
+  },
+  {
+   "name": "CAD scripting coders (CadQuery, OpenSCAD, build123d)",
+   "family": "Mid-size single-job LLMs",
+   "why": "Text-to-parametric-CAD models that emit scripts a CAD kernel can execute; separate from artistic Blender work and aimed at 3D printing and mechanical parts.",
+   "examples": [
+    "yuvit-batra/qwen2.5-coder-7b-cadquery-gguf",
+    "prithivMLmods/OpenSCAD-Code-Qwen3.5-Preview",
+    "filaPro/cad-recode"
+   ]
+  },
+  {
+   "name": "Formal verification of code (Dafny, Verus, Lean program proofs)",
+   "family": "Mid-size single-job LLMs",
+   "why": "Goes beyond maths theorem proving: models that write specifications and proofs so a verifier accepts real programs.",
+   "examples": [
+    "Goedel-LM/Goedel-Code-Prover-8B",
+    "gpoesia/dafny-annotator-8B",
+    "ahrazzle/aletheia-prover-0.5b"
+   ]
+  },
+  {
+   "name": "Lean autoformalization and proof-golf tooling",
+   "family": "Mid-size single-job LLMs",
+   "why": "Statement autoformalizers, proof optimizers and Lean checking servers are distinct small jobs around theorem proving.",
+   "examples": [
+    "project-numina/Kimina-Autoformalizer-7B",
+    "l3lab/llmlean-optimize-9B-v0.1",
+    "project-numina/kimina-lean-server"
+   ]
+  },
+  {
+   "name": "Competitive-programming reasoners",
+   "family": "Mid-size single-job LLMs",
+   "why": "RL-trained 14B-and-under models aimed at verifiable contest problems, a distinct job from repo-level agents.",
+   "examples": [
+    "NousResearch/NousCoder-14B",
+    "nvidia/AceReason-Nemotron-1.1-7B",
+    "nvidia/OpenReasoning-Nemotron-7B"
+   ]
+  },
+  {
+   "name": "Speculative-decoding draft models and MTP heads",
+   "family": "Inference and serving",
+   "why": "Small draft models and multi-token-prediction heads (Mellum2.1 MTP, Qwen3.5 MTP, EAGLE3 drafts, Qwen2.5-Coder-1.5B-for-32B) make local coders and FIM far faster and are shipped as separate files.",
+   "examples": [
+    "JetBrains/Mellum2.1-12B-A2.5B-Thinking-MTP",
+    "ggml-org/Qwen2.5-Coder-1.5B-32B-speculative-GGUF",
+    "Qwen3.5-9B MTP head in vLLM"
+   ]
+  },
+  {
+   "name": "Local coding-agent harnesses and chat-template fixes",
+   "family": "Agents and tools",
+   "why": "Most failures of small coding agents are in plumbing (Jinja templates, tool-call parsing, server versions), not weights; harnesses such as OpenHands, aider, OpenCode, Qwen Code and Mistral Vibe deserve their own category with template and server-compat notes.",
+   "examples": [
+    "OpenHands/OpenHands",
+    "Aider-AI/aider",
+    "anomalyco/opencode",
+    "mistralai/mistral-vibe"
+   ]
+  },
+  {
+   "name": "Process reward models and answer verifiers",
+   "family": "Mid-size single-job LLMs",
+   "why": "Step-level reward models and answer checkers are the verification half of reasoning RL and best-of-n sampling and run in small memory.",
+   "examples": [
+    "Qwen/Qwen2.5-Math-PRM-7B",
+    "huggingface/Math-Verify"
+   ]
+  },
+  {
+   "name": "Hybrid Mamba and MoE small LLMs (long context, low KV memory)",
+   "family": "Mid-size single-job LLMs",
+   "why": "Granite 4.0 H, Nemotron Nano v2 and Falcon-H1 trade attention for state-space layers so long contexts fit in 16 GB; engine support and quirks differ from plain transformers.",
+   "examples": [
+    "ibm-granite/granite-4.0-h-tiny",
+    "nvidia/NVIDIA-Nemotron-Nano-9B-v2",
+    "tiiuae/Falcon-H1"
+   ]
+  },
+  {
+   "name": "Code editing and refactoring models",
+   "family": "Mid-size single-job LLMs",
+   "why": "Instruction-following edit models such as NextCoder are a different job from completion or agents.",
+   "examples": [
+    "microsoft/NextCoder-7B"
+   ]
+  },
+  {
+   "name": "Expert-pruned and low-bit MoE quant releases",
+   "family": "Inference and serving",
+   "why": "REAP-pruned and GSQ-quantised MoE coders (e.g. ISTA-DASLab GGUFs, Qwen3.5-14B-A3B reap) are how big coders get under 16 GB.",
+   "examples": [
+    "ISTA-DASLab GSQ-RCO GGUF line",
+    "tvall43/Qwen3.5-14B-A3B reap"
+   ]
+  }
+ ]
+}

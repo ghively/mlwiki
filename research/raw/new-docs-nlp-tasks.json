@@ -1,0 +1,2793 @@
+{
+ "chunk": "new-docs-nlp-tasks",
+ "family": "Documents & text",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Sentence boundary detection and text segmentation",
+   "does": "Splits raw text into sentences, paragraphs or other meaningful units, handling abbreviations, missing punctuation and noisy input.",
+   "uses": [
+    "Preprocessing before translation, NER or summarisation",
+    "Cleaning ASR and OCR output that lacks punctuation",
+    "Splitting documents into chunks for retrieval pipelines",
+    "Subtitle and caption line breaking"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Rule and regex splitters (NLTK Punkt, pySBD, syntok, BlingFire, the spaCy sentencizer) remain the default because they are tiny and fast, but they struggle with unpunctuated or messy text. The neural option people now reach for is SaT/wtpsplit, a small multilingual token-classifier (1 to 12 transformer layers, 85 languages, MIT) with ONNX, LoRA and length-constrained splitting. Community ONNX, CoreML, OpenVINO and int8 conversions of sat-3l-sm exist on the Hub. Several once-common splitters are now archived or unmaintained (the mediacloud sentence-splitter was archived in September 2025; pySBD has an open issue asking to archive it). Semantic chunkers for RAG (Chonkie and similar) build on sentence splitting and add embedding-based boundaries, which blurs into a separate chunking category.",
+   "entries": [
+    {
+     "name": "SaT (Segment any Text) / wtpsplit",
+     "org": "Segment-any-Text (Frohmann, Minixhofer et al.)",
+     "kind": "neural-model",
+     "params": "3L model about 0.2B as stored (F32); 1L to 12L variants",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "Token-classification model that predicts sentence boundaries without needing punctuation, in 85 languages, with an -sm variant for general sentence splitting and LoRA adapters for style or domain adaptation. The wtpsplit library adds length-constrained splitting, paragraph segmentation and ONNX or torch.compile acceleration.",
+     "good_at": "Text with missing, wrong or unusual punctuation; many languages with one model; adapting to a domain with few examples; running on CPU through ONNX.",
+     "weak_at": "Heavier than a regex splitter; no parameter table in the README so sizing needs a download; very short latency budgets favour rule-based splitters.",
+     "people_say": "The model card shows very heavy use (hundreds of thousands of monthly downloads for sat-3l-sm), and third parties have published CoreML, OpenVINO, int8 ONNX and Triton conversions. The wtpsplit issue tracker is nearly empty, which suggests either stability or low reporting.",
+     "links": {
+      "hf": "https://huggingface.co/segment-any-text/sat-3l-sm",
+      "repo": "https://github.com/segment-any-text/wtpsplit",
+      "paper": "https://arxiv.org/abs/2406.16678"
+     },
+     "community_links": [
+      "https://github.com/segment-any-text/wtpsplit/issues"
+     ]
+    },
+    {
+     "name": "WtP (Where's the Point)",
+     "org": "Minixhofer et al.",
+     "kind": "neural-model",
+     "params": "small (bert-mini and up)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "superseded",
+     "does": "Earlier multilingual boundary-detection models from the same group, kept in wtpsplit for reproducibility. SaT is the recommended replacement.",
+     "good_at": "Reproducing older results; very small bert-mini sized variants.",
+     "weak_at": "The README itself steers people to SaT.",
+     "people_say": "Mostly encountered as the predecessor in wtpsplit; no separate discussion found.",
+     "links": {
+      "repo": "https://github.com/segment-any-text/wtpsplit"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pySBD",
+     "org": "Nipun Sadvilkar",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "stale",
+     "does": "Python port of the Ruby Pragmatic Segmenter: a rule-based splitter with 22 language rule sets and a spaCy component, designed to work out of the box with no model download.",
+     "good_at": "Messy English with abbreviations, lists and quotes; zero-dependency use; spaCy integration.",
+     "weak_at": "Quote and punctuation edge cases in German, Arabic comma splitting, a regex backtracking problem in the HTML tag rule, and broken spaCy examples on newer spaCy.",
+     "people_say": "The issue tracker (27 open) is dominated by wrong-split reports in German and quotation handling, spaCy version breakage and requests for more languages; one issue asks to archive the repo, which signals little maintenance.",
+     "links": {
+      "repo": "https://github.com/nipunsadvilkar/pySBD"
+     },
+     "community_links": [
+      "https://github.com/nipunsadvilkar/pySBD/issues"
+     ]
+    },
+    {
+     "name": "NLTK Punkt sentence tokenizer",
+     "org": "NLTK project",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (code); corpora have their own terms",
+     "released": "2006",
+     "status": "maintained",
+     "does": "Unsupervised statistical sentence splitter that learns abbreviations, collocations and sentence starters from raw text; pretrained models ship for roughly twenty languages and you can train your own.",
+     "good_at": "A quick baseline; trainable on your own domain without labels; tiny.",
+     "weak_at": "Dependent on abbreviation statistics, so it struggles on domains unlike its training text and on text without punctuation.",
+     "people_say": "A user reported that nltk.download('punkt') crashed their jobs because NLTK fetches the models from GitHub. A security issue reports a remote-code-execution risk in NLTK's data package download path, which can affect pickled packages.",
+     "links": {
+      "repo": "https://github.com/nltk/nltk"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=29363649",
+      "https://github.com/nltk/nltk/issues/3266"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BlingFire",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Finite-state-machine and regex text toolkit used inside Bing, offering a default pattern-based sentence breaker plus fast tokenizers (WordPiece, BPE, Unigram) with Python, C#, Rust, JS (WASM) and Ruby bindings.",
+     "good_at": "Raw throughput on large corpora; no model download for sentence breaking; embedding into non-Python stacks.",
+     "weak_at": "Rule-based so punctuation-free text is not handled; authors' speed claims are self-reported.",
+     "people_say": "Users praise how easy it is to install with pip install blingfire, and its name is often confused with Bing Fire. One user trying to add GPT-2 to its tokenizer got only an unknown token back.",
+     "links": {
+      "repo": "https://github.com/microsoft/BlingFire"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=19688145",
+      "https://news.ycombinator.com/item?id=19688197",
+      "https://github.com/microsoft/BlingFire/issues/82"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "syntok",
+     "org": "Florian Leitner",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2017",
+     "status": "stale",
+     "does": "Tokenizer and sentence/paragraph segmenter (segtok v2) aimed at English, Spanish and German, with a streaming API.",
+     "good_at": "Clean, deterministic splitting of well-formed European-language prose; paragraph structure.",
+     "weak_at": "Other language families; no recent activity visible.",
+     "people_say": "Used mainly as a lightweight alternative inside scientific text pipelines; no threads read.",
+     "links": {
+      "repo": "https://github.com/fnl/syntok"
+     },
+     "community_links": []
+    },
+    {
+     "name": "sentence-splitter (mediacloud)",
+     "org": "Media Cloud",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0-or-later",
+     "released": "2018",
+     "status": "stale",
+     "does": "Heuristic splitter ported from the Lingua::Sentence Perl module with 24 language prefix lists; extendable with a non-breaking-prefix file for other Latin-script languages.",
+     "good_at": "Simple multilingual splitting with user-supplied abbreviation lists.",
+     "weak_at": "Archived and read-only since September 2025; heuristic only.",
+     "people_say": "Archived by its owner, so existing users must fork or migrate.",
+     "links": {
+      "repo": "https://github.com/mediacloud/sentence-splitter"
+     },
+     "community_links": []
+    },
+    {
+     "name": "spaCy sentencizer and parser-based boundaries",
+     "org": "Explosion",
+     "kind": "library",
+     "params": "rule-based sentencizer: n/a; parser models 12M to 400M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2015",
+     "status": "active",
+     "does": "A punctuation rule component (sentencizer) and dependency-parse-derived sentence boundaries inside spaCy pipelines, plus a statistical senter component.",
+     "good_at": "Already in the pipeline if you use spaCy; parser boundaries handle some unpunctuated text.",
+     "weak_at": "Parser-based splitting is slow compared with dedicated splitters and inherits parser errors.",
+     "people_say": "Common default in spaCy-based stacks; people swap in pySBD or SaT when spaCy splits wrongly.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "Chonkie",
+     "org": "Chonkie Inc",
+     "kind": "library",
+     "params": "n/a (uses external embedding models)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "Lightweight chunking library for RAG with token, sentence, semantic, late and neural chunkers, plus a pipeline API and self-hosted REST server.",
+     "good_at": "Fast, small install (about 49 MB) and many chunking strategies behind one API; works with local sentence-transformers models.",
+     "weak_at": "Speed and size figures are self-reported; the quality of semantic chunking depends on the embedding model you plug in.",
+     "people_say": "Its maintainers use Chonkie to chunk large volumes of text for deep research agents that keep reports updated, and they found it slow at that scale. That led to a faster chunker, FastChunker, installable with pip install chonkie[fast].",
+     "links": {
+      "repo": "https://github.com/chonkie-inc/chonkie"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46501666",
+      "https://news.ycombinator.com/item?id=46502188"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/segment-any-text/wtpsplit",
+    "huggingface.co/segment-any-text",
+    "github.com/nipunsadvilkar/pySBD",
+    "r/LanguageTechnology",
+    "r/Rag (chunking threads)"
+   ],
+   "gap": "No small open model handles sentence splitting inside code, tables or heavily markup-mixed text well; benchmarks for non-prose domains (legal, chat logs) are thin."
+  },
+  {
+   "name": "Code-switching and token-level language identification",
+   "does": "Identifies the language of each word or span in mixed-language text rather than assigning one label to the whole document.",
+   "uses": [
+    "Routing mixed Hinglish, Spanglish or Arabizi text to the right tokenizer or model",
+    "Cleaning multilingual web crawls",
+    "Social-media analysis of bilingual speakers",
+    "Pre-processing for translation of mixed input"
+   ],
+   "maturity": "early",
+   "state_of_play": "Document-level language ID is mature (fastText, GlotLID, Lingua, langid.py). Token-level and code-switch detection is far thinner. MaskLID (ACL 2024) is the practical training-free route: it repeatedly masks the features that drove the first label so a second language can surface, on top of GlotLID. Lingua-py has an experimental mixed-language mode that returns language spans, and Polyglot offers older word-level tooling. Most supervised token-level taggers are research checkpoints for specific pairs (for example Spanish-English or Hindi-English) rather than maintained packages.",
+   "entries": [
+    {
+     "name": "MaskLID",
+     "org": "CIS LMU Munich",
+     "kind": "classical-method",
+     "params": "n/a (uses GlotLID fastText model)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "Training-free code-switching detector that iteratively masks features tied to the dominant language and reclassifies with an existing sentence-level LID, so a second language can be found. Optional GlotScript support helps with mixed-script text.",
+     "good_at": "Adding code-switch detection to a fastText LID without any training; thousands of language labels via GlotLID.",
+     "weak_at": "Gives language sets and rough spans rather than a gold-standard word tagger; presets need tuning; tiny repository.",
+     "people_say": "Small community footprint (about a dozen stars); the README itself says plain sentence-level LID often returns only the dominant language, which is the gap it targets.",
+     "links": {
+      "repo": "https://github.com/cisnlp/MaskLID"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GlotLID",
+     "org": "CIS LMU Munich",
+     "kind": "neural-model",
+     "params": "fastText; v4 783 MB full, 101 MB quantised, small 35 MB quantised",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (with data notices)",
+     "released": "2023",
+     "status": "active",
+     "does": "fastText language identifier covering about 2,000 labels (ISO 639-3 plus script); v4 adds word-level n-grams that make per-word scores exact, which MaskLID uses for code-switching.",
+     "good_at": "Very wide language coverage including low-resource languages; fast on CPU.",
+     "weak_at": "Document-level by default; confusion between closely related languages remains.",
+     "people_say": "Native speakers report that GlotLID v3 labels almost all Tigre training data as Tigrinya, and that v4 regressed on Swiss German. Romansh recall in the small v4 model is low, and users ask for two-letter language codes for translation pipelines.",
+     "links": {
+      "repo": "https://github.com/cisnlp/GlotLID"
+     },
+     "community_links": [
+      "https://github.com/cisnlp/GlotLID/issues/10",
+      "https://github.com/cisnlp/GlotLID/issues/13",
+      "https://github.com/cisnlp/GlotLID/issues/12",
+      "https://github.com/cisnlp/GlotLID/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Lingua (lingua-py)",
+     "org": "Peter M. Stahl",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "active",
+     "does": "Offline language detector for 75 languages built for short text, with a detect_multiple_languages_of method that splits text into contiguous single-language spans. Version 2.x is a Rust core with Python bindings.",
+     "good_at": "Short strings and single words; a few dozen MB of memory even with all languages loaded; span output for mixed text.",
+     "weak_at": "The mixed-language mode is labelled experimental and works best with several long words per language.",
+     "people_say": "One user checking dependencies for Python 3.13 found that lingua-py had no build for that version and asked for support.",
+     "links": {
+      "repo": "https://github.com/pemistahl/lingua-py"
+     },
+     "community_links": [
+      "https://github.com/pemistahl/lingua-py/issues/239"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "langid.py",
+     "org": "Marco Lui",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "see repository LICENSE",
+     "released": "2011",
+     "status": "stale",
+     "does": "Single-file Naive Bayes language identifier trained on 97 languages, usable as a library, CLI or web service.",
+     "good_at": "Drop-in, domain-robust document-level ID; trainable on your own data.",
+     "weak_at": "No code-switching support; restricting the language set can force wrong answers; Python 2-era training tools.",
+     "people_say": "Widely used as a baseline; the README warns that limiting languages gave an English sentence an Italian label in its own example.",
+     "links": {
+      "repo": "https://github.com/saffsd/langid.py"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Polyglot",
+     "org": "community (Rami Al-Rfou)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2015",
+     "status": "stale",
+     "does": "Multilingual NLP pipeline covering language detection (196 languages), tokenisation, NER, morphology, sentiment and transliteration.",
+     "good_at": "Broad one-package multilingual coverage for older pipelines.",
+     "weak_at": "Dated build setup, 159 open issues, GPL licence, and detection is document-level.",
+     "people_say": "pySBD's issue tracker has a thread comparing it with Polyglot, which shows people treat it as a legacy multilingual baseline.",
+     "links": {
+      "repo": "https://github.com/aboSamoor/polyglot"
+     },
+     "community_links": [
+      "https://github.com/nipunsadvilkar/pySBD/issues"
+     ]
+    },
+    {
+     "name": "fastText lid.176",
+     "org": "Meta AI",
+     "kind": "neural-model",
+     "params": "fastText; compressed model about 1 MB",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "CC-BY-SA-3.0",
+     "released": "2017",
+     "status": "maintained",
+     "does": "Pretrained fastText language identifier for 176 languages, available in a full and a compressed form.",
+     "good_at": "Extremely small and fast; the default document-level ID in many data pipelines.",
+     "weak_at": "No span or token-level output; limited to 176 languages.",
+     "people_say": "No threads read in this pass; GlotLID positions itself as the wider-coverage successor.",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/cisnlp",
+    "r/LanguageTechnology",
+    "ACL SIGTYP and CALCS workshop papers",
+    "LinCE benchmark releases"
+   ],
+   "gap": "No maintained open token-level code-switch tagger package for common pairs (Hinglish, Spanglish, Arabizi) was verified; the supervised checkpoints I could not confirm in this pass (the Hub search was rate limited) and community discussion could not be searched."
+  },
+  {
+   "name": "Aspect-based sentiment analysis",
+   "does": "Finds the aspects or features mentioned in a review or comment and labels the sentiment toward each, sometimes with the opinion words and categories as triplets or quadruples.",
+   "uses": [
+    "Mining product and restaurant reviews",
+    "Support ticket triage by feature",
+    "Brand and survey analysis",
+    "Financial headline analysis per company"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The workhorse is a small encoder (DeBERTa or BERT) fine-tuned for aspect polarity, often wrapped by PyABSA, plus few-shot SetFit-ABSA for when you only have a handful of labelled reviews. Seq2seq and instruction-tuned T5 variants (InstructABSA) cover extraction plus polarity, and some people now fine-tune tiny LLMs such as Phi-3 on quadruple extraction. Most public checkpoints are trained on SemEval restaurant and laptop data, so transfer to other domains needs retraining. Triplet and quadruple extraction (ASTE, ASQP) are still research-grade with few maintained packages.",
+   "entries": [
+    {
+     "name": "SetFit-ABSA",
+     "org": "Hugging Face (Tom Aarsen et al.)",
+     "kind": "neural-model",
+     "params": "sentence-transformer backbone (e.g. bge-small about 33M) plus spaCy model",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Few-shot ABSA in three stages: spaCy proposes aspect candidates, a SetFit model filters them, and a second SetFit model labels polarity. Pretrained restaurant models exist on the Hub.",
+     "good_at": "Training with very few labelled examples; running on CPU; small models.",
+     "weak_at": "Needs a spaCy model (English-focused); the docs example used only 128 training examples and a small polarity set; aspect candidate quality is limited by spaCy chunking.",
+     "people_say": "The Hub shows modest use of the restaurant checkpoints; the docs themselves flag a typo in the example and the extra spaCy dependency.",
+     "links": {
+      "hf": "https://huggingface.co/tomaarsen/setfit-absa-bge-small-en-v1.5-restaurants-aspect",
+      "home": "https://huggingface.co/docs/setfit/how_to/absa"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PyABSA",
+     "org": "Heng Yang (yangheng95)",
+     "kind": "library",
+     "params": "varies; base to large encoders",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Framework with a model zoo for aspect polarity (APC), aspect term extraction (ATEPC), triplet extraction (ASTE) and quadruple extraction (ASQP/ACOS), with training and evaluation tooling.",
+     "good_at": "Covers the full ABSA task range in one package with pretrained checkpoints.",
+     "weak_at": "Breaking API changes in v2; 68 open issues; heavy dependency set.",
+     "people_say": "Users training the ATEPC aspect extraction model report an IndexError during training on the T-shirt dataset, and a Chinese-language checkpoint uploaded to Google Drive was missing its model file. Others ask whether extracting multiple opinions per sentence is supported.",
+     "links": {
+      "repo": "https://github.com/yangheng95/PyABSA"
+     },
+     "community_links": [
+      "https://github.com/yangheng95/PyABSA/issues/59",
+      "https://github.com/yangheng95/PyABSA/issues/26",
+      "https://github.com/yangheng95/PyABSA/issues/27"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "deberta-v3-base-absa-v1.1",
+     "org": "Heng Yang (yangheng)",
+     "kind": "neural-model",
+     "params": "about 0.2B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "DeBERTa-v3 aspect-polarity classifier: give it a sentence and an aspect term, get negative, neutral or positive. A large variant also exists.",
+     "good_at": "Plug-and-play aspect polarity with an easily downloaded checkpoint; trained on a few ABSA datasets augmented to about 180k examples.",
+     "weak_at": "You must supply the aspect (extraction needs PyABSA); the card shows no held-out evaluation and promotional language; multilingual claims are barely demonstrated.",
+     "people_say": "By far the most-downloaded ABSA checkpoint on the Hub; the card itself is promotional and hedges its download claims.",
+     "links": {
+      "hf": "https://huggingface.co/yangheng/deberta-v3-base-absa-v1.1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "deberta-v3-large-absa-v1.1",
+     "org": "Heng Yang (yangheng)",
+     "kind": "neural-model",
+     "params": "about 0.4B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Larger sibling of the base ABSA classifier, same task and interface.",
+     "good_at": "Higher-capacity aspect polarity.",
+     "weak_at": "Slower on CPU; same data-source caveats.",
+     "people_say": "Far fewer downloads than the base model on the Hub.",
+     "links": {
+      "hf": "https://huggingface.co/yangheng/deberta-v3-large-absa-v1.1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "InstructABSA",
+     "org": "Kevin Scaria et al.",
+     "kind": "neural-model",
+     "params": "base-size Tk-Instruct (about 0.2B)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Instruction-tuned Tk-Instruct models for aspect term extraction, aspect sentiment classification and a joint task, trained on SemEval 2014 laptops and restaurants.",
+     "good_at": "One seq2seq model handling extraction and polarity via prompts; small.",
+     "weak_at": "Planned task extensions and LoRA support were announced but not delivered on the page; domain transfer needs retraining.",
+     "people_say": "Users find they cannot reproduce the paper's aspect-term extraction results, and the gap traces to differing true-positive matching rules in the metrics code. Others hit an evaluation dataset error in the Trainer and a separator mismatch between the data formatter and the metrics function.",
+     "links": {
+      "repo": "https://github.com/kevinscaria/InstructABSA",
+      "paper": "https://arxiv.org/abs/2302.08624"
+     },
+     "community_links": [
+      "https://github.com/kevinscaria/InstructABSA/issues/8",
+      "https://github.com/kevinscaria/InstructABSA/issues/22",
+      "https://github.com/kevinscaria/InstructABSA/issues/7",
+      "https://github.com/kevinscaria/InstructABSA/issues/23"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "phi-3-mini-4k-instruct ABSA-QUAD (GGUF)",
+     "org": "community (benjaminzwhite, quantised by RichardErkhov)",
+     "kind": "neural-model",
+     "params": "3.8B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "unknown (derived from Phi-3, MIT base)",
+     "released": "2024",
+     "status": "stale",
+     "does": "Phi-3-mini fine-tuned to emit aspect-category-opinion-sentiment quadruples, shared as GGUF files for llama.cpp.",
+     "good_at": "Quadruple extraction in a single local LLM call.",
+     "weak_at": "Single-author fine-tune with no documentation read; needs an LLM runtime.",
+     "people_say": "Low download count on the Hub; no discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/RichardErkhov/benjaminzwhite_-_phi-3-mini-4k-instruct-ABSA-QUAD-gguf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Dependency-rule aspect extraction with a sentiment lexicon",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "n/a (method)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Classic pipeline: extract noun-phrase aspects with a dependency parser, attach nearby opinion words from a sentiment lexicon such as VADER or SentiWordNet, and score polarity by rule.",
+     "good_at": "No training data needed; explainable; runs anywhere.",
+     "weak_at": "Brittle to implicit aspects, sarcasm and negation; precision lags trained models.",
+     "people_say": "Common first approach in tutorials; I did not read specific threads.",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/yangheng95/PyABSA",
+    "huggingface.co/tomaarsen",
+    "SemEval ABSA shared-task pages",
+    "r/LanguageTechnology"
+   ],
+   "gap": "Few maintained open models for triplet and quadruple extraction outside the SemEval domains, and little multilingual ABSA beyond claims on model cards."
+  },
+  {
+   "name": "Entity linking and knowledge-graph triple extraction",
+   "does": "Links mentions in text to entries in a knowledge base such as Wikipedia, Wikidata or DBpedia, and extracts subject-relation-object triples to build knowledge graphs.",
+   "uses": [
+    "Building knowledge graphs from documents",
+    "Adding Wikidata IDs to news or archive text",
+    "Disambiguating names in search and RAG pipelines",
+    "Relation extraction for domain graphs"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "ReLiK (ACL 2024) is the current small, fast retrieve-and-read system for entity linking and relation extraction, though its licence is non-commercial. Older entity linkers (BLINK, GENRE/mGENRE) are archived and CC-BY-NC or MIT; ReFinED (Apache-2.0) and SpEL (GPL-3.0) are efficient alternatives. For triples, REBEL and mREBEL are the long-standing seq2seq extractors (also non-commercial), while GLiNER-family relation models and fine-tuned small LLMs such as Triplex take schema-driven approaches. Practical stacks often mix spaCy NER, a Wikidata alias lookup and an LLM, since good open linkers need large indexes and are English-centric.",
+   "entries": [
+    {
+     "name": "ReLiK",
+     "org": "SapienzaNLP",
+     "kind": "neural-model",
+     "params": "small, base, large and XL tiers (E5 retriever plus DeBERTa-v3 reader)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial); a few Hub repos tag Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Retriever-reader system for entity linking, relation extraction and joint closed information extraction, with a FastAPI server, Docker images and CLI. Small variants run on modest GPUs and CPU.",
+     "good_at": "Fast linking against Wikipedia and Wikidata; joint entity and relation output; small variants.",
+     "weak_at": "Non-commercial licence on the repo; install problems on Python 3.13; fine-tuning issues; GPU FAISS needs conda.",
+     "people_say": "The issue tracker (12 open) is about install, dependency and Python 3.13 problems, fine-tuning questions and an unreliable to_dict output, rather than accuracy complaints.",
+     "links": {
+      "repo": "https://github.com/SapienzaNLP/relik",
+      "paper": "https://arxiv.org/abs/2408.00103"
+     },
+     "community_links": [
+      "https://github.com/SapienzaNLP/relik/issues"
+     ]
+    },
+    {
+     "name": "REBEL",
+     "org": "Babelscape",
+     "kind": "neural-model",
+     "params": "about 0.4B (BART-large)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0",
+     "released": "2021",
+     "status": "stale",
+     "does": "Seq2seq end-to-end relation extractor that generates triplets for over 200 Wikidata-style relation types, with a Hugging Face pipeline and a spaCy component.",
+     "good_at": "Open-domain triple extraction in English with one model call.",
+     "weak_at": "Non-commercial licence; output needs special-token parsing (the inference widget strips them); fixed relation set; no recent releases.",
+     "people_say": "The model card warns that the hosted widget output cannot be parsed and points to code or the demo instead; it is popular on the Hub with a few hundred likes.",
+     "links": {
+      "hf": "https://huggingface.co/Babelscape/rebel-large",
+      "repo": "https://github.com/Babelscape/rebel"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mREBEL",
+     "org": "Babelscape",
+     "kind": "neural-model",
+     "params": "mBART/M2M100-based; large",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Multilingual successor trained on REDFM (32 relation types over seven languages) and SREDFM (up to 400 relation types over 17 languages).",
+     "good_at": "Relation extraction beyond English.",
+     "weak_at": "Same licence limits; the README link to the smaller mREBELB400 checkpoint appears wrong.",
+     "people_say": "Users report that the pretrained REBEL-Large scores stayed at zero on CONLL04 in their runs, and that bart-base trained with the same script performed far worse. Others hit errors when saving a trained model for transformers and when training on non-English data.",
+     "links": {
+      "repo": "https://github.com/Babelscape/rebel"
+     },
+     "community_links": [
+      "https://github.com/Babelscape/rebel/issues/10",
+      "https://github.com/Babelscape/rebel/issues/18",
+      "https://github.com/Babelscape/rebel/issues/47",
+      "https://github.com/Babelscape/rebel/issues/23"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ReFinED",
+     "org": "Amazon Science",
+     "kind": "neural-model",
+     "params": "single Transformer; not stated",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "stale",
+     "does": "Single-pass mention detection, fine-grained typing (1,000+ classes) and disambiguation against Wikipedia/Wikidata; a variant also tags numbers and dates.",
+     "good_at": "Speed on web-scale text; permissive licence; GPU optional (the README times AIDA test at about 30 seconds on CPU).",
+     "weak_at": "Last news entry is November 2022; English-only; 18 open issues.",
+     "people_say": "The README claims it is cheap enough for web-scale processing; there is little recent discussion and the repo appears dormant.",
+     "links": {
+      "repo": "https://github.com/amazon-science/ReFinED"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SpEL",
+     "org": "Shavarani and Sarkar",
+     "kind": "neural-model",
+     "params": "128.9M base; 361.1M large",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023",
+     "status": "stale",
+     "does": "Structured-prediction entity linker built on RoBERTa that classifies each token into a Wikipedia entity.",
+     "good_at": "Compute-efficient inference (roughly 0.1 to 0.3 seconds per document per the README).",
+     "weak_at": "GPL licence, no releases, small community.",
+     "people_say": "No community threads found; 39 stars on the repo.",
+     "links": {
+      "repo": "https://github.com/shavarani/SpEL"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BLINK",
+     "org": "Meta AI",
+     "kind": "neural-model",
+     "params": "BERT bi-encoder plus cross-encoder",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "superseded",
+     "does": "Zero-shot entity linking with a bi-encoder retriever and cross-encoder reranker over a 2019 Wikipedia dump, with FAISS indexes.",
+     "good_at": "Established baseline with permissive licence.",
+     "weak_at": "Archived March 2024; Python 3.7 environment; large index.",
+     "people_say": "Archived and read-only, so users should treat it as a baseline rather than a maintained tool.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/BLINK"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GENRE / mGENRE",
+     "org": "Meta AI",
+     "kind": "neural-model",
+     "params": "BART / mBART",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0",
+     "released": "2020",
+     "status": "superseded",
+     "does": "Generates Wikipedia entity names with constrained beam search; mGENRE links entities across more than 100 languages.",
+     "good_at": "Multilingual linking without a separate index.",
+     "weak_at": "Non-commercial; archived July 2025; dependency on old fairseq.",
+     "people_say": "Archived by its owner in July 2025.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/GENRE"
+     },
+     "community_links": []
+    },
+    {
+     "name": "spaCy Entity Linker (egerber)",
+     "org": "community (Emanuel Gerber)",
+     "kind": "library",
+     "params": "n/a (1.3 GB Wikidata alias knowledge base)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "stale",
+     "does": "spaCy component that matches candidate phrases against Wikidata aliases and picks a candidate with a max-prior rule.",
+     "good_at": "Easy Wikidata IDs and categories with no GPU.",
+     "weak_at": "The README calls it experimental and not for production; its own accuracy figure is about 70 percent; no context-based disambiguation.",
+     "people_say": "The author states it is experimental; 15 open issues.",
+     "links": {
+      "repo": "https://github.com/egerber/spaCy-entity-linker"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DBpedia Spotlight",
+     "org": "DBpedia / InfAI",
+     "kind": "library",
+     "params": "n/a (statistical; per-language models)",
+     "footprint_gb": 10,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2011",
+     "status": "maintained",
+     "does": "Java service that annotates text with DBpedia resources, with public endpoints for ten languages and Docker images for self-hosting.",
+     "good_at": "Established multilingual DBpedia linking you can run offline.",
+     "weak_at": "Example launch uses a 10 GB Java heap; Java-8 build; older statistical approach.",
+     "people_say": "People use DBpedia Spotlight for entity linking and named entity recognition, including tagging work skills in HR text, and one team describes it as among the entity-linking tools it has evaluated. Users report that it fails on Java 10 with a JAXBContext error, refuses connections on localhost, and does not work for the Russian endpoint.",
+     "links": {
+      "repo": "https://github.com/dbpedia-spotlight/dbpedia-spotlight-model"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=16430734",
+      "https://news.ycombinator.com/item?id=44839642",
+      "https://github.com/dbpedia-spotlight/dbpedia-spotlight-model/issues/28",
+      "https://github.com/dbpedia-spotlight/dbpedia-spotlight-model/issues/25",
+      "https://github.com/dbpedia-spotlight/dbpedia-spotlight-model/issues/29"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenTapioca",
+     "org": "Antonin Delpeuch",
+     "kind": "neural-model",
+     "params": "n/a (lightweight statistical model)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Entity linker for Wikidata that stays synchronised with Wikidata edits and can be run locally with models published on Hugging Face.",
+     "good_at": "Fresh Wikidata coverage; NIF API.",
+     "weak_at": "Local setup is documented elsewhere and the Wikidata index is large; the maintainer appeals for funding for the public server.",
+     "people_say": "Users ask for pretrained index dumps so they can skip the long training step, and report HTTP errors when running the classifier training and the annotation UI. One user got it running in Docker after some setup work.",
+     "links": {
+      "repo": "https://github.com/opentapioca/opentapioca"
+     },
+     "community_links": [
+      "https://github.com/opentapioca/opentapioca/issues/4",
+      "https://github.com/opentapioca/opentapioca/issues/11",
+      "https://github.com/opentapioca/opentapioca/issues/31",
+      "https://github.com/opentapioca/opentapioca/issues/44"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GLiNER RelEx and GLiREL",
+     "org": "Urchade Zaratiana / Fastino / Knowledgator / community",
+     "kind": "neural-model",
+     "params": "small to large encoders",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (GLiNER); CC-BY-NC-SA-4.0 (GLiREL)",
+     "released": "2024",
+     "status": "active",
+     "does": "GLiNER is a zero-shot NER framework; its RelEx architecture does joint entity and relation extraction, GLiREL does zero-shot relation classification between given entities, and an external GLinker project adds entity linking.",
+     "good_at": "Run-time label sets (you name the entity or relation types); CPU friendly.",
+     "weak_at": "GLiREL is non-commercial; relation extraction needs careful label wording; no built-in knowledge-base linking.",
+     "people_say": "Users report that reproducing the out-of-domain benchmark results falls short of the paper. Fine-tuning from the example notebook hit a shape error, inference on large dataframes is slow, and CPU inference is very slow even with more cores.",
+     "links": {
+      "repo": "https://github.com/urchade/GLiNER"
+     },
+     "community_links": [
+      "https://github.com/urchade/GLiNER/issues/54",
+      "https://github.com/urchade/GLiNER/issues/184",
+      "https://github.com/urchade/GLiNER/issues/88",
+      "https://github.com/urchade/GLiNER/issues/155"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Triplex",
+     "org": "SciPhi",
+     "kind": "neural-model",
+     "params": "3.8B (Phi-3 fine-tune)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-SA-4.0, waived for organisations under 5M USD annual revenue",
+     "released": "2024",
+     "status": "stale",
+     "does": "Phi-3 fine-tune that extracts subject-predicate-object triples given your list of entity types and predicates, with GGUF builds for llama.cpp, Ollama and LM Studio.",
+     "good_at": "Schema-guided knowledge-graph construction on a laptop.",
+     "weak_at": "Restrictive licence; cost and quality claims are the authors' own; needs trust_remote_code in Transformers.",
+     "people_say": "Authors claim it undercuts GPT-4 on cost for KG building; I did not read independent evaluations.",
+     "links": {
+      "hf": "https://huggingface.co/SciPhi/Triplex"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Stanford CoreNLP",
+     "org": "Stanford NLP",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL (v2 or later per README; GPL-3.0 per sidebar)",
+     "released": "2010",
+     "status": "active",
+     "does": "Long-standing Java toolkit with tokenisation, tagging, NER, parsing, coreference and sentiment, widely used from Python through Stanza.",
+     "good_at": "Rule and statistical classics that run on CPU with no GPU; many languages.",
+     "weak_at": "GPL; Java dependency; docs partly out of sync (4.5.5 vs 4.6.0).",
+     "people_say": "Stanford CoreNLP is described as more accurate than alternatives but slower and heavier on memory because it runs on Java. People have used it in small NLP pipelines, and a pull request reports that replacing Java's math functions with a faster library cut processing time substantially.",
+     "links": {
+      "repo": "https://github.com/stanfordnlp/CoreNLP"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9341710",
+      "https://news.ycombinator.com/item?id=9019871",
+      "https://github.com/stanfordnlp/CoreNLP/pull/458"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/SapienzaNLP",
+    "github.com/Babelscape",
+    "github.com/urchade/GLiNER",
+    "r/LanguageTechnology",
+    "r/KnowledgeGraph"
+   ],
+   "gap": "Commercially licensed small entity linkers and triple extractors are scarce: ReLiK, REBEL, mGENRE, GLiREL and Triplex all carry non-commercial terms, leaving ReFinED (dormant) and OpenTapioca as permissive options."
+  },
+  {
+   "name": "Coreference resolution",
+   "does": "Finds all the mentions in a text that refer to the same entity, such as linking he, the CEO and Smith to one person.",
+   "uses": [
+    "Resolving pronouns before relation extraction or summarisation",
+    "Cleaning chatbot context",
+    "Literary character tracking",
+    "Improving RAG chunk context"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "fastcoref (FCoref, a distilled model, and LingMess, a Longformer model) is the practical Python choice, MIT licensed and fast on a single GPU or CPU. Maverick (ACL 2024) is the newer system with singleton prediction and dataset-specific models but a non-commercial licence. spaCy ships coreference only as an experimental component, and the older neuralcoref was archived (page says September 2026). Coreferee covers English, French, German and Polish with rules plus small networks. A new trend is fine-tuned small LLMs that rewrite text inline with resolved mentions (Qwen-based checkpoints on the Hub). Non-English open models are patchy.",
+   "entries": [
+    {
+     "name": "fastcoref (FCoref)",
+     "org": "Bar-Ilan NLP (Otmazgin et al.)",
+     "kind": "neural-model",
+     "params": "distilled RoBERTa (about 90M, not stated on page)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Fast, compact coreference model distilled from LingMess, with a spaCy component and batched inference; the README quotes milliseconds per text after a compile warm-up.",
+     "good_at": "Throughput on many short documents; low memory (card reports about 4 GiB during benchmarks).",
+     "weak_at": "English only; open issues include spaCy integration, long texts, failing across sentence boundaries with periods and ungrammatical text when resolving pronouns by substitution.",
+     "people_say": "The issue tracker (20 open) shows users asking about Chinese and other languages, spaCy errors, batch failures and long inputs.",
+     "links": {
+      "hf": "https://huggingface.co/biu-nlp/f-coref",
+      "repo": "https://github.com/shon-otmazgin/fastcoref"
+     },
+     "community_links": [
+      "https://github.com/shon-otmazgin/fastcoref/issues"
+     ]
+    },
+    {
+     "name": "LingMess coref",
+     "org": "Bar-Ilan NLP",
+     "kind": "neural-model",
+     "params": "Longformer-based (about 0.5B)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Larger, more accurate sibling of FCoref that uses linguistic-category specific scorers; loaded through fastcoref as LingMessCoref.",
+     "good_at": "Accuracy when speed matters less.",
+     "weak_at": "Slower than FCoref (the card says minutes versus seconds on OntoNotes); issue reports of failure on long texts.",
+     "people_say": "Issue #47 reports LingMessCoref cannot handle long texts.",
+     "links": {
+      "hf": "https://huggingface.co/biu-nlp/lingmess-coref",
+      "repo": "https://github.com/shon-otmazgin/fastcoref"
+     },
+     "community_links": [
+      "https://github.com/shon-otmazgin/fastcoref/issues"
+     ]
+    },
+    {
+     "name": "Maverick",
+     "org": "SapienzaNLP",
+     "kind": "neural-model",
+     "params": "not stated on page",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 in README text; badge says CC-BY-NC-4.0 (non-commercial either way)",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Coreference package with three Hub models (OntoNotes, LitBank, PreCo), optional singleton prediction, clustering from given mentions and speaker information.",
+     "good_at": "Choosing a model to match the annotation scheme (singletons or not); literary text via the LitBank model.",
+     "weak_at": "Non-commercial licence, inconsistent between README and badge; training needs licensed OntoNotes data; small community.",
+     "people_say": "Users ask whether the incremental mode works on long texts and whether non-English pretrained models exist. One user on a 2080 Ti ran out of memory with mdeberta-v3-base and had to cut the batch size, and another reports a Windows install failure.",
+     "links": {
+      "repo": "https://github.com/SapienzaNLP/maverick-coref"
+     },
+     "community_links": [
+      "https://github.com/SapienzaNLP/maverick-coref/issues/6",
+      "https://github.com/SapienzaNLP/maverick-coref/issues/3",
+      "https://github.com/SapienzaNLP/maverick-coref/issues/12",
+      "https://github.com/SapienzaNLP/maverick-coref/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Coreferee",
+     "org": "Explosion (originally msg systems)",
+     "kind": "library",
+     "params": "five small networks per language plus rules",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "maintained",
+     "does": "spaCy component for English, French, German and Polish that removes implausible antecedents with hand-written rules then ranks the rest with a small neural ensemble. Focuses on pronouns.",
+     "good_at": "Multilingual pronoun resolution inside spaCy; trainable for new languages with little data.",
+     "weak_at": "Mostly pronouns; accuracy depends on spaCy model size; limited Polish and French validation on recent spaCy; models are large downloads.",
+     "people_say": "One developer used Coreferee alongside spaCy and textacy in a news-analysis backend for coreference resolution. Another reported that adding it to a custom spaCy model variant failed with a model version error.",
+     "links": {
+      "repo": "https://github.com/explosion/coreferee"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=28847012",
+      "https://github.com/richardpaulhudson/coreferee/issues/13"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "spacy-experimental coref (CoreferenceResolver + SpanResolver)",
+     "org": "Explosion",
+     "kind": "neural-model",
+     "params": "depends on transformer backbone",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Experimental spaCy components for trainable coreference and span resolution, with an example pipeline in explosion/projects.",
+     "good_at": "Train your own coref on your data inside spaCy.",
+     "weak_at": "README says components may change or vanish in any release; no pretrained general model shipped.",
+     "people_say": "No community threads read; the README warns users to pin versions.",
+     "links": {
+      "repo": "https://github.com/explosion/spacy-experimental"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "neuralcoref",
+     "org": "Hugging Face",
+     "kind": "neural-model",
+     "params": "small",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "superseded",
+     "does": "spaCy 2.x extension giving English coreference with a pretrained model.",
+     "good_at": "Historically easy to install for spaCy 2.",
+     "weak_at": "Archived; tied to old spaCy and Python; English only.",
+     "people_say": "Repository is archived and read-only.",
+     "links": {
+      "repo": "https://github.com/huggingface/neuralcoref"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Inline coreference Qwen fine-tunes (lattice-nlp)",
+     "org": "lattice-nlp (community)",
+     "kind": "neural-model",
+     "params": "0.8B, 4B and 27B variants",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Qwen3.5 fine-tunes that rewrite text with coreferent mentions marked or resolved inline, so a generic LLM runtime does the task.",
+     "good_at": "No special library; small variants run in llama.cpp.",
+     "weak_at": "Little documentation read; low usage so far; hallucination risk like any generative approach.",
+     "people_say": "Only dozens of downloads; too new for community feedback.",
+     "links": {
+      "hf": "https://huggingface.co/lattice-nlp/Qwen3.5-0.8B_inline_coreference_resolution"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Language-specific coref checkpoints (Thai han-coref, Ukrainian coref-ua, literary coref)",
+     "org": "community (PyThaiNLP, artemkramov, compnet-renard)",
+     "kind": "neural-model",
+     "params": "BERT-base class",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (Thai); MIT (literary); Ukrainian unlisted",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Hub checkpoints for Thai (han-coref-v1.0), Ukrainian (coref-ua) and English literary text (bert-base-cased-literary-coref).",
+     "good_at": "Languages and genres the English newswire models miss.",
+     "weak_at": "Low use and thin documentation.",
+     "people_say": "Hundreds of downloads at most; no forum feedback found.",
+     "links": {
+      "hf": "https://huggingface.co/pythainlp/han-coref-v1.0"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/shon-otmazgin/fastcoref",
+    "github.com/SapienzaNLP/maverick-coref",
+    "CorefUD and CRAC shared task pages",
+    "r/LanguageTechnology"
+   ],
+   "gap": "No small open multilingual coreference model that is both maintained and commercially licensed; most checkpoints are English newswire or non-commercial."
+  },
+  {
+   "name": "Stance detection and argument mining",
+   "does": "Stance detection labels whether text is for, against or neutral toward a target; argument mining finds claims, premises and their support or attack relations.",
+   "uses": [
+    "Tracking public opinion on topics from social posts",
+    "Fact-checking pipelines",
+    "Debate and essay analysis tools",
+    "Finding supporting and opposing evidence"
+   ],
+   "maturity": "early",
+   "state_of_play": "There is no dominant maintained package. Stance is usually done with a small fine-tuned encoder (the Cardiff NLP TweetEval stance models) or with zero-shot NLI classifiers such as MoritzLaurer's DeBERTa zeroshot v2.0 series, where stance is framed as a hypothesis. Argument mining has older tools like TARGER (BiLSTM-CNN-CRF tagger) and scattered task-specific BERT checkpoints (argument type, quality, German argument spans). Recent Hub uploads fine-tune small Llama and Qwen models on stance data. Domain shift is the standing problem: models trained on one topic or platform transfer poorly.",
+   "entries": [
+    {
+     "name": "Cardiff NLP twitter-roberta stance models",
+     "org": "Cardiff NLP",
+     "kind": "neural-model",
+     "params": "about 125M (RoBERTa-base)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not stated on Hub listing",
+     "released": "2022",
+     "status": "maintained",
+     "does": "RoBERTa and BERTweet classifiers for favour/neutral/against stance on five SemEval-2016 targets (abortion, atheism, climate change, feminism, Hillary Clinton), one model per target.",
+     "good_at": "Tweet stance on those five topics; tiny.",
+     "weak_at": "One model per target topic; tweets only; stance task released late in the TweetEval repo (README said coming soon).",
+     "people_say": "Hundreds of downloads each; the TweetEval README notes licensing of its source datasets and Twitter terms still apply.",
+     "links": {
+      "hf": "https://huggingface.co/cardiffnlp/twitter-roberta-base-stance-climate",
+      "repo": "https://github.com/cardiffnlp/tweeteval"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "deberta-v3-large-zeroshot-v2.0",
+     "org": "Moritz Laurer",
+     "kind": "neural-model",
+     "params": "0.4B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (training data licences vary; -c variants use commercially friendly data)",
+     "released": "2024",
+     "status": "maintained",
+     "does": "NLI-based zero-shot classifier: each class becomes a hypothesis, so stance toward a target can be tested with a template such as the author supports X. Base, ModernBERT, bge-m3 and ONNX variants exist.",
+     "good_at": "Stance or argument labels without any labelled data; swappable class lists.",
+     "weak_at": "512-token window; English-focused; prompt wording changes results; the card does not discuss stance itself.",
+     "people_say": "Very high Hub use (hundreds of thousands of monthly downloads); the card says hypothesis wording works like prompt engineering.",
+     "links": {
+      "hf": "https://huggingface.co/MoritzLaurer/deberta-v3-large-zeroshot-v2.0"
+     },
+     "community_links": []
+    },
+    {
+     "name": "debertav3-stance-detection",
+     "org": "community (yassine-mhirsi)",
+     "kind": "neural-model",
+     "params": "about 0.2B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "General DeBERTa-v3 stance classifier fine-tuned from public stance datasets.",
+     "good_at": "Quick general stance baseline.",
+     "weak_at": "Little documentation read; unknown domain coverage.",
+     "people_say": "Under 500 downloads; no feedback found.",
+     "links": {
+      "hf": "https://huggingface.co/yassine-mhirsi/debertav3-stance-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SetFit stance for Spanish news headlines",
+     "org": "community (IsaacRodgz)",
+     "kind": "neural-model",
+     "params": "sentence-transformer sized",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not listed",
+     "released": "2023",
+     "status": "stale",
+     "does": "SetFit few-shot models for stance toward news headlines in Spanish.",
+     "good_at": "Spanish stance with a few examples.",
+     "weak_at": "Narrow domain; undocumented limits.",
+     "people_say": "Low use.",
+     "links": {
+      "hf": "https://huggingface.co/IsaacRodgz/setfit-stance-prediction-spanish-news-headlines"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TARGER",
+     "org": "Chernodub et al. (Hamburg)",
+     "kind": "neural-model",
+     "params": "BiLSTM-CNN-CRF; small",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not stated in repo",
+     "released": "2019",
+     "status": "stale",
+     "does": "Neural sequence tagger for argument mining that labels claims and premises, trained on Persuasive Essays and Web Discourse.",
+     "good_at": "Research baseline for token-level argument span tagging.",
+     "weak_at": "Python 3.5 and PyTorch 0.4.1 era requirements; no licence stated.",
+     "people_say": "About 250 stars; 5 open issues; people use it as a reference implementation.",
+     "links": {
+      "repo": "https://github.com/achernodub/targer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "roberta-argument (chkla)",
+     "org": "community (chkla)",
+     "kind": "neural-model",
+     "params": "about 125M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not listed",
+     "released": "2021",
+     "status": "stale",
+     "does": "RoBERTa classifier that tags a sentence as an argument type.",
+     "good_at": "Quick sentence-level argument detection.",
+     "weak_at": "Training data domain unknown from listing.",
+     "people_say": "Modest use with 16 likes.",
+     "links": {
+      "hf": "https://huggingface.co/chkla/roberta-argument"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ArgumentMining AIF RoBERTa and German gbert argument models",
+     "org": "community (raruidol, samirmsallem)",
+     "kind": "neural-model",
+     "params": "125M to 335M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (AIF); unlisted (gbert)",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Argument relation classification in the AIF scheme (English) and argument-component classification for German text.",
+     "good_at": "Argument relations and German argument spans.",
+     "weak_at": "Non-commercial licence for the AIF model; few users.",
+     "people_say": "Small downloads; no discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/raruidol/ArgumentMining-EN-ARI-AIF-RoBERTa_L"
+     },
+     "community_links": []
+    },
+    {
+     "name": "argument-analyst (DebateLabKIT)",
+     "org": "DebateLab KIT",
+     "kind": "neural-model",
+     "params": "T5-class",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-SA-4.0",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Text-to-text model for reconstructing arguments from text, from a group working on computational argument analysis.",
+     "good_at": "Argument reconstruction research.",
+     "weak_at": "Small user base; scope narrow.",
+     "people_say": "Few downloads and 4 likes.",
+     "links": {
+      "hf": "https://huggingface.co/DebateLabKIT/argument-analyst"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Fine-tuned small LLMs for stance (Llama-3.2-1B stance fine-tunes)",
+     "org": "community (yanggangu)",
+     "kind": "neural-model",
+     "params": "1B and 8B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Llama 3.1 / 3.2 community licences",
+     "released": "2025",
+     "status": "maintained",
+     "does": "Instruction-tuned Llama models fine-tuned on stance data, in plain and multi-task variants.",
+     "good_at": "Stance as generated text with explanation.",
+     "weak_at": "Llama licence terms; unclear evaluation.",
+     "people_say": "Only about a hundred downloads each.",
+     "links": {
+      "hf": "https://huggingface.co/yanggangu/Llama-3.2-1B-Instruct-FT-C-STANCE"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Cardiff NLP (huggingface.co/cardiffnlp)",
+    "ArgMining workshop at ACL",
+    "r/LanguageTechnology",
+    "SemEval stance tasks"
+   ],
+   "gap": "No maintained general-purpose, multilingual stance or argument-structure model with a clear permissive licence; most checkpoints are topic-specific or research uploads."
+  },
+  {
+   "name": "Authorship attribution and stylometry",
+   "does": "Determines who wrote a text, or whether two texts share an author, from writing-style features rather than content.",
+   "uses": [
+    "Literary and historical disputed-authorship studies",
+    "Forensic comparison of documents",
+    "Plagiarism and ghost-writing checks",
+    "Style similarity search"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Classical stylometry (Burrows Delta, character n-gram classifiers, function-word frequencies) remains the core of the digital-humanities toolkit through R's stylo, JGAAP and the small Python library faststylometry. Neural approaches learn style embeddings: LUAR (Apache-2.0, trained on Reddit, Amazon and Reddit-like authorship tasks) and the content-controlled Style-Embedding model are the commonly used Hub models. PAN shared tasks provide baselines and evaluation code. Open problems include topic leakage, short texts, and telling machine-written from human text, which is a separate detection task.",
+   "entries": [
+    {
+     "name": "LUAR (MUD / CRUD)",
+     "org": "Rafael Rivera Soto et al. (Johns Hopkins)",
+     "kind": "neural-model",
+     "params": "RoBERTa-base based (about 0.1B)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Learns author-style embeddings from many documents per author for authorship verification and attribution; MUD and CRUD are training-set variants and a multi-vector Qwen version exists.",
+     "good_at": "Authorship verification across genres; embeddings for similarity search.",
+     "weak_at": "Custom code (trust_remote_code); English; domain sensitivity.",
+     "people_say": "Very popular on the Hub (over 150k downloads for MUD), with sentence-transformers conversions made by third parties.",
+     "links": {
+      "hf": "https://huggingface.co/rrivera1849/LUAR-MUD"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Style-Embedding",
+     "org": "Anna Wegmann et al.",
+     "kind": "neural-model",
+     "params": "RoBERTa-base (about 125M), 768-d embeddings",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not stated on card",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Sentence-transformers model trained with triplet loss on a content-controlled authorship-verification variant so vectors capture style over topic.",
+     "good_at": "Style similarity independent of subject matter.",
+     "weak_at": "512-token limit; licence not stated.",
+     "people_say": "Tens of likes and thousands of monthly downloads; used as a standard style-embedding baseline.",
+     "links": {
+      "hf": "https://huggingface.co/AnnaWegmann/Style-Embedding",
+      "paper": "https://arxiv.org/abs/2204.04907"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "stylo (R package)",
+     "org": "Computational Stylistics Group (Eder, Rybicki, Kestemont, Pielstrom)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2013",
+     "status": "maintained",
+     "does": "R package with a GUI for stylometric analysis, supervised classification, authorship verification (imposters) and rolling stylometry.",
+     "good_at": "Digital-humanities workflows with plots and cross-validation.",
+     "weak_at": "R-only; GPL.",
+     "people_say": "stylo is described as the academic go-to tool for stylometry, and it has a GUI. One user hit an error when choosing the Symbols option for PCA output in the GUI.",
+     "links": {
+      "repo": "https://github.com/computationalstylistics/stylo"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9717978",
+      "https://github.com/computationalstylistics/stylo/issues/52"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "JGAAP",
+     "org": "EVL Lab, Duquesne University",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 (free to use)",
+     "released": "2006",
+     "status": "maintained",
+     "does": "Java GUI for authorship attribution that packages many feature extractors and classifiers for non-experts, with an experiment engine for large runs.",
+     "good_at": "Point-and-click experiments without coding.",
+     "weak_at": "Java and Eclipse-era build; AGPL; limited documentation on the page.",
+     "people_say": "JGAAP is praised as a GUI that lets non-experts apply stylometry methods, and it also offers a Java API. It was used in a 2013 authorship analysis of a pseudonymous novel, and one macOS user struggled to let it open files in Documents.",
+     "links": {
+      "repo": "https://github.com/evllabs/JGAAP"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9718832",
+      "https://news.ycombinator.com/item?id=9718812",
+      "https://news.ycombinator.com/item?id=6052918",
+      "https://github.com/evllabs/JGAAP/issues/117"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Fast Stylometry",
+     "org": "Fast Data Science",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Python implementation of Burrows Delta with corpus loaders, a pandas output and probability calibration for same-author likelihood.",
+     "good_at": "Quick Delta experiments in Python.",
+     "weak_at": "README documents a NumPy 2 build problem; small project.",
+     "people_say": "A user reported that the examples in the repository did not run. Another reported a traceback when calling calculate_burrows_delta under Python 3.7.",
+     "links": {
+      "repo": "https://github.com/fastdatascience/faststylometry"
+     },
+     "community_links": [
+      "https://github.com/fastdatascience/faststylometry/issues/2",
+      "https://github.com/fastdatascience/faststylometry/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Burrows Delta and character n-gram classifiers",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "n/a (method)",
+     "released": "2002",
+     "status": "maintained",
+     "does": "Compare relative frequencies of the most common words or character n-grams between texts and classify with distance measures or linear SVMs.",
+     "good_at": "Long texts, small corpora, interpretable results.",
+     "weak_at": "Topic confounds and short texts.",
+     "people_say": "Stylo and faststylometry both build on this family.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "PAN shared-task baselines (pan-code)",
+     "org": "PAN / Webis",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2009",
+     "status": "active",
+     "does": "Evaluation scripts and baselines for the yearly PAN tasks including authorship verification.",
+     "good_at": "Reproducible evaluation set-ups.",
+     "weak_at": "Repository is organised by campaign year, so finding the right baseline takes digging.",
+     "people_say": "Researchers rebuilding PAN datasets report that the TwitterDownloader tool throws a NullPointerException and cannot resolve Twitter links. Others ask where to get the decryption key for the gpg-encrypted fire14 files.",
+     "links": {
+      "repo": "https://github.com/pan-webis-de/pan-code"
+     },
+     "community_links": [
+      "https://github.com/pan-webis-de/pan-code/issues/3",
+      "https://github.com/pan-webis-de/pan-code/issues/6",
+      "https://github.com/pan-webis-de/pan-code/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Small authorship-verification fine-tunes (bert-authorship-verification, ModernBERT-base-authorship-verification)",
+     "org": "community (swan07, gabrielloiseau)",
+     "kind": "neural-model",
+     "params": "110M to 150M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (swan07); unlisted (ModernBERT)",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Pair or embedding models trained on PAN authorship-verification data.",
+     "good_at": "Quick same-author checks.",
+     "weak_at": "Little documentation; narrow training data.",
+     "people_say": "A few thousand downloads for the BERT model; no feedback found.",
+     "links": {
+      "hf": "https://huggingface.co/swan07/bert-authorship-verification"
+     },
+     "community_links": []
+    },
+    {
+     "name": "stylometry (jpotts18)",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown",
+     "released": "2013",
+     "status": "stale",
+     "does": "NLTK-based Python learning project extracting style features then classifying with decision trees or K-means and PCA.",
+     "good_at": "Readable reference for classic feature engineering.",
+     "weak_at": "README says use as reference, no future development.",
+     "people_say": "The author states no further development is planned.",
+     "links": {
+      "repo": "https://github.com/jpotts18/stylometry"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "PAN at CLEF (pan.webis.de)",
+    "github.com/computationalstylistics",
+    "Computational Humanities Research workshop",
+    "r/DigitalHumanities"
+   ],
+   "gap": "Open small models for authorship across many languages are scarce; most neural checkpoints are English and Reddit-trained, and reliable verification on short texts remains unsolved."
+  },
+  {
+   "name": "Rule-based entity extraction: dates, quantities and regex/FST",
+   "does": "Extracts and normalises structured values such as dates, times, amounts, phone numbers and personal data from text using rules, grammars, regexes and finite-state machines.",
+   "uses": [
+    "Turning next Tuesday into a calendar date",
+    "Parsing prices, distances and durations from chat",
+    "PII detection and redaction",
+    "Cleaning scraped data"
+   ],
+   "maturity": "mature",
+   "state_of_play": "This is the place where non-neural tools still win on predictability and speed. Duckling (Haskell, BSD) is the long-standing composable-rules engine behind many chatbots; dateparser (Python, BSD-3-Clause, 200+ locales) is the practical date parser; Microsoft Recognizers-Text covers numbers, units and dates in about ten languages; HeidelTime does temporal tagging to TIMEX3. Presidio adds regex plus checksum recognisers and optional NER for PII. Several older projects are unmaintained (ctparse archived in 2024). LLMs are now used as fallbacks but are slower and less repeatable.",
+   "entries": [
+    {
+     "name": "Duckling",
+     "org": "Meta (Facebook)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD",
+     "released": "2016",
+     "status": "maintained",
+     "does": "Haskell engine that parses text into structured values (time, numbers, money, distance, duration, email, phone, URL and more) with composable rules, served over HTTP on port 8000.",
+     "good_at": "Time and quantity normalisation with locale-aware rules; custom dimensions; used behind chatbot stacks.",
+     "weak_at": "Haskell toolchain to build; many languages do not cover all dimensions; README shows a legacy Travis badge; 125 open issues.",
+     "people_say": "A contributor added German compound-numeral parsing, so long spelled-out German numbers become integers. Duckling is compared with HeidelTime and SUTime for date and time tagging, though no benchmark is cited.",
+     "links": {
+      "repo": "https://github.com/facebook/duckling"
+     },
+     "community_links": [
+      "https://github.com/meta/duckling/pull/699"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "dateparser",
+     "org": "Zyte (Scrapinghub)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2014",
+     "status": "active",
+     "does": "Python parser for human dates such as 2 hours ago or French and Russian date strings, with 200+ locales, search_dates for text and timezone handling.",
+     "good_at": "Messy scraped dates in many languages; relative dates.",
+     "weak_at": "Language detection is slow on short text; search_dates is described as limited; date order ambiguity needs DATE_ORDER; thousands separators and some non-English relative phrases misparse.",
+     "people_say": "The issue tracker (111 open) lists misparses such as one-million-days-ago, 2010 Year parsed as 4033 and Portuguese day/month confusion.",
+     "links": {
+      "repo": "https://github.com/scrapinghub/dateparser"
+     },
+     "community_links": [
+      "https://github.com/scrapinghub/dateparser/issues"
+     ]
+    },
+    {
+     "name": "Microsoft Recognizers-Text",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "maintained",
+     "does": "Library powering LUIS and the Bot Framework entities: numbers, percentages, units, currency, temperature, booleans, emails, IPs, phone numbers, URLs and date-time, in .NET, JavaScript and alpha Python.",
+     "good_at": "Multilingual numbers and units; broad English date-time coverage.",
+     "weak_at": "Language support varies by entity (some are spec-only); Python port is alpha; 175 open issues.",
+     "people_say": "A developer using Recognizers-Text in a production app praised how comprehensive it is, but said the docs do not explain the terms in its results. It is noted to cover JavaScript, Java, C# and many other languages.",
+     "links": {
+      "repo": "https://github.com/microsoft/Recognizers-Text"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=34253775",
+      "https://news.ycombinator.com/item?id=34235358"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Presidio recognisers",
+     "org": "Microsoft (now data-privacy-stack)",
+     "kind": "library",
+     "params": "n/a (optional spaCy or transformer NER)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "PII detection and anonymisation framework whose pattern recognisers combine regex, checksums and context words and can plug in NER models.",
+     "good_at": "Redacting emails, phone numbers, card and ID numbers with extensible recognisers.",
+     "weak_at": "The README warns detection cannot guarantee finding all sensitive data; project has moved homes, so check the transition notice.",
+     "people_say": "One developer put Presidio and spaCy behind a proxy that masks health identifiers before text reaches hosted LLM APIs. Another notes that its regex recognisers are predefined patterns that sit alongside an NLP engine.",
+     "links": {
+      "repo": "https://github.com/microsoft/presidio"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47170778",
+      "https://news.ycombinator.com/item?id=20813331"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "HeidelTime",
+     "org": "Heidelberg University",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2010",
+     "status": "maintained",
+     "does": "Rule-based temporal tagger normalising to TIMEX3, with hand-built resources for 13 languages and auto-generated ones for 200+.",
+     "good_at": "Document-level temporal tagging for news and narratives.",
+     "weak_at": "Java and UIMA setup; GPL; auto-generated language resources are lower quality.",
+     "people_say": "HeidelTime is called the best date tagger one developer has used, mainly for its multi-language support. A team switched to it from Timen for that reason, and another pairs it with SUTime for English and HeidelTime for other languages at millions of messages a day. One user hit a NullPointerException when running it from a jar.",
+     "links": {
+      "repo": "https://github.com/HeidelTime/heideltime"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=11688269",
+      "https://news.ycombinator.com/item?id=11688681",
+      "https://news.ycombinator.com/item?id=14253611",
+      "https://github.com/HeidelTime/heideltime/issues/76"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ctparse",
+     "org": "Comtravo",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "stale",
+     "does": "Pure-Python time-expression parser for English and German that combines regex production rules with a learned ranking, inspired by Duckling.",
+     "good_at": "Mixed German-English time phrases.",
+     "weak_at": "Archived February 2024; interprets expressions but does not locate them in text.",
+     "people_say": "Archived and read-only.",
+     "links": {
+      "repo": "https://github.com/comtravo/ctparse"
+     },
+     "community_links": []
+    },
+    {
+     "name": "number-parser",
+     "org": "Zyte (Scrapinghub)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Converts numbers written as words into digits: cardinals in English, Hindi, Spanish, Ukrainian and Russian; ordinals and fractions in English only.",
+     "good_at": "Light word-to-number conversion.",
+     "weak_at": "Few languages; 29 open issues.",
+     "people_say": "A contributor regenerated the language data from the Unicode CLDR and reported errors in the source data for Lithuanian, which the project then had to work around.",
+     "links": {
+      "repo": "https://github.com/scrapinghub/number-parser"
+     },
+     "community_links": [
+      "https://github.com/scrapinghub/number-parser/pull/19"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Yauaa (User-Agent Analyzer)",
+     "org": "Niels Basjes",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2013",
+     "status": "active",
+     "does": "Rule-based Java parser extracting device, browser and OS attributes from User-Agent strings and Client Hints, with UDFs for Flink, Hive, Trino and others.",
+     "good_at": "Deterministic extraction at big-data scale.",
+     "weak_at": "Java ecosystem; narrow to user-agent strings.",
+     "people_say": "A developer trying to use Yauaa in an Android app got an InvalidParserConfigurationException saying no config files could be found.",
+     "links": {
+      "repo": "https://github.com/nielsbasjes/yauaa"
+     },
+     "community_links": [
+      "https://github.com/nielsbasjes/yauaa/issues/141"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "spaCy Matcher and EntityRuler patterns",
+     "org": "Explosion",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2017",
+     "status": "active",
+     "does": "Token-pattern and phrase matching engines for building custom rule-based entity extractors inside spaCy pipelines.",
+     "good_at": "Mixing rules with part-of-speech and dictionary lookups; combining with statistical NER.",
+     "weak_at": "Not a normaliser: you write the value conversion yourself.",
+     "people_say": "Common complement to Duckling or dateparser in spaCy stacks.",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/facebook/duckling",
+    "github.com/scrapinghub",
+    "github.com/microsoft/presidio",
+    "r/LanguageTechnology",
+    "r/datascience"
+   ],
+   "gap": "No actively maintained, easy-to-install, multilingual successor to Duckling; Python-native equivalents cover only dates or numbers."
+  },
+  {
+   "name": "Morphological analysers and language-specific tokenisers",
+   "does": "Segments words and analyses their morphology (lemma, part of speech, inflection) for languages where whitespace tokenisation fails or morphology is rich.",
+   "uses": [
+    "Japanese, Chinese, Thai and Korean tokenisation for search and NLP",
+    "Lemmatisation for Russian, Turkish, Finnish and Arabic",
+    "Pre-modern language processing",
+    "Index analysers for search engines"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Japanese is dominated by MeCab (via fugashi with UniDic) and Sudachi, with the Rust ports Sudachi.rs and Lindera providing fast alternatives. Korean uses Kiwi, Open Korean Text and the KoNLPy wrapper. Chinese segmentation still often means jieba. Russian has pymorphy3 (successor to the unmaintained pymorphy2); Thai has PyThaiNLP; Arabic has CAMeL Tools; Hebrew has DictaBERT joint and morph models; Turkish has Zemberek; Finnish has Voikko. Pre-trained UD pipelines (Stanza, UDPipe) cover 60+ languages. Neural joint models are replacing rule engines in Hebrew and Japanese, but dictionary-based analysers stay popular for speed and predictability.",
+   "entries": [
+    {
+     "name": "fugashi (MeCab wrapper)",
+     "org": "Paul McCann (polm)",
+     "kind": "library",
+     "params": "n/a (UniDic 3.1.0 about 770 MB; unidic-lite smaller)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (bundled MeCab binaries BSD)",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Cython wrapper for MeCab with prebuilt wheels for Linux, macOS Intel and Windows, usable with UniDic or any dictionary.",
+     "good_at": "Fast Japanese tokenisation with easy pip installs; the standard behind Hugging Face Japanese tokenisers and cutlet.",
+     "weak_at": "No wheels for Alpine, 32-bit Windows or PowerPC; intermittent crashes reported with some options; Python 3.15 support request pending.",
+     "people_say": "The issue tracker shows crash reports with -Odump plus nbest, repeated parseToNode problems and requests for UniDic 3.1.1 support; issues may be written in Japanese or English.",
+     "links": {
+      "repo": "https://github.com/polm/fugashi"
+     },
+     "community_links": [
+      "https://github.com/polm/fugashi/issues"
+     ]
+    },
+    {
+     "name": "MeCab",
+     "org": "Taku Kudo",
+     "kind": "classical-method",
+     "params": "n/a (CRF/lattice analyser with IPADIC or UniDic)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown from page (GPL/LGPL/BSD triple licence per project history)",
+     "released": "2006",
+     "status": "stale",
+     "does": "The classic Japanese morphological analyser written in C++ that most other Japanese tools wrap or imitate.",
+     "good_at": "Very fast, tiny, many dictionaries.",
+     "weak_at": "Original repository shows little activity and no stated licence on the page; dictionary management is awkward.",
+     "people_say": "Everyone wraps it (fugashi, mecab-python3) rather than using the original repo directly.",
+     "links": {
+      "repo": "https://github.com/taku910/mecab"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SudachiPy",
+     "org": "Works Applications",
+     "kind": "library",
+     "params": "n/a (core dictionary about 70 MB)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "superseded",
+     "does": "Python Sudachi analyser with three split modes (A short, B middle, C named-entity-length units) and small, core and full dictionaries.",
+     "good_at": "Multi-granularity segmentation and normalised forms useful for search.",
+     "weak_at": "This repo archived March 2023; 0.6 and later live in Sudachi.rs.",
+     "people_say": "Maintainers redirect to the Rust version, whose README tells users to pin exact versions because 0.7 changes the dictionary format.",
+     "links": {
+      "repo": "https://github.com/WorksApplications/SudachiPy"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sudachi.rs",
+     "org": "Works Applications",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "active",
+     "does": "Rust rewrite of Sudachi with CLI, Rust API and Python bindings (the new SudachiPy), split modes A/B/C and wakati output.",
+     "good_at": "Speed plus Sudachi's multi-granularity output.",
+     "weak_at": "v0.7 dictionary format change is unstable; dictionary is a separate download.",
+     "people_say": "A user found that words containing the full-width long-vowel mark (ー) were not picked up from the user dictionary and got split apart, while words without it worked.",
+     "links": {
+      "repo": "https://github.com/WorksApplications/sudachi.rs"
+     },
+     "community_links": [
+      "https://github.com/WorksApplications/sudachi.rs/issues/229"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Lindera",
+     "org": "Lindera project (fork of kuromoji-rs)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "active",
+     "does": "Rust morphological analyser with IPADIC, UniDic, ko-dic and CC-CEDICT dictionaries and bindings for Python, Node, Ruby, PHP and WebAssembly.",
+     "good_at": "Single library for Japanese, Korean and Chinese; embeddable in Rust search engines and browsers.",
+     "weak_at": "Dictionary download step; fewer analysis features than Sudachi.",
+     "people_say": "Lindera is cited as one of the popular tokenizers for CJK text, alongside Jieba. One user is concerned that it loads the whole dictionary into memory, which is costly when only a few sentences need tokenizing with the large UniDic dictionary.",
+     "links": {
+      "repo": "https://github.com/lindera/lindera"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46245901",
+      "https://github.com/lindera/lindera/issues/437"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Janome",
+     "org": "Tomoko Uchida (mocobeta)",
+     "kind": "library",
+     "params": "n/a (IPADIC)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015",
+     "status": "maintained",
+     "does": "Pure-Python Japanese morphological analyser needing no compiled dependencies, based on MeCab-IPADIC.",
+     "good_at": "Install anywhere with pip, including restricted environments.",
+     "weak_at": "Slower than compiled analysers; older IPADIC.",
+     "people_say": "A contributor added a progress indicator for building user dictionaries, which helps with large dictionary builds.",
+     "links": {
+      "repo": "https://github.com/mocobeta/janome"
+     },
+     "community_links": [
+      "https://github.com/mocobeta/janome/pull/87"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GiNZA",
+     "org": "Megagon Labs / NINJAL",
+     "kind": "library",
+     "params": "ja_ginza small; ja_ginza_electra and ja_ginza_bert_large transformer",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "spaCy Japanese pipeline on Sudachi tokenisation with Universal Dependencies parsing, POS, NER and bunsetsu extraction.",
+     "good_at": "Full Japanese NLP in spaCy including dependency parsing.",
+     "weak_at": "Transformer models want about 16 GB; recent releases require Python 3.10 and spaCy 3.8.",
+     "people_say": "A GitHub issue reports multiple roots in the dependency parse for a Japanese sentence containing a katakana name with a middle dot, in the output of ginza's C mode.",
+     "links": {
+      "repo": "https://github.com/megagonlabs/ginza"
+     },
+     "community_links": [
+      "https://github.com/megagonlabs/ginza/issues/42"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Kiwi (kiwipiepy)",
+     "org": "Minchul Lee (bab2min)",
+     "kind": "library",
+     "params": "language model about 34 MB",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (LGPL up to 0.23.2)",
+     "released": "2016",
+     "status": "active",
+     "does": "C++ Korean morphological analyser with Sejong tagset, built-in typo correction, sentence splitting and bindings for Python, Java, Android, WASM, Go, Rust and more.",
+     "good_at": "Speed, low memory (about 280 MB), many bindings, typo-tolerant analysis.",
+     "weak_at": "README quotes about 87 percent on web text versus 94 percent on formal text; Sejong tagset only.",
+     "people_say": "A pull request to the Korean analyser lets models load through a custom reader function, extending model loading to C++, C API, Java and WASM builds.",
+     "links": {
+      "repo": "https://github.com/bab2min/Kiwi"
+     },
+     "community_links": [
+      "https://github.com/bab2min/Kiwi/pull/224"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "KoNLPy",
+     "org": "community (Lucy Park et al.)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL",
+     "released": "2014",
+     "status": "stale",
+     "does": "Python wrapper giving one interface to several Korean analysers (Hannanum, Kkma, Komoran, Okt, Mecab-ko).",
+     "good_at": "Comparing Korean analysers with one API.",
+     "weak_at": "GPL; most back-ends need a Java runtime; legacy CI badges; 138 open issues.",
+     "people_say": "Large star count (1.5k) but the large backlog and legacy setup lead many users to Kiwi or Mecab-ko directly.",
+     "links": {
+      "repo": "https://github.com/konlpy/konlpy"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Open Korean Text (Okt)",
+     "org": "community (fork of Twitter korean-text)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2014",
+     "status": "stale",
+     "does": "Scala/Java Korean text normaliser, tokeniser, stemmer and phrase extractor with wrappers for Python and others; the Okt back-end in KoNLPy.",
+     "good_at": "Handling informal social-media Korean.",
+     "weak_at": "Slow upkeep; legacy Travis badge.",
+     "people_say": "About 670 stars; mostly used through KoNLPy.",
+     "links": {
+      "repo": "https://github.com/open-korean-text/open-korean-text"
+     },
+     "community_links": []
+    },
+    {
+     "name": "jieba",
+     "org": "Sun Junyi (fxsjy)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2012",
+     "status": "stale",
+     "does": "Chinese word segmentation using a prefix dictionary, dynamic programming and an HMM for unknown words, with accurate, full and search modes and an optional Paddle mode.",
+     "good_at": "Instant, dependency-free Chinese segmentation; ports in many languages.",
+     "weak_at": "Dictionary-based accuracy is below neural segmenters; no clear recent releases.",
+     "people_say": "Over 35k stars and 649 issues; widely used despite limited maintenance signals.",
+     "links": {
+      "repo": "https://github.com/fxsjy/jieba"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pymorphy3",
+     "org": "community (no-plagiarism)",
+     "kind": "library",
+     "params": "n/a (dictionary-based)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "Morphological analyser and inflection engine for Russian and Ukrainian, the continuation of pymorphy2.",
+     "good_at": "Fast lemmatisation and inflection with ambiguity handling.",
+     "weak_at": "Only Russian and Ukrainian; docs still hosted on the pymorphy2 site.",
+     "people_say": "One Hacker News thread points to it as the Python option for Russian morphological analysis, built on the OpenCorpora dictionary. Reported problems include wrong normal forms, such as 'счастья' lemmatised to 'счастие' rather than 'счастье', and a request for notice of dictionary updates, since rebuilding the dictionaries on Termux is cumbersome.",
+     "links": {
+      "repo": "https://github.com/no-plagiarism/pymorphy3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44769786",
+      "https://github.com/no-plagiarism/pymorphy3/issues/42",
+      "https://github.com/no-plagiarism/pymorphy3/issues/41",
+      "https://github.com/no-plagiarism/pymorphy3/issues/14"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CLTK (Classical Language Toolkit)",
+     "org": "Kyle P. Johnson and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2014",
+     "status": "active",
+     "does": "Python NLP for pre-modern languages (Latin, Greek and almost 20 more) with pipelines for tokenisation, lemmatisation and tagging, plus optional Stanza or local Ollama back-ends.",
+     "good_at": "Historical languages; reproducible pipelines.",
+     "weak_at": "Pre-1.0 code lives on an old branch; model quality varies by language.",
+     "people_say": "A pull request proposes an Old English orthography-to-phonology module, and its author notes that it overlaps with existing phonology utilities in the library.",
+     "links": {
+      "repo": "https://github.com/cltk/cltk"
+     },
+     "community_links": [
+      "https://github.com/cltk/cltk/pull/890"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Stanza",
+     "org": "Stanford NLP",
+     "kind": "neural-model",
+     "params": "per-language small models",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "active",
+     "does": "Neural pipeline for 60+ languages with tokenisation, multi-word token expansion, POS and morphological features, lemmas and dependency parsing trained on UD treebanks.",
+     "good_at": "Wide language coverage with consistent UD output.",
+     "weak_at": "Slower than dictionary analysers; per-language downloads.",
+     "people_say": "Users report Stanza making systematic morphological and UPOS tagging mistakes on some adversarial test sentences in several languages, and say some languages such as Bhojpuri have no pretrained package at all. Others ask for speaker-aware coreference and for more combined models.",
+     "links": {
+      "repo": "https://github.com/stanfordnlp/stanza"
+     },
+     "community_links": [
+      "https://github.com/stanfordnlp/stanza/issues/1549",
+      "https://github.com/stanfordnlp/stanza/issues/1654",
+      "https://github.com/stanfordnlp/stanza/issues/1523",
+      "https://github.com/stanfordnlp/stanza/issues/1109"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "UDPipe",
+     "org": "Charles University (UFAL)",
+     "kind": "library",
+     "params": "small per-language models",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MPL-2.0 (software); CC-BY-NC-SA-4.0 (models)",
+     "released": "2016",
+     "status": "maintained",
+     "does": "Trainable tokeniser, tagger, lemmatiser and parser with models for nearly all UD treebanks and bindings for C++, Python, Java, C# and Perl.",
+     "good_at": "Tiny CPU pipelines and many languages.",
+     "weak_at": "Models are non-commercial; the page covers UDPipe 1 only.",
+     "people_say": "Practitioners recommend it as the best general solution they have found for POS tagging and parsing in many languages, since it ships pretrained models for most treebanks. A GitHub issue asks whether the UDPipe-Future Python code will be ported to C++ inside ufal/udpipe, which matters for the R package built on it.",
+     "links": {
+      "repo": "https://github.com/ufal/udpipe"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=13455925",
+      "https://github.com/ufal/udpipe/issues/74"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PyThaiNLP",
+     "org": "PyThaiNLP community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (code); CC0/CC-BY-4.0 (data and models)",
+     "released": "2016",
+     "status": "active",
+     "does": "Thai NLP toolkit: sentence, word and subword segmentation, POS tagging, spelling correction, romanisation, IPA conversion and Thai-specific utilities.",
+     "good_at": "Thai tokenisation and romanisation.",
+     "weak_at": "Thai only.",
+     "people_say": "Recent pull requests add a Qwen3-0.6B language model option to pythainlp.lm, integrate Thai-NNER as a named-entity engine alongside thainer and wangchanberta, and split the noauto test suite into dependency-specific groups.",
+     "links": {
+      "repo": "https://github.com/PyThaiNLP/pythainlp"
+     },
+     "community_links": [
+      "https://github.com/PyThaiNLP/pythainlp/pull/1217",
+      "https://github.com/PyThaiNLP/pythainlp/pull/1221",
+      "https://github.com/PyThaiNLP/pythainlp/pull/1290"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CAMeL Tools",
+     "org": "CAMeL Lab, NYU Abu Dhabi",
+     "kind": "library",
+     "params": "n/a (dictionary plus small neural models)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "active",
+     "does": "Arabic NLP suite with morphological analysis, disambiguation, generation, reinflection, dialect ID, NER, POS and sentiment.",
+     "good_at": "Arabic morphology across dialects.",
+     "weak_at": "Needs Rust compiler and, on Linux, CMake and Boost; dialect ID not on Windows.",
+     "people_say": "Users report errors when loading the AraBERT sentiment model through SentimentAnalyzer.pretrained(), and say that fixes suggested in an earlier closed issue did not resolve it.",
+     "links": {
+      "repo": "https://github.com/CAMeL-Lab/camel_tools"
+     },
+     "community_links": [
+      "https://github.com/CAMeL-Lab/camel_tools/issues/63"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DictaBERT joint, morph and lex models",
+     "org": "DICTA",
+     "kind": "neural-model",
+     "params": "tiny to large (BERT-base about 0.1B)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2023",
+     "status": "active",
+     "does": "Hebrew BERT family with joint models for segmentation, POS, morphology, lemmas, NER and syntax, plus a tiny-joint variant.",
+     "good_at": "Open Hebrew morphology in one pass.",
+     "weak_at": "Hebrew only; custom inference code.",
+     "people_say": "The joint model has tens of thousands of downloads; an ONNX NER conversion exists.",
+     "links": {
+      "hf": "https://huggingface.co/dicta-il/dictabert-joint"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Zemberek-NLP",
+     "org": "Ahmet Aksoy and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2010",
+     "status": "maintained",
+     "does": "Java toolkit for Turkish: morphological analysis, disambiguation and generation, tokenisation, spell checking and language ID.",
+     "good_at": "The standard open Turkish analyser.",
+     "weak_at": "No NER model; README says not well tested for multi-threaded use.",
+     "people_say": "Users report build and runtime friction: a Maven protobuf plugin failure on Windows and an ANTLR ATN deserialisation error in the tokenisation module. Other reports flag 'yemeden' being analysed as unknown while a similar form is analysed correctly, and one notes that it can generate words as well as analyse them.",
+     "links": {
+      "repo": "https://github.com/ahmetaa/zemberek-nlp"
+     },
+     "community_links": [
+      "https://github.com/ahmetaa/zemberek-nlp/issues/211",
+      "https://github.com/ahmetaa/zemberek-nlp/issues/230",
+      "https://github.com/ahmetaa/zemberek-nlp/issues/225",
+      "https://news.ycombinator.com/item?id=17756981"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Voikko (libvoikko, voikko-fi)",
+     "org": "Voikko project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "see repository (licence not shown on page)",
+     "released": "2006",
+     "status": "maintained",
+     "does": "Finnish morphology and spell-checking library with a large finite-state vocabulary.",
+     "good_at": "Finnish inflection and spelling.",
+     "weak_at": "Finnish only.",
+     "people_say": "Practitioners prefer LibreOffice for Finnish writing partly because of the Voikko plugin for proofreading. Others ask for a pre-compiled libvoikko.js so a VS Code spell-check extension can use it, and ask whether it is feasible as a Finnish analyser in Lucene.",
+     "links": {
+      "repo": "https://github.com/voikko/corevoikko"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9063651",
+      "https://news.ycombinator.com/item?id=26931599",
+      "https://github.com/voikko/corevoikko/issues/31"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/WorksApplications",
+    "github.com/polm",
+    "github.com/bab2min/Kiwi",
+    "r/LanguageTechnology",
+    "r/LearnJapanese (tokeniser threads)",
+    "Universal Dependencies project"
+   ],
+   "gap": "Many languages (Vietnamese, Indonesian, Hindi and Bantu languages) lack a single widely used open analyser; UD pipelines fill in but lemma quality is uneven."
+  },
+  {
+   "name": "Transliteration, romanisation and diacritic restoration",
+   "does": "Converts text between scripts or into Latin letters, and re-inserts accents, tone marks or vowel signs that were stripped from text.",
+   "uses": [
+    "Indexing and searching names across scripts",
+    "Typing in Latin letters to get native script (input methods)",
+    "Restoring accents in OCR or lazily typed text",
+    "Making URLs and file names from non-Latin titles"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Rule tables dominate: Unidecode and ICU for generic ASCII or Latin output, uroman for any script, Aksharamukha and indic-transliteration for Indic scripts, pykakasi and cutlet for Japanese, pypinyin for Chinese and Epitran for IPA. Neural transliteration appears where rules are ambiguous: AI4Bharat's IndicXlit (about 11M parameters, 21 languages) and recent 0.8B to 9B LLM fine-tunes that act as input-method engines. Diacritic restoration is done per language with small seq2seq or token-classification models (Vietnamese ViT5, Romanian mT5, Hebrew DictaBERT menaked, Levantine Arabic, Yoruba). Round-trip and information loss (kanji readings, unvocalised Arabic and Hebrew) remain the core problem.",
+   "entries": [
+    {
+     "name": "uroman",
+     "org": "USC ISI (Ulf Hermjakob)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "see repository LICENSE (not stated on page)",
+     "released": "2018",
+     "status": "maintained",
+     "does": "Universal romaniser that turns text in almost any script into Latin letters using many-to-many character mappings and optional language codes; Python version 1.3.1.1 from June 2024.",
+     "good_at": "One tool across dozens of scripts; common preprocessing for multilingual speech and translation models.",
+     "weak_at": "Not reversible; does not add vowels to unvocalised Arabic or Hebrew; kanji treated as Chinese; CLI reloads data per call.",
+     "people_say": "Some NLP projects use it only for romanisation into Latin script. A GitHub issue reports that Chinese number characters, such as 千 with lcode zh, are not romanised.",
+     "links": {
+      "repo": "https://github.com/isi-nlp/uroman"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48840285",
+      "https://github.com/isi-nlp/uroman/issues/19"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Unidecode",
+     "org": "Tomaz Solc",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0-or-later",
+     "released": "2001",
+     "status": "maintained",
+     "does": "Maps Unicode to rough ASCII using hand-tuned tables; Python port of Text::Unidecode.",
+     "good_at": "Slugs and search keys for Western text.",
+     "weak_at": "Lossy; CJK handled character by character; output can change between versions; GPL (text-unidecode is the alternative).",
+     "people_say": "Practitioners use the Python port to transliterate text to rough ASCII, with one calling it imperfect and lossy but fit for their purpose. Another recommends it, alongside gettext, for mapping stray characters such as U+2212 to ASCII, and a pull request improves Hebrew and Yiddish.",
+     "links": {
+      "repo": "https://github.com/avian2/unidecode"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=8631383",
+      "https://news.ycombinator.com/item?id=8631349",
+      "https://news.ycombinator.com/item?id=41485282",
+      "https://github.com/avian2/unidecode/pull/68"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ICU transliterator",
+     "org": "Unicode Consortium",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Unicode licence (see repository)",
+     "released": "1999",
+     "status": "active",
+     "does": "The ICU library includes rule-based transliterators (for example Any-Latin and Latin-ASCII) available from C, Java and Python bindings.",
+     "good_at": "Wide script coverage with rule composition.",
+     "weak_at": "I did not verify transliterator coverage details in this pass.",
+     "people_say": "Practitioners call the ICU transliterator fairly sophisticated and configurable, and praise PHP's intl bindings for exposing it and BreakIterator. Rules such as Any-Latin; Latin-ASCII map letters to sound-alike ASCII rather than only stripping diacritics. One note says the ICU engine caps rewrites per input code point at 16.",
+     "links": {
+      "repo": "https://github.com/unicode-org/icu"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=2266111",
+      "https://news.ycombinator.com/item?id=8665180",
+      "https://news.ycombinator.com/item?id=37443880",
+      "https://news.ycombinator.com/item?id=48843566"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "IndicXlit",
+     "org": "AI4Bharat",
+     "kind": "neural-model",
+     "params": "about 11M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Transformer for Roman-to-native and native-to-Roman transliteration across 21 Indic languages, trained on the Aksharantar word-pair corpus.",
+     "good_at": "Typing Indic languages in Latin script; tiny.",
+     "weak_at": "Word-level; 23 open issues; slower repo updates.",
+     "people_say": "Users find the released IndicXlit model hard to load because no state dictionary ships with it, and report that fairseq fails to install on some systems, including Windows. Others say transliteration is very slow without a GPU and that Indic-English fine-tuning hit a size mismatch. A pull request added offline model loading and newer Python support and cut idle RAM use.",
+     "links": {
+      "repo": "https://github.com/AI4Bharat/IndicXlit"
+     },
+     "community_links": [
+      "https://github.com/AI4Bharat/IndicXlit/issues/8",
+      "https://github.com/AI4Bharat/IndicXlit/issues/31",
+      "https://github.com/AI4Bharat/IndicXlit/issues/20",
+      "https://github.com/AI4Bharat/IndicXlit/issues/18",
+      "https://github.com/AI4Bharat/IndicXlit/pull/48"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Aksharamukha",
+     "org": "Vinodh Rajan",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0 (licence file in repo)",
+     "released": "2018",
+     "status": "maintained",
+     "does": "Script converter for 120 Indic and related scripts with 21 romanisation methods, lossless among the main Indian scripts.",
+     "good_at": "Historic and minority Brahmic scripts.",
+     "weak_at": "GPL; fewer than 100 stars.",
+     "people_say": "One user calls it really helpful for research and says it works very well inside a general transliteration tool. Reported issues include slow repeated calls, with an LRU cache suggested, Python 3.12 syntax warnings on import, and Tibetan IAST output that differs from the ALA-LC romanisation tables.",
+     "links": {
+      "repo": "https://github.com/virtualvinodh/aksharamukha-python"
+     },
+     "community_links": [
+      "https://github.com/virtualvinodh/aksharamukha-python/issues/3",
+      "https://github.com/virtualvinodh/aksharamukha-python/issues/27",
+      "https://github.com/virtualvinodh/aksharamukha-python/issues/12",
+      "https://github.com/virtualvinodh/aksharamukha-python/issues/11"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "indic_transliteration",
+     "org": "community (sanskrit-coders)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2016",
+     "status": "maintained",
+     "does": "Python package (sanscript) for converting between Indic scripts and schemes such as IAST, ITRANS, Harvard-Kyoto and Velthuis.",
+     "good_at": "Sanskrit scholarship workflows.",
+     "weak_at": "Some legacy code marked unmaintained in the repo.",
+     "people_say": "Users report wrong output for some inputs, such as 'indian' converted to 'imdiyana' with n and m not distinguished. Others ask for extended schemes that handle the short e and o of South Indian languages such as Tamil.",
+     "links": {
+      "repo": "https://github.com/indic-transliteration/indic_transliteration"
+     },
+     "community_links": [
+      "https://github.com/indic-transliteration/indic_transliteration_py/issues/17",
+      "https://github.com/indic-transliteration/indic_transliteration_py/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "pykakasi",
+     "org": "Hiroshi Miura",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2011",
+     "status": "active",
+     "does": "Converts hiragana, katakana and kanji to romaji and kana with Hepburn output and furigana-style segments.",
+     "good_at": "No MeCab needed; lightweight.",
+     "weak_at": "GPL; dictionary-based readings.",
+     "people_say": "Practitioners say pykakasi is prone to errors, with one citing 大いばり rendered as ooibari rather than daiibari. Reported bugs include exceptions on the characters 々 and 〇, and a reading of 色 in オレンジ色 that the reporter expects to be いろ rather than しょく. Others ask for structured output instead of delimited strings.",
+     "links": {
+      "repo": "https://github.com/miurahr/pykakasi"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=36675917",
+      "https://github.com/miurahr/pykakasi/issues/46",
+      "https://github.com/miurahr/pykakasi/issues/120",
+      "https://github.com/miurahr/pykakasi/issues/21"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "cutlet",
+     "org": "Paul McCann (polm)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Japanese-to-romaji converter on fugashi and UniDic with Modified Hepburn, Kunrei and Nihon-shiki and a slug mode.",
+     "good_at": "Natural-looking romaji with proper-noun capitalisation.",
+     "weak_at": "No macrons, traditional or passport Hepburn.",
+     "people_say": "A GitHub issue reports intermittent KeyErrors when cutlet is used inside a threaded Python bot.",
+     "links": {
+      "repo": "https://github.com/polm/cutlet"
+     },
+     "community_links": [
+      "https://github.com/polm/cutlet/issues/59"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "pypinyin",
+     "org": "Huang Huang (mozillazg)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2014",
+     "status": "active",
+     "does": "Chinese characters to pinyin with phrase-based reading choice, polyphone handling and many styles (tone marks, numbers, Bopomofo, Wade-Giles).",
+     "good_at": "Sorting, search and annotation of Chinese text.",
+     "weak_at": "Context-free beyond phrase dictionaries; basic Traditional support.",
+     "people_say": "One Hacker News user says their team uses pypinyin with no complaints, and another pairs it with spaCy for segmentation. Reported issues include slow dictionary loading under VS Code's debugpy on Windows, and a corpus check that found frequent disagreement on the character 一 and on tone sandhi, though its reference labels are noted as questionable.",
+     "links": {
+      "repo": "https://github.com/mozillazg/python-pinyin"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=33932359",
+      "https://news.ycombinator.com/item?id=48674732",
+      "https://github.com/mozillazg/python-pinyin/issues/319",
+      "https://github.com/mozillazg/python-pinyin/issues/133"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Epitran",
+     "org": "David Mortensen",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "active",
+     "does": "Rule-based grapheme-to-phoneme tool producing IPA for over 100 language-script pairs, with a backoff mode for mixed scripts.",
+     "good_at": "Phonetic transcription for low-resource languages.",
+     "weak_at": "Opaque orthographies (Arabic, French, Irish, Portuguese) have limited accuracy; English needs Flite.",
+     "people_say": "A GitHub issue reports a KeyError when transcribing English text such as 'spark', traced to the flite English grapheme-to-phoneme path.",
+     "links": {
+      "repo": "https://github.com/dmort27/epitran"
+     },
+     "community_links": [
+      "https://github.com/dmort27/epitran/issues/38"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Transliteration 2.0 (UnimeType)",
+     "org": "UnimeType (community)",
+     "kind": "neural-model",
+     "params": "0.8B, 4B and 9B (Qwen3.5 base)",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "On-device input-method LLM fine-tunes converting romanised or ASCII-typed text (pinyin, romaji, Hinglish, Arabizi and more) into native script while leaving English words, URLs and code untouched; GGUF and MLX builds exist.",
+     "good_at": "Mixed text where English terms must stay unchanged; small quantised builds (MLX 6-bit 4B about 3.4 GB).",
+     "weak_at": "Needs an LLM runtime; fixed JSON chat prompt; very new.",
+     "people_say": "Multiple GGUF re-quantisations and thousands of downloads on the Hub; no forum feedback found.",
+     "links": {
+      "hf": "https://huggingface.co/UnimeType/Transliteration-2.0-4B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "vn-diacritic-vit5-base",
+     "org": "nrl-ai",
+     "kind": "neural-model",
+     "params": "about 0.2B (ViT5-base)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (treat output as CC-BY-SA-4.0 per card)",
+     "released": "2026",
+     "status": "active",
+     "does": "ViT5 fine-tune that restores Vietnamese tone and vowel marks to unaccented text; small and int8 ONNX variants are published too.",
+     "good_at": "Modern formal Vietnamese; OCR and no-IME text.",
+     "weak_at": "Truncates beyond 256 sub-word tokens; leans formal so chat text scores lower; not a spell-checker.",
+     "people_say": "Hundreds of downloads; the card lists its limits clearly.",
+     "links": {
+      "hf": "https://huggingface.co/nrl-ai/vn-diacritic-vit5-base"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mt5-base-romanian-diacritics",
+     "org": "community (iliemihai)",
+     "kind": "neural-model",
+     "params": "about 0.6B (mT5-base)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "stale",
+     "does": "mT5 seq2seq model for Romanian diacritic restoration.",
+     "good_at": "Romanian text stripped of diacritics.",
+     "weak_at": "Single-language; undocumented details.",
+     "people_say": "A few hundred downloads and 5 likes.",
+     "links": {
+      "hf": "https://huggingface.co/iliemihai/mt5-base-romanian-diacritics"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DictaBERT large-char menaked",
+     "org": "DICTA",
+     "kind": "neural-model",
+     "params": "large character-level",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Character-level Hebrew model that adds nikud (vowel marks) to unvocalised text.",
+     "good_at": "Hebrew vocalisation.",
+     "weak_at": "Hebrew only; I did not read the card in detail.",
+     "people_say": "Over 3,000 downloads and 11 likes.",
+     "links": {
+      "hf": "https://huggingface.co/dicta-il/dictabert-large-char-menaked"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Levanti diacritics-to-transliteration and Yoruba diacritics models",
+     "org": "community (guymorlan; kenny0bi)",
+     "kind": "neural-model",
+     "params": "BERT-class token classifiers",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-SA-4.0 (Levanti); CC-BY-NC-4.0 (Yoruba)",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Token-classification models that add diacritics to Levantine Arabic transliteration and to Yoruba text.",
+     "good_at": "Low-resource languages with few alternatives.",
+     "weak_at": "Small training sets; Yoruba model is non-commercial.",
+     "people_say": "Tens of downloads; early.",
+     "links": {
+      "hf": "https://huggingface.co/guymorlan/levanti_diacritics2translit"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/AI4Bharat",
+    "github.com/isi-nlp/uroman",
+    "huggingface.co/dicta-il",
+    "r/LanguageTechnology",
+    "r/LearnJapanese"
+   ],
+   "gap": "No single multilingual neural diacritic restorer; Arabic diacritisation tools I looked for (CAMeL Tools page does not list it) were not verified, and Vietnamese, Romanian and Yoruba models are one-off uploads."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Grapheme-to-phoneme conversion",
+   "family": "Documents & text",
+   "why": "Epitran, Phonemizer and DeepPhonemizer sit between transliteration and speech front-ends and are not covered by transliteration or TTS entries.",
+   "examples": [
+    "Epitran",
+    "Phonemizer",
+    "DeepPhonemizer",
+    "g2p-en"
+   ]
+  },
+  {
+   "name": "Document chunking and semantic splitting for RAG",
+   "family": "Documents & text",
+   "why": "Chonkie, SaT length-constrained splitting and embedding-based chunkers form a distinct tooling niche from sentence splitting.",
+   "examples": [
+    "Chonkie",
+    "wtpsplit",
+    "semantic-text-splitter"
+   ]
+  },
+  {
+   "name": "Temporal expression tagging and normalisation",
+   "family": "Documents & text",
+   "why": "HeidelTime, SUTime, Duckling time and ctparse deserve their own page apart from general rule-based extraction.",
+   "examples": [
+    "HeidelTime",
+    "SUTime",
+    "Duckling Time",
+    "ctparse"
+   ]
+  },
+  {
+   "name": "Universal Dependencies parsing and lemmatisation pipelines",
+   "family": "Documents & text",
+   "why": "Stanza, UDPipe, Trankit and spaCy multilingual pipelines overlap morphology but are a general multilingual parsing category.",
+   "examples": [
+    "Stanza",
+    "UDPipe",
+    "Trankit",
+    "spaCy"
+   ]
+  },
+  {
+   "name": "Open information extraction",
+   "family": "Documents & text",
+   "why": "Schema-free triple extraction (OpenIE, GLiNER relex, small LLM extractors) differs from closed-schema KG triples.",
+   "examples": [
+    "Stanford OpenIE",
+    "GLiNER RelEx",
+    "Triplex"
+   ]
+  },
+  {
+   "name": "Zero-shot NLI text classification",
+   "family": "Documents & text",
+   "why": "Models like MoritzLaurer zeroshot-v2.0 underpin stance, topic and intent classification without labelled data.",
+   "examples": [
+    "deberta-v3-large-zeroshot-v2.0",
+    "bge-m3-zeroshot-v2.0",
+    "ModernBERT-large-zeroshot-v2.0"
+   ]
+  }
+ ]
+}

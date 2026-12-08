@@ -1,0 +1,378 @@
+{
+ "chunk": "new-data-and-llm-ops",
+ "family": "Runtimes, tooling & serving",
+ "researched": "2026-12-05",
+ "categories": [
+  {
+   "name": "LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)",
+   "family": "Runtimes, tooling & serving",
+   "does": "Records traces of LLM apps and agents (prompts, outputs, tool calls, latency, token use, cost, errors) on a server you run yourself, and adds dashboards, datasets and evaluation on top.",
+   "uses": [
+    "debugging what an agent actually did step by step",
+    "tracking token use, cost and latency per call",
+    "running LLM-as-judge evaluations on datasets or live traffic",
+    "keeping prompts and traces on your own machines instead of a SaaS",
+    "watching a local model server (Ollama, vLLM) in production"
+   ],
+   "maturity": "growing",
+   "state_of_play": "The field has settled on OpenTelemetry as the wire format: Phoenix (via OpenInference), OpenLIT, OpenLLMetry, Laminar, MLflow and Opik all accept or emit OTel spans, so instrumentation is fairly portable between backends. Langfuse is the most widely used self-hosted platform; it was bought by ClickHouse in January 2026 and says the core stays MIT, with a few enterprise features (in ee folders) behind a licence key. Its v3 stack needs Postgres, ClickHouse, Redis and S3-style storage, which makes it heavier than the old Postgres-only v2. Arize Phoenix is the lightest full UI (one container, SQLite by default) but is under the Elastic License 2.0, which is source-available, not OSI open source. Opik (Comet) and Laminar are Apache-2.0 but run several services. MLflow added tracing and GenAI evaluation to its existing Apache-2.0 tracking server. Helicone, an Apache-2.0 proxy-style tool, went into maintenance mode after Mintlify bought it in March 2026, so it is left out. Licence traps: Phoenix (ELv2) and the ee folders of Langfuse.",
+   "gap": "There is no small single-binary trace viewer that a solo developer can point a local agent at with no database stack; Phoenix with SQLite comes closest. Evaluation still mostly means calling an LLM judge, and sharing traces between tools beyond raw OTel spans is still rough.",
+   "watch": [
+    "Langfuse GitHub releases and changelog",
+    "Arize Phoenix GitHub releases",
+    "OpenTelemetry GenAI semantic conventions",
+    "Opik GitHub releases",
+    "Hacker News Show HN posts on LLM observability"
+   ],
+   "entries": [
+    {
+     "name": "Langfuse",
+     "org": "Langfuse (part of ClickHouse since 2026)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT core; ee folders under a separate commercial licence",
+     "released": "2023",
+     "status": "active",
+     "does": "Self-hostable LLM engineering platform: tracing, prompt management, datasets, evaluations and dashboards, with Python and TypeScript SDKs and OpenTelemetry intake.",
+     "good_at": "Broad framework integrations, a polished trace UI, datasets and edge-case testing; Docker Compose for one machine and Helm for clusters.",
+     "weak_at": "v3 needs Postgres, ClickHouse, Redis and blob storage, so it is heavy for a laptop; some admin features are enterprise-only; prompt management is basic.",
+     "people_say": "Users on Hacker News call it easy to set up and a go-to tracing tool, and value self-hosting for sensitive data. Others found install bugs, a slow trace API for bulk reads, extra dependencies in v3 and thin prompt management; some worried about the ClickHouse acquisition.",
+     "links": {
+      "repo": "https://github.com/langfuse/langfuse",
+      "home": "https://langfuse.com/self-hosting"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46656552",
+      "https://news.ycombinator.com/item?id=42441258"
+     ]
+    },
+    {
+     "name": "Arize Phoenix",
+     "org": "Arize AI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Elastic License 2.0 (source-available, not OSI open source)",
+     "released": "2023",
+     "status": "active",
+     "does": "Tracing and evaluation app built on OpenTelemetry and OpenInference, with datasets, experiments, a prompt playground and LLM-judge evals.",
+     "good_at": "Light to run: one container or pip install, SQLite by default and Postgres for production; good notebook workflow; no feature gates when self-hosted.",
+     "weak_at": "ELv2 forbids offering it as a hosted service; OpenInference attributes differ from the OTel GenAI conventions; it is a Python package with many dependencies.",
+     "people_say": "An early user recommended it to anyone building with LLMs. In a Langfuse thread, one developer said they picked Langfuse over Phoenix because of Python dependency conflicts.",
+     "links": {
+      "repo": "https://github.com/Arize-ai/phoenix",
+      "home": "https://arize.com/docs/phoenix/self-hosting"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37765954",
+      "https://news.ycombinator.com/item?id=42441258"
+     ]
+    },
+    {
+     "name": "Opik",
+     "org": "Comet",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "active",
+     "does": "Open-source platform to trace, evaluate and monitor LLM apps and agents, with datasets, LLM-judge metrics, a pytest integration, dashboards and a prompt optimizer.",
+     "good_at": "Full feature set under Apache-2.0 when self-hosted; many integrations plus OpenTelemetry intake; CI-friendly evaluation.",
+     "weak_at": "Local stack runs many services (MySQL, Redis, ClickHouse, ZooKeeper, MinIO); Java backend; heavier than Phoenix for a single user.",
+     "people_say": "Hacker News commenters found it promising for local use with Ollama, but one hit a connection error in the Ollama notebook. Others asked why it did not adopt OpenTelemetry directly and how it differs from Phoenix and DeepEval.",
+     "links": {
+      "repo": "https://github.com/comet-ml/opik",
+      "home": "https://www.comet.com/docs/opik/self-host/local_deployment"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41567192"
+     ]
+    },
+    {
+     "name": "OpenLIT",
+     "org": "OpenLIT",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-04",
+     "status": "active",
+     "does": "OpenTelemetry-native observability for LLM apps: an SDK that auto-instruments providers and vector DBs, plus a ClickHouse-backed dashboard, with GPU metrics for local inference.",
+     "good_at": "Plain OTel output that also works with Grafana or other backends; monitors NVIDIA, AMD and Intel GPU use next to traces.",
+     "weak_at": "Needs ClickHouse for its own UI; fewer evaluation and dataset features than Langfuse or Opik.",
+     "people_say": "On Hacker News some questioned why a separate tool and UI was needed when OTel aims to send data to one place, and found the README unclear; others compared it with OpenLLMetry, OpenInference and Langtrace.",
+     "links": {
+      "repo": "https://github.com/openlit/openlit"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40167461"
+     ]
+    },
+    {
+     "name": "OpenLLMetry",
+     "org": "Traceloop",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-10",
+     "status": "active",
+     "does": "Set of OpenTelemetry instrumentations and an SDK that emit standard spans for LLM providers, frameworks and vector DBs, to send to any OTel backend.",
+     "good_at": "No new backend needed: export to Grafana, an OTel Collector or any of the self-hosted tools above; traces vector DB and HTTP calls next to LLM calls.",
+     "weak_at": "Only instrumentation; you still need a backend and UI to store and view traces.",
+     "people_say": "Hacker News commenters liked that it traces vector DB calls and other requests alongside prompts, useful for RAG. Others called the space very crowded and asked for more languages and destinations.",
+     "links": {
+      "repo": "https://github.com/traceloop/openllmetry"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37843907"
+     ]
+    },
+    {
+     "name": "Laminar",
+     "org": "Laminar",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Rust-based open-source tracing and evaluation platform for AI agents, with OTel-native SDKs, SQL queries over traces, dashboards, evals and alerts.",
+     "good_at": "Fast trace ingest and full-text search; a light docker compose stack for local use; SQL access for agents and scripts.",
+     "weak_at": "Smaller community; production setup uses the larger compose file with Postgres and ClickHouse.",
+     "people_say": "Hacker News commenters liked the Rust stack and topic analysis, but questioned pricing tiers and whether semantic search over traces stays cheap at high volume.",
+     "links": {
+      "repo": "https://github.com/lmnr-ai/lmnr"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41451698"
+     ]
+    },
+    {
+     "name": "MLflow Tracing",
+     "org": "MLflow project (Databricks)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "active",
+     "does": "The MLflow tracking server now records OpenTelemetry-based traces for LLM apps and agents, with automatic tracing for many frameworks and built-in LLM-judge evaluation.",
+     "good_at": "One server for classic ML experiments and LLM traces; runs locally with a single command; broad autolog support.",
+     "weak_at": "The UI is less focused on LLM debugging than dedicated tools; large traces at scale need a proper database backend.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/mlflow/mlflow"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)",
+   "family": "Runtimes, tooling & serving",
+   "does": "Tracks versions of datasets and model files next to code, and checks that data matches a schema or set of rules before it is used.",
+   "uses": [
+    "reproducing a training run with the exact data it used",
+    "branching and rolling back data in an object store",
+    "failing a pipeline when columns, types or ranges are wrong",
+    "storing large model and data files alongside git",
+    "writing data contracts between teams"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Versioning splits into git-side tools (DVC, Git LFS) and storage-side tools (lakeFS). lakeFS bought the DVC open-source project in November 2025 and says DVC stays Apache-2.0; DVC's releases have since slowed. A big licence trap: current lakeFS releases are under the Business Source License 1.1 (free for internal production use if unmodified, each version turns Apache-2.0 after four years), and access control was earlier removed from its open-source edition. Hugging Face replaced Git LFS with Xet storage on the Hub; its Apache-2.0 client (xet-core) only talks to Hub storage, so it is not a self-hosted option and is left out. On validation, Great Expectations (GX Core, Apache-2.0) and Pandera (MIT) are the main open Python choices; Soda Core moved to the Elastic License 2.0 with v4 and keeps publishing and monitoring in Soda Cloud. Deepchecks is AGPL and has had no release since December 2024. Evidently (Apache-2.0) also offers data quality tests but is mainly a drift and monitoring tool.",
+   "gap": "There is still no simple, fully open tool that versions millions of small files quickly on a laptop; DVC slows down at that scale and lakeFS is no longer OSI-licensed. Validation tools are Python-only and stop at the dataframe or SQL table.",
+   "watch": [
+    "DVC and lakeFS GitHub releases",
+    "Great Expectations GX Core releases",
+    "Pandera GitHub releases",
+    "Hugging Face blog on Xet storage",
+    "Hacker News threads on data version control"
+   ],
+   "entries": [
+    {
+     "name": "DVC (Data Version Control)",
+     "org": "lakeFS / Treeverse (from Iterative.ai since 2025)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017",
+     "status": "maintained",
+     "does": "Command-line tool that versions data and models in cloud or local storage with pointers in git, plus light pipelines and experiment tracking.",
+     "good_at": "Git-style workflow, no server needed, reruns only changed pipeline stages, works with any language.",
+     "weak_at": "Slow with very many small files; git-like concepts are a hurdle for some scientists; release pace slowed in 2026 after the move to lakeFS.",
+     "people_say": "Hacker News users praise its reproducibility and language-agnostic pipelines. Others report dvc status taking minutes on large image sets and the need for fast NVMe cache with millions of small files, and some see it as more framework than tool.",
+     "links": {
+      "repo": "https://github.com/iterative/dvc",
+      "home": "https://dvc.org/blog/dvc-joins-lakefs-your-questions-answered/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41888937"
+     ]
+    },
+    {
+     "name": "lakeFS",
+     "org": "Treeverse",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BUSL-1.1 for current releases (each version becomes Apache-2.0 after four years; older versions Apache-2.0)",
+     "released": "2020",
+     "status": "active",
+     "does": "Server that adds git-like branches, commits, merges and rollbacks on top of S3, Azure Blob or GCS object storage.",
+     "good_at": "Zero-copy branches over large data lakes; atomic commits; local quickstart via pip or Docker.",
+     "weak_at": "Source-available licence now; access control and some features need the paid edition; needs an object store such as S3, Azure Blob or GCS.",
+     "people_say": "In a Hacker News thread on removing access control lists from the open-source edition, users called it a bait-and-switch and one said they regretted adopting it; a later comment said pluggable auth softened the change.",
+     "links": {
+      "repo": "https://github.com/treeverse/lakeFS"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41061786"
+     ]
+    },
+    {
+     "name": "Git LFS",
+     "org": "GitHub and Git LFS contributors",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2015",
+     "status": "active",
+     "does": "Git extension that stores large files on a separate LFS server and keeps small pointer files in the repo.",
+     "good_at": "Works with GitHub, GitLab and most git hosts; simple once set up; clones fetch only the needed versions.",
+     "weak_at": "Needs an LFS server; no chunk-level dedup; failures when git-lfs is missing or an object is lost; hosted bandwidth can be costly.",
+     "people_say": "Hacker News users report smudge errors, broken pulls after a missing object and steep hosting costs; others say it is enable-and-forget once configured.",
+     "links": {
+      "repo": "https://github.com/git-lfs/git-lfs"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=27134972",
+      "https://news.ycombinator.com/item?id=41330739"
+     ]
+    },
+    {
+     "name": "Great Expectations (GX Core)",
+     "org": "Great Expectations",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-12",
+     "status": "active",
+     "does": "Python framework for 'unit tests for data': declare expectations about tables and run them against dataframes or databases, with data docs reports.",
+     "good_at": "Large library of ready checks; readable, versioned data specs; good for vetting data from outside sources.",
+     "weak_at": "Many concepts and setup steps for small jobs; Python only.",
+     "people_say": "Hacker News users found it helpful for messy external data such as medical records, while skeptics said database constraints or plain pipeline tests often do the job.",
+     "links": {
+      "repo": "https://github.com/great-expectations/great_expectations"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=25745272"
+     ]
+    },
+    {
+     "name": "Pandera",
+     "org": "Union.ai (open source)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018-11",
+     "status": "active",
+     "does": "Lightweight Python library for schema and data validation of dataframes, with class-based models that look like type hints.",
+     "good_at": "Small and code-first; supports pandas, polars, PySpark and more; easy to drop into functions and tests.",
+     "weak_at": "Static type-checker support is imperfect; no built-in reports or UI.",
+     "people_say": "One Hacker News user found it quite good for wrapping pandas inputs and outputs; another left it over mypy reliance, weak typing after DataFrame operations and clumsy runtime decorators.",
+     "links": {
+      "repo": "https://github.com/unionai-oss/pandera"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46120611"
+     ]
+    },
+    {
+     "name": "Soda Core",
+     "org": "Soda",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Elastic License 2.0 (v4; v3 packages were Apache-2.0)",
+     "released": "2022",
+     "status": "active",
+     "does": "Data quality and data contract engine: write YAML contracts and verify tables in SQL databases, warehouses and dataframes from the CLI or Python.",
+     "good_at": "Declarative YAML checks; many data source connectors; runs locally without an account.",
+     "weak_at": "ELv2 is not OSI open source; publishing contracts, results and anomaly monitoring need Soda Cloud.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/sodadata/soda-core"
+     }
+    },
+    {
+     "name": "Deepchecks",
+     "org": "Deepchecks",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 (monitoring ee folder commercial)",
+     "released": "2021-10",
+     "status": "stale",
+     "does": "Python suites of checks for data integrity, train-test drift and model performance on tabular, NLP and vision data.",
+     "good_at": "Ready-made suites with HTML reports; covers data and model checks together.",
+     "weak_at": "No release since December 2024; AGPL is a hurdle for some companies.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/deepchecks/deepchecks",
+      "home": "https://pypi.org/project/deepchecks/"
+     }
+    }
+   ]
+  }
+ ]
+}

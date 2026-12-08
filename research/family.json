@@ -1,0 +1,7130 @@
+{
+"0ppxnhximxr/SnapRef-Moss-PRE1": [
+[
+"adapter",
+"OpenMOSS-Team/MOSS-Image-Base"
+]
+],
+"0xBrandon/Decision-WAF-V1-0.1B": [
+[
+"finetune",
+"AxiomicLabs/GPT-X3-150M"
+]
+],
+"2toINF/X-VLA-Pt": [
+[
+"finetune",
+"microsoft/Florence-2-large"
+]
+],
+"ADSKAILab/Zero-To-CAD-Qwen3-VL-2B": [
+[
+"finetune",
+"Qwen/Qwen3-VL-2B-Instruct"
+]
+],
+"AEON-7/Gemma-4-12B-it-AEON-Abliterated-K4-BF16": [
+[
+"finetune",
+"google/gemma-4-12B-it"
+]
+],
+"AGmind/qmd-query-expansion-ru": [
+[
+"quantized",
+"Qwen/Qwen3-1.7B"
+]
+],
+"AI-Music-Detection/ai_music_detection_large_60s": [
+[
+"finetune",
+"MIT/ast-finetuned-audioset-10-10-0.4593"
+]
+],
+"AI45Research/AgentDoG-Jev-FG-Qwen3.5-0.8B": [
+[
+"finetune",
+"AI45Research/AgentDoG1.5-FG-Qwen3.5-0.8B"
+]
+],
+"AI45Research/AgentDoG-Jev-FG-Qwen3.5-2B": [
+[
+"finetune",
+"AI45Research/AgentDoG1.5-FG-Qwen3.5-2B"
+]
+],
+"AI45Research/AgentDoG-Jev-Qwen3.5-4B": [
+[
+"finetune",
+"AI45Research/AgentDoG1.5-Qwen3.5-4B"
+]
+],
+"AI45Research/AgentDoG-Step-Qwen3.5-9B": [
+[
+"finetune",
+"Qwen/Qwen3.5-9B-Base"
+]
+],
+"AIML-TUDA/LlavaGuard-v1.2-0.5B-OV-hf": [
+[
+"finetune",
+"lmms-lab/llava-onevision-qwen2-0.5b-ov"
+]
+],
+"AIML-TUDA/LlavaGuard-v1.2-7B-OV-hf": [
+[
+"finetune",
+"lmms-lab/llava-onevision-qwen2-7b-ov"
+]
+],
+"AITeamVN/Vietnamese_Embedding_v2": [
+[
+"quantized",
+"BAAI/bge-m3"
+]
+],
+"AS-SiliconMind/SiliconMind-V1-Qwen3-8B": [
+[
+"finetune",
+"Qwen/Qwen3-8B"
+]
+],
+"ATH-MaaS/Ovis-Image-7B": [
+[
+"finetune",
+"ATH-MaaS/Ovis2.5-2B"
+]
+],
+"ATH-MaaS/OvisOCR3": [
+[
+"finetune",
+"Qwen/Qwen3.5-0.8B"
+]
+],
+"ATinyGreenCell/scadcoder-qwen3.5-9b": [
+[
+"finetune",
+"Qwen/Qwen3.5-9B"
+]
+],
+"AXONVERTEX-AI-RESEARCH/cve-cvss-vector-modernbert-base": [
+[
+"finetune",
+"answerdotai/ModernBERT-base"
+]
+],
+"AdamCodd/t5-small-recipes-ingredients": [
+[
+"finetune",
+"google-t5/t5-small"
+]
+],
+"AdamCodd/vit-base-nsfw-detector": [
+[
+"quantized",
+"google/vit-base-patch16-384"
+]
+],
+"AdaptLLM/remote-sensing-Qwen2.5-VL-3B-Instruct": [
+[
+"finetune",
+"Qwen/Qwen2.5-VL-3B-Instruct"
+]
+],
+"Alibaba-DAMO-Academy/RynnBrain1.1-2B": [
+[
+"finetune",
+"Qwen/Qwen3.5-2B"
+]
+],
+"Alibaba-NLP/gte-reranker-modernbert-base": [
+[
+"finetune",
+"answerdotai/ModernBERT-base"
+]
+],
+"AlicanKiraz0/Cybersecurity-BaronLLM_Offensive_Security_LLM_Q6_K_GGUF": [
+[
+"quantized",
+"meta-llama/Llama-3.1-8B-Instruct"
+]
+],
+"Alissonerdx/BFS-Best-Face-Swap": [
+[
+"adapter",
+"Qwen/Qwen-Image-2.1"
+]
+],
+"Angais/Krea-2-PixelArt-16x16": [
+[
+"adapter",
+"krea/Krea-2-Raw"
+]
+],
+"Angais/MOSS-Image-PixelArt-16x16": [
+[
+"adapter",
+"OpenMOSS-Team/MOSS-Image-Base"
+]
+],
+"Aniemore/wav2vec2-xlsr-53-russian-emotion-recognition": [
+[
+"finetune",
+"jonatasgrosman/wav2vec2-large-xlsr-53-russian"
+]
+],
+"AnnaWegmann/Style-Embedding": [
+[
+"finetune",
+"FacebookAI/roberta-base"
+]
+],
+"Arm/perch-v2-int8-litert": [
+[
+"quantized",
+"ernensbjorn/perch-v2-int8-tflite"
+]
+],
+"Arm/qai-quicksrnetsmall-int8-ethos-u-executorch-alif-dk-e8": [
+[
+"quantized",
+"qualcomm/QuickSRNetSmall"
+]
+],
+"Armaggheddon/yolo11-document-layout": [
+[
+"finetune",
+"Ultralytics/YOLO11"
+],
+[
+"superseded_by",
+"Armaggheddon/yolo26-document-layout"
+]
+],
+"AtlaAI/Selene-1-Mini-Llama-3.1-8B": [
+[
+"finetune",
+"meta-llama/Llama-3.1-8B-Instruct"
+]
+],
+"AtomicChat/Inkling-2-Mini-Uncensored-GGUF": [
+[
+"adapter",
+"thinkingmachines/Inkling-2-Mini"
+]
+],
+"AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF": [
+[
+"finetune",
+"LiquidAI/LFM2.5-24B-A2B"
+]
+],
+"AvaLovelace/BrickGPT": [
+[
+"finetune",
+"meta-llama/Llama-3.2-1B-Instruct"
+]
+],
+"Axilotal/cadquery-qwen2.5-7b-v5.3-hardened": [
+[
+"finetune",
+"Axilotal/cadquery-qwen2.5-7b-v5.2-hardened"
+]
+],
+"BGLab/BioTrove-CLIP": [
+[
+"finetune",
+"openai/clip-vit-base-patch16"
+]
+],
+"BSC-LT/salamandra-7b-instruct": [
+[
+"finetune",
+"BSC-LT/salamandra-7b"
+]
+],
+"BSC-LT/salamandraTA-7B-instruct": [
+[
+"finetune",
+"BSC-LT/salamandra-7b"
+]
+],
+"BestWishYsh/ConsisID-preview": [
+[
+"finetune",
+"zai-org/CogVideoX-5b"
+]
+],
+"Blugart/estragon-9b": [
+[
+"finetune",
+"Qwen/Qwen3.5-9B"
+]
+],
+"BothBosu/bert-caller-dialogue-scam-classifier-v1.0": [
+[
+"finetune",
+"google-bert/bert-base-uncased"
+]
+],
+"BoumedineBillal/esp32-pie-asr-kroko-en": [
+[
+"quantized",
+"Banafo/Kroko-ASR"
+]
+],
+"BowenXue/Stand-In": [
+[
+"finetune",
+"Wan-AI/Wan2.1-T2V-14B"
+]
+],
+"ByteDance-Seed/BAGEL-7B-MoT": [
+[
+"finetune",
+"Qwen/Qwen2.5-7B-Instruct"
+]
+],
+"ByteDance-Seed/BFS-Prover-V2-32B": [
+[
+"finetune",
+"Qwen/Qwen2.5-32B"
+]
+],
+"ByteDance-Seed/BFS-Prover-V2-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Math-7B"
+]
+],
+"ByteDance-Seed/Seed-Coder-8B-Reasoning": [
+[
+"finetune",
+"ByteDance-Seed/Seed-Coder-8B-Base"
+]
+],
+"ByteDance-Seed/Stable-DiffCoder-8B-Instruct": [
+[
+"finetune",
+"ByteDance-Seed/Stable-DiffCoder-8B-Base"
+]
+],
+"ByteDance/Hyper-SD": [
+[
+"adapter",
+"black-forest-labs/FLUX.1-dev"
+]
+],
+"ByteDance/InfiniteYou": [
+[
+"quantized",
+"black-forest-labs/FLUX.1-dev"
+]
+],
+"ByteDance/Sa2VA-Qwen3-VL-4B": [
+[
+"merge",
+"OpenGVLab/InternVL3-8B"
+]
+],
+"ByteDance/lynx": [
+[
+"finetune",
+"Wan-AI/Wan2.1-T2V-14B"
+]
+],
+"CIRCL/cwe-parent-vulnerability-classification-roberta-base": [
+[
+"finetune",
+"FacebookAI/roberta-base"
+]
+],
+"CIRCL/vulnerability-severity-classification-roberta-base": [
+[
+"finetune",
+"FacebookAI/roberta-base"
+]
+],
+"CSHaitao/LegalOne-8B": [
+[
+"finetune",
+"Qwen/Qwen3-1.7B-Base"
+]
+],
+"Caldalis/MiniTranslator-2B-GGUF": [
+[
+"quantized",
+"Caldalis/MiniTranslator-2B"
+]
+],
+"CaptchaKraken/CaptchaKraken-v1.2-GGUF": [
+[
+"quantized",
+"Qwen/Qwen3.5-9B"
+]
+],
+"CaptchaKraken/SunlightV2-0.8B-GGUF": [
+[
+"quantized",
+"CaptchaKraken/SunlightV2-0.8B"
+]
+],
+"ChatDOC/OCRFlux-3B": [
+[
+"finetune",
+"Qwen/Qwen2.5-VL-3B-Instruct"
+]
+],
+"ChenDY/NitroFusion2": [
+[
+"quantized",
+"Tongyi-MAI/Z-Image-Turbo"
+]
+],
+"Chun121/Qwen3-4B-RPG-Roleplay-V2": [
+[
+"adapter",
+"unsloth/Qwen3-4B-Base"
+]
+],
+"Cloudflare/clairic-flash": [
+[
+"finetune",
+"Qwen/Qwen3.5-9B"
+]
+],
+"Cloudflare/clef-flash": [
+[
+"finetune",
+"Qwen/Qwen3.5-9B"
+]
+],
+"CobuildX-AI/cbx-secrets-detector-17M": [
+[
+"finetune",
+"jhu-clsp/ettin-encoder-17m"
+]
+],
+"CodeGoat24/UnifiedReward-2.0-qwen3vl-8b": [
+[
+"finetune",
+"Qwen/Qwen3-VL-8B-Instruct"
+]
+],
+"Cognitive-Lab/NetraEmbed": [
+[
+"finetune",
+"google/gemma-3-4b-it"
+]
+],
+"CohereLabs/tiny-aya-global": [
+[
+"finetune",
+"CohereLabs/tiny-aya-base"
+]
+],
+"Comfy-Org/ACE-Step": [
+[
+"finetune",
+"ACE-Step/ACE-Step-v1-3.5B"
+]
+],
+"Comfy-Org/Bernini-R": [
+[
+"finetune",
+"ByteDance/Bernini-R"
+]
+],
+"Comfy-Org/Krea-2": [
+[
+"finetune",
+"krea/Krea-2-Raw"
+]
+],
+"Comfy-Org/Mage-Flow": [
+[
+"finetune",
+"microsoft/Mage-Flow"
+]
+],
+"Comfy-Org/UltraTex": [
+[
+"finetune",
+"black-forest-labs/FLUX.2-klein-9B"
+]
+],
+"Comfy-Org/Wan_2.2_ComfyUI_Repackaged": [
+[
+"finetune",
+"Wan-AI/Wan2.2-Animate-14B"
+]
+],
+"Comfy-Org/lotus": [
+[
+"finetune",
+"jingheya/lotus-depth-d-v1-1"
+]
+],
+"CrabInHoney/urlbert-tiny-v4-malicious-url-classifier": [
+[
+"finetune",
+"CrabInHoney/urlbert-tiny-base-v4"
+],
+[
+"superseded_by",
+"CrabInHoney/urlbert-tiny-v5"
+]
+],
+"CrabInHoney/urlbert-tiny-v4-phishing-classifier": [
+[
+"finetune",
+"CrabInHoney/urlbert-tiny-base-v4"
+],
+[
+"superseded_by",
+"CrabInHoney/urlbert-tiny-v5"
+]
+],
+"Cruxial/gemma4-E2B-recipe-vision-gguf": [
+[
+"quantized",
+"unsloth/gemma-4-E2B-it"
+]
+],
+"CyrusCheungkf/git-commit-3B": [
+[
+"quantized",
+"Qwen/Qwen2.5-Coder-3B-Instruct"
+]
+],
+"DAMO-NLP-SG/VideoLLaMA3-2B": [
+[
+"finetune",
+"DAMO-NLP-SG/VideoLLaMA3-2B-Image"
+]
+],
+"DISLab/SummLlama3-8B": [
+[
+"finetune",
+"meta-llama/Meta-Llama-3-8B-Instruct"
+]
+],
+"Dafilab/chat-title-generator": [
+[
+"finetune",
+"google/flan-t5-small"
+]
+],
+"DanJZY/qwen2vl-nutrition-table-detector": [
+[
+"adapter",
+"Qwen/Qwen2-VL-7B-Instruct"
+]
+],
+"DataScience-UIBK/SmallReason-ColBERT-32M": [
+[
+"finetune",
+"mixedbread-ai/mxbai-edge-colbert-v0-32m"
+]
+],
+"DavidAU/OpenAi-GPT-oss-20b-abliterated-uncensored-NEO-Imatrix-gguf": [
+[
+"quantized",
+"huihui-ai/Huihui-gpt-oss-20b-BF16-abliterated"
+]
+],
+"DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF": [
+[
+"quantized",
+"DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP"
+]
+],
+"DeepHat/DeepHat-V1-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-7B"
+]
+],
+"Den4ikAI/LFM3-1.7B-meeting-protocol-ru-GGUF": [
+[
+"quantized",
+"LiquidAI/LFM3-1.7B"
+]
+],
+"Divij/Qwen3.5-4B-SFT-decompiler-O0-full": [
+[
+"finetune",
+"Qwen/Qwen3.5-4B"
+]
+],
+"Dralkh/CalorieK": [
+[
+"finetune",
+"google/siglip2-base-patch16-224"
+]
+],
+"Dream-org/Dream-VLA-7B": [
+[
+"finetune",
+"Dream-org/Dream-VL-7B"
+]
+],
+"Dumi2025/log-anomaly-detection-bert-base-uncased": [
+[
+"finetune",
+"google-bert/bert-base-uncased"
+]
+],
+"ELEJOAI/Wren-Translate-270M-6L": [
+[
+"finetune",
+"google/t5gemma-2-270m-270m"
+]
+],
+"EarthSpeciesProject/NatureLM-audio": [
+[
+"finetune",
+"meta-llama/Llama-3.1-8B-Instruct"
+]
+],
+"Edge0/Audio8-TTS-Realistic-Air": [
+[
+"quantized",
+"Edge0/Audio8-TTS-Preview-0.6b"
+]
+],
+"Efficient-Large-Model/Fast_dLLM_v2_7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-7B-Instruct"
+]
+],
+"Efficient-Large-Model/Open-H3-Regenerate-2K": [
+[
+"adapter",
+"MiniMaxAI/MiniMax-H3"
+]
+],
+"EmogheneAkpomedaye/Qwen3.5-0.8B-latex-ocr-v0.1-GGUF": [
+[
+"finetune",
+"unsloth/Qwen3.5-0.8B"
+]
+],
+"Emova-ollm/emova-qwen-2-5-3b-hf": [
+[
+"finetune",
+"Emova-ollm/Qwen2.5-3B-Instruct_add_speech_token_4096_nostrip"
+]
+],
+"EnAmouur/Qwen3.5-4B-BetterNote-v1-GGUF": [
+[
+"adapter",
+"Qwen/Qwen3.5-4B"
+]
+],
+"EnergyFM/energy-tspulse": [
+[
+"finetune",
+"ibm-granite/granite-timeseries-tspulse-r1"
+]
+],
+"Epitech/obd-code-finetune": [
+[
+"finetune",
+"unsloth/gemma-3-4b-it-unsloth-bnb-4bit"
+]
+],
+"EssentialAI/rnj-1-instruct": [
+[
+"finetune",
+"EssentialAI/rnj-1"
+]
+],
+"FermionResearch/Phonon-2": [
+[
+"quantized",
+"nvidia/parakeet-tdt-0.6b-v3"
+]
+],
+"FinGPT/fingpt-forecaster_dow30_llama2-7b_lora": [
+[
+"adapter",
+"meta-llama/Llama-2-7b-chat-hf"
+]
+],
+"FireRedTeam/FireRed-OCR": [
+[
+"finetune",
+"Qwen/Qwen3-VL-2B-Instruct"
+]
+],
+"FireRedTeam/FireRedChat-turn-detector": [
+[
+"quantized",
+"google-bert/bert-base-multilingual-cased"
+]
+],
+"FluidInference/parakeet-tdt-0.6b-v3-coreml": [
+[
+"quantized",
+"nvidia/parakeet-tdt-0.6b-v3"
+]
+],
+"FluidInference/speaker-diarization-coreml": [
+[
+"quantized",
+"pyannote/speaker-diarization-community-1"
+]
+],
+"FluidVoice-Labs/fluid-speech-pro": [
+[
+"finetune",
+"moondream/parakeet-ultra"
+]
+],
+"Flurin17/whisper-large-v3-turbo-swiss-german": [
+[
+"finetune",
+"openai/whisper-large-v3-turbo"
+]
+],
+"Fortytwo-Network/Strand-Rust-Coder-14B-v1": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-14B-Instruct"
+]
+],
+"FoxBaze/Try_On_Qwen_Edit_Lora_Alpha": [
+[
+"adapter",
+"Qwen/Qwen-Image-Edit"
+]
+],
+"FractalAIResearch/Fathom-R1-14B": [
+[
+"finetune",
+"deepseek-ai/DeepSeek-R1-Distill-Qwen-14B"
+]
+],
+"FrancisRing/StableAvatar": [
+[
+"quantized",
+"Wan-AI/Wan2.1-T2V-14B"
+]
+],
+"FreedomIntelligence/BlenderLLM": [
+[
+"finetune",
+"Qwen/Qwen2.5-7B-Instruct"
+]
+],
+"FreedomIntelligence/HuatuoGPT-3-8B": [
+[
+"finetune",
+"Qwen/Qwen3-8B-Base"
+]
+],
+"Freepik/nsfw_image_detector": [
+[
+"finetune",
+"timm/eva02_base_patch14_448.mim_in22k_ft_in22k_in1k"
+]
+],
+"FrontiersMind/EmbeddingNandi-150M": [
+[
+"finetune",
+"FrontiersMind/NandiBERT-150M"
+]
+],
+"FunAILab/Open-Vision-Banana": [
+[
+"finetune",
+"black-forest-labs/FLUX.2-klein-base-9B"
+]
+],
+"FunAudioLLM/PrismAudio": [
+[
+"finetune",
+"google/t5gemma-l-l-ul2-it"
+]
+],
+"GenPRM/GenPRM-7B": [
+[
+"finetune",
+"deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"
+]
+],
+"Glimpse-Dictation/Glimpse-C1-2B": [
+[
+"adapter",
+"prism-ml/Ternary-Bonsai-2-2B-mlx-2bit"
+]
+],
+"Goedel-LM/Goedel-Code-Prover-8B": [
+[
+"finetune",
+"Qwen/Qwen3-8B"
+]
+],
+"Goedel-LM/Goedel-Prover-V2-32B": [
+[
+"finetune",
+"Qwen/Qwen3-32B"
+]
+],
+"Goedel-LM/Goedel-Prover-V2-8B": [
+[
+"finetune",
+"Qwen/Qwen3-8B"
+]
+],
+"Green-Sky/Ernie-Image-Prompt-Enhancer-Ministral-3B-GGUF": [
+[
+"quantized",
+"baidu/ERNIE-Image"
+]
+],
+"Gryphe/Gemma-4-12B-StyleTune": [
+[
+"finetune",
+"google/gemma-4-12B-it"
+]
+],
+"Gryphe/Gemma-4-26B-A4B-StyleTune-V2": [
+[
+"finetune",
+"google/gemma-4-26B-A4B-it"
+]
+],
+"Gustking/wav2vec2-large-xlsr-deepfake-audio-classification": [
+[
+"finetune",
+"alefiury/wav2vec2-large-xlsr-53-gender-recognition-librispeech"
+]
+],
+"H3-Tiny/MiniMax-H3-Tiny-ComfyUI": [
+[
+"finetune",
+"MiniMaxAI/MiniMax-H3"
+]
+],
+"HF1BitLLM/Llama3-8B-1.58-100B-tokens": [
+[
+"quantized",
+"meta-llama/Meta-Llama-3-8B-Instruct"
+]
+],
+"HKUST-Audio/Llasa-8B": [
+[
+"finetune",
+"meta-llama/Llama-3.1-8B-Instruct"
+]
+],
+"Hcompany/Holo-3.1-0.8B": [
+[
+"finetune",
+"Qwen/Qwen3.5-0.8B"
+]
+],
+"Hcompany/Holo1.5-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-VL-7B-Instruct"
+]
+],
+"Hcompany/Holo2-4B": [
+[
+"finetune",
+"Qwen/Qwen3-VL-4B-Thinking"
+]
+],
+"Hcompany/Holo4-27B-GGUF": [
+[
+"quantized",
+"Hcompany/Holo4-27B"
+]
+],
+"HiDolen/Mini-BS-RoFormer-18M": [
+[
+"superseded_by",
+"HiDolen/Mini-BS-RoFormer-V2-46.8M"
+]
+],
+"HiDream-ai/HiDream-E1-1": [
+[
+"finetune",
+"HiDream-ai/HiDream-I1-Full"
+]
+],
+"Horizon-Labs/hallucination-guard-base": [
+[
+"quantized",
+"jhu-clsp/mmBERT-base"
+]
+],
+"Horizon-Labs/language-detection-small": [
+[
+"quantized",
+"jhu-clsp/mmBERT-small"
+]
+],
+"Horizon-Labs/multilingual-prompt-task-complexity-base": [
+[
+"quantized",
+"jhu-clsp/mmBERT-base"
+]
+],
+"Horizon-Labs/multilingual-reranker-small": [
+[
+"quantized",
+"jhu-clsp/mmBERT-small"
+]
+],
+"Horizon-Labs/multilingual-toxicity-small": [
+[
+"quantized",
+"jhu-clsp/mmBERT-small"
+]
+],
+"Horizon-Labs/phishing-scam-detector-base": [
+[
+"quantized",
+"jhu-clsp/mmBERT-base"
+]
+],
+"Horizon-Labs/pii-redactor-small": [
+[
+"quantized",
+"jhu-clsp/mmBERT-small"
+]
+],
+"Horizon-Labs/prompt-injection-guard-base": [
+[
+"quantized",
+"jhu-clsp/mmBERT-base"
+]
+],
+"Horizon-Labs/prompt-injection-guard-small": [
+[
+"quantized",
+"jhu-clsp/mmBERT-small"
+]
+],
+"Horizon-Labs/punctuation-restoration-base": [
+[
+"quantized",
+"jhu-clsp/mmBERT-base"
+]
+],
+"HuggingFaceM4/Florence-2-DocVQA": [
+[
+"finetune",
+"microsoft/Florence-2-base-ft"
+]
+],
+"HuggingFaceTB/SmolLM2-1.7B-Instruct": [
+[
+"quantized",
+"HuggingFaceTB/SmolLM2-1.7B"
+]
+],
+"HuggingFaceTB/SmolLM2-135M-Instruct": [
+[
+"quantized",
+"HuggingFaceTB/SmolLM2-135M"
+]
+],
+"HuggingFaceTB/SmolLM2-360M-Instruct": [
+[
+"quantized",
+"HuggingFaceTB/SmolLM2-360M"
+]
+],
+"HuggingFaceTB/SmolLM3-3B": [
+[
+"finetune",
+"HuggingFaceTB/SmolLM3-3B-Base"
+]
+],
+"HuggingFaceTB/SmolVLM-256M-Instruct": [
+[
+"quantized",
+"HuggingFaceTB/SmolLM2-135M-Instruct"
+]
+],
+"HuggingFaceTB/SmolVLM2-2.2B-Instruct": [
+[
+"finetune",
+"HuggingFaceTB/SmolVLM-Instruct"
+]
+],
+"HuggingFaceTB/SmolVLM2-500M-Video-Instruct": [
+[
+"quantized",
+"HuggingFaceTB/SmolVLM-500M-Instruct"
+]
+],
+"HumanjavaEnterprises/Qwen3-8B-Cooking-Assistant-GGUF": [
+[
+"quantized",
+"HumanjavaEnterprises/Qwen3-8B-Cooking-Assistant"
+]
+],
+"IAAR-Shanghai/xVerify-0.5B-I": [
+[
+"finetune",
+"Qwen/Qwen2.5-0.5B-Instruct"
+]
+],
+"IAHispano/Applio": [
+[
+"quantized",
+"lj1995/VoiceConversionWebUI"
+]
+],
+"ICTNLP/Llama-3.1-8B-Omni": [
+[
+"finetune",
+"meta-llama/Llama-3.1-8B-Instruct"
+]
+],
+"IDEA-Research/Rex-Omni": [
+[
+"finetune",
+"Qwen/Qwen2.5-VL-3B-Instruct"
+]
+],
+"IFMedTechdemo/qwen3-vl-cadquery": [
+[
+"finetune",
+"unsloth/Qwen3-VL-8B-Instruct-unsloth-bnb-4bit"
+]
+],
+"IIAJIbICH/Spark-X2.6-4B-Blender": [
+[
+"finetune",
+"XHToken/Spark-X2.6-4B-Base"
+]
+],
+"IMLIULIAN/qwen3.5-4b-memory-v2": [
+[
+"adapter",
+"Qwen/Qwen3.5-4B"
+]
+],
+"IPEC-COMMUNITY/spatialvla-4b-224-pt": [
+[
+"finetune",
+"google/paligemma2-3b-pt-224"
+]
+],
+"ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF": [
+[
+"quantized",
+"thinkingmachines/Inkling-2-Mini"
+]
+],
+"ISxOdin/vit-base-oxford-iiit-pets": [
+[
+"finetune",
+"google/vit-base-patch16-224"
+]
+],
+"IgorAherne/spellcast3d-marigold-albedo-qwen-image-2.1": [
+[
+"adapter",
+"Qwen/Qwen-Image-2.1-Turbo"
+]
+],
+"Ihor/gliner-biomed-large-v1.0": [
+[
+"finetune",
+"microsoft/deberta-v3-large"
+]
+],
+"IndexTeam/Index-Translate-2B-GGUF": [
+[
+"quantized",
+"IndexTeam/Index-Translate-2B"
+]
+],
+"InstantX/FLUX.1-dev-IP-Adapter": [
+[
+"finetune",
+"black-forest-labs/FLUX.1-dev"
+]
+],
+"InstantX/Qwen-Image-ControlNet-Inpainting": [
+[
+"finetune",
+"Qwen/Qwen-Image"
+]
+],
+"Intel/hebrew-math-tutor-v1": [
+[
+"finetune",
+"Qwen/Qwen3-4B-Thinking-2507"
+]
+],
+"Intel/toxic-prompt-roberta": [
+[
+"quantized",
+"FacebookAI/roberta-base"
+]
+],
+"InternRobotics/InternVLA-A1-3B": [
+[
+"finetune",
+"Qwen/Qwen3-VL-2B-Instruct"
+]
+],
+"JZPeterPan/MedVLM-R1": [
+[
+"finetune",
+"Qwen/Qwen2-VL-2B-Instruct"
+]
+],
+"Jackrong/Qwopus3.5-9B-Coder": [
+[
+"adapter",
+"Jackrong/Qwopus3.5-9B-v3.5"
+]
+],
+"JetBrains/Mellum2.1-12B-A2.5B-Instruct": [
+[
+"finetune",
+"JetBrains/Mellum2-12B-A2.5B-Base"
+]
+],
+"JetBrains/Mellum2.1-12B-A2.5B-Thinking": [
+[
+"finetune",
+"JetBrains/Mellum2-12B-A2.5B-Base"
+]
+],
+"JusperLee/TIGER-speech-small": [
+[
+"finetune",
+"JusperLee/TIGER-speech"
+]
+],
+"KRLabsOrg/lettucedect-base-modernbert-en-v1": [
+[
+"finetune",
+"answerdotai/ModernBERT-base"
+]
+],
+"KRLabsOrg/lettucedect-large-modernbert-en-v1": [
+[
+"finetune",
+"answerdotai/ModernBERT-base"
+]
+],
+"KRLabsOrg/verbatim-rag-modern-bert-v2": [
+[
+"finetune",
+"Alibaba-NLP/gte-reranker-modernbert-base"
+]
+],
+"Kansallisarkisto/multicentury-htr-model": [
+[
+"finetune",
+"microsoft/trocr-large-handwritten"
+]
+],
+"KlingTeam/StereoPilot": [
+[
+"finetune",
+"Wan-AI/Wan2.1-T2V-1.3B"
+]
+],
+"KoljaB/backchannel-cue-32m": [
+[
+"quantized",
+"jhu-clsp/ettin-encoder-32m"
+]
+],
+"KoreaPeter/ms-eff-gcvit-deepfake-b0-ff-plus-plus": [
+[
+"finetune",
+"timm/tf_efficientnet_b0.ns_jft_in1k"
+]
+],
+"Kwai-Klear/Klear-Reasoner-8B": [
+[
+"finetune",
+"Kwai-Klear/Klear-Reasoner-8B-SFT"
+]
+],
+"LGAI-EXAONE/EXAONE-4.0.1-32B": [
+[
+"finetune",
+"LGAI-EXAONE/EXAONE-4.0-32B"
+]
+],
+"LLM-EDA/VeriPrefer-Qwen2.5-Coder-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-7B-Instruct"
+]
+],
+"LLM4Code/VeriCoder_Qwen14B": [
+[
+"finetune",
+"Qwen/Qwen2.5-14B-Instruct"
+]
+],
+"LatitudeGames/Muse-12B-GGUF": [
+[
+"quantized",
+"LatitudeGames/Muse-12B"
+]
+],
+"LatitudeGames/Wayfarer-12B": [
+[
+"finetune",
+"mistralai/Mistral-Nemo-Base-2407"
+]
+],
+"LatitudeGames/Wayfarer-2-12B-GGUF": [
+[
+"quantized",
+"LatitudeGames/Wayfarer-2-12B"
+]
+],
+"LightOriginsHQ/LightNav-0": [
+[
+"finetune",
+"Qwen/Qwen3-VL-4B-Instruct"
+]
+],
+"Lightricks/LTX-2": [
+[
+"superseded_by",
+"Lightricks/LTX-2.3"
+]
+],
+"Limbicnation/pixel-art-lora": [
+[
+"adapter",
+"black-forest-labs/FLUX.2-klein-4B"
+]
+],
+"LiquidAI/LFM2-1.2B-Tool": [
+[
+"finetune",
+"LiquidAI/LFM2-1.2B"
+]
+],
+"LiquidAI/LFM2-2.6B-Transcript": [
+[
+"finetune",
+"LiquidAI/LFM2-2.6B"
+]
+],
+"LiquidAI/LFM2-350M": [
+[
+"superseded_by",
+"LiquidAI/LFM2.5-350M"
+]
+],
+"LiquidAI/LFM2-350M-ENJP-MT": [
+[
+"finetune",
+"LiquidAI/LFM2-350M"
+]
+],
+"LiquidAI/LFM2-350M-Extract": [
+[
+"finetune",
+"LiquidAI/LFM2-350M"
+]
+],
+"LiquidAI/LFM2-350M-PII-Extract-JP": [
+[
+"finetune",
+"LiquidAI/LFM2-350M"
+]
+],
+"LiquidAI/LFM2.5-1.2B-Instruct": [
+[
+"finetune",
+"LiquidAI/LFM2.5-1.2B-Base"
+],
+[
+"superseded_by",
+"LiquidAI/LFM3-1.7B"
+]
+],
+"LiquidAI/LFM2.5-2.6B-DSpark-GGUF": [
+[
+"quantized",
+"LiquidAI/LFM2.5-2.6B-DSpark"
+]
+],
+"LiquidAI/LFM2.5-230M": [
+[
+"finetune",
+"LiquidAI/LFM2.5-230M-Base"
+]
+],
+"LiquidAI/LFM2.5-24B-A2B-GGUF": [
+[
+"quantized",
+"LiquidAI/LFM2.5-24B-A2B"
+]
+],
+"LiquidAI/LFM2.5-350M": [
+[
+"finetune",
+"LiquidAI/LFM2.5-350M-Base"
+]
+],
+"LiquidAI/LFM2.5-8B-A1B": [
+[
+"finetune",
+"LiquidAI/LFM2.5-8B-A1B-Base"
+],
+[
+"superseded_by",
+"LiquidAI/LFM3-1.7B"
+]
+],
+"LiquidAI/LFM2.5-8B-A1B-GGUF": [
+[
+"quantized",
+"LiquidAI/LFM2.5-8B-A1B"
+]
+],
+"LiquidAI/LFM2.5-Audio-1.5B": [
+[
+"finetune",
+"LiquidAI/LFM2-1.2B"
+],
+[
+"superseded_by",
+"LiquidAI/LFM3-Audio-2B"
+]
+],
+"LiquidAI/LFM2.5-ColBERT-350M": [
+[
+"finetune",
+"LiquidAI/LFM2.5-350M-Base"
+]
+],
+"LiquidAI/LFM2.5-Embedding-350M": [
+[
+"finetune",
+"LiquidAI/LFM2.5-350M-Base"
+]
+],
+"LiquidAI/LFM2.5-Encoder-350M": [
+[
+"finetune",
+"LiquidAI/LFM2.5-350M-Base"
+]
+],
+"LiquidAI/LFM2.5-Encoder-350M-Diffusion": [
+[
+"finetune",
+"LiquidAI/LFM2.5-Encoder-350M"
+]
+],
+"LiquidAI/LFM2.5-Encoder-350M-PII-Detector": [
+[
+"finetune",
+"LiquidAI/LFM2.5-Encoder-350M"
+]
+],
+"LiquidAI/LFM2.5-VL-3B": [
+[
+"finetune",
+"LiquidAI/LFM2.5-2.6B-Base"
+]
+],
+"LiquidAI/LFM3-1.7B": [
+[
+"finetune",
+"LiquidAI/LFM3-1.7B-Base"
+]
+],
+"LiquidAI/LFM3-1.7B-MLX-4bit": [
+[
+"quantized",
+"LiquidAI/LFM3-1.7B"
+]
+],
+"LiquidAI/LFM3-VL-2B": [
+[
+"finetune",
+"LiquidAI/LFM3-1.7B-Base"
+]
+],
+"LiquidAI/d1-Omni-2B": [
+[
+"finetune",
+"LiquidAI/LFM3-Omni-2B"
+]
+],
+"LiquidAI/d1-omni-600M": [
+[
+"finetune",
+"LiquidAI/LFM2.5-Encoder-350M"
+]
+],
+"LocalNaturalist/bioclip2-onnx-fp32-with-inat-embeddings": [
+[
+"quantized",
+"imageomics/bioclip-2"
+]
+],
+"LumineResearch/Lumine2": [
+[
+"finetune",
+"Qwen/Qwen3.5-9B"
+]
+],
+"MCG-NJU/SteadyDancer-14B": [
+[
+"finetune",
+"Wan-AI/Wan2.1-I2V-14B-480P"
+]
+],
+"MCG-NJU/TimeLens2-4B": [
+[
+"finetune",
+"Qwen/Qwen3-VL-4B-Instruct"
+]
+],
+"MadeAgents/Hammer2.1-0.5b": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-0.5B-Instruct"
+]
+],
+"Masamsa/3d-print-failure-mobilevit-xxs": [
+[
+"quantized",
+"apple/mobilevit-xx-small"
+]
+],
+"Max2475/Qwen3.5-9B-OpenSCAD-Instruct": [
+[
+"quantized",
+"Qwen/Qwen3.5-9B"
+]
+],
+"MaziyarPanahi/calme-2.3-legalkit-8b": [
+[
+"finetune",
+"meta-llama/Llama-3.1-8B-Instruct"
+]
+],
+"MelodyMachine/Deepfake-audio-detection-V2": [
+[
+"finetune",
+"mo-thecreator/Deepfake-audio-detection"
+]
+],
+"MemTensor/MemT-1.0-Nano": [
+[
+"finetune",
+"Qwen/Qwen3.6-35B-A3B"
+]
+],
+"Menlo/Jan-nano": [
+[
+"finetune",
+"Qwen/Qwen3-4B"
+]
+],
+"Metabaron6/IronJean-v2-ModernBERT-WAF": [
+[
+"quantized",
+"answerdotai/ModernBERT-base"
+]
+],
+"MiniMaxAI/MiniMax-H3-Image": [
+[
+"finetune",
+"MiniMaxAI/MiniMax-H3"
+]
+],
+"MinimaLabs/KLM-1.6-Chat": [
+[
+"finetune",
+"MinimaLabs/KLM-1.6"
+]
+],
+"Minthy/ToriiGate-0.5": [
+[
+"finetune",
+"Qwen/Qwen3.5-4B-Base"
+]
+],
+"Mira190/Euler-Legal-Embedding-V1": [
+[
+"finetune",
+"Qwen/Qwen3-Embedding-8B"
+]
+],
+"MirilAI/Miril-DroneVLM-2B-2": [
+[
+"finetune",
+"google/gemma-4-E2B-it"
+]
+],
+"MizzenAI/HPSv3": [
+[
+"finetune",
+"Qwen/Qwen2.5-7B-Instruct"
+]
+],
+"MoritzLaurer/ModernBERT-large-zeroshot-v2.0": [
+[
+"quantized",
+"answerdotai/ModernBERT-large"
+]
+],
+"MoritzLaurer/deberta-v3-large-zeroshot-v2.0": [
+[
+"quantized",
+"microsoft/deberta-v3-large"
+]
+],
+"Mozilla/smart-pii-redactor-v1-onnx": [
+[
+"quantized",
+"nreimers/mMiniLMv2-L6-H384-distilled-from-XLMR-Large"
+]
+],
+"MultiverseComputingCAI/LittleLamb-ToolCalling": [
+[
+"finetune",
+"Qwen/Qwen3-0.6B"
+]
+],
+"NAMAA-Space/Qari-OCR-0.1-VL-2B-Instruct": [
+[
+"adapter",
+"unsloth/Qwen2-VL-2B-Instruct-unsloth-bnb-4bit"
+]
+],
+"NMFS-OSI/yolo11m-cls-noaa-pacific-benthic-cover-t1": [
+[
+"quantized",
+"Ultralytics/YOLO11"
+]
+],
+"NbAiLab/nb-whisper-large": [
+[
+"quantized",
+"openai/whisper-large"
+]
+],
+"Nellyw888/VeriReason-Qwen2.5-3b-RTLCoder-Verilog-GRPO-reasoning-tb": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-3B"
+]
+],
+"NeuML/atto-17m-8192d-sparse-embeddings": [
+[
+"finetune",
+"NeuML/atto-17m-8192d"
+]
+],
+"NeuML/bert-hash-nano-embeddings": [
+[
+"finetune",
+"NeuML/bert-hash-nano"
+]
+],
+"NeuML/biomedbert-hash-nano-embeddings": [
+[
+"finetune",
+"NeuML/biomedbert-hash-nano"
+]
+],
+"NeuML/colbert-bert-tiny": [
+[
+"finetune",
+"google/bert_uncased_L-2_H-128_A-2"
+]
+],
+"NeuML/colbert-muvera-pico": [
+[
+"finetune",
+"NeuML/bert-hash-pico"
+]
+],
+"NeuML/glove-6B-quantized": [
+[
+"finetune",
+"NeuML/glove-6B"
+]
+],
+"NeuML/pubmedbert-base-splade": [
+[
+"finetune",
+"microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext"
+]
+],
+"NeuralTrust/prompt-guard-oss-small": [
+[
+"quantized",
+"jhu-clsp/mmBERT-small"
+]
+],
+"NewOrigin/GameSoul-AI-NPC-4B-v0.1": [
+[
+"adapter",
+"unsloth/qwen3-4b-unsloth-bnb-4bit"
+]
+],
+"NexaAI/Octopus-v2": [
+[
+"finetune",
+"google/gemma-2b"
+]
+],
+"NextFire/mms-300m-ForcedAligner-karaoke-ja-Latn": [
+[
+"finetune",
+"facebook/mms-300m"
+]
+],
+"NickWright/OmniCloudMask": [
+[
+"finetune",
+"timm/convnextv2_nano.fcmae_ft_in1k"
+]
+],
+"NiuTrans/GRAM-Qwen3-1.7B-RewardModel": [
+[
+"finetune",
+"Qwen/Qwen3-1.7B"
+]
+],
+"NobodyWho/Qwen_Qwen3-0.6B-GGUF": [
+[
+"quantized",
+"Qwen/Qwen3-0.6B"
+]
+],
+"OS-Copilot/OS-Atlas-Base-7B": [
+[
+"finetune",
+"Qwen/Qwen2-VL-7B-Instruct"
+]
+],
+"OSS-forge/codet5p-770m-vhdl": [
+[
+"finetune",
+"Salesforce/codet5p-770m"
+]
+],
+"OVHaiLLM/Qwen-Open-Finance-R-8B": [
+[
+"finetune",
+"Qwen/Qwen3-8B"
+]
+],
+"Octen/Octen-Embedding-0.6B": [
+[
+"finetune",
+"Qwen/Qwen3-Embedding-0.6B"
+]
+],
+"OleFranz/Chat-Titles-230M": [
+[
+"finetune",
+"unsloth/LFM2.5-230M"
+]
+],
+"Omartificial-Intelligence-Space/GATE-AraBert-v1": [
+[
+"finetune",
+"Omartificial-Intelligence-Space/Arabic-Triplet-Matryoshka-V2"
+]
+],
+"OmniAvatar/OmniAvatar-14B": [
+[
+"finetune",
+"Wan-AI/Wan2.1-T2V-14B"
+]
+],
+"OmniSVG/OmniSVG1.1_4B": [
+[
+"finetune",
+"Qwen/Qwen2.5-VL-3B-Instruct"
+]
+],
+"OnomaAIResearch/Illustrious-xl-early-release-v0": [
+[
+"finetune",
+"KBlueLeaf/kohaku-xl-beta5"
+]
+],
+"OpenDFM/RetroDFM-R-8B": [
+[
+"finetune",
+"Qwen/Qwen3-8B"
+]
+],
+"OpenGVLab/InternVL3_5-2B": [
+[
+"finetune",
+"OpenGVLab/InternVL3_5-2B-MPO"
+]
+],
+"OpenGVLab/InternVL3_5-8B": [
+[
+"finetune",
+"OpenGVLab/InternVL3_5-8B-MPO"
+]
+],
+"OpenGVLab/ViCLIP-L-14-hf": [
+[
+"finetune",
+"openai/clip-vit-large-patch14"
+]
+],
+"OpenHands/openhands-critic-4b-v1.0": [
+[
+"finetune",
+"Qwen/Qwen3-4B"
+]
+],
+"OpenMOSS-Team/MOSS-Image-SFT": [
+[
+"finetune",
+"OpenMOSS-Team/MOSS-Image-Base"
+]
+],
+"OpenMOSS-Team/MOSS-SoundEffect-v2.0": [
+[
+"finetune",
+"Qwen/Qwen3-1.7B"
+]
+],
+"OpenMed/OpenMed-PII-ClinicalE5-Base-109M-v1-onnx-android": [
+[
+"quantized",
+"OpenMed/OpenMed-PII-ClinicalE5-Base-109M-v1"
+]
+],
+"OpenMed/OpenMed-PII-SuperClinical-Small-44M-v1": [
+[
+"finetune",
+"microsoft/deberta-v3-small"
+]
+],
+"OpenMed/Qwen3-1.7B-WSP-Clinical": [
+[
+"finetune",
+"Qwen/Qwen3-1.7B"
+]
+],
+"OpenMed/privacy-filter-multilingual-v2": [
+[
+"finetune",
+"openai/privacy-filter"
+]
+],
+"OpenModel-Labs/OpenBeats-1": [
+[
+"finetune",
+"m-a-p/YuE2-3B"
+]
+],
+"OpenSearch-AI/Ops-Colqwen3-4B": [
+[
+"finetune",
+"Qwen/Qwen3-VL-4B-Instruct"
+]
+],
+"OpenVINO/gemma-4-E4B-it-int8-ov": [
+[
+"quantized",
+"google/gemma-4-E4B-it"
+]
+],
+"OwenElliott/image-safety-classifier-s": [
+[
+"quantized",
+"timm/swiftformer_s.dist_in1k"
+]
+],
+"Oxidane/tmr-ai-text-detector": [
+[
+"finetune",
+"FacebookAI/roberta-base"
+]
+],
+"PBatch23888/chessq-chesscam": [
+[
+"finetune",
+"timm/mobilenetv4_conv_medium.e250_r384_in12k_ft_in1k"
+]
+],
+"PKU-ONELab/CE-RM-4B": [
+[
+"finetune",
+"Qwen/Qwen3-4B-Instruct-2507"
+]
+],
+"POLARIS-Project/Polaris-4B-Preview": [
+[
+"finetune",
+"Qwen/Qwen3-4B"
+]
+],
+"PaddlePaddle/PaddleOCR-VL": [
+[
+"finetune",
+"baidu/ERNIE-4.5-0.3B-Paddle"
+],
+[
+"superseded_by",
+"PaddlePaddle/PaddleOCR-VL-1.6"
+]
+],
+"PatronusAI/glider": [
+[
+"finetune",
+"microsoft/Phi-3.5-mini-instruct"
+]
+],
+"Piero2411/YOLOV8s-Barcode-Detection": [
+[
+"finetune",
+"Ultralytics/YOLOv8"
+]
+],
+"PlantNet/mobilenetv4-conv-s-plantclef2024": [
+[
+"quantized",
+"PlantNet/vit_base_patch14_reg4_dinov2_lvd142m.pc24_all"
+]
+],
+"PleIAs/Pleias-RAG-350M": [
+[
+"finetune",
+"PleIAs/Pleias-350m-Preview"
+]
+],
+"Pythagoras-LM/Pythagoras-Prover-4B": [
+[
+"finetune",
+"Qwen/Qwen3-4B"
+]
+],
+"Qdrant/minicoil-v1": [
+[
+"quantized",
+"jinaai/jina-embeddings-v2-small-en"
+]
+],
+"QuantFactory/DuckDB-NSQL-7B-v0.1-GGUF": [
+[
+"quantized",
+"meta-llama/Llama-2-7b"
+]
+],
+"QuantStack/Phantom_Wan_14B_FusionX-GGUF": [
+[
+"quantized",
+"vrgamedevgirl84/Wan14BT2VFusioniX"
+]
+],
+"QuantStack/Wan2.1_14B_VACE-GGUF": [
+[
+"quantized",
+"Wan-AI/Wan2.1-VACE-14B"
+]
+],
+"QuantStack/Wan2.2-I2V-A14B-GGUF": [
+[
+"quantized",
+"Wan-AI/Wan2.2-I2V-A14B"
+]
+],
+"QuantStack/Wan2.2-S2V-14B-GGUF": [
+[
+"quantized",
+"Wan-AI/Wan2.2-S2V-14B"
+]
+],
+"QuantStack/Wan2.2-T2V-A14B-GGUF": [
+[
+"quantized",
+"Wan-AI/Wan2.2-T2V-A14B"
+]
+],
+"Qwen/QwQ-32B": [
+[
+"finetune",
+"Qwen/Qwen2.5-32B"
+]
+],
+"Qwen/Qwen-Image-2.1-Turbo": [
+[
+"finetune",
+"Qwen/Qwen-Image-2.1"
+]
+],
+"Qwen/Qwen-Image-Layered": [
+[
+"finetune",
+"Qwen/Qwen-Image"
+]
+],
+"Qwen/Qwen2.5-0.5B-Instruct": [
+[
+"finetune",
+"Qwen/Qwen2.5-0.5B"
+]
+],
+"Qwen/Qwen2.5-14B-Instruct-1M": [
+[
+"finetune",
+"Qwen/Qwen2.5-14B"
+]
+],
+"Qwen/Qwen2.5-7B-Instruct-1M": [
+[
+"finetune",
+"Qwen/Qwen2.5-7B"
+]
+],
+"Qwen/Qwen2.5-Coder-1.5B": [
+[
+"finetune",
+"Qwen/Qwen2.5-1.5B"
+]
+],
+"Qwen/Qwen2.5-Coder-32B-Instruct": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-32B"
+]
+],
+"Qwen/Qwen2.5-Coder-3B": [
+[
+"finetune",
+"Qwen/Qwen2.5-3B"
+]
+],
+"Qwen/Qwen2.5-Coder-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-7B"
+]
+],
+"Qwen/Qwen2.5-Coder-7B-Instruct": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-7B"
+]
+],
+"Qwen/Qwen2.5-Math-1.5B-Instruct": [
+[
+"finetune",
+"Qwen/Qwen2.5-Math-1.5B"
+]
+],
+"Qwen/Qwen2.5-Math-PRM-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Math-7B-Instruct"
+]
+],
+"Qwen/Qwen3-0.6B": [
+[
+"finetune",
+"Qwen/Qwen3-0.6B-Base"
+]
+],
+"Qwen/Qwen3-1.7B": [
+[
+"finetune",
+"Qwen/Qwen3-1.7B-Base"
+]
+],
+"Qwen/Qwen3-32B-GGUF": [
+[
+"quantized",
+"Qwen/Qwen3-32B"
+]
+],
+"Qwen/Qwen3-Embedding-0.6B": [
+[
+"finetune",
+"Qwen/Qwen3-0.6B-Base"
+]
+],
+"Qwen/Qwen3-Embedding-4B": [
+[
+"finetune",
+"Qwen/Qwen3-4B-Base"
+]
+],
+"Qwen/Qwen3-Embedding-8B": [
+[
+"finetune",
+"Qwen/Qwen3-8B-Base"
+]
+],
+"Qwen/Qwen3-Reranker-0.6B": [
+[
+"finetune",
+"Qwen/Qwen3-0.6B-Base"
+]
+],
+"Qwen/Qwen3-Reranker-8B": [
+[
+"finetune",
+"Qwen/Qwen3-8B-Base"
+]
+],
+"Qwen/Qwen3-VL-30B-A3B-Instruct-GGUF": [
+[
+"quantized",
+"Qwen/Qwen3-VL-30B-A3B-Instruct"
+]
+],
+"Qwen/Qwen3-VL-32B-Instruct-GGUF": [
+[
+"quantized",
+"Qwen/Qwen3-VL-32B-Instruct"
+]
+],
+"Qwen/Qwen3-VL-Embedding-2B": [
+[
+"finetune",
+"Qwen/Qwen3-VL-2B-Instruct"
+]
+],
+"Qwen/Qwen3-VL-Embedding-8B": [
+[
+"finetune",
+"Qwen/Qwen3-VL-8B-Instruct"
+]
+],
+"Qwen/Qwen3-VL-Reranker-2B": [
+[
+"finetune",
+"Qwen/Qwen3-VL-2B-Instruct"
+]
+],
+"Qwen/Qwen3-VL-Reranker-8B": [
+[
+"finetune",
+"Qwen/Qwen3-VL-8B-Instruct"
+]
+],
+"Qwen/Qwen3.5-0.8B": [
+[
+"finetune",
+"Qwen/Qwen3.5-0.8B-Base"
+]
+],
+"Qwen/Qwen3.5-27B": [
+[
+"superseded_by",
+"Qwen/Qwen3.6-27B"
+]
+],
+"Qwen/Qwen3.5-2B": [
+[
+"finetune",
+"Qwen/Qwen3.5-2B-Base"
+]
+],
+"Qwen/Qwen3.5-35B-A3B": [
+[
+"finetune",
+"Qwen/Qwen3.5-35B-A3B-Base"
+],
+[
+"superseded_by",
+"Qwen/Qwen3.6-35B-A3B"
+]
+],
+"Qwen/Qwen3.5-4B": [
+[
+"finetune",
+"Qwen/Qwen3.5-4B-Base"
+]
+],
+"Qwen/Qwen3.5-9B": [
+[
+"finetune",
+"Qwen/Qwen3.5-9B-Base"
+]
+],
+"Qwen/Qwen3.6-27B": [
+[
+"superseded_by",
+"Qwen/Qwen3.8-27B"
+]
+],
+"Qwen/Qwen3Guard-Gen-0.6B": [
+[
+"finetune",
+"Qwen/Qwen3-0.6B"
+]
+],
+"Qwen/Qwen3Guard-Stream-0.6B": [
+[
+"finetune",
+"Qwen/Qwen3-0.6B"
+]
+],
+"Ray2333/GRM-Llama3.2-3B-rewardmodel-ft": [
+[
+"finetune",
+"Ray2333/GRM-llama3.2-3B-sftreg"
+]
+],
+"Reson8/Rumble-2-Flash": [
+[
+"finetune",
+"Qwen/Qwen3-ASR-0.6B"
+]
+],
+"Riksarkivet/trocr-base-handwritten-hist-swe-2": [
+[
+"finetune",
+"microsoft/trocr-base-handwritten"
+]
+],
+"Roblox/Llama-3.1-8B-Instruct-RobloxGuard-1.0": [
+[
+"finetune",
+"meta-llama/Llama-3.1-8B-Instruct"
+]
+],
+"Roblox/roblox-pii-classifier": [
+[
+"quantized",
+"FacebookAI/xlm-roberta-large"
+]
+],
+"Roblox/roblox-pii-classifier-v2": [
+[
+"quantized",
+"FacebookAI/xlm-roberta-large"
+]
+],
+"RoyalCities/Foundation-1": [
+[
+"finetune",
+"stabilityai/stable-audio-open-1.0"
+]
+],
+"RoyalCities/RC_Infinite_Pianos": [
+[
+"finetune",
+"stabilityai/stable-audio-open-1.0"
+]
+],
+"Ruicheng/moge-2-vitl-normal": [
+[
+"finetune",
+"facebook/dinov2-large"
+]
+],
+"Ruicheng/moge-2-vits-normal": [
+[
+"finetune",
+"facebook/dinov2-small"
+]
+],
+"SALT-NLP/PedagogicalRL-Qwen3-8B": [
+[
+"adapter",
+"Qwen/Qwen3-8B"
+]
+],
+"SASVAAI/Gemma-4-26B-A4B-sigma-rules": [
+[
+"merge",
+"google/gemma-4-26B-A4B-it"
+]
+],
+"SINAI/ALIA-es-legal-administrative-7B-Instruct": [
+[
+"finetune",
+"SINAI/ALIA-es-legal-administrative-7B-Base"
+]
+],
+"SWE-bench/SWE-agent-LM-32B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-32B-Instruct"
+]
+],
+"SWE-bench/SWE-agent-LM-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-7B-Instruct"
+]
+],
+"SYX/mistral_based_claim_extractor": [
+[
+"adapter",
+"unsloth/mistral-7b-instruct-v0.2-bnb-4bit"
+]
+],
+"SamsungSAILMontreal/chart2table-qwen3.5-4b-v1": [
+[
+"adapter",
+"Qwen/Qwen3.5-4B"
+]
+],
+"SamsungSDS-Research/SGuard-ContentFilter-2B-v1": [
+[
+"finetune",
+"ibm-granite/granite-3.3-2b-instruct"
+]
+],
+"SamsungSDS-Research/SGuard-JailbreakFilter-2B-v1": [
+[
+"finetune",
+"ibm-granite/granite-3.3-2b-instruct"
+]
+],
+"Sapiensinteticos/Krea-2-Sint-Albedo-Tileable-Textures": [
+[
+"adapter",
+"krea/Krea-2-Turbo"
+]
+],
+"Serveurperso/ACE-Step-1.5-GGUF": [
+[
+"quantized",
+"ACE-Music/Ace-Step1.5"
+]
+],
+"Shakker-Labs/FLUX.1-dev-ControlNet-Union-Pro-2.0": [
+[
+"finetune",
+"black-forest-labs/FLUX.1-dev"
+]
+],
+"Sheeda/arabic-ocr-post-correction-0.5b": [
+[
+"adapter",
+"Qwen/Qwen2.5-0.5B-Instruct"
+]
+],
+"SicariusSicariiStuff/Impish_Bloodmoon_12B_GGUF": [
+[
+"quantized",
+"SicariusSicariiStuff/Impish_Bloodmoon_12B"
+]
+],
+"Skywork/Matrix-Game-2.0": [
+[
+"finetune",
+"Skywork/SkyReels-V2-I2V-1.3B-540P"
+]
+],
+"Skywork/Matrix-Game-3.0": [
+[
+"finetune",
+"Wan-AI/Wan2.2-TI2V-5B"
+]
+],
+"Skywork/Matrix-Game-4.0": [
+[
+"finetune",
+"alibaba-pai/Wan2.2-Fun-5B-Control"
+]
+],
+"Skywork/Skywork-OR1-32B": [
+[
+"finetune",
+"deepseek-ai/DeepSeek-R1-Distill-Qwen-32B"
+]
+],
+"Skywork/Skywork-OR1-7B": [
+[
+"finetune",
+"deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"
+]
+],
+"Skywork/Skywork-Reward-Gemma-2-27B-v0.2": [
+[
+"finetune",
+"google/gemma-2-27b-it"
+]
+],
+"Skywork/Skywork-Reward-V2-Llama-3.2-1B": [
+[
+"finetune",
+"meta-llama/Llama-3.2-1B-Instruct"
+]
+],
+"Skywork/Skywork-Reward-V2-Qwen3-0.6B": [
+[
+"finetune",
+"Qwen/Qwen3-0.6B"
+]
+],
+"Skywork/Skywork-Reward-V2-Qwen3-4B": [
+[
+"finetune",
+"Qwen/Qwen3-4B"
+]
+],
+"Skywork/Skywork-o1-Open-PRM-Qwen-2.5-1.5B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Math-1.5B-Instruct"
+]
+],
+"Snowflake/Arctic-Text2SQL-R1-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-7B-Instruct"
+]
+],
+"StabilityLabs/arbor": [
+[
+"finetune",
+"microsoft/TRELLIS-text-xlarge"
+]
+],
+"StephanAkkerman/chart-recognizer": [
+[
+"finetune",
+"timm/efficientnet_b0.ra_in1k"
+]
+],
+"StrandsAgents/strands-decider-2B-qwen3.5-v1-2610": [
+[
+"adapter",
+"Qwen/Qwen3.5-2B-Base"
+]
+],
+"SulphurAI/Sulphur-2-base": [
+[
+"quantized",
+"Lightricks/LTX-2.3"
+]
+],
+"SuperAnnotate/ai-detector": [
+[
+"finetune",
+"FacebookAI/roberta-large"
+]
+],
+"SushiOrbit/tinyaya-global-medical-fp16": [
+[
+"finetune",
+"CohereLabs/tiny-aya-global"
+]
+],
+"THUSI-Lab/GameScaling-2B-S3": [
+[
+"finetune",
+"Qwen/Qwen3.5-2B"
+]
+],
+"TIGER-Lab/general-verifier": [
+[
+"finetune",
+"Qwen/Qwen2.5-Math-1.5B"
+]
+],
+"Tamarillo/groundedness-guard-base": [
+[
+"quantized",
+"jhu-clsp/mmBERT-base"
+]
+],
+"Tamarillo/toxicity-safety-guard-small": [
+[
+"quantized",
+"jhu-clsp/mmBERT-small"
+]
+],
+"Tamarillo/zeroshot-policy-guard-base": [
+[
+"quantized",
+"jhu-clsp/mmBERT-base"
+]
+],
+"Team-ACE/ToolACE-2-Llama-3.1-8B": [
+[
+"finetune",
+"meta-llama/Llama-3.1-8B-Instruct"
+]
+],
+"Teluv/Wan_Video_Attack_Sprite_Animation": [
+[
+"adapter",
+"Wan-AI/Wan2.2-I2V-A14B"
+]
+],
+"TencentARC/TimeLens-8B": [
+[
+"finetune",
+"Qwen/Qwen3-VL-8B-Instruct"
+]
+],
+"TencentARC/t2i-adapter-canny-sdxl-1.0": [
+[
+"finetune",
+"stabilityai/stable-diffusion-xl-base-1.0"
+]
+],
+"TensorForger/Steppe-H3-to-Flux.2": [
+[
+"adapter",
+"MiniMaxAI/MiniMax-H3-Image"
+]
+],
+"Tesslate/OmniCoder-9B": [
+[
+"finetune",
+"Qwen/Qwen3.5-9B"
+]
+],
+"TheBloke/sqlcoder-34b-alpha-GGUF": [
+[
+"quantized",
+"defog/sqlcoder-34b-alpha"
+]
+],
+"TheDrummer/Cydonia-24B-v4.3-GGUF": [
+[
+"quantized",
+"mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+]
+],
+"TheDrummer/Rocinante-X-12B-v1-GGUF": [
+[
+"quantized",
+"mistralai/Mistral-Nemo-Instruct-2407"
+]
+],
+"ThuraAung1601/Qwen2.5-Coder-0.5B-Instruct_reform-dafny-hint-gen-alldata_GRPO": [
+[
+"adapter",
+"Qwen/Qwen2.5-Coder-0.5B-Instruct"
+]
+],
+"TianheWu/VisualQuality-R1-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-VL-7B-Instruct"
+]
+],
+"TigreGotico/wakehubert-tiny": [
+[
+"quantized",
+"facebook/hubert-base-ls960"
+]
+],
+"TomoroAI/tomoro-colqwen3-embed-4b": [
+[
+"finetune",
+"Qwen/Qwen3-VL-4B-Instruct"
+]
+],
+"TorpedoSoftware/R1-Distill-Qwen-14B-Roblox-Luau": [
+[
+"finetune",
+"deepseek-ai/DeepSeek-R1-Distill-Qwen-14B"
+]
+],
+"TurkuNLP/finerweb-quality-classifier": [
+[
+"finetune",
+"microsoft/deberta-v3-base"
+]
+],
+"UW-Madison-Lee-Lab/VersaPRM": [
+[
+"adapter",
+"UW-Madison-Lee-Lab/Llama-PRM800K"
+]
+],
+"Unbabel/Tower-Plus-9B": [
+[
+"finetune",
+"google/gemma-2-9b"
+]
+],
+"Unbabel/XCOMET-XL": [
+[
+"finetune",
+"facebook/xlm-roberta-xl"
+]
+],
+"Unbabel/wmt22-cometkiwi-da": [
+[
+"finetune",
+"microsoft/infoxlm-large"
+]
+],
+"Unbabel/wmt23-cometkiwi-da-xl": [
+[
+"finetune",
+"facebook/xlm-roberta-xl"
+]
+],
+"UnimeType/Transliteration-2.0-4B": [
+[
+"quantized",
+"Qwen/Qwen3.5-4B"
+]
+],
+"VAST-AI/GeoSAM2": [
+[
+"finetune",
+"facebook/sam2.1-hiera-base-plus"
+]
+],
+"VLA-Adapter/LIBERO-Spatial-Pro": [
+[
+"finetune",
+"Qwen/Qwen2.5-0.5B"
+]
+],
+"VelaOrg/vela-agent-guard": [
+[
+"adapter",
+"vllm-sr/Vela-2.0-0.8B"
+]
+],
+"Violet-yo/Vision-Braille-Qwen3-8B": [
+[
+"finetune",
+"Qwen/Qwen3-8B"
+]
+],
+"Virtue-AI-HUB/VulnLLM-R-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-7B-Instruct"
+]
+],
+"Vladimirlv/ast-finetuned-audioset-10-10-0.4593-heart-sounds": [
+[
+"finetune",
+"MIT/ast-finetuned-audioset-10-10-0.4593"
+]
+],
+"VoightKampffLabs/voi-slop-detect-380M": [
+[
+"finetune",
+"dmis-lab/UltraBERT-380M"
+]
+],
+"Walltim3/lfm3-1.7b-sweep-sft": [
+[
+"quantized",
+"LiquidAI/LFM3-1.7B-Base"
+]
+],
+"Wan-AI/Wan2.2-Animate-14B": [
+[
+"quantized",
+"Wan-AI/Wan2.2-I2V-A14B"
+]
+],
+"WeiboAI/VibeThinker-1.5B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Math-1.5B"
+]
+],
+"WeiboAI/VibeThinker-3B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-3B"
+]
+],
+"WhiteYC/PixelMatte": [
+[
+"finetune",
+"HiDream-ai/HiDream-O1-Image"
+]
+],
+"WintsWorks/gemma-4-e4b-tutor-GGUF": [
+[
+"quantized",
+"unsloth/gemma-4-E4B-it"
+]
+],
+"WiroAI/WiroAI-Finance-Qwen-1.5B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Math-1.5B"
+]
+],
+"WisdomShell/RewardAnything-8B-v1": [
+[
+"finetune",
+"Qwen/Qwen3-8B"
+]
+],
+"XGenerationLab/XiYanSQL-QwenCoder-3B-2504": [
+[
+"finetune",
+"XGenerationLab/XiYanSQL-QwenCoder-3B-2502"
+]
+],
+"Xenova/all-MiniLM-L6-v2": [
+[
+"quantized",
+"sentence-transformers/all-MiniLM-L6-v2"
+]
+],
+"Xenova/distilbert-base-cased-distilled-squad": [
+[
+"quantized",
+"distilbert/distilbert-base-cased-distilled-squad"
+]
+],
+"Xenova/whisper-tiny.en": [
+[
+"quantized",
+"openai/whisper-tiny.en"
+]
+],
+"Yalexk/qwen3-vl-2b-nabirds-lora-lm": [
+[
+"adapter",
+"Qwen/Qwen3-VL-2B-Instruct"
+]
+],
+"Yifeng-Liu/rt-detr-finetuned-for-satellite-image-roofs-detection": [
+[
+"finetune",
+"PekingU/rtdetr_r101vd_coco_o365"
+]
+],
+"Yuanbao-Search/Yuanbao-Reranker-0.6B": [
+[
+"finetune",
+"Qwen/Qwen3-0.6B"
+]
+],
+"ZeroLeaks/shield-small": [
+[
+"finetune",
+"intfloat/multilingual-e5-small"
+]
+],
+"Zhoues/RoboRefer-2B-SFT": [
+[
+"finetune",
+"Efficient-Large-Model/NVILA-Lite-2B"
+]
+],
+"aaditya/Llama3-OpenBioLLM-8B": [
+[
+"finetune",
+"meta-llama/Meta-Llama-3-8B"
+]
+],
+"abacusai/Smaug-AI-Image-Detector": [
+[
+"finetune",
+"google/embeddinggemma-2"
+]
+],
+"abubakar56/formulalm-qwen3-1.7b-gguf": [
+[
+"quantized",
+"Qwen/Qwen3-1.7B"
+]
+],
+"abyrne55/nuextract-1.5-tiny-mealie-ingredient-parser": [
+[
+"adapter",
+"numind/NuExtract-1.5-tiny"
+]
+],
+"acon96/Home-FunctionGemma-270m": [
+[
+"finetune",
+"google/functiongemma-270m-it"
+]
+],
+"acvlab/FantasyTalking": [
+[
+"finetune",
+"Wan-AI/Wan2.1-I2V-14B-720P"
+]
+],
+"adirik/pixel-art-lora-flux.2-klein-4B": [
+[
+"adapter",
+"black-forest-labs/FLUX.2-klein-base-4B"
+]
+],
+"adsholoko/qmd-query-expansion-ja": [
+[
+"quantized",
+"tobil/qmd-query-expansion-1.7B"
+]
+],
+"agentica-org/DeepCoder-1.5B-Preview": [
+[
+"finetune",
+"deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B"
+]
+],
+"agentica-org/DeepCoder-14B-Preview": [
+[
+"finetune",
+"deepseek-ai/DeepSeek-R1-Distill-Qwen-14B"
+]
+],
+"agentica-org/DeepScaleR-1.5B-Preview": [
+[
+"finetune",
+"deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B"
+]
+],
+"agentlans/deberta-v3-base-readability-v2": [
+[
+"finetune",
+"microsoft/deberta-v3-base"
+]
+],
+"ahrazzle/aletheia-prover-0.5b": [
+[
+"adapter",
+"Qwen/Qwen2.5-0.5B"
+]
+],
+"ai-forever/FRIDA": [
+[
+"finetune",
+"ai-forever/FRED-T5-1.7B"
+]
+],
+"ai-forever/FRIDA-Decisions": [
+[
+"finetune",
+"ai-forever/FRIDA"
+]
+],
+"ai-forever/FRIDA-Embeddings-V2-2B": [
+[
+"finetune",
+"Qwen/Qwen3.5-2B"
+]
+],
+"ai-forever/Pollux-4B-Judge": [
+[
+"finetune",
+"Qwen/Qwen3-4B"
+]
+],
+"ai-law-society-lab/CaseLawModernBERT-base": [
+[
+"finetune",
+"answerdotai/ModernBERT-base"
+]
+],
+"ai4bharat/BrailleQwen-2B": [
+[
+"finetune",
+"Qwen/Qwen3.5-2B"
+]
+],
+"ai4privacy/llama-ai4privacy-multilingual-categorical-anonymiser-openpii": [
+[
+"quantized",
+"answerdotai/ModernBERT-base"
+]
+],
+"aisingapore/Gemma-SEA-LION-Guard-v2-E2B": [
+[
+"finetune",
+"google/gemma-4-E2B-it"
+]
+],
+"aisingapore/Gemma-SEA-LION-v3-9B-IT": [
+[
+"finetune",
+"aisingapore/Gemma-SEA-LION-v3-9B"
+],
+[
+"superseded_by",
+"aisingapore/Qwen-SEA-LION-v4.5-27B-IT"
+]
+],
+"akhil0238/Weapon_Detection": [
+[
+"finetune",
+"Ultralytics/YOLOv8"
+]
+],
+"alamios/Mistral-Small-3.1-DRAFT-0.5B": [
+[
+"finetune",
+"alamios/Qwenstral-Small-3.1-0.5B"
+]
+],
+"alana89/TabSTAR": [
+[
+"finetune",
+"intfloat/e5-small-v2"
+]
+],
+"alexdong/query-reformulation-knowledge-base-t5-small": [
+[
+"finetune",
+"google-t5/t5-small"
+]
+],
+"alibaba-pai/Wan2.2-Fun-5B-Control": [
+[
+"finetune",
+"Wan-AI/Wan2.2-TI2V-5B"
+]
+],
+"alibaba-pai/Wan2.2-VACE-Fun-A14B": [
+[
+"finetune",
+"Wan-AI/Wan2.2-T2V-A14B"
+]
+],
+"alibiserikbay/JevK5-Lite": [
+[
+"finetune",
+"microsoft/deberta-v3-large"
+]
+],
+"alimama-creative/FLUX.1-Turbo-Alpha": [
+[
+"finetune",
+"black-forest-labs/FLUX.1-dev"
+]
+],
+"alirezaaminzadeh/sigmaforge-rule-generator": [
+[
+"adapter",
+"Qwen/Qwen2.5-Coder-1.5B-Instruct"
+]
+],
+"allenai/DR-Tulu2-4B": [
+[
+"finetune",
+"Qwen/Qwen3.5-4B"
+]
+],
+"allenai/GraspMolmo": [
+[
+"finetune",
+"allenai/Molmo-7B-D-0924"
+]
+],
+"allenai/Molmo-7B-D-0924": [
+[
+"finetune",
+"Qwen/Qwen2-7B"
+]
+],
+"allenai/Molmo2-4B": [
+[
+"finetune",
+"Qwen/Qwen3-4B-Instruct-2507"
+]
+],
+"allenai/Molmo2-8B": [
+[
+"finetune",
+"Qwen/Qwen3-8B"
+]
+],
+"allenai/MolmoPoint-8B": [
+[
+"finetune",
+"Qwen/Qwen3-8B"
+]
+],
+"allenai/Olmo-3-7B-Think": [
+[
+"finetune",
+"allenai/Olmo-3-7B-Think-DPO"
+]
+],
+"allenai/Olmo-3.1-32B-Think": [
+[
+"finetune",
+"allenai/Olmo-3-32B-Think-DPO"
+]
+],
+"allenai/olmOCR-2-7B-1025": [
+[
+"finetune",
+"Qwen/Qwen2.5-VL-7B-Instruct"
+]
+],
+"allenai/olmOCR-2-7B-1025-FP8": [
+[
+"quantized",
+"Qwen/Qwen2.5-VL-7B-Instruct"
+]
+],
+"amazon/chronos-bolt-base": [
+[
+"superseded_by",
+"amazon/chronos-2"
+]
+],
+"amazon/chronos-bolt-small": [
+[
+"superseded_by",
+"amazon/chronos-2"
+]
+],
+"amazon/chronos-t5-small": [
+[
+"superseded_by",
+"amazon/chronos-2"
+]
+],
+"amd/whisper-large-turbo-onnx-npu": [
+[
+"quantized",
+"openai/whisper-large-v3-turbo"
+]
+],
+"ananthu-aniraj/pdiscoformer_nabirds_k_11": [
+[
+"finetune",
+"timm/vit_base_patch14_reg4_dinov2.lvd142m"
+]
+],
+"anshulVashist/Qwen3-8B-Houdini-VEX-v11": [
+[
+"quantized",
+"unsloth/Qwen3-8B"
+]
+],
+"answerdotai/colbert-muvera-small-onnx": [
+[
+"quantized",
+"NeuML/colbert-muvera-small"
+]
+],
+"anuashok/ocr-captcha-v3": [
+[
+"finetune",
+"microsoft/trocr-base-printed"
+]
+],
+"apple/DiffuCoder-7B-Instruct": [
+[
+"finetune",
+"apple/DiffuCoder-7B-Base"
+]
+],
+"apple/FastFrames-L": [
+[
+"finetune",
+"Wan-AI/Wan2.1-T2V-14B"
+]
+],
+"art-from-the-machine/Mantella-Skyrim-Llama-3-8B": [
+[
+"finetune",
+"unsloth/llama-3-8b-Instruct-bnb-4bit"
+]
+],
+"arthuryeti/advnt-screen-parser": [
+[
+"quantized",
+"Ultralytics/YOLO11"
+]
+],
+"artificialguybr/PixelArtRedmond": [
+[
+"adapter",
+"stabilityai/stable-diffusion-xl-base-1.0"
+]
+],
+"athena129/CyberSecQwen-4B": [
+[
+"adapter",
+"Qwen/Qwen3-4B-Instruct-2507"
+]
+],
+"athrael-soju/ColUltraVBERT": [
+[
+"finetune",
+"athrael-soju/UltraVBERT"
+]
+],
+"athrael-soju/colqwen3.5-4.5B-v3": [
+[
+"adapter",
+"Qwen/Qwen3.5-4B"
+]
+],
+"audeering/wav2vec2-large-robust-24-ft-age-gender": [
+[
+"finetune",
+"facebook/wav2vec2-large-robust"
+]
+],
+"audio-cpp/LatentSync-1.6-GGUF": [
+[
+"quantized",
+"ByteDance/LatentSync-1.6"
+]
+],
+"audio-cpp/TalkingHead-GGUF": [
+[
+"quantized",
+"ampixa/talkinghead"
+]
+],
+"audio-cpp/audio.cpp-gguf": [
+[
+"quantized",
+"ACE-Music/Ace-Step1.5"
+]
+],
+"aufklarer/Omnilingual-ASR-CTC-300M-CoreML-INT8-10s": [
+[
+"quantized",
+"facebook/omniASR-CTC-300M"
+]
+],
+"autotrust/AutoTrust-Decider-Mini-9B": [
+[
+"finetune",
+"Qwen/Qwen3.5-9B"
+]
+],
+"b-straub/LightOnOCR-3-1B-Historic-German-Handwriting": [
+[
+"finetune",
+"lightonai/LightOnOCR-3-1B"
+]
+],
+"badluma/lfm2.5-vl-450m-wildfire": [
+[
+"quantized",
+"LiquidAI/LFM2-VL-450M"
+]
+],
+"baichuan-inc/Baichuan-M2-32B": [
+[
+"finetune",
+"Qwen/Qwen2.5-32B"
+]
+],
+"baker76/riggen-models": [
+[
+"quantized",
+"VAST-AI/UniRig"
+]
+],
+"bardsai/eu-pii-anonimization-multilang-v3": [
+[
+"quantized",
+"jhu-clsp/mmBERT-base"
+]
+],
+"bartowski/Darkest-muse-v1-GGUF": [
+[
+"quantized",
+"sam-paech/Darkest-muse-v1"
+]
+],
+"bartowski/Fara1.5-27B-GGUF": [
+[
+"quantized",
+"microsoft/Fara1.5-27B"
+]
+],
+"bartowski/Hcompany_Holo4-35B-A3B-GGUF": [
+[
+"quantized",
+"Hcompany/Holo4-35B-A3B"
+]
+],
+"bartowski/OpenGVLab_InternVL3_5-38B-GGUF": [
+[
+"quantized",
+"OpenGVLab/InternVL3_5-38B"
+]
+],
+"bartowski/Qwen_Qwen2.5-VL-32B-Instruct-GGUF": [
+[
+"quantized",
+"Qwen/Qwen2.5-VL-32B-Instruct"
+]
+],
+"bartowski/aya-expanse-32b-GGUF": [
+[
+"quantized",
+"CohereLabs/aya-expanse-32b"
+]
+],
+"bartowski/google_gemma-3-27b-it-qat-GGUF": [
+[
+"quantized",
+"google/gemma-3-27b-it-qat-q4_0-unquantized"
+]
+],
+"bartowski/xtools-at_Qwensploit-V2-27B-CyberSecurity-Qwen3.8-GGUF": [
+[
+"quantized",
+"xtools-at/Qwensploit-V2-27B-CyberSecurity-Qwen3.8"
+]
+],
+"bekoozkan/godot-gemma-4-e4b-it-GGUF": [
+[
+"quantized",
+"google/gemma-4-E4B-it"
+]
+],
+"bendavidsteel/Qwen3-0.6B-claim-extraction-ezstance": [
+[
+"adapter",
+"Qwen/Qwen3-0.6B"
+]
+],
+"benkemp/granite-excel-formula-qlora": [
+[
+"adapter",
+"ibm-granite/granite-4.0-h-350m"
+]
+],
+"bharatgenai/LegalParam": [
+[
+"finetune",
+"bharatgenai/Param-1-2.9B-Instruct"
+]
+],
+"black-forest-labs/FLUX.1-Krea-dev": [
+[
+"finetune",
+"black-forest-labs/FLUX.1-dev"
+]
+],
+"black-forest-labs/flux-3-action-so101": [
+[
+"finetune",
+"black-forest-labs/flux-3-action-base"
+]
+],
+"boltzgen/boltzgen-1": [
+[
+"finetune",
+"boltz-community/boltz-2"
+]
+],
+"borodutchlabs/laya-telegram-spam": [
+[
+"finetune",
+"convaiinnovations/laya-multilingual"
+]
+],
+"briaai/RMBG-3.0": [
+[
+"finetune",
+"briaai/Fibo-2.0-dev"
+]
+],
+"btrkeks/transcoda-59M-zeroshot-v1": [
+[
+"finetune",
+"facebook/convnextv2-tiny-22k-224"
+]
+],
+"buildborderless/CommunityForensics-DeepfakeDet-ViT": [
+[
+"quantized",
+"timm/vit_small_patch16_384.augreg_in21k_ft_in1k"
+]
+],
+"bullerwins/translategemma-27b-it-GGUF": [
+[
+"quantized",
+"google/translategemma-27b-it"
+]
+],
+"bytedance-research/UNO": [
+[
+"finetune",
+"black-forest-labs/FLUX.1-dev"
+]
+],
+"bytedance-research/USO": [
+[
+"finetune",
+"black-forest-labs/FLUX.1-dev"
+]
+],
+"canopylabs/orpheus-3b-0.1-ft": [
+[
+"finetune",
+"canopylabs/orpheus-3b-0.1-pretrained"
+]
+],
+"caraman/Qwen2.5-7B-query-rewriter": [
+[
+"finetune",
+"Qwen/Qwen2.5-7B-Instruct"
+]
+],
+"cartesinus/multilingual_minilm-amazon-massive-intent": [
+[
+"finetune",
+"microsoft/Multilingual-MiniLM-L12-H384"
+]
+],
+"ccore/Qwen3.5-4B-3D-Coder": [
+[
+"finetune",
+"Qwen/Qwen3.5-4B"
+]
+],
+"ccore/Qwen3.5-4B-GLB-3D-Coder": [
+[
+"finetune",
+"Qwen/Qwen3.5-4B"
+]
+],
+"cerebras/GLM-4.7-Flash-REAP-23B-A3B": [
+[
+"finetune",
+"zai-org/GLM-4.7-Flash"
+]
+],
+"cernis-intelligence/sentinel": [
+[
+"finetune",
+"ibm-granite/granite-4.0-h-micro"
+]
+],
+"charlesw09/CLEAR-mask-free-video-subtitle-removal": [
+[
+"adapter",
+"Wan-AI/Wan2.1-T2V-1.3B"
+]
+],
+"chatdb/natural-sql-7b": [
+[
+"finetune",
+"deepseek-ai/deepseek-coder-6.7b-instruct"
+]
+],
+"chienhsinlin/helioslm-hdl-e4b": [
+[
+"finetune",
+"google/gemma-4-E4B-it"
+]
+],
+"chinoll/Moss-Image-Edit": [
+[
+"adapter",
+"OpenMOSS-Team/MOSS-Image-SFT"
+]
+],
+"christianengel/mcp-toolrank-33m": [
+[
+"quantized",
+"BAAI/bge-small-en-v1.5"
+]
+],
+"circlestone-labs/Anima": [
+[
+"finetune",
+"nvidia/Cosmos-Predict2-2B-Text2Image"
+]
+],
+"cirimus/ultrabert-380M-go-emotions": [
+[
+"finetune",
+"dmis-lab/UltraBERT-380M"
+]
+],
+"cisco-ai/SecureBERT2.0-NER": [
+[
+"finetune",
+"cisco-ai/SecureBERT2.0-base"
+]
+],
+"cisco-ai/SecureBERT2.0-base": [
+[
+"finetune",
+"answerdotai/ModernBERT-base"
+]
+],
+"cisco-ai/SecureBERT2.0-biencoder": [
+[
+"finetune",
+"cisco-ai/SecureBERT2.0-base"
+]
+],
+"cisco-ai/SecureBERT2.0-code-vuln-detection": [
+[
+"finetune",
+"cisco-ai/SecureBERT2.0-base"
+]
+],
+"cisco-ai/cisco-time-series-model-1.0": [
+[
+"superseded_by",
+"cisco-ai/cisco-time-series-model-1.5"
+]
+],
+"city96/t5-v1_1-xxl-encoder-gguf": [
+[
+"quantized",
+"google/t5-v1_1-xxl"
+]
+],
+"cl-nagoya/ruri-v3-310m": [
+[
+"finetune",
+"cl-nagoya/ruri-v3-pt-310m"
+]
+],
+"cl-nagoya/ruri-v3-reranker-310m": [
+[
+"finetune",
+"cl-nagoya/ruri-v3-pt-310m"
+]
+],
+"clquwu/Clarity-OMR": [
+[
+"finetune",
+"timm/davit_base.msft_in1k"
+]
+],
+"cnmoro/tiny-image-captioning": [
+[
+"finetune",
+"WinKawaks/vit-small-patch16-224"
+]
+],
+"codefuse-ai/F2LLM-v2-80M": [
+[
+"finetune",
+"codefuse-ai/F2LLM-v2-0.6B-Preview-Pruned-80M"
+]
+],
+"cointegrated/rubert-tiny-toxicity": [
+[
+"finetune",
+"cointegrated/rubert-tiny"
+]
+],
+"cross-encoder/ettin-reranker-17m-v1": [
+[
+"quantized",
+"jhu-clsp/ettin-encoder-17m"
+]
+],
+"cross-encoder/ms-marco-MiniLM-L6-v2": [
+[
+"quantized",
+"cross-encoder/ms-marco-MiniLM-L12-v2"
+]
+],
+"cross-encoder/ms-marco-TinyBERT-L2-v2": [
+[
+"quantized",
+"nreimers/BERT-Tiny_L-2_H-128_A-2"
+]
+],
+"cross-encoder/nli-deberta-v3-base": [
+[
+"quantized",
+"microsoft/deberta-v3-base"
+]
+],
+"cross-encoder/nli-deberta-v3-small": [
+[
+"quantized",
+"microsoft/deberta-v3-small"
+]
+],
+"cstr/canary-ctc-aligner-GGUF": [
+[
+"quantized",
+"nvidia/canary-1b-v2"
+]
+],
+"cstr/smt-grandstaff-GGUF": [
+[
+"quantized",
+"antoniorv6/smt-grandstaff"
+]
+],
+"culturerevolt/gemma-4-12b-heretic-abliterated-GGUF": [
+[
+"quantized",
+"culturerevolt/gemma-4-12b-heretic-abliterated"
+]
+],
+"cybersectony/phishing-email-detection-distilbert_v2.4.1": [
+[
+"finetune",
+"distilbert/distilbert-base-uncased"
+]
+],
+"data-archetype/dflow_2b": [
+[
+"finetune",
+"google/t5gemma-2-270m-270m"
+]
+],
+"davanstrien/ocr-decision-0.8b": [
+[
+"finetune",
+"OmniJev/OneJev1.6-0.8B"
+]
+],
+"davinci-prover/davinci-prover-8B-midtrain": [
+[
+"finetune",
+"Qwen/Qwen3-8B-Base"
+]
+],
+"daydreamlive/DEMON": [
+[
+"adapter",
+"ACE-Step/Ace-Step1.5"
+]
+],
+"deadbydawn101/RavenX-CyberAgent-Qwen3.6-35B-A3B-Opus-4.7-OpenMythos-Pentester-BugHunter-RATH-GGUF": [
+[
+"quantized",
+"huihui-ai/Huihui-Qwen3.6-35B-A3B-Claude-4.7-Opus-abliterated"
+]
+],
+"deepseek-ai/DeepSeek-Prover-V1.5-RL": [
+[
+"finetune",
+"deepseek-ai/DeepSeek-Prover-V1.5-SFT"
+]
+],
+"deepset/roberta-base-squad2": [
+[
+"finetune",
+"FacebookAI/roberta-base"
+]
+],
+"deepset/roberta-large-squad2": [
+[
+"finetune",
+"FacebookAI/roberta-large"
+]
+],
+"deepvk/USER2-base": [
+[
+"quantized",
+"deepvk/RuModernBERT-base"
+]
+],
+"dempfi/redpen-slop-11m": [
+[
+"quantized",
+"google/bert_uncased_L-4_H-256_A-4"
+]
+],
+"desklib/ai-text-detector-v1.01": [
+[
+"finetune",
+"microsoft/deberta-v3-large"
+]
+],
+"diarizers-community/DiarizationLM-Gemma-4-12B-v1": [
+[
+"quantized",
+"google/gemma-4-12B"
+]
+],
+"dima806/car_models_image_detection": [
+[
+"finetune",
+"google/vit-base-patch16-224-in21k"
+]
+],
+"dima806/cat_breed_image_detection": [
+[
+"finetune",
+"google/vit-base-patch16-224-in21k"
+]
+],
+"dima806/deepfake_vs_real_image_detection": [
+[
+"finetune",
+"google/vit-base-patch16-224-in21k"
+]
+],
+"dima806/mushrooms_image_detection": [
+[
+"finetune",
+"google/vit-base-patch16-224-in21k"
+]
+],
+"dima806/music_genres_classification": [
+[
+"finetune",
+"facebook/wav2vec2-base-960h"
+]
+],
+"distil-labs/Distil-NPC-gemma-3-1b-it": [
+[
+"finetune",
+"google/gemma-3-1b-it"
+]
+],
+"distil-labs/Distil-Qwen3-4B-Text2SQL": [
+[
+"finetune",
+"Qwen/Qwen3-4B"
+]
+],
+"distil-labs/distil-ai-slop-detector-gemma": [
+[
+"finetune",
+"google/gemma-3-1b-it"
+]
+],
+"distil-labs/distil-commit-bot-ts-Qwen3-0.6B": [
+[
+"quantized",
+"Qwen/Qwen3-0.6B"
+]
+],
+"distil-labs/distil-home-assistant-functiongemma": [
+[
+"quantized",
+"google/functiongemma-270m-it"
+]
+],
+"distil-labs/distil-qwen3-4b-text2sql": [
+[
+"finetune",
+"Qwen/Qwen3-4B"
+]
+],
+"dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1": [
+[
+"finetune",
+"Qwen/Qwen3-0.6B"
+]
+],
+"docling-project/DocumentFigureClassifier-v2.5": [
+[
+"quantized",
+"google/efficientnet-b0"
+]
+],
+"docling-project/SmolDocling-256M-preview": [
+[
+"quantized",
+"HuggingFaceTB/SmolVLM-256M-Instruct"
+]
+],
+"driaforall/Tiny-Agent-a-0.5B": [
+[
+"quantized",
+"Qwen/Qwen2.5-Coder-0.5B-Instruct"
+]
+],
+"ds4sd/DocumentFigureClassifier": [
+[
+"finetune",
+"google/efficientnet-b0"
+]
+],
+"dsilbermann/traffic_sign_detection_europe": [
+[
+"finetune",
+"Ultralytics/YOLO26"
+]
+],
+"dx2102/llama-midi": [
+[
+"finetune",
+"meta-llama/Llama-3.2-1B-Instruct"
+]
+],
+"dx8152/Qwen-Image-Edit-2509-Relight": [
+[
+"adapter",
+"Qwen/Qwen-Image-Edit-2509"
+]
+],
+"e-n-v-y/Krea-2-Pixel-Art": [
+[
+"adapter",
+"krea/Krea-2-Raw"
+]
+],
+"ealvaradob/bert-finetuned-phishing": [
+[
+"finetune",
+"google-bert/bert-large-uncased"
+]
+],
+"efficient-speech/lite-whisper-large-v3-turbo": [
+[
+"finetune",
+"openai/whisper-large-v3-turbo"
+]
+],
+"egeorcun/lucida": [
+[
+"finetune",
+"ZhengPeng7/BiRefNet_HR"
+]
+],
+"egorchistov/optical-flow-MEMFOF-Tartan-T-TSKH": [
+[
+"finetune",
+"egorchistov/optical-flow-MEMFOF-Tartan-T"
+]
+],
+"ehsanaghaei/SecureBERT": [
+[
+"finetune",
+"FacebookAI/roberta-base"
+],
+[
+"superseded_by",
+"cisco-ai/SecureBERT2.0-base"
+]
+],
+"eliasalbouzidi/distilbert-nsfw-text-classifier": [
+[
+"finetune",
+"distilbert/distilbert-base-uncased"
+]
+],
+"empero-ai/Qwythos-9B-Claude-Mythos-5-1M": [
+[
+"finetune",
+"Qwen/Qwen3.5-9B"
+]
+],
+"erax-ai/EraX-NSFW-V1.0": [
+[
+"finetune",
+"Ultralytics/YOLO11"
+]
+],
+"erenzhou/GeoGround": [
+[
+"finetune",
+"liuhaotian/llava-v1.5-7b"
+]
+],
+"erikaecl/hansen-grooming-distilbert": [
+[
+"finetune",
+"distilbert/distilbert-base-uncased"
+]
+],
+"espnet/multi-talker-whisper-small-ami": [
+[
+"finetune",
+"openai/whisper-small"
+]
+],
+"eth-nlped/Qwen2.5-1.5B-pedagogical-rewardmodel": [
+[
+"finetune",
+"Qwen/Qwen2.5-1.5B-Instruct"
+]
+],
+"eth-nlped/TutorRL-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-7B-Instruct"
+]
+],
+"exploitintel/cve-cwe-qwen3-8b": [
+[
+"quantized",
+"Qwen/Qwen3-8B"
+]
+],
+"facebook/Meta-SecAlign-8B": [
+[
+"adapter",
+"meta-llama/Llama-3.1-8B-Instruct"
+]
+],
+"facebook/MobileLLM-R1-360M": [
+[
+"finetune",
+"facebook/MobileLLM-R1-360M-base"
+]
+],
+"facebook/MobileLLM-R1-950M": [
+[
+"finetune",
+"facebook/MobileLLM-R1-950M-base"
+]
+],
+"facebook/dinov3-convnext-tiny-pretrain-lvd1689m": [
+[
+"finetune",
+"facebook/dinov3-vit7b16-pretrain-lvd1689m"
+]
+],
+"facebook/dinov3-vitl16-pretrain-lvd1689m": [
+[
+"finetune",
+"facebook/dinov3-vit7b16-pretrain-lvd1689m"
+]
+],
+"facebook/dinov3-vitl16-pretrain-sat493m": [
+[
+"finetune",
+"facebook/dinov3-vit7b16-pretrain-sat493m"
+]
+],
+"facebook/sapiens2-matting-1b": [
+[
+"finetune",
+"facebook/sapiens2-pretrain-1b"
+]
+],
+"facebook/sapiens2-pose-0.4b": [
+[
+"finetune",
+"facebook/sapiens2-pretrain-0.4b"
+]
+],
+"facebook/sapiens2-seg-0.4b": [
+[
+"finetune",
+"facebook/sapiens2-pretrain-0.4b"
+]
+],
+"fal/FLUX.2-Tiny-AutoEncoder": [
+[
+"finetune",
+"black-forest-labs/FLUX.2-dev"
+]
+],
+"fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA": [
+[
+"adapter",
+"Qwen/Qwen-Image-Edit-2511"
+]
+],
+"fal/flux-2-klein-4b-spritesheet-lora": [
+[
+"adapter",
+"black-forest-labs/FLUX.2-klein-4B"
+]
+],
+"fancyfeast/llama-joycaption-beta-one-hf-llava": [
+[
+"finetune",
+"google/siglip2-so400m-patch14-384"
+]
+],
+"fastino/GLiNER2-Guardrails-PII-Multi": [
+[
+"finetune",
+"fastino/gliner2-base-v1"
+]
+],
+"fastino/GLiNER2.5-Decide": [
+[
+"finetune",
+"fastino/gliner2-large-v1"
+]
+],
+"fastino/GLiNER2.5-multi-Decide": [
+[
+"finetune",
+"fastino/gliner2.5-multi-v1"
+]
+],
+"fastino/gliguard-LLMGuardrails-300M": [
+[
+"finetune",
+"fastino/gliner2-base-v1"
+]
+],
+"fdtn-ai/Foundation-Sec-8B": [
+[
+"finetune",
+"meta-llama/Llama-3.1-8B"
+]
+],
+"fdtn-ai/Foundation-Sec-8B-Instruct": [
+[
+"finetune",
+"fdtn-ai/Foundation-Sec-8B"
+]
+],
+"fdtn-ai/Foundation-Sec-8B-Reasoning": [
+[
+"finetune",
+"fdtn-ai/Foundation-Sec-8B"
+]
+],
+"ferozk0333/Text-Extraction-NER-FoodExtract-Gemma-3-270M-Fine-Tuned-v1": [
+[
+"finetune",
+"google/gemma-3-270m-it"
+]
+],
+"filapro/cad-recode-v1.5": [
+[
+"finetune",
+"Qwen/Qwen2-1.5B"
+]
+],
+"firdhokk/apple-detection-with-rtdetr-rd50vd-coco-o365": [
+[
+"finetune",
+"PekingU/rtdetr_r50vd_coco_o365"
+]
+],
+"firdhokk/speech-emotion-recognition-with-openai-whisper-large-v3": [
+[
+"finetune",
+"openai/whisper-large-v3"
+]
+],
+"flowaicom/Flow-Judge-v0.1": [
+[
+"finetune",
+"microsoft/Phi-3.5-mini-instruct"
+]
+],
+"followsci/bert-ai-text-detector": [
+[
+"finetune",
+"google-bert/bert-base-uncased"
+]
+],
+"freelawproject/modernbert-embed-base_finetune_512": [
+[
+"finetune",
+"nomic-ai/modernbert-embed-base"
+]
+],
+"futurehouse/ether0": [
+[
+"finetune",
+"mistralai/Mistral-Small-24B-Instruct-2501"
+]
+],
+"galeio-research/OceanSAR-1-wave": [
+[
+"finetune",
+"galeio-research/OceanSAR-1"
+]
+],
+"gantrly/fortress-xs": [
+[
+"finetune",
+"microsoft/deberta-v3-xsmall"
+]
+],
+"gaotang/RM-R1-Qwen2.5-Instruct-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-7B-Instruct"
+]
+],
+"gghfez/openwebui-title-generator-270m-gguf": [
+[
+"quantized",
+"gghfez/openwebui-title-generator-270m"
+]
+],
+"ggml-org/Bespoke-Nimble-9B-v3-GGUF": [
+[
+"quantized",
+"bespokelabs/Bespoke-Nimble-9B-v3"
+]
+],
+"ggml-org/Qwen3-Omni-30B-A3B-Instruct-GGUF": [
+[
+"quantized",
+"Qwen/Qwen3-Omni-30B-A3B-Instruct"
+]
+],
+"giacomoarienti/nsfw-classifier": [
+[
+"finetune",
+"google/vit-base-patch16-224-in21k"
+]
+],
+"gokaygokay/Flux-Seamless-Texture-LoRA": [
+[
+"adapter",
+"black-forest-labs/FLUX.1-dev"
+]
+],
+"goldhub/YuE2-RS-FTW-4.6B": [
+[
+"finetune",
+"m-a-p/YuE2-3B"
+]
+],
+"google/gemma-3-1b-it": [
+[
+"finetune",
+"google/gemma-3-1b-pt"
+]
+],
+"google/gemma-3-270m-it": [
+[
+"finetune",
+"google/gemma-3-270m"
+]
+],
+"google/gemma-3-27b-it": [
+[
+"finetune",
+"google/gemma-3-27b-pt"
+]
+],
+"google/gemma-3-4b-it": [
+[
+"finetune",
+"google/gemma-3-4b-pt"
+]
+],
+"google/gemma-3n-E2B-it": [
+[
+"finetune",
+"google/gemma-3n-E4B-it"
+]
+],
+"google/gemma-3n-E4B-it": [
+[
+"finetune",
+"google/gemma-3n-E4B"
+]
+],
+"google/gemma-4-12B-it": [
+[
+"finetune",
+"google/gemma-4-12B"
+]
+],
+"google/gemma-4-12B-it-qat-q4_0-gguf": [
+[
+"quantized",
+"google/gemma-4-12B-it-qat-q4_0-unquantized"
+]
+],
+"google/gemma-4-26B-A4B-it": [
+[
+"finetune",
+"google/gemma-4-26B-A4B"
+]
+],
+"google/gemma-4-31B-it": [
+[
+"finetune",
+"google/gemma-4-31B"
+]
+],
+"google/gemma-4-E2B-it": [
+[
+"finetune",
+"google/gemma-4-E2B"
+]
+],
+"google/gemma-4-E4B-it": [
+[
+"finetune",
+"google/gemma-4-E4B"
+]
+],
+"google/gemma-4-E4B-it-qat-q4_0-gguf": [
+[
+"quantized",
+"google/gemma-4-E4B-it-qat-q4_0-unquantized"
+]
+],
+"google/medgemma-27b-it": [
+[
+"finetune",
+"google/gemma-3-27b-pt"
+]
+],
+"google/medgemma-27b-text-it": [
+[
+"finetune",
+"google/gemma-3-27b-pt"
+]
+],
+"google/medgemma-4b-it": [
+[
+"finetune",
+"google/medgemma-4b-pt"
+]
+],
+"google/shieldgemma-2-4b-it": [
+[
+"finetune",
+"google/gemma-3-4b-pt"
+]
+],
+"gravitee-io/bert-small-pii-detection": [
+[
+"quantized",
+"prajjwal1/bert-small"
+]
+],
+"gravitee-io/very-small-prompt-compression": [
+[
+"finetune",
+"Falconsai/text_summarization"
+]
+],
+"guardion/ModernGuard-1": [
+[
+"finetune",
+"jhu-clsp/mmBERT-base"
+]
+],
+"handy-computer/canary-1b-v2-gguf": [
+[
+"quantized",
+"nvidia/canary-1b-v2"
+]
+],
+"hasanchadaram/dictation-cleanup-qwen3.5-4b-gguf": [
+[
+"finetune",
+"unsloth/Qwen3.5-4B"
+]
+],
+"hbx/JustRL-DeepSeek-1.5B": [
+[
+"finetune",
+"deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B"
+]
+],
+"hcX02/echora-mms-300m-multilingual-lyrics-forced-aligner": [
+[
+"finetune",
+"facebook/mms-300m"
+]
+],
+"henryen/OriGen": [
+[
+"adapter",
+"deepseek-ai/deepseek-coder-7b-instruct-v1.5"
+]
+],
+"herald-dictation/herald-cleanup-1.7B-GGUF": [
+[
+"finetune",
+"Qwen/Qwen3-1.7B"
+]
+],
+"hexgrad/Kokoro-82M": [
+[
+"finetune",
+"yl4579/StyleTTS2-LJSpeech"
+]
+],
+"heydariAI/persian-embeddings": [
+[
+"finetune",
+"FacebookAI/xlm-roberta-base"
+]
+],
+"hezarai/crnn-fa-license-plate-recognition-v2": [
+[
+"finetune",
+"hezarai/crnn-base-fa-v2"
+]
+],
+"hindsight-ai/hs-decide-1-flash": [
+[
+"finetune",
+"Qwen/Qwen3.5-0.8B"
+]
+],
+"hindsight-ai/hs-rerank-1": [
+[
+"finetune",
+"jhu-clsp/mmBERT-small"
+]
+],
+"hivetrace/gliner-guard-omni": [
+[
+"finetune",
+"fastino/gliner2-multi-v1"
+]
+],
+"hks350d/git-diff-to-commit-gemma-3-270m": [
+[
+"quantized",
+"google/gemma-3-270m-it"
+]
+],
+"hlyn/prompt-injection-judge-deberta-70m": [
+[
+"quantized",
+"microsoft/deberta-v3-xsmall"
+]
+],
+"hotchpotch/japanese-reranker-tiny-v2": [
+[
+"quantized",
+"cl-nagoya/ruri-v3-pt-30m"
+]
+],
+"hotchpotch/japanese-reranker-xsmall-v2": [
+[
+"quantized",
+"cl-nagoya/ruri-v3-pt-30m"
+]
+],
+"hotchpotch/japanese-splade-v2": [
+[
+"finetune",
+"hotchpotch/japanese-splade-base-v1_5"
+]
+],
+"hotchpotch/open-provence-reranker-xsmall-v1": [
+[
+"finetune",
+"hotchpotch/japanese-reranker-xsmall-v2"
+]
+],
+"hpal007/utter-dictation-cleanup-GGUF": [
+[
+"quantized",
+"Qwen/Qwen3-1.7B"
+]
+],
+"huawei-bayerlab/marigold-v2-0": [
+[
+"adapter",
+"Qwen/Qwen-Image-Edit-2509"
+]
+],
+"huawei-bayerlab/windowseat-reflection-removal-v1-0": [
+[
+"adapter",
+"Qwen/Qwen-Image-Edit-2509"
+]
+],
+"huihui-ai/Huihui-Qwen3.5-27B-abliterated": [
+[
+"finetune",
+"Qwen/Qwen3.5-27B"
+]
+],
+"huihui-ai/Huihui-Qwen3.5-9B-abliterated": [
+[
+"finetune",
+"Qwen/Qwen3.5-9B"
+]
+],
+"huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF": [
+[
+"quantized",
+"Qwen/Qwen3.6-35B-A3B"
+]
+],
+"humarin/chatgpt_paraphraser_on_T5_base": [
+[
+"finetune",
+"google-t5/t5-base"
+]
+],
+"iapp/OpenThai2.2-OCR-Markdown-20261127": [
+[
+"quantized",
+"nvidia/Nemotron-3.5-Parse"
+]
+],
+"ibm-esa-geospatial/TerraMind-base-Flood": [
+[
+"finetune",
+"ibm-esa-geospatial/TerraMind-1.0-base"
+]
+],
+"ibm-granite/granite-3.3-8b-math-prm-v2": [
+[
+"finetune",
+"ibm-granite/granite-3.3-8b-instruct"
+]
+],
+"ibm-granite/granite-4.0-1b-speech": [
+[
+"finetune",
+"ibm-granite/granite-4.0-1b-base"
+]
+],
+"ibm-granite/granite-4.0-350m": [
+[
+"finetune",
+"ibm-granite/granite-4.0-350m-base"
+]
+],
+"ibm-granite/granite-4.0-h-1b": [
+[
+"finetune",
+"ibm-granite/granite-4.0-h-1b-base"
+]
+],
+"ibm-granite/granite-4.2-3b": [
+[
+"finetune",
+"ibm-granite/granite-4.1-3b-base"
+]
+],
+"ibm-granite/granite-4.2-8b-GGUF": [
+[
+"quantized",
+"ibm-granite/granite-4.2-8b"
+]
+],
+"ibm-granite/granite-docling-v2-500m": [
+[
+"finetune",
+"ibm-granite/granite-4.0-350m"
+]
+],
+"ibm-granite/granite-embedding-748m-vision-r2": [
+[
+"finetune",
+"ibm-granite/granite-embedding-311m-multilingual-r2"
+]
+],
+"ibm-granite/granite-embedding-reranker-english-r2": [
+[
+"finetune",
+"ibm-granite/granite-embedding-english-r2"
+]
+],
+"ibm-granite/granite-guardian-3.2-3b-a800m": [
+[
+"superseded_by",
+"ibm-granite/granite-guardian-3.3-8b"
+]
+],
+"ibm-granite/granite-guardian-4.1-8b": [
+[
+"finetune",
+"ibm-granite/granite-4.1-8b"
+]
+],
+"ibm-granite/granite-speech-3.3-2b": [
+[
+"finetune",
+"ibm-granite/granite-3.3-2b-instruct"
+]
+],
+"ibm-granite/granite-speech-3.3-8b": [
+[
+"finetune",
+"ibm-granite/granite-3.3-8b-instruct"
+]
+],
+"ibm-granite/granite-speech-4.1-2b-plus": [
+[
+"finetune",
+"ibm-granite/granite-4.0-1b-base"
+]
+],
+"ibm-granite/granite-vision-3.3-2b-chart2csv-preview": [
+[
+"finetune",
+"ibm-granite/granite-vision-3.3-2b"
+]
+],
+"ibm-granite/granite-vision-5.0-4b": [
+[
+"finetune",
+"google/siglip2-so400m-patch16-384"
+]
+],
+"iiiorg/piiranha-v1-detect-personal-information": [
+[
+"finetune",
+"microsoft/mdeberta-v3-base"
+]
+],
+"imageomics/bioclip-2": [
+[
+"superseded_by",
+"imageomics/bioclip-2.5-vith14"
+]
+],
+"inboxpraveen/Kavach-PII-270M-GGUF": [
+[
+"quantized",
+"inboxpraveen/Kavach-PII-270M"
+]
+],
+"inclusionAI/Skill-Venus-Embedding-0.6B": [
+[
+"finetune",
+"Qwen/Qwen3-Embedding-0.6B"
+]
+],
+"inclusionAI/UI-Venus-2-9B": [
+[
+"finetune",
+"Qwen/Qwen3.5-9B"
+]
+],
+"inflatebot/MN-12B-Mag-Mell-R1": [
+[
+"merge",
+"Fizzarolli/MN-12b-Sunrose"
+],
+[
+"merge",
+"IntervitensInc/Mistral-Nemo-Base-2407-chatml"
+],
+[
+"merge",
+"anthracite-org/magnum-v2.5-12b-kto"
+],
+[
+"merge",
+"elinas/Chronos-Gold-12B-1.0"
+],
+[
+"merge",
+"nbeerbower/mistral-nemo-bophades-12B"
+],
+[
+"merge",
+"nbeerbower/mistral-nemo-gutenberg-12B-v4"
+],
+[
+"merge",
+"nbeerbower/mistral-nemo-wissenschaft-12B"
+]
+],
+"infly/inf-retriever-v1-1.5b-tool": [
+[
+"finetune",
+"infly/inf-retriever-v1-1.5b"
+]
+],
+"internlm/POLAR-1_8B": [
+[
+"finetune",
+"internlm/internlm2_5-1_8b"
+]
+],
+"isaacus/open-australian-legal-llm": [
+[
+"finetune",
+"openai-community/gpt2-xl"
+]
+],
+"janhq/Jan-code-4b": [
+[
+"finetune",
+"janhq/Jan-v3-4B-base-instruct"
+]
+],
+"japan-opendata/ja-address-ner-v1": [
+[
+"quantized",
+"tohoku-nlp/bert-base-japanese-v3"
+]
+],
+"jaredpalmer/kev-4b": [
+[
+"adapter",
+"Qwen/Qwen3.5-4B-Base"
+]
+],
+"jasperai/LBM_relighting": [
+[
+"finetune",
+"stabilityai/stable-diffusion-xl-base-1.0"
+]
+],
+"jatinbishla/Umless-Lite-0.8B-r3-GGUF": [
+[
+"adapter",
+"Qwen/Qwen3.5-0.8B"
+]
+],
+"jatinmehra/Smollm2-360M-Essay-Scoring": [
+[
+"finetune",
+"HuggingFaceTB/SmolLM2-360M-Instruct"
+]
+],
+"jbochi/coedit-small": [
+[
+"finetune",
+"google/flan-t5-small"
+]
+],
+"jinaai/jina-clip-v2": [
+[
+"quantized",
+"jinaai/xlm-roberta-flash-implementation"
+]
+],
+"jinaai/jina-code-embeddings-0.5b": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-0.5B"
+]
+],
+"jinaai/jina-embeddings-v5-text-small": [
+[
+"finetune",
+"Qwen/Qwen3-0.6B-Base"
+]
+],
+"jinaai/jina-reranker-v3": [
+[
+"finetune",
+"Qwen/Qwen3-0.6B"
+]
+],
+"jmc0/Rein-NPC-4B": [
+[
+"finetune",
+"Qwen/Qwen3.5-4B"
+]
+],
+"joshlyman/rtdetrv2-floorplancad-doors": [
+[
+"finetune",
+"PekingU/rtdetr_v2_r18vd"
+]
+],
+"justinchuby/Perch-onnx": [
+[
+"quantized",
+"cgeorgiaw/Perch"
+]
+],
+"k2-fsa/OmniVoice": [
+[
+"finetune",
+"Qwen/Qwen3-0.6B"
+]
+],
+"kaiko-ai/midnight": [
+[
+"finetune",
+"facebook/dinov2-giant"
+]
+],
+"kakaocorp/kanana-2-3b-instruct": [
+[
+"finetune",
+"kakaocorp/kanana-2-3b-base"
+]
+],
+"kandinskylab/Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers": [
+[
+"finetune",
+"kandinskylab/Kandinsky-6.0-VSR-5s-Diffusers"
+]
+],
+"karimknaebel/surge-large": [
+[
+"finetune",
+"facebook/dinov2-large"
+]
+],
+"karmx/Llama-Karmx-Indic-Embedding-bge-m3": [
+[
+"quantized",
+"BAAI/bge-m3"
+]
+],
+"katanemo/Arch-Function-1.5B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-1.5B-Instruct"
+]
+],
+"katanemo/Arch-Guard": [
+[
+"finetune",
+"meta-llama/Prompt-Guard-86M"
+]
+],
+"katanemo/Arch-Router-1.5B": [
+[
+"finetune",
+"Qwen/Qwen2.5-1.5B-Instruct"
+]
+],
+"katanemo/Plano-Orchestrator-4B": [
+[
+"finetune",
+"Qwen/Qwen3-4B-Instruct-2507"
+]
+],
+"kavoye/zeroshot-choice-400m": [
+[
+"finetune",
+"cross-encoder/ettin-reranker-400m-v1"
+]
+],
+"kawaimasa/kawai-aesthetic-scorer-convnextv2": [
+[
+"finetune",
+"facebook/convnextv2-large-22k-384"
+]
+],
+"kelvinandreas/vit-traffic-sign-GTSRB": [
+[
+"finetune",
+"google/vit-base-patch16-224-in21k"
+]
+],
+"knowledgator/gliclass-v4-edge": [
+[
+"quantized",
+"microsoft/deberta-v3-large"
+]
+],
+"knowledgator/gliner-stream-pii-v1.0": [
+[
+"finetune",
+"Qwen/Qwen3-0.6B"
+]
+],
+"kontext-community/relighting-kontext-dev-lora-v3": [
+[
+"adapter",
+"black-forest-labs/FLUX.1-Kontext-dev"
+]
+],
+"krea/Krea-2-Turbo": [
+[
+"finetune",
+"krea/Krea-2-Raw"
+]
+],
+"kth8/LFM2.5-230M-OpenCode-Title-Generator-GGUF": [
+[
+"quantized",
+"kth8/LFM2.5-230M-OpenCode-Title-Generator"
+]
+],
+"kulibinai/cadevolve-rl1": [
+[
+"finetune",
+"Qwen/Qwen2-VL-2B-Instruct"
+]
+],
+"l3lab/llmlean-optimize-9B-v0.1": [
+[
+"adapter",
+"Qwen/Qwen3.5-9B"
+]
+],
+"laion/voiceclap-commercial-attribute-heads": [
+[
+"finetune",
+"laion/voiceclap-commercial"
+]
+],
+"laion/whisper-large-v3-turbo-audio-captioner": [
+[
+"finetune",
+"openai/whisper-large-v3-turbo"
+]
+],
+"latent-consistency/lcm-lora-sdv1-5": [
+[
+"adapter",
+"runwayml/stable-diffusion-v1-5"
+]
+],
+"latishab/turnsense": [
+[
+"quantized",
+"HuggingFaceTB/SmolLM2-135M-Instruct"
+]
+],
+"lattice-nlp/Qwen3.5-0.8B_inline_coreference_resolution": [
+[
+"adapter",
+"unsloth/Qwen3.5-0.8B"
+]
+],
+"layerdifforg/seethroughv0.0.2_layerdiff3d": [
+[
+"finetune",
+"cagliostrolab/animagine-xl-4.0"
+]
+],
+"lefze/Marigold-V2-roughness-test": [
+[
+"adapter",
+"Qwen/Qwen-Image-Edit-2511"
+]
+],
+"leo-vnuuet/ColQwen3.5-0.8B-Embedding": [
+[
+"adapter",
+"Qwen/Qwen3.5-0.8B"
+]
+],
+"leolee99/PIGuard": [
+[
+"finetune",
+"microsoft/deberta-v3-base"
+]
+],
+"lerobot/pi05_base": [
+[
+"finetune",
+"google/paligemma-3b-pt-224"
+]
+],
+"lerobot/smolvla_base": [
+[
+"finetune",
+"HuggingFaceTB/SmolVLM2-500M-Video-Instruct"
+]
+],
+"lerobot/wall-oss-0.5": [
+[
+"finetune",
+"x-square-robot/wall-oss-0.5"
+]
+],
+"liamdugan/detector-scope": [
+[
+"finetune",
+"google/gemma-2-2b"
+]
+],
+"lianghsun/Llama-3.2-Taiwan-Legal-3B-Instruct": [
+[
+"finetune",
+"lianghsun/Llama-3.2-Taiwan-3B"
+],
+[
+"superseded_by",
+"lianghsun/Llama-3.2-Taiwan-Legal-3B-Instruct-v2024.11.13"
+]
+],
+"liangyue36/qwen3-0.6b-dictation-polish-GGUF": [
+[
+"quantized",
+"Qwen/Qwen3-0.6B"
+]
+],
+"lightonai/Agent-ModernColBERT": [
+[
+"finetune",
+"lightonai/GTE-ModernColBERT-v1"
+]
+],
+"lightonai/GTE-ModernColBERT-v1": [
+[
+"quantized",
+"Alibaba-NLP/gte-modernbert-base"
+]
+],
+"lightonai/LightOnOCR-2-1B": [
+[
+"superseded_by",
+"lightonai/LightOnOCR-3-4B"
+]
+],
+"lightonai/Reason-ModernColBERT": [
+[
+"quantized",
+"lightonai/GTE-ModernColBERT-v1"
+]
+],
+"lightx2v/Minimax-h3-Turbo": [
+[
+"adapter",
+"MiniMaxAI/MiniMax-H3"
+]
+],
+"lightx2v/Qwen-Image-Edit-2511-Lightning": [
+[
+"adapter",
+"Qwen/Qwen-Image-Edit-2511"
+]
+],
+"lightx2v/Qwen-Image-Lightning": [
+[
+"adapter",
+"Qwen/Qwen-Image"
+]
+],
+"lightx2v/Wan2.2-Distill-Loras": [
+[
+"adapter",
+"Wan-AI/Wan2.2-I2V-A14B"
+]
+],
+"linlinlinlinsdada/Jeveration": [
+[
+"adapter",
+"Qwen/Qwen3.5-4B"
+]
+],
+"litert-community/GFPGAN-v1.4-LiteRT": [
+[
+"quantized",
+"TencentARC/GFPGANv1"
+]
+],
+"litert-community/Kokoro-82M": [
+[
+"quantized",
+"hexgrad/Kokoro-82M"
+]
+],
+"litert-community/MediaPipe-DecisionMaker-Laya": [
+[
+"quantized",
+"convaiinnovations/laya"
+]
+],
+"litert-community/embeddinggemma-2-740m-litert-lm": [
+[
+"finetune",
+"google/embeddinggemma-2"
+]
+],
+"litert-community/gemma-4-E2B-it-litert-lm": [
+[
+"quantized",
+"google/gemma-4-E2B-it"
+]
+],
+"litert-community/gemma3-1b-ft-text-to-sql": [
+[
+"finetune",
+"google/gemma-3-1b-pt"
+]
+],
+"litert-community/parakeet-tdt-0.6b-v3": [
+[
+"quantized",
+"nvidia/parakeet-tdt-0.6b-v3"
+]
+],
+"livekit/turn-detector": [
+[
+"quantized",
+"Qwen/Qwen2.5-0.5B-Instruct"
+]
+],
+"llamaindex/OCRia-1": [
+[
+"finetune",
+"Qwen/Qwen3.5-4B"
+]
+],
+"llamaindex/vdr-2b-multi-v1": [
+[
+"finetune",
+"MrLight/dse-qwen2-2b-mrl-v1"
+]
+],
+"llmfan46/gemma-4-31B-it-uncensored-heretic-v1-GGUF": [
+[
+"quantized",
+"llmfan46/gemma-4-31B-it-uncensored-heretic-v1"
+]
+],
+"lmms-lab/LLaVA-OneVision-1.5-8B-Instruct": [
+[
+"finetune",
+"DeepGlint-AI/rice-vit-large-patch14-560"
+]
+],
+"lmms-lab/LLaVA-Video-7B-Qwen2": [
+[
+"finetune",
+"lmms-lab/llava-onevision-qwen2-7b-si"
+]
+],
+"localai0301/Anima-RGBA": [
+[
+"adapter",
+"circlestone-labs/Anima"
+]
+],
+"lodestones/Kromoss": [
+[
+"finetune",
+"OpenMOSS-Team/MOSS-Image-Base"
+]
+],
+"lodestones/MOSS-Image-SFT-8-steps-dmd": [
+[
+"finetune",
+"OpenMOSS-Team/MOSS-Image-SFT"
+]
+],
+"lox9973/MiniT2I-B-16-MF-compact": [
+[
+"finetune",
+"MiniT2I/MiniT2I-B-16-MF-jax"
+]
+],
+"lucadellalib/focalcodec_50hz": [
+[
+"finetune",
+"microsoft/wavlm-large"
+]
+],
+"lvladikov/Kandinsky-ImageSR-2.0-Prune-2.7B": [
+[
+"finetune",
+"kandinskylab/Kandinsky-ImageSR-2.0"
+]
+],
+"lxyuan/LegalBenchRAG-Ettin-150M-Reranker": [
+[
+"finetune",
+"cross-encoder/ettin-reranker-150m-v1"
+]
+],
+"mabdulaziz499/Warraq-Arabic-HTR-7B": [
+[
+"adapter",
+"QCRI/Fanar-2-Oryx-IVU"
+]
+],
+"madebyollin/texture-fix-vae-for-qwen-image-2.1": [
+[
+"finetune",
+"Qwen/Qwen-Image-2.1"
+]
+],
+"mahdin70/codebert-devign-code-vulnerability-detector": [
+[
+"finetune",
+"microsoft/codebert-base"
+]
+],
+"mangopy/ToolRet-trained-bge-large-en-v1.5": [
+[
+"finetune",
+"BAAI/bge-large-en-v1.5"
+]
+],
+"manycore-research/SpatialLM1.1-Qwen-0.5B": [
+[
+"finetune",
+"Qwen/Qwen2.5-0.5B-Instruct"
+]
+],
+"marklkelly/bert-tiny-injection-detector": [
+[
+"finetune",
+"prajjwal1/bert-tiny"
+]
+],
+"marksverdhei/LCO-Embedding-Omni-3B-GGUF": [
+[
+"quantized",
+"LCO-Embedding/LCO-Embedding-Omni-3B"
+]
+],
+"matthieulel/galaxy10_decals_vit": [
+[
+"finetune",
+"google/vit-base-patch16-224-in21k"
+]
+],
+"maximedubourg/regex-sft-qwen3-0.6b-onnx": [
+[
+"quantized",
+"Qwen/Qwen3-0.6B"
+]
+],
+"mdefrance/yolos-base-signature-detection": [
+[
+"finetune",
+"hustvl/yolos-base"
+]
+],
+"mdefrance/yolos-tiny-signature-detection": [
+[
+"finetune",
+"hustvl/yolos-tiny"
+]
+],
+"medieval-data/qwen2-vl-2b-catmus": [
+[
+"finetune",
+"Qwen/Qwen2-VL-2B-Instruct"
+]
+],
+"meituan-longcat/LongCat-Video-Avatar-1.5": [
+[
+"quantized",
+"meituan-longcat/LongCat-Video"
+]
+],
+"meituan-longcat/LongCat-Video-Avatar-1.6": [
+[
+"quantized",
+"meituan-longcat/LongCat-Video"
+]
+],
+"menlo/Jan-v1-edge": [
+[
+"finetune",
+"Qwen/Qwen3-1.7B"
+]
+],
+"mesmertech/mesmer-ai-detector-4b": [
+[
+"finetune",
+"Qwen/Qwen3.5-4B-Base"
+]
+],
+"meta-llama/Llama-Guard-3-8B": [
+[
+"finetune",
+"meta-llama/Llama-3.1-8B"
+]
+],
+"microsoft/Fara1.5-9B": [
+[
+"finetune",
+"Qwen/Qwen3.5-9B"
+]
+],
+"microsoft/GUI-Actor-3B-Qwen2.5-VL": [
+[
+"finetune",
+"Qwen/Qwen2.5-VL-3B-Instruct"
+]
+],
+"microsoft/NextCoder-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-7B-Instruct"
+]
+],
+"microsoft/Phi-4-reasoning": [
+[
+"finetune",
+"microsoft/phi-4"
+]
+],
+"microsoft/Phi-4-reasoning-plus": [
+[
+"finetune",
+"microsoft/phi-4"
+]
+],
+"microsoft/Phi-4-reasoning-vision-15B": [
+[
+"finetune",
+"microsoft/Phi-4-reasoning"
+]
+],
+"microsoft/Phi-Ground": [
+[
+"finetune",
+"microsoft/Phi-3.5-vision-instruct"
+]
+],
+"microsoft/Sentiment-Analysis-7B": [
+[
+"finetune",
+"mistralai/Mistral-7B-Instruct-v0.2"
+]
+],
+"microsoft/VibeVoice-Realtime-0.5B": [
+[
+"finetune",
+"Qwen/Qwen2.5-0.5B"
+]
+],
+"migtissera/Tess-4.5-26B-A3B": [
+[
+"finetune",
+"thinkingmachines/Inkling-2-Mini"
+]
+],
+"migtissera/Tess-4.5-26B-A3B-GGUF": [
+[
+"quantized",
+"migtissera/Tess-4.5-26B-A3B"
+]
+],
+"minatosnow/swinv2-base-patch4-window8-256-mineral": [
+[
+"finetune",
+"microsoft/swinv2-base-patch4-window8-256"
+]
+],
+"minishlab/potion-retrieval-32M": [
+[
+"finetune",
+"minishlab/potion-base-32M"
+]
+],
+"mirth/chonky_modernbert_base_1": [
+[
+"finetune",
+"answerdotai/ModernBERT-base"
+]
+],
+"mishl/Regex-AI-Llama-3.2-1B": [
+[
+"quantized",
+"meta-llama/Llama-3.2-1B-Instruct"
+]
+],
+"mistralai/Devstral-Small-2-24B-Instruct-2512": [
+[
+"quantized",
+"mistralai/Mistral-Small-3.1-24B-Base-2503"
+]
+],
+"mistralai/Devstral-Small-2507": [
+[
+"finetune",
+"mistralai/Mistral-Small-3.1-24B-Instruct-2503"
+]
+],
+"mistralai/Magistral-Small-2509": [
+[
+"finetune",
+"mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+]
+],
+"mistralai/Ministral-3-14B-Instruct-2512": [
+[
+"quantized",
+"mistralai/Ministral-3-14B-Base-2512"
+]
+],
+"mistralai/Ministral-3-14B-Reasoning-2512": [
+[
+"finetune",
+"mistralai/Ministral-3-14B-Base-2512"
+]
+],
+"mistralai/Ministral-3-3B-Instruct-2512": [
+[
+"quantized",
+"mistralai/Ministral-3-3B-Base-2512"
+]
+],
+"mistralai/Ministral-3-8B-Instruct-2512": [
+[
+"quantized",
+"mistralai/Ministral-3-8B-Base-2512"
+]
+],
+"mistralai/Mistral-Small-3.2-24B-Instruct-2506": [
+[
+"finetune",
+"mistralai/Mistral-Small-3.1-24B-Base-2503"
+]
+],
+"mistralai/Pixtral-12B-2409": [
+[
+"finetune",
+"mistralai/Pixtral-12B-Base-2409"
+]
+],
+"mistralai/Shieldstral-1.0-3B": [
+[
+"finetune",
+"mistralai/Ministral-3-3B-Base-2512"
+]
+],
+"mistralai/Voxtral-4B-TTS-2603": [
+[
+"finetune",
+"mistralai/Ministral-3-3B-Base-2512"
+]
+],
+"mistralai/Voxtral-Mini-4B-Realtime-2602": [
+[
+"finetune",
+"mistralai/Ministral-3-3B-Base-2512"
+]
+],
+"mistralai/Voxtral-Small-24B-2507": [
+[
+"finetune",
+"mistralai/Mistral-Small-24B-Base-2501"
+]
+],
+"ml6team/keyphrase-generation-t5-small-inspec": [
+[
+"finetune",
+"google-t5/t5-small"
+]
+],
+"mlabonne/LFM2.5-230M-Chess": [
+[
+"finetune",
+"LiquidAI/LFM2.5-230M-Base"
+]
+],
+"mlabonne/NeuralDaredevil-8B-abliterated": [
+[
+"finetune",
+"mlabonne/Daredevil-8B-abliterated"
+]
+],
+"mlboydaisuke/LLaDA-8B-dLLM-CoreAI": [
+[
+"quantized",
+"d3LLM/d3LLM_LLaDA"
+]
+],
+"mlgraham/species-classifier-fungi": [
+[
+"finetune",
+"timm/mobilenetv2_100.ra_in1k"
+]
+],
+"mlx-community/Phantom-Wan-1.3B": [
+[
+"finetune",
+"bytedance-research/Phantom"
+]
+],
+"mlx-community/SEA-RAFT-Tartan480x640-S-mlx": [
+[
+"finetune",
+"MemorySlices/Tartan480x640-S"
+]
+],
+"mlx-community/face-parsing-bisenet-bf16": [
+[
+"finetune",
+"TMElyralab/MuseTalk"
+]
+],
+"mlx-community/orpheus-3b-0.1-ft-bf16": [
+[
+"finetune",
+"canopylabs/orpheus-3b-0.1-ft"
+]
+],
+"mlx-community/parakeet-tdt-0.6b-v2": [
+[
+"finetune",
+"nvidia/parakeet-tdt-0.6b-v2"
+]
+],
+"mlx-community/sam-3d-objects-bf16": [
+[
+"finetune",
+"Ruicheng/moge-3-vitl"
+]
+],
+"mlx-community/sam3-8bit": [
+[
+"quantized",
+"facebook/sam3"
+]
+],
+"moonshotai/Kimi-VL-A3B-Instruct": [
+[
+"finetune",
+"moonshotai/Moonlight-16B-A3B"
+]
+],
+"motherduckdb/DuckDB-NSQL-7B-v0.1": [
+[
+"finetune",
+"meta-llama/Llama-2-7b"
+]
+],
+"mradermacher/FinanceGemma-E4B-GGUF": [
+[
+"quantized",
+"naazimsnh02/FinanceGemma-E4B"
+]
+],
+"mradermacher/Fino1-8B-GGUF": [
+[
+"quantized",
+"TheFinAI/Fino1-8B"
+]
+],
+"mradermacher/Huihui-NVIDIA-Nemotron-Nano-9B-v2-abliterated-i1-GGUF": [
+[
+"quantized",
+"huihui-ai/Huihui-NVIDIA-Nemotron-Nano-9B-v2-abliterated"
+]
+],
+"mradermacher/InternVL3_5-30B-A3B-GGUF": [
+[
+"quantized",
+"OpenGVLab/InternVL3_5-30B-A3B"
+]
+],
+"mradermacher/InternVL3_5-38B-GGUF": [
+[
+"quantized",
+"OpenGVLab/InternVL3_5-38B"
+]
+],
+"mradermacher/Japanese-Receipt-VL-3B-JSON-GGUF": [
+[
+"quantized",
+"sabaridsnfuji/Japanese-Receipt-VL-3B-JSON"
+]
+],
+"mradermacher/Manga-Translator-9B-GGUF": [
+[
+"quantized",
+"Oxygavz/Manga-Translator-9B"
+]
+],
+"mradermacher/Plant-Disease-Qwen3VL-2B-GGUF": [
+[
+"quantized",
+"Rady10/Plant-Disease-Qwen3VL-2B"
+]
+],
+"mradermacher/SVGFaith-Decomposer-GGUF": [
+[
+"quantized",
+"Yukinonooo/SVGFaith-Decomposer"
+]
+],
+"mradermacher/Trendyol-Cybersecurity-LLM-Qwen3-32B-Q8_0-GGUF-i1-GGUF": [
+[
+"quantized",
+"Trendyol/Trendyol-Cybersecurity-LLM-Qwen3-32B-Q8_0-GGUF"
+]
+],
+"mradermacher/UI-Venus-1.5-30B-A3B-GGUF": [
+[
+"quantized",
+"inclusionAI/UI-Venus-1.5-30B-A3B"
+]
+],
+"mradermacher/berkelium-qwen3-32b-cadquery-v1-merged-GGUF": [
+[
+"adapter",
+"Mhaquehaque/berkelium-qwen3-32b-cadquery-v1-merged"
+]
+],
+"mradermacher/bsis-qwen2.5-1.5b-scam-detector-GGUF": [
+[
+"quantized",
+"harshcasper/bsis-qwen2.5-1.5b-scam-detector"
+]
+],
+"mradermacher/llm4decompile-33b-GGUF": [
+[
+"quantized",
+"arise-sustech/llm4decompile-33b"
+]
+],
+"mradermacher/remote-sensing-Qwen2-VL-2B-Instruct-GGUF": [
+[
+"quantized",
+"AdaptLLM/remote-sensing-Qwen2-VL-2B-Instruct"
+]
+],
+"mrm8488/bert-hash-nano-ft-prompt-injection": [
+[
+"finetune",
+"NeuML/bert-hash-nano"
+]
+],
+"mudasir13cs/qwen25-vl-3b-floorplan-grpo": [
+[
+"adapter",
+"Qwen/Qwen2.5-VL-3B-Instruct"
+]
+],
+"mudler/depth-anything.cpp-gguf": [
+[
+"quantized",
+"depth-anything/DA3-BASE"
+]
+],
+"mwalmsley/zoobot-encoder-convnext_nano": [
+[
+"finetune",
+"timm/convnext_nano.in12k"
+]
+],
+"myyycroft/XCOMET-lite": [
+[
+"finetune",
+"Unbabel/XCOMET-XXL"
+]
+],
+"nanonets/Nanonets-OCR-s": [
+[
+"finetune",
+"Qwen/Qwen2.5-VL-3B-Instruct"
+]
+],
+"nanonets/Nanonets-OCR2-3B": [
+[
+"finetune",
+"Qwen/Qwen2.5-VL-3B-Instruct"
+]
+],
+"nanovdr/NanoVDR-Q-DistilBERT-Qwen3VL2B-2048": [
+[
+"finetune",
+"distilbert/distilbert-base-uncased"
+]
+],
+"napsternxg/nyt-ingredient-tagger-gte-small": [
+[
+"finetune",
+"thenlper/gte-small"
+]
+],
+"nave1616/SegFormer-landcover-FT": [
+[
+"finetune",
+"nvidia/segformer-b4-finetuned-ade-512-512"
+]
+],
+"naver/pisco-mistral": [
+[
+"finetune",
+"mistralai/Mistral-7B-Instruct-v0.2"
+]
+],
+"naver/provence-reranker-debertav3-v1": [
+[
+"finetune",
+"naver/trecdl22-crossencoder-debertav3"
+]
+],
+"naver/xprovence-reranker-bgem3-v2": [
+[
+"finetune",
+"BAAI/bge-reranker-v2-m3"
+]
+],
+"nekomimi-llc/egemma-pii-secrets": [
+[
+"quantized",
+"google/embeddinggemma-2"
+]
+],
+"nerijs/pixel-art-xl": [
+[
+"adapter",
+"stabilityai/stable-diffusion-xl-base-1.0"
+]
+],
+"netease-youdao/Confucius4-R2T2": [
+[
+"finetune",
+"Qwen/Qwen3-ASR-1.7B"
+]
+],
+"nguyenkhoa/dinov2_Liveness_detection_v2.2.3": [
+[
+"finetune",
+"nguyenkhoa/dinov2_Liveness_detection_v2.2.2"
+]
+],
+"nineninesix/gepard-1.0": [
+[
+"finetune",
+"nineninesix/qwen3_5-full-attn-only-14"
+]
+],
+"nineninesix/kani-tts-2-en": [
+[
+"finetune",
+"nineninesix/kani-tts-2-pt"
+]
+],
+"nlpai-lab/KURE-Reranker-base": [
+[
+"finetune",
+"Qwen/Qwen3-1.7B"
+]
+],
+"nlpai-lab/KURE-Sparse-nano": [
+[
+"finetune",
+"nlpai-lab/KURE-v2-unsupervised"
+]
+],
+"nlpai-lab/KURE-v1": [
+[
+"finetune",
+"BAAI/bge-m3"
+]
+],
+"nlpai-lab/KURE-v3": [
+[
+"finetune",
+"nvidia/Nemotron-3-Embed-1B-BF16"
+]
+],
+"nlpai-lab/LEAN-base": [
+[
+"finetune",
+"answerdotai/ModernBERT-base"
+]
+],
+"nnopt-dev/Bonsai-Image-Ternary-4B-OpenCL": [
+[
+"finetune",
+"prism-ml/bonsai-image-ternary-4B-unpacked"
+]
+],
+"nomic-ai/CodeRankEmbed": [
+[
+"finetune",
+"Snowflake/snowflake-arctic-embed-m-long"
+]
+],
+"nomic-ai/colnomic-embed-multimodal-7b": [
+[
+"adapter",
+"Qwen/Qwen2.5-VL-7B-Instruct"
+]
+],
+"nomic-ai/modernbert-embed-base": [
+[
+"finetune",
+"answerdotai/ModernBERT-base"
+]
+],
+"nomic-ai/nomic-embed-code": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-7B-Instruct"
+]
+],
+"nomic-ai/nomic-embed-text-v2-moe": [
+[
+"finetune",
+"nomic-ai/nomic-embed-text-v2-moe-unsupervised"
+]
+],
+"northlight-ai/chart-to-table-multilingual-small": [
+[
+"quantized",
+"ibm-granite/granite-docling-258M"
+]
+],
+"northlight-ai/keyphrase-extraction-multilingual-small": [
+[
+"quantized",
+"jhu-clsp/mmBERT-small"
+]
+],
+"nrl-ai/vn-diacritic-vit5-base": [
+[
+"finetune",
+"VietAI/vit5-base"
+]
+],
+"numind/NuExtract-1.5": [
+[
+"finetune",
+"microsoft/Phi-3.5-mini-instruct"
+],
+[
+"superseded_by",
+"numind/NuExtract3"
+]
+],
+"numind/NuExtract-2.0-2B": [
+[
+"finetune",
+"Qwen/Qwen2-VL-2B-Instruct"
+],
+[
+"superseded_by",
+"numind/NuExtract3"
+]
+],
+"numind/NuExtract-tiny": [
+[
+"finetune",
+"Qwen/Qwen1.5-0.5B"
+],
+[
+"superseded_by",
+"numind/NuExtract3"
+]
+],
+"numind/NuExtract3": [
+[
+"finetune",
+"Qwen/Qwen3.5-4B"
+]
+],
+"numz/SeedVR2_comfyUI": [
+[
+"finetune",
+"ByteDance-Seed/SeedVR2-3B"
+]
+],
+"nunchaku-ai/nunchaku-flux.1-dev": [
+[
+"quantized",
+"black-forest-labs/FLUX.1-dev"
+]
+],
+"nvidia/Alpamayo-1.5-10B": [
+[
+"finetune",
+"nvidia/Cosmos-Reason2-8B"
+],
+[
+"superseded_by",
+"nvidia/Alpamayo2-Super"
+]
+],
+"nvidia/Alpamayo-R1-10B": [
+[
+"superseded_by",
+"nvidia/Alpamayo-1.5-10B"
+]
+],
+"nvidia/Alpamayo2-Edge": [
+[
+"finetune",
+"nvidia/Cosmos3-Edge"
+]
+],
+"nvidia/Alpamayo2-Edge-Robotics": [
+[
+"finetune",
+"nvidia/Cosmos3-Edge"
+]
+],
+"nvidia/CUDA-Autocomplete": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-7B"
+]
+],
+"nvidia/Cosmos-Reason2-2B": [
+[
+"finetune",
+"Qwen/Qwen3-VL-2B-Instruct"
+]
+],
+"nvidia/Cosmos-Reason2-32B": [
+[
+"finetune",
+"Qwen/Qwen3-VL-32B-Instruct"
+]
+],
+"nvidia/Eagle2.5-8B": [
+[
+"merge",
+"Qwen/Qwen2.5-7B-Instruct"
+],
+[
+"merge",
+"google/siglip2-so400m-patch16-512"
+]
+],
+"nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3": [
+[
+"finetune",
+"meta-llama/Llama-3.1-8B-Instruct"
+]
+],
+"nvidia/LocateAnything-3B": [
+[
+"finetune",
+"Qwen/Qwen2.5-3B-Instruct"
+]
+],
+"nvidia/NV-Reason-CXR-3B": [
+[
+"finetune",
+"Qwen/Qwen2.5-VL-3B-Instruct"
+]
+],
+"nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16": [
+[
+"finetune",
+"nvidia/NVIDIA-Nemotron-Nano-9B-v2"
+]
+],
+"nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB": [
+[
+"quantized",
+"nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16"
+]
+],
+"nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B": [
+[
+"finetune",
+"nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+]
+],
+"nvidia/NVIDIA-Nemotron-Nano-9B-v2": [
+[
+"finetune",
+"nvidia/NVIDIA-Nemotron-Nano-12B-v2"
+]
+],
+"nvidia/NVIDIA-Nemotron-Nano-9B-v2-Japanese": [
+[
+"finetune",
+"nvidia/NVIDIA-Nemotron-Nano-9B-v2"
+]
+],
+"nvidia/NVIDIA-Nemotron-Parse-2.0": [
+[
+"superseded_by",
+"nvidia/Nemotron-3.5-Parse"
+]
+],
+"nvidia/Nemotron-3-Embed-1B-BF16": [
+[
+"finetune",
+"mistralai/Ministral-3-3B-Instruct-2512"
+]
+],
+"nvidia/Nemotron-3.5-Embed-1B-BF16": [
+[
+"finetune",
+"mistralai/Ministral-3-3B-Instruct-2512-BF16"
+]
+],
+"nvidia/Nemotron-3.5-Rerank-1B-BF16": [
+[
+"finetune",
+"mistralai/Ministral-3-3B-Instruct-2512-BF16"
+]
+],
+"nvidia/Nemotron-Content-Safety-Reasoning-4B": [
+[
+"finetune",
+"google/gemma-3-4b-it"
+]
+],
+"nvidia/Nemotron-Research-Reasoning-Qwen-1.5B": [
+[
+"finetune",
+"deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B"
+]
+],
+"nvidia/OpenCodeReasoning-Nemotron-1.1-32B": [
+[
+"finetune",
+"Qwen/Qwen2.5-32B-Instruct"
+]
+],
+"nvidia/OpenCodeReasoning-Nemotron-14B": [
+[
+"finetune",
+"Qwen/Qwen2.5-14B-Instruct"
+]
+],
+"nvidia/OpenMath-Nemotron-32B": [
+[
+"finetune",
+"Qwen/Qwen2.5-32B"
+]
+],
+"nvidia/OpenMath-Nemotron-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Math-7B"
+]
+],
+"nvidia/OpenReasoning-Nemotron-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-7B"
+]
+],
+"nvidia/PiD": [
+[
+"finetune",
+"Tongyi-MAI/Z-Image"
+]
+],
+"nvidia/Qwen3.5-4B-Qwen3.8-27B-Draft": [
+[
+"finetune",
+"Qwen/Qwen3.5-4B"
+]
+],
+"nvidia/Riva-Translate-4B-Instruct-v2": [
+[
+"finetune",
+"nvidia/Mistral-NeMo-12B-Base"
+]
+],
+"nvidia/canary-qwen-2.5b": [
+[
+"finetune",
+"Qwen/Qwen3-1.7B"
+]
+],
+"nvidia/dvlt": [
+[
+"finetune",
+"facebook/dinov2-base"
+]
+],
+"nvidia/parakeet-tdt-0.6b-v2": [
+[
+"superseded_by",
+"nvidia/parakeet-tdt-0.6b-v3"
+]
+],
+"nvidia/personaplex-7b-v1": [
+[
+"finetune",
+"kyutai/moshiko-pytorch-bf16"
+]
+],
+"nvidia/vgg-ttt": [
+[
+"finetune",
+"facebook/VGGT-1B"
+]
+],
+"nyu-dice-lab/VeriThoughts-Reasoning-7B-Qwen3": [
+[
+"finetune",
+"Qwen/Qwen3-8B"
+]
+],
+"observerw/ChiseLLM-32B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-32B-Instruct"
+]
+],
+"observerw/ChiseLLM-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-7B-Instruct"
+]
+],
+"obuladinnesai/car-damage-photo-integrity-v9": [
+[
+"finetune",
+"timm/convnext_tiny.fb_in22k"
+]
+],
+"onnx-community/Kokoro-82M-v1.0-ONNX": [
+[
+"quantized",
+"hexgrad/Kokoro-82M"
+]
+],
+"onnx-community/LFM2.5-350M-ONNX": [
+[
+"quantized",
+"LiquidAI/LFM2.5-350M"
+]
+],
+"onnx-community/ormbg-ONNX": [
+[
+"quantized",
+"schirrmacher/ormbg"
+]
+],
+"open-r1/OlympicCoder-32B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-32B-Instruct"
+]
+],
+"open-r1/OlympicCoder-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-7B-Instruct"
+]
+],
+"openai/gpt-oss-safeguard-20b": [
+[
+"finetune",
+"openai/gpt-oss-20b"
+]
+],
+"openai/whisper-large-v3-turbo": [
+[
+"finetune",
+"openai/whisper-large-v3"
+]
+],
+"openbmb/MiniCPM-OCR-1.0": [
+[
+"finetune",
+"openbmb/MiniCPM-V-4.6"
+]
+],
+"openbmb/MiniCPM-OCR-Jev": [
+[
+"finetune",
+"Qwen/Qwen3.5-2B"
+]
+],
+"openbmb/VisRAG-Ret": [
+[
+"finetune",
+"openbmb/MiniCPM-V-2"
+]
+],
+"openbmb/VoxCPM-0.5B": [
+[
+"finetune",
+"openbmb/MiniCPM4-0.5B"
+]
+],
+"opendatalab/MinerU-HTML": [
+[
+"finetune",
+"Qwen/Qwen3-0.6B"
+]
+],
+"openfoodfacts/nutrition-extractor": [
+[
+"quantized",
+"microsoft/layoutlmv3-large"
+]
+],
+"openfoodfacts/price-tag-extractor": [
+[
+"finetune",
+"unsloth/Qwen3-VL-8B-Instruct-unsloth-bnb-4bit"
+]
+],
+"oracomputing/Inkling-2-Mini-Ora-GGUF": [
+[
+"quantized",
+"thinkingmachines/Inkling-2-Mini"
+]
+],
+"ostris/ostris_h3_image_vae": [
+[
+"finetune",
+"MiniMaxAI/MiniMax-H3-Image"
+]
+],
+"osunlp/UGround-V1-2B": [
+[
+"finetune",
+"Qwen/Qwen2-VL-2B"
+]
+],
+"pangram/editlens_roberta-large": [
+[
+"adapter",
+"FacebookAI/roberta-large"
+]
+],
+"papluca/xlm-roberta-base-language-detection": [
+[
+"finetune",
+"FacebookAI/xlm-roberta-base"
+]
+],
+"patronus-studio/wolf-defender-prompt-injection": [
+[
+"quantized",
+"jhu-clsp/mmBERT-base"
+]
+],
+"paulbauriegel/fungitastic-dinov3-vits16-384": [
+[
+"finetune",
+"timm/vit_small_patch16_dinov3.lvd1689m"
+]
+],
+"pbevan11/llama-3.1-8b-ocr-correction": [
+[
+"adapter",
+"meta-llama/Llama-3.1-8B"
+]
+],
+"pfnet/plamo-3-translate-2b-GGUF": [
+[
+"quantized",
+"pfnet/plamo-3-translate-2b"
+]
+],
+"pipecat-ai/tone-models": [
+[
+"quantized",
+"jhu-clsp/ettin-encoder-17m"
+]
+],
+"pipecat-ai/voice-reader": [
+[
+"quantized",
+"laion/whisper-tiny-base-emotion-voice-burst"
+]
+],
+"polyglot-tagger/language-identification": [
+[
+"finetune",
+"FacebookAI/xlm-roberta-base"
+]
+],
+"prasanthmj/braille-byt5-v3": [
+[
+"finetune",
+"google/byt5-small"
+]
+],
+"prism-ml/Bonsai-27B-gguf": [
+[
+"quantized",
+"Qwen/Qwen3.6-27B"
+]
+],
+"prism-ml/Ternary-Bonsai-2-4B-gguf": [
+[
+"quantized",
+"Qwen/Qwen3.5-4B"
+]
+],
+"prism-ml/Ternary-Bonsai-2-9B-gguf": [
+[
+"quantized",
+"Qwen/Qwen3.5-9B"
+]
+],
+"prism-ml/Ternary-Bonsai-2.5-27B-GGUF": [
+[
+"quantized",
+"Qwen/Qwen3.8-27B"
+]
+],
+"prism-ml/Ternary-Bonsai-8B-gguf": [
+[
+"quantized",
+"prism-ml/Ternary-Bonsai-8B-unpacked"
+]
+],
+"prism-ml/bonsai-image-ternary-4B-gemlite-2bit": [
+[
+"finetune",
+"prism-ml/bonsai-image-ternary-4B-unpacked"
+]
+],
+"prithivMLmods/Alphabet-Sign-Language-Detection": [
+[
+"finetune",
+"google/siglip2-base-patch16-224"
+]
+],
+"prithivMLmods/ChartVerse-2B-GGUF": [
+[
+"quantized",
+"opendatalab/ChartVerse-2B"
+]
+],
+"prithivMLmods/Deep-Fake-Detector-v2-Model": [
+[
+"finetune",
+"google/vit-base-patch16-224-in21k"
+]
+],
+"prithivMLmods/Dog-Breed-120": [
+[
+"finetune",
+"google/siglip2-base-patch16-224"
+]
+],
+"prithivMLmods/Fire-Detection-Siglip2": [
+[
+"finetune",
+"google/siglip2-base-patch16-224"
+]
+],
+"prithivMLmods/Food-101-93M": [
+[
+"finetune",
+"google/siglip2-base-patch16-224"
+]
+],
+"prithivMLmods/Gemma4-BLIP3o-Captioner-5B": [
+[
+"quantized",
+"google/gemma-4-E2B-it"
+]
+],
+"prithivMLmods/GeoGuessr-55": [
+[
+"finetune",
+"google/siglip2-base-patch16-224"
+]
+],
+"prithivMLmods/OpenSCAD-Code-Qwen3.5-Preview": [
+[
+"finetune",
+"Qwen/Qwen3.5-9B"
+]
+],
+"project-numina/Kimina-Autoformalizer-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-7B-Instruct"
+]
+],
+"project-numina/Kimina-Prover-Distill-1.7B": [
+[
+"finetune",
+"Qwen/Qwen3-1.7B"
+]
+],
+"project-numina/Kimina-Prover-Distill-8B": [
+[
+"finetune",
+"Qwen/Qwen3-8B"
+]
+],
+"protectai/codebert-base-Malicious_URLs-onnx": [
+[
+"quantized",
+"DunnBC22/codebert-base-Malicious_URLs"
+]
+],
+"protectai/deberta-v3-base-prompt-injection-v2": [
+[
+"quantized",
+"microsoft/deberta-v3-base"
+]
+],
+"protectai/deberta-v3-small-prompt-injection-v2": [
+[
+"quantized",
+"microsoft/deberta-v3-small"
+]
+],
+"prs-eth/stereospace-v1-0": [
+[
+"finetune",
+"stabilityai/stable-diffusion-2"
+]
+],
+"pszemraj/bert-L-4_H-128_A-2-OCR-quality": [
+[
+"finetune",
+"google/bert_uncased_L-4_H-128_A-2"
+]
+],
+"pszemraj/long-t5-tglobal-base-sci-simplify": [
+[
+"quantized",
+"google/long-t5-tglobal-base"
+]
+],
+"pszemraj/pegasus-x-large-book-summary": [
+[
+"finetune",
+"google/pegasus-x-large"
+]
+],
+"qihoo360/Light-R1-14B-DS": [
+[
+"finetune",
+"deepseek-ai/DeepSeek-R1-Distill-Qwen-14B"
+]
+],
+"qualifire/prompt-injection-sentinel": [
+[
+"finetune",
+"answerdotai/ModernBERT-large"
+]
+],
+"qvac/MedPsy-4B": [
+[
+"finetune",
+"Qwen/Qwen3-4B-Thinking-2507"
+]
+],
+"ragraph-ai/Qwen3.5-4B-Wazuh-Triage-LoRA": [
+[
+"adapter",
+"Qwen/Qwen3.5-4B"
+]
+],
+"rain1011/pyramid-flow-sd3": [
+[
+"finetune",
+"stabilityai/stable-diffusion-3-medium"
+]
+],
+"raincandy-u/TinyStories-656K-Q8_0-GGUF": [
+[
+"quantized",
+"raincandy-u/TinyStories-656K"
+]
+],
+"rasbt/ai-text-detector-modernbert": [
+[
+"finetune",
+"answerdotai/ModernBERT-base"
+]
+],
+"rasyosef/splade-tiny": [
+[
+"finetune",
+"prajjwal1/bert-tiny"
+]
+],
+"researchase/rs-blender-build-smollm2-360m": [
+[
+"quantized",
+"HuggingFaceTB/SmolLM2-360M-Instruct"
+]
+],
+"ricemonster/Text-to-CadQuery-Qwen2.5-1.5B": [
+[
+"finetune",
+"Qwen/Qwen2.5-1.5B-Instruct"
+]
+],
+"rishanthrajendhran/VeriFastScore": [
+[
+"finetune",
+"meta-llama/Llama-3.1-8B-Instruct"
+]
+],
+"robotics-diffusion-transformer/RDT2-VQ": [
+[
+"finetune",
+"Qwen/Qwen2.5-VL-7B-Instruct"
+]
+],
+"rodynaemad/plant-disease-dinov2-small": [
+[
+"quantized",
+"facebook/dinov2-small"
+]
+],
+"rogue-security/prompt-injection-jailbreak-sentinel-v2": [
+[
+"finetune",
+"Qwen/Qwen3-0.6B"
+]
+],
+"rokotmidi/rokot-omr-2b": [
+[
+"quantized",
+"Qwen/Qwen3-VL-2B-Instruct"
+]
+],
+"rootxhacker/HobbyLM-image-2": [
+[
+"finetune",
+"rootxhacker/HobbyLM-Image"
+]
+],
+"s-nlp/bart-base-detox": [
+[
+"finetune",
+"facebook/bart-base"
+]
+],
+"s-nlp/roberta_toxicity_classifier": [
+[
+"finetune",
+"FacebookAI/roberta-large"
+]
+],
+"s-zaizen/fuseji-ja-pii-310m": [
+[
+"finetune",
+"sbintuitions/modernbert-ja-310m"
+]
+],
+"sanchit-gandhi/whisper-medium-fleurs-lang-id": [
+[
+"finetune",
+"openai/whisper-medium"
+]
+],
+"sander-wood/clamp3": [
+[
+"finetune",
+"FacebookAI/xlm-roberta-base"
+]
+],
+"sanidhya1910/recipe-lens-4b": [
+[
+"finetune",
+"Qwen/Qwen3-4B-Instruct-2507"
+]
+],
+"segolilylabs/Lily-Cybersecurity-7B-v0.2": [
+[
+"finetune",
+"mistralai/Mistral-7B-Instruct-v0.2"
+]
+],
+"sentence-transformers/all-MiniLM-L6-v2": [
+[
+"quantized",
+"nreimers/MiniLM-L6-H384-uncased"
+]
+],
+"sherif1313/Arabic-handwritten-OCR-4bit-Qwen2.5-VL-3B-v2": [
+[
+"quantized",
+"Qwen/Qwen2.5-VL-3B-Instruct"
+],
+[
+"superseded_by",
+"sherif1313/Arabic-English-handwritten-OCR-v3"
+]
+],
+"shiprocket-ai/open-tinybert-indian-address-ner": [
+[
+"finetune",
+"huawei-noah/TinyBERT_General_6L_768D"
+]
+],
+"showlab/ShowUI-2B": [
+[
+"finetune",
+"Qwen/Qwen2-VL-2B-Instruct"
+]
+],
+"simone-papicchio/Think2SQL-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-7B-Instruct"
+]
+],
+"sinanelms/Qwen3-4B-Turkish-Legal-QA-v1-GGUF": [
+[
+"quantized",
+"sinanelms/Qwen3-4B-Turkish-Legal-QA-v1"
+]
+],
+"slm4apps/Maris3D-Blender": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-0.5B-Instruct"
+]
+],
+"slseanwu/MIDI-LLM_Llama-3.2-1B": [
+[
+"finetune",
+"meta-llama/Llama-3.2-1B"
+]
+],
+"software-mansion/Reverb-TTS": [
+[
+"finetune",
+"k2-fsa/OmniVoice"
+]
+],
+"sonyinteractive/grooming-risk-classifier": [
+[
+"finetune",
+"google/embeddinggemma-300m"
+]
+],
+"sparse-encoder/splade-camembert-base-v2": [
+[
+"finetune",
+"almanach/camembert-base"
+]
+],
+"spicyneuron/meituan-EvoCUA-32B-20260105-GGUF": [
+[
+"quantized",
+"meituan/EvoCUA-32B-20260105"
+]
+],
+"srandev/siem-triage-4b-th": [
+[
+"adapter",
+"Qwen/Qwen3.5-4B"
+]
+],
+"stabilityai/stable-audio-3-medium": [
+[
+"finetune",
+"stabilityai/stable-audio-3-medium-base"
+]
+],
+"stabilityai/stable-audio-3-small-music": [
+[
+"finetune",
+"stabilityai/stable-audio-3-small-music-base"
+]
+],
+"stabilityai/stable-audio-3-small-sfx": [
+[
+"finetune",
+"stabilityai/stable-audio-3-small-sfx-base"
+]
+],
+"stanfordmimi/synthpose-vitpose-huge-hf": [
+[
+"finetune",
+"usyd-community/vitpose-plus-huge"
+]
+],
+"star092304/vi-sign-language-videomae-base": [
+[
+"finetune",
+"MCG-NJU/videomae-base-finetuned-kinetics"
+]
+],
+"startlux-models/StartLux-Decision-v1.1-4B-Instant-GGUF": [
+[
+"quantized",
+"startlux-models/StartLux-Decision-v1.1-4B-Instant"
+]
+],
+"stepfun-ai/Step3-VL-10B": [
+[
+"finetune",
+"stepfun-ai/Step3-VL-10B-Base"
+]
+],
+"stepfun-ai/StepFun-Prover-Preview-32B": [
+[
+"finetune",
+"deepseek-ai/DeepSeek-R1-Distill-Qwen-32B"
+]
+],
+"stepfun-ai/StepFun-Prover-Preview-7B": [
+[
+"finetune",
+"deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"
+]
+],
+"sulabhkatiyar/embedding-gemma-multimodal-jev-indic": [
+[
+"finetune",
+"google/embeddinggemma-2"
+]
+],
+"superwhisper/s1-mini": [
+[
+"finetune",
+"Qwen/Qwen3-0.6B"
+]
+],
+"svntax-dev/pixel_spritesheet_4walk_small_lora_v1": [
+[
+"adapter",
+"black-forest-labs/FLUX.2-klein-base-4B"
+]
+],
+"sweepai/sweep-next-edit-v2-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-7B"
+]
+],
+"swiss-ai/Apertus-8B-Instruct-2509": [
+[
+"finetune",
+"swiss-ai/Apertus-8B-2509"
+]
+],
+"tablegpt/TableGPT-R1": [
+[
+"finetune",
+"Qwen/Qwen3-8B"
+]
+],
+"tablegpt/TableGPT2-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-7B"
+]
+],
+"tabularisai/Qwen3-0.3B-distil": [
+[
+"finetune",
+"Qwen/Qwen3-0.6B"
+]
+],
+"tabularisai/eu-pii-safeguard": [
+[
+"finetune",
+"FacebookAI/xlm-roberta-large"
+]
+],
+"tabularisai/multilingual-sentiment-analysis": [
+[
+"finetune",
+"distilbert/distilbert-base-multilingual-cased"
+]
+],
+"tarn59/apply_texture_qwen_image_edit_2509": [
+[
+"adapter",
+"Qwen/Qwen-Image-Edit-2509"
+]
+],
+"tarn59/character_turnaround_sheet_qwen_edit_2511": [
+[
+"adapter",
+"Qwen/Qwen-Image-Edit-2511"
+]
+],
+"tarn59/pixel_art_style_lora_z_image_turbo": [
+[
+"adapter",
+"Tongyi-MAI/Z-Image-Turbo"
+]
+],
+"tasksource/ModernBERT-large-nli": [
+[
+"finetune",
+"answerdotai/ModernBERT-large"
+]
+],
+"tdc/scGPT": [
+[
+"finetune",
+"apliko/scGPT"
+]
+],
+"tech4humans/yolov8s-signature-detector": [
+[
+"quantized",
+"Ultralytics/YOLOv8"
+]
+],
+"tencent/EVIE-4.5B": [
+[
+"finetune",
+"tencent/EVIE-Preview-4.5B"
+]
+],
+"tencent/Hunyuan-0.5B-Instruct": [
+[
+"finetune",
+"tencent/Hunyuan-0.5B-Pretrain"
+]
+],
+"tencent/Hunyuan3D-Part": [
+[
+"finetune",
+"tencent/Hunyuan3D-2.1"
+]
+],
+"tencent/Hy-Embodied-0.5-VLA-UMI": [
+[
+"finetune",
+"tencent/HY-Embodied-0.5"
+]
+],
+"tencent/Hy-MT2-1.8B-GGUF": [
+[
+"quantized",
+"tencent/Hy-MT2-1.8B"
+]
+],
+"tencent/Hy-MT3-1.8B-GGUF": [
+[
+"quantized",
+"tencent/Hy-MT3-1.8B"
+]
+],
+"tencent/Hy-MT3-7B-GGUF": [
+[
+"quantized",
+"tencent/Hy-MT3-7B"
+]
+],
+"tencent/OmniEVIE-4B": [
+[
+"finetune",
+"Qwen/Qwen3.5-4B"
+]
+],
+"tencent/TCAndon-Router": [
+[
+"finetune",
+"Qwen/Qwen3-4B-Instruct-2507"
+]
+],
+"tencent/WeMM-Video-2B-GGUF": [
+[
+"quantized",
+"tencent/WeMM-Video-2B"
+]
+],
+"textdetox/mt5-xl-detox-baseline": [
+[
+"finetune",
+"google/mt5-xl"
+]
+],
+"textdetox/xlmr-large-toxicity-classifier-v2": [
+[
+"finetune",
+"FacebookAI/xlm-roberta-large"
+]
+],
+"thalovant/thalovant-m2v-intents": [
+[
+"finetune",
+"Jarbas/m2v-256-distiluse-base-multilingual-cased-v2"
+]
+],
+"thangalin/Qwen3.6-Grammar-Distill-GGUF": [
+[
+"finetune",
+"Qwen/Qwen3.6-35B-A3B"
+]
+],
+"thomas-sounack/BioClinical-ModernBERT-base": [
+[
+"finetune",
+"answerdotai/ModernBERT-base"
+]
+],
+"tiantiaf/wavlm-large-msp-podcast-emotion-dim": [
+[
+"finetune",
+"microsoft/wavlm-large"
+]
+],
+"tiiuae/Falcon-H1-0.5B-Instruct": [
+[
+"finetune",
+"tiiuae/Falcon-H1-0.5B-Base"
+]
+],
+"tiiuae/Falcon-H1-7B-Instruct": [
+[
+"finetune",
+"tiiuae/Falcon-H1-7B-Base"
+]
+],
+"timmyboy26/SANA-Video-LiteRT-NPU": [
+[
+"quantized",
+"Efficient-Large-Model/SANA-Video_2.0_5B_720p_4step"
+]
+],
+"timpal0l/mdeberta-v3-base-squad2": [
+[
+"finetune",
+"microsoft/mdeberta-v3-base"
+]
+],
+"tobil/qmd-query-expansion-1.7B-gguf": [
+[
+"quantized",
+"Qwen/Qwen3-1.7B"
+]
+],
+"tokyotech-llm/Qwen3-Swallow-8B-RL-v0.2": [
+[
+"finetune",
+"tokyotech-llm/Qwen3-Swallow-8B-SFT-v0.2"
+]
+],
+"tomaarsen/TinyCLIP-39M-PixelArt": [
+[
+"finetune",
+"wkcn/TinyCLIP-ViT-39M-16-Text-19M-YFCC15M"
+]
+],
+"tomaarsen/ms-marco-ettin-150m-reranker": [
+[
+"finetune",
+"jhu-clsp/ettin-encoder-150m"
+]
+],
+"tomaarsen/setfit-absa-bge-small-en-v1.5-restaurants-aspect": [
+[
+"finetune",
+"BAAI/bge-small-en-v1.5"
+]
+],
+"tomaarsen/setfit-absa-bge-small-en-v1.5-restaurants-polarity": [
+[
+"finetune",
+"BAAI/bge-small-en-v1.5"
+]
+],
+"trendmicro-ailab/Llama-Primus-Merged": [
+[
+"finetune",
+"trendmicro-ailab/Llama-Primus-Base"
+]
+],
+"trmteb/turkish-embedding-model": [
+[
+"finetune",
+"dbmdz/bert-base-turkish-uncased"
+]
+],
+"tsubu-ai/modernbert-ja-130m-toxicity": [
+[
+"quantized",
+"sbintuitions/modernbert-ja-130m"
+]
+],
+"tumul31/rtdetr-v2-r50-cardamage-40ep": [
+[
+"finetune",
+"PekingU/rtdetr_r50vd"
+]
+],
+"typhoon-ai/typhoon-ocr2-2b": [
+[
+"finetune",
+"infly/Infinity-Parser2-Flash"
+]
+],
+"unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF": [
+[
+"quantized",
+"mistralai/Devstral-Small-2-24B-Instruct-2512"
+]
+],
+"unsloth/FLUX.2-dev-GGUF": [
+[
+"quantized",
+"black-forest-labs/FLUX.2-dev"
+]
+],
+"unsloth/GLM-4.7-Flash-GGUF": [
+[
+"quantized",
+"zai-org/GLM-4.7-Flash"
+]
+],
+"unsloth/LTX-2.3-GGUF": [
+[
+"quantized",
+"Lightricks/LTX-2.3"
+]
+],
+"unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF": [
+[
+"quantized",
+"mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+]
+],
+"unsloth/Qwen-Image-GGUF": [
+[
+"quantized",
+"Qwen/Qwen-Image"
+]
+],
+"unsloth/Qwen3-30B-A3B-GGUF": [
+[
+"quantized",
+"Qwen/Qwen3-30B-A3B"
+]
+],
+"unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF": [
+[
+"quantized",
+"Qwen/Qwen3-30B-A3B-Instruct-2507"
+]
+],
+"unsloth/Qwen3-32B-GGUF": [
+[
+"quantized",
+"Qwen/Qwen3-32B"
+]
+],
+"unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF": [
+[
+"quantized",
+"Qwen/Qwen3-Coder-30B-A3B-Instruct"
+]
+],
+"unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF": [
+[
+"quantized",
+"Qwen/Qwen3-VL-30B-A3B-Instruct"
+]
+],
+"unsloth/Qwen3-VL-32B-Instruct-GGUF": [
+[
+"quantized",
+"Qwen/Qwen3-VL-32B-Instruct"
+]
+],
+"unsloth/Qwen3-VL-8B-Instruct": [
+[
+"finetune",
+"Qwen/Qwen3-VL-8B-Instruct"
+]
+],
+"unsloth/Qwen3.5-27B-GGUF": [
+[
+"quantized",
+"Qwen/Qwen3.5-27B"
+]
+],
+"unsloth/Qwen3.5-35B-A3B-GGUF": [
+[
+"quantized",
+"Qwen/Qwen3.5-35B-A3B"
+]
+],
+"unsloth/Qwen3.5-4B-MTP-GGUF": [
+[
+"quantized",
+"Qwen/Qwen3.5-4B"
+]
+],
+"unsloth/Qwen3.6-27B-GGUF": [
+[
+"quantized",
+"Qwen/Qwen3.6-27B"
+]
+],
+"unsloth/Qwen3.6-35B-A3B-GGUF": [
+[
+"quantized",
+"Qwen/Qwen3.6-35B-A3B"
+]
+],
+"unsloth/Qwen4-35B-A3B-GGUF": [
+[
+"quantized",
+"Qwen/Qwen4-35B-A3B"
+]
+],
+"unsloth/gemma-3-27b-it-GGUF": [
+[
+"quantized",
+"google/gemma-3-27b-it"
+]
+],
+"unsloth/gemma-4-12b-it-GGUF": [
+[
+"quantized",
+"google/gemma-4-12B-it"
+]
+],
+"unsloth/gemma-4-26B-A4B-it-GGUF": [
+[
+"quantized",
+"google/gemma-4-26B-A4B-it"
+]
+],
+"unsloth/gemma-4-31B-it-GGUF": [
+[
+"quantized",
+"google/gemma-4-31B-it"
+]
+],
+"unsloth/medgemma-2-E4B-it-GGUF": [
+[
+"quantized",
+"google/medgemma-2-E4B-it"
+]
+],
+"usezn/Galvanize-3": [
+[
+"finetune",
+"Horizon-Labs/prompt-injection-guard-small"
+]
+],
+"utter-project/EuroLLM-1.7B-Instruct": [
+[
+"finetune",
+"utter-project/EuroLLM-1.7B"
+]
+],
+"utter-project/EuroLLM-9B-Instruct": [
+[
+"finetune",
+"utter-project/EuroLLM-9B"
+]
+],
+"utter-project/EuroLLM-9B-Instruct-2512": [
+[
+"finetune",
+"utter-project/EuroLLM-9B-2512"
+]
+],
+"vandijklab/C2S-Scale-Gemma-2-27B": [
+[
+"finetune",
+"google/gemma-2-27b"
+]
+],
+"vandijklab/C2S-Scale-Gemma-2-2B": [
+[
+"finetune",
+"google/gemma-2-2b"
+]
+],
+"vectara/hallucination_evaluation_model": [
+[
+"finetune",
+"google/flan-t5-base"
+]
+],
+"vennyvirtuoso/compactsummary-0.5b": [
+[
+"adapter",
+"Qwen/Qwen2.5-0.5B-Instruct"
+]
+],
+"victoriamgdln/dga-detection": [
+[
+"finetune",
+"google-bert/bert-base-uncased"
+]
+],
+"viddexa/nsfw-detection-2-mini": [
+[
+"finetune",
+"google/efficientnet-b4"
+]
+],
+"videosdk-live/Namo-Turn-Detector-v1-Multilingual": [
+[
+"quantized",
+"jhu-clsp/mmBERT-base"
+]
+],
+"vidore/colSmol-500M": [
+[
+"finetune",
+"vidore/ColSmolVLM-Instruct-500M-base"
+]
+],
+"vidore/colpali-v1.3": [
+[
+"finetune",
+"vidore/colpaligemma-3b-pt-448-base"
+]
+],
+"vidore/colqwen2-v1.0": [
+[
+"finetune",
+"vidore/colqwen2-base"
+]
+],
+"vidore/colqwen2.5-v0.2": [
+[
+"finetune",
+"vidore/colqwen2.5-base"
+]
+],
+"vikhyatk/moondream2": [
+[
+"superseded_by",
+"moondream/moondream3-preview"
+]
+],
+"vineetsarpal/yolov11n-car-damage": [
+[
+"finetune",
+"Ultralytics/YOLO11"
+]
+],
+"vllm-sr/d3-lite": [
+[
+"finetune",
+"Qwen/Qwen3.5-0.8B"
+]
+],
+"vllm-sr/mmbert32k-factcheck-classifier-merged": [
+[
+"quantized",
+"vllm-sr/mmbert-32k-yarn"
+]
+],
+"vllm-sr/mmbert32k-intent-classifier-merged": [
+[
+"quantized",
+"vllm-sr/mmbert-32k-yarn"
+]
+],
+"vllm-sr/mmbert32k-jailbreak-detector-merged": [
+[
+"quantized",
+"vllm-sr/mmbert-32k-yarn"
+]
+],
+"vtriple/Qwen-2.5-7B-Threatflux": [
+[
+"quantized",
+"Qwen/Qwen2.5-Coder-7B-Instruct"
+]
+],
+"wagonbomb/sigmashift-suricata-v1": [
+[
+"quantized",
+"mistralai/Mistral-7B-Instruct-v0.3"
+]
+],
+"wambugu71/crop_leaf_diseases_vit": [
+[
+"finetune",
+"WinKawaks/vit-tiny-patch16-224"
+]
+],
+"weidawang/Chem-R-8B": [
+[
+"finetune",
+"meta-llama/Llama-3.1-8B-Instruct"
+]
+],
+"wendys-llc/checkbox-classifier": [
+[
+"finetune",
+"google/efficientnet-b0"
+]
+],
+"wyt2000/CodeV-SVA-8B": [
+[
+"finetune",
+"Qwen/Qwen3-8B"
+]
+],
+"xbgoose/hubert-large-speech-emotion-recognition-russian-dusha-finetuned": [
+[
+"finetune",
+"facebook/hubert-large-ls960-ft"
+]
+],
+"xiaomi-research/GemmaX2-28-2B-v0.1": [
+[
+"finetune",
+"xiaomi-research/GemmaX2-28-2B-Pretrain"
+]
+],
+"xiaomi-research/Xiaomi-OCR-0": [
+[
+"finetune",
+"Qwen/Qwen3.5-0.8B-Base"
+]
+],
+"xiaomi-research/xiaomi-lens-0": [
+[
+"finetune",
+"Qwen/Qwen3.5-4B"
+]
+],
+"xiaozaa/catvton-flux-beta": [
+[
+"finetune",
+"black-forest-labs/FLUX.1-Fill-dev"
+]
+],
+"xlangai/OpenCUA-32B": [
+[
+"finetune",
+"Qwen/Qwen2.5-VL-32B-Instruct"
+]
+],
+"xlangai/OpenCUA-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-VL-7B-Instruct"
+]
+],
+"xprilion/gemma-3-4b-it-shell-risk": [
+[
+"adapter",
+"google/gemma-3-4b-it"
+]
+],
+"xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic": [
+[
+"finetune",
+"Jackrong/DeepSeek-V4-Pro-Qwen3.5-9B"
+]
+],
+"xtools-at/Qwen3.5-9B-Qwensploit-CyberSecurity-GGUF": [
+[
+"quantized",
+"xtools-at/Qwen3.5-9B-Qwensploit-CyberSecurity"
+],
+[
+"superseded_by",
+"xtools-at/Qwensploit-V2-9B-CyberSecurity-Qwen3.5-GGUF"
+]
+],
+"yanggangu/Llama-3.2-1B-Instruct-FT-C-STANCE": [
+[
+"finetune",
+"meta-llama/Llama-3.2-1B-Instruct"
+]
+],
+"yannelli/d1-3b-cli-command-risk-v1.5": [
+[
+"finetune",
+"LiquidAI/d1-3B"
+]
+],
+"yannelli/d1-3b-code-review-decisions": [
+[
+"finetune",
+"LiquidAI/d1-3B"
+]
+],
+"yassine-mhirsi/debertav3-stance-detection": [
+[
+"finetune",
+"microsoft/deberta-v3-large"
+]
+],
+"yosshstd/ProTrek_650M_UniRef50_protein_encoder": [
+[
+"finetune",
+"westlake-repl/ProTrek_650M"
+]
+],
+"yuvit-batra/qwen2.5-coder-7b-cadquery-gguf": [
+[
+"quantized",
+"Qwen/Qwen2.5-Coder-7B-Instruct"
+]
+],
+"yxy919/LegalEvolver-Qwen3-8B": [
+[
+"finetune",
+"Qwen/Qwen3-8B"
+]
+],
+"z-lab/Alpamayo-1.5-10B-DFlash": [
+[
+"finetune",
+"z-lab/Alpamayo-1.5-10B"
+]
+],
+"z-lab/Qwen3.5-4B-DFlash": [
+[
+"finetune",
+"Qwen/Qwen3.5-4B"
+]
+],
+"zai-org/CogView4-6B": [
+[
+"finetune",
+"zai-org/glm-4-9b"
+]
+],
+"zai-org/GLM-4.1V-9B-Thinking": [
+[
+"finetune",
+"zai-org/GLM-4-9B-0414"
+]
+],
+"zai-org/cogagent-9b-20241220": [
+[
+"finetune",
+"zai-org/glm-4v-9b"
+]
+],
+"zdai257/GazeMoE": [
+[
+"finetune",
+"facebook/dinov2-large"
+]
+],
+"zed-industries/zeta-2": [
+[
+"finetune",
+"ByteDance-Seed/Seed-Coder-8B-Base"
+]
+],
+"zed-industries/zeta-2.1": [
+[
+"finetune",
+"ByteDance-Seed/Seed-Coder-8B-Base"
+]
+],
+"zer0int/LongCLIP-GmP-ViT-L-14": [
+[
+"finetune",
+"BeichenZhang/LongCLIP-L"
+]
+],
+"zeroentropy/zerank-1-small-reranker": [
+[
+"finetune",
+"Qwen/Qwen3-4B"
+]
+],
+"zhangsq-nju/Qwen3-0.6B-EdgeRazor-1.58bit": [
+[
+"quantized",
+"Qwen/Qwen3-0.6B"
+]
+],
+"zhengchong/FastFit-MR-1024": [
+[
+"finetune",
+"runwayml/stable-diffusion-inpainting"
+]
+],
+"zhiyuanyou/DeQA-Score-Mix3": [
+[
+"finetune",
+"MAGAer13/mplug-owl2-llama2-7b"
+]
+],
+"zhuyaoyu/CodeV-R1-RL-Qwen-7B": [
+[
+"finetune",
+"Qwen/Qwen2.5-Coder-7B-Instruct"
+]
+],
+"zilliz/semantic-highlight-bilingual-v1": [
+[
+"finetune",
+"BAAI/bge-reranker-v2-m3"
+]
+],
+"zireael08/swin-skin-lesion_v2": [
+[
+"finetune",
+"microsoft/swin-base-patch4-window7-224"
+]
+],
+"zooeyy/Style-Transfer": [
+[
+"adapter",
+"Qwen/Qwen-Image-Edit-2511"
+]
+]
+}

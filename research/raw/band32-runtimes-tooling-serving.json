@@ -1,0 +1,406 @@
+{
+ "chunk": "band32-runtimes-tooling-serving",
+ "family": "Runtimes, tooling & serving",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Q4_K_M GGUFs of 30-32B models land at 18-20 GB, the practical ceiling for 24 GB GPUs and 32 GB Macs.",
+   "entries": [
+    {
+     "name": "Qwen3-32B (Q4_K_M GGUF)",
+     "org": "Qwen",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 21,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Dense 32B LLM; the 19.8 GB Q4_K_M GGUF is the standard 32 GB-class quantised build (plus ~1-2 GB context).",
+     "good_at": "Reasoning and general chat on a 24 GB GPU or 32 GB Mac.",
+     "weak_at": "Little headroom for long context on 24 GB.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-32B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-30B-A3B (Q4_K_M GGUF)",
+     "org": "Qwen",
+     "kind": "neural-model",
+     "params": "30B MoE (3B active)",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "MoE LLM; 18.6 GB Q4_K_M GGUF with only ~3B active params, so fast even partly on CPU.",
+     "good_at": "Speed per GB; good test model for quant and offload tooling.",
+     "weak_at": "Weaker than dense 32B on hard tasks.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-30B-A3B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-Coder-30B-A3B-Instruct (Q4_K_M GGUF)",
+     "org": "Qwen",
+     "kind": "neural-model",
+     "params": "30B MoE (3B active)",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Coding-tuned MoE; 18.6 GB Q4_K_M GGUF.",
+     "good_at": "Local coding agents on 32 GB machines.",
+     "weak_at": "General chat is weaker than the base instruct model.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "27-32B VLMs at Q4 plus mmproj fit 24 GB; image-token budget decides headroom.",
+   "entries": [
+    {
+     "name": "Qwen3-VL-32B-Instruct (Q4_K_M + mmproj)",
+     "org": "Qwen",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Dense vision-language model; 19.8 GB Q4_K_M plus the mmproj projector and image-token budget.",
+     "good_at": "Document and screenshot understanding.",
+     "weak_at": "Large image budgets push it past 24 GB.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-VL-30B-A3B-Instruct (Q4_K_M + mmproj)",
+     "org": "Qwen",
+     "kind": "neural-model",
+     "params": "30B MoE (3B active)",
+     "footprint_gb": 21,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "MoE vision-language model; 18.6 GB Q4_K_M plus mmproj.",
+     "good_at": "Fast VLM on 32 GB Macs.",
+     "weak_at": "Less accurate than the dense 32B.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 3 27B IT QAT (Q4_0 GGUF)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 17,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Gemma terms",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Quantisation-aware-trained 27B VLM; Q4_0 GGUF is 15.6 GB, ~17 GB with mmproj and context.",
+     "good_at": "QAT keeps quality at Q4; fits a 24 GB GPU with room.",
+     "weak_at": "Gemma licence terms, not OSI open.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/bartowski/google_gemma-3-27b-it-qat-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 4 31B IT (Q4_K_M GGUF)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "31B",
+     "footprint_gb": 21,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Dense Gemma 4 multimodal model; 18.3 GB Q4_K_M GGUF.",
+     "good_at": "Strong dense model for 24 GB GPUs and 32 GB Macs.",
+     "weak_at": "Needs a runtime build that supports Gemma 4 and its MTP drafter correctly.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 4 26B-A4B IT (UD-Q4_K_M GGUF)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "26B MoE (4B active)",
+     "footprint_gb": 19,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "MoE Gemma 4; UD-Q4_K_M GGUF is 16.9 GB, ~19 GB with context.",
+     "good_at": "Fast MoE on 24 GB GPUs; fits with long context.",
+     "weak_at": "Quantising KV cache can disable MTP speculative decoding.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Large diffusion and video transformers fit 24 GB only with GGUF quants or offload.",
+   "entries": [
+    {
+     "name": "FLUX.2-dev (Q4_K_M GGUF)",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "FLUX non-commercial",
+     "released": "2025-12",
+     "status": "active",
+     "does": "32B image generation/editing transformer; Q4_K_M GGUF is 20.0 GB, run via ComfyUI-GGUF or stable-diffusion.cpp with the text encoder offloaded.",
+     "good_at": "Top open image quality that fits 24 GB with offload.",
+     "weak_at": "Slow; text encoder adds memory; non-commercial licence.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/FLUX.2-dev-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen-Image 20B (Q8_0 GGUF)",
+     "org": "Qwen",
+     "kind": "neural-model",
+     "params": "20B",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "20B image diffusion transformer; Q8_0 GGUF is 22.4 GB (Q4 and Nunchaku SVDQuant fit under 16 GB).",
+     "good_at": "Accurate in-image text rendering at near-lossless quality.",
+     "weak_at": "Q8 needs a 24 GB card; smaller quants trade quality.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen-Image-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Wan2.2 T2V/I2V A14B (Q8_0 GGUF, two experts)",
+     "org": "Wan-AI / QuantStack",
+     "kind": "neural-model",
+     "params": "14B x2 MoE experts",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Video model with high-noise and low-noise 14B experts; each Q8_0 GGUF is 15.4 GB, swapped in turn, plus T5 and VAE.",
+     "good_at": "Open video at high quality on 24 GB via offload (ComfyUI, Wan2GP).",
+     "weak_at": "Slow; expert swapping needs system RAM.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LTX-2.3 22B (UD-Q4_K_M GGUF)",
+     "org": "Lightricks",
+     "kind": "neural-model",
+     "params": "22B",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "LTX community licence",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Audio-video generation transformer; UD-Q4_K_M GGUF is 16.5 GB, plus text encoder and VAE. The fp8 build is 29 GB and misses this band.",
+     "good_at": "Joint audio and video clips on 24 GB.",
+     "weak_at": "Needs quantised build; high-res runs need offload.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/LTX-2.3-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Large omni models with audio input are the main in-band audio case.",
+   "entries": [
+    {
+     "name": "Qwen3-Omni-30B-A3B-Instruct (Q4_K_M GGUF)",
+     "org": "Qwen",
+     "kind": "neural-model",
+     "params": "30B MoE (3B active)",
+     "footprint_gb": 21,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Omni model taking text, image, audio and video in; ggml-org GGUF Q4_K_M is 18.6 GB plus audio/vision projectors.",
+     "good_at": "Speech-in understanding and multimodal chat in one local model.",
+     "weak_at": "llama.cpp audio support is newer than text; speech output not covered by GGUF.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/ggml-org/Qwen3-Omni-30B-A3B-Instruct-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Generative-model LoRA trainers for image, video and music (ai-toolkit, musubi-tuner, diffusion-pipe, stable-audio-tools)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "24 GB cards are the entry point for FLUX and Wan 14B LoRA training.",
+   "entries": [
+    {
+     "name": "ai-toolkit FLUX.1-dev LoRA training (24 GB)",
+     "org": "ostris",
+     "kind": "tool-app",
+     "params": "12B base",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Trainer for LoRAs on FLUX.1-dev with quantised base; commonly run on a single 24 GB GPU. Figure from general knowledge, not verified here.",
+     "good_at": "Character and style LoRAs for FLUX on a consumer card.",
+     "weak_at": "Nvidia only; 24 GB is near the floor.",
+     "people_say": "no thread read",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "musubi-tuner Wan2.2 14B LoRA (block swap)",
+     "org": "kohya-ss",
+     "kind": "tool-app",
+     "params": "14B base",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "active",
+     "does": "LoRA trainer for Wan and HunyuanVideo with block swapping to fit 14B video models in about 24 GB. Figure from general knowledge, not verified here.",
+     "good_at": "Video LoRA training on a 24 GB GPU.",
+     "weak_at": "Slow; needs lots of system RAM.",
+     "people_say": "no thread read",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  }
+ ],
+ "new_categories": []
+}

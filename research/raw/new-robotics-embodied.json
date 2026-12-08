@@ -1,0 +1,3146 @@
+{
+ "chunk": "new-robotics-embodied",
+ "family": "Robotics, games & simulation",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Robot locomotion and whole-body control policies (RL-trained ONNX policies, GEAR-SONIC)",
+   "does": "Small neural controllers, trained with reinforcement learning in simulation, that turn robot joint state and a command into motor targets so a legged robot or humanoid can walk, balance or track a whole-body motion.",
+   "uses": [
+    "Walking and balancing a Unitree G1/H1 humanoid or Go2 quadruped",
+    "Whole-body VR teleoperation to collect demonstration data",
+    "Tracking retargeted human motion capture clips on a humanoid",
+    "Sim-to-real research on a hobby biped"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The runtime artifact is tiny: a policy is usually an MLP or small transformer exported to ONNX or TorchScript and run at 50 Hz on a CPU, a Jetson or the robot's own computer, so size is never the problem. The hard part is training, which needs a GPU simulator (Isaac Lab, MuJoCo Warp, Genesis) and careful domain randomisation. The big 2025-26 shift is from per-skill policies to motion-tracking foundation controllers (NVIDIA GEAR-SONIC, BeyondMimic and its successors) that track any reference motion, with training moving from Isaac Gym to Isaac Lab and to mjlab (MuJoCo Warp). Most public recipes target Unitree hardware. Sim-to-real transfer is still the main pain point, visible in issue trackers as hardware-specific tuning, motor overheating and sim2sim mismatch.",
+   "entries": [
+    {
+     "name": "GEAR-SONIC",
+     "org": "NVIDIA (GEAR lab)",
+     "kind": "neural-model",
+     "params": "not stated (ONNX encoder about 46 MB, decoder about 150 MB)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Code Apache-2.0; weights NVIDIA Open Model License",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A humanoid behaviour foundation model: one policy trained on large human motion data by motion tracking, then driven by VR teleoperation, keyboard/gamepad or a kinematic planner with styles like crawling, kneeling and boxing. Ships a C++ real-time inference stack and ONNX encoder/decoder files.",
+     "good_at": "One policy covering walking, running, crawling, jumping and two-handed manipulation; real-time whole-body teleoperation from a VR headset; usable as the low-level controller under a vision-language-action model.",
+     "weak_at": "Aimed mainly at the newer Unitree G1 hardware revision; real-robot setup is fiddly and the model card tells you to test in simulation first; the full training data bundle is very large.",
+     "people_say": "On the GitHub tracker users report the policy runs fine in simulation but the real G1 sometimes will not move until the hands, dev mode and activation key are set up exactly right, and a thread on ankle-roll motors reaching 90 C within minutes while standing, which NVIDIA staff partly attribute to awkward standing poses and to older grey-pelvis G1 units the policy was not built for. A Japanese blog writeup reports a working PICO VR teleop session on a real G1.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/GEAR-SONIC",
+      "repo": "https://github.com/NVlabs/GR00T-WholeBodyControl",
+      "paper": "https://arxiv.org/abs/2511.07820",
+      "home": "https://nvlabs.github.io/GR00T-WholeBodyControl/"
+     },
+     "community_links": [
+      "https://github.com/NVlabs/GR00T-WholeBodyControl/issues/174",
+      "https://github.com/NVlabs/GR00T-WholeBodyControl/issues/21",
+      "https://dev.classmethod.jp/articles/nvidia-gear-sonic-g1-teleope/"
+     ]
+    },
+    {
+     "name": "BeyondMimic (whole_body_tracking)",
+     "org": "Hybrid Robotics (UC Berkeley / Stanford collaborators)",
+     "kind": "library",
+     "params": "n/a (small MLP policies)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-08",
+     "status": "superseded",
+     "does": "Training code for tracking dynamic human motions (LAFAN1 clips) on a humanoid with one shared recipe, plus guided-diffusion test-time control. The Isaac Lab repo is now retired and its tracking task lives on in mjlab.",
+     "good_at": "Training sim-to-real-ready tracking policies for many motion clips without per-clip tuning; a widely copied reference recipe for motion tracking.",
+     "weak_at": "The original repo is archived and pinned to old Isaac Sim 4.5 / Isaac Lab 2.1; deployment lives in a separate repo.",
+     "people_say": "The largest threads are a Chinese-language user group and setup errors (RSL-RL key errors, CSV to npz conversion, wandb uploads). The maintainers' own notice points users to mjlab.",
+     "links": {
+      "repo": "https://github.com/HybridRobotics/whole_body_tracking",
+      "paper": "https://arxiv.org/abs/2508.08241",
+      "home": "https://beyondmimic.github.io/"
+     },
+     "community_links": [
+      "https://github.com/HybridRobotics/whole_body_tracking/issues/51",
+      "https://github.com/HybridRobotics/whole_body_tracking/issues/42"
+     ]
+    },
+    {
+     "name": "mjlab",
+     "org": "mujocolab (MuJoCo Warp community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "An Isaac Lab style manager API (tasks, rewards, domain randomisation) built on MuJoCo Warp so RL locomotion and motion-tracking policies train on a GPU without Omniverse; exports ONNX policies with metadata.",
+     "good_at": "Lightweight install compared with Isaac Sim; Unitree G1 and Go1 velocity and motion-tracking tasks out of the box; ONNX export for deployment.",
+     "weak_at": "Younger than Isaac Lab, so less feature parity (sensors, vision); an NVIDIA GPU is needed.",
+     "people_say": "The issue tracker shows recurring training crashes from NaN or negative standard deviations with many parallel environments, contact-sensor quirks and CUDA errors, alongside an open thread asking for feature parity with Isaac Lab. Users still treat it as the easiest Isaac Lab alternative.",
+     "links": {
+      "repo": "https://github.com/mujocolab/mjlab"
+     },
+     "community_links": [
+      "https://github.com/mujocolab/mjlab/issues/224",
+      "https://github.com/mujocolab/mjlab/issues/100",
+      "https://github.com/mujocolab/mjlab/issues/414"
+     ]
+    },
+    {
+     "name": "legged_gym and rsl_rl",
+     "org": "ETH Zurich Robotic Systems Lab and NVIDIA",
+     "kind": "library",
+     "params": "n/a (small MLP policies)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2021-10",
+     "status": "maintained",
+     "does": "legged_gym is the long-standing Isaac Gym environment pack for training quadruped and biped walking; rsl_rl is the compact PPO implementation almost every legged-robot repo uses underneath.",
+     "good_at": "Fast PPO training on one consumer GPU; the baseline most Unitree, ANYmal and humanoid projects fork.",
+     "weak_at": "legged_gym depends on the deprecated Isaac Gym Preview and has not been updated since 2025-05; new work goes to Isaac Lab or mjlab. rsl_rl is still actively updated.",
+     "people_say": "Open issues are mostly CUDA architecture/nvrtc build errors, NaN and INF during training and API mismatches between legged_gym and newer rsl_rl versions.",
+     "links": {
+      "repo": "https://github.com/leggedrobotics/legged_gym",
+      "home": "https://github.com/leggedrobotics/rsl_rl"
+     },
+     "community_links": [
+      "https://github.com/leggedrobotics/legged_gym/issues/75",
+      "https://github.com/leggedrobotics/legged_gym/issues/57",
+      "https://github.com/leggedrobotics/legged_gym/issues/59"
+     ]
+    },
+    {
+     "name": "Unitree RL Gym, unitree_rl_lab and unitree_rl_mjlab",
+     "org": "Unitree Robotics",
+     "kind": "library",
+     "params": "n/a (small MLP policies)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause (RL Gym); Apache-2.0 (rl_lab, rl_mjlab)",
+     "released": "2023-10",
+     "status": "active",
+     "does": "The vendor's own RL training and deployment recipes for Go2, H1 and G1: the original Isaac Gym repo, an Isaac Lab port and a MuJoCo (mjlab) port, each with sim-to-sim and on-robot deploy scripts.",
+     "good_at": "The shortest path from nothing to a walking Unitree robot; policy export and sim2sim check in MuJoCo are included.",
+     "weak_at": "The Isaac Gym repo is stale (last push 2025-07); recipes cover walking, not general whole-body skills.",
+     "people_say": "Issues ask how to deploy to a real Go2, how to train behaviours beyond walking, how to handle 23-DoF vs 29-DoF G1 variants, and report poor real-world performance of the stock policy.",
+     "links": {
+      "repo": "https://github.com/unitreerobotics/unitree_rl_gym",
+      "home": "https://github.com/unitreerobotics/unitree_rl_mjlab"
+     },
+     "community_links": [
+      "https://github.com/unitreerobotics/unitree_rl_gym/issues/13",
+      "https://github.com/unitreerobotics/unitree_rl_gym/issues/26",
+      "https://github.com/unitreerobotics/unitree_rl_gym/issues/54"
+     ]
+    },
+    {
+     "name": "ASAP (Aligning Simulation and Real-World Physics)",
+     "org": "LeCAR Lab (CMU) and NVIDIA collaborators",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "A two-stage pipeline that pre-trains humanoid motion-tracking policies in simulation, then learns a delta-action model from real-world rollouts to close the sim-to-real gap; demonstrated on agile moves such as soccer and basketball motions on a Unitree G1.",
+     "good_at": "A reference for sim-to-real dynamics correction and for tracking cleaned human motion data.",
+     "weak_at": "Older stack (Isaac Gym, HumanoidVerse); users find sim2sim hard to reproduce.",
+     "people_say": "The most active threads are 'cannot stand steadily when sim2sim', 'G1 shakes really hard' on the real robot, and requests to share sim2sim and sim2real fixes.",
+     "links": {
+      "repo": "https://github.com/LeCAR-Lab/ASAP",
+      "home": "https://agile.human2humanoid.com/"
+     },
+     "community_links": [
+      "https://github.com/LeCAR-Lab/ASAP/issues/44",
+      "https://github.com/LeCAR-Lab/ASAP/issues/51",
+      "https://github.com/LeCAR-Lab/ASAP/issues/23"
+     ]
+    },
+    {
+     "name": "HOVER",
+     "org": "NVIDIA (GEAR lab)",
+     "kind": "neural-model",
+     "params": "small policy (size not verified)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "A single multi-mode humanoid policy distilled from a motion-tracking teacher so one network can switch between command modes (head, hands, root, joints) for different control interfaces.",
+     "good_at": "Unifying kinematic, joint-angle and end-effector command interfaces in one controller.",
+     "weak_at": "Predecessor of GEAR-SONIC; last pushed 2025-07, so newer work has moved on.",
+     "people_say": "A contributor opened a pull request to move HOVER onto the upstream RSL-RL library and enable multi-GPU training, which removes the need for a custom RSL-RL version.",
+     "links": {
+      "repo": "https://github.com/NVlabs/HOVER",
+      "home": "https://hover-versatile-humanoid.github.io/"
+     },
+     "community_links": [
+      "https://github.com/NVlabs/HOVER/pull/31"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TWIST (Teleoperated Whole-Body Imitation System)",
+     "org": "Stanford (Yanjie Ze et al.)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Motion-capture teleoperation of a humanoid through a retargeted whole-body tracking policy, producing demonstration data for imitation learning.",
+     "good_at": "Collecting whole-body demonstrations with a mocap suit rather than VR.",
+     "weak_at": "Needs mocap hardware; less actively updated since 2025-11.",
+     "people_say": "A GitHub user reports trouble using a new retargeted motion file from GMR's gvhmr_to_robot.py, hitting a 'No module named numpy._core' error while loading motions.",
+     "links": {
+      "repo": "https://github.com/YanjieZe/TWIST",
+      "home": "https://humanoid-teleop.github.io/"
+     },
+     "community_links": [
+      "https://github.com/YanjieZe/TWIST/issues/10"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "holosoma",
+     "org": "Amazon FAR (Frontier AI and Robotics)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "A humanoid training and deployment framework with locomotion and motion-tracking tasks, switchable between Isaac Sim, MuJoCo and MuJoCo Warp backends.",
+     "good_at": "Keeping the same task definitions across several simulators.",
+     "weak_at": "New and fast-changing; mostly pull requests and no deep user discussion yet.",
+     "people_say": "Development is led by maintainers adding Isaac Lab 3 and MuJoCo Warp backends; there is little independent user commentary yet.",
+     "links": {
+      "repo": "https://github.com/amazon-far/holosoma"
+     },
+     "community_links": [
+      "https://github.com/amazon-far/holosoma/pull/299"
+     ]
+    },
+    {
+     "name": "ProtoMotions",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "active",
+     "does": "A GPU-accelerated framework for training physics-simulated humanoid and character controllers from motion data (motion imitation, adversarial priors, masked motion models), with several backends.",
+     "good_at": "Training avatar and humanoid motion controllers at scale; supplies motion-tracking data pipelines used by other projects such as ASAP.",
+     "weak_at": "Research-grade and heavy to set up; more oriented to animation than a ready-to-run robot recipe.",
+     "people_say": "ASAP users ask how to convert TRAM and other motion files to the ProtoMotions SMPL format, showing it is part of the common data pipeline.",
+     "links": {
+      "repo": "https://github.com/NVlabs/ProtoMotions"
+     },
+     "community_links": [
+      "https://github.com/LeCAR-Lab/ASAP/issues/57"
+     ]
+    },
+    {
+     "name": "Open Duck Mini",
+     "org": "community (Antoine Pirrone and contributors)",
+     "kind": "library",
+     "params": "n/a (small RL walking policy exported to ONNX)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "An open, 3D-printable mini bipedal robot inspired by the Disney BDX droid, with RL training in MuJoCo Playground and a policy that runs on a Raspberry Pi class computer.",
+     "good_at": "A hobbyist-affordable way to run a real RL walking policy; full hardware, firmware and training code is public.",
+     "weak_at": "Documentation is thin in places; hardware assembly and servo issues are common.",
+     "people_say": "Issues are mostly about 3D-print parts, missing documentation and a TODO list, reflecting a hardware-first community project.",
+     "links": {
+      "repo": "https://github.com/apirrone/Open_Duck_Mini"
+     },
+     "community_links": [
+      "https://github.com/apirrone/Open_Duck_Mini/issues/19",
+      "https://github.com/apirrone/Open_Duck_Mini/issues/17"
+     ]
+    },
+    {
+     "name": "unitree-g1-29dof-velocity-mjlab (shared ONNX policy)",
+     "org": "community (HF user kramp)",
+     "kind": "neural-model",
+     "params": "small MLP (size not stated)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A trained Unitree G1 29-DoF flat-terrain velocity policy exported to ONNX at 50 Hz with metadata describing joint order and gains, an example of the shareable-checkpoint style that the mjlab/Unitree toolchain now supports.",
+     "good_at": "Dropping into a sim2sim or deployment pipeline to test deployment code without training anything.",
+     "weak_at": "A single community checkpoint for flat ground; not a general controller.",
+     "people_say": "No discussion found; it is a model card only.",
+     "links": {
+      "hf": "https://huggingface.co/kramp/unitree-g1-29dof-velocity-mjlab"
+     },
+     "community_links": []
+    },
+    {
+     "name": "walk-these-ways",
+     "org": "Improbable AI Lab (MIT)",
+     "kind": "library",
+     "params": "n/a (small MLP policy)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "see repo LICENSE (not verified)",
+     "released": "2022-11",
+     "status": "stale",
+     "does": "Sim-to-real training and deployment of a Unitree Go1 quadruped policy that can be steered across many gaits (bounding, pacing, trotting) with behaviour parameters at run time.",
+     "good_at": "Gait diversity from one policy and a clear deploy path for the Go1.",
+     "weak_at": "Last pushed 2024-06; tied to an older Isaac Gym stack and the discontinued-for-most-people Go1.",
+     "people_say": "Still cited as an influential reference for 'one policy, many gaits' but most new work has moved to Isaac Lab.",
+     "links": {
+      "repo": "https://github.com/Improbable-AI/walk-these-ways"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Classical model-based locomotion control (centroidal MPC, whole-body QP; OCS2, Crocoddyl)",
+     "org": "ETH Zurich RSL, LAAS/INRIA and others",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause (OCS2 and Crocoddyl)",
+     "released": "2019",
+     "status": "active",
+     "does": "Optimisation-based controllers (model predictive control over a centroidal or full rigid-body model, whole-body quadratic programs) that compute contact forces and joint targets without any learned policy.",
+     "good_at": "Predictable, explainable behaviour and no sim-to-real training loop; still the backbone of many industrial legged robots.",
+     "weak_at": "Needs an accurate robot model, careful tuning and a real-time solver; less naturally agile than the best RL motion-tracking policies.",
+     "people_say": "Users report build failures under ROS Noetic, including a missing convex_plane_decomposition package, and a training script that stalls waiting for data. One reports that planned-path execution became extremely slow after a 2022 package upgrade.",
+     "links": {
+      "repo": "https://github.com/leggedrobotics/ocs2",
+      "home": "https://github.com/loco-3d/crocoddyl"
+     },
+     "community_links": [
+      "https://github.com/leggedrobotics/ocs2/issues/87",
+      "https://github.com/leggedrobotics/ocs2/issues/58",
+      "https://github.com/leggedrobotics/ocs2/issues/68",
+      "https://github.com/leggedrobotics/ocs2/issues/52"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "NVlabs/GR00T-WholeBodyControl",
+    "mujocolab/mjlab",
+    "unitreerobotics GitHub org",
+    "LeCAR-Lab",
+    "Hugging Face models tagged whole-body-control and robotics",
+    "r/robotics"
+   ],
+   "gap": ""
+  },
+  {
+   "name": "Embodied reasoning, drone and driving scene VLMs (RoboBrain, RynnBrain, UAV VLMs)",
+   "does": "Vision-language models tuned to look at camera images or video from a robot, drone or car and answer in robot-useful terms: point to objects, judge space and affordances, plan steps or output trajectories.",
+   "uses": [
+    "Pointing at where to grasp or place an object from a camera image",
+    "Task planning and progress/reward estimation for a manipulation robot",
+    "Describing aerial imagery and returning machine-readable landing or target points",
+    "Scene understanding for driving and navigation"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Almost all of these are fine-tunes of Qwen-VL class backbones at 2B to 9B parameters, so they fit consumer GPUs and have community GGUF quantizations. Chinese labs (BAAI, Alibaba DAMO, Xiaomi, Unitree) and NVIDIA lead releases; capability is spatial grounding, 3D pointing and task planning rather than low-level motor control, so a separate policy usually executes the plan. The common integration problem is converting model output (2D points, text plans) into robot commands, which users ask about repeatedly. Drone-specific models are very thin: only one small aerial VLM turned up among the open weights.",
+   "entries": [
+    {
+     "name": "RoboBrain 2.5 (4B and 8B)",
+     "org": "BAAI (Beijing Academy of AI)",
+     "kind": "neural-model",
+     "params": "4.8B (4B) and 8.8B (8B-NV)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Qwen3-VL based embodied brain that predicts 3D coordinates with depth, absolute-scale spatial measurements, manipulation trajectories and a dense temporal value (progress) signal for RL reward use.",
+     "good_at": "Spatial referring and trajectory prediction in 3D; task progress estimation usable as an RL reward; community GGUF builds exist.",
+     "weak_at": "Output is image-space or 3D points, so you must write the code that retargets to a robot; the 8B model card is gated on Hugging Face.",
+     "people_say": "A widely shared issue asks how model outputs connect to a Unitree G1; the authors answer that 2D points are re-targeted to 3D using the camera depth. Several threads are about installing the training stack.",
+     "links": {
+      "hf": "https://huggingface.co/BAAI/RoboBrain2.5-4B",
+      "repo": "https://github.com/FlagOpen/RoboBrain2.5",
+      "paper": "https://arxiv.org/abs/2601.14352"
+     },
+     "community_links": [
+      "https://github.com/FlagOpen/RoboBrain2.5/issues/16",
+      "https://github.com/FlagOpen/RoboBrain2.5/issues/26"
+     ]
+    },
+    {
+     "name": "RoboBrain 2.0 (3B and 7B)",
+     "org": "BAAI",
+     "kind": "neural-model",
+     "params": "3.8B and 7B (a 32B size also exists but is too large)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "superseded",
+     "does": "Previous generation of the BAAI embodied brain: spatial understanding, pointing, affordances and multi-step planning from images and video.",
+     "good_at": "Widely quantized (several GGUF uploads) so easy to try in llama.cpp-class runtimes.",
+     "weak_at": "Superseded by 2.5 which adds depth-aware 3D outputs and value prediction.",
+     "people_say": "Users in the 2.5 tracker still reference the 2.0 G1 demo and ask for the robot-side integration code, which has not been published.",
+     "links": {
+      "hf": "https://huggingface.co/BAAI/RoboBrain2.0-3B",
+      "repo": "https://github.com/FlagOpen/RoboBrain2.0"
+     },
+     "community_links": [
+      "https://github.com/FlagOpen/RoboBrain2.5/issues/16"
+     ]
+    },
+    {
+     "name": "RynnBrain 1.1 (2B and 9B)",
+     "org": "Alibaba DAMO Academy",
+     "kind": "neural-model",
+     "params": "2.2B (2B), 9B; a 122B-A10B MoE also exists but is too large",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "An egocentric, spatiotemporal embodied foundation model on Qwen3.5 backbones covering video understanding, grounding, native 3D and contact-point grounding, planning and navigation, with a companion RynnBrain-VLA for real-robot control.",
+     "good_at": "Small enough for a laptop GPU, strong at grounding and video over time, community GGUF builds exist; actively maintained with cookbooks.",
+     "weak_at": "Outputs are grounding and plans, not motor commands; newest checkpoints are still lightly reviewed by the community.",
+     "people_say": "The 2B checkpoint is by far the most downloaded of the embodied brains on Hugging Face. Issues ask for reproduction details for the 3D grounding evaluation and for the RynnBrain-VLA checkpoint and training code.",
+     "links": {
+      "hf": "https://huggingface.co/Alibaba-DAMO-Academy/RynnBrain1.1-2B",
+      "repo": "https://github.com/alibaba-damo-academy/RynnBrain"
+     },
+     "community_links": [
+      "https://github.com/alibaba-damo-academy/RynnBrain/issues/8",
+      "https://github.com/alibaba-damo-academy/RynnBrain/issues/13"
+     ]
+    },
+    {
+     "name": "Cosmos-Reason2 (2B and 8B)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "2.4B and 8.8B (a 32B size also exists but is too large)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "NVIDIA Open Model License, gated on Hugging Face; code Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A physical-AI reasoning VLM (Qwen3-VL base) that reasons about video of the physical world, embodied decisions and spatial-temporal common sense; also the backbone under Alpamayo 1 and 1.5.",
+     "good_at": "Video understanding with chain-of-thought for robots and vehicles; the 2B model is one of the most downloaded embodied VLMs.",
+     "weak_at": "NVIDIA's own stack lists 24 GB (2B) and 32 GB (8B) GPU memory as the minimum for its recipes, though community GGUF builds run in a few GB; gated download.",
+     "people_say": "Practitioners have run the 2B model quantized to W4A16 on Jetson boards with vLLM, including the 8 GB Orin Nano. One user trying to deploy it on a GB10 machine got a 'Qwen3 is not supported' error, and the vLLM route also failed.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Cosmos-Reason2-2B",
+      "repo": "https://github.com/nvidia-cosmos/cosmos-reason2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47074652",
+      "https://news.ycombinator.com/item?id=47100098",
+      "https://news.ycombinator.com/item?id=47363419",
+      "https://github.com/nvidia-cosmos/cosmos-reason2/issues/29"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MiMo-Embodied-7B",
+     "org": "Xiaomi MiMo",
+     "kind": "neural-model",
+     "params": "8.3B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-11",
+     "status": "maintained",
+     "does": "A single VLM trained for both embodied tasks (planning, affordance, spatial) and autonomous-driving scene understanding, billed as the first open model to cover both.",
+     "good_at": "One model for robot and driving questions; permissive MIT licence; GGUF builds exist.",
+     "weak_at": "Evaluation code for the driving tasks has not been released, so claims are hard to check.",
+     "people_say": "GitHub issues ask for the evaluation code, report inference errors on the demo and mention a gap when users try to reproduce the published results.",
+     "links": {
+      "hf": "https://huggingface.co/XiaomiMiMo/MiMo-Embodied-7B",
+      "repo": "https://github.com/XiaomiMiMo/MiMo-Embodied"
+     },
+     "community_links": [
+      "https://github.com/XiaomiMiMo/MiMo-Embodied/issues/8",
+      "https://github.com/XiaomiMiMo/MiMo-Embodied/issues/9"
+     ]
+    },
+    {
+     "name": "UnifoLM-ER-1 (4B)",
+     "org": "Unitree Robotics",
+     "kind": "neural-model",
+     "params": "4.4B (Qwen3-VL-4B base)",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "An embodied-reasoning VLM from the humanoid vendor, trained on millions of samples of point prediction, object and 3D detection, trajectory prediction and spatial question answering.",
+     "good_at": "Spatial pointing and trajectory prediction aimed at Unitree robot stacks; part of a family with UnifoLM-VLA and UnifoLM-WMA models.",
+     "weak_at": "No quantized builds seen yet, so full bf16 is about 9 GB.",
+     "people_say": "No community threads found yet; it is recent.",
+     "links": {
+      "hf": "https://huggingface.co/unitreerobotics/UnifoLM-ER-1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RoboRefer (2B and 8B)",
+     "org": "BUAA / BAAI collaborators (Zhoues)",
+     "kind": "neural-model",
+     "params": "2B (NVILA-Lite based) and 8B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "A spatial-referring VLM trained on the RefSpatial dataset to point at the object or free space described by a multi-step spatial instruction, optionally using a depth input.",
+     "good_at": "Multi-step spatial referring ('the cup to the left of the red box') with explicit reasoning; also used as a reasoning module inside BAAI's RoboBrain models.",
+     "weak_at": "Depth-aligned variants need a depth image; setup involves older transformers versions.",
+     "people_say": "Users asked whether the depth input is needed; the author points to an ablation showing it helps, and a user finds RGB-only still works reasonably.",
+     "links": {
+      "hf": "https://huggingface.co/Zhoues/RoboRefer-2B-SFT",
+      "repo": "https://github.com/Zhoues/RoboRefer"
+     },
+     "community_links": [
+      "https://github.com/Zhoues/RoboRefer/issues/10",
+      "https://github.com/Zhoues/RoboRefer/issues/4"
+     ]
+    },
+    {
+     "name": "Embodied-R1 and Embodied-R1.5",
+     "org": "Tsinghua / OpenMOSS (IffYuan)",
+     "kind": "neural-model",
+     "params": "4.1B (3B-class v1); 8B for R1.5",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "other (check model card; code Apache-2.0)",
+     "released": "2025-06",
+     "status": "active",
+     "does": "A Qwen2-VL based model trained with reinforcement learning to output manipulation-relevant points and trajectories; R1.5 adds an 8B SFT model and a LIBERO policy.",
+     "good_at": "Pointing for manipulation (where to grasp, where to place) via RL-trained reasoning.",
+     "weak_at": "Model-card licence is not a standard open licence; no mainstream quantized builds seen.",
+     "people_say": "Users welcome the open release, but the Hugging Face collection ships without the training dataset. Another user asked for example code to convert the 2D visual trace into a 3D SE(3) trajectory.",
+     "links": {
+      "hf": "https://huggingface.co/IffYuan/Embodied-R1-3B-v1",
+      "repo": "https://github.com/pickxiguapi/Embodied-R1",
+      "paper": "https://arxiv.org/abs/2508.13998",
+      "home": "https://embodied-r1.github.io"
+     },
+     "community_links": [
+      "https://github.com/pickxiguapi/Embodied-R1/issues/4",
+      "https://github.com/pickxiguapi/Embodied-R1/issues/7"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "VeBrain",
+     "org": "OpenGVLab (Shanghai AI Lab)",
+     "kind": "neural-model",
+     "params": "8.3B",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (weights); MIT (code)",
+     "released": "2025-10",
+     "status": "stale",
+     "does": "A multimodal model that unifies perception, reasoning and robot control by casting control as text-based tasks on keypoints, targeting legged robots and robot arms.",
+     "good_at": "Joint 'see, think, control' formulation for several robot types.",
+     "weak_at": "Repo last updated 2025-06; 8-bit loading is needed to fit comfortably in 16 GB and no community quantized builds were found.",
+     "people_say": "No community threads found; usage is mostly through the HF download count.",
+     "links": {
+      "hf": "https://huggingface.co/OpenGVLab/VeBrain",
+      "repo": "https://github.com/OpenGVLab/VeBrain"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Miril-DroneVLM-2B-2",
+     "org": "Miril.ai",
+     "kind": "neural-model",
+     "params": "2B-class (about 5.1B total with embeddings; Gemma 4 E2B base)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "An aerial vision-language model: give it an overhead drone image and a plain-English question and it returns machine-readable JSON, one of a scene caption, an answer, a landing or delivery location, or a point on a target.",
+     "good_at": "Structured, software-friendly outputs from aerial imagery; ships bnb 4/8-bit, MLX and GGUF builds for edge deployment.",
+     "weak_at": "Civilian research model, explicitly not a flight-safety component; very new with little outside testing.",
+     "people_say": "No community discussion found; the model card itself says the typed output should go to an operator interface or separately validated application.",
+     "links": {
+      "hf": "https://huggingface.co/MirilAI/Miril-DroneVLM-2B-2",
+      "home": "https://miril.ai"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "BAAI FlagOpen",
+    "Alibaba-DAMO-Academy on Hugging Face",
+    "nvidia-cosmos",
+    "Unitree UnifoLM releases",
+    "Hugging Face models tagged robotics + image-text-to-text",
+    "r/robotics",
+    "r/LocalLLaMA"
+   ],
+   "gap": "Drone and UAV vision-language models are very thin as open weights: only Miril-DroneVLM turned up, and navigation VLMs such as NaVILA exist but their licence was not confirmed here. No open model targets aerial navigation end to end."
+  },
+  {
+   "name": "Autonomous-driving VLA and driving world models (Alpamayo, Cosmos derivatives)",
+   "does": "Models that take camera video (and sometimes route or text) and output driving trajectories plus reasoning, or that predict future driving scenes as a learned simulator.",
+   "uses": [
+    "Research on reasoning-based end-to-end driving",
+    "Open-loop trajectory prediction on nuScenes, NAVSIM and nuPlan data",
+    "Generating or augmenting driving video for training and testing",
+    "Driver-assistance on supported cars (openpilot)"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "NVIDIA's Alpamayo line (1, 1.5, 2 Edge and a 34B Super) made large open reasoning-VLA models real; the 10B versions need roughly 24 GB at stock settings but quantization recipes bring them near 9-11 GB, and a 2B Edge version targets in-vehicle compute. Academic work (ReCogDrive, AutoVLA, OpenDriveVLA, SimLingo) adds smaller VLA models, while classic end-to-end networks (UniAD, SparseDrive, DiffusionDrive, TransFuser) remain the practical small options. The only widely deployed open driving model is openpilot's, which drives real cars on a small device. Driving world models and video generators are mostly too heavy for 16 GB.",
+   "entries": [
+    {
+     "name": "Alpamayo 1.5 (10B)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "11.1B (Cosmos-Reason2-8B backbone plus diffusion trajectory expert)",
+     "footprint_gb": 11,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Weights OpenMDW-1.1; code Apache-2.0; model card says non-commercial use, commercial licensing on request",
+     "released": "2026-03",
+     "status": "active",
+     "does": "A reasoning vision-language-action model for driving: reads multi-camera video, produces chain-of-causation text and a planned trajectory; adds navigation guidance, flexible camera counts and question answering over Alpamayo 1.",
+     "good_at": "Interpretable reasoning with trajectories; NVIDIA publishes an FP8 / NVFP4 quantization recipe (about 11 GB FP8 or about 9 GB mixed) and a community speculative-decoding draft model (FlashDrive).",
+     "weak_at": "Stock inference wants about 24 GB of VRAM; on a Jetson Thor users see tens of seconds per answer; non-commercial terms.",
+     "people_say": "A user on Jetson Thor reports 20-30 s latency and NVIDIA staff call that in line with expectations while pointing to the quantization recipe. Community questions focus on training scripts, reproducing paper reasoning numbers and AlpaSim.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Alpamayo-1.5-10B",
+      "repo": "https://github.com/NVlabs/alpamayo1.5",
+      "paper": "https://arxiv.org/abs/2511.00088"
+     },
+     "community_links": [
+      "https://github.com/NVlabs/alpamayo1.5/issues/22",
+      "https://github.com/NVlabs/alpamayo1.5/issues/29"
+     ]
+    },
+    {
+     "name": "Alpamayo 1 (10B, formerly Alpamayo-R1)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "11.1B",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Weights OpenMDW-1.1; code Apache-2.0; non-commercial per model card",
+     "released": "2025-11",
+     "status": "superseded",
+     "does": "The first open Alpamayo release, joining chain-of-causation reasoning with trajectory planning; renamed after CES 2026 and now superseded by 1.5.",
+     "good_at": "The most scrutinised open reasoning driving VLA; a community GGUF draft model and FlashDrive speed-ups target it.",
+     "weak_at": "Same hardware demands as 1.5; reasoning can be inconsistent with what the cameras actually show.",
+     "people_say": "A long thread documents a 312-scene audit finding that the model's perception claims are not always geometrically consistent with the camera views; the top request in the tracker is for training scripts.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Alpamayo-R1-10B",
+      "repo": "https://github.com/NVlabs/alpamayo",
+      "paper": "https://arxiv.org/abs/2511.00088"
+     },
+     "community_links": [
+      "https://github.com/NVlabs/alpamayo/issues/47",
+      "https://github.com/NVlabs/alpamayo/issues/2"
+     ]
+    },
+    {
+     "name": "Alpamayo 2 Edge (2B)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "2.65B (Cosmos 3 Edge Nemotron-based backbone)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Weights OpenMDW-1.1; code Apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A compact reasoning VLA that uses adaptive reasoning to generate trajectories and causal explanations, designed for in-vehicle deployment on NVIDIA DRIVE Thor and supports direct fine-tuning.",
+     "good_at": "Small enough for a single consumer GPU; the first Alpamayo meant to run on the car's own computer.",
+     "weak_at": "Very recent, little independent testing; the 34B Super sibling is too large for this catalog.",
+     "people_say": "No sizeable community threads yet.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Alpamayo2-Edge",
+      "repo": "https://github.com/NVlabs/alpamayo2-edge"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FlashDrive DFlash draft models for Alpamayo",
+     "org": "z-lab (community research group)",
+     "kind": "neural-model",
+     "params": "small Qwen3-based draft models",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "see model cards (marked 'other')",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Block-diffusion speculative-decoding draft models that speed up the chain-of-causation reasoning step of Alpamayo 1 and 1.5; GGUF builds exist for a llama.cpp fork.",
+     "good_at": "Cutting reasoning latency of the big Alpamayo models without changing outputs.",
+     "weak_at": "Only useful together with an Alpamayo base model; needs a llama.cpp fork or the FlashDrive code.",
+     "people_say": "Interest shows up as community GGUF conversions, but no discussion threads were found.",
+     "links": {
+      "hf": "https://huggingface.co/z-lab/Alpamayo-1.5-10B-DFlash",
+      "repo": "https://github.com/z-lab/flashdrive",
+      "paper": "https://arxiv.org/abs/2602.06036"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ReCogDrive (2B and 8B VLM)",
+     "org": "Xiaomi Research / HUST",
+     "kind": "neural-model",
+     "params": "2.1B and 8B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "A cognition-then-planning driving system: a driving-specialised VLM produces a latent plan that a diffusion planner turns into trajectories, with RL fine-tuning of the planner.",
+     "good_at": "A reproducible open recipe at sizes that fit consumer GPUs; actively updated (ICLR 2026).",
+     "weak_at": "Evaluated on NAVSIM style open-loop data, so real-world behaviour is not established.",
+     "people_say": "A user could not reproduce the reported Stage2 and Stage3 results, which came out below the paper's numbers, and Stage2 did not improve as expected.",
+     "links": {
+      "hf": "https://huggingface.co/owl10/ReCogDrive-VLM-2B",
+      "repo": "https://github.com/xiaomi-research/recogdrive"
+     },
+     "community_links": [
+      "https://github.com/xiaomi-research/recogdrive/issues/10"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AutoVLA",
+     "org": "UCLA Mobility Lab",
+     "kind": "neural-model",
+     "params": "about 3B (Qwen2.5-VL based; not verified)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "see repo (not an SPDX licence)",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "A VLA that tokenises driving actions and switches between fast action-only and slow reasoning modes, trained with SFT then reinforcement fine-tuning (NeurIPS 2025).",
+     "good_at": "Adaptive reasoning: skips chain-of-thought on easy scenes.",
+     "weak_at": "Research code; users fine-tune their own variants on NAVSIM data.",
+     "people_say": "One user asked whether the nuScenes results came from fine-tuning or from direct testing, a question about generalization.",
+     "links": {
+      "hf": "https://huggingface.co/mjf-su/AutoVLA",
+      "repo": "https://github.com/ucla-mobility/AutoVLA"
+     },
+     "community_links": [
+      "https://github.com/ucla-mobility/AutoVLA/issues/42"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenDriveVLA-0.5B",
+     "org": "OpenDriveVLA team",
+     "kind": "neural-model",
+     "params": "0.73B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (gated download on Hugging Face)",
+     "released": "2025-11",
+     "status": "maintained",
+     "does": "A small end-to-end driving VLA with hierarchical vision-language alignment that outputs trajectories.",
+     "good_at": "Very small, so it is among the cheapest driving VLAs to run or fine-tune.",
+     "weak_at": "Gated weights; little documentation of real-world behaviour.",
+     "people_say": "No sizeable community threads found.",
+     "links": {
+      "hf": "https://huggingface.co/OpenDriveVLA/OpenDriveVLA-0.5B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SimLingo (CarLLaVA)",
+     "org": "Autonomous Vision Group (Tubingen) and Wayve collaborators",
+     "kind": "neural-model",
+     "params": "about 1B vision-language backbone (not verified)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "A vision-only closed-loop driving model for CARLA that aligns language and action so it can follow language commands and answer questions while driving.",
+     "good_at": "Closed-loop simulation driving with language alignment (CVPR 2025 spotlight).",
+     "weak_at": "Evaluated in CARLA only; last repo push 2025-08.",
+     "people_say": "A user ran the closed-loop Bench2Drive evaluation with the repo's code after some debugging, but one route would not run.",
+     "links": {
+      "hf": "https://huggingface.co/RenzKa/simlingo",
+      "repo": "https://github.com/RenzKa/simlingo"
+     },
+     "community_links": [
+      "https://github.com/RenzKa/simlingo/issues/43"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DiffusionDrive",
+     "org": "HUST Vision Lab (hustvl)",
+     "kind": "neural-model",
+     "params": "small ResNet-34 based planner",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "A truncated diffusion planner for end-to-end driving that denoises from anchored trajectories in only a couple of steps, giving real-time planning from camera and lidar features.",
+     "good_at": "Fast multi-modal trajectory generation; a popular base for newer driving VLAs such as ReCogDrive.",
+     "weak_at": "Not a language model; needs the NAVSIM/nuScenes data pipeline.",
+     "people_say": "Users report trouble reproducing the paper's results on 8 GPUs and with the nuScenes stage2 config. One could not load the provided Hugging Face checkpoint because of a torch.load error, and training on a single 3090 Ti hit errors.",
+     "links": {
+      "hf": "https://huggingface.co/hustvl/DiffusionDrive",
+      "repo": "https://github.com/hustvl/DiffusionDrive"
+     },
+     "community_links": [
+      "https://github.com/hustvl/DiffusionDrive/issues/57",
+      "https://github.com/hustvl/DiffusionDrive/issues/45",
+      "https://github.com/hustvl/DiffusionDrive/issues/23",
+      "https://github.com/hustvl/DiffusionDrive/issues/54"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SparseDrive and UniAD",
+     "org": "Horizon Robotics / OpenDriveLab",
+     "kind": "neural-model",
+     "params": "tens to a hundred million",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (SparseDrive), Apache-2.0 (UniAD)",
+     "released": "2022-12",
+     "status": "maintained",
+     "does": "Classic modular-in-one end-to-end driving networks that detect, track, map and plan in one pass; UniAD (CVPR 2023 best paper) is the reference, SparseDrive the faster sparse successor with a TensorRT edge build.",
+     "good_at": "Interpretable intermediate outputs (agents, map, occupancy) and well-known baselines for nuScenes research.",
+     "weak_at": "UniAD is heavy and its repo was last updated 2025-10; both need multi-camera training data.",
+     "people_say": "Users report training instability, including gradient norms that turn NaN, results that differ between runs, and multithreaded evaluation that hangs on a single A100. Others hit a CUDA invalid-configuration error when raising the batch size above 8.",
+     "links": {
+      "repo": "https://github.com/swc-17/SparseDrive",
+      "home": "https://github.com/OpenDriveLab/UniAD",
+      "paper": "https://arxiv.org/abs/2212.10156"
+     },
+     "community_links": [
+      "https://github.com/swc-17/SparseDrive/issues/92",
+      "https://github.com/swc-17/SparseDrive/issues/21",
+      "https://github.com/swc-17/SparseDrive/issues/64",
+      "https://github.com/swc-17/SparseDrive/issues/36",
+      "https://github.com/swc-17/SparseDrive/issues/62"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TransFuser and CARLA Garage",
+     "org": "Autonomous Vision Group (University of Tubingen)",
+     "kind": "neural-model",
+     "params": "tens of millions",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021-03",
+     "status": "maintained",
+     "does": "Camera and lidar fusion transformers for imitation-learning driving in CARLA, with CARLA Garage as the starter kit for the CARLA Leaderboard 2.0.",
+     "good_at": "A standard open baseline and starter kit for closed-loop driving research.",
+     "weak_at": "Simulator-trained; no language or reasoning abilities.",
+     "people_say": "Users report that the leaderboard evaluation stalls or stops, for example stuck on 'Loading the world' or exiting early from local_evaluation.sh. Results fall short of the paper, and one user saw training loss rise after resuming from a checkpoint.",
+     "links": {
+      "repo": "https://github.com/autonomousvision/transfuser",
+      "home": "https://github.com/autonomousvision/carla_garage"
+     },
+     "community_links": [
+      "https://github.com/autonomousvision/transfuser/issues/54",
+      "https://github.com/autonomousvision/transfuser/issues/103",
+      "https://github.com/autonomousvision/transfuser/issues/37",
+      "https://github.com/autonomousvision/transfuser/issues/260"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "openpilot driving models",
+     "org": "comma.ai",
+     "kind": "neural-model",
+     "params": "small (runs on a phone-class chip)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2016-11",
+     "status": "active",
+     "does": "The vision-based driving model inside comma.ai's open driver-assistance system, which plans a path, lane lines and lead vehicle from one camera on supported cars; weights are published on Hugging Face under MIT.",
+     "good_at": "The only open driving network people actually use on real cars every day; designed for a small device.",
+     "weak_at": "Works only with supported car models and hardware; it is an assistance system, not full autonomy.",
+     "people_say": "The repository is one of the largest in robotics, with a long history of per-car compatibility threads rather than model-quality debates.",
+     "links": {
+      "hf": "https://huggingface.co/commaai/openpilot_driving_models",
+      "repo": "https://github.com/commaai/openpilot"
+     },
+     "community_links": [
+      "https://github.com/commaai/openpilot/issues/1"
+     ]
+    }
+   ],
+   "watch": [
+    "NVlabs/alpamayo2 and alpamayo-recipes",
+    "z-lab/flashdrive",
+    "xiaomi-research",
+    "OpenDriveLab",
+    "commaai on Hugging Face",
+    "NAVSIM and CARLA leaderboards",
+    "r/SelfDrivingCars"
+   ],
+   "gap": "Driving world models that fit 16 GB are rare: Cosmos-Drive-Dreams and large Cosmos Transfer models are too heavy, and Epona (autoregressive diffusion world model, MIT) has no stated footprint. Alpamayo 2 Super (34B) is excluded as too large."
+  },
+  {
+   "name": "Imitation-learning visuomotor policies (ACT, Diffusion Policy, LeRobot)",
+   "does": "Small neural policies that learn to control a robot arm directly from camera images and joint states by copying human demonstrations.",
+   "uses": [
+    "Teaching a low-cost arm (SO-101, ALOHA) pick-and-place from teleoperated demos",
+    "Contact-rich assembly and insertion",
+    "Research baselines for new manipulation datasets",
+    "Collecting and replaying data in the LeRobot format"
+   ],
+   "maturity": "mature",
+   "state_of_play": "ACT and Diffusion Policy are the two workhorse imitation-learning architectures, both under 300M parameters and trainable and runnable on a single consumer GPU, which is why hobby and lab arms use them for single tasks. Hugging Face LeRobot has become the common framework, packaging them with VQ-BeT, SmolVLA and pi0 variants, datasets, hardware drivers (SO-100/SO-101) and a model hub. Original research repos (ACT, Diffusion Policy) are no longer updated, so newcomers use LeRobot. The weak spots are generalisation beyond the demo setup and repeated reports of results that do not reproduce.",
+   "entries": [
+    {
+     "name": "LeRobot",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a (hosts policies from 39M upward)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-01",
+     "status": "active",
+     "does": "An end-to-end robotics library: datasets, hardware drivers for low-cost arms, training and evaluation of imitation policies (ACT, Diffusion Policy, VQ-BeT, SmolVLA, pi0), plus a model hub and asynchronous inference.",
+     "good_at": "The easiest way from a teleoperated recording session to a trained policy on cheap hardware; one API across many policies.",
+     "weak_at": "Fast-moving, so versions break (policy key mismatches after transformers upgrades are a recurring issue); large VLAs inside it need far more memory than ACT.",
+     "people_say": "Busy tracker threads include questions on reproducing LIBERO and MetaWorld numbers for SmolVLA, pi0 evaluation scores that users found far below the paper, and a weight/key mismatch with newer transformers versions.",
+     "links": {
+      "repo": "https://github.com/huggingface/lerobot",
+      "home": "https://huggingface.co/lerobot"
+     },
+     "community_links": [
+      "https://github.com/huggingface/lerobot/issues/1316",
+      "https://github.com/huggingface/lerobot/issues/1406",
+      "https://github.com/huggingface/lerobot/issues/952"
+     ]
+    },
+    {
+     "name": "ACT (Action Chunking with Transformers)",
+     "org": "Stanford (Tony Zhao et al.)",
+     "kind": "neural-model",
+     "params": "about 52M (LeRobot sim checkpoint)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT (code); Apache-2.0 (LeRobot checkpoints)",
+     "released": "2023-02",
+     "status": "maintained",
+     "does": "A transformer conditional VAE policy that predicts a chunk of future actions at once from camera images, giving smooth bimanual control; the policy behind ALOHA and most SO-100/SO-101 tutorials.",
+     "good_at": "Reliable single-task manipulation from tens of demonstrations; small and fast enough for real-time control on a laptop GPU.",
+     "weak_at": "Task-specific: little generalisation to new scenes or objects; original repo not updated since 2024-07.",
+     "people_say": "Original-repo issues show people struggling to reproduce the published simulation success rates, with one user getting far lower numbers even after updating MuJoCo packages as the author suggested, and others asking how to adapt it to a single-arm single-camera setup.",
+     "links": {
+      "hf": "https://huggingface.co/lerobot/act_aloha_sim_transfer_cube_human",
+      "repo": "https://github.com/tonyzhaozh/act",
+      "paper": "https://arxiv.org/abs/2304.13705"
+     },
+     "community_links": [
+      "https://github.com/tonyzhaozh/act/issues/18",
+      "https://github.com/tonyzhaozh/act/issues/55"
+     ]
+    },
+    {
+     "name": "Diffusion Policy",
+     "org": "Columbia / Toyota Research / MIT (Cheng Chi et al.)",
+     "kind": "neural-model",
+     "params": "about 263M (LeRobot PushT checkpoint)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT (code); Apache-2.0 (LeRobot checkpoints)",
+     "released": "2023-03",
+     "status": "maintained",
+     "does": "Represents the visuomotor policy as a denoising diffusion process over action sequences, handling multi-modal demonstrations and giving stable training.",
+     "good_at": "Contact-rich and multi-modal tasks where the demonstrations differ in how they reach the goal.",
+     "weak_at": "Slower inference than ACT because of iterative denoising; the research repo is no longer updated (2024-12).",
+     "people_say": "Issues are mostly about configuration and dataset padding, and one user visualising predicted waypoints in rviz found a fixed offset in the rotation part of the action.",
+     "links": {
+      "hf": "https://huggingface.co/lerobot/diffusion_pusht",
+      "repo": "https://github.com/real-stanford/diffusion_policy",
+      "home": "https://diffusion-policy.cs.columbia.edu/"
+     },
+     "community_links": [
+      "https://github.com/real-stanford/diffusion_policy/issues/65",
+      "https://github.com/real-stanford/diffusion_policy/issues/30"
+     ]
+    },
+    {
+     "name": "VQ-BeT and Behavior Transformers",
+     "org": "NYU (Seungjae Lee, Lerrel Pinto et al.)",
+     "kind": "neural-model",
+     "params": "about 40M (LeRobot PushT checkpoint)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022-06",
+     "status": "stale",
+     "does": "Behaviour-cloning transformers that discretise actions with vector quantization to represent many behaviour modes, with a LeRobot port.",
+     "good_at": "Small, fast multi-modal behaviour cloning.",
+     "weak_at": "Original repos untouched since 2023-2024; the LeRobot version is the practical way to use it.",
+     "people_say": "Mostly discussed in the LeRobot pull request adding it; little independent commentary.",
+     "links": {
+      "hf": "https://huggingface.co/lerobot/vqbet_pusht",
+      "repo": "https://github.com/jayLEE0301/vq_bet_official"
+     },
+     "community_links": [
+      "https://github.com/huggingface/lerobot/pull/166"
+     ]
+    },
+    {
+     "name": "3D Diffusion Policy (DP3)",
+     "org": "Tsinghua / Shanghai Qi Zhi (Yanjie Ze et al.)",
+     "kind": "neural-model",
+     "params": "small point-cloud encoder plus diffusion head",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "Diffusion policy that conditions on a sparse point cloud instead of RGB images, giving better 3D generalisation from few demonstrations.",
+     "good_at": "Generalising across viewpoints and object positions with only a handful of demonstrations.",
+     "weak_at": "Needs depth or point-cloud sensing and calibrated cameras.",
+     "people_say": "Users hit setup and run errors, including an AttributeError on 'point_cloud' during evaluation and a Hydra error that could not locate the Adroit runner. One asked whether a simulator exists for the realdex_drill dataset.",
+     "links": {
+      "repo": "https://github.com/YanjieZe/3D-Diffusion-Policy",
+      "home": "https://3d-diffusion-policy.github.io/"
+     },
+     "community_links": [
+      "https://github.com/YanjieZe/3D-Diffusion-Policy/issues/5",
+      "https://github.com/YanjieZe/3D-Diffusion-Policy/issues/57",
+      "https://github.com/YanjieZe/3D-Diffusion-Policy/issues/32"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "robomimic",
+     "org": "Stanford SVL / NVIDIA (ARISE Initiative)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021-08",
+     "status": "maintained",
+     "does": "A modular framework and datasets for learning from demonstration, with reference implementations of BC, BC-RNN, BCQ and IRIS and robosuite integration.",
+     "good_at": "Reproducible offline imitation-learning baselines and the standard human-demonstration datasets.",
+     "weak_at": "Older algorithm set; diffusion and chunking methods live in newer libraries.",
+     "people_say": "Frequently pulled in as a dependency of ACT and Diffusion Policy code, which is where many users first run into it.",
+     "links": {
+      "repo": "https://github.com/ARISE-Initiative/robomimic",
+      "home": "https://robomimic.github.io/"
+     },
+     "community_links": [
+      "https://github.com/tonyzhaozh/act/issues/15"
+     ]
+    },
+    {
+     "name": "MimicGen",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "NVIDIA Source Code License (check repo; non-commercial for the research code)",
+     "released": "2023-09",
+     "status": "maintained",
+     "does": "Generates large synthetic demonstration datasets in simulation from a few human demos by re-targeting sub-tasks to new object poses.",
+     "good_at": "Multiplying a handful of demonstrations into thousands for training imitation policies.",
+     "weak_at": "Simulation-first; licence is not fully permissive.",
+     "people_say": "Users report that data generation is slow and success rates can be low, with one run reaching 40 successes out of 158 trials. Other issues are a robosuite version error and unclear steps for using it with Isaac Sim.",
+     "links": {
+      "repo": "https://github.com/NVlabs/mimicgen",
+      "home": "https://mimicgen.github.io/"
+     },
+     "community_links": [
+      "https://github.com/NVlabs/mimicgen/issues/44",
+      "https://github.com/NVlabs/mimicgen/issues/4",
+      "https://github.com/NVlabs/mimicgen/issues/25"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "UMI (Universal Manipulation Interface)",
+     "org": "Stanford / Columbia / TRI",
+     "kind": "library",
+     "params": "n/a (trains Diffusion Policy models)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "A handheld gripper and data-collection pipeline that records demonstrations with a wrist camera and trains a hardware-agnostic diffusion policy, so demos are collected without a robot.",
+     "good_at": "Cheap in-the-wild data collection that transfers to different arms.",
+     "weak_at": "Needs the specific 3D-printed gripper, GoPro and calibration setup.",
+     "people_say": "A GitHub user reports that the arm moved erratically in all directions when running the cup-arranging task with the pre-trained checkpoint.",
+     "links": {
+      "repo": "https://github.com/real-stanford/universal_manipulation_interface",
+      "home": "https://umi-gripper.github.io/"
+     },
+     "community_links": [
+      "https://github.com/real-stanford/universal_manipulation_interface/issues/24"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BAKU",
+     "org": "NYU (Siddhant Haldar et al.)",
+     "kind": "neural-model",
+     "params": "small multi-task transformer",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "An efficient transformer for multi-task policy learning with multi-sensory observation tokens and an action head.",
+     "good_at": "Efficient multi-task training with few demonstrations per task.",
+     "weak_at": "Last updated 2025-03; limited ecosystem.",
+     "people_say": "No community threads found.",
+     "links": {
+      "repo": "https://github.com/siddhanthaldar/BAKU"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SO-ARM100 / SO-101 low-cost arms",
+     "org": "The Robot Studio with Hugging Face",
+     "kind": "tool-app",
+     "params": "n/a (hardware)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (open hardware designs)",
+     "released": "2024-05",
+     "status": "active",
+     "does": "Open 3D-printable 6-DoF leader and follower arms that are the default hardware for LeRobot tutorials; many ACT, Diffusion Policy and SmolVLA checkpoints on the Hub are trained on them.",
+     "good_at": "A very low barrier to real imitation-learning experiments.",
+     "weak_at": "Low precision and backlash; policies trained on one build do not transfer to another without recalibration.",
+     "people_say": "The Hugging Face Hub has hundreds of user-uploaded SO-100/SO-101 ACT and SmolVLA checkpoints, showing the arms are the community default.",
+     "links": {
+      "repo": "https://github.com/TheRobotStudio/SO-ARM100"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface/lerobot",
+    "Hugging Face models tagged lerobot and robotics",
+    "ARISE-Initiative",
+    "r/robotics",
+    "LeRobot Discord"
+   ],
+   "gap": "Overlaps with the existing VLA category for ACT and Diffusion Policy; kept here with a focus on small single-task policies. Good public evidence that these generalise across robots is still missing."
+  },
+  {
+   "name": "Robot grasp detection (GraspNet, Contact-GraspNet)",
+   "does": "Predicts where and how a robot gripper can pick up objects from a depth image or point cloud, as ranked 6-DoF gripper poses.",
+   "uses": [
+    "Bin picking and clutter clearing with a parallel-jaw gripper",
+    "Suction or two-finger grasp planning from a depth camera",
+    "Task-oriented grasping from a language instruction",
+    "Grasp data generation for training policies"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The field spans small CNNs on single depth images (GG-CNN, GR-ConvNet), point-cloud networks that propose 6-DoF grasps (6-DoF GraspNet, Contact-GraspNet, GraspNet-baseline, AnyGrasp), and newer diffusion generators (NVIDIA GraspGen). Many are under non-commercial or academic-only licences, which limits product use; AnyGrasp ships as a licensed binary. Most training code is old (Python 3.7 TensorFlow or old PyTorch with custom CUDA ops), so installation is the main complaint. A new thread is language-conditioned grasping with VLMs (GraspMolmo).",
+   "entries": [
+    {
+     "name": "GraspGen",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "diffusion generator plus discriminator (size not stated)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA License (non-commercial research use for the code); dataset CC BY 4.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "A modular diffusion-based 6-DoF grasp generator that works across gripper types (parallel jaw, suction), partial or full point clouds, single objects and clutter, with a learned grasp discriminator that ranks proposals.",
+     "good_at": "Multiple gripper embodiments and real-time rates; GraspGenX models and a large public grasp dataset.",
+     "weak_at": "Non-commercial code licence; new gripper types require URDF and setup work.",
+     "people_say": "Issues ask how to generate grasps for new objects, how to add a Robotiq 2F-140 gripper description and why proposals prefer the more complete part of an object.",
+     "links": {
+      "repo": "https://github.com/NVlabs/GraspGen",
+      "hf": "https://huggingface.co/adithyamurali/GraspGenModels",
+      "home": "https://graspgen.github.io/"
+     },
+     "community_links": [
+      "https://github.com/NVlabs/GraspGen/issues/7",
+      "https://github.com/NVlabs/GraspGen/issues/10",
+      "https://github.com/NVlabs/GraspGen/issues/34"
+     ]
+    },
+    {
+     "name": "Contact-GraspNet",
+     "org": "NVIDIA (Sundermeyer et al.)",
+     "kind": "neural-model",
+     "params": "PointNet++ based (size not stated)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA research licence (see repo License.pdf); a PyTorch port exists",
+     "released": "2021-03",
+     "status": "stale",
+     "does": "Predicts 6-DoF parallel-jaw grasps from a depth point cloud in clutter by regressing grasp contact points and orientations.",
+     "good_at": "Fast single-pass grasp proposals from one depth view in cluttered scenes; an actively used PyTorch port exists.",
+     "weak_at": "Original code is Python 3.7 and TensorFlow 2.2; the repo has not been updated since 2024-11; inference wants a GPU with at least 8 GB.",
+     "people_say": "Issues are about dependency conflicts in the environment, adapting gripper control points and using your own data, and a thread about getting no grasps for some inputs.",
+     "links": {
+      "repo": "https://github.com/NVlabs/contact_graspnet",
+      "paper": "https://arxiv.org/abs/2103.14127",
+      "home": "https://github.com/elchun/contact_graspnet_pytorch"
+     },
+     "community_links": [
+      "https://github.com/NVlabs/contact_graspnet/issues/19",
+      "https://github.com/NVlabs/contact_graspnet/issues/22"
+     ]
+    },
+    {
+     "name": "GraspNet-1Billion baseline",
+     "org": "SJTU (Hao-Shu Fang, Cewu Lu group)",
+     "kind": "neural-model",
+     "params": "PointNet++ based (size not stated)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Academic or non-profit non-commercial research use only",
+     "released": "2020-12",
+     "status": "stale",
+     "does": "The baseline network and toolbox for the GraspNet-1Billion dataset: predicts grasp poses from an RGB-D scene point cloud.",
+     "good_at": "The reference dataset, toolbox and starting code for dense 6-DoF grasp learning.",
+     "weak_at": "Non-commercial licence, custom CUDA operators and an old PyTorch version.",
+     "people_say": "The most active threads are about annotating your own dataset and generating the missing meta, grasp labels and dex model files.",
+     "links": {
+      "repo": "https://github.com/graspnet/graspnet-baseline",
+      "home": "https://graspnet.net/"
+     },
+     "community_links": [
+      "https://github.com/graspnet/graspnet-baseline/issues/33",
+      "https://github.com/graspnet/graspnet-baseline/issues/5"
+     ]
+    },
+    {
+     "name": "AnyGrasp SDK",
+     "org": "SJTU (Hao-Shu Fang, Cewu Lu group)",
+     "kind": "neural-model",
+     "params": "not published (binary only)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Closed binary SDK; free licence by application, tied to machine ID",
+     "released": "2022-11",
+     "status": "active",
+     "does": "A grasp detection library that gives temporally consistent grasps for static and moving objects; released as a licensed binary (the baseline GSNet code is open).",
+     "good_at": "Real-time grasp detection with tracking of moving objects.",
+     "weak_at": "Not open weights: you must apply for a machine-locked licence, which breaks Docker workflows.",
+     "people_say": "Issues complain about not receiving the licence email, the machine ID changing inside Docker and import errors; the authors reply they distribute licences within a couple of days.",
+     "links": {
+      "repo": "https://github.com/graspnet/anygrasp_sdk"
+     },
+     "community_links": [
+      "https://github.com/graspnet/anygrasp_sdk/issues/101",
+      "https://github.com/graspnet/anygrasp_sdk/issues/87"
+     ]
+    },
+    {
+     "name": "6-DoF GraspNet",
+     "org": "NVIDIA (Mousavian et al.)",
+     "kind": "neural-model",
+     "params": "VAE plus evaluator networks (size not stated)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020-01",
+     "status": "stale",
+     "does": "Generates 6-DoF grasps for unknown objects from a point cloud using a variational auto-encoder followed by a grasp evaluator and refiner.",
+     "good_at": "The original learned 6-DoF grasp generator and an MIT-licensed one.",
+     "weak_at": "Python 2.7 era TensorFlow code, last updated 2024-12; superseded by Contact-GraspNet and GraspGen.",
+     "people_say": "Cited mainly as a baseline; no active community threads.",
+     "links": {
+      "repo": "https://github.com/NVlabs/6dof-graspnet",
+      "paper": "https://arxiv.org/abs/1905.10520"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GG-CNN and GR-ConvNet",
+     "org": "Queensland University of Technology (GG-CNN); Skumra and Kumra (GR-ConvNet)",
+     "kind": "neural-model",
+     "params": "about 60K (GG-CNN) to about 1.9M (GR-ConvNet)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause (GG-CNN); see repo (GR-ConvNet)",
+     "released": "2018-05",
+     "status": "stale",
+     "does": "Tiny fully-convolutional networks that predict a per-pixel grasp quality, angle and width map from a single depth image for top-down parallel-jaw grasps.",
+     "good_at": "Real-time grasping on modest hardware and CPU-class budgets for top-down 4-DoF grasps.",
+     "weak_at": "Only planar, top-down grasps and untouched since 2020-2021.",
+     "people_say": "Still used in teaching and low-cost arm projects because they are small and easy to retrain.",
+     "links": {
+      "repo": "https://github.com/dougsm/ggcnn",
+      "home": "https://github.com/skumra/robotic-grasping"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Dex-Net / GQ-CNN",
+     "org": "UC Berkeley AUTOLAB",
+     "kind": "neural-model",
+     "params": "small CNN",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "see repo (Berkeley research licence; non-commercial)",
+     "released": "2017-04",
+     "status": "stale",
+     "does": "Grasp Quality CNNs trained on synthetic Dex-Net data to score candidate grasps from depth images; includes ROS integration.",
+     "good_at": "The historic synthetic-data grasp learning baseline and dataset.",
+     "weak_at": "Largely unmaintained; superseded by point-cloud and 6-DoF methods.",
+     "people_say": "Mostly historical; users move to newer libraries.",
+     "links": {
+      "repo": "https://github.com/BerkeleyAutomation/gqcnn"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GPD (Grasp Pose Detection)",
+     "org": "Northeastern University (Andreas ten Pas)",
+     "kind": "classical-method",
+     "params": "n/a (sampling plus small classifier)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2017-05",
+     "status": "stale",
+     "does": "Samples many geometric grasp candidates from a point cloud and ranks them with a small CNN classifier.",
+     "good_at": "Permissively licensed, runs on CPU, widely used with ROS arms.",
+     "weak_at": "Slower than single-pass networks; last updated 2022.",
+     "people_say": "A common starting point when a project needs a BSD-licensed grasp detector.",
+     "links": {
+      "repo": "https://github.com/atenpas/gpd"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VGN (Volumetric Grasping Network)",
+     "org": "ETH Zurich ASL",
+     "kind": "neural-model",
+     "params": "small 3D CNN",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019-06",
+     "status": "stale",
+     "does": "A 3D convolutional network that predicts grasp quality, orientation and width over a voxel (TSDF) volume for real-time 6-DoF grasp detection in clutter.",
+     "good_at": "Fast, low-memory grasping with a TSDF fused from a depth camera.",
+     "weak_at": "Not updated since 2023.",
+     "people_say": "Used mainly as a baseline in research.",
+     "links": {
+      "repo": "https://github.com/ethz-asl/vgn"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GraspMolmo",
+     "org": "Allen AI (AI2)",
+     "kind": "neural-model",
+     "params": "8B (Molmo-7B-D base)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "A language-conditioned, task-oriented grasping model: given an image and a task such as 'pour me some tea', it points to the right grasp location, which is then matched to the nearest stable grasp.",
+     "good_at": "Open-vocabulary grasp selection by task, with an open dataset (PRISM).",
+     "weak_at": "Gives a grasp point, not a full pose; needs a separate grasp generator.",
+     "people_say": "No discussion threads found; it is used in research pipelines.",
+     "links": {
+      "hf": "https://huggingface.co/allenai/GraspMolmo",
+      "paper": "https://arxiv.org/abs/2505.13441",
+      "home": "https://abhaybd.github.io/GraspMolmo/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "M2T2 (Multi-Task Masked Transformer)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA licence (see repo)",
+     "released": "2023-11",
+     "status": "stale",
+     "does": "A single transformer that predicts 6-DoF grasps and placement poses for objects in a scene from a point cloud.",
+     "good_at": "One model for picking and placing.",
+     "weak_at": "Last updated 2024-10.",
+     "people_say": "No community threads found.",
+     "links": {
+      "repo": "https://github.com/NVlabs/M2T2"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "NVlabs/GraspGen and GraspGenX",
+    "graspnet org",
+    "allenai robotics",
+    "r/robotics"
+   ],
+   "gap": "No permissively licensed, maintained 6-DoF grasp network with up-to-date dependencies; the best models are non-commercial or licensed binaries."
+  },
+  {
+   "name": "6-DoF object pose estimation (FoundationPose and similar)",
+   "does": "Estimates the 3D position and orientation of known or novel objects from camera images and depth, so a robot knows exactly where something is.",
+   "uses": [
+    "Grasping known parts from a bin",
+    "Tracking a tool or object while a robot manipulates it",
+    "Augmented reality object anchoring",
+    "Calibration with fiducial markers"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The field moved from per-object trained networks (PoseCNN, DOPE) to model-based 'render-and-compare' foundation models that work on unseen objects given a CAD model or a few reference images (MegaPose, GigaPose, FoundationPose, SAM-6D). FoundationPose is the most widely deployed and NVIDIA ships an Isaac ROS node with TensorRT and ONNX weights. Classical methods (marker detection, PnP with RANSAC, ICP, point-pair features) are still the default for factory parts and fast tracking. Licensing matters: several leading research codes are non-commercial, though NVIDIA published FoundationPose weights under a commercial-friendly model licence.",
+   "entries": [
+    {
+     "name": "FoundationPose",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Research code under NVIDIA non-commercial licence; ONNX/TensorRT weights on HF under NVIDIA Open Model License (model card says ready for commercial use)",
+     "released": "2023-12",
+     "status": "active",
+     "does": "A unified model for 6-DoF pose estimation and tracking of novel objects, given either a CAD model or a few reference images, without fine-tuning.",
+     "good_at": "Zero-shot pose on unseen objects with tracking; a TensorRT build exists in Isaac ROS for real-time use.",
+     "weak_at": "Needs a good depth image and a clean object mask for the first frame; custom-camera setups often fail silently.",
+     "people_say": "Heavily discussed issues are depth preprocessing for model-based mode, running BOP evaluation, NaN scores in the demo and getting good results on a RealSense camera with your own object, where users report depth units and mask quality as the usual causes.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/foundationpose",
+      "repo": "https://github.com/NVlabs/FoundationPose",
+      "paper": "https://arxiv.org/abs/2312.08344",
+      "home": "https://nvlabs.github.io/FoundationPose/"
+     },
+     "community_links": [
+      "https://github.com/NVlabs/FoundationPose/issues/44",
+      "https://github.com/NVlabs/FoundationPose/issues/53",
+      "https://github.com/NVlabs/FoundationPose/issues/25"
+     ]
+    },
+    {
+     "name": "Isaac ROS pose estimation (FoundationPose, DOPE, CenterPose nodes)",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a (wraps the models above)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (nodes); model weights under their own NVIDIA licences",
+     "released": "2021-11",
+     "status": "active",
+     "does": "ROS 2 packages that run TensorRT-accelerated pose estimators on Jetson or desktop NVIDIA GPUs and publish object poses.",
+     "good_at": "Turn-key deployment on Jetson with ROS 2 and the NVIDIA stack.",
+     "weak_at": "Locked to NVIDIA hardware and specific Isaac ROS releases.",
+     "people_say": "Users report an empty pose output in the quickstart demo, and results that differ from the offline FoundationPose implementation. Others hit errors with CenterPose timeouts, a 'no valid value in mask' failure and compressed depth transport on a RealSense D435.",
+     "links": {
+      "repo": "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_pose_estimation"
+     },
+     "community_links": [
+      "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_pose_estimation/issues/13",
+      "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_pose_estimation/issues/95",
+      "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_pose_estimation/issues/43",
+      "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_pose_estimation/issues/75"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MegaPose",
+     "org": "Inria and NVIDIA",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-11",
+     "status": "stale",
+     "does": "Render-and-compare 6D pose estimation of novel objects from an RGB image and a CAD model, with a coarse-to-fine refinement network (CoRL 2022).",
+     "good_at": "Permissively licensed, works on unseen objects with only RGB.",
+     "weak_at": "Slow multi-hypothesis rendering; last updated 2024-12.",
+     "people_say": "Issues are about custom-object predictions where the position looks right but visualisation fails, multiprocessing hangs and render caching.",
+     "links": {
+      "repo": "https://github.com/megapose6d/megapose6d",
+      "paper": "https://arxiv.org/abs/2212.06870"
+     },
+     "community_links": [
+      "https://github.com/megapose6d/megapose6d/issues/12",
+      "https://github.com/megapose6d/megapose6d/issues/66"
+     ]
+    },
+    {
+     "name": "GigaPose",
+     "org": "Inria / ENPC (Van Nguyen Nguyen et al.)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-11",
+     "status": "stale",
+     "does": "Fast novel-object pose estimation that matches templates and then solves pose from a single correspondence, much faster than MegaPose.",
+     "good_at": "Speed while keeping RGB-only novel-object ability, MIT licence.",
+     "weak_at": "Last updated 2025-01.",
+     "people_say": "Mentioned as the faster MegaPose alternative; no large threads read.",
+     "links": {
+      "repo": "https://github.com/nv-nguyen/gigapose",
+      "paper": "https://arxiv.org/abs/2311.14155"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SAM-6D",
+     "org": "Jiehong Lin et al.",
+     "kind": "neural-model",
+     "params": "not stated (uses Segment Anything and point-cloud matching)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "see repo (no SPDX identifier)",
+     "released": "2023-09",
+     "status": "stale",
+     "does": "Zero-shot 6D pose for novel objects by combining Segment Anything based instance segmentation with a point-cloud matching network (CVPR 2024).",
+     "good_at": "Instance segmentation and pose in one pipeline for novel objects.",
+     "weak_at": "Heavy memory use and painful CUDA builds (PointNet2); last updated 2024-07.",
+     "people_say": "Issues report PointNet2 build failures, CUDA out-of-memory errors and confusion about running the Docker image.",
+     "links": {
+      "repo": "https://github.com/JiehongLin/SAM-6D",
+      "paper": "https://arxiv.org/abs/2311.15707"
+     },
+     "community_links": [
+      "https://github.com/JiehongLin/SAM-6D/issues/32",
+      "https://github.com/JiehongLin/SAM-6D/issues/72"
+     ]
+    },
+    {
+     "name": "DOPE (Deep Object Pose Estimation)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "small CNN per object",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA Source Code License (non-commercial)",
+     "released": "2018-10",
+     "status": "maintained",
+     "does": "Trains a network per object on synthetic data to predict belief maps for 3D bounding-box corners, then solves pose with PnP.",
+     "good_at": "Lightweight, trained on synthetic data and available as a ROS package; the standard route for YCB objects.",
+     "weak_at": "Needs per-object training; the most common complaints are about training on custom objects and synthetic data generation.",
+     "people_say": "Its tracker has some of the longest threads in this category, mostly about training your own object and the NVISII data generation pipeline.",
+     "links": {
+      "repo": "https://github.com/NVlabs/Deep_Object_Pose",
+      "paper": "https://arxiv.org/abs/1809.10790"
+     },
+     "community_links": [
+      "https://github.com/NVlabs/Deep_Object_Pose/issues/13",
+      "https://github.com/NVlabs/Deep_Object_Pose/issues/403"
+     ]
+    },
+    {
+     "name": "OnePose++",
+     "org": "Zhejiang University (ZJU3DV)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "see repo (no SPDX identifier)",
+     "released": "2023-01",
+     "status": "maintained",
+     "does": "One-shot pose estimation of an object from a short reference video, without a CAD model, using keypoint-free feature matching (NeurIPS 2022).",
+     "good_at": "No CAD model required.",
+     "weak_at": "Needs a reference scan video.",
+     "people_say": "No community threads were read.",
+     "links": {
+      "repo": "https://github.com/zju3dv/OnePose_Plus_Plus"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gen6D",
+     "org": "HKU / UPenn (Yuan Liu et al.)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022-04",
+     "status": "stale",
+     "does": "Model-free 6-DoF pose estimation of unseen objects from RGB using a set of reference images.",
+     "good_at": "No CAD model needed.",
+     "weak_at": "GPL licence; superseded by newer foundation approaches.",
+     "people_say": "No community threads were read.",
+     "links": {
+      "repo": "https://github.com/liuyuan-pal/Gen6D"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CosyPose",
+     "org": "Inria / ENPC (Yann Labbe et al.)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020-08",
+     "status": "superseded",
+     "does": "Multi-view, multi-object 6D pose for known objects by consistent scene-level optimisation (ECCV 2020); predecessor of MegaPose.",
+     "good_at": "Multi-camera consistency for trained objects.",
+     "weak_at": "Needs per-object training; last updated 2022.",
+     "people_say": "Mostly historical; the same authors' MegaPose replaced it.",
+     "links": {
+      "repo": "https://github.com/yannlabb/cosypose"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BOP toolkit",
+     "org": "BOP challenge organisers (Tomas Hodan et al.)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-06",
+     "status": "active",
+     "does": "Datasets, evaluation scripts and utilities for 6D object pose research; the shared data format almost every pose method reads.",
+     "good_at": "The standard format and tools for comparing pose methods.",
+     "weak_at": "Evaluation tooling, not a model.",
+     "people_say": "FoundationPose users frequently ask how to run BOP evaluation on its outputs.",
+     "links": {
+      "repo": "https://github.com/thodan/bop_toolkit"
+     },
+     "community_links": [
+      "https://github.com/NVlabs/FoundationPose/issues/276"
+     ]
+    },
+    {
+     "name": "Classical pose methods: AprilTag/ArUco markers, PnP with RANSAC, ICP, point-pair features",
+     "org": "community (OpenCV, Open3D, AprilRobotics)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "Apache-2.0 (OpenCV), MIT (Open3D), BSD-2-Clause (AprilTag)",
+     "released": "2012",
+     "status": "active",
+     "does": "Geometric pipelines for pose: fiducial markers solved with PnP, iterative closest point to register a CAD model to a point cloud, and point-pair-feature matching for untextured parts.",
+     "good_at": "Fast, predictable, runs on a CPU or microcontroller; the default when you can put a marker on the object or have a precise CAD model and clean depth.",
+     "weak_at": "Fails on clutter, occlusion and symmetric or texture-less parts without good initialisation.",
+     "people_say": "A user reports installation errors on macOS when building AprilTag from source. A contributor added a Windows build path that does not require pthreads.",
+     "links": {
+      "repo": "https://github.com/AprilRobotics/apriltag",
+      "home": "https://github.com/isl-org/Open3D"
+     },
+     "community_links": [
+      "https://github.com/AprilRobotics/apriltag/issues/109",
+      "https://github.com/AprilRobotics/apriltag/pull/95"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "NVlabs (FoundationPose, Deep_Object_Pose)",
+    "NVIDIA-ISAAC-ROS",
+    "BOP challenge",
+    "Inria willow/gigapose authors",
+    "r/robotics, r/computervision"
+   ],
+   "gap": "Pose methods are research-licensed more often than not; there is little permissive, actively maintained, one-install novel-object pose estimator."
+  },
+  {
+   "name": "Robot motion planning and control (OMPL, MoveIt 2, Pinocchio, CasADi MPC)",
+   "does": "Classical solvers and libraries that compute collision-free robot motions, inverse kinematics, trajectories and optimal control, with no learned model.",
+   "uses": [
+    "Planning arm motions around obstacles in ROS 2",
+    "Inverse kinematics and whole-body control for humanoids",
+    "Model predictive control for vehicles and legged robots",
+    "Time-optimal trajectory smoothing in real time"
+   ],
+   "maturity": "mature",
+   "state_of_play": "This category is almost entirely non-neural and mature. MoveIt 2 on top of OMPL is the default planning stack in ROS 2, Pinocchio supplies fast rigid-body kinematics and dynamics, and CasADi with solvers like acados and OSQP is how most people write nonlinear MPC. The recent change is GPU and SIMD acceleration: NVIDIA cuRobo plans in milliseconds on a GPU and VAMP uses SIMD CPU instructions, and Python-friendly differentiable IK libraries (PyRoki, mink) are gaining use alongside learned policies. Everything here fits in 16 GB; only cuRobo needs an NVIDIA GPU.",
+   "entries": [
+    {
+     "name": "OMPL (Open Motion Planning Library)",
+     "org": "Rice University (Kavraki Lab) and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2014-05",
+     "status": "active",
+     "does": "A collection of sampling-based planners (RRT, PRM, RRT* and many variants) that plan in any configuration space you define.",
+     "good_at": "The standard planner backend; very flexible state spaces and a huge algorithm catalogue.",
+     "weak_at": "Solutions are not smooth or optimal by default and planning time varies; you must supply collision checking.",
+     "people_say": "The tracker is mostly algorithm pull requests (informed RRT*, experience-based planning); practitioners treat it as infrastructure rather than something they tune.",
+     "links": {
+      "repo": "https://github.com/ompl/ompl",
+      "home": "https://ompl.kavrakilab.org/"
+     },
+     "community_links": [
+      "https://github.com/ompl/ompl/pull/56"
+     ]
+    },
+    {
+     "name": "MoveIt 2",
+     "org": "PickNik / MoveIt community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019-02",
+     "status": "active",
+     "does": "The ROS 2 manipulation framework combining planning (OMPL, Pilz, CHOMP), kinematics, collision checking, servoing and grasping pipelines.",
+     "good_at": "The default integrated stack for industrial and research arms in ROS 2.",
+     "weak_at": "Large configuration surface and steep setup; Python bindings and servoing have been repeatedly refactored.",
+     "people_say": "The longest GitHub threads are the servo refactor, a command queue to account for latency and the moveit_py Python bindings, showing where users feel friction.",
+     "links": {
+      "repo": "https://github.com/moveit/moveit2",
+      "home": "https://moveit.ai/"
+     },
+     "community_links": [
+      "https://github.com/moveit/moveit2/pull/2224",
+      "https://github.com/moveit/moveit2/pull/1546"
+     ]
+    },
+    {
+     "name": "Pinocchio",
+     "org": "INRIA / LAAS-CNRS (Stack of Tasks)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2014-10",
+     "status": "active",
+     "does": "A fast C++/Python library for rigid-body kinematics and dynamics with analytical derivatives, used as the model layer under many controllers.",
+     "good_at": "Speed and derivatives for optimal control and whole-body control; widely used by humanoid and legged robot teams.",
+     "weak_at": "A library, not a planner; you build planning and control on top of it.",
+     "people_say": "The development queue is about new joint types (mimic, ellipsoid) and a model graph, indicating an engaged developer base.",
+     "links": {
+      "repo": "https://github.com/stack-of-tasks/pinocchio"
+     },
+     "community_links": [
+      "https://github.com/stack-of-tasks/pinocchio/pull/2441"
+     ]
+    },
+    {
+     "name": "CasADi",
+     "org": "KU Leuven and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "2012-10",
+     "status": "active",
+     "does": "A symbolic framework with automatic differentiation for nonlinear optimisation; the standard way to write MPC and trajectory optimisation problems in Python, C++ or MATLAB, calling solvers like IPOPT.",
+     "good_at": "Concise problem formulation and exact derivatives; code generation for embedded solvers.",
+     "weak_at": "Learning curve in modelling; embedded deployment usually needs acados or code generation.",
+     "people_say": "The big discussion threads are about language bindings (a Julia thread is the largest) and API tidying.",
+     "links": {
+      "repo": "https://github.com/casadi/casadi",
+      "home": "https://web.casadi.org/"
+     },
+     "community_links": [
+      "https://github.com/casadi/casadi/issues/1105"
+     ]
+    },
+    {
+     "name": "cuRobo",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-10",
+     "status": "active",
+     "does": "GPU-accelerated inverse kinematics, collision checking, trajectory optimisation and motion generation for manipulators that plans in milliseconds.",
+     "good_at": "Very fast planning and batched IK on an NVIDIA GPU; used inside Isaac Sim and Isaac ROS (cuMotion).",
+     "weak_at": "NVIDIA only; CUDA-architecture build errors are common on new GPUs.",
+     "people_say": "Common issues are Docker with Isaac Sim, nvrtc errors for newer GPU architectures and configuring new robots such as mobile manipulators.",
+     "links": {
+      "repo": "https://github.com/NVlabs/curobo",
+      "home": "https://curobo.org/"
+     },
+     "community_links": [
+      "https://github.com/NVlabs/curobo/issues/87",
+      "https://github.com/NVlabs/curobo/issues/16"
+     ]
+    },
+    {
+     "name": "Drake",
+     "org": "Toyota Research Institute",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2014-01",
+     "status": "active",
+     "does": "A model-based design toolbox: multibody dynamics, optimisation-based planning and control, geometry and a simulator with a Python API.",
+     "good_at": "Rigorous optimisation-based motion planning and control with a consistent model.",
+     "weak_at": "Steeper learning curve than ROS-centred stacks.",
+     "people_say": "Widely used in academic robotics courses for planning and control.",
+     "links": {
+      "repo": "https://github.com/RobotLocomotion/drake",
+      "home": "https://drake.mit.edu/"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Ruckig",
+     "org": "Lars Berscheid",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "MIT (community version)",
+     "released": "2020-12",
+     "status": "active",
+     "does": "Real-time, jerk-limited, time-optimal trajectory generation that turns a target state into a smooth motion each control cycle.",
+     "good_at": "Online trajectory generation that reacts to target changes instantly.",
+     "weak_at": "Only generates motion profiles, not collision-free paths.",
+     "people_say": "One commenter finds its waypoint handling odd and describes it as cloud-based, while another wants jerk-limited planning that respects position constraints. A GitHub user asks for a new ROS release, since the ROS package lags behind recent fixes.",
+     "links": {
+      "repo": "https://github.com/pantor/ruckig"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40735906",
+      "https://github.com/pantor/ruckig/issues/137"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "acados",
+     "org": "University of Freiburg (Moritz Diehl group) and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2016-04",
+     "status": "active",
+     "does": "Fast embedded solvers for nonlinear optimal control and MPC, with a CasADi interface and generated C code for real-time controllers.",
+     "good_at": "Microsecond-to-millisecond MPC on embedded hardware.",
+     "weak_at": "Build and modelling complexity; works best with CasADi models.",
+     "people_say": "A commenter cites acados as the kind of project that solves optimisation problems fast enough for real-time decisions, and says it motivated their own Python-to-C project.",
+     "links": {
+      "repo": "https://github.com/acados/acados",
+      "home": "https://docs.acados.org/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=29258628"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Crocoddyl",
+     "org": "LAAS-CNRS / INRIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019-06",
+     "status": "active",
+     "does": "Optimal control for robots under contact sequences using differential dynamic programming on top of Pinocchio.",
+     "good_at": "Contact-rich legged and humanoid trajectory optimisation and MPC.",
+     "weak_at": "Specialised; needs Pinocchio knowledge.",
+     "people_say": "Used by humanoid and legged research groups as the model-based counterpart to RL.",
+     "links": {
+      "repo": "https://github.com/loco-3d/crocoddyl"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PyRoki and mink",
+     "org": "UC Berkeley (PyRoki); Kevin Zakka (mink)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (PyRoki), Apache-2.0 (mink)",
+     "released": "2024-02",
+     "status": "active",
+     "does": "Python inverse-kinematics toolkits: PyRoki is a JAX-based modular robot kinematic optimiser, mink is differential IK built on MuJoCo.",
+     "good_at": "Simple Python IK for retargeting and teleoperation of humanoids and arms.",
+     "weak_at": "No built-in global motion planning; singularity handling needs care.",
+     "people_say": "PyRoki's tracker has a thread on singularity handling; mink is often recommended as the easy IK layer for MuJoCo scripts.",
+     "links": {
+      "repo": "https://github.com/chungmin99/pyroki",
+      "home": "https://github.com/kevinzakka/mink"
+     },
+     "community_links": [
+      "https://github.com/chungmin99/pyroki/issues/6"
+     ]
+    },
+    {
+     "name": "VAMP (Vector-Accelerated Motion Planning)",
+     "org": "Rice University (Kavraki Lab)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-01",
+     "status": "active",
+     "does": "SIMD-accelerated sampling-based planning that finds arm motions in microseconds to milliseconds on an ordinary CPU.",
+     "good_at": "Planning speed without a GPU.",
+     "weak_at": "Smaller ecosystem than OMPL; limited to supported robot models.",
+     "people_say": "Mentioned as a CPU alternative to GPU planners such as cuRobo.",
+     "links": {
+      "repo": "https://github.com/KavrakiLab/vamp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Nav2",
+     "org": "Open Navigation / Steve Macenski",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-05",
+     "status": "active",
+     "does": "The ROS 2 navigation framework: costmaps, global and local planners, behaviour trees and recovery behaviours for mobile robots.",
+     "good_at": "Mobile-robot navigation that works with many sensor setups.",
+     "weak_at": "Large configuration surface; tuning controllers is empirical.",
+     "people_say": "The standard answer to 'how do I navigate a wheeled robot in ROS 2'.",
+     "links": {
+      "repo": "https://github.com/ros-navigation/navigation2",
+      "home": "https://nav2.org/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "do-mpc and OSQP",
+     "org": "TU Dortmund (do-mpc); Oxford (OSQP)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "LGPL-3.0 (do-mpc); Apache-2.0 (OSQP)",
+     "released": "2015-05",
+     "status": "active",
+     "does": "do-mpc is a Python MPC toolbox on CasADi; OSQP is a fast quadratic-programming solver used by many robot controllers.",
+     "good_at": "do-mpc: quick prototyping of MPC; OSQP: embedded QP solves.",
+     "weak_at": "do-mpc is not tuned for hard real time; OSQP handles convex QPs only.",
+     "people_say": "OSQP is embedded in many humanoid and legged robot controllers as the QP back end.",
+     "links": {
+      "repo": "https://github.com/do-mpc/do-mpc",
+      "home": "https://github.com/osqp/osqp"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "moveit/moveit2",
+    "KavrakiLab",
+    "stack-of-tasks / loco-3d",
+    "NVIDIA-ISAAC-ROS cuMotion",
+    "ROS Discourse",
+    "r/ROS"
+   ],
+   "gap": "Learned planners are research-only and rarely beat classical solvers in practice; no widely adopted open neural motion planner exists."
+  },
+  {
+   "name": "Physics simulators and RL environments (MuJoCo, Brax, Isaac Lab, ManiSkill, Gymnasium, Pgx, JaxMARL)",
+   "does": "Software that simulates physics or games so reinforcement-learning and robot-learning agents can train on huge numbers of parallel environments.",
+   "uses": [
+    "Training legged and humanoid locomotion policies",
+    "Manipulation benchmarks and imitation-learning data generation",
+    "Fast board-game and multi-agent RL research on a GPU",
+    "Standard APIs for RL experiments"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The center of gravity has moved to GPU-parallel simulators: MuJoCo XLA/Warp, MuJoCo Playground, Brax, Genesis, Newton, ManiSkill and Isaac Lab let one consumer GPU train locomotion policies in minutes. MuJoCo remains the open default CPU simulator, Gymnasium the common RL API and PettingZoo its multi-agent sibling. JAX libraries (Pgx, JaxMARL, Jumanji, Craftax, Kinetix) keep both environment and learner on the accelerator. Isaac Sim and Isaac Lab are the heaviest option and need an RTX GPU, while MuJoCo-based stacks run on far less.",
+   "entries": [
+    {
+     "name": "MuJoCo",
+     "org": "Google DeepMind",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-08",
+     "status": "active",
+     "does": "A general-purpose physics engine for articulated bodies with contact, widely used in robotics and RL research, with C, Python and WebAssembly bindings and the MJX (JAX) accelerated variant.",
+     "good_at": "Accurate, fast contact dynamics on a CPU; the common ground between many robotics frameworks.",
+     "weak_at": "Rendering is basic; large parallel training needs the MJX or Warp variants.",
+     "people_say": "Frequently the first simulator people try for locomotion, and the one most newer GPU frameworks build on.",
+     "links": {
+      "repo": "https://github.com/google-deepmind/mujoco",
+      "home": "https://mujoco.org/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MuJoCo Warp (MJWarp)",
+     "org": "Google DeepMind and NVIDIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "active",
+     "does": "A GPU-optimised MuJoCo implementation built on NVIDIA Warp for massively parallel simulation; the engine under mjlab and newer MuJoCo Playground versions.",
+     "good_at": "Many thousands of parallel environments with MuJoCo's contact model.",
+     "weak_at": "NVIDIA only; features and collision types still catching up to CPU MuJoCo.",
+     "people_say": "mjlab users hit related warnings such as ccd_iterations needing to be raised and contact overflow errors on rough terrain.",
+     "links": {
+      "repo": "https://github.com/google-deepmind/mujoco_warp"
+     },
+     "community_links": [
+      "https://github.com/mujocolab/mjlab/issues/783",
+      "https://github.com/mujocolab/mjlab/issues/414"
+     ]
+    },
+    {
+     "name": "MuJoCo Playground",
+     "org": "Google DeepMind",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "active",
+     "does": "A curated set of locomotion, manipulation and dexterous-hand environments on MJX/Warp with training recipes and real-robot sim-to-real demos.",
+     "good_at": "Quickly trainable sim-to-real examples for Go1, Berkeley Humanoid, Booster and Aloha.",
+     "weak_at": "Research-oriented; tasks are curated rather than a general platform.",
+     "people_say": "The Open Duck Mini project trains its walking policy with it.",
+     "links": {
+      "repo": "https://github.com/google-deepmind/mujoco_playground",
+      "home": "https://playground.mujoco.org/"
+     },
+     "community_links": [
+      "https://github.com/google-deepmind/mujoco_playground/pull/76"
+     ]
+    },
+    {
+     "name": "Brax",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-06",
+     "status": "maintained",
+     "does": "A differentiable, JAX-based physics engine with ready environments and fast PPO/SAC training that run entirely on an accelerator.",
+     "good_at": "Training simple continuous-control tasks in minutes on one GPU or TPU.",
+     "weak_at": "Less accurate contact than MuJoCo; the maintainers now point to MJX and MuJoCo Playground for robotics.",
+     "people_say": "The longest GitHub thread is a request to replace Gym's MuJoCo environments with Brax versions.",
+     "links": {
+      "repo": "https://github.com/google/brax"
+     },
+     "community_links": [
+      "https://github.com/google/brax/issues/49"
+     ]
+    },
+    {
+     "name": "Isaac Lab",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause (core); see repo for extensions",
+     "released": "2022-11",
+     "status": "active",
+     "does": "A GPU robot-learning framework on Isaac Sim with locomotion, manipulation and navigation tasks, sensors, teleoperation and RL libraries; the main reference training stack for humanoid and arm policies.",
+     "good_at": "The richest feature set: realistic sensors, many robots, data generation and many open policies trained with it.",
+     "weak_at": "Heavy: needs an RTX GPU and a large install; the Isaac Sim docs list 16 GB VRAM and 32 GB of system RAM as the minimum.",
+     "people_say": "Most active threads are pull requests for kitless (lighter) operation, SO101 teleoperation and a new backend with selectable physics engines, reflecting demand to run without Omniverse.",
+     "links": {
+      "repo": "https://github.com/isaac-sim/IsaacLab",
+      "home": "https://isaac-sim.github.io/IsaacLab/"
+     },
+     "community_links": [
+      "https://github.com/isaac-sim/IsaacLab/pull/8788",
+      "https://github.com/isaac-sim/IsaacLab/pull/9074"
+     ]
+    },
+    {
+     "name": "Isaac Sim",
+     "org": "NVIDIA",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Source Apache-2.0; binaries carry NVIDIA Omniverse terms (free to use)",
+     "released": "2025-05",
+     "status": "active",
+     "does": "NVIDIA's Omniverse-based robotics simulator with ray-traced rendering, PhysX physics, synthetic data tools and ROS 2 bridges.",
+     "good_at": "Photorealistic sensor simulation and large robot asset libraries.",
+     "weak_at": "Heaviest option here: official minimum is 16 GB VRAM and 32 GB RAM and it only runs on RTX GPUs.",
+     "people_say": "Lighter alternatives (mjlab, MuJoCo Playground, Genesis) exist partly because of Isaac Sim's hardware needs.",
+     "links": {
+      "repo": "https://github.com/isaac-sim/IsaacSim",
+      "home": "https://docs.isaacsim.omniverse.nvidia.com/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ManiSkill 3",
+     "org": "Hao Su Lab (UCSD) and Hillbot",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-08",
+     "status": "active",
+     "does": "A GPU-parallelised manipulation simulator and benchmark (SAPIEN based) with many tasks, fast rendering and demonstration data for imitation and RL.",
+     "good_at": "Very high frame rates for vision-based manipulation training on one GPU.",
+     "weak_at": "Dexterous-hand tasks can show NaN positions and small errors.",
+     "people_say": "A long-running issue reports InspireHand simulation giving NaN positions or small errors; older threads cover task errors.",
+     "links": {
+      "repo": "https://github.com/haosulab/ManiSkill",
+      "home": "https://www.maniskill.ai/"
+     },
+     "community_links": [
+      "https://github.com/mani-skill/ManiSkill/issues/925",
+      "https://github.com/mani-skill/ManiSkill/issues/79"
+     ]
+    },
+    {
+     "name": "Gymnasium and Gymnasium-Robotics",
+     "org": "Farama Foundation",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2022-09",
+     "status": "active",
+     "does": "The standard single-agent RL API and reference environments (successor to OpenAI Gym), with a robotics extension that holds Fetch, Shadow Hand, Maze and Kitchen tasks.",
+     "good_at": "A common interface so any RL algorithm can run on any environment.",
+     "weak_at": "An API plus small environments, not a full simulator.",
+     "people_say": "Development discussion centers on array-API conversion wrappers and MuJoCo v5 environments, showing users care about GPU and framework interoperability.",
+     "links": {
+      "repo": "https://github.com/Farama-Foundation/Gymnasium",
+      "home": "https://gymnasium.farama.org/"
+     },
+     "community_links": [
+      "https://github.com/Farama-Foundation/Gymnasium/pull/1333",
+      "https://github.com/Farama-Foundation/Gymnasium/pull/572"
+     ]
+    },
+    {
+     "name": "Pgx",
+     "org": "Sotetsu Koyamada et al.",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-08",
+     "status": "maintained",
+     "does": "Vectorised board and card game environments (chess, Go, shogi, backgammon, bridge and more) written in JAX so thousands of games run in parallel on one GPU.",
+     "good_at": "Fast self-play RL for classic games.",
+     "weak_at": "Last updated 2025-03; some games are less polished.",
+     "people_say": "Its pull requests show active community porting of games such as backgammon and bridge to JAX.",
+     "links": {
+      "repo": "https://github.com/sotetsuk/pgx",
+      "paper": "https://arxiv.org/abs/2303.17503"
+     },
+     "community_links": [
+      "https://github.com/sotetsuk/pgx/pull/135",
+      "https://github.com/sotetsuk/pgx/pull/203"
+     ]
+    },
+    {
+     "name": "JaxMARL",
+     "org": "FLAIR (Oxford) and collaborators",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-03",
+     "status": "active",
+     "does": "A JAX library of multi-agent RL environments (SMAX, Overcooked, Hanabi, MPE and others) with fast baselines that run fully on the GPU.",
+     "good_at": "Orders-of-magnitude faster multi-agent RL experiments.",
+     "weak_at": "Environment set is research focused.",
+     "people_say": "Recent activity is contributors adding Hanabi layouts and navigation environments.",
+     "links": {
+      "repo": "https://github.com/bold-lab-ai/JaxMARL",
+      "paper": "https://arxiv.org/abs/2311.10090"
+     },
+     "community_links": [
+      "https://github.com/bold-lab-ai/JaxMARL/pull/190"
+     ]
+    },
+    {
+     "name": "Genesis",
+     "org": "Genesis Embodied AI (academic consortium)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-10",
+     "status": "active",
+     "does": "A GPU-parallel physics platform for robotics covering rigid bodies, soft bodies and fluids with a Python API and rendering.",
+     "good_at": "Broad physics (rigid, soft, fluid) and cross-vendor GPU backends in one Python library.",
+     "weak_at": "Younger than MuJoCo or Isaac; features are still being added (USD import, new collision algorithms).",
+     "people_say": "Hugely starred and active; open pull requests add USD import and sensor recorders, and some ASAP users tried it as a backend.",
+     "links": {
+      "repo": "https://github.com/Genesis-Embodied-AI/genesis-world",
+      "home": "https://genesis-embodied-ai.github.io/"
+     },
+     "community_links": [
+      "https://github.com/Genesis-Embodied-AI/genesis-world/pull/2067"
+     ]
+    },
+    {
+     "name": "Newton",
+     "org": "NVIDIA, Google DeepMind and Disney Research (Linux Foundation project)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "An open GPU-accelerated physics engine on NVIDIA Warp designed for robotics, with solver back ends including MuJoCo Warp.",
+     "good_at": "An open, vendor-neutral engine meant to unify Isaac Lab and MuJoCo workflows.",
+     "weak_at": "New and fast-changing; APIs still settling.",
+     "people_say": "Active pull requests cover USD parsing, SDF hydroelastic contacts and an experimental solver.",
+     "links": {
+      "repo": "https://github.com/newton-physics/newton"
+     },
+     "community_links": [
+      "https://github.com/newton-physics/newton/pull/1248"
+     ]
+    },
+    {
+     "name": "PyBullet (Bullet Physics)",
+     "org": "Erwin Coumans and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Zlib (Bullet)",
+     "released": "2011-04",
+     "status": "maintained",
+     "does": "A CPU physics engine with Python bindings used by many older robot-learning projects.",
+     "good_at": "Easy to install and run anywhere; many legacy environments.",
+     "weak_at": "Not GPU-parallel; new projects prefer MuJoCo variants.",
+     "people_say": "Still found in many older benchmarks and tutorials.",
+     "links": {
+      "repo": "https://github.com/bulletphysics/bullet3",
+      "home": "https://pybullet.org/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "robosuite, RoboCasa, LIBERO and Meta-World benchmark suites",
+     "org": "Stanford SVL / UT Austin / Farama",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT (LIBERO, Meta-World); see repos (robosuite, RoboCasa)",
+     "released": "2018-10",
+     "status": "active",
+     "does": "Standard simulated manipulation task suites used to train and evaluate imitation-learning and vision-language-action policies.",
+     "good_at": "Shared tasks and datasets so results are comparable.",
+     "weak_at": "Simulation-only; reproducing published numbers is difficult.",
+     "people_say": "LeRobot issue threads show many users trying to reproduce LIBERO and MetaWorld results for SmolVLA and pi0.",
+     "links": {
+      "repo": "https://github.com/ARISE-Initiative/robosuite",
+      "home": "https://github.com/Lifelong-Robot-Learning/LIBERO"
+     },
+     "community_links": [
+      "https://github.com/huggingface/lerobot/issues/1316",
+      "https://github.com/huggingface/lerobot/issues/952"
+     ]
+    },
+    {
+     "name": "dm_control, Jumanji, Craftax, Kinetix and PettingZoo",
+     "org": "Google DeepMind; InstaDeep; Oxford FLAIR; Farama",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (dm_control, Jumanji); MIT (Craftax, Kinetix, PettingZoo)",
+     "released": "2017-12",
+     "status": "active",
+     "does": "More environment collections: dm_control continuous control tasks, JAX combinatorial-optimisation environments (Jumanji), a JAX Crafter plus NetHack (Craftax), a JAX 2D physics suite (Kinetix) and the multi-agent API PettingZoo.",
+     "good_at": "Specialised RL benchmarks, many of which run on a single GPU.",
+     "weak_at": "Mostly research benchmarks rather than production tools.",
+     "people_say": "Users pair these JAX environments with PureJaxRL style end-to-end training.",
+     "links": {
+      "repo": "https://github.com/google-deepmind/dm_control",
+      "home": "https://github.com/instadeepai/jumanji"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "google-deepmind/mujoco_playground and mujoco_warp",
+    "isaac-sim/IsaacLab",
+    "newton-physics",
+    "Farama Foundation",
+    "r/reinforcementlearning, r/robotics"
+   ],
+   "gap": "Pgx and OpenSpiel overlap with the game-playing category; kept here as RL environments."
+  },
+  {
+   "name": "Lane and road-scene perception (lane detection, traffic sign recognition)",
+   "does": "Finds lane markings, drivable area, vehicles and traffic signs in dash-camera images, using small neural networks or classic computer vision.",
+   "uses": [
+    "Lane-keeping and driver-assistance prototypes",
+    "Dashcam analysis and mapping",
+    "Hobby and student self-driving projects on embedded boards",
+    "Traffic sign inventory and speed-limit recognition"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Lane detection grew from classic edge detection plus Hough transforms to row-wise classification (Ultra-Fast Lane Detection), anchor and cross-layer-refinement networks (LaneATT, CLRNet) and multi-task panoptic driving networks (YOLOP, HybridNets, TwinLiteNet). Most open models are research code on TuSimple and CULane datasets, which are small and highway-biased, so they generalise poorly to other roads. Traffic sign recognition is mostly YOLO-family detectors fine-tuned per region plus simple classifiers on GTSRB; many are under the AGPL licence because they use Ultralytics. For small devices, LiteRT and ONNX conversions of lane and segmentation networks have appeared, and the only model proven on real cars at scale is openpilot's.",
+   "entries": [
+    {
+     "name": "Ultra-Fast-Lane-Detection (v1 and v2)",
+     "org": "Zequn Qin (cfzd)",
+     "kind": "neural-model",
+     "params": "ResNet-18/34 backbone (about 11-21M)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2020-05",
+     "status": "stale",
+     "does": "Treats lane detection as row-wise classification over grid cells instead of per-pixel segmentation, which makes it very fast; v2 uses hybrid anchors.",
+     "good_at": "Speed on embedded boards; small enough for phones and a Raspberry Pi. A LiteRT build for Android exists on Hugging Face.",
+     "weak_at": "Weaker on curved or unusual lanes; the original repo has not been updated since 2022.",
+     "people_say": "Active issues are about evaluating on the CULane dataset, training problems and compiling the evaluation tool on Windows; the Hugging Face LiteRT release suggests people still deploy it on devices.",
+     "links": {
+      "repo": "https://github.com/cfzd/Ultra-Fast-Lane-Detection",
+      "hf": "https://huggingface.co/litert-community/Ultra-Fast-Lane-Detection-LiteRT",
+      "home": "https://github.com/cfzd/Ultra-Fast-Lane-Detection-v2"
+     },
+     "community_links": [
+      "https://github.com/cfzd/Ultra-Fast-Lane-Detection/issues/283",
+      "https://github.com/cfzd/Ultra-Fast-Lane-Detection/issues/215"
+     ]
+    },
+    {
+     "name": "CLRNet and CLRerNet",
+     "org": "Zheng et al. (CLRNet); hirotomusiker (CLRerNet, community)",
+     "kind": "neural-model",
+     "params": "ResNet/DLA backbones (tens of millions)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "Anchor-based lane detectors refining lane lines across feature levels; CLRerNet adds a LaneIoU loss for better confidence calibration and is more actively maintained.",
+     "good_at": "High-quality lane lines on CULane and CurveLanes style data; CLRerNet updated through 2026.",
+     "weak_at": "Training on TuSimple alone does not generalise; builds depend on mmcv and custom NMS ops.",
+     "people_say": "A thread on CLRNet 'generalization problem' got a maintainer answer that TuSimple has only about 3,000 images and highway scenes so models underfit other roads; CLRerNet users report trouble reproducing with newer mmcv.",
+     "links": {
+      "repo": "https://github.com/Turoad/CLRNet",
+      "home": "https://github.com/hirotomusiker/CLRerNet"
+     },
+     "community_links": [
+      "https://github.com/Turoad/CLRNet/issues/17",
+      "https://github.com/hirotomusiker/CLRerNet/issues/87"
+     ]
+    },
+    {
+     "name": "LaneATT",
+     "org": "Lucas Tabelini et al.",
+     "kind": "neural-model",
+     "params": "ResNet-18 to 122 backbones",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020-10",
+     "status": "stale",
+     "does": "Anchor-based real-time lane detection with an attention module that aggregates global context.",
+     "good_at": "Real-time speed with decent accuracy and ONNX/TorchScript export requests.",
+     "weak_at": "NMS extension builds fail often; not updated since 2022.",
+     "people_say": "Issues are dominated by 'failed to build NMS code', model export to ONNX and import errors.",
+     "links": {
+      "repo": "https://github.com/lucastabelini/LaneATT",
+      "paper": "https://arxiv.org/abs/2010.12035"
+     },
+     "community_links": [
+      "https://github.com/lucastabelini/LaneATT/issues/55",
+      "https://github.com/lucastabelini/LaneATT/issues/77"
+     ]
+    },
+    {
+     "name": "LaneNet (TensorFlow implementation)",
+     "org": "community (MaybeShewill-CV)",
+     "kind": "neural-model",
+     "params": "ENet/VGG based",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-05",
+     "status": "stale",
+     "does": "An instance-segmentation approach to lane detection with a binary lane segmentation branch and a discriminative embedding branch, implemented in TensorFlow.",
+     "good_at": "An easy-to-read, widely forked implementation for teaching.",
+     "weak_at": "Old TensorFlow code, training NaN problems and not updated since 2023.",
+     "people_say": "Threads with 60+ comments cover the embedding branch, retraining on a new dataset and NaN losses.",
+     "links": {
+      "repo": "https://github.com/MaybeShewill-CV/lanenet-lane-detection"
+     },
+     "community_links": [
+      "https://github.com/MaybeShewill-CV/lanenet-lane-detection/issues/67",
+      "https://github.com/MaybeShewill-CV/lanenet-lane-detection/issues/116"
+     ]
+    },
+    {
+     "name": "YOLOP and YOLOPv2",
+     "org": "HUST (hustvl); CAIC-AD",
+     "kind": "neural-model",
+     "params": "about 7M (YOLOP)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021-08",
+     "status": "stale",
+     "does": "A panoptic driving perception network that does vehicle detection, drivable-area segmentation and lane-line segmentation with a shared encoder in one pass.",
+     "good_at": "One small network for three tasks; TensorRT export recipes exist.",
+     "weak_at": "Trained on BDD100K only; detection classes are limited and the repos are no longer maintained.",
+     "people_say": "Issue threads cover training on custom datasets, changing the number of detection classes and generating TensorRT files.",
+     "links": {
+      "repo": "https://github.com/hustvl/YOLOP",
+      "home": "https://github.com/CAIC-AD/YOLOPv2"
+     },
+     "community_links": [
+      "https://github.com/hustvl/YOLOP/issues/70",
+      "https://github.com/hustvl/YOLOP/issues/12"
+     ]
+    },
+    {
+     "name": "HybridNets",
+     "org": "Dat Vu et al.",
+     "kind": "neural-model",
+     "params": "about 12M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021-12",
+     "status": "stale",
+     "does": "An end-to-end perception network combining object detection with lane and drivable-area segmentation using an EfficientNet backbone.",
+     "good_at": "Multi-task road scene perception with good lane segmentation.",
+     "weak_at": "Training the segmentation head alone has convergence issues; unmaintained since 2023.",
+     "people_say": "Issues ask to add traffic-sign, traffic-light and pedestrian classes and report loss not converging.",
+     "links": {
+      "repo": "https://github.com/datvuthanh/HybridNets"
+     },
+     "community_links": [
+      "https://github.com/datvuthanh/HybridNets/issues/16",
+      "https://github.com/datvuthanh/HybridNets/issues/54"
+     ]
+    },
+    {
+     "name": "TwinLiteNet and TwinLiteNetPlus",
+     "org": "Quang Huy Che et al.",
+     "kind": "neural-model",
+     "params": "about 0.4M (TwinLiteNet) up to a few million (Plus)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2023-04",
+     "status": "maintained",
+     "does": "A tiny network for drivable-area and lane segmentation designed for embedded hardware; LiteRT and ExecuTorch conversions are published for phones.",
+     "good_at": "Extremely small and fast, running on a Jetson Nano or Raspberry Pi class boards.",
+     "weak_at": "Segmentation only (no detection); trained on BDD100K.",
+     "people_say": "Users report export problems, including a NameError in export.py and a state_dict mismatch when exporting to ONNX. Inference on an Intel i9 CPU was too slow for real-time use, and several asked how to run it on CPU-only machines.",
+     "links": {
+      "repo": "https://github.com/chequanghuy/TwinLiteNet",
+      "hf": "https://huggingface.co/litert-community/TwinLiteNet-LiteRT",
+      "home": "https://github.com/chequanghuy/TwinLiteNetPlus"
+     },
+     "community_links": [
+      "https://github.com/chequanghuy/TwinLiteNet/issues/17",
+      "https://github.com/chequanghuy/TwinLiteNet/issues/11",
+      "https://github.com/chequanghuy/TwinLiteNet/issues/9",
+      "https://github.com/chequanghuy/TwinLiteNet/issues/24"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LaneSegNet and MapTR (online map building)",
+     "org": "OpenDriveLab; HUST",
+     "kind": "neural-model",
+     "params": "tens of millions",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (LaneSegNet); MIT (MapTR)",
+     "released": "2022-07",
+     "status": "maintained",
+     "does": "Multi-camera networks that build a vectorised lane and road map around the car in real time (lane segments with topology).",
+     "good_at": "Lane-level map building from camera images without a prior HD map.",
+     "weak_at": "Need nuScenes/OpenLane-style data and multi-camera rigs.",
+     "people_say": "Users report crashes and import errors when running test.sh, including a segmentation fault on an openlanev2 import. Official checkpoint scores on AP_ped came out well below the logged results, and the visualization path was not implemented.",
+     "links": {
+      "repo": "https://github.com/OpenDriveLab/LaneSegNet",
+      "home": "https://github.com/hustvl/MapTR"
+     },
+     "community_links": [
+      "https://github.com/OpenDriveLab/LaneSegNet/issues/17",
+      "https://github.com/OpenDriveLab/LaneSegNet/issues/7",
+      "https://github.com/OpenDriveLab/LaneSegNet/issues/10",
+      "https://github.com/OpenDriveLab/LaneSegNet/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Traffic sign detectors on YOLO (European, UK and regional fine-tunes)",
+     "org": "community (HF users dsilbermann, pgodlews and others)",
+     "kind": "neural-model",
+     "params": "YOLO11/YOLO26 small to medium (about 10-25M)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "AGPL-3.0 (Ultralytics derived)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Region-specific traffic sign detectors fine-tuned from Ultralytics YOLO11 or YOLO26; the European model covers a collection of over 20,000 images, and the UK one targets dashcam footage with TensorRT and Jetson exports.",
+     "good_at": "Drop-in sign detection per region with edge export options.",
+     "weak_at": "AGPL licence is strong copyleft; coverage differs strongly by country and sign style.",
+     "people_say": "The two newest models have thousands of downloads within days of release, so demand is high; they carry the AGPL licence from Ultralytics.",
+     "links": {
+      "hf": "https://huggingface.co/dsilbermann/traffic_sign_detection_europe",
+      "home": "https://huggingface.co/pgodlews/uk-traffic-signs-yolo11"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GTSRB-style traffic sign classifiers",
+     "org": "community (many)",
+     "kind": "neural-model",
+     "params": "from about 1M (small CNN) to 86M (ViT-B)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "browser"
+     ],
+     "licence": "mostly Apache-2.0 / MIT (check each card)",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Image classifiers for the German Traffic Sign Recognition Benchmark's 43 classes, from tiny CNNs to ViT and ConvNeXt fine-tunes and CLIP heads on Hugging Face.",
+     "good_at": "A classic starter task; works on a CPU; useful as the second stage after a sign detector.",
+     "weak_at": "German signs only; assumes the sign is already cropped.",
+     "people_say": "A standard teaching and model-compression benchmark task.",
+     "links": {
+      "hf": "https://huggingface.co/kelvinandreas/vit-traffic-sign-GTSRB"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Classical lane and sign pipelines (Canny, Hough transform, sliding windows, HOG+SVM)",
+     "org": "community (OpenCV)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "Apache-2.0 (OpenCV)",
+     "released": "2012",
+     "status": "active",
+     "does": "Edge detection and Hough line fitting or sliding-window curve fits for lane lines; colour thresholding and HOG+SVM or template matching for signs.",
+     "good_at": "Needs no training data and runs on tiny hardware; good for controlled roads and classroom projects.",
+     "weak_at": "Brittle under shadows, wear, rain and night; needs per-camera tuning.",
+     "people_say": "Typical first step in self-driving courses; most people move to neural models when real roads break the heuristics.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv",
+      "home": "https://docs.opencv.org/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "commaai/openpilot",
+    "OpenDriveLab",
+    "litert-community on Hugging Face (edge conversions)",
+    "r/computervision, r/SelfDrivingCars",
+    "autowarefoundation"
+   ],
+   "gap": "No maintained, permissively licensed, general traffic-sign detector covering multiple countries; the lane models are trained on small highway datasets and generalise poorly."
+  },
+  {
+   "name": "Game-engine LLM plugins (NobodyWho, LLMUnity, godot-llm)",
+   "does": "Plugins that embed a local language model (usually llama.cpp) in a game engine so NPCs can talk, reason and call functions without a cloud API.",
+   "uses": [
+    "Dynamic NPC dialogue in Godot or Unity games",
+    "Tool-calling characters that act on game state",
+    "On-device chat and assistants on mobile",
+    "Speech in and out for characters using local STT/TTS"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Almost all plugins wrap llama.cpp (or a Rust engine built on it) so any GGUF model works, with the model usually 1B to 8B and shipped or downloaded alongside the game. NobodyWho (Rust core, EUPL licence) now covers Godot, Flutter, Kotlin, Swift, React Native and Python with tool calling and speech; LLMUnity is the leading Unity package; Unreal and Godot-only options are smaller. GPU backend support is the recurring issue (AMD on Windows, Vulkan, iOS libraries). Models for games are tiny and fine-tuned, but shipping 2-8 GB of weights with a game remains a real distribution problem.",
+   "entries": [
+    {
+     "name": "NobodyWho",
+     "org": "NobodyWho (Danish indie studio and contributors)",
+     "kind": "library",
+     "params": "n/a (runs any GGUF chat model)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "EUPL-1.2",
+     "released": "2024-09",
+     "status": "active",
+     "does": "A Rust inference engine with bindings for Godot, Flutter, Kotlin, Swift, React Native and Python that runs local chat LLMs with type-safe tool calling, image and audio input, Whisper STT, local TTS and a classifier mode.",
+     "good_at": "The widest platform coverage including Android and iOS (except Godot on iOS), schema-free tool calling and active development (Vulkan and OpenCL linking, an experimental OpenAI-compatible server).",
+     "weak_at": "No Unity or Unreal binding; the EUPL copyleft licence can be a concern for closed games; Godot has no iOS export.",
+     "people_say": "The Godot asset library lists it as 'Local LLMs for dialogue'; the tracker's busiest pull requests are about dynamic GGML/llama.cpp linking and Vulkan/OpenCL builds, meaning users mostly care about GPU speed and packaging.",
+     "links": {
+      "repo": "https://github.com/nobodywho-ooo/nobodywho",
+      "home": "https://docs.nobodywho.ooo"
+     },
+     "community_links": [
+      "https://github.com/nobodywho-ooo/nobodywho/pull/608",
+      "https://github.com/nobodywho-ooo/nobodywho/pull/750"
+     ]
+    },
+    {
+     "name": "LLM for Unity (LLMUnity)",
+     "org": "UndreamAI",
+     "kind": "library",
+     "params": "n/a (any GGUF model)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-12",
+     "status": "maintained",
+     "does": "A Unity package that runs GGUF models through llama.cpp with a character/chat component, RAG, model downloading and mobile builds, backed by the LlamaLib C++ library.",
+     "good_at": "The most polished way to put a local LLM into a Unity game; Android and iOS samples.",
+     "weak_at": "Past issues include crashes on AMD GPUs under Windows and failing to load the iOS library; last release push 2026-04.",
+     "people_say": "A well-known issue reports editor crashes on an AMD RX 6800 XT that the maintainer attributes to upstream llama.cpp; another thread has iOS library load failures.",
+     "links": {
+      "repo": "https://github.com/undreamai/LLMUnity",
+      "home": "https://github.com/undreamai/LlamaLib"
+     },
+     "community_links": [
+      "https://github.com/undreamai/LLMUnity/issues/202",
+      "https://github.com/undreamai/LLMUnity/issues/286"
+     ]
+    },
+    {
+     "name": "godot-llm",
+     "org": "Adriankhl (community)",
+     "kind": "library",
+     "params": "n/a (any GGUF model)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "A Godot GDExtension that runs llama.cpp models and an embedding/RAG helper inside Godot 4.",
+     "good_at": "Includes a vector-database style knowledge base for RAG in-engine.",
+     "weak_at": "Not updated since 2024-06; building on Windows or Linux has been difficult.",
+     "people_say": "Issues are about build failures on Windows and Arch Linux and editor crashes; NobodyWho has taken over most new Godot users.",
+     "links": {
+      "repo": "https://github.com/Adriankhl/godot-llm"
+     },
+     "community_links": [
+      "https://github.com/Adriankhl/godot-llm/issues/2",
+      "https://github.com/Adriankhl/godot-llm/issues/12"
+     ]
+    },
+    {
+     "name": "Llama-Unreal (UELlama)",
+     "org": "getnamo (community)",
+     "kind": "library",
+     "params": "n/a (any GGUF model)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "A llama.cpp plugin for Unreal Engine 5 with Blueprint nodes for chat and basic RAG.",
+     "good_at": "Lets Blueprint-only teams run a local model.",
+     "weak_at": "Build and module-loading problems are common; the author discusses refactoring to a more modern backend API.",
+     "people_say": "The most commented issue is the plugin failing to load its UELlama module; others are build errors and RAG setup questions.",
+     "links": {
+      "repo": "https://github.com/getnamo/Llama-Unreal"
+     },
+     "community_links": [
+      "https://github.com/getnamo/Llama-Unreal/issues/7",
+      "https://github.com/getnamo/Llama-Unreal/issues/17"
+     ]
+    },
+    {
+     "name": "LLamaSharp",
+     "org": "SciSharp community",
+     "kind": "library",
+     "params": "n/a (any GGUF model)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-05",
+     "status": "active",
+     "does": "A C# / .NET binding to llama.cpp that is commonly used in Unity and other .NET game projects for local LLMs.",
+     "good_at": "A native .NET API with GPU backends and active updates, including Gemma 3n support work.",
+     "weak_at": "Needs the matching native llama.cpp binaries for each version.",
+     "people_say": "The busy threads are performance regressions after version upgrades and model-support pull requests.",
+     "links": {
+      "repo": "https://github.com/SciSharp/LLamaSharp",
+      "home": "https://scisharp.github.io/LLamaSharp/"
+     },
+     "community_links": [
+      "https://github.com/SciSharp/LLamaSharp/issues/225",
+      "https://github.com/SciSharp/LLamaSharp/pull/1248"
+     ]
+    },
+    {
+     "name": "Unity Inference Engine (formerly Sentis)",
+     "org": "Unity Technologies",
+     "kind": "library",
+     "params": "n/a (runs ONNX models; Hub has Whisper-tiny, Phi-1.5, JETS TTS, TinyStories and more)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Unity package terms (free with Unity); models on the Hub have their own licences",
+     "released": "2023-09",
+     "status": "active",
+     "does": "Unity's built-in neural-network runtime for ONNX models on every Unity platform, with example models published on Hugging Face.",
+     "good_at": "No native plugin to ship; runs small models on GPU or CPU on all Unity targets, including WebGL.",
+     "weak_at": "Not llama.cpp: large modern LLMs are not supported as well; mainly small models such as speech and vision.",
+     "people_say": "Community conversions like LFM2.5-VL-450M Sentis builds appear on the Hub, suggesting people use it for small on-device models.",
+     "links": {
+      "hf": "https://huggingface.co/unity/inference-engine-whisper-tiny",
+      "repo": "https://github.com/Unity-Technologies/sentis-samples",
+      "home": "https://unity.com/features/sentis"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NVIDIA In-Game Inferencing (NVIGI)",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a (wraps SLMs and speech models)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "custom NVIDIA SDK licence (see repo)",
+     "released": "2025-02",
+     "status": "active",
+     "does": "An open-sourced SDK that integrates local language, speech and other models into games on RTX GPUs, the local-inference part of NVIDIA ACE.",
+     "good_at": "Tuned for sharing the GPU with game rendering; plugin architecture.",
+     "weak_at": "Windows and NVIDIA RTX only (minimum 8 GB VRAM, 12 GB recommended); some plugins need RTX 40-series.",
+     "people_say": "Little independent commentary found; adoption looks limited to studios already in NVIDIA's developer programme.",
+     "links": {
+      "repo": "https://github.com/NVIDIA-RTX/NVIGI-Core",
+      "home": "https://developer.nvidia.com/rtx/in-game-inferencing"
+     },
+     "community_links": []
+    },
+    {
+     "name": "whisper.unity",
+     "org": "Macoron (community)",
+     "kind": "library",
+     "params": "n/a (Whisper models)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "Runs Whisper speech-to-text locally in Unity through whisper.cpp, for voice input to NPC dialogue.",
+     "good_at": "Offline voice commands and transcription inside a Unity game.",
+     "weak_at": "Not updated since 2025-04.",
+     "people_say": "Used together with LLM plugins in voice-controlled NPC demos.",
+     "links": {
+      "repo": "https://github.com/Macoron/whisper.unity"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "nobodywho-ooo",
+    "undreamai",
+    "Godot Asset Library (AI category)",
+    "r/gamedev, r/godot, r/Unity3D",
+    "r/LocalLLaMA"
+   ],
+   "gap": "Overlaps with the NPC dialogue category (NobodyWho, LLMUnity and godot-llm already appear there); this category emphasises the engine-integration view. No mature, actively maintained Unreal-first plugin with broad GPU support was found."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Humanoid motion retargeting and teleoperation",
+   "family": "Robotics, games & simulation",
+   "why": "Tracking policies like GEAR-SONIC, TWIST and BeyondMimic depend on retargeting human motion (SMPL, mocap, VR) to robot skeletons and on teleoperation stacks that collect demonstrations; this is a distinct tooling layer.",
+   "examples": [
+    "GMR (General Motion Retargeting)",
+    "PICO/Apple Vision Pro teleoperation stacks",
+    "GEAR-SONIC teleop",
+    "xr_teleoperate (Unitree)"
+   ]
+  },
+  {
+   "name": "Robot world models and learned simulators for manipulation",
+   "family": "Robotics, games & simulation",
+   "why": "Video-prediction world models (Cosmos-Predict, UnifoLM-WMA, Genie-style models) are used to evaluate and train policies; the driving ones are touched here but the manipulation ones are scattered across categories.",
+   "examples": [
+    "Cosmos-Predict2.5-2B",
+    "UnifoLM-WMA-0",
+    "V-JEPA 2",
+    "DIAMOND"
+   ]
+  },
+  {
+   "name": "Robot datasets and data-collection formats",
+   "family": "Robotics, games & simulation",
+   "why": "LeRobot datasets, Open X-Embodiment, AgiBot World and BOP-format pose data are shared infrastructure that models depend on, with their own tools and licences.",
+   "examples": [
+    "LeRobot dataset format",
+    "Open X-Embodiment",
+    "AgiBot World",
+    "PhysicalAI-Autonomous-Vehicles"
+   ]
+  },
+  {
+   "name": "Mobile-robot navigation and SLAM",
+   "family": "Robotics, games & simulation",
+   "why": "Nav2 appeared here only as a planner; SLAM (RTAB-Map, ORB-SLAM3, Kimera), visual navigation models and occupancy mapping form a large classical-plus-neural area not covered by the manipulation categories.",
+   "examples": [
+    "Nav2",
+    "RTAB-Map",
+    "ORB-SLAM3",
+    "NaVILA"
+   ]
+  }
+ ]
+}

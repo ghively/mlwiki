@@ -1,0 +1,3740 @@
+{
+ "chunk": "long-tail-domains-2",
+ "family": "Long-tail domains",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Braille OCR",
+   "does": "Reads a photo or scan of embossed or printed Braille dots and turns it into plain text (or back-translates Braille cells into print).",
+   "uses": [
+    "Teachers and parents checking a student's Braille homework",
+    "Reading Braille signs, labels and book pages for sighted helpers",
+    "Digitising old Braille books and archives",
+    "Accessibility apps that read a Braille page aloud"
+   ],
+   "maturity": "early",
+   "state_of_play": "The open field is tiny. The long-running reference is Angelina Reader (a detector over Braille cells, free web service and Android app, with an older standalone model on GitHub). A 2026 wave of small vision-language models appeared: BrailleQwen-2B (Qwen3.5-2B fully fine-tuned on about 277k synthetic English images) and Vision-Braille (an 8B text model that translates Chinese Braille characters, not images). Classic OpenCV dot-finders and a YOLO cell detector (DotNeuralNet) still exist but are mostly student or research code. The text half of the job (dots to words, contractions, many languages) is handled by the mature liblouis translator, so most pipelines are detector plus liblouis. Real-photo robustness, contracted Braille in non-English languages, two-sided pages and mixed print-plus-Braille pages are all open problems. Second pass: the only open, trainable photo-to-Braille detectors found are the brailletools ONNX pair and the 2023 YOLOv8 checkpoints; text-to-Braille translation remains liblouis (now with a Rust port, louis-rs).",
+   "entries": [
+    {
+     "name": "BrailleQwen-2B",
+     "org": "AI4Bharat",
+     "kind": "neural-model",
+     "params": "2.7B (Qwen3.5-2B base incl. vision tower)",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Vision-language model that reads a crop of embossed or printed English Braille (Unified English Braille, Grade 1 and Grade 2) and writes the decoded text. Trained only on synthetic Braille renderings, no real photographs.",
+     "good_at": "Tight crops of signs, labels, page lines and short passages in English UEB; simple to call with one image plus one instruction.",
+     "weak_at": "Large close-ups, flat-print or ghost-dot styles, dense multi-line pages (it can loop), small low-contrast images, rotated or mirrored images, any non-English Braille. It has no confidence score and may write a plausible word when the dots are unreadable.",
+     "people_say": "Almost no third-party reports yet. The card itself warns that its development set influenced the training-data design, so the authors call their own numbers probably optimistic and say real-photo behaviour is inferred, not measured.",
+     "links": {
+      "hf": "https://huggingface.co/ai4bharat/BrailleQwen-2B"
+     },
+     "community_links": [
+      "https://huggingface.co/ai4bharat/BrailleQwen-2B"
+     ]
+    },
+    {
+     "name": "Angelina Braille Reader",
+     "org": "community (Ilya Ovodov)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "phone"
+     ],
+     "licence": "no licence file in the repo; the author runs a free web service and Android app",
+     "released": "2019-07",
+     "status": "maintained",
+     "does": "Optical Braille recognition for photos: finds Braille cells on deformed pages, handles one- or two-sided printouts (recto and verso from one image) and converts to text for many languages. The GitHub copy is a standalone command-line install.",
+     "good_at": "Photos of real Braille book pages, including curved or skewed ones; multi-language alphabets contributed by users (Greek, Latvian, Uzbek and others).",
+     "weak_at": "The standalone model on GitHub is not always the newest one (the hosted service uses the latest); no clear licence; math-mode and mixed-mode transitions are hard.",
+     "people_say": "Issues show contributors adding languages and asking for a text-to-Braille converter. One issue asks for a lighter architecture because the current detector needs GPU servers to be fast, and another notes that leaving math mode is hard to formalise without a language model.",
+     "links": {
+      "repo": "https://github.com/IlyaOvodov/AngelinaReader",
+      "home": "http://angelina-reader.ru"
+     },
+     "community_links": [
+      "https://github.com/IlyaOvodov/AngelinaReader/issues/31",
+      "https://github.com/IlyaOvodov/AngelinaReader/issues/26",
+      "https://github.com/IlyaOvodov/AngelinaReader/issues/45"
+     ]
+    },
+    {
+     "name": "DotNeuralNet",
+     "org": "community (snoop2head)",
+     "kind": "neural-model",
+     "params": "YOLOv5-m class (about 21M)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "Lightweight single-stage YOLO detector for Braille symbols, trained on the Angelina book dataset plus pseudo-labelled natural-scene Braille. Has a Hugging Face Space demo.",
+     "good_at": "Small, fast Braille cell detection that can run on modest hardware; a good starting point to fine-tune.",
+     "weak_at": "Detection only, so you still need your own cell-to-text step; last updated in 2025 and aimed at a research demo.",
+     "people_say": "No community discussion found beyond the demo Space and repo; treat as research-grade.",
+     "links": {
+      "repo": "https://github.com/snoop2head/DotNeuralNet",
+      "home": "https://huggingface.co/spaces/snoop2head/braille-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpticalBrailleRecognition (OpenCV)",
+     "org": "community (antony-jr)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2023",
+     "status": "stale",
+     "does": "Python and OpenCV optical Braille recognition using classic image processing to find dots, with an optional ML step. One of many small non-neural dot-grid readers on GitHub.",
+     "good_at": "Clean, flat, well-lit scans where dots form a regular grid; no GPU and no model download.",
+     "weak_at": "Curved pages, shadows, embossed-on-paper photos and varied dot spacing break grid assumptions.",
+     "people_say": "Seen only in repository listings; no forum feedback found.",
+     "links": {
+      "repo": "https://github.com/antony-jr/OpticalBrailleRecognition"
+     },
+     "community_links": []
+    },
+    {
+     "name": "liblouis",
+     "org": "liblouis project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "LGPL-2.1",
+     "released": "2012",
+     "status": "active",
+     "does": "Open-source Braille translator and back-translator driven by hand-written tables for hundreds of languages and contraction levels. It is the standard second stage after a dot recogniser: dots in, readable text out (and the reverse).",
+     "good_at": "Rule-based, exact Braille code handling (Grade 1 and 2, many languages); bindings for Python, Ruby, WebAssembly, Rust ports and screen readers.",
+     "weak_at": "It does not look at images. Back-translation of ambiguous contracted text can still need context or manual review.",
+     "people_say": "Users describe liblouis as the tool that translates braille in both directions, and one contributor is building a Vietnamese braille table for it. Recent contributions include Biblical Hebrew with Kantelation marks.",
+     "links": {
+      "repo": "https://github.com/liblouis/liblouis",
+      "home": "http://liblouis.io"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=20057567",
+      "https://news.ycombinator.com/item?id=8967834",
+      "https://github.com/liblouis/liblouis/pull/1564"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Vision-Braille-Qwen3-8B",
+     "org": "Vision-Braille authors (Cornell / Peking University)",
+     "kind": "neural-model",
+     "params": "8.2B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu",
+      "amd"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Full fine-tune of Qwen3-8B that translates Chinese Braille characters (the national general Braille scheme) into written Chinese, trained with a four-stage curriculum and released with sentence and passage corpora. It is text to text, not photo OCR.",
+     "good_at": "Chinese Braille to Chinese translation where tone marks matter; many GGUF quants published by a third party, so it fits a 16 GB machine.",
+     "weak_at": "Does not read images; Chinese Braille only; non-commercial licence.",
+     "people_say": "Third-party GGUF quants have more downloads than the original repo, which suggests people are running it locally; I found no forum discussion.",
+     "links": {
+      "hf": "https://huggingface.co/Violet-yo/Vision-Braille-Qwen3-8B",
+      "repo": "https://github.com/AlanYWu/VisionBraille",
+      "home": "https://visionbraille.org"
+     },
+     "community_links": []
+    },
+    {
+     "name": "brailletools (cell detector and cell classifier)",
+     "org": "brailletools (community)",
+     "kind": "neural-model",
+     "params": "YOLOv8n detector plus MobileNetV2 classifier (a few million)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause for weights and scripts; the YOLOv8 detector is tied to Ultralytics (AGPL-3.0) tooling",
+     "released": "2026",
+     "status": "active",
+     "does": "Two small ONNX/PyTorch models: a detector that finds raised dots on the camera-facing side and a classifier that turns six-dot cells into characters, with a brailleocr package and a browser editor that runs the ONNX files.",
+     "good_at": "Photos of embossed pages with a classic detect-then-classify pipeline; runs on CPU and in a browser; ships its own training sets of phone photos.",
+     "weak_at": "Six-dot cells only; some test sets were used in training, so the repo itself says those scores are not valid test results; no language-model correction of output.",
+     "people_say": "No practitioner threads found; the maintainers are candid in the repo that the released models overlap their test data.",
+     "links": {
+      "repo": "https://github.com/brailletools/dataset"
+     },
+     "community_links": [
+      "https://github.com/brailletools/dataset"
+     ]
+    },
+    {
+     "name": "yolov8m-braille (snoop2head)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "YOLOv8m (about 26M)",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "Single YOLOv8 medium checkpoint (52 MB) that detects and classifies Braille letters in images; four public Spaces use it as their backend.",
+     "good_at": "Quick drop-in detector for a demo or baseline.",
+     "weak_at": "Old 2023 checkpoint with no card text; Latin-alphabet Braille only as far as the repo shows; no page-level reading order.",
+     "people_say": "Little discussion found; it mostly appears as the engine of small demo Spaces.",
+     "links": {
+      "hf": "https://huggingface.co/snoop2head/yolov8m-braille"
+     },
+     "community_links": [
+      "https://huggingface.co/snoop2head/yolov8m-braille"
+     ]
+    },
+    {
+     "name": "louis-rs",
+     "org": "liblouis project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "LGPL-2.1-or-later",
+     "released": "2023",
+     "status": "active",
+     "does": "Pure Rust re-implementation of liblouis with Python and C bindings; reads the same translation tables and passes 99.9% of the assertions liblouis passes (beta).",
+     "good_at": "Memory-safe text-to-Braille and back-translation for embossing and screen-reader pipelines; rule tracing.",
+     "weak_at": "Beta; still tracking liblouis parity.",
+     "people_say": "Listed as the translation layer in newer tactile tools such as TACTIL.",
+     "links": {
+      "repo": "https://github.com/liblouis/louis-rs"
+     },
+     "community_links": [
+      "https://github.com/liblouis/louis-rs"
+     ]
+    }
+   ],
+   "watch": [
+    "Hugging Face search 'braille' (sort by recent)",
+    "AI4Bharat on Hugging Face",
+    "github.com/IlyaOvodov/AngelinaReader issues",
+    "liblouis mailing list and GitHub",
+    "BrailleBench and Vision-Braille corpora on Hugging Face"
+   ],
+   "gap": "No open model trained on real Braille photographs; no open photo-to-text model for contracted Braille outside English and Chinese; no confidence scores or uncertainty flags in the VLM-based readers; nothing small and maintained that handles two-sided, curved, or mixed print-plus-Braille pages end to end."
+  },
+  {
+   "name": "Gaze tracking",
+   "does": "Estimates where a person is looking, either as a 3D gaze direction (yaw and pitch) from a face or eye image, or as a point on a screen after calibration, or as a target in a scene.",
+   "uses": [
+    "Hands-free computer control and AAC for people with ALS or motor disability",
+    "Usability and attention research with an ordinary webcam",
+    "Attention-aware apps such as pausing video when you look away",
+    "Driver and classroom attention monitoring",
+    "Robotics and human-robot interaction"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two different jobs share the name. Appearance-based gaze direction models (L2CS-Net, MobileGaze, UniGaze, GazeTR) predict yaw and pitch from a face crop and are small enough for CPU or phone; getting a precise on-screen point needs per-user calibration on top, which webcam libraries such as EyeTrax, GazeFollower and WebGazer do with a regression over eye features or landmarks. Gaze target models such as Gaze-LLE predict what in the scene someone looks at. Classical geometric methods (MediaPipe iris landmarks, dlib pupil finding, OpenCV) remain popular because they are tiny and easy. Licence is the main trap: OpenFace, RT-GENE, GazeFollower and UniGaze are non-commercial, and WebGazer is GPL-3.0 with official maintenance ended in February 2026. Hardware trackers (Tobii, Pupil) still beat webcams for precision. Second pass: most new Hub uploads are conversions of L2CS-Net, MobileGaze or Gaze-LLE (a LiteRT L2CS, Gaze-LLE weights re-hosts); UniFace is the easiest bundle on GitHub; heavy newcomers like GazeAnywhere are gated and non-standard licences.",
+   "entries": [
+    {
+     "name": "L2CS-Net",
+     "org": "Ahmednull (community, academic)",
+     "kind": "neural-model",
+     "params": "about 25M (ResNet-50 backbone)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2022-02",
+     "status": "maintained",
+     "does": "Predicts gaze yaw and pitch from a face image using two classification-style heads per angle. Official PyTorch code; ports exist for LiteRT, OpenVINO and ONNX, and a Gaze360 ResNet-50 checkpoint is the common default.",
+     "good_at": "A solid, widely copied baseline for in-the-wild gaze direction from a face crop; easy to run on a CPU or convert for mobile.",
+     "weak_at": "Gives a direction, not a screen point; you need a face detector in front and your own calibration. The repository has seen no commits since early 2024.",
+     "people_say": "Issues are mostly about training errors on MPIIGaze, why there are 15 MPIIGaze checkpoints, and a confusion over whether the demo swaps yaw and pitch. Many downstream projects (ptgaze, py-feat, LiteRT and OpenVINO ports) reuse it.",
+     "links": {
+      "repo": "https://github.com/Ahmednull/L2CS-Net",
+      "hf": "https://huggingface.co/litert-community/L2CS-Gaze360-LiteRT"
+     },
+     "community_links": [
+      "https://github.com/Ahmednull/L2CS-Net/issues/32",
+      "https://github.com/Ahmednull/L2CS-Net/issues/11"
+     ]
+    },
+    {
+     "name": "MobileGaze",
+     "org": "community (yakhyo)",
+     "kind": "neural-model",
+     "params": "ResNet / MobileNet / MobileOne variants (small)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Real-time gaze estimation with pre-trained ResNet, MobileNet and MobileOne backbones, ONNX export and a webcam demo, built on a face detector from the same author.",
+     "good_at": "Lightweight real-time inference on laptops and edge boxes; actively updated as of late 2026.",
+     "weak_at": "Still direction-only; users report hard-to-reproduce training data prep and slow ONNX paths on Apple Silicon.",
+     "people_say": "Users ask for even lighter models (around 1-2 MB), for ONNX conversion help, and report slow performance on Apple Silicon because ONNX Runtime falls back to CPU.",
+     "links": {
+      "repo": "https://github.com/yakhyo/gaze-estimation"
+     },
+     "community_links": [
+      "https://github.com/yakhyo/gaze-estimation/issues/24",
+      "https://github.com/yakhyo/gaze-estimation/issues/27"
+     ]
+    },
+    {
+     "name": "UniGaze",
+     "org": "University of Tokyo / TU Delft",
+     "kind": "neural-model",
+     "params": "ViT-B / ViT-L / ViT-H (MAE pre-trained)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "ModelGo Attribution-NonCommercial-ResponsibleAI 2.0 (non-commercial)",
+     "released": "2024-11",
+     "status": "active",
+     "does": "Gaze estimation with vision transformers pre-trained by masked autoencoding on large face datasets so it generalises across cameras and people. Offers a pip package, joint-dataset checkpoints and an online demo Space.",
+     "good_at": "Cross-dataset generalisation and clean installation via pip; the base-size model is modest.",
+     "weak_at": "Non-commercial licence; the largest checkpoint is heavy; older timm and torch pins in the install instructions.",
+     "people_say": "A GitHub issue asks the authors to release the pre-trained UniGaze checkpoints on Hugging Face.",
+     "links": {
+      "repo": "https://github.com/ut-vision/UniGaze",
+      "paper": "https://arxiv.org/pdf/2502.02307",
+      "hf": "https://huggingface.co/UniGaze/UniGaze-models"
+     },
+     "community_links": [
+      "https://github.com/ut-vision/UniGaze/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Gaze-LLE",
+     "org": "University of Michigan / Georgia Tech",
+     "kind": "neural-model",
+     "params": "frozen DINOv2 encoder plus small decoder",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-12",
+     "status": "active",
+     "does": "Gaze target estimation: given an image and a person's head box, predicts where in the scene that person is looking, using a frozen large pre-trained image encoder and a light decoder.",
+     "good_at": "Social-scene analysis (who looks at what) with a small trainable part; CVPR 2025 highlight with MIT code.",
+     "weak_at": "Not a screen-point tracker and not meant for live cursor control; the encoder choice sets the memory cost.",
+     "people_say": "No forum threads read; mostly cited from the paper and repo.",
+     "links": {
+      "repo": "https://github.com/fkryan/gazelle",
+      "paper": "https://arxiv.org/abs/2412.09586"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MediaPipe Face Landmarker (iris and blendshapes)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "small TFLite bundle (size not stated on the page)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (MediaPipe code; check the model bundle card)",
+     "released": "2023",
+     "status": "active",
+     "does": "Face mesh with 478 landmarks, 52 blendshape scores (including eyeBlinkLeft and eyeBlinkRight) and an optional head-pose matrix, for Web, Android, iOS, Python and Flutter. Gaze and blink tools build geometry or regressors on top.",
+     "good_at": "Fast, cross-platform front end for webcam eye tracking, blink detection and head pose; the usual first stage in hobby gaze projects.",
+     "weak_at": "It is not a calibrated gaze model; accuracy depends on your own mapping; blendshape left/right is mirrored for selfie input.",
+     "people_say": "Users build cursor-prediction and eye-tracking side projects on MediaPipe face landmarks. Reported friction includes a Python install failure, an ImportError on a Raspberry Pi, and difficulty linking the C++ examples into an existing Visual Studio project.",
+     "links": {
+      "home": "https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker",
+      "repo": "https://github.com/google-ai-edge/mediapipe"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44254276",
+      "https://github.com/google-ai-edge/mediapipe/issues/3130",
+      "https://github.com/google-ai-edge/mediapipe/issues/1162"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "EyeTrax",
+     "org": "community (ck-zhang)",
+     "kind": "library",
+     "params": "n/a (feature extraction plus regression)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Python library for webcam eye tracking: extracts facial features, trains a small model during a calibration step and predicts screen gaze; published on PyPI.",
+     "good_at": "Fast to try: pip install, calibrate, get a screen coordinate; no GPU.",
+     "weak_at": "Per-session calibration; head movement and lighting changes degrade it.",
+     "people_say": "One user asks whether EyeTrax exposes head pose, arguing that combining eye-in-head with head-in-world would improve gaze accuracy. The request is for head pose detection to be added to the API.",
+     "links": {
+      "repo": "https://github.com/ck-zhang/EyeTrax",
+      "home": "https://pypi.org/project/eyetrax/"
+     },
+     "community_links": [
+      "https://github.com/ck-zhang/EyeTrax/issues/19"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "WebGazer.js",
+     "org": "Brown University",
+     "kind": "library",
+     "params": "n/a (JS regression over eye patches)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "GPL-3.0-or-later",
+     "released": "2016-02",
+     "status": "stale",
+     "does": "In-browser webcam eye tracking that learns from clicks and cursor movement. The repo states it is still functional but, as of 24 Feb 2026, official maintenance has ended and updates are not guaranteed.",
+     "good_at": "No install, runs in any web page, long list of research uses.",
+     "weak_at": "Accuracy and speed limits from running regression in JavaScript; maintenance ended; GPL licence.",
+     "people_say": "The author of GazeFilter said on Hacker News that WebGazer did not meet his needs because its computation is entirely in JavaScript and performance was lacking, so he built a replacement.",
+     "links": {
+      "repo": "https://github.com/brownhci/WebGazer",
+      "home": "https://webgazer.cs.brown.edu"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42117064"
+     ]
+    },
+    {
+     "name": "GazeFollower",
+     "org": "community (Gancheng Zhu)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2024-10",
+     "status": "active",
+     "does": "Pythonic webcam eye-tracking library with a newer browser version (GazeFollower2). Aimed at research experiments needing gaze points.",
+     "good_at": "Active development through December 2026 and a browser variant.",
+     "weak_at": "Non-commercial licence.",
+     "people_say": "No forum feedback read.",
+     "links": {
+      "repo": "https://github.com/GanchengZhu/GazeFollower"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenFace 2.2 and 3.0",
+     "org": "Carnegie Mellon MultiComp Lab",
+     "kind": "neural-model",
+     "params": "several models (landmarks, AUs, gaze, emotion)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CMU academic or non-profit non-commercial research licence",
+     "released": "2016",
+     "status": "maintained",
+     "does": "Facial behaviour toolkit that includes landmark detection, head pose, action units and eye-gaze direction. OpenFace 3.0 is the 2025 PyTorch rewrite with RetinaFace detection and emotion recognition.",
+     "good_at": "All-in-one face analysis for research; widely cited baseline.",
+     "weak_at": "Licence forbids commercial use; the 2.2 line has had no commits since mid-2024.",
+     "people_say": "Users report build and integration friction with OpenFace, including a make error on Ubuntu 14.04, trouble loading the Windows binaries into Visual Studio, and porting to ARM. One user asked whether it could run on Android given its memory use.",
+     "links": {
+      "repo": "https://github.com/TadasBaltrusaitis/OpenFace",
+      "paper": "https://arxiv.org/abs/2506.02891"
+     },
+     "community_links": [
+      "https://github.com/TadasBaltrusaitis/OpenFace/issues/1079",
+      "https://github.com/TadasBaltrusaitis/OpenFace/issues/457",
+      "https://github.com/TadasBaltrusaitis/OpenFace/issues/231",
+      "https://github.com/TadasBaltrusaitis/OpenFace/issues/9"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RT-GENE and RT-BENE",
+     "org": "Imperial College Personal Robotics Lab",
+     "kind": "neural-model",
+     "params": "CNN ensembles",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2018-10",
+     "status": "maintained",
+     "does": "Real-time gaze estimation from face and eye images and a separate blink estimator (RT-BENE), with ROS integration and open datasets.",
+     "good_at": "Gaze plus blink in one research package; datasets for training.",
+     "weak_at": "Non-commercial; ROS-oriented setup.",
+     "people_say": "Users have ported RT-BENE to PyTorch and report that RT-GENE standalone works on Windows for the bundled examples. Reported problems include an ImportError when deploying the ROS package to a TIAGo robot and unclear meaning of the gaze and head-pose output values.",
+     "links": {
+      "repo": "https://github.com/Tobias-Fischer/rt_gene"
+     },
+     "community_links": [
+      "https://github.com/Tobias-Fischer/rt_gene/pull/91",
+      "https://github.com/Tobias-Fischer/rt_gene/issues/104",
+      "https://github.com/Tobias-Fischer/rt_gene/issues/115",
+      "https://github.com/Tobias-Fischer/rt_gene/issues/81"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "gaze-estimation-adas-0002 (OpenVINO Open Model Zoo)",
+     "org": "Intel",
+     "kind": "neural-model",
+     "params": "small VGG-like CNN",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-10",
+     "status": "stale",
+     "does": "Takes left-eye crop, right-eye crop and head-pose angles and outputs a 3D gaze vector. The Open Model Zoo is now in maintenance mode as a source of models.",
+     "good_at": "Tiny and fast on Intel CPUs and NPUs; clear input and output definitions.",
+     "weak_at": "Needs separate face, landmark and head-pose models; no longer a growing zoo.",
+     "people_say": "No recent discussion read.",
+     "links": {
+      "repo": "https://github.com/openvinotoolkit/open_model_zoo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GazeTracking (antoinelame)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a (dlib landmarks plus pupil thresholding)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-02",
+     "status": "maintained",
+     "does": "Python library that finds the pupil position and whether eyes are looking left, right, centre or blinking using classic computer vision and face landmarks.",
+     "good_at": "Dead simple and CPU-only; fine for blink and left/right detection demos.",
+     "weak_at": "Coarse; not a calibrated screen-point tracker; lighting sensitive.",
+     "people_say": "A user reports that pupil tracking follows the eyes only when the head moves, and that changing the contour index to -2 left no pupils detected.",
+     "links": {
+      "repo": "https://github.com/antoinelame/GazeTracking"
+     },
+     "community_links": [
+      "https://github.com/antoinelame/GazeTracking/issues/12"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ptgaze (pytorch_mpiigaze_demo)",
+     "org": "community (hysts)",
+     "kind": "library",
+     "params": "ResNet and LeNet-style models",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020-03",
+     "status": "maintained",
+     "does": "Demo package bundling MPIIGaze, MPIIFaceGaze and ETH-XGaze gaze models behind one webcam demo, published on PyPI.",
+     "good_at": "Quick way to compare older gaze models on your own webcam.",
+     "weak_at": "Models are older than UniGaze or L2CS-Gaze360 defaults.",
+     "people_say": "Users get wrong results when projecting ptgaze gaze vectors onto a screen, and one says the 2D gaze vectors are inaccurate after mirror-based calibration. Other reports cover Colab X server errors and inputs limited to .mp4 or .avi.",
+     "links": {
+      "repo": "https://github.com/hysts/pytorch_mpiigaze_demo"
+     },
+     "community_links": [
+      "https://github.com/hysts/pytorch_mpiigaze_demo/issues/11",
+      "https://github.com/hysts/pytorch_mpiigaze_demo/issues/19",
+      "https://github.com/hysts/pytorch_mpiigaze_demo/issues/10",
+      "https://github.com/hysts/pytorch_mpiigaze_demo/issues/28"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GazeInception-Lite",
+     "org": "community (BcantCode)",
+     "kind": "neural-model",
+     "params": "tiny Gated Inception CNN",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "phone",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-04",
+     "status": "active",
+     "does": "TFLite model (float16 and int8) estimating where on a phone screen you are looking, with single-eye and dual-eye variants trained with low-light and glasses augmentation.",
+     "good_at": "Very small phone-ready files.",
+     "weak_at": "Single-author project; accuracy claims are the author's own.",
+     "people_say": "No third-party reports read.",
+     "links": {
+      "hf": "https://huggingface.co/BcantCode/GazeInceptionLite"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qualcomm AI Hub EyeGaze (EyeNet)",
+     "org": "Qualcomm",
+     "kind": "neural-model",
+     "params": "small CNN on 96x160 grayscale eye images",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Pre-exported gaze pitch and yaw model from eye images, optimised for Qualcomm devices, based on the david-wb gaze-estimation EyeNet.",
+     "good_at": "On-device NPU deployment on Snapdragon phones.",
+     "weak_at": "Needs eye crops and a separate face pipeline; Qualcomm-targeted exports.",
+     "people_say": "No forum feedback read.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/EyeGaze"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pupil Core software",
+     "org": "Pupil Labs",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0 (software); hardware is sold separately",
+     "released": "2013-08",
+     "status": "maintained",
+     "does": "Open-source eye-tracking platform in Python and C++ for head-mounted infrared eye cameras: pupil detection, calibration, recording and plugins.",
+     "good_at": "Research-grade, hackable gaze data when you have the hardware.",
+     "weak_at": "Not a webcam solution; needs the headset.",
+     "people_say": "On Hacker News, commenters describe eye trackers like this as research tools used for marketing, vehicle and sport studies, with price noted as a barrier.",
+     "links": {
+      "repo": "https://github.com/pupil-labs/pupil",
+      "home": "https://pupil-labs.com"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=29171416"
+     ]
+    },
+    {
+     "name": "OptiKey",
+     "org": "community (OptiKey project)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2014-07",
+     "status": "maintained",
+     "does": "Free on-screen keyboard and computer-control app for people with motor neuron disease, designed to be driven by an eye tracker.",
+     "good_at": "A real assistive end user for gaze input on Windows; works with low-cost trackers.",
+     "weak_at": "Windows-focused; needs a tracker or mouse substitute, it does not estimate gaze itself.",
+     "people_say": "A Hacker News post introduced it as free, open-source eye-tracking software for ALS users; it remains the usual open target app for gaze input.",
+     "links": {
+      "repo": "https://github.com/OptiKey/OptiKey",
+      "home": "http://www.optikey.org"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=10200016"
+     ]
+    },
+    {
+     "name": "UniFace",
+     "org": "yakhyo (community)",
+     "kind": "library",
+     "params": "bundles MobileGaze ResNet-18/34/50, MobileNetV2, MobileOne-S0",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT code (some pretrained weights carry other terms; check the licence page)",
+     "released": "2025",
+     "status": "active",
+     "does": "Python face-analysis library on ONNX Runtime covering detection, landmarks, recognition, gaze, attributes and anti-spoofing in one install; gaze uses the MobileGaze models.",
+     "good_at": "One pip install gives face boxes plus gaze direction on CPU, Apple Silicon or CUDA.",
+     "weak_at": "Gaze is one of 15 tasks and gets less attention than detection and recognition; weights download on first use.",
+     "people_say": "Most-starred active repo under the GitHub gaze-estimation topic page I read.",
+     "links": {
+      "repo": "https://github.com/yakhyo/uniface"
+     },
+     "community_links": [
+      "https://github.com/topics/gaze-estimation"
+     ]
+    },
+    {
+     "name": "L2CS-Gaze360 LiteRT (litert-community)",
+     "org": "litert-community",
+     "kind": "neural-model",
+     "params": "L2CS ResNet fp16",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone",
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-06",
+     "status": "active",
+     "does": "48 MB fp16 TFLite conversion of L2CS-Net trained on Gaze360, tagged for Android and GPU delegates.",
+     "good_at": "On-phone gaze direction from a face crop without PyTorch.",
+     "weak_at": "Needs an external face detector and crop; no model card prose.",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/L2CS-Gaze360-LiteRT"
+     },
+     "community_links": [
+      "https://huggingface.co/litert-community/L2CS-Gaze360-LiteRT"
+     ]
+    },
+    {
+     "name": "GazeAnywhere",
+     "org": "IrohXu",
+     "kind": "neural-model",
+     "params": "889M (F32 weights, 7.1 GB; fp16 about 3.6 GB)",
+     "footprint_gb": 3.6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "custom \"gazeanywhere\" licence (gated; read the LICENSE file)",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Large gaze-estimation backbone with custom Transformers code aimed at generalising across datasets.",
+     "good_at": "Cross-dataset gaze features for research.",
+     "weak_at": "Gated download, custom licence, heavy for a gaze model; card has no prose.",
+     "people_say": "Only 4 likes and 15 downloads at time of reading, so little real-world feedback.",
+     "links": {
+      "hf": "https://huggingface.co/IrohXu/GazeAnywhere"
+     },
+     "community_links": [
+      "https://huggingface.co/IrohXu/GazeAnywhere"
+     ]
+    },
+    {
+     "name": "GazeMoE",
+     "org": "zdai257",
+     "kind": "neural-model",
+     "params": "DINOv2-large backbone plus small mixture-of-experts head (14.6 MB checkpoint)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Gaze-target estimation head (where in the scene a person looks) trained on GazeFollow on top of frozen DINOv2-large; cites arXiv 2603.06256.",
+     "good_at": "Scene-level gaze targets; checkpoint itself is tiny.",
+     "weak_at": "Needs the DINOv2-large backbone downloaded separately; almost no usage reports.",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/zdai257/GazeMoE"
+     },
+     "community_links": [
+      "https://huggingface.co/zdai257/GazeMoE"
+     ]
+    }
+   ],
+   "watch": [
+    "github.com/cvlab-uob/Awesome-Gaze-Estimation",
+    "GazeHub (yihuacheng) and gaze datasets: Gaze360, ETH-XGaze, MPIIFaceGaze",
+    "ut-vision (UniGaze) and Pupil Labs repos",
+    "Google AI Edge MediaPipe releases",
+    "r/EyeTracking and r/ALS accessibility threads"
+   ],
+   "gap": "No permissively licensed, maintained, screen-point webcam gaze model that works without per-user calibration; most strong gaze models are non-commercial. Browser tracking lost its main maintained library (WebGazer) in 2026."
+  },
+  {
+   "name": "Sign language recognition and translation",
+   "does": "Recognises signs (letters, isolated words, continuous signing) from video or body-and-hand keypoints, and translates signed language to text, or text to sign.",
+   "uses": [
+    "Fingerspelling input and learning apps",
+    "Captioning for signed video",
+    "Deaf-hearing communication aids (with caveats)",
+    "Research on sign language processing"
+   ],
+   "maturity": "early",
+   "state_of_play": "Isolated-sign and fingerspelling recognition are practical on small models: MediaPipe landmarks feed a compact network (the Kaggle ASL Signs and Fingerspelling winners are tiny TFLite models), or an image classifier handles static alphabet letters. Continuous sign-to-text translation is research: Uni-Sign (pose plus RGB, language-model based) and Meta's SSVP-SLT release code and weights but under non-commercial licences, and the Google systems in the news (SignGemma, and the 2026 SL2T model behind Pixel dictation) are not available as downloadable weights - the SL2T blog says pose points are sent to a server, and the HF id for SignGemma returned HTTP 401 when probed. Text-to-sign production is handled by community pipelines such as sign.mt. Deaf community members on Hacker News stress that fingerspelling is not sign language, that non-manual markers (face, body) carry grammar, and that tech built without Deaf input tends to miss real needs.",
+   "entries": [
+    {
+     "name": "Uni-Sign",
+     "org": "USTC (Zecheng Li et al.)",
+     "kind": "neural-model",
+     "params": "not stated on the card",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2025-02",
+     "status": "active",
+     "does": "Unified sign language understanding model (ICLR 2025) pretrained on the large CSL-News corpus; weights on Hugging Face include pose-only checkpoints for How2Sign and OpenASL, and a lighter pose-extraction and online-inference demo was added in 2025.",
+     "good_at": "Gloss-free sign-to-text translation research for Chinese and American Sign Language; pose-only variants avoid heavy RGB processing.",
+     "weak_at": "Non-commercial; research code, not a polished app; sign languages beyond CSL and ASL are not covered.",
+     "people_say": "No forum threads read; cited as a leading open research baseline in the sign-processing community lists.",
+     "links": {
+      "repo": "https://github.com/ZechengLi19/Uni-Sign",
+      "hf": "https://huggingface.co/ZechengLi19/Uni-Sign",
+      "paper": "https://arxiv.org/abs/2501.15187"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SSVP-SLT",
+     "org": "Meta AI (FAIR)",
+     "kind": "neural-model",
+     "params": "MAE video encoder plus translation head",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Self-supervised masked-autoencoder video pre-training on anonymised, unannotated signing video, then gloss-free sign-to-text translation. Released with the DailyMoth-70h dataset.",
+     "good_at": "Privacy-aware pre-training idea and reproducible research code.",
+     "weak_at": "Research code and non-commercial terms; heavy video training.",
+     "people_say": "No forum feedback read.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/ssvp_slt",
+      "paper": "https://arxiv.org/abs/2402.09611"
+     },
+     "community_links": []
+    },
+    {
+     "name": "sign.mt (sign/translate)",
+     "org": "community (Amit Moryossef)",
+     "kind": "tool-app",
+     "params": "pipeline of several small models",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser",
+      "phone"
+     ],
+     "licence": "open source (GitHub shows no SPDX id; check the repo LICENSE)",
+     "released": "2021-02",
+     "status": "active",
+     "does": "Open web app for real-time sign language translation in both directions: spoken text to SignWriting to pose sequence to skeleton, 3D avatar or generated video, and signed video to SignWriting to spoken text.",
+     "good_at": "The most complete open end-to-end stack for sign translation experiments; a wiki documents the design.",
+     "weak_at": "Quality varies by language; it is a project in progress and not a finished translator.",
+     "people_say": "Referenced by builders and researchers as the main open translation app; several of its component models live on the sign organisation on Hugging Face.",
+     "links": {
+      "repo": "https://github.com/sign/translate",
+      "home": "https://rylo.com/sign/translate"
+     },
+     "community_links": []
+    },
+    {
+     "name": "spoken-to-signed-translation",
+     "org": "sign-language-processing (community)",
+     "kind": "library",
+     "params": "pipeline",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2023-05",
+     "status": "active",
+     "does": "Text-to-gloss-to-pose-to-video pipeline for spoken to signed language with demos for Swiss German Sign Language, French Sign Language of Switzerland and others, hosted on sign.mt.",
+     "good_at": "Rule- and lexicon-based sign production for supported languages.",
+     "weak_at": "Gloss-based output is limited and not natural fluent signing.",
+     "people_say": "No forum threads read.",
+     "links": {
+      "repo": "https://github.com/sign-language-processing/spoken-to-signed-translation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pose-format",
+     "org": "sign-language-processing (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2020-02",
+     "status": "active",
+     "does": "Toolkit and file format (.pose) with Python and JavaScript readers and writers for storing, viewing and augmenting body, hand and face keypoints in sign language research.",
+     "good_at": "Standard glue for pose-based sign pipelines.",
+     "weak_at": "A format and tools, not a recogniser.",
+     "people_say": "Contributors extend the pose-format toolkit with converters and batch options, including loading AlphaPose WholeBody JSON, recursive video-to-pose conversion and multiprocessing.",
+     "links": {
+      "repo": "https://github.com/sign-language-processing/pose",
+      "home": "https://pose-format.readthedocs.io/en/latest/"
+     },
+     "community_links": [
+      "https://github.com/sign-language-processing/pose/pull/191",
+      "https://github.com/sign-language-processing/pose/pull/126",
+      "https://github.com/sign-language-processing/pose/pull/130"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MediaPipe Hand, Pose and Holistic landmarkers",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "small TFLite models",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "On-device hand, pose and face keypoint extractors that nearly all small sign recognisers use as input. Google's own 2026 SL2T blog says an on-device MediaPipe Holistic stage sends pose points to a server.",
+     "good_at": "Running live on a phone or browser; privacy-friendly (only landmarks leave the model).",
+     "weak_at": "Landmarks drop facial and finger detail; fast two-hand interactions can be lost.",
+     "people_say": "A 2019 Hacker News post on MediaPipe hand tracking drew hundreds of upvotes as the starting point for sign demos.",
+     "links": {
+      "repo": "https://github.com/google-ai-edge/mediapipe",
+      "home": "https://ai.google.dev/edge/mediapipe"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=20743575",
+      "https://news.ycombinator.com/item?id=49282676"
+     ]
+    },
+    {
+     "name": "Kaggle ASL Signs 1st-place model (TFLite)",
+     "org": "community (hoyso48, hosted by the sign org)",
+     "kind": "neural-model",
+     "params": "small landmark transformer-CNN (TFLite)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "phone",
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "stale",
+     "does": "Winning landmark-based isolated sign recogniser from the Google ASL Signs competition, packaged as a TFLite file with its sign vocabulary map.",
+     "good_at": "Very small, runs on a phone; good for isolated signs from MediaPipe landmarks.",
+     "weak_at": "Closed vocabulary from the competition; not continuous signing.",
+     "people_say": "No forum threads read; used as a ready-made baseline.",
+     "links": {
+      "hf": "https://huggingface.co/sign/kaggle-asl-signs-1st-place"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ASL Fingerspelling Recognition 2nd-place solution",
+     "org": "community (hoyso48)",
+     "kind": "neural-model",
+     "params": "roughly 11-12 MB models per the README table",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "phone",
+      "cpu"
+     ],
+     "licence": "no licence stated",
+     "released": "2023-09",
+     "status": "stale",
+     "does": "Competition solution that reads fingerspelled phrases from landmark sequences with CTC and attention decoding variants; the README lists speed and size tradeoffs between greedy CTC and joint decoding.",
+     "good_at": "Small, fast phrase-level fingerspelling.",
+     "weak_at": "Competition code without a licence; fingerspelling only.",
+     "people_say": "No forum threads read.",
+     "links": {
+      "repo": "https://github.com/hoyso48/Google---American-Sign-Language-Fingerspelling-Recognition-2nd-place-solution"
+     },
+     "community_links": []
+    },
+    {
+     "name": "hand-wave",
+     "org": "community (aadisang)",
+     "kind": "neural-model",
+     "params": "CNN plus GRU temporal encoder with CTC and KenLM",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "phone",
+      "browser",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Fingerspelling to speech for web and iOS (including Meta smart glasses), trained on Google's FSboard dataset with a language model to fix spelling.",
+     "good_at": "A concrete small-model fingerspelling pipeline with decoding.",
+     "weak_at": "Fingerspelling is only a small part of sign language; inference service setup uses a cloud runner in the repo.",
+     "people_say": "On Hacker News, signers pointed out that fingerspelling is not sign language, that facial expression and classifiers carry grammar, and that tech for the disability community is often invented without understanding needs; the author replied that full translation lacks resources.",
+     "links": {
+      "repo": "https://github.com/aadisang/hand-wave",
+      "home": "https://handwave.sh"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49175774"
+     ]
+    },
+    {
+     "name": "Alphabet-Sign-Language-Detection",
+     "org": "community (prithivMLmods)",
+     "kind": "neural-model",
+     "params": "93M (SigLIP2 base)",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "SigLIP2-based image classifier for static ASL alphabet letters; one of many Hugging Face alphabet classifiers (Hindi, Marathi, Arabic variants also exist).",
+     "good_at": "Static hand-shape letters on clean images.",
+     "weak_at": "Motion letters (J, Z), signing in context and real-world backgrounds.",
+     "people_say": "The most-liked sign classifier on the Hub, but it is an alphabet demo; no forum threads read.",
+     "links": {
+      "hf": "https://huggingface.co/prithivMLmods/Alphabet-Sign-Language-Detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ASL YOLO detectors",
+     "org": "community (atalaydenknalbant)",
+     "kind": "neural-model",
+     "params": "YOLO v8-v11 nano to extra-large",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Ultralytics YOLO models trained on three datasets to detect ASL letters A to Y (J and Z excluded because they involve motion).",
+     "good_at": "Real-time letter detection from a webcam.",
+     "weak_at": "Alphabet only; GPL licence inherited from the toolchain.",
+     "people_say": "No forum feedback read.",
+     "links": {
+      "hf": "https://huggingface.co/atalaydenknalbant/asl-yolo-models"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "sign-language-translator (Python library)",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-04",
+     "status": "stale",
+     "does": "Python library and framework for building custom text-to-sign and sign-to-text translators, with a focus on Pakistani sign language; on PyPI.",
+     "good_at": "A framework for languages with little tooling.",
+     "weak_at": "Last commit in late 2024; small vocabularies.",
+     "people_say": "No forum feedback read.",
+     "links": {
+      "repo": "https://github.com/sign-language-translator/sign-language-translator",
+      "home": "https://pypi.org/project/sign-language-translator/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Community VideoMAE and gloss-to-text fine-tunes",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "VideoMAE-base (86M) fine-tunes; small T5 and 270M Gemma gloss-to-text models",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "varies by repo; check each card",
+     "released": "2025",
+     "status": "active",
+     "does": "A long tail of Hugging Face fine-tunes: VideoMAE and X-CLIP classifiers for isolated signs (Vietnamese, Indian, Arabic) and small language models that turn gloss sequences into English, for example a Gemma-3-270M gloss-to-text GGUF.",
+     "good_at": "Starting points for a specific local sign language and vocabulary.",
+     "weak_at": "Mostly student projects with small datasets; no reliable evaluation.",
+     "people_say": "Download counts are in the tens to hundreds; these are experiments rather than maintained tools.",
+     "links": {
+      "hf": "https://huggingface.co/star092304/vi-sign-language-videomae-base"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/sign-language-processing (awesome list and sign.mt)",
+    "github.com/VIPL-SLP/Awesome-Sign-Language-Processing",
+    "Kaggle ASL Signs and ASL Fingerspelling competition pages",
+    "Google DeepMind sign language blog posts",
+    "SLTAT, SLRTP and LREC sign-language workshops"
+   ],
+   "gap": "No downloadable open weights from Google for SignGemma or SL2T (the HF id returned HTTP 401, and the SL2T blog says translation runs on a server). No open, commercially licensed continuous sign-to-text model that fits on a phone; most strong models are non-commercial; almost everything is ASL or CSL."
+  },
+  {
+   "name": "Optical music recognition (sheet music to MusicXML)",
+   "does": "Reads an image of a printed (or handwritten) score and outputs machine-readable notation such as MusicXML, MEI, ABC or Humdrum kern.",
+   "uses": [
+    "Digitising a PDF or phone photo of a score into an editor",
+    "Practice and play-along apps",
+    "Archive and library digitisation",
+    "Converting lead sheets into MIDI"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Audiveris, a rule-based Java engine, is still the practical open workhorse and every neural paper compares against it. For photos, oemer and homr (oemer-style segmentation plus a TrOMR-style transformer) are the common Python options. The big change in 2025-2026 is end-to-end transformers that read a whole system or page at once: Sheet Music Transformer (11M parameters), LEGATO and LEGATO-2, Transcoda, page-omr, Clarity-OMR and Zeus, with rokot-omr-2b (a Qwen3-VL-2B fine-tune) for system-level reading. Many of these are trained on synthetic scores rendered by Verovio or MuseScore and distribute as safetensors or GGUF, but several carry non-commercial or gated licences. Handwritten music, orchestral scores with many staves and non-Western notation remain open problems, and a June 2026 paper notes there is no open training dataset of Common Western Music Notation manuscript images.",
+   "entries": [
+    {
+     "name": "Audiveris",
+     "org": "Audiveris community",
+     "kind": "classical-method",
+     "params": "n/a (rules plus classifiers)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2016",
+     "status": "active",
+     "does": "Latest-generation open-source OMR engine in Java: reads scanned scores and exports MusicXML, with a GUI for manual correction. Installers bundle a Java runtime for Windows, Linux and macOS.",
+     "good_at": "Clean printed scans and PDFs, with full manual correction tools; no GPU.",
+     "weak_at": "Struggles with photos and skewed pages without preprocessing, drum notation, implicit tuplets and unusual layouts; beware imitator websites on the .com and .net domains (the README warns about them).",
+     "people_say": "Issues show users asking for drum-notation support (hundreds of comments), help with complicated rhythms such as implicit tuplets, and faster manual correction tools; it is the benchmark every newer tool compares against.",
+     "links": {
+      "repo": "https://github.com/Audiveris/audiveris",
+      "home": "https://audiveris.github.io/audiveris"
+     },
+     "community_links": [
+      "https://github.com/Audiveris/audiveris/issues/33",
+      "https://github.com/Audiveris/audiveris/issues/279"
+     ]
+    },
+    {
+     "name": "oemer",
+     "org": "community (BreezeWhite)",
+     "kind": "neural-model",
+     "params": "two U-Nets plus SVM classifiers",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021-11",
+     "status": "stale",
+     "does": "End-to-end OMR for phone-taken photos: two U-Nets (staff lines versus symbols, symbol types) and SVMs, outputting MusicXML. Trained on CvcMuscima-Distortions and DeepScores-extended.",
+     "good_at": "Skewed phone photos of simple printed music; pip install and Colab notebook.",
+     "weak_at": "Last release activity was April 2025; recurring numpy and edge-case errors, missing system breaks, limited polyphony.",
+     "people_say": "Issues include 'numpy has no attribute int' crashes and MusicXML missing system-break elements on a phone photo of a cello piece; its segmentation models were reused by homr.",
+     "links": {
+      "repo": "https://github.com/BreezeWhite/oemer",
+      "home": "https://breezewhite.github.io/oemer/"
+     },
+     "community_links": [
+      "https://github.com/BreezeWhite/oemer/issues/42",
+      "https://github.com/BreezeWhite/oemer/issues/15"
+     ]
+    },
+    {
+     "name": "homr",
+     "org": "community (liebharc)",
+     "kind": "neural-model",
+     "params": "UNet segmentation plus TrOMR-style transformer",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "AGPL-3.0 (see LICENSE_FAQ for training-data terms)",
+     "released": "2024-05",
+     "status": "active",
+     "does": "Turns camera photos or PDFs of sheet music into MusicXML: oemer-derived segmentation, per-staff dewarping, then a transformer based on Polyphonic-TrOMR. Runs on CPU, CUDA or ROCm; has an online demo and a desktop GUI.",
+     "good_at": "Phone photos of printed scores with the staff-by-staff transformer; very actively developed through late 2026.",
+     "weak_at": "Symbols such as octave lines, octave clefs, beams and glissandos are not covered; slurs were historically weak; AGPL licence.",
+     "people_say": "The community added ONNX inference and an AMD GPU Dockerfile; pull requests discuss improving slur handling and swapping in ConvNeXt.",
+     "links": {
+      "repo": "https://github.com/liebharc/homr",
+      "home": "https://homr.site"
+     },
+     "community_links": [
+      "https://github.com/liebharc/homr/issues/108",
+      "https://github.com/liebharc/homr/pull/86"
+     ]
+    },
+    {
+     "name": "Polyphonic-TrOMR",
+     "org": "NetEase",
+     "kind": "neural-model",
+     "params": "transformer encoder-decoder",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-10",
+     "status": "stale",
+     "does": "Transformer-based polyphonic OMR (TrOMR) code used in the paper; inference code was released, training code promised later. It underlies homr and a GGUF conversion.",
+     "good_at": "Per-staff polyphonic recognition of printed music; permissive licence on the code.",
+     "weak_at": "No commits since January 2023; training code never fully released.",
+     "people_say": "Seen mostly as an ancestor of homr.",
+     "links": {
+      "repo": "https://github.com/NetEase/Polyphonic-TrOMR"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sheet Music Transformer (SMT and SMT++)",
+     "org": "PRAIG, University of Alicante",
+     "kind": "neural-model",
+     "params": "about 11M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-01",
+     "status": "active",
+     "does": "Autoregressive end-to-end OMR beyond monophonic music: transcribes pianoform full pages (grand staff) without separate staff detection. Checkpoints for grandstaff, camera-degraded and full-page variants are on Hugging Face.",
+     "good_at": "Tiny model, MIT licence, strong research lineage for pianoform pages.",
+     "weak_at": "Trained mostly on synthetic and pianoform data; not for orchestral scores.",
+     "people_say": "A user loading the camera-grandstaff checkpoint got a warning that several decoder layers were newly initialised rather than loaded from the checkpoint, and the model did not work for them.",
+     "links": {
+      "repo": "https://github.com/antoniorv6/SMT",
+      "hf": "https://huggingface.co/PRAIG/smt-fp-grandstaff",
+      "paper": "https://arxiv.org/pdf/2405.12105v4"
+     },
+     "community_links": [
+      "https://github.com/antoniorv6/SMT/issues/26"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LEGATO-2",
+     "org": "guang-yang",
+     "kind": "neural-model",
+     "params": "0.95B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Llama 3.2 Community License for the weights, AGPL-3.0 for the YOLO segmenter; repo is gated",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Full-page OMR: a YOLO line detector finds systems and a transcriber reads each one in order, using the ABC already produced as context. Outputs ABC notation.",
+     "good_at": "Full pages with context from earlier systems; part of a model family that includes a tiny MIT variant.",
+     "weak_at": "Gated access and mixed licences; card has no limitations section; ABC rather than MusicXML directly.",
+     "people_say": "One commenter groups LEGATO 2 with a few small open sheet-music models and argues that a custom small model is a better fit for a narrow task than a general LLM.",
+     "links": {
+      "hf": "https://huggingface.co/guang-yang/legato-2",
+      "paper": "https://arxiv.org/pdf/2607.05769"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50170236"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LEGATO-small",
+     "org": "guang-yang",
+     "kind": "neural-model",
+     "params": "10.9M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (gated repo)",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Small LEGATO variant reading sheet music to ABC notation.",
+     "good_at": "Tiny and permissively licensed.",
+     "weak_at": "Gated repo; the larger family members are stronger.",
+     "people_say": "No forum feedback read.",
+     "links": {
+      "hf": "https://huggingface.co/guang-yang/legato-small"
+     },
+     "community_links": []
+    },
+    {
+     "name": "rokot-omr-2b",
+     "org": "RokoTMIDI",
+     "kind": "neural-model",
+     "params": "2.1B (Qwen3-VL-2B full fine-tune)",
+     "footprint_gb": 2.6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial; commercial licences sold separately)",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Reads one cropped system of printed music (single staff or grand staff, up to two voices per staff) and writes rokot-ABC, a canonical ABC profile that converts to MusicXML. Handles chord symbols, lyrics with several verses, repeats, ties and grace notes. GGUF Q8_0 plus a vision projector run in LM Studio or llama.cpp.",
+     "good_at": "Lead sheets and piano music with chord symbols and lyrics, easy local serving.",
+     "weak_at": "One system at a time (you need your own page segmentation), no orchestral multi-part scores, no percussion or TAB, handwriting not yet supported; the authors say 4-bit quantisation hurt output so only Q8_0 and f16 are published.",
+     "people_say": "Third-party GGUF quants exist and it is the most-downloaded recent VLM-style OMR model on the Hub; I found no independent forum reports.",
+     "links": {
+      "hf": "https://huggingface.co/rokotmidi/rokot-omr-2b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Transcoda (59M zero-shot and v2.1)",
+     "org": "btrkeks",
+     "kind": "neural-model",
+     "params": "59M (v1), 108M (v2.1)",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "v1: CC-BY-4.0 on the main repo, while the GGUF conversion flags non-commercial because the encoder came from ConvNeXt V2 ImageNet weights; v2.1: CC-BY-NC-4.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "ConvNeXt V2 Tiny encoder plus transformer decoder that turns full-page printed scores into Humdrum **kern, trained only on synthetic pages from PDMX, GrandStaff and KernScores.",
+     "good_at": "Compact page-level reading trained without any real scans; works on historical scans in the author's tests.",
+     "weak_at": "Ties, slurs, articulations, dynamics, lyrics and repeat structures are omitted; piano and Chopin-heavy training set; the licence story is confusing.",
+     "people_say": "One commenter lists Transcoda among small open OMR models, next to LEGATO 2 and SMT++, and argues that a custom small model is a better fit for a narrow task than a general LLM.",
+     "links": {
+      "hf": "https://huggingface.co/btrkeks/transcoda-59M-zeroshot-v1"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50170236"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "page-omr",
+     "org": "community (Tobias Hornbogen)",
+     "kind": "neural-model",
+     "params": "184M (DINOv2-base encoder plus 12-layer decoder)",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Full-page OMR model from the paper 'Measure for Measure' (ISMIR 2026) trained on a heavily randomised render set built from PDMX; transcribes pages to kern or ABC. Code, training and evaluation pipeline are open.",
+     "good_at": "Full-page reading with MIT code and weights.",
+     "weak_at": "Very new, tiny community, research pipeline.",
+     "people_say": "No forum threads read; the README compares itself with LEGATO.",
+     "links": {
+      "repo": "https://github.com/tobiashornbogen/page-omr",
+      "hf": "https://huggingface.co/tobiashornbogen/page-omr-a1-kern"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Clarity-OMR",
+     "org": "community (clquwu)",
+     "kind": "neural-model",
+     "params": "167M (DaViT base) plus a YOLO staff detector",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-SA-4.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Image-to-MusicXML model that the author compared with Audiveris on a set of piano pieces (The Entertainer, Moonlight Sonata third movement, La Campanella and others) using mir_eval.",
+     "good_at": "Piano repertoire; ships a staff detector with the model.",
+     "weak_at": "Single-author evaluation on public MuseScore pieces.",
+     "people_say": "No independent reports read.",
+     "links": {
+      "hf": "https://huggingface.co/clquwu/Clarity-OMR"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Zeus and LMX (OmniOMR)",
+     "org": "OmniOMR / OMR-Research",
+     "kind": "neural-model",
+     "params": "pianoform stave and grandstaff reader",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Zeus is a Python package with CLI and API for reading staves and grandstaves; LMX is a MusicXML tokenisation package. They are the refactored successors of the OLiMPiC ICDAR 2024 pianoform OMR code.",
+     "good_at": "Clean, trainable research baseline for pianoform OMR with standard MusicXML tokens.",
+     "weak_at": "Research packages with tiny user bases.",
+     "people_say": "The OLiMPiC repo points users to Zeus and LMX for training and inference.",
+     "links": {
+      "repo": "https://github.com/OmniOMR/zeus"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "omr_transformer (handwritten and whiteboard)",
+     "org": "Flova (University of Hamburg robotics students)",
+     "kind": "neural-model",
+     "params": "about 143M (Donut Swin encoder)",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "Donut-based image-to-text model that predicts simple monophonic notes in LilyPond format from artificial, handwritten and whiteboard images (built for a marimba-playing robot).",
+     "good_at": "The one permissively licensed end-to-end model for handwritten simple notes; GGUF builds in Q4_K exist.",
+     "weak_at": "Monophonic simple notes only, not full scores.",
+     "people_say": "No forum threads read.",
+     "links": {
+      "hf": "https://huggingface.co/Flova/omr_transformer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sheet Music Scanner (Finder and Reader)",
+     "org": "community (gregology)",
+     "kind": "neural-model",
+     "params": "7.8M total (U-Net finder plus CTC transformer reader)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Two small Core ML networks for single-instrument pages: a U-Net finds each staff in a phone photo, a CTC transformer reads each straightened staff. Trained only on pages rendered in Blender from music with known scores.",
+     "good_at": "Fully on-device iPhone and iPad reading with no server; the author says it reads real iPhone photos better than its synthetic test set.",
+     "weak_at": "Single-instrument pages; the author is a non-musician asking for pointers; Apple-only packaging.",
+     "people_say": "Interesting example of the synthetic-only training trend; no outside reports.",
+     "links": {
+      "hf": "https://huggingface.co/gregology/sheet-music-scanner"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NoteLite",
+     "org": "community (Lucas0623z)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Open-source desktop (with Apple clients) app that turns sheet-music PDFs and images into MusicXML and MIDI, lets you refine the score and practise with MIDI or microphone feedback.",
+     "good_at": "A polished end-user wrapper around OMR with practice features.",
+     "weak_at": "Which recogniser it uses internally was not confirmed in this pass.",
+     "people_say": "One of the more starred new OMR apps; no outside forum read.",
+     "links": {
+      "repo": "https://github.com/Lucas0623z/NoteLite"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CrispEmbed OMR GGUF set (SMT, TrOMR, Transcoda, Flova)",
+     "org": "community (CrispStrobe)",
+     "kind": "library",
+     "params": "ggml conversions of several OMR models",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "per-model; each GGUF card restates the upstream licence",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Single C++ ggml binary that runs OCR, embedding and several OMR models (SMT, Polyphonic-TrOMR, Transcoda, the Flova handwritten model) without Python or ONNX, with GGUF conversions on Hugging Face.",
+     "good_at": "Dependency-light deployment on CPU, Metal, CUDA or Vulkan.",
+     "weak_at": "Conversion layer by one maintainer; licences differ per model.",
+     "people_say": "Users report the CrispEmbed binary failing on some setups: the server exits with code 127 on Linux, and got-ocr2 and DBNet abort on macOS Metal. A later release made the PP-OCRv6 pipeline slower on the CPU and Metal path, and a user found that --ocr-prompt does not change the output.",
+     "links": {
+      "repo": "https://github.com/CrispStrobe/CrispEmbed",
+      "hf": "https://huggingface.co/cstr/smt-grandstaff-GGUF"
+     },
+     "community_links": [
+      "https://github.com/CrispStrobe/CrispEmbed/issues/42",
+      "https://github.com/CrispStrobe/CrispEmbed/issues/25",
+      "https://github.com/CrispStrobe/CrispEmbed/issues/45",
+      "https://github.com/CrispStrobe/CrispEmbed/issues/56"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Moonlight (TensorFlow)",
+     "org": "Google (TensorFlow)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-04",
+     "status": "superseded",
+     "does": "Experimental TensorFlow OMR engine that read PNG scores and wrote MusicXML. The repository is archived.",
+     "good_at": "Historical reference.",
+     "weak_at": "Archived since 2022 and superseded by everything above.",
+     "people_say": "Listed in OMR surveys as an early deep-learning engine.",
+     "links": {
+      "repo": "https://github.com/tensorflow/moonlight"
+     },
+     "community_links": []
+    },
+    {
+     "name": "copisteria (copista)",
+     "org": "KobiMusic",
+     "kind": "neural-model",
+     "params": "copista-28m (28.7M detector, 30.7M with evidence model) and copista-2m (about 4M)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 code (weights hosted on Hugging Face, licence not stated in the README)",
+     "released": "2026",
+     "status": "active",
+     "does": "Printed-score reader: a 270-class symbol detector plus a 2M evidence transformer that corrects readings in context, outputting MusicXML, a JSON trace and a Verovio HTML viewer.",
+     "good_at": "Small enough for CPU; good transparency (per-symbol reading log); handles string-quartet scans better than piano.",
+     "weak_at": "Unmarked triplets read as plain notes; text relies on a separate OCR; weaker on dense piano pages; the README admits a human-unreadable page stays unreadable.",
+     "people_say": "Only the repo README read; no community threads found.",
+     "links": {
+      "repo": "https://github.com/kobimusic/copisteria"
+     },
+     "community_links": [
+      "https://github.com/topics/optical-music-recognition"
+     ]
+    },
+    {
+     "name": "Andromr",
+     "org": "aicelen",
+     "kind": "tool-app",
+     "params": "homr engine on LiteRT and ONNX Runtime",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Android app that runs the homr OMR models on the phone and exports MusicXML; nothing leaves the device.",
+     "good_at": "Scan and convert on a phone; multi-page PDFs.",
+     "weak_at": "About 30 seconds per page on recent phones; app must stay in the foreground; quality equals homr.",
+     "people_say": "No threads found.",
+     "links": {
+      "repo": "https://github.com/aicelen/Andromr"
+     },
+     "community_links": [
+      "https://github.com/aicelen/Andromr"
+     ]
+    }
+   ],
+   "watch": [
+    "omr-research.github.io (bibliography)",
+    "ISMIR, ICDAR-MusicOMR and the Reading Music Systems workshop",
+    "huggingface.co tag optical-music-recognition",
+    "github.com/OMR-Research",
+    "PRAIG (Alicante) and CVC (Barcelona) OMR groups",
+    "Audiveris GitHub discussions"
+   ],
+   "gap": "No open model for handwritten full scores, orchestral scores with many parts, or non-Western notation; no high-quality open benchmark corpus and no open real-scan CWMN manuscript dataset; most newest models are non-commercial or gated; no tool produces clean MusicXML without human correction on hard pages."
+  },
+  {
+   "name": "Chord recognition",
+   "does": "Estimates the chord progression (root, quality and sometimes bass note) of a recording over time.",
+   "uses": [
+    "Learning songs and making chord charts",
+    "Practice apps and backing-track tools",
+    "Music analysis and key tracking",
+    "Pre-labelling datasets for lead sheets"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Classical pipelines (chroma features plus template matching or HMM smoothing, as in Chordino and madmom's deep-chroma CRF) are still shipped in tools. Neural models such as BTC (bidirectional transformer, ISMIR 2019), the large-vocabulary Chord-CNN-LSTM line (lv-chordia) and the newer ChordMini ChordNet predict 25 to 170 chord classes and run comfortably on CPU or in the browser. In 2026 hobby projects add bass notes and tension chords (Tsumugi-Chords, 62 qualities) and repackage models as ONNX or GGUF. Licences are messy: BTC's pretrained weights have no explicit licence discussion, madmom's model files are non-commercial, Tsumugi weights are CC BY-NC, and Essentia is AGPL. Chords are subjective, so any model will disagree with a human chart on jazz or dense harmony. Second pass: GitHub chord-recognition topic (82 repos) is dominated by hobby apps that wrap stem splitting plus chroma or a CRNN with Viterbi/HMM decoding; no new strong open research model beyond BTC, ChordMini and Tsumugi was found. Note that Hub models called \"chord\" from Ubisoft are texture-material generators, not music.",
+   "entries": [
+    {
+     "name": "BTC (Bi-directional Transformer for Chord recognition)",
+     "org": "Jonggwon Park et al.",
+     "kind": "neural-model",
+     "params": "small transformer (a few million)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (code); weights licence unstated upstream, a third-party GGUF conversion is tagged cc-by-nc-sa-4.0, so treat the weights as non-commercial until confirmed",
+     "released": "2019-06",
+     "status": "stale",
+     "does": "ISMIR 2019 model that labels chords with 25 (major/minor) or 170 (large vocabulary) classes. A Hugging Face repack by puar-playground adds a from_pretrained and predict interface and trims dependencies; GGUF and other conversions exist.",
+     "good_at": "A well-known, compact baseline that runs on CPU and is easy to repackage.",
+     "weak_at": "Original repo untouched since 2020; setup errors on new Python; the large-vocabulary checkpoint output width puzzled a user.",
+     "people_say": "Issues ask about training-data layout, running on CPU-only machines, and whether the pretrained weights can be used in a commercial desktop app; a developer thanked the authors for BTC in a chord project called HeyChord.",
+     "links": {
+      "repo": "https://github.com/jayg996/BTC-ISMIR19",
+      "hf": "https://huggingface.co/puar-playground/btc-chord"
+     },
+     "community_links": [
+      "https://github.com/jayg996/BTC-ISMIR19/issues/14",
+      "https://github.com/jayg996/BTC-ISMIR19/issues/9"
+     ]
+    },
+    {
+     "name": "ChordMini (ChordNet and app)",
+     "org": "community (Nghia Phan et al.)",
+     "kind": "tool-app",
+     "params": "ChordNet 2E1D classifier, 170 classes",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Open-source app that combines chord recognition, beat tracking (Beat-Transformer), song segmentation, guitar chord diagrams, a piano visualiser and lyric sync; the ChordNet classifier is also exported to ONNX and WebGPU. Based on a 2026 paper on pseudo-labelling and distillation.",
+     "good_at": "One of the few full open apps around chord charts, with guitar fingering diagrams.",
+     "weak_at": "Local setup needs a Python backend plus a Firebase free-tier account; the ONNX export takes CQT features rather than audio.",
+     "people_say": "A Show HN introduced the hosted version; the README notes Firebase and a Python 3.10 backend as setup requirements.",
+     "links": {
+      "repo": "https://github.com/ptnghia-j/ChordMiniApp",
+      "hf": "https://huggingface.co/musetric/chordmini-onnx",
+      "home": "https://www.chordmini.me"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44694982"
+     ]
+    },
+    {
+     "name": "lv-chordia",
+     "org": "OpenMIRLab",
+     "kind": "neural-model",
+     "params": "CNN-LSTM family",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Implementation of the ISMIR 2019 large-vocabulary chord transcription via chord structure decomposition, packaged as a Python library you install from GitHub.",
+     "good_at": "Complex chord vocabularies; maintained MIT packaging of an older research model.",
+     "weak_at": "No longer published on PyPI; weight terms inherit from the research release.",
+     "people_say": "No forum threads read.",
+     "links": {
+      "repo": "https://github.com/openmirlab/lv-chordia"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Tsumugi-Chords",
+     "org": "community (anime-song)",
+     "kind": "neural-model",
+     "params": "16.9M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "weights CC-BY-NC-4.0 (non-commercial); code MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Whole-song chord model that outputs root, 62 chord qualities (triads to 13ths, sus, power chords) and bass note on the beat grid, with a semi-Markov decoder; uses beats and keys from SheetSage2-Refined.",
+     "good_at": "Slash chords and tension chords written as played, beat-aligned.",
+     "weak_at": "Non-commercial weights, new and small user base; depends on SheetSage2-Refined for beats.",
+     "people_say": "Released only weeks before this survey; around 1.8k downloads in its first month.",
+     "links": {
+      "repo": "https://github.com/anime-song/Tsumugi-Chords",
+      "hf": "https://huggingface.co/anime-song/Tsumugi-Chords"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Chordino and NNLS-Chroma",
+     "org": "Queen Mary C4DM (Matthias Mauch)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2010",
+     "status": "stale",
+     "does": "Vamp plugin that extracts an NNLS-enhanced chromagram and decodes chords with an HMM, usable from Sonic Visualiser and Sonic Annotator.",
+     "good_at": "No training, CPU-only, transparent and long-standing; many tools wrap it.",
+     "weak_at": "Smaller chord vocabulary than neural models; mistakes on dense harmony.",
+     "people_say": "autochord issues show people struggling to install the bundled Vamp plugin on Windows and Mac; it remains a plugin people reuse.",
+     "links": {
+      "repo": "https://github.com/c4dm/nnls-chroma",
+      "home": "https://code.soundsoftware.ac.uk/projects/nnls-chroma/"
+     },
+     "community_links": [
+      "https://github.com/cjbayron/autochord/issues/1"
+     ]
+    },
+    {
+     "name": "madmom",
+     "org": "JKU Linz (CPJKU)",
+     "kind": "library",
+     "params": "small RNN and CNN models",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-style code, separate non-commercial licence for model files",
+     "released": "2015-09",
+     "status": "maintained",
+     "does": "Python audio and MIR library containing deep-chroma and CRF chord recognisers alongside beat, onset and key tracking.",
+     "good_at": "Reliable older chord, beat and key processors from the reference MIR group.",
+     "weak_at": "Install problems on modern Python and Docker; model files restricted to non-commercial use.",
+     "people_say": "Open issues are dominated by installation failures and command-line argument errors rather than chord quality.",
+     "links": {
+      "repo": "https://github.com/CPJKU/madmom",
+      "home": "https://madmom.readthedocs.io"
+     },
+     "community_links": [
+      "https://github.com/CPJKU/madmom/issues/390"
+     ]
+    },
+    {
+     "name": "autochord",
+     "org": "community (cjbayron)",
+     "kind": "neural-model",
+     "params": "Bi-LSTM-CRF on NNLS chroma",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-04",
+     "status": "stale",
+     "does": "Python library (TensorFlow) and JavaScript viewer for recognising chords in songs, from an ISMIR 2021 late-breaking demo.",
+     "good_at": "Simple chord charts; permissive licence.",
+     "weak_at": "Only simplified chords; needs the Vamp NNLS plugin; Linux-first.",
+     "people_say": "Users ask about aligning to bars, training the model and complex chords; it does only simplified chords according to issue replies.",
+     "links": {
+      "repo": "https://github.com/cjbayron/autochord",
+      "home": "https://cjbayron.github.io/autochord/"
+     },
+     "community_links": [
+      "https://github.com/cjbayron/autochord/issues/8",
+      "https://github.com/cjbayron/autochord/issues/5"
+     ]
+    },
+    {
+     "name": "crema",
+     "org": "Brian McFee",
+     "kind": "neural-model",
+     "params": "small CNN-RNN",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2017-04",
+     "status": "stale",
+     "does": "Convolutional and recurrent estimators for music analysis, including chord estimation.",
+     "good_at": "Permissive, clean API from a librosa maintainer.",
+     "weak_at": "Last push May 2024; TensorFlow-era stack.",
+     "people_say": "No forum threads read.",
+     "links": {
+      "repo": "https://github.com/bmcfee/crema"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Essentia and librosa chroma tools",
+     "org": "MTG Barcelona / librosa team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Essentia AGPL-3.0; librosa ISC",
+     "released": "2013",
+     "status": "active",
+     "does": "General audio libraries that provide the classical ingredients (chroma and HPCP features, key detection, template chord matching) for building your own chord recogniser; Essentia also bundles TensorFlow models.",
+     "good_at": "Building light, explainable chord detectors on CPU.",
+     "weak_at": "You assemble the recogniser yourself; Essentia is AGPL.",
+     "people_say": "Users find Essentia hard to start with: one could not get Loudness working with EasyLoader or MonoLoader and asked for a how-to, and another wanted a native Visual Studio build on Windows. Contributors keep adding algorithms such as pYIN.",
+     "links": {
+      "repo": "https://github.com/MTG/essentia",
+      "home": "https://librosa.org/"
+     },
+     "community_links": [
+      "https://github.com/MTG/essentia/issues/1329",
+      "https://github.com/MTG/essentia/issues/330",
+      "https://github.com/MTG/essentia/pull/809"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "chord_detector (Rust)",
+     "org": "community (VannRR)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Rust port of Adam Stark's real-time chord recognition algorithm from his PhD thesis (chromagram plus template matching).",
+     "good_at": "Real-time, tiny, embeddable.",
+     "weak_at": "Limited chord types; GPL.",
+     "people_say": "No forum threads read.",
+     "links": {
+      "repo": "https://github.com/VannRR/chord_detector"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Omnizart",
+     "org": "Music and Culture Technology Lab",
+     "kind": "library",
+     "params": "multiple models (chord, beat, vocal, drum, instruments)",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020-08",
+     "status": "maintained",
+     "does": "Music transcription toolkit with a chord module alongside vocal, drum and beat transcription; published on PyPI and Docker.",
+     "good_at": "One install covering several transcription tasks with documentation.",
+     "weak_at": "Older TensorFlow stack; heavier install.",
+     "people_say": "Practitioners mention Omnizart as an open-source option for multitrack transcription, and one uses it for drum transcription. Reported problems include drum transcription failing on macOS and errors from the Colab route with YouTube links, and one note says its models are likely trained on Western pop music.",
+     "links": {
+      "repo": "https://github.com/Music-and-Culture-Technology-Lab/omnizart",
+      "home": "https://music-and-culture-technology-lab.github.io/omnizart-doc/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=29619841",
+      "https://news.ycombinator.com/item?id=29608228",
+      "https://news.ycombinator.com/item?id=36262028",
+      "https://github.com/Music-and-Culture-Technology-Lab/omnizart/issues/38"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Sheet Sage",
+     "org": "Chris Donahue et al.",
+     "kind": "neural-model",
+     "params": "not verified in this pass",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "not detected by GitHub (check repo)",
+     "released": "2022-06",
+     "status": "maintained",
+     "does": "Transcribes pop songs to lead sheets containing melody and chords; runs via Docker on Linux. SheetSage2 variants appeared on Hugging Face in 2026.",
+     "good_at": "Full lead-sheet output, not just chord labels.",
+     "weak_at": "Docker and Linux requirement; hardware needs were not confirmed here.",
+     "people_say": "An Ask HN asked for audio-to-sheet-music tools and answers pointed to Basic Pitch and stem splitters rather than a single model; Sheet Sage is a heavier all-in-one option.",
+     "links": {
+      "repo": "https://github.com/chrisdonahue/sheetsage",
+      "home": "https://chrisdonahue.com/sheetsage"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=36229990"
+     ]
+    },
+    {
+     "name": "ChordMini ONNX (musetric)",
+     "org": "musetric",
+     "kind": "neural-model",
+     "params": "ChordNet (small)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2026-07",
+     "status": "active",
+     "does": "ONNX export of the ChordMini chord classifier for use without PyTorch.",
+     "good_at": "Runs on CPU or in a browser/Node app.",
+     "weak_at": "Mirror only; accuracy tracks upstream ChordMini; no card prose.",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/musetric/chordmini-onnx"
+     },
+     "community_links": [
+      "https://huggingface.co/musetric/chordmini-onnx"
+     ]
+    },
+    {
+     "name": "btc-chords GGUF (cstr)",
+     "org": "cstr",
+     "kind": "neural-model",
+     "params": "BTC transformer (a few million)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "cc-by-nc-sa-4.0 (non-commercial)",
+     "released": "2026-07",
+     "status": "active",
+     "does": "GGUF conversion of the BTC chord model for ggml-based runtimes.",
+     "good_at": "Dependency-light CPU inference.",
+     "weak_at": "Non-commercial licence tag on the conversion, which also sheds light on the unstated BTC weights licence.",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/cstr/btc-chords-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/cstr/btc-chords-GGUF"
+     ]
+    },
+    {
+     "name": "alberto-chord-crnn",
+     "org": "shawon",
+     "kind": "neural-model",
+     "params": "small CRNN",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Small CRNN chord recogniser uploaded to the Hub with a permissive licence.",
+     "good_at": "Permissive weights for hobby apps.",
+     "weak_at": "No card detail read; unproven versus BTC or ChordMini.",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/shawon/alberto-chord-crnn"
+     },
+     "community_links": [
+      "https://huggingface.co/shawon/alberto-chord-crnn"
+     ]
+    }
+   ],
+   "watch": [
+    "ISMIR proceedings (chord estimation sessions)",
+    "huggingface.co tag chord-recognition",
+    "openmirlab and MTG GitHub",
+    "r/musictheory and r/WeAreTheMusicMakers threads on chord detection apps",
+    "Vamp plugin directory"
+   ],
+   "gap": "No open model with clear commercial-use weights that handles bass, inversions and extended jazz chords reliably; no shared open benchmark with consistent vocabulary; most 2026 models are non-commercial research releases."
+  },
+  {
+   "name": "Guitar tab conversion and transcription",
+   "does": "Turns guitar audio or MIDI into tablature (string and fret per note), or reads tablature images and files into editable tab formats.",
+   "uses": [
+    "Learning a song from a recording",
+    "Converting MIDI to playable fingering",
+    "Digitising tab PDFs or screenshots into Guitar Pro",
+    "Practice tools with notes lit on the fretboard"
+   ],
+   "maturity": "early",
+   "state_of_play": "Audio-to-tab is split in two: note transcription (Spotify's Basic Pitch is the usual open backbone) followed by choosing a string and fret for each note with a playability-aware decoder. Research models that go straight from guitar audio to tab (TabCNN, FretNet and CRNN variants trained on GuitarSet and the 2 TB synthetic SynthTab) are small, but they emit per-string fret scores that still need a constrained decoder, and tiny training data limits them. Hobby tools in 2026 wrap this stack: TabSampler (Basic Pitch plus fingering decoder with confidence), taBello (offline desktop app with Demucs isolation and hand-video checking), gtrsnipe (MIDI to ASCII tab with a fingering scorer). Reading existing tabs from images is new: guitar-tab-omr and PDF-to-GP5. Pro tools (Guitar Pro, Songsterr) are closed and excluded here.",
+   "entries": [
+    {
+     "name": "TabCNN",
+     "org": "Andrew Wiggins and Youngmoo Kim (weights on Zenodo)",
+     "kind": "neural-model",
+     "params": "834K",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-4.0 (Zenodo record for the trained weights)",
+     "released": "2019",
+     "status": "stale",
+     "does": "Convolutional net that outputs, for every audio frame, six distributions over 21 fret classes (one per string). GGUF conversions run it in the CrispASR runtime; it emits scores, not a decided tab.",
+     "good_at": "The classic tiny baseline for guitar tab transcription; fast on any CPU.",
+     "weak_at": "No playability constraints or temporal model; argmax of the grid gives impossible fingerings; trained mainly on GuitarSet.",
+     "people_say": "The GGUF card warns explicitly that argmax over the grid ignores one note per string, fret range, capo and hand span, so a constrained decoder is required.",
+     "links": {
+      "hf": "https://huggingface.co/cstr/tabcnn-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/cstr/tabcnn-GGUF"
+     ]
+    },
+    {
+     "name": "FretNet",
+     "org": "Frank Cwitkowitz et al. (University of Rochester)",
+     "kind": "neural-model",
+     "params": "small CNN",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-12",
+     "status": "stale",
+     "does": "Polyphonic guitar tablature transcription with continuous-valued pitch contour streaming; code also covers an inhibition-based feasibility model.",
+     "good_at": "Research baseline that handles pitch bends.",
+     "weak_at": "No commits since 2023; GuitarSet-scale data.",
+     "people_say": "No forum feedback read.",
+     "links": {
+      "repo": "https://github.com/cwitkowitz/guitar-transcription-continuous",
+      "paper": "https://arxiv.org/abs/2212.03023"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SynthTab",
+     "org": "Yongyi Zang, Yi Zhong, Frank Cwitkowitz, Zhiyao Duan",
+     "kind": "neural-model",
+     "params": "TabCNN and TabCNNx4 baselines",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2023-02",
+     "status": "maintained",
+     "does": "Large synthesised guitar tablature dataset (close to 2 TB, acoustic and electric timbres) with a rendering pipeline and baseline models, built to ease the low-resource problem in tab transcription.",
+     "good_at": "Pre-training data for new tab models; rendering code is open.",
+     "weak_at": "Non-commercial; the full dataset is huge.",
+     "people_say": "A user reported that SynthTab's JAMS annotations use time values that look like milliseconds rather than the seconds the JAMS spec requires, and asked whether this is intended.",
+     "links": {
+      "repo": "https://github.com/yongyizang/SynthTab",
+      "home": "https://synthtab.dev/"
+     },
+     "community_links": [
+      "https://github.com/yongyizang/SynthTab/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Guitar tablature CRNN (trimplexx)",
+     "org": "community (trimplexx)",
+     "kind": "neural-model",
+     "params": "CRNN with multi-task learning",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "no licence stated",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Deep learning system converting polyphonic guitar recordings to tablature with a convolutional recurrent network trained on GuitarSet.",
+     "good_at": "A readable modern reference implementation.",
+     "weak_at": "No licence stated; solo guitar data only.",
+     "people_say": "A GitHub issue asks whether the trained weights will be released, perhaps via Hugging Face, and whether the model is fast enough for near-real-time transcription.",
+     "links": {
+      "repo": "https://github.com/trimplexx/music-transcription"
+     },
+     "community_links": [
+      "https://github.com/trimplexx/music-transcription/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Basic Pitch",
+     "org": "Spotify Audio Intelligence Lab",
+     "kind": "neural-model",
+     "params": "very small (under 1M)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-05",
+     "status": "maintained",
+     "does": "Lightweight audio-to-MIDI note transcriber with pitch bend detection; the common note-event front end for guitar tab tools.",
+     "good_at": "Fast, CPU-only, instrument-agnostic notes with pitch bends.",
+     "weak_at": "Gives notes, not string and fret; weaker on dense polyphony and mixed bands.",
+     "people_say": "On Hacker News it was the first answer to 'is there a model that goes from audio to sheet music'; the asker needed multi-instrument handling, so commenters suggested Demucs stem splitting first.",
+     "links": {
+      "repo": "https://github.com/spotify/basic-pitch",
+      "home": "https://basicpitch.io"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=36229990"
+     ]
+    },
+    {
+     "name": "MT3",
+     "org": "Google Magenta",
+     "kind": "neural-model",
+     "params": "T5-style transformer (not verified in this pass)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-11",
+     "status": "maintained",
+     "does": "Multi-task multitrack transcription that produces MIDI for several instruments from one recording.",
+     "good_at": "Multi-instrument transcription as a starting point before assigning guitar notes to frets.",
+     "weak_at": "Not guitar specific; T5X stack.",
+     "people_say": "No forum feedback read.",
+     "links": {
+      "repo": "https://github.com/magenta/mt3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TabSampler",
+     "org": "community (Afillex)",
+     "kind": "tool-app",
+     "params": "pipeline over Basic Pitch",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Local web app: audio to note events (Basic Pitch) to string and fret candidates to a probabilistic fingering decoder to tab, showing how sure it is of each note. Optional 193 KB clean-electric classifier, weights under CC BY 4.0; can separate guitar from a band with Demucs.",
+     "good_at": "Shows per-note confidence and playability-aware decoding; trained only on openly licensed data.",
+     "weak_at": "Solo recordings work best; very new.",
+     "people_say": "One user likes the idea and look of TabSampler but will only install browser extensions from source because of marketplace risks.",
+     "links": {
+      "repo": "https://github.com/Afillex/TabSampler"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48327148"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "taBello",
+     "org": "community (JackF007)",
+     "kind": "tool-app",
+     "params": "pipeline (Demucs, Basic Pitch style transcriber, hand-video analysis)",
+     "footprint_gb": 4.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Offline desktop app that turns a recording (up to 15 minutes, audio or video) into guitar, bass or ukulele notation and tab, detects tempo, key, tuning and capo, can isolate an instrument from a band, can watch the hand in video, and exports Guitar Pro, MIDI or alphaTex.",
+     "good_at": "Full editor and practice loop with notes lit on the neck; no account or upload.",
+     "weak_at": "Public beta; solo recordings give the best results; Mac build still pending.",
+     "people_say": "Too new for outside discussion.",
+     "links": {
+      "repo": "https://github.com/JackF007/taBello"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "gtrsnipe",
+     "org": "community (scottvr)",
+     "kind": "classical-method",
+     "params": "n/a (fretboard mapper with fingering score)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "open source (GitHub shows no SPDX id)",
+     "released": "2024-12",
+     "status": "active",
+     "does": "Converts between MIDI, ASCII tab, ABC and VexTab, choosing a playable neck position with a tunable fingering scorer (stretch, string hopping, same-string runs); supports four to seven strings and many tunings.",
+     "good_at": "MIDI to readable ASCII tab with sensible fingering and no ML.",
+     "weak_at": "Does not read audio; repeat markings not handled in the original version.",
+     "people_say": "On Hacker News commenters asked about barre-chord avoidance, capo support and handling repeats; the author said the scoring covers more than stretch and later added alternate tunings.",
+     "links": {
+      "repo": "https://github.com/scottvr/gtrsnipe",
+      "home": "https://scottvr.github.io/gtrsnipe/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44698007"
+     ]
+    },
+    {
+     "name": "guitar-tab-omr (Tabbox)",
+     "org": "community (kk9293 / LIU9293)",
+     "kind": "neural-model",
+     "params": "PyTorch image-to-token model",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "other (see card)",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Reads cropped single-system images of rendered guitar tablature (Guitar Pro, alphaTab, MuseScore-style) into Tabbox tokens covering bars, durations, tuplets, tuning, capo and techniques. Has a Space demo.",
+     "good_at": "Clean digital tab renders.",
+     "weak_at": "Not a general OCR; photos and hand-drawn tab are out of scope.",
+     "people_say": "No outside reports.",
+     "links": {
+      "hf": "https://huggingface.co/kk9293/guitar-tab-omr",
+      "repo": "https://github.com/LIU9293/guitar-tab-omr"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PDF-to-GP5",
+     "org": "community (F100Pilot)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT, reported (GitHub shows no SPDX id)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Local app that converts guitar and bass tab PDFs or screenshots into Guitar Pro (.gp5) files and offers browser practice mode with a note highway.",
+     "good_at": "Getting tab PDFs into an editable format.",
+     "weak_at": "Reads written tab only, not audio.",
+     "people_say": "A macOS user reported conversion failing on every PDF and PNG they tried, with a traceback from the app's sandbox resource-limit code.",
+     "links": {
+      "repo": "https://github.com/F100Pilot/PDF-to-GP5"
+     },
+     "community_links": [
+      "https://github.com/F100Pilot/PDF-to-GP5/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TuxGuitar and alphaTab",
+     "org": "TuxGuitar project / CoderLine",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "open source (GitHub shows no SPDX id for either; check each repo)",
+     "released": "2011",
+     "status": "active",
+     "does": "TuxGuitar is an open multitrack tablature editor and player in Java; alphaTab renders and plays Guitar Pro, MusicXML and alphaTex in the browser. Both are where machine-made tabs get cleaned up and shared.",
+     "good_at": "Editing, playback and rendering of tabs that other tools output.",
+     "weak_at": "Editors, not transcribers.",
+     "people_say": "Users run TuxGuitar to view and edit Guitar Pro tabs, but report that MusicXML export drops many notation symbols, which hampers importing into Rocksmith+ Workshop. Other reports include double-clicked files not opening on macOS and the Player dialog being truncated there.",
+     "links": {
+      "repo": "https://github.com/helge17/tuxguitar",
+      "home": "http://www.alphatab.net"
+     },
+     "community_links": [
+      "https://github.com/helge17/tuxguitar/issues/289",
+      "https://github.com/helge17/tuxguitar/issues/99",
+      "https://github.com/helge17/tuxguitar/issues/361"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "GuitarSet, GuitarSet-TECHS and SynthTab dataset pages",
+    "ISMIR guitar transcription papers (Cwitkowitz, Zang)",
+    "huggingface.co tag guitar-tab",
+    "github.com/spotify/basic-pitch issues",
+    "r/Guitar and r/guitarlessons threads on tab apps"
+   ],
+   "gap": "No open, permissively licensed end-to-end audio-to-tab model that is accurate on full-band recordings and handles bends, slides and tunings; tab OCR from photos of real tab books is unsolved; most tools lean on Basic Pitch plus heuristics."
+  },
+  {
+   "name": "Ebook to audiobook",
+   "does": "Splits an ebook into chapters, cleans the text and reads it aloud with a local text-to-speech model, producing chaptered audio files such as M4B.",
+   "uses": [
+    "Listening to your own non-DRM ebooks offline",
+    "Accessibility reading for low-vision readers",
+    "Feeding Audiobookshelf or Plex libraries",
+    "Multi-voice narrated fiction experiments"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The app layer is crowded and the engines churn. ebook2audiobook (50+ TTS engines, voice cloning, Docker), audiblez and abogen (both on Kokoro-82M, Apache-2.0, 82M parameters), Pandrator, epub2tts-kokoro and a Piper-based CLI cover the field. Kokoro and Piper run on CPU in reasonable time, while larger engines (XTTS-v2, Qwen3-TTS, F5-TTS, Chatterbox) want a GPU; ebook2audiobook says it can run on 2 GB RAM and 1 GB VRAM minimum but that modern engines are slow on CPU. Chatterbox's own repo now says it is retired and unmaintained as of August 2026 and the Supertonic repo is archived. Users say Kokoro voices are clear but emotionless, and chapter detection and GPU setup are the common support issues. Multi-voice character casting with an LLM (audiobook-creator, Castwright) is the newer frontier.",
+   "entries": [
+    {
+     "name": "ebook2audiobook (E2A)",
+     "org": "community (Drew Thomasson)",
+     "kind": "tool-app",
+     "params": "n/a (orchestrates 50+ TTS engines)",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-01",
+     "status": "active",
+     "does": "GUI and CLI converter from ebooks to audiobooks with chapters and metadata, supporting engines such as XTTSv2, Bark, Piper, Fairseq, VITS, Chatterbox and others, voice cloning and 1696 languages. Ships Docker images for CUDA, ROCm, XPU and Jetson.",
+     "good_at": "Widest engine and language coverage; runs on a 2 GB RAM and 1 GB VRAM minimum (8 GB and 4 GB recommended).",
+     "weak_at": "Install and GPU stack problems; modern engines are slow on CPU; for non-DRM books only.",
+     "people_say": "The issue tracker is huge: a pinned thread collects all CUDA, XPU, ROCm, MPS and Jetson problems, with reports of Docker XPU profile building CUDA PyTorch, Windows torch install failures and memory leaks.",
+     "links": {
+      "repo": "https://github.com/DrewThomasson/ebook2audiobook"
+     },
+     "community_links": [
+      "https://github.com/DrewThomasson/ebook2audiobook/issues/1240",
+      "https://github.com/DrewThomasson/ebook2audiobook/issues/2055"
+     ]
+    },
+    {
+     "name": "audiblez",
+     "org": "community (Alessandro Santini)",
+     "kind": "tool-app",
+     "params": "Kokoro-82M engine",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Generates M4B audiobooks from EPUB files using Kokoro-82M, with a v4 graphical interface, CUDA support and many languages.",
+     "good_at": "Works out of the box and creates chapters automatically.",
+     "weak_at": "Voices sound flat; chapter detection follows internal HTML rather than the table of contents in some books; CUDA detection fails on some Windows setups.",
+     "people_say": "On Hacker News a user reported it worked out of the box with many languages and automatic chapters, but that the voices are emotionless and the conversion has limits; another confirmed the same and said to update past v0.4.7 for a non-ASCII fix.",
+     "links": {
+      "repo": "https://github.com/santinic/audiblez",
+      "home": "https://claudio.uk/posts/audiblez-v4.html"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43078741",
+      "https://github.com/santinic/audiblez/issues/80"
+     ]
+    },
+    {
+     "name": "abogen",
+     "org": "community (denizsafak)",
+     "kind": "tool-app",
+     "params": "Kokoro-82M and Supertonic engines",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Converts EPUBs, PDFs and text to audio with synchronised captions, with a Windows installer, PyPI package and web UI, Kokoro by default and Supertonic support.",
+     "good_at": "Subtitle and caption output next to the audio; active development.",
+     "weak_at": "Frequent CUDA not detected reports on Windows; voice choice limited to what is wired in.",
+     "people_say": "A 349-point Hacker News launch thread discussed celebrity voices and Firefox playback; issues show users asking for more voice models and Supertonic 3 support, and several reports of CUDA not being detected.",
+     "links": {
+      "repo": "https://github.com/denizsafak/abogen",
+      "home": "https://pypi.org/project/abogen/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44853064",
+      "https://github.com/denizsafak/abogen/issues/32",
+      "https://github.com/denizsafak/abogen/issues/163"
+     ]
+    },
+    {
+     "name": "Pandrator",
+     "org": "community (Lukasz Liniewicz)",
+     "kind": "tool-app",
+     "params": "local TTS models",
+     "footprint_gb": 4.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-03",
+     "status": "active",
+     "does": "One workspace to make audiobooks from PDFs and EPUBs, dub subtitles or videos with translation, and generate voiceovers, using local models.",
+     "good_at": "Combines audiobook, dubbing and voice cloning with a GUI.",
+     "weak_at": "Heavier install; GPU recommended.",
+     "people_say": "A Windows user reports that Pandrator v0.2 would not start after an update, failing with conda and pip errors during the requirements install.",
+     "links": {
+      "repo": "https://github.com/lukaszliniewicz/Pandrator",
+      "home": "https://pandrator.liniewicz.eu/"
+     },
+     "community_links": [
+      "https://github.com/lukaszliniewicz/Pandrator/issues/46"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "epub2tts-kokoro",
+     "org": "community (aedocw)",
+     "kind": "tool-app",
+     "params": "Kokoro-82M engine",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Python app that builds M4B audiobooks from EPUB or text with Kokoro, automatic chapter detection, cover art and resume-where-you-left-off.",
+     "good_at": "Clean M4B with chapters and resume.",
+     "weak_at": "Kokoro only; GPL.",
+     "people_say": "Users ask for small fixes, such as a pause after chapter titles, and report installs failing on WSL Ubuntu 24.04 and pip builds breaking with newer setuptools. One reports that reading speed varies with paragraph length because whole paragraphs are sent to Kokoro.",
+     "links": {
+      "repo": "https://github.com/aedocw/epub2tts-kokoro"
+     },
+     "community_links": [
+      "https://github.com/aedocw/epub2tts-kokoro/issues/16",
+      "https://github.com/aedocw/epub2tts-kokoro/issues/14",
+      "https://github.com/aedocw/epub2tts-kokoro/pull/11",
+      "https://github.com/aedocw/epub2tts-kokoro/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "QuickPiperAudiobook",
+     "org": "community (C-Loftus)",
+     "kind": "tool-app",
+     "params": "any Piper voice",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "One-command Linux CLI that converts epub, mobi, PDF, docx and more through Calibre's ebook-convert and reads them with any Piper voice, fully offline.",
+     "good_at": "Runs on a plain CPU with many languages; very simple.",
+     "weak_at": "Piper voices are less expressive than newer models; Linux-focused.",
+     "people_say": "On Hacker News the author said he had read about thirty books this way; readers asked about multi-speaker support (none public) and about syncing ebook and audio position.",
+     "links": {
+      "repo": "https://github.com/C-Loftus/QuickPiperAudiobook"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41762586"
+     ]
+    },
+    {
+     "name": "audiobook-creator",
+     "org": "community (prakharsr)",
+     "kind": "tool-app",
+     "params": "LLM plus TTS",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "no SPDX id detected (check repo)",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Converts books (EPUB, PDF, TXT) into fully voiced audiobooks with LLM-based character voice attribution so different characters get different voices.",
+     "good_at": "Multi-voice fiction.",
+     "weak_at": "Needs an LLM on top of TTS; heavier; last updated November 2025.",
+     "people_say": "Linked from an Ask HN thread about running ePub to audiobook locally as a promising option.",
+     "links": {
+      "repo": "https://github.com/prakharsr/audiobook-creator"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43078741"
+     ]
+    },
+    {
+     "name": "Castwright",
+     "org": "community (dudarenok-maker)",
+     "kind": "tool-app",
+     "params": "LLM casting plus TTS",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "no SPDX id detected (check repo)",
+     "released": "2026",
+     "status": "active",
+     "does": "Local multi-voice audiobook generator where an LLM casts each character in its own voice and keeps it consistent across the book.",
+     "good_at": "Consistent character voices.",
+     "weak_at": "Very new; small user base.",
+     "people_say": "Seen in repository listings only.",
+     "links": {
+      "repo": "https://github.com/dudarenok-maker/Castwright"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lue",
+     "org": "community (superstarryeyes / paulilaaso)",
+     "kind": "tool-app",
+     "params": "pluggable TTS engines",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Terminal ebook reader that starts reading aloud immediately and handles EPUB, PDF, DOCX, HTML, RTF and text; engines are modular.",
+     "good_at": "Instant read-aloud with progress saved; skips footnotes and headers better than scripts.",
+     "weak_at": "The first release defaulted to Edge TTS, which is a cloud service, so check the engine you pick is local.",
+     "people_say": "On Hacker News readers were wary of a new account, asked for Termux support and said they would rather use the terminal reader part than the TTS.",
+     "links": {
+      "repo": "https://github.com/paulilaaso/lue"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44925597"
+     ]
+    },
+    {
+     "name": "Kokoro-82M",
+     "org": "hexgrad",
+     "kind": "neural-model",
+     "params": "82M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "active",
+     "does": "Open-weight small TTS model that most open audiobook tools use as their default engine; the kokoro pip package is the inference library.",
+     "good_at": "Clear speech on CPU; many voices and languages.",
+     "weak_at": "Flat, emotionless delivery over long text; needs espeak-ng for some languages.",
+     "people_say": "A Hacker News post on making audiobooks with Kokoro-82M reached 420 points; commenters compared paid apps like Voice Dream Reader.",
+     "links": {
+      "repo": "https://github.com/hexgrad/kokoro",
+      "hf": "https://huggingface.co/hexgrad/Kokoro-82M"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42708773"
+     ]
+    },
+    {
+     "name": "Piper",
+     "org": "Open Home Foundation (originally rhasspy)",
+     "kind": "neural-model",
+     "params": "VITS-based voices, tens of millions",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "GPL-3.0 for piper1-gpl; the archived original rhasspy/piper was MIT",
+     "released": "2023-01",
+     "status": "active",
+     "does": "Fast local neural TTS engine that embeds espeak-ng, with many languages and voices; Calibre's viewer uses it for read-aloud.",
+     "good_at": "Runs in real time on a Raspberry Pi class CPU; huge language list.",
+     "weak_at": "Less natural than newer models; repo moved and licence changed to GPL.",
+     "people_say": "In the QuickPiperAudiobook HN thread a commenter notes Calibre's ebook viewer reads aloud with Piper.",
+     "links": {
+      "repo": "https://github.com/OHF-Voice/piper1-gpl",
+      "home": "https://rhasspy.github.io/piper-samples/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41762586"
+     ]
+    },
+    {
+     "name": "Qwen3-TTS",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "series (sizes vary)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Open TTS series with stable, expressive, streaming generation; used by newer ebook converters such as lalo for EPUB to audiobook.",
+     "good_at": "More expressive than Kokoro-class engines.",
+     "weak_at": "Needs a GPU; smaller sizes were not checked in this pass.",
+     "people_say": "Seen in new audiobook tools; no forum thread read.",
+     "links": {
+      "repo": "https://github.com/QwenLM/Qwen3-TTS"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Chatterbox TTS",
+     "org": "Resemble AI",
+     "kind": "neural-model",
+     "params": "about 0.5B (not verified)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "superseded",
+     "does": "Voice-cloning TTS used by audiobook generators such as Chatterblez. The repo now states that as of August 2026 Chatterbox is retired research and no longer maintained.",
+     "good_at": "Expressive voice cloning (while it lasted).",
+     "weak_at": "Retired and unmaintained.",
+     "people_say": "The Show HN for Chatterblez presented it as an NVIDIA audiobook generator; the retirement notice is on the repo itself.",
+     "links": {
+      "repo": "https://github.com/resemble-ai/chatterbox"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44622383"
+     ]
+    },
+    {
+     "name": "Supertonic",
+     "org": "Supertone",
+     "kind": "neural-model",
+     "params": "small ONNX model",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2025-11",
+     "status": "stale",
+     "does": "Lightning-fast on-device multilingual TTS running natively via ONNX; abogen added support. The repository is now archived with development ended.",
+     "good_at": "Very fast CPU inference, 31 languages in version 3.",
+     "weak_at": "Archived; no updates or security fixes.",
+     "people_say": "An abogen issue asked for Supertonic 3 support for its language coverage.",
+     "links": {
+      "repo": "https://github.com/supertone-inc/supertonic"
+     },
+     "community_links": [
+      "https://github.com/denizsafak/abogen/issues/163"
+     ]
+    },
+    {
+     "name": "Calibre and Audiobookshelf",
+     "org": "Kovid Goyal / advplyr",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0 (both)",
+     "released": "2013",
+     "status": "active",
+     "does": "Calibre converts and cleans ebook formats (ebook-convert is the front end for many CLI audiobook tools) and Audiobookshelf is the self-hosted audiobook and podcast server where finished M4B files end up.",
+     "good_at": "The two ends of every local audiobook pipeline.",
+     "weak_at": "Neither synthesises speech.",
+     "people_say": "Commenters recommend Calibre's built-in read-aloud viewer and Audiobookshelf libraries in the HN threads.",
+     "links": {
+      "repo": "https://github.com/kovidgoyal/calibre",
+      "home": "https://audiobookshelf.org"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41762586"
+     ]
+    },
+    {
+     "name": "Voice Dream Reader",
+     "org": "Voice Dream",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone",
+      "apple"
+     ],
+     "licence": "proprietary paid app (subscription on iOS per Hacker News commenters)",
+     "released": "2012",
+     "status": "active",
+     "does": "Long-standing commercial ebook reader that reads EPUB and other formats aloud with built-in and external voices on iOS and macOS.",
+     "good_at": "Polished reading experience that many people compare open tools against.",
+     "weak_at": "Paid and closed; commenters say its voices are dated and the price jumped.",
+     "people_say": "On the Kokoro audiobook HN thread, commenters called it a solid reader but complained about an $80 per year subscription and said Apple's free voices are now similar.",
+     "links": {},
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42708773"
+     ]
+    },
+    {
+     "name": "folivox",
+     "org": "vatavale",
+     "kind": "tool-app",
+     "params": "CosyVoice 3 default; Fish Audio Drama 3 optional (about 7.6 GB of models)",
+     "footprint_gb": 7.6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (CosyVoice 3 weights Apache-2.0; Fish Audio S2 Pro and Drama 3 under the Fish Audio Community Licence)",
+     "released": "2026",
+     "status": "active",
+     "does": "Converts FB2, EPUB, DOCX, PDF and TXT into chaptered M4B/MP3 with voice cloning, multi-voice speaker marking, Whisper quality-checking of each fragment, crash resume and text normalisation for 10 languages.",
+     "good_at": "Quality control loop (Whisper re-check, keeps best take) and resume; fully offline; web studio plus CLI.",
+     "weak_at": "AMD and Intel GPUs only experimental; CPU is slow; optional cloud engines need your own keys.",
+     "people_say": "Newer and more polished than most GitHub audiobook-generator topic entries (121 stars at reading).",
+     "links": {
+      "repo": "https://github.com/vatavale/folivox"
+     },
+     "community_links": [
+      "https://github.com/topics/audiobook-generator"
+     ]
+    }
+   ],
+   "watch": [
+    "github.com/DrewThomasson/ebook2audiobook releases",
+    "r/LocalLLaMA and r/selfhosted audiobook threads",
+    "huggingface.co text-to-speech trending",
+    "Audiobookshelf community forum",
+    "hexgrad Kokoro and OHF-Voice Piper"
+   ],
+   "gap": "No open pipeline that gives audiobook-grade emotional narration with reliable chapter and dialogue handling and also runs fast on a CPU; no robust open ebook-to-audio sync (read-along) in the main apps beyond captions; engine projects (Chatterbox, Supertonic) are being retired."
+  },
+  {
+   "name": "Book and long-document summarisation",
+   "does": "Condenses very long text (chapters, books, reports) into a shorter summary that keeps the main points, using chunking workflows, long-context models or extractive ranking.",
+   "uses": [
+    "Summarising a book or long report offline and privately",
+    "Chapter-by-chapter study notes",
+    "Skimming legal or technical documents",
+    "First-pass triage of large document sets"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two families exist. Older purpose-built long-input models (LED, LongT5, PEGASUS-X fine-tuned on BookSum, by pszemraj) summarise whole chapters with 16k-token windows and still get downloaded, but they are from 2022 and have version pin gotchas. Since 2025 most people use a small instruction-tuned LLM with a long context (Qwen3.5-4B, Qwen3-4B-Instruct-2507, Gemma 4 E4B, SmolLM3, Granite 4.0 hybrids, Falcon-H1) driven by a map-reduce style workflow. The BooookScore study found that hierarchical merging gives more coherent summaries while incremental updating keeps more detail, and that open models trailed closed ones on coherence at that time. Classic extractive methods (TextRank via sumy, summa, PyTextRank) remain useful as cheap pre-filters. Evaluating faithfulness and coherence on book-length text is still unsolved, and I found little recent forum discussion of local book summarisation.",
+   "entries": [
+    {
+     "name": "long-t5-tglobal-base-16384-book-summary",
+     "org": "community (pszemraj)",
+     "kind": "neural-model",
+     "params": "248M",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0 and BSD-3-Clause (dual tags on the card)",
+     "released": "2022-06",
+     "status": "stale",
+     "does": "LongT5 base fine-tuned on BookSum to produce chapter-level summaries from up to 16k tokens; ONNX and Rust weights are published and a Transformers.js build exists.",
+     "good_at": "Small enough for CPU; long input window; easy to run in a browser via ONNX.",
+     "weak_at": "Card says models newer than transformers 4.22 had problems; outputs can turn to word salad on mismatched setups; short training-style summaries.",
+     "people_say": "A Hub discussion shows a user getting gibberish output; the author replied to update transformers and suggested the newer synthsumm models or PEGASUS-X; the user, testing on a CPU-only laptop, still got garbled text and the thread ends without a fix.",
+     "links": {
+      "hf": "https://huggingface.co/pszemraj/long-t5-tglobal-base-16384-book-summary"
+     },
+     "community_links": [
+      "https://huggingface.co/pszemraj/long-t5-tglobal-base-16384-book-summary/discussions/23"
+     ]
+    },
+    {
+     "name": "led-large-book-summary",
+     "org": "community (pszemraj)",
+     "kind": "neural-model",
+     "params": "460M",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 and BSD-3-Clause",
+     "released": "2022-03",
+     "status": "stale",
+     "does": "Longformer Encoder-Decoder (allenai/led-large-16384) fine-tuned on BookSum for summarising long text; a base-size sibling also exists.",
+     "good_at": "Reasonable abstractive summaries of long passages with modest hardware; the most downloaded of the BookSum family.",
+     "weak_at": "Old; narrative-style output that can hallucinate details; no instruction following.",
+     "people_say": "A Hub discussion asks about RAM needs; the author answers that memory depends on the document and batching and that disk size is visible in the file list.",
+     "links": {
+      "hf": "https://huggingface.co/pszemraj/led-large-book-summary"
+     },
+     "community_links": [
+      "https://huggingface.co/pszemraj/led-large-book-summary/discussions/19"
+     ]
+    },
+    {
+     "name": "pegasus-x-large-book-summary",
+     "org": "community (pszemraj)",
+     "kind": "neural-model",
+     "params": "569M",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 and BSD-3-Clause",
+     "released": "2022-09",
+     "status": "stale",
+     "does": "PEGASUS-X fine-tuned on BookSum for SparkNotes-style summaries of arbitrary long text.",
+     "good_at": "Long inputs on a single GPU.",
+     "weak_at": "The card suggests trying it in Colab because of size; old base.",
+     "people_say": "The author recommends it as an alternative when the LongT5 model misbehaves.",
+     "links": {
+      "hf": "https://huggingface.co/pszemraj/pegasus-x-large-book-summary"
+     },
+     "community_links": []
+    },
+    {
+     "name": "long-t5-tglobal-xl-16384-book-summary",
+     "org": "community (pszemraj)",
+     "kind": "neural-model",
+     "params": "2.85B",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 and BSD-3-Clause",
+     "released": "2022-11",
+     "status": "stale",
+     "does": "Largest LongT5 book-summary model; an 8-bit version is also published to cut memory.",
+     "good_at": "Better writing than the base size when you have the memory.",
+     "weak_at": "Slow; the same transformers-version caveats.",
+     "people_say": "No forum feedback read specifically.",
+     "links": {
+      "hf": "https://huggingface.co/pszemraj/long-t5-tglobal-xl-16384-book-summary"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BART-large-CNN",
+     "org": "Meta AI",
+     "kind": "neural-model",
+     "params": "406M",
+     "footprint_gb": 1.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "Classic abstractive news summariser, still heavily downloaded; used as a chunk summariser inside map-reduce pipelines.",
+     "good_at": "Fast, cheap summaries of short passages (about 1k tokens).",
+     "weak_at": "Short input window and news-style bias; not for whole books by itself.",
+     "people_say": "Used as a summariser inside offline pipelines alongside Whisper and Silero VAD. One user says a fine-tuned bart-large-cnn summarises about as well as ChatGPT-3.5 for their product, and another found davinci-003 less impressive than bart-large-cnn on a Wikipedia summary test.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/bart-large-cnn"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44094933",
+      "https://news.ycombinator.com/item?id=38253660",
+      "https://news.ycombinator.com/item?id=33781568"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Qwen3.5-4B and Qwen3-4B-Instruct-2507",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "4.66B (Qwen3.5-4B incl. vision) / 4.02B",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Small instruction-tuned LLMs with a 262,144-token context window according to their configs; widely quantised, so a Q4 build fits in about 3 GB plus context memory.",
+     "good_at": "Following a chunk-and-merge summarisation prompt; long context for whole chapters; huge GGUF and MLX ecosystem.",
+     "weak_at": "Long-context quality drops well before the maximum; thinking mode can burn tokens.",
+     "people_say": "Used as the baseline in many local-LLM summarisation setups; on-device apps such as an offline document reader on Android use even smaller Qwen3.5 models.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.5-4B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47284668"
+     ]
+    },
+    {
+     "name": "Gemma 4 E4B (instruction-tuned)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "about 8B total including per-layer embeddings (effective 4B)",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "phone",
+      "cpu",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Efficient multimodal Gemma with 131,072-token context in its config and LiteRT, MLX and GGUF builds for phones and laptops.",
+     "good_at": "Long-ish context on a 12 GB GPU or a phone; good instruction following for summaries.",
+     "weak_at": "Memory use grows with context; check template and thinking settings.",
+     "people_say": "Used locally for testing agent harnesses, and users say it handles basic PHP, Python, Bash and JS but struggles with SQL puzzles. One user reports the Gemma models answered a politically sensitive 1989 history question without refusing.",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-4-E4B-it"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50586372",
+      "https://news.ycombinator.com/item?id=50509455",
+      "https://news.ycombinator.com/item?id=50642968"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SmolLM3-3B",
+     "org": "Hugging Face",
+     "kind": "neural-model",
+     "params": "3.08B",
+     "footprint_gb": 2.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Fully open small instruct and reasoning model; config sets 65,536 positions.",
+     "good_at": "Open recipe and a small footprint; works in a chunked summary workflow.",
+     "weak_at": "Shorter native window than the Qwen models.",
+     "people_say": "Praised as a fully open small model that runs in llama.cpp and MLX once chat-template fixes landed, and one user shows it running on an iPhone with speech input and output. Early llama.cpp and Ollama builds lacked support until their runtimes were updated.",
+     "links": {
+      "hf": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45201174",
+      "https://news.ycombinator.com/item?id=44504715",
+      "https://news.ycombinator.com/item?id=44507822"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Granite 4.0-H-Tiny",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "6.9B total (mixture of experts, hybrid Mamba)",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Hybrid Mamba and transformer MoE model with a 131,072-token context in its config; its memory use grows slowly with context.",
+     "good_at": "Long documents with a light KV cache; enterprise-friendly licence.",
+     "weak_at": "Less community tooling than Qwen or Gemma.",
+     "people_say": "No forum feedback read.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-4.0-h-tiny"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Falcon-H1 (up to 7B)",
+     "org": "TII",
+     "kind": "neural-model",
+     "params": "0.09B to 34B; 7B is 7.6B",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Falcon LLM licence (listed as other on the Hub)",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Hybrid attention plus Mamba family with a 262,144-token context in its config, including tiny 90M and 0.5B variants.",
+     "good_at": "Very small and long-context-friendly variants.",
+     "weak_at": "Custom licence terms.",
+     "people_say": "No forum feedback read.",
+     "links": {
+      "hf": "https://huggingface.co/tiiuae/Falcon-H1-7B-Instruct"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RWKV-7 G1",
+     "org": "BlinkDL (RWKV community)",
+     "kind": "neural-model",
+     "params": "0.1B to 13B (1.5B and 2.9B GGUFs common)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Recurrent (attention-free) language models whose memory does not grow with input length, so very long documents cost constant state; third-party GGUF builds exist.",
+     "good_at": "Constant-memory long inputs on small machines.",
+     "weak_at": "Smaller ecosystem and instruction polish than the transformer families.",
+     "people_say": "Downloads for the RWKV7-G1 repo are strong for a non-transformer; no forum thread read on summarisation.",
+     "links": {
+      "hf": "https://huggingface.co/BlinkDL/rwkv7-g1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BooookScore workflows (hierarchical merging and incremental updating)",
+     "org": "UMass Amherst (Chang et al.)",
+     "kind": "library",
+     "params": "n/a (prompting workflows)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-10",
+     "status": "stale",
+     "does": "Package and ICLR 2024 paper that generates book-length summaries with two chunking workflows and evaluates coherence. Hierarchical merging recursively merges chunk summaries; incremental updating revises a running summary.",
+     "good_at": "The clearest written reference for how to structure book summarisation with any LLM.",
+     "weak_at": "Built around closed models at the time; the metric itself relies on an LLM judge.",
+     "people_say": "The paper reports that incremental updating is less coherent but more detailed than hierarchical merging, which annotators sometimes preferred; the HN submission got almost no discussion.",
+     "links": {
+      "repo": "https://github.com/lilakk/BooookScore",
+      "paper": "https://arxiv.org/abs/2310.00785"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37935352"
+     ]
+    },
+    {
+     "name": "sumy",
+     "org": "community (miso-belica)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2013-02",
+     "status": "maintained",
+     "does": "Python library and CLI for extractive summarisation (LexRank, TextRank, LSA, Luhn and more) of text and HTML pages.",
+     "good_at": "Instant, deterministic summaries on any machine; useful to shortlist sentences before an LLM pass.",
+     "weak_at": "Extractive only, so no rewriting or coherence across chapters.",
+     "people_say": "Standard answer in Ask HN threads for local summarisation tooling, along with the Hugging Face summarisation task docs.",
+     "links": {
+      "repo": "https://github.com/miso-belica/sumy",
+      "home": "https://miso-belica.github.io/sumy/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=35917589"
+     ]
+    },
+    {
+     "name": "PyTextRank and summa",
+     "org": "Derwen / summanlp",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2014",
+     "status": "maintained",
+     "does": "TextRank implementations for keyphrase extraction and extractive summaries; PyTextRank plugs into spaCy.",
+     "good_at": "Keyphrases and sentence ranking at negligible cost.",
+     "weak_at": "summa has had no commits since 2023.",
+     "people_say": "Users run into setup and language problems with PyTextRank: examples have thrown KeyError, imports have failed, and the noun-chunk step fails for some spaCy languages such as Russian. One report says the returned keyphrases include overlapping subsets of each other.",
+     "links": {
+      "repo": "https://github.com/DerwenAI/pytextrank"
+     },
+     "community_links": [
+      "https://github.com/DerwenAI/pytextrank/issues/47",
+      "https://github.com/DerwenAI/pytextrank/issues/204",
+      "https://github.com/DerwenAI/pytextrank/issues/193",
+      "https://github.com/DerwenAI/pytextrank/issues/42"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "huggingface.co tag summarization (sort by recent)",
+    "pszemraj and BEE-spoke-data Hub pages",
+    "arXiv cs.CL long-context and book summarisation papers",
+    "r/LocalLLaMA long-context threads",
+    "LangChain and LlamaIndex summarisation chain docs"
+   ],
+   "gap": "No small open model purpose-built and trained for faithful book-length abstractive summarisation in 2026; the BookSum models are from 2022. Long-context claims in configs are not the same as usable context, and there is no cheap, trusted local metric for coherence and faithfulness at book length."
+  },
+  {
+   "name": "Photo culling (bursts, blinks, best shot)",
+   "does": "Scores and groups a shoot to reject blurry, mis-focused, closed-eye and duplicate frames and to suggest the best shot from each burst.",
+   "uses": [
+    "Wedding and event photographers sorting thousands of frames",
+    "Bird and wildlife shooters picking sharp heads",
+    "Family photo libraries",
+    "Pre-selecting frames before editing in Lightroom"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "A burst of open apps appeared in 2026, almost all local-first and many writing star ratings into XMP sidecars so Lightroom picks them up. They combine classical signals (variance-of-Laplacian style sharpness, exposure checks, perceptual hashes) with small neural models: face and eye landmarks (MediaPipe), person detectors (YOLOX), CLIP or DINOv2 embeddings to group bursts, and CLIP-MLP or SigLIP aesthetic predictors. Pelli Instant, Facet, PhotoSort, Picturesque, PixCull, SuperPicky (birds) and AfterFrame are the active names. Users and builders report that sharpness alone does not pick the keeper, that aesthetic scores favour generic composition, and that blink detection must distinguish a blink from a squint or smile. Aesthetic predictors trained on web and anime data transfer unevenly to professional photography. Second pass: the GitHub photo-culling topic now lists 172 repos, most from 2026; Facet and SuperPicky are the most-starred, with many small Mac/Flutter/Tauri viewers (Sift, Cullimingo, Selects) that were not individually verified.",
+   "entries": [
+    {
+     "name": "Facet",
+     "org": "community (ncoevoet)",
+     "kind": "tool-app",
+     "params": "several models (scoring, face, optional VLM)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT badge in the README (GitHub shows no SPDX id)",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Local photo scoring, culling and gallery: scores each image on 9 dimensions (aesthetic, composition, face quality, eye sharpness, technical sharpness, colour, exposure, saliency, dynamic range), detects bursts, flags blinks per face, groups similar photos and protects exposure brackets and panoramas. Optional VLM captions and critique need 12 to 24 GB VRAM.",
+     "good_at": "Most complete open culling engine: burst winners chosen by sharpness, quality and blink checks, web gallery, face grouping.",
+     "weak_at": "Heavier stack; the AI critique tier needs a bigger GPU; licence labelling is inconsistent.",
+     "people_say": "No outside forum thread read; the README says it runs CPU-only or with up to 24 GB VRAM and hides blinks and non-lead bursts by default.",
+     "links": {
+      "repo": "https://github.com/ncoevoet/facet",
+      "home": "https://ncoevoet.github.io/facet/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SuperPicky",
+     "org": "community (jamesphotography)",
+     "kind": "tool-app",
+     "params": "bird detection and species ID models",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2023-12",
+     "status": "active",
+     "does": "Bird-photo culling for Mac and Windows: finds the bird, checks head sharpness, aesthetics and where the camera focus point landed, identifies the species in batch, groups bursts, tags flight shots and writes 1 to 3 star ratings into the files.",
+     "good_at": "Specialised for bird shooters; results land in Lightroom through XMP.",
+     "weak_at": "Birds only.",
+     "people_say": "No outside forum thread read; the author reports about a quarter second per photo on an M3 Max.",
+     "links": {
+      "repo": "https://github.com/jamesphotography/SuperPicky",
+      "home": "https://superpicky.app/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pelli Instant",
+     "org": "Pelli",
+     "kind": "tool-app",
+     "params": "ONNX models (CLIP B/32 for grouping at Standard; RetinaFace and DINOv2 in Maximum)",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "apple",
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (app); an optional paid Plus tier adds bigger models",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Free local culling for Mac and Windows: reads the preview embedded in each RAW, measures focus, motion blur and exposure, finds faces and closed eyes (telling a blink from a smile), groups bursts and splits the shoot into Selected, To review and Rejected with a stated reason for each rejection.",
+     "good_at": "Fast (about a thousand photos in under a minute per the README), explains each rejection, never auto-deletes.",
+     "weak_at": "Maximum precision models are part of the paid Plus; free version shows small promotional cards.",
+     "people_say": "A French-speaking user reports the welcome screen reappearing after an update, when it should only show on first launch.",
+     "links": {
+      "repo": "https://github.com/Synapsr/Pelli-Instant",
+      "home": "https://instant.pelli.io"
+     },
+     "community_links": [
+      "https://github.com/Synapsr/Pelli-Instant/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PhotoSort",
+     "org": "community (duartebarbosadev)",
+     "kind": "tool-app",
+     "params": "MediaPipe face models, YOLOX, aesthetic model via ONNX Runtime",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Desktop app that finds blurry shots and duplicates, groups similar photos, and in Pick Best combines an aesthetic model, sharpness and open eyes to choose a winner; shows an exact list of moves and deletions before touching disk.",
+     "good_at": "Safe review flow with previews; models download only on request.",
+     "weak_at": "It moves and deletes files, so back up first (the README says so).",
+     "people_say": "macOS users report a 'cannot access the library' error until they quit Apple Photos, because Photos locks the database that PhotoSort reads. The developer's fix is to quit Photos before running it.",
+     "links": {
+      "repo": "https://github.com/duartebarbosadev/PhotoSort"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44238652",
+      "https://news.ycombinator.com/item?id=44238773"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Picturesque",
+     "org": "community (denyszorinets)",
+     "kind": "tool-app",
+     "params": "optional local aesthetic, closed-eye and VLM models",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "GPL-3.0-or-later",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Free open-source culling for Linux, Windows and macOS: groups bursts into series, finds the sharpest frame, scores sharpness, exposure and noise, and suggests keepers; optional local models add aesthetics and closed-eye checks and a local vision-language critic.",
+     "good_at": "Linux support and library import with duplicate checks.",
+     "weak_at": "Very new; AI parts are optional extras.",
+     "people_say": "A Linux user reports that the AppImage exits immediately with 'ERROR: child exited with code 4' on Arch with X11, and that there is no log to debug from.",
+     "links": {
+      "repo": "https://github.com/denyszorinets/picturesque",
+      "home": "https://denyszorinets.github.io/picturesque/"
+     },
+     "community_links": [
+      "https://github.com/denyszorinets/picturesque/issues/154"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PixCull",
+     "org": "community (ChrisChen667788)",
+     "kind": "tool-app",
+     "params": "six-axis scoring models",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Local-first culling for working photographers: sorts a shoot into keep, maybe and cull, scores each frame on six axes and writes a plain-language reason; exports XMP and IPTC for Lightroom and Capture One.",
+     "good_at": "Explains why a frame was culled, which helps with clients.",
+     "weak_at": "A changelog note says releases before 3.94.1 silently lost the aesthetic axis on fresh installs with newer setuptools.",
+     "people_say": "Its own README documents that scoring bug fix; no outside thread read.",
+     "links": {
+      "repo": "https://github.com/ChrisChen667788/pixcull"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AfterFrame",
+     "org": "community (YIWANG3)",
+     "kind": "tool-app",
+     "params": "on-device search and face models",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Local-first photo library for Mac and Windows to browse, cull and search thousands of photos and RAWs, find people and places on-device, and edit with LUTs and text.",
+     "good_at": "Culling inside a full local library workflow.",
+     "weak_at": "Culling AI is less central than in the dedicated tools above.",
+     "people_say": "No outside forum thread read.",
+     "links": {
+      "repo": "https://github.com/YIWANG3/AfterFrame",
+      "home": "https://yiwang3.github.io/AfterFrame/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LAION CLIP+MLP aesthetic predictor and ports",
+     "org": "LAION (Christoph Schuhmann)",
+     "kind": "neural-model",
+     "params": "CLIP image encoder plus a small MLP or linear head",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0 (repo); MIT for the LiteRT port",
+     "released": "2022-06",
+     "status": "maintained",
+     "does": "Predicts a 1 to 10 aesthetic score from CLIP embeddings, trained on human ratings such as AVA. A LiteRT port bundles CLIP ViT-B/32 with the LAION linear head in one float16 TFLite file.",
+     "good_at": "Cheap per-image scoring that many culling apps reuse.",
+     "weak_at": "Scores average taste, favours generic composition and cannot see blinks or focus errors.",
+     "people_say": "A culling blogger found that a vision model could not reliably separate a 4-star from a 5-star frame because it judges each image in isolation with generic composition sense.",
+     "links": {
+      "repo": "https://github.com/christophschuhmann/improved-aesthetic-predictor",
+      "hf": "https://huggingface.co/Binjia/clip-aesthetic-litert"
+     },
+     "community_links": [
+      "https://blog.simbastack.com/culling-raw-photos-locally-into-lightroom/"
+     ]
+    },
+    {
+     "name": "Aesthetic Predictor V2.5",
+     "org": "community (discus0434)",
+     "kind": "neural-model",
+     "params": "SigLIP-based predictor",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "SigLIP-based aesthetic scorer from 1 to 10 that improves on the CLIP-MLP predictor.",
+     "good_at": "Better backbone than CLIP B/32 for scoring.",
+     "weak_at": "AGPL licence; stills trained mostly on illustrations and web images.",
+     "people_say": "Users report the demo Space broke with a TypeError that a dependency fix resolved, and ask whether it can rate face photos. Others question the head's lack of activation functions and say it tends to predict middling scores.",
+     "links": {
+      "repo": "https://github.com/discus0434/aesthetic-predictor-v2-5"
+     },
+     "community_links": [
+      "https://github.com/discus0434/aesthetic-predictor-v2-5/pull/11",
+      "https://github.com/discus0434/aesthetic-predictor-v2-5/issues/12",
+      "https://github.com/discus0434/aesthetic-predictor-v2-5/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "pyiqa (IQA-PyTorch)",
+     "org": "Chaofeng Chen",
+     "kind": "library",
+     "params": "many models (MUSIQ, TOPIQ, NIMA, BRISQUE, NIQE and more)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "no SPDX id detected; weight licences vary by metric",
+     "released": "2021-11",
+     "status": "active",
+     "does": "One PyTorch toolbox for full-reference and no-reference image quality metrics, including learned quality and aesthetic models usable for ranking frames.",
+     "good_at": "Trying many quality metrics behind one API.",
+     "weak_at": "Quality is not the same as keeper-worthiness; check each model's licence.",
+     "people_say": "Users report that loading the NIMA model through pyiqa.create_metric fails with a Hugging Face hub lookup error when the file is not already in the local cache.",
+     "links": {
+      "repo": "https://github.com/chaofengc/IQA-PyTorch",
+      "home": "https://iqa-pytorch.readthedocs.io/"
+     },
+     "community_links": [
+      "https://github.com/chaofengc/IQA-PyTorch/issues/195"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "idealo image-quality-assessment (NIMA)",
+     "org": "idealo",
+     "kind": "neural-model",
+     "params": "MobileNet-based NIMA",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-06",
+     "status": "superseded",
+     "does": "Keras implementation of Google's NIMA that predicts aesthetic and technical quality distributions. The repository is archived.",
+     "good_at": "Historical small baseline.",
+     "weak_at": "Archived; outclassed by CLIP-based scorers.",
+     "people_say": "Appears in older culling tutorials.",
+     "links": {
+      "repo": "https://github.com/idealo/image-quality-assessment"
+     },
+     "community_links": []
+    },
+    {
+     "name": "cafe_aesthetic",
+     "org": "cafeai",
+     "kind": "neural-model",
+     "params": "BEiT-base classifier (about 86M)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2022-11",
+     "status": "stale",
+     "does": "Image classifier fine-tuned from BEiT-base to filter datasets for the Waifu Diffusion project.",
+     "good_at": "Quick dataset-level filtering of anime or illustration images.",
+     "weak_at": "Built for dataset conditioning, so it carries that bias; a poor judge of real photos.",
+     "people_say": "The card itself says the author added information because people were downloading it without knowing why.",
+     "links": {
+      "hf": "https://huggingface.co/cafeai/cafe_aesthetic"
+     },
+     "community_links": [
+      "https://huggingface.co/cafeai/cafe_aesthetic"
+     ]
+    },
+    {
+     "name": "MediaPipe Face Landmarker blendshapes (blink checks)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "small TFLite bundle",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0 (MediaPipe code)",
+     "released": "2023",
+     "status": "active",
+     "does": "Provides eyeBlinkLeft and eyeBlinkRight blendshape scores and 478 landmarks per face, the usual building block for closed-eye detection in culling apps.",
+     "good_at": "Per-face open or closed eye reads, runs anywhere.",
+     "weak_at": "Small faces in group shots and profile views are missed; it can confuse squints and blinks.",
+     "people_say": "Facet and PhotoSort both list MediaPipe in their blink and face pipelines.",
+     "links": {
+      "home": "https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker"
+     },
+     "community_links": []
+    },
+    {
+     "name": "imagehash and imagededup",
+     "org": "community (Johannes Buchner) / idealo",
+     "kind": "library",
+     "params": "n/a (hashes) / CNN embeddings",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause (imagehash); Apache-2.0 (imagededup)",
+     "released": "2013-03",
+     "status": "maintained",
+     "does": "Libraries for finding near-duplicate and burst-adjacent images with perceptual hashes (average, difference, wavelet, colour) or CNN embeddings.",
+     "good_at": "Instant grouping of near-identical frames before any scoring.",
+     "weak_at": "Hashes miss bursts where the subject moved; thresholds need tuning.",
+     "people_say": "Users note that pip still installs the old 2.2 release of imagehash because PyPI had not caught up with v3. Contributors have proposed crop-resistant hashing and ICC colour-profile handling for colorhash.",
+     "links": {
+      "repo": "https://github.com/JohannesBuchner/imagehash",
+      "home": "https://idealo.github.io/imagededup/"
+     },
+     "community_links": [
+      "https://github.com/JohannesBuchner/imagehash/issues/30",
+      "https://github.com/JohannesBuchner/imagehash/pull/120",
+      "https://github.com/JohannesBuchner/imagehash/pull/110"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "digiKam Image Quality Sorter",
+     "org": "digiKam (KDE)",
+     "kind": "tool-app",
+     "params": "classic filters plus a downloaded neural aesthetic model",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-2.0 or later (digiKam)",
+     "released": "2018",
+     "status": "active",
+     "does": "Maintenance tool inside the digiKam photo manager that rates images as accepted, pending or rejected. The classic method scores blur, noise, exposure and compression; the deep-learning method predicts an aesthetic score and needs no hyper-parameters.",
+     "good_at": "No-extra-install culling inside a mature photo manager, with colour-coded pick labels.",
+     "weak_at": "The docs do not mention blink or closed-eye detection; the classic method has no aesthetic judgement.",
+     "people_say": "The official documentation describes both modes and notes the neural model is downloaded on first run.",
+     "links": {
+      "home": "https://docs.digikam.org/en/maintenance_tools/maintenance_quality.html"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Sharpness and eye-aspect-ratio checks (OpenCV)",
+     "org": "classic computer vision",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "phone"
+     ],
+     "licence": "BSD-style (OpenCV); methods are public",
+     "released": "2000s",
+     "status": "active",
+     "does": "Variance-of-Laplacian style focus measures and landmark-based eye aspect ratio for blinks, still used as the cheap first filters in culling pipelines.",
+     "good_at": "Microsecond blur flags and no models to download; the blog's local pipeline used a sharpness score to choose one frame per burst for a vision model.",
+     "weak_at": "Sharpness alone does not pick the keeper: the blogger found the sharpest frame often was not the one the photographer kept.",
+     "people_say": "In a 3,478-photo RAW cull, the writer concluded that sharpness picks which frame to send to the model but cannot pick the photograph; their chain grouping also merged different moments into one burst.",
+     "links": {},
+     "community_links": [
+      "https://blog.simbastack.com/culling-raw-photos-locally-into-lightroom/"
+     ]
+    },
+    {
+     "name": "ShotSieve",
+     "org": "cfelicio",
+     "kind": "tool-app",
+     "params": "TOPIQ-NR, CLIP-IQA, Q-ReAlign Mini (learned IQA)",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "AGPL-3.0-or-later (model weights separate, own terms)",
+     "released": "2026",
+     "status": "active",
+     "does": "Local-first culling catalog that scores photos with learned quality models, lets you compare models on the same library, and groups RAW+JPEG pairs; server binds to loopback.",
+     "good_at": "Model comparison on your own photos; GPU paths for CUDA, ROCm, XPU and MPS.",
+     "weak_at": "Weights are separate downloads; no hardware figures published; quality scoring is technical, not aesthetic.",
+     "people_say": "Part of a crowded 2026 topic page (172 repos); Facet, SuperPicky and PixCull lead by stars.",
+     "links": {
+      "repo": "https://github.com/cfelicio/ShotSieve"
+     },
+     "community_links": [
+      "https://github.com/topics/photo-culling"
+     ]
+    }
+   ],
+   "watch": [
+    "github.com topics photo-culling and aesthetic-score",
+    "Lightroom and Capture One plugin communities",
+    "r/photography and r/WildlifePhotography culling threads",
+    "huggingface.co image-quality and aesthetic models",
+    "digiKam release notes"
+   ],
+   "gap": "No open model trained to pick the keeper from a burst with photographers' own choices as labels; aesthetic scorers are trained on average taste or illustrations; reliable small-face blink detection in group shots and honest focus-on-subject scoring are still weak."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Fingerspelling recognition",
+   "family": "Long-tail domains",
+   "why": "A distinct, practical sub-task from continuous sign translation with tiny models (Kaggle winners, FSboard-trained CTC models) and its own datasets and failure modes.",
+   "examples": [
+    "Kaggle ASL Fingerspelling 2nd place TFLite",
+    "hand-wave (CNN+GRU+CTC with KenLM)",
+    "Alphabet-Sign-Language-Detection"
+   ]
+  },
+  {
+   "name": "Sign language production (text to sign pose or avatar)",
+   "family": "Long-tail domains",
+   "why": "The reverse direction has its own open pipelines and models (SignWriting, pose generation, avatars) separate from recognition.",
+   "examples": [
+    "sign.mt",
+    "spoken-to-signed-translation",
+    "signwriting-clip"
+   ]
+  },
+  {
+   "name": "Eye and blink detection (drowsiness, closed eyes)",
+   "family": "Vision",
+   "why": "Shared building block for culling, driver monitoring and accessibility; classic eye-aspect-ratio and learned blink models are small and self-contained.",
+   "examples": [
+    "RT-BENE",
+    "MediaPipe Face Landmarker blendshapes",
+    "eye aspect ratio with dlib landmarks"
+   ]
+  },
+  {
+   "name": "Near-duplicate image detection and burst grouping",
+   "family": "Vision",
+   "why": "Perceptual hashing and embedding-based grouping underpin culling, library cleanup and dataset deduplication.",
+   "examples": [
+    "imagehash",
+    "imagededup",
+    "czkawka similar images",
+    "DINOv2 and CLIP embedding grouping"
+   ]
+  },
+  {
+   "name": "Image quality assessment (technical quality, no-reference)",
+   "family": "Vision",
+   "why": "Separate from aesthetic scoring: blur, noise and exposure metrics and learned no-reference quality models (MUSIQ, TOPIQ, NIMA).",
+   "examples": [
+    "pyiqa (IQA-PyTorch)",
+    "digiKam classic quality sorter",
+    "idealo NIMA"
+   ]
+  },
+  {
+   "name": "Audio to lead sheet (melody plus chords)",
+   "family": "Speech and audio",
+   "why": "Combines melody transcription and chord recognition into a playable chart, which neither category covers alone.",
+   "examples": [
+    "Sheet Sage and SheetSage2",
+    "ChordMini",
+    "Tsumugi-Chords"
+   ]
+  },
+  {
+   "name": "Tablature image reading (tab OCR)",
+   "family": "Long-tail domains",
+   "why": "Reading existing guitar tab from images or PDFs is a different problem from audio-to-tab or staff-notation OMR and now has its own models.",
+   "examples": [
+    "guitar-tab-omr (Tabbox)",
+    "PDF-to-GP5"
+   ]
+  },
+  {
+   "name": "Ebook text-audio alignment and read-along sync",
+   "family": "Speech and audio",
+   "why": "Syncing an ebook to narration (captions, EPUB media overlays, forced alignment) is the missing second half of local audiobook pipelines.",
+   "examples": [
+    "abogen synchronised captions",
+    "Qwen3-ForcedAligner-0.6B",
+    "Storyteller-style read-along tools"
+   ]
+  },
+  {
+   "name": "Multi-voice audiobook casting (LLM plus TTS)",
+   "family": "Speech and audio",
+   "why": "LLM-driven character attribution plus voice assignment is emerging as its own workflow beyond plain TTS.",
+   "examples": [
+    "audiobook-creator",
+    "Castwright"
+   ]
+  },
+  {
+   "name": "Constant-memory long-context models for document tasks",
+   "family": "Language models",
+   "why": "Hybrid Mamba and RWKV models change what fits in 16 GB for whole-book work.",
+   "examples": [
+    "RWKV-7 G1",
+    "Granite 4.0-H",
+    "Falcon-H1"
+   ]
+  },
+  {
+   "name": "Eye-controlled input and AAC",
+   "family": "Long-tail domains",
+   "why": "Assistive end-user software that consumes gaze (on-screen keyboards, dwell clicking) is a separate catalog slice from gaze estimation models.",
+   "examples": [
+    "OptiKey",
+    "EyeTrax-based cursor tools"
+   ]
+  },
+  {
+   "name": "Face analysis libraries (landmarks, gaze, attributes bundles)",
+   "family": "Vision",
+   "why": "One-install toolkits such as UniFace and OpenFace bundle gaze, landmarks and attributes, a different choice from single-purpose models.",
+   "examples": [
+    "UniFace",
+    "OpenFace 3.0"
+   ]
+  },
+  {
+   "name": "Braille translation (text to Braille tables)",
+   "family": "Long-tail domains",
+   "why": "Rule-table translators (liblouis, louis-rs) are a separate classic-method slice from Braille OCR.",
+   "examples": [
+    "liblouis",
+    "louis-rs"
+   ]
+  },
+  {
+   "name": "Music analysis apps (stems, beats, chords, key)",
+   "family": "Speech and audio",
+   "why": "The GitHub chord topic is full of local apps that chain stem splitting, chords, beats and lyrics, which is its own use-case.",
+   "examples": [
+    "Musia",
+    "prismix",
+    "hitmapper"
+   ]
+  },
+  {
+   "name": "Audiobook voice cloning and quality checking",
+   "family": "Speech and audio",
+   "why": "Local audiobook tools now add voice cloning and Whisper re-checks of each fragment.",
+   "examples": [
+    "folivox",
+    "Castwright"
+   ]
+  }
+ ]
+}

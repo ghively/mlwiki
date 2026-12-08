@@ -1,0 +1,280 @@
+# H
+
+276 entries. [All letters](../INDEX.md) · [families](../README.md)
+
+- [H-optimus-0 and H-optimus-1](../science-bio-medical/pathology-and-histology-foundation-models.md#h-optimus-0-and-h-optimus-1) — Pathology and histology foundation models
+- [H-optimus-0 and H-optimus-1](../science-bio-medical/medical-imaging-zero-shot.md#h-optimus-0-and-h-optimus-1) — Medical imaging zero-shot
+- [H2O (Heavy-Hitter Oracle)](../runtimes-tooling-serving/kv-cache-compression-and-long-context-efficiency-kvpress-snapkv-stream.md#h2o-heavy-hitter-oracle) — KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)
+- [H2O AutoML (H2O-3)](../time-series-tabular-classic-ml/automl.md#h2o-automl-h2o-3) — AutoML
+- [H2O-3 (GBM, DRF)](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#h2o-3-gbm-drf) — Gradient-boosted trees for tables
+- [h2o-danube3-500m-chat](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#h2o-danube3-500m-chat) — Tiny language models (100-600M)
+- [HA Energy Forecast (LightGBM)](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#ha-energy-forecast-lightgbm) — Solar PV and home-energy forecasting
+- [HA WashData](../geospatial-earth-observation/appliance-disaggregation-nilm.md#ha-washdata) — Appliance disaggregation (NILM)
+- [ha-bambu-lab-p1-spaghetti-detection](../long-tail-domains/3d-print-failure-detection.md#ha-bambu-lab-p1-spaghetti-detection) — 3D-print failure detection
+- [ha-elegoo-spaghetti-detection](../long-tail-domains/3d-print-failure-detection.md#ha-elegoo-spaghetti-detection) — 3D-print failure detection
+- [Haar and HOG classical face detectors (OpenCV, dlib)](../vision/visual-anonymisation-and-redaction.md#haar-and-hog-classical-face-detectors-opencv-dlib) — Visual anonymisation and redaction
+- [Haar cascades (OpenCV) and HOG + SVM detectors (dlib)](../vision/object-detection.md#haar-cascades-opencv-and-hog--svm-detectors-dlib) — Object detection
+- [Haar cascades (Viola-Jones, OpenCV)](../tiny-tinyml-on-device/face-detection-on-microcontrollers.md#haar-cascades-viola-jones-opencv) — Face detection on microcontrollers
+- [Haar cascades and HOG with SVM](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#haar-cascades-and-hog-with-svm) — Classic feature detection and image processing (OpenCV)
+- [HaGRID baselines (YOLOv10n gesture detector, MobileNetV3 classifier)](../tiny-tinyml-on-device/hand-gesture-recognition.md#hagrid-baselines-yolov10n-gesture-detector-mobilenetv3-classifier) — Hand gesture recognition
+- [haiku.rag](../retrieval-embeddings/hybrid-search-fusion.md#haikurag) — Hybrid search fusion
+- [Hailo Model Zoo](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#hailo-model-zoo) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
+- [Hailo Model Zoo (hailo_model_zoo)](../ecosystems-hubs-catalogs/hailo-model-zoo-and-raspberry-pi-ai-hat.md#hailo-model-zoo-hailo_model_zoo) — Hailo Model Zoo and Raspberry Pi AI HAT
+- [Hailo Model Zoo (hailo_model_zoo)](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#hailo-model-zoo-hailo_model_zoo) — Other hardware-vendor edge model zoos
+- [Hailo-10H (Raspberry Pi AI HAT+ 2)](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#hailo-10h-raspberry-pi-ai-hat-2) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
+- [Hailo-8 and Hailo-8L (Raspberry Pi AI HAT+, M.2)](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#hailo-8-and-hailo-8l-raspberry-pi-ai-hat-m2) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
+- [hailo-apps and hailo-rpi5-examples](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#hailo-apps-and-hailo-rpi5-examples) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
+- [Hailo-Ollama / Hailo Model Zoo GenAI](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#hailo-ollama--hailo-model-zoo-genai) — Other hardware-vendor edge model zoos
+- [HailoRT and PCIe driver](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#hailort-and-pcie-driver) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
+- [Half-life regression (HLR)](../long-tail-domains/spaced-repetition-and-knowledge-tracing-fsrs-pykt.md#half-life-regression-hlr) — Spaced repetition and knowledge tracing (FSRS, pyKT)
+- [Halide](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#halide) — Classic feature detection and image processing (OpenCV)
+- [Hallo](../generation-image-3d-animation/portrait-animation.md#hallo) — Portrait animation
+- [Hallo / Hallo2 / Hallo3](../generation-video-music-sound/talking-head-video.md#hallo--hallo2--hallo3) — Talking-head video
+- [Hammer 2.1 (0.5B / 1.5B)](../tiny-tinyml-on-device/tiny-tool-callers.md#hammer-21-05b--15b) — Tiny tool callers
+- [Hammer 2.1 (0.5B to 7B)](../agents-safety/tool-function-calling-small-llms.md#hammer-21-05b-to-7b) — Tool / function calling small LLMs
+- [Hammer2.1-0.5b](../tiny-tinyml-on-device/task-distilled-specialist-small-lms-teacher-to-student-single-task-270.md#hammer21-05b) — Task-distilled specialist small LMs (teacher-to-student single-task 270M-4B models)
+- [Hand-crafted features + tree ensembles (tsfresh, scikit-learn)](../tiny-tinyml-on-device/human-activity-recognition-imu.md#hand-crafted-features--tree-ensembles-tsfresh-scikit-learn) — Human activity recognition (IMU)
+- [hand-gesture-recognition-using-mediapipe (keypoint MLP/LSTM)](../tiny-tinyml-on-device/hand-gesture-recognition.md#hand-gesture-recognition-using-mediapipe-keypoint-mlplstm) — Hand gesture recognition
+- [Hand-specimen mineral image classifiers on the Hub](../geospatial-earth-observation/hyperspectral-image-analysis-and-spectral-unmixing-including-mineral-m.md#hand-specimen-mineral-image-classifiers-on-the-hub) — Hyperspectral image analysis and spectral unmixing (including mineral mapping)
+- [hand-wave](../long-tail-domains/sign-language-recognition-and-translation.md#hand-wave) — Sign language recognition and translation
+- [handwrite](../generation-image-3d-animation/font-generation.md#handwrite) — Font generation
+- [Handy](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#handy) — Desktop dictation apps
+- [Handy](../speech-audio/speech-to-text-offline-transcription.md#handy) — Speech-to-text (offline transcription)
+- [Handy (with optional LLM post-processing)](../how-people-use-them-app-level-categories/dictation-transcript-clean-up-and-rewrite-models.md#handy-with-optional-llm-post-processing) — Dictation transcript clean-up and rewrite models
+- [HanLP](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#hanlp) — Classic NLP pipelines
+- [hansen-grooming-distilbert and PAN12-style detectors](../agents-safety/child-safety-grooming-and-personal-information-detection-roblox-pii-cl.md#hansen-grooming-distilbert-and-pan12-style-detectors) — Child-safety grooming and personal-information detection (Roblox PII classifier, grooming-risk classifiers)
+- [HanziGen](../generation-image-3d-animation/font-generation.md#hanzigen) — Font generation
+- [Hark (zero-shot wake word)](../ecosystems-hubs-catalogs/home-assistant-add-ons-and-hacs.md#hark-zero-shot-wake-word) — Home Assistant add-ons and HACS
+- [HarmBench](../agents-safety/llm-red-teaming-scanners-and-guard-evaluation-harnesses-garak-pyrit-pr.md#harmbench) — LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)
+- [HARNet / ssl-wearables (Oxford)](../tiny-tinyml-on-device/human-activity-recognition-imu.md#harnet--ssl-wearables-oxford) — Human activity recognition (IMU)
+- [Harper](../documents-text/spelling-and-grammar-checking.md#harper) — Spelling and grammar checking
+- [Harper](../documents-text/prose-linting-and-style-checking-vale-proselint-write-good.md#harper) — Prose linting and style checking (Vale, proselint, write-good)
+- [Harper](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#harper) — Classic NLP pipelines
+- [harpomaxx dga-detector](../security-ops/dga-and-malicious-domain-detection.md#harpomaxx-dga-detector) — DGA and malicious-domain detection
+- [Harrier-OSS-v1 (270M / 0.6B)](../retrieval-embeddings/text-embeddings.md#harrier-oss-v1-270m--06b) — Text embeddings
+- [Haru-4B](../speech-audio/small-audio-llms-and-speech-to-speech.md#haru-4b) — Small audio LLMs and speech-to-speech
+- [HASS-kalman-filter](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#hass-kalman-filter) — Home statistical sensors (Bayesian, filters)
+- [HassIL (Home Assistant Intent Language)](../agents-safety/rule-and-template-intent-engines-for-voice-and-command-control-hassil-.md#hassil-home-assistant-intent-language) — Rule and template intent engines for voice and command control (HassIL, Rhino grammars)
+- [HassIL and Home Assistant intents](../ecosystems-hubs-catalogs/home-assistant-add-ons-and-hacs.md#hassil-and-home-assistant-intents) — Home Assistant add-ons and HACS
+- [HAT (Hybrid Attention Transformer)](../vision/image-upscaling-super-resolution.md#hat-hybrid-attention-transformer) — Image upscaling (super-resolution)
+- [Hate-speech and offensive-language classifiers (facebook, cardiffnlp, HateXplain, ToxiGen)](../documents-text/toxicity-and-profanity-detection.md#hate-speech-and-offensive-language-classifiers-facebook-cardiffnlp-hatexplain-toxigen) — Toxicity and profanity detection
+- [HaVen](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#haven) — Hardware description (Verilog/RTL) coders
+- [HawkEars](../speech-audio/bioacoustics-birds-bats-wildlife.md#hawkears) — Bioacoustics (birds, bats, wildlife)
+- [Hayabusa](../security-ops/soc-alert-triage.md#hayabusa) — SOC alert triage
+- [Haystack ExtractiveReader (and archived FARM)](../documents-text/extractive-question-answering-legacy.md#haystack-extractivereader-and-archived-farm) — Extractive question answering (legacy)
+- [HBOS, kNN and PCA reconstruction detectors](../time-series-tabular-classic-ml/classic-anomaly-detection-isolation-forest-lof.md#hbos-knn-and-pca-reconstruction-detectors) — Classic anomaly detection (isolation forest, LOF)
+- [hcaptcha-challenger](../security-ops/captcha-and-visual-challenge-solving-threat-model-beside-bot-defence.md#hcaptcha-challenger) — CAPTCHA and visual-challenge solving (threat model beside bot defence)
+- [HDBSCAN](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#hdbscan) — Clustering and dimensionality reduction
+- [HeAR (Health Acoustic Representations)](../speech-audio/medical-audio-cough-heart-and-lung-sound-classification.md#hear-health-acoustic-representations) — Medical audio: cough, heart and lung sound classification
+- [HeartCodec](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#heartcodec) — Neural audio codecs and vocoders
+- [HeartMuLa (oss-3B)](../speech-audio/singing-voice-synthesis.md#heartmula-oss-3b) — Singing voice synthesis
+- [HeartMuLa-oss-3B (with HeartCodec)](../generation-video-music-sound/song-generation-with-vocals.md#heartmula-oss-3b-with-heartcodec) — Song generation (with vocals)
+- [HeartPy](../science-bio-medical/biosignals-sleep-ecg-ppg.md#heartpy) — Biosignals: sleep, ECG, PPG
+- [HeartTranscriptor-oss](../speech-audio/lyrics-transcription-lyrics-to-audio-alignment-and-singing-note-transc.md#hearttranscriptor-oss) — Lyrics transcription, lyrics-to-audio alignment and singing note transcription
+- [HEBO](../time-series-tabular-classic-ml/gaussian-processes-bayesian-and-hyperparameter-optimisation-gpytorch-b.md#hebo) — Gaussian processes, Bayesian and hyperparameter optimisation (GPyTorch, BoTorch/Ax, SMAC3, Optuna, Hyperopt)
+- [HEBO](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#hebo) — Evolutionary and black-box optimisation
+- [Hebrew Math Tutor](../long-tail-domains/tutoring-and-question-generation.md#hebrew-math-tutor) — Tutoring and question generation
+- [HeidelTime](../documents-text/rule-based-entity-extraction-dates-quantities-and-regex-fst.md#heideltime) — Rule-based entity extraction: dates, quantities and regex/FST
+- [HeliBoard](../documents-text/swipe-keyboard-decoding.md#heliboard) — Swipe-keyboard decoding
+- [HeliBoard](../documents-text/keyboard-next-word-prediction-and-autocorrect-language-models.md#heliboard) — Keyboard next-word prediction and autocorrect language models
+- [HeliosLM HDL E4B](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#helioslm-hdl-e4b) — Hardware description (Verilog/RTL) coders
+- [Hello-SimpleAI chatgpt-detector-roberta (English and Chinese)](../documents-text/ai-text-slop-detection.md#hello-simpleai-chatgpt-detector-roberta-english-and-chinese) — AI-text ("slop") detection
+- [herald-cleanup-1.7B](../how-people-use-them-app-level-categories/dictation-transcript-clean-up-and-rewrite-models.md#herald-cleanup-17b) — Dictation transcript clean-up and rewrite models
+- [Herbie](../geospatial-earth-observation/ml-weather-prediction.md#herbie) — ML weather prediction
+- [HerdNet](../geospatial-earth-observation/tree-crowns-and-aerial-wildlife-counting.md#herdnet) — Tree crowns and aerial wildlife counting
+- [Heretic](../mid-size-single-job-llms/abliterated-uncensored-builds.md#heretic) — Abliterated / uncensored builds
+- [Heretic](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#heretic) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
+- [Hermes 3 and Hermes 4 (NousResearch)](../agents-safety/tool-function-calling-small-llms.md#hermes-3-and-hermes-4-nousresearch) — Tool / function calling small LLMs
+- [hermes-skill-search](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#hermes-skill-search) — Tool and skill retrieval for agents
+- [HermesSim](../security-ops/binary-code-similarity-and-function-matching.md#hermessim) — Binary code similarity and function matching
+- [Hertz-dev](../speech-audio/small-audio-llms-and-speech-to-speech.md#hertz-dev) — Small audio LLMs and speech-to-speech
+- [Heterogeneous graph transformer (HGT)](../neural-networks-and-graph-learning/graph-neural-network-architectures-gcn-graphsage-gat-gin-message-passi.md#heterogeneous-graph-transformer-hgt) — Graph neural network architectures (GCN, GraphSAGE, GAT, GIN, message passing)
+- [Hex (anomalyco)](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#hex-anomalyco) — Desktop dictation apps
+- [hf-mem](../ecosystems-hubs-catalogs/hugging-face-hub.md#hf-mem) — Hugging Face Hub
+- [hf-mem](../runtimes-tooling-serving/hardware-fit-and-memory-estimators-hf-mem-llmfit-hub-hardware-panel.md#hf-mem) — Hardware-fit and memory estimators (hf-mem, llmfit, Hub hardware panel)
+- [HGQ2 (High Granularity Quantization)](../tiny-tinyml-on-device/fpga-machine-learning-compilers-hls4ml-finn-brevitas.md#hgq2-high-granularity-quantization) — FPGA machine-learning compilers (hls4ml, FINN, Brevitas)
+- [HGS-CVRP](../time-series-tabular-classic-ml/scheduling-and-vehicle-routing-solvers-or-tools-routing-timefold-pyvrp.md#hgs-cvrp) — Scheduling and vehicle routing solvers (OR-Tools routing, Timefold, PyVRP, VROOM)
+- [HGS-CVRP](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#hgs-cvrp) — Constraint, SAT and optimisation solvers
+- [HHEM-2.1-Open](../agents-safety/hallucination-and-grounding-checks.md#hhem-21-open) — Hallucination and grounding checks
+- [HHEM-2.1-Open (Vectara hallucination evaluation model)](../agents-safety/judges-and-reward-models.md#hhem-21-open-vectara-hallucination-evaluation-model) — Judges and reward models
+- [Hi3DGen / Stable3DGen (normal bridging)](../vision/image-to-3d-single-object.md#hi3dgen--stable3dgen-normal-bridging) — Image-to-3D (single object)
+- [Hibiki (1B Hibiki-M and 2B)](../speech-audio/speech-translation-speech-to-text-and-speech-to-speech.md#hibiki-1b-hibiki-m-and-2b) — Speech translation, speech-to-text and speech-to-speech
+- [Hibiki-Zero](../speech-audio/speech-translation-speech-to-text-and-speech-to-speech.md#hibiki-zero) — Speech translation, speech-to-text and speech-to-speech
+- [Hibou-B](../science-bio-medical/medical-imaging-zero-shot.md#hibou-b) — Medical imaging zero-shot
+- [Hibou-B and Hibou-L](../science-bio-medical/pathology-and-histology-foundation-models.md#hibou-b-and-hibou-l) — Pathology and histology foundation models
+- [Hibou-L](../science-bio-medical/medical-imaging-zero-shot.md#hibou-l) — Medical imaging zero-shot
+- [HiDream-E1.1 (Q8-class)](../generation-image-3d-animation/image-editing-and-inpainting.md#hidream-e11-q8-class) — Image editing and inpainting
+- [HiDream-I1 (Full / Dev / Fast)](../generation-image-3d-animation/text-to-image-general.md#hidream-i1-full--dev--fast) — Text-to-image (general)
+- [HiDream-I1-Full (Q8_0 GGUF)](../generation-image-3d-animation/text-to-image-general.md#hidream-i1-full-q8_0-gguf) — Text-to-image (general)
+- [HiDream-O1-Image](../generation-image-3d-animation/text-to-image-general.md#hidream-o1-image) — Text-to-image (general)
+- [Hiera](../vision/video-understanding-action-recognition.md#hiera) — Video understanding (action recognition)
+- [HiFi-GAN](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#hifi-gan) — Neural audio codecs and vocoders
+- [Higgs Audio V3 TTS](../speech-audio/voice-cloning-and-expressive-speech.md#higgs-audio-v3-tts) — Voice cloning and expressive speech
+- [High Resolution Canopy Height model](../geospatial-earth-observation/tree-crowns-and-aerial-wildlife-counting.md#high-resolution-canopy-height-model) — Tree crowns and aerial wildlife counting
+- [HighRes-Net and WorldStrat](../geospatial-earth-observation/satellite-super-resolution-sen2sr-ldsr-s2.md#highres-net-and-worldstrat) — Satellite super-resolution (SEN2SR, LDSR-S2)
+- [HighResCanopyHeight (Meta and WRI)](../geospatial-earth-observation/canopy-height-and-above-ground-biomass-estimation.md#highrescanopyheight-meta-and-wri) — Canopy height and above-ground biomass estimation
+- [HiGHS](../time-series-tabular-classic-ml/scheduling-and-vehicle-routing-solvers-or-tools-routing-timefold-pyvrp.md#highs) — Scheduling and vehicle routing solvers (OR-Tools routing, Timefold, PyVRP, VROOM)
+- [HiGHS](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#highs) — Constraint, SAT and optimisation solvers
+- [Hikaku](../security-ops/image-and-video-deepfake-detection.md#hikaku) — Image and video deepfake detection
+- [Hindsight (agent memory system) and hs-decide-1-flash](../agents-safety/memory-extraction-and-query-expansion.md#hindsight-agent-memory-system-and-hs-decide-1-flash) — Memory extraction and query expansion
+- [Hindsight (agent memory system) and hs-decide-1-flash](../how-people-use-them-app-level-categories/helper-model-slots-for-local-agents-vision-compression-web-extract-app.md#hindsight-agent-memory-system-and-hs-decide-1-flash) — Helper model slots for local agents (vision, compression, web extract, approval, delegation, titles, MCP routing, goal judge, memory flush)
+- [Hiro-Layout](../documents-text/layout-and-table-structure-detection.md#hiro-layout) — Layout and table structure detection
+- [hloc (Hierarchical Localization)](../classic-cv-audio-signal-search-engines-pre-deep-learning/photogrammetry-photos-to-3d.md#hloc-hierarchical-localization) — Photogrammetry (photos to 3D)
+- [hloc (Hierarchical-Localization)](../vision/visual-relocalisation-and-relative-camera-pose.md#hloc-hierarchical-localization) — Visual relocalisation and relative camera pose
+- [hloc (Hierarchical-Localization) with LightGlue](../vision/multi-view-3d-reconstruction.md#hloc-hierarchical-localization-with-lightglue) — Multi-view 3D reconstruction
+- [hls4ml](../tiny-tinyml-on-device/fpga-machine-learning-compilers-hls4ml-finn-brevitas.md#hls4ml) — FPGA machine-learning compilers (hls4ml, FINN, Brevitas)
+- [hlyn prompt-injection-judge-deberta-70m](../agents-safety/prompt-injection-detection.md#hlyn-prompt-injection-judge-deberta-70m) — Prompt-injection detection
+- [hmaccelerate/DGA_Detection](../security-ops/dga-and-malicious-domain-detection.md#hmacceleratedga_detection) — DGA and malicious-domain detection
+- [HMMER (profile hidden Markov models)](../science-bio-medical/protein-language-models.md#hmmer-profile-hidden-markov-models) — Protein language models
+- [hmmlearn](../time-series-tabular-classic-ml/hidden-markov-models-and-conditional-random-fields-hmmlearn-crfsuite.md#hmmlearn) — Hidden Markov models and conditional random fields (hmmlearn, CRFsuite)
+- [hmmlearn (hidden Markov models)](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#hmmlearn-hidden-markov-models) — Home statistical sensors (Bayesian, filters)
+- [hnswlib](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#hnswlib) — Vector indexes and local vector databases
+- [HobbyLM-image-2](../generation-image-3d-animation/tiny-trainable-text-to-image.md#hobbylm-image-2) — Tiny / trainable text-to-image
+- [HOG + SVM people detector and background subtraction (OpenCV)](../tiny-tinyml-on-device/person-detection-visual-wake-word.md#hog--svm-people-detector-and-background-subtraction-opencv) — Person detection / visual wake word
+- [HOG features + SVM](../vision/image-classification.md#hog-features--svm) — Image classification
+- [HOG2 and the Moving AI benchmarks](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#hog2-and-the-moving-ai-benchmarks) — Pathfinding and classic game AI
+- [HoHoNet](../vision/panoramic-360-depth-and-geometry.md#hohonet) — Panoramic (360) depth and geometry
+- [HoHoNet](../vision/room-layout-estimation.md#hohonet) — Room layout estimation
+- [Holo1.5 (3B / 7B)](../vision/screen-and-gui-parsing.md#holo15-3b--7b) — Screen and GUI parsing
+- [Holo1.5 (3B, 7B)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#holo15-3b-7b) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [Holo2-4B](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#holo2-4b) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [Holo3.1 (0.8B, 4B, 9B)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#holo31-08b-4b-9b) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [Holo4-27B (Q4_K_M)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#holo4-27b-q4_k_m) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [Holo4-35B-A3B (Q4_K_M)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#holo4-35b-a3b-q4_k_m) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [HoloPart](../generation-image-3d-animation/part-aware-and-artist-style-meshes.md#holopart) — Part-aware and artist-style meshes
+- [holosoma](../robotics-games-simulation/robot-locomotion-and-whole-body-control-policies-rl-trained-onnx-polic.md#holosoma) — Robot locomotion and whole-body control policies (RL-trained ONNX policies, GEAR-SONIC)
+- [Home Assistant Assist intents (hassil + home-assistant/intents)](../tiny-tinyml-on-device/intent-classification-voice-assistants.md#home-assistant-assist-intents-hassil--home-assistantintents) — Intent classification (voice assistants)
+- [Home Assistant automations, Node-RED and openHAB rules](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#home-assistant-automations-node-red-and-openhab-rules) — Rule engines and expert systems
+- [Home Assistant Bayesian binary sensor](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#home-assistant-bayesian-binary-sensor) — Home statistical sensors (Bayesian, filters)
+- [Home Assistant Compensation sensor](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#home-assistant-compensation-sensor) — Home statistical sensors (Bayesian, filters)
+- [Home Assistant Derivative sensor](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#home-assistant-derivative-sensor) — Home statistical sensors (Bayesian, filters)
+- [Home Assistant Filter sensor](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#home-assistant-filter-sensor) — Home statistical sensors (Bayesian, filters)
+- [Home Assistant intents (rule-based sentence templates)](../agents-safety/tool-function-calling-small-llms.md#home-assistant-intents-rule-based-sentence-templates) — Tool / function calling small LLMs
+- [Home Assistant Intents (sentence and test data)](../agents-safety/rule-and-template-intent-engines-for-voice-and-command-control-hassil-.md#home-assistant-intents-sentence-and-test-data) — Rule and template intent engines for voice and command control (HassIL, Rhino grammars)
+- [Home Assistant Statistics sensor](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#home-assistant-statistics-sensor) — Home statistical sensors (Bayesian, filters)
+- [Home Assistant Threshold sensor](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#home-assistant-threshold-sensor) — Home statistical sensors (Bayesian, filters)
+- [Home Assistant Trend binary sensor](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#home-assistant-trend-binary-sensor) — Home statistical sensors (Bayesian, filters)
+- [Home LLM (Home-FunctionGemma-270m, Home-Llama-3.2-3B)](../ecosystems-hubs-catalogs/home-assistant-add-ons-and-hacs.md#home-llm-home-functiongemma-270m-home-llama-32-3b) — Home Assistant add-ons and HACS
+- [Home-FunctionGemma-270m and distil-home-assistant-functiongemma](../tiny-tinyml-on-device/tiny-tool-callers.md#home-functiongemma-270m-and-distil-home-assistant-functiongemma) — Tiny tool callers
+- [Home-LLM (Home models and integration)](../tiny-tinyml-on-device/intent-classification-voice-assistants.md#home-llm-home-models-and-integration) — Intent classification (voice assistants)
+- [homr](../long-tail-domains/optical-music-recognition-sheet-music-to-musicxml.md#homr) — Optical music recognition (sheet music to MusicXML)
+- [Hopfield layers](../neural-networks-and-graph-learning/alternative-architectures-continuous-time-spiking-state-space-and-liqu.md#hopfield-layers) — Alternative architectures: continuous-time, spiking, state-space and liquid networks
+- [Hopfield network](../neural-networks-and-graph-learning/core-neural-network-architectures-mlp-cnn-lstm-transformer-autoencoder.md#hopfield-network) — Core neural network architectures (MLP, CNN, LSTM, transformer, autoencoder)
+- [horchd](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#horchd) — Keyword spotting on microcontrollers
+- [Horizon-Labs and Tamarillo prompt-complexity routers](../agents-safety/model-routers.md#horizon-labs-and-tamarillo-prompt-complexity-routers) — Model routers
+- [Horizon-Labs hallucination-guard (small / base)](../agents-safety/hallucination-and-grounding-checks.md#horizon-labs-hallucination-guard-small--base) — Hallucination and grounding checks
+- [Horizon-Labs language-detection-small](../documents-text/language-identification.md#horizon-labs-language-detection-small) — Language identification
+- [Horizon-Labs multilingual-reranker-small](../retrieval-embeddings/rerankers.md#horizon-labs-multilingual-reranker-small) — Rerankers
+- [Horizon-Labs multilingual-reranker-small / base](../tiny-tinyml-on-device/tiny-rerankers.md#horizon-labs-multilingual-reranker-small--base) — Tiny rerankers
+- [Horizon-Labs multilingual-toxicity (small and base)](../documents-text/toxicity-and-profanity-detection.md#horizon-labs-multilingual-toxicity-small-and-base) — Toxicity and profanity detection
+- [Horizon-Labs phishing-scam-detector-base](../documents-text/phishing-and-spam-email-classification.md#horizon-labs-phishing-scam-detector-base) — Phishing and spam email classification
+- [Horizon-Labs pii-redactor (small/base)](../documents-text/pii-detection-and-scrubbing.md#horizon-labs-pii-redactor-smallbase) — PII detection and scrubbing
+- [Horizon-Labs prompt-injection-guard (small / base / large)](../agents-safety/prompt-injection-detection.md#horizon-labs-prompt-injection-guard-small--base--large) — Prompt-injection detection
+- [Horizon-Labs prompt-injection-guard (small 141M / base)](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#horizon-labs-prompt-injection-guard-small-141m--base) — Tiny jailbreak / guard classifiers
+- [Horizon-Labs punctuation-restoration (small, base) and multilingual-punctuation-truecase](../documents-text/punctuation-restoration.md#horizon-labs-punctuation-restoration-small-base-and-multilingual-punctuation-truecase) — Punctuation restoration
+- [HorizonNet](../vision/room-layout-estimation.md#horizonnet) — Room layout estimation
+- [HOT fAIr](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#hot-fair) — Aerial building and feature segmentation
+- [HotSpotter](../vision/animal-individual-re-identification.md#hotspotter) — Animal individual re-identification
+- [HOVER](../robotics-games-simulation/robot-locomotion-and-whole-body-control-policies-rl-trained-onnx-polic.md#hover) — Robot locomotion and whole-body control policies (RL-trained ONNX policies, GEAR-SONIC)
+- [HoVer-Net and CellViT](../science-bio-medical/pathology-and-histology-foundation-models.md#hover-net-and-cellvit) — Pathology and histology foundation models
+- [HPSv2 / HPSv2.1 (Human Preference Score)](../generation-image-3d-animation/generated-image-preference-and-reward-scorers-pickscore-imagereward-hp.md#hpsv2--hpsv21-human-preference-score) — Generated-image preference and reward scorers (PickScore, ImageReward, HPS)
+- [HPSv3](../generation-image-3d-animation/generated-image-preference-and-reward-scorers-pickscore-imagereward-hp.md#hpsv3) — Generated-image preference and reward scorers (PickScore, ImageReward, HPS)
+- [HRAvatar](../generation-image-3d-animation/3d-gaussian-head-and-body-avatars.md#hravatar) — 3D Gaussian head and body avatars
+- [HRM (Hierarchical Reasoning Model)](../mid-size-single-job-llms/tiny-recursive-puzzle-solvers.md#hrm-hierarchical-reasoning-model) — Tiny recursive puzzle solvers
+- [hs-embed-1, hs-rerank-1 and hs-date-1](../agents-safety/memory-extraction-and-query-expansion.md#hs-embed-1-hs-rerank-1-and-hs-date-1) — Memory extraction and query expansion
+- [hs-rerank-1](../retrieval-embeddings/rerankers.md#hs-rerank-1) — Rerankers
+- [hs-rerank-1](../tiny-tinyml-on-device/tiny-rerankers.md#hs-rerank-1) — Tiny rerankers
+- [HSTU (generative-recommenders)](../time-series-tabular-classic-ml/recommender-systems.md#hstu-generative-recommenders) — Recommender systems
+- [HTK (Hidden Markov Model Toolkit)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#htk-hidden-markov-model-toolkit) — Classic speech recognition (Kaldi-era)
+- [htmd](../documents-text/html-to-markdown-conversion.md#htmd) — HTML to Markdown conversion
+- [html-to-markdown (Go)](../documents-text/html-to-markdown-conversion.md#html-to-markdown-go) — HTML to Markdown conversion
+- [html-to-markdown (Rust core, many bindings)](../documents-text/html-to-markdown-conversion.md#html-to-markdown-rust-core-many-bindings) — HTML to Markdown conversion
+- [html2text](../documents-text/html-to-markdown-conversion.md#html2text) — HTML to Markdown conversion
+- [html5-qrcode](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#html5-qrcode) — Barcode, QR code and machine-readable-zone reading
+- [HTR-VT](../documents-text/handwriting-recognition.md#htr-vt) — Handwriting recognition
+- [HTRflow and Swedish Lion Libre](../documents-text/handwriting-recognition.md#htrflow-and-swedish-lion-libre) — Handwriting recognition
+- [HTS-AT](../speech-audio/sound-event-tagging.md#hts-at) — Sound-event tagging
+- [httpmorph](../security-ops/network-protocol-and-tls-fingerprinting-ja3-ja4-p0f-dhcp-fingerprints.md#httpmorph) — Network protocol and TLS fingerprinting (JA3/JA4+, p0f, DHCP fingerprints)
+- [HuatuoGPT-3 (8B / 9B / 7B-Pangu)](../mid-size-single-job-llms/medical-llms.md#huatuogpt-3-8b--9b--7b-pangu) — Medical LLMs
+- [Hub BERT DGA fine-tunes](../security-ops/dga-and-malicious-domain-detection.md#hub-bert-dga-fine-tunes) — DGA and malicious-domain detection
+- [Hub community log-anomaly classifiers (BERT-family fine-tunes)](../security-ops/log-anomaly-detection.md#hub-community-log-anomaly-classifiers-bert-family-fine-tunes) — Log anomaly detection
+- [Hub community static-malware classifiers](../security-ops/malware-classification.md#hub-community-static-malware-classifiers) — Malware classification
+- [Hub kernels (kernels library)](../ecosystems-hubs-catalogs/hugging-face-hub.md#hub-kernels-kernels-library) — Hugging Face Hub
+- [Hub Local Apps and hardware-compatibility panel](../ecosystems-hubs-catalogs/hugging-face-hub.md#hub-local-apps-and-hardware-compatibility-panel) — Hugging Face Hub
+- [hubert-base-ch-speech-emotion-recognition (Chinese)](../speech-audio/speaker-traits-age-gender-emotion-from-voice.md#hubert-base-ch-speech-emotion-recognition-chinese) — Speaker traits (age, gender, emotion from voice)
+- [HuBERT-ECG (base and small)](../science-bio-medical/biosignals-sleep-ecg-ppg.md#hubert-ecg-base-and-small) — Biosignals: sleep, ECG, PPG
+- [HuBERT-large DUSHA Russian emotion](../speech-audio/speaker-traits-age-gender-emotion-from-voice.md#hubert-large-dusha-russian-emotion) — Speaker traits (age, gender, emotion from voice)
+- [Hugging Face Accelerate](../neural-networks-and-graph-learning/neural-network-training-toolkits-lightning-flax-optax-einops.md#hugging-face-accelerate) — Neural network training toolkits (Lightning, Flax, Optax, einops)
+- [Hugging Face Evaluate](../documents-text/text-generation-evaluation-metrics-rouge-bertscore-sari-easse-textstat.md#hugging-face-evaluate) — Text-generation evaluation metrics (ROUGE, BERTScore, SARI, EASSE, textstat)
+- [Hugging Face Hub](../ecosystems-hubs-catalogs/hugging-face-hub.md#hugging-face-hub) — Hugging Face Hub
+- [Hugging Face Hub hardware compatibility panel and quant size list](../runtimes-tooling-serving/hardware-fit-and-memory-estimators-hf-mem-llmfit-hub-hardware-panel.md#hugging-face-hub-hardware-compatibility-panel-and-quant-size-list) — Hardware-fit and memory estimators (hf-mem, llmfit, Hub hardware panel)
+- [Hugging Face PEFT adapter switching and hotswap](../agents-safety/lora-adapter-multiplexing-one-small-base-model-many-specialist-adapter.md#hugging-face-peft-adapter-switching-and-hotswap) — LoRA adapter multiplexing (one small base model, many specialist adapters)
+- [Hugging Face speech-to-speech](../speech-audio/voice-agent-frameworks-and-pipeline-orchestration.md#hugging-face-speech-to-speech) — Voice agent frameworks and pipeline orchestration
+- [Hugging Face speech-to-speech](../speech-audio/small-audio-llms-and-speech-to-speech.md#hugging-face-speech-to-speech) — Small audio LLMs and speech-to-speech
+- [Hugging Face wake-word fine-tunes (WakeHuBERT, Reachy wake)](../speech-audio/wake-word-detection.md#hugging-face-wake-word-fine-tunes-wakehubert-reachy-wake) — Wake word detection
+- [Hugging Face wav2vec2 / AST keyword-spotting fine-tunes](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#hugging-face-wav2vec2--ast-keyword-spotting-fine-tunes) — Keyword spotting on microcontrollers
+- [huggingface_hub (revision pinning and cache checks)](../security-ops/model-provenance-licence-and-supply-chain-checks.md#huggingface_hub-revision-pinning-and-cache-checks) — Model provenance, licence and supply-chain checks
+- [huggingface_hub library and hf CLI](../ecosystems-hubs-catalogs/hugging-face-hub.md#huggingface_hub-library-and-hf-cli) — Hugging Face Hub
+- [huihui-ai abliterated model releases](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#huihui-ai-abliterated-model-releases) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
+- [Huihui-NVIDIA-Nemotron-Nano-9B-v2-abliterated](../mid-size-single-job-llms/abliterated-uncensored-builds.md#huihui-nvidia-nemotron-nano-9b-v2-abliterated) — Abliterated / uncensored builds
+- [Huihui-Qwen3.5-27B-abliterated (Q4_K_M)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#huihui-qwen35-27b-abliterated-q4_k_m) — Abliterated / uncensored builds
+- [Huihui-Qwen3.5-9B-abliterated (and 4B)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#huihui-qwen35-9b-abliterated-and-4b) — Abliterated / uncensored builds
+- [Huihui-Qwen3.6-35B-A3B-abliterated (MTP GGUF)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#huihui-qwen36-35b-a3b-abliterated-mtp-gguf) — Abliterated / uncensored builds
+- [Human face detection and recognition (MSR+MNP two-stage and ESPDet-Pico face)](../ecosystems-hubs-catalogs/espressif-esp-sr-esp-dl-esp-who.md#human-face-detection-and-recognition-msrmnp-two-stage-and-espdet-pico-face) — Espressif ESP-SR / ESP-DL / ESP-WHO
+- [Human Fall Detection (YOLO11 fine-tune)](../tiny-tinyml-on-device/fall-detection.md#human-fall-detection-yolo11-fine-tune) — Fall detection
+- [Human Motion Diffusion Model (MDM)](../generation-image-3d-animation/text-to-motion-3d-character-animation.md#human-motion-diffusion-model-mdm) — Text-to-motion (3D character animation)
+- [HumanFallDetection (OpenPifPaf + LSTM)](../tiny-tinyml-on-device/fall-detection.md#humanfalldetection-openpifpaf--lstm) — Fall detection
+- [Hummingbird](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#hummingbird) — Gradient-boosted trees for tables
+- [HuMo](../generation-video-music-sound/speech-to-video-full-body-avatars.md#humo) — Speech-to-video full-body avatars
+- [Hunspell and Nuspell](../documents-text/spelling-and-grammar-checking.md#hunspell-and-nuspell) — Spelling and grammar checking
+- [Hunspell and Nuspell](../documents-text/keyboard-next-word-prediction-and-autocorrect-language-models.md#hunspell-and-nuspell) — Keyboard next-word prediction and autocorrect language models
+- [Hunspell and SymSpell](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#hunspell-and-symspell) — Classic NLP pipelines
+- [Hunyuan PromptEnhancer (7B)](../generation-image-3d-animation/prompt-enhancers-and-text-encoder-llms-for-image-and-video-generators.md#hunyuan-promptenhancer-7b) — Prompt enhancers and text-encoder LLMs for image and video generators
+- [Hunyuan-0.5B-Instruct](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#hunyuan-05b-instruct) — Tiny language models (100-600M)
+- [Hunyuan-GameCraft-1.0](../robotics-games-simulation/world-models-and-interactive-video.md#hunyuan-gamecraft-10) — World models and interactive video
+- [Hunyuan3D 2.1 (shape + texture)](../vision/image-to-3d-single-object.md#hunyuan3d-21-shape--texture) — Image-to-3D (single object)
+- [Hunyuan3D-2 mini (text via image)](../generation-image-3d-animation/text-to-3d.md#hunyuan3d-2-mini-text-via-image) — Text-to-3D
+- [Hunyuan3D-2.0 / 2mv (multi-view)](../vision/image-to-3d-single-object.md#hunyuan3d-20--2mv-multi-view) — Image-to-3D (single object)
+- [Hunyuan3D-2.1](../vision/image-to-3d-single-object.md#hunyuan3d-21) — Image-to-3D (single object)
+- [Hunyuan3D-2.1 (shape stage)](../generation-image-3d-animation/text-to-3d.md#hunyuan3d-21-shape-stage) — Text-to-3D
+- [Hunyuan3D-2mini (0.6B shape)](../vision/image-to-3d-single-object.md#hunyuan3d-2mini-06b-shape) — Image-to-3D (single object)
+- [Hunyuan3D-2mv (multi-view shape conditioning)](../generation-image-3d-animation/multi-view-and-turnaround-image-generation-for-3d-pipelines.md#hunyuan3d-2mv-multi-view-shape-conditioning) — Multi-view and turnaround image generation for 3D pipelines
+- [Hunyuan3D-Part (P3-SAM + X-Part)](../vision/image-to-3d-single-object.md#hunyuan3d-part-p3-sam--x-part) — Image-to-3D (single object)
+- [Hunyuan3D-Part (P3-SAM and X-Part)](../generation-image-3d-animation/part-aware-and-artist-style-meshes.md#hunyuan3d-part-p3-sam-and-x-part) — Part-aware and artist-style meshes
+- [HunyuanOCR 1.5](../documents-text/image-text-translation-translate-text-inside-images-translategemma-hy-.md#hunyuanocr-15) — Image text translation (translate text inside images: TranslateGemma, Hy-MT3)
+- [HunyuanOCR-1.5](../documents-text/document-ocr-and-parsing-small-vlms.md#hunyuanocr-15) — Document OCR and parsing (small VLMs)
+- [HunyuanVideo 1.5](../generation-video-music-sound/text-to-video.md#hunyuanvideo-15) — Text-to-video
+- [HunyuanVideo 13B (fp8)](../generation-video-music-sound/text-to-video.md#hunyuanvideo-13b-fp8) — Text-to-video
+- [HunyuanVideo I2V 13B (fp8)](../generation-video-music-sound/image-to-video.md#hunyuanvideo-i2v-13b-fp8) — Image-to-video
+- [HunyuanVideo-1.5 I2V (480p step-distilled)](../generation-video-music-sound/image-to-video.md#hunyuanvideo-15-i2v-480p-step-distilled) — Image-to-video
+- [HunyuanVideo-Foley](../generation-video-music-sound/unified-audio-scene-generation.md#hunyuanvideo-foley) — Unified audio scene generation
+- [HunyuanVideo-Foley (XL and XXL)](../generation-video-music-sound/video-to-audio-foley.md#hunyuanvideo-foley-xl-and-xxl) — Video-to-audio (foley)
+- [HunyuanVideo-Foley XXL](../generation-video-music-sound/video-to-audio-foley.md#hunyuanvideo-foley-xxl) — Video-to-audio (foley)
+- [HunyuanWorld-Mirror (WorldMirror)](../vision/multi-view-3d-reconstruction.md#hunyuanworld-mirror-worldmirror) — Multi-view 3D reconstruction
+- [HVI-CIDNet](../long-tail-domains/image-denoise-and-low-light-enhancement.md#hvi-cidnet) — Image denoise and low-light enhancement
+- [Hy-Embodied-0.5-VLA (UMI / RoboTwin)](../robotics-games-simulation/robot-vision-language-action-policies.md#hy-embodied-05-vla-umi--robotwin) — Robot vision-language-action policies
+- [Hy-Memory-30B-A3B](../agents-safety/memory-extraction-and-query-expansion.md#hy-memory-30b-a3b) — Memory extraction and query expansion
+- [HY-Motion 1.0-Lite](../generation-image-3d-animation/text-to-motion-3d-character-animation.md#hy-motion-10-lite) — Text-to-motion (3D character animation)
+- [HY-MT1.5 (1.8B and 7B)](../tiny-tinyml-on-device/on-device-translation.md#hy-mt15-18b-and-7b) — On-device translation
+- [HY-MT1.5 (1.8B, 7B)](../documents-text/machine-translation.md#hy-mt15-18b-7b) — Machine translation
+- [Hy-MT2 (1.8B and 7B)](../tiny-tinyml-on-device/on-device-translation.md#hy-mt2-18b-and-7b) — On-device translation
+- [Hy-MT2 (1.8B, 7B, 30B-A3B)](../documents-text/machine-translation.md#hy-mt2-18b-7b-30b-a3b) — Machine translation
+- [Hy-MT2 / HY-MT1.5 (earlier Tencent MT)](../long-tail-domains/subtitle-translation-and-matching.md#hy-mt2--hy-mt15-earlier-tencent-mt) — Subtitle translation and matching
+- [Hy-MT3 (1.8B and 7B)](../tiny-tinyml-on-device/on-device-translation.md#hy-mt3-18b-and-7b) — On-device translation
+- [Hy-MT3 (1.8B, 7B, 30B-A3B)](../documents-text/machine-translation.md#hy-mt3-18b-7b-30b-a3b) — Machine translation
+- [Hy-MT3 1.8B](../documents-text/image-text-translation-translate-text-inside-images-translategemma-hy-.md#hy-mt3-18b) — Image text translation (translate text inside images: TranslateGemma, Hy-MT3)
+- [Hy-MT3 7B](../documents-text/image-text-translation-translate-text-inside-images-translategemma-hy-.md#hy-mt3-7b) — Image text translation (translate text inside images: TranslateGemma, Hy-MT3)
+- [Hy-MT3-1.8B](../long-tail-domains/subtitle-translation-and-matching.md#hy-mt3-18b) — Subtitle translation and matching
+- [Hy-MT3-7B](../long-tail-domains/subtitle-translation-and-matching.md#hy-mt3-7b) — Subtitle translation and matching
+- [HybridNets](../robotics-games-simulation/lane-and-road-scene-perception-lane-detection-traffic-sign-recognition.md#hybridnets) — Lane and road-scene perception (lane detection, traffic sign recognition)
+- [HyenaDNA](../science-bio-medical/dna-rna-and-genomic-language-models.md#hyenadna) — DNA, RNA and genomic language models
+- [Hyper-SD](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#hyper-sd) — Step-distillation LoRAs and few-step samplers (Lightning, Hyper-SD, DMD2, turbo LoRAs)
+- [HyperCoast](../geospatial-earth-observation/hyperspectral-image-analysis-and-spectral-unmixing-including-mineral-m.md#hypercoast) — Hyperspectral image analysis and spectral unmixing (including mineral mapping)
+- [Hyperopt](../time-series-tabular-classic-ml/gaussian-processes-bayesian-and-hyperparameter-optimisation-gpytorch-b.md#hyperopt) — Gaussian processes, Bayesian and hyperparameter optimisation (GPyTorch, BoTorch/Ax, SMAC3, Optuna, Hyperopt)
+- [Hyperopt](../time-series-tabular-classic-ml/automl.md#hyperopt) — AutoML
+- [Hyperopt](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#hyperopt) — Evolutionary and black-box optimisation
+- [HyperSIGMA](../geospatial-earth-observation/hyperspectral-image-analysis-and-spectral-unmixing-including-mineral-m.md#hypersigma) — Hyperspectral image analysis and spectral unmixing (including mineral mapping)
+- [HyperspectralViTs (on-board hyperspectral mineral and methane detection)](../science-bio-medical/mineral-and-rock-identification.md#hyperspectralvits-on-board-hyperspectral-mineral-and-methane-detection) — Mineral and rock identification
+- [HyperSpy](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#hyperspy) — Spectroscopy and mass-spec machine learning
+- [hyprwhspr](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#hyprwhspr) — Desktop dictation apps
+- [HySUPP](../geospatial-earth-observation/hyperspectral-image-analysis-and-spectral-unmixing-including-mineral-m.md#hysupp) — Hyperspectral image analysis and spectral unmixing (including mineral mapping)

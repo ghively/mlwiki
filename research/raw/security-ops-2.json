@@ -1,0 +1,3255 @@
+{
+ "chunk": "security-ops-2",
+ "family": "Security & ops",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Secret detection in code and logs",
+   "does": "Finds passwords, API keys, tokens and private keys that were committed to code, config, tickets or logs, using patterns, entropy, context rules and increasingly a small classifier.",
+   "uses": [
+    "pre-commit and CI gates that block leaked keys",
+    "sweeping a whole git history after an incident",
+    "redacting agent transcripts and logs before sharing them",
+    "checking whether a leaked key is still live"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Regex plus entropy scanners are the workhorses and run on any laptop: Gitleaks, TruffleHog, detect-secrets and git-secrets are the long-standing set, and a newer wave (Betterleaks, Kingfisher, Titus, Prowl) adds live validation of whether a found key still works, plus blast-radius mapping. The Gitleaks author has publicly said he is putting his time into Betterleaks instead of a Gitleaks v9, so expect the centre of gravity to shift there; Nosey Parker is archived and Titus reuses its rules. The genuinely neural part is small: Samsung's CredSweeper uses a classifier to prune false positives, and 2026 brought tiny token-classification models (17M to 32M parameters, plus a Gemma-embedding PII-and-secrets tagger) that read context instead of prefixes. Practitioners complain mostly about false positives on variable names, placeholders and look-alike strings, and about confidence scores from the small models that are not safe to threshold. Tools that call a vendor API to decide (for example ggshield) were left out as not fully local.",
+   "entries": [
+    {
+     "name": "Gitleaks",
+     "org": "community (Zach Rice and contributors)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2018-01",
+     "status": "maintained",
+     "does": "A single Go binary that scans git history, directories and stdin with a TOML rule set of regexes, keywords and entropy checks. The most widely used open secret scanner in pre-commit hooks and GitHub Actions.",
+     "good_at": "Fast, dependency-free scanning of repos and history; easy custom rules and allowlists; widely supported in CI templates.",
+     "weak_at": "Generic rules flag variable names and type annotations; no live verification of a found key; the author is no longer planning a v9.",
+     "people_say": "Users file false positives such as a Swift variable named privateKey being flagged, and the usual fix is a regex allowlist in the config. The author wrote on the v9 wishlist thread that he is not working on v9 and is focusing on Betterleaks instead.",
+     "links": {
+      "repo": "https://github.com/gitleaks/gitleaks"
+     },
+     "community_links": [
+      "https://github.com/gitleaks/gitleaks/issues/1274",
+      "https://github.com/gitleaks/gitleaks/issues/2182"
+     ]
+    },
+    {
+     "name": "Betterleaks",
+     "org": "community (Gitleaks maintainers, supported by Aikido)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A successor-style scanner from the Gitleaks team that adds CEL-expression rule filters, BPE-tokenisation filtering of natural-language false positives, live secret validation, analysis and optional revocation, plus sources such as GitHub, GitLab, Hugging Face, S3 and container images.",
+     "good_at": "Much higher scan throughput than Gitleaks by its own account; context filters that cut false positives; validation written inside the rule file.",
+     "weak_at": "Young project with a fast-moving rule format; migration path from Gitleaks configs is still settling; validation makes outbound calls to providers.",
+     "people_say": "The Gitleaks maintainer points users here on the v9 wishlist and false-positive threads, saying v9 work will likely move to its v2-dev branch. Little independent practitioner feedback yet.",
+     "links": {
+      "repo": "https://github.com/betterleaks/betterleaks"
+     },
+     "community_links": [
+      "https://github.com/gitleaks/gitleaks/issues/1274",
+      "https://github.com/gitleaks/gitleaks/issues/2182"
+     ]
+    },
+    {
+     "name": "TruffleHog",
+     "org": "Truffle Security",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2016-12",
+     "status": "active",
+     "does": "Detector-per-service scanner that finds credentials in git, filesystems, buckets and chat exports, then verifies them by calling the provider, so results are labelled verified or unverified.",
+     "good_at": "Hundreds of provider-specific detectors; verified/unverified triage; scans many source types.",
+     "weak_at": "Verification sends found secrets to third-party APIs, which some teams cannot allow; AGPL licence matters if you embed it; individual detectors still produce false positives.",
+     "people_say": "The most-commented issues are individual detectors over-matching (GitHub zipball URLs read as tokens, GitLab detector hitting Docker arguments, a PagerDuty key detector) and verifiers reporting a Teams webhook as verified when it is not.",
+     "links": {
+      "repo": "https://github.com/trufflesecurity/trufflehog"
+     },
+     "community_links": [
+      "https://github.com/trufflesecurity/trufflehog/issues/4364",
+      "https://github.com/trufflesecurity/trufflehog/issues/4756",
+      "https://github.com/trufflesecurity/trufflehog/issues/2693"
+     ]
+    },
+    {
+     "name": "detect-secrets",
+     "org": "Yelp",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-12",
+     "status": "stale",
+     "does": "Python plugin-based scanner built around a baseline file, so teams can adopt it on a messy repo and block only new secrets.",
+     "good_at": "Baseline-and-audit workflow; pre-commit friendly; extensible plugin model.",
+     "weak_at": "Slow release cadence (last tagged release is from 2024); fewer detectors than newer tools; no live validation.",
+     "people_say": "A long-running thread asks what the future of the project is after its original maintainers left Yelp, and points at IBM's fork as a maintained alternative.",
+     "links": {
+      "repo": "https://github.com/Yelp/detect-secrets"
+     },
+     "community_links": [
+      "https://github.com/Yelp/detect-secrets/issues/473"
+     ]
+    },
+    {
+     "name": "CredSweeper",
+     "org": "Samsung",
+     "kind": "classical-method",
+     "params": "small ML validator (size not stated)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021-10",
+     "status": "active",
+     "does": "Python scanner that combines patterns with a machine-learning stage to validate candidates and cut false positives, with a documented way to retrain the model.",
+     "good_at": "One of the few open scanners with a trainable ML filter on top of rules; low-resource CPU use.",
+     "weak_at": "Smaller community than Gitleaks or TruffleHog; fewer provider-specific rules and no live verification.",
+     "people_say": "Little public forum discussion found; activity is mostly maintainer pull requests (new patterns and ML model updates).",
+     "links": {
+      "repo": "https://github.com/Samsung/CredSweeper",
+      "home": "https://credsweeper.readthedocs.io/en/latest/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Titus",
+     "org": "Praetorian",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A Go secrets scanner with about 487 rules drawn from Nosey Parker and Kingfisher, Hyperscan/Vectorscan-accelerated matching, live credential validation, and a Go library, Burp extension and Chrome extension sharing one engine.",
+     "good_at": "Speed; reuse of well-tested rules; embeddable as a library and in browser tooling.",
+     "weak_at": "Very new; rule set is inherited rather than independently curated; validation contacts providers.",
+     "people_say": "No independent threads found yet; it positions itself as the successor to the archived Nosey Parker.",
+     "links": {
+      "repo": "https://github.com/praetorian-inc/titus"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kingfisher",
+     "org": "MongoDB",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Rust scanner covering code, git history, cloud storage and container images that detects secrets, validates which are live, maps access for supported credential types and can revoke them. Also embeddable from Python and Node.",
+     "good_at": "Detect-validate-map-revoke workflow in one permissively licensed tool; very fast.",
+     "weak_at": "Revocation and access mapping only for supported providers; validation needs network.",
+     "people_say": "No forum threads read; presented by MongoDB as a free tool and its rules are reused by Titus.",
+     "links": {
+      "repo": "https://github.com/mongodb/kingfisher",
+      "home": "https://mongodb.github.io/kingfisher/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Nosey Parker",
+     "org": "Praetorian",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-11",
+     "status": "superseded",
+     "does": "Rust scanner for text and git history with a triage-oriented report and a well-regarded rule set; the repository is now archived.",
+     "good_at": "Fast scanning with a human-friendly review workflow.",
+     "weak_at": "No longer developed; last tagged release is from 2025-05.",
+     "people_say": "Praetorian's follow-up, Titus, states that its rules come from Nosey Parker and Kingfisher, which is how most people now encounter it.",
+     "links": {
+      "repo": "https://github.com/praetorian-inc/noseyparker"
+     },
+     "community_links": []
+    },
+    {
+     "name": "git-secrets",
+     "org": "AWS Labs",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015-07",
+     "status": "stale",
+     "does": "Shell tool of git hooks that rejects commits matching a pattern list, with AWS key patterns built in.",
+     "good_at": "Dead simple to install as a hook; no runtime dependencies.",
+     "weak_at": "Limited rule set beyond AWS; no entropy or history scanning sophistication; little recent activity.",
+     "people_say": "No recent threads read; commonly cited in older comparisons as the minimal option.",
+     "links": {
+      "repo": "https://github.com/awslabs/git-secrets"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ripsecrets",
+     "org": "community (sirwart)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2022-04",
+     "status": "maintained",
+     "does": "Rust pre-commit scanner tuned for speed and a low false-positive rate using randomness probability rather than plain entropy.",
+     "good_at": "Very fast hook on large repos; few false alarms.",
+     "weak_at": "Fewer rules than the big scanners; no verification.",
+     "people_say": "No forum threads read; last pushed December 2025.",
+     "links": {
+      "repo": "https://github.com/sirwart/ripsecrets"
+     },
+     "community_links": []
+    },
+    {
+     "name": "secretlint",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2020-02",
+     "status": "active",
+     "does": "Pluggable linter-style secret scanner for JavaScript and TypeScript toolchains, with rule packages and editor integration.",
+     "good_at": "Fits npm-based projects and editors; modular rules.",
+     "weak_at": "Needs Node; less coverage of exotic providers than TruffleHog.",
+     "people_say": "No forum threads read; actively updated.",
+     "links": {
+      "repo": "https://github.com/secretlint/secretlint"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepSecrets",
+     "org": "Avito",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-04",
+     "status": "stale",
+     "does": "Python scanner that tokenises code and reads its structure so it can catch secrets without fixed prefixes, instead of pure regex.",
+     "good_at": "Context-aware detection of generic secrets in code.",
+     "weak_at": "Not updated since late 2023; slower and less polished than newer tools.",
+     "people_say": "Prowl's README describes it as an example of an ML or semantic tool that reads prose but struggles on structured keys.",
+     "links": {
+      "repo": "https://github.com/avito-tech/deepsecrets"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Prowl",
+     "org": "community (Lercas)",
+     "kind": "classical-method",
+     "params": "ML stage size not stated",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "PolyForm Noncommercial 1.0.0 (non-commercial)",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Go scanner that cascades regex and checksum precision on structured tokens with an ML stage for multilingual free-text passwords, covering code, git, tickets, logs, container images and web apps, with optional live verification.",
+     "good_at": "Finding passwords written in ordinary prose that prefix-based tools miss.",
+     "weak_at": "Non-commercial licence blocks company use; the author admits a tuned prefix scanner such as Gitleaks can be quieter on pure code.",
+     "people_say": "Its own README is candid that it trades some noise for wider coverage. No independent threads yet.",
+     "links": {
+      "repo": "https://github.com/Lercas/prowl"
+     },
+     "community_links": []
+    },
+    {
+     "name": "cbx-secrets-detector (17M and 32M)",
+     "org": "CobuildX-AI",
+     "kind": "neural-model",
+     "params": "17M and 32M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Tiny token-classification encoders (fine-tuned from Ettin) that tag the exact span of a secret in code, config, logs, tickets and chat using 12 labels such as PASSWORD, API_KEY, JWT_TOKEN and PRIVATE_KEY, while skipping placeholders and variable references.",
+     "good_at": "Finding secrets with no recognisable prefix; runs on a CPU; position-accurate output.",
+     "weak_at": "First release (v0.1); English-centred; as a learned model it can miss or invent spans and should sit behind rules and review.",
+     "people_say": "No threads yet. The card claims it leaves obvious fakes, hashes and ${VAR} references alone, which is the main thing practitioners want from a context model.",
+     "links": {
+      "hf": "https://huggingface.co/CobuildX-AI/cbx-secrets-detector-17M"
+     },
+     "community_links": []
+    },
+    {
+     "name": "egemma-pii-secrets",
+     "org": "nekomimi-llc",
+     "kind": "neural-model",
+     "params": "text half of EmbeddingGemma-2 (about 1 GB fp32 encoder)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Token classifier with 13 labels covering PII and secrets, shipped with regex rules, a base64-decoding check and a veto for public-looking shapes, built to redact agent transcripts before exporting them for training. An int8 ONNX build is included.",
+     "good_at": "Redacting transcripts and logs locally on CPU, Apple Metal or CUDA with a rules-plus-model design.",
+     "weak_at": "Its own card says it misses some secrets and PII, its confidence scores are not reliable for thresholding, long forms are its weakest case, and it is not a compliance tool.",
+     "people_say": "The model card itself is unusually frank: raising the threshold loses real secrets about as fast as it removes false flags, and output must be previewed before sharing.",
+     "links": {
+      "hf": "https://huggingface.co/nekomimi-llc/egemma-pii-secrets"
+     },
+     "community_links": []
+    },
+    {
+     "name": "secrets-patterns-db",
+     "org": "community (mazen160)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "CC-BY-SA-4.0",
+     "released": "2023-02",
+     "status": "maintained",
+     "does": "A shared database of secret-detection regexes that other scanners and scripts import.",
+     "good_at": "Quick way to bootstrap a custom scanner or compare rule coverage.",
+     "weak_at": "Rules without validation or context filtering are noisy; ShareAlike licence can complicate reuse in proprietary rule sets.",
+     "people_say": "No threads read; included because it is the commonly reused rule source.",
+     "links": {
+      "repo": "https://github.com/mazen160/secrets-patterns-db"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/gitleaks/gitleaks and github.com/betterleaks/betterleaks",
+    "github.com/trufflesecurity/trufflehog",
+    "github.com/mongodb/kingfisher and github.com/praetorian-inc/titus",
+    "Hugging Face search for secret-detection token classifiers",
+    "r/netsec and r/devsecops"
+   ],
+   "gap": "No open, widely trusted small model beats rules on structured keys; the neural options are new (2026), thinly evaluated and not yet integrated into the mainstream scanners. No shared open benchmark with permissive terms that covers logs and chat rather than just code."
+  },
+  {
+   "name": "Chat spam detection",
+   "does": "Flags spam, scam and shilling messages in group chats and comments so a bot or moderator can delete them and ban the sender.",
+   "uses": [
+    "Telegram and Discord group moderation",
+    "Matrix community moderation",
+    "comment and form spam on small sites",
+    "triaging spam issues and pull requests on GitHub"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The practical stack is a rules-plus-learning bot rather than one model: tg-spam combines a Bayes classifier trained on your own spam and ham samples, similarity to known spam, stop words, emoji and link counts, a lookup in Combot's public list, and optionally an LLM through any OpenAI-compatible endpoint including a local Ollama. Small fine-tuned encoders on the Hub (bert-tiny SMS models, RoBERTa and DeBERTa classifiers, a Russian Telegram-spam set) are easy to run but are mostly trained on old SMS or email corpora and practitioners report them misfiring on modern scam text. A new pattern is distilling a hosted moderator into a small local classifier, as laya-telegram-spam does. Matrix has policy-list moderation bots rather than ML, and form-spam tools like mosparo and Antispam Bee use rules instead of proof-of-human puzzles. Adversaries move faster than datasets, with story-format spam, image-only spam and split pitches called out as hard.",
+   "entries": [
+    {
+     "name": "tg-spam",
+     "org": "community (umputun)",
+     "kind": "tool-app",
+     "params": "n/a (Bayes classifier)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2023-11",
+     "status": "active",
+     "does": "Self-hosted Telegram anti-spam bot and HTTP server that mixes a Bayes classifier trained on your samples, message similarity, stop words, meta checks, the CAS list, Lua plugins and optional LLM voting (OpenAI, Gemini or any OpenAI-compatible local server). Admins reply with spam to teach it.",
+     "good_at": "Learns from admin corrections on the fly; runs on a Raspberry Pi; can use a local Ollama model for the LLM check.",
+     "weak_at": "Story-format and image-only spam slipped past it in a user report; small LLMs sometimes return invalid JSON that breaks the LLM veto.",
+     "people_say": "One user reported a new kind of Telegram story spam that was not filtered even after reporting; the maintainer asked for examples and suggested the image-only check. Another found OpenAI-style classification failing with unmarshal errors on some models, which the maintainer attributed to weaker models returning bad JSON and added retries.",
+     "links": {
+      "repo": "https://github.com/umputun/tg-spam"
+     },
+     "community_links": [
+      "https://github.com/umputun/tg-spam/issues/160",
+      "https://github.com/umputun/tg-spam/issues/138"
+     ]
+    },
+    {
+     "name": "laya-telegram-spam",
+     "org": "borodutchlabs",
+     "kind": "neural-model",
+     "params": "322M",
+     "footprint_gb": 1.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A multilingual classifier distilled from a hosted moderation model that answers whether a Telegram message should be deleted and whether each of the author's last ten messages belongs to the same spam pitch. It now powers a free anti-spam bot.",
+     "good_at": "Catches shilling, wallet-drainer, DM-me funnels and split multi-message pitches; a single forward pass, no text generation.",
+     "weak_at": "Brand new with almost no usage; depends on the laya runtime package; teacher is a hosted model so errors are inherited.",
+     "people_say": "No independent feedback found yet.",
+     "links": {
+      "hf": "https://huggingface.co/borodutchlabs/laya-telegram-spam"
+     },
+     "community_links": []
+    },
+    {
+     "name": "bert-tiny-finetuned-sms-spam-detection",
+     "org": "mrm8488",
+     "kind": "neural-model",
+     "params": "4.4M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "not stated on the Hub",
+     "released": "2022-03",
+     "status": "stale",
+     "does": "A BERT-tiny classifier fine-tuned on the classic SMS spam collection, with ONNX ports for browsers.",
+     "good_at": "Absurdly cheap to run; a handy baseline.",
+     "weak_at": "Trained on a small, old SMS set; shipping or delivery notices and bank-style messages can score as spam.",
+     "people_say": "A Hub thread reports it skews toward labelling normal notices as spam and that the labels are confusing; users post benign delivery and call-centre messages scoring high.",
+     "links": {
+      "hf": "https://huggingface.co/mrm8488/bert-tiny-finetuned-sms-spam-detection"
+     },
+     "community_links": [
+      "https://huggingface.co/mrm8488/bert-tiny-finetuned-sms-spam-detection/discussions/3"
+     ]
+    },
+    {
+     "name": "roberta-spam",
+     "org": "mshenoda",
+     "kind": "neural-model",
+     "params": "125M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-06",
+     "status": "maintained",
+     "does": "A RoBERTa-base spam classifier for short messages, one of the better-liked general spam checkpoints on the Hub.",
+     "good_at": "Reasonable general English baseline for fine-tuning.",
+     "weak_at": "Out-of-distribution text, especially non-US transactional messages, gets scored spam with very high confidence.",
+     "people_say": "A user tested a batch of real SMS from India (bank debits, travel offers) and said it labelled nearly all of them spam with near-certain confidence.",
+     "links": {
+      "hf": "https://huggingface.co/mshenoda/roberta-spam"
+     },
+     "community_links": [
+      "https://huggingface.co/mshenoda/roberta-spam/discussions/3"
+     ]
+    },
+    {
+     "name": "spam_deberta_v4 and alt-gnome spam-detector",
+     "org": "RUSpam; GNOME community",
+     "kind": "neural-model",
+     "params": "82M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "Russian-language DeBERTa spam classifiers; the GNOME community fine-tune (v0.2, Oct 2025) is trained on a Telegram spam dataset.",
+     "good_at": "One of the few open spam classifiers aimed at Russian chat spam.",
+     "weak_at": "Language-specific; small user base; training sets are community collected.",
+     "people_say": "No threads read; the GNOME one is a downstream fine-tune of the RUSpam model, showing the community reuse chain.",
+     "links": {
+      "hf": "https://huggingface.co/RUSpam/spam_deberta_v4"
+     },
+     "community_links": []
+    },
+    {
+     "name": "spam-usernames-classifier",
+     "org": "lokas",
+     "kind": "neural-model",
+     "params": "178M",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "Classifies account names as spammy or normal, useful as a cheap signal at signup or first message.",
+     "good_at": "Username screening that complements message-level checks.",
+     "weak_at": "Narrow input; trained on one platform's patterns; aging.",
+     "people_say": "No community threads beyond an automated safetensors conversion.",
+     "links": {
+      "hf": "https://huggingface.co/lokas/spam-usernames-classifier"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TF-IDF with Naive Bayes or logistic regression (scikit-learn)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "BSD (scikit-learn)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "The classic bag-of-words spam model: count or TF-IDF features into Naive Bayes or logistic regression, retrained on your own labelled chat.",
+     "good_at": "Trains in seconds on your own data; interpretable; the right baseline before any transformer.",
+     "weak_at": "Misses paraphrase and obfuscation; needs constant retraining to follow spam trends.",
+     "people_say": "Many GitHub Telegram and Discord spam bots are exactly this, and tg-spam's core detector is the same idea with an admin feedback loop.",
+     "links": {
+      "home": "https://scikit-learn.org/stable/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mjolnir and Draupnir",
+     "org": "Matrix.org; Draupnir project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Mjolnir Apache-2.0; Draupnir licence not stated in GitHub metadata (check the repo)",
+     "released": "2019-09",
+     "status": "active",
+     "does": "Matrix moderation bots that apply shared ban lists and policy rooms to rooms and users; Draupnir is the community-driven continuation with more features.",
+     "good_at": "Coordinated blocking of known abusers across rooms and servers.",
+     "weak_at": "List-based rather than content-based; does not learn.",
+     "people_say": "No threads read; included as the standard non-ML answer on Matrix.",
+     "links": {
+      "repo": "https://github.com/the-draupnir-project/Draupnir"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mosparo",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021-06",
+     "status": "active",
+     "does": "Self-hosted form spam protection that checks submitted text against rules instead of showing a captcha, similar to how an email filter works.",
+     "good_at": "No tracking and no puzzle for visitors; flexible rules.",
+     "weak_at": "Rules need tending; no learned model.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/mosparo/mosparo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Antispam Bee",
+     "org": "pluginkollektiv",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2015-06",
+     "status": "active",
+     "does": "WordPress plugin that filters comment and pingback spam locally with rules, reputation checks and optional country filtering, without sending comments to a third party.",
+     "good_at": "Privacy-friendly, no account needed, long track record.",
+     "weak_at": "Rule based; WordPress only.",
+     "people_say": "No threads read; the project quotes a WordPress co-founder as praise.",
+     "links": {
+      "repo": "https://github.com/pluginkollektiv/antispam-bee"
+     },
+     "community_links": []
+    },
+    {
+     "name": "anti-slop",
+     "org": "peakoss",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "GitHub Action that applies configurable checks to pull requests and automatically closes low-quality or AI-generated slop submissions.",
+     "good_at": "Cheap, deterministic defence for open-source maintainers against drive-by AI pull requests.",
+     "weak_at": "Rule-based so determined spammers adapt; AGPL licence.",
+     "people_say": "No threads read; it is one of several 2026 repos responding to a wave of AI-generated contributions.",
+     "links": {
+      "repo": "https://github.com/peakoss/anti-slop"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/umputun/tg-spam",
+    "r/Telegram and r/selfhosted for bot reports",
+    "Hugging Face text-classification search for spam",
+    "Matrix moderation rooms (Draupnir)"
+   ],
+   "gap": "No small open model trained on current Telegram, Discord and Matrix scam text in English; most checkpoints are SMS or email derivatives. No open benchmark for split-message and image-only spam."
+  },
+  {
+   "name": "Mail spam filtering (in-server)",
+   "does": "Scores incoming email as spam or ham inside the mail server using rules, reputation lookups, statistical learning and, optionally, small neural or language models.",
+   "uses": [
+    "self-hosted mail servers (Postfix, Stalwart, Mailcow-style stacks)",
+    "per-user training from the Junk folder",
+    "catching phishing and bulk mail before delivery"
+   ],
+   "maturity": "mature",
+   "state_of_play": "In practice mail spam is a scoring engine with many tests, and the learned part is a Bayes-style classifier trained on your own mail. Rspamd is the dominant modern engine: it has a statistical classifier on Redis, a neural module that has moved from symbol-pattern learning to FastText embeddings in 4.0, and an optional GPT plugin that can call OpenAI or a local Ollama. Apache SpamAssassin remains widely deployed and still gets steady maintenance work, and Bogofilter is the lightweight Bayesian option. Stalwart, the all-in-one Rust mail server, bundles a statistical filter that learns from Junk-folder moves; its LLM classifier requires an Enterprise licence. HF phishing and spam classifiers exist but practitioners show they fail on LLM-written spear phishing and flag legitimate banking links.",
+   "entries": [
+    {
+     "name": "Rspamd",
+     "org": "community (Vsevolod Stakhov and contributors)",
+     "kind": "tool-app",
+     "params": "n/a (Bayes, small neural net, optional FastText embeddings)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2013-04",
+     "status": "active",
+     "does": "Event-driven C spam engine with regex and map rules, DNS lists, SPF/DKIM/DMARC, a multiclass Bayes classifier in Redis, a neural module (symbol-based, FastText embeddings from 4.0, or LLM embeddings) and an optional GPT plugin for OpenAI or Ollama.",
+     "good_at": "Throughput of hundreds of messages per second; learns from your traffic; local FastText and Ollama options keep data on the box.",
+     "weak_at": "Needs Redis; the default symbol-based neural mode does not read message content; quantized FastText models are 100 to 200 MB but full ones are several GB; confusing stale-profile log noise.",
+     "people_say": "Users report the neural module flooding logs with stale profile warnings after upgrades with no documented way to clear the untrained profile, and an old report that Bayes classified before enough training data existed was closed as wontfix for the SQLite backend.",
+     "links": {
+      "repo": "https://github.com/rspamd/rspamd",
+      "home": "https://rspamd.com/"
+     },
+     "community_links": [
+      "https://github.com/rspamd/rspamd/issues/6135",
+      "https://github.com/rspamd/rspamd/issues/2251"
+     ]
+    },
+    {
+     "name": "Apache SpamAssassin",
+     "org": "Apache Software Foundation",
+     "kind": "tool-app",
+     "params": "n/a (rules plus Bayes)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2001",
+     "status": "maintained",
+     "does": "Perl scoring framework with local and network tests, plugins, Bayesian learning and collaborative lists; the long-standing default filter on small mail servers.",
+     "good_at": "Huge installed base and documentation; rules updated centrally; plugs into almost any MTA.",
+     "weak_at": "Slower than Rspamd; Perl and heavy network tests; Bayes storage needs tuning.",
+     "people_say": "Recent work on the project is HTML rendering optimisation and fixing MySQL Bayes deadlocks, which fits its reputation as stable and slow-moving.",
+     "links": {
+      "repo": "https://github.com/apache/spamassassin",
+      "home": "https://spamassassin.apache.org/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Stalwart spam and phishing filter",
+     "org": "Stalwart Labs",
+     "kind": "tool-app",
+     "params": "n/a (statistical classifier, optional LLM)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 (core); AI classifier requires Enterprise licence",
+     "released": "2023-03",
+     "status": "active",
+     "does": "Built-in filter in the Rust mail server using rules, DNS lists, Pyzor digests, spam traps and a statistical classifier that learns from Junk-folder moves; an optional AI classifier talks to OpenAI-compatible, Anthropic, Gemini or Ollama models.",
+     "good_at": "No separate daemon to run; downloads its rule set on first start; per-server learning with address-book integration.",
+     "weak_at": "The statistical model needs at least 100 spam and 100 ham samples before it tags mail; the LLM classifier needs a paid Enterprise licence.",
+     "people_say": "A user thread about messages that cannot be moved out of the Junk folder shows the training loop depends on clients moving mail correctly; the maintainer suspected a client folder-mapping issue.",
+     "links": {
+      "repo": "https://github.com/stalwartlabs/stalwart",
+      "home": "https://stalw.art/docs/spamfilter/overview"
+     },
+     "community_links": [
+      "https://github.com/stalwartlabs/stalwart/issues/670"
+     ]
+    },
+    {
+     "name": "Bogofilter",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0 (per the project; the homepage I read does not state it)",
+     "released": "2002",
+     "status": "maintained",
+     "does": "Small C Bayesian filter that classifies messages as spam or ham from a learned word database and plugs into procmail, maildrop and desktop mail clients.",
+     "good_at": "Tiny, fast, scriptable; ideal for a single-user server.",
+     "weak_at": "No network tests or modern authentication checks; relies entirely on your training.",
+     "people_say": "Homepage lists a 1.3.0 release candidate; I found no recent forum threads.",
+     "links": {
+      "home": "https://bogofilter.sourceforge.io/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "phishing-email-detection-distilbert",
+     "org": "cybersectony",
+     "kind": "neural-model",
+     "params": "67M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "A DistilBERT classifier with four output classes for phishing in email and URLs, very popular on the Hub with an ONNX port for browsers.",
+     "good_at": "Cheap first-pass triage of suspicious email text.",
+     "weak_at": "The saved config does not name the four labels, so users must map LABEL_0 to LABEL_3 themselves; not designed to replace server-side authentication checks.",
+     "people_say": "A Hub thread asks how people map the four unnamed outputs to email and URL classes in a real mail-security workflow.",
+     "links": {
+      "hf": "https://huggingface.co/cybersectony/phishing-email-detection-distilbert_v2.4.1"
+     },
+     "community_links": [
+      "https://huggingface.co/cybersectony/phishing-email-detection-distilbert_v2.4.1/discussions/2"
+     ]
+    },
+    {
+     "name": "bert-finetuned-phishing",
+     "org": "ealvaradob",
+     "kind": "neural-model",
+     "params": "BERT-class (size not on the Hub)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "A BERT classifier for phishing in URLs, emails, SMS and web pages.",
+     "good_at": "Broad input types in a single small checkpoint.",
+     "weak_at": "Weak on LLM-written spear phishing and flagged real banking sites as phishing in user tests; the author says it is weaker on URLs than on prose.",
+     "people_say": "A user ran 253 LLM-generated spear-phishing emails and found it flagged only a small share; another found genuine bank login URLs flagged, and the author replied that BERT is a language model and VirusTotal-style threat intelligence should be used alongside.",
+     "links": {
+      "hf": "https://huggingface.co/ealvaradob/bert-finetuned-phishing"
+     },
+     "community_links": [
+      "https://huggingface.co/ealvaradob/bert-finetuned-phishing/discussions/2",
+      "https://huggingface.co/ealvaradob/bert-finetuned-phishing/discussions/5"
+     ]
+    },
+    {
+     "name": "bert-tiny-finetuned-enron-spam-detection",
+     "org": "mrm8488",
+     "kind": "neural-model",
+     "params": "4.4M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "not stated on the Hub",
+     "released": "2022-10",
+     "status": "stale",
+     "does": "A BERT-tiny fine-tuned on the old Enron email corpus for spam versus ham.",
+     "good_at": "Tiny baseline for teaching or quick experiments.",
+     "weak_at": "Enron-era mail is very different from modern spam and phishing.",
+     "people_say": "Only automated maintenance threads; mostly used as a sibling of the better-known SMS model.",
+     "links": {
+      "hf": "https://huggingface.co/mrm8488/bert-tiny-finetuned-enron-spam-detection"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/rspamd/rspamd releases",
+    "spamassassin.apache.org announcements",
+    "github.com/stalwartlabs/stalwart",
+    "r/selfhosted and r/emailprivacy for mail-server filter reports"
+   ],
+   "gap": "No small open model that reads message content and beats Bayes on modern, LLM-written phishing; learned filters mostly run on your own mail. SpamBayes, DSPAM and CRM114-era tools are historic and were not re-verified."
+  },
+  {
+   "name": "Bot and scraper defence",
+   "does": "Tells people from crawlers, scrapers and automation, then blocks, slows or challenges the bots before they hit your origin.",
+   "uses": [
+    "protecting small git forges, wikis and blogs from AI crawlers",
+    "login and signup abuse scoring",
+    "form and comment captcha replacement",
+    "tarpitting scrapers that ignore robots.txt"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The 2025 wave of AI crawlers hammering small sites produced a new generation of self-hosted gates, led by Anubis (proof-of-work page for suspicious clients), plus go-away, Pingoo and proof-of-work captchas like Altcha and Cap. CrowdSec, fail2ban and WAF stacks (Coraza with OWASP CRS, BunkerWeb) remain the behaviour and signature layer, and FingerprintJS BotD detects automation in the browser. Almost none of this is machine learning; it is challenges, rules and shared blocklists, and the open ML options are thin. The arguments in the issue trackers are about accessibility (no-JavaScript users, text browsers), false blocks of real people, and whether proof-of-work really costs scrapers anything. Meanwhile local vision-language captcha solvers are appearing on the Hub, so defences that rely on puzzles are weakening.",
+   "entries": [
+    {
+     "name": "Anubis",
+     "org": "Techaro (Xe Iaso)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2025-03",
+     "status": "active",
+     "does": "A Go reverse-proxy middleware that weighs each request and, for suspicious ones, serves a SHA-256 proof-of-work page before passing traffic to your site, with policy rules to allow or deny known crawlers.",
+     "good_at": "Fast to deploy in front of Gitea, wikis and blogs; cuts scraper load cheaply; widely adopted by open-source infrastructure.",
+     "weak_at": "Requires JavaScript, which breaks text browsers and privacy setups; SHA-256 is not GPU-proof; the author calls proof-of-work a good-enough placeholder.",
+     "people_say": "Issues ask for a stronger, GPU-resistant proof-of-work and for non-JS support, with the author worrying that a no-JS bypass would just become the bot route. Visitors have also reported being blocked incorrectly, and a WebAssembly challenge pull request stalled over maintainer burnout and privacy-community pushback.",
+     "links": {
+      "repo": "https://github.com/TecharoHQ/anubis"
+     },
+     "community_links": [
+      "https://github.com/TecharoHQ/anubis/issues/94",
+      "https://github.com/TecharoHQ/anubis/issues/95",
+      "https://github.com/TecharoHQ/anubis/issues/1037",
+      "https://github.com/TecharoHQ/anubis/issues/1684"
+     ]
+    },
+    {
+     "name": "go-away",
+     "org": "community (WeebDataHoarder)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Self-hosted abuse and scraper filter that matches requests with rich rules and applies actions or challenges that can be transparent, non-JavaScript (checking common browser properties) or custom JavaScript and WASM proof-of-work, fingerprinting or captcha.",
+     "good_at": "Non-JavaScript challenges and surgical rules per endpoint to limit impact on real users.",
+     "weak_at": "Documentation says it is still in active development; smaller user base than Anubis.",
+     "people_say": "Presented as a more flexible alternative to blanket proof-of-work; I found no discussion threads.",
+     "links": {
+      "repo": "https://github.com/WeebDataHoarder/go-away"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CrowdSec",
+     "org": "CrowdSec",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020-05",
+     "status": "active",
+     "does": "Reads logs, detects abusive behaviour through scenarios, and pushes bans through bouncers to firewalls and proxies, with an AppSec WAF component and an optional crowd-sourced IP blocklist.",
+     "good_at": "Works for many services (ssh, nginx, apps) and shares reputations across users.",
+     "weak_at": "The community blocklist needs enrolment with the vendor's service; AppSec can mis-handle large uploads; upgrades have changed CPU use.",
+     "people_say": "Users reported CPU roughly doubling after an upgrade (maintainers said a decisions-stream change trades CPU for memory) and large Immich uploads blocked by AppSec until limits were raised.",
+     "links": {
+      "repo": "https://github.com/crowdsecurity/crowdsec"
+     },
+     "community_links": [
+      "https://github.com/crowdsecurity/crowdsec/issues/4464",
+      "https://github.com/crowdsecurity/crowdsec/issues/3837"
+     ]
+    },
+    {
+     "name": "FingerprintJS BotD",
+     "org": "Fingerprint",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2021-03",
+     "status": "maintained",
+     "does": "Browser-side library that detects automation frameworks and headless browsers without a server.",
+     "good_at": "Cheap signal for scripted traffic; one JavaScript include.",
+     "weak_at": "Stealth browsers are built specifically to defeat it; the company's paid product covers more.",
+     "people_say": "No threads read; the project README positions it as the free tier.",
+     "links": {
+      "repo": "https://github.com/fingerprintjs/BotD"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Altcha and Cap (proof-of-work captchas)",
+     "org": "Altcha; Cap (tiagozip)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Altcha MIT; Cap Apache-2.0 per its LICENSE file",
+     "released": "2023-11",
+     "status": "active",
+     "does": "Self-hosted captcha replacements that make the browser solve a small computational challenge instead of identifying images, with no tracking.",
+     "good_at": "Privacy and accessibility; easy self-hosting; no third-party cookies.",
+     "weak_at": "Proof-of-work does not prove humanity; determined bots with compute pass.",
+     "people_say": "Frequently suggested on self-hosting forums as a reCAPTCHA replacement; I did not read a specific thread.",
+     "links": {
+      "repo": "https://github.com/altcha-org/altcha"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mCaptcha",
+     "org": "mCaptcha",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2021-03",
+     "status": "stale",
+     "does": "Rust proof-of-work captcha backend with difficulty that scales with traffic.",
+     "good_at": "Adaptive difficulty under attack.",
+     "weak_at": "Last pushed late 2025; AGPL.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/mCaptcha/mCaptcha"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Nepenthes-style tarpits (nepenthes-py, Sarracenia)",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a (Markov text)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Serve an endless maze of generated pages to crawlers that ignore robots.txt, wasting their time and poisoning scraped text with Markov babble.",
+     "good_at": "Turns scraper traffic into a cost for the scraper; almost no CPU.",
+     "weak_at": "Can trap legitimate crawlers if not isolated; poisoning is contested.",
+     "people_say": "Repos describe themselves as anti-AI tarpits inspired by the original Nepenthes; Codeberg's own notice tells scrapers they may receive garbage.",
+     "links": {
+      "repo": "https://github.com/NEPENTHESWEB/nepenthes-py"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ai.robots.txt",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-03",
+     "status": "active",
+     "does": "A maintained list of AI crawler user agents with generated robots.txt, nginx, Apache and Caddy rules.",
+     "good_at": "Cheap first layer for well-behaved crawlers; a shared source of truth.",
+     "weak_at": "Dishonest crawlers ignore it or fake agents.",
+     "people_say": "Referenced by Anubis, go-away and other tools as their list source; I did not read a thread.",
+     "links": {
+      "repo": "https://github.com/ai-robots-txt/ai.robots.txt"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Coraza with OWASP Core Rule Set",
+     "org": "OWASP",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-05",
+     "status": "active",
+     "does": "ModSecurity-compatible Go WAF engine running the OWASP Core Rule Set to block injection attacks and many scanner patterns.",
+     "good_at": "Standard, auditable signatures; embeds in Caddy, Traefik and others.",
+     "weak_at": "Tuning for false positives is work; not aimed at scrapers specifically.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/corazawaf/coraza"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BunkerWeb",
+     "org": "Bunkerity",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2019-08",
+     "status": "active",
+     "does": "NGINX-based WAF platform with ModSecurity and CRS, an anti-bot challenge, rate limits and a UI.",
+     "good_at": "All-in-one hardening for small self-hosters.",
+     "weak_at": "Heavier than a single middleware; AGPL.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/bunkerity/bunkerweb"
+     },
+     "community_links": []
+    },
+    {
+     "name": "fail2ban",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0-or-later (GitHub shows no single SPDX id)",
+     "released": "2011-09",
+     "status": "maintained",
+     "does": "Watches logs for repeated failures with regex filters and bans offending addresses via the firewall.",
+     "good_at": "Simple and dependable for ssh and web login abuse.",
+     "weak_at": "Reactive and per-IP; weak against distributed crawlers.",
+     "people_say": "No thread read; usually mentioned as the baseline CrowdSec is compared to.",
+     "links": {
+      "repo": "https://github.com/fail2ban/fail2ban"
+     },
+     "community_links": []
+    },
+    {
+     "name": "tirreno",
+     "org": "Tirreno Technologies",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2024-12",
+     "status": "active",
+     "does": "PHP and PostgreSQL application that ingests product events and scores accounts for abuse and risk, with a per-user behaviour view.",
+     "good_at": "Account-level fraud and abuse visibility inside your own product.",
+     "weak_at": "You must send events from your app; AGPL.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/tirrenotechnologies/tirreno"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pingoo",
+     "org": "Pingoo",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Rust load balancer and reverse proxy with built-in WAF, GeoIP and bot protection features.",
+     "good_at": "One small binary instead of proxy plus WAF plus bot plugin.",
+     "weak_at": "Newer and less battle-tested.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/pingooio/pingoo"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/TecharoHQ/anubis issues",
+    "github.com/crowdsecurity/crowdsec",
+    "r/selfhosted and r/sysadmin threads about AI crawlers",
+    "Hacker News threads about Anubis and crawler blocking"
+   ],
+   "gap": "No open, small, maintained ML classifier that separates humans from bots from request and interaction features; open defences are challenges, rules and blocklists. Open vision captcha solvers exist, which erodes puzzle-based defence."
+  },
+  {
+   "name": "CVE severity and exploit prediction",
+   "does": "Estimates how severe a vulnerability is and how likely it is to be exploited, to decide what to patch first.",
+   "uses": [
+    "patch prioritisation lists",
+    "pre-scoring new CVEs before analysts finish CVSS",
+    "mapping CVE text to CWE and attack techniques",
+    "auditing code for likely vulnerabilities"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The core signals are public data rather than local models: EPSS gives a daily probability of exploitation for every CVE, CISA KEV lists confirmed exploited ones, and CERT/CC's SSVC gives a decision-tree method, with CISA's Vulnrichment adding SSVC and CWE data to CVE records. Local neural help has arrived from CIRCL's VLAI RoBERTa classifiers (severity, CWE parent and attack technique), exploitintel's CVE-to-CWE Qwen and Gemma fine-tunes, and security LLMs such as Foundation-Sec-8B. VLAI's authors note that earlier accuracy was inflated by train and test leakage and report lower figures after fixing it, so treat any claimed accuracy skeptically. For code, VulnLLM-R-7B and Cisco's SecureBERT 2.0 code-vulnerability head try to reason about vulnerable functions. Most small models predict from description text, so they cannot see exploit code or deployment context, and exploit prediction proper stays with EPSS.",
+   "entries": [
+    {
+     "name": "EPSS (Exploit Prediction Scoring System)",
+     "org": "FIRST",
+     "kind": "classical-method",
+     "params": "n/a (gradient-boosted model run by FIRST; only scores are published)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "free to use under FIRST terms",
+     "released": "2021",
+     "status": "active",
+     "does": "A machine-learning model that estimates the probability a published CVE will be exploited in the wild in the next 30 days, published daily with a probability and a percentile for every CVE.",
+     "good_at": "Free daily CSV and API; makes it simple to rank thousands of CVEs locally with no GPU.",
+     "weak_at": "You get scores, not weights, so you cannot run or retrain it; it estimates exploitation likelihood, not impact or your own exposure.",
+     "people_say": "Prioritisation tools such as CVE_Prioritizer combine it with CVSS and KEV because each alone misleads; I read no forum thread on it directly.",
+     "links": {
+      "home": "https://www.first.org/epss/",
+      "repo": "https://github.com/FIRSTdotorg/epss"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CISA KEV (Known Exploited Vulnerabilities)",
+     "org": "CISA",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "US government public data",
+     "released": "2021",
+     "status": "active",
+     "does": "A curated list of CVEs with confirmed exploitation in the wild, published with due dates for federal agencies and mirrored as JSON on GitHub.",
+     "good_at": "High-confidence, low-volume signal that is trivial to lookup offline.",
+     "weak_at": "Only covers already-observed exploitation and tends to US-relevant software.",
+     "people_say": "Treated by tooling authors as the strongest single prioritisation signal; no thread read.",
+     "links": {
+      "repo": "https://github.com/cisagov/kev-data"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SSVC (Stakeholder-Specific Vulnerability Categorization)",
+     "org": "CERT/CC (Carnegie Mellon)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GitHub shows no single SPDX id; read the repo's licence terms",
+     "released": "2020-01",
+     "status": "active",
+     "does": "A decision-tree method that turns exploitation status, exposure and mission impact into Track, Attend or Act decisions rather than a single score.",
+     "good_at": "Explicit, auditable reasoning that can be encoded in a script or spreadsheet.",
+     "weak_at": "Requires organisational inputs you must supply; not predictive on its own.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/CERTCC/SSVC"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CISA Vulnrichment",
+     "org": "CISA",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "CC0-1.0",
+     "released": "2024-04",
+     "status": "active",
+     "does": "Adds SSVC decision points and enrichment such as CWE and CVSS to CVE records in the CVE list as an open dataset.",
+     "good_at": "Free, public-domain enrichment for CVE JSON.",
+     "weak_at": "Coverage is limited to what CISA enriches.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/cisagov/vulnrichment"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VLAI severity classifier (CIRCL)",
+     "org": "CIRCL (Vulnerability-Lookup)",
+     "kind": "neural-model",
+     "params": "125M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-02",
+     "status": "active",
+     "does": "A RoBERTa-base text classifier that predicts a severity class from a vulnerability description, trained on hundreds of thousands of real records and integrated in the Vulnerability-Lookup service.",
+     "good_at": "Instant pre-triage of new CVEs from description text; siblings cover CWE parent and attack technique; also in Chinese and Russian variants.",
+     "weak_at": "Description-only; the authors note earlier figures leaked between train and test and are lower on a fixed split.",
+     "people_say": "The model card itself warns that earlier accuracy was inflated by leakage and points to a corrected technical report, which is a rare honest note.",
+     "links": {
+      "hf": "https://huggingface.co/CIRCL/vulnerability-severity-classification-roberta-base",
+      "repo": "https://github.com/vulnerability-lookup/vulnerability-lookup",
+      "paper": "https://huggingface.co/papers/2507.03607"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CIRCL CWE parent and attack-technique classifiers",
+     "org": "CIRCL",
+     "kind": "neural-model",
+     "params": "125M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (CWE parent); CC-BY-4.0 (attack technique)",
+     "released": "2025-08",
+     "status": "active",
+     "does": "RoBERTa classifiers that map a vulnerability description to a parent weakness class and to attack techniques, plus a bi-encoder and a GPT-2 description generator in the same family.",
+     "good_at": "Local, tiny taxonomy mapping that fits straight into triage pipelines.",
+     "weak_at": "Label sets are coarse; adoption is small.",
+     "people_say": "Low download counts; used mostly via Vulnerability-Lookup rather than standalone.",
+     "links": {
+      "hf": "https://huggingface.co/CIRCL/cwe-parent-vulnerability-classification-roberta-base"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Vulnerability-Lookup and VulnTrain",
+     "org": "CIRCL",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Vulnerability-Lookup AGPL-3.0; VulnTrain GPL-3.0",
+     "released": "2022-11",
+     "status": "active",
+     "does": "Self-hostable vulnerability correlation platform that aggregates CVE, GitHub advisories and others, with a VLAI AI module; VulnTrain builds datasets and models from its data.",
+     "good_at": "Local vulnerability database with AI-assisted severity; open training pipeline.",
+     "weak_at": "Needs a database stack; AI module adds system requirements.",
+     "people_say": "Users have asked about system requirements for the AI extension release; no wider threads read.",
+     "links": {
+      "repo": "https://github.com/vulnerability-lookup/vulnerability-lookup",
+      "home": "https://www.vulnerability-lookup.org/user-manual/ai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "cve-cwe classifiers (Qwen3-8B, Gemma-4-12B)",
+     "org": "exploitintel",
+     "kind": "neural-model",
+     "params": "8B and 12B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "QLoRA fine-tunes that map a CVE description to its CWE weakness IDs, trained only where NVD and the CNA agree; GGUF Q4 builds are about 7 GB for the 12B.",
+     "good_at": "CWE assignment where the description names the weakness; the author states an easy-versus-hard split honestly.",
+     "weak_at": "Descriptions that must be inferred, and identical bare descriptions mapped to different CWEs, cap accuracy.",
+     "people_say": "The card calls its own scores conservative and warns they are not comparable to natural-distribution splits; I read no outside threads.",
+     "links": {
+      "hf": "https://huggingface.co/exploitintel/cve-cwe-qwen3-8b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VulnLLM-R-7B",
+     "org": "UCSB (ucsb-mlsec)",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 on the Hub; MIT on the GitHub repo",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A reasoning model based on Qwen2.5-7B that reasons step by step about data flow and control flow to decide whether a code snippet is vulnerable, covering C, C++, Python and Java.",
+     "good_at": "Explaining why a function is vulnerable; community GGUF and MLX builds fit in about 4.5 GB.",
+     "weak_at": "Slow chain-of-thought output; still needs review for false positives; trained on a narrow set of languages.",
+     "people_say": "One user said the repository helped them a lot, but another questioned the dataset: the RELATED_CWE lists look hardcoded, which could let a model learn labels instead of spotting real flaws. A third asked for the CVE IDs behind the paper's zero-day claims.",
+     "links": {
+      "hf": "https://huggingface.co/Virtue-AI-HUB/VulnLLM-R-7B",
+      "repo": "https://github.com/ucsb-mlsec/VulnLLM-R",
+      "paper": "https://arxiv.org/abs/2512.07533"
+     },
+     "community_links": [
+      "https://github.com/ucsb-mlsec/VulnLLM-R/issues/4",
+      "https://github.com/ucsb-mlsec/VulnLLM-R/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SecureBERT 2.0 code-vulnerability detection",
+     "org": "Cisco AI",
+     "kind": "neural-model",
+     "params": "150M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "A ModernBERT-based binary classifier that labels source code snippets as vulnerable or not, fine-tuned from Cisco's SecureBERT 2.0 base.",
+     "good_at": "Very fast code triage on CPU.",
+     "weak_at": "Binary only, no explanation, and snippet-level classifiers are known to over-fit their datasets.",
+     "people_say": "Small adoption so far; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/cisco-ai/SecureBERT2.0-code-vuln-detection",
+      "paper": "https://arxiv.org/abs/2510.00240"
+     },
+     "community_links": []
+    },
+    {
+     "name": "cve-cvss-vector-modernbert-base",
+     "org": "AXONVERTEX-AI-RESEARCH",
+     "kind": "neural-model",
+     "params": "149M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "ModernBERT classifier aimed at predicting CVSS vector components from a vulnerability description.",
+     "good_at": "Vector-level prediction rather than a coarse bucket.",
+     "weak_at": "Very new with little validation or usage.",
+     "people_say": "No community feedback yet.",
+     "links": {
+      "hf": "https://huggingface.co/AXONVERTEX-AI-RESEARCH/cve-cvss-vector-modernbert-base"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CVE_Prioritizer",
+     "org": "community (TURROKS)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2023-03",
+     "status": "maintained",
+     "does": "Python tool that combines CVSS, EPSS, CISA KEV and VulnCheck community feeds to produce a prioritised list of CVEs.",
+     "good_at": "The usual recipe for ranking a CVE list in a script.",
+     "weak_at": "Depends on external feeds being reachable.",
+     "people_say": "Its README argues the correlation between CVSS and EPSS is the reason to combine them; no thread read.",
+     "links": {
+      "repo": "https://github.com/TURROKS/CVE_Prioritizer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "cvss (Red Hat Product Security)",
+     "org": "Red Hat",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "2016-02",
+     "status": "maintained",
+     "does": "Python library and interactive calculator for CVSS 2, 3 and 4 base scores from vectors.",
+     "good_at": "Exact scoring maths with no model.",
+     "weak_at": "Scores a vector you already have; does not predict.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/RedHatProductSecurity/cvss"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "first.org/epss",
+    "cisa.gov KEV and github.com/cisagov/vulnrichment",
+    "github.com/vulnerability-lookup",
+    "huggingface.co/CIRCL",
+    "r/netsec and r/cybersecurity"
+   ],
+   "gap": "No open model that predicts exploitation from code or exploit signals; EPSS weights are not released, and the neural CVE models only see description text. Reported accuracy is unreliable because of dataset leakage."
+  },
+  {
+   "name": "SOC alert triage",
+   "does": "Helps analysts sort security alerts and logs into real incidents versus noise, with rules, anomaly detection and increasingly small security-tuned language models.",
+   "uses": [
+    "Windows event and Sigma-based hunting",
+    "classifying WAF and network logs into incident categories",
+    "agentic investigation over a local SIEM",
+    "summarising alerts and mapping to MITRE ATT&CK"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Triage today is mostly deterministic detection (Sigma rules, Hayabusa and Chainsaw for Windows events, Wazuh, Suricata) with humans handling false positives. The new layer is small security LLMs that run locally: Cisco's Foundation-Sec-8B family (base, instruct and reasoning), Trend Micro's Primus, older Lily and ZySec fine-tunes, and niche ones such as a Thai WAF and Zeek triage model. Agent frameworks like Vigil and SecurityClaw wire such models to OpenSearch or MCP tools and can use a local Ollama model. Evidence of reliability is thin: community threads are about false-positive floods and rule noise rather than model quality, and the Foundation-Sec threads show models released as base without chat templates. Large detection-rule generators (26B class) sit at or beyond the 16 GB line.",
+   "entries": [
+    {
+     "name": "Foundation-Sec-8B",
+     "org": "Cisco Foundation AI",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A Llama-3.1-8B continued-pretrained on security text (CVE, ATT&CK, threat reports) as a base model for building security assistants; Q4 GGUF builds are about 5 GB.",
+     "good_at": "Base for fine-tuning in security workflows; widely mirrored in GGUF and MLX.",
+     "weak_at": "No chat template as released, so chat APIs and leaderboards need an instruct variant.",
+     "people_say": "Users asked for a chat template and chat completion support; the Cisco team replied that it is a base model and instruction-tuned releases were coming.",
+     "links": {
+      "hf": "https://huggingface.co/fdtn-ai/Foundation-Sec-8B"
+     },
+     "community_links": [
+      "https://huggingface.co/fdtn-ai/Foundation-Sec-8B/discussions/1",
+      "https://huggingface.co/fdtn-ai/Foundation-Sec-8B/discussions/4"
+     ]
+    },
+    {
+     "name": "Foundation-Sec-8B-Instruct and Reasoning",
+     "org": "Cisco Foundation AI",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Llama 3.1 Community License with Cisco changes under Apache-2.0 (see NOTICE.md)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Instruction-tuned and reasoning versions of Foundation-Sec aimed at SOC acceleration (triage, summaries, case notes), threat defence and engineering enablement, with official Q4 and Q8 GGUF builds.",
+     "good_at": "Local deployment where security data cannot leave the network; intended for alert summarisation and TTP mapping.",
+     "weak_at": "Hub licence field is just other, so check NOTICE.md; static training data; English only.",
+     "people_say": "The Instruct card says it is intended for local deployment in data-sensitive environments; no outside reliability reports read.",
+     "links": {
+      "hf": "https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Reasoning",
+      "paper": "https://huggingface.co/papers/2601.21051"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Llama-Primus-Merged",
+     "org": "Trend Micro AI Lab",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT on the Hub (built on Llama 3.1, so Llama terms may also apply)",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "A Llama-based cybersecurity model with continued pretraining on security text plus instruction tuning, with community GGUF builds and a reasoning variant.",
+     "good_at": "General security Q and A and log or alert explanation.",
+     "weak_at": "Less activity than Foundation-Sec; licence stacking is ambiguous.",
+     "people_say": "No independent threads read.",
+     "links": {
+      "hf": "https://huggingface.co/trendmicro-ailab/Llama-Primus-Merged"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lily-Cybersecurity-7B and ZySec-7B",
+     "org": "SegoLily Labs; ZySec AI",
+     "kind": "neural-model",
+     "params": "7.2B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-01",
+     "status": "stale",
+     "does": "Mistral-based cybersecurity chat fine-tunes from early 2024 that remain popular in local GGUF form.",
+     "good_at": "Free-form security explanations on modest hardware.",
+     "weak_at": "Older bases are weaker than 2025-26 releases; training data is mostly synthetic Q and A.",
+     "people_say": "High like counts relative to downloads suggest curiosity more than production use; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/segolilylabs/Lily-Cybersecurity-7B-v0.2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "siem-triage (4B, 9B, 35B)",
+     "org": "srandev",
+     "kind": "neural-model",
+     "params": "4B / 9B / 35B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Thai-language LoRA fine-tunes of Qwen3.5 that read raw WAF (nginx plus ModSecurity) and Zeek logs and return JSON with an incident category, severity, evidence, summary and action.",
+     "good_at": "Separating admin, crawler and CDN false alerts from real attacks; clear structured output.",
+     "weak_at": "Thai-focused; only the 4B (about 8 GB with FP8) and 9B fit the 16 GB line; the card says deep SOC work should go to the larger model and prompt-injection defence stays outside the model.",
+     "people_say": "The model card is candid: a further round of training for prompt-injection resistance did not help at this size and is not recommended.",
+     "links": {
+      "hf": "https://huggingface.co/srandev/siem-triage-4b-th"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SecureBERT 2.0 (base, NER, bi-encoder, cross-encoder)",
+     "org": "Cisco AI",
+     "kind": "neural-model",
+     "params": "150M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "ModernBERT encoders pretrained on threat reports and code, with variants for masked language modeling, named-entity recognition of security terms and semantic search of threat text.",
+     "good_at": "Embedding and retrieving threat intel and tagging entities on CPU.",
+     "weak_at": "Not a generator; needs task heads.",
+     "people_say": "No threads read; the original SecureBERT from 2022 (ehsanaghaei, OpenRAIL-M licence) is the superseded predecessor.",
+     "links": {
+      "hf": "https://huggingface.co/cisco-ai/SecureBERT2.0-base",
+      "paper": "https://arxiv.org/abs/2510.00240"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sigma rules and pySigma",
+     "org": "SigmaHQ",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Detection Rule License 1.1 for rules; pySigma LGPL-2.1",
+     "released": "2016-12",
+     "status": "active",
+     "does": "A vendor-neutral YAML detection rule format and a huge community rule set, with pySigma converting rules into queries for many SIEMs.",
+     "good_at": "Portable detections; community maintenance; feeds Hayabusa and Chainsaw.",
+     "weak_at": "Rules produce false positives on legitimate tools and renamed binaries.",
+     "people_say": "Issues show a renamed Zoho binary generating tens of thousands of alerts an hour in Security Onion and people reporting beta software tripping many rules.",
+     "links": {
+      "repo": "https://github.com/SigmaHQ/sigma"
+     },
+     "community_links": [
+      "https://github.com/SigmaHQ/sigma/issues/4979",
+      "https://github.com/SigmaHQ/sigma/issues/2949"
+     ]
+    },
+    {
+     "name": "Hayabusa",
+     "org": "Yamato Security",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2020-09",
+     "status": "active",
+     "does": "Rust tool that applies Sigma-based and native rules to Windows event logs to build a fast forensic timeline and threat hunt.",
+     "good_at": "Fast triage of EVTX files without a SIEM.",
+     "weak_at": "Windows event logs only; rule files trip antivirus.",
+     "people_say": "A maintainer thread describes shipping XOR-encoded rules in a single file because Windows Defender flags the YAML rules as malware.",
+     "links": {
+      "repo": "https://github.com/Yamato-Security/hayabusa"
+     },
+     "community_links": [
+      "https://github.com/Yamato-Security/hayabusa/issues/1369"
+     ]
+    },
+    {
+     "name": "Chainsaw",
+     "org": "WithSecure",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2021-08",
+     "status": "active",
+     "does": "Rust tool for fast searching and hunting through Windows forensic artefacts with Sigma and built-in rules.",
+     "good_at": "Quick first-response hunting on event logs.",
+     "weak_at": "Windows-focused.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/WithSecureLabs/chainsaw"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Wazuh",
+     "org": "Wazuh",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0 per the project (GitHub licence field shows NOASSERTION)",
+     "released": "2015-08",
+     "status": "active",
+     "does": "Open SIEM and XDR platform whose rules and decoders raise alerts from endpoint agents, logs, file integrity, vulnerability and configuration checks.",
+     "good_at": "Complete self-hosted stack; huge rule library.",
+     "weak_at": "Alert noise; server needs real resources.",
+     "people_say": "A long thread shows rootcheck falsely reporting a trojaned diff binary on several Ubuntu and Arch hosts across versions, a classic false-positive complaint.",
+     "links": {
+      "repo": "https://github.com/wazuh/wazuh"
+     },
+     "community_links": [
+      "https://github.com/wazuh/wazuh/issues/19346"
+     ]
+    },
+    {
+     "name": "OpenSearch Anomaly Detection",
+     "org": "OpenSearch Project",
+     "kind": "classical-method",
+     "params": "n/a (random cut forest)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-04",
+     "status": "maintained",
+     "does": "OpenSearch plugin that runs streaming anomaly detection (random cut forest) on indexed metrics and logs with alerting.",
+     "good_at": "Unsupervised anomaly flags inside an existing OpenSearch SIEM.",
+     "weak_at": "Not alert triage logic; tuning is manual.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/opensearch-project/anomaly-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Vigil",
+     "org": "Vigil-SOC",
+     "kind": "tool-app",
+     "params": "n/a (uses an LLM you provide)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Open-source agentic SOC where playbooks are Markdown, integrations use MCP, and agents triage, investigate and hunt with a human on the loop; a local Ollama model works, and DeepTempo's LogLM is optional.",
+     "good_at": "Own-your-stack agent workflow with readable playbooks.",
+     "weak_at": "Quality depends on the LLM you attach; young project.",
+     "people_say": "Mostly roadmap and role-based access discussion in epics; no practitioner reliability reports read.",
+     "links": {
+      "repo": "https://github.com/Vigil-SOC/vigil",
+      "home": "https://vigilsoc.org"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SecurityClaw",
+     "org": "SecurityClaw",
+     "kind": "tool-app",
+     "params": "n/a (uses an LLM you provide)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Skill-based autonomous SOC agent that watches OpenSearch or Elasticsearch data, builds RAG behaviour memory and validates anomalies with an LLM, with local launchers.",
+     "good_at": "Quick way to try an LLM over an existing log index.",
+     "weak_at": "Very young; correctness depends on prompts and model.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/SecurityClaw/SecurityClaw"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/fdtn-ai",
+    "github.com/SigmaHQ/sigma",
+    "github.com/Yamato-Security",
+    "r/cybersecurity, r/blueteamsec and r/netsec"
+   ],
+   "gap": "No small open model with a published, independent track record on real alert streams; most security fine-tunes are English chat or narrow log formats. Sigma-rule generators exist only at 26B class, which is borderline for 16 GB."
+  },
+  {
+   "name": "Image and video deepfake detection",
+   "does": "Estimates whether an image or video is AI-generated or face-manipulated, or flags tampering, to support media verification.",
+   "uses": [
+    "verifying viral images and listings",
+    "journalism and human-rights evidence checks",
+    "moderation of uploads",
+    "browser extensions that flag synthetic media"
+   ],
+   "maturity": "unsolved",
+   "state_of_play": "There is a huge number of small Hugging Face classifiers, but practitioners keep reporting that they work on the generators they were trained on and fail on new ones: users show real photos flagged as AI with high confidence and AI images called real. The better-founded work uses broad generator coverage (Community Forensics, with thousands of generators), CLIP-based universal detectors (UnivFD), and frequency or spectral cues (AIDE, SPAI), and a 2026 wave of larger encoders (Smaug, SigLIP2 plus DINOv2 ensembles) claims much better real-world transfer. Face-swap video detection is mostly research code under non-commercial licences. A pragmatic direction is a stack that combines Content Credentials (C2PA) validation, invisible-watermark readers, metadata checks and a classifier, as Jura Trace and aicheck do. Provenance survives rarely on social platforms, and detectors are brittle to resizing, JPEG compression and cropping.",
+   "entries": [
+    {
+     "name": "Community Forensics DeepfakeDet-ViT",
+     "org": "community (buildborderless, based on Park and Owens)",
+     "kind": "neural-model",
+     "params": "22M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "A ViT-Small image detector trained on millions of images from thousands of generators (CVPR 2025 recipe) with a single sigmoid output and ONNX builds.",
+     "good_at": "Small enough for a laptop or browser; broad generator diversity in training; heavily downloaded.",
+     "weak_at": "Preprocessing is picky (resize and crop at 440/384; needs a recent transformers), and quantized builds can disagree with FP32 on out-of-distribution inputs.",
+     "people_say": "In July 2026 the maintainers disclosed that earlier downloads had wrong weights and config (a hackathon proof of concept that unexpectedly became popular) and issued breaking-change fixes.",
+     "links": {
+      "hf": "https://huggingface.co/buildborderless/CommunityForensics-DeepfakeDet-ViT",
+      "paper": "https://huggingface.co/papers/2411.04125"
+     },
+     "community_links": [
+      "https://huggingface.co/buildborderless/CommunityForensics-DeepfakeDet-ViT/discussions/5"
+     ]
+    },
+    {
+     "name": "Smaug-AI-Image-Detector",
+     "org": "Abacus.AI",
+     "kind": "neural-model",
+     "params": "439M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A fine-tune of EmbeddingGemma-2's vision encoder (audio tower removed) that scores an image as the probability of being AI-generated from three native-resolution crops; GGUF build for llama.cpp.",
+     "good_at": "Claims strong transfer to real-world (Reddit-style) images; about 1 GB on a GPU; permissive licence.",
+     "weak_at": "Very new, claims are the vendor's own; no independent reports yet.",
+     "people_say": "No community discussion yet.",
+     "links": {
+      "hf": "https://huggingface.co/abacusai/Smaug-AI-Image-Detector"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SigLIP2 plus DINOv2 ensemble (Bombek1)",
+     "org": "Bombek1",
+     "kind": "neural-model",
+     "params": "about 740M with LoRA adapters of about 8M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Dual-encoder LoRA detector trained on the OpenFake dataset, designed to stay stable on compressed or degraded images.",
+     "good_at": "Quality-agnostic behaviour is a stated goal; named generators include Flux, SDXL, Midjourney and DALL-E 3.",
+     "weak_at": "Evaluation is by the author on public sets; needs a custom model class.",
+     "people_say": "Another vendor model card compares against it as a baseline, but I found no practitioner threads.",
+     "links": {
+      "hf": "https://huggingface.co/Bombek1/ai-image-detector-siglip-dinov2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ai-image-detector-deploy (SwinV2)",
+     "org": "haywoodsloan",
+     "kind": "neural-model",
+     "params": "195M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0 (people asked the author to clarify)",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "A SwinV2-base classifier for AI-generated versus real images used by the Hikaku browser extension, with int8 ONNX builds for WebGPU and WASM.",
+     "good_at": "Browser-capable; an independent tester called it the best public model they tried on newer generators.",
+     "weak_at": "Misses obvious AI images in some user tests; screenshots and graphics look like AI to it.",
+     "people_say": "One user reported a DALL-E image read as real with near certainty (another replied the image might be real), while a developer testing 2025 generators called it by far the best public option; several people asked for a clearer licence before redistributing it.",
+     "links": {
+      "hf": "https://huggingface.co/haywoodsloan/ai-image-detector-deploy"
+     },
+     "community_links": [
+      "https://huggingface.co/haywoodsloan/ai-image-detector-deploy/discussions/1",
+      "https://huggingface.co/haywoodsloan/ai-image-detector-deploy/discussions/6"
+     ]
+    },
+    {
+     "name": "ai-vs-human-image-detector",
+     "org": "Ateeqq",
+     "kind": "neural-model",
+     "params": "93M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "A 93M image classifier for AI versus human images, popular on the Hub (architecture not verified).",
+     "good_at": "Small and easy to use; likes and downloads are high for the category.",
+     "weak_at": "Users report many real photos flagged as AI with near-certain scores.",
+     "people_say": "Several users reported it labelled batches of real images and real receipts as AI with high confidence and wanted a better detector.",
+     "links": {
+      "hf": "https://huggingface.co/Ateeqq/ai-vs-human-image-detector"
+     },
+     "community_links": [
+      "https://huggingface.co/Ateeqq/ai-vs-human-image-detector/discussions/1"
+     ]
+    },
+    {
+     "name": "AI-image-detector and sdxl-detector",
+     "org": "umm-maybe; Organika",
+     "kind": "neural-model",
+     "params": "86M",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "umm-maybe CC-BY-4.0 (card body says CC BY-ND 4.0); sdxl-detector CC-BY-NC-3.0 (non-commercial)",
+     "released": "2022-10",
+     "status": "superseded",
+     "does": "ViT classifiers for AI art; the 2022 model was a proof of concept for older generators, and Organika's sdxl-detector is its updated version for SDXL-era images.",
+     "good_at": "Historic baseline widely copied by tutorials and Spaces.",
+     "weak_at": "Trained on old generators; the author says it is not a deepfake photo detector and webcam or screenshot images confuse it.",
+     "people_say": "Users ask for Transformers.js and ONNX ports and about licensing; a thread on sdxl-detector asks about pickle imports in its training files.",
+     "links": {
+      "hf": "https://huggingface.co/umm-maybe/AI-image-detector"
+     },
+     "community_links": [
+      "https://huggingface.co/umm-maybe/AI-image-detector/discussions/3",
+      "https://huggingface.co/Organika/sdxl-detector/discussions/5"
+     ]
+    },
+    {
+     "name": "Deep-Fake-Detector-v2 and AI-vs-Deepfake-vs-Real",
+     "org": "prithivMLmods",
+     "kind": "neural-model",
+     "params": "86M to 93M",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "ViT and SigLIP2 classifiers for face deepfake versus realism and a three-way AI, deepfake or real label, with ONNX versions.",
+     "good_at": "Convenient face-focused checkpoints with demos.",
+     "weak_at": "Author notes the earlier checkpoint was weak in real use because its data had limited variety; face-centric.",
+     "people_say": "The author's own card says the first version performed averagely in practice until retrained on a larger dataset.",
+     "links": {
+      "hf": "https://huggingface.co/prithivMLmods/Deep-Fake-Detector-v2-Model"
+     },
+     "community_links": []
+    },
+    {
+     "name": "deepfake_vs_real_image_detection",
+     "org": "dima806",
+     "kind": "neural-model",
+     "params": "86M",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-10",
+     "status": "stale",
+     "does": "A ViT-base face deepfake classifier that was among the first popular Hub checkpoints for this task.",
+     "good_at": "Light baseline for face fakes from the 2023 era.",
+     "weak_at": "Dated generator coverage; the discussion says the author later removed or deprecated it.",
+     "people_say": "A user posted that the model had been removed or deprecated by the author even though they used it in a project.",
+     "links": {
+      "hf": "https://huggingface.co/dima806/deepfake_vs_real_image_detection"
+     },
+     "community_links": [
+      "https://huggingface.co/dima806/deepfake_vs_real_image_detection/discussions/1"
+     ]
+    },
+    {
+     "name": "ms-eff-gcvit deepfake video detectors",
+     "org": "KoreaPeter",
+     "kind": "neural-model",
+     "params": "8.9M (b0) up to a larger b5",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (auto-gated access)",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Video-classification deepfake detectors in b0 and b5 sizes trained on FaceForensics++, Celeb-DF v2 and KoDF, with high download counts and gated access.",
+     "good_at": "Tiny b0 builds for video face-swap checks.",
+     "weak_at": "Gated, so I could not read the card; detail on training and limits was not verified.",
+     "people_say": "High downloads but few likes and no discussion read.",
+     "links": {
+      "hf": "https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b0-ff-plus-plus"
+     },
+     "community_links": []
+    },
+    {
+     "name": "UniversalFakeDetect (UnivFD)",
+     "org": "University of Wisconsin-Madison",
+     "kind": "neural-model",
+     "params": "CLIP ViT-L/14 features plus a linear head",
+     "footprint_gb": 1.7,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-02",
+     "status": "maintained",
+     "does": "Uses frozen CLIP ViT-L/14 image features with a tiny linear fake-or-real head, which transfers across generators better than detectors trained on one GAN.",
+     "good_at": "Simple, understandable method; tiny task-specific weights.",
+     "weak_at": "Frozen CLIP features miss low-level artifacts; newer methods report gains on diffusion images.",
+     "people_say": "Users find the project hard to run: the dataset is not included, requirements are missing, and one run failed with an empty dataset. Others could not find the nearest-neighbour method from the paper in the published code.",
+     "links": {
+      "repo": "https://github.com/WisconsinAIVision/UniversalFakeDetect"
+     },
+     "community_links": [
+      "https://github.com/WisconsinAIVision/UniversalFakeDetect/issues/22",
+      "https://github.com/WisconsinAIVision/UniversalFakeDetect/issues/5",
+      "https://github.com/WisconsinAIVision/UniversalFakeDetect/issues/12",
+      "https://github.com/WisconsinAIVision/UniversalFakeDetect/issues/14"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AIDE",
+     "org": "community (Shilin Yan et al.)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "ICLR 2025 detector that combines CLIP semantics with low-level frequency and noise features and publishes its own benchmark critique of AI-image detection.",
+     "good_at": "Research baseline that targets generalisation.",
+     "weak_at": "Research code; weights and setup need work.",
+     "people_say": "Named by other tools as a promising future backend rather than yet packaged.",
+     "links": {
+      "repo": "https://github.com/shilinyan99/AIDE"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SPAI (spectral AI-image detection)",
+     "org": "MeVer team (CERTH)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "CVPR 2025 method that learns spectral cues and handles images at any resolution.",
+     "good_at": "Works without resizing the image to a fixed size.",
+     "weak_at": "Research code; heavy for CPU.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/mever-team/spai"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Effort",
+     "org": "YZY-stack (research)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "no licence file (GitHub shows none)",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "ICML 2025 oral that fine-tunes a CLIP backbone with orthogonal subspace decomposition for generalisable AI-image detection.",
+     "good_at": "Strong research interest for transfer.",
+     "weak_at": "Unlicensed code means you cannot safely reuse it.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/YZY-stack/Effort-AIGI-Detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepfakeBench",
+     "org": "CUHK-Shenzhen",
+     "kind": "library",
+     "params": "many detectors",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC BY-NC 4.0 (non-commercial)",
+     "released": "2023-06",
+     "status": "maintained",
+     "does": "A unified training and evaluation framework implementing many face-forgery video detectors, with benchmark datasets.",
+     "good_at": "One codebase to try Xception, UCF and other detectors.",
+     "weak_at": "Non-commercial licence; benchmarks are on curated datasets and not in-the-wild.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/SCLBD/DeepfakeBench"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MesoNet",
+     "org": "Afchar and Nozick",
+     "kind": "neural-model",
+     "params": "tiny (about 28k parameters)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-04",
+     "status": "superseded",
+     "does": "Compact CNNs (Meso-4) that detect face video forgeries by mesoscopic features, a landmark early paper.",
+     "good_at": "Runs anywhere; instructive baseline.",
+     "weak_at": "Predates modern generators; trained on 2018 fakes.",
+     "people_say": "Still in tutorials; no threads read.",
+     "links": {
+      "repo": "https://github.com/DariusAf/MesoNet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DFDC challenge winner (selimsef)",
+     "org": "community (Selim Seferbekov)",
+     "kind": "neural-model",
+     "params": "ensemble of EfficientNets",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020-06",
+     "status": "stale",
+     "does": "Open solution that won the Facebook Deepfake Detection Challenge using an ensemble of EfficientNet face-crop classifiers.",
+     "good_at": "Documented training and inference code from a famous competition.",
+     "weak_at": "2019-2020 face-swap data; not updated since 2023.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/selimsef/dfdc_deepfake_challenge"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DMimageDetection",
+     "org": "GRIP-UNINA",
+     "kind": "neural-model",
+     "params": "ResNet-50 class",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-11",
+     "status": "stale",
+     "does": "Detector for diffusion-model images with a published training and testing pipeline.",
+     "good_at": "Open weights from a respected media-forensics group.",
+     "weak_at": "Tuned to 2022-era diffusion models.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/grip-unina/DMimageDetection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TruFor",
+     "org": "GRIP-UNINA",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "research licence (non-commercial; see LICENSE.txt)",
+     "released": "2022-12",
+     "status": "maintained",
+     "does": "Forgery detection and localisation network that produces a pixel-level tamper map and confidence for splicing and edits, not just a fake probability.",
+     "good_at": "Shows where an image was manipulated.",
+     "weak_at": "Non-commercial licence; research code.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/grip-unina/TruFor"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Jura Trace",
+     "org": "Jura Labs CIC",
+     "kind": "tool-app",
+     "params": "ONNX classifier plus gradient-boosted forensic model",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Free desktop app for journalists and human-rights groups that reads Content Credentials, looks for editing and AI generation, shows the evidence and leaves the decision to a person, without uploading files.",
+     "good_at": "Local verification workflow; model cards for its two classifiers; listed as a C2PA validator.",
+     "weak_at": "Evidence is probabilistic and its guide documents limits.",
+     "people_say": "Won the OpenUK Security award in 2026 according to its README; I found no practitioner threads.",
+     "links": {
+      "repo": "https://github.com/Jura-Labs/jura-trace-dev",
+      "home": "https://juralabs.org/jura-trace"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hikaku",
+     "org": "Hikaku",
+     "kind": "tool-app",
+     "params": "SwinV2-base int8 or fp16",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Browser extension for Chrome, Edge and Firefox that flags AI-generated images and videos as you browse, running a SwinV2 detector on-device and showing why.",
+     "good_at": "No uploads; WebGPU speed; shows reasons.",
+     "weak_at": "Its own docs list screenshots, glossy product shots and face swaps as failure modes; provenance metadata rarely survives on social platforms.",
+     "people_say": "Its maintainers' own notes report catching only part of AI images from Reddit and little AI video, and that metadata survived on none of the sampled images.",
+     "links": {
+      "repo": "https://github.com/hikaku-io/hikaku-extension"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ai-image-detector (lynote-ai)",
+     "org": "lynote-ai",
+     "kind": "tool-app",
+     "params": "CLIP ViT-L/14 plus ensembles",
+     "footprint_gb": 1.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-05",
+     "status": "active",
+     "does": "CLI, API and web UI that gives an AI probability using UnivFD by default, with hybrid, Nonescape and Sentry backends and calibration commands.",
+     "good_at": "One command to run a documented detector; threshold calibration tooling.",
+     "weak_at": "Depends on third-party detectors; the README says results are only a signal.",
+     "people_say": "Says calibration is one of the most effective cheap improvements; no outside threads.",
+     "links": {
+      "repo": "https://github.com/lynote-ai/ai-image-detector"
+     },
+     "community_links": []
+    },
+    {
+     "name": "aicheck",
+     "org": "community (MatrixA)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 per its README badge",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Offline Rust tool that decides whether an image, video or audio file was made by AI by reading metadata and invisible watermarks from dozens of known AI tools, with three confidence levels.",
+     "good_at": "No network, no model weights; fast and explainable.",
+     "weak_at": "Only detects content that carries metadata or watermarks.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/MatrixA/aicheck"
+     },
+     "community_links": []
+    },
+    {
+     "name": "c2pa-rs (Content Credentials)",
+     "org": "Content Authenticity Initiative",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0 or MIT (dual per the project; GitHub shows no single SPDX id)",
+     "released": "2022-05",
+     "status": "active",
+     "does": "Rust SDK that reads, validates and writes C2PA provenance manifests so you can verify who made or edited a file.",
+     "good_at": "The standards-based way to confirm provenance.",
+     "weak_at": "Missing or stripped credentials prove nothing; only helps when creators sign.",
+     "people_say": "Jura Trace and Hikaku both build on or note it, and Hikaku measured that credentials survived on almost no social images.",
+     "links": {
+      "repo": "https://github.com/contentauth/c2pa-rs"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/buildborderless and the OpenSight project",
+    "github.com/ant-research/Awesome-AIGC-Image-Video-Detection",
+    "github.com/Daisy-Zhang/Awesome-Deepfakes-Detection",
+    "r/MachineLearning, r/computervision, r/OSINT"
+   ],
+   "gap": "No open detector is robust to unseen generators, resizing and recompression, and independent testers repeatedly report false positives on real photos. Open video deepfake detectors are mostly non-commercial research code."
+  },
+  {
+   "name": "Face liveness / anti-spoofing",
+   "does": "Decides whether a face in front of a camera is a live person rather than a printed photo, a screen replay or a mask.",
+   "uses": [
+    "face login and unlock",
+    "e-KYC and attendance systems",
+    "door and kiosk access",
+    "protecting face-recognition pipelines"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Open options are small CNN classifiers from 2019-2021 research, most importantly Minivision's Silent-Face-Anti-Spoofing (MiniFASNet), which is reused by DeepFace, UniFace, LiteRT and ONNX ports. They are tiny (a couple of MB) and run on a phone, but they are trained on print and replay attacks and users complain that they are easy to fool at close range. Active alternatives are challenge-response methods (blink or head-turn using landmarks), temporal and rPPG pulse methods from research code, and permissively licensed small CNN training pipelines. Production-grade 3D and injection-attack defence is commercial; many GitHub repos titled liveness SDK are proprietary, so they were left out. Dataset licences, especially CelebA-Spoof, are a trap for commercial reuse.",
+   "entries": [
+    {
+     "name": "Silent-Face-Anti-Spoofing (MiniFASNet)",
+     "org": "Minivision",
+     "kind": "neural-model",
+     "params": "about 0.4M (two small CNNs)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-06",
+     "status": "stale",
+     "does": "Two tiny CNNs (MiniFASNetV2 and V1SE) that classify a face crop as live or spoof from an 80x80 image, with a Fourier-spectrum auxiliary during training; an Android APK exists.",
+     "good_at": "Extremely small and fast; the reference many ports build on.",
+     "weak_at": "Weak against close-up photos and phone screens; training code is hard to reproduce; last updated 2023.",
+     "people_say": "Users complain that a photo held close can still score real above 0.9 whatever threshold they set, and that nobody has reproduced training with their own data.",
+     "links": {
+      "repo": "https://github.com/minivision-ai/Silent-Face-Anti-Spoofing"
+     },
+     "community_links": [
+      "https://github.com/minivision-ai/Silent-Face-Anti-Spoofing/issues/39",
+      "https://github.com/minivision-ai/Silent-Face-Anti-Spoofing/issues/100"
+     ]
+    },
+    {
+     "name": "Silent-Face LiteRT port",
+     "org": "litert-community",
+     "kind": "neural-model",
+     "params": "about 0.4M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone",
+      "browser",
+      "cpu",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "MiniFASNetV2 converted to LiteRT so it runs on phone GPUs, a Raspberry Pi 5 and WebGPU in the browser.",
+     "good_at": "Ready-to-use mobile and web build of the standard model.",
+     "weak_at": "Inherits the original model's limits.",
+     "people_say": "No threads yet.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/Silent-Face-Anti-Spoofing-LiteRT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "face-antispoof-onnx (MiniFAS)",
+     "org": "Facenox",
+     "kind": "neural-model",
+     "params": "under 1M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A 600 KB quantized MiniFAS real versus spoof classifier on 128x128 input, validated on CelebA-Spoof, with an Arm64 benchmark workflow.",
+     "good_at": "Runs on very old CPUs; clear ONNX packaging.",
+     "weak_at": "Trained and tested on one dataset whose terms should be checked before commercial use; print and screen attacks only.",
+     "people_say": "Users want to convert the quantized model to pure INT8, removing its int64 and float32 tensors, and to deploy it on an ESP32-S3 EYE board.",
+     "links": {
+      "repo": "https://github.com/facenox/face-antispoof-onnx"
+     },
+     "community_links": [
+      "https://github.com/facenox/face-antispoof-onnx/issues/10",
+      "https://github.com/facenox/face-antispoof-onnx/issues/8"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DeepFace anti-spoofing",
+     "org": "community (Sefik Serengil)",
+     "kind": "library",
+     "params": "MiniFASNet weights",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (inherits licences of its models and datasets)",
+     "released": "2020-02",
+     "status": "active",
+     "does": "A flag in DeepFace (anti_spoofing=True) that runs a FasNet check during face extraction and analysis, using the Silent-Face weights.",
+     "good_at": "One switch added to a library many people already use.",
+     "weak_at": "The README warns that licence types inherit from the underlying models and training data.",
+     "people_say": "The README itself says to check licences for production use.",
+     "links": {
+      "repo": "https://github.com/serengil/deepface"
+     },
+     "community_links": []
+    },
+    {
+     "name": "UniFace",
+     "org": "community (yakhyo)",
+     "kind": "library",
+     "params": "MiniFASNet",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-11",
+     "status": "active",
+     "does": "Unified Python library for detection, landmarks, recognition, parsing, gaze and anti-spoofing with a MiniFASNet liveness model.",
+     "good_at": "One library for the whole face pipeline.",
+     "weak_at": "Same MiniFASNet limits.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/yakhyo/uniface"
+     },
+     "community_links": []
+    },
+    {
+     "name": "light-weight-face-anti-spoofing",
+     "org": "community (kprokofi)",
+     "kind": "neural-model",
+     "params": "MobileNetV3 class",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020-07",
+     "status": "stale",
+     "does": "Training and evaluation pipeline with MobileNetV2 and V3 models for RGB-only anti-spoofing, trained on CelebA-Spoof and others, with webcam demo and ONNX export.",
+     "good_at": "Open training pipeline with regularisation methods and cross-domain focus.",
+     "weak_at": "Not updated since 2023.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/kprokofi/light-weight-face-anti-spoofing"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FeatherNets",
+     "org": "community (CVPR 2019 competition entry)",
+     "kind": "neural-model",
+     "params": "0.35M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "no SPDX id on GitHub; check before reuse",
+     "released": "2019-03",
+     "status": "stale",
+     "does": "A tiny network that took third place in the CVPR 2019 multi-modal anti-spoofing challenge using depth and IR as well as RGB.",
+     "good_at": "Tiny; designed for depth and IR cameras.",
+     "weak_at": "Dated; licence unclear.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/SoftwareGift/FeatherNets_Face-Anti-spoofing-Attack-Detection-Challenge-CVPR2019"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Zeusee Face-Anti-spoofing",
+     "org": "community (zeusees)",
+     "kind": "classical-method",
+     "params": "small CNN with cooperative actions",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-02",
+     "status": "stale",
+     "does": "Open source cooperative liveness check where the user performs prompted actions.",
+     "good_at": "Challenge-response is harder to defeat with static photos.",
+     "weak_at": "Dated; screen-replay of the actions can still work.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/zeusees/Zeusee-Face-Anti-spoofing"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Landmark-based challenge-response (MediaPipe)",
+     "org": "Google AI Edge; community recipes",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0 (MediaPipe)",
+     "released": "2019-06",
+     "status": "active",
+     "does": "Detect blink, mouth and head-turn from face landmarks to ask a user to perform a random action, a classic liveness method implemented in repos such as juan-csv's MIT-licensed liveness project.",
+     "good_at": "No spoof dataset needed; runs in the browser.",
+     "weak_at": "Defeated by replayed video or virtual cameras; annoying for users.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/google-ai-edge/mediapipe"
+     },
+     "community_links": []
+    },
+    {
+     "name": "rPPG pulse-signal methods (pyVHR)",
+     "org": "PHUSE Lab",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2020-07",
+     "status": "stale",
+     "does": "Estimates heart rate from facial video colour changes, which printed photos and many screens lack, so it can serve as a liveness cue.",
+     "good_at": "A physiological signal that is hard for flat replays to fake.",
+     "weak_at": "Needs steady lighting and several seconds of video; research code and GPL.",
+     "people_say": "No threads read; included as the main open non-appearance method.",
+     "links": {
+      "repo": "https://github.com/phuselab/pyVHR"
+     },
+     "community_links": []
+    },
+    {
+     "name": "dinov2_Liveness_detection",
+     "org": "nguyenkhoa",
+     "kind": "neural-model",
+     "params": "22M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not stated on the Hub",
+     "released": "2025-01",
+     "status": "stale",
+     "does": "A DINOv2-small image classifier for live versus spoof on the Hub with several versions.",
+     "good_at": "Modern backbone, small.",
+     "weak_at": "No licence or card detail; low usage.",
+     "people_say": "No threads.",
+     "links": {
+      "hf": "https://huggingface.co/nguyenkhoa/dinov2_Liveness_detection_v2.2.3"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/RizhaoCai/Awesome-FAS",
+    "github.com/ZitongYu/DeepFAS",
+    "huggingface.co/litert-community",
+    "r/computervision"
+   ],
+   "gap": "No open, permissively licensed model handles replay with screens, 3D masks or injection of virtual cameras; training datasets such as CelebA-Spoof carry research terms. Passive liveness is mostly 2019-2021 research code."
+  },
+  {
+   "name": "Config drift detection",
+   "does": "Detects when a system, cluster or cloud account no longer matches its declared or baseline configuration.",
+   "uses": [
+    "Terraform and OpenTofu drift checks in CI",
+    "GitOps out-of-sync detection in Kubernetes",
+    "file integrity monitoring on servers",
+    "compliance baselines such as CIS profiles"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Config drift is solved with deterministic comparison, not learned models: terraform or tofu plan against live state, GitOps controllers like Argo CD and Flux that continuously reconcile, agent-based convergence from Puppet, OpenVox and Salt, and file-integrity tools like AIDE and Wazuh. Snyk's driftctl, the best-known open tool for cloud resources not in Terraform, is now in maintenance mode, leaving smaller newcomers (driftd, DriftHound). The most-voiced practitioner pain is noise: controllers that legitimately mutate resources produce permanent out-of-sync alerts, which is why Argo CD users keep asking for per-resource ignore-differences. Machine learning shows up only in neighbouring problems (anomaly detection on logs, data and model drift libraries), so ML for configuration drift is a real gap.",
+   "entries": [
+    {
+     "name": "OpenTofu (plan and refresh-only)",
+     "org": "OpenTofu / Linux Foundation",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MPL-2.0",
+     "released": "2023-08",
+     "status": "active",
+     "does": "Open fork of Terraform whose plan against refreshed state shows what changed outside code; CI jobs commonly run plan with a detailed exit code to detect drift.",
+     "good_at": "The standard way to detect drift for managed resources.",
+     "weak_at": "Only sees resources it manages; Terraform itself moved to a source-available licence.",
+     "people_say": "Most drift tools in this space (driftd, DriftHound, terradrift) are wrappers around scheduled plans.",
+     "links": {
+      "repo": "https://github.com/opentofu/opentofu"
+     },
+     "community_links": []
+    },
+    {
+     "name": "driftctl",
+     "org": "Snyk",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-09",
+     "status": "stale",
+     "does": "Go CLI that compares cloud resources (AWS, GitHub, Azure, GCP) with Terraform state to find unmanaged and drifted resources.",
+     "good_at": "Found cloud resources not covered by IaC, which plan cannot see.",
+     "weak_at": "Now in maintenance mode with no promised reviews; last release in December 2023; throttles on big AWS accounts.",
+     "people_say": "Users hit ThrottlingException on large accounts, and the maintainers pointed to non-deep mode and a driftignore file; the README now says to fork it for changes.",
+     "links": {
+      "repo": "https://github.com/snyk/driftctl"
+     },
+     "community_links": [
+      "https://github.com/snyk/driftctl/issues/1344"
+     ]
+    },
+    {
+     "name": "driftd",
+     "org": "driftdhq",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Read-only service that continuously runs terraform plan for Terraform and Terragrunt stacks and shows drift in a web UI and API.",
+     "good_at": "Lightweight visibility layer alongside Atlantis or CI.",
+     "weak_at": "Very small project.",
+     "people_say": "No threads.",
+     "links": {
+      "repo": "https://github.com/driftdhq/driftd"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DriftHound",
+     "org": "drifthoundhq",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Rails web app that receives Terraform drift reports via an authenticated API and tracks history with notifications.",
+     "good_at": "History and alerts on drift across projects.",
+     "weak_at": "Needs you to send reports from CI; AGPL.",
+     "people_say": "No threads.",
+     "links": {
+      "repo": "https://github.com/drifthoundhq/drifthound"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Argo CD",
+     "org": "Argo Project (CNCF)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-02",
+     "status": "active",
+     "does": "GitOps controller that compares live Kubernetes objects with Git and marks applications Out of Sync, optionally self-healing.",
+     "good_at": "Continuous drift detection and auto-remediation for clusters.",
+     "weak_at": "Resources mutated by other controllers create permanent noise unless ignore-differences is configured.",
+     "people_say": "A long-running request asks for ignoreDifferences as a per-resource annotation instead of a growing list in the Application spec, with several users saying they need it for ConfigMaps updated by other apps.",
+     "links": {
+      "repo": "https://github.com/argoproj/argo-cd"
+     },
+     "community_links": [
+      "https://github.com/argoproj/argo-cd/issues/12686"
+     ]
+    },
+    {
+     "name": "Flux",
+     "org": "Flux (CNCF)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-04",
+     "status": "active",
+     "does": "GitOps toolkit that continually reconciles a cluster to Git and reverts drift.",
+     "good_at": "Lightweight controllers; strong reconciliation model.",
+     "weak_at": "Less UI than Argo CD.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/fluxcd/flux2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Puppet, OpenVox and Salt",
+     "org": "Puppet / Vox Pupuli; Salt Project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2010-09",
+     "status": "active",
+     "does": "Agent-based configuration management that converges hosts to declared state and can run in no-op or test mode to show drift; OpenVox is the open implementation of Puppet.",
+     "good_at": "Continuous convergence of fleets; report of changed resources.",
+     "weak_at": "Needs agents and a server; steep learning curve.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/OpenVoxProject/openvox"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Ansible check mode",
+     "org": "Red Hat and community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2012-03",
+     "status": "active",
+     "does": "Running playbooks with --check --diff reports what would change on a host without changing it, a common agentless drift check.",
+     "good_at": "No agent; reuses existing playbooks.",
+     "weak_at": "Not all modules support check mode accurately.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/ansible/ansible"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AIDE",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2019-01 (GitHub; project is older)",
+     "status": "maintained",
+     "does": "Advanced Intrusion Detection Environment builds a database of file hashes and attributes and reports differences on later checks.",
+     "good_at": "Simple, trusted file integrity baseline.",
+     "weak_at": "Remote database over http has caused segfaults in some user reports.",
+     "people_say": "A user found aide --check segfaulting with an http database_in unless an IP address replaced the hostname; the maintainer could not reproduce it.",
+     "links": {
+      "repo": "https://github.com/aide/aide"
+     },
+     "community_links": [
+      "https://github.com/aide/aide/issues/229"
+     ]
+    },
+    {
+     "name": "Tripwire Open Source",
+     "org": "Tripwire",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2015-05 (GitHub)",
+     "status": "stale",
+     "does": "The classic file integrity checker with signed policy and database.",
+     "good_at": "Historic reference design.",
+     "weak_at": "Last pushed in early 2024.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/Tripwire/tripwire-open-source"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Wazuh FIM and SCA",
+     "org": "Wazuh",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0 per the project (GitHub licence field shows NOASSERTION)",
+     "released": "2015-08",
+     "status": "active",
+     "does": "Agents watch files and registries for changes and score hosts against CIS-style policy checks; OSSEC is the older base.",
+     "good_at": "Drift detection integrated with alerting.",
+     "weak_at": "Server stack is heavy and can be noisy.",
+     "people_say": "Users report long-standing false positives such as rootcheck calling a normal diff binary trojaned.",
+     "links": {
+      "repo": "https://github.com/wazuh/wazuh"
+     },
+     "community_links": [
+      "https://github.com/wazuh/wazuh/issues/19346"
+     ]
+    },
+    {
+     "name": "osquery",
+     "org": "osquery (Linux Foundation)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 or GPL-2.0 (GitHub shows no single SPDX id)",
+     "released": "2014-07",
+     "status": "active",
+     "does": "Exposes the operating system as SQL tables so scheduled queries return differential results showing what changed.",
+     "good_at": "Flexible host state history with a query language.",
+     "weak_at": "You write the queries and keep the baseline.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/osquery/osquery"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenSCAP and Lynis",
+     "org": "OpenSCAP; CISOfy",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "OpenSCAP LGPL-2.1; Lynis GPL-3.0",
+     "released": "2013-12",
+     "status": "active",
+     "does": "Audit hosts against security baselines (SCAP profiles, CIS-style checks) and report deviations.",
+     "good_at": "Standard compliance checks with reports.",
+     "weak_at": "Checks, not continuous state.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/CISOfy/lynis"
+     },
+     "community_links": []
+    },
+    {
+     "name": "dyff",
+     "org": "homeport",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018-03",
+     "status": "active",
+     "does": "Semantic diff for YAML and JSON that understands list reordering, useful to compare Kubernetes manifests and configs.",
+     "good_at": "Readable config diffs that ignore irrelevant ordering.",
+     "weak_at": "A diff tool, not a monitor.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/homeport/dyff"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Goss",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015-10",
+     "status": "active",
+     "does": "YAML-defined server validation that checks files, ports, services and packages against expected state.",
+     "good_at": "Fast assertion-style checks that fit in CI and health checks.",
+     "weak_at": "You must write the expectations.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/goss-org/goss"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/opentofu/opentofu",
+    "github.com/argoproj/argo-cd issues",
+    "github.com/wazuh/wazuh",
+    "r/devops, r/kubernetes and r/Terraform"
+   ],
+   "gap": "No open learned model for configuration drift (for example ranking which changes are risky); the neural options are for adjacent problems such as log anomalies. driftctl is in maintenance mode, leaving no mature open tool for cloud resources outside IaC."
+  },
+  {
+   "name": "Malware and file scanning (static)",
+   "does": "Matches files against signature, pattern and capability rules to flag malware without a cloud service.",
+   "uses": [
+    "scan uploads and mail attachments",
+    "triage suspicious binaries",
+    "write hunting rules"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Rule engines rather than neural models dominate local malware scanning. ClamAV is the long-standing open scanner, YARA-X is the Rust rewrite of YARA from VirusTotal, and capa describes what an executable can do. All run on a CPU in well under 1 GB. Learned malware classifiers exist but were not researched in this pass (search budget ran out), so this category needs a follow-up.",
+   "entries": [
+    {
+     "name": "YARA-X",
+     "org": "VirusTotal",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "unknown",
+     "status": "active",
+     "does": "Rust rewrite of YARA, the pattern-matching rule language for malware research, with C, Go, Python and WebAssembly bindings.",
+     "good_at": "Fast rule matching and embedding in other tools.",
+     "weak_at": "Needs hand-written or curated rules; it does not learn.",
+     "people_say": "Not read from threads in this pass.",
+     "links": {
+      "repo": "https://github.com/VirusTotal/yara-x"
+     },
+     "community_links": []
+    },
+    {
+     "name": "capa",
+     "org": "Mandiant FLARE",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Reports capabilities of PE, ELF, .NET and shellcode files (for example network use or persistence) by matching rules.",
+     "good_at": "Explaining what a binary can do for analysts.",
+     "weak_at": "Static only; packed or obfuscated samples need unpacking first.",
+     "people_say": "Not read from threads in this pass.",
+     "links": {
+      "repo": "https://github.com/mandiant/capa"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ClamAV",
+     "org": "Cisco Talos",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0 (some bundled parts under other licences)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Open-source antivirus engine with signature databases, used in mail gateways and upload pipelines.",
+     "good_at": "Signature scanning of known malware on servers.",
+     "weak_at": "Weak on novel or targeted malware; signature based.",
+     "people_say": "Not read from threads in this pass.",
+     "links": {
+      "repo": "https://github.com/Cisco-Talos/clamav"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/VirusTotal",
+    "github.com/mandiant",
+    "Cisco Talos blog"
+   ],
+   "gap": "No open small learned malware classifier verified here."
+  },
+  {
+   "name": "Network and runtime intrusion detection",
+   "does": "Watches network traffic or kernel events and raises alerts when they match rules or look abnormal.",
+   "uses": [
+    "monitor a home or server network",
+    "detect odd container behaviour"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Rule-driven engines are the working standard: Suricata for network traffic and Falco for Linux syscalls and containers. Both run on modest hardware. Neural anomaly models exist but were not verified in this pass.",
+   "entries": [
+    {
+     "name": "Suricata",
+     "org": "OISF",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Network intrusion detection and prevention engine using signature rules and protocol logging.",
+     "good_at": "Inspecting traffic with large community rule sets.",
+     "weak_at": "Needs rule tuning; encrypted traffic limits visibility.",
+     "people_say": "Not read from threads in this pass.",
+     "links": {
+      "repo": "https://github.com/OISF/suricata"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Falco",
+     "org": "Falco project (CNCF graduated, created by Sysdig)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Kernel-level agent that checks Linux syscalls against rules and adds container and Kubernetes context.",
+     "good_at": "Runtime alerts for containers and hosts.",
+     "weak_at": "Linux only; rule noise needs tuning.",
+     "people_say": "Not read from threads in this pass.",
+     "links": {
+      "repo": "https://github.com/falcosecurity/falco"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "falco.org",
+    "suricata.io"
+   ],
+   "gap": "No verified small learned anomaly model."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Vulnerability detection in source code",
+   "family": "Security & ops",
+   "why": "VulnLLM-R-7B, Cisco SecureBERT 2.0 code head and CodeBERT-Devign style models are distinct from CVE description triage and run locally under 16 GB.",
+   "examples": [
+    "VulnLLM-R-7B",
+    "SecureBERT2.0-code-vuln-detection",
+    "CodeBERT Devign detectors"
+   ]
+  },
+  {
+   "name": "Image provenance and Content Credentials (C2PA)",
+   "family": "Security & ops",
+   "why": "Provenance checks (C2PA manifests, metadata and invisible watermark readers) are now a core part of media verification and run offline.",
+   "examples": [
+    "c2pa-rs",
+    "aicheck",
+    "Jura Trace"
+   ]
+  },
+  {
+   "name": "Invisible image and video watermark detection",
+   "family": "Vision",
+   "why": "The catalog has audio watermarking but no image or video watermark readers, which pair with deepfake detection. Specific tools such as TrustMark and Video Seal were not researched here.",
+   "examples": [
+    "aicheck watermark readers",
+    "TrustMark",
+    "Video Seal"
+   ]
+  },
+  {
+   "name": "Image forgery localisation (splicing, copy-move, inpainting)",
+   "family": "Security & ops",
+   "why": "Pixel-level tamper maps differ from whole-image fake probabilities; TruFor is the main open example, under a non-commercial licence.",
+   "examples": [
+    "TruFor",
+    "DADF segmentation-based detection"
+   ]
+  },
+  {
+   "name": "Threat-intel extraction (security NER and ATT&CK mapping)",
+   "family": "Security & ops",
+   "why": "SecureBERT 2.0 NER and bi-encoder, CIRCL attack-technique classifiers and CTI-BERT are small CPU-friendly models with a clear task.",
+   "examples": [
+    "SecureBERT2.0-NER",
+    "CIRCL attack-technique classifier",
+    "IBM CTI-BERT"
+   ]
+  },
+  {
+   "name": "Detection-rule generation with small LLMs (Sigma, YARA, Suricata)",
+   "family": "Security & ops",
+   "why": "Hub fine-tunes that write Sigma rules exist, though the Gemma 26B-A4B one sits at the edge of the 16 GB limit.",
+   "examples": [
+    "Gemma-4-26B-A4B-sigma-rules",
+    "sigmaforge-rule-generator"
+   ]
+  },
+  {
+   "name": "CAPTCHA and visual-challenge solving (threat model)",
+   "family": "Security & ops",
+   "why": "Local captcha-solving VLMs and OCR models weaken puzzle defences and belong next to bot defence as a threat category.",
+   "examples": [
+    "CaptchaKraken GGUF models",
+    "ocr-captcha"
+   ]
+  },
+  {
+   "name": "Offensive-security tuned LLMs (risk category)",
+   "family": "Agents & safety",
+   "why": "Uncensored and exploit-focused 7-9B fine-tunes are popular on the Hub and relevant as a risk category next to the abliterated-builds entry.",
+   "examples": [
+    "WhiteRabbitNeo",
+    "Qwensploit 9B"
+   ]
+  },
+  {
+   "name": "Data and model drift monitoring (MLOps)",
+   "family": "Time series, tabular & classic ML",
+   "why": "Drift libraries are a different thing from configuration drift but are often confused with it.",
+   "examples": [
+    "alibi-detect",
+    "frouros",
+    "popmon",
+    "eurybia"
+   ]
+  },
+  {
+   "name": "Infrastructure-as-code misconfiguration scanning",
+   "family": "Security & ops",
+   "why": "Rule engines that catch insecure Terraform, Kubernetes and Dockerfile settings are neighbours of config drift detection.",
+   "examples": [
+    "Checkov",
+    "Trivy config scanning",
+    "Kyverno",
+    "Conftest"
+   ]
+  },
+  {
+   "name": "Agent transcript and egress redaction",
+   "family": "Agents & safety",
+   "why": "Models and proxies that strip secrets and PII before logs or transcripts leave a machine are a growing need as agents spread.",
+   "examples": [
+    "egemma-pii-secrets",
+    "Pentect",
+    "Quell",
+    "agent-egress-bench"
+   ]
+  },
+  {
+   "name": "Account abuse and fraud scoring",
+   "family": "Security & ops",
+   "why": "Event-based scoring of signups and logins (tirreno) is a distinct task from content spam.",
+   "examples": [
+    "tirreno"
+   ]
+  },
+  {
+   "name": "Spam and AI-slop detection on code forges",
+   "family": "Security & ops",
+   "why": "Maintainers now use Actions and rules to close low-quality AI pull requests and spam issues.",
+   "examples": [
+    "peakoss/anti-slop",
+    "github/ai-moderator (uses cloud models so excluded here)"
+   ]
+  },
+  {
+   "name": "Prompt-injection and jailbreak guard classifiers",
+   "family": "Agents & safety",
+   "why": "Small classifiers such as Llama Prompt Guard 2 (86M, gated) guard agents; not verified here because Hugging Face rate-limited and search budget ran out.",
+   "examples": [
+    "Llama-Prompt-Guard-2-86M"
+   ]
+  }
+ ]
+}

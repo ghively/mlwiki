@@ -1,0 +1,214 @@
+# I
+
+210 entries. [All letters](../INDEX.md) · [families](../README.md)
+
+- [i-vector and phonotactic LID (Kaldi recipes)](../speech-audio/spoken-language-identification.md#i-vector-and-phonotactic-lid-kaldi-recipes) — Spoken language identification
+- [IBM biomed.omics MAMMAL (458M)](../science-bio-medical/molecular-property-prediction.md#ibm-biomedomics-mammal-458m) — Molecular property prediction
+- [IBM Granite 3.2 8B aLoRA RAG query-rewrite](../documents-text/query-rewriting.md#ibm-granite-32-8b-alora-rag-query-rewrite) — Query rewriting
+- [IBM Granite Guardian 3.2 3B-A800M](../documents-text/toxicity-and-profanity-detection.md#ibm-granite-guardian-32-3b-a800m) — Toxicity and profanity detection
+- [IBM Granite TinyTimeMixer (TTM-R2)](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#ibm-granite-tinytimemixer-ttm-r2) — Solar PV and home-energy forecasting
+- [IBM Granite TSPulse r1](../security-ops/metric-anomaly-detection.md#ibm-granite-tspulse-r1) — Metric anomaly detection
+- [IBM granite-guardian-hap-125m](../documents-text/toxicity-and-profanity-detection.md#ibm-granite-guardian-hap-125m) — Toxicity and profanity detection
+- [IBM granite-guardian-hap-38m](../documents-text/toxicity-and-profanity-detection.md#ibm-granite-guardian-hap-38m) — Toxicity and profanity detection
+- [IC-Light (v1, SD1.5)](../generation-image-3d-animation/image-relighting-ic-light-and-relighting-models.md#ic-light-v1-sd15) — Image relighting (IC-Light and relighting models)
+- [ICAE (In-Context Autoencoder)](../documents-text/prompt-compression-and-context-pruning.md#icae-in-context-autoencoder) — Prompt compression and context pruning
+- [ICEBERG](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#iceberg) — Spectroscopy and mass-spec machine learning
+- [icefall and k2 (next-gen Kaldi)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#icefall-and-k2-next-gen-kaldi) — Classic speech recognition (Kaldi-era)
+- [ICP with FPFH / RANSAC (classical registration)](../classic-cv-audio-signal-search-engines-pre-deep-learning/point-cloud-processing-and-registration-open3d-pcl-cloudcompare-pdal-k.md#icp-with-fpfh--ransac-classical-registration) — Point-cloud processing and registration (Open3D, PCL, CloudCompare, PDAL, KISS-ICP)
+- [ICSim](../long-tail-domains/vehicle-can-bus-and-obd-ii-telemetry-decoding-intrusion-and-anomaly-de.md#icsim) — Vehicle CAN-bus and OBD-II telemetry (decoding, intrusion and anomaly detection)
+- [ICU transliterator](../documents-text/transliteration-romanisation-and-diacritic-restoration.md#icu-transliterator) — Transliteration, romanisation and diacritic restoration
+- [idealo image-quality-assessment (NIMA)](../long-tail-domains/photo-culling-bursts-blinks-best-shot.md#idealo-image-quality-assessment-nima) — Photo culling (bursts, blinks, best shot)
+- [IDEAW](../speech-audio/audio-watermarking.md#ideaw) — Audio watermarking
+- [Idefics3-8B-Llama3](../vision/small-vision-language-models-image-chat.md#idefics3-8b-llama3) — Small vision-language models (image chat)
+- [Ideogram 4 (open fp8)](../generation-image-3d-animation/text-to-image-general.md#ideogram-4-open-fp8) — Text-to-image (general)
+- [IDM-VTON](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#idm-vton) — Virtual try-on (CatVTON, IDM-VTON class)
+- [Idol (and Idol Turbo)](../generation-image-3d-animation/image-to-gaussian-splat.md#idol-and-idol-turbo) — Image-to-Gaussian splat
+- [IELTS_essay_scoring](../long-tail-domains/automated-essay-and-short-answer-grading.md#ielts_essay_scoring) — Automated essay and short-answer grading
+- [IGEV-Stereo / IGEV++](../vision/stereo-matching-and-disparity.md#igev-stereo--igev) — Stereo matching and disparity
+- [IGNNK and INCREASE (graph kriging)](../geospatial-earth-observation/geostatistics-and-spatial-interpolation-kriging-pykrige-gstools.md#ignnk-and-increase-graph-kriging) — Geostatistics and spatial interpolation (kriging: PyKrige, gstools)
+- [igraph (C library, python-igraph, R igraph)](../time-series-tabular-classic-ml/classic-graph-algorithms-and-community-detection-networkx-igraph-rustw.md#igraph-c-library-python-igraph-r-igraph) — Classic graph algorithms and community detection (NetworkX, igraph, rustworkx, Leiden)
+- [igraph and leidenalg](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#igraph-and-leidenalg) — Graph ML and graph foundation models
+- [II-Medical-32B-Preview (Q4_K_M)](../mid-size-single-job-llms/medical-llms.md#ii-medical-32b-preview-q4_k_m) — Medical LLMs
+- [II-Medical-32B-Preview (Q4_K_M)](../science-bio-medical/clinical-and-biomedical-text-nlp-including-de-identification.md#ii-medical-32b-preview-q4_k_m) — Clinical and biomedical text NLP, including de-identification
+- [II-Medical-8B](../mid-size-single-job-llms/medical-llms.md#ii-medical-8b) — Medical LLMs
+- [ik_llama.cpp (IQK and trellis quants)](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#ik_llamacpp-iqk-and-trellis-quants) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
+- [iki](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#iki) — 2D puppet rigging (Live2D-style)
+- [ilastik](../vision/semantic-and-panoptic-segmentation.md#ilastik) — Semantic and panoptic segmentation
+- [ilastik](../science-bio-medical/microscopy-cell-segmentation-and-restoration.md#ilastik) — Microscopy cell segmentation and restoration
+- [Illustrious XL](../ecosystems-hubs-catalogs/civitai.md#illustrious-xl) — Civitai
+- [Image classification backbones on AI Hub (MobileNet v2 to v4, EfficientNet, ResNet, ConvNeXt, Swin, ViT, RepViT)](../ecosystems-hubs-catalogs/qualcomm-ai-hub.md#image-classification-backbones-on-ai-hub-mobilenet-v2-to-v4-efficientnet-resnet-convnext-swin-vit-repvit) — Qualcomm AI Hub
+- [Image Classifier RFHOG](../ecosystems-hubs-catalogs/few-shot-camera-state-sensors-local-vision.md#image-classifier-rfhog) — Few-shot camera-state sensors (Local vision)
+- [Image NSFW classifiers (Falconsai ViT, Marqo 384, NCII prompt guards)](../agents-safety/safety-and-content-moderation-guards.md#image-nsfw-classifiers-falconsai-vit-marqo-384-ncii-prompt-guards) — Safety and content-moderation guards
+- [Image restoration on AI Hub (Real-ESRGAN, QuickSRNet, XLSR, SESR, NAFNet, DnCNN, LaMa, DDColor)](../ecosystems-hubs-catalogs/qualcomm-ai-hub.md#image-restoration-on-ai-hub-real-esrgan-quicksrnet-xlsr-sesr-nafnet-dncnn-lama-ddcolor) — Qualcomm AI Hub
+- [Image transfer learning block (MobileNetV1/V2, EfficientNet)](../ecosystems-hubs-catalogs/edge-impulse.md#image-transfer-learning-block-mobilenetv1v2-efficientnet) — Edge Impulse
+- [image-safety-classifier xs / s / m / l](../vision/image-safety-moderation-beyond-nudity.md#image-safety-classifier-xs--s--m--l) — Image safety moderation beyond nudity
+- [imagededup](../long-tail-domains/photo-quality-metrics.md#imagededup) — Photo quality metrics
+- [imagededup](../vision/near-duplicate-image-detection-and-perceptual-hashing.md#imagededup) — Near-duplicate image detection and perceptual hashing
+- [imagededup](../vision/aesthetic-scoring-and-photo-culling.md#imagededup) — Aesthetic scoring and photo culling
+- [imagehash](../long-tail-domains/photo-quality-metrics.md#imagehash) — Photo quality metrics
+- [imagehash](../vision/near-duplicate-image-detection-and-perceptual-hashing.md#imagehash) — Near-duplicate image detection and perceptual hashing
+- [imagehash (perceptual hashes)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#imagehash-perceptual-hashes) — Classic feature detection and image processing (OpenCV)
+- [imagehash and imagededup](../long-tail-domains/photo-culling-bursts-blinks-best-shot.md#imagehash-and-imagededup) — Photo culling (bursts, blinks, best shot)
+- [ImageMagick](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#imagemagick) — Classic feature detection and image processing (OpenCV)
+- [ImageReward](../generation-image-3d-animation/generated-image-preference-and-reward-scorers-pickscore-imagereward-hp.md#imagereward) — Generated-image preference and reward scorers (PickScore, ImageReward, HPS)
+- [ImageReward](../vision/aesthetic-scoring-and-photo-culling.md#imagereward) — Aesthetic scoring and photo culling
+- [IMATAG Stable Signature BZH detector and VAE decoders](../security-ops/invisible-image-and-video-watermark-detection-trustmark-video-seal-sta.md#imatag-stable-signature-bzh-detector-and-vae-decoders) — Invisible image and video watermark detection (TrustMark, Video Seal, Stable Signature)
+- [IMDLBenCo](../security-ops/image-forgery-localisation-and-tamper-detection-trufor-claim-photo-and.md#imdlbenco) — Image forgery localisation and tamper detection (TruFor, claim-photo and receipt edit detection)
+- [img2img-turbo (pix2pix-turbo, CycleGAN-Turbo)](../generation-image-3d-animation/neural-style-transfer.md#img2img-turbo-pix2pix-turbo-cyclegan-turbo) — Neural style transfer
+- [img2table](../documents-text/layout-and-table-structure-detection.md#img2table) — Layout and table structure detection
+- [imgly background-removal-js](../vision/background-removal-and-matting.md#imgly-background-removal-js) — Background removal and matting
+- [IML-ViT](../security-ops/image-forgery-localisation-and-tamper-detection-trufor-claim-photo-and.md#iml-vit) — Image forgery localisation and tamper detection (TruFor, claim-photo and receipt edit detection)
+- [Immich duplicate detection](../vision/near-duplicate-image-detection-and-perceptual-hashing.md#immich-duplicate-detection) — Near-duplicate image detection and perceptual hashing
+- [Immich face clustering (DBSCAN-derived)](../ecosystems-hubs-catalogs/self-hosted-suite-model-stores-immich-nextcloud-recognize-jellyfin-plu.md#immich-face-clustering-dbscan-derived) — Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)
+- [Immich facial recognition](../vision/face-recognition-and-clustering.md#immich-facial-recognition) — Face recognition and clustering
+- [Immich machine-learning service](../ecosystems-hubs-catalogs/self-hosted-suite-model-stores-immich-nextcloud-recognize-jellyfin-plu.md#immich-machine-learning-service) — Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)
+- [Immich multilingual CLIP (nllb-clip, XLM-Roberta)](../ecosystems-hubs-catalogs/self-hosted-suite-model-stores-immich-nextcloud-recognize-jellyfin-plu.md#immich-multilingual-clip-nllb-clip-xlm-roberta) — Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)
+- [Immich SigLIP and SigLIP2 models](../ecosystems-hubs-catalogs/self-hosted-suite-model-stores-immich-nextcloud-recognize-jellyfin-plu.md#immich-siglip-and-siglip2-models) — Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)
+- [Immich smart search](../vision/zero-shot-image-classification-and-image-search-clip.md#immich-smart-search) — Zero-shot image classification and image search (CLIP)
+- [Immich ViT-B-32 (openai) smart search](../ecosystems-hubs-catalogs/self-hosted-suite-model-stores-immich-nextcloud-recognize-jellyfin-plu.md#immich-vit-b-32-openai-smart-search) — Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)
+- [ImmuneBuilder (ABodyBuilder2, NanoBodyBuilder2, TCRBuilder2)](../science-bio-medical/protein-structure-and-complex-prediction.md#immunebuilder-abodybuilder2-nanobodybuilder2-tcrbuilder2) — Protein structure and complex prediction
+- [imodels](../time-series-tabular-classic-ml/association-rule-mining-and-frequent-patterns-apriori-fp-growth-mlxten.md#imodels) — Association rule mining and frequent patterns (Apriori, FP-Growth, mlxtend)
+- [imodels](../time-series-tabular-classic-ml/model-explanation-and-interpretable-models-shap-ebm-imodels-pygam.md#imodels) — Model explanation and interpretable models (SHAP, EBM, imodels, pyGAM)
+- [impfuzzy](../security-ops/fuzzy-and-similarity-hashing.md#impfuzzy) — Fuzzy and similarity hashing
+- [impira layoutlm-document-qa](../documents-text/document-question-answering-legacy.md#impira-layoutlm-document-qa) — Document question answering (legacy)
+- [impira layoutlm-invoices](../documents-text/document-question-answering-legacy.md#impira-layoutlm-invoices) — Document question answering (legacy)
+- [Impish_Bloodmoon_12B](../mid-size-single-job-llms/creative-writing-and-roleplay.md#impish_bloodmoon_12b) — Creative writing and roleplay
+- [implicit](../time-series-tabular-classic-ml/recommender-systems.md#implicit) — Recommender systems
+- [impresso OCR quality assessor (unigram)](../documents-text/ocr-quality-estimation-and-post-correction.md#impresso-ocr-quality-assessor-unigram) — OCR quality estimation and post-correction
+- [IMTalker](../generation-image-3d-animation/portrait-animation.md#imtalker) — Portrait animation
+- [imu_tools (imu_filter_madgwick, imu_complementary_filter)](../tiny-tinyml-on-device/imu-orientation-and-ahrs-filters-madgwick-mahony-complementary.md#imu_tools-imu_filter_madgwick-imu_complementary_filter) — IMU orientation and AHRS filters (Madgwick, Mahony, complementary)
+- [Index-AniSora](../generation-video-music-sound/stylised-distilled-fast-animation.md#index-anisora) — Stylised / distilled fast animation
+- [Index-Translate (2B, 9B, omni-9B)](../documents-text/machine-translation.md#index-translate-2b-9b-omni-9b) — Machine translation
+- [IndexTTS-2](../speech-audio/voice-cloning-and-expressive-speech.md#indextts-2) — Voice cloning and expressive speech
+- [Indic Parler-TTS](../speech-audio/text-to-speech.md#indic-parler-tts) — Text-to-speech
+- [indic_transliteration](../documents-text/transliteration-romanisation-and-diacritic-restoration.md#indic_transliteration) — Transliteration, romanisation and diacritic restoration
+- [IndicBERT v2](../documents-text/encoder-base-models.md#indicbert-v2) — Encoder base models
+- [IndicConformer 600M multilingual](../speech-audio/speech-to-text-offline-transcription.md#indicconformer-600m-multilingual) — Speech-to-text (offline transcription)
+- [IndicSBERT (L3Cube MahaNLP)](../retrieval-embeddings/language-specific-retrieval-models.md#indicsbert-l3cube-mahanlp) — Language-specific retrieval models
+- [IndicTrans2 (AI4Bharat)](../tiny-tinyml-on-device/on-device-translation.md#indictrans2-ai4bharat) — On-device translation
+- [IndicTrans2 (distilled 200M, 1B)](../documents-text/machine-translation.md#indictrans2-distilled-200m-1b) — Machine translation
+- [IndicWav2Vec](../speech-audio/low-resource-and-dialect-speech-recognition.md#indicwav2vec) — Low-resource and dialect speech recognition
+- [IndicXlit](../documents-text/transliteration-romanisation-and-diacritic-restoration.md#indicxlit) — Transliteration, romanisation and diacritic restoration
+- [Indra OCR](../documents-text/cpu-only-ocr.md#indra-ocr) — CPU-only OCR
+- [Inductive Miner, Alpha Miner and Heuristics Miner (discovery algorithms)](../time-series-tabular-classic-ml/process-mining-pm4py.md#inductive-miner-alpha-miner-and-heuristics-miner-discovery-algorithms) — Process mining (pm4py)
+- [INF-Retriever-v1-1.5B-Tool](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#inf-retriever-v1-15b-tool) — Tool and skill retrieval for agents
+- [Infineon BGT60 drivers and sensor-dsp (open MIT/Apache)](../tiny-tinyml-on-device/radar-gesture-and-presence-sensing.md#infineon-bgt60-drivers-and-sensor-dsp-open-mitapache) — Radar gesture and presence sensing
+- [Infineon XENSIV Radar Gestures library](../tiny-tinyml-on-device/radar-gesture-and-presence-sensing.md#infineon-xensiv-radar-gestures-library) — Radar gesture and presence sensing
+- [Infineon XENSIV Radar Presence library](../tiny-tinyml-on-device/radar-gesture-and-presence-sensing.md#infineon-xensiv-radar-presence-library) — Radar gesture and presence sensing
+- [InfiniteTalk](../generation-image-3d-animation/portrait-animation.md#infinitetalk) — Portrait animation
+- [InfiniteTalk](../generation-video-music-sound/speech-to-video-full-body-avatars.md#infinitetalk) — Speech-to-video full-body avatars
+- [InfiniteTalk (video-to-video dubbing)](../generation-video-music-sound/lip-sync.md#infinitetalk-video-to-video-dubbing) — Lip-sync
+- [InfiniteTalk (video-to-video dubbing)](../generation-video-music-sound/talking-head-video.md#infinitetalk-video-to-video-dubbing) — Talking-head video
+- [InfiniteTalk (Wan 2.1 14B base)](../generation-video-music-sound/speech-to-video-full-body-avatars.md#infinitetalk-wan-21-14b-base) — Speech-to-video full-body avatars
+- [InfiniteYou (FLUX)](../generation-image-3d-animation/identity-preserving-portraits.md#infiniteyou-flux) — Identity-preserving portraits
+- [Infinity](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#infinity) — Classic keyword search ranking (BM25)
+- [Infinity](../runtimes-tooling-serving/embedding-and-reranker-serving-runtimes-tei-fastembed-llama-cpp-rerank.md#infinity) — Embedding and reranker serving runtimes (TEI, FastEmbed, llama.cpp rerank)
+- [Infinity (embedding server)](../retrieval-embeddings/text-embeddings.md#infinity-embedding-server) — Text embeddings
+- [Infinity-Parser2-Flash](../documents-text/document-ocr-and-parsing-small-vlms.md#infinity-parser2-flash) — Document OCR and parsing (small VLMs)
+- [Infomap](../time-series-tabular-classic-ml/classic-graph-algorithms-and-community-detection-networkx-igraph-rustw.md#infomap) — Classic graph algorithms and community detection (NetworkX, igraph, rustworkx, Leiden)
+- [Informer](../time-series-tabular-classic-ml/deep-time-series-forecasters-trained-per-dataset-neuralforecast-pytorc.md#informer) — Deep time-series forecasters trained per dataset (NeuralForecast, PyTorch Forecasting, Time-Series-Library)
+- [ingredient-parser](../long-tail-domains/ingredient-substitution-and-food-pairing.md#ingredient-parser) — Ingredient substitution and food pairing
+- [ingredient-parser-nlp](../long-tail-domains/ingredient-parsing.md#ingredient-parser-nlp) — Ingredient parsing
+- [ingredient-scanner (German GGUF)](../long-tail-domains/ingredient-parsing.md#ingredient-scanner-german-gguf) — Ingredient parsing
+- [ingreedy / parse-ingredient / ingredient-slicer](../long-tail-domains/ingredient-parsing.md#ingreedy--parse-ingredient--ingredient-slicer) — Ingredient parsing
+- [InkDiffuser](../generation-image-3d-animation/font-generation.md#inkdiffuser) — Font generation
+- [Inkling 2 Mini](../ecosystems-hubs-catalogs/hugging-face-hub.md#inkling-2-mini) — Hugging Face Hub
+- [Inkling 2 Mini (LM Studio listing)](../ecosystems-hubs-catalogs/lm-studio-catalog.md#inkling-2-mini-lm-studio-listing) — LM Studio catalog
+- [Inkling 2 Mini-3D-Coder](../generation-image-3d-animation/text-to-3d.md#inkling-2-mini-3d-coder) — Text-to-3D
+- [Inkling-2-Mini GSQ-RCO GGUF](../mid-size-single-job-llms/multilingual-small-chat.md#inkling-2-mini-gsq-rco-gguf) — Multilingual small chat
+- [Inkling-2-Mini Uncensored (AtomicChat)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#inkling-2-mini-uncensored-atomicchat) — Abliterated / uncensored builds
+- [Inkling-2-Mini-Ora-GGUF](../vision/small-vision-language-models-image-chat.md#inkling-2-mini-ora-gguf) — Small vision-language models (image chat)
+- [InLegalBERT and InCaseLawBERT](../long-tail-domains/legal-text-models.md#inlegalbert-and-incaselawbert) — Legal text models
+- [Inline coreference Qwen fine-tunes (lattice-nlp)](../documents-text/coreference-resolution.md#inline-coreference-qwen-fine-tunes-lattice-nlp) — Coreference resolution
+- [Inochi2D](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#inochi2d) — 2D puppet rigging (Live2D-style)
+- [Inpaint-Anything / BrushNet / PowerPaint / MagicQuill](../generation-image-3d-animation/image-editing-and-inpainting.md#inpaint-anything--brushnet--powerpaint--magicquill) — Image editing and inpainting
+- [Insect Detect](../science-bio-medical/insect-and-marine-species-identification.md#insect-detect) — Insect and marine species identification
+- [InsightFace (detection and recognition packs)](../tiny-tinyml-on-device/face-detection-on-microcontrollers.md#insightface-detection-and-recognition-packs) — Face detection on microcontrollers
+- [InsightFace antelopev2](../vision/face-recognition-and-clustering.md#insightface-antelopev2) — Face recognition and clustering
+- [InsightFace buffalo_l (SCRFD + ArcFace R50)](../vision/face-recognition-and-clustering.md#insightface-buffalo_l-scrfd--arcface-r50) — Face recognition and clustering
+- [InsightFace buffalo_l / antelopev2 (Immich face models)](../ecosystems-hubs-catalogs/self-hosted-suite-model-stores-immich-nextcloud-recognize-jellyfin-plu.md#insightface-buffalo_l--antelopev2-immich-face-models) — Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)
+- [InsightFace inswapper_128](../generation-image-3d-animation/face-swap-and-live-face-replacement-deep-live-cam-facefusion-reactor-c.md#insightface-inswapper_128) — Face swap and live face replacement (Deep-Live-Cam, FaceFusion, ReActor; consent and licence notes)
+- [Inspect AI](../agents-safety/llm-red-teaming-scanners-and-guard-evaluation-harnesses-garak-pyrit-pr.md#inspect-ai) — LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)
+- [inspyred](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#inspyred) — Evolutionary and black-box optimisation
+- [InSPyReNet / transparent-background](../vision/background-removal-and-matting.md#inspyrenet--transparent-background) — Background removal and matting
+- [InstanceDiffusion](../generation-image-3d-animation/layout-controlled-and-structured-prompt-image-generation-json-captions.md#instancediffusion) — Layout-controlled and structured-prompt image generation (JSON captions, boxes, palettes: Bria FIBO, MOSS-Image)
+- [InstaNovo](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#instanovo) — Spectroscopy and mass-spec machine learning
+- [InstanSeg](../science-bio-medical/microscopy-cell-segmentation-and-restoration.md#instanseg) — Microscopy cell segmentation and restoration
+- [Instant Meshes](../generation-image-3d-animation/part-aware-and-artist-style-meshes.md#instant-meshes) — Part-aware and artist-style meshes
+- [Instant Meshes](../generation-image-3d-animation/mesh-repair-remeshing-and-retopology.md#instant-meshes) — Mesh repair, remeshing and retopology
+- [Instant-NGP](../vision/gaussian-splat-and-nerf-training-from-posed-photos.md#instant-ngp) — Gaussian-splat and NeRF training from posed photos
+- [InstantID](../generation-image-3d-animation/identity-preserving-portraits.md#instantid) — Identity-preserving portraits
+- [InstantID](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#instantid) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
+- [InstantMesh](../vision/image-to-3d-single-object.md#instantmesh) — Image-to-3D (single object)
+- [InstantStyle](../generation-image-3d-animation/neural-style-transfer.md#instantstyle) — Neural style transfer
+- [InstantX Qwen-Image ControlNet Inpainting](../generation-image-3d-animation/image-editing-and-inpainting.md#instantx-qwen-image-controlnet-inpainting) — Image editing and inpainting
+- [InstructABSA](../documents-text/aspect-based-sentiment-analysis.md#instructabsa) — Aspect-based sentiment analysis
+- [instruction-pretrain finance-Llama3-8B](../mid-size-single-job-llms/finance-llms.md#instruction-pretrain-finance-llama3-8b) — Finance LLMs
+- [Instructor](../documents-text/schema-driven-structured-information-extraction.md#instructor) — Schema-driven structured information extraction
+- [Instructor and PydanticAI](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#instructor-and-pydanticai) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
+- [Instrumenta-2](../generation-video-music-sound/instrumental-music-generation.md#instrumenta-2) — Instrumental music generation
+- [Integral](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#integral) — Game-tree search engines (chess, Go)
+- [Intel fight-and-violence-detection and fire-and-smoke-detection (Qwen3.5-2B VLM recipes)](../vision/image-safety-moderation-beyond-nudity.md#intel-fight-and-violence-detection-and-fire-and-smoke-detection-qwen35-2b-vlm-recipes) — Image safety moderation beyond nudity
+- [Intel fire-and-smoke-detection (Qwen3.5-2B VLM)](../vision/fire-and-smoke-detection.md#intel-fire-and-smoke-detection-qwen35-2b-vlm) — Fire and smoke detection
+- [Intel Labs older Hugging Face models (DPT and ZoeDepth depth, neural-chat, sd-1.5 quantized)](../ecosystems-hubs-catalogs/intel-geti-and-openvino-open-model-zoo.md#intel-labs-older-hugging-face-models-dpt-and-zoedepth-depth-neural-chat-sd-15-quantized) — Intel Geti and OpenVINO Open Model Zoo
+- [Intel license-plate-recognition (OpenVINO)](../vision/licence-plate-recognition.md#intel-license-plate-recognition-openvino) — Licence plate recognition
+- [Intel NPU driver for Linux](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#intel-npu-driver-for-linux) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
+- [Intel object-counting (DL Streamer + OpenVINO)](../vision/class-agnostic-and-exemplar-based-object-counting-including-crowd-dens.md#intel-object-counting-dl-streamer--openvino) — Class-agnostic and exemplar-based object counting (including crowd density counting)
+- [Intel Open Image Denoise (OIDN)](../long-tail-domains/image-denoise-and-low-light-enhancement.md#intel-open-image-denoise-oidn) — Image denoise and low-light enhancement
+- [Intel OpenVINO AI plugins for Audacity](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#intel-openvino-ai-plugins-for-audacity) — Speech enhancement, isolation and echo cancellation
+- [Intel person-detection (YOLO26 int8, OpenVINO)](../tiny-tinyml-on-device/person-detection-visual-wake-word.md#intel-person-detection-yolo26-int8-openvino) — Person detection / visual wake word
+- [Intel person-reidentification-retail-0287](../vision/person-re-identification-and-tracking.md#intel-person-reidentification-retail-0287) — Person re-identification and tracking
+- [Intel toxic-prompt-roberta and lmsys toxicchat-t5-large](../documents-text/toxicity-and-profanity-detection.md#intel-toxic-prompt-roberta-and-lmsys-toxicchat-t5-large) — Toxicity and profanity detection
+- [Intent classifier checkpoints (vLLM-SR mmBERT-32K, tanaos, Onyx hybrid intent)](../agents-safety/decision-pick-one-of-n-encoders.md#intent-classifier-checkpoints-vllm-sr-mmbert-32k-tanaos-onyx-hybrid-intent) — Decision / pick-one-of-N encoders
+- [Inter-Cascade (interactive LLM cascade)](../agents-safety/small-model-cascades-and-escalation-answer-cheaply-escalate-on-low-con.md#inter-cascade-interactive-llm-cascade) — Small-model cascades and escalation (answer cheaply, escalate on low confidence)
+- [Interlock](../agents-safety/shell-command-risk-classification.md#interlock) — Shell-command risk classification
+- [Interlock (shell command safety classifier)](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#interlock-shell-command-safety-classifier) — Tiny jailbreak / guard classifiers
+- [Intern-S1-mini](../mid-size-single-job-llms/small-math-reasoners.md#intern-s1-mini) — Small math reasoners
+- [Intern-S1-mini](../mid-size-single-job-llms/chemistry-llms.md#intern-s1-mini) — Chemistry LLMs
+- [InternVideo2 (1B)](../vision/video-understanding-action-recognition.md#internvideo2-1b) — Video understanding (action recognition)
+- [InternVideo2 CLIP / distilled S, B, L](../vision/video-embeddings-and-video-text-retrieval.md#internvideo2-clip--distilled-s-b-l) — Video embeddings and video-text retrieval
+- [InternVideo2.5 Chat (8B)](../vision/video-question-answering-small-video-llms.md#internvideo25-chat-8b) — Video question answering (small video LLMs)
+- [InternVL3.5 (1B to 8B)](../vision/small-vision-language-models-image-chat.md#internvl35-1b-to-8b) — Small vision-language models (image chat)
+- [InternVL3.5 (1B to 8B)](../vision/video-question-answering-small-video-llms.md#internvl35-1b-to-8b) — Video question answering (small video LLMs)
+- [InternVL3.5-30B-A3B (Q4_K_M, MoE)](../vision/small-vision-language-models-image-chat.md#internvl35-30b-a3b-q4_k_m-moe) — Small vision-language models (image chat)
+- [InternVL3.5-38B (Q4_K_M)](../documents-text/document-ocr-and-parsing-small-vlms.md#internvl35-38b-q4_k_m) — Document OCR and parsing (small VLMs)
+- [InternVL3.5-38B (Q4_K_M)](../documents-text/chart-and-figure-to-data-table.md#internvl35-38b-q4_k_m) — Chart and figure to data table
+- [InternVL3.5-38B (Q4_K_M)](../vision/small-vision-language-models-image-chat.md#internvl35-38b-q4_k_m) — Small vision-language models (image chat)
+- [InternVL3.5-38B (Q4_K_M)](../vision/video-question-answering-small-video-llms.md#internvl35-38b-q4_k_m) — Video question answering (small video LLMs)
+- [InternVLA-A1-3B](../robotics-games-simulation/robot-vision-language-action-policies.md#internvla-a1-3b) — Robot vision-language-action policies
+- [InterpretML (Explainable Boosting Machine)](../time-series-tabular-classic-ml/model-explanation-and-interpretable-models-shap-ebm-imodels-pygam.md#interpretml-explainable-boosting-machine) — Model explanation and interpretable models (SHAP, EBM, imodels, pyGAM)
+- [InterpretML Explainable Boosting Machine (EBM)](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#interpretml-explainable-boosting-machine-ebm) — Gradient-boosted trees for tables
+- [Intro Skipper (Jellyfin plugin)](../classic-cv-audio-signal-search-engines-pre-deep-learning/media-segment-markers-intros-credits-ads.md#intro-skipper-jellyfin-plugin) — Media segment markers (intros, credits, ads)
+- [Intro Skipper (Jellyfin)](../ecosystems-hubs-catalogs/self-hosted-suite-model-stores-immich-nextcloud-recognize-jellyfin-plu.md#intro-skipper-jellyfin) — Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)
+- [Invariant EKF (inekf)](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#invariant-ekf-inekf) — Kalman filters and state estimation
+- [Invariant Guardrails](../agents-safety/agent-action-monitors-and-trajectory-critics-llamafirewall-alignmentch.md#invariant-guardrails) — Agent action monitors and trajectory critics (LlamaFirewall AlignmentCheck, OpenHands critic, AgentDoG)
+- [Inverse Cooking (im2recipe)](../long-tail-domains/recipe-generation.md#inverse-cooking-im2recipe) — Recipe generation
+- [invisible-watermark](../security-ops/invisible-image-and-video-watermark-detection-trustmark-video-seal-sta.md#invisible-watermark) — Invisible image and video watermark detection (TrustMark, Video Seal, Stable Signature)
+- [invoice2data](../documents-text/receipt-and-invoice-extraction-to-json.md#invoice2data) — Receipt and invoice extraction to JSON
+- [InvokeAI / SD.Next / Fooocus](../generation-image-3d-animation/text-to-image-general.md#invokeai--sdnext--fooocus) — Text-to-image (general)
+- [ioc-finder and iocextract](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#ioc-finder-and-iocextract) — Threat-intel extraction: security NER and ATT&CK mapping
+- [iOS-OCR-Server](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#ios-ocr-server) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)
+- [IoT Inspector](../security-ops/iot-device-fingerprinting.md#iot-inspector) — IoT device fingerprinting
+- [IoT Sentinel (paper plus Python 3 port)](../security-ops/iot-device-fingerprinting.md#iot-sentinel-paper-plus-python-3-port) — IoT device fingerprinting
+- [IoTDevIDv2](../security-ops/iot-device-fingerprinting.md#iotdevidv2) — IoT device fingerprinting
+- [IP-Adapter](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#ip-adapter) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
+- [IP-Adapter (style and image-prompt adapters)](../generation-image-3d-animation/neural-style-transfer.md#ip-adapter-style-and-image-prompt-adapters) — Neural style transfer
+- [IP-Adapter-FaceID (and Plus / PlusV2)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#ip-adapter-faceid-and-plus--plusv2) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
+- [IP-Adapter-FaceID (Plus / PlusV2 / Portrait)](../generation-image-3d-animation/identity-preserving-portraits.md#ip-adapter-faceid-plus--plusv2--portrait) — Identity-preserving portraits
+- [IQFormer](../security-ops/radio-frequency-signal-classification-for-sdr-modulation-recognition.md#iqformer) — Radio-frequency signal classification for SDR (modulation recognition)
+- [IREE](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#iree) — Microcontroller model compilers and quantisers
+- [Iris-3B](../generation-image-3d-animation/text-to-image-general.md#iris-3b) — Text-to-image (general)
+- [IronJean ModernBERT WAF (v1 and v2)](../security-ops/web-attack-and-waf-request-classification-coraza-plus-owasp-crs-crowds.md#ironjean-modernbert-waf-v1-and-v2) — Web attack and WAF request classification (Coraza plus OWASP CRS, CrowdSec AppSec)
+- [IS-Net / DIS](../vision/saliency-prediction-and-smart-cropping.md#is-net--dis) — Saliency prediction and smart cropping
+- [IS-Net / DIS](../vision/background-removal-and-matting.md#is-net--dis) — Background removal and matting
+- [Isaac Lab](../robotics-games-simulation/physics-simulators-and-rl-environments-mujoco-brax-isaac-lab-maniskill.md#isaac-lab) — Physics simulators and RL environments (MuJoCo, Brax, Isaac Lab, ManiSkill, Gymnasium, Pgx, JaxMARL)
+- [Isaac ROS pose estimation (FoundationPose, DOPE, CenterPose nodes)](../robotics-games-simulation/6-dof-object-pose-estimation-foundationpose-and-similar.md#isaac-ros-pose-estimation-foundationpose-dope-centerpose-nodes) — 6-DoF object pose estimation (FoundationPose and similar)
+- [Isaac Sim](../robotics-games-simulation/physics-simulators-and-rl-environments-mujoco-brax-isaac-lab-maniskill.md#isaac-sim) — Physics simulators and RL environments (MuJoCo, Brax, Isaac Lab, ManiSkill, Gymnasium, Pgx, JaxMARL)
+- [Isabelle](../time-series-tabular-classic-ml/automated-theorem-provers-and-classical-proof-assistants-vampire-e-isa.md#isabelle) — Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)
+- [ISCE2 and ISCE3](../geospatial-earth-observation/sar-imagery-analysis-and-ship-detection.md#isce2-and-isce3) — SAR imagery analysis and ship detection
+- [Isolation Forest, One-Class SVM and PyOD (classical outlier detection)](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#isolation-forest-one-class-svm-and-pyod-classical-outlier-detection) — Machine sound anomaly on microcontrollers
+- [isotree](../time-series-tabular-classic-ml/classic-anomaly-detection-isolation-forest-lof.md#isotree) — Classic anomaly detection (isolation forest, LOF)
+- [Italian-Legal-BERT](../long-tail-domains/legal-text-models.md#italian-legal-bert) — Legal text models
+- [iTransformer](../time-series-tabular-classic-ml/deep-time-series-forecasters-trained-per-dataset-neuralforecast-pytorc.md#itransformer) — Deep time-series forecasters trained per dataset (NeuralForecast, PyTorch Forecasting, Time-Series-Library)
+- [Ivme-Denoise-v1](../long-tail-domains/image-denoise-and-low-light-enhancement.md#ivme-denoise-v1) — Image denoise and low-light enhancement
+- [iw3 (nunif)](../generation-video-music-sound/2d-to-stereo-3d-video.md#iw3-nunif) — 2D-to-stereo 3D video

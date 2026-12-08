@@ -1,0 +1,1401 @@
+{
+ "chunk": "new-gen-image-misc",
+ "family": "Generation: image, 3D & animation",
+ "researched": "2026-12-02",
+ "notes": "Hugging Face cards, GitHub READMEs and issue/discussion title lists were read directly. The shared web-search budget ran out part-way through the sweep, so Reddit and Hacker News threads were NOT read; people_say fields are built from GitHub issue lists and Hugging Face discussion titles only, and say so. Footprints marked null were not stated by any primary source.",
+ "categories": [
+  {
+   "name": "Virtual try-on (CatVTON, IDM-VTON class)",
+   "does": "Takes a photo of a person and a garment image (or several) and renders the person wearing that garment while keeping face, pose and background.",
+   "uses": [
+    "Online-shop 'see it on me' previews",
+    "Outfit mock-ups for fashion designers without a photo shoot",
+    "Generating catalogue images from flat-lay product shots",
+    "Research baselines on the VITON-HD and DressCode datasets"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The 2024 wave (OOTDiffusion, IDM-VTON, CatVTON, Leffa, FitDiT) was built on Stable Diffusion inpainting or SD3-style backbones with a mask of the clothing region, and almost all of it ships under CC BY-NC-SA or similar non-commercial terms. Since late 2025 the practical trend is to skip dedicated architectures and train a small LoRA on a general image-edit model (FLUX Kontext, Qwen-Image-Edit, FLUX.2 klein) that accepts several reference images, which removes the mask step. FASHN VTON v1.5 (Apache-2.0, under 1B parameters, maskless) is the notable permissively licensed dedicated model, and Mobile-VTON (CVPR 2026) claims fully offline phone inference. On the issue trackers the same themes recur: non-commercial licences blocking product use, hand and face artefacts, residue of the original garment when swapping long to short, and no released training code for the biggest names. Several very recent papers (OmniTry, Voost, many 2026 entries) list code but no weights, and OmniTry itself asks for at least 28 GB of VRAM, so it falls outside this catalogue.",
+   "entries": [
+    {
+     "name": "CatVTON (and CatVTON-MaskFree)",
+     "org": "Zheng Chong et al. (Sun Yat-sen University)",
+     "kind": "neural-model",
+     "params": "0.9B total (49.6M trainable)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "Concatenates person and garment images along the width and runs them through a Stable Diffusion 1.5 inpainting UNet with only attention layers trained, so no separate garment encoder or text branch is needed. A mask-free variant arrived in 2024-10 and a ComfyUI workflow is shipped in the repo releases.",
+     "good_at": "Light footprint for a try-on model (card says under 8 GB VRAM at 1024x768 in bf16), simple pipeline, easy ComfyUI and Gradio deployment, works for tops, bottoms and dresses.",
+     "weak_at": "Non-commercial licence; SD1.5 base limits fine texture and text on garments; needs an automatic mask (DensePose plus SCHP) unless the mask-free checkpoint is used; one garment at a time.",
+     "people_say": "It is the default 'runs on a normal gaming card' try-on model that later papers compare against. The Hugging Face discussions list a 'Blurry Output' thread, and the licence is the usual sticking point for anyone building a product.",
+     "links": {
+      "hf": "https://huggingface.co/zhengchong/CatVTON",
+      "paper": "https://arxiv.org/abs/2407.15886",
+      "repo": "https://github.com/Zheng-Chong/CatVTON",
+      "home": "https://zheng-chong.github.io/CatVTON/"
+     },
+     "community_links": [
+      "https://huggingface.co/zhengchong/CatVTON/discussions"
+     ]
+    },
+    {
+     "name": "IDM-VTON",
+     "org": "KAIST / OMNIOUS.AI (Yisol Choi et al.)",
+     "kind": "neural-model",
+     "params": "SDXL inpainting UNet plus garment UNet and IP-Adapter (exact total not stated on card)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2024-03",
+     "status": "stale",
+     "does": "Conditions an SDXL inpainting model on both high-level garment features (IP-Adapter) and low-level detail through a parallel garment UNet, plus a detailed text caption of the garment.",
+     "good_at": "Strong garment detail and logos for an SD-family model; became the reference 'in the wild' try-on model with a widely used Space and ComfyUI wrappers.",
+     "weak_at": "Heavy for its output size (SDXL x2); training code was never released; face blurring and skin-tone mismatch are reported; non-commercial licence.",
+     "people_say": "Hugging Face discussion titles include people asking how to fit it into 8 GB with layer offloading and a community 8 GB Windows install guide, plus repeated 'Commercial License' threads. The GitHub tracker (149 open) shows Colab and low-VRAM problems, the missing DressCode training code, and complaints that VITON-HD results look bad.",
+     "links": {
+      "hf": "https://huggingface.co/yisol/IDM-VTON",
+      "paper": "https://arxiv.org/abs/2403.05139",
+      "repo": "https://github.com/yisol/IDM-VTON",
+      "home": "https://idm-vton.github.io/"
+     },
+     "community_links": [
+      "https://huggingface.co/yisol/IDM-VTON/discussions",
+      "https://github.com/yisol/IDM-VTON/issues",
+      "https://github.com/yisol/IDM-VTON/issues/197"
+     ]
+    },
+    {
+     "name": "OOTDiffusion",
+     "org": "Xiao-i Research (Yuhao Xu et al.)",
+     "kind": "neural-model",
+     "params": "SD1.5-based (exact total not stated)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2024-03",
+     "status": "stale",
+     "does": "Outfitting-fusion latent diffusion: a garment UNet feeds its attention features into the main denoising UNet, with classifier-free guidance on the garment. Separate checkpoints for half-body (VITON-HD) and full-body (DressCode).",
+     "good_at": "Early open try-on with category-aware checkpoints (upper, lower, dress) and ONNX human parsing so setup is easier than most.",
+     "weak_at": "Linux-only testing per the card; quality now behind newer models; non-commercial licence; the repo has 86 open issues.",
+     "people_say": "Issue titles on GitHub cover out-of-memory errors, 'bad inference result', missing config files and commercial-licence enquiries. It is mostly cited today as the origin of the garment-UNet approach that IDM-VTON and others built on.",
+     "links": {
+      "hf": "https://huggingface.co/levihsu/OOTDiffusion",
+      "paper": "https://arxiv.org/abs/2403.01779",
+      "repo": "https://github.com/levihsu/OOTDiffusion"
+     },
+     "community_links": [
+      "https://github.com/levihsu/OOTDiffusion/issues",
+      "https://github.com/levihsu/OOTDiffusion/issues/222"
+     ]
+    },
+    {
+     "name": "Leffa",
+     "org": "Leffa authors (Zijian Zhou et al.)",
+     "kind": "neural-model",
+     "params": "n/a (diffusion baseline, not stated on card)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (code and weights as labelled; training data terms are asked about in issues)",
+     "released": "2024-12",
+     "status": "stale",
+     "does": "Adds an attention-flow regularisation loss so the target query attends to the right place in the reference garment, cutting distortion of fine texture. One framework does both try-on and pose transfer; float16 inference.",
+     "good_at": "Fine garment texture, plus pose transfer from the same weights; MIT licence is unusually permissive for this class; community ComfyUI wrapper exists.",
+     "weak_at": "Hand artefacts and low output resolution are common complaints; no training or fine-tune code in the open issues; maintenance looks quiet.",
+     "people_say": "GitHub issues include a developer asking if the MIT code and weights can be used commercially given non-commercial training datasets, 'Bad hands after a virtual fitting', numbers that do not match the paper, and 'Is this project still being maintained?'.",
+     "links": {
+      "hf": "https://huggingface.co/franciszzj/Leffa",
+      "paper": "https://arxiv.org/abs/2412.08486",
+      "repo": "https://github.com/franciszzj/Leffa"
+     },
+     "community_links": [
+      "https://github.com/franciszzj/Leffa/issues",
+      "https://github.com/franciszzj/Leffa/issues/69",
+      "https://github.com/franciszzj/Leffa/issues/63"
+     ]
+    },
+    {
+     "name": "FitDiT",
+     "org": "Boyuan Jiang et al. (commercial route via Tencent Cloud)",
+     "kind": "neural-model",
+     "params": "DiT-based (size not stated on card)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0, gated behind a non-commercial agreement",
+     "released": "2024-12",
+     "status": "stale",
+     "does": "Diffusion-Transformer try-on that emphasises garment texture and size-aware fitting; the demo is two-step (generate a mask you can edit, then try on). Offers bf16, fp16, offload and aggressive-offload modes to trade speed against memory.",
+     "good_at": "Garment texture and pattern fidelity, size-aware fitting, and an editable mask step; a ComfyUI version was announced in 2025-01.",
+     "weak_at": "Gated weights and non-commercial terms; hand artefacts and blur reported; no training code released; commercial users are pointed to a paid cloud API.",
+     "people_say": "Open issues are mostly about blurry restored images, hand artefacts, mask generation code and a request for training code. The README offers no VRAM figure, only the offload options.",
+     "links": {
+      "hf": "https://huggingface.co/BoyuanJiang/FitDiT",
+      "paper": "https://arxiv.org/abs/2411.10499",
+      "repo": "https://github.com/BoyuanJiang/FitDiT",
+      "home": "https://byjiang.com/FitDiT/"
+     },
+     "community_links": [
+      "https://github.com/BoyuanJiang/FitDiT/issues",
+      "https://github.com/BoyuanJiang/FitDiT/issues/34"
+     ]
+    },
+    {
+     "name": "FASHN VTON v1.5",
+     "org": "FASHN AI",
+     "kind": "neural-model",
+     "params": "972M",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "An MMDiT trained from scratch directly in pixel space (no VAE), with a maskless default mode; takes a person and a garment photo (model-worn or flat-lay) and a category of tops, bottoms or one-pieces. Weights are about 2 GB and a community ONNX conversion exists.",
+     "good_at": "Permissive licence, small download, maskless mode that lets garments take a natural shape, keeps tattoos and cultural garments such as hijabs.",
+     "weak_at": "Output is only 576x864; traces of the old garment can remain on long-to-short swaps; body shape may drift because synthetic triplets were used in training; GPU recommended and the paper was still listed as 'coming soon'.",
+     "people_say": "Very few discussions yet. GitHub has two open issues, one asking whether accessories like glasses and hats are covered and one asking where the paper is; a Hugging Face thread reports inconsistent body generation on a saree.",
+     "links": {
+      "hf": "https://huggingface.co/fashn-ai/fashn-vton-1.5",
+      "repo": "https://github.com/fashn-AI/fashn-vton-1.5",
+      "home": "https://fashn.ai/research/vton-1-5"
+     },
+     "community_links": [
+      "https://github.com/fashn-AI/fashn-vton-1.5/issues",
+      "https://huggingface.co/fashn-ai/fashn-vton-1.5/discussions"
+     ]
+    },
+    {
+     "name": "FastFit",
+     "org": "Zheng Chong et al., supported by LavieAI",
+     "kind": "neural-model",
+     "params": "SD1.5 inpainting based (exact total not stated)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "FastFit Non-Commercial License (commercial use needs a request to LavieAI)",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Multi-reference try-on: dress one person in several items (tops, bottoms, dresses, shoes, bags) at once, with a reference KV cache so garment features are computed once and reused across denoising steps. Comes with the 28K-sample DressCode-MR dataset and a ComfyUI workflow.",
+     "good_at": "Several garments and accessories in one pass; the cache makes repeated outfits cheaper.",
+     "weak_at": "Non-commercial licence; SD1.5 resolution ceiling; no VRAM guidance in the README.",
+     "people_say": "Too new for much commentary; the repo lists three open issues and its main audience is people already using CatVTON by the same author.",
+     "links": {
+      "hf": "https://huggingface.co/zhengchong/FastFit-MR-1024",
+      "paper": "https://arxiv.org/abs/2508.20586",
+      "repo": "https://github.com/Zheng-Chong/FastFit"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mobile-VTON",
+     "org": "TML Lab authors (tmllab)",
+     "kind": "neural-model",
+     "params": "n/a (not stated in the abstract or card)",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2026-03",
+     "status": "active",
+     "does": "A distilled teacher-student try-on pipeline (TeacherNet, GarmentNet, TryonNet) that the authors say runs fully offline on commodity phones so personal photos never leave the device, at 1024x768.",
+     "good_at": "The only entry here aimed at on-device use; privacy-preserving by design.",
+     "weak_at": "Phone memory and speed requirements are not given in the paper abstract or card; non-commercial licence; new, with no independent reproductions found.",
+     "people_say": "No community discussion found yet; the Hugging Face card just points to the repo for scripts.",
+     "links": {
+      "hf": "https://huggingface.co/AndrewChoyCS/Mobile-VTON",
+      "paper": "https://arxiv.org/abs/2603.00947",
+      "repo": "https://github.com/tmllab/2026_CVPR_Mobile-VTON",
+      "home": "https://zhenchenwan.github.io/Mobile-VTON/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FLUX.2 klein try-on LoRAs (fal 9B, xocialize 4B)",
+     "org": "fal (9B) and community (4B)",
+     "kind": "neural-model",
+     "params": "LoRA on a 9B or 4B base (4B rank-32 LoRA file is about 92 MB)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 for both LoRAs; the 4B base is Apache-2.0, check the 9B base terms separately",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Edit LoRAs that take three ordered reference images (person, top, bottom) and a 'TRYON' prompt and return the person in the outfit. The 4B version expects a clothing-masked person image, so you need to prepare the agnostic input yourself.",
+     "good_at": "No dedicated try-on architecture to install; two garments at once; works inside diffusers or ComfyUI; Apache licence on the adapter.",
+     "weak_at": "All-dark outfits and furniture bleeding into the bottom crop (4B v1 notes); fixed three-image input order; memory use depends on the FLUX.2 klein base and text encoder, which no card here states.",
+     "people_say": "The fal LoRA has 160 likes. Its three discussions ask where the training data came from, whether it only slightly improves colour consistency, and request a re-pose LoRA.",
+     "links": {
+      "hf": "https://huggingface.co/fal/flux-klein-9b-virtual-tryon-lora"
+     },
+     "community_links": [
+      "https://huggingface.co/fal/flux-klein-9b-virtual-tryon-lora/discussions"
+     ]
+    },
+    {
+     "name": "Qwen-Image-Edit try-on LoRA (FoxBaze alpha)",
+     "org": "community (FoxBaze)",
+     "kind": "neural-model",
+     "params": "LoRA on the 20B Qwen-Image-Edit",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (LoRA and the Qwen-Image-Edit base)",
+     "released": "2025",
+     "status": "stale",
+     "does": "Multi-reference try-on: one subject image on top and several garment images below, with the prompt 'style the woman in the top of the image with every article of clothing on the bottom'. Runs through a provided ComfyUI workflow at 30 steps.",
+     "good_at": "Several garments in one pass, no mask, runs from a ComfyUI workflow.",
+     "weak_at": "The 4-step and 8-step lightning LoRAs did not work with it; struggles with five or more garments; the 20B base means a quantised build is needed to fit 16 GB, and no card here gives a tested footprint.",
+     "people_say": "Marked alpha by its author, who is raising funds for a V2. No threads read.",
+     "links": {
+      "hf": "https://huggingface.co/FoxBaze/Try_On_Qwen_Edit_Lora_Alpha"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CatVTON-FLUX",
+     "org": "community (nftblackmagic / xiaozaa)",
+     "kind": "neural-model",
+     "params": "fine-tune of the 12B FLUX.1-Fill-dev",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-2.0 on the fine-tune plus the FLUX.1-dev non-commercial licence",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "Applies the CatVTON concatenation idea to FLUX.1 Fill inpainting, trained on DressCode. A community MFlux build exists for Macs, where the Q4 conversion of the Fill base is listed at 9.6 GB.",
+     "good_at": "Higher-capacity base than the SD1.5 originals; quantised MFlux builds make it feasible on a Mac.",
+     "weak_at": "Non-commercial on two levels; needs a person mask; the model card says 'More Information Needed' for evaluation.",
+     "people_say": "No threads read; it appears mainly as the example that a FLUX Fill base can be swapped into the CatVTON recipe.",
+     "links": {
+      "hf": "https://huggingface.co/xiaozaa/catvton-flux-beta"
+     },
+     "community_links": []
+    },
+    {
+     "name": "StableVITON",
+     "org": "KAIST (Jeongho Kim et al.)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "see repository (not shown on the model card)",
+     "released": "2023-12",
+     "status": "superseded",
+     "does": "CVPR 2024 try-on built on a latent diffusion model with a zero-cross-attention block to learn garment-to-body correspondence; trained on VITON-HD with released training code.",
+     "good_at": "One of the few older models that ships training code; a useful starting point for research.",
+     "weak_at": "Pins old library versions (torch 2.0, diffusers 0.20); VITON-HD only; later models beat it on texture.",
+     "people_say": "Mentioned mostly as a baseline in later papers. No threads read.",
+     "links": {
+      "hf": "https://huggingface.co/rlawjdghek/StableVITON",
+      "paper": "https://arxiv.org/abs/2312.01725",
+      "home": "https://rlawjdghek.github.io/StableVITON/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Zheng-Chong/Awesome-Try-On-Models (running list of papers with code and weights flags)",
+    "github.com/Zheng-Chong, fashn-AI, Kunbyte-AI and franciszzj",
+    "Hugging Face tag 'virtual-try-on' and the FLUX.2 klein / Qwen-Image-Edit LoRA listings",
+    "r/StableDiffusion and r/comfyui for workflow threads (not read in this sweep)"
+   ],
+   "gap": "Few commercially usable options: most dedicated models are non-commercial, so Apache FASHN VTON v1.5 and the general-edit LoRAs are the open path. No open model with a documented, independently tested phone runtime. Newest 2026 papers mostly list code without weights. Garment-size and fit realism (not just appearance) is still unsolved."
+  },
+  {
+   "name": "Neural style transfer",
+   "does": "Re-renders a content image in the look of a style image or style prompt (painting, anime, sketch) while keeping the content's structure.",
+   "uses": [
+    "Photo filters and art effects in apps, including on phones",
+    "Turning photos into anime or painted looks",
+    "Style-consistent asset generation for games and design",
+    "Teaching and experimentation with CNN feature statistics"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Classic optimisation-based style transfer (Gatys) and the feed-forward successors (per-style fast networks, AdaIN, Magenta's arbitrary-style model) are solved, tiny and run on CPUs and phones, but the reference implementations are old or archived (the AdaIN PyTorch port was archived in 2024-02 and Magenta in 2026-01). Quality-focused work moved to diffusion: IP-Adapter-style image prompting, InstantStyle and StyleShot style encoders, and training-free attention injection such as StyleID. The newest approach is a style-reference LoRA on an image-edit model (Qwen-Image-Edit, FLUX Kontext), which takes a content and a style image and needs only an edit-model base. The split is now clear: tiny CNN models for real-time or on-device use, diffusion adapters for quality on a 8-16 GB GPU. StyleID's README asks for more than 20 GB of GPU memory, so it is outside this catalogue's footprint limit.",
+   "entries": [
+    {
+     "name": "neural-style-pt",
+     "org": "ProGamerGov (community)",
+     "kind": "neural-model",
+     "params": "VGG-19 (about 140M) used as a fixed feature extractor; image is the thing optimised",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2017",
+     "status": "maintained",
+     "does": "PyTorch port of Gatys-style optimisation and Justin Johnson's original neural-style: it iteratively adjusts an image until its CNN feature statistics match a style image. Supports multi-scale generation, VGG-16 and NIN models, and CPU, cuDNN, OpenMP and MKL backends.",
+     "good_at": "No training needed for new styles, tunable per image, works on CPU, author reports about 1 GB GPU memory with the cuDNN and Adam options.",
+     "weak_at": "Slow (every image is an optimisation run), default 512 px side, big images need lots of VRAM or multi-GPU, flicker on video.",
+     "people_say": "The issue tracker is full of 'how do I fit a larger image in VRAM', Apple MPS and half-precision requests, and 'artifacts compared to Lua version'; users also ask for video-frame support. It is the standard answer when someone wants the original look.",
+     "links": {
+      "repo": "https://github.com/ProGamerGov/neural-style-pt"
+     },
+     "community_links": [
+      "https://github.com/ProGamerGov/neural-style-pt/issues",
+      "https://github.com/ProGamerGov/neural-style-pt/issues/54"
+     ]
+    },
+    {
+     "name": "Fast Neural Style (PyTorch example, ExecuTorch exports)",
+     "org": "PyTorch examples / Software Mansion (ExecuTorch builds)",
+     "kind": "neural-model",
+     "params": "about 1.7M (6.5 MB fp32 file, 1.8 MB int8)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "BSD-3-Clause (ExecuTorch exports); example repo licence not shown on the page",
+     "released": "2016",
+     "status": "maintained",
+     "does": "Johnson et al. perceptual-loss feed-forward network with instance normalisation: one network per style, trained on COCO, stylises an image in one pass. Software Mansion publishes ready .pte files (candy, mosaic, rain princess, udnie) for Core ML and XNNPACK on phones.",
+     "good_at": "Real-time on laptops and phones, tiny files, easy to train a new style on your own painting.",
+     "weak_at": "One network per style; limited style fidelity compared to diffusion methods.",
+     "people_say": "The PyTorch README itself notes that stylising with saved models works fine on a laptop or desktop. The ExecuTorch repos were published in 2026-09 and carry only a few hundred downloads each.",
+     "links": {
+      "hf": "https://huggingface.co/software-mansion/Fast-Neural-Style-Transfer-Candy-ExecuTorch",
+      "repo": "https://github.com/pytorch/examples/tree/main/fast_neural_style",
+      "paper": "https://arxiv.org/abs/1603.08155"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AdaIN (pytorch-AdaIN)",
+     "org": "community port of Huang and Belongie (naoto0804)",
+     "kind": "neural-model",
+     "params": "VGG-19 encoder to relu4_1 plus a trained decoder (size not stated)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2017",
+     "status": "stale",
+     "does": "Arbitrary style transfer in one feed-forward pass: aligns the mean and variance of content features to those of any style image, then decodes. Includes test, video and training scripts.",
+     "good_at": "Any style at inference with no retraining, with a style-strength knob; small enough for a laptop.",
+     "weak_at": "Repo archived on 2024-02-14, pinned to Python 3.5 and PyTorch 0.4 era; weaker structure preservation than later transformer methods.",
+     "people_say": "Still the first 'arbitrary style' model people reach for in tutorials; the archived repo has three open issues.",
+     "links": {
+      "repo": "https://github.com/naoto0804/pytorch-AdaIN",
+      "paper": "https://arxiv.org/abs/1703.06868"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Magenta arbitrary-image-stylization",
+     "org": "Google Magenta",
+     "kind": "neural-model",
+     "params": "n/a (not stated on the page)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "nvidia"
+     ],
+     "licence": "not stated on the page; check the repo LICENSE",
+     "released": "2017",
+     "status": "stale",
+     "does": "Ghiasi et al. fast arbitrary style transfer: a style-prediction network feeds a style-transform network. Ships TensorFlow Hub models and TFLite builds (float32 and int8) with an Android sample app; supports style interpolation.",
+     "good_at": "Phone-friendly TFLite models with int8 variants; style-strength blending.",
+     "weak_at": "Repository archived 2026-01-06 and read-only; TensorFlow-era tooling.",
+     "people_say": "No thread read. The archive notice is the main fact: do not expect updates.",
+     "links": {
+      "repo": "https://github.com/tensorflow/magenta/tree/main/magenta/models/arbitrary_image_stylization",
+      "paper": "https://arxiv.org/abs/1705.06830"
+     },
+     "community_links": []
+    },
+    {
+     "name": "StyTR-2",
+     "org": "CASIA and collaborators (Yingying Deng et al.)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "not stated on the repository page",
+     "released": "2022",
+     "status": "stale",
+     "does": "CVPR 2022 transformer style transfer with separate content and style encoders and a transformer decoder, aimed at keeping content structure and avoiding the content leak seen in CNN methods.",
+     "good_at": "Better content preservation than AdaIN-style methods in the authors' comparisons.",
+     "weak_at": "Weights hosted on Google Drive, pinned to Python 3.6 and PyTorch 1.4, no stated licence, 21 open issues.",
+     "people_say": "Used as a comparison baseline in later papers; the repo has 444 stars and no recent changes visible.",
+     "links": {
+      "repo": "https://github.com/diyiiyiii/StyTR-2",
+      "paper": "https://arxiv.org/abs/2105.14576"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AnimeGANv2 (PyTorch port)",
+     "org": "community (bryandlee), after Asher Chan",
+     "kind": "neural-model",
+     "params": "small generator (size not stated)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "stale",
+     "does": "GAN-based photo-to-anime stylisation with weights for Hayao, Paprika, face-paint 512 v1 and v2 and a distilled celeba variant. ONNX conversions and a Hugging Face web demo exist.",
+     "good_at": "Fast on CPU, good for face portraits and landscapes into a Ghibli-like look, easy to embed.",
+     "weak_at": "Fixed set of styles; last dated update in the README is 2021; 34 open issues.",
+     "people_say": "Many Space and app clones exist; the repo's open issues are mostly requests for new styles and training help.",
+     "links": {
+      "repo": "https://github.com/bryandlee/animegan2-pytorch",
+      "hf": "https://huggingface.co/akhaliq/AnimeGANv2-ONNX"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CycleGAN and pix2pix",
+     "org": "Berkeley AI Research (Jun-Yan Zhu, Phillip Isola)",
+     "kind": "neural-model",
+     "params": "small ResNet generator (tens of millions)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "see repository LICENSE (not shown on the page)",
+     "released": "2017",
+     "status": "maintained",
+     "does": "Unpaired (CycleGAN) and paired (pix2pix) image-to-image translation. For style work you train it on a folder of photos and a folder of paintings; it learns a whole domain rather than one style image.",
+     "good_at": "Learns a domain look from unpaired data, tiny, reliable training recipe, 25k stars; got Python 3.11 and PyTorch 2.4 support in 2025.",
+     "weak_at": "Needs training per domain; the README does not target artistic transfer; 567 open issues.",
+     "people_say": "Users training on their own photos report white-spot artifacts and drifting results over epochs, and some hit state_dict loading errors when testing trained models. Others asked for pretrained PyTorch weights and a Wasserstein loss option.",
+     "links": {
+      "repo": "https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix",
+      "paper": "https://arxiv.org/abs/1703.10593"
+     },
+     "community_links": [
+      "https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix/issues/411",
+      "https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix/issues/336",
+      "https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix/issues/296",
+      "https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix/issues/10"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "img2img-turbo (pix2pix-turbo, CycleGAN-Turbo)",
+     "org": "CMU and Adobe (Gaurav Parmar et al.)",
+     "kind": "neural-model",
+     "params": "SD-Turbo with LoRA adapters",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "One-step diffusion image translation on SD-Turbo for paired tasks (edges or sketch to image) and unpaired ones (day to night, clear to rainy). You can train your own domain translator.",
+     "good_at": "One-step speed (about 0.1 to 0.3 seconds per 512 px image on data-centre GPUs per the README) and quality beyond older GAN translators.",
+     "weak_at": "Only a handful of released tasks; no published memory figure; 112 open issues.",
+     "people_say": "Referred to by the CycleGAN repo as the better route; no thread read.",
+     "links": {
+      "repo": "https://github.com/GaParmar/img2img-turbo",
+      "paper": "https://arxiv.org/abs/2403.12036"
+     },
+     "community_links": []
+    },
+    {
+     "name": "IP-Adapter (style and image-prompt adapters)",
+     "org": "Tencent AI Lab",
+     "kind": "neural-model",
+     "params": "22M adapter (plus a 632M or 1.8B CLIP image encoder)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-08",
+     "status": "maintained",
+     "does": "A lightweight adapter that feeds CLIP image features into a Stable Diffusion model's cross-attention so a reference image acts as a prompt; used for style, face and composition conditioning. Checkpoints for SD1.5 and SDXL.",
+     "good_at": "The base layer for most diffusion style transfer; works across custom models of the same family and with ControlNet; supported in diffusers and ComfyUI.",
+     "weak_at": "Content leaks from the reference image into the result unless you restrict which attention layers it touches; that is what InstantStyle was made to fix.",
+     "people_say": "Users fine-tuning IP-Adapter FaceID report training curves going wrong around step 7000 and ask for the training code and the JSON format for image prompts. Some inpainting users see colors shift, such as a red hoodie coming out gray.",
+     "links": {
+      "hf": "https://huggingface.co/h94/IP-Adapter",
+      "paper": "https://arxiv.org/abs/2308.06721",
+      "repo": "https://github.com/tencent-ailab/IP-Adapter",
+      "home": "https://ip-adapter.github.io"
+     },
+     "community_links": [
+      "https://github.com/tencent-ailab/IP-Adapter/issues/255",
+      "https://github.com/tencent-ailab/IP-Adapter/issues/187",
+      "https://github.com/tencent-ailab/IP-Adapter/issues/140",
+      "https://github.com/tencent-ailab/IP-Adapter/issues/4",
+      "https://github.com/tencent-ailab/IP-Adapter/issues/162"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "InstantStyle",
+     "org": "InstantX Team",
+     "kind": "neural-model",
+     "params": "reuses IP-Adapter weights (no new base)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not stated for code; checkpoints follow the IP-Adapter licence (Apache-2.0)",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "Training-free layer selection on IP-Adapter: injects image features only into the style attention block and the layout block, and subtracts content text features from the CLIP image embedding, which cuts content leakage. Works with SDXL (main), SD1.5 (experimental), SDXL-Lightning and Hyper-SDXL.",
+     "good_at": "Style-only transfer without per-style training, compatible with existing IP-Adapter checkpoints, VAE tiling option for lower memory.",
+     "weak_at": "Style fidelity is weaker on SD1.5; the README gives no VRAM figure (footprint here is the usual SDXL fp16 class, not a stated number); the repo's last dated note is from 2024-07.",
+     "people_say": "Open issues include questions about the results, where the style images came from, how to use it in sd-webui, and requests for dataset and metric details; none are about memory.",
+     "links": {
+      "repo": "https://github.com/instantX-research/InstantStyle",
+      "paper": "https://arxiv.org/abs/2404.02733",
+      "home": "https://instantstyle.github.io/"
+     },
+     "community_links": [
+      "https://github.com/instantX-research/InstantStyle/issues",
+      "https://github.com/instantX-research/InstantStyle/issues/33"
+     ]
+    },
+    {
+     "name": "StyleShot",
+     "org": "OpenMMLab / Junyao Gao et al.",
+     "kind": "neural-model",
+     "params": "adapter plus style-aware encoder on SD1.5",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT on the card, with a stated research, personal and non-commercial disclaimer",
+     "released": "2024-07",
+     "status": "stale",
+     "does": "A style-aware encoder (multi-scale patch embeddings) and a content-fusion encoder on Stable Diffusion 1.5, giving text-driven and image-driven style transfer with no test-time tuning.",
+     "good_at": "Handles abstract styles such as 3D, flat illustration and sketch from a single reference.",
+     "weak_at": "SD1.5 only; non-commercial disclaimer conflicts with the MIT label.",
+     "people_say": "No community thread read.",
+     "links": {
+      "hf": "https://huggingface.co/Gaojunyao/StyleShot",
+      "paper": "https://arxiv.org/abs/2407.01414",
+      "repo": "https://github.com/open-mmlab/StyleShot",
+      "home": "https://styleshot.github.io"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CSGO (content-style composition)",
+     "org": "InstantX Team",
+     "kind": "neural-model",
+     "params": "SDXL-based adapter (size not stated on card)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "stale",
+     "does": "Trained on a purpose-built 210k-triplet content-style-stylized dataset so one model handles image-driven style transfer, text-driven style synthesis and text-editing-driven style synthesis.",
+     "good_at": "Apache licence and one model for several style tasks, from the team behind InstantStyle.",
+     "weak_at": "SDXL-class memory with no published figure; model card still says 'actively updating'.",
+     "people_say": "No community thread read.",
+     "links": {
+      "hf": "https://huggingface.co/InstantX/CSGO",
+      "paper": "https://arxiv.org/abs/2408.16766",
+      "home": "https://csgo-gen.github.io/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Style-transfer LoRA for Qwen-Image-Edit-2511 (zooeyy)",
+     "org": "community (zooeyy)",
+     "kind": "neural-model",
+     "params": "rank-32 LoRA on the 20B Qwen-Image-Edit-2511",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (the base is also Apache-2.0)",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Takes a source image and a reference style image (cartoon, line art, illustration) and re-renders the source in that style while keeping structure, using the prompt 'turn image 1 into the style of image 2'. Trained on about 400 pairs at 1024 px.",
+     "good_at": "True reference-image style transfer from an instruction-edit model, no separate encoder; the LoRA strength can be set between 0.6 and 1.0.",
+     "weak_at": "Labelled alpha, works well only on some styles; the 20B base needs quantisation for 16 GB (no tested figure on the card).",
+     "people_say": "Fairly popular for a community LoRA (about 5.7k downloads), but no discussion read.",
+     "links": {
+      "hf": "https://huggingface.co/zooeyy/Style-Transfer"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Hugging Face tags 'style-transfer' and edit-model LoRAs (Qwen-Image-Edit, FLUX Kontext, FLUX.2 klein)",
+    "github.com/instantX-research, tencent-ailab and open-mmlab for adapter-style methods",
+    "software-mansion and ExecuTorch for phone-ready tiny style networks",
+    "r/StableDiffusion and r/comfyui for workflow-level reports (not read in this sweep)"
+   ],
+   "gap": "No actively maintained, permissively licensed tiny arbitrary-style model for phones (Magenta and pytorch-AdaIN are both archived). Video style transfer with temporal consistency has no small open model found in this sweep. Best-quality diffusion methods need an 8 to 16 GB GPU or more; StyleID needs over 20 GB."
+  },
+  {
+   "name": "Generated-image preference and reward scorers (PickScore, ImageReward, HPS)",
+   "does": "Scores how much people would prefer a generated image (often given the prompt), used to rank candidates, filter datasets and as the reward in RL fine-tuning of image models.",
+   "uses": [
+    "Picking the best of N generations automatically",
+    "Filtering or ranking training images for fine-tunes",
+    "Reward signal for RLHF-style diffusion fine-tuning (ReFL, DPO, GRPO-style methods)",
+    "Evaluating text-to-image checkpoints without human raters"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The first generation (PickScore, ImageReward, HPSv2) is CLIP- or BLIP-sized, runs on a few GB of VRAM and is the default in diffusion RL papers. From 2025 the trend is VLM-based reward models: HPSv3 on Qwen2-VL, HPSv3++ on Qwen3-VL-8B, UnifiedReward (2B to 72B on Qwen-VL) and VisionReward on CogVLM2, which are far more capable but cost 4 to 16 GB. Older cheap predictors (LAION aesthetic MLP on CLIP, cafe_aesthetic, SigLIP-based v2.5) remain the standard for dataset filtering. Known problems are reward hacking when the scorer is optimised against, ignoring the prompt, bias towards certain looks, and opaque score ranges: GitHub issues on HPSv2, ImageReward and HPSv3 ask what the score range means, report 'famous painting rated very low' and 'HPSv3 ignore prompt', and complain about dependency breakage with new Transformers versions.",
+   "entries": [
+    {
+     "name": "PickScore",
+     "org": "Stability AI / Tel Aviv University (Yuval Kirstain et al.)",
+     "kind": "neural-model",
+     "params": "about 1B (CLIP ViT-H/14 fine-tune)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (code); weights follow the repo",
+     "released": "2023-05",
+     "status": "maintained",
+     "does": "CLIP-H fine-tuned on the Pick-a-Pic dataset of real user choices between two generations; returns a prompt-image score and, with softmax, the probability one image is preferred among several.",
+     "good_at": "Cheap, quick to run, widely used as a reward and as a ranker, directly loadable with transformers.",
+     "weak_at": "77-token prompt limit; trained on the Pick-a-Pic audience and its older models; optimising against it invites reward hacking.",
+     "people_say": "Practitioners report that the Pick-a-Pic dataset links have broken, with the v2 dataset returning 404 and v1 image URLs denying access. Others hit a Python dataclass error and a DeepSpeed failure when running the official training command, and ask how much data fine-tuning from the checkpoint would need.",
+     "links": {
+      "hf": "https://huggingface.co/yuvalkirstain/PickScore_v1",
+      "repo": "https://github.com/yuvalkirstain/PickScore",
+      "paper": "https://arxiv.org/abs/2305.01569"
+     },
+     "community_links": [
+      "https://github.com/yuvalkirstain/PickScore/issues/36",
+      "https://github.com/yuvalkirstain/PickScore/issues/4",
+      "https://github.com/yuvalkirstain/PickScore/issues/2",
+      "https://github.com/yuvalkirstain/PickScore/issues/17",
+      "https://github.com/yuvalkirstain/PickScore/issues/28"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ImageReward",
+     "org": "Tsinghua University and Zhipu AI (THUDM, now zai-org)",
+     "kind": "neural-model",
+     "params": "BLIP-based (exact size not stated)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-04",
+     "status": "maintained",
+     "does": "A reward model trained on 137k expert comparisons of DiffusionDB generations, packaged as the image-reward pip library. Also ships ReFL, a recipe for fine-tuning diffusion models with the reward, and a Stable Diffusion WebUI script that scores and filters images.",
+     "good_at": "Prompt-aware scoring, easy pip install, a Web UI plug-in, a full training recipe included.",
+     "weak_at": "Older SD-era data; installation breaks on new dependency versions; 58 open issues and a long-standing 'any progress on updating?' request.",
+     "people_say": "Issues include a dependency-resolver error, a failure to load the bert-base-uncased tokenizer, an import break on Transformers v5, a question about what the score range is, and the update request.",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/ImageReward",
+      "repo": "https://github.com/THUDM/ImageReward",
+      "paper": "https://arxiv.org/abs/2304.05977"
+     },
+     "community_links": [
+      "https://github.com/THUDM/ImageReward/issues",
+      "https://github.com/zai-org/ImageReward/issues/122",
+      "https://github.com/zai-org/ImageReward/issues/87"
+     ]
+    },
+    {
+     "name": "HPSv2 / HPSv2.1 (Human Preference Score)",
+     "org": "CUHK MMLab and SenseTime (Xiaoshi Wu et al.)",
+     "kind": "neural-model",
+     "params": "about 1B (CLIP ViT-H class, base not stated on the README)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-08",
+     "status": "stale",
+     "does": "Preference model trained on HPD v2 (about 798k choices over 430k images and 107k prompts); also a benchmark of prompt sets for ranking text-to-image models. v2.1 (2024-09) was retrained on higher-quality data and its scores are not comparable with v2.0.",
+     "good_at": "pip-installable, small, standard in model-comparison tables and as an RL reward.",
+     "weak_at": "Scores differ across environments in some reports; no documented score range; v2.0 and v2.1 numbers can't be compared.",
+     "people_say": "GitHub issues ask what the score range is, whether raw scores are available before averaging, how to reproduce the paper's accuracy, and what licence the data has.",
+     "links": {
+      "hf": "https://huggingface.co/xswu/HPSv2",
+      "repo": "https://github.com/tgxs002/HPSv2",
+      "paper": "https://arxiv.org/abs/2306.09341"
+     },
+     "community_links": [
+      "https://github.com/tgxs002/HPSv2/issues",
+      "https://github.com/tgxs002/HPSv2/issues/29",
+      "https://github.com/tgxs002/HPSv2/issues/35"
+     ]
+    },
+    {
+     "name": "HPSv3",
+     "org": "Mizzen AI and CUHK MMLab",
+     "kind": "neural-model",
+     "params": "7B (Qwen2-VL-based)",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "VLM-based preference model trained on HPDv3 (1.08M text-image pairs, 1.17M comparisons) spanning old and new generators and real photos; also a refinement loop called CoHP that picks better images without extra training data.",
+     "good_at": "Covers modern generators and real images better than CLIP-era scorers; training and CoHP code released.",
+     "weak_at": "Needs a 7B VLM at bf16 (16 GB here is the native-precision figure; a community GGUF repo is marked untested); recommended flash-attn install is awkward.",
+     "people_say": "Issue titles include 'Famous Painting being rated very low', 'Unreasonable reward for messy picture', 'HPSv3 ignore prompt', 'Emotion Bias', plus requests for a vLLM server, newer Transformers and quantisation support.",
+     "links": {
+      "hf": "https://huggingface.co/MizzenAI/HPSv3",
+      "repo": "https://github.com/MizzenAI/HPSv3",
+      "paper": "https://arxiv.org/abs/2508.03789",
+      "home": "https://mizzenai.github.io/HPSv3.project/"
+     },
+     "community_links": [
+      "https://github.com/MizzenAI/HPSv3/issues",
+      "https://github.com/MizzenAI/HPSv3/issues/32",
+      "https://github.com/MizzenAI/HPSv3/issues/34"
+     ]
+    },
+    {
+     "name": "HPSv3++",
+     "org": "community authors (Junjun2333 / PlantPotatoOnMoon)",
+     "kind": "neural-model",
+     "params": "8B (Qwen3-VL-8B with a capability encoder and FiLM head)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-06",
+     "status": "active",
+     "does": "A reward model that infers how capable the generator was and takes the RL iteration as an input so scores stay calibrated while a model is being optimised. Ships with the HPDv3++ dataset (about 212K pairs on text fidelity and aesthetics).",
+     "good_at": "Meant to resist reward drift during RL fine-tuning; includes a dataset.",
+     "weak_at": "The checkpoint file is 17.6 GB, above a 16 GB card at native precision and no quantised path is documented, so footprint is unknown; very new, few downloads.",
+     "people_say": "No discussion yet.",
+     "links": {
+      "hf": "https://huggingface.co/Junjun2333/HPSv3-PlusPlus",
+      "repo": "https://github.com/PlantPotatoOnMoon/HPSv3-PlusPlus",
+      "paper": "https://arxiv.org/abs/2606.14657"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MPS (Multi-dimensional Preference Score)",
+     "org": "Kuaishou Kolors team",
+     "kind": "neural-model",
+     "params": "CLIP-style preference model (size not stated)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "CVPR 2024 preference model that scores images along several dimensions (aesthetics, alignment, detail and more, given as a condition string), but the released checkpoint covers overall preference only.",
+     "good_at": "Multi-dimension design and MIT licence.",
+     "weak_at": "Only the overall checkpoint is released; repo has two commits and 11 open issues.",
+     "people_say": "Mentioned in related-work lists; no threads read.",
+     "links": {
+      "repo": "https://github.com/Kwai-Kolors/MPS"
+     },
+     "community_links": []
+    },
+    {
+     "name": "UnifiedReward (2.0, Edit, Think, Flex)",
+     "org": "Fudan and Shanghai AI Lab (Yibin Wang, CodeGoat24)",
+     "kind": "neural-model",
+     "params": "2B to 72B; 2B, 4B, 8B and 3B/7B are the sizes that fit 16 GB",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-03",
+     "status": "active",
+     "does": "A family of Qwen-VL-based reward models for both understanding and generation, doing pairwise ranking and pointwise scoring of images and video; later variants add image editing, chain-of-thought (Think) and flexible rubrics (Flex). Third-party GGUF builds exist.",
+     "good_at": "One model for image, edit and video judging, many sizes, vLLM serving, small versions on consumer GPUs (an 8B GGUF is listed by a community quantiser).",
+     "weak_at": "Slower than CLIP scorers because it is a VLM; small sizes are less reliable judges; footprint here is a Q4-class estimate for the 8B GGUF, not a stated number.",
+     "people_say": "Users want to know how to get point-wise scores for single images and ask for vLLM inference examples. One reports the 8B Qwen3-VL variant gave inaccurate scores with the default prompt template, and another asks whether the released training datasets are for reward training or DPO.",
+     "links": {
+      "hf": "https://huggingface.co/CodeGoat24/UnifiedReward-2.0-qwen3vl-8b",
+      "repo": "https://github.com/CodeGoat24/UnifiedReward",
+      "paper": "https://arxiv.org/abs/2503.05236",
+      "home": "https://codegoat24.github.io/UnifiedReward/"
+     },
+     "community_links": [
+      "https://github.com/CodeGoat24/UnifiedReward/issues/1",
+      "https://github.com/CodeGoat24/UnifiedReward/issues/58",
+      "https://github.com/CodeGoat24/UnifiedReward/issues/76",
+      "https://github.com/CodeGoat24/UnifiedReward/issues/19",
+      "https://github.com/CodeGoat24/UnifiedReward/issues/68"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LAION improved aesthetic predictor",
+     "org": "LAION (Christoph Schuhmann)",
+     "kind": "neural-model",
+     "params": "small MLP on CLIP ViT-L/14 embeddings",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "stale",
+     "does": "A tiny network on CLIP image embeddings that predicts an average human aesthetic rating (trained on SAC, LAION-Logos and AVA); the filter behind LAION-Aesthetics. Hugging Face ports (shunk031) make it loadable with transformers.",
+     "good_at": "Very cheap, ideal for coarse dataset filtering; no prompt needed.",
+     "weak_at": "Prompt-blind, favours a particular stock-photo look, and gives only an absolute score.",
+     "people_say": "Used to build most large open image datasets; the repo has 10 open issues and no stated limits.",
+     "links": {
+      "repo": "https://github.com/christophschuhmann/improved-aesthetic-predictor",
+      "hf": "https://huggingface.co/shunk031/aesthetics-predictor-v2-sac-logos-ava1-l14-linearMSE"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Aesthetic Predictor V2.5",
+     "org": "community (discus0434)",
+     "kind": "neural-model",
+     "params": "SigLIP-based (size not stated)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2024",
+     "status": "maintained",
+     "does": "A SigLIP-based rater giving 1 to 10 aesthetic scores, covering illustrations as well as photos; the repo calls 5.5 or higher a great aesthetic. pip package, a Space and a ComfyUI node exist; ONNX conversion available.",
+     "good_at": "Handles anime and illustrations better than the CLIP-L predictor, easy install.",
+     "weak_at": "AGPL licence; prompt-blind.",
+     "people_say": "Users ask whether it can rate face photos and report that the demo Space failed with a TypeError until a dependency fix was applied. One user says the v2 model predicted scores near 5 even for images with low dataset scores, and another questions the missing activation functions in the head.",
+     "links": {
+      "repo": "https://github.com/discus0434/aesthetic-predictor-v2-5",
+      "hf": "https://huggingface.co/fsw/aesthetic-predictor-v2-5_onnx"
+     },
+     "community_links": [
+      "https://github.com/discus0434/aesthetic-predictor-v2-5/issues/14",
+      "https://github.com/discus0434/aesthetic-predictor-v2-5/pull/11",
+      "https://github.com/discus0434/aesthetic-predictor-v2-5/issues/3",
+      "https://github.com/discus0434/aesthetic-predictor-v2-5/issues/12"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "cafe_aesthetic and Aesthetic Shadow",
+     "org": "cafeai / shadowlilac (community)",
+     "kind": "neural-model",
+     "params": "BEiT-base (about 86M) for cafe_aesthetic; 1.1B ViT for Aesthetic Shadow",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0 (cafe_aesthetic); licence unknown (Aesthetic Shadow)",
+     "released": "2023",
+     "status": "stale",
+     "does": "Classifiers made for dataset curation of anime-diffusion fine-tunes: cafe_aesthetic flags aesthetically poor images on about 3.5k labelled samples, and Aesthetic Shadow rates anime art quality on 1024 px input.",
+     "good_at": "Cheap filters for anime and manga datasets.",
+     "weak_at": "Small training sets; cafe_aesthetic is built to err on keeping images; Aesthetic Shadow has no stated licence.",
+     "people_say": "The cafe_aesthetic card says it is not perfect but that errors should average out over a big dataset.",
+     "links": {
+      "hf": "https://huggingface.co/cafeai/cafe_aesthetic"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VQAScore (t2v_metrics)",
+     "org": "CMU (Zhiqiu Lin et al.)",
+     "kind": "library",
+     "params": "wraps VLMs from 2B up (Qwen3-VL 2B, Gemma 3 4B and others)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Scores text-image alignment by asking a vision-language model whether the image shows the prompt text and using the yes-probability. v3.1 (2026-06) swapped the original CLIP-FlanT5 for Qwen, Gemma and other VLMs; it also supports video and 3D.",
+     "good_at": "Catches compositional errors (counts, attributes) that CLIP-style scorers miss; the library is one line of Python.",
+     "weak_at": "Measures alignment, not beauty; the README says most models need 40 GB or more and suggests qwen3-vl-2b for small GPUs (footprint here is a rough figure for that size).",
+     "people_say": "One user asked how much work it would take to swap in CogVLM as the scoring vision-language model, using the LLaVA template example as a guide.",
+     "links": {
+      "repo": "https://github.com/linzhiqiu/t2v_metrics"
+     },
+     "community_links": [
+      "https://github.com/linzhiqiu/t2v_metrics/issues/7"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Q-Align / OneAlign and pyiqa",
+     "org": "Q-Future (Q-Align) and Chaofeng Chen (pyiqa)",
+     "kind": "library",
+     "params": "Q-Align 7B (mPLUG-Owl2 based); pyiqa wraps NIMA, MUSIQ, TOPIQ and the new qrealign at 0.8B, 4B and 9B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT (Q-Align model card); PolyForm Noncommercial plus NTU S-Lab licence (pyiqa README, which also shows an MIT label)",
+     "released": "2023-12",
+     "status": "active",
+     "does": "Q-Align scores image quality, aesthetics or video quality as a 1-5 rating via a multimodal model. pyiqa is a PyTorch toolbox with dozens of full-reference and no-reference quality metrics; in 2026-06 it added qrealign, a Qwen3.5-VL scorer in three sizes.",
+     "good_at": "One install covers classic no-reference metrics and a modern scorer; useful for judging technical quality (blur, noise) rather than prompt match.",
+     "weak_at": "Not preference models for text-to-image; pyiqa licence text is contradictory on its page, so check LICENSE files before commercial use; 4 GB is the qrealign-lite estimate.",
+     "people_say": "Users mostly ask for help: NIMA failing to load from the Hugging Face hub, slow runs on Apple Silicon without an mps device, and a BRISQUE error. One user shortlists Q-Align (4-bit) as a no-reference metric for testing super-resolution outputs.",
+     "links": {
+      "hf": "https://huggingface.co/q-future/one-align",
+      "repo": "https://github.com/chaofengc/IQA-PyTorch",
+      "paper": "https://arxiv.org/abs/2312.17090"
+     },
+     "community_links": [
+      "https://github.com/chaofengc/IQA-PyTorch/issues/195",
+      "https://github.com/chaofengc/IQA-PyTorch/issues/190",
+      "https://github.com/chaofengc/IQA-PyTorch/issues/247",
+      "https://github.com/chaofengc/IQA-PyTorch/issues/237"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/MizzenAI (HPSv3), CodeGoat24 (UnifiedReward), zai-org (ImageReward, VisionReward)",
+    "Hugging Face 'reward-model' and 'human-preference' tags, and the Pick-a-Pic and HPDv3 datasets",
+    "Flow-GRPO and diffusion-RL papers, which publish which scorer they optimise against",
+    "r/StableDiffusion and r/MachineLearning threads on reward hacking (not read in this sweep)"
+   ],
+   "gap": "No small (under 1B) VLM preference model with the quality of HPSv3 yet; reward hacking and prompt-blind scoring are open problems. VisionReward-Image (CogVLM2 19B based) was left out as too big for 16 GB without a documented quantised build."
+  },
+  {
+   "name": "Neural rendering for games on mobile (Arm Neural Super Sampling, neural frame-rate upscaling)",
+   "does": "Uses small neural networks or hand-tuned temporal shaders on a phone GPU to render fewer pixels or fewer frames and reconstruct the rest in real time.",
+   "uses": [
+    "Rendering a mobile game at 540p and upscaling to 1080p to save GPU time",
+    "Generating in-between frames to hold high refresh rates at lower power",
+    "Real-time anime and video upscaling on laptops and PCs",
+    "Experimenting with neural rendering before the hardware ships, through emulation layers"
+   ],
+   "maturity": "early",
+   "state_of_play": "Non-neural temporal upscalers are what ships on phones today: AMD's FSR 2 (MIT), Arm ASR (derived from FSR 2.2) and Qualcomm's Snapdragon Game Super Resolution 1 and 2 (BSD-3) are all open source and run as plain shaders. The neural step is arriving with new silicon: Arm published Neural Super Sampling and Neural Frame Rate Upscaling as open-licence models plus the Model Gym training toolkit, but they need the Vulkan ML extensions and Arm GPUs with a neural accelerator, which Arm said would ship in devices in late 2026; until then they run in a software emulation layer. Qualcomm announced the Adreno Neural Fusion SDK (super resolution and frame generation) in 2026-09, with public headers and a precompiled binary and support limited to Snapdragon 8 Elite Gen 6 and above. On desktops, the practical neural tools are RIFE (including the Vulkan ncnn build), Anime4K, and paid or wrapper tools such as Lossless Scaling and OptiScaler. Independent community discussion of the Arm and Qualcomm neural models is thin because real hardware is only just appearing.",
+   "entries": [
+    {
+     "name": "Arm Neural Super Sampling (NSS)",
+     "org": "Arm",
+     "kind": "neural-model",
+     "params": "n/a (not stated; three quality modes: high, mid, low)",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone",
+      "npu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Arm AI Model Community License v1.0 (permits retraining on your own content); source code Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "A temporal upscaler: takes low-resolution colour, motion vectors and frame history and outputs a higher-resolution frame; Arm says 540p can become 1080p with up to 50% GPU time saved. Pretrained weights and a compiled VGF model are on Hugging Face, with Unreal Engine integration.",
+     "good_at": "Open weights you may retrain on your own game's frames; designed to run on a mobile GPU's neural accelerator; v1 added a new architecture with three cost settings.",
+     "weak_at": "Needs accurate motion vectors, struggles below about 10 FPS with fast camera movement; the low setting shows flicker and motion artefacts; real silicon with the Vulkan ML extensions is only starting to ship, so most people run it in emulation; model size not stated.",
+     "people_say": "No community thread found in this sweep: the Hugging Face repo's 13 discussions are all closed and their text was not readable. Arm's own post says the Unreal plugin uses software emulation so its speed does not reflect real hardware.",
+     "links": {
+      "hf": "https://huggingface.co/Arm/neural-super-sampling",
+      "repo": "https://github.com/arm/neural-graphics-model-gym",
+      "home": "https://developer.arm.com/mobile-graphics-and-gaming/neural-graphics"
+     },
+     "community_links": [
+      "https://huggingface.co/Arm/neural-super-sampling/discussions"
+     ]
+    },
+    {
+     "name": "Arm Neural Frame Rate Upscaling (NFRU)",
+     "org": "Arm",
+     "kind": "neural-model",
+     "params": "n/a (not stated)",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone",
+      "npu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Arm AI Model Community License v1.0; source code Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Generates the frame between two rendered frames to raise frame rate up to 2x. Internally optical flow estimation, frame generation and frame pacing; shadows and particles without motion vectors use a Vulkan optical-flow extension. Combined with NSS at 2x, Arm says only one eighth of pixels need rendering.",
+     "good_at": "Open weights plus an Unreal plugin and a Learning Path that uses Arm's Project Moku sample for evaluating visual quality and frame pacing.",
+     "weak_at": "Assumes linear motion between the two frames; not suited to retraining on non-deterministic scenes because training needs two aligned render passes; under active development, and Arm lists it in an early-access programme.",
+     "people_say": "No independent threads found. Arm describes quality as improving as the training dataset grows.",
+     "links": {
+      "hf": "https://huggingface.co/Arm/neural-frame-rate-upscaling",
+      "home": "https://developer.arm.com/mobile-graphics-and-gaming/neural-graphics"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Arm Neural Graphics Model Gym",
+     "org": "Arm",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Python toolkit to train, fine-tune, evaluate and quantise neural graphics models (NSS, NFRU or your own) and export them to the VGF format used by Vulkan ML extensions, with fp32, QAT int8 and PTQ int8 options.",
+     "good_at": "The route to retrain NSS on your own game content; open licence.",
+     "weak_at": "Labelled beta; needs Ubuntu 22.04 or later, Python 3.11 to 3.13, an NVIDIA GPU and CUDA 13.1.1 or newer; hardware requirements for training are well above the 16 GB inference target.",
+     "people_say": "Small project (96 stars, 242 commits); no discussion read.",
+     "links": {
+      "repo": "https://github.com/arm/neural-graphics-model-gym"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Arm Accuracy Super Resolution (ASR)",
+     "org": "Arm",
+     "kind": "classical-method",
+     "params": "n/a (no neural network)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "Mobile-tuned temporal upscaler derived from AMD FSR 2 v2.2.2; ships as an Unreal Engine plugin and a generic library for custom engines. Arm's NSS paper compares against it.",
+     "good_at": "Open, MIT, works on current Mali and other mobile GPUs today with no neural hardware.",
+     "weak_at": "Hand-tuned heuristics, so more ghosting than neural methods; Arm's speed claims are vendor numbers only; the repo has four commits and no tagged releases.",
+     "people_say": "One user asked whether a Unity plugin exists, since the project ships as an Unreal Engine plugin and a generic library.",
+     "links": {
+      "repo": "https://github.com/arm/accuracy-super-resolution",
+      "home": "https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/introducing-arm-accuracy-super-resolution"
+     },
+     "community_links": [
+      "https://github.com/arm/accuracy-super-resolution/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Snapdragon Game Super Resolution (SGSR 1 and 2)",
+     "org": "Qualcomm",
+     "kind": "classical-method",
+     "params": "n/a (no neural network)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2023-06",
+     "status": "maintained",
+     "does": "SGSR 1 is a single-pass spatial upscaler and sharpener; SGSR 2 (2024-10) is a temporal upscaler using depth, colour and motion vectors with Lanczos upscaling. Variants include 2-pass and 3-pass compute and fragment-shader versions tuned for Adreno. GLSL, HLSL, an Unreal plugin and Vulkan and OpenGL ES samples are in the repo.",
+     "good_at": "Open and drop-in for Android games, designed around Adreno's tile-based renderer; Qualcomm's figure is about 1 to 2 ms per frame on a Snapdragon 8 Gen 3 (vendor claim).",
+     "weak_at": "Non-ML, so quality is limited by heuristics; tuned for Adreno; 13 commits and 7 open issues, last release 2.0.0 in 2024-10.",
+     "people_say": "One user reports that the mobile fragment shader made their upscaled image darker when run on a Pico4 headset under OpenGL ES 3.0, going from 1080p to 4K.",
+     "links": {
+      "repo": "https://github.com/SnapdragonStudios/snapdragon-gsr",
+      "home": "https://www.qualcomm.com/developer/blog/2024/10/introducing-snapdragon-game-super-resolution-2"
+     },
+     "community_links": [
+      "https://github.com/SnapdragonGameStudios/snapdragon-gsr/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Adreno Neural Fusion (ANF) SDK",
+     "org": "Qualcomm",
+     "kind": "library",
+     "params": "n/a (no weights listed in the repo)",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "BSD-3-Clause public headers; precompiled libanf.so under the QTI No-Login Binary License (closed binary, free to download)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Android SDK providing neural super resolution (temporal upscaler) and frame generation (one interpolated frame between rendered frames) for Vulkan games. Devices with Adreno matrix cores run inference on the GPU; others may route through the NPU.",
+     "good_at": "The Snapdragon counterpart to Arm's neural tools, with a public repo of headers, docs and a Vulkan sample.",
+     "weak_at": "Closed runtime binary with no model weights published; supported hardware is Snapdragon 8 Elite Gen 6 and above at launch; the repo has three commits.",
+     "people_say": "Too new for independent discussion.",
+     "links": {
+      "repo": "https://github.com/SnapdragonGameStudios/adreno-neural-fusion",
+      "home": "https://www.qualcomm.com/developer/blog/2026/09/introducing-adreno-neural-fusion-sdk-for-snapdragon-mobile-platforms"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qualcomm AI Hub super-resolution models (QuickSRNet, SESR-M5, XLSR)",
+     "org": "Qualcomm",
+     "kind": "neural-model",
+     "params": "very small (QuickSRNet Small is designed to sharpen in real time on phones; sizes not stated on card)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone",
+      "npu",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause (QuickSRNetSmall card)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Tiny single-image upscalers exported for Qualcomm devices as ONNX, TFLite and QNN with float and w8a8 variants. These are image super-resolution nets, not temporal game upscalers, but are the open small networks closest to real-time use on a phone NPU.",
+     "good_at": "Ready-made quantised TFLite and ONNX files, regular releases (the cards were updated 2026-12-02).",
+     "weak_at": "No motion vectors or temporal reuse, so not a game upscaler; spatial only.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/QuickSRNetSmall"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AMD FidelityFX SDK (FSR 2, FSR 3, FSR 4 / Redstone)",
+     "org": "AMD",
+     "kind": "library",
+     "params": "FSR 2 and FSR 3 have no network; FSR 4 ML upscaler and ML frame generation are neural",
+     "footprint_gb": null,
+     "runs_on": [
+      "amd",
+      "nvidia"
+     ],
+     "licence": "MIT for the samples; SDK binary and ML model terms not stated on the page. FSR 2.2.1 repo is permissive (MIT-like)",
+     "released": "2022-06",
+     "status": "active",
+     "does": "Open upscaler and frame-generation SDK for DirectX 12 and Vulkan. The 2.4.0 'Redstone' SDK lists FSR Upscaler 3.1.6, ML-Upscaler (FSR 4) 4.1.2, Frame Generation 3.1.6 and an ML Frame Generation 4.0.2 component. FSR 4 per OptiScaler's README is officially RDNA3 or RDNA4 desktop GPUs only.",
+     "good_at": "The widely used open baseline for game upscaling; FSR 2.2 is the ancestor of Arm ASR.",
+     "weak_at": "Not a mobile SDK (Android is not mentioned); the ML parts' openness is unclear from the page; desktop-GPU oriented.",
+     "people_say": "No thread read; listed here because Arm ASR and OptiScaler are built on it.",
+     "links": {
+      "repo": "https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RIFE (rife-ncnn-vulkan and Practical-RIFE)",
+     "org": "hzwer (RIFE, Practical-RIFE); nihui (ncnn-Vulkan port)",
+     "kind": "neural-model",
+     "params": "small (a few million parameters per model; exact size not read)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT (both repos)",
+     "released": "2020-11",
+     "status": "maintained",
+     "does": "Real-time intermediate flow estimation: given two frames, produces the middle frame. rife-ncnn-vulkan gives portable executables on Windows, Linux and macOS using Intel, AMD or NVIDIA via Vulkan with no CUDA; Practical-RIFE offers newer PyTorch models (4.25 recommended default, 4.26 from 2024-09) and lite variants.",
+     "good_at": "The practical open frame-interpolation engine; most video frame-doubling tools wrap it; Vulkan build needs no PyTorch.",
+     "weak_at": "Works on video offline or near-real-time, not inside a game engine; no motion-vector input, so artefacts on HUD and fast particles; Android is not mentioned in the ncnn repo.",
+     "people_say": "Users report the PyTorch/CUDA version of RIFE runs much faster than the ncnn/Vulkan build on NVIDIA cards when compared in Flowframes. Others ask for newer model versions, ensemble mode in the ncnn tool, and a VapourSynth or Avisynth filter.",
+     "links": {
+      "repo": "https://github.com/nihui/rife-ncnn-vulkan",
+      "home": "https://github.com/hzwer/Practical-RIFE"
+     },
+     "community_links": [
+      "https://github.com/nihui/rife-ncnn-vulkan/issues/22",
+      "https://github.com/nihui/rife-ncnn-vulkan/issues/56",
+      "https://github.com/nihui/rife-ncnn-vulkan/issues/66",
+      "https://github.com/nihui/rife-ncnn-vulkan/issues/11",
+      "https://github.com/nihui/rife-ncnn-vulkan/issues/67"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Anime4K",
+     "org": "bloc97 (community)",
+     "kind": "neural-model",
+     "params": "tiny shader CNNs (sizes not stated)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Real-time anime upscaling and denoising as GLSL shaders (v3 adds line-art CNN upscalers), with setup guides for mpv, Plex and IINA and community ports to WebGPU, Metal, Rust, C++ and PyTorch.",
+     "good_at": "Runs in real time on modest GPUs inside video players and in the browser; very small.",
+     "weak_at": "Aimed at anime video, not 3D game frames; mobile is not covered on the page.",
+     "people_say": "mpv users often struggle to get the GLSL shaders running, such as a black screen in fullscreen, and one shared an mpv config that made them work. An mpv-android user hit a blue screen that was fixed by rewriting the max and min calls as vec4 versions, and another finds denoise artifacts in some areas.",
+     "links": {
+      "repo": "https://github.com/bloc97/Anime4K"
+     },
+     "community_links": [
+      "https://github.com/bloc97/Anime4K/issues/62",
+      "https://github.com/bloc97/Anime4K/issues/66",
+      "https://github.com/bloc97/Anime4K/issues/99",
+      "https://github.com/bloc97/Anime4K/issues/104"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Lossless Scaling",
+     "org": "THS (Steam)",
+     "kind": "tool-app",
+     "params": "n/a (proprietary LSFG model)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "paid proprietary app, US$6.99 on Steam; closed source",
+     "released": "2019",
+     "status": "active",
+     "does": "A Windows utility (community port on Linux) that applies frame generation (LSFG 3, a proprietary ML model, fixed or adaptive multiplier) and upscaling (LS1, FSR, NIS, Anime4K, integer scaling) to any windowed or borderless game, with an option to offload to a second GPU.",
+     "good_at": "Works on any game without engine support; low-power-GPU mode; very popular on Steam handhelds and older cards.",
+     "weak_at": "Closed source and paid; windowed and borderless only; no motion vectors, so artefacts on HUD and fast motion; Windows-only officially.",
+     "people_say": "Steam page shows 'Very Positive' with 93% of 17,157 English reviews positive.",
+     "links": {
+      "home": "https://store.steampowered.com/app/993090/Lossless_Scaling/"
+     },
+     "community_links": [
+      "https://store.steampowered.com/app/993090/Lossless_Scaling/"
+     ]
+    },
+    {
+     "name": "OptiScaler and Magpie",
+     "org": "community (cdozdil / OptiScaler; Blinue / Magpie)",
+     "kind": "tool-app",
+     "params": "n/a (wrappers around upscalers)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "GPL-3.0 (both)",
+     "released": "unknown",
+     "status": "active",
+     "does": "OptiScaler sits between a game and its DLSS, FSR or XeSS integration so you can swap in FSR 2.x to 4.x or XeSS and add frame generation (FSR-FG, XeFG) with an overlay; it has Windows and Linux setup scripts. Magpie is a Windows window upscaler offering Anime4K, FSR and CRT shaders.",
+     "good_at": "Free, open source, extends upscaling to cards and games the vendor tools skip.",
+     "weak_at": "OptiScaler warns against use in online games because of anti-cheat risk; neither targets phones.",
+     "people_say": "OptiScaler has 13.2k stars; Magpie has about 3k commits and 114 open issues. No thread read.",
+     "links": {
+      "repo": "https://github.com/optiscaler/OptiScaler",
+      "home": "https://github.com/Blinue/Magpie"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "developer.arm.com neural-graphics pages, github.com/arm and huggingface.co/Arm",
+    "github.com/SnapdragonStudios and SnapdragonGameStudios for SGSR and Adreno Neural Fusion",
+    "Khronos ML extensions for Vulkan (VK_ARM_tensors, VK_ARM_data_graph) as they stabilise",
+    "r/hardware, r/emulation and Android gaming forums for first real-device reports (not read in this sweep)"
+   ],
+   "gap": "No open neural game upscaler yet that has been tested on shipping phones, as NSS and NFRU need the new Vulkan ML extensions and neural-accelerator GPUs; independent quality and power measurements are absent. Qualcomm ANF's models are not published as open weights. Open neural frame generation that uses engine motion vectors (as opposed to RIFE-style video interpolation) exists only through Arm NFRU."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Real-time game upscaling and frame generation (desktop and mobile)",
+   "family": "Generation: image, 3D & animation",
+   "why": "Fourth category above covers mobile neural methods, but FSR 2/3, XeSS-class open SDKs, Magpie, Anime4K and OptiScaler form a broader desktop topic that could stand alone.",
+   "examples": [
+    "AMD FidelityFX SDK",
+    "Arm ASR",
+    "Snapdragon GSR",
+    "Anime4K",
+    "OptiScaler"
+   ]
+  },
+  {
+   "name": "Video frame interpolation",
+   "family": "Generation: video, music & sound",
+   "why": "RIFE, FILM, IFRNet and GMFSS are widely used and are a clean model class on their own; only touched here through game frame generation.",
+   "examples": [
+    "RIFE / Practical-RIFE",
+    "rife-ncnn-vulkan",
+    "FILM",
+    "Flowframes (wrapper)"
+   ]
+  },
+  {
+   "name": "Image quality and aesthetic assessment (no-reference)",
+   "family": "Classic CV, audio, signal & search engines",
+   "why": "pyiqa, Q-Align, NIMA, MUSIQ, LAION aesthetic predictors and cafe_aesthetic score technical and aesthetic quality of any image and are used for dataset curation, separate from text-to-image preference scoring.",
+   "examples": [
+    "pyiqa (IQA-PyTorch)",
+    "Q-Align / OneAlign",
+    "LAION improved aesthetic predictor",
+    "cafe_aesthetic"
+   ]
+  },
+  {
+   "name": "Human parsing and garment segmentation",
+   "family": "Classic CV, audio, signal & search engines",
+   "why": "Try-on pipelines depend on small human-parsing and pose models (SCHP, DensePose, DWPose, fashn-human-parser, segformer_b2_clothes), which have their own downloads and licences.",
+   "examples": [
+    "fashn-human-parser",
+    "SCHP",
+    "DWPose",
+    "segformer_b2_clothes"
+   ]
+  },
+  {
+   "name": "On-device super-resolution for phones",
+   "family": "Generation: image, 3D & animation",
+   "why": "QuickSRNet, SESR, XLSR and similar tiny upscalers with ONNX, TFLite and QNN exports form a distinct, well-supported small-model class.",
+   "examples": [
+    "QuickSRNet",
+    "SESR-M5",
+    "XLSR",
+    "Real-ESRGAN compact variants"
+   ]
+  }
+ ]
+}

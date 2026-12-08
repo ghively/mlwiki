@@ -1,0 +1,603 @@
+{
+ "family": "Neural networks and graph learning",
+ "categories": [
+  {
+   "name": "Graph neural network architectures (GCN, GraphSAGE, GAT, GIN, message passing)",
+   "family": "Neural networks and graph learning",
+   "does": "Neural networks that learn from things and the connections between them, by passing information along the edges of a graph.",
+   "uses": [
+    "Classifying nodes such as accounts, papers or devices",
+    "Predicting missing or future links",
+    "Predicting properties of whole graphs such as molecules",
+    "Recommendations over user and item graphs"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The core designs are well established and implemented in the main graph libraries. Choosing between them depends on graph size, whether new nodes appear after training, and how much neighbours differ from each other.",
+   "gap": "These are methods, not pretrained models: each is trained on your own graph.",
+   "watch": [
+    "github.com/pyg-team/pytorch_geometric",
+    "r/MachineLearning"
+   ],
+   "entries": [
+    {
+     "name": "Graph convolutional network (GCN)",
+     "org": "Kipf and Welling",
+     "kind": "classical-method",
+     "source": "arxiv:1609.02907",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "GraphSAGE",
+     "org": "Stanford",
+     "kind": "classical-method",
+     "source": "arxiv:1706.02216",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Graph attention network (GAT)",
+     "org": "Velickovic et al.",
+     "kind": "classical-method",
+     "source": "arxiv:1710.10903",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Graph attention network v2 (GATv2)",
+     "org": "Brody et al.",
+     "kind": "classical-method",
+     "source": "arxiv:2105.14491",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Graph isomorphism network (GIN)",
+     "org": "Xu et al.",
+     "kind": "classical-method",
+     "source": "arxiv:1810.00826",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Message passing neural network (MPNN)",
+     "org": "Google",
+     "kind": "classical-method",
+     "source": "arxiv:1704.01212",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Relational graph convolutional network (R-GCN)",
+     "org": "Schlichtkrull et al.",
+     "kind": "classical-method",
+     "source": "arxiv:1703.06103",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "ChebNet (spectral graph convolution)",
+     "org": "Defferrard et al.",
+     "kind": "classical-method",
+     "source": "arxiv:1606.09375",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Heterogeneous graph transformer (HGT)",
+     "org": "UCLA and Microsoft",
+     "kind": "classical-method",
+     "source": "arxiv:2003.01332",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Temporal graph network (TGN)",
+     "org": "Twitter",
+     "kind": "classical-method",
+     "source": "arxiv:2006.10637",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Simplified graph convolution (SGC)",
+     "org": "Wu et al.",
+     "kind": "classical-method",
+     "source": "arxiv:1902.07153",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Graph neural network libraries and toolkits",
+   "family": "Neural networks and graph learning",
+   "does": "Software for building, training and testing neural networks on graph data.",
+   "uses": [
+    "Training graph models on your own data",
+    "Spatio-temporal forecasting on road or sensor networks",
+    "Detecting unusual nodes or transactions",
+    "Molecule and materials modelling",
+    "Comparing methods on standard datasets"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "PyTorch Geometric and DGL are the two general libraries listed under graph ML; the tools here cover other frameworks and particular jobs. Several older projects are no longer maintained.",
+   "gap": "Maintenance varies widely; check the last commit before depending on one.",
+   "watch": [
+    "github.com/pyg-team/pytorch_geometric",
+    "github.com/snap-stanford/ogb"
+   ],
+   "entries": [
+    {
+     "name": "Spektral",
+     "org": "Daniele Grattarola",
+     "kind": "library",
+     "source": "gh:danielegrattarola/spektral",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "status": "maintained",
+     "weak_at": "It is tied to TensorFlow and Keras, so PyTorch users are better served elsewhere. The last release was in January 2024."
+    },
+    {
+     "name": "Jraph",
+     "org": "Google DeepMind",
+     "kind": "library",
+     "source": "gh:google-deepmind/jraph",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "TensorFlow GNN",
+     "org": "Google",
+     "kind": "library",
+     "source": "gh:tensorflow/gnn",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "StellarGraph",
+     "org": "CSIRO Data61",
+     "kind": "library",
+     "source": "gh:stellargraph/stellargraph",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "PyTorch Geometric Temporal",
+     "org": "Benedek Rozemberczki",
+     "kind": "library",
+     "source": "gh:benedekrozemberczki/pytorch_geometric_temporal",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Open Graph Benchmark (OGB)",
+     "org": "Stanford SNAP",
+     "kind": "library",
+     "source": "gh:snap-stanford/ogb",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "weak_at": "It is a benchmark suite and data loader, not a model library. Medium and large datasets may need multiple GPUs or sampling and partitioning."
+    },
+    {
+     "name": "PyGOD",
+     "org": "PyGOD team",
+     "kind": "library",
+     "source": "gh:pygod-team/pygod",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "TorchDrug",
+     "org": "DeepGraphLearning",
+     "kind": "library",
+     "source": "gh:DeepGraphLearning/torchdrug",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "CogDL",
+     "org": "THUDM",
+     "kind": "library",
+     "source": "gh:THUDM/CogDL",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "city2graph",
+     "org": "c2g-dev",
+     "kind": "library",
+     "source": "gh:c2g-dev/city2graph",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "GraphScope",
+     "org": "Alibaba",
+     "kind": "library",
+     "source": "gh:alibaba/GraphScope",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu"
+     ]
+    },
+    {
+     "name": "e3nn",
+     "org": "e3nn developers",
+     "kind": "library",
+     "source": "gh:e3nn/e3nn",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT"
+    },
+    {
+     "name": "RecBole",
+     "org": "RUC AI Box",
+     "kind": "library",
+     "source": "gh:RUCAIBox/RecBole",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Causal discovery: learning cause-and-effect graphs from data",
+   "family": "Time series, tabular & classic ML",
+   "does": "Methods and tools that propose which variables influence which, from observational or time-series data.",
+   "uses": [
+    "Proposing a causal graph to review with domain experts",
+    "Root-cause analysis across metrics",
+    "Finding lagged influences between time series",
+    "Comparing discovery algorithms"
+   ],
+   "maturity": "early",
+   "state_of_play": "Several maintained Python, Java and R packages exist, alongside research code. Results depend heavily on assumptions such as no hidden common causes, so a discovered graph is a hypothesis to check, not a finding.",
+   "gap": "No tool removes the need to check assumptions; results can change with sample size and preprocessing.",
+   "watch": [
+    "github.com/py-why/causal-learn",
+    "github.com/cmu-phil/tetrad",
+    "r/statistics"
+   ],
+   "entries": [
+    {
+     "name": "Tetrad",
+     "org": "CMU",
+     "kind": "library",
+     "source": "gh:cmu-phil/tetrad",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ]
+    },
+    {
+     "name": "py-tetrad",
+     "org": "CMU",
+     "kind": "library",
+     "source": "gh:cmu-phil/py-tetrad",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ]
+    },
+    {
+     "name": "gCastle (trustworthyAI)",
+     "org": "Huawei Noah's Ark Lab",
+     "kind": "library",
+     "source": "gh:huawei-noah/trustworthyAI",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Causal Discovery Toolbox",
+     "org": "FenTech Solutions",
+     "kind": "library",
+     "source": "gh:FenTechSolutions/CausalDiscoveryToolbox",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "DAGMA",
+     "org": "Bello et al.",
+     "kind": "library",
+     "source": "gh:kevinsbello/dagma",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ]
+    },
+    {
+     "name": "NOTEARS",
+     "org": "Zheng et al.",
+     "kind": "library",
+     "source": "gh:xunzheng/notears",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ]
+    },
+    {
+     "name": "causality-lab",
+     "org": "Intel Labs",
+     "kind": "library",
+     "source": "gh:IntelLabs/causality-lab",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ]
+    },
+    {
+     "name": "causal-ts",
+     "org": "Bloomberg",
+     "kind": "library",
+     "source": "gh:bloomberg/causal-ts",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ]
+    },
+    {
+     "name": "AVICI",
+     "org": "Lorch et al.",
+     "kind": "library",
+     "source": "gh:larslorch/avici",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "YLearn",
+     "org": "DataCanvas",
+     "kind": "library",
+     "source": "gh:DataCanvasIO/YLearn",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)",
+   "family": "Time series, tabular & classic ML",
+   "does": "Tools that estimate how much a change caused, from experiments or from observational data with a suitable design.",
+   "uses": [
+    "Measuring the effect of a launch or campaign without a randomised test",
+    "Matching treated and untreated cases",
+    "Effects that differ between groups",
+    "Checking how sensitive a result is to hidden confounders"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Many of the standard methods have long-standing implementations, particularly in R. Python options are listed here and under causal inference and uplift modelling.",
+   "gap": "Every estimate rests on assumptions about the design that software cannot verify.",
+   "watch": [
+    "github.com/grf-labs/grf",
+    "r/statistics",
+    "r/AskStatistics"
+   ],
+   "entries": [
+    {
+     "name": "grf (generalized random forests)",
+     "org": "GRF Labs",
+     "kind": "library",
+     "source": "gh:grf-labs/grf",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ]
+    },
+    {
+     "name": "causallib",
+     "org": "IBM Research",
+     "kind": "library",
+     "source": "gh:BiomedSciAI/causallib",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ]
+    },
+    {
+     "name": "CausalImpact",
+     "org": "Google",
+     "kind": "library",
+     "source": "gh:google/CausalImpact",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ]
+    },
+    {
+     "name": "tfcausalimpact",
+     "org": "William Fuks",
+     "kind": "library",
+     "source": "gh:WillianFuks/tfcausalimpact",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ]
+    },
+    {
+     "name": "MatchIt",
+     "org": "Kosuke Imai and colleagues",
+     "kind": "library",
+     "source": "gh:kosukeimai/MatchIt",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL (>=2)"
+    },
+    {
+     "name": "sensemakr",
+     "org": "Carlos Cinelli and colleagues",
+     "kind": "library",
+     "source": "gh:carloscinelli/sensemakr",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3"
+    },
+    {
+     "name": "synthdid",
+     "org": "synth-inference",
+     "kind": "library",
+     "source": "gh:synth-inference/synthdid",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ]
+    },
+    {
+     "name": "did (difference-in-differences)",
+     "org": "Callaway and Sant'Anna",
+     "kind": "library",
+     "source": "gh:bcallaway11/did",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3"
+    },
+    {
+     "name": "rdrobust",
+     "org": "rdpackages",
+     "kind": "library",
+     "source": "gh:rdpackages/rdrobust",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3"
+    },
+    {
+     "name": "zEpid",
+     "org": "Paul Zivich",
+     "kind": "library",
+     "source": "gh:pzivich/zEpid",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ]
+    },
+    {
+     "name": "StatsPAI",
+     "org": "Bryce Wang",
+     "kind": "library",
+     "source": "gh:brycewang-stanford/StatsPAI",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ]
+    },
+    {
+     "name": "CausalPFN",
+     "org": "CausalPFN authors",
+     "kind": "neural-model",
+     "source": "gh:vdblm/CausalPFN",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "SyntheticControlMethods",
+     "org": "Oscar Engelbrektson",
+     "kind": "library",
+     "source": "gh:OscarEngelbrektson/SyntheticControlMethods",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ]
+    },
+    {
+     "name": "linearmodels",
+     "org": "Kevin Sheppard",
+     "kind": "library",
+     "source": "gh:bashtage/linearmodels",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ]
+    }
+   ]
+  }
+ ]
+}

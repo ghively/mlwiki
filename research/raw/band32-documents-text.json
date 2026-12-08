@@ -1,0 +1,835 @@
+{
+ "chunk": "band32-documents-text",
+ "family": "Documents & text",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Document OCR and parsing (small VLMs)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "The 32 GB class is general VLMs, not OCR specialists: Qwen3-VL 32B and 30B-A3B are the practical picks, with Gemma 3 27B and Mistral Small 3.2 as alternatives.",
+   "entries": [
+    {
+     "name": "Qwen3-VL-32B-Instruct (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "General vision-language model that reads scanned pages, tables, charts and screenshots and answers in text or Markdown.",
+     "good_at": "Dense-layout page reading, multi-language OCR, chart questions, following extraction instructions.",
+     "weak_at": "Slow on CPU; Q4_K_M weights 19.8 GB plus image tokens leave little headroom on 24 GB.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-VL-30B-A3B-Instruct (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "30B (3B active)",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "MoE vision-language model; only 3B parameters active so it reads pages much faster than a dense 32B at similar memory.",
+     "good_at": "Fast page-to-Markdown and table extraction on 24 GB cards or 32 GB Macs.",
+     "weak_at": "Less accurate than the dense 32B on hard layouts.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen2.5-VL-32B-Instruct (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "superseded",
+     "does": "Earlier 32B vision-language model with document parsing and structured JSON output trained in.",
+     "good_at": "Invoices, forms, charts to JSON.",
+     "weak_at": "Superseded by Qwen3-VL-32B.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/bartowski/Qwen_Qwen2.5-VL-32B-Instruct-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 3 27B-it QAT (Q4_0 / Q5_K_M)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 19,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Gemma",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Multimodal Gemma with image input; QAT build keeps quality at 4-bit.",
+     "good_at": "Multilingual page reading and summarising scanned documents.",
+     "weak_at": "Not tuned for OCR bounding boxes or strict layout output.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/bartowski/google_gemma-3-27b-it-qat-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mistral Small 3.2 24B Instruct (Q8_0)",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "24B",
+     "footprint_gb": 27,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "24B vision-capable instruct model; Q8_0 is 25.1 GB, Q5_K_M 16.8 GB fits a 24 GB card with long context.",
+     "good_at": "Clean JSON/function-call output, document Q&A, summarisation.",
+     "weak_at": "Q8 leaves almost no context room on 32 GB.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NVIDIA Nemotron Nano 12B v2 VL (BF16)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 25,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "NVIDIA Open Model License",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Document-focused vision-language model (hybrid Mamba-Transformer) for OCR, charts and video.",
+     "good_at": "Document and chart understanding; BF16 is the full-quality path.",
+     "weak_at": "BF16 ~24 GB; FP8/NVFP4 builds are smaller (under 16 GB band).",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-12B-v2-VL-BF16"
+     },
+     "community_links": []
+    },
+    {
+     "name": "InternVL3.5-38B (Q4_K_M)",
+     "org": "OpenGVLab",
+     "kind": "neural-model",
+     "params": "38B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Large open VLM with strong document and chart handling.",
+     "good_at": "Charts, OCR-heavy images, multi-page reasoning.",
+     "weak_at": "Llama.cpp vision support lags; Q4_K_M 19.8 GB.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/bartowski/OpenGVLab_InternVL3_5-38B-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Schema-driven structured information extraction",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Big instruct models give the most reliable JSON on messy input; NuExtract3 (2.8 GB Q4) covers the small end.",
+   "entries": [
+    {
+     "name": "Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "30B (3B active)",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "MoE general model; fast on Macs and 24 GB GPUs.",
+     "good_at": "Summarisation, schema extraction, query rewriting at speed.",
+     "weak_at": "Weaker reasoning than dense 32B.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-32B (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Dense general model with thinking mode, usable for summarisation, extraction and rewriting.",
+     "good_at": "Long document summaries, JSON extraction.",
+     "weak_at": "Dense 32B is slower than the A3B MoE.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-32B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mistral Small 3.2 24B Instruct (Q8_0)",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "24B",
+     "footprint_gb": 27,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "24B vision-capable instruct model; Q8_0 is 25.1 GB, Q5_K_M 16.8 GB fits a 24 GB card with long context.",
+     "good_at": "Clean JSON/function-call output, document Q&A, summarisation.",
+     "weak_at": "Q8 leaves almost no context room on 32 GB.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Receipt and invoice extraction to JSON",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Large VLMs read hard receipts and invoices directly into JSON.",
+   "entries": [
+    {
+     "name": "Qwen3-VL-32B-Instruct (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "General vision-language model that reads scanned pages, tables, charts and screenshots and answers in text or Markdown.",
+     "good_at": "Dense-layout page reading, multi-language OCR, chart questions, following extraction instructions.",
+     "weak_at": "Slow on CPU; Q4_K_M weights 19.8 GB plus image tokens leave little headroom on 24 GB.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-VL-30B-A3B-Instruct (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "30B (3B active)",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "MoE vision-language model; only 3B parameters active so it reads pages much faster than a dense 32B at similar memory.",
+     "good_at": "Fast page-to-Markdown and table extraction on 24 GB cards or 32 GB Macs.",
+     "weak_at": "Less accurate than the dense 32B on hard layouts.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Chart and figure to data table",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Large VLMs outperform small chart specialists on unusual charts.",
+   "entries": [
+    {
+     "name": "Qwen3-VL-32B-Instruct (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "General vision-language model that reads scanned pages, tables, charts and screenshots and answers in text or Markdown.",
+     "good_at": "Dense-layout page reading, multi-language OCR, chart questions, following extraction instructions.",
+     "weak_at": "Slow on CPU; Q4_K_M weights 19.8 GB plus image tokens leave little headroom on 24 GB.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "InternVL3.5-38B (Q4_K_M)",
+     "org": "OpenGVLab",
+     "kind": "neural-model",
+     "params": "38B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Large open VLM with strong document and chart handling.",
+     "good_at": "Charts, OCR-heavy images, multi-page reasoning.",
+     "weak_at": "Llama.cpp vision support lags; Q4_K_M 19.8 GB.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/bartowski/OpenGVLab_InternVL3_5-38B-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Machine translation",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "27B translation-tuned and 10B multilingual models are the 32 GB options.",
+   "entries": [
+    {
+     "name": "TranslateGemma 27B-it (Q4_K_M / Q5_K_M)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 18,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Gemma",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Gemma 3 fine-tuned for translation across about 55 languages; accepts images so it can translate text inside pictures.",
+     "good_at": "Highest-quality open translation that fits 24 GB; image text translation.",
+     "weak_at": "Needs its specific prompt format; larger than Hy-MT2 7B.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/google/translategemma-27b-it"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MADLAD-400 10B MT (bf16)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "10.7B",
+     "footprint_gb": 21,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "T5-style translation model covering 400+ languages including rare ones.",
+     "good_at": "Rare-language coverage.",
+     "weak_at": "Older; bf16 is 21 GB, quantised GGUF exists (cstr) but smaller.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/google/madlad400-10b-mt"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Aya Expanse 32B (Q4_K_M)",
+     "org": "Cohere Labs",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "Multilingual instruct model for 23 languages, usable as a translator and summariser.",
+     "good_at": "Multilingual writing and translation.",
+     "weak_at": "Non-commercial licence.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/bartowski/aya-expanse-32b-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 3 27B-it QAT (Q4_0 / Q5_K_M)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 19,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Gemma",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Multimodal Gemma with image input; QAT build keeps quality at 4-bit.",
+     "good_at": "Multilingual page reading and summarising scanned documents.",
+     "weak_at": "Not tuned for OCR bounding boxes or strict layout output.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/bartowski/google_gemma-3-27b-it-qat-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Image text translation (translate text inside images: TranslateGemma, Hy-MT3)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "TranslateGemma 27B accepts images natively.",
+   "entries": [
+    {
+     "name": "TranslateGemma 27B-it (Q4_K_M / Q5_K_M)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 18,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Gemma",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Gemma 3 fine-tuned for translation across about 55 languages; accepts images so it can translate text inside pictures.",
+     "good_at": "Highest-quality open translation that fits 24 GB; image text translation.",
+     "weak_at": "Needs its specific prompt format; larger than Hy-MT2 7B.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/google/translategemma-27b-it"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-VL-32B-Instruct (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "General vision-language model that reads scanned pages, tables, charts and screenshots and answers in text or Markdown.",
+     "good_at": "Dense-layout page reading, multi-language OCR, chart questions, following extraction instructions.",
+     "weak_at": "Slow on CPU; Q4_K_M weights 19.8 GB plus image tokens leave little headroom on 24 GB.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Summarization",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Any 24-32B instruct model handles long-document summaries; MoE A3B is fastest.",
+   "entries": [
+    {
+     "name": "Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "30B (3B active)",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "MoE general model; fast on Macs and 24 GB GPUs.",
+     "good_at": "Summarisation, schema extraction, query rewriting at speed.",
+     "weak_at": "Weaker reasoning than dense 32B.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-32B (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Dense general model with thinking mode, usable for summarisation, extraction and rewriting.",
+     "good_at": "Long document summaries, JSON extraction.",
+     "weak_at": "Dense 32B is slower than the A3B MoE.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-32B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mistral Small 3.2 24B Instruct (Q8_0)",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "24B",
+     "footprint_gb": 27,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "24B vision-capable instruct model; Q8_0 is 25.1 GB, Q5_K_M 16.8 GB fits a 24 GB card with long context.",
+     "good_at": "Clean JSON/function-call output, document Q&A, summarisation.",
+     "weak_at": "Q8 leaves almost no context room on 32 GB.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 3 27B-it QAT (Q4_0 / Q5_K_M)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 19,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Gemma",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Multimodal Gemma with image input; QAT build keeps quality at 4-bit.",
+     "good_at": "Multilingual page reading and summarising scanned documents.",
+     "weak_at": "Not tuned for OCR bounding boxes or strict layout output.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/bartowski/google_gemma-3-27b-it-qat-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Text-to-SQL",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "OmniSQL-32B is the dedicated pick; coder MoE models are the fast general alternative.",
+   "entries": [
+    {
+     "name": "OmniSQL-32B (Q4_K_M)",
+     "org": "Renmin University / seeklhy",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Qwen2.5-Coder-based model trained specifically for text-to-SQL.",
+     "good_at": "Complex multi-table SQL generation.",
+     "weak_at": "Single-purpose; GGUF community-made (mradermacher).",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/seeklhy/OmniSQL-32B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SQLCoder 34B alpha (Q4_K_M)",
+     "org": "Defog",
+     "kind": "neural-model",
+     "params": "34B",
+     "footprint_gb": 21,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "CC-BY-SA-4.0",
+     "released": "2023-11",
+     "status": "superseded",
+     "does": "CodeLlama-34B fine-tuned for text-to-SQL.",
+     "good_at": "Legacy SQL generation.",
+     "weak_at": "Old; superseded by OmniSQL.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/TheBloke/sqlcoder-34b-alpha-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-Coder-30B-A3B-Instruct (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "30B (3B active)",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "MoE code model that also writes SQL and regex/spreadsheet formulas.",
+     "good_at": "Fast SQL, regex and formula generation.",
+     "weak_at": "General-purpose coder, not SQL-specialised.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Text-to-regex and spreadsheet formula generation",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Coder models in the 30B class handle formulas and regex well.",
+   "entries": [
+    {
+     "name": "Qwen3-Coder-30B-A3B-Instruct (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "30B (3B active)",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "MoE code model that also writes SQL and regex/spreadsheet formulas.",
+     "good_at": "Fast SQL, regex and formula generation.",
+     "weak_at": "General-purpose coder, not SQL-specialised.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Controllable text rewriting and detoxification (CoEdIT, ParaDetox style)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "General 27B instruct models rewrite on instruction.",
+   "entries": [
+    {
+     "name": "Gemma 3 27B-it QAT (Q4_0 / Q5_K_M)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 19,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Gemma",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Multimodal Gemma with image input; QAT build keeps quality at 4-bit.",
+     "good_at": "Multilingual page reading and summarising scanned documents.",
+     "weak_at": "Not tuned for OCR bounding boxes or strict layout output.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/bartowski/google_gemma-3-27b-it-qat-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mistral Small 3.2 24B Instruct (Q8_0)",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "24B",
+     "footprint_gb": 27,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "24B vision-capable instruct model; Q8_0 is 25.1 GB, Q5_K_M 16.8 GB fits a 24 GB card with long context.",
+     "good_at": "Clean JSON/function-call output, document Q&A, summarisation.",
+     "weak_at": "Q8 leaves almost no context room on 32 GB.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  }
+ ],
+ "new_categories": []
+}

@@ -1,0 +1,338 @@
+# N
+
+334 entries. [All letters](../INDEX.md) · [families](../README.md)
+
+- [N-BEATS and N-HiTS](../time-series-tabular-classic-ml/deep-time-series-forecasters-trained-per-dataset-neuralforecast-pytorc.md#n-beats-and-n-hits) — Deep time-series forecasters trained per dataset (NeuralForecast, PyTorch Forecasting, Time-Series-Library)
+- [NAFNet](../long-tail-domains/image-denoise-and-low-light-enhancement.md#nafnet) — Image denoise and low-light enhancement
+- [NAFNet](../vision/photo-and-footage-restoration-and-colourisation.md#nafnet) — Photo and footage restoration and colourisation
+- [Naiscorp car-damage-detection](../long-tail-domains/car-damage-and-vehicle-diagnostics.md#naiscorp-car-damage-detection) — Car damage and vehicle diagnostics
+- [Naive-Bayes mail filters (bogofilter, SpamBayes, SpamAssassin and rspamd Bayes)](../documents-text/phishing-and-spam-email-classification.md#naive-bayes-mail-filters-bogofilter-spambayes-spamassassin-and-rspamd-bayes) — Phishing and spam email classification
+- [Namo Turn Detector v1](../speech-audio/end-of-turn-turn-taking-detection.md#namo-turn-detector-v1) — End-of-turn (turn-taking) detection
+- [NannyML](../time-series-tabular-classic-ml/data-and-model-drift-monitoring-evidently-nannyml-alibi-detect-frouros.md#nannyml) — Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)
+- [nano-agent-core](../agents-safety/pipelines-and-teams-of-small-specialist-models-orchestrator-and-worker.md#nano-agent-core) — Pipelines and teams of small specialist models (orchestrator and workers, compound systems)
+- [nano-trm and other TRM re-implementations](../mid-size-single-job-llms/tiny-recursive-puzzle-solvers.md#nano-trm-and-other-trm-re-implementations) — Tiny recursive puzzle solvers
+- [nanochat](../tiny-tinyml-on-device/from-scratch-small-lm-training-recipes-nanochat-nanogpt-llama2-c-smoll.md#nanochat) — From-scratch small LM training recipes (nanochat, nanoGPT, llama2.c, SmolLM recipes)
+- [nanochat d32](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#nanochat-d32) — Tiny language models (100-600M)
+- [nanochat d32 weights (karpathy/nanochat-d32)](../tiny-tinyml-on-device/from-scratch-small-lm-training-recipes-nanochat-nanogpt-llama2-c-smoll.md#nanochat-d32-weights-karpathynanochat-d32) — From-scratch small LM training recipes (nanochat, nanoGPT, llama2.c, SmolLM recipes)
+- [NanoDet / NanoDet-Plus](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#nanodet--nanodet-plus) — Tiny object detection (CPU/NPU)
+- [NanoDet-m (NXP int8 for i.MX RT / NPU)](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#nanodet-m-nxp-int8-for-imx-rt--npu) — Tiny object detection (CPU/NPU)
+- [NanoDet-Plus](../vision/object-detection.md#nanodet-plus) — Object detection
+- [NanoEdge AI Studio](../time-series-tabular-classic-ml/predictive-maintenance-and-remaining-useful-life-estimation.md#nanoedge-ai-studio) — Predictive maintenance and remaining-useful-life estimation
+- [NanoEdge AI Studio](../tiny-tinyml-on-device/human-activity-recognition-imu.md#nanoedge-ai-studio) — Human activity recognition (IMU)
+- [NanoEdge AI Studio](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#nanoedge-ai-studio) — Microcontroller model compilers and quantisers
+- [NanoEdge AI Studio (anomaly detection)](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#nanoedge-ai-studio-anomaly-detection) — Machine sound anomaly on microcontrollers
+- [nanoGPT](../tiny-tinyml-on-device/from-scratch-small-lm-training-recipes-nanochat-nanogpt-llama2-c-smoll.md#nanogpt) — From-scratch small LM training recipes (nanochat, nanoGPT, llama2.c, SmolLM recipes)
+- [Nanonets-OCR-s](../documents-text/document-ocr-and-parsing-small-vlms.md#nanonets-ocr-s) — Document OCR and parsing (small VLMs)
+- [Nanonets-OCR2 (constrained JSON)](../documents-text/receipt-and-invoice-extraction-to-json.md#nanonets-ocr2-constrained-json) — Receipt and invoice extraction to JSON
+- [Nanonets-OCR2 3B](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#nanonets-ocr2-3b) — Document-management AI (paperless pipelines)
+- [Nanonets-OCR2-3B](../documents-text/document-ocr-and-parsing-small-vlms.md#nanonets-ocr2-3b) — Document OCR and parsing (small VLMs)
+- [nanotron](../tiny-tinyml-on-device/from-scratch-small-lm-training-recipes-nanochat-nanogpt-llama2-c-smoll.md#nanotron) — From-scratch small LM training recipes (nanochat, nanoGPT, llama2.c, SmolLM recipes)
+- [NanoVDR](../retrieval-embeddings/visual-document-retrieval.md#nanovdr) — Visual document retrieval
+- [nanoVLM](../vision/small-vision-language-models-image-chat.md#nanovlm) — Small vision-language models (image chat)
+- [NanoWakeWord](../speech-audio/wake-word-detection.md#nanowakeword) — Wake word detection
+- [nara_wpe (Weighted Prediction Error)](../speech-audio/microphone-array-beamforming-and-sound-source-localisation.md#nara_wpe-weighted-prediction-error) — Microphone-array beamforming and sound source localisation
+- [natural-sql-7b](../documents-text/text-to-sql.md#natural-sql-7b) — Text-to-SQL
+- [NatureLM-audio](../speech-audio/underwater-and-marine-passive-acoustic-monitoring.md#naturelm-audio) — Underwater and marine passive acoustic monitoring
+- [NatureLM-audio](../speech-audio/bioacoustics-birds-bats-wildlife.md#naturelm-audio) — Bioacoustics (birds, bats, wildlife)
+- [Nav2](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#nav2) — Pathfinding and classic game AI
+- [Nav2](../robotics-games-simulation/robot-motion-planning-and-control-ompl-moveit-2-pinocchio-casadi-mpc.md#nav2) — Robot motion planning and control (OMPL, MoveIt 2, Pinocchio, CasADi MPC)
+- [NB-Whisper (Norwegian)](../speech-audio/low-resource-and-dialect-speech-recognition.md#nb-whisper-norwegian) — Low-resource and dialect speech recognition
+- [ncps (liquid and closed-form networks)](../neural-networks-and-graph-learning/alternative-architectures-continuous-time-spiking-state-space-and-liqu.md#ncps-liquid-and-closed-form-networks) — Alternative architectures: continuous-time, spiking, state-space and liquid networks
+- [NCRF++](../time-series-tabular-classic-ml/hidden-markov-models-and-conditional-random-fields-hmmlearn-crfsuite.md#ncrf) — Hidden Markov models and conditional random fields (hmmlearn, CRFsuite)
+- [NCSN++ / ScoreSDE (google)](../generation-image-3d-animation/unconditional-class-conditional-image-generation.md#ncsn--scoresde-google) — Unconditional / class-conditional image generation
+- [nDPI](../security-ops/flow-feature-extraction-and-deep-packet-inspection-nfstream-ndpi-zeek-.md#ndpi) — Flow feature extraction and deep packet inspection (NFStream, nDPI, Zeek, CICFlowMeter)
+- [nDPI](../security-ops/network-intrusion-detection-signatures-and-ml.md#ndpi) — Network intrusion detection (signatures and ML)
+- [nDPI (rule-based encrypted application identification)](../security-ops/encrypted-traffic-classification-et-bert-netmamba-flowpic.md#ndpi-rule-based-encrypted-application-identification) — Encrypted traffic classification (ET-BERT, NetMamba, FlowPic)
+- [nDPI DGA flow risk](../security-ops/dga-and-malicious-domain-detection.md#ndpi-dga-flow-risk) — DGA and malicious-domain detection
+- [nDPI DNS flow risks](../security-ops/dns-tunnelling-and-exfiltration-detection-rita-ndpi-dns-risk.md#ndpi-dns-flow-risks) — DNS tunnelling and exfiltration detection (RITA, nDPI DNS risk)
+- [nDPI TLS and fingerprint risks](../security-ops/network-protocol-and-tls-fingerprinting-ja3-ja4-p0f-dhcp-fingerprints.md#ndpi-tls-and-fingerprint-risks) — Network protocol and TLS fingerprinting (JA3/JA4+, p0f, DHCP fingerprints)
+- [nDPId](../security-ops/flow-feature-extraction-and-deep-packet-inspection-nfstream-ndpi-zeek-.md#ndpid) — Flow feature extraction and deep packet inspection (NFStream, nDPI, Zeek, CICFlowMeter)
+- [NDVI threshold with local-maxima and watershed crowns](../geospatial-earth-observation/tree-crowns-and-aerial-wildlife-counting.md#ndvi-threshold-with-local-maxima-and-watershed-crowns) — Tree crowns and aerial wildlife counting
+- [NDWI/MNDWI water index with Otsu thresholding](../geospatial-earth-observation/land-cover-flood-and-change-detection-from-satellite-imagery.md#ndwimndwi-water-index-with-otsu-thresholding) — Land cover, flood and change detection from satellite imagery
+- [Nebula (threathunterX)](../security-ops/fraud-account-abuse-and-user-behaviour-ueba-scoring-tirreno-and-simila.md#nebula-threathunterx) — Fraud, account-abuse and user-behaviour (UEBA) scoring (tirreno and similar)
+- [Needle (Cactus)](../tiny-tinyml-on-device/task-distilled-specialist-small-lms-teacher-to-student-single-task-270.md#needle-cactus) — Task-distilled specialist small LMs (teacher-to-student single-task 270M-4B models)
+- [Needle (v1, 26-30M)](../tiny-tinyml-on-device/tiny-tool-callers.md#needle-v1-26-30m) — Tiny tool callers
+- [Needle 2](../tiny-tinyml-on-device/tiny-tool-callers.md#needle-2) — Tiny tool callers
+- [Needle 2 and original Needle (26M to 45M)](../agents-safety/tool-function-calling-small-llms.md#needle-2-and-original-needle-26m-to-45m) — Tool / function calling small LLMs
+- [Needle 3](../agents-safety/tool-function-calling-small-llms.md#needle-3) — Tool / function calling small LLMs
+- [Needle 3](../tiny-tinyml-on-device/tiny-tool-callers.md#needle-3) — Tiny tool callers
+- [Nemo](../time-series-tabular-classic-ml/logic-programming-and-datalog-swi-prolog-scryer-clingo-souffle-problog.md#nemo) — Logic programming and Datalog (SWI-Prolog, Scryer, clingo, Souffle, ProbLog)
+- [NeMo Curator](../documents-text/text-corpus-deduplication-and-quality-filtering-pipelines-datatrove-te.md#nemo-curator) — Text corpus deduplication and quality filtering pipelines (datatrove, text-dedup, Data-Juicer)
+- [NeMo Curator FineWeb-Nemotron-4 edu classifier](../documents-text/readability-and-text-quality-scoring-readability-formulas-fineweb-edu-.md#nemo-curator-fineweb-nemotron-4-edu-classifier) — Readability and text-quality scoring (readability formulas, FineWeb-Edu-style quality classifiers)
+- [NeMo Data Designer](../documents-text/synthetic-training-data-generation-for-language-models-distilabel-data.md#nemo-data-designer) — Synthetic training data generation for language models (distilabel, DataDreamer, Bonito)
+- [NeMo Guardrails](../agents-safety/safety-and-content-moderation-guards.md#nemo-guardrails) — Safety and content-moderation guards
+- [NeMo Guardrails](../agents-safety/agent-defence-frameworks.md#nemo-guardrails) — Agent defence frameworks
+- [NeMo Guardrails](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#nemo-guardrails) — Tiny jailbreak / guard classifiers
+- [NeMo punctuation_en_bert and punctuation_en_distilbert](../documents-text/punctuation-restoration.md#nemo-punctuation_en_bert-and-punctuation_en_distilbert) — Punctuation restoration
+- [NeMo Speech (NVIDIA-NeMo/Speech framework)](../ecosystems-hubs-catalogs/nvidia-ngc-riva-tao.md#nemo-speech-nvidia-nemospeech-framework) — NVIDIA NGC (Riva, TAO)
+- [NeMo text processing (inverse text normalization)](../how-people-use-them-app-level-categories/dictation-transcript-clean-up-and-rewrite-models.md#nemo-text-processing-inverse-text-normalization) — Dictation transcript clean-up and rewrite models
+- [NeMo-Speech.cpp (nemo-speech transcribe --diarize)](../speech-audio/joint-transcription-diarization.md#nemo-speechcpp-nemo-speech-transcribe---diarize) — Joint transcription + diarization
+- [NeMo-text-processing](../speech-audio/text-normalisation-inverse-text-normalisation-and-truecasing.md#nemo-text-processing) — Text normalisation, inverse text normalisation and truecasing
+- [NemoGuard JailbreakDetect](../agents-safety/prompt-injection-detection.md#nemoguard-jailbreakdetect) — Prompt-injection detection
+- [NemoGuard JailbreakDetect](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#nemoguard-jailbreakdetect) — Tiny jailbreak / guard classifiers
+- [Nemotron 3 Diarization](../ecosystems-hubs-catalogs/nvidia-ngc-riva-tao.md#nemotron-3-diarization) — NVIDIA NGC (Riva, TAO)
+- [Nemotron 3.5 ASR Streaming 0.6B](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#nemotron-35-asr-streaming-06b) — Desktop dictation apps
+- [Nemotron 3.5 ASR Streaming 0.6B](../speech-audio/streaming-speech-to-text.md#nemotron-35-asr-streaming-06b) — Streaming speech-to-text
+- [Nemotron 3.5 ASR Streaming 0.6B](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#nemotron-35-asr-streaming-06b) — Tiny speech recognition (CPU/phone)
+- [Nemotron 3.5 Bolt E4B (4GB) and Nemotron 3 Nano 4B](../ecosystems-hubs-catalogs/nvidia-ngc-riva-tao.md#nemotron-35-bolt-e4b-4gb-and-nemotron-3-nano-4b) — NVIDIA NGC (Riva, TAO)
+- [Nemotron 3.5 Content Safety (4B)](../agents-safety/safety-and-content-moderation-guards.md#nemotron-35-content-safety-4b) — Safety and content-moderation guards
+- [Nemotron 3.5 Transcribe 30B-A4B](../speech-audio/joint-transcription-diarization.md#nemotron-35-transcribe-30b-a4b) — Joint transcription + diarization
+- [Nemotron ASR Streaming (English 0.6B and Nemotron 3.5 ASR multilingual 40 locales)](../ecosystems-hubs-catalogs/nvidia-ngc-riva-tao.md#nemotron-asr-streaming-english-06b-and-nemotron-35-asr-multilingual-40-locales) — NVIDIA NGC (Riva, TAO)
+- [Nemotron ColEmbed VL v2 (3B / 4B / 8B)](../retrieval-embeddings/visual-document-retrieval.md#nemotron-colembed-vl-v2-3b--4b--8b) — Visual document retrieval
+- [Nemotron Content Safety Reasoning 4B](../agents-safety/safety-and-content-moderation-guards.md#nemotron-content-safety-reasoning-4b) — Safety and content-moderation guards
+- [Nemotron Content Safety Reasoning 4B](../long-tail-domains/kids-safe-text-filtering.md#nemotron-content-safety-reasoning-4b) — Kids-safe text filtering
+- [Nemotron OCR v2](../documents-text/document-ocr-and-parsing-small-vlms.md#nemotron-ocr-v2) — Document OCR and parsing (small VLMs)
+- [Nemotron Page Elements v3](../documents-text/layout-and-table-structure-detection.md#nemotron-page-elements-v3) — Layout and table structure detection
+- [Nemotron Parse 2.0 (document parsing VLM)](../ecosystems-hubs-catalogs/nvidia-ngc-riva-tao.md#nemotron-parse-20-document-parsing-vlm) — NVIDIA NGC (Riva, TAO)
+- [Nemotron retrieval (llama-nemotron-embed-1b-v2, Nemotron-3.5-Rerank-1B)](../ecosystems-hubs-catalogs/nvidia-ngc-riva-tao.md#nemotron-retrieval-llama-nemotron-embed-1b-v2-nemotron-35-rerank-1b) — NVIDIA NGC (Riva, TAO)
+- [Nemotron Safety Guard 8B v3 (CultureGuard)](../long-tail-domains/kids-safe-text-filtering.md#nemotron-safety-guard-8b-v3-cultureguard) — Kids-safe text filtering
+- [Nemotron Speech Streaming EN 0.6B](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#nemotron-speech-streaming-en-06b) — Tiny speech recognition (CPU/phone)
+- [Nemotron Table Structure v1](../documents-text/layout-and-table-structure-detection.md#nemotron-table-structure-v1) — Layout and table structure detection
+- [Nemotron-3-Diarization](../how-people-use-them-app-level-categories/meeting-transcription-and-notes-apps-diarization-plus-asr-plus-summary.md#nemotron-3-diarization) — Meeting transcription and notes apps (diarization plus ASR plus summary, including LFM2-Transcript-style models)
+- [Nemotron-3-Diarization](../speech-audio/speaker-diarization-who-spoke-when.md#nemotron-3-diarization) — Speaker diarization (who spoke when)
+- [Nemotron-3-Diarization (as streaming VAD)](../speech-audio/voice-activity-detection.md#nemotron-3-diarization-as-streaming-vad) — Voice activity detection
+- [Nemotron-3-Diarization (streaming Sortformer)](../speech-audio/rich-transcription-emotion-events-dialects.md#nemotron-3-diarization-streaming-sortformer) — Rich transcription (emotion, events, dialects)
+- [Nemotron-3-Embed-1B](../retrieval-embeddings/text-embeddings.md#nemotron-3-embed-1b) — Text embeddings
+- [Nemotron-3-Nano-30B-A3B (UD-Q4_K_XL)](../mid-size-single-job-llms/small-coding-agents.md#nemotron-3-nano-30b-a3b-ud-q4_k_xl) — Small coding agents
+- [Nemotron-3-Nano-30B-A3B (UD-Q4_K_XL)](../mid-size-single-job-llms/long-context-specialists.md#nemotron-3-nano-30b-a3b-ud-q4_k_xl) — Long-context specialists
+- [Nemotron-3.5-Embed (1B / 8B)](../retrieval-embeddings/visual-document-retrieval.md#nemotron-35-embed-1b--8b) — Visual document retrieval
+- [Nemotron-3.5-Embed-1B](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#nemotron-35-embed-1b) — Multimodal embeddings (text + image + audio)
+- [Nemotron-3.5-Parse](../documents-text/document-ocr-and-parsing-small-vlms.md#nemotron-35-parse) — Document OCR and parsing (small VLMs)
+- [Nemotron-3.5-Rerank (1B / 8B)](../retrieval-embeddings/rerankers.md#nemotron-35-rerank-1b--8b) — Rerankers
+- [Nemotron-Cascade (8B and 14B Thinking)](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#nemotron-cascade-8b-and-14b-thinking) — Competitive-programming reasoners (14B and under, RL-trained)
+- [Nemotron-Labs-Diffusion (3B, 8B, 14B)](../mid-size-single-job-llms/diffusion-language-models.md#nemotron-labs-diffusion-3b-8b-14b) — Diffusion language models
+- [Nemotron-Mini-4B-Instruct](../robotics-games-simulation/npc-dialogue-fine-tunes.md#nemotron-mini-4b-instruct) — NPC dialogue fine-tunes
+- [Nemotron-Research-Reasoning-Qwen-1.5B (ProRL)](../mid-size-single-job-llms/small-math-reasoners.md#nemotron-research-reasoning-qwen-15b-prorl) — Small math reasoners
+- [NeoBERT](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#neobert) — Multiple-choice and fill-mask (BERT-era tasks)
+- [NeoBERT](../documents-text/encoder-base-models.md#neobert) — Encoder base models
+- [Nepenthes-style tarpits (nepenthes-py, Sarracenia)](../security-ops/bot-and-scraper-defence.md#nepenthes-style-tarpits-nepenthes-py-sarracenia) — Bot and scraper defence
+- [NequIP and Allegro](../science-bio-medical/machine-learned-interatomic-potentials-and-md-engines.md#nequip-and-allegro) — Machine-learned interatomic potentials and MD engines
+- [nerd-dictation](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#nerd-dictation) — Desktop dictation apps
+- [nerd-dictation](../how-people-use-them-app-level-categories/accessibility-input-voice-control-and-eye-gaze-aac-talon-optikey.md#nerd-dictation) — Accessibility input: voice control and eye-gaze AAC (Talon, OptiKey)
+- [nerfstudio (nerfacto and Splatfacto)](../vision/gaussian-splat-and-nerf-training-from-posed-photos.md#nerfstudio-nerfacto-and-splatfacto) — Gaussian-splat and NeRF training from posed photos
+- [Nes2Net anti-spoofing family](../speech-audio/audio-deepfake-and-ai-music-detection.md#nes2net-anti-spoofing-family) — Audio deepfake and AI-music detection
+- [NeSymReS (Neural Symbolic Regression that Scales)](../time-series-tabular-classic-ml/symbolic-regression-and-equation-discovery-pysr-gplearn-pysindy.md#nesymres-neural-symbolic-regression-that-scales) — Symbolic regression and equation discovery (PySR, gplearn, PySINDy)
+- [NetAlertX](../security-ops/iot-device-fingerprinting.md#netalertx) — IoT device fingerprinting
+- [netcal](../time-series-tabular-classic-ml/conformal-prediction-and-calibrated-uncertainty-mapie-crepes.md#netcal) — Conformal prediction and calibrated uncertainty (MAPIE, crepes)
+- [Netdata ML anomaly detection](../security-ops/metric-anomaly-detection.md#netdata-ml-anomaly-detection) — Metric anomaly detection
+- [netFound](../security-ops/encrypted-traffic-classification-et-bert-netmamba-flowpic.md#netfound) — Encrypted traffic classification (ET-BERT, NetMamba, FlowPic)
+- [NetHack Learning Environment (NLE)](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#nethack-learning-environment-nle) — Reinforcement learning (agents that learn by trial and error)
+- [NetHack Learning Environment (NLE)](../robotics-games-simulation/game-playing-and-npc-agents.md#nethack-learning-environment-nle) — Game-playing and NPC agents
+- [NetMamba](../security-ops/network-intrusion-detection-signatures-and-ml.md#netmamba) — Network intrusion detection (signatures and ML)
+- [NetMamba and NetMamba+](../security-ops/encrypted-traffic-classification-et-bert-netmamba-flowpic.md#netmamba-and-netmamba) — Encrypted traffic classification (ET-BERT, NetMamba, FlowPic)
+- [netrack dnscnn](../security-ops/dns-tunnelling-and-exfiltration-detection-rita-ndpi-dns-risk.md#netrack-dnscnn) — DNS tunnelling and exfiltration detection (RITA, nDPI DNS risk)
+- [netrack/learn (DNS exfiltration datasets and detection)](../security-ops/dga-and-malicious-domain-detection.md#netracklearn-dns-exfiltration-datasets-and-detection) — DGA and malicious-domain detection
+- [NetraEmbed](../retrieval-embeddings/visual-document-retrieval.md#netraembed) — Visual document retrieval
+- [Netryx (original, CosPlace + ALIKED/DISK + LightGlue)](../geospatial-earth-observation/photo-geolocation-geoclip-streetclip.md#netryx-original-cosplace--alikeddisk--lightglue) — Photo geolocation (GeoCLIP, StreetCLIP)
+- [Netryx Astra V2](../geospatial-earth-observation/photo-geolocation-geoclip-streetclip.md#netryx-astra-v2) — Photo geolocation (GeoCLIP, StreetCLIP)
+- [NetVLAD (and Patch-NetVLAD)](../vision/visual-place-recognition-and-loop-closure.md#netvlad-and-patch-netvlad) — Visual place recognition and loop closure
+- [NetworKit](../time-series-tabular-classic-ml/classic-graph-algorithms-and-community-detection-networkx-igraph-rustw.md#networkit) — Classic graph algorithms and community detection (NetworkX, igraph, rustworkx, Leiden)
+- [NetworkX](../time-series-tabular-classic-ml/classic-graph-algorithms-and-community-detection-networkx-igraph-rustw.md#networkx) — Classic graph algorithms and community detection (NetworkX, igraph, rustworkx, Leiden)
+- [NetworkX](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#networkx) — Graph ML and graph foundation models
+- [NeuCodec](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#neucodec) — Neural audio codecs and vocoders
+- [NeuFlow v2](../classic-cv-audio-signal-search-engines-pre-deep-learning/motion-and-background-subtraction-detection.md#neuflow-v2) — Motion and background-subtraction detection
+- [NeuFlow v2](../vision/optical-flow-and-point-tracking.md#neuflow-v2) — Optical flow and point tracking
+- [NeuML gliner-bert-tiny](../tiny-tinyml-on-device/intent-classification-voice-assistants.md#neuml-gliner-bert-tiny) — Intent classification (voice assistants)
+- [NeuML pubmedbert-base-splade](../retrieval-embeddings/sparse-retrieval-encoders.md#neuml-pubmedbert-base-splade) — Sparse retrieval encoders
+- [Neural Amp Modeler (trainer)](../speech-audio/neural-amp-and-audio-effect-modelling.md#neural-amp-modeler-trainer) — Neural amp and audio-effect modelling
+- [Neural Audio Fingerprint (NAFP)](../classic-cv-audio-signal-search-engines-pre-deep-learning/audio-fingerprinting.md#neural-audio-fingerprint-nafp) — Audio fingerprinting
+- [Neural NILM (neuralnilm)](../geospatial-earth-observation/appliance-disaggregation-nilm.md#neural-nilm-neuralnilm) — Appliance disaggregation (NILM)
+- [Neural Tangents](../neural-networks-and-graph-learning/alternative-architectures-continuous-time-spiking-state-space-and-liqu.md#neural-tangents) — Alternative architectures: continuous-time, spiking, state-space and liquid networks
+- [neural-amp-modeler-lv2](../speech-audio/neural-amp-and-audio-effect-modelling.md#neural-amp-modeler-lv2) — Neural amp and audio-effect modelling
+- [neural-network-digital-counter-readout](../long-tail-domains/meter-and-gauge-reading-ai-on-the-edge-device-analogue-dials.md#neural-network-digital-counter-readout) — Meter and gauge reading (AI-on-the-edge-device, analogue dials)
+- [neural-style-pt](../generation-image-3d-animation/neural-style-transfer.md#neural-style-pt) — Neural style transfer
+- [NeuralAmpModelerCore and NeuralAmpModelerPlugin](../speech-audio/neural-amp-and-audio-effect-modelling.md#neuralampmodelercore-and-neuralampmodelerplugin) — Neural amp and audio-effect modelling
+- [NeuralAudio](../speech-audio/neural-amp-and-audio-effect-modelling.md#neuralaudio) — Neural amp and audio-effect modelling
+- [neuralcoref](../documents-text/coreference-resolution.md#neuralcoref) — Coreference resolution
+- [NeuralDaredevil-8B-abliterated](../mid-size-single-job-llms/abliterated-uncensored-builds.md#neuraldaredevil-8b-abliterated) — Abliterated / uncensored builds
+- [NeuralForecast](../time-series-tabular-classic-ml/deep-time-series-forecasters-trained-per-dataset-neuralforecast-pytorc.md#neuralforecast) — Deep time-series forecasters trained per dataset (NeuralForecast, PyTorch Forecasting, Time-Series-Library)
+- [NeuralForecast](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#neuralforecast) — Classic statistical forecasting (ARIMA, ETS, Theta)
+- [NeuralGCM](../geospatial-earth-observation/ml-weather-prediction.md#neuralgcm) — ML weather prediction
+- [NeuralKG](../retrieval-embeddings/knowledge-graph-embeddings-and-link-prediction.md#neuralkg) — Knowledge-graph embeddings and link prediction
+- [NeuralLog](../security-ops/log-anomaly-detection.md#neurallog) — Log anomaly detection
+- [NeuralNote (v2 with MuScriptor)](../speech-audio/audio-to-midi-transcription.md#neuralnote-v2-with-muscriptor) — Audio-to-MIDI transcription
+- [neuraloperator (FNO, TFNO, UNO, GINO and more)](../science-bio-medical/neural-pde-surrogates-and-physics-informed-models.md#neuraloperator-fno-tfno-uno-gino-and-more) — Neural PDE surrogates and physics-informed models
+- [NeuralProphet](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#neuralprophet) — Classic statistical forecasting (ARIMA, ETS, Theta)
+- [NeuralRack](../speech-audio/neural-amp-and-audio-effect-modelling.md#neuralrack) — Neural amp and audio-effect modelling
+- [NeuralTrust prompt-guard-oss-small](../agents-safety/prompt-injection-detection.md#neuraltrust-prompt-guard-oss-small) — Prompt-injection detection
+- [NeuralTrust prompt-guard-oss-small](../agents-safety/agent-defence-frameworks.md#neuraltrust-prompt-guard-oss-small) — Agent defence frameworks
+- [NeuroKit2](../science-bio-medical/biosignals-sleep-ecg-ppg.md#neurokit2) — Biosignals: sleep, ECG, PPG
+- [NeuroMANCER](../science-bio-medical/neural-pde-surrogates-and-physics-informed-models.md#neuromancer) — Neural PDE surrogates and physics-informed models
+- [Neuspell](../documents-text/spelling-and-grammar-checking.md#neuspell) — Spelling and grammar checking
+- [NeuSpell](../documents-text/keyboard-next-word-prediction-and-autocorrect-language-models.md#neuspell) — Keyboard next-word prediction and autocorrect language models
+- [NeuTTS (Air / Nano)](../speech-audio/voice-cloning-and-expressive-speech.md#neutts-air--nano) — Voice cloning and expressive speech
+- [NeuTTS Air / Nano / 2E](../tiny-tinyml-on-device/tiny-text-to-speech.md#neutts-air--nano--2e) — Tiny text-to-speech
+- [Nevergrad](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#nevergrad) — Evolutionary and black-box optimisation
+- [Newer process verifiers (ReasonFlux-PRM 1.5B/7B, ThinkPRM-1.5B, GenPRM-7B, Granite-3.3-8B-Math-PRM-v2)](../agents-safety/judges-and-reward-models.md#newer-process-verifiers-reasonflux-prm-15b7b-thinkprm-15b-genprm-7b-granite-33-8b-math-prm-v2) — Judges and reward models
+- [newspaper4k](../documents-text/html-to-markdown-conversion.md#newspaper4k) — HTML to Markdown conversion
+- [newspaper4k](../documents-text/web-main-content-extraction-and-boilerplate-removal.md#newspaper4k) — Web main-content extraction and boilerplate removal
+- [Newton](../robotics-games-simulation/physics-simulators-and-rl-environments-mujoco-brax-isaac-lab-maniskill.md#newton) — Physics simulators and RL environments (MuJoCo, Brax, Isaac Lab, ManiSkill, Gymnasium, Pgx, JaxMARL)
+- [Nexmon CSI](../tiny-tinyml-on-device/wi-fi-csi-and-radio-sensing-presence-breathing-falls-claims-weakly-val.md#nexmon-csi) — Wi-Fi CSI and radio sensing (presence, breathing, falls; claims weakly validated)
+- [Nextcloud Face Recognition](../ecosystems-hubs-catalogs/self-hosted-suite-model-stores-immich-nextcloud-recognize-jellyfin-plu.md#nextcloud-face-recognition) — Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)
+- [Nextcloud local AI ExApps (llm2, stt_whisper2, translate2, context_chat)](../ecosystems-hubs-catalogs/self-hosted-suite-model-stores-immich-nextcloud-recognize-jellyfin-plu.md#nextcloud-local-ai-exapps-llm2-stt_whisper2-translate2-context_chat) — Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)
+- [Nextcloud Recognize](../ecosystems-hubs-catalogs/self-hosted-suite-model-stores-immich-nextcloud-recognize-jellyfin-plu.md#nextcloud-recognize) — Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)
+- [Nextcloud Recognize (music genre recognition)](../speech-audio/music-tagging-key-mood-and-genre-analysis.md#nextcloud-recognize-music-genre-recognition) — Music tagging, key, mood and genre analysis
+- [NextCoder (7B, 14B)](../mid-size-single-job-llms/small-coding-agents.md#nextcoder-7b-14b) — Small coding agents
+- [NextFire MMS karaoke aligner (Japanese romaji)](../speech-audio/lyrics-transcription-lyrics-to-audio-alignment-and-singing-note-transc.md#nextfire-mms-karaoke-aligner-japanese-romaji) — Lyrics transcription, lyrics-to-audio alignment and singing note transcription
+- [NextPlaid / fast-plaid](../retrieval-embeddings/late-interaction-retrieval-colbert.md#nextplaid--fast-plaid) — Late-interaction retrieval (ColBERT)
+- [NextPlaid and fast-plaid](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#nextplaid-and-fast-plaid) — Vector indexes and local vector databases
+- [nfdump](../security-ops/flow-feature-extraction-and-deep-packet-inspection-nfstream-ndpi-zeek-.md#nfdump) — Flow feature extraction and deep packet inspection (NFStream, nDPI, Zeek, CICFlowMeter)
+- [NFStream](../security-ops/flow-feature-extraction-and-deep-packet-inspection-nfstream-ndpi-zeek-.md#nfstream) — Flow feature extraction and deep packet inspection (NFStream, nDPI, Zeek, CICFlowMeter)
+- [NFStream](../security-ops/network-intrusion-detection-signatures-and-ml.md#nfstream) — Network intrusion detection (signatures and ML)
+- [NGBoost](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#ngboost) — Gradient-boosted trees for tables
+- [NGC Catalog (NVIDIA GPU Cloud models and containers)](../ecosystems-hubs-catalogs/nvidia-ngc-riva-tao.md#ngc-catalog-nvidia-gpu-cloud-models-and-containers) — NVIDIA NGC (Riva, TAO)
+- [NiaPy](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#niapy) — Evolutionary and black-box optimisation
+- [nijigenerate / nijilive](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#nijigenerate--nijilive) — 2D puppet rigging (Live2D-style)
+- [NILM on a Raspberry Pi (goruck/nilm)](../geospatial-earth-observation/appliance-disaggregation-nilm.md#nilm-on-a-raspberry-pi-gorucknilm) — Appliance disaggregation (NILM)
+- [NILMFormer](../geospatial-earth-observation/appliance-disaggregation-nilm.md#nilmformer) — Appliance disaggregation (NILM)
+- [NILMTK](../geospatial-earth-observation/appliance-disaggregation-nilm.md#nilmtk) — Appliance disaggregation (NILM)
+- [NILMTK (non-intrusive load monitoring)](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#nilmtk-non-intrusive-load-monitoring) — Home statistical sensors (Bayesian, filters)
+- [nilmtk-contrib](../geospatial-earth-observation/appliance-disaggregation-nilm.md#nilmtk-contrib) — Appliance disaggregation (NILM)
+- [NIMA (idealo Keras version and LiteRT port)](../long-tail-domains/photo-quality-metrics.md#nima-idealo-keras-version-and-litert-port) — Photo quality metrics
+- [NIMBLE](../time-series-tabular-classic-ml/probabilistic-programming-and-bayesian-modelling-pymc-stan-numpyro.md#nimble) — Probabilistic programming and Bayesian modelling (PyMC, Stan, NumPyro)
+- [Nimbus](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#nimbus) — Solar PV and home-energy forecasting
+- [nind-denoise](../vision/raw-photo-denoise-and-neural-isp.md#nind-denoise) — Raw photo denoise and neural ISP
+- [NISQA](../speech-audio/audio-quality-aesthetics-scoring.md#nisqa) — Audio quality / aesthetics scoring
+- [Nitro-E](../generation-image-3d-animation/tiny-trainable-text-to-image.md#nitro-e) — Tiny / trainable text-to-image
+- [Nitro-T 0.6B / 1.2B](../generation-image-3d-animation/tiny-trainable-text-to-image.md#nitro-t-06b--12b) — Tiny / trainable text-to-image
+- [NitroFusion2](../generation-image-3d-animation/tiny-trainable-text-to-image.md#nitrofusion2) — Tiny / trainable text-to-image
+- [NitroGen](../robotics-games-simulation/game-playing-and-npc-agents.md#nitrogen) — Game-playing and NPC agents
+- [NIV (Neural Axis Variations)](../generation-image-3d-animation/font-generation.md#niv-neural-axis-variations) — Font generation
+- [NLF (Neural Localizer Fields) / MeTRAbs](../vision/3d-human-pose-mesh-recovery-and-markerless-motion-capture.md#nlf-neural-localizer-fields--metrabs) — 3D human pose, mesh recovery and markerless motion capture
+- [NLI cross-encoders (DeBERTa-v3, BART-MNLI, finecat-nli)](../agents-safety/hallucination-and-grounding-checks.md#nli-cross-encoders-deberta-v3-bart-mnli-finecat-nli) — Hallucination and grounding checks
+- [NLLB-200 (distilled 600M, 1.3B, 3.3B)](../documents-text/machine-translation.md#nllb-200-distilled-600m-13b-33b) — Machine translation
+- [NLLB-200 distilled (600M and 1.3B)](../tiny-tinyml-on-device/on-device-translation.md#nllb-200-distilled-600m-and-13b) — On-device translation
+- [NLLB-200 distilled 600M](../long-tail-domains/subtitle-translation-and-matching.md#nllb-200-distilled-600m) — Subtitle translation and matching
+- [NLopt](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#nlopt) — Evolutionary and black-box optimisation
+- [nlp.js](../tiny-tinyml-on-device/intent-classification-voice-assistants.md#nlpjs) — Intent classification (voice assistants)
+- [nlpaug](../runtimes-tooling-serving/training-data-augmentation-for-audio-text-and-time-series-audiomentati.md#nlpaug) — Training-data augmentation for audio, text and time series (audiomentations, nlpaug, tsaug)
+- [nlprule](../documents-text/spelling-and-grammar-checking.md#nlprule) — Spelling and grammar checking
+- [NLTK](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#nltk) — Classic NLP pipelines
+- [NLTK (punkt sentence splitter, TextTiling)](../documents-text/semantic-chunking-for-search.md#nltk-punkt-sentence-splitter-texttiling) — Semantic chunking for search
+- [NLTK Punkt sentence tokenizer](../documents-text/sentence-boundary-detection-and-text-segmentation.md#nltk-punkt-sentence-tokenizer) — Sentence boundary detection and text segmentation
+- [Nmap OS and service detection (-O, -sV)](../security-ops/iot-device-fingerprinting.md#nmap-os-and-service-detection--o--sv) — IoT device fingerprinting
+- [NMFP (neural music fingerprinting)](../classic-cv-audio-signal-search-engines-pre-deep-learning/audio-fingerprinting.md#nmfp-neural-music-fingerprinting) — Audio fingerprinting
+- [nmrglue](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#nmrglue) — Spectroscopy and mass-spec machine learning
+- [NNCF (OpenVINO weight compression)](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#nncf-openvino-weight-compression) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
+- [NNCF, Optimum Intel and Intel AutoRound](../ecosystems-hubs-catalogs/intel-geti-and-openvino-open-model-zoo.md#nncf-optimum-intel-and-intel-autoround) — Intel Geti and OpenVINO Open Model Zoo
+- [NNI](../time-series-tabular-classic-ml/automl.md#nni) — AutoML
+- [nnInteractive](../science-bio-medical/medical-image-segmentation.md#nninteractive) — Medical image segmentation
+- [NNoM](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#nnom) — Microcontroller model compilers and quantisers
+- [NNSVS](../speech-audio/singing-voice-synthesis.md#nnsvs) — Singing voice synthesis
+- [nnU-Net](../science-bio-medical/medical-imaging-zero-shot.md#nnu-net) — Medical imaging zero-shot
+- [nnU-Net v2](../science-bio-medical/medical-image-segmentation.md#nnu-net-v2) — Medical image segmentation
+- [NOAA benthic cover YOLO11 classifiers](../science-bio-medical/insect-and-marine-species-identification.md#noaa-benthic-cover-yolo11-classifiers) — Insect and marine species identification
+- [noambrown/poker_solver](../classic-cv-audio-signal-search-engines-pre-deep-learning/imperfect-information-game-solvers-cfr-postflop-solver-openspiel-cfr.md#noambrownpoker_solver) — Imperfect-information game solvers (CFR, postflop-solver, OpenSpiel CFR)
+- [NobodyWho](../robotics-games-simulation/game-engine-llm-plugins-nobodywho-llmunity-godot-llm.md#nobodywho) — Game-engine LLM plugins (NobodyWho, LLMUnity, godot-llm)
+- [NobodyWho](../robotics-games-simulation/npc-dialogue-fine-tunes.md#nobodywho) — NPC dialogue fine-tunes
+- [NODE](../time-series-tabular-classic-ml/tabular-deep-learning-trained-per-dataset-tabm-realmlp-ft-transformer-.md#node) — Tabular deep learning trained per dataset (TabM, RealMLP, FT-Transformer, pytorch-frame)
+- [node2vec / DeepWalk / Karate Club](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#node2vec--deepwalk--karate-club) — Graph ML and graph foundation models
+- [Noise2Void (N2V)](../science-bio-medical/microscopy-cell-segmentation-and-restoration.md#noise2void-n2v) — Microscopy cell segmentation and restoration
+- [Noiseprint](../security-ops/image-forgery-localisation-and-tamper-detection-trufor-claim-photo-and.md#noiseprint) — Image forgery localisation and tamper detection (TruFor, claim-photo and receipt edit detection)
+- [noisereduce](../tiny-tinyml-on-device/tiny-audio-event-tagging-and-denoise.md#noisereduce) — Tiny audio event tagging and denoise
+- [noisereduce (spectral gating)](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#noisereduce-spectral-gating) — Speech enhancement, isolation and echo cancellation
+- [Noisy-ArcMix / TASTgram-MFN](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#noisy-arcmix--tastgram-mfn) — Machine sound anomaly on microcontrollers
+- [Nomeroff Net](../vision/licence-plate-recognition.md#nomeroff-net) — Licence plate recognition
+- [Nomic Embed Vision v1.5](../vision/zero-shot-image-classification-and-image-search-clip.md#nomic-embed-vision-v15) — Zero-shot image classification and image search (CLIP)
+- [nomic-embed-code](../retrieval-embeddings/code-embeddings-and-code-search.md#nomic-embed-code) — Code embeddings and code search
+- [nomic-embed-text](../ecosystems-hubs-catalogs/ollama-library.md#nomic-embed-text) — Ollama library
+- [nomic-embed-text-v1.5](../retrieval-embeddings/text-embeddings.md#nomic-embed-text-v15) — Text embeddings
+- [nomic-embed-text-v2-moe](../retrieval-embeddings/text-embeddings.md#nomic-embed-text-v2-moe) — Text embeddings
+- [nomic-embed-vision v1.5](../vision/image-feature-backbones.md#nomic-embed-vision-v15) — Image feature backbones
+- [Nominatim](../documents-text/address-parsing-and-toponym-normalisation.md#nominatim) — Address parsing and toponym normalisation
+- [Nominatim](../geospatial-earth-observation/geocoding-and-routing-non-ml-infrastructure.md#nominatim) — Geocoding and routing (non-ML infrastructure)
+- [nonconformist](../time-series-tabular-classic-ml/conformal-prediction-and-calibrated-uncertainty-mapie-crepes.md#nonconformist) — Conformal prediction and calibrated uncertainty (MAPIE, crepes)
+- [Norfair](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#norfair) — Kalman filters and state estimation
+- [Norfair](../vision/multi-object-tracking-detector-agnostic-sort-family-bytetrack-boxmot-n.md#norfair) — Multi-object tracking, detector-agnostic (SORT family, ByteTrack, BoxMOT, Norfair, Roboflow trackers)
+- [Norfair](../vision/person-re-identification-and-tracking.md#norfair) — Person re-identification and tracking
+- [Nori (6M, 30M, 100M)](../time-series-tabular-classic-ml/tabular-foundation-models.md#nori-6m-30m-100m) — Tabular foundation models
+- [Norse](../neural-networks-and-graph-learning/alternative-architectures-continuous-time-spiking-state-space-and-liqu.md#norse) — Alternative architectures: continuous-time, spiking, state-space and liquid networks
+- [Northlight keyphrase-extraction-multilingual-small](../documents-text/keyword-and-keyphrase-extraction.md#northlight-keyphrase-extraction-multilingual-small) — Keyword and keyphrase extraction
+- [Norvig's Sudoku solver (pytudes)](../classic-cv-audio-signal-search-engines-pre-deep-learning/puzzle-solvers.md#norvigs-sudoku-solver-pytudes) — Puzzle solvers
+- [noScribe](../how-people-use-them-app-level-categories/meeting-transcription-and-notes-apps-diarization-plus-asr-plus-summary.md#noscribe) — Meeting transcription and notes apps (diarization plus ASR plus summary, including LFM2-Transcript-style models)
+- [noScribe](../speech-audio/joint-transcription-diarization.md#noscribe) — Joint transcription + diarization
+- [Nosey Parker](../security-ops/secret-detection-in-code-and-logs.md#nosey-parker) — Secret detection in code and logs
+- [NotaGen](../generation-video-music-sound/text-to-midi-and-symbolic-music.md#notagen) — Text-to-MIDI and symbolic music
+- [NOTEARS](../time-series-tabular-classic-ml/causal-discovery-learning-cause-and-effect-graphs-from-data.md#notears) — Causal discovery: learning cause-and-effect graphs from data
+- [NoteLite](../long-tail-domains/optical-music-recognition-sheet-music-to-musicxml.md#notelite) — Optical music recognition (sheet music to MusicXML)
+- [Notochord](../generation-video-music-sound/live-music-jamming.md#notochord) — Live music jamming
+- [Nougat](../documents-text/math-formula-ocr.md#nougat) — Math formula OCR
+- [Nougat](../documents-text/scholarly-pdf-and-reference-parsing.md#nougat) — Scholarly PDF and reference parsing
+- [Nova (assembly LLM)](../security-ops/binary-code-similarity-and-function-matching.md#nova-assembly-llm) — Binary code similarity and function matching
+- [Nova (decompilation mode)](../security-ops/neural-decompilation.md#nova-decompilation-mode) — Neural decompilation
+- [NowcastNet (OneScience port)](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#nowcastnet-onescience-port) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
+- [nPrint and nPrintML](../security-ops/network-intrusion-detection-signatures-and-ml.md#nprint-and-nprintml) — Network intrusion detection (signatures and ML)
+- [NPU image generation bundles (amd/sd-turbo-amdnpu, sdxl-turbo-amdnpu, sdxl-base, sd1.5-controlnet-canny) and Nitro](../ecosystems-hubs-catalogs/amd-ryzen-ai-vitis-ai.md#npu-image-generation-bundles-amdsd-turbo-amdnpu-sdxl-turbo-amdnpu-sdxl-base-sd15-controlnet-canny-and-nitro) — AMD Ryzen AI / Vitis AI
+- [NPU TTS, embedding and translation bundles (neutts-air, neutts-nano, embeddinggemma-300m, translategemma-4b-it)](../ecosystems-hubs-catalogs/amd-ryzen-ai-vitis-ai.md#npu-tts-embedding-and-translation-bundles-neutts-air-neutts-nano-embeddinggemma-300m-translategemma-4b-it) — AMD Ryzen AI / Vitis AI
+- [NRules](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#nrules) — Rule engines and expert systems
+- [NSFW image classifiers (Falconsai, Marqo, Freepik)](../vision/image-safety-moderation-beyond-nudity.md#nsfw-image-classifiers-falconsai-marqo-freepik) — Image safety moderation beyond nudity
+- [NSFWJS](../vision/nsfw-image-detection.md#nsfwjs) — NSFW image detection
+- [nsjail](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#nsjail) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
+- [NSQL (350M and Llama-2 7B)](../documents-text/text-to-sql.md#nsql-350m-and-llama-2-7b) — Text-to-SQL
+- [ntopng](../security-ops/flow-feature-extraction-and-deep-packet-inspection-nfstream-ndpi-zeek-.md#ntopng) — Flow feature extraction and deep packet inspection (NFStream, nDPI, Zeek, CICFlowMeter)
+- [NTv3](../science-bio-medical/dna-rna-and-genomic-language-models.md#ntv3) — DNA, RNA and genomic language models
+- [NU-Wave 2](../speech-audio/audio-super-resolution-bandwidth-extension.md#nu-wave-2) — Audio super-resolution (bandwidth extension)
+- [Nucleotide Transformer v2](../science-bio-medical/dna-rna-and-genomic-language-models.md#nucleotide-transformer-v2) — DNA, RNA and genomic language models
+- [Nucleus-Image](../generation-image-3d-animation/text-to-image-general.md#nucleus-image) — Text-to-image (general)
+- [NudeNet (v3)](../vision/nsfw-image-detection.md#nudenet-v3) — NSFW image detection
+- [nuextract](../ecosystems-hubs-catalogs/ollama-library.md#nuextract) — Ollama library
+- [NuExtract (tiny 0.5B, NuExtract3 4.5B)](../agents-safety/memory-extraction-and-query-expansion.md#nuextract-tiny-05b-nuextract3-45b) — Memory extraction and query expansion
+- [NuExtract (tiny, 2.0-2B and 3)](../documents-text/claim-extraction.md#nuextract-tiny-20-2b-and-3) — Claim extraction
+- [NuExtract 1.5 and tiny (text-only)](../documents-text/receipt-and-invoice-extraction-to-json.md#nuextract-15-and-tiny-text-only) — Receipt and invoice extraction to JSON
+- [NuExtract 2.0 (2B, 4B, 8B)](../documents-text/receipt-and-invoice-extraction-to-json.md#nuextract-20-2b-4b-8b) — Receipt and invoice extraction to JSON
+- [NuExtract-1.5 and NuExtract-1.5-tiny](../documents-text/schema-driven-structured-information-extraction.md#nuextract-15-and-nuextract-15-tiny) — Schema-driven structured information extraction
+- [NuExtract-1.5-tiny Mealie LoRA](../long-tail-domains/ingredient-parsing.md#nuextract-15-tiny-mealie-lora) — Ingredient parsing
+- [NuExtract-2.0 (2B, 4B, 8B)](../documents-text/schema-driven-structured-information-extraction.md#nuextract-20-2b-4b-8b) — Schema-driven structured information extraction
+- [NuExtract-tiny](../documents-text/schema-driven-structured-information-extraction.md#nuextract-tiny) — Schema-driven structured information extraction
+- [NuExtract3](../documents-text/receipt-and-invoice-extraction-to-json.md#nuextract3) — Receipt and invoice extraction to JSON
+- [NuExtract3](../documents-text/schema-driven-structured-information-extraction.md#nuextract3) — Schema-driven structured information extraction
+- [num2words](../speech-audio/text-normalisation-inverse-text-normalisation-and-truecasing.md#num2words) — Text normalisation, inverse text normalisation and truecasing
+- [number-parser](../documents-text/rule-based-entity-extraction-dates-quantities-and-regex-fst.md#number-parser) — Rule-based entity extraction: dates, quantities and regex/FST
+- [Numen](../how-people-use-them-app-level-categories/accessibility-input-voice-control-and-eye-gaze-aac-talon-optikey.md#numen) — Accessibility input: voice control and eye-gaze AAC (Talon, OptiKey)
+- [Numenta HTM and NAB](../security-ops/metric-anomaly-detection.md#numenta-htm-and-nab) — Metric anomaly detection
+- [NumPyro](../time-series-tabular-classic-ml/probabilistic-programming-and-bayesian-modelling-pymc-stan-numpyro.md#numpyro) — Probabilistic programming and Bayesian modelling (PyMC, Stan, NumPyro)
+- [Nunchaku (SVDQuant 4-bit)](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#nunchaku-svdquant-4-bit) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
+- [NuNER Zero and NuNER v2](../documents-text/named-entity-and-relation-extraction.md#nuner-zero-and-nuner-v2) — Named-entity and relation extraction
+- [nutpie](../time-series-tabular-classic-ml/probabilistic-programming-and-bayesian-modelling-pymc-stan-numpyro.md#nutpie) — Probabilistic programming and Bayesian modelling (PyMC, Stan, NumPyro)
+- [NutriLens (browser PWA)](../long-tail-domains/meal-photo-calorie-estimation.md#nutrilens-browser-pwa) — Meal photo calorie estimation
+- [Nutrition5k fine-tunes (RGB and RGB-D)](../long-tail-domains/meal-photo-calorie-estimation.md#nutrition5k-fine-tunes-rgb-and-rgb-d) — Meal photo calorie estimation
+- [NV-Generate-MR-Brain](../generation-image-3d-animation/unconditional-class-conditional-image-generation.md#nv-generate-mr-brain) — Unconditional / class-conditional image generation
+- [NV-Reason-CXR-3B](../science-bio-medical/medical-imaging-zero-shot.md#nv-reason-cxr-3b) — Medical imaging zero-shot
+- [NVARC (ARC Prize 2025 solution)](../mid-size-single-job-llms/tiny-recursive-puzzle-solvers.md#nvarc-arc-prize-2025-solution) — Tiny recursive puzzle solvers
+- [NVIDIA Audio Flamingo Next Captioner](../speech-audio/audio-captioning.md#nvidia-audio-flamingo-next-captioner) — Audio captioning
+- [NVIDIA Audio2Face-3D SDK](../speech-audio/phoneme-to-viseme-lip-sync-for-animation-rigs.md#nvidia-audio2face-3d-sdk) — Phoneme-to-viseme lip-sync for animation rigs
+- [NVIDIA Cosmos-Embed1 (anomaly-detection head)](../vision/video-understanding-action-recognition.md#nvidia-cosmos-embed1-anomaly-detection-head) — Video understanding (action recognition)
+- [NVIDIA cuGraph](../time-series-tabular-classic-ml/classic-graph-algorithms-and-community-detection-networkx-igraph-rustw.md#nvidia-cugraph) — Classic graph algorithms and community detection (NetworkX, igraph, rustworkx, Leiden)
+- [NVIDIA cuOpt](../time-series-tabular-classic-ml/scheduling-and-vehicle-routing-solvers-or-tools-routing-timefold-pyvrp.md#nvidia-cuopt) — Scheduling and vehicle routing solvers (OR-Tools routing, Timefold, PyVRP, VROOM)
+- [NVIDIA cuOpt](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#nvidia-cuopt) — Constraint, SAT and optimisation solvers
+- [NVIDIA cuVSLAM and Isaac ROS Visual SLAM](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#nvidia-cuvslam-and-isaac-ros-visual-slam) — SLAM (live mapping and localisation)
+- [NVIDIA ESS (isaac_ros_dnn_stereo_depth)](../vision/stereo-matching-and-disparity.md#nvidia-ess-isaac_ros_dnn_stereo_depth) — Stereo matching and disparity
+- [NVIDIA FLARE (NVFlare)](../tiny-tinyml-on-device/federated-and-on-device-training-flower-on-device-fine-tuning.md#nvidia-flare-nvflare) — Federated and on-device training (Flower, on-device fine-tuning)
+- [NVIDIA Frame-VAD MarbleNet v2.0](../speech-audio/voice-activity-detection.md#nvidia-frame-vad-marblenet-v20) — Voice activity detection
+- [NVIDIA GLiNER-PII](../documents-text/named-entity-and-relation-extraction.md#nvidia-gliner-pii) — Named-entity and relation extraction
+- [NVIDIA gliner-PII](../documents-text/pii-detection-and-scrubbing.md#nvidia-gliner-pii) — PII detection and scrubbing
+- [NVIDIA In-Game Inferencing (NVIGI)](../robotics-games-simulation/game-engine-llm-plugins-nobodywho-llmunity-godot-llm.md#nvidia-in-game-inferencing-nvigi) — Game-engine LLM plugins (NobodyWho, LLMUnity, godot-llm)
+- [NVIDIA Lidar_AI_Solution (CUDA-PointPillars, CUDA-BEVFusion)](../vision/3d-lidar-object-detection.md#nvidia-lidar_ai_solution-cuda-pointpillars-cuda-bevfusion) — 3D lidar object detection
+- [NVIDIA Merlin (NVTabular, Models, Systems)](../time-series-tabular-classic-ml/recommender-systems.md#nvidia-merlin-nvtabular-models-systems) — Recommender systems
+- [NVIDIA Model Optimizer](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#nvidia-model-optimizer) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
+- [NVIDIA Model Optimizer (ModelOpt)](../runtimes-tooling-serving/speculative-decoding-drafter-training-toolkits-vllm-speculators-specfo.md#nvidia-model-optimizer-modelopt) — Speculative-decoding drafter training toolkits (vLLM speculators, SpecForge, AngelSlim)
+- [NVIDIA NeMo clustering / MSDD diarizer (with TitaNet)](../speech-audio/speaker-diarization-who-spoke-when.md#nvidia-nemo-clustering--msdd-diarizer-with-titanet) — Speaker diarization (who spoke when)
+- [NVIDIA NeMo Forced Aligner (NFA)](../speech-audio/forced-alignment.md#nvidia-nemo-forced-aligner-nfa) — Forced alignment
+- [NVIDIA Nemotron Nano 12B v2 VL](../vision/small-vision-language-models-image-chat.md#nvidia-nemotron-nano-12b-v2-vl) — Small vision-language models (image chat)
+- [NVIDIA Nemotron Nano 12B v2 VL (BF16)](../documents-text/document-ocr-and-parsing-small-vlms.md#nvidia-nemotron-nano-12b-v2-vl-bf16) — Document OCR and parsing (small VLMs)
+- [NVIDIA Nemotron Nano 9B v2](../mid-size-single-job-llms/small-math-reasoners.md#nvidia-nemotron-nano-9b-v2) — Small math reasoners
+- [NVIDIA Nemotron-3 Nano 4B](../agents-safety/tool-function-calling-small-llms.md#nvidia-nemotron-3-nano-4b) — Tool / function calling small LLMs
+- [NVIDIA PhysicsNeMo (formerly Modulus)](../science-bio-medical/neural-pde-surrogates-and-physics-informed-models.md#nvidia-physicsnemo-formerly-modulus) — Neural PDE surrogates and physics-informed models
+- [NVIDIA prompt-task-and-complexity-classifier](../agents-safety/model-routers.md#nvidia-prompt-task-and-complexity-classifier) — Model routers
+- [NVIDIA quality-classifier-deberta](../documents-text/readability-and-text-quality-scoring-readability-formulas-fineweb-edu-.md#nvidia-quality-classifier-deberta) — Readability and text-quality scoring (readability formulas, FineWeb-Edu-style quality classifiers)
+- [NVIDIA Qwen3.5 small draft models (0.8B, 4B)](../how-people-use-them-app-level-categories/model-free-speculative-decoding-n-gram-drafting.md#nvidia-qwen35-small-draft-models-08b-4b) — Model-free speculative decoding (n-gram drafting)
+- [NVIDIA Riva Skills (ASR, TTS, NMT server)](../ecosystems-hubs-catalogs/nvidia-ngc-riva-tao.md#nvidia-riva-skills-asr-tts-nmt-server) — NVIDIA NGC (Riva, TAO)
+- [NVIDIA TitaNet (Large / Medium / Small)](../speech-audio/speaker-verification-voiceprint.md#nvidia-titanet-large--medium--small) — Speaker verification (voiceprint)
+- [NVIDIA-Nemotron-Nano-9B-v2](../mid-size-single-job-llms/long-context-specialists.md#nvidia-nemotron-nano-9b-v2) — Long-context specialists
+- [NVIDIA-Nemotron-Nano-9B-v2-Japanese](../mid-size-single-job-llms/multilingual-small-chat.md#nvidia-nemotron-nano-9b-v2-japanese) — Multilingual small chat
+- [NVILA-Lite 2B](../vision/small-vision-language-models-image-chat.md#nvila-lite-2b) — Small vision-language models (image chat)
+- [NXP eIQ keyword spotting (DS-CNN and micro-speech LSTM)](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#nxp-eiq-keyword-spotting-ds-cnn-and-micro-speech-lstm) — Keyword spotting on microcontrollers
+- [NXP eIQ Model Zoo + GenAI Flow](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#nxp-eiq-model-zoo--genai-flow) — Other hardware-vendor edge model zoos
+- [NXP visual-wake-word (i.MX)](../tiny-tinyml-on-device/person-detection-visual-wake-word.md#nxp-visual-wake-word-imx) — Person detection / visual wake word
+- [NYT ingredient-phrase-tagger](../long-tail-domains/ingredient-parsing.md#nyt-ingredient-phrase-tagger) — Ingredient parsing
+- [nyt-ingredient-tagger (napsternxg)](../long-tail-domains/ingredient-parsing.md#nyt-ingredient-tagger-napsternxg) — Ingredient parsing

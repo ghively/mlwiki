@@ -1,0 +1,295 @@
+{
+ "chunk": "new-small-model-teams-c",
+ "researched": "2026-12-05",
+ "categories": [
+  {
+   "name": "Pipelines and teams of small specialist models (orchestrator and workers, compound systems)",
+   "family": "Agents & safety",
+   "does": "Frameworks, reference designs and position papers for systems in which several small models (about 1B to 4B) or tiny encoders each do one narrow job (classify, extract, verify, route, summarise) and a light orchestrator, router or plain code combines their output.",
+   "uses": [
+    "Splitting an agent into per-step small models to cut cost and latency",
+    "Local-first assistants where one big model does not fit",
+    "Worker pools that read long documents in chunks",
+    "Classify-then-escalate designs with a larger model as fallback"
+   ],
+   "maturity": "early",
+   "state_of_play": "This is mostly argument, early frameworks and small research results. The best known position paper (NVIDIA Research) and a separate survey both argue for small models by default with a larger fallback, but neither ships a tested stack. On the tooling side, smolagents gives a manager-plus-workers layout that works with local models, Minions shows a worker-pool protocol whose planner is still a cloud model by default, and Kern and nano-agent-core are tiny, young projects. Practitioner write-ups that were opened are mostly about a single small model doing one job (classification or routing) next to larger models, not whole teams of small ones. Reported pain points: swapping different models in and out of GPU memory cost 10 to 20 seconds per swap on consumer hardware in one hobby project; small models added chatter that broke strict output parsing; a small shop saw 8 to 15 second cold starts and two out-of-memory crashes when running a local model beside its agent runtime, and needed a keepalive and a cap on concurrent calls; prompts tuned for hosted models gave poor output on the local one. One preprint on a 7B model found that a five-role pipeline lost accuracy when agents passed JSON to each other, which the authors attribute to error accumulation, and that a plain two-call self-refinement often matched or beat the pipeline. Minions authors report workers under 3B were not effective.",
+   "gap": "Independent evidence that stacks of small models beat one larger model: none found. The claims that exist (SLM-MUX, the small-agents workshop paper) come from the authors of those papers on reasoning or GAIA-style tasks, with no code or independent replication found, and the one preprint that tested a pipeline against simpler prompting found the simpler approach as good or better. Missing: all-local reference stacks with 1B-4B orchestrator and workers, measured error compounding over hops, memory-swap budgets for multi-model local setups, and head-to-head tests against one 4B to 8B model with the same tools.",
+   "watch": [
+    "https://arxiv.org/abs/2506.02153",
+    "https://research.nvidia.com/labs/lpr/slm-agents",
+    "https://github.com/huggingface/smolagents",
+    "https://github.com/HazyResearch/minions",
+    "https://neurips.cc/virtual/2026/173771"
+   ],
+   "entries": [
+    {
+     "name": "Small Language Models are the Future of Agentic AI (position paper)",
+     "org": "NVIDIA Research (project page on research.nvidia.com; author affiliations not listed on the arXiv page)",
+     "kind": "classical-method",
+     "params": "argues for models of about 1B to 12B and below",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC BY 4.0 (paper text)",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Position paper arguing that small models are capable enough, better suited and cheaper for the repetitive, narrow, non-conversational steps inside agents, and that mixed systems (small models by default, a larger model when open conversation is needed) are the natural design. It also outlines a general recipe for converting an LLM-based agent to small models. No code is released.",
+     "good_at": "A clear shared vocabulary and argument for heterogeneous agent stacks; the conversion recipe is a useful checklist for splitting an agent into per-job small models.",
+     "weak_at": "It is an argued position, not an experiment; the authors invite critiques and the project page shows none published. No code or reference stack.",
+     "people_say": "No practitioner reports found on the paper itself. Related first-hand reports opened: a hobby Ollama multi-agent project said swapping different models in and out of GPU memory took 10 to 20 seconds per swap and that small models' extra chatter broke action parsing (fixed with a short token cap and regex extraction); a small shop running a 4B local model as a message classifier beside hosted models for the other agents reported 8 to 15 second cold starts, two out-of-memory crashes in the first week, a cap of three concurrent local calls, separate prompts for local and hosted models, and said code generation and multi-step planning stay on hosted models. A preprint on a 7B local model said a five-role pipeline lost accuracy when agents exchanged JSON and that simple two-call self-refinement often matched it.",
+     "links": {
+      "repo": null,
+      "hf": null,
+      "paper": "https://arxiv.org/abs/2506.02153",
+      "home": "https://research.nvidia.com/labs/lpr/slm-agents"
+     },
+     "community_links": [
+      "https://dev.to/harishkotra/building-pixel-raiders-an-llm-powered-multi-agent-arena-with-ollama-29fi",
+      "https://dev.to/rapidclaw/running-gemma-3-next-to-your-agent-runtime-notes-from-a-small-shop-c79",
+      "https://www.alphaxiv.org/abs/2607.26922"
+     ]
+    },
+    {
+     "name": "Small Language Models for Agentic Systems: survey",
+     "org": "Raghav Sharma and Manan Mehta (independent authors)",
+     "kind": "classical-method",
+     "params": "1B to 12B surveyed",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Survey of architectures and deployment trade-offs for small models in agents. Proposes an 'SLM-default, LLM-fallback' design, suggests production metrics (cost per successful task, schema validity rate, energy per request) and lists techniques to close the gap: guided decoding, strict JSON Schema output, LoRA and QLoRA tuning.",
+     "good_at": "Practical design vocabulary for all-small stacks, especially schema-constrained output and fallback escalation.",
+     "weak_at": "A survey, not a tested system; the authors themselves say larger models stay better for open-domain reasoning and some long-horizon planning.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": null,
+      "hf": null,
+      "paper": "https://arxiv.org/abs/2510.03847",
+      "home": null
+     },
+     "community_links": []
+    },
+    {
+     "name": "smolagents",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "model-agnostic; works with local models",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Small Python agent library. CodeAgent writes its actions as Python code; ToolCallingAgent uses ordinary tool calls. A manager agent can call 'managed agents' that each have a name and description, giving an orchestrator-with-workers layout. Local models run through TransformersModel, Ollama or llama.cpp (LlamaCppModel) wrappers.",
+     "good_at": "Minimal code to wire a manager plus specialist worker agents, each with its own model and tools; easy to point at a local 1B-4B model.",
+     "weak_at": "The official multi-agent tutorial uses a hosted 80B-A3B model through Inference Providers, not small local models, so small-model team behaviour is untested in the docs. The built-in local Python executor is stated not to be a security boundary; use a sandbox.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": "https://github.com/huggingface/smolagents",
+      "hf": null,
+      "paper": null,
+      "home": "https://huggingface.co/docs/smolagents/index"
+     },
+     "community_links": [
+      "https://huggingface.co/docs/smolagents/examples/multiagents"
+     ]
+    },
+    {
+     "name": "Minions (local-remote collaboration protocol)",
+     "org": "HazyResearch (Stanford)",
+     "kind": "library",
+     "params": "local worker 1B to 8B (examples 3B to 7B)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "active",
+     "does": "Protocol where a small on-device model reads long documents and does chunk-level subtasks while a bigger model plans and aggregates. Local backends: Ollama, MLX, llama.cpp, Lemonade (AMD), Tokasaurus (NVIDIA). Note the planner in the standard setup is a cloud model, so only the worker half is local; the repo is useful as a worker-pool design.",
+     "good_at": "Shows a decompose, execute-in-parallel, aggregate loop with small workers on consumer hardware; cheap reading of long context.",
+     "weak_at": "The authors report local models below 3B are not effective in the protocol, quality drops as documents get longer, and small models struggle with complex multi-part instructions. The planner is not local by default, so it is not an all-small stack.",
+     "people_say": "From the authors' own blog: models under 3B were not effective as workers; multi-part instructions were unreliable; the simple chat variant left a 4090 under-used because it does not batch.",
+     "links": {
+      "repo": "https://github.com/HazyResearch/minions",
+      "hf": null,
+      "paper": "https://arxiv.org/abs/2502.15964",
+      "home": "https://hazyresearch.stanford.edu/blog/2025-02-24-minions"
+     },
+     "community_links": [
+      "https://hazyresearch.stanford.edu/blog/2025-02-24-minions"
+     ]
+    },
+    {
+     "name": "Kern (kern-ai)",
+     "org": "ndxrocks (individual developer)",
+     "kind": "library",
+     "params": "targets 1B to 7B (README) or 2B to 4B (repo blurb; inconsistent)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Python agent framework tuned for small local models. Replaces big JSON Schema prompts with compact template-style field lists, auto-repairs common malformed JSON, and offers multi-agent teams, tool calling, memory and knowledge bases over any OpenAI-compatible local server (Ollama, llama.cpp, LM Studio, vLLM).",
+     "good_at": "Direct attention to the small-model formatting problem (broken JSON, long schema prompts) that hurts every hop in a pipeline.",
+     "weak_at": "Very early: about a dozen commits and almost no users when opened; no published reliability results; model-size range stated inconsistently.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": "https://github.com/ndxrocks/kern",
+      "hf": null,
+      "paper": null,
+      "home": null
+     },
+     "community_links": []
+    },
+    {
+     "name": "nano-agent-core",
+     "org": "eyoussef (individual developer)",
+     "kind": "library",
+     "params": "any local open-weight model",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Zero-dependency TypeScript orchestrator that routes prompts across local hardware nodes and passes JSON state between agents in a pipeline. Backends: Ollama by default, vLLM and llama.cpp server via OpenAI-compatible mode, custom providers via a small interface.",
+     "good_at": "Tiny footprint; a readable example of a pipeline of local models with JSON hand-off and load balancing across machines.",
+     "weak_at": "Very early (a handful of commits when opened). Some load-balancing modes need memory and GPU metrics that custom providers may not report, and the calculator example uses Function() eval, which is unsafe for untrusted input.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": "https://github.com/eyoussef/nano-agent-core",
+      "hf": null,
+      "paper": null,
+      "home": null
+     },
+     "community_links": []
+    },
+    {
+     "name": "SLM-MUX",
+     "org": "Harvard and collaborators (Chenyu Wang, Yilun Du and others)",
+     "kind": "classical-method",
+     "params": "several small models (sizes not given on the abstract page)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "unknown",
+     "released": "2025-10",
+     "status": "research",
+     "does": "Research architecture for combining several small models without having them exchange text: independent answers are combined, with a search step to pick complementary models and a test-time scaling variant. The authors claim a pair of small models can match or beat a much larger single model on some reasoning tasks (their claim, not checked here).",
+     "good_at": "A concrete non-chatty way to team small models; it is the only item in this chunk whose authors claim a stack of small models beats a larger one.",
+     "weak_at": "Only the authors' own results, no code link found on the abstract page; reasoning benchmarks, not agent workloads.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": null,
+      "hf": null,
+      "paper": "https://arxiv.org/abs/2510.05077",
+      "home": "https://slm-mux.github.io/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OrchSLM",
+     "org": "Chengxi Zhang, Yu Yao, Zhenting Qi, Hanjun Luo, Yilun Du (NeurIPS 2026 workshop poster)",
+     "kind": "classical-method",
+     "params": "heterogeneous small models (sizes not stated on the page)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "unknown",
+     "released": null,
+     "status": "research",
+     "does": "Routing framework for pools of small models that each produce candidate answers independently, with a router combining cached outputs. It unifies existing non-interactive orchestration methods and exposes their design choices as parameters to study how results depend on task structure, pool makeup and consensus. The authors argue that debate and iterative verification may be too heavy for small context windows.",
+     "good_at": "A way to compare orchestration choices for small-model pools instead of guessing.",
+     "weak_at": "Workshop poster; no code linked on the page and no failure-mode findings visible there.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": null,
+      "hf": null,
+      "paper": null,
+      "home": "https://neurips.cc/virtual/2026/173771"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MinionsLLM",
+     "org": "Andres Garcia Rincon and Eliseo Ferrante",
+     "kind": "classical-method",
+     "params": "Gemma 3 1B, 4B and 12B tested",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unknown",
+     "released": "2025-08",
+     "status": "research",
+     "does": "Framework for steering multi-agent systems in natural language using behaviour trees and formal grammars, with synthetic data to tune small models to produce valid output. The authors report that smaller models gain most from the tuning, which they say favours compact local models. The project is unrelated to HazyResearch Minions despite the similar name.",
+     "good_at": "Grammar-constrained output from 1B-4B models for controlling teams of simple agents.",
+     "weak_at": "Simulation-style environments, not general agent tasks; repository link was not visible on the abstract page.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": null,
+      "hf": null,
+      "paper": "https://arxiv.org/abs/2508.08283",
+      "home": null
+     },
+     "community_links": []
+    },
+    {
+     "name": "Can Small Agents Collaborate to Beat a Single Large Language Model?",
+     "org": "Agata Zywot, Xinyi Chen, Yifei Yuan, Anders Sogaard, Maarten de Rijke",
+     "kind": "classical-method",
+     "params": "small models (sizes not stated on the page)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "unknown",
+     "released": null,
+     "status": "research",
+     "does": "Workshop paper testing one orchestrator plus a few specialised sub-agents with restricted communication on tool-heavy GAIA-style tasks. The authors report that reasoning in the orchestrator gives the biggest gains, reasoning in sub-agents helps little or hurts, and that results depend mainly on orchestrator capacity.",
+     "good_at": "Useful design hint: spend the capacity on the orchestrator, keep workers plain.",
+     "weak_at": "Only the abstract was readable; no code, model sizes or details checked. Workshop-level evidence.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": null,
+      "hf": null,
+      "paper": null,
+      "home": "https://iclr.cc/virtual/2026/10018422"
+     },
+     "community_links": [
+      "https://iclr.cc/virtual/2026/10018422"
+     ]
+    }
+   ]
+  }
+ ]
+}

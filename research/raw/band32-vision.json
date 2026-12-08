@@ -1,0 +1,692 @@
+{
+ "chunk": "band32-vision",
+ "family": "Vision",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Small vision-language models (image chat)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "The 32 GB class is dominated by Qwen3.5/3.6 (27B dense, 35B-A3B MoE), Qwen3-VL 32B, Gemma 4 31B and 26B-A4B, and InternVL3.5 38B. Q4_K_M files run 16.5-22 GB before context.",
+   "entries": [
+    {
+     "name": "Qwen3.6-27B (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 19,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "see model card",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Dense natively multimodal image+text model; 16.7 GB Q4_K_M class file (Qwen3.5-27B GGUF measured) plus context.",
+     "good_at": "General image chat, documents, charts, screenshots on one 24 GB GPU or 32 GB Mac.",
+     "weak_at": "Slow prompt processing on Macs; thinking output is long.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3.6-27B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3.5-27B (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 19,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "see model card",
+     "released": "2026-03",
+     "status": "maintained",
+     "does": "Previous-generation dense multimodal Qwen; Q4_K_M file is 16.7 GB (measured on unsloth repo).",
+     "good_at": "Image chat and OCR-style reading at 24 GB.",
+     "weak_at": "Superseded by Qwen3.6-27B.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3.5-27B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3.6-35B-A3B (Q4_K_M, MoE)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "35B total / 3B active",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "see model card",
+     "released": "2026-04",
+     "status": "active",
+     "does": "MoE multimodal model; UD-Q4_K_M file is 22.1 GB (measured), only about 3B active so decoding is fast.",
+     "good_at": "Fast image chat on a 32 GB Mac or 24 GB GPU with partial offload.",
+     "weak_at": "Tight on 24 GB once context and vision tower are added; all experts must be resident.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3.5-35B-A3B (Q4_K_M, MoE)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "35B total / 3B active",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "see model card",
+     "released": "2026-03",
+     "status": "maintained",
+     "does": "Earlier MoE multimodal Qwen; Q4_K_M file 22.0 GB (measured).",
+     "good_at": "Fast decoding for its size.",
+     "weak_at": "Superseded by Qwen3.6-35B-A3B.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3.5-35B-A3B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-VL-32B-Instruct (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (check card)",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Dense vision-language model with strong grounding, video and GUI skills; Q4_K_M 19.8 GB (measured).",
+     "good_at": "Grounding, OCR, video, agentic screen use in one model.",
+     "weak_at": "Heavy prefill for high-res images on Apple Silicon.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-VL-30B-A3B-Instruct (Q4_K_M, MoE)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "30B total / 3B active",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (check card)",
+     "released": "2025-10",
+     "status": "active",
+     "does": "MoE Qwen3-VL; Q4_K_M 18.6 GB (measured).",
+     "good_at": "Quick image and video chat on 24 GB.",
+     "weak_at": "Less accurate than the dense 32B on hard reasoning.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 4 31B-it (Q4_K_M)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "31B",
+     "footprint_gb": 21,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "see model card",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Dense multimodal Gemma; Q4_K_M 18.3 GB (measured).",
+     "good_at": "Multilingual image chat, documents.",
+     "weak_at": "Large for 24 GB once context is long.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 4 26B-A4B-it (UD-Q4_K_M, MoE)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "26B total / 4B active",
+     "footprint_gb": 19,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "see model card",
+     "released": "2026-07",
+     "status": "active",
+     "does": "MoE Gemma 4; UD-Q4_K_M 16.9 GB (measured), roughly 19 GB with context.",
+     "good_at": "Fast multimodal chat on 24 GB cards.",
+     "weak_at": "Fine-grained OCR weaker than the dense 31B.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 3 27B-it (Q4_K_M)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 18,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Gemma terms",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Dense multimodal Gemma 3; Q4_K_M 16.5 GB (measured). QAT q4_0 build exists.",
+     "good_at": "Widely supported across llama.cpp/Ollama/MLX; good multilingual captions.",
+     "weak_at": "Older than Gemma 4.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/gemma-3-27b-it-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mistral Small 3.2 24B Instruct (Q6_K / Q8_0)",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "24B",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (check card)",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Vision-capable 24B; Q6_K 19.3 GB, Q8_0 25.1 GB (measured). Q4_K_M is 14.3 GB so only the higher quants are in band.",
+     "good_at": "Clean instruction following with image input.",
+     "weak_at": "Weaker vision than Qwen3-VL.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "InternVL3.5-38B (Q4_K_M)",
+     "org": "OpenGVLab",
+     "kind": "neural-model",
+     "params": "38B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "see model card",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Large InternVL; Q4_K_M 19.8 GB (mradermacher, measured).",
+     "good_at": "Strong multimodal reasoning for size.",
+     "weak_at": "Few runtimes handle InternVL well; community GGUF only.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/mradermacher/InternVL3_5-38B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "InternVL3.5-30B-A3B (Q4_K_M, MoE)",
+     "org": "OpenGVLab",
+     "kind": "neural-model",
+     "params": "30B total / 3B active",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "see model card",
+     "released": "2025-08",
+     "status": "active",
+     "does": "MoE InternVL; Q4_K_M 18.6 GB (mradermacher, measured).",
+     "good_at": "Fast MoE multimodal chat.",
+     "weak_at": "Community GGUF only.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/mradermacher/InternVL3_5-30B-A3B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 4 12B-it (bf16)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 25,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "see model card",
+     "released": "2026-07",
+     "status": "maintained",
+     "does": "Full-precision 12B (Q8_0 is 12.7 GB, so only bf16 is in band).",
+     "good_at": "Highest-fidelity 12B for people who dislike quantisation.",
+     "weak_at": "Q8 gives nearly the same quality at half the memory.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/gemma-4-12b-it-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-VL-8B-Instruct (bf16)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 19,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0 (check card)",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "Full-precision 8B (safetensors total about 17.5 GB, measured).",
+     "good_at": "Unquantised vision work on 24 GB GPUs.",
+     "weak_at": "Q8 is the better value.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-VL-8B-Instruct"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Visual grounding and pointing (referring expressions to boxes or points)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Qwen3-VL 32B and Qwen3.6 27B give grounding from a general VLM at 20-22 GB.",
+   "entries": [
+    {
+     "name": "Qwen3-VL-32B-Instruct (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (check card)",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Outputs boxes and points from text prompts; 19.8 GB Q4_K_M.",
+     "good_at": "Referring expressions, multi-object grounding, pointing.",
+     "weak_at": "Coordinates must be rescaled to the image; heavy.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3.6-27B (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 19,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "see model card",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Newer dense Qwen with the same box and point output style.",
+     "good_at": "Grounding without a separate detector.",
+     "weak_at": "Less documented for grounding than Qwen3-VL.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3.6-27B-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Screen and GUI parsing",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "OpenCUA-32B is the open dedicated GUI agent at this size but has no official quant; Qwen3-VL 32B is the practical choice.",
+   "entries": [
+    {
+     "name": "OpenCUA-32B",
+     "org": "XLANG Lab",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "see model card",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Computer-use agent that reads screenshots and emits actions. Official weights are bf16 (about 64 GB); the 20 GB figure assumes a community Q4 build, none seen by me.",
+     "good_at": "Open GUI agent at 32B.",
+     "weak_at": "No official quant; Q4 estimate unverified.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/xlangai/OpenCUA-32B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-VL-32B-Instruct (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (check card)",
+     "released": "2025-10",
+     "status": "active",
+     "does": "General VLM with trained GUI-agent and screen-reading skills.",
+     "good_at": "Screen understanding plus grounding.",
+     "weak_at": "Not a dedicated action model.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Video question answering (small video LLMs)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Qwen3-VL 32B, Qwen3.6-35B-A3B and InternVL3.5 38B take video at Q4 within 22-24 GB.",
+   "entries": [
+    {
+     "name": "Qwen3-VL-32B-Instruct (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (check card)",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Video input with timestamps on top of the image model.",
+     "good_at": "Long-clip question answering.",
+     "weak_at": "Frames balloon context memory.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3.6-35B-A3B (Q4_K_M, MoE)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "35B total / 3B active",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "see model card",
+     "released": "2026-04",
+     "status": "active",
+     "does": "MoE multimodal model with video input.",
+     "good_at": "Fast clip Q&A.",
+     "weak_at": "Memory is tight with video context.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "InternVL3.5-38B (Q4_K_M)",
+     "org": "OpenGVLab",
+     "kind": "neural-model",
+     "params": "38B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "see model card",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Large video-capable InternVL.",
+     "good_at": "Video reasoning.",
+     "weak_at": "Community GGUF only.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/mradermacher/InternVL3_5-38B-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Photo and footage restoration and colourisation",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Full-precision SeedVR2-7B and FLUX.1 Kontext dev land in the band.",
+   "entries": [
+    {
+     "name": "SeedVR2-7B (fp16)",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "see model card",
+     "released": "2025-07",
+     "status": "active",
+     "does": "One-step diffusion-transformer restorer for images and video. fp16 weights 16.5 GB plus 0.5 GB VAE (numz repo, measured); fp8 is 8.2 GB and Q4 GGUF 4.8 GB, below the band.",
+     "good_at": "Sharp one-pass restoration of degraded photos and video.",
+     "weak_at": "Hallucinates texture; tiled VAE needed for large frames.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/numz/SeedVR2_comfyUI"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FLUX.1 Kontext dev (bf16)",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 25,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "FLUX.1 non-commercial",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Instruction-based image editing; transformer is 23.8 GB bf16 (measured), text encoders can be offloaded.",
+     "good_at": "Prompted restoration, recolouring and retouch.",
+     "weak_at": "Non-commercial licence; GGUF Q8 fits smaller.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Image upscaling (super-resolution)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "SeedVR2-7B at fp16 is the one diffusion upscaler in band.",
+   "entries": [
+    {
+     "name": "SeedVR2-7B (fp16)",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "see model card",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Diffusion super-resolution; 16.5 GB fp16 transformer (measured).",
+     "good_at": "Photo and video upscaling.",
+     "weak_at": "Slow; invents detail.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/numz/SeedVR2_comfyUI"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Image-to-3D (single object)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "TRELLIS.2 and Hunyuan3D 2.1 want a 24 GB NVIDIA card.",
+   "entries": [
+    {
+     "name": "TRELLIS.2-4B",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Image to textured PBR mesh at up to 1536^3; model card requires an NVIDIA GPU with at least 24 GB.",
+     "good_at": "High-fidelity single-object 3D with PBR materials.",
+     "weak_at": "NVIDIA only, Linux tested; small holes in meshes.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/TRELLIS.2-4B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hunyuan3D 2.1 (shape + texture)",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "3B-class DiT + paint model",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Tencent Hunyuan community licence (check card)",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Image to 3D mesh then PBR texturing; shape DiT fp16 is 7.4 GB (measured), the texture stage is what pushes memory up. Total is my estimate from reports, not measured.",
+     "good_at": "Textured game-ready meshes.",
+     "weak_at": "Texture stage is the heavy part; footprint figure is approximate.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hunyuan3D-2.1"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  }
+ ],
+ "new_categories": []
+}

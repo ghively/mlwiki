@@ -1,0 +1,58 @@
+# Z
+
+54 entries. [All letters](../INDEX.md) · [families](../README.md)
+
+- [Z-Ant](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#z-ant) — Microcontroller model compilers and quantisers
+- [Z-Image (base)](../generation-image-3d-animation/text-to-image-general.md#z-image-base) — Text-to-image (general)
+- [Z-Image Turbo](../generation-image-3d-animation/text-to-image-general.md#z-image-turbo) — Text-to-image (general)
+- [Z-Image-Turbo](../ecosystems-hubs-catalogs/modelscope.md#z-image-turbo) — ModelScope
+- [Z-Image-Turbo](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#z-image-turbo) — Step-distillation LoRAs and few-step samplers (Lightning, Hyper-SD, DMD2, turbo LoRAs)
+- [Z-Image-Turbo](../generation-image-3d-animation/typography-and-visual-text-rendering-in-images-anytext-glyph-byt5.md#z-image-turbo) — Typography and visual text rendering in images (AnyText, Glyph-ByT5)
+- [Z-Image-Turbo (plus per-person LoRA)](../generation-image-3d-animation/identity-preserving-portraits.md#z-image-turbo-plus-per-person-lora) — Identity-preserving portraits
+- [Z-Image-Turbo Fun Controlnet Union 2.1](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#z-image-turbo-fun-controlnet-union-21) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
+- [Z3](../classic-cv-audio-signal-search-engines-pre-deep-learning/puzzle-solvers.md#z3) — Puzzle solvers
+- [Z3](../time-series-tabular-classic-ml/automated-theorem-provers-and-classical-proof-assistants-vampire-e-isa.md#z3) — Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)
+- [Z3](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#z3) — Constraint, SAT and optimisation solvers
+- [Z3 and OR-Tools CP-SAT](../mid-size-single-job-llms/tiny-recursive-puzzle-solvers.md#z3-and-or-tools-cp-sat) — Tiny recursive puzzle solvers
+- [Z3 SMT solver](../mid-size-single-job-llms/small-math-reasoners.md#z3-smt-solver) — Small math reasoners
+- [Zamba](../science-bio-medical/camera-trap-wildlife-detection.md#zamba) — Camera-trap wildlife detection
+- [ZBar](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#zbar) — Barcode, QR code and machine-readable-zone reading
+- [zbar-wasm](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#zbar-wasm) — Barcode, QR code and machine-readable-zone reading
+- [Zed editor edit prediction](../mid-size-single-job-llms/next-edit-prediction.md#zed-editor-edit-prediction) — Next-edit prediction
+- [Zeek](../security-ops/flow-feature-extraction-and-deep-packet-inspection-nfstream-ndpi-zeek-.md#zeek) — Flow feature extraction and deep packet inspection (NFStream, nDPI, Zeek, CICFlowMeter)
+- [Zeek](../security-ops/network-intrusion-detection-signatures-and-ml.md#zeek) — Network intrusion detection (signatures and ML)
+- [Zemberek-NLP](../documents-text/morphological-analysers-and-language-specific-tokenisers.md#zemberek-nlp) — Morphological analysers and language-specific tokenisers
+- [Zenodo](../ecosystems-hubs-catalogs/dataset-discovery-and-open-data-repositories-kaggle-datasets-openml-ze.md#zenodo) — Dataset discovery and open-data repositories (Kaggle Datasets, OpenML, Zenodo, Google Dataset Search)
+- [zEpid](../time-series-tabular-classic-ml/treatment-effects-and-quasi-experiments-grf-matchit-causalimpact-synth.md#zepid) — Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)
+- [zerank-1-small / zerank-2](../retrieval-embeddings/rerankers.md#zerank-1-small--zerank-2) — Rerankers
+- [Zero-DCE and Zero-DCE++](../long-tail-domains/image-denoise-and-low-light-enhancement.md#zero-dce-and-zero-dce) — Image denoise and low-light enhancement
+- [Zero-shot NLI classifiers (DeBERTa-v3 zeroshot, ModernBERT-zeroshot, BART-MNLI)](../agents-safety/decision-pick-one-of-n-encoders.md#zero-shot-nli-classifiers-deberta-v3-zeroshot-modernbert-zeroshot-bart-mnli) — Decision / pick-one-of-N encoders
+- [Zero-To-CAD-Qwen3-VL-2B](../long-tail-domains/text-to-cad.md#zero-to-cad-qwen3-vl-2b) — Text-to-CAD
+- [Zero123++](../generation-image-3d-animation/multi-view-and-turnaround-image-generation-for-3d-pipelines.md#zero123) — Multi-view and turnaround image generation for 3D pipelines
+- [Zero123++ (v1.2)](../vision/image-to-3d-single-object.md#zero123-v12) — Image-to-3D (single object)
+- [ZeroLeaks shield-small](../agents-safety/agent-defence-frameworks.md#zeroleaks-shield-small) — Agent defence frameworks
+- [zeroshot-choice-400m](../documents-text/zero-shot-and-few-shot-text-classification.md#zeroshot-choice-400m) — Zero-shot and few-shot text classification
+- [Zeta (v1)](../mid-size-single-job-llms/next-edit-prediction.md#zeta-v1) — Next-edit prediction
+- [Zeta 2](../mid-size-single-job-llms/next-edit-prediction.md#zeta-2) — Next-edit prediction
+- [Zeta 2.1](../mid-size-single-job-llms/next-edit-prediction.md#zeta-21) — Next-edit prediction
+- [Zeus and LMX (OmniOMR)](../long-tail-domains/optical-music-recognition-sheet-music-to-musicxml.md#zeus-and-lmx-omniomr) — Optical music recognition (sheet music to MusicXML)
+- [Zeusee Face-Anti-spoofing](../security-ops/face-liveness-anti-spoofing.md#zeusee-face-anti-spoofing) — Face liveness / anti-spoofing
+- [Zhang-style checkerboard calibration](../classic-cv-audio-signal-search-engines-pre-deep-learning/camera-calibration-and-fiducial-markers-opencv-calib-kalibr-apriltag-a.md#zhang-style-checkerboard-calibration) — Camera calibration and fiducial markers (OpenCV calib, Kalibr, AprilTag, ArUco)
+- [ZincSearch](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#zincsearch) — Classic keyword search ranking (BM25)
+- [Zingg](../time-series-tabular-classic-ml/record-linkage-and-entity-resolution-splink-dedupe-recordlinkage.md#zingg) — Record linkage and entity resolution (Splink, dedupe, recordlinkage)
+- [ZIPA](../speech-audio/phoneme-recognition-pronunciation-assessment-and-phonetic-analysis.md#zipa) — Phoneme recognition, pronunciation assessment and phonetic analysis
+- [ZipSplat](../vision/multi-view-3d-reconstruction.md#zipsplat) — Multi-view 3D reconstruction
+- [ZoeDepth](../vision/metric-depth-estimation.md#zoedepth) — Metric depth estimation
+- [Zoekt](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#zoekt) — Classic keyword search ranking (BM25)
+- [Zoekt](../retrieval-embeddings/code-embeddings-and-code-search.md#zoekt) — Code embeddings and code search
+- [ZoneMinder](../classic-cv-audio-signal-search-engines-pre-deep-learning/motion-and-background-subtraction-detection.md#zoneminder) — Motion and background-subtraction detection
+- [Zonos v0.1](../speech-audio/voice-cloning-and-expressive-speech.md#zonos-v01) — Voice cloning and expressive speech
+- [ZONOS3-Mini](../speech-audio/voice-cloning-and-expressive-speech.md#zonos3-mini) — Voice cloning and expressive speech
+- [Zoobot](../science-bio-medical/galaxy-morphology.md#zoobot) — Galaxy morphology
+- [ZTC-Judge (4B, 9B, 27B probes on Qwen3.5)](../agents-safety/judges-and-reward-models.md#ztc-judge-4b-9b-27b-probes-on-qwen35) — Judges and reward models
+- [ZXing (Java)](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#zxing-java) — Barcode, QR code and machine-readable-zone reading
+- [zxing-cpp](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#zxing-cpp) — Barcode, QR code and machine-readable-zone reading
+- [zxing-cpp and ZBar (barcode and QR readers)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#zxing-cpp-and-zbar-barcode-and-qr-readers) — Classic feature detection and image processing (OpenCV)
+- [zxing-js](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#zxing-js) — Barcode, QR code and machine-readable-zone reading
+- [ZymCTRL](../science-bio-medical/protein-and-biomolecular-design.md#zymctrl) — Protein and biomolecular design
+- [ZySec-7B (SecurityLLM)](../security-ops/security-domain-and-offensive-security-llms.md#zysec-7b-securityllm) — Security-domain and offensive-security LLMs

@@ -1,0 +1,2196 @@
+{
+ "chunk": "new-tinyml-sensing-and-training",
+ "family": "Tiny, TinyML & on-device",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Task-distilled specialist small LMs (teacher-to-student single-task 270M-4B models)",
+   "does": "Takes a large teacher model's behaviour on one narrow task (tool calling, extraction, routing, text-to-SQL) and bakes it into a 26M-4B student that runs locally and does only that job.",
+   "uses": [
+    "on-device tool/function calling for smart-home and phone actions",
+    "structured extraction from documents into JSON/XML",
+    "routing prompts to the right bigger model",
+    "natural-language to SQL on a local database",
+    "game NPC dialogue and PII redaction"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Since mid-2025 the pattern has gone from research to a product category: Google ships Gemma 3 270M and FunctionGemma explicitly as fine-tune bases, Liquid ships task-named 'Nano' checkpoints, and Distil Labs publishes a stream of single-task Qwen3/Gemma students with the synthetic data pipeline described on the card. The smallest end is now a 26M encoder-decoder tool-caller (Needle) that fits in tens of megabytes. Practitioners treat the base model as a cheap commodity and the task data as the asset; a Distil Labs write-up that surfaced on Hacker News concluded Qwen3 bases are the safest default while small Llamas gain the most from tuning. Open problems are reliability on multi-step or ambiguous requests (commenters are wary of 'good but not perfect' tool-call accuracy), licence friction (Gemma terms, custom Liquid and Katanemo licences, non-commercial Hammer weights), and whether distilling from a hosted teacher is allowed by that teacher's terms.",
+   "entries": [
+    {
+     "name": "Gemma 3 270M (270M-it)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "0.27B",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser",
+      "npu"
+     ],
+     "licence": "Gemma terms of use (gated on Hugging Face; accept licence to download)",
+     "released": "2025-08",
+     "status": "active",
+     "does": "A very small instruction-tuned Gemma designed from the start to be fine-tuned for one narrow task rather than used as a general chatbot. Quantized builds are a few hundred MB and QAT checkpoints are published.",
+     "good_at": "Fast, cheap fine-tuning for classification, extraction and short structured outputs; runs on phones and browsers via ONNX/GGUF.",
+     "weak_at": "Open-ended chat, world knowledge and reasoning out of the box; it makes things up readily without task tuning.",
+     "people_say": "Commenters on the launch thread describe it as tiny and extremely fast on a phone but hallucinating wildly on general prompts, and ask for real production fine-tuning examples. A Google team member said it was built to be fine-tuned, not used raw.",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-3-270m-it",
+      "home": "https://developers.googleblog.com/en/introducing-gemma-3-270m/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44902148"
+     ]
+    },
+    {
+     "name": "FunctionGemma 270M",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "0.27B",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "npu"
+     ],
+     "licence": "Gemma terms of use (gated on Hugging Face)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Gemma 3 270M specialised for function calling: given a list of tool definitions and a request, it emits a structured call. Intended as a base to fine-tune on your own tool set; also in the Ollama library.",
+     "good_at": "Local intent-to-tool-call mapping after fine-tuning on your own tool schema; very low latency.",
+     "weak_at": "Multi-turn or ambiguous requests untuned; Google itself frames the base as needing task fine-tuning for reliability.",
+     "people_say": "On Hacker News people asked whether it suits a CLI that calls APIs or a home-assistant setup, and one commenter was wary of an agent with merely 'good' tool-call accuracy touching their system. Others asked how to generate synthetic training data for it.",
+     "links": {
+      "hf": "https://huggingface.co/google/functiongemma-270m-it",
+      "home": "https://blog.google/technology/developers/functiongemma/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46316533"
+     ]
+    },
+    {
+     "name": "Distil-Home-Assistant-FunctionGemma",
+     "org": "Distil Labs",
+     "kind": "neural-model",
+     "params": "0.27B",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0 per the model card (base model is under Gemma terms)",
+     "released": "2026-02",
+     "status": "active",
+     "does": "FunctionGemma fine-tuned by distillation from a 120B teacher to turn multi-turn smart-home commands into tool calls (lights, thermostat, locks, scenes, 'intent unclear'). A worked example of the whole teacher-student recipe on a 270M model.",
+     "good_at": "Narrow, fixed smart-home tool schema with slot extraction and asking for missing values.",
+     "weak_at": "Anything outside its six-ish tool schema; you must retrain for your own devices.",
+     "people_say": "No dedicated practitioner thread was read for this checkpoint; the nearest discussion is the FunctionGemma launch thread where users ask how to get synthetic data for home-assistant fine-tunes.",
+     "links": {
+      "hf": "https://huggingface.co/distil-labs/distil-home-assistant-functiongemma"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46316533"
+     ]
+    },
+    {
+     "name": "Distil-Qwen3-4B-Text2SQL",
+     "org": "Distil Labs",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 2.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Qwen3-4B tuned on teacher-generated data to turn a schema plus a question into one SQL query, small enough to run next to a local database.",
+     "good_at": "Single-table and simple multi-table question to SQL conversion when given the schema in the prompt.",
+     "weak_at": "Large unseen schemas, vendor-specific SQL dialect quirks and anything needing multi-step data exploration.",
+     "people_say": "Distil Labs' own write-up of tuning twelve small bases reported that the Qwen3 family is the best overall base and that small Llamas gain most from tuning; this is vendor-authored, so treat as one data point.",
+     "links": {
+      "hf": "https://huggingface.co/distil-labs/Distil-Qwen3-4B-Text2SQL"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46206325"
+     ]
+    },
+    {
+     "name": "Distil-NPC family",
+     "org": "Distil Labs",
+     "kind": "neural-model",
+     "params": "unknown (small Gemma/Llama-class bases)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "unknown (repo shows no licence file; check each model card)",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "A set of per-character dialogue models for non-playable characters in games, produced by distilling a larger teacher into small local students. A companion Distil-PII family targets redaction of personal data.",
+     "good_at": "Staying in character on a fixed persona and setting at low latency.",
+     "weak_at": "Characters or worlds outside the training persona; long memory.",
+     "people_say": "Posted as a Show HN with little discussion; no substantive practitioner feedback found.",
+     "links": {
+      "repo": "https://github.com/distil-labs/Distil-NPCs"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Needle (Cactus)",
+     "org": "Cactus Compute",
+     "kind": "neural-model",
+     "params": "26M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-05",
+     "status": "active",
+     "does": "A 26M encoder-decoder 'simple attention network' (no feed-forward layers) distilled from a hosted frontier model's tool calling; takes a query plus a tools JSON and outputs a call. Ships with a local playground and a finetune command.",
+     "good_at": "Tiny-footprint natural-language to tool-call parsing, finetunable on your own tool list in minutes.",
+     "weak_at": "Anything except tool-call output; the card lists no explicit limitations. Repo has since moved into the larger cactus project.",
+     "people_say": "Hacker News readers floated it as a command-line argument parser or Siri-like core and some hit setup errors, including a missing tokenizer dataset and CPU errors in a container. One commenter pointed out that distilling from a hosted API may breach that provider's terms of service.",
+     "links": {
+      "hf": "https://huggingface.co/Cactus-Compute/needle",
+      "repo": "https://github.com/cactus-compute/needle"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48111896"
+     ]
+    },
+    {
+     "name": "LFM2-350M-Extract",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "0.35B",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "npu"
+     ],
+     "licence": "LFM Open License v1.0 (custom; read it for commercial limits)",
+     "released": "2025-09",
+     "status": "active",
+     "does": "A hybrid-architecture 350M model tuned to pull fields out of unstructured text (emails, filings, tickets) into JSON, XML or YAML following a schema in the system prompt. One of several single-task 'Liquid Nanos'.",
+     "good_at": "Schema-driven extraction in nine languages with greedy decoding; tiny enough for phones.",
+     "weak_at": "Free-form generation, long reasoning; the card says to use temperature 0 and give an explicit schema.",
+     "people_say": "No forum thread was read for this model; a later LFM2.5-350M release post exists on Hacker News with almost no discussion.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM2-350M-Extract"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Arch-Router-1.5B",
+     "org": "Katanemo",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Katanemo research licence (custom; check before commercial use)",
+     "released": "2025-05",
+     "status": "active",
+     "does": "A Qwen2.5-1.5B-based router that reads a prompt and picks a user-defined domain/action policy, so a proxy can send each request to the best model. Powers the Plano (formerly Arch) proxy.",
+     "good_at": "Policy-based routing with human-readable domain/action labels that you can edit without retraining.",
+     "weak_at": "Out-of-policy or very long conversations; not a general chat model.",
+     "people_say": "Described as a 1.5B preference-aligned router that matches prompts to user-defined domains and action types, with a GGUF quantized version available that the team says performs about the same. A pull request adds Anthropic v1/messages API support so it can route Claude Code traffic.",
+     "links": {
+      "hf": "https://huggingface.co/katanemo/Arch-Router-1.5B",
+      "paper": "https://arxiv.org/abs/2506.16655",
+      "repo": "https://github.com/katanemo/plano"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44437364",
+      "https://news.ycombinator.com/item?id=44601319",
+      "https://github.com/katanemo/plano/pull/558"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Arch-Function-1.5B",
+     "org": "Katanemo",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Katanemo research licence (custom)",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "A 1.5B function-calling model from the same team, used inside their agent proxy for parameter extraction and API calls.",
+     "good_at": "Structured API-call generation in a small footprint.",
+     "weak_at": "Little community uptake; larger sibling checkpoints exist.",
+     "people_say": "A team reply in a discussion says the model can be used directly from Hugging Face, while the surrounding gateway does some local processing such as intent detection.",
+     "links": {
+      "hf": "https://huggingface.co/katanemo/Arch-Function-1.5B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42187951"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TinyAgent",
+     "org": "Berkeley SqueezeAI Lab",
+     "kind": "neural-model",
+     "params": "1.1B and 7B",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "A function-calling recipe and small models for on-device agents (originally a Mac-apps assistant) using a tool-retrieval step to keep prompts short. Repo has not been updated since September 2024.",
+     "good_at": "Showing the end-to-end recipe: synthetic tool-use data, fine-tuning, tool retrieval, quantized deployment.",
+     "weak_at": "Superseded by newer tool-calling small models (FunctionGemma, Qwen3 tunes).",
+     "people_say": "Hacker News posted it in 2024 with no discussion; no practitioner feedback read.",
+     "links": {
+      "repo": "https://github.com/SqueezeAILab/TinyAgent"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hammer2.1-0.5b",
+     "org": "MadeAgents",
+     "kind": "neural-model",
+     "params": "0.5B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2024-12",
+     "status": "stale",
+     "does": "A 0.5B function-calling model from a family trained with masking tricks to reduce wrong-argument calls; non-commercial licence limits use.",
+     "good_at": "Small-footprint tool calling for hobby and research use.",
+     "weak_at": "Non-commercial licence; low adoption.",
+     "people_say": "No practitioner thread found; very low download count.",
+     "links": {
+      "hf": "https://huggingface.co/MadeAgents/Hammer2.1-0.5b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-0.6B (as a distillation base)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "The most downloaded sub-1B base on the Hub and the default student in many distillation pipelines because of its permissive licence and broad tooling support.",
+     "good_at": "Fine-tuning for a single task with LoRA or full tuning on a laptop GPU.",
+     "weak_at": "Raw out-of-the-box knowledge at this size.",
+     "people_say": "Distil Labs' comparison of twelve bases (Hacker News thread) summarised that the Qwen3 family is the best overall choice for tuning; vendor-authored.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-0.6B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46206325"
+     ]
+    },
+    {
+     "name": "SmolLM2 135M / 360M / 1.7B Instruct (as distillation bases)",
+     "org": "Hugging Face",
+     "kind": "neural-model",
+     "params": "135M-1.7B",
+     "footprint_gb": 0.15,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "Fully open small base models (data mixtures published) widely used as fine-tune students and for in-browser demos.",
+     "good_at": "Fine-tuning for narrow tasks; WebGPU/browser demos; no gating or custom licence.",
+     "weak_at": "Weaker than Qwen3/Gemma 3 bases of similar size on tool-use after tuning, per vendor comparisons.",
+     "people_say": "A Hacker News user said they had been using the SmolLM base models for their own fine-tunes because of their quality; the thread was about the SmolLM3 release.",
+     "links": {
+      "hf": "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct",
+      "repo": "https://github.com/huggingface/smollm"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44501413"
+     ]
+    },
+    {
+     "name": "Unsloth",
+     "org": "Unsloth AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-11",
+     "status": "active",
+     "does": "A fine-tuning and local-run toolkit (now with a local UI) that makes LoRA/QLoRA and full tuning of 270M-4B models fit on consumer GPUs; publishes quantized GGUF/MLX builds of the small bases above.",
+     "good_at": "Getting a small student trained on a single consumer GPU with low memory use.",
+     "weak_at": "It is a trainer, not a teacher-data pipeline; you still need to generate the synthetic task data.",
+     "people_say": "No forum thread read for this entry; the repo is among the most-starred in this category.",
+     "links": {
+      "repo": "https://github.com/unslothai/unsloth"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Distil Labs on Hugging Face (distil-labs) and its blog",
+    "Google Gemma/FunctionGemma releases",
+    "Liquid AI Nanos collection",
+    "cactus-compute on GitHub",
+    "Katanemo/Plano",
+    "r/LocalLLaMA and Hacker News Show HN posts for 'distilled' tool-calling models"
+   ],
+   "gap": "Few of these have independent, reproducible evaluations; most accuracy claims are by the vendor using its own held-out set. No good open library of ready-made single-task students beyond tool calling, extraction and routing (for example classification, rewriting, summarising under 1B)."
+  },
+  {
+   "name": "From-scratch small LM training recipes (nanochat, nanoGPT, llama2.c, SmolLM recipes)",
+   "does": "Provides end-to-end code, data mixtures and hyperparameters so you can pretrain (and chat-tune) your own small language model rather than downloading someone else's.",
+   "uses": [
+    "learning how LLMs work end to end",
+    "domain-specific tiny models trained on private text",
+    "researching optimizers and architectures on a 124M-class model",
+    "microcontroller or CPU-only inference of tiny models"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Karpathy's nanoGPT (2023) is still the reference teaching repo, but nanochat (Oct 2025) replaced it as the full pipeline: tokenizer, pretraining, chat tuning, eval and a web UI, with one depth knob that sets the model size. The speedrun culture around modded-nanogpt and nanochat has cut time-to-GPT-2-quality from hours to well under two on one eight-GPU node, using Muon, FP8 and better data, and an 'autoresearch' project lets coding agents tune nanochat unattended. For the sub-4B end, Hugging Face's SmolLM3 and Meta's MobileLLM publish data mixes, configs and design lessons; TinyLlama is archived. Training on a single consumer card is possible but slow (days to weeks for a GPT-2-class model) and small-GPU support in nanochat is community-patched rather than first class. Outputs of the cheap $100-class runs are fun and educational rather than useful assistants.",
+   "entries": [
+    {
+     "name": "nanochat",
+     "org": "Andrej Karpathy",
+     "kind": "library",
+     "params": "set by --depth (d12 for quick tests; d20-d26 for the headline runs)",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-10",
+     "status": "active",
+     "does": "A minimal full-stack ChatGPT-style pipeline in one repo: tokenizer, pretraining, mid-training, SFT, optional RL, eval and a chat UI. A single depth setting derives the other hyperparameters.",
+     "good_at": "Reading and hacking a complete LLM training stack; the reference GPT-2-class run is cheap on rented 8-GPU nodes.",
+     "weak_at": "Single consumer GPUs need smaller device batch sizes and days to weeks; the CPU/MPS path trains only a heavily shrunken toy model and the README warns results are weak.",
+     "people_say": "Users report a single RTX 5070 Ti run took about 13 days, and others suggest a rented 5090 for 10-30 hours at a smaller depth. Issues show people running it on dual 5090s and 4090s with hand-edited batch settings, a community PR for single 16 GB GPUs, and output quality described as modest but fun.",
+     "links": {
+      "repo": "https://github.com/karpathy/nanochat",
+      "hf": "https://huggingface.co/karpathy/nanochat-d32"
+     },
+     "community_links": [
+      "https://github.com/karpathy/nanochat/discussions/1",
+      "https://github.com/karpathy/nanochat/issues/157",
+      "https://github.com/karpathy/nanochat/issues/45",
+      "https://news.ycombinator.com/item?id=45569350"
+     ]
+    },
+    {
+     "name": "nanochat d32 weights (karpathy/nanochat-d32)",
+     "org": "Andrej Karpathy",
+     "kind": "neural-model",
+     "params": "d32 (depth-32 nanochat; size on card)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "Released checkpoint from the nanochat pipeline, with community ONNX conversions for browser/CPU use. Mostly an educational artefact.",
+     "good_at": "Seeing what a few-hundred-dollar from-scratch run produces; loading in transformers-style tooling via community ports.",
+     "weak_at": "Not competitive with ordinary downloaded small instruct models for real tasks.",
+     "people_say": "On the announcement thread commenters questioned whether the chatbot is worth the cost given modest quality while others praised it as a teaching tool.",
+     "links": {
+      "hf": "https://huggingface.co/karpathy/nanochat-d32"
+     },
+     "community_links": [
+      "https://github.com/karpathy/nanochat/discussions/1"
+     ]
+    },
+    {
+     "name": "nanoGPT",
+     "org": "Andrej Karpathy",
+     "kind": "library",
+     "params": "124M-1.5B (GPT-2 configs)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-01",
+     "status": "maintained",
+     "does": "About 300 lines of PyTorch to train or fine-tune GPT-2-sized models; the teaching repo that spawned build-nanogpt, llm.c and nanochat. Last code push Nov 2025.",
+     "good_at": "Understanding transformer pretraining; character-level or small-domain models on a laptop or one GPU.",
+     "weak_at": "No chat tuning, tokenizer training or eval; superseded for end-to-end work by nanochat.",
+     "people_say": "Long-running issue threads cover Apple MPS training, NaN losses after thousands of steps and whether a given loss curve is normal; the community treats it as the starting point and moves to other repos for scale.",
+     "links": {
+      "repo": "https://github.com/karpathy/nanoGPT"
+     },
+     "community_links": [
+      "https://github.com/karpathy/nanoGPT/issues/28"
+     ]
+    },
+    {
+     "name": "modded-nanogpt (NanoGPT speedrun)",
+     "org": "Keller Jordan and contributors",
+     "kind": "library",
+     "params": "124M",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-05",
+     "status": "active",
+     "does": "A community leaderboard repo searching for the fastest algorithm to train a GPT-2-small-class model to a fixed validation loss on 8 H100s, collecting techniques like the Muon optimizer, ReLU-squared, QK-norm and FP8 matmuls.",
+     "good_at": "A tested menu of small-model training tricks that feed back into nanochat.",
+     "weak_at": "Reproducing the record needs 8 H100s; the techniques transfer to smaller rigs but the tuned settings do not.",
+     "people_say": "Referenced across nanochat discussions as the source of the optimizer and architecture changes; no dedicated thread read.",
+     "links": {
+      "repo": "https://github.com/KellerJordan/modded-nanogpt"
+     },
+     "community_links": []
+    },
+    {
+     "name": "autoresearch",
+     "org": "Andrej Karpathy",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "no licence file shown (check repo)",
+     "released": "2026-03",
+     "status": "maintained",
+     "does": "Lets AI coding agents run and iterate on small single-GPU nanochat training experiments automatically, keeping changes that improve validation loss.",
+     "good_at": "Unattended hyperparameter and recipe tweaking on a short fixed training budget.",
+     "weak_at": "Gains so far are mostly hyperparameter-style changes; needs an agent API or local agent to drive it.",
+     "people_say": "Hacker News commenters questioned whether the LLM does better than ordinary hyperparameter search, and noted a truncated chart axis made the gains look bigger than they were.",
+     "links": {
+      "repo": "https://github.com/karpathy/autoresearch"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47291123"
+     ]
+    },
+    {
+     "name": "llama2.c",
+     "org": "Andrej Karpathy",
+     "kind": "library",
+     "params": "15M-110M (TinyStories) up to Llama 2 7B for inference",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2023-07",
+     "status": "stale",
+     "does": "Trains small Llama-architecture models in PyTorch and runs them from a single C file of inference code. Last push Aug 2024, but countless ports exist (Java, Scala, WASM, retro hardware).",
+     "good_at": "The smallest possible readable inference path; training tiny narrow-domain models from scratch on a single GPU.",
+     "weak_at": "Not maintained; small fp32 models produce odd text outside their training format.",
+     "people_say": "Issue threads cover quantization experiments (comparing int8 and ggml-style q4_0 kernels) and puzzling output when a model trained on a rigid answer format is prompted free-form.",
+     "links": {
+      "repo": "https://github.com/karpathy/llama2.c"
+     },
+     "community_links": [
+      "https://github.com/karpathy/llama2.c/issues/277",
+      "https://github.com/karpathy/llama2.c/issues/204"
+     ]
+    },
+    {
+     "name": "llm.c",
+     "org": "Andrej Karpathy",
+     "kind": "library",
+     "params": "124M-1.6B (GPT-2 family)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "GPT-2 pretraining in plain C/CUDA with no PyTorch dependency. Last push June 2025.",
+     "good_at": "Understanding the training loop at the kernel level; its PyTorch trainer fed modded-nanogpt.",
+     "weak_at": "Not a general framework; inactive since nanochat took over.",
+     "people_say": "Referenced mainly via the GPT-2 replication discussion cited by the speedrun repo; no thread read.",
+     "links": {
+      "repo": "https://github.com/karpathy/llm.c"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SmolLM3 training recipe (SmolLM family)",
+     "org": "Hugging Face",
+     "kind": "neural-model",
+     "params": "3B (also 135M-1.7B in SmolLM2)",
+     "footprint_gb": 2.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "A fully open 3B model with published data mixtures, three-stage pretraining config and the nanotron training setup, plus dual-mode (think/no-think) instruct tuning and long context.",
+     "good_at": "The most complete open recipe for a sub-4B model, including the engineering blueprint.",
+     "weak_at": "Reproducing it is expensive (a commenter estimated about a million dollars of GPU time); the recipe is for reading more than rerunning.",
+     "people_say": "Hacker News called it a notable addition to the small club of truly open models with data, code and recipes, with one user already building fine-tunes on SmolLM bases.",
+     "links": {
+      "hf": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B",
+      "repo": "https://github.com/huggingface/smollm",
+      "home": "https://huggingface.co/blog/smollm3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44501413"
+     ]
+    },
+    {
+     "name": "nanotron",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "A minimalist 3D-parallel (data/tensor/pipeline) pretraining library used for the SmolLM runs.",
+     "good_at": "Multi-node pretraining of small-to-mid models with readable code.",
+     "weak_at": "Multi-GPU focus; overkill for one card.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/huggingface/nanotron"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LitGPT",
+     "org": "Lightning AI",
+     "kind": "library",
+     "params": "n/a (20+ architectures)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-03",
+     "status": "active",
+     "does": "From-scratch GPT implementations with ready recipes to pretrain, fine-tune and deploy many open architectures, including small TinyLlama-size and Pythia-size configs.",
+     "good_at": "Pretraining a 100M-1B model on one GPU with a clean CLI and FSDP when needed.",
+     "weak_at": "Less of a single opinionated recipe than nanochat.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/Lightning-AI/litgpt"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MobileLLM (training code and R1 recipes)",
+     "org": "Meta FAIR",
+     "kind": "library",
+     "params": "125M-950M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "code licence not detected; weights on Hugging Face under a custom licence (check card)",
+     "released": "2024-02",
+     "status": "active",
+     "does": "Training code and design guidance for sub-billion models: deep-thin layouts, embedding sharing, grouped-query attention; the R1 line adds reasoning-focused recipes with released data.",
+     "good_at": "Reference for how to shape a sub-1B model for phone use.",
+     "weak_at": "Licence is not plain open-source; the reproduction cost still assumes a GPU cluster.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/MobileLLM",
+      "hf": "https://huggingface.co/facebook/MobileLLM-R1-950M",
+      "paper": "https://arxiv.org/abs/2402.14905"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TinyLlama",
+     "org": "TinyLlama project (SUTD)",
+     "kind": "neural-model",
+     "params": "1.1B",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-12",
+     "status": "superseded",
+     "does": "An open 1.1B Llama-architecture model pretrained on about 3T tokens to show small models can be trained far past the usual token budget. Repo archived May 2024.",
+     "good_at": "Still a common lightweight demo and speculative-decoding draft model.",
+     "weak_at": "Outclassed by newer 1B bases (Qwen3, Gemma 3, Llama 3.2).",
+     "people_say": "Over a million downloads for the chat checkpoint, mostly as a demo model; no thread read.",
+     "links": {
+      "repo": "https://github.com/jzhang38/TinyLlama",
+      "hf": "https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "karpathy on GitHub (nanochat discussions)",
+    "KellerJordan/modded-nanogpt records",
+    "Hugging Face smol-training blog posts",
+    "r/LocalLLaMA",
+    "Hacker News Show HN small-model posts"
+   ],
+   "gap": "Almost all recipes still assume rented 8-GPU nodes; a first-class recipe tuned for a single 16-24 GB consumer card (with honest quality expectations) is mostly community forks and PRs."
+  },
+  {
+   "name": "Time-of-flight and thermal-array gesture and presence sensing",
+   "does": "Turns a tiny depth grid (for example 8x8 ToF zones) or low-resolution thermal image (8x8 to 32x24) into hand gestures, people presence or counts using small CNNs or plain signal processing on a microcontroller or Pi.",
+   "uses": [
+    "hand-posture and swipe gestures on a microcontroller",
+    "privacy-friendly room presence and people counting",
+    "touchless controls",
+    "low-resolution room mapping with a ToF sensor plus IMU"
+   ],
+   "maturity": "early",
+   "state_of_play": "The sensors are mature and cheap (ST VL53L5CX/L8CX multizone ToF, Melexis MLX90640, Panasonic Grid-EYE) with open drivers, but almost no pretrained models exist. The one vendor-supported ML path is the STM32 model zoo's hand-posture service for ST's multizone ToF sensors, which trains a small CNN on an 8x8 distance-and-signal frame. Everything else is hobbyist code: thresholding, background subtraction and blob tracking with OpenCV or NumPy on thermal frames, often written per project. Community issue threads mostly concern driver and wiring problems (refresh rate limits, calibration garbage values) rather than model quality. Practical open problems are the lack of shared datasets and the generalisation of any trained gesture model to a different mounting angle or room.",
+   "entries": [
+    {
+     "name": "STM32 Model Zoo hand_posture service (st_cnn2d_handposture)",
+     "org": "STMicroelectronics",
+     "kind": "neural-model",
+     "params": "small CNN, input 8x8x2",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 for the service code; check ST's terms for pretrained models and the Gesture EVK data-logger",
+     "released": "2023",
+     "status": "active",
+     "does": "Trains, evaluates and deploys a tiny 2D CNN that classifies static hand postures (like, dislike, love sign and others) from VL53L5CX/VL53L8CX multizone ToF frames, with a NUCLEO-F401RE reference board and dataset recorded with ST's gesture EVK.",
+     "good_at": "A complete, supported pipeline from recording to MCU deployment for ToF hand gestures.",
+     "weak_at": "Locked to ST's sensors and tooling; the Model Zoo's wider issue list shows deployment and environment friction on other boards.",
+     "people_say": "No hand-posture-specific thread was found; the zoo's issue tracker is mostly about setup and board support questions.",
+     "links": {
+      "repo": "https://github.com/STMicroelectronics/stm32ai-modelzoo-services/tree/main/hand_posture",
+      "home": "https://www.st.com/en/imaging-and-photonics-solutions/vl53l5cx.html"
+     },
+     "community_links": [
+      "https://github.com/STMicroelectronics/stm32ai-modelzoo/issues/25"
+     ]
+    },
+    {
+     "name": "stm32duino VL53L5CX driver",
+     "org": "STMicroelectronics / stm32duino",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2021",
+     "status": "stale",
+     "does": "Arduino driver for the 8x8 multizone ToF ranging sensor with wide field of view, wrapping ST's ultra-light driver. Last push Aug 2023.",
+     "good_at": "Getting 8x8 distance frames out of the sensor on Arduino/STM32 boards.",
+     "weak_at": "Not updated since 2023; no ML helpers.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/stm32duino/VL53L5CX"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SparkFun VL53L5CX Arduino Library",
+     "org": "SparkFun",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "not clearly stated (repo reports no SPDX id; ST driver parts carry ST's own terms)",
+     "released": "2021",
+     "status": "stale",
+     "does": "Arduino library for the 8x8 ToF sensor with examples for multi-zone readout and range-driven interrupts. Last push Nov 2023.",
+     "good_at": "Hobbyist-friendly examples for hand-over-sensor tricks.",
+     "weak_at": "Open issues report examples failing on ESP8266 and two-sensor setups.",
+     "people_say": "Issue titles show users hitting problems with ESP8266 and two-sensor examples and asking for missing interrupt API calls; I did not read the threads in full.",
+     "links": {
+      "repo": "https://github.com/sparkfun/SparkFun_VL53L5CX_Arduino_Library"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Melexis MLX90640 library",
+     "org": "Melexis",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "mcu",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Vendor C library that reads the 32x24 thermal array's EEPROM calibration and converts raw frames into temperatures; the base for most other drivers.",
+     "good_at": "Correct per-pixel temperature calibration across the 32x24 array.",
+     "weak_at": "Needs care with sync/frame handling; users report garbage temperatures when constants or EEPROM data are wrong.",
+     "people_say": "In an issue a user got nonsense temperatures from the calibration calls and the vendor replied with advice on frame sync and EEPROM dumps; porting threads to mbed on STM32 are among the longest.",
+     "links": {
+      "repo": "https://github.com/melexis/mlx90640-library"
+     },
+     "community_links": [
+      "https://github.com/melexis/mlx90640-library/issues/80"
+     ]
+    },
+    {
+     "name": "Pimoroni mlx90640-library",
+     "org": "Pimoroni",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "Raspberry Pi C++/Python wrapper and examples for the MLX90640 thermal camera, including GIF/video output.",
+     "good_at": "Quick thermal camera demos and frame capture on a Pi.",
+     "weak_at": "Frame rate on older Pis is limited by I2C and wiring; last push July 2024.",
+     "people_say": "A user could not exceed 4 Hz on a Pi 3 B+ at 1 MHz I2C and maintainers pointed to wiring sensitivity; another thread notes a checkerboard artefact in GIF output.",
+     "links": {
+      "repo": "https://github.com/pimoroni/mlx90640-library"
+     },
+     "community_links": [
+      "https://github.com/pimoroni/mlx90640-library/issues/60"
+     ]
+    },
+    {
+     "name": "Adafruit CircuitPython MLX90640",
+     "org": "Adafruit",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "mcu",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Pure-Python driver for the MLX90640 on CircuitPython and Linux boards, handy for prototyping thermal presence logic.",
+     "good_at": "Easy to read and combine with NumPy or ulab for blob and threshold logic.",
+     "weak_at": "Pure Python is slow for high frame rates on small MCUs.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/adafruit/Adafruit_CircuitPython_MLX90640"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Adafruit AMG88xx (Grid-EYE 8x8) library",
+     "org": "Adafruit",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "no licence file detected",
+     "released": "2016",
+     "status": "stale",
+     "does": "Arduino driver for the 8x8 Panasonic Grid-EYE thermal sensor commonly used for coarse presence and motion. Last push Nov 2022.",
+     "good_at": "Dirt-cheap coarse people presence and direction-of-motion hacks.",
+     "weak_at": "Only 64 pixels; user questions show people expecting body-temperature measurement it does not support well.",
+     "people_say": "An issue asks about reading body temperature and another contributor proposed adding temporal smoothing and automatic temperature scaling.",
+     "links": {
+      "repo": "https://github.com/adafruit/Adafruit_AMG88xx"
+     },
+     "community_links": [
+      "https://github.com/adafruit/Adafruit_AMG88xx/issues/15"
+     ]
+    },
+    {
+     "name": "OpenCV (thermal blob, contour and background-subtraction pipeline)",
+     "org": "OpenCV",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2000",
+     "status": "active",
+     "does": "The standard toolbox for classic presence and counting on thermal frames: upscaling, thresholding, background subtraction, connected components and tracking, with no training data needed.",
+     "good_at": "Fixed-camera people counting and presence with a few lines of code; transparent behaviour.",
+     "weak_at": "Struggles when ambient temperature approaches body temperature or the scene has hot appliances; needs per-site tuning.",
+     "people_say": "No specific thread read; the common pattern in thermal-sensor issues is hobbyists doing this by hand.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv",
+      "home": "https://opencv.org"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TensorFlow Lite for Microcontrollers",
+     "org": "Google / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0002,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "The runtime most ToF/thermal gesture CNNs are exported to when not using a vendor SDK; runs int8 models in tens of kilobytes of RAM.",
+     "good_at": "Deploying small quantized CNNs trained on 8x8 or 32x24 frames to Cortex-M and ESP32 boards.",
+     "weak_at": "Limited operator set; no training tooling of its own.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/tensorflow/tflite-micro"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "STMicroelectronics/stm32ai-modelzoo-services",
+    "Melexis, Pimoroni and Adafruit driver repos",
+    "Hackaday thermal and ToF projects",
+    "r/esp32 and r/homeassistant for thermal presence builds"
+   ],
+   "gap": "No open pretrained gesture or people-counting models for MLX90640/AMG8833, and no shared labelled datasets outside ST's own gesture recordings. Most presence-from-thermal work is bespoke."
+  },
+  {
+   "name": "Wi-Fi CSI and radio sensing (presence, breathing, falls; claims weakly validated)",
+   "does": "Reads channel state information from Wi-Fi radios (mostly ESP32) and infers motion, presence and sometimes breathing or pose from how bodies disturb the signal.",
+   "uses": [
+    "camera-free room motion and occupancy for home automation",
+    "research on breathing and fall detection",
+    "low-cost ESP32 mesh sensing experiments"
+   ],
+   "maturity": "early",
+   "state_of_play": "Motion detection on a single ESP32 with plain statistics is now credible and packaged (ESPectre, with ESPHome, Matter and MQTT frontends and an explicit warning that it does not count people, prove a room is empty or replace safety systems). Breathing, falls, heart rate and through-wall pose claims are far less settled: they are mostly papers, small datasets and one hugely starred repo family (RuView / wifi-densepose) that Hacker News and its own issue tracker repeatedly called mock-ups or hard to reproduce, while other users confirm basic presence works on real ESP32-S3 hardware. Common practical problems are Wi-Fi/Bluetooth radio contention, packet-rate jitter, link-line geometry (movement beside the line may not register) and needing CSI-capable hardware. A Wi-Fi 802.11bf sensing standard is in progress, but open validated models for vitals and falls do not exist yet.",
+   "entries": [
+    {
+     "name": "ESPectre",
+     "org": "Francesco Pace (community)",
+     "kind": "library",
+     "params": "tiny (statistical detector with small trained weights)",
+     "footprint_gb": 0.0005,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "GPL-3.0 (commercial licence also offered)",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Turns an ESP32 (C3, C5, C6, S2, S3 or classic) into a local Wi-Fi motion sensor using CSI and a moving-variance style detector, with ESPHome, Matter, native MQTT and MicroPython frontends, browser flashing tools, an open dataset and published detector weights. One board covers one area.",
+     "good_at": "Reliable-enough room motion on a single ESP32 plus ordinary 2.4 GHz router; integrates with Home Assistant and Matter.",
+     "weak_at": "Does not identify or count people or prove an empty room; sensitive to Bluetooth activity and packet-rate jitter; needs calibration and a traffic source.",
+     "people_say": "On the Show HN thread people compared it with other CSI work and asked about mesh routers, one hobbyist listing the filters and detectors they had tried without getting stats quite right. Issues show calibration that never finishes when Bluetooth is active and occupancy stuck at about 50 percent on one ESP32-S3 board, which the maintainer traced to packet timing and radio contention.",
+     "links": {
+      "repo": "https://github.com/francescopace/espectre",
+      "home": "https://espectre.dev"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45953977",
+      "https://github.com/francescopace/espectre/issues/165",
+      "https://github.com/francescopace/espectre/issues/203"
+     ]
+    },
+    {
+     "name": "Espressif esp-csi",
+     "org": "Espressif",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0005,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Official ESP-IDF examples for CSI collection and applications such as human detection and indoor positioning on ESP32 chips.",
+     "good_at": "The canonical starting point for getting CSI frames off an ESP32 reliably.",
+     "weak_at": "Examples, not a finished product; you supply the detection logic.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-csi"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ESP32-CSI-Tool",
+     "org": "Steven M. Hernandez",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0005,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "stale",
+     "does": "Academic tool for extracting CSI from the ESP32 in active and passive modes. Last push July 2024.",
+     "good_at": "Research data collection with documented setups.",
+     "weak_at": "Not updated for newer ESP-IDF and chips.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/StevenMHernandez/ESP32-CSI-Tool",
+      "home": "https://stevenmhernandez.github.io/ESP32-CSI-Tool/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RuView / WiFi-DensePose",
+     "org": "ruvnet (community)",
+     "kind": "tool-app",
+     "params": "unknown (claims pose, vitals and presence models)",
+     "footprint_gb": null,
+     "runs_on": [
+      "mcu",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A very large, very fast-moving project that claims through-wall presence, breathing, heart rate, activity, sleep and 17-keypoint pose from ESP32 CSI, with Home Assistant, Matter and an AI-agent harness. Its own README says its unified world-model accuracy is still synthetic until real-data validation.",
+     "good_at": "Basic presence and motion reportedly works on real two-ESP32-S3 setups per user confirmations; ships a lot of integration scaffolding.",
+     "weak_at": "Pose, vitals and through-wall claims are weakly validated; users report the UI showing simulated output without a connected CSI aggregator, and motion only along the link between nodes.",
+     "people_say": "The earlier wifi-densepose repo drew Hacker News comments calling it vibe-coded boilerplate with invented metrics and broken docs links. In the RuView tracker, an issue titled 'Has anyone got this project to work?' and another asking if it is real show a mixed picture, with some testers confirming presence on real ESP32-S3 hardware and others getting only simulated output.",
+     "links": {
+      "repo": "https://github.com/ruvnet/RuView"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46388904",
+      "https://github.com/ruvnet/RuView/issues/1125",
+      "https://github.com/ruvnet/RuView/issues/79",
+      "https://github.com/ruvnet/RuView/issues/249"
+     ]
+    },
+    {
+     "name": "Nexmon CSI",
+     "org": "SEEMOO Lab (TU Darmstadt)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "see repo (no single SPDX id detected)",
+     "released": "2018",
+     "status": "maintained",
+     "does": "Firmware patch to extract CSI from Broadcom Wi-Fi chips such as the Raspberry Pi's built-in radio, with community decoders (nexcsi, picsi) and a visualiser.",
+     "good_at": "Cheap CSI capture on Raspberry Pi 4 and phone-class Broadcom chips for research.",
+     "weak_at": "Chip- and firmware-version specific; tooling is research-grade.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/seemoo-lab/nexmon_csi"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Linux 802.11n CSI Tool",
+     "org": "Daniel Halperin et al.",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "see repo (no single SPDX id detected)",
+     "released": "2011",
+     "status": "superseded",
+     "does": "The original CSI extraction tool for the Intel 5300 Wi-Fi card on Linux, behind much of the older published CSI work. Last push March 2022.",
+     "good_at": "Reproducing older papers; richest historical dataset support.",
+     "weak_at": "Needs an old Intel 5300 card and an old kernel; superseded by ESP32 and PicoScenes/FeitCSI setups.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/dhalperi/linux-80211n-csitool"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FeitCSI",
+     "org": "KuskoSoft",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023",
+     "status": "stale",
+     "does": "Linux CSI extraction tool for modern Intel Wi-Fi cards, one of the sources CSIKit can parse. Last push May 2025.",
+     "good_at": "Capturing CSI on newer Intel hardware under Linux.",
+     "weak_at": "Small project; hardware support narrow.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/KuskoSoft/FeitCSI"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CSIKit",
+     "org": "Gi-z (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "Python tools to parse, process and visualise CSI files from Atheros, Intel, Nexmon, ESP32, FeitCSI and PicoScenes captures.",
+     "good_at": "One consistent loader across the many CSI file formats.",
+     "weak_at": "Parsing and plotting only; no detection models.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/Gi-z/CSIKit"
+     },
+     "community_links": []
+    },
+    {
+     "name": "csiread",
+     "org": "citysu (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "stale",
+     "does": "Fast CSI parser for Intel, Atheros, Nexmon, ESP32 and PicoScenes formats. Last push Oct 2024.",
+     "good_at": "Fast bulk parsing of large CSI captures.",
+     "weak_at": "Not updated recently.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/citysu/csiread"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SenseFi / WiFi-CSI-Sensing-Benchmark",
+     "org": "Chen Yang et al. (academic)",
+     "kind": "library",
+     "params": "various small CNN/LSTM/Transformer baselines",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "A PyTorch benchmark library of deep-learning baselines (MLP, CNN, ResNet, LSTM, transformer) for activity recognition on public CSI datasets. Last push Nov 2023.",
+     "good_at": "A common starting point to try deep models on public CSI datasets and compare them.",
+     "weak_at": "Public datasets are small and controlled; generalisation across rooms and people is the known weak point.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/xyanchen/WiFi-CSI-Sensing-Benchmark"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CSI-BERT2",
+     "org": "RS2002 (academic)",
+     "kind": "neural-model",
+     "params": "unknown (BERT-style)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unknown (check card)",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "A BERT-style model for Wi-Fi CSI sequences hosted on Hugging Face with a linked arXiv paper; one of the few CSI checkpoints on the Hub.",
+     "good_at": "Pretrained sequence representation experiments on CSI data.",
+     "weak_at": "Very low downloads and little documentation; research artefact.",
+     "people_say": "No community discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/RS2002/CSI-BERT2",
+      "paper": "https://arxiv.org/abs/2412.06861"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "francescopace/espectre and its GitHub Discussions",
+    "espressif/esp-csi",
+    "NTUMARS/Awesome-WiFi-CSI-Sensing list",
+    "SEEMOO nexmon_csi",
+    "IEEE 802.11bf standards coverage",
+    "r/homeassistant and r/esp32"
+   ],
+   "gap": "No independently validated open model for breathing, fall detection or pose; no shared multi-room cross-environment datasets; the most visible project (RuView) is disputed. Plain motion detection is the only well-grounded capability."
+  },
+  {
+   "name": "IMU orientation and AHRS filters (Madgwick, Mahony, complementary)",
+   "does": "Fuses gyroscope, accelerometer and optionally magnetometer readings into a stable 3D orientation (quaternion, roll/pitch/yaw) with a few arithmetic operations per sample.",
+   "uses": [
+    "drones and gimbals",
+    "robot odometry and ROS pipelines",
+    "wearable motion tracking",
+    "VR controllers and head tracking",
+    "hobby sensor boards (MPU6050, MPU9250, LSM6DS)"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The classic filters are decades old and cost almost nothing to run on any microcontroller. Madgwick's gradient-descent filter, the Mahony PI complementary filter and plain complementary filters are everywhere, and most issue-tracker pain is not the maths but axis conventions (NED vs ENU), sample timing, calibration and magnetometer disturbance. Fusion (x-io) is a well-maintained embedded C library with a Python wrapper that implements the revised algorithm from Madgwick's thesis with gain ramp-down, gyro bias handling and magnetic rejection; VQF is the main newer filter with bias estimation and disturbance rejection, and RIANN is a neural alternative trained on public IMU data. Practitioner advice repeatedly says to skip the magnetometer indoors because yaw gets worse, not better, near motors and steel.",
+   "entries": [
+    {
+     "name": "Fusion (x-io Technologies)",
+     "org": "x-io Technologies",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 5e-05,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "Embedded-optimised C AHRS library (also on PyPI as imufusion) that combines gyro, accelerometer and optional magnetometer using the revised algorithm from Madgwick's PhD thesis, with startup gain ramp, acceleration and magnetic rejection and gyroscope offset correction.",
+     "good_at": "Drop-in orientation on microcontrollers with sensible defaults and good documentation.",
+     "weak_at": "You must supply correct axis conventions and a steady sample period; users often debug their own integration rather than the library.",
+     "people_say": "In issues a team using mass-produced LSM6DSOX boards saw different yaw between devices and the maintainer asked for plots rather than tables and noted gyro offset correction does not interact with the accelerometer; the reporter found a callback timing mistake in their own code.",
+     "links": {
+      "repo": "https://github.com/xioTechnologies/Fusion",
+      "home": "https://x-io.co.uk/open-source-imu-and-ahrs-algorithms/"
+     },
+     "community_links": [
+      "https://github.com/xioTechnologies/Fusion/issues/66"
+     ]
+    },
+    {
+     "name": "ahrs (Python)",
+     "org": "Mario Garcia (Mayitzin)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "A Python package with many attitude estimators in one API (Madgwick, Mahony, complementary, EKF, Davenport/QUEST/FLAE and more) plus quaternion utilities and sample data.",
+     "good_at": "Comparing several filters on the same recorded IMU data offline.",
+     "weak_at": "Not for real-time embedded use; initial quaternion and frame conventions trip users.",
+     "people_say": "One user compared Madgwick, Mahony and EKF on phone data and got near-identical Madgwick/Mahony results but a very different EKF; the maintainer pointed at an invalid all-zero initial quaternion.",
+     "links": {
+      "repo": "https://github.com/Mayitzin/ahrs"
+     },
+     "community_links": [
+      "https://github.com/Mayitzin/ahrs/issues/12"
+     ]
+    },
+    {
+     "name": "MadgwickAHRS (Arduino library)",
+     "org": "Arduino",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2e-05,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "no licence file detected",
+     "released": "2012",
+     "status": "maintained",
+     "does": "Arduino port of Madgwick's original IMU/AHRS algorithm used with Nano 33 IoT/BLE boards.",
+     "good_at": "The simplest path to roll/pitch/yaw on an Arduino.",
+     "weak_at": "The original (initial) Madgwick algorithm lacks the newer gyro-bias and rejection features; yaw drifts without a magnetometer.",
+     "people_say": "A long thread describes unstable yaw/pitch/roll on a stationary board, with answers pointing to units, axis ordering, sample rate and gimbal lock.",
+     "links": {
+      "repo": "https://github.com/arduino-libraries/MadgwickAHRS"
+     },
+     "community_links": [
+      "https://github.com/arduino-libraries/MadgwickAHRS/issues/14"
+     ]
+    },
+    {
+     "name": "imu_tools (imu_filter_madgwick, imu_complementary_filter)",
+     "org": "CCNY Robotics Lab / ROS community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "mixed (repo reports no single SPDX id)",
+     "released": "2012",
+     "status": "active",
+     "does": "ROS packages that turn raw IMU topics into orientation with a Madgwick or a complementary filter, widely used on mobile robots.",
+     "good_at": "Plugging orientation into a ROS stack in minutes.",
+     "weak_at": "Magnetometer use can give wild yaw near motors; the filters assume proper unit and frame setup.",
+     "people_say": "A top issue reports unstable yaw after adding magnetometer data to the complementary filter, and a maintainer answers that static fields can be calibrated out but motors and metal cannot, and that they never use the magnetometer indoors.",
+     "links": {
+      "repo": "https://github.com/CCNYRoboticsLab/imu_tools"
+     },
+     "community_links": [
+      "https://github.com/CCNYRoboticsLab/imu_tools/issues/148"
+     ]
+    },
+    {
+     "name": "VQF (versatile quaternion-based filter)",
+     "org": "Daniel Laidig and Thomas Seel",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "active",
+     "does": "A newer orientation filter with gyro bias estimation and magnetic disturbance rejection, in Python, C++ and Matlab, supporting 6D and 9D fusion and an offline mode.",
+     "good_at": "Long-run accuracy against gyro bias and magnetic disturbance.",
+     "weak_at": "Heavier than Mahony/Madgwick; double-precision defaults cause friction on single-precision-only MCUs.",
+     "people_say": "Issues ask about float-only builds and implicit double promotions on embedded targets; no head-to-head thread read.",
+     "links": {
+      "repo": "https://github.com/dlaidig/vqf",
+      "paper": "https://arxiv.org/abs/2203.17024"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Madgwick filter",
+     "org": "Sebastian Madgwick",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 2e-05,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "phone"
+     ],
+     "licence": "algorithm (implementations vary: GPL, MIT, unlicensed)",
+     "released": "2010",
+     "status": "maintained",
+     "does": "Gradient-descent quaternion filter with a single gain (beta) that trades gyro trust against accelerometer/magnetometer correction.",
+     "good_at": "One tunable parameter, low cost, works at modest sample rates.",
+     "weak_at": "Yaw drift without magnetometer; implementation licences differ so check before shipping a product.",
+     "people_say": "Hobby threads repeat that it is easy to run but hard to get frames and units right.",
+     "links": {
+      "paper": "https://x-io.co.uk/downloads/madgwick-phd-thesis.pdf",
+      "repo": "https://github.com/xioTechnologies/Fusion"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mahony filter (PI complementary)",
+     "org": "Robert Mahony et al.",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 2e-05,
+     "runs_on": [
+      "mcu",
+      "cpu"
+     ],
+     "licence": "algorithm (implementations vary)",
+     "released": "2008",
+     "status": "maintained",
+     "does": "A proportional-integral feedback complementary filter on SO(3) that estimates gyro bias; the other classic embedded choice, used in many flight controllers and in popular MPU9250 sketches.",
+     "good_at": "Light, simple, tunable with two gains, estimates gyro bias.",
+     "weak_at": "Same magnetometer and frame pitfalls as Madgwick.",
+     "people_say": "A widely copied MPU9250 sketch repo has hundreds of issues about wrong yaw despite calibration, with the author advising to check biases, sample rate and axis order first.",
+     "links": {
+      "repo": "https://github.com/Mayitzin/ahrs"
+     },
+     "community_links": [
+      "https://github.com/kriswiner/MPU9250/issues/341"
+     ]
+    },
+    {
+     "name": "Complementary filter (angle-based)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1e-05,
+     "runs_on": [
+      "mcu",
+      "cpu"
+     ],
+     "licence": "algorithm",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Blends integrated gyro angle with accelerometer tilt using a fixed alpha, the simplest roll/pitch estimator; ROS also ships a quaternion version in imu_tools.",
+     "good_at": "Smallest possible code and compute for tilt on balancing robots.",
+     "weak_at": "No yaw without a magnetometer; sensitive to linear acceleration.",
+     "people_say": "See the imu_tools thread where magnetometer-aided complementary yaw proved unstable.",
+     "links": {
+      "repo": "https://github.com/CCNYRoboticsLab/imu_tools"
+     },
+     "community_links": [
+      "https://github.com/CCNYRoboticsLab/imu_tools/issues/148"
+     ]
+    },
+    {
+     "name": "micropython-fusion",
+     "org": "Peter Hinch",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 5e-05,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2015",
+     "status": "stale",
+     "does": "Madgwick/Mahony-style sensor fusion in MicroPython for pyboard and ESP boards. Last push Aug 2020.",
+     "good_at": "Yaw/pitch/roll from MicroPython without writing C.",
+     "weak_at": "Slow on small MCUs; no recent updates.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/micropython-IMU/micropython-fusion"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Adafruit AHRS",
+     "org": "Adafruit",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 5e-05,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "no licence file detected",
+     "released": "2014",
+     "status": "maintained",
+     "does": "Arduino AHRS library bundling Madgwick, Mahony and a Kalman option for Adafruit's IMU breakouts.",
+     "good_at": "Matches Adafruit sensor drivers directly.",
+     "weak_at": "Units documentation and licence were raised as issues.",
+     "people_say": "Issue titles ask about wrong unit documentation and a missing licence; I did not read the threads.",
+     "links": {
+      "repo": "https://github.com/adafruit/Adafruit_AHRS"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TinyEKF",
+     "org": "Simon D. Levy",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu",
+      "cpu"
+     ],
+     "licence": "see repo (no single SPDX id detected)",
+     "released": "2015",
+     "status": "maintained",
+     "does": "A small C/C++ extended Kalman filter you configure with your own state and measurement models, usable for IMU fusion and other estimation.",
+     "good_at": "Embedding a custom EKF on a tiny MCU.",
+     "weak_at": "You write the model; no ready AHRS model.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/simondlevy/TinyEKF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RIANN",
+     "org": "Daniel Weber, Gühmann, Seel",
+     "kind": "neural-model",
+     "params": "small recurrent network (see paper)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "A neural network that estimates attitude from IMU data without hand-tuned gains, published with weights and a pip package.",
+     "good_at": "Robust orientation across different IMUs and motions without per-sensor tuning.",
+     "weak_at": "Heavier than classic filters; research code; no magnetometer yaw correction in its basic form.",
+     "people_say": "One user reported being unable to reproduce the published results on OxIOD samples and asked whether the uploaded model or their own usage was at fault.",
+     "links": {
+      "repo": "https://github.com/daniel-om-weber/riann",
+      "paper": "https://doi.org/10.3390/ai2030028"
+     },
+     "community_links": [
+      "https://github.com/daniel-om-weber/riann/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "xioTechnologies/Fusion",
+    "dlaidig/vqf",
+    "ROS imu_tools",
+    "PX4/ArduPilot estimator discussions",
+    "r/robotics and r/embedded"
+   ],
+   "gap": "The filters are not missing; what is missing is an honest, shared, open comparison on consumer-grade MEMS sensors, and ready-made defaults for common boards that avoid the axis/units mistakes."
+  },
+  {
+   "name": "FPGA machine-learning compilers (hls4ml, FINN, Brevitas)",
+   "does": "Compile quantized neural networks into FPGA firmware (high-level synthesis or dataflow accelerators) for very low latency or low power inference.",
+   "uses": [
+    "sub-microsecond physics triggers",
+    "tiny always-on edge inference",
+    "research on ultra-low-bit and logic-gate networks",
+    "streaming video/sensor pipelines on Zynq boards"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Three open stacks dominate: hls4ml (from CERN-rooted high-energy physics, Apache-2.0, Keras/PyTorch/ONNX to HLS), AMD's FINN (a Docker-only dataflow compiler for low-bit networks) and Brevitas (quantization-aware training in PyTorch that feeds FINN via QONNX). Newer research layers push further: LUT-based networks (LogicNets, PolyLUT, difflogic), distributed-arithmetic compilers (da4ml) and per-weight quantization (HGQ2). AMD's older Vitis AI and the Tensil accelerator project have gone quiet or been archived. Practitioners report long toolchain builds, version-specific breakage (FINN's HLS threshold layer failures in v0.10, resource usage surprises in hls4ml) and heavy dependence on proprietary vendor synthesis tools such as Vivado/Vitis even though the compilers are open.",
+   "entries": [
+    {
+     "name": "hls4ml",
+     "org": "Fast Machine Learning Lab (CERN-rooted community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017",
+     "status": "active",
+     "does": "Translates Keras, PyTorch and ONNX models into FPGA firmware via HLS, with fixed-point precision and reuse-factor knobs to trade latency for area; targets Xilinx/AMD, Intel and others for ultra-low-latency inference.",
+     "good_at": "Very low latency small networks (physics triggers, control loops); large active community and tutorials.",
+     "weak_at": "Best for small models; resource use depends heavily on precision and reuse settings and needs vendor synthesis tools; long builds.",
+     "people_say": "An early thread in the tracker shows users puzzled that higher precision sometimes used fewer DSPs and that the multiplier limit did not behave as assumed, a pattern that still defines tuning. A Hacker News post on its OSS platform paper drew no comments.",
+     "links": {
+      "repo": "https://github.com/fastmachinelearning/hls4ml",
+      "home": "https://fastmachinelearning.org/hls4ml/"
+     },
+     "community_links": [
+      "https://github.com/fastmachinelearning/hls4ml/issues/31"
+     ]
+    },
+    {
+     "name": "FINN",
+     "org": "AMD Research & Advanced Development",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 16,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2016",
+     "status": "active",
+     "does": "An experimental dataflow compiler that turns quantized networks (via ONNX/QONNX) into custom streaming accelerators for AMD FPGAs; only supported through Docker.",
+     "good_at": "Very high throughput and low latency from low-bit CNNs and MLPs on Zynq and Alveo boards.",
+     "weak_at": "Experimental; version upgrades break builds (HLS threshold layer errors in v0.10), and the HLS backend has stream-width limits that need folding changes or the RTL backend.",
+     "people_say": "A user whose v0.9 flow worked saw v0.10 fail at HLS IP generation; maintainers pointed to HLS's 8192-bit stream limit and suggested reducing parallelism or switching to the RTL backend, after which the user reported wrong outputs from the RTL layers.",
+     "links": {
+      "repo": "https://github.com/Xilinx/finn",
+      "home": "https://xilinx.github.io/finn/"
+     },
+     "community_links": [
+      "https://github.com/Xilinx/finn/issues/1060",
+      "https://news.ycombinator.com/item?id=30643520"
+     ]
+    },
+    {
+     "name": "Brevitas",
+     "org": "AMD (research project, not an official product)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "BSD-style (repo reports no single SPDX id)",
+     "released": "2018",
+     "status": "active",
+     "does": "PyTorch library for post-training quantization and quantization-aware training with fine control over bit widths for weights, activations and more; exports to QONNX for FINN and hls4ml-style flows.",
+     "good_at": "Arbitrary low-bit QAT feeding FPGA and other custom hardware flows.",
+     "weak_at": "Research project with a pinned PyTorch range; configuration is complex.",
+     "people_say": "No issue thread read; the tracker itself shows frequent pushes (last on the day of research).",
+     "links": {
+      "repo": "https://github.com/Xilinx/brevitas",
+      "home": "https://xilinx.github.io/brevitas/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "QONNX",
+     "org": "Fast Machine Learning Lab / AMD",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "active",
+     "does": "An ONNX extension for arbitrary-precision quantized networks that serves as the shared interchange format between Brevitas, FINN and hls4ml.",
+     "good_at": "Moving low-bit models between training and FPGA compilers.",
+     "weak_at": "Format and cleanup tooling, not a compiler.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/fastmachinelearning/qonnx"
+     },
+     "community_links": []
+    },
+    {
+     "name": "finn-examples",
+     "org": "AMD",
+     "kind": "library",
+     "params": "small CNNs and MLPs",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Prebuilt FINN accelerators and PYNQ examples for several quantized networks so you can run a bitfile before learning the compiler.",
+     "good_at": "A quick way to see FINN accelerators working on a supported board.",
+     "weak_at": "Tied to specific boards and FINN versions.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/Xilinx/finn-examples"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LogicNets",
+     "org": "AMD / Xilinx research",
+     "kind": "library",
+     "params": "tiny sparse networks",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "stale",
+     "does": "Methodology and code for training sparse, very-low-bit networks where each neuron maps to a lookup table, giving extreme throughput on FPGAs. Alpha release; last push June 2024.",
+     "good_at": "Network-intrusion and physics-style tasks with tiny inputs at line rate.",
+     "weak_at": "Alpha-quality, limited layer types, not updated recently.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/Xilinx/logicnets",
+      "paper": "https://arxiv.org/abs/2004.03021"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PolyLUT",
+     "org": "Marta Andronic and George Constantinides",
+     "kind": "library",
+     "params": "tiny",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "stale",
+     "does": "Quantized training that maps each neuron to a LUT using multivariate polynomials, extending LogicNets-style designs. Last push Feb 2024.",
+     "good_at": "Lower LUT depth for similar tasks than plain LogicNets.",
+     "weak_at": "Research code with small adoption.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/MartaAndronic/PolyLUT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "difflogic (differentiable logic gate networks)",
+     "org": "Felix Petersen et al.",
+     "kind": "library",
+     "params": "tiny to small",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Trains networks whose neurons are learned choices among 16 logic gates by relaxing them to be differentiable; the resulting circuits map naturally to FPGAs or run fast on a CPU core. Last push Mar 2024.",
+     "good_at": "Extremely fast inference and a clean hardware mapping for small vision tasks.",
+     "weak_at": "Training is slow, CUDA-extension heavy; limited to small input sizes.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/Felix-Petersen/difflogic",
+      "paper": "https://arxiv.org/abs/2210.08277"
+     },
+     "community_links": []
+    },
+    {
+     "name": "da4ml",
+     "org": "calad0i (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "A light HLS-style compiler that generates low-latency, fully static dataflow kernels from quantized networks, using distributed arithmetic to remove multipliers from linear layers.",
+     "good_at": "Low-latency FPGA kernels with fewer resources than naive multiplier mapping; positioned as a simpler hls4ml alternative.",
+     "weak_at": "Only static, loop-free kernels; small project.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/calad0i/da4ml",
+      "paper": "https://arxiv.org/abs/2507.04535"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HGQ2 (High Granularity Quantization)",
+     "org": "calad0i (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Quantization-aware training that learns per-weight bit widths for low-latency FPGA firmware, feeding hls4ml/da4ml; the first HGQ is archived and superseded.",
+     "good_at": "Squeezing resource use for hls4ml-style deployments by learning per-parameter precision.",
+     "weak_at": "Niche; LGPL licence; tied to the hls4ml ecosystem.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/calad0i/HGQ2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Vitis AI (DPU stack)",
+     "org": "AMD / Xilinx",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 16,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "AMD's older stack for deploying CNN inference on Xilinx edge and data-center FPGAs through a fixed DPU overlay. Last repo push Feb 2026.",
+     "good_at": "Running standard vision CNNs on Zynq UltraScale+ without writing HLS.",
+     "weak_at": "Less active than the open compilers; closed-ish toolchain pieces; fixed-overlay design, not custom dataflow.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/Xilinx/Vitis-AI"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Tensil",
+     "org": "Tensil AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "see repo (archived, no single SPDX id)",
+     "released": "2022",
+     "status": "superseded",
+     "does": "Open-source ML accelerator generator for small FPGAs; the GitHub repo is now archived (last push Mar 2024).",
+     "good_at": "Historically a friendly way to get a small accelerator onto a Zynq board.",
+     "weak_at": "Archived; no maintenance.",
+     "people_say": "On the 2022 launch thread, commenters asked how it compares with Apache TVM and Xilinx FINN, whether it fits tiny FPGAs like an ICE40, and about quantized and compressed model support.",
+     "links": {
+      "repo": "https://github.com/tensil-ai/tensil"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=30643520"
+     ]
+    },
+    {
+     "name": "Allo",
+     "org": "Cornell Zhang Group",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "A Python-embedded accelerator design and programming framework (PLDI 2024) for composing and optimising FPGA kernels, including ML operators.",
+     "good_at": "Hardware-aware schedule composition for custom FPGA accelerators.",
+     "weak_at": "Research framework; not an ML model-to-bitfile flow.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/cornell-zhang/allo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PYNQ",
+     "org": "AMD",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2016",
+     "status": "active",
+     "does": "Python runtime and overlay framework for Zynq boards; the deployment side that FINN and hls4ml bitfiles are typically driven from.",
+     "good_at": "Loading overlays and talking to accelerators from Python notebooks.",
+     "weak_at": "Board-specific images; Zynq-focused.",
+     "people_say": "FINN issues frequently involve PYNQ-Z1 inference problems with emulation versus board runs.",
+     "links": {
+      "repo": "https://github.com/Xilinx/PYNQ"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "fastmachinelearning (hls4ml, qonnx) GitHub org",
+    "Xilinx/finn GitHub Discussions Announcements",
+    "FCCM/FPGA conference papers",
+    "r/FPGA"
+   ],
+   "gap": "A fully open end-to-end flow from PyTorch to a deployable bitstream on a cheap open FPGA toolchain (without Vivado/Vitis) is still missing; best-supported targets are AMD parts."
+  },
+  {
+   "name": "Federated and on-device training (Flower, on-device fine-tuning)",
+   "does": "Trains or fine-tunes models where the data lives (phones, edge boxes, laptops), either by averaging updates from many clients or by running the optimiser on the device itself.",
+   "uses": [
+    "privacy-preserving training across hospitals, banks or devices",
+    "personalising a model on a phone or Mac",
+    "LoRA fine-tuning of small LMs on a laptop",
+    "training under a few hundred KB on microcontrollers"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Federated learning has settled around a handful of open frameworks: Flower (framework-agnostic, Oxford origin, Apache-2.0), NVIDIA FLARE, OpenFL, FATE, TensorFlow Federated and FedML, plus privacy tools such as Opacus for differential privacy. Real adoption is mostly cross-silo (a few organisations) rather than millions of phones; cross-device remains hard because of heterogeneity and dropout, as Flower's own launch discussion noted. True on-device fine-tuning has become practical mainly on laptops and Macs (LoRA through MLX or Unsloth) rather than phones, while research code such as MIT's tiny-training (256 KB MCU training) and MeZO (forward-only fine-tuning) shows memory-lean routes. Reproducibility is a recurring complaint across issue trackers for both FL benchmarks and forward-only fine-tuning.",
+   "entries": [
+    {
+     "name": "Flower",
+     "org": "Flower Labs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "active",
+     "does": "A framework-agnostic federated learning library (PyTorch, TensorFlow, scikit-learn, JAX, Hugging Face Transformers, TFLite and others) with simulation, deployment and mobile client examples.",
+     "good_at": "Prototyping an FL system in simulation then moving to real clients; broad framework support and active community.",
+     "weak_at": "Real cross-device deployments still face heterogeneity and orchestration work; large-model FL needs a lot of hardware.",
+     "people_say": "On launch threads commenters ask what federated means and how it would let a SaaS firm learn across tenants without sharing data, while another quotes the scale/heterogeneity problems of research simulators that Flower targets.",
+     "links": {
+      "repo": "https://github.com/flwrlabs/flower",
+      "home": "https://flower.ai"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=30829002"
+     ]
+    },
+    {
+     "name": "NVIDIA FLARE (NVFlare)",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "active",
+     "does": "An FL runtime for building secure federated applications across organisations with provisioning, privacy filters and PyTorch/TensorFlow/XGBoost workflows.",
+     "good_at": "Cross-silo FL with enterprise-style provisioning and admin.",
+     "weak_at": "Heavier operational setup than Flower for quick experiments.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/NVIDIA/NVFlare"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenFL",
+     "org": "Linux Foundation / Intel-origin community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "maintained",
+     "does": "An open framework for federated learning aimed at healthcare and enterprise collaborations, with secure aggregation and trusted-execution options.",
+     "good_at": "Cross-institution workflows with a defined plan and workspace.",
+     "weak_at": "Smaller community than Flower.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/securefederatedai/openfederatedlearning"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FATE",
+     "org": "FederatedAI (WeBank-led community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "An industrial-grade federated learning framework covering secure multi-party computation, homomorphic encryption and federated LLM recipes.",
+     "good_at": "Cross-company deployments with a heavy security stack.",
+     "weak_at": "Heavy installation; docs and community are partly in Chinese.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/FederatedAI/FATE"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FedML",
+     "org": "FedML / TensorOpera",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "maintained",
+     "does": "A unified library for federated and distributed training and serving across cloud, GPU clusters and edge/mobile devices.",
+     "good_at": "Wide simulation and deployment modes in one library.",
+     "weak_at": "Commercial platform focus; reproducibility questions in older benchmark scripts.",
+     "people_say": "An early issue reports FedAvg accuracy stuck far below the benchmark on CIFAR-10 and the maintainers said their numbers came from the distributed version, not the standalone one.",
+     "links": {
+      "repo": "https://github.com/FedML-AI/FedML"
+     },
+     "community_links": [
+      "https://github.com/FedML-AI/FedML/issues/115"
+     ]
+    },
+    {
+     "name": "TensorFlow Federated",
+     "org": "Google (now google-parfait)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "maintained",
+     "does": "A framework for machine learning and computations on decentralised data with a federated core language and simulation runtime.",
+     "good_at": "Research simulations and algorithm prototyping in TensorFlow.",
+     "weak_at": "TensorFlow-only; more simulation than production deployment.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/google-parfait/tensorflow-federated"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FedScale",
+     "org": "SymbioticLab (U. Michigan)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "stale",
+     "does": "A scalable FL platform and benchmark with realistic datasets and device heterogeneity traces. Last push Dec 2023.",
+     "good_at": "Realistic cross-device simulation.",
+     "weak_at": "Not updated since 2023.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/SymbioticLab/FedScale"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Opacus",
+     "org": "Meta PyTorch",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "active",
+     "does": "Trains PyTorch models with differential privacy, often combined with FL for privacy guarantees.",
+     "good_at": "Adding per-sample gradient clipping and noise with little code change.",
+     "weak_at": "Slower and more memory-hungry than ordinary training; accuracy costs from the privacy budget.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/meta-pytorch/opacus"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mlx-lm (LoRA fine-tuning on Apple silicon)",
+     "org": "Apple MLX team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-12",
+     "status": "active",
+     "does": "Runs and fine-tunes (LoRA/QLoRA) LLMs locally on Macs with unified memory, making on-device personalisation of 1-8B models practical.",
+     "good_at": "On-device LoRA of small models on a laptop without a discrete GPU.",
+     "weak_at": "Apple-only; tracker threads ask for batching and caching improvements for newer models.",
+     "people_say": "Open issues request vLLM-like parallel batching and memory offload for constrained Macs, which shows people pushing it beyond comfort.",
+     "links": {
+      "repo": "https://github.com/ml-explore/mlx-lm"
+     },
+     "community_links": [
+      "https://github.com/ml-explore/mlx-lm/issues/178"
+     ]
+    },
+    {
+     "name": "MeZO (memory-efficient zeroth-order fine-tuning)",
+     "org": "Princeton NLP",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-05",
+     "status": "stale",
+     "does": "Fine-tunes language models using only forward passes (zeroth-order optimisation), so memory equals inference memory. Last push Jan 2024.",
+     "good_at": "A research route to fine-tuning large models on small memory budgets.",
+     "weak_at": "Convergence is slow and finicky; users struggle to reproduce results.",
+     "people_say": "Users report that running the example OPT-13B scripts did not converge and ask for versions and GPU details, and another thread is about non-convergence on a custom dataset.",
+     "links": {
+      "repo": "https://github.com/princeton-nlp/MeZO"
+     },
+     "community_links": [
+      "https://github.com/princeton-nlp/MeZO/issues/16"
+     ]
+    },
+    {
+     "name": "tiny-training (On-Device Training Under 256KB Memory)",
+     "org": "MIT HAN Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.00025,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "A system that does sparse back-propagation and compiles the training graph ahead of time to train a model on a microcontroller within 256 KB of memory. Last push Mar 2024.",
+     "good_at": "Showing how training can run on MCUs with compile-time graph pruning.",
+     "weak_at": "Research code; users ask where training of a quantized model on custom data lives.",
+     "people_say": "An NXP engineer asked where to train a quantized model on a custom dataset since the repo only contains the model zoo and IR generation.",
+     "links": {
+      "repo": "https://github.com/mit-han-lab/tiny-training"
+     },
+     "community_links": [
+      "https://github.com/mit-han-lab/tiny-training/issues/6"
+     ]
+    },
+    {
+     "name": "Unsloth (on-device-class LoRA training)",
+     "org": "Unsloth AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-11",
+     "status": "active",
+     "does": "Local training and run UI and library that lets consumer GPUs fine-tune small LMs with low memory; the common choice for personal-machine tuning.",
+     "good_at": "Low-VRAM LoRA/QLoRA fine-tuning on a single consumer GPU.",
+     "weak_at": "Single-machine training; not federated.",
+     "people_say": "No thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/unslothai/unsloth"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "flwrlabs/flower and Flower Summit",
+    "NVIDIA/NVFlare",
+    "mit-han-lab TinyML papers",
+    "ml-explore/mlx-lm",
+    "r/MachineLearning and r/LocalLLaMA"
+   ],
+   "gap": "On-device fine-tuning on phones and MCUs has no maintained open end-to-end toolkit; cross-device federated learning at scale is mostly simulation. Federated LLM fine-tuning exists but needs substantial hardware per client."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "mmWave radar presence and vital-sign sensing",
+   "family": "Tiny, TinyML & on-device",
+   "why": "60 GHz and 24 GHz presence radars (for example in ESPHome/Home Assistant builds) are the validated counterpart to Wi-Fi CSI, and the RuView project already pairs them; distinct drivers, datasets and signal processing.",
+   "examples": [
+    "ESPHome ld2410/ld2450 presence components",
+    "Infineon/Acconeer radar SDKs",
+    "TI mmWave toolboxes"
+   ]
+  },
+  {
+   "name": "TinyML runtimes and MCU model deployment",
+   "family": "Tiny, TinyML & on-device",
+   "why": "The ToF, thermal and IMU categories all end in a Cortex-M or ESP32 runtime (tflite-micro, ST Edge AI, Edge Impulse, microTVM, ExecuTorch); a shared category would hold these deploy-side tools.",
+   "examples": [
+    "tflite-micro",
+    "ExecuTorch",
+    "ST Edge AI Developer Cloud",
+    "microTVM"
+   ]
+  },
+  {
+   "name": "Logic-gate and LUT neural networks",
+   "family": "Tiny, TinyML & on-device",
+   "why": "LogicNets, PolyLUT, difflogic and related methods form a research line distinct from ordinary quantization and from FPGA compilers.",
+   "examples": [
+    "difflogic",
+    "LogicNets",
+    "PolyLUT",
+    "TreeLUT"
+   ]
+  },
+  {
+   "name": "Sub-100M tool-calling and command-parsing models",
+   "family": "Tiny, TinyML & on-device",
+   "why": "Needle (26M) and similar encoder-decoder parsers are smaller than the usual 270M specialist LMs and run on phones and watches.",
+   "examples": [
+    "Needle (Cactus)",
+    "FunctionGemma 270M"
+   ]
+  }
+ ]
+}

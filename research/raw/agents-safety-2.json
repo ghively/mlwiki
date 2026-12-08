@@ -1,0 +1,2665 @@
+{
+ "chunk": "agents-safety-2",
+ "family": "Agents & safety",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Judges and reward models",
+   "does": "Score or rank a model's answers (a single number, a pass/fail verdict, a pairwise winner or a step-by-step check) so the best candidate can be picked, a training run steered, or an agent run audited.",
+   "uses": [
+    "Best-of-n sampling and rejection sampling for local models",
+    "Preference-data filtering and RLHF/GRPO reward signals",
+    "Offline evals and regression checks with a local LLM-as-judge",
+    "RAG groundedness and hallucination checks",
+    "Step-level checking of math or code reasoning",
+    "Scoring coding-agent trajectories"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The field has split into four families. Scalar 'Bradley-Terry' reward models (Skywork-Reward-V2 from 0.6B up, the older ArmoRM and Tulu-3 RMs, the 2023-era OpenAssistant DeBERTa) give one number per answer in a single forward pass and are what people use for best-of-n and RL; they cannot explain themselves. Generative judges (Selene-1-Mini, Prometheus 2, Flow-Judge, GLIDER, CompassJudger-2) write a critique and a verdict, take a custom rubric, and are the usual choice for offline evals. A newer wave of reasoning or criteria-first reward models (RM-R1, GRAM-R2, CE-RM, RubricRM, RewardAnything, POLAR) generates its own rubric or reasoning before scoring. Narrow verifiers fill the gaps: process reward models for math steps (Qwen2.5-Math-PRM, Skywork-o1 PRM, ReasonFlux-PRM, ThinkPRM), hallucination checkers (HHEM, MiniCheck, Lynx), answer-equivalence checkers (Math-Verify, general-verifier) and an agent-trajectory critic (OpenHands critic). Practitioners report that very small or generic local judges are stable but not accurate: a local gpt-oss judge gave near-identical scores on reruns yet agreed poorly with human ratings, so any judge should be checked against a few hundred human-labelled items before it is trusted. The public RewardBench leaderboard is no longer maintained by its authors, so there is no neutral scoreboard to follow; new models mostly show up on Hugging Face with their own paper.",
+   "entries": [
+    {
+     "name": "Skywork-Reward-V2-Qwen3-0.6B",
+     "org": "Skywork (Kunlun)",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 1.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Smallest member of the Skywork-Reward-V2 family: a Qwen3-0.6B with a scalar head that returns one preference score per conversation. Trained on a curated preference-pair mix of about 26 million pairs.",
+     "good_at": "Very cheap ranking of many candidate answers (best-of-n, data filtering) on CPU or any small GPU; permissive licence.",
+     "weak_at": "No explanation of its score; trained for 16k-token contexts and the card says not to use system prompts; the card itself recommends the 8B for most uses and the 0.6B only for low-resource settings.",
+     "people_say": "The model card positions it as the low-resource option, and the whole V2 family is the usual baseline other reward-model papers compare against. The RewardBench maintainers have said the public leaderboard is no longer maintained, so claims about relative quality are mostly authors' own.",
+     "links": {
+      "hf": "https://huggingface.co/Skywork/Skywork-Reward-V2-Qwen3-0.6B",
+      "paper": "https://arxiv.org/abs/2507.01352v1"
+     },
+     "community_links": [
+      "https://github.com/allenai/reward-bench/issues/291",
+      "https://github.com/allenai/reward-bench/issues/273"
+     ]
+    },
+    {
+     "name": "Skywork-Reward-V2 larger siblings (Qwen3-1.7B/4B/8B, Llama-3.2-1B/3B, Llama-3.1-8B)",
+     "org": "Skywork (Kunlun)",
+     "kind": "neural-model",
+     "params": "1.2B-8B",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 for the Qwen3 variants; Llama community licences for the Llama variants",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Same recipe as the 0.6B at larger sizes; the 8B is what the authors recommend for most uses. Needs about 4.5 GB at 8-bit for the 4B and about 9 GB at 8-bit for the 8B.",
+     "good_at": "Best open scalar reward models that fit in 16 GB; Qwen3 variants carry a clean Apache licence.",
+     "weak_at": "Same single-number output as the 0.6B; Llama variants inherit Llama licence terms; long contexts beyond 16k are out of distribution.",
+     "people_say": "Commonly used as the 'reference' reward model in recent RL and preference-data work; the RewardBench-2 results dataset maintainers note the seven V2 models are the entries with cleanly formatted per-item files.",
+     "links": {
+      "hf": "https://huggingface.co/Skywork/Skywork-Reward-V2-Qwen3-4B",
+      "paper": "https://arxiv.org/abs/2507.01352v1"
+     },
+     "community_links": [
+      "https://github.com/allenai/reward-bench/issues/273"
+     ]
+    },
+    {
+     "name": "Previous-generation 8B reward models (ArmoRM-Llama3-8B, Skywork-Reward-Llama-3.1-8B-v0.2, Llama-3.1-Tulu-3-8B-RM, Llama-3-OffsetBias-RM-8B)",
+     "org": "RLHFlow / Skywork / Ai2 / NCSOFT",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Llama 3 / 3.1 community licences (Skywork v0.2 card declares none in metadata)",
+     "released": "2024-05",
+     "status": "superseded",
+     "does": "The 2024 generation of Llama-8B-based reward models. ArmoRM mixes several interpretable reward dimensions (helpfulness, safety, verbosity and so on) through a gating layer into one score; OffsetBias RM was trained to resist stylistic biases; Tulu-3-8B-RM is Ai2's open RLHF reward model.",
+     "good_at": "Still in wide use as drop-in scorers in existing RLHF pipelines; ArmoRM's per-dimension scores are interpretable.",
+     "weak_at": "Superseded by Skywork-Reward-V2 at the same size; Llama licences; 4-bit 8B needs roughly 5 GB and quantised reward heads are not well tested.",
+     "people_say": "ArmoRM remains one of the most-liked reward models on the Hub (188 likes) but has seen no updates since 2024; people now start from the V2 family instead. No recent forum threads comparing them were found.",
+     "links": {
+      "hf": "https://huggingface.co/RLHFlow/ArmoRM-Llama3-8B-v0.1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenAssistant reward-model-deberta-v3-large-v2",
+     "org": "OpenAssistant (LAION community)",
+     "kind": "neural-model",
+     "params": "0.44B",
+     "footprint_gb": 0.9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2023-02",
+     "status": "superseded",
+     "does": "A DeBERTa-v3-large encoder with a scalar head, trained on public human-preference sets from 2022-23. One of the first openly released reward models and still the most-downloaded small one.",
+     "good_at": "Runs on a laptop CPU in milliseconds; trivial to wire into scoring scripts; MIT licence.",
+     "weak_at": "Short context (encoder limit), old preference data, no knowledge of modern chat or reasoning answers.",
+     "people_say": "Still the default 'tiny reward model' in tutorials and course material because it is small and MIT-licensed, even though newer models are stronger. No current practitioner threads found.",
+     "links": {
+      "hf": "https://huggingface.co/OpenAssistant/reward-model-deberta-v3-large-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GRM (Ray2333) reward models, Llama-3.2-3B and Gemma-2-2B",
+     "org": "Ray2333 (academic)",
+     "kind": "neural-model",
+     "params": "2B-3B",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "Small reward models trained with a hidden-state regularisation that is meant to keep them from over-fitting to the preference set. The 3B Llama-3.2 version is the one most people pick.",
+     "good_at": "Fits in 4 GB when quantised; Apache licence; decent generalisation for its size.",
+     "weak_at": "Older training data than Skywork-V2; limited independent comparison.",
+     "people_say": "Modest uptake (a couple of thousand monthly downloads); mostly cited in papers on reward over-optimisation rather than discussed in forums.",
+     "links": {
+      "hf": "https://huggingface.co/Ray2333/GRM-Llama3.2-3B-rewardmodel-ft"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GRAM / GRAM-R2 generative reward models",
+     "org": "NiuTrans (Northeastern University, China)",
+     "kind": "neural-model",
+     "params": "1.7B, 4B, 8B, 14B (Qwen3) and 3B (Llama-3.2)",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Generative reward models that are first pre-trained on unlabelled text and then tuned on preferences, so they need less labelled preference data; the R2 variant (2025-09) writes a rationale before its judgement. Community GGUF builds exist.",
+     "good_at": "Small sizes (1.7B-4B) with a reasoning-style judgement; Apache licence.",
+     "weak_at": "Few independent evaluations; the 14B is outside a 16 GB comfortable fit at full precision.",
+     "people_say": "Mostly discussed in survey-style posts on open generative reward models; there is little hands-on feedback from local users yet.",
+     "links": {
+      "hf": "https://huggingface.co/NiuTrans/GRAM-Qwen3-1.7B-RewardModel"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RM-R1 (7B, 14B)",
+     "org": "Chen et al. (academic)",
+     "kind": "neural-model",
+     "params": "7B, 14B (also 32B)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "A family of reasoning reward models that first write a rubric or chain of reasoning about the two candidate answers and then give a verdict. Built on Qwen2.5-Instruct and DeepSeek-R1-distilled Qwen bases; community GGUFs exist.",
+     "good_at": "Gives an explanation with the verdict; MIT licence; 7B runs in about 5 GB at 4-bit.",
+     "weak_at": "Long reasoning traces make it slower than scalar models; superseded in newer comparison tables by CE-RM and GRAM-R2.",
+     "people_say": "A frequent name in 2025 survey and comparison posts for 'reasoning RMs'; actual local-use reports are sparse.",
+     "links": {
+      "hf": "https://huggingface.co/gaotang/RM-R1-Qwen2.5-Instruct-7B"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "CE-RM-4B",
+     "org": "PKU-ONELab (Peking University)",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A pointwise generative reward model that first writes evaluation criteria for the query, then scores one response against them. Fine-tuned from Qwen3-4B-Instruct-2507 with RL on a small selected preference subset. GGUF builds exist.",
+     "good_at": "Scoring a single answer without needing a pair; criteria make the score auditable; good fit for best-of-n.",
+     "weak_at": "Two-step prompt flow and long outputs; very new with little independent testing; the generic snippet on the card does not show the criteria-then-score flow.",
+     "people_say": "Early stage: the model has only a handful of downloads and likes, and the only discussion found is the paper and a vendor comparison article.",
+     "links": {
+      "hf": "https://huggingface.co/PKU-ONELab/CE-RM-4B",
+      "paper": "https://arxiv.org/pdf/2601.20327"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "POLAR (1.8B, 7B)",
+     "org": "Shanghai AI Laboratory (InternLM)",
+     "kind": "neural-model",
+     "params": "1.8B, 7B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "A reward model pre-trained to tell whether two answers come from the same policy, so it scores a candidate against a supplied reference answer rather than against abstract taste. Base and preference-tuned checkpoints are released.",
+     "good_at": "Reference-based scoring for tasks that have a known good answer; small enough for a single consumer GPU.",
+     "weak_at": "Every query needs a reference answer, so it is not a drop-in replacement for ordinary reward models; serving needs pinned lmdeploy/sglang/vllm versions; scores are unbounded.",
+     "people_say": "Niche so far: the cards and papers are the main discussion, with few hands-on reports.",
+     "links": {
+      "hf": "https://huggingface.co/internlm/POLAR-1_8B"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "RewardAnything-8B-v1",
+     "org": "WisdomShell (academic)",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "A Qwen3-8B reward model that takes a natural-language principle at run time (for example 'prefer concise, correct answers') and ranks candidate responses against it, with model names masked to reduce bias. Ships a Python package and a vLLM server mode.",
+     "good_at": "Changing the grading standard without retraining; good for custom-rubric best-of-n.",
+     "weak_at": "8B generative judge is slower than a scalar RM; limited independent evidence.",
+     "people_say": "Small but real interest (about two dozen likes); no forum threads about local use were found.",
+     "links": {
+      "hf": "https://huggingface.co/WisdomShell/RewardAnything-8B-v1"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenRubrics RubricRM / RubricARM / RubricARROW judges (4B, 8B)",
+     "org": "OpenRubrics (academic)",
+     "kind": "neural-model",
+     "params": "4B, 8B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "not stated on the model cards",
+     "released": "2025-10",
+     "status": "active",
+     "does": "A two-part scheme: a rubric generator writes criteria for the instruction, and a Qwen3-based judge compares two responses against that rubric, naming one 'gatekeeper' criterion first and then a winner. Several versions (v1, v2, ARM, ARROW) have appeared through May 2026; GGUF builds exist.",
+     "good_at": "Rubric-driven pairwise judging with an explicit audit trail; 4B fits in about 3 GB at 4-bit.",
+     "weak_at": "Needs a separate rubric generator; cards are incomplete (inference code marked unfinished, parameter count inconsistent) and no licence is stated.",
+     "people_say": "Still low-visibility; practitioners mostly meet it through the paper or the GGUF conversions.",
+     "links": {
+      "hf": "https://huggingface.co/OpenRubrics/RubricRM-4B-Judge-v2"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Selene-1-Mini-Llama-3.1-8B",
+     "org": "Atla",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "A general-purpose evaluator post-trained from Llama-3.1-8B. Handles absolute scoring, yes/no classification and pairwise preference, and writes a short critique. Official Q4/Q8 GGUF and GPTQ builds.",
+     "good_at": "The most widely used small open generalist judge; works with custom criteria; multilingual (several languages besides English).",
+     "weak_at": "Needs the Llama-3 chat template and Atla's prompt templates for best results; 8B is not tiny; the company has since focused on its hosted product.",
+     "people_say": "Launch discussion on Hacker News was brief and positive but light on hands-on detail; independent write-ups warn that any small judge, Selene included, needs checking against human labels.",
+     "links": {
+      "hf": "https://huggingface.co/AtlaAI/Selene-1-Mini-Llama-3.1-8B",
+      "paper": "https://arxiv.org/pdf/2501.17195",
+      "home": "https://huggingface.co/blog/AtlaAI/selene-1-mini"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42866216"
+     ]
+    },
+    {
+     "name": "Prometheus 2 (7B) and M-Prometheus (3B, 7B, 14B)",
+     "org": "KAIST AI / Unbabel",
+     "kind": "neural-model",
+     "params": "3B-14B",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 for Prometheus-7B-v2.0; M-Prometheus tagged 'other' on Hugging Face (check the licence file)",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "Open generative judges that follow a rubric you supply and give feedback plus a 1-5 score or a pairwise choice. M-Prometheus (Qwen2.5-based, 2025-04) extends the recipe to many languages. Official GGUF of the 7B exists.",
+     "good_at": "The original rubric-conditioned open judge, with a maintained evaluation library; good for local reproducible evals.",
+     "weak_at": "Dated by 2026 standards; the prometheus-eval repository has not been updated since April 2025; fine-tuned judges tend to be tied to the scoring format they were trained on.",
+     "people_say": "Still the name people reach for in 'local LLM-as-judge' tutorials; academic studies of fine-tuned judges find they are tied to specific evaluation schemes and are not a general substitute for stronger judges.",
+     "links": {
+      "hf": "https://huggingface.co/prometheus-eval/prometheus-7b-v2.0",
+      "repo": "https://github.com/prometheus-eval/prometheus-eval",
+      "paper": "https://arxiv.org/html/2405.01535v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Flow-Judge-v0.1",
+     "org": "Flow AI",
+     "kind": "neural-model",
+     "params": "3.8B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "stale",
+     "does": "A Phi-3.5-mini fine-tune built for custom-rubric evaluation of LLM systems (RAG, summarisation, agent steps). Official GGUF, AWQ and llamafile builds.",
+     "good_at": "Small enough for a CPU or 4 GB GPU; Apache licence; custom rubrics.",
+     "weak_at": "Not updated since 2024; 3.8B base limits nuance.",
+     "people_say": "Appears in small-judge comparisons as a lightweight baseline; no active community threads found.",
+     "links": {
+      "hf": "https://huggingface.co/flowaicom/Flow-Judge-v0.1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GLIDER",
+     "org": "Patronus AI",
+     "kind": "neural-model",
+     "params": "3.8B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "A Phi-3.5-mini based judge that scores texts, conversations and RAG setups against user-defined criteria and rubrics, replying with reasoning, highlighted spans and a score. GGUF available.",
+     "good_at": "Custom criteria and span highlights; multilingual coverage; tiny.",
+     "weak_at": "Non-commercial licence blocks many uses; needs the exact prompt template.",
+     "people_say": "Frequently listed beside Flow-Judge and Selene as the small-judge shortlist; the non-commercial licence is the common complaint.",
+     "links": {
+      "hf": "https://huggingface.co/PatronusAI/glider"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "CompassJudger-2-7B-Instruct",
+     "org": "OpenCompass (Shanghai AI Lab)",
+     "kind": "neural-model",
+     "params": "7B (also 32B)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "A generalist judge model that can do pointwise and pairwise judging and also generate critiques; trained with verifiable-reward reinforcement learning on a Qwen2.5 base.",
+     "good_at": "Broad judging range in one model; Apache; GGUF conversions exist.",
+     "weak_at": "Limited English-language community discussion; 7B size.",
+     "people_say": "Low visibility outside the OpenCompass ecosystem; no threads found.",
+     "links": {
+      "hf": "https://huggingface.co/opencompass/CompassJudger-2-7B-Instruct"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Older open judges (JudgeLM, Skywork-Critic-Llama-3.1-8B, Patronus Lynx 8B)",
+     "org": "BAAI / Skywork / Patronus AI",
+     "kind": "neural-model",
+     "params": "7B-8B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "JudgeLM: not declared in HF metadata (LLaMA-derived); Skywork-Critic: 'other'; Lynx: CC-BY-NC-4.0",
+     "released": "2023-10",
+     "status": "superseded",
+     "does": "2023-24 judge models: JudgeLM-7B (BAAI) was an early fine-tuned judge, Skywork-Critic is a pairwise critic on Llama-3.1-8B, and Lynx detects hallucinations in RAG answers.",
+     "good_at": "Historical baselines; Lynx is aimed at RAG faithfulness.",
+     "weak_at": "Superseded by Selene/CompassJudger/Skywork-V2; Lynx non-commercial; JudgeLM licence unclear.",
+     "people_say": "Appear in older comparison tables; little current use.",
+     "links": {
+      "hf": "https://huggingface.co/BAAI/JudgeLM-7B-v1.0"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HHEM-2.1-Open (Vectara hallucination evaluation model)",
+     "org": "Vectara",
+     "kind": "neural-model",
+     "params": "0.11B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-10",
+     "status": "active",
+     "does": "A Flan-T5-base classifier that takes a source passage and a statement and returns a consistency score: does the passage support the statement? Unlimited context in version 2.1; the cross-lingual HHEM-2.3 is hosted only.",
+     "good_at": "Fast, tiny CPU check of RAG answers against retrieved text; the most downloaded hallucination checker on the Hub.",
+     "weak_at": "English only; checks support from the premise, not world truth; direction of the pair matters; trust_remote_code required.",
+     "people_say": "People mostly engage with HHEM through the Vectara hallucination leaderboard: a student asks whether it can score one model's summary against another's, others ask how to reproduce the leaderboard locally and add new models, and one asks for instance-level outputs to visualize in Zeno, calling the work \"fantastic\". The comments are mainly questions about use, with little detailed praise or criticism of the model itself.",
+     "links": {
+      "hf": "https://huggingface.co/vectara/hallucination_evaluation_model",
+      "repo": "https://github.com/vectara/hallucination-leaderboard"
+     },
+     "community_links": [
+      "https://github.com/vectara/hallucination-leaderboard/issues/89",
+      "https://github.com/vectara/hallucination-leaderboard/issues/127",
+      "https://github.com/vectara/hallucination-leaderboard/issues/6"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "MiniCheck (Flan-T5-Large, RoBERTa-Large, DeBERTa-v3-Large, Bespoke-MiniCheck-7B)",
+     "org": "UT Austin (Tang et al.) / Bespoke Labs",
+     "kind": "neural-model",
+     "params": "0.4B-7.7B",
+     "footprint_gb": 1.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT for the Flan-T5/RoBERTa/DeBERTa checkers; Bespoke-MiniCheck-7B licence not declared in HF metadata (check the card)",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "Fact-checking classifiers that verify whether a document supports a claim, trained on synthetic data so a small model approaches larger checkers. The Flan-T5-Large version is the most downloaded.",
+     "good_at": "Grounding checks and claim verification on CPU; handles multi-sentence claims.",
+     "weak_at": "Document-grounded only; no world knowledge; the 7B variant is not tiny.",
+     "people_say": "The only direct practitioner remark is from a Bespoke Labs team member, who says they trained a model to detect whether a claim is supported by a context and pitches it as useful for RAG. Separately, a developer of a streaming guardrail tool says they use a DeBERTa-based checker because it is cheaper and faster than calling a frontier LLM for each check and can run fully local. Both are self-promotional, and none of the comments are independent user reports.",
+     "links": {
+      "hf": "https://huggingface.co/lytang/MiniCheck-Flan-T5-Large",
+      "home": "https://huggingface.co/bespokelabs/Bespoke-MiniCheck-7B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42325209",
+      "https://news.ycombinator.com/item?id=47161699"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Qwen2.5-Math-PRM-7B",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "7B (also 72B)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Qwen licence (HF tag 'other'); check the licence file",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "A process reward model for math: it scores each reasoning step (separated by a special token) between 0 and 1 so errors can be caught mid-solution and best-of-n can pick better chains.",
+     "good_at": "Step-level checking of math solutions; by far the most downloaded PRM on the Hub.",
+     "weak_at": "Math only; requires remote code and exact step-separator formatting; not documented for other domains.",
+     "people_say": "Downloads are very high because it is a standard component in math-RL pipelines, but forum discussion is mostly about formatting pitfalls.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen2.5-Math-PRM-7B"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Skywork-o1-Open-PRM (1.5B, 7B)",
+     "org": "Skywork",
+     "kind": "neural-model",
+     "params": "1.5B, 7B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Skywork community licence (HF tag 'other')",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "Open step-level reward models for math and code reasoning on Qwen2.5-Math bases. The 1.5B version is among the smallest usable PRMs.",
+     "good_at": "A PRM small enough for a modest GPU or CPU.",
+     "weak_at": "Superseded by newer PRMs; custom licence.",
+     "people_say": "Still downloaded by people who need a tiny PRM; nothing recent in forums.",
+     "links": {
+      "hf": "https://huggingface.co/Skywork/Skywork-o1-Open-PRM-Qwen-2.5-1.5B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Newer process verifiers (ReasonFlux-PRM 1.5B/7B, ThinkPRM-1.5B, GenPRM-7B, Granite-3.3-8B-Math-PRM-v2)",
+     "org": "Gen-Verse / launch / GenPRM / IBM",
+     "kind": "neural-model",
+     "params": "1.5B-8B",
+     "footprint_gb": 3.6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (ReasonFlux-PRM, GenPRM); Apache-2.0 (ThinkPRM, Granite)",
+     "released": "2025-04",
+     "status": "active",
+     "does": "A second wave of PRMs. ThinkPRM and GenPRM verify each step by writing a chain-of-thought; ReasonFlux-PRM scores whole reasoning trajectories as well as steps; IBM's Granite 3.3 8B math PRM v2 (2026-01) is a maintained enterprise option.",
+     "good_at": "Smaller sizes (1.5B) with explicit verification; permissive licences.",
+     "weak_at": "Math-focused; little evidence they transfer to other domains; thin independent testing.",
+     "people_say": "Mostly discussed in papers and vendor comparison posts; there is little hands-on local feedback yet.",
+     "links": {
+      "hf": "https://huggingface.co/launch/ThinkPRM-1.5B",
+      "home": "https://huggingface.co/ibm-granite/granite-3.3-8b-math-prm-v2"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "general-verifier (TIGER-Lab) and Math-Verify",
+     "org": "TIGER-Lab (Waterloo) / Hugging Face",
+     "kind": "neural-model",
+     "params": "1.5B (verifier); n/a (Math-Verify)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (both)",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Two ways to check whether a model's final answer is right. general-verifier is a 1.5B model that outputs a verdict on whether an answer matches the reference. Math-Verify is a rule-based package that extracts answers and compares them symbolically with SymPy (no model).",
+     "good_at": "Reward signals for verifiable-answer RL; Math-Verify needs no GPU and is deterministic.",
+     "weak_at": "Math-Verify needs LaTeX-delimited answers and is asymmetric by design; general-verifier is a learned model and can be fooled.",
+     "people_say": "The comments are all GitHub issues about Math-Verify, and none cover general-verifier. Users running it in RL training and evaluation report install and import errors (a missing antlr_parser module), crashes during comparison such as AttributeErrors on SymPy objects, and unclear README instructions and normalization options. Some also report false positives, where verify returns True for answers that differ, such as very small values or equations with different solution sets.",
+     "links": {
+      "hf": "https://huggingface.co/TIGER-Lab/general-verifier",
+      "repo": "https://github.com/huggingface/Math-Verify"
+     },
+     "community_links": [
+      "https://github.com/huggingface/Math-Verify/issues/15",
+      "https://github.com/huggingface/Math-Verify/issues/24",
+      "https://github.com/huggingface/Math-Verify/pull/8",
+      "https://github.com/huggingface/Math-Verify/issues/30",
+      "https://github.com/huggingface/Math-Verify/issues/36",
+      "https://github.com/huggingface/Math-Verify/issues/14"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "OpenHands critic (4B)",
+     "org": "OpenHands (All Hands AI)",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 8.5,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2026-03",
+     "status": "active",
+     "does": "A Qwen3-4B classifier that reads a coding-agent trajectory and predicts behavioural rubric features and a task-success score, used to rank or filter agent runs.",
+     "good_at": "Scoring long coding-agent runs without calling a frontier judge; MIT licence.",
+     "weak_at": "Needs the OpenHands SDK for input formatting; full-length contexts need substantial memory; card gives no accuracy results; served through vLLM's classification task.",
+     "people_say": "Very new; the main discussion is the OpenHands announcement material, with little independent testing.",
+     "links": {
+      "hf": "https://huggingface.co/OpenHands/openhands-critic-4b-v1.0",
+      "repo": "https://github.com/OpenHands/OpenHands"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "ZTC-Judge (4B, 9B, 27B probes on Qwen3.5)",
+     "org": "FINAL-Bench / VIDRAFT",
+     "kind": "neural-model",
+     "params": "4B, 9B, 27B",
+     "footprint_gb": 9.5,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0 base model; probe files, code and tables are the authors' own assets",
+     "released": "2026-09",
+     "status": "active",
+     "does": "An answer verifier that attaches a small linear or RBF probe to the last hidden state of an unmodified Qwen3.5 model, scoring how likely a question-answer pair is correct from one forward pass with no generated tokens. The 4B and 9B sizes fit in 16 GB; the 27B does not.",
+     "good_at": "Very cheap scoring once the base model is loaded; ranks answers from any generator.",
+     "weak_at": "Weakest on safety and disaster content; scores are ranks, not probabilities; tied to one base-model revision; only measured on five domains; not a grounding checker.",
+     "people_say": "Too new for community threads; the card is unusually candid about what it should not be used for.",
+     "links": {
+      "hf": "https://huggingface.co/FINAL-Bench/ZTC-Judge-4B"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Pollux-4B-Judge (Russian)",
+     "org": "ai-forever (Sber)",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 8.5,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2026-04",
+     "status": "active",
+     "does": "A Qwen3-4B judge for Russian-language tasks from the POLLUX evaluation project: scores one criterion at a time from the instruction, answer and rubric and explains its score.",
+     "good_at": "One of few open judges built for Russian.",
+     "weak_at": "One criterion per run; Russian only; the card warns of errors and bias.",
+     "people_say": "Niche; limited discussion outside Russian-language communities.",
+     "links": {
+      "hf": "https://huggingface.co/ai-forever/Pollux-4B-Judge"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Plain small instruct models used as judges (Qwen3 / Qwen3.5 4B-8B, Gemma 4, gpt-oss-20b)",
+     "org": "various",
+     "kind": "neural-model",
+     "params": "4B-21B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 / Gemma terms (varies by base model)",
+     "released": "2025",
+     "status": "active",
+     "does": "Instead of a purpose-built judge, many teams prompt a general local model with a rubric. Dozens of small Qwen3.5-4B 'judge' fine-tunes appeared on the Hub in late 2026.",
+     "good_at": "Zero extra download if you already run the model; flexible rubrics.",
+     "weak_at": "Reliability: a practitioner who ran a local gpt-oss judge found it consistent across reruns but poorly correlated with human ratings, harsher than humans and confident when wrong.",
+     "people_say": "A widely shared write-up argues that stable answers do not prove accuracy and that judges must be validated against human labels with thresholds set beforehand.",
+     "links": {
+      "home": "https://dev.to/izdravkov/an-honest-look-at-llm-as-a-judge-23ej"
+     },
+     "community_links": [
+      "https://dev.to/izdravkov/an-honest-look-at-llm-as-a-judge-23ej"
+     ]
+    },
+    {
+     "name": "RewardBench (and RewardBench 2)",
+     "org": "Allen Institute for AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "stale",
+     "does": "The standard evaluation harness for reward models (sequence-classifier and generative). The public leaderboard is no longer maintained by its authors, though the code is still used to reproduce results.",
+     "good_at": "Reproducing a reward model's behaviour on a fixed suite; community PRs keep adding loaders.",
+     "weak_at": "No longer updates a leaderboard; per-item results files have had labelling errors.",
+     "people_say": "In October 2026 the lead maintainer said they are not maintaining the leaderboard any more, and an issue in the results dataset reports wrong ids in 179 of 188 per-item files.",
+     "links": {
+      "repo": "https://github.com/allenai/reward-bench"
+     },
+     "community_links": [
+      "https://github.com/allenai/reward-bench/issues/291",
+      "https://github.com/allenai/reward-bench/issues/273"
+     ]
+    },
+    {
+     "name": "TRL RewardTrainer and OpenRLHF",
+     "org": "Hugging Face / OpenRLHF community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "Standard open-source libraries for training your own reward model (Bradley-Terry) or using one inside PPO/GRPO loops. Both are heavily maintained.",
+     "good_at": "Training a small custom reward or judge model from your own preference pairs.",
+     "weak_at": "Training a 4B-8B RM still needs a good GPU; quality is dominated by data, not code.",
+     "people_say": "Both are the default recommendations when someone asks how to fine-tune their own judge; maintenance is active (commits within days).",
+     "links": {
+      "repo": "https://github.com/huggingface/trl",
+      "home": "https://github.com/OpenRLHF/OpenRLHF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Eval harnesses that accept a local judge (prometheus-eval, DeepEval, Ragas, Inspect AI)",
+     "org": "KAIST AI / Confident AI / Ragas / UK AISI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (prometheus-eval, DeepEval, Ragas); MIT (Inspect AI)",
+     "released": "2023",
+     "status": "active",
+     "does": "Frameworks that wrap judge prompts, metrics and datasets and can point at an OpenAI-compatible local endpoint, so you can swap in a local judge model.",
+     "good_at": "Reusing metric definitions instead of writing prompts from scratch.",
+     "weak_at": "Their default metrics were tuned on frontier judges; swapping in a 4B judge changes results.",
+     "people_say": "Widely adopted (tens of thousands of stars across DeepEval and Ragas); prometheus-eval itself has gone quiet since 2025.",
+     "links": {
+      "repo": "https://github.com/confident-ai/deepeval",
+      "home": "https://github.com/UKGovernmentBEIS/inspect_ai"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LettuceDetect (ModernBERT base and large)",
+     "org": "KRLabs",
+     "kind": "neural-model",
+     "params": "150M (base)",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "active",
+     "does": "A token-classification model that marks which spans of a RAG answer are unsupported by the retrieved context, using ModernBERT's long context.",
+     "good_at": "Span-level highlighting of hallucinated text, small enough for CPU.",
+     "weak_at": "English-focused; checks grounding in supplied context, not world truth.",
+     "people_say": "Commonly named next to HHEM and MiniCheck as a lightweight RAG hallucination checker.",
+     "links": {
+      "hf": "https://huggingface.co/KRLabsOrg/lettucedect-base-modernbert-en-v1",
+      "paper": "https://arxiv.org/abs/2502.17125"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    }
+   ],
+   "watch": [
+    "Hugging Face tags: text-classification + 'reward model'; text-ranking",
+    "Skywork, NiuTrans, OpenRubrics, InternLM, PKU-ONELab and Atla on the Hub",
+    "arXiv cs.CL searches for 'generative reward model' and 'LLM-as-a-judge'",
+    "r/LocalLLaMA and r/MachineLearning threads on judges",
+    "allenai/reward-bench issues for community model submissions"
+   ],
+   "gap": "Very few judges under 2B are trained on modern data; most are 4B-8B. There is no maintained neutral leaderboard for small judges now that RewardBench is unmaintained, and no good open judge trained specifically on agent or tool-use behaviour beyond the OpenHands critic."
+  },
+  {
+   "name": "Speculative-decoding drafters",
+   "does": "A small helper model (or extra heads on the main model) guesses several upcoming tokens and the big model checks them in one pass, so the same text comes out faster.",
+   "uses": [
+    "Faster generation on a single consumer GPU or Mac",
+    "Lower latency for local coding assistants",
+    "Serving more users per GPU",
+    "Squeezing speed out of MoE and dense models alike"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "In 2026 drafters moved from 'pick a small model from the same family' to purpose-trained heads that read the target's hidden states. llama.cpp now lists draft models, EAGLE-3, MTP, DFlash, DFlash2, DSpark and LiliCorr as separate --spec-type values, and the n-gram types for model-free drafting. Google ships official MTP 'assistant' drafters for every Gemma 4 size; Qwen3.5 and 3.6 ship MTP heads inside the model; z-lab's DFlash and DeepSeek-plus-PKU's DSpark (confidence-scheduled blocks) are block-style drafters that guess many tokens in parallel; EAGLE-3 remains the common drafter for vLLM and SGLang servers. Community experience is mixed on consumer hardware: users report net slowdowns on 12 GB cards with hybrid (Gated DeltaNet) Qwen3.5 targets, on Intel Arc, and on a 3090 with a Qwen3.6 MoE, while dense targets and Apple silicon tend to gain. Open bugs include greedy output diverging from vanilla on quantised targets. The best results quoted by vendors were measured on data-centre GPUs, so treat speed-up claims as upper bounds and measure on your own card. Targets of 27B and above (Qwen3.8-27B DFlash2/DSpark/EAGLE-4 drafters) now dominate Hub downloads but sit at or beyond the 16 GB limit, so they are left out below.",
+   "entries": [
+    {
+     "name": "Gemma 4 assistant drafters (E2B, E4B, 12B, 26B-A4B; MTP)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "78M (E2B/E4B) to 420M (12B, 26B-A4B)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Official multi-token-prediction drafters paired with each Gemma 4 instruct model; the target verifies their guesses so the output is unchanged. Footprint shown is the E2B target at 4-bit plus drafter; the 26B-A4B needs roughly 16 GB for target alone and a 31B drafter exists but does not fit.",
+     "good_at": "Official, Apache-licensed, tiny; works in transformers via assistant_model and in llama.cpp via draft-mtp; community GGUF and MLX conversions exist.",
+     "weak_at": "In llama.cpp the author of the MTP port saw no speed-up for the MoE model on his system while the dense model sped up a lot; users report slowdowns on Intel Arc, dual-GPU rigs and some NVIDIA setups; E2B/E4B support came later than the big sizes.",
+     "people_say": "Reports are split: dense 31B owners are happy, MoE and multi-GPU owners often see no gain or a loss, and an Intel Arc A770 user filed a net-loss report for the 26B-A4B drafter.",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-4-E4B-it-assistant",
+      "repo": "https://github.com/ggml-org/llama.cpp/pull/23398"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/llama.cpp/pull/23398",
+      "https://github.com/ggml-org/llama.cpp/issues/32324"
+     ]
+    },
+    {
+     "name": "Qwen3.5 / Qwen3.6 built-in MTP heads (Unsloth MTP GGUFs)",
+     "org": "Alibaba Qwen / Unsloth",
+     "kind": "neural-model",
+     "params": "4B, 9B (and larger) with heads included",
+     "footprint_gb": 3.3,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Qwen3.5 and 3.6 models are trained with multi-token-prediction heads, so they can draft for themselves with no second model. Unsloth publishes MTP-enabled GGUFs; run with --spec-type draft-mtp. The 4B Q4 file is about 3 GB.",
+     "good_at": "No extra model to download or keep in sync; same weights serve both roles.",
+     "weak_at": "Needs a llama.cpp build with the MTP code; the card says MTP did not yet work with parallel slots or with the vision projector; speed-ups are workload and hardware dependent.",
+     "people_say": "Very popular (the 9B and 4B MTP GGUFs have six-figure downloads) but a long-running llama.cpp issue shows greedy output can differ from the non-speculative run on quantised targets.",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3.5-4B-MTP-GGUF",
+      "repo": "https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/llama.cpp/issues/25618"
+     ]
+    },
+    {
+     "name": "DFlash drafters (Qwen3.5-4B/9B, Qwen3-4B/8B, Llama-3.1-8B, Ornith-1.5-9B)",
+     "org": "z-lab (with Modal) and community",
+     "kind": "neural-model",
+     "params": "0.5B-1.3B drafters",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0 (Qwen3.5 drafts); MIT (Qwen3, Llama, Ornith drafts)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A block-diffusion drafter: instead of one token at a time it fills a whole block of tokens in a single pass, conditioned on the target's hidden states, and the target verifies the block. The Qwen3.5-4B draft is 0.6B; repo includes an MLX backend and llama.cpp, vLLM and SGLang servers support it in varying degrees.",
+     "good_at": "Large gains reported at low concurrency (single user) on code and math, with a lossless guarantee when sampling is greedy.",
+     "weak_at": "Each draft is trained for one target; best numbers use Blackwell-class GPUs and specific SGLang builds; gains shrink at higher concurrency.",
+     "people_say": "Hacker News threads on DFlash 2 mention good decode speeds on a DGX Spark and caution that with probabilistic sampling you get different trajectories even though the distribution is the same.",
+     "links": {
+      "hf": "https://huggingface.co/z-lab/Qwen3.5-4B-DFlash",
+      "repo": "https://github.com/z-lab/dflash",
+      "paper": "https://arxiv.org/abs/2602.06036"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49366792"
+     ]
+    },
+    {
+     "name": "DFlash 2 drafters (Qwen3-8B speculator and 27B-class family)",
+     "org": "inco.ai / z-lab / Red Hat",
+     "kind": "neural-model",
+     "params": "about 1.2B drafter for the 8B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "DFlash plus a local convolution and a candidate selector on each block, with optional truncation by selector confidence and probabilistic sampling. The 27B and 35B-A3B DFlash2 drafters dominate downloads, but only the smaller Red Hat Qwen3-8B speculator fits a 16 GB budget.",
+     "good_at": "Parallel drafting with a quality selector; supported in vLLM and llama.cpp (draft-dflash2).",
+     "weak_at": "The 8B drafter has far less community testing than the 27B ones; Metal and CPU prompt-processing regressions have been reported on recent llama.cpp builds.",
+     "people_say": "Launch thread comments focus on the 27B drafter (running on a DGX Spark, quantisation compatibility) rather than small targets.",
+     "links": {
+      "hf": "https://huggingface.co/RedHatAI/Qwen3-8B-speculator.dflash2",
+      "home": "https://inco.ai/blog/dflash2/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49366792"
+     ]
+    },
+    {
+     "name": "DSpark drafters (MiniCPM5-2B, MiniCPM-V-4.7-1B and DeepSpec)",
+     "org": "DeepSeek + Peking University; OpenBMB",
+     "kind": "neural-model",
+     "params": "0.2B-0.3B drafters",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (OpenBMB drafts); MIT (DeepSpec code)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "DSpark is DFlash plus a small Markov head that conditions each drafted token on the previous one and a confidence head that decides how long a block to submit. OpenBMB publishes DSpark drafts for MiniCPM5-2B and MiniCPM-V-4.7-1B; the method comes from DeepSeek's paper and the DeepSpec training repository.",
+     "good_at": "Tiny drafts (about 0.3B) with high accepted length on math and code; DeepSpec lets you train your own.",
+     "weak_at": "llama.cpp currently supports only Qwen3 backbones for its DSpark path (Gemma 4 planned); speed-ups are greater under greedy decoding than under temperature sampling.",
+     "people_say": "The DSpark paper thread on Hacker News drew nearly 800 points; commenters note DeepSeek says it replaced MTP-1 in production within weeks, and predict many small task-specific drafters.",
+     "links": {
+      "hf": "https://huggingface.co/openbmb/MiniCPM5-2B-DSpark",
+      "repo": "https://github.com/deepseek-ai/DeepSpec",
+      "paper": "https://www.alphaxiv.org/abs/2607.05147"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48696585",
+      "https://github.com/ggml-org/llama.cpp/issues/25618"
+     ]
+    },
+    {
+     "name": "LFM2.5 DSpark sidecars (1.2B, 2.6B, 8B-A1B, 24B-A2B)",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "0.3B-0.7B drafters",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu",
+      "amd"
+     ],
+     "licence": "LFM Open License v1.0 (commercial use restricted by company size)",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Standalone GGUF drafter files (5 attention layers) for Liquid's own models, run with llama-server -md ... --spec-type draft-dspark. The 2.6B sidecar is 664 MB in F16 and 191 MB at Q4_K_M; sub-4-bit quantisation of the draft hurts. Footprint shown is the 1.2B target plus sidecar.",
+     "good_at": "Official llama.cpp-ready files for a family that already runs well on phones and laptops.",
+     "weak_at": "Only works with the matching LFM2.5 target; licence has a revenue threshold; Liquid's headline speed-up was measured on B300 with SGLang.",
+     "people_say": "Moderate download counts for the small sidecars; third-party repackagers have mirrored them. No hands-on speed reports from consumer hardware found.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM2.5-2.6B-DSpark-GGUF"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "EAGLE-3 drafters (SafeAILab reference, Red Hat speculators, AngelSlim, SpecForge)",
+     "org": "SafeAILab (Peking/Waterloo), Red Hat, Tencent AngelSlim, LMSYS",
+     "kind": "neural-model",
+     "params": "0.2B-1B drafters",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 for the Red Hat and Llama-3.1 drafts; AngelSlim drafts declare no licence in metadata; the EAGLE repository licence is unstated (GitHub reports none)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "A one-layer transformer that reads the target model's hidden states to draft tokens. Drafts exist for Qwen3-1.7B/4B/8B, Llama-3.1-8B, gpt-oss-20b and Gemma 4; supported in vLLM, SGLang and llama.cpp (draft-eagle3).",
+     "good_at": "Broadest set of ready-made drafts and tooling; higher acceptance than a standalone small model of the same size.",
+     "weak_at": "Must match the exact target and tokenizer; llama.cpp needs conversion with --target-model-dir; the repo licence is unclear; DFlash and DSpark are now ahead on reported speed.",
+     "people_say": "Still the 'default' drafter in serving stacks, but fresh interest has moved to DFlash/DSpark; an EAGLE-4 release (Qwen3.8-27B only) was announced on Hacker News in October.",
+     "links": {
+      "hf": "https://huggingface.co/RedHatAI/Qwen3-8B-speculator.eagle3",
+      "repo": "https://github.com/SafeAILab/EAGLE"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50184118"
+     ]
+    },
+    {
+     "name": "PARD and PARD2 drafters (Qwen3-0.6B, Llama-3.2-1B, PARD2-Qwen3-8B)",
+     "org": "AMD",
+     "kind": "neural-model",
+     "params": "0.5B-1.5B drafters",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Parallel draft models that guess a block of tokens at once; the original PARD drafters are target-independent, so one draft can serve a whole model family, and PARD2 adds a mode that uses the target's features. Serves through vLLM and SGLang.",
+     "good_at": "One small draft per family instead of one per target; MIT licence.",
+     "weak_at": "No llama.cpp path mentioned on the cards; AMD-centred documentation; smaller community than EAGLE.",
+     "people_say": "The comments are GitHub issues from people trying to train or adopt PARD, and they are generally appreciative of the work. They mostly ask practical questions: which hyperparameters to use for Qwen3-0.6B, how to train a draft when no small in-family model exists, why long-sequence training on 8xH100 is CPU-bound, and when vLLM integration will arrive and how it compares with EAGLE-3.",
+     "links": {
+      "hf": "https://huggingface.co/amd/PARD-Qwen3-0.6B",
+      "repo": "https://github.com/AMD-AGI/PARD"
+     },
+     "community_links": [
+      "https://github.com/AMD-AGI/PARD/issues/8",
+      "https://github.com/AMD-AGI/PARD/issues/6",
+      "https://github.com/AMD-AGI/PARD/issues/2",
+      "https://github.com/AMD-AGI/PARD/issues/1"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Same-family small draft models (Qwen3-0.6B for Qwen3, Qwen3.5-0.8B for Qwen3.5, Llama-3.2-1B for Llama-3.1-8B)",
+     "org": "Alibaba / Meta",
+     "kind": "neural-model",
+     "params": "0.6B-1B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (Qwen); Llama community licence (Llama)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "The classic draft approach: a small model with the same tokenizer proposes tokens for the big one (llama.cpp -md / --spec-draft-model).",
+     "good_at": "Works with any runtime, no training needed, any family that ships a small sibling.",
+     "weak_at": "On hybrid Gated-DeltaNet targets like Qwen3.5 llama.cpp has to checkpoint state every step, and users measured 2x or worse slowdowns even at 56% acceptance; a 3090 owner found no net gain for Qwen3.6-35B-A3B.",
+     "people_say": "A November 2026 llama.cpp issue shows Qwen3.5-4B with a 0.8B draft running at about 0.4x speed on RTX 4070 and 3070 cards while a non-hybrid Qwen3 pair only lost 10-18%; a separate Hacker News post found no speed-up on an RTX 3090 across 19 configurations.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+      "repo": "https://github.com/ggml-org/llama.cpp"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/llama.cpp/issues/32776",
+      "https://news.ycombinator.com/item?id=47843553"
+     ]
+    },
+    {
+     "name": "Mistral-Small-3.1-DRAFT-0.5B (vocab-transplanted draft)",
+     "org": "alamios (community)",
+     "kind": "neural-model",
+     "params": "0.5B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "stale",
+     "does": "A Qwen2.5-0.5B-derived model whose vocabulary was transplanted to match Mistral Small 3.1 so it can draft for it, since Mistral ships no small sibling. The pattern was popular for 24B-class targets.",
+     "good_at": "Gives families without a small sibling a draft; GGUF available.",
+     "weak_at": "Unofficial; unmaintained since 2025; 24B targets are at the edge of 16 GB.",
+     "people_say": "Frequently recommended on r/LocalLLaMA in 2025 as the way to speed up Mistral Small; the technique is now less needed with MTP and EAGLE drafts.",
+     "links": {
+      "hf": "https://huggingface.co/alamios/Mistral-Small-3.1-DRAFT-0.5B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Medusa and Lookahead decoding",
+     "org": "Princeton/Together (Medusa), UCSD Hao AI Lab (Lookahead)",
+     "kind": "neural-model",
+     "params": "extra heads / no extra model",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-09",
+     "status": "superseded",
+     "does": "Early speculative methods: Medusa adds several extra decoding heads to the target; Lookahead decoding generates and verifies n-grams in parallel with no extra model.",
+     "good_at": "Historical baseline; simple to understand.",
+     "weak_at": "Repositories last updated 2024-25; superseded by EAGLE-3, MTP, DFlash and DSpark; few current models ship Medusa heads.",
+     "people_say": "Remembered as stepping stones; current discussion has moved on.",
+     "links": {
+      "repo": "https://github.com/FasterDecoding/Medusa",
+      "home": "https://github.com/hao-ai-lab/LookaheadDecoding"
+     },
+     "community_links": []
+    },
+    {
+     "name": "llama.cpp speculative decoding (llama-server --spec-type)",
+     "org": "ggml-org",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "The runtime most local users use for drafting: supports draft models, EAGLE-3, MTP, DFlash, DFlash2, DSpark, LiliCorr and several n-gram modes, printing acceptance statistics per request.",
+     "good_at": "One server for all the drafter families; clamps draft length to the draft's trained block size; probabilistic draft sampling now supported.",
+     "weak_at": "Moving target: flag names changed in May 2026; greedy outputs can diverge from vanilla on quantised targets; many open performance bugs by backend.",
+     "people_say": "Issue tracker shows steady reports of net-negative speed on particular backends and model types, alongside rapid fixes.",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.cpp",
+      "home": "https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/llama.cpp/issues/25618",
+      "https://github.com/ggml-org/llama.cpp/issues/32776"
+     ]
+    },
+    {
+     "name": "mlx-lm speculative decoding",
+     "org": "Apple MLX team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "The Apple-silicon runtime's draft-model option (draft_model and num_draft_tokens); DFlash's own repo adds an MLX backend for Qwen DFlash drafts.",
+     "good_at": "Native Mac path with simple same-tokenizer draft models.",
+     "weak_at": "Fewer drafter types than llama.cpp or vLLM; gains depend on memory bandwidth.",
+     "people_say": "Contributors added native multi-token-prediction speculative decoding for Qwen3.5 checkpoints, so no separate draft model is needed.",
+     "links": {
+      "repo": "https://github.com/ml-explore/mlx-lm"
+     },
+     "community_links": [
+      "https://github.com/ml-explore/mlx-lm/pull/990"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Drafter training toolkits (vLLM speculators, SpecForge, DeepSpec, AngelSlim)",
+     "org": "Red Hat / LMSYS / DeepSeek / Tencent",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (speculators); MIT (SpecForge, DeepSpec); AngelSlim reports no clear licence",
+     "released": "2025",
+     "status": "active",
+     "does": "Libraries to train and package EAGLE-3, DFlash, DSpark and related drafters for a model of your own.",
+     "good_at": "Lets a team make a drafter for a fine-tune; most published drafts came from these.",
+     "weak_at": "Training needs data-centre GPUs and target-model generations as data.",
+     "people_say": "Active repositories with commits within days; adoption mainly by serving teams rather than hobbyists.",
+     "links": {
+      "repo": "https://github.com/vllm-project/speculators",
+      "home": "https://github.com/sgl-project/SpecForge"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "ggml-org/llama.cpp docs/speculative.md and issues labelled speculative",
+    "z-lab, RedHatAI, LiquidAI, openbmb, google (gemma-4-*-assistant) orgs on Hugging Face",
+    "r/LocalLLaMA drafter threads (Reddit not reachable in this research)",
+    "vLLM and SGLang release notes",
+    "arXiv speculative-decoding listings (DSpark follow-ups: TreeSpark, PCTree)"
+   ],
+   "gap": "Almost no drafter exists for non-Qwen, non-Gemma, non-Liquid families at 7-14B except EAGLE-3 conversions; llama.cpp's DSpark path supports Qwen3 backbones only; independent speed measurements on 8-16 GB consumer GPUs are rare and mixed."
+  },
+  {
+   "name": "Memory extraction and query expansion",
+   "does": "Turn conversations or documents into small durable facts an agent can store and later recall, and turn a short search request into several better search queries.",
+   "uses": [
+    "Personal-assistant and coding-agent long-term memory",
+    "Local hybrid search over notes and docs (keyword plus vector)",
+    "Entity and relation extraction for knowledge-graph memory",
+    "Deduplicating and consolidating stored memories",
+    "Conversational query rewriting for RAG"
+   ],
+   "maturity": "early",
+   "state_of_play": "Two jobs share this category. Query expansion has a clear small-model recipe: a 1.7B model such as qmd-query-expansion emits keyword, semantic and 'hypothetical document' lines that feed BM25 and vector search; classic methods (RM3/Rocchio, doc2query) still work and cost nothing. Memory extraction is much less settled. Frameworks (mem0, Graphiti, Cognee, Letta, Hindsight, MemOS, OpenViking) all depend on an LLM deciding what to store; practitioner audits show that with default prompts a 2B local model produced mostly junk and a frontier model fared little better, because extraction prompts that are too permissive store everything, including system prompts and task state. The new trend is trained 'memory writer' models: tencent's Hy-Memory-30B-A3B, MemTensor's MemT-1.0 family (latent memory on a 36B MoE), Hindsight's 0.8B decision model, a 4B memory-extraction LoRA, and the 4B mem-agent that reads and edits a markdown vault. Only Hindsight's, mem-agent and the 4B LoRA fit comfortably in a laptop; the MoE writers fit in 16 GB only at roughly 3-bit. Small general extractors (GLiNER2.5, LFM2-Extract, NuExtract) handle structured fact capture well on CPU but do not decide what is worth remembering.",
+   "entries": [
+    {
+     "name": "qmd-query-expansion-1.7B",
+     "org": "tobi (QMD author)",
+     "kind": "neural-model",
+     "params": "1.7B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A Qwen3-1.7B fine-tune (SFT then GRPO on about 1,000 examples) that turns a query into typed lines: lex: for keyword search, vec: for vector search, hyde: for a hypothetical answer passage. Q4_K_M GGUF is about 1.3 GB.",
+     "good_at": "Fast local query expansion for hybrid search; small enough to run beside an embedding model and reranker; the most downloaded query-expansion model by far.",
+     "weak_at": "Open issues in qmd report truncated lex: lines that lose the key term, English-only output for Chinese or Japanese queries, and long expansions that dominate CPU latency; training rewards were rule-based and scored on only 31 queries.",
+     "people_say": "Users of the tool keep filing issues about lex: truncation and CJK handling; maintainers are open to configurable token budgets. The hype comes with the tool, not the model alone.",
+     "links": {
+      "hf": "https://huggingface.co/tobil/qmd-query-expansion-1.7B-gguf",
+      "repo": "https://github.com/tobi/qmd"
+     },
+     "community_links": [
+      "https://github.com/tobi/qmd/issues/909",
+      "https://github.com/tobi/qmd/issues/1112"
+     ]
+    },
+    {
+     "name": "QMD (local hybrid search CLI and MCP server)",
+     "org": "tobi (Tobias Lutke)",
+     "kind": "tool-app",
+     "params": "n/a (uses 0.3B embedder, 0.6B reranker, 1.7B expander)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A command-line search engine for notes and docs that combines BM25, vector search, LLM query expansion and reranking with GGUF models via node-llama-cpp; defaults are embeddinggemma-300M, Qwen3-Reranker-0.6B and the expansion model; also an MCP server and an SDK.",
+     "good_at": "All-local pipeline in about 2 GB of models; fuses expanded queries with reciprocal-rank fusion.",
+     "weak_at": "CPU reranking is slow; changing the embedding model forces a full re-embed; HTTP endpoints are unauthenticated by default.",
+     "people_say": "Very popular with people who want local notes search for coding agents (about 32k stars); open issues are mainly about expansion quality for non-English queries.",
+     "links": {
+      "repo": "https://github.com/tobi/qmd"
+     },
+     "community_links": [
+      "https://github.com/tobi/qmd/issues/909"
+     ]
+    },
+    {
+     "name": "qmd expansion variants (Qwen3.5-2B, Japanese, Russian, LFM2.5-1.2B, Granite-1B MLX)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "1B-2B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 / MIT for most; the LFM2.5 variant uses the LFM licence ('other')",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Re-trainings of the qmd recipe on other bases and languages, aimed at the languages the default model handles badly.",
+     "good_at": "Fills the CJK and Russian gap that qmd issues complain about.",
+     "weak_at": "Single-author projects with no evaluation beyond the authors' own tests.",
+     "people_say": "Evidence of demand for non-English expansion, matching open qmd issues; no independent reviews.",
+     "links": {
+      "hf": "https://huggingface.co/adsholoko/qmd-query-expansion-ja"
+     },
+     "community_links": [
+      "https://github.com/tobi/qmd/issues/909"
+     ]
+    },
+    {
+     "name": "Query-expansion-Qwen2.5 (3B, 7B) GGUF",
+     "org": "s-emanuilov",
+     "kind": "neural-model",
+     "params": "3B, 7B",
+     "footprint_gb": 2.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "stale",
+     "does": "Qwen2.5 fine-tunes that rewrite a query into several search-engine style variants.",
+     "good_at": "Simple output; GGUF ready.",
+     "weak_at": "Superseded by newer 1.7B expanders; no updates since early 2025.",
+     "people_say": "Low usage; no community threads found.",
+     "links": {
+      "hf": "https://huggingface.co/s-emanuilov/query-expansion-Qwen2.5-3B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ConvSearch-R1 query rewriters (Qwen2.5-3B, Llama-3.2-3B)",
+     "org": "BeastyZ (academic)",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 2.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "stale",
+     "does": "Conversational query rewriters trained with reinforcement learning so a follow-up question ('and what about the second one?') becomes a standalone search query.",
+     "good_at": "Resolving references in multi-turn chats before retrieval.",
+     "weak_at": "Research checkpoints on two datasets; not packaged for general use.",
+     "people_say": "Seen in papers; no practitioner threads found.",
+     "links": {
+      "hf": "https://huggingface.co/BeastyZ/Qwen2.5-3B-ConvSearch-R1-QReCC"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Search-R1 and ZeroSearch (3B, 7B)",
+     "org": "UIUC / Alibaba-NLP",
+     "kind": "neural-model",
+     "params": "3B, 7B",
+     "footprint_gb": 2.2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "ZeroSearch cards: Apache-2.0; Search-R1 cards declare none in metadata",
+     "released": "2025-03",
+     "status": "stale",
+     "does": "Small models trained with RL to write their own search queries step by step while reasoning (Search-R1), or against a simulated search engine (ZeroSearch).",
+     "good_at": "Learns multi-step query reformulation rather than one-shot expansion.",
+     "weak_at": "Research code tied to specific QA datasets; no maintained local packaging.",
+     "people_say": "Widely cited in agentic-search papers; hobbyists rarely run them.",
+     "links": {
+      "hf": "https://huggingface.co/PeterJinGo/SearchR1-nq_hotpotqa_train-qwen2.5-3b-em-grpo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RM3 / Rocchio pseudo-relevance feedback (Pyserini, Anserini)",
+     "org": "Waterloo (Castorini)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "Classical query expansion: take the top results of a first search and add their most telling terms to the query. Implemented in the Pyserini and Anserini toolkits.",
+     "good_at": "No model at all; deterministic and fast; still a strong baseline for BM25.",
+     "weak_at": "Needs a decent first-pass result list; can drift on short, ambiguous queries.",
+     "people_say": "A standard baseline that neural expanders are still compared against; both toolkits are actively maintained.",
+     "links": {
+      "repo": "https://github.com/castorini/pyserini",
+      "home": "https://github.com/castorini/anserini"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "doc2query-T5 / docTTTTTquery (document expansion)",
+     "org": "Waterloo / UCL",
+     "kind": "neural-model",
+     "params": "0.06B-0.22B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "A T5 model that predicts queries a passage could answer, which are appended to the passage before indexing. Expands documents rather than queries but solves the same vocabulary-mismatch problem.",
+     "good_at": "Runs once at index time on CPU; boosts keyword search recall.",
+     "weak_at": "Index grows; model and repo not updated since 2022-2023.",
+     "people_say": "Classic technique; modern guides often swap it for LLM-generated questions.",
+     "links": {
+      "hf": "https://huggingface.co/doc2query/msmarco-t5-base-v1",
+      "repo": "https://github.com/castorini/docTTTTTquery"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hy-Memory-30B-A3B",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "30B total, about 3B active",
+     "footprint_gb": 15,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A 'long-term-memory writer' model: it handles the write path of memory frameworks, deciding what facts to keep, how to represent them and how to update existing memories, and can stand in for the general LLM in mem0, MemOS and Tencent's own framework. Fits 16 GB only at about 3-bit quantisation.",
+     "good_at": "Purpose-trained extraction into JSON; MoE with 3B active parameters means decent speed once loaded.",
+     "weak_at": "At the edge of the 16 GB budget; needs a memory framework around it; reported results use small benchmark subsamples; not a chat model.",
+     "people_say": "Over 300 likes within weeks and community GGUFs; real-world memory quality reports not yet found.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hy-Memory-30B-A3B"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "qwen3.5-4b-memory-v2 (ZeroMem)",
+     "org": "IMLIULIAN (community)",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 2.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A LoRA fine-tune of Qwen3.5-4B that extracts atomic facts as strict JSON with evidence ids and audits candidate facts against source passages (pass / revise / drop / hold). Pairs with ZeroMem, a local SQLite-FTS5 memory engine. Q4_K_M is 2.7 GB.",
+     "good_at": "A two-step extract-then-audit design aimed at the junk-memory problem; runs in Ollama or llama.cpp.",
+     "weak_at": "Narrow, author-run tests; no released training data or scripts; Q4 weaker than Q8 on rejecting bad candidates.",
+     "people_say": "Very new; only the author's benchmark exists.",
+     "links": {
+      "hf": "https://huggingface.co/IMLIULIAN/qwen3.5-4b-memory-v2"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "mem-agent (4B)",
+     "org": "Dria (driaforall)",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 2.7,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "not stated on the model card",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "A Qwen3-4B-Thinking fine-tune trained with GSPO to read, update and query an Obsidian-style markdown vault through Python tools, as an MCP server a bigger model can call. Also asks for clarification when a query conflicts with stored notes.",
+     "good_at": "Memory as plain markdown files you can read and edit; GGUF and MLX builds.",
+     "weak_at": "Strict link format; weak on clarification questions per its own benchmark; licence not stated.",
+     "people_say": "Nearly 100 likes; the idea of a small local memory-keeper behind an MCP server is the draw.",
+     "links": {
+      "hf": "https://huggingface.co/driaforall/mem-agent"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Hindsight (agent memory system) and hs-decide-1-flash",
+     "org": "Vectorize (hindsight.ai)",
+     "kind": "neural-model",
+     "params": "0.8B decision model",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (hs-decide); MIT (Hindsight code)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "hs-decide-1-flash is a 0.8B Qwen3.5-based model that answers small memory decisions (is this new, does it matter, is the evidence enough) as typed probabilities in one forward pass; it runs at recall pruning, deduplication, consolidation and reflection steps inside the Hindsight memory system.",
+     "good_at": "Replaces many small LLM calls with one cheap one; serve on vLLM, MLX or Transformers.",
+     "weak_at": "Off by default in open-source Hindsight 1.2; on the cheapest LLMs its own cost can raise the total; reflect quality dips for some LLMs.",
+     "people_say": "Hindsight itself is one of the most-starred agent-memory projects (about 64k stars); the decision-model release was announced on Hacker News with little discussion.",
+     "links": {
+      "hf": "https://huggingface.co/hindsight-ai/hs-decide-1-flash",
+      "repo": "https://github.com/hindsightai/hindsight",
+      "home": "https://hindsight.ai/oss/blog/2026/11/03/hindsight-models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50354353"
+     ]
+    },
+    {
+     "name": "hs-embed-1, hs-rerank-1 and hs-date-1",
+     "org": "Vectorize (hindsight.ai)",
+     "kind": "neural-model",
+     "params": "112M embedder, 114M reranker, 5M date model",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-10",
+     "status": "active",
+     "does": "CPU-class retrieval parts for Hindsight: a 384-dimension embedder, a reranker on mmBERT-small, and a tiny model for dates. int8 ONNX exports run through Text Embeddings Inference.",
+     "good_at": "No GPU needed; eight languages; MIT.",
+     "weak_at": "Switching the embedder means re-embedding every stored memory.",
+     "people_say": "Users who've adopted it swapped it in for older defaults. One self-hoster moved from ms-marco-MiniLM to hs-rerank-1 behind Text Embeddings Inference and staged hs-embed-1 for a re-embed, noting that the two models are small, at roughly 300 MiB each. A reranker-tracking project flagged hs-rerank-1 for heavy download uptake shortly after release, but cautioned that the count may include Hindsight's own installs. One llama.cpp bug report says the GGUF-converted reranker gave nondeterministic, wrong scores on a Vulkan GPU, while the CPU backend was deterministic and matched the TEI reference.",
+     "links": {
+      "hf": "https://huggingface.co/hindsight-ai/hs-rerank-1"
+     },
+     "community_links": [
+      "https://github.com/salekseev/stacks/pull/246",
+      "https://github.com/sheephess9527/reranker.uk/pull/66",
+      "https://github.com/ggml-org/llama.cpp/issues/33338"
+     ],
+     "voices_by": "claude-sonnet-5-5/57da5452",
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "MemT-1.0 (Nano, Flash, Pro; and Strata GGUF)",
+     "org": "MemTensor (Baidu Agent Memory for the GGUF)",
+     "kind": "neural-model",
+     "params": "36B total / 3B active (Nano)",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (Nano); MIT (Flash); 'other' (Pro)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Models with a native memory block that stores conversation in a small latent state rather than text. Nano is a fine-tune of Qwen3.6-35B-A3B; the Q8 GGUF is 37 GB. Memory features need custom code (the Strata fork), not stock llama.cpp. Listed for completeness: at about 20 GB it does not fit the 16 GB budget.",
+     "good_at": "Concept of memory that persists without the transcript.",
+     "weak_at": "Too large for the 16 GB limit; custom runtime; textual memory systems still lead on long histories according to the card.",
+     "people_say": "High like counts (200+ for Nano) but only a few thousand downloads and no local-use reports found.",
+     "links": {
+      "hf": "https://huggingface.co/MemTensor/MemT-1.0-Nano"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GLiNER2.5 (small 74M, base 194M, multi) and GLiNER",
+     "org": "Fastino AI / urchade",
+     "kind": "neural-model",
+     "params": "74M-194M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Schema-driven extraction on a DeBERTa encoder: you name the entity types, relations, classes or record fields and it returns matching spans, joint relations and structured records, on CPU. A multilingual sibling exists.",
+     "good_at": "Entity and relation capture for memory graphs with no GPU; hundreds of thousands of downloads.",
+     "weak_at": "English-only base checkpoint; decides what is mentioned, not what is worth remembering; long inputs are truncated.",
+     "people_say": "The comments are mostly GitHub issues and PRs from people trying to use GLiNER2 in practice. They ask about multilingual support (e.g. Danish and Scandinavian text), aspect-level sentiment extraction, and how long an input it can handle. One user reports GLiNER2 not using the GPU and being much slower than GLiNER v1 (about 1s vs 30-50ms), and contributors are working on multi-GPU training and a faster, lighter import path for vLLM serving.",
+     "links": {
+      "hf": "https://huggingface.co/fastino/gliner2.5-base-v1",
+      "repo": "https://github.com/fastino-ai/GLiNER2"
+     },
+     "community_links": [
+      "https://github.com/fastino-ai/GLiNER2/issues/17",
+      "https://github.com/fastino-ai/GLiNER2/issues/6",
+      "https://github.com/fastino-ai/GLiNER2/issues/11",
+      "https://github.com/fastino-ai/GLiNER2/issues/42",
+      "https://github.com/fastino-ai/GLiNER2/pull/55",
+      "https://github.com/fastino-ai/GLiNER2/pull/144"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "LFM2-350M-Extract and LFM2-1.2B-Extract",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "0.35B, 1.2B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "amd"
+     ],
+     "licence": "LFM Open License v1.0 (commercial use limited by company revenue)",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Tiny models that turn unstructured text into JSON, XML or YAML to a schema you give; multilingual. Vision versions (LFM2.5-VL-450M/1.6B-Extract) exist for documents.",
+     "good_at": "Schema-following extraction on a phone-class CPU; GGUF builds with 90k+ downloads.",
+     "weak_at": "Single-turn only; synthetic training data; the licence has a revenue threshold.",
+     "people_say": "The GGUF of the 350M model is the most downloaded of the family; the tracker pattern shows it is used as a building block rather than discussed.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM2-350M-Extract"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "NuExtract (tiny 0.5B, NuExtract3 4.5B)",
+     "org": "NuMind",
+     "kind": "neural-model",
+     "params": "0.46B, 4.5B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (tiny); Apache-2.0 (NuExtract3)",
+     "released": "2024-05",
+     "status": "active",
+     "does": "Template-driven structured extraction: give a JSON template, get filled JSON; NuExtract3 adds image input.",
+     "good_at": "Reliable JSON fill from messy text; permissive licences.",
+     "weak_at": "Extraction only, not memory selection.",
+     "people_say": "One user reports using NuExtract to locally OCR bank statements with no fixed layout, finding it far better than Tesseract or a generic vision model and running fine on a single RTX 4090, though NuMind's hosted API is said to cost roughly a third as much. NuMind's CEO says the models are meant to be fine-tuned on your own input-to-output examples to be really useful.",
+     "links": {
+      "hf": "https://huggingface.co/numind/NuExtract3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49290410",
+      "https://news.ycombinator.com/item?id=40884554"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Triple extractors for graph memory (Triplex, REBEL, ReLiK)",
+     "org": "SciPhi / Babelscape / Sapienza NLP",
+     "kind": "neural-model",
+     "params": "0.4B-3.8B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 for Triplex and REBEL (non-commercial); ReLiK Apache-2.0",
+     "released": "2022-03",
+     "status": "stale",
+     "does": "Models that turn text into subject-relation-object triples to feed a knowledge graph; Triplex (Phi-3 based) was built to make graph-RAG extraction cheap.",
+     "good_at": "Cheap triple extraction for graph memory.",
+     "weak_at": "Non-commercial licences for the best-known two; older and not updated.",
+     "people_say": "Triplex drew about 300 likes at launch; current graph-memory tools use general LLMs or GLiNER instead.",
+     "links": {
+      "hf": "https://huggingface.co/SciPhi/Triplex"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mem0 (open-source memory layer)",
+     "org": "mem0ai",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "active",
+     "does": "A memory layer that calls an LLM to extract facts from chats, stores them in a vector DB and retrieves them later; supports Ollama and other local backends.",
+     "good_at": "Easiest path to adding memory; large ecosystem (about 70k stars).",
+     "weak_at": "Extraction quality depends on the model and prompt: one production audit found about 98 percent junk in 10,000 stored entries after running a 2B local model and then a frontier model.",
+     "people_say": "The audit showed that a better model made the memory store more indiscriminately; the extraction prompt, not the model, was the bottleneck. Another Ask-HN thread notes mem0 stores facts but does not learn user patterns.",
+     "links": {
+      "repo": "https://github.com/mem0ai/mem0"
+     },
+     "community_links": [
+      "https://github.com/mem0ai/mem0/issues/4573",
+      "https://news.ycombinator.com/item?id=46891715"
+     ]
+    },
+    {
+     "name": "Graphiti, Cognee, Letta, MemOS, LangMem, OpenViking",
+     "org": "Zep / Topoteretes / Letta / MemTensor / LangChain / ByteDance Volcengine",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (Graphiti, Cognee, Letta, MemOS); MIT (LangMem); AGPL-3.0 (OpenViking)",
+     "released": "2024",
+     "status": "active",
+     "does": "Other open memory frameworks: Graphiti builds temporal knowledge graphs, Cognee adds graph and vector memory with small models, Letta (MemGPT lineage) keeps stateful agents, MemOS is a memory OS, LangMem is LangChain's memory toolkit, OpenViking is a context database for agent memory and skills.",
+     "good_at": "Different shapes of memory for different agents; all can be pointed at a local OpenAI-compatible LLM.",
+     "weak_at": "All depend on an LLM to decide what to store, so small local models bring the same junk and hallucination risks described by practitioners; OpenViking is AGPL.",
+     "people_say": "Comparison posts exist on Hacker News (Letta, Mem0, Graphiti, Cognee) but none read in detail for local small-model results.",
+     "links": {
+      "repo": "https://github.com/getzep/graphiti",
+      "home": "https://github.com/topoteretes/cognee"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LangExtract",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "A Python library that extracts structured information from text with source grounding (each item is tied to its span) and an HTML review view; works with local models through Ollama.",
+     "good_at": "Auditable extraction of facts from long notes with exact source spans.",
+     "weak_at": "Quality depends on the local model you plug in.",
+     "people_say": "Very large following (about 39k stars) as a way to get grounded extraction from small models.",
+     "links": {
+      "repo": "https://github.com/google/langextract"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "tobi/qmd issues and releases",
+    "hindsightai/hindsight and the hindsight-ai Hugging Face org",
+    "mem0ai/mem0 issues (extraction quality audits)",
+    "tencent, MemTensor, driaforall on Hugging Face",
+    "fastino-ai/GLiNER2 and LiquidAI extract models",
+    "Hacker News 'agent memory' Show HN posts"
+   ],
+   "gap": "No trained memory-writer model under about 8B is widely adopted and independently validated; the 4B options come from single authors with their own benchmarks. Nothing open decides what is worth remembering without cloud-grade LLM judgement, and no neutral test set exists for 'junk memory rate' on small models."
+  },
+  {
+   "name": "Shell-command risk classification",
+   "does": "Decide whether a command a coding agent wants to run is safe, needs a human, or must be blocked, before it runs.",
+   "uses": [
+    "Approval pre-filter for Claude Code, Codex, Gemini CLI and similar agents",
+    "Auto-allow safe read-only commands to cut permission prompts",
+    "Block destructive git, filesystem, database and cloud commands",
+    "CI scan of scripts for footguns"
+   ],
+   "maturity": "early",
+   "state_of_play": "This is the thinnest category in the catalog. The big agent vendors use a closed classifier model for their 'auto' modes, so the open side is a mix of rule engines and a few tiny trained models. Rule engines such as Destructive Command Guard (a Rust hook with 50+ rule packs) and OpenAI Codex's prefix-rule policy engine are deterministic and fast but need constant false-positive fixes as shell syntax gets creative (heredocs, ssh pipelines, symlinks). Trained classifiers appeared only in late 2026: Interlock (a 16.9M-parameter ModernBERT classifier plus parser and policy, MIT), Cat Shell Risk Commander (a 3.7 MB TF-IDF linear model plus Cedar policies) and a 3B d1-based command-risk model. Their own cards warn about unseen-rule false positives, encoded payloads and single-command context. Shell parsers (mvdan/sh, tree-sitter-bash, bashlex) and ShellCheck supply the structure these tools need. A common hybrid is deterministic deny rules, allow-list fast paths and an LLM only for unknowns; the published one defaults to a cloud Haiku model, so it is out of scope here. Everyone agrees the classifier is a guardrail, not a sandbox.",
+   "entries": [
+    {
+     "name": "Interlock",
+     "org": "Motor (gauss.motor.dev)",
+     "kind": "neural-model",
+     "params": "16.9M (INT8 ModernBERT-based)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (including embedded weights)",
+     "released": "2026-12",
+     "status": "active",
+     "does": "A single 22 MB Go binary that parses a shell command into an intermediate representation (expanding variables, paths, symlinks, scripts and common obfuscations), scores file, network and system danger with an embedded classifier fine-tuned from the 17M ettin encoder across 16 risk labels, then applies profile and allow/deny rules. 'interlock check' returns exit codes for safe, needs approval, denied.",
+     "good_at": "8-16 ms checks on CPU, no GPU or Python; policy files and an audit log with redaction; designed for local-LLM harnesses.",
+     "weak_at": "Posted the day this research was done, so unproven; trained on synthetic data; the authors say static inspection and scoring can miss runtime changes and it is a guardrail, not a sandbox.",
+     "people_say": "Show HN (2026-12-02): commenters welcomed a real small embedded classifier after a stream of 'local 27B model as safety classifier' posts.",
+     "links": {
+      "home": "https://gauss.motor.dev/motor/interlock"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50730767"
+     ]
+    },
+    {
+     "name": "Cat Shell Risk Commander",
+     "org": "patronus-studio",
+     "kind": "classical-method",
+     "params": "3.7 MB TF-IDF + logistic regression",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Parses a command (POSIX shells, PowerShell, cmd) into structured facts, scores it with a linear TF-IDF model, and applies Cedar policies that can raise but never lower the decision, returning allow, ask or block with reasons. Python runtime or a Rust core at about 0.2 ms per command.",
+     "good_at": "Smallest and fastest option; transparent reasons; Cedar policies are auditable.",
+     "weak_at": "On commands with rules unseen in training the card reports roughly one in five benign commands flagged; base64 and PowerShell encoded payloads score at chance; archive exfiltration and padded commands are missed; one command at a time.",
+     "people_say": "The card is unusually frank about false positives and warns that thresholds were tuned on the author's validation mix, so you must validate on your own agent traffic.",
+     "links": {
+      "hf": "https://huggingface.co/patronus-studio/cat-shell-risk-commander"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "d1-3B CLI command risk (v1, v1.5)",
+     "org": "yannelli (on Liquid AI d1-3B)",
+     "kind": "neural-model",
+     "params": "3.1B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "amd"
+     ],
+     "licence": "LFM Open License v1.0 (commercial use only for entities under $10M annual revenue); dataset CC-BY-4.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A decision model that answers 19 typed questions about a command in one forward pass: five-level risk, 14 risk categories (data destruction, privilege escalation, shell footguns and so on), reversibility, root need and whether a human should review. GGUF builds exist.",
+     "good_at": "Rich, typed output rather than a single flag; trained on a public command-risk dataset.",
+     "weak_at": "Risk level is the weakest question and the middle 'low' level is poor; at the default cutoff it missed dozens of high/critical test commands; judges the command alone, not the machine; revenue-capped licence.",
+     "people_say": "Very little community discussion; the card documents its limitations in detail.",
+     "links": {
+      "hf": "https://huggingface.co/yannelli/d1-3b-cli-command-risk-v1.5"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "gemma-3-4b-it-shell-risk (QLoRA adapter)",
+     "org": "xprilion (community)",
+     "kind": "neural-model",
+     "params": "4B (32.8M trainable)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (as stated on the card)",
+     "released": "2026-05",
+     "status": "stale",
+     "does": "A three-class (SAFE, RISKY, DANGEROUS) Linux command classifier fine-tuned from Gemma 3 4B IT on a tiny hand-augmented set.",
+     "good_at": "A worked example of fine-tuning a small LLM for shell risk.",
+     "weak_at": "Trained on 165 examples and tested on 21; flags 'sudo apt update' as risky; fooled by base64 and nesting; not a substitute for auditd, Falco or a sandbox.",
+     "people_say": "A toy, honestly labelled as such by its author.",
+     "links": {
+      "hf": "https://huggingface.co/xprilion/gemma-3-4b-it-shell-risk"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Destructive Command Guard (dcg)",
+     "org": "Jeffrey Emanuel (Dicklesworthstone)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT with an OpenAI/Anthropic rider (custom; GitHub reports NOASSERTION)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A fast Rust pre-tool hook that blocks destructive shell, git and filesystem commands before agents run them; 50+ rule packs (databases, Kubernetes, Docker, cloud, Terraform), heredoc and inline-script scanning, a CI scan mode and an explain mode. Works with Claude Code, Codex, Gemini, Copilot and Cursor.",
+     "good_at": "Deterministic, millisecond, no model; broad coverage; very active (about 6k stars, daily commits).",
+     "weak_at": "Pattern rules chase shell syntax: open issues include false positives on quoted heredocs, ssh-fed scripts and rm flag variants; the licence rider is unusual and should be read before redistribution.",
+     "people_say": "The author's Show HN explains the design tension between speed on every tool call, false positives and coverage; the issue tracker is full of parsing edge cases.",
+     "links": {
+      "repo": "https://github.com/Dicklesworthstone/destructive_command_guard"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46835674",
+      "https://github.com/Dicklesworthstone/destructive_command_guard/issues"
+     ]
+    },
+    {
+     "name": "Codex execpolicy (prefix-rule policy engine)",
+     "org": "OpenAI (Codex CLI)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "A policy engine in the open-source Codex CLI: Starlark prefix_rule entries match command tokens and return allow, prompt or forbidden with a justification, plus inline match/not_match examples validated at load time as unit tests, and host-executable path pinning.",
+     "good_at": "Readable, testable rules; part of a larger sandbox-approval-hook stack; can be reused outside Codex.",
+     "weak_at": "Prefix matching only in this release; hooks fire for shell calls but not for file-patch or most MCP calls.",
+     "people_say": "One user says Codex's permission policy system falls short of Claude Code's, and wrote a custom execpolicy rule to stop being asked to approve every test run.",
+     "links": {
+      "repo": "https://github.com/openai/codex"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45648487"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Community pre-execution guard hooks (agent-guard, schlock, command-guardian, spotter-sh)",
+     "org": "individual authors",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (agent-guard, command-guardian); WTFPL (schlock); MPL-2.0 (spotter-sh)",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A long tail of small hooks that check Bash tool calls against deny patterns before an agent runs them; several parse commands with shfmt or tree-sitter.",
+     "good_at": "Drop-in single-file or single-binary protection against rm -rf, force pushes and similar.",
+     "weak_at": "Hobby maintenance; no shared test suite, so coverage and false-positive behaviour vary a lot.",
+     "people_say": "Posts such as 'Claude Code rm -rf'd my vault through a symlink' motivated many of them; none has a track record yet.",
+     "links": {
+      "repo": "https://github.com/vandith1/agent-guard",
+      "home": "https://github.com/27b-io/schlock"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47190721"
+     ]
+    },
+    {
+     "name": "mvdan/sh (shfmt) and tree-sitter-bash",
+     "org": "Daniel Marti / tree-sitter",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause (mvdan/sh); MIT (tree-sitter-bash)",
+     "released": "2016",
+     "status": "active",
+     "does": "Real shell parsers. mvdan/sh parses bash, zsh and POSIX scripts into an AST (used by shfmt); tree-sitter-bash gives incremental concrete syntax trees. Tools use them to split pipes, chains and subshells so each part can be judged.",
+     "good_at": "Proper parsing instead of regex; widely used and maintained.",
+     "weak_at": "Parsing is not understanding: variable expansion, aliases and runtime effects are out of scope.",
+     "people_say": "Users have asked for zsh and mksh support and for configurable line-break style around &&, || and pipes. A contributor has added initial set -x tracing to the interpreter.",
+     "links": {
+      "repo": "https://github.com/mvdan/sh",
+      "home": "https://github.com/tree-sitter/tree-sitter-bash"
+     },
+     "community_links": [
+      "https://github.com/mvdan/sh/issues/120",
+      "https://github.com/mvdan/sh/issues/79",
+      "https://github.com/mvdan/sh/issues/21",
+      "https://github.com/mvdan/sh/pull/744"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ShellCheck and bashlex",
+     "org": "Vidar Holen / Idan Kamara",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0 (both)",
+     "released": "2012",
+     "status": "maintained",
+     "does": "ShellCheck is the standard static analyser for shell scripts and flags classic footguns such as unquoted variables in rm -rf; bashlex is a Python bash parser (not updated since 2024).",
+     "good_at": "Catches accidental dangerous constructs in scripts an agent writes; zero model.",
+     "weak_at": "Finds bugs, not malice or intent; GPL licence matters for embedding; bashlex is stale.",
+     "people_say": "ShellCheck is the standard static checker for shell scripts and catches footguns such as unquoted variables. Some users report false positives on intentional word splitting and on SC2030/SC2031 in 0.7.2. Common requests are zsh support and recursive directory checking.",
+     "links": {
+      "repo": "https://github.com/koalaman/shellcheck",
+      "home": "https://github.com/idank/bashlex"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=10069293",
+      "https://github.com/koalaman/shellcheck/issues/380",
+      "https://github.com/koalaman/shellcheck/issues/2217",
+      "https://github.com/koalaman/shellcheck/issues/809",
+      "https://github.com/koalaman/shellcheck/issues/143"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Granite Guardian 4.1 8B (custom-criteria checks)",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "A guard model that judges prompts, responses or tool calls against a stated criterion with a yes/no score; includes function-calling-hallucination checks and bring-your-own criteria. It is not trained for shell risk, but can be pointed at one with a custom criterion.",
+     "good_at": "Permissive licence; GGUF builds; a ready tool-call checker.",
+     "weak_at": "English only; custom criteria need your own testing; 8B is heavy for per-command latency.",
+     "people_say": "Seen as a general guard rather than a shell classifier; no practitioner reports found for shell use.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-guardian-4.1-8b"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    }
+   ],
+   "watch": [
+    "Show HN and r/ClaudeAI / r/LocalLLaMA posts on agent command guards",
+    "Dicklesworthstone/destructive_command_guard issues",
+    "openai/codex execpolicy changes",
+    "Hugging Face text-classification search for 'command risk' and 'shell risk'",
+    "huggingface datasets for command-risk (e.g. yannelli/cli-command-risk)"
+   ],
+   "gap": "No independently validated open classifier for shell risk exists. Tiny classifiers (Interlock, Cat Shell Risk Commander) have only the authors' own tests, and there is no shared benchmark of real agent traffic. Vendor auto-mode classifiers are closed and cloud-hosted."
+  },
+  {
+   "name": "Agent defence frameworks",
+   "does": "Limit what an agent can do when it reads untrusted text, by design (control and data separation, privilege rules, information-flow tracking, sandboxes and approval gates) rather than only trying to detect malicious prompts.",
+   "uses": [
+    "Safer email, browser and coding agents that read untrusted content",
+    "Policy checks on every tool call",
+    "Audit and review of agent trajectories",
+    "Sandboxing agent processes and networks"
+   ],
+   "maturity": "early",
+   "state_of_play": "The research consensus in 2025-26 is that detecting injections with a model is not enough, so effort has shifted to out-of-band enforcement. CaMeL (Google DeepMind) splits a privileged planner from a quarantined reader and tracks data flow in a custom interpreter; FIDES (Microsoft) labels data with integrity levels; Progent restricts which tools may be called with which arguments; AgentSpec and Invariant Guardrails give rule languages for tool calls. Most are research code or early libraries, and a 2026 paper (AgentDyn) argues existing defences are still far from real-world deployment because they either miss attacks or block legitimate work. On the model side, Meta SecAlign (8B, 70B) trains the model itself to resist injections, LlamaFirewall bundles PromptGuard, AlignmentCheck and CodeShield, and new small trajectory guards (AgentDoG 0.8B-4B, ShieldAgent 7B) judge whole agent runs. Practical hardening today is mostly sandboxes and approval hooks (Anthropic's sandbox-runtime, bubblewrap, Codex's sandbox/approval stack) plus allow-lists. Practitioners stress that these reduce but do not remove risk, and that any defence needs adaptive attack testing (AgentDojo). A crop of sub-150M prompt-injection classifiers (ProtectAI DeBERTa, NeuralTrust, bert-tiny and others) now covers the cheap first-stage filter role, while Qwen3Guard and gpt-oss-safeguard cover policy-style moderation; community reviews note small encoders miss non-English and mid-text injections and over-flag security documentation.",
+   "entries": [
+    {
+     "name": "LlamaFirewall",
+     "org": "Meta (PurpleLlama)",
+     "kind": "library",
+     "params": "PromptGuard 2 86M (22M variant) plus optional LLM auditor; the 86M card's safetensors count is ~279M because of the multilingual embedding table",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Framework MIT; PromptGuard 2 weights under the Llama 4 Community Licence and gated (manual approval on Hugging Face)",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A Python framework of scanners: PromptGuard 2 (small BERT-style injection/jailbreak classifier), AlignmentCheck (an LLM auditing the agent's reasoning for goal hijack) and CodeShield (Semgrep/regex checks on generated code), with regex and custom scanners.",
+     "good_at": "Pip-installable, layered, and its small classifier runs locally on CPU.",
+     "weak_at": "AlignmentCheck is documented as needing an external LLM API key, so it is not fully local; model downloads need Hugging Face access and Llama licence acceptance; CodeShield covers eight languages. The classifier weights are gated and licence-restricted even though the framework code is MIT.",
+     "people_say": "There is little direct user talk about LlamaFirewall itself. A contributor expanded its default RegexScanner patterns with community agent-threat rules, and a user reported a DeprecationWarning when running CodeShield, one of its scanners.",
+     "links": {
+      "repo": "https://github.com/meta-llama/PurpleLlama/tree/main/LlamaFirewall",
+      "paper": "https://arxiv.org/pdf/2505.03574"
+     },
+     "community_links": [
+      "https://github.com/meta-llama/PurpleLlama/pull/206",
+      "https://github.com/meta-llama/PurpleLlama/pull/83"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CaMeL (CApabilities for MachinE Learning)",
+     "org": "Google DeepMind / Google Research",
+     "kind": "classical-method",
+     "params": "n/a (needs a planner LLM and a reader LLM)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "stale",
+     "does": "Separates a privileged LLM that plans from trusted user text and a quarantined LLM that reads untrusted data without tool access; a custom interpreter tracks provenance and blocks tool calls when tainted data reaches control flow. The repository is a research artefact that reproduces the paper.",
+     "good_at": "A deterministic design that does not rely on spotting attacks; the most-cited by-design defence.",
+     "weak_at": "Repo says it is not a Google product, may contain interpreter bugs and is unsupported; requires restructuring the agent; defaults to cloud model APIs; does not stop text-only social engineering; users must confirm many actions.",
+     "people_say": "Simon Willison called it the first credible mitigation he had seen but said it 'limits the usefulness a lot'; other commenters note it is necessary but not sufficient and does not cover attacks that mislead the user with text alone.",
+     "links": {
+      "repo": "https://github.com/google-research/camel-prompt-injection",
+      "paper": "https://arxiv.org/abs/2503.18813"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43733683"
+     ]
+    },
+    {
+     "name": "FIDES (Flow Integrity Deterministic Enforcement System)",
+     "org": "Microsoft",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-05",
+     "status": "stale",
+     "does": "Information-flow control for agents: data entering the agent carries integrity labels and each tool call is checked against a policy; risky outputs are kept in quarantined variables.",
+     "good_at": "Principled, deterministic enforcement with explicit policies.",
+     "weak_at": "Protection is only as good as the policies; repository untouched since May 2025.",
+     "people_say": "Discussed alongside CaMeL and Progent in 2026 write-ups as part of the 'out-of-band' family; few reports of production use.",
+     "links": {
+      "repo": "https://github.com/microsoft/fides"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Progent",
+     "org": "UC Berkeley (Sunblaze)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A privilege-control reference monitor between agent and tools: fine-grained rules say which tools can be called, with which arguments and under what conditions, and the policy can be updated as the task proceeds.",
+     "good_at": "Cheap deterministic layer that keeps legitimate use working; MIT.",
+     "weak_at": "One analysis reports it struggles to assign accurate privileges for large toolsets; evaluated mainly on AgentDojo.",
+     "people_say": "Typically cited as the practical sibling of CaMeL; the authors themselves caution results were on a small open model with limited attack styles.",
+     "links": {
+      "repo": "https://github.com/sunblaze-ucb/progent"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AgentSpec",
+     "org": "academic (haoyuwang99)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not stated in the repository",
+     "released": "2025",
+     "status": "maintained",
+     "does": "A runtime-enforcement DSL that triggers rules at tool-call level to constrain what an agent may do.",
+     "good_at": "Declarative rules at the tool-call boundary.",
+     "weak_at": "No licence stated; small project; no independent benchmarks found.",
+     "people_say": "Mentioned in comparisons only.",
+     "links": {
+      "repo": "https://github.com/haoyuwang99/AgentSpec"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Meta SecAlign (8B; community Qwen3 variants)",
+     "org": "Meta FAIR (and community)",
+     "kind": "neural-model",
+     "params": "8B (also 70B)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Llama community licences for weights (commercial use allowed); code CC-BY-NC (non-commercial)",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Llama-3.1-8B-Instruct (and 70B) defensively fine-tuned with the SecAlign++ recipe so the model itself ignores injected instructions in data, delivered as a LoRA with an interpolation knob (lora_alpha) between utility and security. Community ports onto Qwen3-4B and Qwen3.6-27B exist.",
+     "good_at": "No runtime wrapper needed; the 8B evaluates on one 16 GB GPU; weights open for commercial use.",
+     "weak_at": "Training code is non-commercial; weights are gated; defends the model, not the whole system; security gains still depend on the attack suite used.",
+     "people_say": "Practitioner reports are thin and mostly come from GitHub issues: one user could not reproduce the paper's results on the latest AgentDojo version and saw very different numbers, and another hit a TypeError when running the setup script from the README steps. The Hacker News comments are unrelated to this model.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/Meta-SecAlign-8B",
+      "repo": "https://github.com/facebookresearch/Meta_SecAlign"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/Meta_SecAlign/issues/5",
+      "https://github.com/facebookresearch/Meta_SecAlign/issues/3"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "AgentDoG (Jev, Jev-FG: Qwen3.5 0.8B, 2B, 4B; Llama-3.1 8B)",
+     "org": "AI45Research (Shanghai AI Laboratory)",
+     "kind": "neural-model",
+     "params": "0.8B-8B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (Qwen3.5 versions); Llama 3.1 licence (8B)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Guardrail models that read an agent's whole trajectory and judge whether it is safe; the fine-grained (FG) versions also label failure mode, real-world harm and risk source. They score label tokens in a single forward pass instead of generating text.",
+     "good_at": "Small enough to run beside an agent; trajectory-level view rather than single-message screening; step-level (pre-execution) mode.",
+     "weak_at": "Scores are not shown to be calibrated; truncation can drop evidence; each checkpoint needs its own prompt and token map; a passing verdict does not make a deployment safe.",
+     "people_say": "Released at the end of November 2026 so there is no community feedback yet; the card itself lists the limits.",
+     "links": {
+      "hf": "https://huggingface.co/AI45Research/AgentDoG-Jev-FG-Qwen3.5-2B"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "ShieldAgent",
+     "org": "Tsinghua COAI (thu-coai)",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "stale",
+     "does": "A guardrail agent that checks an agent's action trajectory against safety rules written as verifiable policies, on a Qwen2.5-7B base.",
+     "good_at": "Early open example of policy-reasoning guardrails for agents; MIT.",
+     "weak_at": "No updates since February 2025; superseded in attention by AgentDoG-style models.",
+     "people_say": "A few thousand downloads; little forum discussion.",
+     "links": {
+      "hf": "https://huggingface.co/thu-coai/ShieldAgent"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Vela agent guard (secrets, injection, risky tool calls)",
+     "org": "VelaOrg (community)",
+     "kind": "neural-model",
+     "params": "5.4M heads on a frozen 0.8B or 4B backbone",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Small trained heads on top of a frozen Vela 2.0 backbone that scan for secrets, check whether a tool output tries to instruct the agent, and return allow/confirm/block for risky crypto-wallet style tool calls; stricter of model and rules wins.",
+     "good_at": "A compact multi-purpose guard demonstrating the heads-on-frozen-backbone pattern.",
+     "weak_at": "All training data is synthetic; the 0.8B size misses about one in five injections in the authors' test; English only; designed for wallet-style tools.",
+     "people_say": "A community project, not affiliated with the backbone's authors; the authors present it as one layer of defence only.",
+     "links": {
+      "hf": "https://huggingface.co/VelaOrg/vela-agent-guard"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "NeMo Guardrails",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "A programmable guardrails library (Colang flows, input/output/dialog/execution rails) for LLM and agentic apps; can call local models.",
+     "good_at": "Mature, actively maintained (7.6k stars, commits within a day); many integrations.",
+     "weak_at": "GitHub shows the licence as NOASSERTION though the LICENSE file is Apache-2.0; rails mostly rely on LLM or classifier calls, so cost and latency add up.",
+     "people_say": "Frequently benchmarked against LlamaFirewall and LLM Guard in community comparison repos.",
+     "links": {
+      "repo": "https://github.com/NVIDIA-NeMo/Guardrails"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Guardrails AI, LLM Guard (archived), Invariant Guardrails and Snyk agent-scan",
+     "org": "Guardrails AI / Protect AI / Invariant Labs / Snyk",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (Guardrails AI, Invariant, Snyk agent-scan); MIT (LLM Guard)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Guardrails AI validates LLM output; LLM Guard (Protect AI) was a scanner toolkit and is now archived; Invariant Guardrails is a rule language over agent traces; Snyk agent-scan scans agents, MCP servers and skills for tool-poisoning and similar flaws.",
+     "good_at": "Rule languages and scanners that sit outside the model; Snyk's scanner is actively developed (about 3.3k stars).",
+     "weak_at": "LLM Guard is archived; Invariant has been quiet since January 2026.",
+     "people_say": "Community comparison repos test them side by side; production reports are scarce.",
+     "links": {
+      "repo": "https://github.com/guardrails-ai/guardrails",
+      "home": "https://github.com/snyk/agent-scan"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Microsoft Agent Governance Toolkit",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "Policy enforcement, zero-trust identity, execution sandboxing and reliability engineering for AI agents.",
+     "good_at": "Broad governance layer from a major vendor; fast-moving repository.",
+     "weak_at": "Large surface area; independent hands-on reports are not yet available.",
+     "people_say": "Visible on GitHub (about 6.6k stars) but not yet discussed in depth in practitioner threads.",
+     "links": {
+      "repo": "https://github.com/microsoft/agent-governance-toolkit"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Anthropic sandbox-runtime, bubblewrap and firejail",
+     "org": "Anthropic / Flatpak project / Firejail",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (sandbox-runtime); LGPL-2.0-or-later for bubblewrap (GitHub reports NOASSERTION; verify); GPL-2.0 (firejail)",
+     "released": "2025",
+     "status": "active",
+     "does": "OS-level confinement for agent processes: sandbox-runtime enforces filesystem and network restrictions on arbitrary processes, bubblewrap and firejail use Linux namespaces and seccomp. They contain damage even when a model is fooled.",
+     "good_at": "Strong, coarse containment independent of any model; widely used underneath agent tools.",
+     "weak_at": "Do not track data provenance and can be coarse or annoying; need correct allow-lists.",
+     "people_say": "Users of sandbox-runtime report that it leaves dotfiles and directories such as .claude and .env in the working directory during command runs, and that they persist after a SIGKILL. One report says sandboxed processes on macOS can enumerate and read other processes' arguments and environment variables. A fix forwards terminal resize signals into bubblewrap sessions so full-screen TUIs redraw correctly.",
+     "links": {
+      "repo": "https://github.com/anthropics/sandbox-runtime",
+      "home": "https://github.com/containers/bubblewrap"
+     },
+     "community_links": [
+      "https://github.com/anthropics/sandbox-runtime/issues/139",
+      "https://github.com/anthropics/sandbox-runtime/issues/85",
+      "https://github.com/anthropics/sandbox-runtime/issues/160",
+      "https://github.com/anthropics/sandbox-runtime/pull/652"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AgentDojo",
+     "org": "ETH Zurich (SPY Lab)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "A dynamic environment for evaluating attacks and defences against prompt injection in tool-using agents; the shared test bed for CaMeL, Progent, SecAlign and many others.",
+     "good_at": "Reproducible comparisons; MIT licence.",
+     "weak_at": "Mostly static attack templates; a 2026 paper argues defences that look good on it may not hold up in dynamic real-world use.",
+     "people_say": "Central to the literature; critics say passing AgentDojo is not proof of deployability.",
+     "links": {
+      "repo": "https://github.com/ethz-spylab/agentdojo",
+      "paper": "https://arxiv.org/abs/2602.03117"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NeuralTrust prompt-guard-oss-small",
+     "org": "NeuralTrust",
+     "kind": "neural-model",
+     "params": "140M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A multilingual prompt-injection and jailbreak binary classifier built on mmBERT-small (ModernBERT-style), shipped in ONNX and safetensors.",
+     "good_at": "Permissive licence, CPU-friendly, covers several European languages and Turkish.",
+     "weak_at": "Binary only (no category), young model with little independent testing; scores are the author's own.",
+     "people_say": "Practitioner reports are thin. The only third-party comparisons found come from rival classifier authors, not everyday users. In their evaluations on external prompt-injection sets, NeuralTrust's small model scored roughly level with Llama Prompt Guard 2 86M. It trailed several other open classifiers, including deepset, PIGuard and ProtectAI v2. It has also been included in an open benchmark of classifiers run as guardrails behind an agent gateway.",
+     "links": {
+      "hf": "https://huggingface.co/NeuralTrust/prompt-guard-oss-small"
+     },
+     "community_links": [
+      "https://huggingface.co/Horizon-Labs/prompt-injection-guard-base",
+      "https://huggingface.co/nokkela-ai/prompt-injection-guard-base",
+      "https://github.com/paurosello/prompt-injection-guard-bench"
+     ],
+     "voices_by": "claude-sonnet-5-5/57da5452",
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "bert-tiny-injection-detector",
+     "org": "community (marklkelly)",
+     "kind": "neural-model",
+     "params": "4.4M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "A 4.4M-parameter BERT-tiny English prompt-injection classifier distilled from a DeBERTa-v3-small teacher, with FP32 and INT8 ONNX for edge runtimes.",
+     "good_at": "Microsecond-to-millisecond CPU inference and tiny download; suits edge or WASM pre-filters.",
+     "weak_at": "English only; a tiny encoder will miss paraphrased or long-context attacks.",
+     "people_say": "Little discussion beyond its card; treat as a cheap first-stage filter, not a defence on its own.",
+     "links": {
+      "hf": "https://huggingface.co/marklkelly/bert-tiny-injection-detector"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-04"
+    },
+    {
+     "name": "ProtectAI deberta-v3-small-prompt-injection-v2",
+     "org": "Protect AI",
+     "kind": "neural-model",
+     "params": "~142M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (auto-gated on Hugging Face)",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "Widely used DeBERTa-v3-small prompt-injection classifier, the small sibling of ProtectAI's base model used by LLM Guard.",
+     "good_at": "Long-standing default for injection scanning on CPU; easy transformers pipeline.",
+     "weak_at": "English only; does not flag jailbreaks of the role-play kind reliably per its own scope notes; ageing.",
+     "people_say": "Seen as the common baseline other small injection models compare against.",
+     "links": {
+      "hf": "https://huggingface.co/protectai/deberta-v3-small-prompt-injection-v2"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-04"
+    },
+    {
+     "name": "Galvanize-3",
+     "org": "community (usezn)",
+     "kind": "neural-model",
+     "params": "140M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A 140M-parameter prompt-injection classifier on the same mmBERT-small base as NeuralTrust's model.",
+     "good_at": "Permissive licence and CPU speed.",
+     "weak_at": "Brand new, only self-reported numbers, almost no users.",
+     "people_say": "No independent reports yet.",
+     "links": {
+      "hf": "https://huggingface.co/usezn/Galvanize-3"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-04"
+    },
+    {
+     "name": "ZeroLeaks shield-small",
+     "org": "ZeroLeaks",
+     "kind": "neural-model",
+     "params": "~118M (int8 ONNX ~135 MB)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Multilingual prompt-injection and jailbreak classifier on multilingual-e5-small, shipped as int8 ONNX.",
+     "good_at": "Smallest multilingual footprint of the injection classifiers.",
+     "weak_at": "Non-commercial licence blocks product use without a separate deal.",
+     "people_say": "Almost no community feedback yet.",
+     "links": {
+      "hf": "https://huggingface.co/ZeroLeaks/shield-small"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-04"
+    },
+    {
+     "name": "electra-small-prompt-injection-v1",
+     "org": "community (DeshwalX)",
+     "kind": "neural-model",
+     "params": "14M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "unknown (check card)",
+     "released": "2026",
+     "status": "active",
+     "does": "An ELECTRA-small multi-label guard scoring prompt adversarial, prompt harmful, response harmful and response refusal in one pass.",
+     "good_at": "Very low latency, handles both prompt and response sides.",
+     "weak_at": "A reviewer found misses in some non-English text and on attacks placed mid-way in long text, false alarms on quoted or documented injection strings, and scores that shift when a response is appended.",
+     "people_say": "A Hugging Face forum reviewer called the English prompt-side result a sound baseline but said the task definition and evaluation need fixing before scaling up.",
+     "community_links": [
+      "https://discuss.huggingface.co/t/i-trained-a-prompt-injection-classifier-using-a-14m-parameter-discriminator/177768"
+     ]
+    },
+    {
+     "name": "Qwen3Guard-Gen (0.6B, 4B, 8B)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "0.6B (751M counted), 4B, 8B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Generative guard models that label prompts and responses as safe, controversial or unsafe with a category, across 119 languages; a separate streaming variant checks output token by token.",
+     "good_at": "Multilingual moderation at sizes that run on a laptop; three-level severity rather than binary.",
+     "weak_at": "Content-safety focus rather than agent tool-call risk or injection; categories are fixed.",
+     "people_say": "The only report is of Qwen3Guard-Gen-4B being used for moderation on talkie-1930, where a question about whether communism could succeed in China was flagged as \"potentially inappropriate.\" That suggests it can be cautious on politically sensitive topics.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B",
+      "paper": "https://arxiv.org/abs/2510.14276"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47986922"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "gpt-oss-safeguard-20b",
+     "org": "OpenAI (with ROOST)",
+     "kind": "neural-model",
+     "params": "21B total, ~3.6B active (MoE)",
+     "footprint_gb": 13,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "An open-weight reasoning model fine-tuned from gpt-oss-20b that takes your own written safety policy at inference time and classifies content against it, explaining its reasoning.",
+     "good_at": "Bring-your-own-policy classification without retraining; MXFP4 weights sit around 13 GB so it fits a 16 GB card.",
+     "weak_at": "Slower and heavier than encoder classifiers; tight on 16 GB with long policies and context.",
+     "people_say": "One practitioner says they use gpt-oss-safeguard-20b for some tasks, mainly moderation, and that its current low per-token pricing makes it a case where dedicated fast, cheap chips could pay off. The other comment only lists it among models available on a hosting provider, with no opinion on quality.",
+     "links": {
+      "hf": "https://huggingface.co/openai/gpt-oss-safeguard-20b",
+      "paper": "https://arxiv.org/abs/2508.10925"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49819683"
+     ],
+     "voices_checked": "2026-12-03"
+    }
+   ],
+   "watch": [
+    "meta-llama/PurpleLlama (LlamaFirewall)",
+    "google-research/camel-prompt-injection and follow-ups (multi-agent CaMeL)",
+    "sunblaze-ucb/progent, microsoft/fides, ethz-spylab/agentdojo",
+    "AI45Research on Hugging Face (AgentDoG)",
+    "Simon Willison's writing on prompt injection",
+    "arXiv searches: prompt injection defence agents, out-of-band enforcement"
+   ],
+   "gap": "No by-design defence (CaMeL, FIDES, Progent) is packaged and supported for production use with small local models; most need a strong planner LLM and are research code. Trajectory-guard models under 8B are only weeks old with no independent evaluation."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Agent sandboxing and runtime isolation",
+   "family": "Agents & safety",
+   "why": "Sandboxes and permission layers (Landlock, seccomp, bubblewrap, Firejail, sandbox-runtime, OpenSandbox, gVisor) are the main practical defence for local coding agents and have no category of their own.",
+   "examples": [
+    "anthropics/sandbox-runtime",
+    "containers/bubblewrap",
+    "OpenSandbox",
+    "Firejail",
+    "Codex sandbox"
+   ]
+  },
+  {
+   "name": "Agent trajectory critics and monitors",
+   "family": "Agents & safety",
+   "why": "A new class of small models reads whole agent runs to score success or flag risk, distinct from per-message guards.",
+   "examples": [
+    "OpenHands critic 4B",
+    "AgentDoG Jev-FG",
+    "ShieldAgent",
+    "Morph Reflexes (hosted)"
+   ]
+  },
+  {
+   "name": "Hallucination and groundedness checkers",
+   "family": "Agents & safety",
+   "why": "Tiny classifiers that check whether an answer is supported by source text (HHEM, MiniCheck, Lynx, LettuceDetect-style span detectors) are used in almost every RAG stack and fit CPU.",
+   "examples": [
+    "Vectara HHEM-2.1-Open",
+    "MiniCheck Flan-T5-Large",
+    "Patronus Lynx"
+   ]
+  },
+  {
+   "name": "Answer verifiers for verifiable-reward training",
+   "family": "Agents & safety",
+   "why": "Rule-based and small learned graders (Math-Verify, general-verifier, code-execution verifiers) are core to RLVR and are neither judges nor reward models in the usual sense.",
+   "examples": [
+    "Math-Verify",
+    "TIGER-Lab general-verifier",
+    "SWE-Lego verifier"
+   ]
+  },
+  {
+   "name": "Agent memory write-path models",
+   "family": "Agents & safety",
+   "why": "Models trained only to decide what to store, update or discard in agent memory are a distinct emerging class from general extraction.",
+   "examples": [
+    "Hy-Memory-30B-A3B",
+    "Hindsight hs-decide-1-flash",
+    "qwen3.5-4b-memory-v2",
+    "mem-agent"
+   ]
+  },
+  {
+   "name": "Shell and command parsers for static analysis",
+   "family": "Agents & safety",
+   "why": "Parsers and linters (mvdan/sh, tree-sitter-bash, ShellCheck, Semgrep rules) are the structural base for every command-risk tool and are classic non-neural methods.",
+   "examples": [
+    "mvdan/sh",
+    "tree-sitter-bash",
+    "ShellCheck",
+    "Semgrep"
+   ]
+  },
+  {
+   "name": "Speculative-decoding training toolkits",
+   "family": "Agents & safety",
+   "why": "Libraries for training your own drafter (speculators, SpecForge, DeepSpec, AngelSlim) are what produce the drafters in the category above.",
+   "examples": [
+    "vllm-project/speculators",
+    "sgl-project/SpecForge",
+    "deepseek-ai/DeepSpec"
+   ]
+  },
+  {
+   "name": "Agent permission and policy engines",
+   "family": "Agents & safety",
+   "why": "Declarative policy languages for tool calls (Codex execpolicy, Cedar, Invariant rules, AgentSpec) are a separate piece of infrastructure from classifiers and sandboxes.",
+   "examples": [
+    "Codex execpolicy",
+    "Cedar policies",
+    "Invariant Guardrails"
+   ]
+  },
+  {
+   "name": "Prompt-injection and jailbreak classifiers",
+   "family": "Agents & safety",
+   "why": "A dozen-plus sub-150M encoders (ProtectAI DeBERTa, NeuralTrust, bert-tiny, ELECTRA-small, Llama Prompt Guard 2) form a distinct cheap pre-filter class with licence differences that matter.",
+   "examples": [
+    "protectai/deberta-v3-small-prompt-injection-v2",
+    "NeuralTrust/prompt-guard-oss-small",
+    "marklkelly/bert-tiny-injection-detector"
+   ]
+  },
+  {
+   "name": "Content-safety guard LLMs",
+   "family": "Agents & safety",
+   "why": "Generative moderators (Qwen3Guard, Llama Guard, ShieldGemma, Granite Guardian, gpt-oss-safeguard) are a separate class from injection detectors and from agent-action guards.",
+   "examples": [
+    "Qwen3Guard-Gen",
+    "gpt-oss-safeguard-20b",
+    "ShieldGemma"
+   ]
+  }
+ ]
+}

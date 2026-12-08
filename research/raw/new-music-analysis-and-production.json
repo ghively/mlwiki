@@ -1,0 +1,2594 @@
+{
+ "chunk": "new-music-analysis-and-production",
+ "family": "Speech & audio",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Pitch (F0) and vocal melody tracking",
+   "does": "Estimates the fundamental frequency (the sung or played pitch) of audio frame by frame, either for a single voice or for the lead melody inside a full mix.",
+   "uses": [
+    "Tuners and singing-practice or karaoke scoring",
+    "Pitch input for voice conversion (RVC-style) and singing synthesis",
+    "Turning a hummed or sung line into notes",
+    "Melody extraction for music analysis"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Classical signal-processing trackers (YIN, pYIN, WORLD Harvest, Praat) are still the default when only one note sounds at a time, and they cost almost nothing. Neural trackers took over for noisy or polyphonic input: CREPE (2018) set the template, and newer small models (RMVPE for a vocal inside a full mix, FCPE and SwiftF0 for speed, PESTO and PENN for real time) all fit comfortably on a CPU. The voice-conversion community drives much of the activity, so RMVPE and FCPE checkpoints are mostly distributed inside RVC-style projects rather than as clean standalone packages. Open problems are octave errors on breathy or noisy voices, and a lack of clearly licensed standalone weights for the best vocal-in-mix tracker.",
+   "entries": [
+    {
+     "name": "CREPE",
+     "org": "NYU MARL",
+     "kind": "neural-model",
+     "params": "22M (full) down to 0.5M (tiny)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "stale",
+     "does": "Convolutional network that estimates pitch from raw waveform for single voices and instruments, with five model sizes. It is the reference neural pitch tracker most other tools are compared against.",
+     "good_at": "Clean, smooth pitch curves on solo voice or instrument recordings; model sizes from tiny to full.",
+     "weak_at": "Monophonic only; slow in its original TensorFlow form; repo has had no push since 2024-08.",
+     "people_say": "The torchcrepe maintainer and a contributor discussed decoding tweaks at length because the raw output is quantised in pitch bins and needs smoothing for singing. Many people now use the PyTorch port or newer lighter trackers instead of the original package.",
+     "links": {
+      "repo": "https://github.com/marl/crepe"
+     },
+     "community_links": [
+      "https://github.com/maxrmorrison/torchcrepe/issues/18"
+     ]
+    },
+    {
+     "name": "torchcrepe",
+     "org": "Max Morrison (community)",
+     "kind": "library",
+     "params": "22M (full) / 0.5M (tiny)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "maintained",
+     "does": "PyTorch port of CREPE with batched GPU inference and Viterbi or weighted-argmax decoding, used widely in voice-conversion and singing pipelines.",
+     "good_at": "Easy PyTorch use; faster than the TensorFlow original; configurable decoding and periodicity output.",
+     "weak_at": "Still the same CREPE model, so monophonic only and sensitive to post-processing choices.",
+     "people_say": "A long issue thread debates whether the decoding step biases pitch estimates and how to smooth quantisation error, with the maintainer proposing localised linear smoothing instead of dithering.",
+     "links": {
+      "repo": "https://github.com/maxrmorrison/torchcrepe"
+     },
+     "community_links": [
+      "https://github.com/maxrmorrison/torchcrepe/issues/18"
+     ]
+    },
+    {
+     "name": "CREPE LiteRT build",
+     "org": "litert-community",
+     "kind": "neural-model",
+     "params": "n/a (CREPE variant)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone",
+      "cpu",
+      "npu"
+     ],
+     "licence": "see model card",
+     "released": "2026",
+     "status": "active",
+     "does": "CREPE converted to the LiteRT (TensorFlow Lite successor) format for on-device pitch tracking on phones.",
+     "good_at": "Mobile and embedded deployment without a Python runtime.",
+     "weak_at": "Small download base; little documentation beyond the model card; inherits CREPE limits.",
+     "people_say": "No community discussion found; it appears as a conversion in the litert-community hub.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/CREPE-pitch-LiteRT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RMVPE",
+     "org": "Haojie Wei et al.",
+     "kind": "neural-model",
+     "params": "n/a (U-Net plus recurrent layers)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (reference PyTorch repo)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Robust model for vocal pitch estimation in polyphonic music: it finds the singing line directly inside a full mix with accompaniment, without a separation step first.",
+     "good_at": "Singing pitch from noisy or full-mix audio; the standard pitch extractor inside RVC-style voice conversion.",
+     "weak_at": "Vocal focus only; the reference repo is quiet (last push 2024-01) and the weights are mostly obtained through RVC or third-party mirrors.",
+     "people_say": "The default config reproduces the paper's MIR-1K results, but it does not match other annotation sets such as MDB-stem-synth, where the hop size differs. The repository has been criticised for lacking a licence, which blocks downstream work.",
+     "links": {
+      "repo": "https://github.com/Dream-High/RMVPE",
+      "paper": "https://arxiv.org/abs/2306.15412",
+      "hf": "https://huggingface.co/vokra/rmvpe"
+     },
+     "community_links": [
+      "https://github.com/Dream-High/RMVPE/issues/6",
+      "https://github.com/Dream-High/RMVPE/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TorchFCPE (FCPE)",
+     "org": "CNChTu (community)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (repo); one Hugging Face mirror lists CC-BY-NC-SA-4.0, check the weights you use",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Fast Context-based Pitch Estimation: a fast neural F0 estimator with a built-in non-neural MIDI quantiser, popular as a lighter alternative to RMVPE in voice conversion.",
+     "good_at": "Speed on CPU and GPU; ONNX conversions exist on the Hub.",
+     "weak_at": "Maintainer says updates will be infrequent; licence on the weights is inconsistent across mirrors.",
+     "people_say": "Users ask for ONNX export and streaming F0 support. One user hit a crash when torchfcpe was imported before fairseq, because fairseq's torchaudio failed. Another reported an error from torchfcpe.mel_extractor.MelModule and asked whether it affects the extracted MIDI.",
+     "links": {
+      "repo": "https://github.com/CNChTu/FCPE",
+      "paper": "https://arxiv.org/abs/2509.15140",
+      "hf": "https://huggingface.co/gzivdo/fcpe-onnx"
+     },
+     "community_links": [
+      "https://github.com/CNChTu/FCPE/issues/9",
+      "https://github.com/CNChTu/FCPE/issues/4",
+      "https://github.com/CNChTu/FCPE/issues/15",
+      "https://github.com/CNChTu/FCPE/issues/19"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SwiftF0",
+     "org": "Lars Nieradzik (community)",
+     "kind": "neural-model",
+     "params": "14k",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "A tiny convolutional monophonic pitch detector (about 14 thousand parameters) that runs far faster than real time on one CPU core and returns a confidence per frame.",
+     "good_at": "Extremely small and fast; ONNX packaging; streaming mode; bundled pip package.",
+     "weak_at": "Monophonic, 16 kHz input and a 47 to 2094 Hz range; training code was requested by users and not yet public in the issues seen.",
+     "people_say": "Issues show users asking for newer ONNX opsets and for training code, and a person already ported it to other runtimes (several ONNX re-uploads on the Hub).",
+     "links": {
+      "repo": "https://github.com/lars76/swift-f0",
+      "hf": "https://huggingface.co/FredrikKarlssonSpeech/swift-f0-onnx"
+     },
+     "community_links": [
+      "https://github.com/lars76/swift-f0/issues/4"
+     ]
+    },
+    {
+     "name": "PESTO",
+     "org": "Sony CSL Paris",
+     "kind": "neural-model",
+     "params": "about 0.13M (per the paper)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Self-supervised, transposition-equivariant pitch estimator with a very small model that can run in real time in PyTorch.",
+     "good_at": "Real-time use with tiny model size; trained without labelled pitch data.",
+     "weak_at": "Python API returns MIDI-scale values by default, which trips new users; less robust than supervised trackers on some data.",
+     "people_say": "A user thought it underestimated F0 on NSynth; the maintainer showed the Python API returns MIDI numbers by default while the CLI converts to Hz, and promised clearer docs.",
+     "links": {
+      "repo": "https://github.com/SonyCSLParis/pesto"
+     },
+     "community_links": [
+      "https://github.com/SonyCSLParis/pesto/issues/13"
+     ]
+    },
+    {
+     "name": "PENN (FCNF0++)",
+     "org": "Interactive Audio Lab, Northwestern",
+     "kind": "neural-model",
+     "params": "n/a (fully convolutional)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Pitch Estimating Neural Networks toolkit with a fast Viterbi decoder and the FCNF0++ pretrained model, aimed at accurate, fast offline pitch for speech and singing.",
+     "good_at": "Fast decoding and training code available in one repo.",
+     "weak_at": "Trained on speech and synthetic stem data, so it is less proven on full music mixes.",
+     "people_say": "One user found that frames marked unvoiced still returned non-zero F0, and that the interp_unvoiced_at setting did not switch the interpolation off. Others want to load the model once and then predict, and a missing torchutil dependency had to be added. A RuntimeError during inference has also been reported.",
+     "links": {
+      "repo": "https://github.com/interactiveaudiolab/penn"
+     },
+     "community_links": [
+      "https://github.com/interactiveaudiolab/penn/issues/21",
+      "https://github.com/interactiveaudiolab/penn/pull/10",
+      "https://github.com/interactiveaudiolab/penn/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "pYIN and YIN (librosa, Vamp plugin)",
+     "org": "librosa team; Queen Mary c4dm",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "ISC (librosa); GPL-2.0 (c4dm pyin Vamp plugin)",
+     "released": "2014",
+     "status": "maintained",
+     "does": "Probabilistic YIN: autocorrelation-style pitch tracking with a hidden Markov smoothing step and a voiced/unvoiced decision, no neural network.",
+     "good_at": "No model to download; smooth tracks on clean solo voice; ships inside librosa.",
+     "weak_at": "Struggles with noise and accompaniment; slow in pure Python for long files.",
+     "people_say": "librosa's YIN and pYIN arrived in a long pull request discussion; the method is the standard baseline when people ask for a model-free pitch tracker.",
+     "links": {
+      "repo": "https://github.com/librosa/librosa",
+      "home": "https://github.com/c4dm/pyin"
+     },
+     "community_links": [
+      "https://github.com/librosa/librosa/pull/1063"
+     ]
+    },
+    {
+     "name": "aubio (pitch and onset)",
+     "org": "Paul Brossier (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2003",
+     "status": "stale",
+     "does": "C library with Python bindings for pitch (YIN, YIN-FFT and others), onset, tempo and beat detection, designed for real-time and embedded use.",
+     "good_at": "Tiny, real-time, runs on microcontrollers and phones; many bindings.",
+     "weak_at": "GPL-3.0; building on Windows and iOS is a long-running pain point; last push 2026-04 but development is slow.",
+     "people_say": "Its most-discussed issues are build and platform problems (Visual Studio, Swift iOS integration, PyPy) rather than accuracy.",
+     "links": {
+      "repo": "https://github.com/aubio/aubio"
+     },
+     "community_links": [
+      "https://github.com/aubio/aubio/issues/114"
+     ]
+    },
+    {
+     "name": "WORLD (Harvest and DIO) and pyworld",
+     "org": "Masanori Morise; Jeremy Hsu (Python wrapper)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "pyworld: MIT; WORLD C++ core: modified BSD (listed as non-standard by GitHub)",
+     "released": "2015",
+     "status": "maintained",
+     "does": "Speech analysis and synthesis vocoder whose Harvest and DIO algorithms give high-quality F0 contours for clean speech and singing without any learned model.",
+     "good_at": "Accurate on clean voice; also yields spectral envelope and aperiodicity for resynthesis.",
+     "weak_at": "Poor on noise and music backing; Harvest is slow.",
+     "people_say": "A GitHub user reported that pip could not build pyworld on Python 3.10.6 inside an Ubuntu 22.04 CUDA Docker image, and that upgrading to 3.10.8 with pyenv did not help.",
+     "links": {
+      "repo": "https://github.com/JeremyCCHsu/Python-Wrapper-for-World-Vocoder",
+      "home": "https://github.com/mmorise/World"
+     },
+     "community_links": [
+      "https://github.com/JeremyCCHsu/Python-Wrapper-for-World-Vocoder/issues/87"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Praat via Parselmouth",
+     "org": "Yannick Jadoul (Python wrapper of Paul Boersma and David Weenink's Praat)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2017",
+     "status": "active",
+     "does": "Python access to Praat's autocorrelation and cross-correlation pitch tracker plus formant, intensity and voice-quality measurements.",
+     "good_at": "The accepted reference tool in phonetics; well understood behaviour and settings.",
+     "weak_at": "Not meant for polyphonic music; GPL-3.0.",
+     "people_say": "Users report install trouble: an older Python on Linux under Anaconda, a Windows DLL load error, and failed builds on Windows 11 with Visual Studio 2022. One user found praat.call hangs after many iterations when called from multiprocessing workers, and an arm64 wheel build was submitted.",
+     "links": {
+      "repo": "https://github.com/YannickJadoul/Parselmouth"
+     },
+     "community_links": [
+      "https://github.com/YannickJadoul/Parselmouth/issues/10",
+      "https://github.com/YannickJadoul/Parselmouth/issues/72",
+      "https://github.com/YannickJadoul/Parselmouth/issues/18",
+      "https://github.com/YannickJadoul/Parselmouth/issues/68",
+      "https://github.com/YannickJadoul/Parselmouth/pull/143"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Essentia PredominantPitchMelodia",
+     "org": "Music Technology Group, UPF",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "AGPL-3.0 (proprietary licence available from the maker)",
+     "released": "2013",
+     "status": "active",
+     "does": "Salience-based melody extraction that picks the main pitch contour out of polyphonic music with signal processing only.",
+     "good_at": "Lead-melody contour from a mix without any trained weights.",
+     "weak_at": "Hand-tuned, so results vary by genre; AGPL.",
+     "people_say": "Its salience-based melody contour is covered by regression tests that compare PitchSalienceFunctionPeaks against PredominantPitchMelodia reference output. A user trying to build Essentia with native Windows Visual Studio tools asked for help with the algorithm registration file.",
+     "links": {
+      "repo": "https://github.com/MTG/essentia",
+      "home": "https://essentia.upf.edu/"
+     },
+     "community_links": [
+      "https://github.com/MTG/essentia/pull/1142",
+      "https://github.com/MTG/essentia/issues/330"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/marl",
+    "SonyCSLParis (PESTO)",
+    "RVC and Applio voice-conversion projects (they carry RMVPE and FCPE)",
+    "lars76/pitch-benchmark",
+    "ISMIR proceedings"
+   ],
+   "gap": ""
+  },
+  {
+   "name": "Beat, tempo and downbeat tracking",
+   "does": "Finds beat positions, downbeats (bar starts) and the tempo of recorded music, and in some tools also the song sections.",
+   "uses": [
+    "DJ software and mashup tools",
+    "Syncing video cuts or lights to music",
+    "Quantising audio to a grid",
+    "Rhythm features for playlist and library analysis"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "For years madmom's RNN plus dynamic Bayesian network was the open default, and librosa and aubio covered quick-and-light needs. Beat This! (2024) from JKU Linz showed a transformer model can beat tracking without the old DBN post-processing and shipped small checkpoints; ONNX and GGUF re-uploads of it already exist on the Hub. BeatNet adds real-time and joint downbeat output, and All-In-One adds song sections on top. Packaging is the day-to-day pain: madmom does not install cleanly on modern Python, which is the reason Beat This! tells people to install it from git. Odd meters, jazz and polyrhythm remain hard, and tempo octave errors (half or double time) are still the most-reported failure.",
+   "entries": [
+    {
+     "name": "Beat This!",
+     "org": "Institute of Computational Perception, JKU Linz",
+     "kind": "neural-model",
+     "params": "about 20M (final, 78 MB file) and about 2M (small, 8 MB file)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-07",
+     "status": "active",
+     "does": "Transformer beat and downbeat tracker that needs no DBN post-processing step; ships a full model and a much smaller one, with an optional DBN flag.",
+     "good_at": "General beat and downbeat tracking across many genres, especially electronic music according to a user; very small small-model file.",
+     "weak_at": "Ambiguous meters such as 6/8 where datasets disagree on what a beat is; jazz and polyrhythm; the optional DBN needs madmom.",
+     "people_say": "A user wrote a Giant Steps benchmark script on top and said it scores excellent on electronic music while jazz and polyrhythmic material stays hard, then ported it to ONNX for a plugin. A separate thread covers the madmom Python version trap when using the DBN.",
+     "links": {
+      "repo": "https://github.com/CPJKU/beat_this",
+      "paper": "https://arxiv.org/abs/2407.21658",
+      "hf": "https://huggingface.co/musetric/beat-this-onnx"
+     },
+     "community_links": [
+      "https://github.com/CPJKU/beat_this/issues/13",
+      "https://github.com/CPJKU/beat_this/issues/9"
+     ]
+    },
+    {
+     "name": "Beat This! ONNX and GGUF ports",
+     "org": "community (musetric, cstr, jenila-ai)",
+     "kind": "neural-model",
+     "params": "about 20M or about 2M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "Third-party conversions of the Beat This! checkpoints to ONNX and GGUF for use outside PyTorch, including a small-model ONNX.",
+     "good_at": "Embedding the tracker in plugins, apps and C++ pipelines.",
+     "weak_at": "Unofficial; no guarantee the pre- and post-processing matches the reference code.",
+     "people_say": "The Beat This! issue thread shows a developer planning exactly this ONNX port for a plugin, and several ports have a few thousand downloads.",
+     "links": {
+      "hf": "https://huggingface.co/musetric/beat-this-onnx"
+     },
+     "community_links": [
+      "https://github.com/CPJKU/beat_this/issues/13"
+     ]
+    },
+    {
+     "name": "madmom",
+     "org": "CP-JKU, Johannes Kepler University",
+     "kind": "library",
+     "params": "n/a (small RNNs)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Code BSD-style, pretrained models CC-BY-NC-SA (non-commercial)",
+     "released": "2016",
+     "status": "maintained",
+     "does": "Python audio and music signal-processing library whose RNN-plus-DBN beat, downbeat, tempo, onset, chord and key trackers were the long-time open standard.",
+     "good_at": "Proven beat, downbeat and tempo pipeline with command-line tools.",
+     "weak_at": "Installation on current Python and numpy is broken on PyPI; model weights are non-commercial.",
+     "people_say": "Beat This! documents that the PyPI release only supports old Python and numpy and tells users to install from git. Long-running install issues (Docker, Python versions) top the tracker.",
+     "links": {
+      "repo": "https://github.com/CPJKU/madmom"
+     },
+     "community_links": [
+      "https://github.com/CPJKU/beat_this/issues/9",
+      "https://github.com/CPJKU/madmom/issues/390"
+     ]
+    },
+    {
+     "name": "BeatNet",
+     "org": "Mojtaba Heydari et al.",
+     "kind": "neural-model",
+     "params": "small CRNN (size not stated in the README)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "CRNN plus particle filtering that does joint beat, downbeat, tempo and meter tracking in real time or offline.",
+     "good_at": "Streaming and online use; joint meter estimate.",
+     "weak_at": "Dependency pins (numpy, numba, llvm) make installs hard, especially on Apple silicon.",
+     "people_say": "An M1 Mac thread shows several users failing to install it and sharing Docker workarounds that drop the version pins.",
+     "links": {
+      "repo": "https://github.com/mjhydri/BeatNet",
+      "paper": "https://arxiv.org/abs/2108.03576"
+     },
+     "community_links": [
+      "https://github.com/mjhydri/BeatNet/issues/14"
+     ]
+    },
+    {
+     "name": "Beat-Transformer",
+     "org": "Jingwei Zhao and Gus Xia et al.",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "Dilated self-attention model that works on separated stems (demixed input) for beat and downbeat tracking, from ISMIR 2022.",
+     "good_at": "A research reference for stem-aware beat tracking.",
+     "weak_at": "Needs a separation step first; code not updated since 2024-04.",
+     "people_say": "No community discussion read; it is cited as a baseline in newer beat-tracking papers.",
+     "links": {
+      "repo": "https://github.com/zhaojw1998/Beat-Transformer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "All-In-One Music Structure Analyzer (allin1)",
+     "org": "Taejun Kim and Juhan Nam (KAIST MAC lab)",
+     "kind": "neural-model",
+     "params": "n/a (plus a Demucs stage)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Runs Demucs separation then a transformer to output beats, downbeats, tempo and labelled song sections (intro, verse, chorus and so on) together.",
+     "good_at": "Gives structure labels and beats in one command; handy for DJ and lyric-video tools.",
+     "weak_at": "Needs the NATTEN dependency, which is hard to build outside Linux; can output no beats at all when pulse is weak.",
+     "people_say": "Installation on macOS and Windows is a frequent complaint. A user reported about three failures in roughly 550 tracks; the maintainer found the model's thresholding detected no beats on a track without a strong pulse and said he would add handling.",
+     "links": {
+      "repo": "https://github.com/mir-aidj/all-in-one",
+      "paper": "https://arxiv.org/abs/2307.16425"
+     },
+     "community_links": [
+      "https://github.com/mir-aidj/all-in-one/issues/4",
+      "https://github.com/mir-aidj/all-in-one/issues/28"
+     ]
+    },
+    {
+     "name": "Essentia RhythmExtractor2013 and TempoCNN",
+     "org": "Music Technology Group, UPF",
+     "kind": "library",
+     "params": "n/a (classical) and small CNN (TempoCNN)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "AGPL-3.0 code; TempoCNN models CC-BY-NC-SA",
+     "released": "2013",
+     "status": "active",
+     "does": "A signal-processing beat tracker with confidence, plus neural TempoCNN models for global tempo, in a C++ library with Python and WebAssembly bindings.",
+     "good_at": "Fast on CPU; part of a large analysis toolbox including key and loudness.",
+     "weak_at": "AGPL and non-commercial model licence; tempo octave errors.",
+     "people_say": "The AudioMuse-AI project is improving beat and key detection at analysis time, which shows these classical extractors still need tuning for library-scale use.",
+     "links": {
+      "repo": "https://github.com/MTG/essentia",
+      "home": "https://essentia.upf.edu/models.html"
+     },
+     "community_links": [
+      "https://github.com/NeptuneHub/AudioMuse-AI/pull/1045"
+     ]
+    },
+    {
+     "name": "tempo-cnn",
+     "org": "Hendrik Schreiber",
+     "kind": "neural-model",
+     "params": "small CNN",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2018",
+     "status": "stale",
+     "does": "Convolutional models that estimate the global tempo of a track.",
+     "good_at": "Direct BPM estimate without beat positions.",
+     "weak_at": "Global tempo only; AGPL; last push 2024-10.",
+     "people_say": "No community discussion read.",
+     "links": {
+      "repo": "https://github.com/hendriks73/tempo-cnn"
+     },
+     "community_links": []
+    },
+    {
+     "name": "librosa beat_track and tempo",
+     "org": "librosa team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "ISC",
+     "released": "2013",
+     "status": "active",
+     "does": "Onset-strength plus dynamic-programming beat tracking and tempo estimate inside the standard Python music-analysis library.",
+     "good_at": "Zero model download; trivial to call; stable API.",
+     "weak_at": "No downbeats; weaker than neural trackers on hard material.",
+     "people_say": "The repo is very active (push in 2026-12) and remains the default first try before reaching for a neural tracker.",
+     "links": {
+      "repo": "https://github.com/librosa/librosa"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "aubio tempo and beat",
+     "org": "Paul Brossier (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2003",
+     "status": "stale",
+     "does": "Real-time tempo and beat tracking in a small C library.",
+     "good_at": "Tiny and fast enough for embedded use.",
+     "weak_at": "Less accurate than neural trackers; segfault and build issues in older threads.",
+     "people_say": "A demo_tempo segmentation fault issue is among its most-commented threads, with platform building the main theme.",
+     "links": {
+      "repo": "https://github.com/aubio/aubio"
+     },
+     "community_links": [
+      "https://github.com/aubio/aubio/issues/102"
+     ]
+    }
+   ],
+   "watch": [
+    "CPJKU (JKU Linz)",
+    "ISMIR and TISMIR",
+    "MTG-UPF",
+    "Mixxx and DJ-software communities"
+   ],
+   "gap": ""
+  },
+  {
+   "name": "Music tagging, key, mood and genre analysis",
+   "does": "Labels a recording with genre, mood, instruments, danceability, key or a numeric embedding that can be searched for similar tracks.",
+   "uses": [
+    "Self-hosted music library playlists and similar-song search",
+    "DJ key matching",
+    "Auto-tagging photos-and-music libraries such as Nextcloud",
+    "Feature extraction for recommendation research"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The Essentia TensorFlow models (Discogs-EffNet embeddings, MTG-Jamendo taggers, MAEST transformers, musicnn) are the broadest open toolbox, but their weights are CC-BY-NC-SA, which blocks commercial use. Self-hosters mostly meet them through apps: AudioMuse-AI (Navidrome, Jellyfin and Plex analysis with ONNX models) and Nextcloud Recognize (musicnn genre tags). Newer representation models such as MuQ, MuQ-MuLan and MERT give strong music embeddings but are also non-commercial. For musical key, the 2011 libkeyfinder (inside Mixxx) and Essentia's classical extractor remain the practical choices. Mood and genre labels are subjective and trained on narrow data, so expect rough matches rather than ground truth.",
+   "entries": [
+    {
+     "name": "Essentia TensorFlow models (Discogs-EffNet, MTG-Jamendo, musicnn, TempoCNN)",
+     "org": "Music Technology Group, UPF",
+     "kind": "neural-model",
+     "params": "small CNNs; Discogs-EffNet is EfficientNet-scale (size not stated on the page)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 for the models (proprietary licence on request); Essentia code AGPL-3.0",
+     "released": "2020",
+     "status": "active",
+     "does": "A catalogue of pretrained embeddings and classifiers: genre and style (Discogs400/519, MTG-Jamendo), mood and context, instruments, voice or instrumental, danceability, plus audio-event models.",
+     "good_at": "Broadest open set of ready-made music classifiers with a documented, consistent interface (Python, C++ and JavaScript).",
+     "weak_at": "Non-commercial weights; labels reflect training datasets; page lists no key model among the neural ones.",
+     "people_say": "Library-scale apps build on these models and ship them in ONNX form, and Essentia's own issue tracker is dominated by build questions, especially on Windows.",
+     "links": {
+      "home": "https://essentia.upf.edu/models.html",
+      "repo": "https://github.com/MTG/essentia"
+     },
+     "community_links": [
+      "https://github.com/MTG/essentia/issues/330"
+     ]
+    },
+    {
+     "name": "MAEST (Music Audio Efficient Spectrogram Transformer)",
+     "org": "Music Technology Group, UPF",
+     "kind": "neural-model",
+     "params": "about 85M (PaSST-style base; size not stated on the card)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (proprietary licence on request)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Transformer family built on PaSST for music analysis, trained to predict Discogs style tags with several clip lengths; available in Essentia and on the Hub.",
+     "good_at": "Rich music embeddings and a 400 or 519-class style tagger.",
+     "weak_at": "Needs trust_remote_code in Transformers; non-commercial licence; AGPL training repo.",
+     "people_say": "The model card steers commercial users to a separate licence. No forum thread read.",
+     "links": {
+      "hf": "https://huggingface.co/mtg-upf/discogs-maest-30s-pw-129e",
+      "repo": "https://github.com/palonso/MAEST"
+     },
+     "community_links": []
+    },
+    {
+     "name": "musicnn",
+     "org": "Jordi Pons, UPF",
+     "kind": "neural-model",
+     "params": "about 0.2M to 3M (varies by variant)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "ISC",
+     "released": "2019",
+     "status": "stale",
+     "does": "Small pretrained CNNs for music tagging and general-purpose audio embeddings, trained on the Million Song Dataset and MTG-Jamendo.",
+     "good_at": "Light, fast; the tagger inside Nextcloud Recognize and part of AudioMuse-AI.",
+     "weak_at": "Dated TensorFlow code; narrow tag vocabulary.",
+     "people_say": "Recognize's own documentation rates its music genre recognition feature only a middling ethical score and lists it as 50 MB in size, showing it is used as a modest add-on rather than a precision tool.",
+     "links": {
+      "repo": "https://github.com/jordipons/musicnn",
+      "paper": "https://arxiv.org/abs/1909.06654"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AudioMuse-AI",
+     "org": "NeptuneHub (community)",
+     "kind": "tool-app",
+     "params": "n/a (bundles MusiCNN, DCLAP, Whisper, Silero and GTE ONNX models)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Self-hosted sound-analysis service that scans a music library, then offers similar-track search, clustering, smart playlists from text prompts, a music map, lyrics search and more, with plugins for Navidrome, Jellyfin, Plex, Emby and others.",
+     "good_at": "Works without relying on metadata or an external service; native installers and Docker; runs on a Raspberry Pi 5 (8 GB).",
+     "weak_at": "Needs AVX2 and about 8 GB RAM; PostgreSQL 15 expected; some images are experimental.",
+     "people_say": "Very active repo with frequent releases (issues cover Docker tag and UI glitches), and ongoing work to improve beat and key detection at analysis time.",
+     "links": {
+      "repo": "https://github.com/NeptuneHub/AudioMuse-AI"
+     },
+     "community_links": [
+      "https://github.com/NeptuneHub/AudioMuse-AI/pull/1045",
+      "https://github.com/NeptuneHub/AudioMuse-AI/issues/1042"
+     ]
+    },
+    {
+     "name": "Nextcloud Recognize (music genre recognition)",
+     "org": "Nextcloud community",
+     "kind": "tool-app",
+     "params": "50 MB music model (musicnn-based)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2021",
+     "status": "active",
+     "does": "A Nextcloud app that tags your photos and music locally, using a musicnn network to assign music genres to files.",
+     "good_at": "Runs inside the Nextcloud box you already have with no cloud service.",
+     "weak_at": "Genre labels only; the issue list is dominated by image-model problems such as memory exhaustion and CPU architecture crashes.",
+     "people_say": "Long-running threads cover classifier processes running out of memory and failing on CPUs without the right instructions, so expect to size the host carefully.",
+     "links": {
+      "repo": "https://github.com/nextcloud/recognize"
+     },
+     "community_links": [
+      "https://github.com/nextcloud/recognize/issues/65",
+      "https://github.com/nextcloud/recognize/issues/111"
+     ]
+    },
+    {
+     "name": "MuQ and MuQ-MuLan",
+     "org": "OpenMuQ",
+     "kind": "neural-model",
+     "params": "large (about 300M class; size not stated in the listing)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2025",
+     "status": "active",
+     "does": "Self-supervised music representation model (MuQ) and a music-text joint embedding (MuQ-MuLan) for tagging by text prompt, retrieval and similarity.",
+     "good_at": "Zero-shot tagging and text-to-music retrieval from embeddings; GGUF conversions exist.",
+     "weak_at": "Non-commercial; not a ready-made classifier.",
+     "people_say": "Downloads in the hundreds of thousands per month for the base models suggest broad use as a feature extractor in music research and downstream tools.",
+     "links": {
+      "hf": "https://huggingface.co/OpenMuQ/MuQ-MuLan-large"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MERT",
+     "org": "m-a-p",
+     "kind": "neural-model",
+     "params": "95M and 330M (v1); v2 variants for full songs",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Acoustic music-understanding encoders used as a backbone for tagging, genre, key and instrument classification by training a small head.",
+     "good_at": "Strong general music features; both 95M and 330M sizes run on modest GPUs.",
+     "weak_at": "Non-commercial licence; you must train the task head yourself.",
+     "people_say": "Tens of thousands of monthly downloads on the Hub; commonly the feature extractor in music classification fine-tunes.",
+     "links": {
+      "hf": "https://huggingface.co/m-a-p/MERT-v1-330M"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LAION CLAP music checkpoints (larger_clap_music)",
+     "org": "LAION",
+     "kind": "neural-model",
+     "params": "about 190M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Audio-text embedding model with a music-tuned checkpoint, allowing zero-shot tagging of tracks by comparing audio to text such as 'calm piano'.",
+     "good_at": "Freely licensed; prompt-based labelling needs no training.",
+     "weak_at": "Label quality depends on wording; weaker than purpose-built taggers on fine distinctions.",
+     "people_say": "Hundreds of thousands of monthly downloads for the music checkpoint. AudioMuse-AI adopted a CLAP-style model (DCLAP) for text search over a library.",
+     "links": {
+      "hf": "https://huggingface.co/laion/larger_clap_music"
+     },
+     "community_links": []
+    },
+    {
+     "name": "libkeyfinder (KeyFinder)",
+     "org": "Ibrahim Shaath; maintained by the Mixxx team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0-or-later",
+     "released": "2011",
+     "status": "maintained",
+     "does": "Small C++ library that estimates the musical key of a recording using signal processing (chromagram and key profiles) rather than a neural network.",
+     "good_at": "Fast, small, and what Mixxx uses for key detection since 2.3.",
+     "weak_at": "Key only; assumes a single global key and struggles with modulating music.",
+     "people_say": "The issue tracker is quiet, mostly integration questions about feeding audio into the library.",
+     "links": {
+      "repo": "https://github.com/mixxxdj/libkeyfinder"
+     },
+     "community_links": [
+      "https://github.com/mixxxdj/libkeyfinder/issues/31"
+     ]
+    },
+    {
+     "name": "key-cnn",
+     "org": "Hendrik Schreiber",
+     "kind": "neural-model",
+     "params": "small CNN",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "Convolutional models that estimate the global musical key of a track.",
+     "good_at": "A neural alternative to profile-matching key estimators.",
+     "weak_at": "AGPL; little maintenance (last push 2023-03).",
+     "people_say": "No community discussion read.",
+     "links": {
+      "repo": "https://github.com/hendriks73/key-cnn"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Community genre classifiers on the Hub (HuBERT and wav2vec2 GTZAN fine-tunes)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "about 95M (HuBERT base class)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "varies by upload",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Ten-genre classifiers fine-tuned from speech encoders on GTZAN-style data; some have ONNX builds for in-browser use.",
+     "good_at": "Quick demos and teaching examples; ONNX packages run in a web page.",
+     "weak_at": "Trained on a small and well-known dataset with only ten coarse genres, so they generalise poorly to real libraries.",
+     "people_say": "Highly downloaded as example models rather than recommended tools; no practitioner thread read.",
+     "links": {
+      "hf": "https://huggingface.co/dima806/music_genres_classification"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Essentia.js",
+     "org": "Music Technology Group, UPF",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2019",
+     "status": "maintained",
+     "does": "JavaScript and WebAssembly port of Essentia, with TensorFlow.js model support, for in-browser key, tempo and tag extraction.",
+     "good_at": "No server needed; privacy-friendly analysis in a web page.",
+     "weak_at": "AGPL; browser memory limits on long tracks.",
+     "people_say": "Users call it a strong alternative to Meyda for in-browser audio analysis. Some hit problems, such as an uncaught WebAssembly exception when downsampling before NNLS chroma, and others ask how to feed OnsetDetection output into Onsets from JavaScript.",
+     "links": {
+      "repo": "https://github.com/MTG/essentia.js"
+     },
+     "community_links": [
+      "https://github.com/MTG/essentia.js/issues/26",
+      "https://github.com/MTG/essentia.js/issues/36"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "MTG-UPF (essentia.upf.edu)",
+    "NeptuneHub/AudioMuse-AI",
+    "m-a-p and OpenMuQ on Hugging Face",
+    "r/selfhosted and r/navidrome music-library threads",
+    "ISMIR proceedings"
+   ],
+   "gap": "No permissively licensed (commercial-safe) open mood and genre tagger matches the Essentia and MAEST models in quality; most strong ones are non-commercial."
+  },
+  {
+   "name": "Lyrics transcription, lyrics-to-audio alignment and singing note transcription",
+   "does": "Turns sung audio into text (lyrics), times the words of known lyrics against the audio, or converts a sung line into notes.",
+   "uses": [
+    "Karaoke and lyric-video generation",
+    "Building singing-voice synthesis datasets",
+    "Searching a library by lyrics",
+    "Turning a sung idea into MIDI"
+   ],
+   "maturity": "early",
+   "state_of_play": "General speech models struggle with singing, so most open pipelines first isolate the vocal with a separator such as Demucs or a Roformer, then run Whisper or a CTC aligner. HeartTranscriptor (2026) is a Whisper-based model tuned for lyrics, released alongside the HeartMuLa song generator. For alignment, SOFA and MFA-style tools come from the singing-synthesis (DiffSinger) community, and wav2vec2 or MMS CTC fine-tunes now appear for karaoke timing in several languages. Note transcription for singing has research models (ROSVOT) and Basic Pitch-style general tools, but few polished, packaged open options. Language coverage, backing vocals and rap remain weak.",
+   "entries": [
+    {
+     "name": "HeartTranscriptor-oss",
+     "org": "MuLa Labs (HeartMuLa)",
+     "kind": "neural-model",
+     "params": "Whisper-based (size not stated on the card)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (card)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A Whisper-based model specifically tuned to transcribe lyrics from songs, released with the HeartMuLa song generator and codec; covers Chinese, English, Japanese, Korean and Spanish. A Core ML conversion exists.",
+     "good_at": "Lyrics from full songs in five languages, with an openly licensed checkpoint.",
+     "weak_at": "Card gives little detail on size, timing output or limits; no word-level alignment promised.",
+     "people_say": "The parent project drew a licence thread early on: users complained the first release was CC-BY-NC while described as open source. The card now states Apache-2.0.",
+     "links": {
+      "hf": "https://huggingface.co/HeartMuLa/HeartTranscriptor-oss",
+      "repo": "https://github.com/HeartMuLa/heartlib",
+      "paper": "https://arxiv.org/abs/2601.10547"
+     },
+     "community_links": [
+      "https://github.com/HeartMuLa/heartlib/issues/2"
+     ]
+    },
+    {
+     "name": "ROSVOT",
+     "org": "Zhejiang University (Ruiqi Li, Zhou Zhao and colleagues)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "unknown (paper page lists no code repository)",
+     "released": "2024-05",
+     "status": "active",
+     "does": "Robust singing voice transcription model that turns a recording into note sequences, built to auto-annotate datasets for singing synthesis, using multi-scale segmentation and an attention pitch decoder (ACL 2024).",
+     "good_at": "Notes from noisy or clean singing as training labels for synthesis.",
+     "weak_at": "I could not confirm a public code repository from the paper page, so availability is uncertain.",
+     "people_say": "No community discussion found; sample pages exist but I did not find a repo.",
+     "links": {
+      "paper": "https://arxiv.org/abs/2405.09940"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SOFA (Singing-Oriented Forced Aligner)",
+     "org": "qiuqiao (OpenVPI community)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Forced aligner for sung audio that places phoneme boundaries given a phoneme sequence, used to prepare singing-synthesis datasets.",
+     "good_at": "Fast, singing-friendly alignment; supports several languages through dictionaries.",
+     "weak_at": "No technical documentation; the author says the algorithm is still changing and has been paused for time reasons.",
+     "people_say": "A user said usable forced-alignment tools are rare beyond MFA's HMM-GMM approach; the author replied that there is no write-up yet because the method is still being iterated.",
+     "links": {
+      "repo": "https://github.com/qiuqiao/SOFA"
+     },
+     "community_links": [
+      "https://github.com/qiuqiao/SOFA/issues/15"
+     ]
+    },
+    {
+     "name": "MakeDiffSinger (dataset pipelines)",
+     "org": "OpenVPI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2023",
+     "status": "active",
+     "does": "Scripts that chain alignment, note estimation and labelling to build a DiffSinger dataset from raw sung recordings.",
+     "good_at": "Documented end-to-end flow from audio to note and phoneme labels.",
+     "weak_at": "Aimed at synthesis-training use, not a general lyrics tool.",
+     "people_say": "Users on Windows hit an error in the MIDI estimation step, and a path bug in convert_ds.py needed a one-line fix. A pull request made add_ph_num accept transcription CSVs with extra columns such as SOFA word_seq, and a user asked how to automate the manual steps of the English dataset workflow.",
+     "links": {
+      "repo": "https://github.com/openvpi/MakeDiffSinger"
+     },
+     "community_links": [
+      "https://github.com/openvpi/MakeDiffSinger/issues/5",
+      "https://github.com/openvpi/MakeDiffSinger/pull/14",
+      "https://github.com/openvpi/MakeDiffSinger/issues/2",
+      "https://github.com/openvpi/MakeDiffSinger/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MMS CTC lyrics aligners (torchaudio forced_align and karaoke fine-tunes)",
+     "org": "Meta (base); community fine-tunes (NextFire, hcX02 Echora)",
+     "kind": "neural-model",
+     "params": "300M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (NextFire Japanese karaoke fine-tune); 'other' (Echora multilingual)",
+     "released": "2025",
+     "status": "active",
+     "does": "wav2vec2-style MMS 300M CTC models fine-tuned on karaoke timing so that known lyrics can be aligned to audio line by line; one covers Japanese romaji, another English, Japanese, Korean, Spanish, Indonesian, Urdu and Hindi.",
+     "good_at": "Timing known lyrics for karaoke across several languages; the Echora card recommends running it on a separated vocal stem.",
+     "weak_at": "Licences are restrictive; works best after vocal separation; expects romanised or reading-based text for some languages.",
+     "people_say": "No forum discussion read; the Echora model card documents versions trained on separated stems and handling of background vocals.",
+     "links": {
+      "hf": "https://huggingface.co/hcX02/echora-mms-300m-multilingual-lyrics-forced-aligner"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NextFire MMS karaoke aligner (Japanese romaji)",
+     "org": "NextFire (community)",
+     "kind": "neural-model",
+     "params": "300M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0",
+     "released": "2025",
+     "status": "maintained",
+     "does": "facebook/mms-300m fine-tuned on Karaoke Mugen timings for Japanese romaji lyric forced alignment.",
+     "good_at": "Anime-style karaoke timing for Japanese songs.",
+     "weak_at": "One language, non-commercial.",
+     "people_say": "No forum discussion read.",
+     "links": {
+      "hf": "https://huggingface.co/NextFire/mms-300m-ForcedAligner-karaoke-ja-Latn"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Vocal separation then Whisper (stem-then-transcribe recipe)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "depends on parts (Demucs MIT; Whisper MIT)",
+     "released": "2023",
+     "status": "active",
+     "does": "The common DIY pipeline: separate the vocal with Demucs or a Roformer checkpoint, then run Whisper (often via faster-whisper or WhisperX) on the stem to get lyrics and timestamps.",
+     "good_at": "Uses commodity tools and gives usable lyrics for many English songs.",
+     "weak_at": "Hallucinated lines in instrumental gaps, poor accuracy on fast rap and backing vocals.",
+     "people_say": "The vocal stem comes from Demucs, and Demucs users report friction: its save_audio example needed an existing output folder, a CUDA model left tensors on the wrong device, and a NumPy 2 incompatibility broke conda installs.",
+     "links": {
+      "repo": "https://github.com/adefossez/demucs"
+     },
+     "community_links": [
+      "https://github.com/adefossez/demucs/pull/5",
+      "https://github.com/adefossez/demucs/pull/6",
+      "https://github.com/adefossez/demucs/pull/8"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Tony (pYIN note transcription)",
+     "org": "Queen Mary University of London, Centre for Digital Music",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0 (Sonic Visualiser family and pYIN plugin)",
+     "released": "2015",
+     "status": "stale",
+     "does": "Desktop app for correcting pitch tracks and notes of monophonic singing, built on the pYIN note transcriber with manual editing.",
+     "good_at": "Human-in-the-loop singing note annotation.",
+     "weak_at": "Single voice only; the standalone Tony repo was not confirmed here, only the related pYIN plugin.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/c4dm/pyin",
+      "home": "https://github.com/sonic-visualiser/sonic-visualiser"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Basic Pitch (as a sung-note transcriber)",
+     "org": "Spotify",
+     "kind": "neural-model",
+     "params": "about 17k (small)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Lightweight audio-to-MIDI converter with pitch-bend detection, often used on isolated vocals to get a rough note sequence.",
+     "good_at": "Very small, runs in browser or on CPU, handles pitch bends.",
+     "weak_at": "General instrument model, not tuned to singing; no lyrics.",
+     "people_say": "One user on an M1 Mac reported an illegal hardware instruction when the tool imported TensorFlow on first run after a pip install.",
+     "links": {
+      "repo": "https://github.com/spotify/basic-pitch"
+     },
+     "community_links": [
+      "https://github.com/spotify/basic-pitch/issues/52"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "OpenVPI (DiffSinger community)",
+    "HeartMuLa / MuLa Labs",
+    "Hugging Face karaoke and lyrics-alignment uploads",
+    "ISMIR lyrics alignment papers"
+   ],
+   "gap": "No widely packaged open model gives word-level timed lyrics from a full mix across languages in one step; most workflows chain a separator and an aligner. A public code repository for ROSVOT was not found."
+  },
+  {
+   "name": "Drum transcription and drum stem separation",
+   "does": "Writes the drum hits in a recording as MIDI (transcription) or splits a drum track into kick, snare, toms, hi-hat and cymbals (separation).",
+   "uses": [
+    "Remixing and drum replacement",
+    "Sheet or MIDI drum charts and rhythm-game charts",
+    "Isolating a kick or snare for sampling",
+    "Producer practice and analysis"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "General stem separators only produce a single drums stem, so the drum-specific tools fill the gap. LarsNet and the community DrumSep models (a Hybrid Demucs model and an MDX23C six-stem model from the UVR scene) split a drum stem into pieces, while ADTOF and the very small dettato-drums transcribe hits to MIDI. Licences are a frequent snag: LarsNet weights are non-commercial, ADTOF is CC-BY-NC-SA and the MDX23C DrumSep weights have no stated licence at all. ONNX, GGUF and OpenVINO conversions of DrumSep are spreading, which makes local use easy. Hi-hat open versus closed, ghost notes and heavy cymbal bleed remain hard.",
+   "entries": [
+    {
+     "name": "LarsNet",
+     "org": "Politecnico di Milano (ISPL)",
+     "kind": "neural-model",
+     "params": "n/a (562 MB of weights)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Weights CC-BY-NC-4.0; code licence not stated; StemGMD dataset CC-BY-4.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Parallel dedicated U-Nets that split a stereo drum mix into kick, snare, toms, hi-hat and cymbals faster than real time.",
+     "good_at": "Splits one drum stem into five parts.",
+     "weak_at": "Expects an already isolated drum track; non-commercial weights; the Git repository was reported at about 6 GB and the weights link has broken before.",
+     "people_say": "A community member made a quick Google Colab for inference and asked for training code; the authors released the code and a preprint after publication.",
+     "links": {
+      "repo": "https://github.com/polimi-ispl/larsnet",
+      "paper": "https://arxiv.org/pdf/2312.09663.pdf",
+      "hf": "https://huggingface.co/JosefKuchar/LarsNet"
+     },
+     "community_links": [
+      "https://github.com/polimi-ispl/larsnet/issues/1"
+     ]
+    },
+    {
+     "name": "DrumSep (Hybrid Demucs, inagoy)",
+     "org": "Universidad Nacional de Quilmes (inagoy)",
+     "kind": "neural-model",
+     "params": "Hybrid Demucs size (not stated)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Hybrid Demucs model from a thesis that splits a drum recording into kick, snare, cymbals and toms.",
+     "good_at": "Simple four-way drum split with a Colab notebook.",
+     "weak_at": "Only four outputs (no hi-hat versus ride versus crash).",
+     "people_say": "A recording studio user says drumsep works well for de-bleeding drum stems and as a reference tool, and uses it on most drum sessions. Others report that the download link returns 404, that Linux setup fails with a 'neither a single pre-trained model' error, and that a newer MDX23C model works in UVR. A user has also asked about the licence for commercial use.",
+     "links": {
+      "repo": "https://github.com/inagoy/drumsep",
+      "hf": "https://huggingface.co/Audante/drumsep-v2-hdemucs-int8"
+     },
+     "community_links": [
+      "https://github.com/inagoy/drumsep/issues/2",
+      "https://github.com/inagoy/drumsep/issues/3",
+      "https://github.com/inagoy/drumsep/issues/7",
+      "https://github.com/inagoy/drumsep/issues/5",
+      "https://github.com/inagoy/drumsep/issues/4",
+      "https://github.com/inagoy/drumsep/issues/9"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DrumSep MDX23C (aufr33 and jarredou)",
+     "org": "aufr33 and jarredou (community); ports by thepatch, Intel and others",
+     "kind": "neural-model",
+     "params": "about 0.1B (417 MiB F32 GGUF)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "No licence stated for the original weights; some ports label it 'other' or non-commercial",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Six-stem drum splitter (kick, snare, toms, hi-hat, ride, crash) using an MDX23C network, now available in GGUF (for stems.cpp), ONNX and OpenVINO builds.",
+     "good_at": "Finer split than four-stem models, including ride versus crash; runs on CPU, CUDA, Vulkan and Metal through stems.cpp.",
+     "weak_at": "Unclear licensing; the original release page is no longer online.",
+     "people_say": "The GGUF model card warns plainly that no licence exists upstream and not to assume one. It is the commonly used six-piece drum model in the UVR and MSST community.",
+     "links": {
+      "hf": "https://huggingface.co/thepatch/mdx23c-drumsep-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ADTOF",
+     "org": "Mickaël Zehren et al.",
+     "kind": "neural-model",
+     "params": "n/a (small CNN)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (check repo, listed as non-standard)",
+     "released": "2021",
+     "status": "maintained",
+     "does": "CNN drum transcriber trained on rhythm-game charts that outputs five drum classes as onsets from full mixes.",
+     "good_at": "Drum hits from a full mix, trained on lots of real non-synthetic music.",
+     "weak_at": "Five classes only; non-commercial licence.",
+     "people_say": "In an issue a researcher found that testing on drum-only stems gave different numbers than the paper because the paper used full mixes; the author confirmed and the thread led to work combining ADTOF with stem separation.",
+     "links": {
+      "repo": "https://github.com/MZehren/ADTOF"
+     },
+     "community_links": [
+      "https://github.com/MZehren/ADTOF/issues/18"
+     ]
+    },
+    {
+     "name": "ADTOF-pytorch",
+     "org": "Xavier Riley (community)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "none stated (inherits ADTOF terms)",
+     "released": "2025",
+     "status": "active",
+     "does": "A PyTorch port of ADTOF with minimal dependencies (torch, librosa, pretty_midi) that writes drum audio to MIDI.",
+     "good_at": "Easy install compared to the original TensorFlow code.",
+     "weak_at": "No licence file; ADTOF's own terms are non-commercial.",
+     "people_say": "The original ADTOF README now points to this port.",
+     "links": {
+      "repo": "https://github.com/xavriley/ADTOF-pytorch"
+     },
+     "community_links": [
+      "https://github.com/MZehren/ADTOF/issues/18"
+     ]
+    },
+    {
+     "name": "dettato-drums",
+     "org": "kobimusic",
+     "kind": "neural-model",
+     "params": "5.0M in total (a 189K drum-kit model, an orchestral model and a router)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Very small drum transcriber that writes General MIDI drum keys for drum kits and orchestral percussion, with timpani written at pitch; part of the dettato family.",
+     "good_at": "Tiny, openly licensed, covers orchestral percussion that other tools skip.",
+     "weak_at": "Needs audio recorded at 40 kHz or more (lower rates give no drums); the router picks one model per recording so mixed kit-plus-orchestra pieces are only half covered.",
+     "people_say": "One user found the MIDI output is quantised when transcribing a human-played piano piece, which contradicts the readme.",
+     "links": {
+      "hf": "https://huggingface.co/kobimusic/dettato-drums",
+      "repo": "https://github.com/kobimusic/dettato"
+     },
+     "community_links": [
+      "https://github.com/kobimusic/dettato/issues/6"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ADTLib",
+     "org": "Carl Southall et al.",
+     "kind": "neural-model",
+     "params": "small",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2016",
+     "status": "stale",
+     "does": "Earlier open automatic drum transcription library detecting kick, snare and hi-hat onsets.",
+     "good_at": "Permissively licensed and simple.",
+     "weak_at": "Only three classes; old code (last push 2024-04).",
+     "people_say": "Superseded in practice by ADTOF and newer models.",
+     "links": {
+      "repo": "https://github.com/CarlSouthall/ADTLib"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Demucs drums stem and the MSST training toolkit",
+     "org": "Meta (Demucs); ZFTurbo (MSST)",
+     "kind": "library",
+     "params": "varies",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "General stem separators that give a single drums stem, the usual first step before LarsNet, DrumSep or a drum transcriber; ZFTurbo's repo also hosts training code for drum and other models.",
+     "good_at": "Reliable isolation of the whole drum kit from a mix.",
+     "weak_at": "Does not split individual drum pieces.",
+     "people_say": "Users report that multi-GPU training froze while a single GPU ran fine on an RTX 6000 Ada, that errors occur in the ensemble script's fft mode, and that AMD and integrated-graphics users want ROCm or OpenCL support.",
+     "links": {
+      "repo": "https://github.com/ZFTurbo/Music-Source-Separation-Training",
+      "home": "https://github.com/adefossez/demucs"
+     },
+     "community_links": [
+      "https://github.com/ZFTurbo/Music-Source-Separation-Training/issues/42",
+      "https://github.com/ZFTurbo/Music-Source-Separation-Training/issues/32",
+      "https://github.com/ZFTurbo/Music-Source-Separation-Training/issues/107"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "jarredou and aufr33 (UVR community releases)",
+    "polimi-ispl",
+    "kobimusic",
+    "ISMIR drum transcription papers"
+   ],
+   "gap": "No commercial-friendly open model gives high-quality full-mix drum transcription with many classes (open and closed hi-hat, ghost notes); the best options are non-commercial or unlicensed."
+  },
+  {
+   "name": "Cinematic dialogue / music / effects separation",
+   "does": "Splits a film or video soundtrack into three stems: speech, music and sound effects.",
+   "uses": [
+    "Dubbing and localisation (keep music and effects, replace dialogue)",
+    "Cleaning dialogue for editing",
+    "Remixing archive film audio",
+    "Training-data preparation for speech models"
+   ],
+   "maturity": "early",
+   "state_of_play": "The Divide and Remaster (DnR) dataset and the Cocktail Fork problem defined the task. BandIt (a band-split RNN, 2023-24) is the open reference and ships with checkpoints on Zenodo. Newer open models include TIGER-DnR and its Dynamic Band Splitting (DBS) variants from Tsinghua, with a LiteRT build for phones. General music stem separators and the ZFTurbo training toolkit can also be trained on DnR but few ready-made community checkpoints exist. Real film mixes with heavy reverb, mono 44.1 kHz limits and overlapping music and speech remain the hard cases.",
+   "entries": [
+    {
+     "name": "BandIt and BandIt Plus",
+     "org": "Karn Watcharasupat et al.",
+     "kind": "neural-model",
+     "params": "tens of millions (varies by variant)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Band-split RNN family for cinematic audio source separation into dialogue, music and effects, with checkpoints on Zenodo.",
+     "good_at": "The reference open dialogue/music/effects separator; handles speech out of film mixes.",
+     "weak_at": "Slow on big datasets; high GPU memory unless the inference batch size is lowered; set-up needs a renamed hparams file.",
+     "people_say": "An issue reported out-of-memory on a 25 MB file and the maintainer advised lowering batch size or resampling to 44.1 kHz first; another user processing 100 hours of short clips found it slow and was told to resample with ffmpeg and avoid many tiny files.",
+     "links": {
+      "repo": "https://github.com/kwatcharasupat/bandit"
+     },
+     "community_links": [
+      "https://github.com/kwatcharasupat/bandit/issues/5",
+      "https://github.com/kwatcharasupat/bandit/issues/10"
+     ]
+    },
+    {
+     "name": "Bandit v2 (Remastering Divide and Remaster)",
+     "org": "Karn Watcharasupat et al.",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Reimplementation of Bandit trained on the remastered DnR dataset, targeting the same dialogue, music and effects split.",
+     "good_at": "Updated recipe and data.",
+     "weak_at": "Small community; same memory profile as Bandit.",
+     "people_say": "A user reports that external use is blocked by Netflix-internal dependencies, and that long audio files hit CUDA out-of-memory errors on consumer GPUs. They also describe config path problems, with workarounds offered until the refactor is finished.",
+     "links": {
+      "repo": "https://github.com/kwatcharasupat/bandit-v2"
+     },
+     "community_links": [
+      "https://github.com/kwatcharasupat/bandit-v2/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TIGER-DnR",
+     "org": "Tsinghua University (Kai Li et al.)",
+     "kind": "neural-model",
+     "params": "small (TIGER is described as lightweight; DnR size not stated)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "A lightweight TIGER separator trained on DnR for speech, music and effects separation, with a LiteRT conversion for on-device use.",
+     "good_at": "Small enough for CPU and phone; around 70,000 monthly downloads on the Hub.",
+     "weak_at": "Hub card is partly copied from a different project, so documentation is thin.",
+     "people_say": "Users have hit install and runtime errors, including torchaudio save failures in Colab and a ctranslate2 version conflict on Python 3.13. Others could not find the pretrained weights, and asked for the training code for the dialogue, effects and music split.",
+     "links": {
+      "hf": "https://huggingface.co/JusperLee/TIGER-DnR",
+      "repo": "https://github.com/JusperLee/TIGER",
+      "home": "https://huggingface.co/litert-community/TIGER-DnR-LiteRT"
+     },
+     "community_links": [
+      "https://github.com/JusperLee/TIGER/issues/5",
+      "https://github.com/JusperLee/TIGER/issues/13",
+      "https://github.com/JusperLee/TIGER/issues/12",
+      "https://github.com/JusperLee/TIGER/issues/33"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DBS-TIGER and DBS-BSRNN (Dynamic Band Splitting, DnR v2)",
+     "org": "Tsinghua University (Kai Li et al.)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "TIGER and BSRNN separators whose frequency band boundaries are predicted per mixture, separating a 44.1 kHz mono soundtrack into music, effects and speech.",
+     "good_at": "Newer variant tuned for the cinematic task; demo Space available.",
+     "weak_at": "Very new; mono input only.",
+     "people_say": "No community thread read.",
+     "links": {
+      "hf": "https://huggingface.co/JusperLee/DBS-TIGER-DnR"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Music-Source-Separation-Training (ZFTurbo)",
+     "org": "ZFTurbo (community)",
+     "kind": "library",
+     "params": "varies by model",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "General separation training and inference toolkit that supports Bandit and Bandit v2 as selectable architectures, so DnR-style models can be trained or run from one codebase.",
+     "good_at": "One toolkit for many separator architectures.",
+     "weak_at": "Not a ready-to-use film separator by itself.",
+     "people_say": "Users report that multi-GPU training froze while a single GPU ran fine on an RTX 6000 Ada, that errors occur in the ensemble script's fft mode, and that AMD and integrated-graphics users want ROCm or OpenCL support.",
+     "links": {
+      "repo": "https://github.com/ZFTurbo/Music-Source-Separation-Training"
+     },
+     "community_links": [
+      "https://github.com/ZFTurbo/Music-Source-Separation-Training/issues/42",
+      "https://github.com/ZFTurbo/Music-Source-Separation-Training/issues/32",
+      "https://github.com/ZFTurbo/Music-Source-Separation-Training/issues/107"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DnR dataset utilities",
+     "org": "Darius Petermann et al.",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "stale",
+     "does": "Tools for the Divide and Remaster dataset that defined the dialogue/music/effects separation task.",
+     "good_at": "Rebuilding and inspecting the standard training data.",
+     "weak_at": "Data tooling, not a separator; last push 2023.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/darius522/dnr-utils"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "kwatcharasupat (BandIt)",
+    "JusperLee on Hugging Face",
+    "ZFTurbo MSST",
+    "DnR / cinematic separation challenge entries"
+   ],
+   "gap": "Few polished, packaged apps exist; most options are research repos. Film audio with reverb and overlapping music and speech is still unsolved. Open models for stereo or 5.1 input are not available."
+  },
+  {
+   "name": "Automatic mixing and mastering",
+   "does": "Balances levels, EQ and dynamics across tracks (mixing) or shapes a finished mix toward a reference or loudness target (mastering) with little manual input.",
+   "uses": [
+    "Quick reference-matched masters for demos and releases",
+    "Loudness normalisation for streaming",
+    "Research and tools for auto-mixing multitrack sessions",
+    "Batch processing podcasts and sample packs"
+   ],
+   "maturity": "early",
+   "state_of_play": "The most widely used open tool is non-neural: Matchering matches RMS, frequency response, peak level and stereo width of your track to a reference you choose, and it is wired into UVR, ComfyUI and Docker front ends. Neural auto-mixing is mostly research code: Sony's FxNorm-automix, Diff-MST (differentiable mixing console with reference style transfer), a mixing style transfer model and the automix-toolkit. Spotify's Pedalboard and the differentiable dasp-pytorch are building blocks for chains of effects. Loudness meters (BS.1770) are solved and cheap. Open neural mastering that a producer can drop in as a plugin hardly exists, and results depend heavily on the reference.",
+   "entries": [
+    {
+     "name": "Matchering",
+     "org": "Sergey Grishakov (sergree) and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2018",
+     "status": "active",
+     "does": "Open-source reference mastering: matches the RMS, frequency response, peak amplitude and stereo width of a target track to a reference track and applies its own brickwall limiter (Hyrax).",
+     "good_at": "Instant, understandable result from a reference; Python library, CLI, Docker and web app; no neural model to host.",
+     "weak_at": "Limiter can pump or over-compress, especially with very loud references; result depends on picking a good reference.",
+     "people_say": "Issues ask for a gentler limiter and mention heavy bass reduction and pumping with loud references; a community member points to a ComfyUI node as a way to adjust it.",
+     "links": {
+      "repo": "https://github.com/sergree/matchering"
+     },
+     "community_links": [
+      "https://github.com/sergree/matchering/issues/65",
+      "https://github.com/sergree/matchering/issues/15"
+     ]
+    },
+    {
+     "name": "matchering-cli",
+     "org": "sergree",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Command-line front end for Matchering 2.0, including a no-limiter option for getting the processed audio before the final limiting step.",
+     "good_at": "Scriptable batch mastering.",
+     "weak_at": "Same limiter caveats as Matchering.",
+     "people_say": "The maintainer pointed a user wanting pre-limiter output to this tool's --no_limiter switch.",
+     "links": {
+      "repo": "https://github.com/sergree/matchering-cli"
+     },
+     "community_links": [
+      "https://github.com/sergree/matchering/issues/15"
+     ]
+    },
+    {
+     "name": "ComfyUI-Matchering",
+     "org": "MuziekMagie",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2024",
+     "status": "stale",
+     "does": "Matchering as a ComfyUI node, so mastering can sit inside node graphs next to audio generation.",
+     "good_at": "Fits generative-audio workflows.",
+     "weak_at": "Repository is archived.",
+     "people_say": "Recommended in the Matchering issues as the way to tweak limiter behaviour.",
+     "links": {
+      "repo": "https://github.com/MuziekMagie/ComfyUI-Matchering"
+     },
+     "community_links": [
+      "https://github.com/sergree/matchering/issues/65"
+     ]
+    },
+    {
+     "name": "Diff-MST",
+     "org": "Soumya Sai Vanka, Christian Steinmetz et al. (Queen Mary)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "not stated on the repository",
+     "released": "2024",
+     "status": "stale",
+     "does": "Multitrack mixing style transfer: takes raw stems and a reference song and sets a differentiable mixing console to match the reference style.",
+     "good_at": "Gives an editable console setting instead of a baked result.",
+     "weak_at": "Research code with no licence declared; needs multitrack input.",
+     "people_say": "No community discussion read.",
+     "links": {
+      "repo": "https://github.com/sai-soum/Diff-MST"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Music mixing style transfer (MixingStyleTransfer)",
+     "org": "Junghyun Koo et al.",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "Contrastive-learned model that transfers the mixing style of a reference to a multitrack mix.",
+     "good_at": "Open weights and code from an ICASSP-era paper.",
+     "weak_at": "Not updated since 2023-10.",
+     "people_say": "No community discussion read.",
+     "links": {
+      "repo": "https://github.com/jhtonyKoo/music_mixing_style_transfer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FxNorm-automix",
+     "org": "Sony Research",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "Automatic music mixing systems trained on wet multitrack data by first normalising the effects in the stems.",
+     "good_at": "Research baseline with released code.",
+     "weak_at": "Not updated since 2024-03.",
+     "people_say": "No community discussion read.",
+     "links": {
+      "repo": "https://github.com/sony/FxNorm-automix"
+     },
+     "community_links": []
+    },
+    {
+     "name": "automix-toolkit and dasp-pytorch",
+     "org": "Christian Steinmetz",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "stale",
+     "does": "A training toolkit for deep-learning mixing models, and a library of differentiable audio signal processors (EQ, compressor and more) in PyTorch.",
+     "good_at": "Building blocks for anyone training a neural mixer or effect.",
+     "weak_at": "Research libraries, not user-facing apps; last pushes 2023 to 2024.",
+     "people_say": "No community discussion read.",
+     "links": {
+      "repo": "https://github.com/csteinmetz1/automix-toolkit",
+      "home": "https://github.com/csteinmetz1/dasp-pytorch"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pedalboard",
+     "org": "Spotify",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2021",
+     "status": "active",
+     "does": "Python library that runs studio-quality effects (compressor, limiter, reverb, EQ) and hosts VST3 and AU plugins, used to script mixing and mastering chains.",
+     "good_at": "Fast, well-maintained; lets you build a rule-based mastering chain in a few lines.",
+     "weak_at": "GPL-3.0; not itself an auto-mixer.",
+     "people_say": "A pull request added high-shelf, low-shelf, notch and peaking filters, which its author said were missing, built from JUCE filter coefficients.",
+     "links": {
+      "repo": "https://github.com/spotify/pedalboard"
+     },
+     "community_links": [
+      "https://github.com/spotify/pedalboard/pull/54"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "pyloudnorm (ITU-R BS.1770 loudness)",
+     "org": "Christian Steinmetz",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2017",
+     "status": "maintained",
+     "does": "Python loudness meter and normaliser implementing the BS.1770-4 standard, used to hit streaming loudness targets.",
+     "good_at": "Accurate, simple loudness normalisation.",
+     "weak_at": "Loudness only; no tonal or dynamic processing.",
+     "people_say": "Users say it works well for normalising audio to loudness targets on small files, but report memory growth and hangs on large WAV files, readings up to 0.4 dB off other BS.1770 meters, a divide-by-zero warning on some inputs, and missing short-term and momentary loudness maxima. One user asked why multichannel input is capped at five channels.",
+     "links": {
+      "repo": "https://github.com/csteinmetz1/pyloudnorm"
+     },
+     "community_links": [
+      "https://github.com/csteinmetz1/pyloudnorm/issues/40",
+      "https://github.com/csteinmetz1/pyloudnorm/issues/4",
+      "https://github.com/csteinmetz1/pyloudnorm/issues/2",
+      "https://github.com/csteinmetz1/pyloudnorm/issues/11",
+      "https://github.com/csteinmetz1/pyloudnorm/issues/41"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "csteinmetz1 (Steinmetz) repos",
+    "Queen Mary C4DM and Sony Research",
+    "sergree/matchering",
+    "r/audioengineering and r/WeAreTheMusicMakers threads on AI mastering"
+   ],
+   "gap": "No open, plugin-ready neural mastering model comparable to commercial services; reference-based DSP (Matchering) is the practical ceiling. Cloud mastering services were excluded as closed."
+  },
+  {
+   "name": "Neural amp and audio-effect modelling",
+   "does": "Learns to copy the sound of a guitar amp, pedal or other analogue effect from recordings, then runs that copy in real time as a plugin or on a pedal-sized device.",
+   "uses": [
+    "Guitar amp and pedal captures in a DAW",
+    "DIY Raspberry Pi and Linux pedals",
+    "Embedded stompboxes",
+    "Research on differentiable effect models"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Neural Amp Modeler (NAM) is the community standard: a free trainer, MIT-licensed core and a plugin, with model sizes from standard down to feather and nano for weaker CPUs. AIDA-X (MOD Audio) uses RTNeural, a small real-time inference library that also runs NAM-style models, and targets the MOD Dwarf, Raspberry Pi and Linux hosts. Linux plugins such as NeuralRack and Ratatouille load both NAM and AIDA-X files. Older GuitarML projects (Proteus, NeuralPi, SmartGuitarAmp) pioneered small LSTM models on cheap hardware. Open problems are heavier models on weak CPUs, DC offset quirks, UI crashes on some Linux hosts, and capturing very dynamic or fuzzy gear.",
+   "entries": [
+    {
+     "name": "Neural Amp Modeler (trainer)",
+     "org": "Steve Atkinson",
+     "kind": "neural-model",
+     "params": "WaveNet variants (standard, lite, feather and nano presets)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "Python trainer that builds .nam models of guitar amps and pedals from a recorded reamp pair, using WaveNet-style networks.",
+     "good_at": "High-quality captures that sound close to the source; huge community library of shared models.",
+     "weak_at": "Standard models are heavy on weaker CPUs; LSTM models are harder to train and sound worse in comparison.",
+     "people_say": "The performance-versus-quality thread shows the maintainer and plugin author weighing lighter WaveNets (the 'feather' preset) against LSTMs: LSTMs are lighter to play back but 'have not sounded as good as even the feather version'.",
+     "links": {
+      "repo": "https://github.com/sdatkinson/neural-amp-modeler",
+      "home": "https://neural-amp-modeler.readthedocs.io"
+     },
+     "community_links": [
+      "https://github.com/sdatkinson/neural-amp-modeler/issues/142"
+     ]
+    },
+    {
+     "name": "NeuralAmpModelerCore and NeuralAmpModelerPlugin",
+     "org": "Steve Atkinson",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "active",
+     "does": "The real-time DSP core for loading .nam models and the VST3, AU and standalone plugin built on it.",
+     "good_at": "Reference real-time implementation used by most NAM hosts.",
+     "weak_at": "Plugin issues include a DC offset on loaded models and standalone audio-input limits.",
+     "people_say": "A user reported that models add a fixed positive DC offset even with silent input and the plugin developer reproduced it; the plugin tracker also has a very long UI reskin request.",
+     "links": {
+      "repo": "https://github.com/sdatkinson/NeuralAmpModelerPlugin",
+      "home": "https://github.com/sdatkinson/NeuralAmpModelerCore"
+     },
+     "community_links": [
+      "https://github.com/sdatkinson/NeuralAmpModelerPlugin/issues/271"
+     ]
+    },
+    {
+     "name": "NeuralAudio",
+     "org": "Mike Oliphant",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "High-performance C++ inference library for NAM and other audio network models, designed to be embedded in plugins.",
+     "good_at": "Faster playback code than the reference core; active (push 2026-12).",
+     "weak_at": "Small project; fewer users than the reference core.",
+     "people_say": "Its author is the same community developer who joined the NAM performance-versus-quality discussion.",
+     "links": {
+      "repo": "https://github.com/mikeoliphant/NeuralAudio"
+     },
+     "community_links": [
+      "https://github.com/sdatkinson/neural-amp-modeler/issues/142"
+     ]
+    },
+    {
+     "name": "AIDA-X",
+     "org": "AIDA DSP and MOD Audio",
+     "kind": "tool-app",
+     "params": "small RTNeural recurrent or convolutional models",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "apple"
+     ],
+     "licence": "GPL-3.0-or-later",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Open amp-model player as CLAP, LV2, VST2, VST3 and standalone with a built-in cabinet impulse-response loader; a headless LV2 version targets MOD Dwarf, Raspberry Pi and Portenta-X8. Models are trained in a Colab notebook.",
+     "good_at": "Runs on embedded Linux; free end to end.",
+     "weak_at": "Plugin GUI crashes reported on some Linux hosts (Ardour with Wayland); unsigned builds; 23 open issues.",
+     "people_say": "An Arch/KDE user and a Fedora user both reported the plugin UI hanging then crashing Ardour; the generic host UI works. Discussion and model sharing happens on the MOD forum.",
+     "links": {
+      "repo": "https://github.com/AidaDSP/AIDA-X"
+     },
+     "community_links": [
+      "https://github.com/AidaDSP/AIDA-X/issues/44"
+     ]
+    },
+    {
+     "name": "RTNeural",
+     "org": "Jatin Chowdhury",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "apple",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2020",
+     "status": "active",
+     "does": "Lightweight C++ library for running small neural networks in real time audio code, with Eigen, xsimd and STL back ends; it underpins AIDA-X and many plugins.",
+     "good_at": "Tiny runtime footprint and no heap allocation in the audio thread.",
+     "weak_at": "Needs the user to export compatible model layers; no NAM parser built in yet.",
+     "people_say": "A long thread asks for NAM-file support: the author says a NAM-style network should be buildable from RTNeural layers, while another dev points to Ratatouille.lv2, which embeds both engines.",
+     "links": {
+      "repo": "https://github.com/jatinchowdhury18/RTNeural"
+     },
+     "community_links": [
+      "https://github.com/jatinchowdhury18/RTNeural/issues/143"
+     ]
+    },
+    {
+     "name": "NeuralRack",
+     "org": "brummer10 (Hermann Meyer)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2025",
+     "status": "active",
+     "does": "Linux and Windows plugin that loads NAM or AIDA-X neural models plus impulse-response files.",
+     "good_at": "One Linux plugin handles both common model formats.",
+     "weak_at": "Linux-focused; smaller community than the NAM plugin.",
+     "people_say": "A user asked whether it would add NAM A2 model support, and a fork has an experimental A2 patch that builds from the same code.",
+     "links": {
+      "repo": "https://github.com/brummer10/NeuralRack"
+     },
+     "community_links": [
+      "https://github.com/brummer10/NeuralRack/issues/39"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Ratatouille.lv2",
+     "org": "brummer10 (Hermann Meyer)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2024",
+     "status": "active",
+     "does": "LV2 neural model loader and mixer for Linux and Windows that supports both NAM and RTNeural/AIDA-X models.",
+     "good_at": "Mixing two models and handling both formats in one plugin.",
+     "weak_at": "Linux-first.",
+     "people_say": "Cited in the RTNeural issue as an example of implementing both engines side by side.",
+     "links": {
+      "repo": "https://github.com/brummer10/Ratatouille.lv2"
+     },
+     "community_links": [
+      "https://github.com/jatinchowdhury18/RTNeural/issues/143"
+     ]
+    },
+    {
+     "name": "neural-amp-modeler-lv2",
+     "org": "MOD Audio",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023",
+     "status": "active",
+     "does": "LV2 plugin that runs NAM models on Linux hosts and MOD hardware.",
+     "good_at": "Brings NAM to LV2 and embedded Linux pedalboards.",
+     "weak_at": "Tiny project (3 stars).",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/mod-audio/neural-amp-modeler-lv2"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GuitarML Proteus, NeuralPi and SmartGuitarAmp",
+     "org": "GuitarML (Keith Bloemer)",
+     "kind": "tool-app",
+     "params": "small LSTM models",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "GPL-3.0 (Proteus, NeuralPi); Apache-2.0 (SmartGuitarAmp)",
+     "released": "2020",
+     "status": "stale",
+     "does": "JUCE plugins and a Raspberry Pi pedal (NeuralPi) that run small LSTM amp and pedal models; Proteus captures both amps and pedals.",
+     "good_at": "Early, approachable Raspberry Pi guitar pedal project; low CPU.",
+     "weak_at": "Superseded in sound quality by NAM; last pushes 2023 to 2024.",
+     "people_say": "No forum thread read; the NAM thread notes LSTMs are lighter but sound worse than even feather WaveNets.",
+     "links": {
+      "repo": "https://github.com/GuitarML/NeuralPi",
+      "home": "https://github.com/GuitarML/Proteus"
+     },
+     "community_links": [
+      "https://github.com/sdatkinson/neural-amp-modeler/issues/142"
+     ]
+    },
+    {
+     "name": "micro-tcn",
+     "org": "Christian Steinmetz",
+     "kind": "neural-model",
+     "params": "tiny temporal convolutional networks",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "stale",
+     "does": "Efficient neural networks for modelling analogue compressors and other effects, from a 2020 research paper with released code.",
+     "good_at": "Compact effect models for dynamics processing.",
+     "weak_at": "Research code, not a plugin; last push 2022.",
+     "people_say": "No community discussion read.",
+     "links": {
+      "repo": "https://github.com/csteinmetz1/micro-tcn"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "sdatkinson (NAM)",
+    "AidaDSP and MOD Audio forum (Neural Modelling section)",
+    "GuitarML",
+    "brummer10 Linux plugins",
+    "ToneHunt and similar community model hubs"
+   ],
+   "gap": ""
+  },
+  {
+   "name": "Phoneme-to-viseme lip-sync for animation rigs",
+   "does": "Converts speech audio (and sometimes its transcript) into timed mouth shapes, or visemes, that drive a 2D or 3D character's mouth.",
+   "uses": [
+    "2D cartoon and Spine/After Effects animation",
+    "Game dialogue (Unity, Godot, Blender)",
+    "VTuber and avatar mouth movement",
+    "Cheap automated lip-sync for indie productions"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Rhubarb Lip Sync is the standard free command-line tool for 2D rigs: it finds phonemes in a recording with PocketSphinx and outputs mouth-shape timings in the Preston Blair-style alphabet, with add-ons for Spine, After Effects, Blender and others. Its main limit is English-only speech recognition, with a lower-quality language-neutral fallback. Papagayo-NG offers a manual phoneme-align workflow, while uLipSync (Unity) estimates vowels directly from audio features in real time. For 3D faces, NVIDIA's Audio2Face-3D SDK (MIT-licensed code, gated emotion model) drives full facial blendshapes rather than a handful of mouth cards. Multilingual, open, accurate viseme timing remains an open gap.",
+   "entries": [
+    {
+     "name": "Rhubarb Lip Sync",
+     "org": "Daniel Wolf",
+     "kind": "tool-app",
+     "params": "n/a (PocketSphinx speech recogniser)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Custom licence file in the repo (GitHub reports NOASSERTION); check LICENSE.md before commercial use",
+     "released": "2016",
+     "status": "maintained",
+     "does": "Command-line tool that recognises phonemes in a WAV or Ogg recording (optionally helped by a dialog text file) and writes mouth-shape cues as TSV, XML, JSON or a Papagayo-style DAT.",
+     "good_at": "Cartoon and game lip-sync from English speech; works with After Effects, Moho, OpenToonz, Spine and Vegas Pro per the README.",
+     "weak_at": "English only for the good recogniser; the phonetic fallback is less precise; a known crash on audio with long music intros in older reports.",
+     "people_say": "The author states he has no plans to support other languages because the speech-recognition step is the obstacle, not the animation; users also hit a threading-related segfault on a podcast that began with music.",
+     "links": {
+      "repo": "https://github.com/DanielSWolf/rhubarb-lip-sync"
+     },
+     "community_links": [
+      "https://github.com/DanielSWolf/rhubarb-lip-sync/issues/5",
+      "https://github.com/DanielSWolf/rhubarb-lip-sync/issues/25"
+     ]
+    },
+    {
+     "name": "Blender Rhubarb Lipsync",
+     "org": "scaredyfish (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "none stated",
+     "released": "2018",
+     "status": "stale",
+     "does": "Blender add-on that runs Rhubarb on a sound clip and places the resulting mouth shapes as pose-library keyframes on a character.",
+     "good_at": "Brings Rhubarb straight into Blender animation.",
+     "weak_at": "Last push 2023-09; inherits Rhubarb's English limit.",
+     "people_say": "No forum thread read.",
+     "links": {
+      "repo": "https://github.com/scaredyfish/blender-rhubarb-lipsync"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Papagayo-NG",
+     "org": "Morevna Project (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "none stated",
+     "released": "2013",
+     "status": "stale",
+     "does": "Lip-sync editor where you type the dialog, convert it to phonemes with a dictionary, and line the phonemes up with the waveform by hand.",
+     "good_at": "Supports more languages than Rhubarb through dictionaries; manual control.",
+     "weak_at": "Needs accurate dialog text and manual alignment; not automatic.",
+     "people_say": "In the Rhubarb language-support thread, the Rhubarb author explained that Papagayo needs perfect dialog and leaves alignment to the user, which is why its language plug-ins do not drop into Rhubarb.",
+     "links": {
+      "repo": "https://github.com/morevnaproject-org/papagayo-ng"
+     },
+     "community_links": [
+      "https://github.com/DanielSWolf/rhubarb-lip-sync/issues/5"
+     ]
+    },
+    {
+     "name": "uLipSync",
+     "org": "hecomi",
+     "kind": "library",
+     "params": "n/a (MFCC matching)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Unity plug-in that matches MFCC features of live or recorded audio to calibrated vowel profiles to drive mouth blendshapes, using the Job System and Burst for speed.",
+     "good_at": "Real-time, no transcript needed, works with any language's vowels.",
+     "weak_at": "Unity only; vowel-level rather than full phoneme accuracy.",
+     "people_say": "A pull request adding a delta calculation to the MFCC matching is said to greatly improve phoneme identification. Some users report the mouth not moving in a WebGL build on Unity 2022.3 or in a UniVRM project, while audio still plays, and one asks how to calibrate vowel profiles from labelled phoneme recordings.",
+     "links": {
+      "repo": "https://github.com/hecomi/uLipSync"
+     },
+     "community_links": [
+      "https://github.com/hecomi/uLipSync/pull/44",
+      "https://github.com/hecomi/uLipSync/issues/57",
+      "https://github.com/hecomi/uLipSync/issues/59",
+      "https://github.com/hecomi/uLipSync/issues/60"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NVIDIA Audio2Face-3D SDK",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "SDK MIT; Audio2Emotion models gated behind a Hugging Face licence click-through",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "C++/CUDA SDK that turns speech audio into 3D facial animation (blendshape weights) with optional emotion inference, using TensorRT.",
+     "good_at": "Full-face animation for 3D characters, runs locally with 8 GB RAM and 4 GB or more GPU memory recommended.",
+     "weak_at": "NVIDIA GPU needed; produces blendshapes for a specific rig layout rather than simple 2D mouth cards; gated model download.",
+     "people_say": "One user reports that the build fails with a ZLIB version mismatch when running the provided build script.",
+     "links": {
+      "repo": "https://github.com/NVIDIA/Audio2Face-3D-SDK"
+     },
+     "community_links": [
+      "https://github.com/NVIDIA/Audio2Face-3D-SDK/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Allosaurus",
+     "org": "Xinjian Li (CMU)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2020",
+     "status": "stale",
+     "does": "Pretrained universal phone recogniser covering more than 2000 languages, a possible front end for language-independent viseme mapping.",
+     "good_at": "Language-independent phone output where Rhubarb's English recogniser does not apply.",
+     "weak_at": "Not a lip-sync tool by itself; you must map phones to visemes; last push 2024-04.",
+     "people_say": "No community thread read; this is a suggested building block, not a packaged lip-sync solution.",
+     "links": {
+      "repo": "https://github.com/xinjli/allosaurus"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Amplitude and phoneme-table mouth drivers (rule-based)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone",
+      "mcu"
+     ],
+     "licence": "n/a",
+     "released": "n/a",
+     "status": "active",
+     "does": "Simple methods such as opening a jaw with the audio envelope or mapping eSpeak or TTS phonemes to a fixed viseme table, used for avatars and robots.",
+     "good_at": "Zero model cost and real time; works for TTS-driven characters where phonemes are already known.",
+     "weak_at": "Looks mechanical for close-up speech.",
+     "people_say": "Common in VTuber and avatar tools, where the envelope approach is the default; I did not read a specific thread.",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "DanielSWolf/rhubarb-lip-sync",
+    "hecomi (uLipSync)",
+    "NVIDIA Audio2Face open-source releases",
+    "r/animation and Spine, Godot and Blender forums"
+   ],
+   "gap": "No open multilingual viseme tool matches Rhubarb's ease of use outside English; open audio-to-blendshape models other than NVIDIA's are not well packaged. Proprietary tools (for example commercial Unity and Moho lip-sync assets) were left out."
+  },
+  {
+   "name": "Audio captioning",
+   "does": "Writes a short natural-language description of what is in an audio clip, such as sounds, scenes or music, rather than transcribing speech.",
+   "uses": [
+    "Making sound libraries searchable by text",
+    "Accessibility descriptions for video and audio",
+    "Creating text labels for training audio-generation models",
+    "Smart-home and monitoring summaries"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Classic audio captioning models (Whisper-based captioners, EnCLAP, CNN-RNN recipes) are small and trained on AudioCaps and Clotho, and they run on a laptop CPU. Newer systems lean on audio-language models: Samsung's SAMSONE (99M to 356M, with phone builds), LAION's Whisper-large-v3-turbo captioner (an intermediate checkpoint), NVIDIA's Audio Flamingo captioner and the larger Qwen and MiDashengLM models that are covered elsewhere. CLAP embeddings can also caption indirectly by retrieving the closest text. Licences vary a lot (non-commercial, 'other', or none stated). Captions stay short and generic and models often hallucinate details for non-speech sounds.",
+   "entries": [
+    {
+     "name": "SAMSONE (99M, 134M, 356M)",
+     "org": "Samsung Research",
+     "kind": "neural-model",
+     "params": "99M / 134M / 356M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "no licence file published (repo); review before redistribution",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Small English audio-language models for captioning and question answering on clips up to 30 seconds, with ExecuTorch checkpoints and an Android app.",
+     "good_at": "Phone-sized captioner with training and export code.",
+     "weak_at": "English only, short clips, no explicit licence upstream.",
+     "people_say": "The audio.cpp port notes that upstream has not published a licence file.",
+     "links": {
+      "repo": "https://github.com/SamsungLabs/samsone"
+     },
+     "community_links": [
+      "https://github.com/0xShug0/audio.cpp/issues/484"
+     ]
+    },
+    {
+     "name": "Whisper Audio Captioning (MU-NLPC tiny, small, large-v2)",
+     "org": "MU-NLPC (Brno / Masaryk NLP group)",
+     "kind": "neural-model",
+     "params": "39M (tiny), 244M (small), 1.5B (large-v2)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-4.0 on the small card text; metadata on the tiny model lists CC-BY-NC-4.0, so check each model",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Whisper encoder-decoder fine-tuned to caption audio clips of up to 30 seconds, with a forced prefix choosing the caption style (for example Clotho or AudioCaps).",
+     "good_at": "Small and easy to run through Transformers with a known recipe; three sizes.",
+     "weak_at": "Captions are short; clip length limit of 30 seconds; licence labels are inconsistent.",
+     "people_say": "Users report that inference fails with transformers 4.40 and later because of changes to forced_decoder_ids, and that multi-GPU training with torchrun hangs. Others have asked when the checkpoint will be released.",
+     "links": {
+      "hf": "https://huggingface.co/MU-NLPC/whisper-small-audio-captioning",
+      "paper": "https://arxiv.org/abs/2305.09690",
+      "repo": "https://github.com/prompteus/audio-captioning"
+     },
+     "community_links": [
+      "https://github.com/prompteus/audio-captioning/issues/4",
+      "https://github.com/prompteus/audio-captioning/issues/5",
+      "https://github.com/prompteus/audio-captioning/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LAION Whisper Large v3 Turbo Audio Captioner (BUD-E)",
+     "org": "LAION",
+     "kind": "neural-model",
+     "params": "809M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Whisper large-v3-turbo fine-tuned to write detailed captions of audio (speech, music and sounds), trained on grounded caption datasets.",
+     "good_at": "Longer, more detailed captions; openly licensed.",
+     "weak_at": "The card says it is an intermediate checkpoint that is not fully trained and expects imperfect outputs on environmental sounds.",
+     "people_say": "The model card itself warns about imperfect outputs; few downloads so far.",
+     "links": {
+      "hf": "https://huggingface.co/laion/whisper-large-v3-turbo-audio-captioner"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EnCLAP",
+     "org": "Jaeyeon Kim et al.",
+     "kind": "neural-model",
+     "params": "BART-based (size not stated in the README)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-01",
+     "status": "stale",
+     "does": "Combines EnCodec codes and CLAP embeddings with a pretrained BART language model for automated audio captioning (ICASSP 2024), with a demo Space.",
+     "good_at": "A clear recipe that mixes a codec and CLAP as inputs.",
+     "weak_at": "You must preprocess audio into CLAP embeddings and EnCodec codes before training; last push 2024-06.",
+     "people_say": "No forum thread read.",
+     "links": {
+      "repo": "https://github.com/jaeyeonkim99/EnCLAP",
+      "paper": "https://arxiv.org/abs/2401.17690"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AudioCaption toolkit (wsntxxn effb2-trm and CNN14-RNN models)",
+     "org": "Xuenan Xu (wsntxxn)",
+     "kind": "neural-model",
+     "params": "tens of millions",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (code); Apache-2.0 (model cards)",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Audio captioning recipe with pretrained EfficientNet-B2 plus Transformer and CNN14-RNN checkpoints published on the Hub, trained on AudioCaps.",
+     "good_at": "Compact and fast; permissive licences.",
+     "weak_at": "Lower caption richness than recent audio LLMs; modest documentation.",
+     "people_say": "Users report that the DCASE2021 config files are missing hyperparameters, and one reproduction of the code gave much worse results than the paper. Maintainers have also been asked to link the Hugging Face models to the paper page.",
+     "links": {
+      "repo": "https://github.com/wsntxxn/AudioCaption",
+      "hf": "https://huggingface.co/wsntxxn/effb2-trm-audiocaps-captioning"
+     },
+     "community_links": [
+      "https://github.com/wsntxxn/AudioCaption/issues/7",
+      "https://github.com/wsntxxn/AudioCaption/issues/1",
+      "https://github.com/wsntxxn/AudioCaption/issues/9"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ESPnet OpenBEATS-Large AudioCaptioner",
+     "org": "ESPnet / CMU WAVLab",
+     "kind": "neural-model",
+     "params": "large (not stated)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025",
+     "status": "active",
+     "does": "ESPnet captioner built on an OpenBEATS encoder, loadable through ESPnet's Speech2Text interface.",
+     "good_at": "Reproducible research recipe with a permissive licence.",
+     "weak_at": "Little documentation; needs ESPnet installed.",
+     "people_say": "No community discussion read.",
+     "links": {
+      "hf": "https://huggingface.co/espnet/OpenBEATS-Large-AudioCaptioner-AudioCaps"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SLAM-AAC (SLAM-LLM)",
+     "org": "X-LANCE, Shanghai Jiao Tong University",
+     "kind": "neural-model",
+     "params": "EAT encoder plus an LLM (large; check the recipe)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (framework)",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "A recipe in the SLAM-LLM framework that couples an EAT audio encoder with an LLM for audio captioning; the framework also has recipes for music captioning and emotion captioning.",
+     "good_at": "Flexible research framework covering several caption tasks.",
+     "weak_at": "Needs a GPU for the LLM; requires its own training or checkpoint setup.",
+     "people_say": "Users report an EAT checkpoint mismatch error during AAC inference, and loss of NaN when the LLM is swapped for Qwen2-1.5B. Others could not tell where the model.pt checkpoint for ckpt_path comes from.",
+     "links": {
+      "repo": "https://github.com/X-LANCE/SLAM-LLM"
+     },
+     "community_links": [
+      "https://github.com/X-LANCE/SLAM-LLM/issues/97",
+      "https://github.com/X-LANCE/SLAM-LLM/issues/125",
+      "https://github.com/X-LANCE/SLAM-LLM/issues/100"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NVIDIA Audio Flamingo Next Captioner",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "multi-billion audio-language model (size not retrieved)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA 'other' licence (read the card)",
+     "released": "2026",
+     "status": "active",
+     "does": "Audio-language model tuned for long-form, timestamp-grounded captions of speech, sound and music.",
+     "good_at": "Long audio with timestamps.",
+     "weak_at": "Licence not standard; needs a GPU and likely 8-bit or 4-bit quantisation for 16 GB.",
+     "people_say": "No community discussion read; about 1,500 downloads at the time of checking.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/audio-flamingo-next-captioner-hf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pengi",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "CLAP encoder plus GPT-2 class decoder",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "superseded",
+     "does": "Audio language model that treats audio tasks, including captioning, as text generation from an audio prefix.",
+     "good_at": "Historic reference for prefix-based audio-language models.",
+     "weak_at": "Repository is archived and has had no update since 2024-04.",
+     "people_say": "No community discussion read; superseded by newer audio-language models.",
+     "links": {
+      "repo": "https://github.com/microsoft/Pengi"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LP-MusicCaps",
+     "org": "Seungheon Doh et al.",
+     "kind": "neural-model",
+     "params": "transformer encoder-decoder",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "none stated",
+     "released": "2023",
+     "status": "stale",
+     "does": "Music captioning model and pseudo-caption dataset built by prompting an LLM with music tags (ISMIR 2023).",
+     "good_at": "Musical descriptions rather than environmental sounds.",
+     "weak_at": "Archived repository with no stated licence.",
+     "people_say": "No community discussion read.",
+     "links": {
+      "repo": "https://github.com/seungheondoh/lp-music-caps"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LAION CLAP (retrieval-style captioning)",
+     "org": "LAION",
+     "kind": "neural-model",
+     "params": "30M to 340M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Audio-text embeddings that can label or retrieve the closest matching text descriptions for a clip, a cheap substitute when generating free text is unnecessary.",
+     "good_at": "Tiny, fast, widely supported.",
+     "weak_at": "Retrieves from a fixed text list instead of writing new captions.",
+     "people_say": "The most-downloaded audio-text model on the Hub, with over eight million monthly downloads for the original.",
+     "links": {
+      "hf": "https://huggingface.co/laion/clap-htsat-fused"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "DCASE challenge (audio captioning task)",
+    "LAION BUD-E on Hugging Face",
+    "SamsungLabs",
+    "audio.cpp and ExecuTorch ports",
+    "r/LocalLLaMA audio-language model threads"
+   ],
+   "gap": "No small, openly licensed model gives rich, accurate captions for arbitrary audio longer than 30 seconds; the best long-audio captioners use gated or custom licences or need more VRAM."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Music structure and section analysis",
+   "family": "Speech & audio",
+   "why": "Models that label song sections (intro, verse, chorus) and bar structure are a distinct job from beat tracking, with their own open tools.",
+   "examples": [
+    "All-In-One Music Structure Analyzer (allin1)",
+    "MSAF",
+    "SongFormer"
+   ]
+  },
+  {
+   "name": "Music source separation for specific instruments (guitar, piano, bass, strings)",
+   "family": "Speech & audio",
+   "why": "Dedicated instrument and stem-splitting checkpoints (Roformer guitar or piano models, six-stem models) go beyond the generic stem separation category.",
+   "examples": [
+    "Mel-Band RoFormer guitar and piano checkpoints",
+    "htdemucs_6s",
+    "MSST community models"
+   ]
+  },
+  {
+   "name": "Music similarity and audio fingerprinting",
+   "family": "Speech & audio",
+   "why": "Embedding-based song similarity (AudioMuse-AI, CLAP, MuQ) and fingerprinting (Chromaprint, AcoustID, Dejavu) are distinct search tasks from tagging.",
+   "examples": [
+    "AudioMuse-AI similar-track search",
+    "Chromaprint and AcoustID",
+    "MuQ-MuLan retrieval"
+   ]
+  },
+  {
+   "name": "Guitar and instrument tone modelling hubs (capture sharing)",
+   "family": "Speech & audio",
+   "why": "Community model hubs for NAM and AIDA-X captures are a distinct ecosystem from the training tools.",
+   "examples": [
+    "ToneHunt",
+    "TONE3000",
+    "MOD forum neural model packs"
+   ]
+  }
+ ]
+}

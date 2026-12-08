@@ -1,0 +1,3674 @@
+{
+ "chunk": "documents-text-4",
+ "family": "Documents & text",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Keyword and keyphrase extraction",
+   "does": "Pulls the handful of words or short phrases that best summarise a document, either by statistics and graphs over the text or by small neural encoders and seq2seq models.",
+   "uses": [
+    "tagging notes and articles",
+    "search facets and index terms",
+    "feeding labels to topic models and tab or document grouping",
+    "subject indexing in libraries and archives",
+    "picking candidate terms before an LLM writes a title or summary"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The field is split between cheap unsupervised methods (TF-IDF, RAKE, YAKE, TextRank family, the pke collection) and embedding-based reranking such as KeyBERT, which needs only a small sentence-transformer. Supervised token-classification taggers (KBIR, DistilBERT trained on Inspec/KPTimes) and seq2seq generators (KeyBART, T5-small) still sit on the Hub from 2022 and are still the most downloaded dedicated keyphrase models. Almost nothing new and dedicated has appeared since; the fresh action is general zero-shot extractors (GLiNER2 and GLiNER2.5) and small instruct LLMs prompted for tags, plus a first long-context multilingual tagger (Northlight, 2026-11). Practitioners mostly treat these as cheap preprocessing: the usual advice is to widen the n-gram range, keep documents short or chunked, and expect noisy output on long multi-topic text. Open problems are long documents, absent (not literally present) keyphrases, non-English text and evaluation that matches what a human editor would pick.",
+   "entries": [
+    {
+     "name": "KeyBERT",
+     "org": "Maarten Grootendorst (community)",
+     "kind": "library",
+     "params": "n/a (uses a sentence-transformer, e.g. MiniLM, about 22M)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2020-10",
+     "status": "active",
+     "does": "Embeds the document and candidate n-grams with a sentence-transformer and ranks candidates by cosine similarity, with MMR and Max-Sum options for diversity. Also ships KeyLLM, which asks an LLM (local or hosted) to tag or refine keywords.",
+     "good_at": "Quick, model-agnostic keywords for short and medium texts; easy to swap in any embedding model; pairs naturally with BERTopic.",
+     "weak_at": "Long multi-topic documents; no notion of grammar so it can return odd phrases unless candidates are POS-filtered; single embedding per document.",
+     "people_say": "A GitHub issue from a user who preferred RAKE output on long business documents drew the reply that long texts mix topics and that widening the n-gram range and splitting documents helps. It remains the default recommendation in HN and forum threads for 'embedding-based keywords in a few lines'.",
+     "links": {
+      "repo": "https://github.com/MaartenGr/KeyBERT",
+      "home": "https://maartengr.github.io/KeyBERT/api/keybert.html"
+     },
+     "community_links": [
+      "https://github.com/MaartenGr/KeyBERT/issues/25",
+      "https://news.ycombinator.com/item?id=24976986"
+     ]
+    },
+    {
+     "name": "YAKE (Yet Another Keyword Extractor)",
+     "org": "INESC TEC / LIAAD",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "see repo (GitHub reports no single SPDX id)",
+     "released": "2018-11",
+     "status": "maintained",
+     "does": "Unsupervised single-document keyword scoring from statistical features (casing, position, frequency, context spread, sentence spread); no model download and many languages via stopword lists.",
+     "good_at": "Speed, zero dependencies on models, works offline on a phone or in a script, multilingual by swapping stopwords.",
+     "weak_at": "No semantic understanding; a position feature favours terms near the top of the document; weak on long documents and on languages without whitespace segmentation.",
+     "people_say": "Issue threads show recurring asks for custom stopwords, Chinese support and long-document handling, and one reply in the long-document issue notes that the position feature assumes important words appear early. The public demo and API were reported down in 2022. Ports to Swift and TypeScript exist because people embed it in apps.",
+     "links": {
+      "repo": "https://github.com/INESCTEC/yake"
+     },
+     "community_links": [
+      "https://github.com/INESCTEC/yake/issues/46",
+      "https://github.com/INESCTEC/yake/issues/40",
+      "https://github.com/INESCTEC/yake/issues/75"
+     ]
+    },
+    {
+     "name": "pke (Python Keyphrase Extraction)",
+     "org": "Florian Boudin (LS2N)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2015-11",
+     "status": "stale",
+     "does": "Toolkit bundling many classic extractors in one API: TF-IDF, KP-Miner, YAKE, TextRank, SingleRank, TopicRank, PositionRank, MultipartiteRank, plus supervised Kea and WINGNUS.",
+     "good_at": "Reproducing academic baselines and comparing graph-based and statistical methods on the same pipeline.",
+     "weak_at": "Last push 2023-07; depends on spaCy models and old APIs; GPL-3.0 limits embedding in closed products; no neural reranking.",
+     "people_say": "The tracker has open requests to add RAKE and other newer algorithms, which tells you it is treated as a reference collection rather than something actively extended.",
+     "links": {
+      "repo": "https://github.com/boudinfl/pke"
+     },
+     "community_links": [
+      "https://github.com/boudinfl/pke/issues/138",
+      "https://github.com/boudinfl/pke/issues/180"
+     ]
+    },
+    {
+     "name": "rake-nltk (RAKE)",
+     "org": "community (csurfer)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2017-01",
+     "status": "stale",
+     "does": "Rapid Automatic Keyword Extraction: splits text at stopwords and punctuation into candidate phrases and scores them by word co-occurrence degree over frequency.",
+     "good_at": "Tiny, fast, dependency-light multi-word phrase candidates; a common first baseline.",
+     "weak_at": "Long, noisy candidate phrases; depends on NLTK stopword data; no semantics; last release 2022-12.",
+     "people_say": "Was posted to Hacker News in 2017 as a Python RAKE implementation. In the KeyBERT issue above a user said RAKE gave them better-looking phrases than KeyBERT on long documents, which is why it still turns up as a baseline.",
+     "links": {
+      "repo": "https://github.com/csurfer/rake-nltk"
+     },
+     "community_links": [
+      "https://github.com/MaartenGr/KeyBERT/issues/25"
+     ]
+    },
+    {
+     "name": "PyTextRank",
+     "org": "DerwenAI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2016-10",
+     "status": "maintained",
+     "does": "spaCy pipeline component implementing TextRank and its variants (PositionRank, Biased TextRank) to rank phrases and sentences by graph centrality.",
+     "good_at": "Fits straight into a spaCy pipeline; gives ranked phrases and extractive summary sentences from one pass.",
+     "weak_at": "Quality tied to the spaCy model; graph methods favour frequent generic phrases; English-centric in practice.",
+     "people_say": "Hacker News at launch asked how it differed from the summanlp TextRank package; the spaCy integration is the usual answer. Still receiving pushes in 2026.",
+     "links": {
+      "repo": "https://github.com/DerwenAI/pytextrank"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=12633340"
+     ]
+    },
+    {
+     "name": "summa TextRank",
+     "org": "community (summanlp)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2014-09",
+     "status": "stale",
+     "does": "Pure-Python TextRank for keywords and extractive summaries with no model dependencies.",
+     "good_at": "Install-and-go keyword and summary baseline with built-in stopwords for several languages.",
+     "weak_at": "Not updated since 2023-03; older unigram-style keywords; no semantics.",
+     "people_say": "Appears as the 'other TextRank implementation' in the HN thread on PyTextRank; used mostly as a lightweight baseline.",
+     "links": {
+      "repo": "https://github.com/summanlp/textrank"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=12633340"
+     ]
+    },
+    {
+     "name": "TF-IDF and c-TF-IDF (scikit-learn, BERTopic)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "BSD-3-Clause (scikit-learn), MIT (BERTopic)",
+     "released": "2010",
+     "status": "active",
+     "does": "Scores terms by how distinctive they are against a corpus; class-based c-TF-IDF (used in BERTopic) scores terms that distinguish one group of documents from the rest.",
+     "good_at": "Strong, explainable baseline when you have a corpus; c-TF-IDF is what Firefox's tab-group labeller uses to pick distinct keywords for a group.",
+     "weak_at": "Needs a reference corpus to be meaningful; single-document use degenerates to frequency counting; no phrase understanding.",
+     "people_say": "Firefox's smart-tab-grouping write-up states it picks distinct keywords with c-TF-IDF before handing them to a tiny generator, which is a good public example of the classical-plus-neural split.",
+     "links": {
+      "repo": "https://github.com/MaartenGr/BERTopic",
+      "home": "https://github.com/scikit-learn/scikit-learn"
+     },
+     "community_links": [
+      "https://github.com/mozilla/smart-tab-grouping"
+     ]
+    },
+    {
+     "name": "KeyphraseVectorizers and PatternRank",
+     "org": "Tim Schopf (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2022-01",
+     "status": "maintained",
+     "does": "Builds candidate phrases with part-of-speech patterns (adjectives plus nouns) instead of fixed n-grams, then ranks them with a pretrained embedding model; plugs into KeyBERT and BERTopic.",
+     "good_at": "Gives grammatical, human-looking phrases from KeyBERT-style ranking.",
+     "weak_at": "Needs spaCy POS models per language; last pushed 2024-11; no long-document handling.",
+     "people_say": "Users report it works as expected inside BERTopic, but hit friction: a spaCy version incompatibility error, out-of-memory failures on a dataset of a few thousand documents in Colab and Kaggle, a pip install failure, no tagger for French, and a custom stopword list that seemed to have no effect with KeyBERT.",
+     "links": {
+      "repo": "https://github.com/TimSchopf/KeyphraseVectorizers",
+      "paper": "https://arxiv.org/pdf/2210.05245"
+     },
+     "community_links": [
+      "https://github.com/TimSchopf/KeyphraseVectorizers/issues/6",
+      "https://github.com/TimSchopf/KeyphraseVectorizers/issues/3",
+      "https://github.com/TimSchopf/KeyphraseVectorizers/issues/28",
+      "https://github.com/TimSchopf/KeyphraseVectorizers/issues/2",
+      "https://github.com/TimSchopf/KeyphraseVectorizers/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "EmbedRank (Swisscom)",
+     "org": "Swisscom AI research",
+     "kind": "library",
+     "params": "n/a (uses sentence embeddings)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-08",
+     "status": "stale",
+     "does": "Original unsupervised method that ranks candidate phrases by embedding similarity to the document, the idea KeyBERT later popularised.",
+     "good_at": "Historical reference implementation of embedding-based keyphrase ranking.",
+     "weak_at": "Old embedding stack (Sent2Vec), last pushed 2023-04, superseded by KeyBERT-style tooling.",
+     "people_say": "No recent practitioner thread read; listed because it is the ancestor method people cite.",
+     "links": {
+      "repo": "https://github.com/swisscom/ai-research-keyphrase-extraction"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ml6team keyphrase-extraction-kbir-inspec",
+     "org": "ML6",
+     "kind": "neural-model",
+     "params": "about 125M (RoBERTa-base size)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2022-03",
+     "status": "stale",
+     "does": "Token-classification tagger (KBIR pretraining, Inspec fine-tune) that marks keyphrase spans in the text; sibling checkpoints exist for KPTimes, OpenKP, SemEval-2017 and KPCrowd.",
+     "good_at": "Best-known supervised extractive tagger on the Hub for English scientific abstracts; one forward pass.",
+     "weak_at": "Trained on short abstract-style text so it drifts on long or informal text; extractive only; 512-token window.",
+     "people_say": "By far the most downloaded dedicated keyphrase model on the Hub. An HN commenter in 2023 called it a decent tool for scanning the stream of new publications while leaving the last mile to a human.",
+     "links": {
+      "hf": "https://huggingface.co/ml6team/keyphrase-extraction-kbir-inspec",
+      "paper": "https://arxiv.org/abs/2112.08547"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=34774952"
+     ]
+    },
+    {
+     "name": "ml6team keyphrase-extraction-distilbert-inspec",
+     "org": "ML6",
+     "kind": "neural-model",
+     "params": "about 66M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2022-03",
+     "status": "stale",
+     "does": "Smaller DistilBERT version of the same token-classification keyphrase tagger, with KPTimes and OpenKP variants for news and web text.",
+     "good_at": "CPU-friendly tagging when KBIR is too heavy; news and web variants exist.",
+     "weak_at": "Lower quality than KBIR; same short-text and 512-token limits.",
+     "people_say": "Little discussion; used as the lightweight fallback in the same family.",
+     "links": {
+      "hf": "https://huggingface.co/ml6team/keyphrase-extraction-distilbert-inspec"
+     },
+     "community_links": []
+    },
+    {
+     "name": "KeyBART",
+     "org": "Bloomberg",
+     "kind": "neural-model",
+     "params": "about 140M (BART-base)",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-03",
+     "status": "stale",
+     "does": "BART pretrained to emit keyphrases in a concatenated sequence format, so it can generate keyphrases that never appear verbatim in the text.",
+     "good_at": "Keyphrase generation (present and absent phrases) from a short document; seq2seq so you can fine-tune on your own tags.",
+     "weak_at": "Needs fine-tuning for best use; slower than tagging; output order and count are not controlled.",
+     "people_say": "Cited as the starting point for generative keyphrase work; community fine-tunes (ml6team KeyBART-Inspec, T5-small variants) exist, but no recent practitioner thread read.",
+     "links": {
+      "hf": "https://huggingface.co/bloomberg/KeyBART",
+      "paper": "https://aclanthology.org/2022.findings-naacl.67.pdf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ml6team keyphrase-generation-t5-small-inspec",
+     "org": "ML6",
+     "kind": "neural-model",
+     "params": "about 60M (T5-small)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2022-04",
+     "status": "stale",
+     "does": "T5-small fine-tuned to generate keyphrases from abstracts; OpenKP and KeyBART variants sit beside it.",
+     "good_at": "Tiny seq2seq keyphrase generator that runs on CPU.",
+     "weak_at": "Abstract-domain training, short context, little maintenance.",
+     "people_say": "No recent practitioner thread read.",
+     "links": {
+      "hf": "https://huggingface.co/ml6team/keyphrase-generation-t5-small-inspec"
+     },
+     "community_links": []
+    },
+    {
+     "name": "yanekyuk bert-uncased-keyword-extractor",
+     "org": "community (yanekyuk)",
+     "kind": "neural-model",
+     "params": "about 110M (BERT-base uncased)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-06",
+     "status": "stale",
+     "does": "BIO token tagger (O, B-KEY, I-KEY) for English keyword spans; its label scheme became the de facto drop-in format for other keyword taggers.",
+     "good_at": "Simple English keyword tagging through the standard token-classification pipeline.",
+     "weak_at": "English only, uncased, short context; no documented training data.",
+     "people_say": "Sizeable download count for its niche; the Northlight model below explicitly documents a one-line drop-in swap for it.",
+     "links": {
+      "hf": "https://huggingface.co/yanekyuk/bert-uncased-keyword-extractor"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Northlight keyphrase-extraction-multilingual-small",
+     "org": "Northlight",
+     "kind": "neural-model",
+     "params": "141M (mmBERT-small)",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Multilingual extractive keyphrase tagger with an 8,192-token window, trained only on author-supplied keyphrases from CC-BY and CC0 scholarly corpora; ships int8 ONNX for in-browser use.",
+     "good_at": "Long documents and many languages in one small model with clean, permissive training data.",
+     "weak_at": "Brand new with almost no usage yet; scholarly-text bias; about 270 MB quantised download for the browser build.",
+     "people_say": "Very new (2026-11), so no practitioner reports yet; the card itself pitches it as a drop-in replacement for the older English BERT tagger.",
+     "links": {
+      "hf": "https://huggingface.co/northlight-ai/keyphrase-extraction-multilingual-small"
+     },
+     "community_links": []
+    },
+    {
+     "name": "span-marker keyphrase (tomaarsen)",
+     "org": "Tom Aarsen",
+     "kind": "neural-model",
+     "params": "about 110M (BERT-base)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-09",
+     "status": "stale",
+     "does": "SpanMarker NER-style model trained on Inspec to tag keyphrase spans, usable through the SpanMarker library.",
+     "good_at": "Example of span-level keyphrase tagging that handles nested and overlapping spans.",
+     "weak_at": "Demo-scale checkpoint; very few downloads; abstract domain only.",
+     "people_say": "No practitioner thread read.",
+     "links": {
+      "hf": "https://huggingface.co/tomaarsen/span-marker-bert-base-uncased-keyphrase-inspec"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GLiNER2 and GLiNER2.5",
+     "org": "Fastino (GLiNER by Urchade Zaratiana et al.)",
+     "kind": "neural-model",
+     "params": "190M to 210M (base), larger and multilingual variants exist",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "One small encoder that does zero-shot entity tagging, text classification, structured record extraction and relation extraction from a label schema you provide at run time, so 'keyphrase' or 'topic' can just be a label.",
+     "good_at": "Schema-driven extraction on CPU without fine-tuning; one model serves keywords, entities and classification together.",
+     "weak_at": "Not trained specifically for keyphrase ranking, so it tags rather than scoring importance; label wording matters.",
+     "people_say": "Users are interested in applying GLiNER2 to tasks beyond plain entity tagging, such as aspect-level sentiment extraction from product reviews, and want multilingual support for languages like Danish and other Scandinavian ones. Reported pain points include GPU use that doesn't seem to work, with one user seeing about a second of latency versus tens of milliseconds for the original GLiNER, and questions about how long an input the model can really handle. Contributors are also working on multi-GPU training and on making it easier to import into a vLLM serving path.",
+     "links": {
+      "hf": "https://huggingface.co/fastino/gliner2-base-v1",
+      "repo": "https://github.com/fastino-ai/GLiNER2",
+      "paper": "https://arxiv.org/abs/2507.18546"
+     },
+     "community_links": [
+      "https://github.com/fastino-ai/GLiNER2/issues/11",
+      "https://github.com/fastino-ai/GLiNER2/issues/6",
+      "https://github.com/fastino-ai/GLiNER2/issues/17",
+      "https://github.com/fastino-ai/GLiNER2/issues/42",
+      "https://github.com/fastino-ai/GLiNER2/pull/55",
+      "https://github.com/fastino-ai/GLiNER2/pull/144"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Annif",
+     "org": "National Library of Finland",
+     "kind": "tool-app",
+     "params": "n/a (ensemble of lexical and neural backends)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "see repo (GitHub reports no single SPDX id)",
+     "released": "2017-08",
+     "status": "active",
+     "does": "Automated subject indexing toolkit that maps documents onto a controlled vocabulary using several backends (lexical matching, YAKE-style and neural models) combined in ensembles.",
+     "good_at": "Production-grade tagging against a fixed thesaurus or ontology rather than free-form keywords.",
+     "weak_at": "Heavier setup (vocabularies, training projects); aimed at libraries and archives.",
+     "people_say": "One commenter lists Annif alongside Skosmos, the national library's vocabulary tool, as a tool in use. A pull request proposes an embedding-based matching backend for it.",
+     "links": {
+      "repo": "https://github.com/NatLibFi/Annif"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=22194118",
+      "https://github.com/NatLibFi/Annif/pull/914"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Chinese keyphrase tools (jionlp extractor, pke_zh)",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (pke_zh); jionlp extractor repo declares none",
+     "released": "2019-04",
+     "status": "stale",
+     "does": "Chinese-specific keyphrase extractors; the jionlp one advertises about 35 MB of memory, pke_zh ports KeyBERT, PositionRank, TopicRank and TextRank to Chinese.",
+     "good_at": "Chinese text where whitespace-based tools such as YAKE fail.",
+     "weak_at": "Last pushes 2023-11 and 2024-03; sparse documentation in English.",
+     "people_say": "Appear because a YAKE issue asked about Chinese and found no support; no other thread read.",
+     "links": {
+      "repo": "https://github.com/dongrixinyu/chinese_keyphrase_extractor"
+     },
+     "community_links": [
+      "https://github.com/INESCTEC/yake/issues/40"
+     ]
+    },
+    {
+     "name": "KeyPhraseTransformer",
+     "org": "snrspeaks (community)",
+     "kind": "neural-model",
+     "params": "T5-based",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2022-03",
+     "status": "stale",
+     "does": "Pip-installable T5 keyphrase generator wrapper.",
+     "good_at": "Simple API.",
+     "weak_at": "Unmaintained since 2022.",
+     "people_say": "Low usage; listed as an older alternative to KeyBERT.",
+     "links": {
+      "hf": "https://huggingface.co/snrspeaks/KeyPhraseTransformer"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/ml6team and bloomberg keyphrase models",
+    "github.com/MaartenGr (KeyBERT, BERTopic)",
+    "github.com/fastino-ai (GLiNER2)",
+    "github.com/boudinfl/pke issues for new algorithms",
+    "ACL Anthology keyphrase workshop papers",
+    "r/LanguageTechnology and r/MachineLearning (not directly readable by this run)"
+   ],
+   "gap": "No maintained, permissively licensed, long-context keyphrase generator that also produces absent keyphrases; most dedicated models are 2022 Inspec-era checkpoints. Reddit threads could not be read in this run."
+  },
+  {
+   "name": "Claim extraction",
+   "does": "Splits text into short, self-contained factual statements (atomic claims) or flags which sentences are worth fact-checking, so each can be verified separately.",
+   "uses": [
+    "fact-checking pipelines",
+    "scoring long LLM answers claim by claim",
+    "retrieval units for RAG (propositions)",
+    "news and political-speech monitoring",
+    "structured extraction with source spans"
+   ],
+   "maturity": "early",
+   "state_of_play": "Claim extraction mostly lives as a first stage inside larger factuality pipelines (FActScore, VeriScore, VeriFastScore) that were built with API models and later released fine-tuned open extractors. The open pieces that people can actually run are a Mistral-7B-based VeriScore extractor, an 8B VeriFastScore model that merges extraction and verification, the 0.8B Dense X propositionizer, and a long tail of check-worthiness classifiers derived from ClaimBuster-style data. General small LLMs and encoder extractors (Qwen3, GLiNER2, NuExtract, LangExtract with Ollama) are the pragmatic route when no dedicated model exists. Documentation is thin: several recent community claim-extraction checkpoints have empty model cards, and the best-known extractors have unclear licences. Academic work shows a real trade-off between over-splitting (FActScore style) and dropping context (VeriScore style).",
+   "entries": [
+    {
+     "name": "VeriScore claim extractor (mistral_based_claim_extractor)",
+     "org": "Yixiao Song et al. (UMass / VeriScore)",
+     "kind": "neural-model",
+     "params": "7B (Mistral-based)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "VeriScore code Apache-2.0; the Hub repo declares no licence",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "Fine-tuned extractor that pulls verifiable claims from a response, with the full response included in the prompt so claims are decontextualised; trained on GPT-4-distilled decompositions. Part of the VeriScore pipeline (extraction, evidence retrieval, verification).",
+     "good_at": "Open, local claim extraction focused on verifiable statements instead of every atomic fact.",
+     "weak_at": "Needs Unsloth for local inference per the repo; the surrounding pipeline expects a Serper search key for evidence; research comparisons note it can omit context.",
+     "people_say": "The comments are mostly about setup and replication rather than output quality. One user hit dependency version conflicts when running the fine-tuned Mistral extractor and Llama verifier through Unsloth, and another asked for access to the long-form datasets (LongFact, FreshBooks) used in the paper for replication.",
+     "links": {
+      "hf": "https://huggingface.co/SYX/mistral_based_claim_extractor",
+      "repo": "https://github.com/Yixiao-Song/VeriScore",
+      "paper": "https://arxiv.org/pdf/2406.19276"
+     },
+     "community_links": [
+      "https://github.com/Yixiao-Song/VeriScore/issues/2",
+      "https://github.com/Yixiao-Song/VeriScore/issues/3"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "VeriFastScore",
+     "org": "Rishanth Rajendhran et al.",
+     "kind": "neural-model",
+     "params": "8B (Llama-3.1-8B class)",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "apache-2.0 declared on the Hub (check base model terms)",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Single model that extracts claims and checks them against retrieved evidence in one pass, built to remove the multi-minute multi-stage cost of FActScore-style pipelines.",
+     "good_at": "Fast factuality scoring of long answers when you already have evidence snippets.",
+     "weak_at": "Research code, small user base; still needs an evidence source; 8B model needs 4-bit quantisation to be comfortable on 8 GB cards.",
+     "people_say": "Presented in the paper as a speed fix for pipelines that can take on the order of 100 seconds per response; no independent practitioner threads read.",
+     "links": {
+      "hf": "https://huggingface.co/rishanthrajendhran/VeriFastScore",
+      "repo": "https://github.com/RishanthRajendhran/VeriFastScore",
+      "paper": "https://arxiv.org/html/2505.16973v1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FActScore atomic-fact pipeline",
+     "org": "Sewon Min et al.",
+     "kind": "library",
+     "params": "n/a (needs an LLM; open-weights option documented)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-05",
+     "status": "maintained",
+     "does": "Original package that splits generated text into atomic facts and checks each against a knowledge source. The default setup used API models; local open-weights variants are possible.",
+     "good_at": "The reference definition of atomic-fact decomposition that later tools copy.",
+     "weak_at": "Default path calls hosted models; decomposition tends to over-split; heavy retrieval setup.",
+     "people_say": "Users report setup friction: a missing enwiki data file, a FileNotFoundError for demons.json when using a custom knowledge base, and requests to run it with Llama from Hugging Face instead of an OpenAI key. One user says the ChatGPT-based atomic fact generator sometimes refuses when the generated bio contains toxic content.",
+     "links": {
+      "repo": "https://github.com/shmsw25/FActScore"
+     },
+     "community_links": [
+      "https://github.com/shmsw25/FActScore/issues/44",
+      "https://github.com/shmsw25/FActScore/issues/34",
+      "https://github.com/shmsw25/FActScore/issues/28",
+      "https://github.com/shmsw25/FActScore/issues/30",
+      "https://github.com/shmsw25/FActScore/issues/53"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Propositionizer (Dense X Retrieval)",
+     "org": "Tong Chen et al. (UW)",
+     "kind": "neural-model",
+     "params": "0.78B (Flan-T5-large); mT5-small multilingual variant 0.3B",
+     "footprint_gb": 1.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-11",
+     "status": "stale",
+     "does": "Seq2seq model that rewrites a passage into a JSON list of self-contained propositions with pronouns resolved, intended as the retrieval unit for RAG.",
+     "good_at": "Turning encyclopedic passages into clean standalone statements; GGUF and ONNX conversions exist.",
+     "weak_at": "Trained on Wikipedia-style text; drops nuance on informal or argumentative text; needs title and section as input.",
+     "people_say": "Moderate download counts and conversions to GGUF and Transformers.js by the community show real use for RAG chunking; a multilingual mT5-small port appeared in 2026.",
+     "links": {
+      "hf": "https://huggingface.co/chentong00/propositionizer-wiki-flan-t5-large",
+      "paper": "https://arxiv.org/abs/2312.06648"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ClaimBuster-style check-worthiness classifiers",
+     "org": "community fine-tunes (Nithiwat, yevhenkost, whispAI and others)",
+     "kind": "neural-model",
+     "params": "14M (TinyBERT) to 280M (mDeBERTa-base)",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "mostly MIT or Apache-2.0; some undeclared",
+     "released": "2022-10",
+     "status": "stale",
+     "does": "Sentence classifiers trained on ClaimBuster and CLEF CheckThat style labels that say whether a sentence is a check-worthy factual claim.",
+     "good_at": "Cheap first filter before running an extractor or verifier; TinyBERT version is CPU-trivial.",
+     "weak_at": "Only a yes or no per sentence, no claim rewriting; domain shifts between political speech and other text.",
+     "people_say": "The mDeBERTa claim-detection checkpoint is the most downloaded in this niche, showing it is used as a stock filter; no forum threads read.",
+     "links": {
+      "hf": "https://huggingface.co/Nithiwat/mdeberta-v3-base_claim-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sami92 XLM-R-Large ClaimDetection",
+     "org": "Sami92",
+     "kind": "neural-model",
+     "params": "0.56B (XLM-R-large)",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2024-08",
+     "status": "stale",
+     "does": "Multilingual claim-detection classifier built for German-language political and media text.",
+     "good_at": "Permissive licence and multilingual encoder for claim spotting.",
+     "weak_at": "Large for a classifier; narrow domain; little documentation.",
+     "people_say": "No practitioner thread read.",
+     "links": {
+      "hf": "https://huggingface.co/Sami92/XLM-R-Large-ClaimDetection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Decontextualizer (T5-3B)",
+     "org": "Eunsol Choi group and collaborators (Gao et al. checkpoint)",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "not declared on the Hub",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "Rewrites a sentence so it stands alone by resolving references and adding missing context from the paragraph, a key step for making claims verifiable.",
+     "good_at": "Decontextualisation as a separate, reusable step.",
+     "weak_at": "Undeclared licence, tiny download count, 3B for a single rewrite step.",
+     "people_say": "No practitioner thread read; a 7B Llama version from another author also exists on the Hub.",
+     "links": {
+      "hf": "https://huggingface.co/gaotianyu1350/decontextualizer-t5-3b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LangExtract",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a (works with any LLM; Ollama built in)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Python library that extracts structured items from long text with few-shot examples and maps every extraction back to its exact source span; supports local models through Ollama.",
+     "good_at": "Claim-like extraction with source grounding and an HTML review view; swap models freely.",
+     "weak_at": "Quality depends entirely on the model you plug in; a 2B local model will miss claims; originally designed around Gemini.",
+     "people_say": "HN launch thread asked about Qwen3 and other open models; the reply pointed to the built-in Ollama provider. The tracker has many PRs on Ollama routing, so local use is real but still being polished.",
+     "links": {
+      "repo": "https://github.com/google/langextract"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44735059",
+      "https://github.com/google/langextract/issues/116"
+     ]
+    },
+    {
+     "name": "NuExtract (tiny, 2.0-2B and 3)",
+     "org": "NuMind",
+     "kind": "neural-model",
+     "params": "0.5B (tiny) to 2B (2.0-2B); NuExtract3 larger",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (tiny and 2.0-2B); Apache-2.0 (NuExtract3)",
+     "released": "2024-05",
+     "status": "active",
+     "does": "Small LLMs fine-tuned to fill a JSON template from text, usable to pull claims, quotes and attributes into a fixed schema.",
+     "good_at": "Template-driven extraction on small hardware with GGUF and quantised builds available.",
+     "weak_at": "Not claim-specific; you design the schema and handle decontextualisation yourself.",
+     "people_say": "One user running NuExtract locally to OCR bank statements with no fixed layout found it much better than Tesseract or a generic vision model, and it ran well on a single RTX 4090, though NuMind's hosted API was reportedly about a third of the cost. NuMind's CEO says the models are meant to be fine-tuned to be really useful, and GitHub users have asked about handling multiple document types with different templates and about which languages are supported.",
+     "links": {
+      "hf": "https://huggingface.co/numind/NuExtract-tiny",
+      "repo": "https://github.com/numindai/nuextract"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49290410",
+      "https://news.ycombinator.com/item?id=40884554",
+      "https://github.com/numindai/nuextract/issues/5",
+      "https://github.com/numindai/nuextract/issues/1"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "spaCy sentence segmentation plus rules",
+     "org": "Explosion",
+     "kind": "classical-method",
+     "params": "n/a (en_core_web_sm about 12M)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2014-07",
+     "status": "active",
+     "does": "Rule and parser based sentence splitting plus simple filters (numbers, named entities, verbs) as a cheap first claim-candidate generator; VeriScore itself uses spaCy for sentence segmentation.",
+     "good_at": "Deterministic, free preprocessing that cuts LLM cost before extraction.",
+     "weak_at": "Cannot rewrite or decontextualise; misses claims split across sentences.",
+     "people_say": "A master issue thread collects reports that spaCy's pre-trained model predictions are often inaccurate or problematic. Users who rely on the bundled models should expect to check their outputs.",
+     "links": {
+      "repo": "https://github.com/explosion/spaCy"
+     },
+     "community_links": [
+      "https://github.com/explosion/spaCy/issues/3052"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Qwen3 small claim-extraction fine-tunes (ezstance)",
+     "org": "bendavidsteel (community)",
+     "kind": "neural-model",
+     "params": "0.6B and 1.7B (Qwen3)",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not declared on the Hub (Qwen3 base is Apache-2.0)",
+     "released": "2025-07",
+     "status": "stale",
+     "does": "Qwen3 fine-tunes that extract claims or stance targets from social-media-style text, trained on stance datasets.",
+     "good_at": "Shows a 0.6B model can be tuned to a narrow claim-extraction task.",
+     "weak_at": "Narrow training data, no model card detail, small download counts.",
+     "people_say": "No practitioner thread read.",
+     "links": {
+      "hf": "https://huggingface.co/bendavidsteel/Qwen3-0.6B-claim-extraction-ezstance"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/Yixiao-Song/VeriScore",
+    "github.com/shmsw25/FActScore",
+    "CLEF CheckThat! lab shared tasks (claim detection and normalisation)",
+    "arxiv searches for atomic claim decomposition and decontextualisation",
+    "huggingface.co/principled-intelligence (empty-card claim-extraction model seen)"
+   ],
+   "gap": "No small open model with a clear permissive licence, a real model card and reproducible training data for decontextualised atomic claim extraction; Claimify-style extractors are described in papers without released weights. Reddit and fact-checker community threads could not be read in this run."
+  },
+  {
+   "name": "Text-to-SQL",
+   "does": "Turns a plain-language question plus a database schema into an executable SQL query.",
+   "uses": [
+    "chat with your database",
+    "analyst SQL assistants and IDE helpers",
+    "BI and dashboard question boxes",
+    "on-device or private data querying",
+    "synthetic training data for other models"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Open 7B models trained with execution feedback (Arctic-Text2SQL-R1, SQL-R1, OmniSQL, XiYanSQL-QwenCoder, Think2SQL) reached 2025 as the strongest things that fit on a single consumer GPU, with 3B and even 0.5B variants for phones and CPUs. The older purpose-built models (SQLCoder, NSQL, DuckDB-NSQL, CodeS) are still widely downloaded and sit in Ollama, but have not been updated since 2024. Small fine-tunes of Qwen2.5-Coder and the Qwen3.5 small series are now the common homemade route, and a 2026 HN experiment found a fine-tuned 2B beating an untuned 12B on a structured-output task. The surrounding tool layer is shifting: Vanna was archived in 2026-02 while semantic-layer products such as WrenAI grew. Open problems are large real schemas, dialect-specific SQL and trusting generated queries without execution checks. A 2025 self-hosting write-up found 14B-class quantised models usable on a 16 GB GPU for easy and moderate questions but weaker on hard ones; secondary 2026 summaries report that retry loops around 1B-8B models fix syntax errors but not schema linking (not verified against a primary study).",
+   "entries": [
+    {
+     "name": "Arctic-Text2SQL-R1-7B",
+     "org": "Snowflake",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Qwen2.5-Coder based model tuned with GRPO using only execution correctness and syntax validity as reward; the card positions it as outperforming many much larger models on standard text-to-SQL suites.",
+     "good_at": "Reasoning-style SQL generation on one GPU; GGUF quants (mradermacher) available for llama.cpp.",
+     "weak_at": "Card says not for production without validation; weaker on enterprise-style benchmarks than on classic ones; longer outputs because of reasoning.",
+     "people_say": "Most downloaded of the 2025 reasoning text-to-SQL models on the Hub; community GGUF and fine-tune derivatives appeared quickly.",
+     "links": {
+      "hf": "https://huggingface.co/Snowflake/Arctic-Text2SQL-R1-7B",
+      "paper": "https://arxiv.org/abs/2505.20315",
+      "repo": "https://github.com/snowflakedb/ArcticTraining"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "OmniSQL (7B and 14B)",
+     "org": "RUC KB Reasoning group (Renmin University)",
+     "kind": "neural-model",
+     "params": "7.6B and 14.8B (a 32B exists but exceeds 16 GB)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Family trained on SynSQL-2.5M, a 2.5-million-sample synthetic text-to-SQL dataset with chain-of-thought solutions spanning over sixteen thousand databases; released under Apache-2.0 with the data.",
+     "good_at": "Strong general SQL across dialect styles for its size; open data lets you fine-tune on your own schema; 14B runs in about 9 GB at 4-bit.",
+     "weak_at": "Chain-of-thought output is long; synthetic data can miss odd real-world schemas.",
+     "people_say": "The only relevant reports are GitHub issues, where users trying OmniSQL-7B and the larger variants say they could not reproduce the published BIRD dev results with the provided scripts and ended up with lower scores. Others hit data-quality snags in SynSQL-2.5M, such as gold SQL returning empty results on complex queries and a malformed database name in tables.json that breaks the processing script.",
+     "links": {
+      "hf": "https://huggingface.co/seeklhy/OmniSQL-7B",
+      "repo": "https://github.com/RUCKBReasoning/OmniSQL",
+      "paper": "https://arxiv.org/abs/2503.02240"
+     },
+     "community_links": [
+      "https://github.com/RUCKBReasoning/OmniSQL/issues/35",
+      "https://github.com/RUCKBReasoning/OmniSQL/issues/26",
+      "https://github.com/RUCKBReasoning/OmniSQL/issues/16",
+      "https://github.com/RUCKBReasoning/OmniSQL/issues/11",
+      "https://github.com/RUCKBReasoning/OmniSQL/issues/6"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "XiYanSQL-QwenCoder (3B, 7B, 14B)",
+     "org": "Alibaba XGenerationLab",
+     "kind": "neural-model",
+     "params": "3.1B, 7.6B, 14.8B (32B exceeds budget)",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Text-to-SQL fine-tunes of Qwen2.5-Coder that power the XiYan-SQL multi-generator framework; the 3B is one of the few strong options small enough for laptops.",
+     "good_at": "A sensible 3B choice and a whole size ladder under one licence; multi-dialect training.",
+     "weak_at": "Best results come from the full XiYan-SQL ensemble pipeline, not the single model.",
+     "people_say": "The GitHub comments are mostly questions rather than reviews: people ask how well the model generalizes across databases, Chinese and English prompts, and varied instruction phrasing, and they ask for the framework's source code to be released. One user of the MCP setup with the 32B variant reports that listing the first 20 rows of a table takes 6-10 seconds, much slower than querying the database directly. There is little firsthand praise or comparison in these comments.",
+     "links": {
+      "hf": "https://huggingface.co/XGenerationLab/XiYanSQL-QwenCoder-3B-2504",
+      "repo": "https://github.com/XGenerationLab/XiYan-SQL"
+     },
+     "community_links": [
+      "https://github.com/XGenerationLab/XiYan-SQL/issues/14",
+      "https://github.com/XGenerationLab/XiYan-SQL/issues/40",
+      "https://github.com/XGenerationLab/XiYan-SQL/issues/35",
+      "https://github.com/XGenerationLab/XiYan-SQL/issues/8"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "SQL-R1 (3B, 7B, 14B)",
+     "org": "SQL-R1 authors (HF mirror by MPX0222forHF)",
+     "kind": "neural-model",
+     "params": "3B, 7.6B, 14.8B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Reinforcement-learning trained text-to-SQL models in three sizes that reason before writing SQL.",
+     "good_at": "Small RL-tuned options down to 3B with community GGUF quants.",
+     "weak_at": "Mirror repos only; sparse documentation; slower because of reasoning traces.",
+     "people_say": "GGUF quants by mradermacher exist for all three sizes; no forum thread read.",
+     "links": {
+      "hf": "https://huggingface.co/MPX0222forHF/SQL-R1-7B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Think2SQL (3B, 4B, 7B)",
+     "org": "Simone Papicchio et al.",
+     "kind": "neural-model",
+     "params": "3B, 4B, 7B (plus 8B and 14B variants)",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "3B Apache-2.0; 7B repo declares none",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Qwen-based models trained to reason about schema and question before emitting SQL, with versions refreshed in 2026-02.",
+     "good_at": "Open research code and several small sizes.",
+     "weak_at": "Licence inconsistent across checkpoints; small user base.",
+     "people_say": "Community GGUF builds exist for 3B, 4B, 8B and 14B; no forum thread read.",
+     "links": {
+      "hf": "https://huggingface.co/simone-papicchio/Think2SQL-7B"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "FINER-SQL (0.5B, 3B, 4B)",
+     "org": "Griffith University big-data group",
+     "kind": "neural-model",
+     "params": "0.5B, 3.1B, 4B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "not declared on the original repos (GGUF quants list Apache-2.0)",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Very small text-to-SQL models tuned on BIRD, with a companion 0.6B schema reranker (GRAST-SQL).",
+     "good_at": "Smallest dedicated SQL models with research backing; the 0.5B runs on a phone or CPU.",
+     "weak_at": "Tuned on BIRD-style questions, so general schemas may need more tuning; licence unclear.",
+     "people_say": "A few hundred monthly downloads; no forum thread read.",
+     "links": {
+      "hf": "https://huggingface.co/griffith-bigdata/FINER-SQL-3B-BIRD"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "SQLCoder-7b-2 and llama-3-sqlcoder-8b",
+     "org": "Defog",
+     "kind": "neural-model",
+     "params": "6.7B and 8B",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "CC-BY-SA-4.0 (Llama 3 base terms may also apply to the 8B)",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "Purpose-built text-to-SQL models fine-tuned on hand-curated schemas; available in Ollama and as many GGUF quants.",
+     "good_at": "Reliable plain SELECT generation from a schema prompt; huge installed base and tooling support.",
+     "weak_at": "No new release since 2024; weaker than 2025 reasoning models on hard joins; share-alike licence.",
+     "people_say": "The 7b-2 build has by far the most Hub downloads of any text-to-SQL model (tens of thousands a month), and HN threads from 2023 to 2026 keep citing SQLCoder as the open baseline.",
+     "links": {
+      "hf": "https://huggingface.co/defog/sqlcoder-7b-2",
+      "repo": "https://github.com/defog-ai/sqlcoder",
+      "home": "https://ollama.com/library/sqlcoder"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37209540"
+     ]
+    },
+    {
+     "name": "DuckDB-NSQL-7B",
+     "org": "MotherDuck and Numbers Station",
+     "kind": "neural-model",
+     "params": "6.7B (Llama-2 base)",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Llama 2 community licence",
+     "released": "2024-01",
+     "status": "stale",
+     "does": "7B model tuned for DuckDB-flavoured SQL including its extra functions and statements, framed by its authors as a documentation oracle for SQL users.",
+     "good_at": "DuckDB-specific syntax and functions; runs in Ollama; used in a browser SQL workbench with a local model.",
+     "weak_at": "Based on Llama 2 and not refreshed since early 2024; DuckDB dialect only.",
+     "people_say": "A MotherDuck engineer said training data mattered most and that general 'ask anything' text-to-SQL is the wrong goal compared with helping analysts remember syntax. A commenter pointed to the Ollama library build for local use.",
+     "links": {
+      "hf": "https://huggingface.co/motherduckdb/DuckDB-NSQL-7B-v0.1",
+      "repo": "https://github.com/NumbersStationAI/DuckDB-NSQL",
+      "home": "https://ollama.com/library/duckdb-nsql"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39133155",
+      "https://news.ycombinator.com/item?id=39133690",
+      "https://news.ycombinator.com/item?id=43344462"
+     ]
+    },
+    {
+     "name": "NSQL (350M and Llama-2 7B)",
+     "org": "Numbers Station",
+     "kind": "neural-model",
+     "params": "350M and 6.7B",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "BSD-3-Clause (350M); Llama 2 licence (7B)",
+     "released": "2023-07",
+     "status": "stale",
+     "does": "Early open text-to-SQL family; the 350M CodeGen-based model is among the smallest dedicated SQL generators.",
+     "good_at": "Tiny size for experiments and CPU-only boxes.",
+     "weak_at": "2023 quality; limited to simple queries.",
+     "people_say": "No recent thread read; DuckDB-NSQL grew out of this line.",
+     "links": {
+      "hf": "https://huggingface.co/NumbersStation/nsql-350M"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CodeS (1B, 3B, 7B)",
+     "org": "RUC KB Reasoning group",
+     "kind": "neural-model",
+     "params": "1B, 3B, 7B (15B exceeds comfort budget)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-08",
+     "status": "stale",
+     "does": "StarCoder-based incrementally pretrained SQL models with Spider and BIRD fine-tunes (SIGMOD 2024).",
+     "good_at": "Historical small-model baseline with open code and schema-filtering pipeline.",
+     "weak_at": "Superseded by OmniSQL from the same lab; repo last pushed 2024-11.",
+     "people_say": "No practitioner thread read.",
+     "links": {
+      "hf": "https://huggingface.co/seeklhy/codes-3b",
+      "repo": "https://github.com/RUCKBReasoning/codes"
+     },
+     "community_links": []
+    },
+    {
+     "name": "natural-sql-7b",
+     "org": "ChatDB",
+     "kind": "neural-model",
+     "params": "6.9B",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "CC-BY-SA-4.0",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "DeepSeek-Coder based 7B tuned on complex joins and nested queries.",
+     "good_at": "Joins and nested queries at 7B.",
+     "people_say": "A 2024 HN commenter noted the licence was not quite standard but looked open; the model is also referred to as NaturalSQL-6.7B.",
+     "weak_at": "Not updated since 2024.",
+     "links": {
+      "hf": "https://huggingface.co/chatdb/natural-sql-7b"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39262130"
+     ]
+    },
+    {
+     "name": "pip-sql-1.3b and prem-1B-SQL",
+     "org": "PipableAI and Prem Labs",
+     "kind": "neural-model",
+     "params": "1.35B each",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "Two 1.3B text-to-SQL models for edge use: pip-sql on a DeepSeek-Coder base and Prem-1B-SQL tuned with execution-guided data.",
+     "good_at": "Small enough for CPU, phones and browsers while staying plain Apache-2.0.",
+     "weak_at": "Weaker than 3B and above on joins; one-schema-at-a-time prompts.",
+     "people_say": "Both carry dozens of likes; community GGUFs exist; no forum thread read.",
+     "links": {
+      "hf": "https://huggingface.co/PipableAI/pip-sql-1.3b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Chat2DB-SQL-7B",
+     "org": "Chat2DB",
+     "kind": "neural-model",
+     "params": "about 7B",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "7B multi-dialect SQL model from the Chat2DB database client project.",
+     "good_at": "Multi-dialect training for MySQL, PostgreSQL and similar.",
+     "weak_at": "No updates since 2024.",
+     "people_say": "No practitioner thread read.",
+     "links": {
+      "hf": "https://huggingface.co/Chat2DB/Chat2DB-SQL-7B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "distil-qwen3-4b-text2sql",
+     "org": "Distil Labs",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 2.8,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "maintained",
+     "does": "Qwen3-4B distilled from a very large teacher for SQLite-style single or two-table schemas, with a 4-bit GGUF.",
+     "good_at": "Compact model for simple schemas where the prompt supplies the DDL.",
+     "weak_at": "Trained on a narrow task format (one or two tables); the headline comparison is the company's own.",
+     "people_say": "Small download counts; part of a wider trend of per-task distilled small models.",
+     "links": {
+      "hf": "https://huggingface.co/distil-labs/distil-qwen3-4b-text2sql"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3.5 small models as fine-tune targets (0.8B, 2B, 4B)",
+     "org": "Alibaba Qwen (fine-tunes by many community authors)",
+     "kind": "neural-model",
+     "params": "0.8B, 2B, 4B",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "General small models that people LoRA-tune for text-to-SQL; Hub has Qwen3.5 0.8B to 9B text2sql fine-tunes from several authors.",
+     "good_at": "Cheap to tune on a Mac or one GPU for your own schema.",
+     "weak_at": "Out-of-the-box they do not follow SQL-only output formats reliably.",
+     "people_say": "An HN poster fine-tuned 0.8B, 2B and 4B on text-to-SQL with LoRA on a 64 GB Mac and reported the 2B beating an untuned Mistral-Nemo 12B on semantic accuracy; larger models often computed the answer and returned a number instead of SQL.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.5-0.8B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47261700"
+     ]
+    },
+    {
+     "name": "Gemma-3-1B text-to-SQL (LiteRT) and MNN-Pocket-0.3B-Text2SQL",
+     "org": "Google AI Edge (litert-community) and community",
+     "kind": "neural-model",
+     "params": "1B and 0.3B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "phone",
+      "cpu",
+      "npu"
+     ],
+     "licence": "Gemma terms (gated) and Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Phone-targeted text-to-SQL fine-tunes: a Gemma 3 1B LiteRT build and a 0.3B model tuned on Gretel synthetic SQL for the MNN runtime.",
+     "good_at": "On-device SQL generation under a gigabyte.",
+     "weak_at": "Simple SQLite-style queries only; the Gemma build is gated.",
+     "people_say": "No practitioner thread read.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/gemma3-1b-ft-text-to-sql"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PICARD with T5 (Spider checkpoints)",
+     "org": "ServiceNow Research (Torsten Scholak)",
+     "kind": "neural-model",
+     "params": "T5-large to 3B class",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-08",
+     "status": "superseded",
+     "does": "Constrained decoding that rejects invalid SQL tokens while a T5 model generates, producing valid SQL by construction.",
+     "good_at": "Historical proof of grammar-constrained SQL decoding.",
+     "weak_at": "Spider-era only; repo last pushed 2023-10; replaced by instruction-tuned code LLMs and library-based constrained decoding.",
+     "people_say": "No practitioner thread read.",
+     "links": {
+      "repo": "https://github.com/ServiceNow/picard"
+     },
+     "community_links": []
+    },
+    {
+     "name": "sqlglot",
+     "org": "Toby Mao (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2021-03",
+     "status": "active",
+     "does": "Pure-Python SQL parser, transpiler and optimiser for many dialects; the standard way to validate, normalise and translate model-generated SQL.",
+     "good_at": "Checking that generated SQL parses, rewriting between dialects, and pulling out table and column references for guardrails.",
+     "weak_at": "Cannot tell whether the query answers the question.",
+     "people_say": "Practitioners use sqlglot to parse and check model-written SQL; the QWED verification layer uses it to flag injection and dangerous queries. One user porting BigQuery to Postgres with Opus found the agent built a bespoke query builder on top of sqlglot despite passing unit tests, and another team skipped it because it is Python and their codebase is Go.",
+     "links": {
+      "repo": "https://github.com/tobymao/sqlglot"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46666485",
+      "https://news.ycombinator.com/item?id=48675609",
+      "https://news.ycombinator.com/item?id=46910680"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Outlines and XGrammar (grammar-constrained decoding)",
+     "org": "dottxt and the MLC team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-03",
+     "status": "active",
+     "does": "Force a local model to emit only text that matches a grammar or schema, so generated SQL or JSON is always syntactically valid.",
+     "good_at": "Makes tiny models safer for SQL by banning invalid tokens.",
+     "weak_at": "Guarantees syntax, not correctness or safety of the query.",
+     "people_say": "Practitioners say open-weight models served with Outlines or XGrammar can enforce schemas that hosted APIs restrict, such as recursive schemas, complex enums and numeric constraints. One commenter calls them mature and widely used by open-source tools, while another warns that results differ between backends.",
+     "links": {
+      "repo": "https://github.com/dottxt-ai/outlines",
+      "home": "https://github.com/mlc-ai/xgrammar"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44390449",
+      "https://news.ycombinator.com/item?id=45931870",
+      "https://news.ycombinator.com/item?id=48836284",
+      "https://news.ycombinator.com/item?id=46346739"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Vanna and WrenAI (open text-to-SQL frameworks)",
+     "org": "Vanna AI and Canner",
+     "kind": "tool-app",
+     "params": "n/a (bring your own model)",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Vanna MIT (archived 2026-02); WrenAI see repo (GitHub reports no single SPDX id)",
+     "released": "2023-05",
+     "status": "maintained",
+     "does": "Retrieval and semantic-layer frameworks that wrap a model with schema context, example queries and a UI for chatting with a database. Vanna is archived; WrenAI is still active.",
+     "good_at": "Handles the schema retrieval and business-definition work that raw models skip.",
+     "weak_at": "Quality depends on the LLM underneath; Vanna no longer receives updates.",
+     "people_say": "The MotherDuck engineer in the HN thread pointed to Vanna, Dataherald and similar as the common stack built around foundation models with schema filtering and example retrieval.",
+     "links": {
+      "repo": "https://github.com/Canner/WrenAI",
+      "home": "https://github.com/vanna-ai/vanna"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39133690"
+     ]
+    },
+    {
+     "name": "Qwen2.5-Coder (7B and 14B Instruct) as general SQL generator",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "7.6B and 14.8B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (7B, 14B)",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "General coding models that people widely run for text-to-SQL without any SQL-specific tuning; the 14B at 4-bit fits a 16 GB GPU.",
+     "good_at": "Solid default for easy and moderate questions; easy to serve with Ollama or llama.cpp; long context for bigger schemas.",
+     "weak_at": "Falls behind on hard multi-join questions and schema linking; 4-bit loses some accuracy.",
+     "people_say": "A self-hosting write-up testing 14B and 32B quantised Qwen2.5-Coder found them comparable to frontier models on easy and moderate questions but clearly behind on hard ones, and that 4-bit was responsive but less accurate; minimal prompts with a JSON reply helped.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct"
+     },
+     "community_links": [
+      "https://blog.nilenso.com/blog/2025/05/27/experimenting-with-self-hosted-llms-for-text-to-sql/"
+     ]
+    },
+    {
+     "name": "t5-small-awesome-text-to-sql",
+     "org": "cssupport (community)",
+     "kind": "neural-model",
+     "params": "~60M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-08",
+     "status": "stale",
+     "does": "A T5-small fine-tune that turns a question plus table schema into a SQL string; also exported for the browser (Xenova build).",
+     "good_at": "Tiny and fast on CPU; good for simple single-table lookups and demos.",
+     "weak_at": "Weak on joins, nested queries and unfamiliar schemas.",
+     "people_say": "Most-liked small text-to-SQL repo on the Hub by likes, but usage is modest; treated as a starter rather than a production tool.",
+     "links": {
+      "hf": "https://huggingface.co/cssupport/t5-small-awesome-text-to-sql"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/seeklhy, XGenerationLab, Snowflake text2sql releases",
+    "BIRD and Spider leaderboards (for new submissions only, not scores)",
+    "github.com/RUCKBReasoning",
+    "motherduck.com blog",
+    "r/LocalLLaMA and r/SQL (not directly readable by this run)",
+    "Ollama library sqlcoder and duckdb-nsql"
+   ],
+   "gap": "No small open model reliably handles large enterprise schemas or non-SQLite dialects without a retrieval layer. The 32B OmniSQL and XiYan variants do not fit in 16 GB even quantised. Reddit threads could not be read in this run."
+  },
+  {
+   "name": "Query rewriting",
+   "does": "Rewrites or expands a user's search query (resolving conversation context, fixing spelling, adding synonyms or hypothetical answers) so a retriever finds better results.",
+   "uses": [
+    "RAG pipelines and hybrid search (BM25 plus vectors)",
+    "conversational search that must resolve pronouns",
+    "local note and document search tools",
+    "e-commerce and site search",
+    "spelling and synonym correction"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The most visible small model is the query-expansion fine-tune from the QMD local search tool: a Qwen3-1.7B based model emitting typed lex, vec and hyde lines that feed BM25, vector and HyDE search, with ninety-five thousand GGUF downloads and language-specific forks. Around it are generic small LLMs fine-tuned for rewriting (Qwen2.5 3B and 7B variants, SlimPLM, e-commerce rewriters) and older T5 models for conversational rewriting (CANARD) and query reformulation. Classic techniques remain in daily use: pseudo-relevance feedback (RM3) in Lucene-based toolkits, synonym lists, SymSpell spelling correction, and learned sparse expansion such as SPLADE. There is no shared standard small model; most teams fine-tune a 0.5B to 4B model on their own query logs. Open problems are knowing when not to rewrite, drift from the user's intent and cheap evaluation.",
+   "entries": [
+    {
+     "name": "QMD query-expansion models (tobil)",
+     "org": "tobi (QMD project) and community",
+     "kind": "neural-model",
+     "params": "1.7B (Qwen3-1.7B base); 2B Qwen3.5 variant",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT (GGUF repo); QMD tool MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Takes a short query and emits typed expansions: lex lines for BM25, vec lines for dense retrieval and a hyde line with a hypothetical answer passage. Trained with SFT then GRPO and shipped as GGUF for node-llama-cpp.",
+     "good_at": "Local hybrid search over notes and docs; tiny enough to run next to an embedding model and reranker; typed output maps directly onto separate backends.",
+     "weak_at": "Tied to a fixed prompt format with a no-think directive; English-first (Japanese, Russian and Vietnamese forks exist).",
+     "people_say": "The GGUF repo has about ninety-five thousand downloads. The QMD author said on HN that it implements best practices from search teams while staying local and that he was working on better query-expansion fine-tunes. Issues in the QMD repo show users running it on WSL2 and wanting remote Ollama or OpenAI-compatible endpoints.",
+     "links": {
+      "hf": "https://huggingface.co/tobil/qmd-query-expansion-1.7B-gguf",
+      "repo": "https://github.com/tobi/qmd"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46767190",
+      "https://github.com/tobi/qmd/issues/141",
+      "https://github.com/tobi/qmd/issues/489"
+     ]
+    },
+    {
+     "name": "query-expansion Qwen2.5 and Llama-3.2 GGUFs (s-emanuilov)",
+     "org": "s-emanuilov (community)",
+     "kind": "neural-model",
+     "params": "3B and 7B",
+     "footprint_gb": 2.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 on Qwen builds; Llama 3.2 licence on the 3B Llama build",
+     "released": "2025-01",
+     "status": "stale",
+     "does": "Instruction-tuned small LLMs that expand a query into several variants for retrieval, packaged as GGUF.",
+     "good_at": "Drop-in expansion for RAG without training anything.",
+     "weak_at": "Unmaintained since early 2025; no published evaluation.",
+     "people_say": "A couple of hundred downloads; no discussion read.",
+     "links": {
+      "hf": "https://huggingface.co/s-emanuilov/query-expansion-Qwen2.5-3B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen2.5-7B query rewriters (caraman)",
+     "org": "caraman (community)",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "7B rewriter plus an MTRAG conversational-RAG variant that rewrites the last turn into a standalone query.",
+     "good_at": "Multi-turn rewriting for conversational RAG.",
+     "weak_at": "Large for such a small task; one-person project.",
+     "people_say": "One practitioner running Qwen2.5-7B-AWQ on an RTX 4000 Ada for query routing, analysis and rewriting in a RAG pipeline reports only modest generation speed, and plans to merge the separate LLM calls into one to cut latency. The comment is about a general Qwen2.5-7B setup, not the caraman rewriter models specifically.",
+     "links": {
+      "hf": "https://huggingface.co/caraman/Qwen2.5-7B-query-rewriter"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47161787"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "SlimPLM query rewriting",
+     "org": "SlimPLM authors (zstanjj)",
+     "kind": "neural-model",
+     "params": "6.7B",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Llama 2 licence",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "Rewriting model from a paper on using a small proxy model to decide when retrieval is needed and to craft the retrieval query.",
+     "good_at": "Research reference for query rewriting driven by a small model's draft answer.",
+     "weak_at": "Llama 2 base, little uptake.",
+     "people_say": "No practitioner thread read.",
+     "links": {
+      "hf": "https://huggingface.co/zstanjj/SlimPLM-Query-Rewriting"
+     },
+     "community_links": []
+    },
+    {
+     "name": "t5-query-reformulation-RL",
+     "org": "prhegde (community)",
+     "kind": "neural-model",
+     "params": "0.22B (T5-base)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "T5 trained with reinforcement learning to reformulate queries toward better retrieval; GGUF conversion available.",
+     "good_at": "A real CPU-sized rewriter you can fine-tune.",
+     "weak_at": "Small demo-scale repo with few users.",
+     "people_say": "No practitioner thread read.",
+     "links": {
+      "hf": "https://huggingface.co/prhegde/t5-query-reformulation-RL"
+     },
+     "community_links": []
+    },
+    {
+     "name": "castorini t5-base-canard",
+     "org": "Waterloo Castorini lab",
+     "kind": "neural-model",
+     "params": "0.22B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not declared on the Hub",
+     "released": "2021-06",
+     "status": "superseded",
+     "does": "T5-base trained on the CANARD dataset to turn a follow-up question into a self-contained one given the conversation history.",
+     "good_at": "Classic conversational query rewriting baseline.",
+     "weak_at": "2021 model, small training set, no maintained successor from the same group.",
+     "people_say": "No practitioner thread read.",
+     "links": {
+      "hf": "https://huggingface.co/castorini/t5-base-canard"
+     },
+     "community_links": []
+    },
+    {
+     "name": "doc2query / docT5query and BeIR query-gen",
+     "org": "Castorini, BeIR and doc2query contributors",
+     "kind": "neural-model",
+     "params": "60M to 770M (T5 small to large)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 for the doc2query org checkpoints; others undeclared",
+     "released": "2019-11",
+     "status": "stale",
+     "does": "T5 models that generate likely queries for a document; used to expand documents at index time or to create synthetic training queries.",
+     "good_at": "Index-time expansion that costs nothing at query time.",
+     "weak_at": "Expands documents rather than rewriting user queries; MS MARCO-era.",
+     "people_say": "Widely referenced baseline; the Anserini and Pyserini toolkits still ship the docTTTTTquery reference.",
+     "links": {
+      "hf": "https://huggingface.co/doc2query/msmarco-t5-base-v1",
+      "repo": "https://github.com/castorini/docTTTTTquery"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SPLADE and Splade_PP (learned sparse expansion)",
+     "org": "Naver Labs Europe; Qdrant mirror",
+     "kind": "neural-model",
+     "params": "about 110M (BERT-base)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (Naver, non-commercial); Qdrant/Splade_PP_en_v1 Apache-2.0",
+     "released": "2021-07",
+     "status": "maintained",
+     "does": "Expands both queries and documents into weighted sparse term vectors including related words, so a keyword index can match meaning.",
+     "good_at": "Query expansion inside an inverted index with no separate rewriter step.",
+     "weak_at": "Naver weights are non-commercial; needs a sparse-capable index.",
+     "people_say": "Users on the SPLADE GitHub call it a very good, well-tested sparse encoder and an alternative to BM25, and one startup wants to put it in a commercial search product but asked about licensing. The main complaints are that it is trained on English only, so people ask for multilingual versions and report unsatisfying results when adapting it to Chinese. Others report practical friction such as slow evaluation on MSMARCO and trouble exporting a trained model to ONNX.",
+     "links": {
+      "hf": "https://huggingface.co/naver/splade-v3",
+      "repo": "https://github.com/naver/splade"
+     },
+     "community_links": [
+      "https://github.com/naver/splade/issues/28",
+      "https://github.com/naver/splade/issues/52",
+      "https://github.com/naver/splade/issues/44",
+      "https://github.com/naver/splade/issues/9",
+      "https://github.com/naver/splade/issues/47"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "RM3 pseudo-relevance feedback (Anserini and Pyserini)",
+     "org": "Castorini / Waterloo",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015-10",
+     "status": "active",
+     "does": "Classical query expansion: run the query, take terms from the top results and add them to the query with weights.",
+     "good_at": "Strong, model-free expansion for BM25 that needs no GPU or training.",
+     "weak_at": "Can drift when the first results are poor; adds latency from a second search.",
+     "people_say": "Anserini and Pyserini are both still pushed daily; RM3 is the standard thing new neural rewriters are compared against.",
+     "links": {
+      "repo": "https://github.com/castorini/pyserini",
+      "home": "https://github.com/castorini/anserini"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SymSpell",
+     "org": "Wolf Garbe",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2014-03",
+     "status": "maintained",
+     "does": "Spelling correction and fuzzy matching using symmetric-delete lookup, claimed to be orders of magnitude faster than edit-distance scans.",
+     "good_at": "Fixing typos in search queries in microseconds with a frequency dictionary.",
+     "weak_at": "No context awareness; needs a dictionary per language.",
+     "people_say": "Developers use SymSpell for on-device spell checking, for example in an Android keyboard and a local proofreading tool. Its author notes the maximum edit distance can be raised above the default of 2 to catch more errors, and disputes a comparison that used a WebAssembly port.",
+     "links": {
+      "repo": "https://github.com/wolfgarbe/SymSpell"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46221227",
+      "https://news.ycombinator.com/item?id=50487403",
+      "https://news.ycombinator.com/item?id=46910564",
+      "https://news.ycombinator.com/item?id=46914198"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Synonym, stemming and WordNet expansion (Lucene, Elasticsearch, NLTK)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (Lucene); WordNet licence for the data",
+     "released": "2000",
+     "status": "active",
+     "does": "Rule and dictionary based rewriting at index or query time: stemmers, synonym filters, stopword lists, phrase detection.",
+     "good_at": "Predictable, auditable query behaviour with no model.",
+     "weak_at": "Manual curation, domain drift, no context.",
+     "people_say": "No specific thread read; kept as the baseline every neural rewriter has to beat.",
+     "links": {
+      "home": "https://github.com/castorini/anserini"
+     },
+     "community_links": []
+    },
+    {
+     "name": "E-commerce and domain query-rewriters (Hub community fine-tunes)",
+     "org": "community (mudasir13cs, alexdong, rohanawhad and others)",
+     "kind": "neural-model",
+     "params": "0.08B to 4B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "mostly Apache-2.0 or MIT",
+     "released": "2025-03",
+     "status": "active",
+     "does": "A long tail of T5, Qwen2.5-0.5B and Qwen3.5 fine-tunes for product search, news and knowledge-base query reformulation, some with GGUF.",
+     "good_at": "Shows the 0.1B to 1B range is enough for narrow domains.",
+     "weak_at": "Mostly undocumented one-person repos with tiny download counts.",
+     "people_say": "No practitioner thread read.",
+     "links": {
+      "hf": "https://huggingface.co/alexdong/query-reformulation-knowledge-base-t5-small"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mozilla query-intent-detection (MobileBERT)",
+     "org": "Mozilla",
+     "kind": "neural-model",
+     "params": "about 25M (MobileBERT)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Small on-device classifier for the intent of a search query (English plus an English-French build) from Mozilla's Firefox AI work; adjacent to rewriting because it decides how to treat a query.",
+     "good_at": "Fast on-device query understanding.",
+     "weak_at": "Classification only; very few downloads.",
+     "people_say": "No practitioner thread read.",
+     "links": {
+      "hf": "https://huggingface.co/Mozilla/mobilebert-query-intent-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "IBM Granite 3.2 8B aLoRA RAG query-rewrite",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "8B base plus adapter",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Activated LoRA adapter that rewrites a last chat turn into a standalone search query for RAG; pairs with Granite 3.2 8B.",
+     "good_at": "Cheap to switch on mid-conversation because the adapter reuses cached context.",
+     "weak_at": "Needs the 8B base model loaded; limited to what Granite sees.",
+     "people_say": "Few likes and almost no downloads recorded; niche, IBM-ecosystem tool.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-3.2-8b-alora-rag-query-rewrite"
+     },
+     "community_links": []
+    },
+    {
+     "name": "qmd-query-expansion language variants (Japanese, Russian, Qwen3.5-2B, LFM2.5)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "1.2B to 2B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (Russian); varies",
+     "released": "2026-04",
+     "status": "moving-fast",
+     "does": "Community re-trainings of the QMD query-expansion recipe for other languages and bases (adsholoko ja, AGmind ru, Qwen3.5-2B GGUF, LFM2.5-1.2B).",
+     "good_at": "Show the recipe is being cloned; small and local.",
+     "weak_at": "Per-language quality unreviewed.",
+     "people_say": "The original tobil GGUF has by far the most downloads in the category, which explains the forks.",
+     "links": {
+      "hf": "https://huggingface.co/AGmind/qmd-query-expansion-ru"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/tobi/qmd and huggingface.co/tobil",
+    "github.com/castorini (Anserini, Pyserini)",
+    "huggingface.co/Mozilla",
+    "arxiv searches for query rewriting for RAG and HyDE",
+    "r/LocalLLaMA and r/Rag (not directly readable by this run)"
+   ],
+   "gap": "No standard small query-rewriting model with a published evaluation and a permissive licence; conversational rewriting (CANARD) checkpoints are from 2021. HyDE is a method rather than a model, so there is nothing to catalogue beyond QMD's tuned version. Reddit threads could not be read in this run."
+  },
+  {
+   "name": "AI-text (\"slop\") detection",
+   "does": "Estimates whether text was written or heavily edited by an LLM, or flags phrases and patterns typical of LLM prose (slop).",
+   "uses": [
+    "checking essays, reviews and submissions",
+    "filtering feeds and scraped training data",
+    "linting your own LLM output for stock phrases",
+    "choosing and tuning sampling to avoid slop",
+    "research on how model writing differs from human writing"
+   ],
+   "maturity": "unsolved",
+   "state_of_play": "Open detectors now come in three flavours: fine-tuned encoder classifiers (Desklib DeBERTa, RoBERTa and ModernBERT ones), zero-shot statistics from model likelihoods (Binoculars, Fast-DetectGPT, GLTR) and, new in 2026, models that score how much of a text was LLM-edited (Pangram EditLens, voi-slop-detect) or underline stock phrases word by word (Redpen). Pangram's research weights are open but non-commercial, and several detectors from the community are also non-commercial. Practitioners are split: some call detectors useful as a first pass, others report false positives, and a 2024 HN comment argues OpenAI abandoned its own detector because the problem looks unsolvable. Slop tooling for writers and model builders (slop-forensics, the antislop sampler, rule lists) takes the opposite view and treats slop as repeatable lexical patterns. Paraphrasing, human editing and non-native writing remain the standard ways detectors fail.",
+   "entries": [
+    {
+     "name": "Desklib ai-text-detector-v1.01",
+     "org": "Desklib",
+     "kind": "neural-model",
+     "params": "0.43B (DeBERTa-v3-large)",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "DeBERTa-v3-large classifier giving a probability that a passage is AI-generated; an academic-text variant and community ONNX ports exist.",
+     "good_at": "One of the most downloaded permissively licensed detectors; easy to run locally.",
+     "weak_at": "Fixed to the generators and styles in its training data; can flag formal human writing.",
+     "people_say": "Over a hundred thousand downloads, so widely used as a stock local detector; detector skepticism threads on HN apply to it as much as to any classifier.",
+     "links": {
+      "hf": "https://huggingface.co/desklib/ai-text-detector-v1.01",
+      "repo": "https://github.com/desklib/ai-text-detector"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48308457"
+     ]
+    },
+    {
+     "name": "Pangram EditLens (roberta-large and Llama-3.2-3B)",
+     "org": "Pangram Labs",
+     "kind": "neural-model",
+     "params": "0.36B and 3B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial) and gated (auto-approval)",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Open research checkpoints that rate how much of a text was written by a person versus edited or generated by an LLM, from the company behind the hosted Pangram detector.",
+     "good_at": "Distinguishes mixed human and AI-edited text rather than a yes or no; closest open weights to a commercial detector.",
+     "weak_at": "Non-commercial licence and gated access; research release rather than the production model.",
+     "people_say": "HN commenters rate Pangram's hosted detector as very good though not perfect, while another reported it labelling a text '100 percent human' that others disputed. A hobbyist built a self-hosted LinkedIn feed flagger on Pangram's open RoBERTa and called the false positives acceptable at zero cost.",
+     "links": {
+      "hf": "https://huggingface.co/pangram/editlens_roberta-large"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50384922",
+      "https://news.ycombinator.com/item?id=49858679",
+      "https://news.ycombinator.com/item?id=50722096"
+     ]
+    },
+    {
+     "name": "voi-slop-detect-380M (and 4B sibling)",
+     "org": "Voight-Kampff Labs",
+     "kind": "neural-model",
+     "params": "0.38B (4B larger sibling)",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Outputs one 0 to 1 number trained to match the fraction of words an LLM changed: near 0 for untouched human text, around 0.3 for a human draft polished by a chatbot, 1 for text generated from scratch. ONNX graphs for CPU are included.",
+     "good_at": "Graded rather than binary scoring, CPU-friendly small encoder, permissive licence.",
+     "weak_at": "English only; very new; thresholds ship fixed; the card compares itself against commercial detectors using its own benchmark runs.",
+     "people_say": "Too new for practitioner threads; the card claims low false-positive rates on learner-English essays but those are the authors' numbers.",
+     "links": {
+      "hf": "https://huggingface.co/VoightKampffLabs/voi-slop-detect-380M"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Redpen Slop 11M",
+     "org": "dempfi",
+     "kind": "neural-model",
+     "params": "11M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Token classifier that underlines LLM fiction clichés (stock reaction beats, voice beats, stock faces) word by word, intended to sit behind a generator and trigger a regenerate.",
+     "good_at": "Tiny and very fast at roughly thousands of sentences per second on a laptop CPU; catches patterns that word ban-lists miss.",
+     "weak_at": "Roleplay and fiction style only, 128-token sentences, non-commercial licence.",
+     "people_say": "Author notes banning words does not work because models swap in synonyms, which is why a learned pattern detector was trained; very new.",
+     "links": {
+      "hf": "https://huggingface.co/dempfi/redpen-slop-11m"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "distil-ai-slop-detector (Gemma 3 270M)",
+     "org": "Distil Labs",
+     "kind": "neural-model",
+     "params": "270M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "browser",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Gemma terms (model); Apache-2.0 (extension repo)",
+     "released": "2026-02",
+     "status": "maintained",
+     "does": "Gemma 3 270M fine-tuned from a large teacher's labels to say whether text is AI-generated, shipped as a Chrome extension running the quantised model in the browser through Wllama.",
+     "good_at": "Zero-install, private, in-browser check of pasted text.",
+     "weak_at": "Quantised build loses accuracy per the authors; trained on teacher-labelled synthetic data so it mirrors the teacher's biases.",
+     "people_say": "Presented as a demo of distilling large-model labels into a tiny local model; no independent test read.",
+     "links": {
+      "hf": "https://huggingface.co/distil-labs/distil-ai-slop-detector-gemma",
+      "repo": "https://github.com/distil-labs/distil-ai-slop-detector"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Binoculars",
+     "org": "Hans et al. (University of Maryland and others)",
+     "kind": "classical-method",
+     "params": "two 7B language models (Falcon-7B pair in the reference code)",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "Zero-shot detector that compares perplexity and cross-perplexity of two related models; no training on detection data.",
+     "good_at": "No training set, adapts to new generators, strong in research comparisons.",
+     "weak_at": "Needs two 7B models loaded (around 9 GB only when 4-bit quantised; the reference setup is far heavier); repo last pushed 2024-05.",
+     "people_say": "HN thread had a long discussion, including a complaint that 'zero-shot' is used loosely when the data is not truly out of domain.",
+     "links": {
+      "repo": "https://github.com/ahans30/Binoculars",
+      "paper": "https://arxiv.org/abs/2401.12070"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39109304",
+      "https://news.ycombinator.com/item?id=39113442"
+     ]
+    },
+    {
+     "name": "Fast-DetectGPT",
+     "org": "Guangsheng Bao et al.",
+     "kind": "classical-method",
+     "params": "scoring LM of your choice (GPT-Neo 2.7B class and up)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-07",
+     "status": "maintained",
+     "does": "Zero-shot detector based on conditional probability curvature that replaces DetectGPT's slow perturbations with a single sampling step; sister project Glimpse adapts it to proprietary model outputs.",
+     "good_at": "Training-free and much faster than DetectGPT; works with any open scoring model.",
+     "weak_at": "Quality depends on the scoring model and the text length; poor on short or paraphrased text.",
+     "people_say": "Users report weak results on Chinese text, with AUC near 0.5 in one run using gpt-neo-2.7B and poor detection with gpt2. Others ask how to score a single text instead of a JSON file, what GPU is needed, and hit CUDA device-side assert errors on RunPod.",
+     "links": {
+      "repo": "https://github.com/baoguangsheng/fast-detect-gpt"
+     },
+     "community_links": [
+      "https://github.com/baoguangsheng/fast-detect-gpt/issues/24",
+      "https://github.com/baoguangsheng/fast-detect-gpt/issues/23",
+      "https://github.com/baoguangsheng/fast-detect-gpt/issues/8",
+      "https://github.com/baoguangsheng/fast-detect-gpt/issues/13",
+      "https://github.com/baoguangsheng/fast-detect-gpt/issues/15"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DetectGPT",
+     "org": "Eric Mitchell et al.",
+     "kind": "classical-method",
+     "params": "scoring LM plus T5 perturber",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-02",
+     "status": "superseded",
+     "does": "Original zero-shot probability-curvature detector that perturbs a passage many times and compares log-probabilities.",
+     "good_at": "Historical baseline.",
+     "weak_at": "Slow because of the many perturbations; superseded by Fast-DetectGPT.",
+     "people_say": "Not updated since 2023-03.",
+     "links": {
+      "repo": "https://github.com/eric-mitchell/detect-gpt"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GLTR (Giant Language Model Test Room)",
+     "org": "MIT-IBM Watson AI Lab and Harvard NLP",
+     "kind": "classical-method",
+     "params": "GPT-2 small (124M)",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-04",
+     "status": "stale",
+     "does": "Colours each token by its rank under GPT-2 to show where text looks too predictable, giving humans a visual cue instead of a verdict.",
+     "good_at": "Explainable visual aid on a tiny model.",
+     "weak_at": "Tuned to GPT-2-era text; modern LLM output is less obviously low-rank.",
+     "people_say": "Referenced as the ancestor of statistical detection approaches; repo last pushed 2024-01.",
+     "links": {
+      "repo": "https://github.com/HendrikStrobelt/detecting-fake-text"
+     },
+     "community_links": []
+    },
+    {
+     "name": "roberta-base-openai-detector (and large)",
+     "org": "OpenAI (hosted by openai-community)",
+     "kind": "neural-model",
+     "params": "125M and 355M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2022-03",
+     "status": "superseded",
+     "does": "RoBERTa classifier OpenAI released to detect GPT-2 output; still the most downloaded AI-text detector on the Hub.",
+     "good_at": "Fast tiny baseline with ONNX and browser builds.",
+     "weak_at": "Built for GPT-2 text, so it misses modern LLM prose.",
+     "people_say": "A 2024 HN commenter noted OpenAI later announced and then dropped a general AI text detector for low reliability; this older model remains in use mostly out of inertia.",
+     "links": {
+      "hf": "https://huggingface.co/openai-community/roberta-base-openai-detector"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40657728"
+     ]
+    },
+    {
+     "name": "SuperAnnotate ai-detector",
+     "org": "SuperAnnotate",
+     "kind": "neural-model",
+     "params": "0.35B (RoBERTa-large)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "custom (listed as other on the Hub)",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "RoBERTa-large detector with a low-false-positive variant and an HTTP service wrapper.",
+     "good_at": "Offers a model tuned for few false accusations.",
+     "weak_at": "Custom licence terms need reading before commercial use.",
+     "people_say": "The only feedback provided is a GitHub issue where a user reports that installing the detector with pip straight from the GitHub repo fails with a build error ('Getting requirements to build wheel did not run successfully') on Python 3.12. The comment says nothing about detection quality or typical uses.",
+     "links": {
+      "hf": "https://huggingface.co/SuperAnnotate/ai-detector",
+      "repo": "https://github.com/superannotateai/generated_text_detector"
+     },
+     "community_links": [
+      "https://github.com/superannotateai/generated_text_detector/issues/2"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "TMR (Target Mining RoBERTa) detector",
+     "org": "Oxidane",
+     "kind": "neural-model",
+     "params": "125M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "RoBERTa-base trained on RAID data with focal loss and self hard-negative mining to keep false positives low; ONNX build available.",
+     "good_at": "Small permissive detector designed against adversarial text.",
+     "weak_at": "Single-author project; English.",
+     "people_say": "Several thousand downloads; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/Oxidane/tmr-ai-text-detector"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "ModernBERT and tropa-mini community detectors",
+     "org": "rasbt, wasitaigeneratedcom and others",
+     "kind": "neural-model",
+     "params": "0.15B (ModernBERT-base) to 0.43B",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Recent fine-tuned detectors: Sebastian Raschka's ModernBERT classifier trained on a 50k human-versus-AI set with 8,192-token context, and tropa-mini (DeBERTa-large class).",
+     "good_at": "Long-context permissive options with example code; tropa-mini sees tens of thousands of downloads.",
+     "weak_at": "Public training sets, so they inherit dataset artefacts; no robustness testing.",
+     "people_say": "No practitioner thread read.",
+     "links": {
+      "hf": "https://huggingface.co/rasbt/ai-text-detector-modernbert"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mesmer-ai-detector (4B and 9B)",
+     "org": "mesmertech",
+     "kind": "neural-model",
+     "params": "4.2B and 9B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "LLM-based AI-text classifiers released with an MLX 8-bit build; the author describes them as Pangram-like and trained cheaply with Claude hill-climbing the training.",
+     "good_at": "Larger decoder backbones may generalise better than small encoders.",
+     "weak_at": "Non-commercial; author says it was published partly to check it had not trained on the benchmark, so independent validation is missing.",
+     "people_say": "Introduced on Hacker News in 2026-11 as a cheap Pangram-like detector; no independent review read.",
+     "links": {
+      "hf": "https://huggingface.co/mesmertech/mesmer-ai-detector-4b"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50708142"
+     ]
+    },
+    {
+     "name": "DetectorScope",
+     "org": "Google DeepMind and collaborators (Liam Dugan)",
+     "kind": "neural-model",
+     "params": "0.3B head over Gemma-2-2B features",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Gemma terms for the model; Apache-2.0 for the code",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Detector whose every decision is a sum of named features from sparse autoencoders on Gemma-2-2B, so it can show which properties and which text spans drove an AI verdict.",
+     "good_at": "Explainability: hover to see the AI-sounding phrases.",
+     "weak_at": "Needs Gemma-2-2B features at inference; trained on a COLING shared-task dataset.",
+     "people_say": "Has a public demo Space; very new.",
+     "links": {
+      "hf": "https://huggingface.co/liamdugan/detector-scope",
+      "repo": "https://github.com/google-deepmind/detectorscope"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RADAR-Vicuna-7B",
+     "org": "IBM and TrustSafeAI",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not declared on the Hub; code Apache-2.0",
+     "released": "2023-06",
+     "status": "maintained",
+     "does": "Detector trained adversarially against a paraphraser so it keeps working on paraphrased AI text.",
+     "good_at": "Designed around paraphrase attacks.",
+     "weak_at": "Large for a classifier; 2023 generators.",
+     "people_say": "One GitHub user asking about practical use reports that short texts tend to get flagged as AI-written, and wants to know the minimum length needed for a credible probability, as commercial tools like GPTZero set a word minimum. They also ask how emoticons or other symbols affect the results.",
+     "links": {
+      "hf": "https://huggingface.co/TrustSafeAI/RADAR-Vicuna-7B",
+      "repo": "https://github.com/IBM/RADAR"
+     },
+     "community_links": [
+      "https://github.com/IBM/RADAR/issues/3"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "SlopTotal",
+     "org": "pablocaeg",
+     "kind": "tool-app",
+     "params": "23 detectors (neural, statistical and heuristic), about 9 GB of models",
+     "footprint_gb": 9,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Self-hosted Docker app that runs many open detectors in parallel and combines their votes into one calibrated verdict with per-engine breakdown; accepts text, PDF, Word and URLs.",
+     "good_at": "Shows disagreement between detectors instead of one opaque score; fully local.",
+     "weak_at": "Large first download; ensemble quality is only as good as its parts.",
+     "people_say": "A GitHub issue proposes swapping in a smaller, faster detector for the Chrome extension's short-snippet scans. An HN commenter points to an open-source browser extension version of the project.",
+     "links": {
+      "repo": "https://github.com/pablocaeg/sloptotal"
+     },
+     "community_links": [
+      "https://github.com/pablocaeg/sloptotal/issues/9",
+      "https://news.ycombinator.com/item?id=49876867"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "slop-forensics and antislop-sampler",
+     "org": "Sam Paech",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (slop-forensics); Apache-2.0 (antislop-sampler)",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Toolkit that profiles over-represented words and phrases in LLM outputs, builds slop lists and clusters models by slop profile; the sampler backtracks to avoid banned phrases while generating.",
+     "good_at": "Treats slop as lexical patterns you can measure and suppress at decode time.",
+     "weak_at": "Lists go stale as models change; phrase-level only.",
+     "people_say": "The author promotes the sampler across HN AI-writing threads and cites a 2025 paper on deslopping outputs; users of the idea include model fine-tuners.",
+     "links": {
+      "repo": "https://github.com/sam-paech/slop-forensics",
+      "home": "https://github.com/sam-paech/antislop-sampler"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46403634",
+      "https://news.ycombinator.com/item?id=42891476"
+     ]
+    },
+    {
+     "name": "Pattern and dictionary slop linters (FeedHive, SLOP_Detector)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT and Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Rule lists of stock phrases (for example 120 patterns for AI prose) with agent-skill wrappers, plus dictionary-based analysers for ShareGPT-style datasets.",
+     "good_at": "Instant, transparent checks; good for cleaning datasets or editing drafts.",
+     "weak_at": "Easy to evade and prone to false flags on human writing that shares the phrases.",
+     "people_say": "Posted on HN as a Show HN with 120 patterns; no deeper discussion read.",
+     "links": {
+      "repo": "https://github.com/FeedHive/ai-slop-detector",
+      "home": "https://github.com/SicariusSicariiStuff/SLOP_Detector"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50058453"
+     ]
+    },
+    {
+     "name": "Hello-SimpleAI chatgpt-detector-roberta (English and Chinese)",
+     "org": "Hello-SimpleAI",
+     "kind": "neural-model",
+     "params": "~125M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not declared on the Hub",
+     "released": "2023-01",
+     "status": "superseded",
+     "does": "RoBERTa classifiers trained on the HC3 human-vs-ChatGPT corpus, with a Chinese variant and a QA variant.",
+     "good_at": "Early, widely mirrored; ONNX builds run in the browser.",
+     "weak_at": "Trained on 2022-era ChatGPT output, so modern models slip through.",
+     "people_say": "Still downloaded tens of thousands of times a month, mostly as a baseline.",
+     "links": {
+      "hf": "https://huggingface.co/Hello-SimpleAI/chatgpt-detector-roberta"
+     },
+     "community_links": []
+    },
+    {
+     "name": "followsci bert-ai-text-detector",
+     "org": "followsci (community)",
+     "kind": "neural-model",
+     "params": "109M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-11",
+     "status": "maintained",
+     "does": "BERT-base fine-tune for AI-text detection.",
+     "good_at": "Small and MIT-licensed.",
+     "weak_at": "No stated coverage of recent models.",
+     "people_say": "Low usage; one of many community detectors.",
+     "links": {
+      "hf": "https://huggingface.co/followsci/bert-ai-text-detector"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/pangram and desklib",
+    "RAID benchmark and GenAI detection shared tasks (for new entries, not scores)",
+    "github.com/sam-paech",
+    "Hacker News threads on detector false positives",
+    "r/LocalLLaMA slop discussions (not directly readable by this run)"
+   ],
+   "gap": "No open, permissively licensed detector that holds up against paraphrasing and light human editing; the strongest open weights (EditLens, mesmer) are non-commercial. False positives on non-native English writers remain the key unsolved risk. Reddit threads could not be read in this run."
+  },
+  {
+   "name": "Toxicity and profanity detection",
+   "does": "Classifies text as toxic, hateful, obscene or threatening (neural classifiers) or matches profane words (word lists and fast matchers), to moderate comments, chats and LLM inputs and outputs.",
+   "uses": [
+    "comment and chat moderation",
+    "filtering training data",
+    "LLM input and output guardrails",
+    "profanity masking in forms and games",
+    "measuring toxicity in model outputs"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Detoxify (unitary toxic-bert and unbiased RoBERTa, trained on Jigsaw data) is still the default open local classifier even though it dates from 2020 to 2022, alongside OpenRAIL-licensed RoBERTa classifiers from the Skoltech group and multilingual XLM-R variants. Google's Perspective API, the de facto standard measurement service, will stop on 2026-12-31, which makes self-hosted models and a 2026 multilingual Detoxify-compatible small model (Horizon Labs) more important. The new centre of gravity is LLM guardrail models (Qwen3Guard, GLiGuard, Llama Guard 3 1B, ShieldGemma, IBM Granite Guardian), which are broader than toxicity and cost more to run. For plain profanity, small rule engines still win on speed and predictability: scikit-learn based alt-profanity-check, better-profanity, obscenity for JavaScript and rustrict for Rust. Open problems are identity-term bias, sarcasm and reclaimed slurs, non-English coverage and licence clarity.",
+   "entries": [
+    {
+     "name": "Detoxify (toxic-bert, unbiased-toxic-roberta, multilingual)",
+     "org": "Unitary",
+     "kind": "neural-model",
+     "params": "110M to 280M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Jigsaw-trained multi-label classifiers (toxicity, severe toxicity, obscene, threat, insult, identity attack, sexual explicit) with original, unbiased and multilingual variants.",
+     "good_at": "Drop-in local alternative to hosted toxicity scoring; many ONNX and Transformers.js ports.",
+     "weak_at": "Max 512 tokens so long text must be chunked; trained on English comment-section data; identity-term bias is documented.",
+     "people_say": "Issue threads show people asking how to handle long text (take the max score over chunks) and asking Unitary to state the Apache licence on the Hub card, which they confirmed. The repo is still pushed in 2026-11.",
+     "links": {
+      "hf": "https://huggingface.co/unitary/toxic-bert",
+      "repo": "https://github.com/unitaryai/detoxify"
+     },
+     "community_links": [
+      "https://github.com/unitaryai/detoxify/issues/46",
+      "https://github.com/unitaryai/detoxify/issues/87"
+     ]
+    },
+    {
+     "name": "Horizon-Labs multilingual-toxicity (small and base)",
+     "org": "Horizon Labs",
+     "kind": "neural-model",
+     "params": "141M and 310M (mmBERT)",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Detoxify-style seven-label multi-label classifier covering English plus 33 languages, trained on Civil Comments (CC0) and translations, with ONNX for CPU and the browser.",
+     "good_at": "Multilingual Detoxify-compatible labels under a permissive licence.",
+     "weak_at": "Non-English scores run lower than English so thresholds need tuning; very new.",
+     "people_say": "Card advises tuning thresholds per platform and lowering them for non-English content; no practitioner threads yet.",
+     "links": {
+      "hf": "https://huggingface.co/Horizon-Labs/multilingual-toxicity-small"
+     },
+     "community_links": []
+    },
+    {
+     "name": "s-nlp roberta_toxicity_classifier and textdetox classifiers",
+     "org": "Skoltech NLP (s-nlp) and the TextDetox project",
+     "kind": "neural-model",
+     "params": "125M to 560M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "OpenRAIL++ (use restrictions apply)",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "RoBERTa and XLM-R toxicity classifiers trained on Jigsaw-style and multilingual data; the XLM-R-large v2 covers many languages.",
+     "good_at": "Strong, widely used English and multilingual binary toxicity classification; used by garak for LLM red-teaming.",
+     "weak_at": "OpenRAIL++ licence restricts some uses; XLM-R-large is heavier.",
+     "people_say": "The English RoBERTa has about fifty thousand downloads and a garak-hosted copy, meaning security tooling relies on it.",
+     "links": {
+      "hf": "https://huggingface.co/s-nlp/roberta_toxicity_classifier"
+     },
+     "community_links": []
+    },
+    {
+     "name": "cointegrated rubert-tiny-toxicity",
+     "org": "David Dale (cointegrated)",
+     "kind": "neural-model",
+     "params": "12M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "Tiny Russian toxicity classifier based on rubert-tiny.",
+     "good_at": "Extremely small and fast; one of the most downloaded toxicity models on the Hub.",
+     "weak_at": "Russian only.",
+     "people_say": "Over a hundred thousand downloads, showing demand for tiny classifiers.",
+     "links": {
+      "hf": "https://huggingface.co/cointegrated/rubert-tiny-toxicity"
+     },
+     "community_links": []
+    },
+    {
+     "name": "martin-ha toxic-comment-model and gravitee bert-tiny, mini, small toxicity",
+     "org": "community and Gravitee",
+     "kind": "neural-model",
+     "params": "4M to 70M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "undeclared (martin-ha); OpenRAIL++ (gravitee)",
+     "released": "2022-03",
+     "status": "stale",
+     "does": "DistilBERT and tiny BERT variants for toxic comment detection, including Gravitee's size ladder for gateways.",
+     "good_at": "Very cheap CPU toxicity checks.",
+     "weak_at": "Lower accuracy and undocumented bias behaviour; martin-ha has no licence stated.",
+     "people_say": "The martin-ha model has the most downloads of any toxicity classifier on the Hub, which suggests most people grab the first small model they find.",
+     "links": {
+      "hf": "https://huggingface.co/martin-ha/toxic-comment-model"
+     },
+     "community_links": []
+    },
+    {
+     "name": "IBM granite-guardian-hap-125m",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "125M",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Small encoder that flags hate, abuse and profanity (HAP) in text, from IBM's Granite Guardian safety family.",
+     "good_at": "Permissive licence and enterprise-grade provenance for a tiny HAP filter.",
+     "weak_at": "English; encoder only, no reasons.",
+     "people_say": "A few thousand downloads; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-guardian-hap-125m"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hate-speech and offensive-language classifiers (facebook, cardiffnlp, HateXplain, ToxiGen)",
+     "org": "Meta, Cardiff NLP, CNERG, Microsoft and others",
+     "kind": "neural-model",
+     "params": "110M to 125M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "varies: Apache-2.0 for HateXplain, others undeclared",
+     "released": "2022-03",
+     "status": "stale",
+     "does": "RoBERTa and BERT classifiers for hate speech (Dynabench), offensive tweets (TweetEval), explained hate speech (HateXplain with rationales) and implicit hate (ToxiGen).",
+     "good_at": "Covering hate and offensive categories that plain toxicity models miss; each has an open dataset behind it.",
+     "weak_at": "Trained on specific platforms and eras; mixed licences.",
+     "people_say": "The Dynabench RoBERTa has about fifty thousand downloads; no forum thread read.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/roberta-hate-speech-dynabench-r4-target"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Intel toxic-prompt-roberta and lmsys toxicchat-t5-large",
+     "org": "Intel and LMSYS",
+     "kind": "neural-model",
+     "params": "125M and 740M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT and Apache-2.0",
+     "released": "2024-01",
+     "status": "stale",
+     "does": "Classifiers trained on real user-to-LLM chats (ToxicChat) rather than comments, aimed at moderating prompts.",
+     "good_at": "Prompt-style toxicity and jailbreak-adjacent text, with open licences.",
+     "weak_at": "Small download counts; narrower than guard models.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/Intel/toxic-prompt-roberta"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GLiGuard-300M",
+     "org": "Fastino",
+     "kind": "neural-model",
+     "params": "0.21B (GLiNER-style encoder)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Compact schema-conditioned encoder for LLM guardrails: you give a policy or label schema and it classifies prompts and responses in one pass instead of generating reasons.",
+     "good_at": "Fast, small guardrail with user-defined categories; ONNX builds exist.",
+     "weak_at": "Classifies but does not explain; very new.",
+     "people_say": "Hacker News posted the launch blog as a much faster guardrail from the makers of GLiNER; community ONNX and Korean variants followed.",
+     "links": {
+      "hf": "https://huggingface.co/fastino/gliguard-LLMGuardrails-300M"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48112544"
+     ]
+    },
+    {
+     "name": "Qwen3Guard (Gen 0.6B, 4B and Stream 0.6B)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "0.6B, 4B and 8B (8B Q4 also fits)",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Safety models that label prompts and responses with severity levels and categories; the Stream variant scores tokens as a response streams.",
+     "good_at": "Multilingual guardrail with GGUF builds and a streaming mode.",
+     "weak_at": "Broader harm taxonomy rather than a toxicity score; generative so slower than encoders.",
+     "people_say": "Commenters see Qwen3Guard as useful for enterprise and publicly facing AI applications, for example to stop users from jailbreaking a RAG app. One report notes it can be over-cautious: a deployment using Qwen3Guard-Gen-4B flagged a question about whether communism could succeed in China as \"potentially inappropriate.\"",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45355553",
+      "https://news.ycombinator.com/item?id=47986922"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Llama Guard 3 1B and ShieldGemma 2B",
+     "org": "Meta and Google",
+     "kind": "neural-model",
+     "params": "1.5B and 2.6B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Llama 3.2 licence (gated) and Gemma terms (gated)",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "Small safety classifiers that judge whether a conversation turn violates a configurable harm policy.",
+     "good_at": "Mainstream, well-tested guardrails that fit on small devices.",
+     "weak_at": "Gated and licence-restricted; categories are harm policies, not profanity.",
+     "people_say": "Llama Guard 3 1B has over a hundred thousand downloads; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/meta-llama/Llama-Guard-3-1B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "IBM Granite Guardian 3.2 3B-A800M",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "3B MoE (800M active)",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Mixture-of-experts guardrail model detecting harm, jailbreak and RAG risks in prompts and responses.",
+     "good_at": "Low active-parameter cost with a permissive licence.",
+     "weak_at": "Harm taxonomy rather than plain toxicity scores.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-guardian-3.2-3b-a800m"
+     },
+     "community_links": []
+    },
+    {
+     "name": "alt-profanity-check and profanity-check",
+     "org": "community (dimitrismistriotis; Victor Zhou)",
+     "kind": "library",
+     "params": "linear SVM on bag-of-words (under 1 MB)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018-12",
+     "status": "maintained",
+     "does": "scikit-learn linear SVM trained on about 200k labelled offensive and clean strings to score whether text is offensive; alt-profanity-check is the maintained drop-in for the original.",
+     "good_at": "Thousands of checks per second on CPU, no GPU, easy install.",
+     "weak_at": "Word-level model, weak on context, obfuscation and non-English; the original is stale since 2024-07.",
+     "people_say": "Users say the built-in training data is poor, flagging mild words like 'lame' and 'slow' and polite disagreement as offensive. Others hit ImportError on sklearn.externals joblib and a hashlib.file_digest error when running the training script.",
+     "links": {
+      "repo": "https://github.com/dimitrismistriotis/alt-profanity-check",
+      "home": "https://github.com/vzhou842/profanity-check"
+     },
+     "community_links": [
+      "https://github.com/dimitrismistriotis/alt-profanity-check/issues/12",
+      "https://github.com/dimitrismistriotis/alt-profanity-check/issues/35",
+      "https://github.com/dimitrismistriotis/alt-profanity-check/pull/27"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "better_profanity",
+     "org": "community (snguyenthanh)",
+     "kind": "library",
+     "params": "n/a (word list)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018-11",
+     "status": "stale",
+     "does": "Fast Python profanity censoring with leetspeak and unicode variant handling from a word list.",
+     "good_at": "Predictable word-list behaviour and masking.",
+     "weak_at": "List-based false positives (the Scunthorpe problem); last push 2024-05.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/snguyenthanh/better_profanity"
+     },
+     "community_links": []
+    },
+    {
+     "name": "obscenity (Node.js) and rustrict (Rust)",
+     "org": "jo3-l and finnbear",
+     "kind": "library",
+     "params": "n/a (rule engines)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "active",
+     "does": "Robust profanity matchers with transformers for leetspeak, spacing tricks and confusables; rustrict adds context-aware severity.",
+     "good_at": "Fast, obfuscation-resistant matching in server or game code.",
+     "weak_at": "Primarily English; rules need maintenance.",
+     "people_say": "A GitHub issue reports that the Node obscenity matcher flagged a math expression as a bad word, a false positive from its matching rules.",
+     "links": {
+      "repo": "https://github.com/jo3-l/obscenity",
+      "home": "https://github.com/finnbear/rustrict"
+     },
+     "community_links": [
+      "https://github.com/jo3-l/obscenity/issues/94"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LDNOOBW and Surge profanity word lists",
+     "org": "community and Surge AI",
+     "kind": "classical-method",
+     "params": "n/a (data)",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "browser"
+     ],
+     "licence": "CC-BY-4.0 (LDNOOBW)",
+     "released": "2012",
+     "status": "maintained",
+     "does": "Multilingual lists of dirty, naughty, obscene and otherwise bad words used by many profanity filters as their dictionary.",
+     "good_at": "Free, multilingual raw material for any filter.",
+     "weak_at": "Lists over-block and miss evolving slang; no context.",
+     "people_say": "Contributors keep adding words, including French and German entries, and one contributor reformatted the flat word files into a format that is easier to use. Some users asked for an explicit license file for the list.",
+     "links": {
+      "repo": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words"
+     },
+     "community_links": [
+      "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words/pull/22",
+      "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words/issues/5",
+      "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words/pull/115"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "KoalaAI Text-Moderation",
+     "org": "KoalaAI (community)",
+     "kind": "neural-model",
+     "params": "139M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "OpenRAIL",
+     "released": "2023-10",
+     "status": "maintained",
+     "does": "DeBERTa-v3 classifier that labels text with OpenAI-moderation-style categories (sexual, hate, violence, harassment, self-harm, minors, graphic violence) or OK.",
+     "good_at": "Multi-category output rather than one toxic score; small enough for CPU.",
+     "weak_at": "English only per its card; trained on a limited moderation dataset.",
+     "people_say": "Popular by Hub likes for a self-hosted moderation endpoint; the card itself warns it was trained on English only.",
+     "links": {
+      "hf": "https://huggingface.co/KoalaAI/Text-Moderation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "IBM granite-guardian-hap-38m",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "38M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Smallest of IBM's hate, abuse and profanity (HAP) encoders; ONNX conversions exist for the browser.",
+     "good_at": "Very fast CPU filter for pre-filtering model inputs and outputs.",
+     "weak_at": "English focus; coarse binary decision.",
+     "people_say": "Hub likes exceed the 125m sibling, suggesting people choose it when latency matters.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-guardian-hap-38m"
+     },
+     "community_links": []
+    },
+    {
+     "name": "unitary multilingual-toxic-xlm-roberta and citizenlab multilingual DistilBERT",
+     "org": "Unitary / CitizenLab",
+     "kind": "neural-model",
+     "params": "~280M (XLM-R base) and ~135M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (unitary); CitizenLab undeclared on the Hub",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "Older multilingual toxicity classifiers; the DistilBERT one has ONNX exports (gravitee, onnx-community) for browser and edge use.",
+     "good_at": "Multilingual coverage on a small footprint.",
+     "weak_at": "Dated training data; newer small multilingual models (Horizon-Labs) exist.",
+     "people_say": "Still downloaded in the thousands per month via ONNX re-uploads.",
+     "links": {
+      "hf": "https://huggingface.co/unitary/multilingual-toxic-xlm-roberta"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Roblox voice-safety-classifier (v1 to v3)",
+     "org": "Roblox",
+     "kind": "neural-model",
+     "params": "~320M (v3)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (v3)",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Audio classifier fine-tuned from WavLM that flags toxic speech in voice chat directly from audio; ONNX community conversions exist.",
+     "good_at": "Rare open model for spoken toxicity.",
+     "weak_at": "Needs audio pipeline; English-centred.",
+     "people_say": "Little forum discussion found; adoption visible only through ONNX re-uploads.",
+     "links": {
+      "hf": "https://huggingface.co/Roblox/voice-safety-classifier-v3"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Japanese toxicity classifiers (tsubu-ai ModernBERT-ja 70m and 130m, japan-opendata ja-toxicity-guard)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "70M to 130M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "OpenRAIL++ (tsubu-ai); Apache-2.0 (japan-opendata)",
+     "released": "2026-11",
+     "status": "early",
+     "does": "Fresh Japanese-language toxicity encoders fine-tuned from ModernBERT-ja and Tohoku BERT.",
+     "good_at": "Fills a gap for Japanese moderation on CPU.",
+     "weak_at": "Brand new, near-zero downloads, no independent reports.",
+     "people_say": "No community discussion yet; listed so the category is visibly covered for Japanese.",
+     "links": {
+      "hf": "https://huggingface.co/tsubu-ai/modernbert-ja-130m-toxicity"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Tamarillo toxicity-safety-guard (tiny-en, small, base)",
+     "org": "Tamarillo (community)",
+     "kind": "neural-model",
+     "params": "~140M (small, on mmBERT-small)",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "early",
+     "does": "Toxicity and safety classifiers in three sizes; the small one is built on the multilingual mmBERT-small encoder.",
+     "good_at": "Size ladder lets you pick CPU-friendly speed.",
+     "weak_at": "New and unreviewed.",
+     "people_say": "No threads found; early-stage.",
+     "links": {
+      "hf": "https://huggingface.co/Tamarillo/toxicity-safety-guard-small"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Google Jigsaw Perspective API shutdown notice (service ends 2026-12-31)",
+    "huggingface.co/unitary, s-nlp, textdetox, Horizon-Labs",
+    "github.com/fastino-ai (GLiGuard)",
+    "garak-llm on the Hub",
+    "r/MachineLearning and r/LocalLLaMA (not directly readable by this run)"
+   ],
+   "gap": "No permissively licensed, calibrated multilingual toxicity model with documented identity-bias behaviour that replaces Perspective's severity scores; most strong classifiers are OpenRAIL++ or gated, and Detoxify itself is from 2020 to 2022. Reddit threads could not be read in this run."
+  },
+  {
+   "name": "Swipe-keyboard decoding",
+   "does": "Turns the path of a finger gliding over a touchscreen keyboard into the word the person meant, using geometric path matching and, increasingly, small neural models plus a language model.",
+   "uses": [
+    "gesture or glide typing on phones",
+    "swipe typing on Linux touchscreen keyboards (KDE, Phosh, Steam Deck)",
+    "accessibility and one-handed input",
+    "research on text entry",
+    "privacy-first offline keyboards"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The best-known open decoder is Google's glide library, which is closed source: HeliBoard cannot ship it and asks users to import it, while FUTO declined to support importing it on legal and security grounds. Open alternatives take two routes. Geometric template matching in the SHARK2 tradition (Urik, CleverKeys' second engine, AnySoftKeyboard) needs no model; and neural decoders (a 2.9 MB CTC model in CleverKeys, a Yandex-Cup-derived transformer by proshian, FUTO's own swipe model reported on HN in 2026-06) are small enough for phones. Community reports in 2026 say FUTO's new swipe model feels close to Gboard for some users, while earlier comments called it merely tolerable. Desktop Linux just gained OpenSwipe for KDE Plasma and Glissando for Phosh. Open problems are non-Latin scripts, personalised vocabularies, evaluation on real swipes and licence-clean training data.",
+   "entries": [
+    {
+     "name": "FUTO Keyboard",
+     "org": "FUTO",
+     "kind": "tool-app",
+     "params": "swipe model plus transformer language model (sizes not published in README)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "FUTO Source First License 1.1 (source-available, not OSI open source; paid with indefinite trial)",
+     "released": "2024-05",
+     "status": "active",
+     "does": "Offline Android keyboard forked from AOSP LatinIME with gesture typing, a small transformer language model for prediction and its own swipe model; community fine-tuned language models exist on the Hub.",
+     "good_at": "Fully offline with a modern prediction model; swipe has improved over time.",
+     "weak_at": "Not OSI licensed; earlier swipe quality complaints; does not support loading Google's glide library.",
+     "people_say": "HN comments range from 'bad for swipe typing' (2025-12) and 'tolerable swipe typing' (2026-03) to a 2026-06 report that with the new swipe model it is the first Android keyboard the commenter did not feel was a compromise against Gboard. A maintainer closed a request to import Google's library as 'not planned', citing legal and security risk.",
+     "links": {
+      "repo": "https://github.com/futo-org/android-keyboard",
+      "home": "https://keyboard.futo.tech/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48651014",
+      "https://news.ycombinator.com/item?id=47256982",
+      "https://news.ycombinator.com/item?id=46241820",
+      "https://github.com/futo-org/android-keyboard/issues/1867"
+     ]
+    },
+    {
+     "name": "HeliBoard",
+     "org": "community (Helium314)",
+     "kind": "tool-app",
+     "params": "n/a (AOSP LatinIME based)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022-03",
+     "status": "active",
+     "does": "Privacy-focused open-source Android keyboard whose glide typing works only with a closed-source library the user supplies; an open reimplementation is being tracked in the issue tracker.",
+     "good_at": "Many users call its glide typing, with Google's library imported, the most accurate available; strong customisation.",
+     "weak_at": "Glide typing depends on a proprietary native library the project cannot distribute; breakages with OS updates were reported.",
+     "people_say": "HN users repeatedly recommend it and say its glide typing is the best they have found once the Gboard library is added. Issues include garbage suggestions from glide typing, a breakage after a GrapheneOS update, and a long thread by a contributor mapping out a library-free implementation.",
+     "links": {
+      "repo": "https://github.com/HeliBorg/HeliBoard"
+     },
+     "community_links": [
+      "https://github.com/HeliBorg/HeliBoard/issues/668",
+      "https://github.com/HeliBorg/HeliBoard/issues/48",
+      "https://news.ycombinator.com/item?id=46092952",
+      "https://news.ycombinator.com/item?id=47251493"
+     ]
+    },
+    {
+     "name": "CleverKeys",
+     "org": "tribixbite (community)",
+     "kind": "tool-app",
+     "params": "2.9 MB CTC swipe encoder (ONNX) plus beam search decoding in Kotlin",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Android keyboard with two selectable swipe engines: a layout-agnostic CTC neural model trained from scratch on MIT-licensed real swipe data, and a geometric SHARK2-style decoder. Covers seven bundled Latin languages and six non-Latin scripts.",
+     "good_at": "A genuinely open, tiny neural swipe decoder with sub-200 ms predictions; per-language packs and importable dictionaries.",
+     "weak_at": "Several languages have no real-swipe validation; project dropped its earlier QWERTY-only transformer in v1.6.0.",
+     "people_say": "Users report swipe typing that works during settings calibration but not in normal use. Other issues include wrong word picks with a Dutch pack, next-word prediction failing on Cyrillic layouts, and no password manager autofill.",
+     "links": {
+      "repo": "https://github.com/tribixbite/CleverKeys"
+     },
+     "community_links": [
+      "https://github.com/tribixbite/CleverKeys/issues/127"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Urik",
+     "org": "urikdev",
+     "kind": "tool-app",
+     "params": "n/a (geometric)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Privacy-focused Android keyboard with swipe typing based on geometric path matching and vertex detection, no network permission.",
+     "good_at": "Model-free swipe decoding that is simple to audit.",
+     "weak_at": "Geometric decoders struggle with ambiguous short words compared with neural models.",
+     "people_say": "Announced on HN in 2025-12 as an open beta on Google Play awaiting F-Droid; pushed in 2026-09.",
+     "links": {
+      "repo": "https://github.com/urikdev/Urik"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46221227"
+     ]
+    },
+    {
+     "name": "FlorisBoard",
+     "org": "community (patrickgold)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-04",
+     "status": "maintained",
+     "does": "Open-source Android keyboard that had glide typing in beta versions and has been reworking its language processing; the feature history is documented in long-running issues.",
+     "good_at": "Permissive Apache-2.0 base to build from.",
+     "weak_at": "Glide typing availability varies by release; issue tracker shows bugs such as glide not working on empty fields.",
+     "people_say": "An issue thread notes FlorisBoard once had very functional gesture typing but removed it to redo it with new language processing, and that a contributor was helping reimplement it.",
+     "links": {
+      "repo": "https://github.com/florisboard/florisboard"
+     },
+     "community_links": [
+      "https://github.com/florisboard/florisboard/issues/139",
+      "https://github.com/florisboard/florisboard/issues/847"
+     ]
+    },
+    {
+     "name": "AnySoftKeyboard",
+     "org": "community (Menny Even Danan)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2012-04",
+     "status": "active",
+     "does": "Long-running offline Android keyboard with gesture typing among many languages.",
+     "good_at": "Wide language support and long maintenance history.",
+     "weak_at": "Gesture accuracy is less discussed than newer neural options.",
+     "people_say": "Users like it as an offline, open-source Android keyboard, one praising its Dvorak and Workman layout support and a one-touch way to disable autocorrect. One commenter notes it has glide typing even though they do not use it, and another says it is the only one of these keyboards that is open source under the OSI definition.",
+     "links": {
+      "repo": "https://github.com/AnySoftKeyboard/AnySoftKeyboard"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46772496",
+      "https://news.ycombinator.com/item?id=41802099",
+      "https://news.ycombinator.com/item?id=41003715",
+      "https://news.ycombinator.com/item?id=40833230"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "proshian neural-swipe-typing",
+     "org": "proshian (Yandex Cup 2023 solution, now standalone)",
+     "kind": "neural-model",
+     "params": "transformer encoder-decoder (small)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone",
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "no licence declared",
+     "released": "2023-10",
+     "status": "active",
+     "does": "Transformer that turns swipe curves into word candidates with a new swipe-point embedding built from a weighted sum of key embeddings and a dictionary-masked beam search; includes an ExecuTorch Android integration.",
+     "good_at": "Open training and evaluation code with a live web demo and a research report.",
+     "weak_at": "Android library is out of date and no licence is stated; needs a swipe dataset.",
+     "people_say": "Maintained actively in 2026-12 but small following.",
+     "links": {
+      "repo": "https://github.com/proshian/neural-swipe-typing"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenSwipe (KDE Plasma)",
+     "org": "itsdestin",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "see repo (GitHub reports no single SPDX id)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Adds swipe typing, suggestions and spelling help to KDE Plasma's on-screen keyboard on Wayland, for English, French, German and Spanish, including Steam Deck and Bazzite.",
+     "good_at": "Brings swipe to the Linux desktop and handheld gaming.",
+     "weak_at": "Test release; four languages; Plasma on Wayland only.",
+     "people_say": "A GitHub issue reports that the package cannot be enabled on Fedora KDE 42 with Plasma Keyboard on Wayland.",
+     "links": {
+      "repo": "https://github.com/itsdestin/openswipe"
+     },
+     "community_links": [
+      "https://github.com/itsdestin/openswipe/issues/27"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Glissando, Expressive Keyboard and OpenSwift",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "GPL-3.0 (Glissando); MIT (Expressive Keyboard, OpenSwift)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Newer open keyboards advertising glide typing: Glissando for Phosh and postmarketOS, Expressive Keyboard with Material 3 and JavaScript plugins, and OpenSwift with offline prediction.",
+     "good_at": "Signs of a growing ecosystem beyond the big projects.",
+     "weak_at": "Young single-maintainer repos; decoding method not documented in the places read.",
+     "people_say": "A pull request says the Phosh session requires the keyboard to register with gnome-session, and the change fixes a session failure there. Planned work includes signed arm64 packages and an APT repository for updates.",
+     "links": {
+      "repo": "https://github.com/x-vlad-x/glissando",
+      "home": "https://github.com/kotlalipopus/Expressive-Keyboard"
+     },
+     "community_links": [
+      "https://github.com/x-vlad-x/glissando/pull/1",
+      "https://github.com/x-vlad-x/glissando/issues/16",
+      "https://github.com/x-vlad-x/glissando/issues/21"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SHARK2 and template-matching decoders",
+     "org": "research tradition (Kristensson and Zhai)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu",
+      "browser"
+     ],
+     "licence": "algorithm (implementations vary)",
+     "released": "2004",
+     "status": "maintained",
+     "does": "Geometric word-gesture recognition: compares the swipe path to ideal paths of dictionary words (shape and location channels) and ranks candidates with a language model.",
+     "good_at": "No model files, tiny memory, explainable.",
+     "weak_at": "Ambiguity on short words and sloppy swipes; needs good dictionary and language model for ranking.",
+     "people_say": "Named by CleverKeys as the design of its layout-agnostic geometric engine; Urik and others use similar geometric matching.",
+     "links": {
+      "repo": "https://github.com/tribixbite/CleverKeys"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Community FUTO-style keyboard language models",
+     "org": "community (HF uploaders)",
+     "kind": "neural-model",
+     "params": "tens of millions of parameters",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone",
+      "cpu"
+     ],
+     "licence": "CC-BY-SA-4.0 or Apache-2.0 depending on repo",
+     "released": "2024-09",
+     "status": "active",
+     "does": "Small language models in the format FUTO Keyboard loads for word prediction and swipe ranking, uploaded for French, Russian, Greek, Danish and Portuguese among others.",
+     "good_at": "Gives non-English users prediction models for open keyboards.",
+     "weak_at": "Quality and licensing vary by uploader.",
+     "people_say": "Regular uploads through 2026-11 show active grassroots training.",
+     "links": {
+      "hf": "https://huggingface.co/baltoche/futo-keyboard-lm-fr"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/futo-org/android-keyboard",
+    "github.com/HeliBorg/HeliBoard issue 668",
+    "github.com/tribixbite/CleverKeys",
+    "github.com/proshian/neural-swipe-typing",
+    "F-Droid keyboard listings",
+    "NLnet NGI Mobifree (funds HeliBoard)",
+    "r/Android and r/androidapps (not directly readable by this run)"
+   ],
+   "gap": "No open, permissively licensed decoder equal to Google's closed glide library that is bundled by default in a major open keyboard; training data for swipes is scarce and licence-clean data is rarer still. Reddit threads could not be read in this run."
+  },
+  {
+   "name": "Tiny title generation",
+   "does": "Creates a short title or label (often three to eight words) for a chat, document, tab group or article using a very small seq2seq or LLM model or a classical heuristic.",
+   "uses": [
+    "naming chat conversations in local UIs",
+    "labelling browser tab groups",
+    "headline and article title suggestion",
+    "titling notes and transcripts",
+    "cheap background task model in a chat app"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The cleanest public example is Firefox's AI tab-group labeller: a flan-t5-base fine-tune distilled into the tiny T5-efficient model, fed by c-TF-IDF keywords, producing one to three word labels. Chat UIs generate titles with a configurable task model, and people have found that choosing a small one matters: issues show titles failing on long contexts and titles silently routed to a different hosted model when no small model is set. The community has produced dedicated small title generators ranging from 6M parameters (Titler) through 80M flan-t5-small to 230M LFM2.5 fine-tunes, and general sub-1B LLMs (Gemma 3 270M, Qwen3 0.6B, SmolLM2 360M) fill the same role through prompting. Older T5 title models for articles and arXiv abstracts remain on the Hub. The practical open problems are consistency, language coverage and keeping the model from being swamped by a long conversation.",
+   "entries": [
+    {
+     "name": "Mozilla smart-tab-topic",
+     "org": "Mozilla",
+     "kind": "neural-model",
+     "params": "about 31M (t5-efficient-tiny distilled from flan-t5-base)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "browser",
+      "cpu",
+      "phone"
+     ],
+     "licence": "MPL-2.0",
+     "released": "2024-12",
+     "status": "active",
+     "does": "Generates a concise 1 to 3 word label for a group of browser tabs from up to three page titles and optional c-TF-IDF keywords; used by Firefox AI-enhanced tab groups.",
+     "good_at": "Production-grade tiny generator with published training code and a strict input format; filters some swear words.",
+     "weak_at": "Training data not released; may output 'None' or 'Adult Content' when unsure; English.",
+     "people_say": "Thirty thousand monthly downloads and an open training repo; the Firefox write-up describes the whole pipeline running inside the browser with local algorithms.",
+     "links": {
+      "hf": "https://huggingface.co/Mozilla/smart-tab-topic",
+      "repo": "https://github.com/mozilla/smart-tab-grouping"
+     },
+     "community_links": [
+      "https://github.com/mozilla/smart-tab-grouping"
+     ]
+    },
+    {
+     "name": "Titler (v2 and v1.5)",
+     "org": "Cyronius",
+     "kind": "neural-model",
+     "params": "5.84M (v2 Llama-style); 7.6M (v1.5 T5)",
+     "footprint_gb": 0.03,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A 4.1 MB quantised model that turns a prompt into a 3 to 8 word Title Case title in tens of milliseconds, with engines for Rust, C, Python, Wasm and a CLI.",
+     "good_at": "Extremely small and deterministic; around 25 MB of memory; runs in a browser tab.",
+     "weak_at": "English only; reads only about the first thousand characters; quality judged only by the author against his own earlier version.",
+     "people_say": "Author reports v2 wins about two thirds of decided pairs against v1.5; early, little outside feedback.",
+     "links": {
+      "hf": "https://huggingface.co/Cyronius/titler",
+      "home": "https://cyronius.github.io/model-experiments/titler/",
+      "repo": "https://github.com/Cyronius/model-experiments"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Chat-Titles-230M",
+     "org": "OleFranz",
+     "kind": "neural-model",
+     "params": "0.23B (LFM2.5-230M)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 declared on the fine-tune; base LFM2.5 licence is listed as other",
+     "released": "2026-05",
+     "status": "active",
+     "does": "LFM2.5-230M fine-tuned on a chat-titles dataset to give short chat titles; GGUF build available.",
+     "good_at": "Drop-in small model for local chat UIs, with training script on GitHub.",
+     "weak_at": "Base model licence needs checking; small user base.",
+     "people_say": "A couple of hundred downloads of the GGUF; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/OleFranz/Chat-Titles-230M",
+      "repo": "https://github.com/OleFranz/Chat-Titles-230M"
+     },
+     "community_links": []
+    },
+    {
+     "name": "dafilab chat-title-generator",
+     "org": "Dafilab",
+     "kind": "neural-model",
+     "params": "80M (flan-t5-small)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "stale",
+     "does": "flan-t5-small fine-tuned on 10,000 examples for short chat titles using a 'short title:' prefix.",
+     "good_at": "Easy CPU deployment through Transformers.",
+     "weak_at": "Small training set; short-conversation focus.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/Dafilab/chat-title-generator"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Small general instruct LLMs as title generators (Gemma 3 270M, Qwen3 0.6B, Qwen3.5 0.8B, SmolLM2 360M, LFM2 350M)",
+     "org": "Google, Alibaba, Hugging Face, Liquid AI",
+     "kind": "neural-model",
+     "params": "0.27B to 0.87B",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Gemma terms (gated); Apache-2.0 (Qwen3, Qwen3.5, SmolLM2); LFM licence for Liquid",
+     "released": "2024-10",
+     "status": "active",
+     "does": "General sub-1B instruction models prompted to write a title; chat UIs let you assign one as the task model.",
+     "good_at": "No tuning needed and multi-lingual to varying degrees.",
+     "weak_at": "Verbose or off-format outputs without a strict prompt; thinking models must have reasoning disabled.",
+     "people_say": "Open WebUI issues show title and tag tasks failing with a 0.5B Qwen model on large contexts even after shrinking context, and an HN comment says a local server was not used for titles until a separate small model setting was configured.",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-3-270m-it"
+     },
+     "community_links": [
+      "https://github.com/open-webui/open-webui/issues/16236",
+      "https://news.ycombinator.com/item?id=47467464"
+     ]
+    },
+    {
+     "name": "Open WebUI task model (chat titles and tags)",
+     "org": "Open WebUI",
+     "kind": "tool-app",
+     "params": "n/a (choose any model)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "custom open licence (GitHub reports no single SPDX id)",
+     "released": "2023-10",
+     "status": "active",
+     "does": "Chat interface with a separate task-model setting used for title and tag generation so a small fast model can name chats instead of the main model.",
+     "good_at": "Lets you pair a tiny local title model with a large chat model.",
+     "weak_at": "Bugs reported where the task model was not used or tasks failed on large prompts.",
+     "people_say": "Tracker has issues about titles ignoring the task model and about tasks failing on large-context prompts, showing the feature is widely used and fragile.",
+     "links": {
+      "repo": "https://github.com/open-webui/open-webui"
+     },
+     "community_links": [
+      "https://github.com/open-webui/open-webui/pull/18460",
+      "https://github.com/open-webui/open-webui/issues/16236"
+     ]
+    },
+    {
+     "name": "T5 article and abstract title generators",
+     "org": "community (fabiochiu, czearing, Callidior, pbmstrk and others)",
+     "kind": "neural-model",
+     "params": "60M to 770M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "mixed: MIT (czearing), Apache-2.0 (Callidior), many undeclared",
+     "released": "2022-05",
+     "status": "stale",
+     "does": "T5 and BERT2BERT models trained on Medium article titles, arXiv abstracts and news to propose a title from text.",
+     "good_at": "Established small baselines for article-style titles; t5-small variants run anywhere.",
+     "weak_at": "Not chat-oriented; training licences unclear; no updates since 2022 to 2023.",
+     "people_say": "The Medium-trained t5-base and t5-small versions each have about ten likes and several hundred downloads, so they are used as starting points.",
+     "links": {
+      "hf": "https://huggingface.co/fabiochiu/t5-small-medium-title-generation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Multilingual title and headline generators (sonoisa, gsarti it5, UBC-NLP AraT5)",
+     "org": "community and university labs",
+     "kind": "neural-model",
+     "params": "60M to 580M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-SA-4.0 (Japanese), Apache-2.0 (it5), mixed others",
+     "released": "2022-03",
+     "status": "stale",
+     "does": "Title and headline generation for Japanese, Italian, Arabic and other languages.",
+     "good_at": "Language-specific options where English models fail.",
+     "weak_at": "2022 vintage and uneven maintenance.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/sonoisa/t5-base-japanese-title-generation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Summarization-based headline models (PEGASUS-XSum, BART-XSum, Falconsai text_summarization)",
+     "org": "Google, Meta and community",
+     "kind": "neural-model",
+     "params": "60M to 570M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (bart-large-xsum), Apache-2.0 (Falconsai), pegasus-xsum undeclared",
+     "released": "2022-03",
+     "status": "stale",
+     "does": "One-sentence summarisers that are often repurposed as headline generators; Mozilla keeps a distilbart-cnn mirror for its own pipeline.",
+     "good_at": "Mature, well-understood models with strong tooling.",
+     "weak_at": "Output is a sentence, not a short title; news-trained.",
+     "people_say": "PEGASUS-XSum has about ninety thousand downloads, so it is still a standard reference model.",
+     "links": {
+      "hf": "https://huggingface.co/google/pegasus-xsum"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Extractive and heuristic titling (first-line truncation, KeyBERT, YAKE, c-TF-IDF)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "browser"
+     ],
+     "licence": "varies by library",
+     "released": "2014",
+     "status": "active",
+     "does": "Titles made by truncating the first message, picking the top keyword phrases, or filling a template; Mozilla feeds c-TF-IDF keywords into its tiny generator as context.",
+     "good_at": "Zero model cost and fully predictable.",
+     "weak_at": "Reads like a keyword list rather than a title.",
+     "people_say": "See the keyword extraction category: these methods are the usual pre-step before a generator.",
+     "links": {
+      "repo": "https://github.com/mozilla/smart-tab-grouping"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LFM2.5-230M OpenCode Title Generator",
+     "org": "kth8 (community)",
+     "kind": "neural-model",
+     "params": "230M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "other (see card)",
+     "released": "2026-09",
+     "status": "early",
+     "does": "230M Liquid LFM2.5 fine-tune for generating session titles in the OpenCode coding agent, with GGUF builds.",
+     "good_at": "Tiny task-specific title writer.",
+     "weak_at": "Tuned for coding sessions.",
+     "people_say": "Seen only as GGUF uploads; no thread found.",
+     "links": {
+      "hf": "https://huggingface.co/kth8/LFM2.5-230M-OpenCode-Title-Generator-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "openwebui-title-generator-270m",
+     "org": "gghfez (community)",
+     "kind": "neural-model",
+     "params": "270M (Gemma 3)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Gemma terms",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Gemma-3-270M fine-tune for Open WebUI's chat-title task, with GGUF.",
+     "good_at": "Drop-in as the Open WebUI task model.",
+     "weak_at": "Gemma terms apply.",
+     "people_say": "Used as the task model because it is tiny.",
+     "links": {
+      "hf": "https://huggingface.co/gghfez/openwebui-title-generator-270m-gguf"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/Mozilla",
+    "github.com/mozilla/smart-tab-grouping",
+    "Open WebUI and LibreChat title settings (issues)",
+    "huggingface.co/LiquidAI and google gemma small models",
+    "r/LocalLLaMA and r/OpenWebUI (not directly readable by this run)"
+   ],
+   "gap": "Few dedicated chat-title models and no shared evaluation; most are one-person fine-tunes. Multilingual coverage is thin. Reddit threads could not be read in this run."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Claim verification and grounding checks",
+   "family": "Documents & text",
+   "why": "The natural next stage after claim extraction: checking whether a claim is supported by evidence or a source document, which small cross-encoders and seq2seq models do well on CPU.",
+   "examples": [
+    "MiniCheck-Flan-T5-Large (MIT)",
+    "MiniCheck DeBERTa and RoBERTa",
+    "Bespoke-MiniCheck-7B",
+    "IBM granite-guardian factuality detection",
+    "NLI cross-encoders"
+   ]
+  },
+  {
+   "name": "LLM guardrails, prompt-injection and jailbreak detection",
+   "family": "Safety and moderation",
+   "why": "Toxicity research showed a whole sub-field of small safety classifiers (GLiGuard, Qwen3Guard, Llama Guard 1B, ShieldGemma, Granite Guardian) that deserve their own category with injection and jailbreak detectors.",
+   "examples": [
+    "Qwen3Guard-Gen-0.6B",
+    "GLiGuard-300M",
+    "Llama-Guard-3-1B",
+    "Granite Guardian 3.2",
+    "Intel toxic-prompt-roberta"
+   ]
+  },
+  {
+   "name": "Structured and schema-driven information extraction",
+   "family": "Documents & text",
+   "why": "General small extractors (GLiNER2, NuExtract, LangExtract with Ollama) underpin claim, keyword and title work but are not covered as a category of their own.",
+   "examples": [
+    "GLiNER2 and GLiNER2.5",
+    "NuExtract-tiny and 2.0-2B",
+    "LangExtract",
+    "gline-rs"
+   ]
+  },
+  {
+   "name": "Proposition and semantic chunking for retrieval",
+   "family": "Documents & text",
+   "why": "Dense X propositionizer and similar models split text into retrieval units; this is distinct from claim extraction for fact-checking.",
+   "examples": [
+    "propositionizer-wiki-flan-t5-large",
+    "semantic and late-chunking libraries"
+   ]
+  },
+  {
+   "name": "Spell and autocorrect, and next-word prediction",
+   "family": "Input and keyboards",
+   "why": "Swipe decoding rests on dictionaries and language models for autocorrect and next-word prediction, and there is an active open ecosystem (SymSpell, Hunspell, FUTO keyboard language models, AutoCorrect-EN fine-tunes).",
+   "examples": [
+    "SymSpell",
+    "FUTO keyboard LM community models",
+    "Cipher-AI AutoCorrect-EN",
+    "Hunspell"
+   ]
+  },
+  {
+   "name": "Query intent and search query understanding",
+   "family": "Documents & text",
+   "why": "Mozilla's on-device query-intent classifiers and similar models decide how to treat a query before any rewriting happens.",
+   "examples": [
+    "Mozilla mobilebert-query-intent-detection",
+    "intent classifiers for site search"
+   ]
+  },
+  {
+   "name": "Text detoxification and style rewriting",
+   "family": "Documents & text",
+   "why": "Models that rewrite toxic text into neutral text (ParaDetox-style) are a separate task from classification.",
+   "examples": [
+    "Minibase Detoxify-Language models",
+    "s-nlp ParaDetox fine-tunes"
+   ]
+  },
+  {
+   "name": "Topic labelling and cluster naming",
+   "family": "Documents & text",
+   "why": "Naming clusters (c-TF-IDF plus a tiny generator in Firefox tab groups, BERTopic labellers) overlaps keywords and title generation but has its own methods.",
+   "examples": [
+    "Mozilla smart-tab-topic",
+    "BERTopic representation models",
+    "Mozilla smart-tab-embedding"
+   ]
+  },
+  {
+   "name": "Learned sparse retrieval and expansion",
+   "family": "Search and retrieval",
+   "why": "SPLADE-style models (naver, Qdrant Splade_PP) do query and document expansion inside the index and deserve their own entries alongside dense embedders.",
+   "examples": [
+    "naver/splade-v3 (non-commercial)",
+    "Qdrant/Splade_PP_en_v1",
+    "sparse-encoder models in Sentence Transformers"
+   ]
+  },
+  {
+   "name": "Anti-slop sampling and logit steering",
+   "family": "Documents & text",
+   "why": "Decode-time tools such as the antislop sampler suppress stock phrases instead of detecting them and belong with AI-text and style control.",
+   "examples": [
+    "antislop-sampler",
+    "slop-forensics",
+    "logit-bias and phrase-ban features in llama.cpp front ends"
+   ]
+  },
+  {
+   "name": "Voice and audio moderation",
+   "family": "Speech & audio",
+   "why": "Roblox's WavLM voice-safety classifier shows spoken toxicity has its own small models.",
+   "examples": [
+    "Roblox voice-safety-classifier-v3"
+   ]
+  },
+  {
+   "name": "Language identification",
+   "family": "Documents & text",
+   "why": "fastText lid, lingua and similar tiny classifiers gate every multilingual pipeline.",
+   "examples": [
+    "fastText lid.176",
+    "lingua-py",
+    "CLD3"
+   ]
+  },
+  {
+   "name": "Readability and text-quality scoring",
+   "family": "Documents & text",
+   "why": "Classic formulas and small classifiers for data filtering and writing aids.",
+   "examples": [
+    "textstat",
+    "FineWeb-Edu classifier"
+   ]
+  },
+  {
+   "name": "Text-to-regex and formula generation",
+   "family": "Documents & text",
+   "why": "Small specialist models for spreadsheet formulas and regexes sit next to text-to-SQL.",
+   "examples": [
+    "spreadsheet formula LLMs",
+    "regex synthesisers"
+   ]
+  }
+ ]
+}

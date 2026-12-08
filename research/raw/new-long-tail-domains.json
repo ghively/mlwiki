@@ -1,0 +1,2243 @@
+{
+ "chunk": "new-long-tail-domains",
+ "family": "Long-tail domains",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Subtitle OCR (PGS/VobSub bitmap subtitles to SRT)",
+   "does": "Reads the picture-based subtitle tracks on Blu-ray (PGS) and DVD (VobSub) discs and turns them into editable text subtitle files such as SRT.",
+   "uses": [
+    "Converting subtitle tracks from ripped Blu-rays so Plex, Jellyfin or Kodi can show them without burning them in",
+    "Making searchable or translatable text from foreign-language disc subtitles",
+    "Cleaning up old DVD rips that only carry image subtitles"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Almost every tool in this space is a thin wrapper that extracts the bitmap subtitle frames and hands them to Tesseract, with a language-specific dictionary and a replace list to fix typical mistakes. Subtitle Edit is the GUI most people reach for when they want to review and correct the result; pgsrip and PgsToSrt are the command-line options for batch jobs on PGS, and VobSub2SRT or subtile-ocr cover DVD VobSub. Newer tools are starting to offer other OCR back ends (pgsrip can fall back to RapidOCR and mentions an OpenAI-compatible vision-model engine; Subtitle Edit has a PaddleOCR option), but nothing in this area is a purpose-trained neural subtitle recogniser. Users report that PGS usually OCRs better than VobSub and that some fonts read much better than others, so a human proofreading pass is still normal. Burned-in (hard-coded) subtitles are a different problem and not covered by these tools.",
+   "entries": [
+    {
+     "name": "Subtitle Edit",
+     "org": "community (Nikse and contributors)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2014",
+     "status": "active",
+     "does": "Open-source subtitle editor with a built-in OCR step for PGS, VobSub and other image subtitles, plus a review screen with a spell-check style list of unknown words. Windows, macOS and Linux builds exist (Linux needs mpv and ffmpeg for video features).",
+     "good_at": "Interactive correction: you see the bitmap next to the recognised text, fix the unknown words and save as SRT or many other formats. Handles both PGS and VobSub.",
+     "weak_at": "Not made for unattended batch conversion of whole libraries. Quality depends on the OCR engine and language data you pick.",
+     "people_say": "Plex forum users call its OCR good and simple but stress checking the unknown-words list, picking the right language data and not over-filling the dictionary. Recent GitHub issues show ongoing fixes for accents, split letters and the nOCR and Tesseract back ends.",
+     "links": {
+      "repo": "https://github.com/SubtitleEdit/subtitleedit"
+     },
+     "community_links": [
+      "https://forums.plex.tv/t/introduction-convert-image-based-subtitles-to-srt-with-subtitle-edit/636187",
+      "https://github.com/SubtitleEdit/subtitleedit/issues?q=ocr"
+     ]
+    },
+    {
+     "name": "pgsrip",
+     "org": "community (ratoaq2)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (the pgsrip name and logo are excluded)",
+     "released": "2021",
+     "status": "active",
+     "does": "Python command-line tool that pulls PGS tracks out of MKV, MKS or SUP files and writes an SRT next to the video. Uses Tesseract by default, can use RapidOCR instead, and also lists an OpenAI-compatible vision engine and plug-in engines.",
+     "good_at": "Batch conversion of PGS across a folder; has a Docker image; fits into media-server automation.",
+     "weak_at": "PGS only, no VobSub. OCR mistakes still appear and existing SRT files are skipped unless you force it.",
+     "people_say": "Suggested in the Plex thread as the command-line alternative to Subtitle Edit for PGS. The author asks users to report persistent OCR errors with a sample.",
+     "links": {
+      "repo": "https://github.com/ratoaq2/pgsrip",
+      "home": "https://pypi.org/project/pgsrip/"
+     },
+     "community_links": [
+      "https://forums.plex.tv/t/introduction-convert-image-based-subtitles-to-srt-with-subtitle-edit/636187"
+     ]
+    },
+    {
+     "name": "PgsToSrt",
+     "org": "community (Tentacule)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2019",
+     "status": "maintained",
+     "does": ".NET command-line tool that reads PGS from an MKV track or an extracted .sup file and writes SRT using Tesseract 4 or 5 through a .NET wrapper. Ships a Docker image that can download a language on demand.",
+     "good_at": "Scripted PGS to SRT on Windows or Linux with any Tesseract language.",
+     "weak_at": "Needs .NET 8 and per-language Tesseract data. No VobSub (an open request). Docker users who do not mount a tessdata folder re-download languages every run.",
+     "people_say": "Open issues include a report that one release produced more empty subtitles than an earlier one, requests for bulk conversion and VobSub support, and a broken build-all target.",
+     "links": {
+      "repo": "https://github.com/Tentacule/PgsToSrt"
+     },
+     "community_links": [
+      "https://github.com/Tentacule/PgsToSrt/issues"
+     ]
+    },
+    {
+     "name": "sup2srt",
+     "org": "community (Frank Hoffmann)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Small Python package that converts PGS .sup files to SRT with Tesseract, with batch mode, multithreading and several languages. Marked alpha on PyPI.",
+     "good_at": "Lightweight scripted conversion when you already have .sup files.",
+     "weak_at": "Very new and alpha; Tesseract and language packs must be installed separately; the author notes OCR works best on dark text on white, so preprocessing matters.",
+     "people_say": "No community discussion found yet; it is a recent release.",
+     "links": {
+      "home": "https://pypi.org/project/sup2srt/"
+     },
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "sup-to-srt",
+     "org": "community (diogo464)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (none stated in the repo page)",
+     "released": "2025",
+     "status": "maintained",
+     "does": "Rust tool that converts PGS .sup subtitles to SRT with Tesseract, packaged as a container image you can pipe a .sup file into.",
+     "good_at": "Simple pipe-in, SRT-out use in a container.",
+     "weak_at": "Small, little-used project with no stated licence and no documented language handling.",
+     "people_say": "A user automating Blu-ray rips asked whether the converter works for French subtitles, since it had no language option.",
+     "links": {
+      "repo": "https://github.com/diogo464/sup-to-srt"
+     },
+     "community_links": [
+      "https://github.com/diogo464/sup-to-srt/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "subtile-ocr",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (not stated on the docs page)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Rust fork of vobsubocr that turns DVD VobSub (.idx/.sub) into SRT with Tesseract. It preprocesses the images and splits each line into its own image, which it says helps non-English languages. The crate also exposes a PGS function.",
+     "good_at": "VobSub with non-English text; a modern replacement for VobSub2SRT.",
+     "weak_at": "Needs the Tesseract and Leptonica development libraries to build; the usage docs focus on VobSub only.",
+     "people_say": "Described by its own docs as the closest tool to VobSub2SRT with better output for non-English languages; no independent threads found.",
+     "links": {
+      "home": "https://docs.rs/subtile-ocr"
+     },
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "VobSub2SRT",
+     "org": "community (ruediger)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2010",
+     "status": "stale",
+     "does": "Original command-line converter from VobSub (.idx/.sub, optionally .ifo) to SRT using Tesseract. Can list languages and dump the subtitle images to check what the OCR saw.",
+     "good_at": "Quick DVD subtitle conversion on Linux.",
+     "weak_at": "No image preprocessing (still on its to-do list), build notes mention very old Ubuntu releases, Chinese and some other languages need manual Tesseract language settings.",
+     "people_say": "The repo has many open issues and pull requests and the last code push was in 2023; users still use it but newer forks such as subtile-ocr are pitched as improvements.",
+     "links": {
+      "repo": "https://github.com/ruediger/VobSub2SRT"
+     }
+    }
+   ],
+   "watch": [
+    "SubtitleEdit/subtitleedit on GitHub",
+    "ratoaq2/pgsrip",
+    "Tesseract and RapidOCR releases (the engines under all of these)",
+    "Plex, Jellyfin and Kodi forums for subtitle workflow threads"
+   ],
+   "gap": "No open model trained specifically on bitmap subtitle fonts; everything leans on general Tesseract. Burned-in subtitle extraction, and PGS support in the DVD-focused tools, are thin. I did not find a head-to-head comparison of the OCR engines on subtitles."
+  },
+  {
+   "name": "Ingredient substitution and food pairing",
+   "does": "Suggests what can replace an ingredient in a recipe, or which ingredients taste good together, using recipe statistics, flavour-chemistry data or language models.",
+   "uses": [
+    "Swapping out an allergen or missing pantry item in a recipe",
+    "Suggesting pairings from flavour-compound overlap",
+    "Parsing recipe ingredient lines into structured data before substituting or scaling"
+   ],
+   "maturity": "early",
+   "state_of_play": "This is a thin area for open models. The research baselines are graph models: FlavorGraph learns ingredient embeddings from recipes plus flavour-compound chemistry, and GISMo learns substitutions from the Recipe1M corpus, but both are research code with old or archived repos (GISMo is archived and its code is non-commercial). Practical tooling is mostly the supporting pieces: ingredient-line parsers and recipe NER taggers, recipe-generation models fine-tuned on RecipeNLG, and plain general-purpose chat models asked for a swap. FlavorDB2 is a large web database of flavour molecules but the page I read offers browsing, not a bulk download, and is CC BY-NC-SA. Nothing here is a well-maintained, validated substitution model.",
+   "entries": [
+    {
+     "name": "FlavorGraph (FlavorGraph2Vec)",
+     "org": "research authors (lamypark repo)",
+     "kind": "neural-model",
+     "params": "n/a (300-dimensional embeddings over about 8K nodes)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "stale",
+     "does": "Graph embedding of ingredients and chemical compounds, trained on recipe co-occurrence plus compound data, used to recommend plausible ingredient pairings. Pre-computed embeddings are downloadable.",
+     "good_at": "Nearest-neighbour pairing suggestions and chemistry-aware ingredient similarity.",
+     "weak_at": "Old environment (Python 3.5, PyTorch 1.0, CUDA 9 listed), placeholders in the README, no substitution logic as such.",
+     "people_say": "Modest community use; the repo shows one open issue and the README itself has unfilled paper and demo links.",
+     "links": {
+      "repo": "https://github.com/lamypark/FlavorGraph"
+     }
+    },
+    {
+     "name": "GISMo (InverseCooking 2.0 substitution module)",
+     "org": "Meta AI research (facebookresearch)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC for most of the substitution code (non-commercial)",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Graph-based model that learns to propose ingredient substitutions from Recipe1M, with code to measure how substitutions change recipe likelihood and image-to-recipe output.",
+     "good_at": "A published reference for data-driven substitution.",
+     "weak_at": "Archived and read-only (Nov 2024); needs the registration-gated Recipe1M data; non-commercial code licence.",
+     "people_say": "No community threads found; the archived repo has few stars.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/gismo"
+     }
+    },
+    {
+     "name": "ingredient-parser",
+     "org": "community (strangetom)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Python package (ingredient-parser-nlp) that splits a recipe ingredient line into name, amount, unit and preparation using a trained sequence-labelling model.",
+     "good_at": "The first step of any substitution or scaling pipeline: turning free-text lines into structured fields on CPU.",
+     "weak_at": "It does not suggest substitutes; language coverage is not listed on the page.",
+     "people_say": "A developer says they use the parser in a recipe project and thanks its maintainer for the rebooted version. Others note that ingredient lines are harder to parse than they look, and that a regex-based approach with heavy cleanup is a common alternative.",
+     "links": {
+      "repo": "https://github.com/strangetom/ingredient-parser"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=32180029",
+      "https://news.ycombinator.com/item?id=35579268",
+      "https://news.ycombinator.com/item?id=22925679"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "xlm-roberta-base-finetuned-recipe-all",
+     "org": "community (edwardjross)",
+     "kind": "neural-model",
+     "params": "0.28B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-04",
+     "status": "stale",
+     "does": "XLM-RoBERTa tagger for ingredient strings: marks name, state, unit, quantity, size, temperature and dry/fresh.",
+     "good_at": "Multilingual ingredient tagging (the card shows English and French examples).",
+     "weak_at": "Only trained on ingredient strings; tags subtokens so you must propagate tags to whole words; needs symbols and numbers split first.",
+     "people_say": "The card says it is slightly above the CRF baseline from the source paper; no forum threads found.",
+     "links": {
+      "hf": "https://huggingface.co/edwardjross/xlm-roberta-base-finetuned-recipe-all"
+     }
+    },
+    {
+     "name": "Chef Transformer (t5-recipe-generation)",
+     "org": "community (Flax/JAX community week team)",
+     "kind": "neural-model",
+     "params": "0.22B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unknown (not stated on the card)",
+     "released": "2021",
+     "status": "stale",
+     "does": "T5 model fine-tuned on RecipeNLG (about 2.2 million recipes) that writes a recipe from a list of ingredients.",
+     "good_at": "Ingredient-list to recipe drafts; the most-liked recipe model I found on the Hub.",
+     "weak_at": "Generates recipes, not substitutions; trained on one scraped dataset with no stated licence.",
+     "people_say": "Popular as a demo (a Space exists) but old; I did not read user threads.",
+     "links": {
+      "hf": "https://huggingface.co/flax-community/t5-recipe-generation",
+      "repo": "https://github.com/Glorf/recipenlg"
+     }
+    },
+    {
+     "name": "t5-small-recipes-ingredients",
+     "org": "community (AdamCodd)",
+     "kind": "neural-model",
+     "params": "0.06B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0 (gated: access requires emailing the author)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "T5-small fine-tune that suggests recipe names from a comma-separated list of leftover ingredients.",
+     "good_at": "Tiny and fast leftovers-to-ideas suggestions.",
+     "weak_at": "Gated and non-commercial; outputs recipe names, not full recipes or swaps; coherence drops at high temperature.",
+     "people_say": "The author describes it as a leftovers helper; no outside discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/AdamCodd/t5-small-recipes-ingredients"
+     }
+    },
+    {
+     "name": "simcse_recipe_ingredients",
+     "org": "community (Shengtao)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Feature-extraction model whose name suggests SimCSE-style embeddings of recipe ingredients, which could be used for nearest-neighbour substitution.",
+     "good_at": "Possible ingredient similarity search.",
+     "weak_at": "The model card is empty, so training data, base model and intended use are undocumented.",
+     "people_say": "No discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/Shengtao/simcse_recipe_ingredients"
+     }
+    }
+   ],
+   "watch": [
+    "Open Food Facts (openfoodfacts on GitHub and Hugging Face)",
+    "RecipeNLG and Recipe1M dataset pages",
+    "Mealie and other self-hosted recipe managers (ingredient parsing)",
+    "r/Cooking and r/MealPrepSunday for what people want from substitution tools"
+   ],
+   "gap": "No maintained, openly licensed model trained to propose and rank ingredient substitutions with dietary constraints. The substitution research code is archived or non-commercial, and the flavour-chemistry database I found does not offer a bulk download."
+  },
+  {
+   "name": "Sign language production (text to sign pose or avatar)",
+   "does": "Turns written or spoken-language text into a sequence of sign-language poses, or a rendered video or avatar of someone signing.",
+   "uses": [
+    "Showing signed versions of announcements, subtitles or transit information",
+    "Learning aids that animate a sign from text or notation",
+    "Research data generation for sign recognition models"
+   ],
+   "maturity": "research-only",
+   "state_of_play": "Open code is mostly research prototypes. The most usable stack is the sign-language-processing organisation's pipeline: text to gloss, lookup in a lexicon of real signed poses, smooth and concatenate, and optionally render to video, with demos at sign.mt. A sign-language lexicon pipeline gives a lexical plan, not fluent grammar. End-to-end neural generators such as Progressive Transformers (2020) work on one German weather-forecast corpus. SignLLM's dataset and tools are public, but its README does not release the model code. Hugging Face is dominated by sign recognition (image and video classifiers), not production.",
+   "entries": [
+    {
+     "name": "spoken-to-signed-translation",
+     "org": "sign-language-processing (community, Amit Moryossef and contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Text-to-gloss-to-pose-to-video pipeline: pick a glosser (simple, spaCy lemma, rule-based reordering, or NMT), look up each gloss in a sign lexicon, crop, concatenate and smooth poses, fingerspell missing words, and optionally render video. Includes an HTTP service.",
+     "good_at": "A working, inspectable baseline for Swiss German, Swiss French and Swiss Italian Sign Language using SignSuisse lexicons.",
+     "weak_at": "Rules-based output is a lexical plan, not fluent signing; German and British lexicons are marked coming soon; video rendering needs a separate package.",
+     "people_say": "Users find the lexicon download very large and report it failing partway, and ask for ASL lexicons. A beginner suggests publishing to PyPI because installing from GitHub is awkward for prototypes.",
+     "links": {
+      "repo": "https://github.com/sign-language-processing/spoken-to-signed-translation",
+      "paper": "https://arxiv.org/abs/2305.17714"
+     },
+     "community_links": [
+      "https://github.com/sign-language-processing/spoken-to-signed-translation/issues/12",
+      "https://github.com/sign-language-processing/spoken-to-signed-translation/issues/57",
+      "https://github.com/sign-language-processing/spoken-to-signed-translation/issues/9"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "pose-format",
+     "org": "sign-language-processing (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "File format and Python/JavaScript toolkit for pose sequences: convert video to .pose with MediaPipe, import OpenPose or AlphaPose JSON, normalise, augment, interpolate and render.",
+     "good_at": "The shared plumbing that most open sign tools use for pose data.",
+     "weak_at": "A format library, not a generator.",
+     "people_say": "Contributors have recently added AlphaPose WholeBody JSON import, a recursive folder mode for video-to-pose conversion, and multiprocessing for batch video processing. The format-detection function was still in draft when the pull request was opened.",
+     "links": {
+      "repo": "https://github.com/sign-language-processing/pose"
+     },
+     "community_links": [
+      "https://github.com/sign-language-processing/pose/pull/191",
+      "https://github.com/sign-language-processing/pose/pull/126",
+      "https://github.com/sign-language-processing/pose/pull/130",
+      "https://github.com/sign-language-processing/pose/pull/144"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "pose-to-video",
+     "org": "sign-language-processing (community)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "unknown (LICENSE file not shown on the page)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Renders a .pose file as video with either a Pix2Pix generator (256 by 256) or a MediaPipe-based Stable Diffusion ControlNet, with optional upscaling and AnimateDiff smoothing.",
+     "good_at": "Giving skeleton output a human-looking rendering.",
+     "weak_at": "Small project with few stars; footprint figure is my estimate for ControlNet on a consumer GPU; temporal consistency needs the extra post-processing step.",
+     "people_say": "Users report out-of-memory errors when running the ControlNet path, and dependency resolution breaks because the repo has no pinned requirements. Others ask how to swap in a different avatar and what the optional pix2pix install extra is.",
+     "links": {
+      "repo": "https://github.com/sign-language-processing/pose-to-video"
+     },
+     "community_links": [
+      "https://github.com/sign-language-processing/pose-to-video/issues/11",
+      "https://github.com/sign-language-processing/pose-to-video/issues/5",
+      "https://github.com/sign-language-processing/pose-to-video/issues/6",
+      "https://github.com/sign-language-processing/pose-to-video/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "signwriting-animation",
+     "org": "sign-language-processing (community)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Converts a SignWriting notation string into a skeletal pose animation, with planned diffusion and translation-based approaches.",
+     "good_at": "Notation-to-pose research baseline.",
+     "weak_at": "The repository was archived in August 2026 and it is unclear which approaches were finished.",
+     "people_say": "No outside discussion found.",
+     "links": {
+      "repo": "https://github.com/sign-language-processing/signwriting-animation"
+     }
+    },
+    {
+     "name": "Progressive Transformers for End-to-End Sign Language Production",
+     "org": "University of Surrey researchers (Saunders, Camgoz, Bowden)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "unknown (see LICENSE.md in the repo)",
+     "released": "2020",
+     "status": "stale",
+     "does": "Transformer that generates skeleton pose sequences (150 joint values per frame) from German text, trained on the RWTH-PHOENIX-2014T weather corpus.",
+     "good_at": "The classic reference for end-to-end text-to-pose.",
+     "weak_at": "One small domain and one language; processed data is available only on request or by rebuilding it; back-translation evaluation code was still marked coming soon.",
+     "people_say": "Repo has 18 open issues and no recent activity shown; widely cited as the baseline later work compares against.",
+     "links": {
+      "repo": "https://github.com/BenSaunders27/ProgressiveTransformersSLP"
+     }
+    },
+    {
+     "name": "Prompt2Sign (SignLLM dataset and tools)",
+     "org": "SignLLM authors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (LICENSE file not shown on the page)",
+     "released": "2024",
+     "status": "active",
+     "does": "Multilingual sign-language dataset and a video-to-pose processing pipeline (DWPose-based) that accompany the SignLLM sign-language-production paper. Covers ASL, German, Swiss, Argentine, Korean and Turkish sign languages.",
+     "good_at": "Training data and preprocessing for pose-based sign models.",
+     "weak_at": "The README does not release the SignLLM model code; it only promises a future application.",
+     "people_say": "The paper was accepted to an ICCV 2025 workshop per the README; I found no independent replication threads.",
+     "links": {
+      "repo": "https://github.com/SignLLM/Prompt2Sign"
+     }
+    },
+    {
+     "name": "sign/translate (sign.mt)",
+     "org": "community (sign-language-processing)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser",
+      "phone"
+     ],
+     "licence": "CC BY-NC-SA 4.0 (non-commercial)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Open web app for real-time sign language translation. Its production side takes spoken text and shows a pose sequence in a skeleton viewer or on a 3D avatar.",
+     "good_at": "A visible end-user demo of the open text-to-pose stack.",
+     "weak_at": "Non-commercial licence; the repo page names no specific models; coverage follows the lexicons available.",
+     "people_say": "Referenced as the public demo of the spoken-to-signed pipeline.",
+     "links": {
+      "repo": "https://github.com/sign/translate"
+     }
+    }
+   ],
+   "watch": [
+    "sign-language-processing organisation on GitHub",
+    "sign.mt",
+    "ACL, ICCV and SLTAT workshop proceedings on sign language",
+    "RWTH-PHOENIX-2014T and How2Sign dataset pages"
+   ],
+   "gap": "No open model produces fluent, grammatical sign output with facial and spatial grammar; open lexicon pipelines are limited to a few languages and non-manual features are not handled. Photoreal rendering is research-grade only."
+  },
+  {
+   "name": "Braille translation (liblouis, louis-rs)",
+   "does": "Converts print text to braille (and back) using language-specific rule tables, including contracted grades, math and computer braille; a few newer models also decode braille from text or photos.",
+   "uses": [
+    "Screen readers and braille displays (liblouis is used by NVDA and Orca)",
+    "Embossing documents for blind and low-vision readers",
+    "Back-translating braille to print for proofreading"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Rule tables are the standard method, and liblouis is the one engine nearly everyone uses. Its latest release (3.40.0, December) adds tables for Kyrgyz, Ukrainian, Spanish chess and math, Galician and Basque, and the release notes say liblouis is entering maintenance mode with a last regular release planned for November 2027; after that the Swiss Library for the Blind's Rust reimplementation louis-rs is meant to carry the same tables. louis-rs is in beta and passes nearly all the shared test assertions. A handful of small neural models exist on Hugging Face (ByT5 and Qwen fine-tunes), all trained on text translated by liblouis and still research prototypes. Optical braille recognition from photos (AngelinaReader) is a separate, older line of work.",
+   "entries": [
+    {
+     "name": "liblouis",
+     "org": "community (liblouis project)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "LGPL-2.1 for the library, GPLv3+ for the command-line tools",
+     "released": "2012",
+     "status": "maintained",
+     "does": "C braille translator and back-translator driven by table files: contracted and uncontracted braille, computer braille, hyphenation, and Nemeth and Marburg math. Python bindings are in the repo; builds also exist for Emscripten.",
+     "good_at": "Covering a very large number of languages and codes; the engine behind NVDA, Orca and many embossing workflows.",
+     "weak_at": "Back-translation is the weak side: open issues include wrong back-translation of number signs, German contracted tables, and symbols turning into control characters. Several memory-safety reports are open. The project is entering maintenance mode.",
+     "people_say": "The issue tracker shows table authors reporting UEB gaps, back-translation bugs and heap-overflow findings, and a maintainer survey about removing deprecated features.",
+     "links": {
+      "repo": "https://github.com/liblouis/liblouis"
+     },
+     "community_links": [
+      "https://github.com/liblouis/liblouis/issues",
+      "https://github.com/liblouis/liblouis/releases"
+     ]
+    },
+    {
+     "name": "louis-rs",
+     "org": "Swiss Library for the Blind, Visually Impaired and Print Disabled",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-2.1-or-later",
+     "released": "2021",
+     "status": "active",
+     "does": "Clean-room Rust reimplementation of liblouis that reads the same tables and runs the same test suite, with a command-line tool that can trace which rule produced each braille cell. Python and C bindings exist.",
+     "good_at": "Memory-safe replacement path; rule tracing; table metadata queries.",
+     "weak_at": "Beta: about 0.1 percent of liblouis's passing assertions still fail, some behaviour deliberately differs, and it needs a Rust toolchain and liblouis table files.",
+     "people_say": "Users who want to embed louis-rs in MIT-licensed Rust projects say its GPLv3 license is a barrier, because static linking would pull the whole binary under GPLv3. Work has also gone into midnum and begnum/endnum handling, and table placement in the liblouis repo has been raised as a question.",
+     "links": {
+      "repo": "https://github.com/liblouis/louis-rs"
+     },
+     "community_links": [
+      "https://github.com/liblouis/louis-rs/issues/14",
+      "https://github.com/liblouis/louis-rs/pull/9",
+      "https://github.com/liblouis/louis-rs/issues/61",
+      "https://github.com/liblouis/louis-rs/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "braille-byt5-v3",
+     "org": "community (prasanthmj)",
+     "kind": "neural-model",
+     "params": "0.3B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "maintained",
+     "does": "ByT5-small fine-tune that translates Grade 2 (contracted) English Unicode braille into English text. Trained on a small set of synthetic sentences made with liblouis from public-domain books.",
+     "good_at": "A tiny learned back-translator that handles contractions in context.",
+     "weak_at": "English UEB Grade 2 only, no Nemeth math; long inputs truncate; number indicators sometimes decode to wrong digits; needs bf16 or fp32 because fp16 overflows.",
+     "people_say": "No outside discussion found; the model card lists its own limitations frankly.",
+     "links": {
+      "hf": "https://huggingface.co/prasanthmj/braille-byt5-v3"
+     }
+    },
+    {
+     "name": "Vision-Braille-Qwen3-8B",
+     "org": "community (Violet-yo / VisionBraille project)",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2026",
+     "status": "active",
+     "does": "Full fine-tune of Qwen3-8B that translates Chinese braille into written Chinese. Community GGUF quantisations exist, which is what makes it fit in about 6 GB.",
+     "good_at": "Chinese braille to text, a case rule tables handle poorly.",
+     "weak_at": "The card calls it a research prototype, not a deployable assistive tool: trained on synthetic braille, it drops quality on human-written or OCR-recovered braille and can fall into repetition loops.",
+     "people_say": "Quantised GGUF builds have the most downloads among braille models on the Hub; I found no forum threads.",
+     "links": {
+      "hf": "https://huggingface.co/Violet-yo/Vision-Braille-Qwen3-8B",
+      "repo": "https://github.com/AlanYWu/VisionBraille"
+     }
+    },
+    {
+     "name": "BrailleQwen-2B",
+     "org": "AI4Bharat",
+     "kind": "neural-model",
+     "params": "3B (listed; name says 2B)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Fine-tune of Qwen3.5-2B that reads a photo of English braille (UEB Grade 1 and 2) and outputs the decoded text. Trained only on synthetic images rendered from liblouis translations.",
+     "good_at": "Photo to text in one model instead of dot detection plus a table lookup.",
+     "weak_at": "Never saw real photos; struggles with close-ups, dense multi-line pages, rotation or mirroring; may guess a plausible word instead of flagging an unreadable cell; no confidence score.",
+     "people_say": "The card warns its own benchmark numbers are probably optimistic and says not to use it for safety-critical work without a human check.",
+     "links": {
+      "hf": "https://huggingface.co/ai4bharat/BrailleQwen-2B"
+     }
+    },
+    {
+     "name": "AngelinaReader",
+     "org": "community (Ilya Ovodov)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "phone"
+     ],
+     "licence": "unknown (not stated on the repo page)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Optical braille recognition: a RetinaNet-style detector finds braille cells in photos or scans (including two-sided pages) and decodes them to text for Russian, English, German, Greek, Latvian, Uzbek and Polish. Has a web service and Android app.",
+     "good_at": "Reading braille from phone photos of pages, in several languages.",
+     "weak_at": "Needs photos taken roughly from above with light from the top; symbols that cannot be interpreted appear as a placeholder; the standalone model may lag the hosted one.",
+     "people_say": "Contributors have added Latvian and Greek letter sets, though Greek capitals (dot 456) are not recognised yet. Known problems include a math-style '=' being read as '(', and there is a request to move off GPU-only servers to a lighter detector.",
+     "links": {
+      "repo": "https://github.com/IlyaOvodov/AngelinaReader"
+     },
+     "community_links": [
+      "https://github.com/IlyaOvodov/AngelinaReader/issues/45",
+      "https://github.com/IlyaOvodov/AngelinaReader/pull/44",
+      "https://github.com/IlyaOvodov/AngelinaReader/issues/26",
+      "https://github.com/IlyaOvodov/AngelinaReader/issues/31",
+      "https://github.com/IlyaOvodov/AngelinaReader/pull/43"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "liblouis and liblouis/louis-rs on GitHub",
+    "NVDA and Orca release notes (table updates)",
+    "Swiss Library for the Blind (SBS) engineering posts",
+    "ByT5 and Qwen braille fine-tunes appearing on Hugging Face"
+   ],
+   "gap": "No learned model beats the rule tables for forward translation, and the learned back-translators are synthetic-data prototypes. I did not open a source for BrailleBlaster or Duxbury, so their status is unchecked. Nemeth and other math codes have no neural option."
+  },
+  {
+   "name": "Spaced repetition and knowledge tracing (FSRS, pyKT)",
+   "does": "Predicts how likely you are to remember an item (or master a skill) and schedules the next review, using small memory models fitted to review logs.",
+   "uses": [
+    "Flashcard scheduling in Anki and many other apps",
+    "Tutoring systems that estimate what a student knows",
+    "Fitting personal scheduler parameters from your own review history"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "FSRS has become the open reference scheduler: it is a small model of memory (a few dozen weights per user, fitted on your review log) with implementations in Rust, Python, TypeScript, Go, Swift and many more, and Anki offers it as an opt-in replacement for the older SM-2 rule. The open-spaced-repetition organisation also publishes large anonymised Anki review-log datasets and a benchmark repo that compares schedulers; the awesome-fsrs list now names FSRS-6 as the common version and FSRS-7 appearing in newer releases. Knowledge tracing for education is a separate research community with PyTorch benchmark libraries (pyKT, EduKTM) that implement models such as DKT, AKT and SAKT. Older ideas that still have users or serve as baselines include Duolingo's half-life regression and the Bayesian Ebisu library.",
+   "entries": [
+    {
+     "name": "FSRS (Free Spaced Repetition Scheduler)",
+     "org": "open-spaced-repetition (community, supported by MaiMemo)",
+     "kind": "classical-method",
+     "params": "21 weights per user (FSRS-6)",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "algorithm is open; implementations are MIT or BSD-3-Clause",
+     "released": "2022",
+     "status": "active",
+     "does": "A memory model that tracks difficulty, stability and retrievability per card and picks the next interval to hit a target retention. Parameters are optimised from your own review log.",
+     "good_at": "Personalised schedules with a retention dial instead of fixed interval multipliers.",
+     "weak_at": "Needs a decent amount of review history to fit; users still request better handling of manual due-date changes, hard and easy buttons and per-note retention.",
+     "people_say": "The fsrs4anki tracker's busiest open threads are about how 'Set due date' interacts with the scheduler, how difficulty is calculated, and intervals growing faster than some users expect.",
+     "links": {
+      "repo": "https://github.com/open-spaced-repetition/awesome-fsrs",
+      "home": "https://github.com/open-spaced-repetition"
+     },
+     "community_links": [
+      "https://github.com/open-spaced-repetition/fsrs4anki/issues"
+     ]
+    },
+    {
+     "name": "fsrs-rs",
+     "org": "open-spaced-repetition",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2023",
+     "status": "active",
+     "does": "Rust implementation of FSRS with scheduler, optimizer (compute parameters from review logs), simulation and a cost optimizer. Supports FSRS-6 and FSRS-7. Python, Node and browser bindings exist.",
+     "good_at": "Fast on-device optimisation without PyTorch; the Rust engine that Anki's FSRS support points to.",
+     "weak_at": "Rust-only core; bindings are separate projects.",
+     "people_say": "The official Rust package is listed alongside the Python and TypeScript packages from the same project. A GitHub issue notes that review logs need preprocessing before memory states are computed, such as dropping same-day repeat reviews and reviews from filtered decks.",
+     "links": {
+      "repo": "https://github.com/open-spaced-repetition/fsrs-rs"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44021961",
+      "https://github.com/open-spaced-repetition/fsrs-rs/issues/63"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "py-fsrs",
+     "org": "open-spaced-repetition",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "Official Python FSRS scheduler (pip install fsrs) with an optional optimizer extra to fit parameters and a desired retention from review logs.",
+     "good_at": "Embedding FSRS in scripts, bots and small apps; used by several tools in the awesome-fsrs list.",
+     "weak_at": "Optimizer extra pulls in heavier dependencies.",
+     "people_say": "Users describe the Python package as a simple FSRS implementation with no unusual dependencies, and it is suggested for adding spaced repetition to existing Python projects. An optional optimizer added by pull request fits scheduler parameters from review logs.",
+     "links": {
+      "repo": "https://github.com/open-spaced-repetition/py-fsrs",
+      "home": "https://pypi.org/project/fsrs"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50661512",
+      "https://news.ycombinator.com/item?id=42528045",
+      "https://github.com/open-spaced-repetition/py-fsrs/pull/82"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ts-fsrs",
+     "org": "open-spaced-repetition",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "TypeScript FSRS scheduler (versions 3 to 7, default FSRS-7) plus a Rust-backed optimizer package for Node, browsers and Cloudflare Workers.",
+     "good_at": "Web and mobile flashcard apps; the most widely used scheduler among apps in awesome-fsrs.",
+     "weak_at": "Version 6 requires Node 24 or later.",
+     "people_say": "Users find the TypeScript package's API docs well organised, but say the exported types need short plain-language explanations. One reader had to browse several repositories to work out what the exports do.",
+     "links": {
+      "repo": "https://github.com/open-spaced-repetition/ts-fsrs"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42912200",
+      "https://news.ycombinator.com/item?id=42911918"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "fsrs-optimizer",
+     "org": "open-spaced-repetition",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Python package that fits FSRS parameters from a review-log CSV (card id, time, rating and optional state and duration).",
+     "good_at": "The reference parameter-fitting tool shared by different FSRS implementations.",
+     "weak_at": "Depends on PyTorch; its own README points to a Rust-backed alternative for people who do not want to install torch.",
+     "people_say": "Learners praise FSRS as effective and light enough to run without a GPU, and one says Anki's FSRS mode is central to their language study. Issues report that the optimizer can produce exaggerated parameter ranges, filters out valid long-interval data, and can give Good a larger initial stability than Easy when Good has more data.",
+     "links": {
+      "repo": "https://github.com/open-spaced-repetition/fsrs-optimizer"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46865343",
+      "https://github.com/open-spaced-repetition/fsrs-optimizer/issues/5",
+      "https://github.com/open-spaced-repetition/fsrs-optimizer/issues/16",
+      "https://github.com/open-spaced-repetition/fsrs-optimizer/issues/11"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Anki",
+     "org": "Ankitects (open-source community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "AGPL-3.0-or-later (with some BSD-3 contributions)",
+     "released": "2006",
+     "status": "active",
+     "does": "The flashcard program most FSRS users run. FSRS is an opt-in scheduler, replacing the older SM-2 rule.",
+     "good_at": "Mature ecosystem of decks, add-ons and sync; free desktop and Android builds.",
+     "weak_at": "Setup of FSRS and optimisation takes some learning; some add-ons assume the older scheduler.",
+     "people_say": "Users describe Anki as a reminder system that keeps notes and facts fresh as memory decays, and say it helps with exam flashcards. It has clients for web, Android, Windows, Mac, Linux and iOS.",
+     "links": {
+      "repo": "https://github.com/ankitects/anki"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9979013",
+      "https://news.ycombinator.com/item?id=9876567",
+      "https://news.ycombinator.com/item?id=9911618"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Ebisu",
+     "org": "community (Ahmed Fasih)",
+     "kind": "classical-method",
+     "params": "2 numbers per card (Beta prior)",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Unlicense (public domain)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Bayesian flashcard scheduler: each fact has a Beta prior on its recall probability that decays with time, and quiz results update it, including fuzzy results.",
+     "good_at": "Needs no training log; elegant for small apps; ports for JavaScript, Java, Dart and .NET.",
+     "weak_at": "Does not learn from a user's history the way FSRS does; the repo page shows no recent activity dates.",
+     "people_say": "Ebisu's Bayesian recall model is praised for handling fuzzy results, but one issue asks for graded answers such as Anki's 'how well did you know it' scale. The benchmark project reports that Ebisu v2 performs poorly in its comparisons.",
+     "links": {
+      "repo": "https://github.com/fasiha/ebisu"
+     },
+     "community_links": [
+      "https://github.com/fasiha/ebisu/issues/23"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Half-life regression (HLR)",
+     "org": "Duolingo",
+     "kind": "classical-method",
+     "params": "a small feature-weight vector",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2016",
+     "status": "stale",
+     "does": "Duolingo's model that estimates the half-life of an item in memory from practice history and word features; the repo has Python code and about 13 million learning traces.",
+     "good_at": "A reproducible, data-backed historical baseline.",
+     "weak_at": "Research release with very few commits; superseded in practice by FSRS-style models.",
+     "people_say": "Kept as a comparison baseline in the open spaced-repetition benchmark.",
+     "links": {
+      "repo": "https://github.com/duolingo/halflife-regression"
+     }
+    },
+    {
+     "name": "srs-benchmark",
+     "org": "open-spaced-repetition",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unknown",
+     "released": "2024",
+     "status": "active",
+     "does": "Open benchmark harness that trains and compares spaced-repetition predictors (FSRS versions, HLR, Ebisu, DASH, ACT-R, GRU, LSTM, RWKV and others) on anonymised Anki review logs with time-based splits.",
+     "good_at": "Lets anyone submit a new scheduler and compare it fairly.",
+     "weak_at": "Heavy to run in full; data is Anki-user specific.",
+     "people_say": "Users describe the benchmark as an open, actively researched comparison of schedulers, including FSRS, Ebisu and neural models. Discussion says FSRS still has room to improve, with requests to add gradient-boosted trees and a neural-network scheduler.",
+     "links": {
+      "repo": "https://github.com/open-spaced-repetition/srs-benchmark",
+      "hf": "https://huggingface.co/open-spaced-repetition"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46862816",
+      "https://news.ycombinator.com/item?id=44022417",
+      "https://github.com/open-spaced-repetition/srs-benchmark/issues/28",
+      "https://github.com/open-spaced-repetition/srs-benchmark/issues/88"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "pyKT",
+     "org": "pykt-team (academic)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "PyTorch benchmarking library for deep-learning knowledge tracing: DKT, DKVMN, SAKT, SAINT, AKT, simpleKT, DTransformer and more, with data preprocessing for several education datasets.",
+     "good_at": "Reproducible comparison of knowledge tracing models.",
+     "weak_at": "Install instructions pin Python 3.7.5; the README does not make clear which listed models are implemented; tuning results sit on Google Drive.",
+     "people_say": "Commenters point to Bayesian knowledge tracing as the simpler baseline in this field. One issue asks why preprocessing of the assistment2017 dataset adds concept labels when the raw release does not include them.",
+     "links": {
+      "repo": "https://github.com/pykt-team/pykt-toolkit"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44027560",
+      "https://github.com/pykt-team/pykt-toolkit/issues/124"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "EduKTM",
+     "org": "bigdata-ustc (University of Science and Technology of China)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Model zoo of knowledge tracing models: KPT, EKPT, DKT, DKT+, DKVMN, GKT, AKT, LPKT and LBKT, each with an example.",
+     "good_at": "Small, readable reference implementations.",
+     "weak_at": "Still described as under development; fewer models than pyKT.",
+     "people_say": "Contributors have added DKT, DKVMN, AKT and GKT models through pull requests. Users have asked what the process_raw_pred function in DKT does, and one reported that the training module could not be found in the repository.",
+     "links": {
+      "repo": "https://github.com/bigdata-ustc/EduKTM"
+     },
+     "community_links": [
+      "https://github.com/bigdata-ustc/EduKTM/pull/3",
+      "https://github.com/bigdata-ustc/EduKTM/pull/24",
+      "https://github.com/bigdata-ustc/EduKTM/pull/6",
+      "https://github.com/bigdata-ustc/EduKTM/pull/22",
+      "https://github.com/bigdata-ustc/EduKTM/issues/37"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "open-spaced-repetition organisation (GitHub and Hugging Face)",
+    "awesome-fsrs list",
+    "r/Anki for FSRS settings discussions",
+    "EDM (Educational Data Mining) conference papers on knowledge tracing"
+   ],
+   "gap": "Knowledge tracing has no widely used, packaged open model for production tutoring; research libraries stop at benchmarking. I did not find open models that combine FSRS-style scheduling with content understanding (what a card says)."
+  },
+  {
+   "name": "Automated essay and short-answer grading",
+   "does": "Scores student writing or short answers against a rubric using trained scoring models or a language model acting as a judge.",
+   "uses": [
+    "Giving practice feedback on essays (for example IELTS-style writing)",
+    "First-pass scoring of short answers for a teacher to review",
+    "Running a rubric-based judge model locally on private student text"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two approaches coexist. Trained scorers (fine-tuned DeBERTa, RoBERTa or small LLMs) turn an essay into a score or several rubric scores, usually trained on one competition or exam dataset such as the Kaggle Automated Essay Scoring 2.0 data, so they generalise poorly to new prompts. Open judge models (the Prometheus family) take a rubric and a reference and return a 1 to 5 score with written feedback, and the 7B version fits in a consumer GPU. The older feature-based EASE engine from edX is archived. Model cards stress validating on your own essays, and none of the open models I found are certified for high-stakes marking.",
+   "entries": [
+    {
+     "name": "IELTS_essay_scoring",
+     "org": "community (KevSun)",
+     "kind": "neural-model",
+     "params": "unknown (RoBERTa-class)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Text classifier that scores English IELTS essays on Task Achievement, Coherence and Cohesion, Vocabulary, Grammar and Overall, trained on about 18,000 essays with official scores.",
+     "good_at": "Quick multi-dimension band estimates on a CPU.",
+     "weak_at": "Specific to IELTS-style essays; the author says it could only replace human raters to some degree; output scaling in the sample code is simplistic.",
+     "people_say": "The most-liked essay scoring model I found on the Hub; no forum threads found.",
+     "links": {
+      "hf": "https://huggingface.co/KevSun/IELTS_essay_scoring",
+      "paper": "https://arxiv.org/abs/2406.01198"
+     }
+    },
+    {
+     "name": "Smollm2-360M-Essay-Scoring",
+     "org": "community (jatinmehra)",
+     "kind": "neural-model",
+     "params": "0.4B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "SmolLM2-360M-Instruct fine-tuned as a classifier that scores English essays on a 0 to 5 scale mapped to 1 to 6, trained on the Kaggle Automated Essay Scoring 2.0 data.",
+     "good_at": "Very small and cheap to run locally.",
+     "weak_at": "Optimised for the Kaggle dataset, may not generalise; not for creative writing, plagiarism or non-English text; author tells users to validate first.",
+     "people_say": "No outside discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/jatinmehra/Smollm2-360M-Essay-Scoring"
+     }
+    },
+    {
+     "name": "Prometheus 2 (7B)",
+     "org": "KAIST AI and collaborators (prometheus-eval)",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (training feedback data is subject to OpenAI terms)",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "Mistral-7B-based open judge model that grades one response from 1 to 5 against a rubric and reference answer with written feedback, or compares two responses. GGUF builds exist; the 8x7B sibling is too large for 16 GB.",
+     "good_at": "Rubric-driven scoring and feedback with private data kept local, which suits short-answer and essay marking experiments.",
+     "weak_at": "English only; needs its exact prompt template; the fixed 1 to 5 scale; toolkit still described as beta.",
+     "people_say": "Open issues ask for score ranges beyond 1 to 5, report score-extraction regex errors, and ask about Korean and quantised support.",
+     "links": {
+      "hf": "https://huggingface.co/prometheus-eval/prometheus-7b-v2.0",
+      "repo": "https://github.com/prometheus-eval/prometheus-eval"
+     },
+     "community_links": [
+      "https://github.com/prometheus-eval/prometheus-eval/issues"
+     ]
+    },
+    {
+     "name": "M-Prometheus (3B, 7B, 14B)",
+     "org": "Unbabel and prometheus-eval collaborators",
+     "kind": "neural-model",
+     "params": "3B to 14B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "unknown (check each model card)",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Multilingual follow-up to Prometheus that judges responses against rubrics in several languages.",
+     "good_at": "Rubric grading beyond English; three sizes so the 3B and quantised 7B fit small GPUs.",
+     "weak_at": "Less documented than Prometheus 2; one open issue reports results that vary with temperature.",
+     "people_say": "Users in the toolkit tracker ask about reproducibility with sampling temperature.",
+     "links": {
+      "repo": "https://github.com/prometheus-eval/prometheus-eval"
+     },
+     "community_links": [
+      "https://github.com/prometheus-eval/prometheus-eval/issues"
+     ]
+    },
+    {
+     "name": "DeBERTa-v3-base",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "0.086B backbone plus embeddings",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "maintained",
+     "does": "General language-understanding encoder commonly used as the starting point for essay or answer scoring fine-tunes.",
+     "good_at": "Strong small encoder you can fine-tune on a few thousand scored essays on one GPU.",
+     "weak_at": "You must bring labelled data; zero-shot it scores nothing.",
+     "people_say": "I did not open Kaggle write-ups; Hub essay-scoring repos mostly use DistilBERT, RoBERTa or small LLM bases instead.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/deberta-v3-base"
+     }
+    },
+    {
+     "name": "EASE (Enhanced AI Scoring Engine)",
+     "org": "edX (openedx-unsupported)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "unknown",
+     "status": "superseded",
+     "does": "Library for machine-learning classification of free text, with student essay scoring as the main use; you write your own code around it.",
+     "good_at": "Historic CPU-only baseline in the Open edX world.",
+     "weak_at": "Archived and read-only since February 2024.",
+     "people_say": "Moved to an unsupported organisation before being archived.",
+     "links": {
+      "repo": "https://github.com/edx/ease"
+     }
+    }
+   ],
+   "watch": [
+    "prometheus-eval on GitHub and Hugging Face",
+    "Kaggle Learning Agency Lab essay competitions",
+    "Hugging Face text-classification models tagged essay scoring",
+    "r/Teachers and r/LocalLLaMA threads on local grading"
+   ],
+   "gap": "No open, bias-audited scorer exists that generalises across prompts and grade levels; short-answer grading has almost no maintained open models (one LoRA on Gemma was all I found). Most models are single-dataset fine-tunes."
+  },
+  {
+   "name": "Retail product recognition and shelf analytics",
+   "does": "Finds and counts products on store shelves, spots empty gaps, and reads price tags or labels from photos.",
+   "uses": [
+    "Out-of-stock and planogram checks from shelf photos",
+    "Counting densely packed identical items",
+    "Reading price tags and nutrition labels for product databases"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Generic object detectors fine-tuned on shelf data are the working method. The SKU-110K dataset (densely packed products) is the common training set, and small detectors such as DETR, YOLO and RF-DETR fine-tunes exist on Hugging Face. Identifying the exact product usually needs a second step (embedding retrieval or a per-store classifier), and I did not find a ready open model for that. Open Food Facts publishes models for price tags, logos and nutrition tables, though several carry AGPL or non-commercial licences. Dataset terms matter: SKU-110K is academic and non-commercial.",
+   "entries": [
+    {
+     "name": "RF-DETR",
+     "org": "Roboflow",
+     "kind": "neural-model",
+     "params": "30.5M to 126.9M (7.4M to 8.4M for the tiny PML sizes)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 for Nano to Large detection and all segmentation sizes; Roboflow Platform Model License for Atto, Femto, Pico, XL and 2XL",
+     "released": "2025",
+     "status": "active",
+     "does": "Real-time transformer detector with instance segmentation and keypoints, on a DINOv2 backbone, designed to be fine-tuned on your own data (shelf products, empty gaps).",
+     "good_at": "Fine-tuning for custom shelf classes with a permissive licence on the common sizes.",
+     "weak_at": "Smallest and largest variants are under a platform licence; benchmarks on the page are on server GPUs.",
+     "people_say": "Contributors have added Albumentations augmentation wrappers, YOLO-to-COCO dataset conversion and WebDataset shard streaming. One contributor found shard streaming no faster than loose files on local NVMe, but faster on GCS when the worker budget is small. The latest release uses a hybrid licence: Apache 2.0, except the XL and XXL detection sizes, which fall under the Platform Model License.",
+     "links": {
+      "repo": "https://github.com/roboflow/rf-detr"
+     },
+     "community_links": [
+      "https://github.com/roboflow/rf-detr/pull/263",
+      "https://github.com/roboflow/rf-detr/pull/74",
+      "https://github.com/roboflow/rf-detr/pull/1396",
+      "https://github.com/roboflow/rf-detr/pull/539"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Ultralytics YOLO (YOLO26, YOLO11, YOLOv8)",
+     "org": "Ultralytics",
+     "kind": "library",
+     "params": "from nano to extra-large",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "AGPL-3.0, or a paid Ultralytics Enterprise licence",
+     "released": "2023",
+     "status": "active",
+     "does": "The standard toolkit for training and running YOLO detectors, segmenters, pose and tracking models, widely used for shelf and retail fine-tunes.",
+     "good_at": "Easy training, export (ONNX, TensorRT) and tracking; many shelf and SKU fine-tunes use it.",
+     "weak_at": "AGPL means closed products need the enterprise licence; model cards built on it often inherit AGPL.",
+     "people_say": "Practitioners use it for real-time body and arm detection in interactive apps, such as form feedback for an exercise demo, and note the models are small enough to train from scratch on consumer hardware. Its AGPL license is a concern for some, who ask whether linking it into a networked service triggers copyleft.",
+     "links": {
+      "repo": "https://github.com/ultralytics/ultralytics"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44807329",
+      "https://news.ycombinator.com/item?id=44167253",
+      "https://news.ycombinator.com/item?id=44462022"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SKU-110K detector (Soft-IoU and EM-Merger)",
+     "org": "Goldman, Herzig, Eisenschtat, Goldberger, Hassner",
+     "kind": "neural-model",
+     "params": "ResNet-50 RetinaNet backbone",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "dataset is academic and non-commercial; code licence not shown",
+     "released": "2019",
+     "status": "stale",
+     "does": "CVPR 2019 method for detecting densely packed, near-identical products on shelves, with a pretrained model and the SKU-110K dataset.",
+     "good_at": "Established benchmark and data for dense shelf detection.",
+     "weak_at": "Built on Keras 2.2 and Python 3.6; non-commercial dataset; the authors call the code still being tested.",
+     "people_say": "Repo is well starred but old; most users now train YOLO or DETR on the same dataset.",
+     "links": {
+      "repo": "https://github.com/eg4000/SKU110K_CVPR19"
+     }
+    },
+    {
+     "name": "detr-resnet-50-sku110k",
+     "org": "community (is36e)",
+     "kind": "neural-model",
+     "params": "41.7M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "DETR with a ResNet-50 backbone and 400 queries, trained on SKU110K in two stages for dense product detection.",
+     "good_at": "A permissively licensed transformer baseline for dense shelves.",
+     "weak_at": "PyTorch only; author says training code is not finalised; outputs generic labels, not product names; sample code points at a different repo id.",
+     "people_say": "Most-downloaded SKU-110K model on the Hub by my search.",
+     "links": {
+      "hf": "https://huggingface.co/is36e/detr-resnet-50-sku110k"
+     }
+    },
+    {
+     "name": "product-detection-in-shelf-yolov8",
+     "org": "community (foduucom)",
+     "kind": "neural-model",
+     "params": "unknown (YOLOv8)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "unknown (not stated on the card)",
+     "released": "unknown",
+     "status": "stale",
+     "does": "YOLOv8 detector with two classes, empty shelves and products, aimed at inventory monitoring and restocking alerts.",
+     "good_at": "Tiny, simple empty-shelf detection starting point.",
+     "weak_at": "No dataset or licence documented; pinned to old ultralytics versions; the sample code loads a different repo id and uses an undefined camera object.",
+     "people_say": "Moderate likes; no forum threads found.",
+     "links": {
+      "hf": "https://huggingface.co/foduucom/product-detection-in-shelf-yolov8"
+     }
+    },
+    {
+     "name": "Open Food Facts product-photo models (price tags, logos, nutrition tables)",
+     "org": "Open Food Facts",
+     "kind": "neural-model",
+     "params": "mostly small YOLO-class detectors",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "mostly AGPL-3.0; nutrition-extractor is CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2023",
+     "status": "active",
+     "does": "A set of models published on Hugging Face for price-tag detection and extraction, universal logo detection, nutrition table and Nutri-Score detection, ingredient detection and category prediction.",
+     "good_at": "Label and price-tag reading for crowd-sourced product data.",
+     "weak_at": "Not a shelf-level recogniser; licences vary and are copyleft.",
+     "people_say": "Project asks contributors to use AGPL or a compatible licence; models and datasets are tracked in a shared sheet and release pages.",
+     "links": {
+      "hf": "https://huggingface.co/openfoodfacts/price-tag-detection",
+      "repo": "https://github.com/openfoodfacts/openfoodfacts-ai"
+     },
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "roboflow/rf-detr and Roboflow Universe",
+    "openfoodfacts on Hugging Face and GitHub",
+    "SKU-110K, RPC and Grocery Store dataset pages",
+    "r/computervision for shelf-monitoring threads"
+   ],
+   "gap": "No open, permissively licensed model identifies specific SKUs across a store catalogue; most shelf data is non-commercial or locked to platforms. The retail checkout (RPC) and grocery datasets were not checked."
+  },
+  {
+   "name": "Precision agriculture vision (weeds, crop disease, fruit counting, livestock monitoring)",
+   "does": "Uses cameras and small vision models to spot weeds, diagnose leaf disease, count fruit and track animals on farms.",
+   "uses": [
+    "Spot-spraying or laser weeding from a tractor- or robot-mounted camera",
+    "Leaf disease triage from a phone photo",
+    "Fruit detection and counting for yield estimates",
+    "Counting or tracking livestock and their movement"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The open picture is a mix of datasets, a few real devices and many small fine-tunes. OpenWeedLocator is the main open hardware weed detector (Raspberry Pi plus green detection to trigger spray relays). Detectors trained on the CropAndWeed or DeepWeeds data and leaf classifiers trained on PlantVillage are plentiful on Hugging Face, but PlantVillage is lab-style photos and the PlantDoc authors built their set from field-like images because of that gap. Fruit counting is mostly YOLO or Faster R-CNN fine-tunes (MinneApple for apples). Animal tracking relies on general pose tools (DeepLabCut, SLEAP) and DeepForest's aerial livestock model rather than farm-specific models. A few tiny vision-language models for plant disease have appeared as GGUF builds.",
+   "entries": [
+    {
+     "name": "OpenWeedLocator (OWL)",
+     "org": "community (Guy Coleman and collaborators)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "active",
+     "does": "Open-source camera weed detector on a Raspberry Pi with off-the-shelf and 3D-printable parts; green-detection algorithms trigger relay-controlled solenoids for spot spraying. An optional green-on-green component adds heavier dependencies.",
+     "good_at": "Fallow weed detection on cheap hardware at moving speeds; a buildable reference design.",
+     "weak_at": "Green-on-brown by default; telling weeds from crop (green-on-green) needs the optional extras; setup is a two-step install with a reboot.",
+     "people_say": "Users building OpenWeedLocator on a Raspberry Pi report trouble getting the camera view to focus, starting the software on boot, and using the recording flag. Multi-unit setups have no built-in communication, so each unit runs independently.",
+     "links": {
+      "repo": "https://github.com/geezacoleman/OpenWeedLocator"
+     },
+     "community_links": [
+      "https://github.com/geezacoleman/OpenWeedLocator/issues/78",
+      "https://github.com/geezacoleman/OpenWeedLocator/issues/51",
+      "https://github.com/geezacoleman/OpenWeedLocator/issues/53",
+      "https://github.com/geezacoleman/OpenWeedLocator/issues/90",
+      "https://github.com/geezacoleman/OpenWeedLocator/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "weedblaster-vision-yolov8s",
+     "org": "community (NvMayMay)",
+     "kind": "neural-model",
+     "params": "about 11M (YOLOv8s)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2026-02",
+     "status": "maintained",
+     "does": "YOLOv8s trained on the CropAndWeed data to separate eight crop species from a weed superclass for laser or spot weeding.",
+     "good_at": "Crop-versus-weed detection at 1280-pixel input for robotics prototypes.",
+     "weak_at": "Weed class is a single superclass; CropAndWeed itself is for non-commercial use; AGPL weights.",
+     "people_say": "Author frames it as the vision backbone of a laser-weeding robot; no independent reports.",
+     "links": {
+      "hf": "https://huggingface.co/NvMayMay/weedblaster-vision-yolov8s",
+      "repo": "https://github.com/cropandweed/cropandweed-dataset"
+     },
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DeepWeeds",
+     "org": "Olsen et al. (James Cook University)",
+     "kind": "neural-model",
+     "params": "ResNet50 (about 25M) and InceptionV3",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC BY 4.0 for data, Apache-2.0 for the repository",
+     "released": "2019",
+     "status": "stale",
+     "does": "Dataset of 17,509 field images of eight Australian weed species plus negatives, with Keras ResNet50 and InceptionV3 models and a TensorRT inference engine for the Jetson TX2.",
+     "good_at": "Open, well-licensed weed-species classification data and a baseline.",
+     "weak_at": "Eight species in Queensland pasture only; images and models sit on Google Drive; the repo has just two commits.",
+     "people_say": "Widely cited baseline; the repo shows a few open issues and no later updates.",
+     "links": {
+      "repo": "https://github.com/AlexOlsen/DeepWeeds"
+     }
+    },
+    {
+     "name": "AgML",
+     "org": "Project AgML (University of California Davis and partners)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Python framework giving uniform access to public agricultural datasets (many on the Hugging Face Hub under Project-AgML), benchmarks and pretrained models, plus synthetic data tools. Works with PyTorch and TensorFlow.",
+     "good_at": "One loader for many farm datasets, including the large iNatAg collection.",
+     "weak_at": "The page does not list specific weed, fruit or disease models.",
+     "people_say": "One issue reports that synthetic masks from the AgML synthetic-data notebook came out as all-zero matrices for some samples, leaving a black image beside the correct one.",
+     "links": {
+      "repo": "https://github.com/Project-AgML/AgML"
+     },
+     "community_links": [
+      "https://github.com/Project-AgML/AgML/issues/30"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "plant-disease-dinov2-small",
+     "org": "community (rodynaemad)",
+     "kind": "neural-model",
+     "params": "22M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "CC-BY-SA-4.0",
+     "released": "2026-10",
+     "status": "maintained",
+     "does": "DINOv2-small with a linear head that classifies single leaves into 38 crop-condition classes (26 diseases, 12 healthy) from PlantVillage.",
+     "good_at": "Small and fast; has a demo Space.",
+     "weak_at": "PlantVillage leaves are lab-style, so field photos with clutter will do worse; share-alike licence.",
+     "people_say": "Built as a graduation project for a smart-agriculture system; a few likes.",
+     "links": {
+      "hf": "https://huggingface.co/rodynaemad/plant-disease-dinov2-small"
+     }
+    },
+    {
+     "name": "mobilenet_v2_1.0_224-plant-disease-identification",
+     "org": "community (linkanjarad)",
+     "kind": "neural-model",
+     "params": "about 2.2M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "other (check the card)",
+     "released": "unknown",
+     "status": "stale",
+     "does": "MobileNetV2 fine-tuned on the Kaggle PlantVillage version (38 classes); an ONNX build exists for browsers.",
+     "good_at": "One of the lightest and most downloaded leaf-disease classifiers.",
+     "weak_at": "Same lab-image limit as all PlantVillage models; card says it is not a replacement for expert diagnosis; unclear licence.",
+     "people_say": "Highest downloads among plant-disease models I listed; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/linkanjarad/mobilenet_v2_1.0_224-plant-disease-identification"
+     }
+    },
+    {
+     "name": "crop_leaf_diseases_vit",
+     "org": "community (wambugu71)",
+     "kind": "neural-model",
+     "params": "5.5M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT (metadata; the card text says Apache 2.0)",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "Tiny Vision Transformer fine-tuned on corn, potato, rice and wheat disease images (rust, blight, spot), with an ONNX build.",
+     "good_at": "Staple-crop coverage with a very small model.",
+     "weak_at": "Licence text is inconsistent; limited to the listed crops.",
+     "people_say": "Popular on the Hub with a dozen likes; no forum threads read.",
+     "links": {
+      "hf": "https://huggingface.co/wambugu71/crop_leaf_diseases_vit"
+     }
+    },
+    {
+     "name": "Plant-Disease-Qwen3VL-2B (GGUF)",
+     "org": "community (Rady10, quantised by mradermacher)",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "maintained",
+     "does": "Qwen3-VL 2B fine-tuned for plant disease questions on leaf photos, available in GGUF quantisations for llama.cpp.",
+     "good_at": "Free-text explanations from a phone-sized model.",
+     "weak_at": "Card is a quantisation stub with no training data or limits described.",
+     "people_say": "Modest downloads; no discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/mradermacher/Plant-Disease-Qwen3VL-2B-GGUF"
+     }
+    },
+    {
+     "name": "Pl@ntNet-300K v2 (plant species training code and models)",
+     "org": "Pl@ntNet",
+     "kind": "neural-model",
+     "params": "ConvNeXt-T/S/B and ViT-S/S+/B backbones",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause code; per-image data licences; DINOv3 initial weights are gated",
+     "released": "2026",
+     "status": "active",
+     "does": "Dataset of about 306,000 images of 1,000 plant species plus training and inference code and six fine-tuned models from DINOv3 backbones.",
+     "good_at": "Species identification, such as weeds and crops, with a real long-tailed set.",
+     "weak_at": "Species ID, not disease; DINOv3 weights need gated access.",
+     "people_say": "Users find the label files hard to use: the numeric class IDs have no clear mapping to species names, and some species appear under more than one label. Others have hit errors when running the demo and the training script on Windows with CUDA.",
+     "links": {
+      "repo": "https://github.com/PlantNet/PlantNet-300K"
+     },
+     "community_links": [
+      "https://github.com/plantnet/PlantNet-300K/issues/11",
+      "https://github.com/plantnet/PlantNet-300K/issues/6",
+      "https://github.com/plantnet/PlantNet-300K/issues/16",
+      "https://github.com/plantnet/PlantNet-300K/issues/4",
+      "https://github.com/plantnet/PlantNet-300K/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MinneApple",
+     "org": "University of Minnesota researchers",
+     "kind": "neural-model",
+     "params": "ResNet50 Faster R-CNN and Mask R-CNN",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT (code)",
+     "released": "2019",
+     "status": "stale",
+     "does": "Benchmark dataset and baseline code for apple detection, segmentation and counting in orchard images.",
+     "good_at": "Open data and baselines for fruit counting.",
+     "weak_at": "Apples only; baselines are old two-stage detectors.",
+     "people_say": "Widely used starting point; today people fine-tune YOLO or RT-DETR on it instead.",
+     "links": {
+      "repo": "https://github.com/nicolaihaeni/MinneApple"
+     }
+    },
+    {
+     "name": "apple-detection-with-rtdetr-rd50vd-coco-o365",
+     "org": "community (firdhokk)",
+     "kind": "neural-model",
+     "params": "42.9M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "stale",
+     "does": "RT-DETR fine-tuned to detect apples.",
+     "good_at": "An example of a quick permissive fruit detector.",
+     "weak_at": "Card is auto-generated with no stated dataset.",
+     "people_say": "Low use.",
+     "links": {
+      "hf": "https://huggingface.co/firdhokk/apple-detection-with-rtdetr-rd50vd-coco-o365"
+     }
+    },
+    {
+     "name": "DeepForest (including a livestock model)",
+     "org": "Weecology (University of Florida)",
+     "kind": "library",
+     "params": "about 32M (livestock weights)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "active",
+     "does": "Python package for detecting ecological objects in aerial imagery. Pretrained models cover tree crowns, birds, nests and livestock, and you can fine-tune them.",
+     "good_at": "Counting animals from drone images with a ready livestock model.",
+     "weak_at": "The livestock model card on the Hub is empty; aerial only.",
+     "people_say": "A recent pull request adds a dedicated augmentation module with configurable zoom augmentations, aimed at helping the aerial models generalise across sensors and acquisition conditions.",
+     "links": {
+      "repo": "https://github.com/weecology/DeepForest",
+      "hf": "https://huggingface.co/weecology/deepforest-livestock"
+     },
+     "community_links": [
+      "https://github.com/weecology/DeepForest/pull/1089"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DeepLabCut",
+     "org": "DeepLabCut community (Mathis labs)",
+     "kind": "library",
+     "params": "varies by backbone",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "LGPL-3.0; SuperAnimal pretrained models are research use only",
+     "released": "2018",
+     "status": "active",
+     "does": "Markerless pose estimation for any animal you can label; SuperAnimal pretrained models cover quadrupeds and top-view mice; PyTorch is the main engine.",
+     "good_at": "Gait and behaviour tracking in animals, including from sparse labels.",
+     "weak_at": "Not livestock-specific; the page lists mice, rats, fish, horses and others but not cattle; pretrained animal models are non-commercial.",
+     "people_say": "Researchers praise DeepLabCut for good results from roughly 200 hand-labelled frames when contrast and lighting are decent, and for a GUI that suits non-programmers. Its pretrained ResNet-50 start is credited for strong out-of-the-box tracking, but training the ResNets needs capable hardware.",
+     "links": {
+      "repo": "https://github.com/DeepLabCut/DeepLabCut"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=28109760",
+      "https://news.ycombinator.com/item?id=21117461",
+      "https://news.ycombinator.com/item?id=27512773"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SLEAP",
+     "org": "Talmo Lab (Salk Institute)",
+     "kind": "library",
+     "params": "varies",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause-Clear",
+     "released": "2019",
+     "status": "active",
+     "does": "Multi-animal pose tracking framework with a labelling GUI, active learning and fast inference.",
+     "good_at": "Several animals in the same frame; short training times on one GPU.",
+     "weak_at": "Not farm-specific; you label your own animals.",
+     "people_say": "A recent pull request lets the sleap-track command run inference over every file in a directory instead of one video at a time.",
+     "links": {
+      "repo": "https://github.com/talmolab/sleap"
+     },
+     "community_links": [
+      "https://github.com/talmolab/sleap/pull/1784"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "Project-AgML on GitHub and Hugging Face",
+    "OpenWeedLocator and the Coleman lab",
+    "weecology and DeepLabCut releases",
+    "r/computervision and r/PrecisionAg for farm hardware threads"
+   ],
+   "gap": "Few open models trained on real field photos: most disease models are PlantVillage lab shots, and livestock-specific models (cattle ID, lameness, heat detection) are mostly absent. Fruit counting stays at the fine-tune level, with no maintained general model."
+  },
+  {
+   "name": "Vehicle CAN-bus and OBD-II telemetry (decoding, intrusion and anomaly detection)",
+   "does": "Reads, decodes and analyses the messages cars send over CAN and OBD-II, including reverse-engineering signals and detecting injected or abnormal traffic.",
+   "uses": [
+    "Decoding raw CAN frames into signals with DBC files",
+    "Reading live OBD-II sensor data on a Raspberry Pi",
+    "Researching intrusion detection and security testing on in-vehicle networks"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The decoding and tooling side is mature and mostly classical: python-can and can-utils for bus access, cantools for DBC and other database formats, SavvyCAN for GUI reverse engineering, and opendbc plus the panda interface for openpilot supported cars. Python-OBD reads standard OBD-II over ELM327 adapters. Intrusion and anomaly detection is a research field with public datasets (HCRL Car-Hacking from Korea University, ROAD from Oak Ridge) and a few code releases such as CANShield (autoencoder ensembles) and KD-GAT (a small graph attention model distilled from a larger one). Security testing tools like Caring Caribou cover UDS and fuzzing. These datasets are academic use and none of the detectors is a product-ready model.",
+   "entries": [
+    {
+     "name": "cantools",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Python library and command-line tools to parse CAN databases (DBC, KCD, SYM, ARXML, CDD), encode and decode messages, decode candump logs, plot signals and generate C code.",
+     "good_at": "The standard way to turn raw frames into named signals once you have a DBC.",
+     "weak_at": "Needs a database; around 80 open issues.",
+     "people_say": "A pull request adds support for CDD piecewise-linear scaling (COMPTBL), so data types with different scaling across value ranges can be handled.",
+     "links": {
+      "repo": "https://github.com/cantools/cantools"
+     },
+     "community_links": [
+      "https://github.com/cantools/cantools/pull/537"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "python-can",
+     "org": "community (hardbyte and contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Python library for CAN bus communication across many adapters, with CAN FD, periodic sending, and logging formats (ASC, BLF, MF4, TRC, CSV, SQLite, candump).",
+     "good_at": "One API over SocketCAN and many vendor interfaces.",
+     "weak_at": "Main branch now requires Python 3.11 or later; hundreds of open issues.",
+     "people_say": "A pull request adds experimental CAN FD support for IXXAT adapters, tested on an IXXAT USB-to-CAN FD device.",
+     "links": {
+      "repo": "https://github.com/hardbyte/python-can"
+     },
+     "community_links": [
+      "https://github.com/hardbyte/python-can/pull/1119"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "opendbc",
+     "org": "comma.ai",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Repository of DBC files and a parser plus per-brand car interfaces and safety firmware models so openpilot can read and control cars.",
+     "good_at": "The largest open set of community-maintained car signal definitions.",
+     "weak_at": "Tuned to openpilot; reverse engineering still starts from recorded drives in a separate tool called cabana.",
+     "people_say": "A pull request adds a port for non-Chinese BYD models, starting with the Atto 3, with validation from a dongle route. In a used-car discussion, a site links to opendbc.com for per-model support details.",
+     "links": {
+      "repo": "https://github.com/commaai/opendbc"
+     },
+     "community_links": [
+      "https://github.com/commaai/opendbc/pull/2429",
+      "https://news.ycombinator.com/item?id=47765347"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SavvyCAN",
+     "org": "community (Collin Kidder)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Qt desktop app that captures, loads and saves CAN frames in many log formats for visualisation, reverse engineering and debugging; works from log files alone.",
+     "good_at": "Visual reverse engineering without hardware.",
+     "weak_at": "Qt6 support is on a beta branch; over 260 open issues.",
+     "people_say": "One GitHub user asked whether SavvyCAN will support CANtact, CANable and CANable Pro interfaces running the stock slcan firmware or candleLight firmware.",
+     "links": {
+      "repo": "https://github.com/collin80/SavvyCAN"
+     },
+     "community_links": [
+      "https://github.com/collin80/SavvyCAN/issues/238"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "python-OBD",
+     "org": "community (Brendan Whitfield)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Python module for reading real-time OBD-II sensor data from ELM327 adapters, returning unit-aware values; suited to a Raspberry Pi.",
+     "good_at": "Quick RPM, speed and temperature logging.",
+     "weak_at": "Bluetooth adapters can misbehave (the readme suggests slower settings); command support varies by car.",
+     "people_say": "Hobbyists use python-OBD over a Bluetooth OBD-II adapter to log car diagnostics, including on a Raspberry Pi, and one commenter says people report success with it. A GitHub pull request added initial Mode 9 support, which reads the VIN and calibration IDs across several OBD-II devices.",
+     "links": {
+      "repo": "https://github.com/brendan-w/python-OBD"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=20265341",
+      "https://news.ycombinator.com/item?id=17293620",
+      "https://github.com/brendan-w/python-OBD/pull/151"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "can-utils",
+     "org": "Linux CAN project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "see LICENSES folder in the repo",
+     "released": "unknown",
+     "status": "active",
+     "does": "Userspace SocketCAN tools: candump, cansend, cangen, canplayer, cansniffer, gateways, ISO-TP and J1939 tools, and log converters.",
+     "good_at": "Low-level capture, replay and generation on Linux, including Raspberry Pi and Android builds.",
+     "weak_at": "Command-line only.",
+     "people_say": "A commenter notes that ELM327 readers are enough for standard data such as speed, but for more involved CAN work the usual method is sniffing traffic, performing an action and seeing what changes. A contributor added 29-bit ID support to cansniffer.",
+     "links": {
+      "repo": "https://github.com/linux-can/can-utils"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=22045901",
+      "https://github.com/linux-can/can-utils/pull/88"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "udsoncan",
+     "org": "community (pylessard)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Python implementation of the UDS (ISO-14229) diagnostic protocol, used with an ISO-TP layer over CAN.",
+     "good_at": "Scripting ECU diagnostics beyond basic OBD-II.",
+     "weak_at": "Needs a CAN interface and transport layer.",
+     "people_say": "One commenter calls udsoncan pretty well done and notes it indirectly supports DoIP. A user flashing an ECU with udsoncan and python-can asked why the next request is not sent immediately after a response when STmin and sleep time are set to 0.",
+     "links": {
+      "repo": "https://github.com/pylessard/python-udsoncan"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37519068",
+      "https://github.com/pylessard/python-udsoncan/issues/169"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Caring Caribou",
+     "org": "community (HEAVENS research project origin)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Python tool for security exploration of CAN networks: discover ECUs, enumerate UDS services, collect seeds, fuzz and replay traffic.",
+     "good_at": "Probing unknown vehicle networks and ECUs.",
+     "weak_at": "Security testing tool for authorised use only; no ML.",
+     "people_say": "A contributor added PCAN support on Windows, CAN-FD and ECU unlocking with custom key and seed functions to Caring Caribou, and said they used it for XCP research on a project.",
+     "links": {
+      "repo": "https://github.com/CaringCaribou/caringcaribou"
+     },
+     "community_links": [
+      "https://github.com/CaringCaribou/caringcaribou/pull/76"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "panda",
+     "org": "comma.ai",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Firmware and Python library for the comma.ai panda CAN and CAN FD interface (STM32H725), compiled with vehicle-specific safety rules from opendbc.",
+     "good_at": "Safe, silent-by-default bus access for car projects.",
+     "weak_at": "Tied to comma hardware.",
+     "people_say": "Contributors work on the vehicle-specific safety rules compiled into panda firmware, such as Subaru gen1 longitudinal safety with its tests and DBC references. The discussion is about maintenance of per-car safety code rather than user opinions.",
+     "links": {
+      "repo": "https://github.com/commaai/panda"
+     },
+     "community_links": [
+      "https://github.com/commaai/panda/pull/1500"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ICSim",
+     "org": "OpenGarages (zombieCraig)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Instrument-cluster simulator for SocketCAN with a randomisation mode, used to practise CAN reverse engineering.",
+     "good_at": "Safe, repeatable CAN hacking practice and generating sample traffic.",
+     "weak_at": "Teaching tool, not a detector.",
+     "people_say": "A user reported a READ BAD ADDRESS error when starting the ICSim cluster with ./icsim vcan0 and then ./controls vcan0.",
+     "links": {
+      "repo": "https://github.com/zombieCraig/ICSim"
+     },
+     "community_links": [
+      "https://github.com/zombieCraig/ICSim/issues/16"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CANShield",
+     "org": "academic authors (shahriar0651)",
+     "kind": "neural-model",
+     "params": "ensemble of deep autoencoders",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "unknown (not stated)",
+     "released": "2023",
+     "status": "stale",
+     "does": "Signal-level CAN intrusion detector: turns the CAN stream into time-series images and scores them with an ensemble of autoencoders at several temporal scales. Evaluated on the SynCAN dataset.",
+     "good_at": "Detecting several attack types including flooding, suppress, plateau, continuous and playback.",
+     "weak_at": "Needs the DBC to extract signals; weights are on Google Drive; no licence; small repo.",
+     "people_say": "Compared against CANet in its README; few stars, no forum threads read.",
+     "links": {
+      "repo": "https://github.com/shahriar0651/CANShield"
+     }
+    },
+    {
+     "name": "KD-GAT (CAN intrusion detection)",
+     "org": "Ohio State University Center for Automotive Research",
+     "kind": "neural-model",
+     "params": "0.32M student, 5M teacher",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Turns windows of CAN traffic into graphs and classifies benign versus attack with a graph attention network, then distils a large teacher into a small student for in-vehicle use.",
+     "good_at": "A compact detector small enough for resource-limited hardware.",
+     "weak_at": "Research code; window-level labels only.",
+     "people_say": "Brand-new; no outside discussion.",
+     "links": {
+      "hf": "https://huggingface.co/SidraBhatti/kd-gat-can-intrusion-detection"
+     }
+    }
+   ],
+   "watch": [
+    "comma.ai opendbc and panda repos",
+    "linux-can and python-can projects",
+    "HCRL (Korea University) and ORNL ROAD dataset pages",
+    "automotive security conferences (escar, VehicleSec) for CAN IDS papers"
+   ],
+   "gap": "Intrusion detection models are research prototypes tied to a few datasets; no maintained open detector with a standard interface, and no open model that automatically reverse-engineers signals from raw CAN without a DBC. OBD-II has no learned components worth listing."
+  },
+  {
+   "name": "Meter and gauge reading (AI-on-the-edge-device, analogue dials)",
+   "does": "Reads numbers from utility meters, seven-segment displays and analogue gauges using a camera and small recognition models.",
+   "uses": [
+    "Adding a camera to an old water, gas or power meter and sending the reading to Home Assistant",
+    "Reading a digital display on lab or industrial equipment",
+    "Reading dial gauges from a photo during inspection rounds"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The hobby standard is AI-on-the-edge-device: an ESP32-CAM that crops regions, runs two small CNNs (one for digits, one for pointer dials), applies a plausibility check and publishes to MQTT or Home Assistant. A classic non-neural option for seven-segment displays is ssocr. For analogue gauges the open options are mostly research or small fine-tunes: a nuclear-plant inspection study (mv2npp) trained a pose model on synthetic renders, while the Hub also has water-meter detectors and segmenters. Users of the edge device mostly report misread analogue needles, particular digits and training-data requests, plus ESP32 boot, Wi-Fi and web interface bugs.",
+   "entries": [
+    {
+     "name": "AI-on-the-edge-device",
+     "org": "community (jomjol)",
+     "kind": "tool-app",
+     "params": "two small CNNs",
+     "footprint_gb": 0.008,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "see Licence.md in the repo (GitHub reports no standard SPDX)",
+     "released": "2020",
+     "status": "active",
+     "does": "Firmware for an ESP32-CAM that photographs a meter, extracts regions, runs TFLite CNNs for digits and analogue pointers, and publishes results to MQTT, InfluxDB or a REST API, with a web UI, OTA updates and Home Assistant integration.",
+     "good_at": "Retrofitting old water, gas or power meters without touching the meter; runs entirely on a roughly 10 euro board.",
+     "weak_at": "Analogue pointer reads and odd digits fail often enough that users submit training images; setup depends on lighting and camera position; some boot and web UI bugs.",
+     "people_say": "The issue list is mostly analogue needle misreads, unrecognised digits and requests for new training data per meter model, plus a few reboot-loop and web UI reports. The latest release listed is v16.1.0.",
+     "links": {
+      "repo": "https://github.com/jomjol/AI-on-the-edge-device",
+      "home": "https://jomjol.github.io/AI-on-the-edge-device-docs/"
+     },
+     "community_links": [
+      "https://github.com/jomjol/AI-on-the-edge-device/issues",
+      "https://github.com/jomjol/AI-on-the-edge-device/releases"
+     ]
+    },
+    {
+     "name": "neural-network-digital-counter-readout",
+     "org": "community (jomjol)",
+     "kind": "neural-model",
+     "params": "small CNN (32x20 RGB input)",
+     "footprint_gb": 0.001,
+     "runs_on": [
+      "mcu",
+      "cpu"
+     ],
+     "licence": "unknown (not shown on the page)",
+     "released": "2019",
+     "status": "stale",
+     "does": "Digit classifier for rolling-digit counters: slices the counter into digit images and classifies each into 0 to 9 or a NaN class for half-rolled digits. TFLite models are included.",
+     "good_at": "The digit model behind AI-on-the-edge-device.",
+     "weak_at": "Training has moved to a separate autotrain repository; the version 13.3.0 entry is marked final.",
+     "people_say": "The page records the latest model update in July 2024.",
+     "links": {
+      "repo": "https://github.com/jomjol/neural-network-digital-counter-readout"
+     }
+    },
+    {
+     "name": "ssocr (Seven Segment Optical Character Recognition)",
+     "org": "community (Erik Auerswald)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Command-line program that reads a row of seven-segment digits from an image and prints the number, without machine learning.",
+     "good_at": "Fast reading of clean LCD or LED displays on tiny systems.",
+     "weak_at": "Only seven-segment; needs a tidy cropped image; no analogue dials.",
+     "people_say": "Commenters recommend ssocr for reading seven-segment displays from images, and one says it runs locally with the Home Assistant seven_segments integration, with ImageMagick cropping for a stationary camera. It is praised as available through apt and as old-school but simple. A GitHub issue asks for the -n option to also apply to detecting the digits 1 and minus.",
+     "links": {
+      "repo": "https://github.com/auerswal/ssocr"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=17315553",
+      "https://news.ycombinator.com/item?id=35461695",
+      "https://news.ycombinator.com/item?id=47761037",
+      "https://github.com/auerswal/ssocr/issues/21"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "mv2npp gauge reader",
+     "org": "community (uhyon)",
+     "kind": "neural-model",
+     "params": "YOLO11s-pose",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Reads analogue pressure, temperature and differential-pressure gauges from a photo: a pose model finds the gauge and seven keypoints (centre, needle tip, scale ends and arc points), then a homography straightens the dial and the needle is read three times; if the reads disagree it asks for a retake. Trained only on synthetic images.",
+     "good_at": "CPU-only, with browser, desktop and Gradio demos and a RETAKE guard against bad photos.",
+     "weak_at": "Research proof of concept with no real plant photos; dials rotated 90 degrees or more, dual-scale, tyre and very wide-arc gauges are weak; OCR needs a sharp photo.",
+     "people_say": "Brand-new with almost no stars; the author is candid about test-set size limits.",
+     "links": {
+      "hf": "https://huggingface.co/uhyon/mv2npp-gauge-pose",
+      "repo": "https://github.com/uhyon/mv2npp-gauge-reading"
+     },
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Seeed digital_meter_water (YOLOv5 Tiny seven-segment)",
+     "org": "Seeed Studio",
+     "kind": "neural-model",
+     "params": "0.67M",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "mcu",
+      "npu",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-08",
+     "status": "stale",
+     "does": "Tiny YOLOv5 detector for digits on a seven-segment meter display, shipped as PyTorch, ONNX and TFLite for Seeed's edge boards.",
+     "good_at": "Microcontroller-sized digit detection.",
+     "weak_at": "Trained on one Roboflow dataset of seven-segment meters; the card is a table of files, not a guide.",
+     "people_say": "No discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/Seeed-Studio/digital_meter_water"
+     }
+    },
+    {
+     "name": "rwanda-water-meter-reading-yolov8n",
+     "org": "community (Beni4)",
+     "kind": "neural-model",
+     "params": "about 3M (YOLOv8n)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2026-07",
+     "status": "maintained",
+     "does": "YOLOv8n that detects the meter, the reading window and digits 0 to 9; the app keeps digits inside the best window and orders them left to right.",
+     "good_at": "End-to-end water meter reading with a live demo Space.",
+     "weak_at": "Custom Rwanda meter data; AGPL weights.",
+     "people_say": "Small MVP; no discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/Beni4/rwanda-water-meter-reading-yolov8n"
+     }
+    },
+    {
+     "name": "water-meter-segmentation (Unet EfficientNet)",
+     "org": "community (nitidpong)",
+     "kind": "neural-model",
+     "params": "20M (EfficientNet-B4 Unet)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-09",
+     "status": "stale",
+     "does": "Segmentation Unet trained on a water-meter dataset, with several encoder variants, as a first step to find the reading area.",
+     "good_at": "Cheap CPU-capable segmentation of meter regions.",
+     "weak_at": "Card documents only the dataset name and a metric, not what the classes are.",
+     "people_say": "No discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/nitidpong/water-meter-segmentation-Unet-efficientnet-b4"
+     }
+    }
+   ],
+   "watch": [
+    "jomjol/AI-on-the-edge-device and its docs site",
+    "Home Assistant community forum threads on camera-based meter reading",
+    "Seeed Studio EdgeLab model zoo",
+    "Hugging Face models tagged gauge and water-meter"
+   ],
+   "gap": "No mature open model reads analogue dial gauges of arbitrary type from a casual photo; the strongest open fine-tune I found (a 28B vision-language adapter) is too big for 16 GB so I left it out. The Home Assistant forum was not searched because web search was exhausted in this run."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Camera-trap and wildlife detection",
+   "family": "Long-tail domains",
+   "why": "MegaDetector and SpeciesNet are widely used small detectors for animals, people and vehicles in camera-trap images, and sit next to livestock and farm monitoring without being covered by it.",
+   "examples": [
+    "MegaDetector",
+    "SpeciesNet",
+    "DeepForest"
+   ]
+  },
+  {
+   "name": "Animal pose and behaviour tracking",
+   "family": "Long-tail domains",
+   "why": "DeepLabCut and SLEAP are general animal pose tools used in lab, farm and wildlife work and deserve their own category apart from agriculture.",
+   "examples": [
+    "DeepLabCut",
+    "SLEAP"
+   ]
+  },
+  {
+   "name": "Optical braille recognition and braille back-translation",
+   "family": "Long-tail domains",
+   "why": "Reading braille from photos and decoding it with learned models (AngelinaReader, BrailleQwen, ByT5 braille) is a distinct problem from rule-table translation.",
+   "examples": [
+    "AngelinaReader",
+    "BrailleQwen-2B",
+    "braille-byt5-v3"
+   ]
+  },
+  {
+   "name": "Sign language recognition and translation (sign to text)",
+   "family": "Long-tail domains",
+   "why": "The Hugging Face Hub has many sign-recognition classifiers and video models, the reverse direction of sign language production, and the catalog should cover both.",
+   "examples": [
+    "sign alphabet image classifiers",
+    "VideoMAE sign classifiers",
+    "sign.mt"
+   ]
+  },
+  {
+   "name": "Recipe and ingredient parsing",
+   "family": "Long-tail domains",
+   "why": "Ingredient-line parsers and recipe NER taggers underpin self-hosted recipe managers and nutrition tools, and are a real small-model niche.",
+   "examples": [
+    "ingredient-parser-nlp",
+    "xlm-roberta recipe NER",
+    "Open Food Facts ingredient detection"
+   ]
+  },
+  {
+   "name": "Rubric-based LLM judges (local graders)",
+   "family": "Agents and evaluation",
+   "why": "Prometheus-style judge models are used for essay grading, but also for scoring any model output; they deserve a general category if one does not already exist.",
+   "examples": [
+    "Prometheus 2 7B",
+    "M-Prometheus"
+   ]
+  }
+ ]
+}

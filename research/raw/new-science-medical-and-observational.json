@@ -1,0 +1,3226 @@
+{
+ "chunk": "new-science-medical-and-observational",
+ "family": "Science, bio & medical",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Pathology and histology foundation models",
+   "does": "Turn small tiles cut from stained tissue slides into feature vectors (or image-text embeddings) that a light classifier on top can use for tumour typing, retrieval and slide-level prediction.",
+   "uses": [
+    "tumour subtyping from H&E slides with a small classifier head",
+    "zero-shot or text-prompted tissue classification",
+    "slide retrieval and case search",
+    "multiple-instance learning over whole slides",
+    "feature extraction before survival or biomarker prediction"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Almost every strong open pathology encoder is a ViT between 86M and 1.1B parameters, so the encoders themselves fit in 16 GB easily; the real cost is the slides (gigapixel images cut into thousands of tiles). Most of the best-known weights (UNI, CONCH, Virchow2, H-optimus-1, TITAN) are gated and licensed CC BY-NC-ND, so they are free for research but not for commercial or derivative use, and access requests are a constant theme in Hub discussions. Midnight (MIT, ungated) and the Hibou and Phikon families are the more permissive options. Older CLIP-style models (PLIP, Quilt) are small and ungated but are generally described as weaker than the newer self-supervised ViTs. Open problems are licence friction, slide-level (not just tile-level) models, and models small enough for hospital workstations without a big GPU.",
+   "entries": [
+    {
+     "name": "UNI and UNI2-h",
+     "org": "Mahmood Lab (Harvard / Brigham)",
+     "kind": "neural-model",
+     "params": "UNI ViT-L about 307M; UNI2-h ViT-H about 681M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "CC BY-NC-ND 4.0, gated (access request on the Hub)",
+     "released": "2024-03",
+     "status": "active",
+     "does": "General-purpose self-supervised tile encoder for H&E and other stains, trained on a very large set of pathology slides. UNI2-h is the larger 2025 successor.",
+     "good_at": "Strong general tile features that work with a linear probe or small MIL head; widely used as the default encoder in pathology pipelines; simple timm loading once access is granted.",
+     "weak_at": "Non-commercial, no-derivatives licence; gated download; tile-level only (slide-level needs a separate aggregator); fp32 weights are 2.7 GB for UNI2-h so half precision is advisable on small GPUs.",
+     "people_say": "Hub discussion threads for UNI2-h are almost entirely access requests, which shows gating is the main friction people hit. Users who want commercial use have to look elsewhere.",
+     "links": {
+      "hf": "https://huggingface.co/MahmoodLab/UNI2-h",
+      "repo": "https://github.com/mahmoodlab/UNI"
+     },
+     "community_links": [
+      "https://huggingface.co/MahmoodLab/UNI2-h/discussions/5"
+     ]
+    },
+    {
+     "name": "CONCH and CONCH 1.5",
+     "org": "Mahmood Lab (Harvard / Brigham)",
+     "kind": "neural-model",
+     "params": "about 200M for CONCH v1 (0.8 GB fp32 weights); CONCH 1.5 is a larger ViT-L based release",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "CC BY-NC-ND 4.0, gated",
+     "released": "2024-01",
+     "status": "active",
+     "does": "Vision-language model for pathology: image and text encoders aligned contrastively, so you can classify or retrieve tissue by writing text prompts. CONCH-Z is a zero-shot-ready variant on the Hub.",
+     "good_at": "Zero-shot tissue classification and image-text retrieval; image features reused in slide-level models; light enough for CPU experiments.",
+     "weak_at": "Same gated non-commercial licence as UNI; the caption-generating decoder is not in the public checkpoint; custom OpenCLIP-style code is needed.",
+     "people_say": "A Hub thread reports that caption generation does not work because the text decoder weights were removed from the public release; contrastive retrieval works as documented. Several other threads are access-reconsideration requests.",
+     "links": {
+      "hf": "https://huggingface.co/MahmoodLab/CONCH",
+      "repo": "https://github.com/MahmoodLab/CONCH"
+     },
+     "community_links": [
+      "https://huggingface.co/MahmoodLab/CONCH/discussions/35"
+     ]
+    },
+    {
+     "name": "Virchow2",
+     "org": "Paige AI (with Microsoft Research)",
+     "kind": "neural-model",
+     "params": "632M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC BY-NC-ND 4.0, gated",
+     "released": "2024-08",
+     "status": "active",
+     "does": "ViT-H tile encoder trained on millions of slides across stains and magnifications; Virchow2G, a bigger sibling, was described but is not the weights on the Hub.",
+     "good_at": "General tile features across many tissue types and stains; loads through timm from the Hub once approved.",
+     "weak_at": "Non-commercial gated licence; about 2.5 GB of weights; no slide-level head included.",
+     "people_say": "People ask on the Hub for a smaller Virchow2G-mini to make it easier to adopt, and others ask whether they may publish only fine-tuned delta weights (LoRA) while forcing users to download the base through their own gated account.",
+     "links": {
+      "hf": "https://huggingface.co/paige-ai/Virchow2"
+     },
+     "community_links": [
+      "https://huggingface.co/paige-ai/Virchow2/discussions/77",
+      "https://huggingface.co/paige-ai/Virchow2/discussions/75"
+     ]
+    },
+    {
+     "name": "Virchow (v1)",
+     "org": "Paige AI (with Microsoft Research)",
+     "kind": "neural-model",
+     "params": "632M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "gated (see model card for terms)",
+     "released": "2024-08",
+     "status": "superseded",
+     "does": "First Virchow pathology encoder; superseded by Virchow2 which was trained on more varied data.",
+     "good_at": "Still usable as a general tile encoder; comparable size to Virchow2.",
+     "weak_at": "Superseded; same gated access flow.",
+     "people_say": "No dedicated community thread read; most discussion has moved to Virchow2.",
+     "links": {
+      "hf": "https://huggingface.co/paige-ai/Virchow"
+     },
+     "community_links": []
+    },
+    {
+     "name": "H-optimus-0 and H-optimus-1",
+     "org": "Bioptimus",
+     "kind": "neural-model",
+     "params": "about 1.1B (ViT-g/14)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "H-optimus-0 Apache-2.0 (gated, auto-approve); H-optimus-1 CC BY-NC-ND 4.0 (gated, manual approval)",
+     "released": "2024-07",
+     "status": "active",
+     "does": "Billion-parameter pathology tile encoders. H-optimus-0 came first with a permissive licence; H-optimus-1 (2025) is the larger-data successor under a stricter licence.",
+     "good_at": "Strong frozen tile features; H-optimus-0 is one of the few big pathology encoders with a permissive licence; fp16 weights are about 2.3 GB.",
+     "weak_at": "Larger than most competitors (slower tile throughput); H-optimus-1 needs manual approval and is non-commercial.",
+     "people_say": "Researchers request access on the Hub and the maintainers review and approve case by case, sometimes asking for a feedback call about the use case.",
+     "links": {
+      "hf": "https://huggingface.co/bioptimus/H-optimus-1"
+     },
+     "community_links": [
+      "https://huggingface.co/bioptimus/H-optimus-1/discussions/35"
+     ]
+    },
+    {
+     "name": "Midnight-12k",
+     "org": "kaiko.ai",
+     "kind": "neural-model",
+     "params": "about 1.14B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT (ungated)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Pathology tile encoder trained on a modest number of slides; notable for being a billion-parameter model released under MIT without a gate.",
+     "good_at": "Permissive, ungated download; works with timm-style loading and the kaiko eva evaluation framework.",
+     "weak_at": "Large for its class; smaller community than UNI or Virchow2.",
+     "people_say": "No specific thread read; its main appeal in model listings is the MIT licence versus the NC-ND norm.",
+     "links": {
+      "hf": "https://huggingface.co/kaiko-ai/midnight",
+      "repo": "https://github.com/kaiko-ai/eva"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Phikon and Phikon-v2",
+     "org": "Owkin",
+     "kind": "neural-model",
+     "params": "Phikon 86M (ViT-B); Phikon-v2 303M (ViT-L)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Owkin terms ('other' on the model card, ungated; check before commercial use)",
+     "released": "2023-09",
+     "status": "maintained",
+     "does": "Small self-supervised pathology encoders. Phikon is a ViT-B trained with iBOT on TCGA; Phikon-v2 is a DINOv2 ViT-L trained on far more slides.",
+     "good_at": "Light enough to run on CPU; ungated download; Hub contains community distilled students (tiny ViT, MobileNetV2) of Phikon for edge use.",
+     "weak_at": "Smaller training sets and capacity than UNI/Virchow2 class models; licence is not an SPDX standard so read the card.",
+     "people_say": "Community students such as distilled Phikon MobileNetV2 and tiny-ViT classifiers exist on the Hub, which shows people use it as a teacher for edge models; no discussion thread read.",
+     "links": {
+      "hf": "https://huggingface.co/owkin/phikon-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Prov-GigaPath",
+     "org": "Microsoft Research / Providence Health",
+     "kind": "neural-model",
+     "params": "tile encoder about 1.1B; slide encoder about 86M (LongNet)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (gated)",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "Two-stage model: a giant tile encoder plus a LongNet slide encoder that aggregates thousands of tiles into one slide embedding.",
+     "good_at": "Gives a slide-level embedding out of the box, which most tile-only encoders do not; Apache-2.0 licence on the Hub card.",
+     "weak_at": "4.5 GB checkpoint; long-sequence slide encoder needs care and memory; gated download.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "hf": "https://huggingface.co/prov-gigapath/prov-gigapath"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Hibou-B and Hibou-L",
+     "org": "HistAI",
+     "kind": "neural-model",
+     "params": "86M (B); 304M (L)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (gated, auto-approve)",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "DINOv2-style pathology tile encoders with permissive licence and small enough for modest hardware.",
+     "good_at": "Apache-2.0 licence; B size runs happily on CPU; drop-in for pathology pipelines.",
+     "weak_at": "Less visibility than UNI/Virchow2; no slide-level head.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "hf": "https://huggingface.co/histai/hibou-L"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TITAN",
+     "org": "Mahmood Lab (Harvard / Brigham)",
+     "kind": "neural-model",
+     "params": "about 159M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC BY-NC-ND 4.0, gated",
+     "released": "2024-12",
+     "status": "active",
+     "does": "Slide-level multimodal model that turns a bag of CONCH 1.5 tile features into one slide embedding and aligns it with pathology reports.",
+     "good_at": "Slide embeddings for retrieval and zero-shot slide classification without training a MIL head.",
+     "weak_at": "Depends on CONCH 1.5 tile features first; same non-commercial gated licence.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "hf": "https://huggingface.co/MahmoodLab/TITAN"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PLIP",
+     "org": "Stanford / Zou lab (Huang et al.)",
+     "kind": "neural-model",
+     "params": "about 150M (CLIP ViT-B/32)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "not stated on the model card",
+     "released": "2023-03",
+     "status": "maintained",
+     "does": "CLIP fine-tuned on pathology images paired with text from medical Twitter (OpenPath); the early open vision-language model for histology.",
+     "good_at": "Small and ungated; works with plain Hugging Face CLIP code; an ONNX port exists for lightweight use.",
+     "weak_at": "Training data is noisy social-media text; newer self-supervised ViTs and CONCH are generally regarded as stronger.",
+     "people_say": "Hub discussions ask for easy zero-shot evaluation recipes; it is mostly used now as a baseline.",
+     "links": {
+      "hf": "https://huggingface.co/vinid/plip"
+     },
+     "community_links": [
+      "https://huggingface.co/vinid/plip/discussions/5"
+     ]
+    },
+    {
+     "name": "QuiltNet-B-32 (Quilt-1M)",
+     "org": "University of Washington (Ikezogwo et al.)",
+     "kind": "neural-model",
+     "params": "about 150M (CLIP ViT-B/32)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-06",
+     "status": "stale",
+     "does": "CLIP model trained on Quilt-1M, a set of histopathology images with captions drawn from educational YouTube videos.",
+     "good_at": "MIT-licensed, ungated vision-language pathology model; OpenCLIP compatible.",
+     "weak_at": "Older and smaller than current pathology encoders; no recent updates.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "hf": "https://huggingface.co/wisdomik/QuiltNet-B-32"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CLAM and TRIDENT",
+     "org": "Mahmood Lab (Harvard / Brigham)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CLAM GPL-3.0; TRIDENT custom terms (see repo)",
+     "released": "2020-04",
+     "status": "active",
+     "does": "Whole-slide-image toolkits: tissue segmentation, tile extraction, feature extraction with UNI/CONCH and other encoders, and attention-based multiple-instance learning (CLAM). TRIDENT is the newer large-scale slide-processing toolkit from the same lab.",
+     "good_at": "Ready-made path from a raw slide file to tile features and a slide classifier; TRIDENT supports many encoders.",
+     "weak_at": "Slide I/O and pre-processing, not the model, dominate run time and disk; licence terms differ between the two repos.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/MahmoodLab/CLAM"
+     },
+     "community_links": []
+    },
+    {
+     "name": "QuPath",
+     "org": "University of Edinburgh / community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2016-08",
+     "status": "active",
+     "does": "Free open-source desktop app for whole-slide viewing, annotation and cell detection, with extensions for StarDist, Cellpose and other deep models.",
+     "good_at": "Pathologist-friendly GUI; scripting; extension ecosystem that wraps the deep nuclei models.",
+     "weak_at": "Not a foundation model itself; GPU use depends on extensions.",
+     "people_say": "No community thread read; the repository is actively maintained.",
+     "links": {
+      "repo": "https://github.com/qupath/qupath"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HoVer-Net and CellViT",
+     "org": "Warwick TIA lab (HoVer-Net); IKIM Essen (CellViT)",
+     "kind": "neural-model",
+     "params": "tens of millions (HoVer-Net); ViT-based (CellViT)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "HoVer-Net MIT; CellViT see repo (no SPDX shown)",
+     "released": "2018-12",
+     "status": "maintained",
+     "does": "Nuclear instance segmentation and classification in H&E images. HoVer-Net uses horizontal and vertical distance maps; CellViT uses a transformer backbone.",
+     "good_at": "Counts and types nuclei on H&E at tile scale; widely used baselines for tissue pipelines.",
+     "weak_at": "HoVer-Net repo is not updated since 2023; both need tile handling and post-processing.",
+     "people_say": "Users running the hover_net repo report setup trouble, most often assigning dataset directories and getting the inference script to run. One reports a mid-run crash in WSI inference on NDPI slides, and others are unsure how instance types and centroids are generated or how to read the outputs after training.",
+     "links": {
+      "repo": "https://github.com/vqdang/hover_net"
+     },
+     "community_links": [
+      "https://github.com/vqdang/hover_net/issues/12",
+      "https://github.com/vqdang/hover_net/issues/13",
+      "https://github.com/vqdang/hover_net/issues/79",
+      "https://github.com/vqdang/hover_net/issues/59",
+      "https://github.com/vqdang/hover_net/issues/115",
+      "https://github.com/vqdang/hover_net/issues/64"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenSlide",
+     "org": "OpenSlide project (CMU origin)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-2.1",
+     "released": "2010-08",
+     "status": "active",
+     "does": "C library (with Python bindings) for reading virtual-slide formats from many scanners; the standard first step of any pathology pipeline.",
+     "good_at": "Reads most vendor slide formats; stable and lightweight.",
+     "weak_at": "Read-only; no models; some newer formats need other readers.",
+     "people_say": "No community thread read; treated as infrastructure.",
+     "links": {
+      "repo": "https://github.com/openslide/openslide"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/MahmoodLab",
+    "huggingface.co/paige-ai",
+    "huggingface.co/bioptimus",
+    "huggingface.co/histai",
+    "github.com/kaiko-ai/eva (evaluation framework)",
+    "r/computationalpathology",
+    "image.sc forum (QuPath tag)"
+   ],
+   "gap": "No strong fully open (permissive, ungated) pathology encoder at the UNI/Virchow2 level apart from Midnight and Hibou; slide-level and small (under 100M) models are thin."
+  },
+  {
+   "name": "Medical image segmentation",
+   "does": "Outline organs, tumours and other structures in CT, MRI, ultrasound and similar scans, either fully automatically or from a user prompt such as a click or box.",
+   "uses": [
+    "whole-body organ segmentation for surgery planning and body-composition",
+    "tumour and lesion outlining",
+    "brain MRI skull stripping and parcellation",
+    "interactive 3D annotation",
+    "training a task-specific segmenter on a lab's own labelled scans"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The workhorse is still nnU-Net, a self-configuring U-Net framework that most challenge winners and most downstream tools (including TotalSegmentator) are built on. TotalSegmentator turned it into a one-command, open tool for more than 100 CT structures and a smaller set on MRI, and runs on CPU with a fast mode. Promptable models (MedSAM, MedSAM2, SAM-Med3D, nnInteractive, BiomedParse) are the recent wave, aimed at interactive annotation rather than replacing task-specific nnU-Net models. MONAI supplies the PyTorch toolkit, model zoo and the MONAI Label annotation server. Licences are mostly permissive code (Apache-2.0), but some TotalSegmentator tasks need a licence, and CT/MR training data restrictions apply to some weights.",
+   "entries": [
+    {
+     "name": "nnU-Net v2",
+     "org": "DKFZ (MIC)",
+     "kind": "neural-model",
+     "params": "varies by dataset, typically tens of millions",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-04",
+     "status": "active",
+     "does": "Self-configuring segmentation framework: it reads a dataset's properties and picks the U-Net variant, patch size and pre-processing automatically, then trains and ensembles 2D and 3D models.",
+     "good_at": "Strong default that needs little tuning; large community; base for TotalSegmentator and many published models; CLI covers training and inference.",
+     "weak_at": "Training a 3D model wants a decent GPU and hours to days; inference through Python needs careful handling of image properties; Python-API reuse is awkward.",
+     "people_say": "The most commented issues are about slow epochs and about how to run inference on the fly from Python instead of the command-line tool; people report spacing-metadata errors when they call the predictor directly.",
+     "links": {
+      "repo": "https://github.com/MIC-DKFZ/nnUNet"
+     },
+     "community_links": [
+      "https://github.com/MIC-DKFZ/nnUNet/issues/2251",
+      "https://github.com/MIC-DKFZ/nnUNet/issues/239"
+     ]
+    },
+    {
+     "name": "TotalSegmentator (CT and MR)",
+     "org": "University Hospital Basel (Wasserthal et al.)",
+     "kind": "neural-model",
+     "params": "nnU-Net ensembles (several models, tens of millions each)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 for code and the main tasks; some subtasks need a licence (free for non-commercial, paid for commercial); the brain aneurysm task is CC BY-NC 4.0 only",
+     "released": "2022-01",
+     "status": "active",
+     "does": "One-command tool that segments more than 100 anatomical structures in CT and about 50 in MR, with extra subtasks for vertebrae, tissue types, lung vessels and more. A fast mode runs a coarser 3 mm model.",
+     "good_at": "Works on most scanners and protocols without training; CPU mode with --fast; easy 3D Slicer extension; large open training datasets on Zenodo.",
+     "weak_at": "Full-resolution mode is slow on CPU and heavy on RAM; some tasks need a licence key; Apple GPU (MPS) support was long limited by missing 3D ops in PyTorch.",
+     "people_say": "A user found a 54-slice CT took over ten minutes on an M3 Max against about a minute on a desktop RTX 3070 because PyTorch MPS lacked 3D ops; the maintainer later added an mps device option. The pinned usage thread shows surgeons, enthusiasts and researchers asking about formats and extra classes.",
+     "links": {
+      "repo": "https://github.com/wasserth/TotalSegmentator",
+      "paper": "https://arxiv.org/abs/2208.05868"
+     },
+     "community_links": [
+      "https://github.com/wasserth/TotalSegmentator/issues/250",
+      "https://github.com/wasserth/TotalSegmentator/issues/1"
+     ]
+    },
+    {
+     "name": "MedSAM2",
+     "org": "Wang Lab (University of Toronto)",
+     "kind": "neural-model",
+     "params": "about 39M (Hiera-based SAM2; 156 MB checkpoint)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 code; model card CC BY-SA 4.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "SAM2 fine-tuned for 3D medical volumes and videos: you box or click a slice and it propagates the mask through the volume.",
+     "good_at": "Small checkpoint; promptable segmentation of lesions and organs across CT, MRI and ultrasound; task-specific checkpoints for liver lesion and heart ultrasound.",
+     "weak_at": "Needs a prompt per target; fine-tuning on very small sets can be unstable; last code update mid-2025.",
+     "people_say": "A GitHub user fine-tuning on 80 PET tumour cases saw loss that would not converge; the authors said 80 cases should be enough and asked them to sanity-check the pipeline with the demo data first.",
+     "links": {
+      "hf": "https://huggingface.co/wanglab/MedSAM2",
+      "repo": "https://github.com/bowang-lab/MedSAM2"
+     },
+     "community_links": [
+      "https://github.com/bowang-lab/MedSAM2/issues/31"
+     ]
+    },
+    {
+     "name": "MedSAM (v1)",
+     "org": "Wang Lab (University of Toronto)",
+     "kind": "neural-model",
+     "params": "about 93M (SAM ViT-B)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-04",
+     "status": "superseded",
+     "does": "First widely used box-prompted SAM fine-tune for 2D medical images across modalities; Transformers.js and Transformers ports exist.",
+     "good_at": "Works in the browser and on CPU; simple box prompts; large user base for 2D annotation.",
+     "weak_at": "2D only; superseded by MedSAM2 for 3D and video; weak on thin or low-contrast targets without tuning.",
+     "people_say": "Hub ports (Xenova ONNX, flaviagiammarino) exist for browser and plain-transformers use; no discussion thread read.",
+     "links": {
+      "hf": "https://huggingface.co/wanglab/medsam-vit-base",
+      "repo": "https://github.com/bowang-lab/MedSAM"
+     },
+     "community_links": []
+    },
+    {
+     "name": "nnInteractive",
+     "org": "DKFZ (MIC)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 code; check the model weights licence on the model card",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Framework for 3D interactive segmentation from points, scribbles, boxes and lasso prompts, built on the nnU-Net ecosystem.",
+     "good_at": "Fast iterative 3D annotation; integrates with viewers; maintained by the nnU-Net group.",
+     "weak_at": "Needs an NVIDIA GPU; not a fully automatic segmenter.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/MIC-DKFZ/nnInteractive"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MONAI and the MONAI Model Zoo",
+     "org": "Project MONAI (NVIDIA, King's College London and community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (individual zoo bundles carry their own licences)",
+     "released": "2019-10",
+     "status": "active",
+     "does": "PyTorch-based toolkit for medical imaging with transforms, networks (UNet, SegResNet, SwinUNETR), losses and a Model Zoo of ready-to-run bundles.",
+     "good_at": "Standard transforms and metrics; many tutorials; reproducible bundle format.",
+     "weak_at": "Some zoo bundles are tied to large GPUs or specific data licences; API changes across releases.",
+     "people_say": "No community thread read; the tutorials repo is the usual entry point.",
+     "links": {
+      "repo": "https://github.com/Project-MONAI/MONAI",
+      "home": "https://github.com/Project-MONAI/model-zoo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MONAI Label and 3D Slicer with SlicerTotalSegmentator",
+     "org": "Project MONAI; Slicer community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MONAI Label Apache-2.0; SlicerTotalSegmentator Apache-2.0; 3D Slicer is free open source under a BSD-style Slicer licence",
+     "released": "2021-03",
+     "status": "active",
+     "does": "Free desktop and server tools for clinicians: 3D Slicer is the viewer, the SlicerTotalSegmentator extension runs TotalSegmentator inside it, and MONAI Label serves models for human-in-the-loop annotation.",
+     "good_at": "Gets non-programmers to a segmentation in a few clicks; active-learning loop for building labelled sets.",
+     "weak_at": "Setup of server plus viewer can take effort; model quality depends on the bundle used.",
+     "people_say": "The TotalSegmentator usage thread shows surgical-planning teams building lung and rib segmentation platforms on top of Slicer.",
+     "links": {
+      "repo": "https://github.com/Project-MONAI/MONAILabel",
+      "home": "https://github.com/lassoan/SlicerTotalSegmentator"
+     },
+     "community_links": [
+      "https://github.com/wasserth/TotalSegmentator/issues/1"
+     ]
+    },
+    {
+     "name": "SAM-Med3D",
+     "org": "Shanghai AI Lab (OpenGVLab / uni-medical)",
+     "kind": "neural-model",
+     "params": "about 100M",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-10",
+     "status": "maintained",
+     "does": "Promptable 3D SAM-style segmenter trained from scratch on many 3D medical datasets with point prompts.",
+     "good_at": "True 3D prompting; small enough for a single consumer GPU.",
+     "weak_at": "Quality varies by target and modality; less actively updated than MedSAM2 or nnInteractive.",
+     "people_say": "Users report trouble getting the repo running, including loading the brain pretrained checkpoint, an error inside medim's create_model, and whether inference needs a ground-truth label. One reports very low Dice on MSD Liver even though that data was in training, and another reports poor validation results on their own data.",
+     "links": {
+      "repo": "https://github.com/uni-medical/SAM-Med3D"
+     },
+     "community_links": [
+      "https://github.com/uni-medical/SAM-Med3D/issues/118",
+      "https://github.com/uni-medical/SAM-Med3D/issues/97",
+      "https://github.com/uni-medical/SAM-Med3D/issues/92",
+      "https://github.com/uni-medical/SAM-Med3D/issues/111",
+      "https://github.com/uni-medical/SAM-Med3D/issues/24",
+      "https://github.com/uni-medical/SAM-Med3D/issues/121"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BiomedParse",
+     "org": "Microsoft Research",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 code; check weights terms on the model card",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "Text-prompted segmentation, detection and recognition across nine imaging modalities: you name the object and it finds and outlines it.",
+     "good_at": "No click or box needed; one model for many modalities.",
+     "weak_at": "Weights licence should be checked; 2D focus; heavier than MedSAM variants.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/microsoft/BiomedParse"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MedNeXt",
+     "org": "DKFZ (MIC)",
+     "kind": "neural-model",
+     "params": "about 2M to 60M depending on variant",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-06",
+     "status": "stale",
+     "does": "ConvNeXt-style 3D segmentation network that plugs into the nnU-Net framework as an alternative backbone.",
+     "good_at": "Drop-in nnU-Net backbone with upscaling-friendly design.",
+     "weak_at": "No code updates since late 2024; heavier training memory than a plain U-Net.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/MIC-DKFZ/MedNeXt"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Brain MRI tools: HD-BET, FastSurfer, SynthSeg",
+     "org": "DKFZ (HD-BET); DZNE (FastSurfer); MGH (SynthSeg)",
+     "kind": "neural-model",
+     "params": "small U-Nets (millions of parameters)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "all Apache-2.0 code",
+     "released": "2019-01",
+     "status": "maintained",
+     "does": "Brain MRI skull stripping (HD-BET), fast FreeSurfer-style whole-brain segmentation and cortical surface work (FastSurfer), and contrast-agnostic segmentation that works on any MRI sequence (SynthSeg).",
+     "good_at": "Run in minutes instead of the hours FreeSurfer needs; SynthSeg handles unusual contrasts and low resolution.",
+     "weak_at": "Brain only; SynthSeg repo not updated since 2024; some outputs need FreeSurfer installed.",
+     "people_say": "Contributors have added an optional lesion-inpainting step for lesion-aware FastSurfer runs and a macOS packaging tool for release builds.",
+     "links": {
+      "repo": "https://github.com/Deep-MI/FastSurfer"
+     },
+     "community_links": [
+      "https://github.com/Deep-MI/FastSurfer/pull/803",
+      "https://github.com/Deep-MI/FastSurfer/pull/734"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "lungmask",
+     "org": "Hofmanninger et al.",
+     "kind": "neural-model",
+     "params": "small U-Net",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-11",
+     "status": "maintained",
+     "does": "Automatic lung and lobe segmentation in CT with a few lines of Python.",
+     "good_at": "Fast and small; works on CPU; lobe models for disease-affected lungs.",
+     "weak_at": "Lungs only; TotalSegmentator covers the same ground for general use.",
+     "people_say": "One user hit an array-indexing error when running TIF files at 512x512 resolution, suspecting the code expects 256x256 inputs.",
+     "links": {
+      "repo": "https://github.com/JoHof/lungmask"
+     },
+     "community_links": [
+      "https://github.com/JoHof/lungmask/issues/39"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PyRadiomics",
+     "org": "Harvard AIM / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2015-09",
+     "status": "maintained",
+     "does": "Extracts hand-crafted shape, intensity and texture features from a scan and a mask; a classic non-neural route to tumour characterisation with a standard classifier on top.",
+     "good_at": "Reproducible, interpretable features; runs anywhere on CPU.",
+     "weak_at": "Features are sensitive to resolution and segmentation differences; development has slowed.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/AIM-Harvard/pyradiomics"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/MIC-DKFZ",
+    "github.com/wasserth/TotalSegmentator",
+    "github.com/Project-MONAI",
+    "github.com/bowang-lab",
+    "discourse.slicer.org",
+    "r/radiology and r/MedicalPhysics"
+   ],
+   "gap": ""
+  },
+  {
+   "name": "Ophthalmology and dermatology image models",
+   "does": "Classify or embed retinal photographs, OCT scans and skin-lesion photos so a small head can grade disease, flag urgent cases or retrieve similar images.",
+   "uses": [
+    "diabetic retinopathy and glaucoma grading from fundus photos",
+    "OCT disease classification",
+    "skin lesion triage and similar-image search",
+    "retinal vessel and optic-disc measurement",
+    "embeddings for few-label fine-tuning"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Open foundation models exist for both fields but are mostly gated or non-commercial research releases. RETFound (retina) is a large MAE-pretrained ViT with CFP, OCT and newer DINOv2 and DINOv3 variants; Google's Derm Foundation is an embedding model released under its Health AI Developer Foundations terms. PanDerm, MONET and FLAIR are research CLIP-style models with code on GitHub. Most practical local work is still fine-tuning a small CNN or ViT on public sets (ISIC, HAM10000, Kermany OCT, IDRiD), and the Hub is full of such community fine-tunes of uneven quality. Regulation and dataset bias are the main non-technical constraints; none of these are medical devices.",
+   "entries": [
+    {
+     "name": "RETFound (CFP, OCT and DINOv2/DINOv3 variants)",
+     "org": "Moorfields / UCL (Zhou, Keane and colleagues)",
+     "kind": "neural-model",
+     "params": "about 303M (ViT-L)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "non-commercial research licence; gated on the Hub (read the repo LICENSE)",
+     "released": "2023-01",
+     "status": "active",
+     "does": "Retinal foundation model pretrained with masked autoencoding on about a million retinal images, plus newer variants trained with DINOv2 and DINOv3; fine-tune it for disease classification or systemic-disease prediction.",
+     "good_at": "Label-efficient fine-tuning for fundus and OCT tasks; several ready checkpoints (natural-image start, CFP, OCT, Moorfields); active repo with new backbones.",
+     "weak_at": "Gated, non-commercial; the pretraining checkpoint file is about 4 GB; needs fine-tuning, no zero-shot head.",
+     "people_say": "One user could not find the RETFound_cfp checkpoint file and asked how to download it.",
+     "links": {
+      "hf": "https://huggingface.co/YukunZhou/RETFound_mae_natureCFP",
+      "repo": "https://github.com/rmaphoh/RETFound_MAE"
+     },
+     "community_links": [
+      "https://github.com/rmaphoh/RETFound/issues/9"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Derm Foundation",
+     "org": "Google (Health AI Developer Foundations)",
+     "kind": "neural-model",
+     "params": "unknown (TensorFlow SavedModel)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Health AI Developer Foundations terms (gated; not a standard open licence)",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "Skin-image embedding model: feed it a photo and get a vector for training a small classifier with few labelled images.",
+     "good_at": "Strong starting point for custom skin classifiers with little data; runs through TensorFlow Serving.",
+     "weak_at": "Gated terms rather than an open licence; embedding only, no diagnosis head; TensorFlow stack.",
+     "people_say": "No Hub discussion threads exist; Google describes it as a research tool and not for clinical use.",
+     "links": {
+      "hf": "https://huggingface.co/google/derm-foundation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PanDerm",
+     "org": "Monash / collaborators (Yan et al.)",
+     "kind": "neural-model",
+     "params": "unknown (ViT-based)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "see repo (no SPDX licence shown)",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "Multimodal dermatology foundation model pretrained on millions of clinical, dermoscopic, pathology and total-body photographs.",
+     "good_at": "Covers several skin imaging types in one model; code and weights from a published Nature Medicine paper.",
+     "weak_at": "Licence unclear from repo metadata; research-code quality.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/SiyuanYan1/PanDerm"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MONET",
+     "org": "Lee Lab (University of Washington)",
+     "kind": "neural-model",
+     "params": "CLIP ViT-L class (not checked)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "see repo (no SPDX licence shown)",
+     "released": "2023-06",
+     "status": "stale",
+     "does": "Image-text model for dermatology trained on images paired with medical-literature captions, used to annotate concepts in skin images without extra labels.",
+     "good_at": "Concept-level annotation of skin images; text prompts.",
+     "weak_at": "Not updated since 2025-04; unclear licence.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/suinleelab/MONET"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FLAIR (retina vision-language)",
+     "org": "Silva-Rodriguez et al.",
+     "kind": "neural-model",
+     "params": "CLIP-style ResNet-50 plus text encoder (not checked)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-07",
+     "status": "maintained",
+     "does": "Foundation language-image model of the retina trained on fundus photos with expert-knowledge text descriptions; supports zero-shot and few-shot classification.",
+     "good_at": "Apache-2.0; text-prompted fundus classification; small enough for CPU experiments.",
+     "weak_at": "Fundus photos only (no OCT); modest community.",
+     "people_say": "One user using the released pretrained weights could not reproduce the zero-shot MESSIDOR results.",
+     "links": {
+      "repo": "https://github.com/jusiro/FLAIR"
+     },
+     "community_links": [
+      "https://github.com/jusiro/FLAIR/issues/7"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AutoMorph",
+     "org": "Zhou et al. (Moorfields / UCL)",
+     "kind": "neural-model",
+     "params": "several small CNNs",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-05",
+     "status": "maintained",
+     "does": "Automated pipeline for fundus photos: image quality check, vessel segmentation, artery-vein and optic-disc segmentation, then vascular feature calculation.",
+     "good_at": "End-to-end measurement pipeline from the same group as RETFound; useful features for epidemiological work.",
+     "weak_at": "Older TensorFlow/PyTorch mix; last update mid-2025.",
+     "people_say": "One user reported that many generated CSV files were missing from the output folder after running the pipeline on an M3 machine.",
+     "links": {
+      "repo": "https://github.com/rmaphoh/AutoMorph"
+     },
+     "community_links": [
+      "https://github.com/rmaphoh/AutoMorph/issues/14"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "VisionFM",
+     "org": "CUHK ABILab",
+     "kind": "neural-model",
+     "params": "ViT-based (several modality encoders)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "see repo (custom terms)",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "Multimodal ophthalmic foundation model with separate encoders for fundus, OCT and other eye imaging.",
+     "good_at": "Several eye-imaging modalities in one release.",
+     "weak_at": "Unclear licence; no update since mid-2025.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/ABILab-CUHK/VisionFM"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Community skin-lesion and OCT classifiers (ISIC, HAM10000, Kermany OCT fine-tunes)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "5M to 90M (EfficientNet, Swin, ViT, DenseNet)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "varies per repo",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Hub-hosted image classifiers fine-tuned on public skin-lesion and retinal-OCT datasets; useful for demos, teaching and baselines.",
+     "good_at": "Tiny and instantly runnable; easy to adapt.",
+     "weak_at": "Quality and dataset provenance vary widely; trained on public sets that can have known label and skin-tone bias; not for clinical use.",
+     "people_say": "Search results show dozens of small fine-tunes with few downloads; treat them as examples, not tools.",
+     "links": {
+      "hf": "https://huggingface.co/zireael08/swin-skin-lesion_v2"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/google (Health AI Developer Foundations)",
+    "github.com/rmaphoh",
+    "ISIC Archive challenge pages",
+    "r/ophthalmology and r/dermatology (clinician views)"
+   ],
+   "gap": "No fully open (permissive and ungated) dermatology foundation model that clearly runs locally with a ready classifier; most weights are gated or non-commercial."
+  },
+  {
+   "name": "Microscopy cell segmentation and restoration",
+   "does": "Find and outline cells and nuclei in microscope images, track them, and remove noise from fluorescence images using self-supervised denoising.",
+   "uses": [
+    "nucleus and whole-cell segmentation for counting",
+    "3D tissue segmentation",
+    "interactive annotation with promptable models",
+    "denoising low-light fluorescence images without clean targets",
+    "building a lab-specific model with human-in-the-loop training"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Cellpose and StarDist remain the two standard local tools; Cellpose-SAM (Cellpose 4) replaced the older cyto/nuclei models with a SAM-based encoder for broader generalisation, and the project also ships Cellpose3 restoration models. micro-sam brings promptable SAM to napari for annotation and fine-tuning. InstanSeg, CellSAM and DeepCell/Mesmer cover fast or tissue-oriented segmentation. For restoration, Noise2Void and CARE (CSBDeep) are the classic self-supervised approaches and CAREamics is the PyTorch Lightning successor. Plain classical tools (thresholding plus watershed, ilastik random forests, CellProfiler pipelines) are still widely used because they are transparent and need almost no compute. Licence note: Cellpose models were trained on CC BY-NC data, which complicates commercial use.",
+   "entries": [
+    {
+     "name": "Cellpose-SAM (Cellpose 4)",
+     "org": "MouseLand (Pachitariu and Stringer labs, HHMI Janelia)",
+     "kind": "neural-model",
+     "params": "about 300M (SAM-style ViT-L encoder; approximate)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause code and Hub weights; the project states its models were trained on data licensed CC BY-NC, so check before commercial use",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Generalist cell and nucleus segmentation that handles different stains, sizes, blur and noise without choosing a model; also works in 3D and can be fine-tuned with human-in-the-loop training in the GUI.",
+     "good_at": "Out-of-the-box segmentation across image types; 3D support; GUI plus CLI plus notebooks; free hosted Space for batch tests.",
+     "weak_at": "Heavier than older Cellpose models (project says at least 8 GB RAM, 16 to 32 GB for 3D or big images); can miss patches on very large images.",
+     "people_say": "Users report that models fine-tuned on small chunks work on chunks but fail on random rectangular regions of a full image, and others see the stock model segmenting most of a 3000x5000 DAPI slide scan but failing on parts; the maintainers suggest tiling-and-normalisation as the cause and recommend turning off normalisation.",
+     "links": {
+      "hf": "https://huggingface.co/mouseland/cellpose-sam",
+      "repo": "https://github.com/MouseLand/cellpose",
+      "paper": "https://www.biorxiv.org/content/10.1101/2025.04.28.651001v1"
+     },
+     "community_links": [
+      "https://github.com/MouseLand/cellpose/issues/1276"
+     ]
+    },
+    {
+     "name": "Cellpose 3 (cyto3 and restoration models)",
+     "org": "MouseLand (Pachitariu and Stringer labs, HHMI Janelia)",
+     "kind": "neural-model",
+     "params": "small U-Net (tens of millions)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause code; trained on CC BY-NC data per project",
+     "released": "2024",
+     "status": "superseded",
+     "does": "Classic Cellpose U-Net models (cyto, cyto2, cyto3, nuclei) plus one-click denoise, deblur and upsample restoration models that improve segmentation on poor images.",
+     "good_at": "Lighter than Cellpose-SAM; restoration models are unique in a segmentation package; the old GUI and models are still widely used.",
+     "weak_at": "Need model choice per image type; being replaced by the SAM-based model.",
+     "people_say": "The Cellpose issue tracker's top threads are GPU-detection problems and differences between command-line and GUI predictions, so setup is the usual pain.",
+     "links": {
+      "repo": "https://github.com/MouseLand/cellpose",
+      "paper": "https://www.nature.com/articles/s41592-025-02595-5"
+     },
+     "community_links": [
+      "https://github.com/MouseLand/cellpose/issues/972"
+     ]
+    },
+    {
+     "name": "StarDist",
+     "org": "Schmidt, Weigert and community (CSBDeep, MPI-CBG)",
+     "kind": "neural-model",
+     "params": "small U-Net, a few million",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2018-06",
+     "status": "maintained",
+     "does": "Detects round or star-convex objects such as nuclei by predicting radial distances, in 2D and 3D, with pre-trained fluorescence and H&E models.",
+     "good_at": "Fast and light; works on CPU; clean separation of touching nuclei; napari, Fiji and QuPath plugins.",
+     "weak_at": "Poor on non-star-convex shapes (long, branched cells); TensorFlow stack with installation friction.",
+     "people_say": "Frequent issues are install and kernel crashes (a Jupyter kernel dying, missing attribute errors across versions) rather than model quality.",
+     "links": {
+      "repo": "https://github.com/stardist/stardist"
+     },
+     "community_links": [
+      "https://github.com/stardist/stardist/issues/121"
+     ]
+    },
+    {
+     "name": "micro-sam (Segment Anything for Microscopy)",
+     "org": "Computational Cell Analytics (University of Goettingen)",
+     "kind": "neural-model",
+     "params": "SAM ViT-B / ViT-L / ViT-H sizes (about 93M to 640M)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-05",
+     "status": "active",
+     "does": "SAM fine-tuned on microscopy data, packaged as a napari plugin and Python library for interactive annotation, automatic segmentation, tracking and further fine-tuning.",
+     "good_at": "Fast interactive annotation in 2D, 3D and time-lapse; fine-tuning notebooks; automatic instance segmentation mode.",
+     "weak_at": "Heavier install; installers were reported out of date; multi-channel fine-tuning needs custom code.",
+     "people_say": "Users hit a Windows error loading custom C++ ops; the maintainers said the one-click installers were outdated and told people to install from conda-forge instead. Other threads ask for multi-channel fluorescence fine-tuning.",
+     "links": {
+      "repo": "https://github.com/computational-cell-analytics/micro-sam"
+     },
+     "community_links": [
+      "https://github.com/computational-cell-analytics/micro-sam/issues/1112",
+      "https://github.com/computational-cell-analytics/micro-sam/issues/701"
+     ]
+    },
+    {
+     "name": "InstanSeg",
+     "org": "InstanSeg team (Goldsborough et al.)",
+     "kind": "neural-model",
+     "params": "small (millions)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "active",
+     "does": "PyTorch cell and nucleus segmentation pipeline for fluorescence and brightfield that predicts instances end-to-end, with QuPath integration.",
+     "good_at": "Fast and light enough for CPU; works in a pathology viewer; permissive licence.",
+     "weak_at": "Smaller community than Cellpose; fewer pretrained model variants.",
+     "people_say": "One user got a TypeError while running the export_model notebook to export a model.",
+     "links": {
+      "repo": "https://github.com/instanseg/instanseg"
+     },
+     "community_links": [
+      "https://github.com/instanseg/instanseg/issues/114"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CellSAM",
+     "org": "Van Valen Lab (Caltech)",
+     "kind": "neural-model",
+     "params": "SAM-based (size not checked)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "Cell segmentation foundation model that uses a learned detector to prompt SAM, so it needs no manual prompts.",
+     "good_at": "Prompt-free whole-cell segmentation across tissue, culture and bacteria.",
+     "weak_at": "Smaller community; GPU needed.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/vanvalenlab/cellSAM"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepCell and Mesmer",
+     "org": "Van Valen Lab (Caltech)",
+     "kind": "neural-model",
+     "params": "ResNet-50 plus feature pyramid (tens of millions)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 per repo metadata; read LICENSE and model terms before commercial use",
+     "released": "2018-05",
+     "status": "maintained",
+     "does": "TensorFlow library for single-cell analysis with the Mesmer model for whole-cell and nuclear segmentation of multiplexed tissue images.",
+     "good_at": "Tissue multiplexed imaging (e.g., CODEX, MIBI) where Cellpose is not specialised.",
+     "weak_at": "TensorFlow stack; heavier install.",
+     "people_say": "Contributors have added a multiplex segmentation app that predicts nuclear and whole-cell compartments, plus random-crop augmentation for training.",
+     "links": {
+      "repo": "https://github.com/vanvalenlab/deepcell-tf"
+     },
+     "community_links": [
+      "https://github.com/vanvalenlab/deepcell-tf/pull/413",
+      "https://github.com/vanvalenlab/deepcell-tf/pull/371"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Noise2Void (N2V)",
+     "org": "Jug lab (MPI-CBG / Fondazione Human Technopole)",
+     "kind": "neural-model",
+     "params": "small U-Net",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "see repo (no SPDX licence shown)",
+     "released": "2019-01",
+     "status": "stale",
+     "does": "Self-supervised denoising from a single noisy image: it learns to predict a pixel from its neighbours, so no clean targets are needed.",
+     "good_at": "Denoises fluorescence images with no paired data; very few training images.",
+     "weak_at": "Cannot remove structured noise; original repo not updated since late 2024; superseded by CAREamics.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/juglab/n2v"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CAREamics",
+     "org": "CAREamics team (Jug lab, Human Technopole, Fondazione)",
+     "kind": "library",
+     "params": "small U-Nets",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2023-02",
+     "status": "active",
+     "does": "PyTorch Lightning library for microscopy image restoration, carrying Noise2Void and CARE-style training in one modern package with a napari plugin.",
+     "good_at": "Active development; consistent API across denoising methods; works with Lightning callbacks.",
+     "weak_at": "Younger and smaller community; configuration errors from validation can be confusing.",
+     "people_say": "GitHub issues complain that pydantic validation errors in the convenience functions are overwhelming, and newcomers ask how to run it on plain 2D images.",
+     "links": {
+      "repo": "https://github.com/CAREamics/careamics"
+     },
+     "community_links": [
+      "https://github.com/CAREamics/careamics/issues/356",
+      "https://github.com/CAREamics/careamics/issues/409"
+     ]
+    },
+    {
+     "name": "CARE (CSBDeep)",
+     "org": "Weigert, Myers and collaborators",
+     "kind": "neural-model",
+     "params": "small U-Net",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2018-06",
+     "status": "maintained",
+     "does": "Content-aware image restoration trained on paired low-quality and high-quality images, for denoising and resolution recovery.",
+     "good_at": "Very good restoration when matched training pairs exist; the original reference approach.",
+     "weak_at": "Needs paired data; TensorFlow stack.",
+     "people_say": "A pull request added BioImage.io Modelzoo export to CSBDeep, matching what Fiji supports.",
+     "links": {
+      "repo": "https://github.com/CSBDeep/CSBDeep"
+     },
+     "community_links": [
+      "https://github.com/CSBDeep/CSBDeep/pull/51"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ilastik",
+     "org": "ilastik team (EMBL / HCI Heidelberg)",
+     "kind": "tool-app",
+     "params": "n/a (random forest pixel classifier)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL (see repo)",
+     "released": "2012-05",
+     "status": "active",
+     "does": "Interactive machine-learning app: you paint a few labels on an image and a random forest on hand-crafted features segments or classifies the rest, including 3D and tracking workflows.",
+     "good_at": "Needs no GPU or training setup; transparent and fast to iterate; good for texture-based segmentation.",
+     "weak_at": "Less accurate than deep models on complex scenes; features chosen by the user.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/ilastik/ilastik"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CellProfiler",
+     "org": "Broad Institute Imaging Platform",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-style (see repo)",
+     "released": "2011-04",
+     "status": "active",
+     "does": "Free pipeline tool for measuring cells in large image sets with classic image-processing modules; recent versions can call Cellpose and other models.",
+     "good_at": "Batch measurement of thousands of images; reproducible pipelines; interpretable.",
+     "weak_at": "Pipeline-building takes learning; segmentation modules lag the deep models.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/CellProfiler/CellProfiler"
+     },
+     "community_links": []
+    },
+    {
+     "name": "scikit-image thresholding and watershed (classical baseline)",
+     "org": "scikit-image community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2009",
+     "status": "active",
+     "does": "Otsu or adaptive thresholding followed by distance-transform watershed, the classic non-neural way to segment well-separated nuclei.",
+     "good_at": "No training, tiny footprint, easy to explain.",
+     "weak_at": "Breaks down on dense, touching or low-contrast cells.",
+     "people_say": "Often used as the baseline to check a deep model is actually needed; no thread read.",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/MouseLand/cellpose",
+    "forum.image.sc (cellpose, stardist, micro-sam tags)",
+    "github.com/CAREamics",
+    "biapy.eu and BioImage.IO model zoo"
+   ],
+   "gap": ""
+  },
+  {
+   "name": "Clinical and biomedical text NLP, including de-identification",
+   "does": "Tag medical entities (diseases, drugs, genes), remove personal identifiers from clinical notes, and encode biomedical text for search and classification, with models small enough to run locally.",
+   "uses": [
+    "de-identifying clinical notes before sharing or analysis",
+    "extracting diseases, chemicals and drugs from papers and records",
+    "negation and section detection in notes",
+    "biomedical entity linking to UMLS or SNOMED",
+    "domain embeddings for medical search"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Encoder models in the 66M to 435M range remain the practical choice for entity tagging and de-identification because they are accurate, fast on CPU and keep data local. The open BERT family (BiomedBERT, formerly PubMedBERT, Bio_ClinicalBERT, BioClinical-ModernBERT) is the base for most fine-tunes. OpenMed released a large Apache-2.0 set of NER and multilingual PII models, including an ONNX build for Android. Rule-based and classical tools (scispaCy, medspaCy, Presidio) are still in everyday use, and spaCy version pinning is a frequent pain. John Snow Labs' Spark NLP is open source, but its clinical de-identification models are in the paid Healthcare edition, which is not open weights. De-identification remains a risk area: no automated tool is guaranteed to catch every identifier.",
+   "entries": [
+    {
+     "name": "OpenMed NER models (Disease, Chemical, Pharma, Anatomy, Oncology, Genomic and more)",
+     "org": "OpenMed",
+     "kind": "neural-model",
+     "params": "from about 66M (TinyMed) to 434M (SuperClinical)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "A large set of token-classification models, each tuned for one biomedical entity type, built on BiomedBERT, ELECTRA and similar backbones, in tiny to large sizes.",
+     "good_at": "One model per entity type keeps outputs clean; Apache-2.0; several size tiers so you can trade accuracy for speed; very high download counts on the Hub.",
+     "weak_at": "Many narrowly scoped models to pick between; multiple models needed for full coverage; no Hub discussion to learn from yet.",
+     "people_say": "Several of these checkpoints each have hundreds of thousands of Hub downloads, but there are no discussion threads, so practitioner feedback is thin.",
+     "links": {
+      "hf": "https://huggingface.co/OpenMed/OpenMed-NER-DiseaseDetect-SuperClinical-434M"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenMed PII and privacy-filter models",
+     "org": "OpenMed",
+     "kind": "neural-model",
+     "params": "44M to 1.4B (ClinicalE5 109M; BioClinicalBERT 110M; privacy-filter-multilingual 1.4B)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Clinical PII de-identification models in English, French, German, Italian and Spanish across several backbones, including ONNX int8 and fp16 builds for Android and a 1.4B multilingual privacy filter.",
+     "good_at": "Runs on a phone or in a browser (the int8 ONNX file is 181 MB); multilingual coverage; permissive licence.",
+     "weak_at": "New and little independently tested; a de-identifier is not guaranteed to catch every identifier.",
+     "people_say": "Italian, French and German variants have tens of thousands of downloads each; no community threads read.",
+     "links": {
+      "hf": "https://huggingface.co/OpenMed/OpenMed-PII-ClinicalE5-Base-109M-v1-onnx-android"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Stanford deidentifier (base, v2, radiology and i2b2)",
+     "org": "Stanford AIMI",
+     "kind": "neural-model",
+     "params": "about 110M (BiomedBERT base)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2022-06",
+     "status": "maintained",
+     "does": "Transformer de-identifier fine-tuned from BiomedBERT on radiology reports and i2b2 notes to mask names, dates, IDs and other PHI.",
+     "good_at": "Very widely downloaded; MIT licence; ONNX export exists; works with the standard token-classification pipeline.",
+     "weak_at": "Trained on radiology-style and i2b2 text, so other note types or non-US formats may leak; first version dates from 2022.",
+     "people_say": "A Hub thread asks which datasets it was trained on; the answer pointed to a fine-tune of PubMedBERT (now BiomedBERT) as described in the paper. It sees over a million downloads per month on the Hub.",
+     "links": {
+      "hf": "https://huggingface.co/StanfordAIMI/stanford-deidentifier-base"
+     },
+     "community_links": [
+      "https://huggingface.co/StanfordAIMI/stanford-deidentifier-base/discussions/4"
+     ]
+    },
+    {
+     "name": "Microsoft Presidio",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a (rules plus spaCy or transformer recognisers)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018-05",
+     "status": "active",
+     "does": "Framework for detecting and masking personal data in text and images using regex rules, checksums, context words and pluggable NER models (spaCy or Hugging Face).",
+     "good_at": "Mixes classical rules with ML; easy to add custom recognisers; runs locally with no network.",
+     "weak_at": "Out of the box tuned for general PII, not clinical notes; accuracy depends on the NER model you plug in.",
+     "people_say": "No community thread read; Hub has many community Presidio-style token models.",
+     "links": {
+      "repo": "https://github.com/microsoft/presidio"
+     },
+     "community_links": []
+    },
+    {
+     "name": "scispaCy",
+     "org": "Allen Institute for AI",
+     "kind": "library",
+     "params": "models from small (about 50 MB) to large pipelines",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-09",
+     "status": "maintained",
+     "does": "spaCy pipelines and models for scientific and biomedical text: tagging, parsing, abbreviation detection, and entity linking to UMLS and other ontologies.",
+     "good_at": "Fast CPU pipelines; standard in academic text mining; entity linker to UMLS.",
+     "weak_at": "Locked to specific spaCy versions; its entity linker needs a large downloaded index.",
+     "people_say": "The most commented issues are pip install failures from the nmslib dependency (a C++ build needing pybind11) and spaCy version mismatches, a common theme across its tracker.",
+     "links": {
+      "repo": "https://github.com/allenai/scispacy"
+     },
+     "community_links": [
+      "https://github.com/allenai/scispacy/issues/137"
+     ]
+    },
+    {
+     "name": "medspaCy",
+     "org": "medspaCy community (Utah and VA groups)",
+     "kind": "library",
+     "params": "n/a (rules)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020-06",
+     "status": "maintained",
+     "does": "Clinical NLP toolkit on spaCy with rule-based components for negation and context (ConText), section detection, and target matching.",
+     "good_at": "Transparent rules for negation, family history and uncertainty in notes; no GPU.",
+     "weak_at": "Rule maintenance burden; needs spaCy compatibility attention.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/medspacy/medspacy"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MedCAT",
+     "org": "CogStack (King's College London)",
+     "kind": "library",
+     "params": "n/a (small linking models)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-03",
+     "status": "stale",
+     "does": "Medical Concept Annotation Tool: extracts entities from clinical notes and links them to UMLS or SNOMED using unsupervised training on local text.",
+     "good_at": "Trains on a hospital's own text; produces coded concepts.",
+     "weak_at": "The GitHub repository is archived (last push 2025-07); look for the maintained successor before starting new work.",
+     "people_say": "No community thread read; the repo's archived status is the main fact to note.",
+     "links": {
+      "repo": "https://github.com/CogStack/MedCAT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BiomedBERT (PubMedBERT) base",
+     "org": "Microsoft Research",
+     "kind": "neural-model",
+     "params": "110M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "maintained",
+     "does": "BERT trained from scratch on PubMed abstracts and full texts with a domain vocabulary; the standard base for biomedical NER, relation extraction and classification.",
+     "good_at": "Strong biomedical base with domain vocabulary; feeds Stanford's deidentifier and many OpenMed models.",
+     "weak_at": "512-token window; no clinical-note pretraining; older architecture.",
+     "people_say": "Millions of Hub downloads; most community models in this category list it as the backbone.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Bio_ClinicalBERT",
+     "org": "Alsentzer et al. (MIT / Harvard)",
+     "kind": "neural-model",
+     "params": "110M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "maintained",
+     "does": "BioBERT further trained on MIMIC-III clinical notes, the long-time default for clinical-note tasks.",
+     "good_at": "Clinical style text; simple to fine-tune; heavily used as a baseline.",
+     "weak_at": "Dated; short context; trained on one US ICU dataset.",
+     "people_say": "Over 2 million Hub downloads, making it one of the most downloaded clinical models.",
+     "links": {
+      "hf": "https://huggingface.co/emilyalsentzer/Bio_ClinicalBERT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BioClinical-ModernBERT (base and large)",
+     "org": "Sounack et al.",
+     "kind": "neural-model",
+     "params": "base about 150M; large also released",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-05",
+     "status": "active",
+     "does": "ModernBERT encoder continued-pretrained on biomedical and clinical text, with a long context window and fast inference; embedding and ONNX derivatives exist.",
+     "good_at": "Long inputs (thousands of tokens) for full notes; faster than older BERT variants.",
+     "weak_at": "Newer, fewer ready-made task heads; needs fine-tuning.",
+     "people_say": "Community embedding and GGUF conversions have appeared on the Hub, a sign of uptake; no discussion thread read.",
+     "links": {
+      "hf": "https://huggingface.co/thomas-sounack/BioClinical-ModernBERT-base"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GLiNER-biomed",
+     "org": "Ihor Stepanov (Knowledgator) and collaborators",
+     "kind": "neural-model",
+     "params": "small, base and large (up to a few hundred million)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Zero-shot named-entity recognition: you give any entity label in plain text and it tags matching spans, tuned for biomedical text.",
+     "good_at": "No fine-tuning for new labels; bi-encoder variants for many labels.",
+     "weak_at": "Generally less accurate than a fine-tuned single-type model; handling of long text is limited.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "hf": "https://huggingface.co/Ihor/gliner-biomed-large-v1.0"
+     },
+     "community_links": []
+    },
+    {
+     "name": "d4data biomedical-ner-all",
+     "org": "d4data (community)",
+     "kind": "neural-model",
+     "params": "66M (DistilBERT)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-06",
+     "status": "maintained",
+     "does": "One compact model that tags many biomedical entity types (diseases, drugs, signs, dosages, body parts and more) in case reports.",
+     "good_at": "One small model for broad coverage; ONNX export on the Hub for browser use.",
+     "weak_at": "Trained on one case-report corpus; entity naming quirks; no published evaluation table.",
+     "people_say": "Hub threads ask whether it is commercially usable (answer: open source, cite the authors) and ask for evaluation metrics.",
+     "links": {
+      "hf": "https://huggingface.co/d4data/biomedical-ner-all"
+     },
+     "community_links": [
+      "https://huggingface.co/d4data/biomedical-ner-all/discussions/6"
+     ]
+    },
+    {
+     "name": "SapBERT and PubMedBERT embeddings",
+     "org": "Cambridge LTL (SapBERT); NeuML (pubmedbert-base-embeddings)",
+     "kind": "neural-model",
+     "params": "109M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "SapBERT aligns biomedical entity names to UMLS concepts for entity linking; NeuML's PubMedBERT embeddings are a sentence-embedding model for medical search.",
+     "good_at": "Entity linking by nearest-neighbour; local medical semantic search.",
+     "weak_at": "SapBERT is a name-level linker, not a sentence encoder.",
+     "people_say": "SapBERT passes a million Hub downloads, mostly via entity-linking pipelines.",
+     "links": {
+      "hf": "https://huggingface.co/cambridgeltl/SapBERT-from-PubMedBERT-fulltext"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BioGPT",
+     "org": "Microsoft Research",
+     "kind": "neural-model",
+     "params": "347M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-08",
+     "status": "superseded",
+     "does": "GPT-style language model pretrained on PubMed text for biomedical generation and relation extraction.",
+     "good_at": "Small enough for CPU; an early open biomedical generator.",
+     "weak_at": "Repo archived (2024-07); far behind modern small instruction models.",
+     "people_say": "No community thread read; the GitHub repo is archived.",
+     "links": {
+      "repo": "https://github.com/microsoft/BioGPT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Spark NLP (open source library)",
+     "org": "John Snow Labs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 for the library; the clinical de-identification models are in the paid Healthcare edition",
+     "released": "2017-09",
+     "status": "active",
+     "does": "Distributed NLP library on Spark with open models; its clinical NER and de-identification pipelines sit in the commercial Healthcare edition.",
+     "good_at": "Scales over large note collections; many general pipelines open.",
+     "weak_at": "JVM and Spark overhead; the clinical models are not open.",
+     "people_say": "No community thread read; the open/paid split is the point to know.",
+     "links": {
+      "repo": "https://github.com/JohnSnowLabs/spark-nlp"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/OpenMed",
+    "huggingface.co/StanfordAIMI",
+    "github.com/allenai/scispacy",
+    "github.com/medspacy",
+    "r/LanguageTechnology",
+    "r/healthIT"
+   ],
+   "gap": "Clinical de-identification models that are open, small, validated on non-US and non-radiology notes, and trustworthy enough for production are still scarce; accuracy claims are mostly from the authors."
+  },
+  {
+   "name": "EEG and brain-computer-interface models",
+   "does": "Decode brain-wave recordings into states or intents (sleep stages, seizure and abnormality flags, motor imagery, emotion) with classic signal processing or compact neural nets, including newer pretrained EEG foundation models.",
+   "uses": [
+    "motor-imagery BCI control",
+    "abnormal EEG and seizure detection",
+    "emotion and attention decoding",
+    "artifact removal and preprocessing",
+    "fine-tuning a pretrained EEG backbone on a small cohort"
+   ],
+   "maturity": "early",
+   "state_of_play": "The reliable core is non-neural or small-model: MNE-Python for preprocessing, common spatial patterns with LDA, Riemannian-geometry classifiers (pyRiemann) and compact CNNs such as EEGNet. A wave of EEG foundation models (LaBraM, CBraMod, EEGPT, REVE and others) arrived in 2024 to 2026; they are small (5M to 400M parameters) and Braindecode now hosts many on the Hub. Reproducibility is the main open problem: GitHub issues repeatedly report that fine-tuning does not reach published numbers, and results depend heavily on preprocessing and electrode layouts. MOABB offers benchmark datasets and pipelines. Cross-subject generalisation and consumer headsets remain unsolved.",
+   "entries": [
+    {
+     "name": "MNE-Python",
+     "org": "MNE developers (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2011-01",
+     "status": "active",
+     "does": "The standard Python toolbox for EEG and MEG: I/O, filtering, epoching, ICA artifact removal, source estimation and decoding (CSP, scikit-learn pipelines).",
+     "good_at": "Reads almost every format; classical decoding included; excellent docs; the base for most EEG ML projects.",
+     "weak_at": "Not a deep-learning framework; steep learning curve for newcomers.",
+     "people_say": "No community thread read; most EEG models on the Hub assume MNE-style data.",
+     "links": {
+      "repo": "https://github.com/mne-tools/mne-python"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Braindecode",
+     "org": "Braindecode community (Schirrmeister, Gemein, Banville, Chevallier and others)",
+     "kind": "library",
+     "params": "models from thousands to hundreds of millions of parameters",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2020-01",
+     "status": "active",
+     "does": "PyTorch library for deep learning on EEG, ECG and MEG: ShallowFBCSPNet, Deep4Net, EEGNet and dozens more, plus a hub of pretrained foundation-model checkpoints.",
+     "good_at": "Standard architectures and dataset windowing; integrates with MOABB and skorch; now hosts LaBraM, CBraMod, EEGPT and others ready to load.",
+     "weak_at": "Dataset and window handling has a learning curve; API changes between versions.",
+     "people_say": "The most commented issues involve windowing performance, cropped-decoding cross-validation and wiring into MOABB, showing that data handling not model choice is the usual hurdle.",
+     "links": {
+      "repo": "https://github.com/braindecode/braindecode",
+      "hf": "https://huggingface.co/braindecode/cbramod-pretrained"
+     },
+     "community_links": [
+      "https://github.com/braindecode/braindecode/issues/62",
+      "https://github.com/braindecode/braindecode/issues/422"
+     ]
+    },
+    {
+     "name": "CBraMod",
+     "org": "Wang Jiquan and collaborators (Zhejiang University)",
+     "kind": "neural-model",
+     "params": "about 4.9M (Braindecode checkpoint)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT code; BSD-3-Clause on the Braindecode port",
+     "released": "2024-12",
+     "status": "active",
+     "does": "Criss-cross transformer EEG foundation model that splits attention across channels and time and is pretrained on a large clinical EEG corpus; fine-tune for downstream decoding.",
+     "good_at": "Tiny for a foundation model (single-digit millions); flexible to channel counts; CoreML conversion exists for Apple devices.",
+     "weak_at": "Reproducing published downstream results is difficult for outsiders; sensitive to preprocessing.",
+     "people_say": "GitHub users report accuracy on the abnormal-EEG task below what the paper reports despite following the setup, and a thread on fine-tuning for speech decoding reports poor performance. The authors suggest using the latest code and checking preprocessing sample counts.",
+     "links": {
+      "hf": "https://huggingface.co/braindecode/cbramod-pretrained",
+      "repo": "https://github.com/wjq-learning/CBraMod"
+     },
+     "community_links": [
+      "https://github.com/wjq-learning/CBraMod/issues/12",
+      "https://github.com/wjq-learning/CBraMod/issues/18"
+     ]
+    },
+    {
+     "name": "LaBraM",
+     "org": "Jiang et al. (Shanghai Jiao Tong University)",
+     "kind": "neural-model",
+     "params": "about 5.8M (Braindecode base checkpoint); larger sizes exist",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT code; BSD-3-Clause on the Braindecode port",
+     "released": "2024-01",
+     "status": "maintained",
+     "does": "Large Brain Model: a transformer that tokenises EEG patches with a learned vector-quantised neural tokeniser and is pretrained by masked token prediction.",
+     "good_at": "One of the best-known EEG foundation models and a standard baseline; ready on the Hub through Braindecode.",
+     "weak_at": "Fixed montage assumptions; preprocessing code for new datasets needs work.",
+     "people_say": "The top GitHub threads are requests for reproduction help and for preprocessing code for new datasets (SEED-V, MoBI), and some in Chinese ask about preprocessing and fine-tuning.",
+     "links": {
+      "hf": "https://huggingface.co/braindecode/labram-pretrained",
+      "repo": "https://github.com/935963004/LaBraM"
+     },
+     "community_links": [
+      "https://github.com/935963004/LaBraM/issues/1",
+      "https://github.com/935963004/LaBraM/issues/48"
+     ]
+    },
+    {
+     "name": "REVE",
+     "org": "BRAIN team (IMT Atlantique)",
+     "kind": "neural-model",
+     "params": "base 69M; large 390M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "'other' on the model card (see card; ungated)",
+     "released": "2025-11",
+     "status": "active",
+     "does": "EEG foundation model designed to handle arbitrary electrode layouts and recording lengths, using 4D positional encoding from electrode coordinates.",
+     "good_at": "Works across different montages thanks to position encoding; ungated download; base size is small.",
+     "weak_at": "Non-standard licence label; large variant is 5x bigger.",
+     "people_say": "A Hub thread asks whether the model card's metric labels mean accuracy or balanced accuracy, a reminder to read evaluation protocols.",
+     "links": {
+      "hf": "https://huggingface.co/brain-bzh/reve-base"
+     },
+     "community_links": [
+      "https://huggingface.co/brain-bzh/reve-base/discussions/2"
+     ]
+    },
+    {
+     "name": "EEGPT",
+     "org": "Wang et al. (original); Braindecode port",
+     "kind": "neural-model",
+     "params": "about 25M (Braindecode port)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "BSD-3-Clause (Braindecode port)",
+     "released": "2026-01",
+     "status": "maintained",
+     "does": "Pretrained transformer for EEG using masked, self-distilled pretraining; available as a Braindecode checkpoint.",
+     "good_at": "Moderate size; loads through Braindecode with a standard API.",
+     "weak_at": "Less visible than LaBraM; port dates are new.",
+     "people_say": "Thousands of Hub downloads of the Braindecode port; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/braindecode/eegpt-pretrained"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Other Braindecode-hosted EEG foundation models (BrainBERT, DIVER, DuIN, Brant, BaRISTA, EEG-DINO, NeuroRVQ)",
+     "org": "various research groups, hosted by Braindecode",
+     "kind": "neural-model",
+     "params": "4M to about 50M for those checked (DuIN 4.2M, BrainBERT 43M)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "varies (DuIN CC BY 4.0; others BSD-3-Clause or unknown on the card)",
+     "released": "2026",
+     "status": "active",
+     "does": "A fast-growing set of EEG and intracranial foundation checkpoints that Braindecode now serves through one interface so they can be compared.",
+     "good_at": "Easy side-by-side trials; small models.",
+     "weak_at": "Very new; licences and training data must be checked per card; limited independent testing.",
+     "people_say": "DuIN and the DIVER-1 checkpoint have tens of thousands of Hub downloads, showing interest; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/braindecode/duin-pretrained"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EEGNet",
+     "org": "Lawhern et al. (US Army Research Laboratory)",
+     "kind": "neural-model",
+     "params": "about 1K to a few thousand weights",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "mcu",
+      "phone"
+     ],
+     "licence": "see repo (research code from a US government lab)",
+     "released": "2016",
+     "status": "maintained",
+     "does": "Compact CNN for EEG using depthwise and separable convolutions; works across several BCI paradigms with few parameters.",
+     "good_at": "Tiny; fast; fits in embedded devices; strong baseline; PyTorch port in Braindecode.",
+     "weak_at": "Task-specific training needed; not a foundation model.",
+     "people_say": "One user running the ERP example found training stopped after a single epoch even though epochs was set to 300.",
+     "links": {
+      "repo": "https://github.com/vlawhern/arl-eegmodels"
+     },
+     "community_links": [
+      "https://github.com/vlawhern/arl-eegmodels/issues/22"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "pyRiemann",
+     "org": "pyRiemann community (Barachant, Congedo, Chevallier and others)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2015-04",
+     "status": "active",
+     "does": "Machine learning on covariance matrices using Riemannian geometry (tangent-space classifiers, minimum distance to mean) that is a strong, non-neural BCI decoder.",
+     "good_at": "Fast CPU decoding; robust across subjects with little data; scikit-learn compatible.",
+     "weak_at": "Needs clean epochs and enough channels; less flexible than deep models for complex tasks.",
+     "people_say": "No community thread read; widely used as a baseline in MOABB comparisons.",
+     "links": {
+      "repo": "https://github.com/pyRiemann/pyRiemann"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CSP with LDA (and filter-bank CSP)",
+     "org": "classical method (implemented in MNE and scikit-learn)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "phone"
+     ],
+     "licence": "BSD-3-Clause (MNE implementation)",
+     "released": "2000",
+     "status": "maintained",
+     "does": "Common spatial patterns find channel mixes that separate two mental states, then a linear discriminant classifies; the long-standing motor-imagery baseline.",
+     "good_at": "Tiny, explainable, runs on a microcontroller-class device.",
+     "weak_at": "Mostly binary tasks; sensitive to artifacts and subject differences.",
+     "people_say": "No community thread read.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "MOABB",
+     "org": "NeuroTechX community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2017-05",
+     "status": "active",
+     "does": "Mother of All BCI Benchmarks: a library that downloads public EEG datasets and runs standard pipelines (CSP, Riemannian, deep) in a comparable way.",
+     "good_at": "Reproducible comparisons across public BCI datasets; Braindecode integration.",
+     "weak_at": "Dataset downloads are large; not a model itself.",
+     "people_say": "A Braindecode issue about integrating with MOABB pipelines is one of the longest threads, showing it is the community meeting point.",
+     "links": {
+      "repo": "https://github.com/NeuroTechX/moabb"
+     },
+     "community_links": [
+      "https://github.com/braindecode/braindecode/issues/46"
+     ]
+    },
+    {
+     "name": "MNE-ICALabel",
+     "org": "MNE developers",
+     "kind": "neural-model",
+     "params": "small CNN-based classifier (port of ICLabel)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2021-08",
+     "status": "active",
+     "does": "Automatically labels ICA components as brain, eye, muscle, heart, line noise or channel noise, so artifacts can be removed without manual inspection.",
+     "good_at": "Saves hours of manual ICA inspection; ports the EEGLAB ICLabel approach into MNE.",
+     "weak_at": "Designed for standard montages; errors need a human check.",
+     "people_say": "Contributors have added topographic-map and PSD features, a draft GUI for labeling components, and MEG support through a MEGnet integration.",
+     "links": {
+      "repo": "https://github.com/mne-tools/mne-icalabel"
+     },
+     "community_links": [
+      "https://github.com/mne-tools/mne-icalabel/pull/66",
+      "https://github.com/mne-tools/mne-icalabel/pull/71",
+      "https://github.com/mne-tools/mne-icalabel/pull/73",
+      "https://github.com/mne-tools/mne-icalabel/pull/207"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BrainFlow",
+     "org": "BrainFlow community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "phone"
+     ],
+     "licence": "see repo (open source, no SPDX shown)",
+     "released": "2018-07",
+     "status": "active",
+     "does": "Cross-language library that streams, parses and does basic filtering for dozens of EEG, EMG and ECG headsets (OpenBCI, Muse and others).",
+     "good_at": "One API across consumer and research headsets; bindings for many languages.",
+     "weak_at": "Acquisition and basic analysis rather than modelling.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/brainflow-dev/brainflow"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/braindecode",
+    "github.com/braindecode",
+    "github.com/mne-tools",
+    "mne.discourse.group",
+    "r/BrainComputerInterface",
+    "neurotechx.com"
+   ],
+   "gap": "No EEG foundation model has yet shown reliable, independently reproduced gains across subjects and hardware; most open checkpoints are pretrained on clinical systems and may not transfer to consumer headsets."
+  },
+  {
+   "name": "Lab animal pose and behaviour tracking",
+   "does": "Track body parts of animals in video (markerless pose estimation) and turn the keypoint trajectories into behaviour labels.",
+   "uses": [
+    "mouse and rat gait and reaching analysis",
+    "multi-animal tracking in social experiments",
+    "3D pose triangulation from several cameras",
+    "unsupervised discovery of behaviour syllables",
+    "supervised classifiers for specific behaviours (grooming, attack)"
+   ],
+   "maturity": "mature",
+   "state_of_play": "DeepLabCut, SLEAP and Lightning Pose form the open core of pose estimation; all train on a few hundred labelled frames and run on a single consumer GPU. DeepLabCut moved to a PyTorch backend (v3) and ships SuperAnimal pretrained models through its Model Zoo; SLEAP is adding a PyTorch rewrite (sleap-nn); Lightning Pose focuses on semi-supervised training and temporal consistency. MMPose and Ultralytics YOLO-pose are general options. On top of keypoints, unsupervised tools (Keypoint-MoSeq, B-SOiD, VAME) and supervised ones (SimBA random forests, DeepEthogram) produce behaviour labels. Open problems are identity switches in multi-animal tracking, cross-lab generalisation and the move from TensorFlow to PyTorch.",
+   "entries": [
+    {
+     "name": "DeepLabCut",
+     "org": "Mathis Lab (EPFL) and community",
+     "kind": "neural-model",
+     "params": "backbone-dependent (ResNet, HRNet, DLCRNet; 10M to 60M)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "2018-03",
+     "status": "active",
+     "does": "The most widely used markerless pose-estimation toolbox: label frames in a GUI, train a network, then analyse videos; v3 uses PyTorch and includes multi-animal tracking and SuperAnimal pretrained models.",
+     "good_at": "Large community and documentation; works for any species and body part; GUI workflow for non-programmers.",
+     "weak_at": "Multi-animal tracklet assembly can be fragile; video inference speed complaints in the new PyTorch backend; GPU setup trouble.",
+     "people_say": "Long threads cover tracklet assembly returning NaNs, a 3090 not starting training, and a report that DLC 3.0 analysed a 2-hour 60 fps video at only about 7 fps with low GPU utilisation, after which maintainers promised to look into it.",
+     "links": {
+      "repo": "https://github.com/DeepLabCut/DeepLabCut",
+      "home": "https://www.deeplabcut.org"
+     },
+     "community_links": [
+      "https://github.com/DeepLabCut/DeepLabCut/issues/2639",
+      "https://github.com/DeepLabCut/DeepLabCut/issues/949"
+     ]
+    },
+    {
+     "name": "DeepLabCut Model Zoo (SuperAnimal)",
+     "org": "Mathis Lab (EPFL)",
+     "kind": "neural-model",
+     "params": "ResNet-50 to HRNet class",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "'other' on the model cards (check the DLC licence)",
+     "released": "2022-11",
+     "status": "maintained",
+     "does": "Pretrained pose models for common cases (top-view mouse, primate face, macaque body, horse side view, cheetah, human) that need no labelling or only light fine-tuning.",
+     "good_at": "Zero-label start on common species and views; Hub hosting.",
+     "weak_at": "Training data often not released; limited to the covered species and views.",
+     "people_say": "A Lightning Pose user asked for a pretrained TopViewMouse model because the DLC Model Zoo had one; the Lightning Pose team replied that they offered none and the labelled dataset was not yet public.",
+     "links": {
+      "hf": "https://huggingface.co/mwmathis/DeepLabCutModelZoo-primate_face"
+     },
+     "community_links": [
+      "https://github.com/paninski-lab/lightning-pose/issues/158"
+     ]
+    },
+    {
+     "name": "SLEAP",
+     "org": "Talmo Lab (Salk Institute) and Princeton",
+     "kind": "neural-model",
+     "params": "small U-Net and ResNet-based models",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "BSD-3-Clause-Clear",
+     "released": "2019-03",
+     "status": "maintained",
+     "does": "Multi-animal pose tracking with an interactive GUI that trains top-down or bottom-up models quickly with active-learning style correction.",
+     "good_at": "Multi-animal tracking and identity; fast iterate-correct-retrain loop; good GUI.",
+     "weak_at": "TensorFlow-era install pain with new GPUs; project transitioning to a PyTorch backend.",
+     "people_say": "Popular issues include new RTX 30-series GPUs not working with the old TensorFlow, Colab notebooks breaking, and conflicts when loading new skeletons.",
+     "links": {
+      "repo": "https://github.com/talmolab/sleap"
+     },
+     "community_links": [
+      "https://github.com/talmolab/sleap/issues/454",
+      "https://github.com/talmolab/sleap/issues/2479"
+     ]
+    },
+    {
+     "name": "sleap-nn",
+     "org": "Talmo Lab (Salk Institute)",
+     "kind": "library",
+     "params": "same model families as SLEAP",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023-06",
+     "status": "active",
+     "does": "PyTorch neural-network backend for training and inference of SLEAP-style pose models, replacing the TensorFlow stack.",
+     "good_at": "Modern PyTorch environment; actively developed.",
+     "weak_at": "Newer and fewer users; GPL-3.0 differs from SLEAP's BSD licence.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/talmolab/sleap-nn"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lightning Pose",
+     "org": "Paninski Lab (Columbia) and Cunningham Lab",
+     "kind": "neural-model",
+     "params": "ResNet/ViT backbones (10M to 90M)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021-05",
+     "status": "active",
+     "does": "Pose-estimation package that trains with unlabelled video frames (semi-supervised) and temporal and pose-plausibility constraints, with ensembling for uncertainty; built on PyTorch Lightning.",
+     "good_at": "Fast training; fewer labels needed; stable trajectories.",
+     "weak_at": "Provides no pretrained models; single-animal focus; Windows support has been a question.",
+     "people_say": "A user coming from DLC said they were impressed by training speed but found there were no pretrained models; threads also ask about multiple non-fused camera views, Windows compatibility and integration with Anipose.",
+     "links": {
+      "repo": "https://github.com/paninski-lab/lightning-pose"
+     },
+     "community_links": [
+      "https://github.com/paninski-lab/lightning-pose/issues/158",
+      "https://github.com/paninski-lab/lightning-pose/issues/120"
+     ]
+    },
+    {
+     "name": "DeepLabCut-live",
+     "org": "Mathis Lab (EPFL)",
+     "kind": "library",
+     "params": "same as DLC models (exported)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "see repo (no SPDX shown)",
+     "released": "2020-03",
+     "status": "maintained",
+     "does": "SDK for running trained DLC models on a live camera stream for closed-loop experiments.",
+     "good_at": "Low-latency inference inside experiment control code.",
+     "weak_at": "Needs exported models; GPU recommended.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/DeepLabCut/DeepLabCut-live"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Anipose",
+     "org": "Karashchuk, Brunton and collaborators",
+     "kind": "library",
+     "params": "n/a (geometry, optional filters)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2019-01",
+     "status": "maintained",
+     "does": "Calibrates cameras and triangulates 2D keypoints from DLC or SLEAP into robust 3D poses, with filtering and constraints.",
+     "good_at": "Classical multi-view geometry plus filtering; CPU only.",
+     "weak_at": "Needs calibration boards and synchronised cameras.",
+     "people_say": "Lightning Pose users ask for tighter integration with it.",
+     "links": {
+      "repo": "https://github.com/lambdaloop/anipose"
+     },
+     "community_links": [
+      "https://github.com/paninski-lab/lightning-pose/issues/223"
+     ]
+    },
+    {
+     "name": "MMPose",
+     "org": "OpenMMLab",
+     "kind": "library",
+     "params": "RTMPose and other models, from about 3M up",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-07",
+     "status": "stale",
+     "does": "General pose-estimation toolbox with many models including real-time RTMPose; used for animals through animal datasets.",
+     "good_at": "Fast real-time models; large model catalogue; Apache licence.",
+     "weak_at": "Last push in 2025-08; not designed around lab workflows; more setup for custom keypoints.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/open-mmlab/mmpose"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Ultralytics YOLO pose",
+     "org": "Ultralytics",
+     "kind": "library",
+     "params": "from about 3M (nano) up",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple",
+      "phone",
+      "npu"
+     ],
+     "licence": "AGPL-3.0 (commercial licence sold separately)",
+     "released": "2022-09",
+     "status": "active",
+     "does": "YOLO family with a pose head; labs sometimes train it on custom animal keypoints for fast real-time tracking.",
+     "good_at": "Very fast training and inference; exports to edge devices; easy CLI.",
+     "weak_at": "AGPL licence obligations; not built for lab-specific analysis.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/ultralytics/ultralytics"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Facemap",
+     "org": "Pachitariu and Stringer labs (HHMI Janelia)",
+     "kind": "neural-model",
+     "params": "small pose network",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2016-09",
+     "status": "maintained",
+     "does": "Tracks mouse orofacial movements (whiskers, nose, pupil) and relates them to neural activity; includes SVD of face motion and a keypoint tracker.",
+     "good_at": "Face-specific pretrained tracker plus motion-SVD, a classic method for neuroscience video.",
+     "weak_at": "Mouse face focus; GPL licence.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/MouseLand/facemap"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Keypoint-MoSeq",
+     "org": "Datta Lab (Harvard)",
+     "kind": "neural-model",
+     "params": "n/a (probabilistic model)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "see repo (no SPDX shown)",
+     "released": "2022-11",
+     "status": "active",
+     "does": "Unsupervised segmentation of keypoint trajectories into recurring behaviour syllables using a switching linear dynamical model.",
+     "good_at": "Finds behaviour structure without labels; works with DLC, SLEAP and other keypoints.",
+     "weak_at": "Hyperparameters matter; interpretation of syllables is manual.",
+     "people_say": "Users report errors across the pipeline: downsampling that breaks calibration, plotting functions that fail in group comparisons, and loading DeepLabCut data through load_keypoints or format_data.",
+     "links": {
+      "repo": "https://github.com/dattalab/keypoint-moseq"
+     },
+     "community_links": [
+      "https://github.com/dattalab/keypoint-moseq/issues/153",
+      "https://github.com/dattalab/keypoint-moseq/issues/140",
+      "https://github.com/dattalab/keypoint-moseq/issues/122",
+      "https://github.com/dattalab/keypoint-moseq/issues/128",
+      "https://github.com/dattalab/keypoint-moseq/issues/25"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "B-SOiD",
+     "org": "Yttri Lab (Carnegie Mellon)",
+     "kind": "classical-method",
+     "params": "n/a (clustering plus random forest)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2019-07",
+     "status": "stale",
+     "does": "Open-source pipeline that clusters pose features (UMAP plus clustering) into behaviour groups and trains a classifier to label new data from DeepLabCut output.",
+     "good_at": "Interpretable clustering; CPU only.",
+     "weak_at": "Repo not updated since early 2024; a successor project (A-SOiD) is a newer route.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/YttriLab/B-SOiD"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SimBA (Simple Behavioral Analysis)",
+     "org": "Golden Lab (University of Washington) and community",
+     "kind": "tool-app",
+     "params": "n/a (random forest classifiers)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "see repo (no SPDX shown)",
+     "released": "2019-09",
+     "status": "active",
+     "does": "GUI pipeline to build supervised behaviour classifiers (random forests on pose features) for things like attacks or grooming in social mouse videos.",
+     "good_at": "Non-coder workflow; trains on CPU; transparent classifiers.",
+     "weak_at": "Needs labelled behaviours for each project; classifier quality depends on pose quality.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/sgoldenlab/simba"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepEthogram",
+     "org": "Bohnslav et al.",
+     "kind": "neural-model",
+     "params": "ResNet-based flow and feature extractors",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "see repo (no SPDX shown)",
+     "released": "2020-08",
+     "status": "maintained",
+     "does": "Classifies behaviours (actions) directly from raw video frames without first extracting keypoints, using optical flow and CNN features.",
+     "good_at": "Works when pose keypoints are hard to get; GUI for labelling.",
+     "weak_at": "Needs a decent GPU; less interpretable than keypoint approaches.",
+     "people_say": "Users report training errors, including image-loading failures during Flow Generator training, an assertion error in feature extractor training, and a GUI that would not open on macOS. Others ask how accurate its predictions are compared with a human coder.",
+     "links": {
+      "repo": "https://github.com/jbohnslav/deepethogram"
+     },
+     "community_links": [
+      "https://github.com/jbohnslav/deepethogram/issues/34",
+      "https://github.com/jbohnslav/deepethogram/issues/31",
+      "https://github.com/jbohnslav/deepethogram/issues/32",
+      "https://github.com/jbohnslav/deepethogram/issues/67",
+      "https://github.com/jbohnslav/deepethogram/issues/45",
+      "https://github.com/jbohnslav/deepethogram/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenCV background subtraction and centroid tracking",
+     "org": "OpenCV community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2000",
+     "status": "active",
+     "does": "Classic computer vision: subtract the empty arena, threshold and track the largest blob. Enough for position, speed and time-in-zone in many open-field assays.",
+     "good_at": "Runs on anything; no training; explainable.",
+     "weak_at": "No body parts; fails with several touching animals or changing light.",
+     "people_say": "No community thread read.",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/DeepLabCut",
+    "forum.image.sc (deeplabcut, sleap tags)",
+    "github.com/paninski-lab",
+    "github.com/talmolab",
+    "r/neuroscience"
+   ],
+   "gap": ""
+  },
+  {
+   "name": "Insect and marine species identification",
+   "does": "Identify insects from images or DNA barcodes and detect or classify underwater animals and plankton, for biodiversity monitoring.",
+   "uses": [
+    "automated moth and insect trap analysis",
+    "DNA-barcode taxonomy assignment",
+    "deep-sea video annotation",
+    "plankton imaging and classification",
+    "coral and benthic cover estimation"
+   ],
+   "maturity": "early",
+   "state_of_play": "This is a thin category dominated by research releases and project-specific detectors. For insects, BIOSCAN-5M (5 million specimens with images, barcodes and taxonomy) drives models such as BarcodeBERT and BIOSCAN-CLIP, and field systems like Insect Detect and the AMI moth-trap pipeline run YOLO-style detectors plus a classifier on cheap hardware. For the ocean, FathomNet and MBARI provide labelled images and a handful of YOLO detectors, EcoTaxa serves plankton classification, and NOAA publishes small YOLO11 cover classifiers. General foundation models such as BioCLIP 2 (covered elsewhere in the catalogue) are the usual zero-shot option. Open problems are the long tail of species, domain shift between cameras, and a lack of general-purpose small marine species classifiers.",
+   "entries": [
+    {
+     "name": "BarcodeBERT",
+     "org": "BIOSCAN-ML (Vector Institute, UBC, Guelph and collaborators)",
+     "kind": "neural-model",
+     "params": "about 29M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-11",
+     "status": "active",
+     "does": "Transformer pretrained on DNA barcodes (insect COI sequences) to produce embeddings and classify to species or genus; trained with k-mer tokens.",
+     "good_at": "Tiny; useful for taxonomy assignment where images are not available.",
+     "weak_at": "Barcode input only; limited to taxa in training data; tiny community.",
+     "people_say": "Repo pull requests show setup problems users hit: one pinned dependency versions so uv resolves compatible numba and llvmlite builds on Python 3.11 and later, and another stopped the scripts from calling torch.cuda on machines without CUDA.",
+     "links": {
+      "hf": "https://huggingface.co/bioscan-ml/BarcodeBERT",
+      "repo": "https://github.com/bioscan-ml/BarcodeBERT"
+     },
+     "community_links": [
+      "https://github.com/bioscan-ml/BarcodeBERT/pull/22",
+      "https://github.com/bioscan-ml/BarcodeBERT/pull/14"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BIOSCAN-CLIP and BIOSCAN-5M baselines",
+     "org": "BIOSCAN-ML",
+     "kind": "neural-model",
+     "params": "CLIP-style image, DNA and text encoders; ViT baselines",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT for BIOSCAN-CLIP code; BIOSCAN-5M dataset terms differ (see repo)",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "Contrastive model aligning insect images, DNA barcodes and taxonomic labels, for retrieval and classification; the repo also supplies baselines on the 5M-specimen dataset.",
+     "good_at": "Multimodal insect retrieval using image or DNA queries.",
+     "weak_at": "Research code; modest adoption.",
+     "people_say": "Users trying to reproduce results ask whether the released weights, including the Hugging Face copies, were trained on the train split, since their reproduced top-1 accuracy did not match. Others ask where the training code and the bioscan and insect data files come from.",
+     "links": {
+      "repo": "https://github.com/bioscan-ml/BIOSCAN-CLIP",
+      "hf": "https://huggingface.co/birder-project/vit_b16_ls_franca-bioscan5m"
+     },
+     "community_links": [
+      "https://github.com/bioscan-ml/clibd/issues/37",
+      "https://github.com/bioscan-ml/clibd/issues/1",
+      "https://github.com/bioscan-ml/clibd/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Insect Detect",
+     "org": "Maximilian Sittinger (community project)",
+     "kind": "neural-model",
+     "params": "YOLO nano-size detector plus a small classifier",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "npu",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2022-12",
+     "status": "active",
+     "does": "DIY insect camera trap that runs a YOLO detector and a classification model on a Luxonis OAK-D camera for continuous, low-power flower-visitor monitoring; this repo holds the training notebooks and classifier.",
+     "good_at": "Cheap edge hardware; open training notebooks; designed for field use.",
+     "weak_at": "Limited taxonomic groups; AGPL licence; relies on a specific camera.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/maxsitt/insect-detect-ml"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AMI data companion and ami-ml (Automated Monitoring of Insects)",
+     "org": "Rolnick Lab (Mila) and partners",
+     "kind": "tool-app",
+     "params": "YOLO-style detector plus species classifier",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2023-01",
+     "status": "active",
+     "does": "Desktop app and ML code for analysing images from autonomous moth-trap stations: detect moths, classify species and summarise counts.",
+     "good_at": "End-to-end pipeline for light-trap images; regional species lists.",
+     "weak_at": "Small project; moth-focused; AGPL licence.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/RolnickLab/ami-data-companion"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MBARI and FathomNet YOLO detectors",
+     "org": "MBARI / FathomNet",
+     "kind": "neural-model",
+     "params": "YOLOv8 to YOLO11x (the megalodon 2024 checkpoint is 114 MB)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC BY-4.0 on the cards (Ultralytics YOLO code is AGPL-3.0)",
+     "released": "2023-08",
+     "status": "active",
+     "does": "Detectors for deep-sea animals and debris trained on MBARI and FathomNet annotations: benthic and midwater supercategory detectors, a one-million-image single-class model and a trash detector.",
+     "good_at": "Out-of-the-box deep-sea animal localisation; small; open licences on the weights.",
+     "weak_at": "Detection into broad categories, not fine species ID; tied to MBARI-style imagery.",
+     "people_say": "Hub activity is low (tens to hundreds of downloads) so practitioner feedback is limited.",
+     "links": {
+      "hf": "https://huggingface.co/FathomNet/megalodon-2024-yolov11"
+     },
+     "community_links": []
+    },
+    {
+     "name": "fathomnet-py and VARS annotation",
+     "org": "FathomNet / MBARI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (fathomnet-py); Apache-2.0 (VARS annotation)",
+     "released": "2017-05",
+     "status": "active",
+     "does": "A Python client for the open FathomNet image database of labelled marine life, and MBARI's video annotation application for building new labelled data.",
+     "good_at": "Downloading labelled underwater images for training; open annotation pipeline.",
+     "weak_at": "Not models themselves; images vary widely in quality.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/fathomnet/fathomnet-py",
+      "home": "https://github.com/mbari-org/vars-annotation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EcoTaxa",
+     "org": "Laboratoire d'Oceanographie de Villefranche (Sorbonne)",
+     "kind": "tool-app",
+     "params": "n/a (random forest and CNN features)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2020-03",
+     "status": "active",
+     "does": "Web application (self-hostable backend) for sorting plankton and particle images from imaging instruments: humans validate predictions and the classifier learns.",
+     "good_at": "Standard tool in plankton imaging; human-in-the-loop classification.",
+     "weak_at": "Server setup is not trivial; focused on plankton.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/EcoTaxa/ecotaxa_back"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NOAA benthic cover YOLO11 classifiers",
+     "org": "NOAA NMFS-OSI",
+     "kind": "neural-model",
+     "params": "YOLO11 medium classifier (about 10M)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Classifiers for benthic cover types (corals, algae, substrate) in Pacific survey photos, published as Hub checkpoints.",
+     "good_at": "Small and ready to run on survey imagery of the region.",
+     "weak_at": "Region-specific; AGPL licence carries over from Ultralytics.",
+     "people_say": "No community thread read.",
+     "links": {
+      "hf": "https://huggingface.co/NMFS-OSI/yolo11m-cls-noaa-pacific-benthic-cover-t1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BLAST and k-mer taxonomy assignment (classical barcode matching)",
+     "org": "NCBI and community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "public domain (BLAST+)",
+     "released": "1990",
+     "status": "active",
+     "does": "Align a barcode against a reference database (BLAST+) or use k-mer classifiers to assign taxa without neural models; the long-standing baseline for metabarcoding.",
+     "good_at": "Transparent and well understood; no training; runs on a laptop with a local database.",
+     "weak_at": "Database must be downloaded and kept current; slower than learned embeddings for huge searches.",
+     "people_say": "No community thread read; treated as the reference method against which BarcodeBERT is compared.",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/bioscan-ml",
+    "huggingface.co/FathomNet",
+    "fathomnet.org",
+    "github.com/mbari-org",
+    "r/biodiversity and iNaturalist forum",
+    "Imageomics Institute (BioCLIP 2)"
+   ],
+   "gap": "No general-purpose small marine-species classifier at BioCLIP 2 quality that is trained specifically on underwater imagery; marine and insect models are mostly project-specific detectors."
+  },
+  {
+   "name": "Astronomy source detection and light-curve classification",
+   "does": "Find stars and galaxies in telescope images, measure their brightness, and classify variable stars, transients and exoplanet candidates from how their brightness changes over time.",
+   "uses": [
+    "detecting and measuring sources in survey images",
+    "PSF photometry in crowded fields",
+    "classifying supernovae and variable stars in alert streams",
+    "detecting transits in TESS and Kepler light curves",
+    "separating overlapping galaxies (deblending)"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Classical, non-neural code dominates source detection: SExtractor, its Python/C core SEP, photutils (the Astropy package) and SourceXtractor++ do thresholding, deblending and photometry on a laptop. Time-series classification is typically feature extraction plus tree-based classifiers (random forests, gradient boosting) in broker pipelines such as ALeRCE and Fink, with a few pretrained deep models (ASTROMER) and image-based detectors (DeepDISC). Lightkurve and astropy.timeseries cover periodograms and transit searches. Most big surveys do their heavy processing on their own infrastructure; the local-friendly parts are the libraries and small models. Open problems are crowded-field accuracy, domain shift from simulations to real alerts and the lack of well-maintained open transient classifiers.",
+   "entries": [
+    {
+     "name": "photutils",
+     "org": "Astropy project (Larry Bradley and contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2011-10",
+     "status": "active",
+     "does": "Astropy package for source detection (DAOStarFinder, image segmentation and deblending), aperture and PSF photometry, background estimation and more.",
+     "good_at": "Standard Python route to detection and photometry; integrates with Astropy; actively maintained.",
+     "weak_at": "PSF photometry in crowded fields has been slow compared with older compiled tools; speed depends on settings.",
+     "people_say": "An early issue reported about ten minutes for around 900 stars on a laptop where IRAF allstar took seconds; maintainers said it had not been optimised and suspected an astropy bug since fixed.",
+     "links": {
+      "repo": "https://github.com/astropy/photutils",
+      "home": "https://photutils.readthedocs.io"
+     },
+     "community_links": [
+      "https://github.com/astropy/photutils/issues/631",
+      "https://github.com/astropy/photutils/issues/67"
+     ]
+    },
+    {
+     "name": "SEP (Source Extractor as a Python library)",
+     "org": "sep developers (Kyle Barbary and contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0 and BSD-style (see repo)",
+     "released": "2014-03",
+     "status": "maintained",
+     "does": "Python and C library that reimplements the core of SExtractor: background estimation, source detection and aperture photometry on NumPy arrays.",
+     "good_at": "Very fast; used under many pipelines; simple array interface.",
+     "weak_at": "Low-level; no PSF fitting; updates are infrequent (latest push 2025-02).",
+     "people_say": "A long photutils issue discussed adopting the SEP C library for photutils, showing it as the speed reference.",
+     "links": {
+      "repo": "https://github.com/sep-developers/sep"
+     },
+     "community_links": [
+      "https://github.com/astropy/photutils/issues/67"
+     ]
+    },
+    {
+     "name": "Source Extractor (SExtractor)",
+     "org": "Emmanuel Bertin / AstrOmatic",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "1996",
+     "status": "maintained",
+     "does": "The classic command-line program for building catalogues from astronomical images with background modelling, deblending and a star-galaxy classifier based on a small neural net.",
+     "good_at": "Decades of use and tuning knowledge; fast; configurable.",
+     "weak_at": "Config-file workflow; works best with its companions (SCAMP, SWarp).",
+     "people_say": "No community thread read; the repo remains maintained.",
+     "links": {
+      "repo": "https://github.com/astromatic/sextractor"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SourceXtractor++",
+     "org": "Euclid Consortium (astrorama)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "2017-09",
+     "status": "active",
+     "does": "Next-generation SExtractor built for Euclid, with model-fitting photometry across multiple images and Python-configured measurement.",
+     "good_at": "Model-fitting measurement across bands; scriptable in Python; actively developed.",
+     "weak_at": "Heavier than SExtractor; steeper learning curve.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/astrorama/SourceXtractorPlusPlus"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepDISC",
+     "org": "Merz et al. (community)",
+     "kind": "neural-model",
+     "params": "Detectron2-based detector (tens of millions)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-09",
+     "status": "maintained",
+     "does": "Detection, instance segmentation and classification of astronomical objects, including blended galaxies, using Detectron2 transformer or CNN backbones.",
+     "good_at": "Handles overlapping sources in a single pass; MIT licence.",
+     "weak_at": "Research code; needs training data from simulations or labelled images.",
+     "people_say": "A recent pull request added a DDLoader class that builds file path dictionaries and dataset annotations from a directory layout, with annotation support for HSC and DECAM data.",
+     "links": {
+      "repo": "https://github.com/grantmerz/deepdisc"
+     },
+     "community_links": [
+      "https://github.com/grantmerz/deepdisc/pull/61"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Lightkurve",
+     "org": "NASA / Kepler-TESS community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018-01",
+     "status": "active",
+     "does": "Python package to download, clean and analyse Kepler and TESS light curves: flattening, periodograms, folding, and basic transit searches.",
+     "good_at": "Friendly, well documented; the standard entry for exoplanet and variable-star analysis.",
+     "weak_at": "No built-in deep classifier; large downloads.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/lightkurve/lightkurve"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Box Least Squares and Lomb-Scargle (astropy.timeseries)",
+     "org": "Astropy project",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2013",
+     "status": "active",
+     "does": "Periodogram methods: Lomb-Scargle finds periodic variability in unevenly sampled light curves and Box Least Squares searches for transit-like dips.",
+     "good_at": "Fast, standard, no training; the base of transit detection pipelines.",
+     "weak_at": "Struggles with high noise and stellar variability; many false positives.",
+     "people_say": "No community thread read.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "light-curve (feature extraction package)",
+     "org": "Konstantin Malanchev and community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2019-08",
+     "status": "maintained",
+     "does": "Rust-backed Python package that computes dozens of standard time-series features from light curves for use in classifiers.",
+     "good_at": "Fast feature extraction suited to random-forest or boosting pipelines.",
+     "weak_at": "GPL-3.0; small community; features only.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/light-curve/light-curve"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ASTROMER",
+     "org": "ASTROMER science group (Donoso-Oliva et al.)",
+     "kind": "neural-model",
+     "params": "small (a few million or less)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "Transformer pretrained on millions of light curves to produce embeddings that can be fine-tuned for variable-star classification with few labels.",
+     "good_at": "Small pretrained encoder for sparse, irregular light curves; new weights (astromer2, ZTF variants) on the Hub.",
+     "weak_at": "Python library last updated 2023; training data is survey-specific.",
+     "people_say": "No community thread read.",
+     "links": {
+      "hf": "https://huggingface.co/light-curve/astromer2",
+      "repo": "https://github.com/astromer-science/python-library"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ALeRCE pipeline and Fink science modules",
+     "org": "ALeRCE broker (Chile); Fink broker (France)",
+     "kind": "library",
+     "params": "tree ensembles and small neural nets",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Fink science modules Apache-2.0; ALeRCE pipeline see repo",
+     "released": "2019-11",
+     "status": "active",
+     "does": "Open code of two alert brokers for survey alerts (ZTF, soon Rubin): light-curve feature extraction and classifiers for supernovae, variable stars and other transients.",
+     "good_at": "Real, production-grade classifier code that you can read and rerun on downloaded alerts.",
+     "weak_at": "Tied to broker infrastructure and schemas; classifiers may need survey-specific retraining.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/astrolabsoftware/fink-science",
+      "home": "https://github.com/alercebroker/pipeline"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AVOCADO",
+     "org": "Kyle Boone",
+     "kind": "library",
+     "params": "n/a (gradient-boosted trees on Gaussian-process features)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018-10",
+     "status": "stale",
+     "does": "Photometric classification of transients and variables using Gaussian-process light-curve features and boosted trees, built for the PLAsTiCC challenge.",
+     "good_at": "Reproducible classic ML pipeline for photometric classification.",
+     "weak_at": "Not updated since 2021; superseded by newer survey-specific tools.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/kboone/avocado"
+     },
+     "community_links": []
+    },
+    {
+     "name": "astrodash",
+     "org": "Daniel Muthukrishna",
+     "kind": "neural-model",
+     "params": "small CNN",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2016-12",
+     "status": "stale",
+     "does": "Deep-learning classifier for supernova spectra that gives type, age and redshift and runs in a web app or Python.",
+     "good_at": "Lightweight; spectral classification for supernova types.",
+     "weak_at": "Not updated since 2023; spectra rather than light curves.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/daniel-muthukrishna/astrodash"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/astropy",
+    "github.com/astrorama",
+    "alerce.science and fink-broker.org",
+    "r/Astronomy and r/AskAstronomy",
+    "Astropy discourse and the arXiv astro-ph.IM listing"
+   ],
+   "gap": "Few well-maintained open pretrained transient classifiers with documented licences; most pipelines are survey-specific and not packaged for local use."
+  },
+  {
+   "name": "Neural PDE surrogates and physics-informed models",
+   "does": "Learn a fast approximation of a physics simulation (fluid flow, heat, waves) from data or from the equations, so new cases can be predicted in milliseconds instead of running a full solver.",
+   "uses": [
+    "fast surrogates for fluid and heat simulation",
+    "solving a PDE with a physics-informed network",
+    "operator learning across parameters and boundary conditions",
+    "inverse problems and parameter estimation",
+    "pretrained PDE foundation models that fine-tune to new equations"
+   ],
+   "maturity": "research-only",
+   "state_of_play": "The standard approaches are Fourier neural operators (FNO) and relatives, DeepONet-style operator networks and physics-informed neural networks (PINNs). Libraries (neuraloperator, DeepXDE, NVIDIA PhysicsNeMo, NeuroMANCER) make them easy to try, and datasets and baselines such as PDEBench and The Well support comparison. Foundation-style models such as Poseidon (ETH Zurich) are pretrained on many PDEs and fine-tune to new ones, but are non-commercial. In practice classical solvers (finite element, finite difference, spectral) are still the reference, and neural surrogates are mostly a research and rapid-prototyping tool; PINNs in particular are known in the research literature to be tricky to train and to need careful loss weighting. Models are generally small, so memory is rarely the limit; training data generation is.",
+   "entries": [
+    {
+     "name": "neuraloperator (FNO, TFNO, UNO, GINO and more)",
+     "org": "Anandkumar Lab (Caltech) and NVIDIA / community",
+     "kind": "library",
+     "params": "from under 1M to tens of millions",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020-10",
+     "status": "active",
+     "does": "PyTorch library of neural operators including the Fourier Neural Operator, with training utilities, datasets and example scripts for Darcy flow, Navier-Stokes and more.",
+     "good_at": "Standard reference implementations; maintained; small models that train on one GPU.",
+     "weak_at": "Dataset downloads are large; 3D time-dependent problems are slow and memory-hungry.",
+     "people_say": "An early issue reported over 100 seconds per epoch for the 3D Navier-Stokes example on a 16 GB V100, much slower than expected; the community often asks about datasets and benchmark reproduction.",
+     "links": {
+      "repo": "https://github.com/neuraloperator/neuraloperator",
+      "home": "https://github.com/zongyi-li/fourier_neural_operator"
+     },
+     "community_links": [
+      "https://github.com/neuraloperator/neuraloperator/issues/57"
+     ]
+    },
+    {
+     "name": "DeepXDE (PINNs and DeepONet)",
+     "org": "Lu Lu and community (Yale)",
+     "kind": "library",
+     "params": "small MLPs (thousands to millions)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "LGPL-2.1",
+     "released": "2019-02",
+     "status": "active",
+     "does": "Library for physics-informed neural networks and operator learning with multiple backends (TensorFlow, PyTorch, JAX, Paddle), supporting PDEs, integro-differential equations and inverse problems.",
+     "good_at": "Broad coverage of PDE types and geometries; many examples; CPU is enough for small problems.",
+     "weak_at": "Boundary and geometry set-up is a frequent stumbling block; PINN training can be finicky.",
+     "people_say": "The most commented issues are people asking how to apply different boundary conditions on different parts of a geometry and how to fit general functions, pointing to boundary-condition set-up as the main friction.",
+     "links": {
+      "repo": "https://github.com/lululxvi/deepxde"
+     },
+     "community_links": [
+      "https://github.com/lululxvi/deepxde/issues/22",
+      "https://github.com/lululxvi/deepxde/issues/59"
+     ]
+    },
+    {
+     "name": "NVIDIA PhysicsNeMo (formerly Modulus)",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-01",
+     "status": "active",
+     "does": "Framework with ready-made neural operators (FNO and others), graph-network surrogates and training utilities for physics-ML; the older symbolic PINN package physicsnemo-sym is now archived.",
+     "good_at": "Tuned for NVIDIA GPUs; many reference examples; Apache licence.",
+     "weak_at": "NVIDIA-only; heavier than single-purpose libraries; the symbolic PINN add-on is archived.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/NVIDIA/physicsnemo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Poseidon (T, B, L)",
+     "org": "CAMLab, ETH Zurich",
+     "kind": "neural-model",
+     "params": "T 21M; B 158M; L 629M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC BY-NC 4.0 (non-commercial)",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "Pretrained foundation model for PDEs (scalable operator transformer) trained on many fluid-dynamics equations, then fine-tuned to new equations with little data.",
+     "good_at": "Pretrained start for new PDE problems; three sizes up to a size that fits a 16 GB GPU for fine-tuning.",
+     "weak_at": "Non-commercial licence; limited to the PDE families it saw; code not updated since 2025-04.",
+     "people_say": "A fine-tuning user reported that the best model checkpoints were deleted at the end of the run because of a bug in transformers 4.29.2, leaving no trace of the saved models.",
+     "links": {
+      "hf": "https://huggingface.co/camlab-ethz/Poseidon-B",
+      "repo": "https://github.com/camlab-ethz/poseidon"
+     },
+     "community_links": [
+      "https://github.com/camlab-ethz/poseidon/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Transolver",
+     "org": "Tsinghua University (THUML)",
+     "kind": "neural-model",
+     "params": "a few million to tens of millions",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "Transformer solver for PDEs on irregular meshes and general geometries that groups points into physics-aware slices to keep attention cheap.",
+     "good_at": "Handles unstructured meshes such as airfoils and car shapes; MIT licence.",
+     "weak_at": "Research code; large 3D cases need a big GPU.",
+     "people_say": "Users reproducing the results report that the paper's equations and the code do not line up, that the adaptive temperature in Transolver++ seems unstable, and that the benchmark output is hard to interpret. Some ask for released weight files.",
+     "links": {
+      "repo": "https://github.com/thuml/Transolver"
+     },
+     "community_links": [
+      "https://github.com/thuml/Transolver/issues/10",
+      "https://github.com/thuml/Transolver/issues/13",
+      "https://github.com/thuml/Transolver/issues/7",
+      "https://github.com/thuml/Transolver/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PDEBench",
+     "org": "University of Stuttgart / NEC and collaborators",
+     "kind": "library",
+     "params": "baseline models (FNO, U-Net, PINN)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "see repo (code and data terms differ)",
+     "released": "2022-06",
+     "status": "maintained",
+     "does": "Benchmark suite of PDE simulation datasets (Burgers, Navier-Stokes, Darcy and more) with baseline implementations for comparing surrogate models.",
+     "good_at": "Common datasets and baselines for fair comparison.",
+     "weak_at": "Large downloads; a benchmark, not a deployable model.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/pdebench/PDEBench"
+     },
+     "community_links": []
+    },
+    {
+     "name": "The Well (Polymathic AI)",
+     "org": "Polymathic AI and Flatiron Institute",
+     "kind": "library",
+     "params": "baseline FNO and U-Net models",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2024-12",
+     "status": "active",
+     "does": "A 15 TB collection of physics simulation datasets (fluids, plasma, astrophysics, biology) in one format with baseline models and a training library.",
+     "good_at": "Breadth of physics and a uniform loader; BSD-3 code.",
+     "weak_at": "Very large downloads (though subsets can be fetched); data not models.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/PolymathicAI/the_well"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NeuroMANCER",
+     "org": "Pacific Northwest National Laboratory",
+     "kind": "library",
+     "params": "small networks",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "see repo (BSD-style, no SPDX shown)",
+     "released": "2020-10",
+     "status": "active",
+     "does": "PyTorch framework for differentiable programming and physics-informed system identification, constrained optimisation and control.",
+     "good_at": "Mixes learning with constraints and control problems; examples for dynamical systems.",
+     "weak_at": "Niche; narrower community than DeepXDE.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/pnnl/neuromancer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Classical PDE solvers (FEniCSx, scikit-fem, SciPy and finite-difference code)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "FEniCSx LGPL-3.0; scikit-fem BSD-3-Clause; SciPy BSD-3-Clause",
+     "released": "2000",
+     "status": "active",
+     "does": "Finite element, finite difference and spectral solvers that compute PDE solutions directly with known error control; they generate training data for neural surrogates and remain the reference.",
+     "good_at": "Reliable, verifiable and often fast enough for single runs; no training data needed.",
+     "weak_at": "Each new geometry or parameter needs a new solve, which is what surrogates try to avoid.",
+     "people_say": "No community thread read; neural-surrogate papers use classical solvers as ground truth.",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/neuraloperator",
+    "github.com/lululxvi/deepxde",
+    "huggingface.co/camlab-ethz",
+    "github.com/PolymathicAI",
+    "r/MachineLearning (scientific ML threads)",
+    "arXiv physics.comp-ph and cs.LG"
+   ],
+   "gap": "Few pretrained PDE surrogates under permissive licences that a non-specialist can run on new problems; most releases are libraries and datasets, not ready-to-use models."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Neuroimaging MRI segmentation and registration",
+   "family": "Science, bio & medical",
+   "why": "Brain MRI tools (HD-BET, FastSurfer, SynthSeg, ANTsPyNet) and classical registration (ANTs, elastix, VoxelMorph) form a distinct workflow that does not fit general organ segmentation.",
+   "examples": [
+    "FastSurfer",
+    "SynthSeg",
+    "HD-BET",
+    "ANTsPyNet",
+    "VoxelMorph",
+    "elastix"
+   ]
+  },
+  {
+   "name": "Spike sorting and neural data analysis",
+   "family": "Science, bio & medical",
+   "why": "Electrophysiology tools (Kilosort, SpikeInterface, calcium imaging pipelines like Suite2p) are a sibling of EEG and pose tracking and are widely used in neuroscience labs.",
+   "examples": [
+    "Kilosort",
+    "SpikeInterface",
+    "Suite2p",
+    "CaImAn"
+   ]
+  },
+  {
+   "name": "Cell and object tracking in microscopy time-lapse",
+   "family": "Science, bio & medical",
+   "why": "Tracking and lineage tools (Trackastra, TrackMate, btrack) are separate from segmentation and restoration.",
+   "examples": [
+    "Trackastra",
+    "TrackMate",
+    "btrack"
+   ]
+  },
+  {
+   "name": "Whole-slide image pipelines and multiple-instance learning",
+   "family": "Science, bio & medical",
+   "why": "Slide processing toolkits (CLAM, TRIDENT, OpenSlide, kaiko eva) and MIL aggregators are a distinct layer on top of the pathology encoders.",
+   "examples": [
+    "CLAM",
+    "TRIDENT",
+    "OpenSlide",
+    "eva"
+   ]
+  },
+  {
+   "name": "Small medical vision-language and report-generation models",
+   "family": "Science, bio & medical",
+   "why": "Locally runnable VLMs for radiology, fundus and dermatology (Fundus-R1 GGUF, MedGemma-class models) form a growing, separate group from encoders and segmenters.",
+   "examples": [
+    "Fundus-R1 3B and 7B",
+    "MedGemma 4B",
+    "Lingshu"
+   ]
+  },
+  {
+   "name": "Animal behaviour analysis from keypoints",
+   "family": "Science, bio & medical",
+   "why": "Unsupervised and supervised behaviour classifiers (Keypoint-MoSeq, B-SOiD, SimBA, VAME) sit one layer above pose estimation and could be their own category.",
+   "examples": [
+    "Keypoint-MoSeq",
+    "B-SOiD",
+    "SimBA",
+    "VAME"
+   ]
+  },
+  {
+   "name": "Astronomical transient brokers and alert-stream classifiers",
+   "family": "Science, bio & medical",
+   "why": "ALeRCE, Fink, ANTARES and Lasair run classifiers on survey alert streams; a separate category would cover broker-specific models as Rubin comes online.",
+   "examples": [
+    "Fink",
+    "ALeRCE",
+    "ANTARES",
+    "Lasair"
+   ]
+  }
+ ]
+}

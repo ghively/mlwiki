@@ -1,0 +1,304 @@
+# E
+
+300 entries. [All letters](../INDEX.md) · [families](../README.md)
+
+- [E prover](../time-series-tabular-classic-ml/automated-theorem-provers-and-classical-proof-assistants-vampire-e-isa.md#e-prover) — Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)
+- [E-commerce and domain query-rewriters (Hub community fine-tunes)](../documents-text/query-rewriting.md#e-commerce-and-domain-query-rewriters-hub-community-fine-tunes) — Query rewriting
+- [E-RAFT](../vision/event-camera-neuromorphic-vision.md#e-raft) — Event-camera (neuromorphic) vision
+- [E2B (open-source sandbox infrastructure)](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#e2b-open-source-sandbox-infrastructure) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
+- [E2VID](../vision/event-camera-neuromorphic-vision.md#e2vid) — Event-camera (neuromorphic) vision
+- [e3nn](../neural-networks-and-graph-learning/graph-neural-network-libraries-and-toolkits.md#e3nn) — Graph neural network libraries and toolkits
+- [EAGLE (EAGLE-1, 2 and 3 reference code)](../runtimes-tooling-serving/speculative-decoding-drafter-training-toolkits-vllm-speculators-specfo.md#eagle-eagle-1-2-and-3-reference-code) — Speculative-decoding drafter training toolkits (vLLM speculators, SpecForge, AngelSlim)
+- [Eagle (speaker recognition) and Falcon (diarization)](../ecosystems-hubs-catalogs/picovoice-proprietary-voice-stack.md#eagle-speaker-recognition-and-falcon-diarization) — Picovoice (proprietary voice stack)
+- [Eagle 2.5 8B](../vision/small-vision-language-models-image-chat.md#eagle-25-8b) — Small vision-language models (image chat)
+- [EAGLE-3 drafters (SafeAILab reference, Red Hat speculators, AngelSlim, SpecForge)](../agents-safety/speculative-decoding-drafters.md#eagle-3-drafters-safeailab-reference-red-hat-speculators-angelslim-specforge) — Speculative-decoding drafters
+- [EAGLE-3 speculators (RedHatAI)](../how-people-use-them-app-level-categories/model-free-speculative-decoding-n-gram-drafting.md#eagle-3-speculators-redhatai) — Model-free speculative decoding (n-gram drafting)
+- [ealvaradob/bert-finetuned-phishing](../security-ops/phishing-url-detection.md#ealvaradobbert-finetuned-phishing) — Phishing URL detection
+- [Early HF zero-shot checkpoints (joeddav xlm-roberta-large-xnli, typeform distilbert-mnli, valhalla distilbart-mnli)](../documents-text/zero-shot-and-few-shot-text-classification.md#early-hf-zero-shot-checkpoints-joeddav-xlm-roberta-large-xnli-typeform-distilbert-mnli-valhalla-distilbart-mnli) — Zero-shot and few-shot text classification
+- [Earth2Studio](../geospatial-earth-observation/ml-weather-prediction.md#earth2studio) — ML weather prediction
+- [Earth2Studio](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#earth2studio) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
+- [EarthDial](../geospatial-earth-observation/remote-sensing-vision-language-models-geochat-earthdial-skysensegpt.md#earthdial) — Remote-sensing vision-language models (GeoChat, EarthDial, SkySenseGPT)
+- [Earthformer](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#earthformer) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
+- [EarthMind (4B)](../geospatial-earth-observation/remote-sensing-vision-language-models-geochat-earthdial-skysensegpt.md#earthmind-4b) — Remote-sensing vision-language models (GeoChat, EarthDial, SkySenseGPT)
+- [EASE (Enhanced AI Scoring Engine)](../long-tail-domains/automated-essay-and-short-answer-grading.md#ease-enhanced-ai-scoring-engine) — Automated essay and short-answer grading
+- [EASSE](../documents-text/text-generation-evaluation-metrics-rouge-bertscore-sari-easse-textstat.md#easse) — Text-generation evaluation metrics (ROUGE, BERTScore, SARI, EASSE, textstat)
+- [Easy Effects, NoiseTorch and noise-suppression-for-voice (RNNoise wrappers)](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#easy-effects-noisetorch-and-noise-suppression-for-voice-rnnoise-wrappers) — Speech enhancement, isolation and echo cancellation
+- [Easy Rules](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#easy-rules) — Rule engines and expert systems
+- [Easy Turn](../speech-audio/end-of-turn-turn-taking-detection.md#easy-turn) — End-of-turn (turn-taking) detection
+- [Easy Turn (backchannel state)](../speech-audio/backchannel-and-tone-detection.md#easy-turn-backchannel-state) — Backchannel and tone detection
+- [easy_handeye](../classic-cv-audio-signal-search-engines-pre-deep-learning/camera-calibration-and-fiducial-markers-opencv-calib-kalibr-apriltag-a.md#easy_handeye) — Camera calibration and fiducial markers (OpenCV calib, Kalibr, AprilTag, ArUco)
+- [EasyEdit (knowledge editing and EasyEdit2 steering)](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#easyedit-knowledge-editing-and-easyedit2-steering) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
+- [EasyNegative (textual inversion)](../ecosystems-hubs-catalogs/civitai.md#easynegative-textual-inversion) — Civitai
+- [EasyOCR](../documents-text/cpu-only-ocr.md#easyocr) — CPU-only OCR
+- [EasyOCR](../how-people-use-them-app-level-categories/classic-ocr-engines.md#easyocr) — Classic OCR engines
+- [EasyOCR](../vision/scene-text-detection-and-recognition.md#easyocr) — Scene text detection and recognition
+- [EasyOCR](../vision/licence-plate-recognition.md#easyocr) — Licence plate recognition
+- [EasyStar.js](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#easystarjs) — Pathfinding and classic game AI
+- [EasyVtuber](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#easyvtuber) — 2D puppet rigging (Live2D-style)
+- [Ebisu](../long-tail-domains/spaced-repetition-and-knowledge-tracing-fsrs-pykt.md#ebisu) — Spaced repetition and knowledge tracing (FSRS, pyKT)
+- [ebook2audiobook (E2A)](../long-tail-domains/ebook-to-audiobook.md#ebook2audiobook-e2a) — Ebook to audiobook
+- [ECAPA2](../speech-audio/speaker-verification-voiceprint.md#ecapa2) — Speaker verification (voiceprint)
+- [ECG-FM](../science-bio-medical/biosignals-sleep-ecg-ppg.md#ecg-fm) — Biosignals: sleep, ECG, PPG
+- [ECGFounder](../science-bio-medical/biosignals-sleep-ecg-ppg.md#ecgfounder) — Biosignals: sleep, ECG, PPG
+- [EchoMimic V2 / V3](../generation-video-music-sound/talking-head-video.md#echomimic-v2--v3) — Talking-head video
+- [EchoMimicV3 (1.3B)](../generation-image-3d-animation/portrait-animation.md#echomimicv3-13b) — Portrait animation
+- [Echoprint](../classic-cv-audio-signal-search-engines-pre-deep-learning/audio-fingerprinting.md#echoprint) — Audio fingerprinting
+- [ECMWF AIFS ENS v2](../geospatial-earth-observation/ml-weather-prediction.md#ecmwf-aifs-ens-v2) — ML weather prediction
+- [ECMWF AIFS Single v1.1](../geospatial-earth-observation/ml-weather-prediction.md#ecmwf-aifs-single-v11) — ML weather prediction
+- [ECMWF AIFS Single v2](../geospatial-earth-observation/ml-weather-prediction.md#ecmwf-aifs-single-v2) — ML weather prediction
+- [ECOD and COPOD](../time-series-tabular-classic-ml/classic-anomaly-detection-isolation-forest-lof.md#ecod-and-copod) — Classic anomaly detection (isolation forest, LOF)
+- [EconML](../time-series-tabular-classic-ml/causal-inference-and-uplift-modelling-econml-dowhy-causalml.md#econml) — Causal inference and uplift modelling (EconML, DoWhy, CausalML)
+- [ECOS](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#ecos) — Constraint, SAT and optimisation solvers
+- [EcoTaxa](../science-bio-medical/insect-and-marine-species-identification.md#ecotaxa) — Insect and marine species identification
+- [Edax](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#edax) — Game-tree search engines (chess, Go)
+- [EDGE](../generation-image-3d-animation/audio-driven-gesture-and-dance-generation.md#edge) — Audio-driven gesture and dance generation
+- [Edge Impulse](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#edge-impulse) — Keyword spotting on microcontrollers
+- [Edge Impulse (EON compiler and EON Tuner)](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#edge-impulse-eon-compiler-and-eon-tuner) — Microcontroller model compilers and quantisers
+- [Edge Impulse (motion classification)](../tiny-tinyml-on-device/human-activity-recognition-imu.md#edge-impulse-motion-classification) — Human activity recognition (IMU)
+- [Edge Impulse anomaly detection blocks](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#edge-impulse-anomaly-detection-blocks) — Machine sound anomaly on microcontrollers
+- [Edge Impulse FOMO](../vision/object-detection.md#edge-impulse-fomo) — Object detection
+- [Edge Impulse FOMO](../tiny-tinyml-on-device/person-detection-visual-wake-word.md#edge-impulse-fomo) — Person detection / visual wake word
+- [Edge Impulse for Linux (EIM runner, SDKs, GStreamer plugin)](../ecosystems-hubs-catalogs/edge-impulse.md#edge-impulse-for-linux-eim-runner-sdks-gstreamer-plugin) — Edge Impulse
+- [Edge Impulse inferencing SDK (C++)](../ecosystems-hubs-catalogs/edge-impulse.md#edge-impulse-inferencing-sdk-c) — Edge Impulse
+- [Edge Impulse Studio](../ecosystems-hubs-catalogs/edge-impulse.md#edge-impulse-studio) — Edge Impulse
+- [EdgeCoder-31M / Multilingual-61M](../retrieval-embeddings/text-embeddings.md#edgecoder-31m--multilingual-61m) — Text embeddings
+- [EdgeFace](../vision/face-recognition-and-clustering.md#edgeface) — Face recognition and clustering
+- [EdgeRazor (Qwen3-0.6B / 1.7B and MobileLLM-350M at 1.58-2.79 bit)](../tiny-tinyml-on-device/1-bit-ternary-llms.md#edgerazor-qwen3-06b--17b-and-mobilellm-350m-at-158-279-bit) — 1-bit / ternary LLMs
+- [EdgeTAM](../vision/video-object-segmentation-and-promptable-tracking.md#edgetam) — Video object segmentation and promptable tracking
+- [EdgeTAM](../vision/promptable-segmentation-cut-out-by-click-or-text.md#edgetam) — Promptable segmentation (cut out by click or text)
+- [EdgeTAM](../vision/person-re-identification-and-tracking.md#edgetam) — Person re-identification and tracking
+- [EdgeVox](../speech-audio/voice-agent-frameworks-and-pipeline-orchestration.md#edgevox) — Voice agent frameworks and pipeline orchestration
+- [EduKTM](../long-tail-domains/spaced-repetition-and-knowledge-tracing-fsrs-pykt.md#eduktm) — Spaced repetition and knowledge tracing (FSRS, pyKT)
+- [EECBS](../classic-cv-audio-signal-search-engines-pre-deep-learning/multi-agent-path-finding-and-crowd-avoidance-lacam-pibt-rvo2-orca.md#eecbs) — Multi-agent path finding and crowd avoidance (LaCAM, PIBT, RVO2/ORCA)
+- [EEGNet](../science-bio-medical/eeg-and-brain-computer-interface-models.md#eegnet) — EEG and brain-computer-interface models
+- [EEGPT](../science-bio-medical/eeg-and-brain-computer-interface-models.md#eegpt) — EEG and brain-computer-interface models
+- [EEGPT (Braindecode port)](../science-bio-medical/biosignals-sleep-ecg-ppg.md#eegpt-braindecode-port) — Biosignals: sleep, ECG, PPG
+- [EELBERT (dynamic embeddings)](../tiny-tinyml-on-device/hash-embeddings.md#eelbert-dynamic-embeddings) — Hash embeddings
+- [Efficient LoFTR](../vision/feature-matching.md#efficient-loftr) — Feature matching
+- [Efficient-Apriori](../time-series-tabular-classic-ml/association-rule-mining-and-frequent-patterns-apriori-fp-growth-mlxten.md#efficient-apriori) — Association rule mining and frequent patterns (Apriori, FP-Growth, mlxtend)
+- [efficient-splade (VI-BT-large doc + query)](../retrieval-embeddings/sparse-retrieval-encoders.md#efficient-splade-vi-bt-large-doc--query) — Sparse retrieval encoders
+- [EfficientAD](../vision/visual-anomaly-detection-for-industrial-inspection-anomalib-patchcore-.md#efficientad) — Visual anomaly detection for industrial inspection (Anomalib: PatchCore, PaDiM, EfficientAD, WinCLIP)
+- [EfficientAT](../tiny-tinyml-on-device/tiny-audio-event-tagging-and-denoise.md#efficientat) — Tiny audio event tagging and denoise
+- [EfficientAT (MobileNetV3 / DyMN)](../speech-audio/sound-event-tagging.md#efficientat-mobilenetv3--dymn) — Sound-event tagging
+- [EfficientDet-Lite / SSD-MobileNet (TensorFlow Lite)](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#efficientdet-lite--ssd-mobilenet-tensorflow-lite) — Tiny object detection (CPU/NPU)
+- [EfficientDet-Lite and SSD MobileNet (MediaPipe Object Detector)](../vision/object-detection.md#efficientdet-lite-and-ssd-mobilenet-mediapipe-object-detector) — Object detection
+- [EfficientLoFTR](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#efficientloftr) — Classic feature detection and image processing (OpenCV)
+- [EfficientNet and EfficientNetV2 (and EfficientNet-Lite)](../vision/image-classification.md#efficientnet-and-efficientnetv2-and-efficientnet-lite) — Image classification
+- [EfficientSAM](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#efficientsam) — Aerial building and feature segmentation
+- [EfficientSAM, EfficientTAM, EdgeSAM, SlimSAM, TinySAM and SAM-HQ](../vision/promptable-segmentation-cut-out-by-click-or-text.md#efficientsam-efficienttam-edgesam-slimsam-tinysam-and-sam-hq) — Promptable segmentation (cut out by click or text)
+- [EfficientSAM3 and SAM3-LiteText](../vision/promptable-segmentation-cut-out-by-click-or-text.md#efficientsam3-and-sam3-litetext) — Promptable segmentation (cut out by click or text)
+- [EfficientTAM](../vision/video-object-segmentation-and-promptable-tracking.md#efficienttam) — Video object segmentation and promptable tracking
+- [EfficientViT (B0-B3, L series)](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#efficientvit-b0-b3-l-series) — Tiny image backbones and zero-shot
+- [EfficientViT, RepViT, TinyViT, EdgeNeXt](../vision/image-classification.md#efficientvit-repvit-tinyvit-edgenext) — Image classification
+- [EfficientViT-Seg](../vision/semantic-and-panoptic-segmentation.md#efficientvit-seg) — Semantic and panoptic segmentation
+- [Effort](../security-ops/image-and-video-deepfake-detection.md#effort) — Image and video deepfake detection
+- [Egaroucid](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#egaroucid) — Game-tree search engines (chess, Go)
+- [egemma-pii-secrets](../security-ops/secret-detection-in-code-and-logs.md#egemma-pii-secrets) — Secret detection in code and logs
+- [EgoBlur](../vision/visual-anonymisation-and-redaction.md#egoblur) — Visual anonymisation and redaction
+- [EgoHand v1 and Cosmos-Reason2-2B](../ecosystems-hubs-catalogs/nvidia-ngc-riva-tao.md#egohand-v1-and-cosmos-reason2-2b) — NVIDIA NGC (Riva, TAO)
+- [Egret-1](../science-bio-medical/machine-learned-interatomic-potentials-and-md-engines.md#egret-1) — Machine-learned interatomic potentials and MD engines
+- [EigenPlaces](../geospatial-earth-observation/photo-geolocation-geoclip-streetclip.md#eigenplaces) — Photo geolocation (GeoCLIP, StreetCLIP)
+- [EigenPlaces](../vision/visual-place-recognition-and-loop-closure.md#eigenplaces) — Visual place recognition and loop closure
+- [einops](../neural-networks-and-graph-learning/neural-network-training-toolkits-lightning-flax-optax-einops.md#einops) — Neural network training toolkits (Lightning, Flax, Optax, einops)
+- [EKA-1](../mid-size-single-job-llms/long-context-specialists.md#eka-1) — Long-context specialists
+- [Elasticsearch](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#elasticsearch) — Classic keyword search ranking (BM25)
+- [Elasticsearch Learning to Rank plugin](../retrieval-embeddings/learning-to-rank-and-personalised-reranking.md#elasticsearch-learning-to-rank-plugin) — Learning-to-rank and personalised reranking
+- [ElBruno.ModelContextProtocol (MCPToolRouter)](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#elbrunomodelcontextprotocol-mcptoolrouter) — Tool and skill retrieval for agents
+- [ELECTRA (small, base, large) and MobileBERT](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#electra-small-base-large-and-mobilebert) — Multiple-choice and fill-mask (BERT-era tasks)
+- [electra-small-prompt-injection-v1](../agents-safety/prompt-injection-detection.md#electra-small-prompt-injection-v1) — Prompt-injection detection
+- [electra-small-prompt-injection-v1](../agents-safety/agent-defence-frameworks.md#electra-small-prompt-injection-v1) — Agent defence frameworks
+- [ELITE](../generation-image-3d-animation/3d-gaussian-head-and-body-avatars.md#elite) — 3D Gaussian head and body avatars
+- [Elkeid](../security-ops/host-intrusion-detection-and-file-integrity-monitoring-wazuh-ossec-fai.md#elkeid) — Host intrusion detection and file integrity monitoring (Wazuh, OSSEC, fail2ban, OpenSnitch)
+- [ELLA](../generation-image-3d-animation/prompt-enhancers-and-text-encoder-llms-for-image-and-video-generators.md#ella) — Prompt enhancers and text-encoder LLMs for image and video generators
+- [Elliot](../time-series-tabular-classic-ml/recommender-systems.md#elliot) — Recommender systems
+- [ELMFIRE](../geospatial-earth-observation/air-quality-wildfire-and-ocean-wave-forecasting.md#elmfire) — Air quality, wildfire and ocean-wave forecasting
+- [ElNeMeR Receipt-Forgery-Detector (ONNX)](../security-ops/image-forgery-localisation-and-tamper-detection-trufor-claim-photo-and.md#elnemer-receipt-forgery-detector-onnx) — Image forgery localisation and tamper detection (TruFor, claim-photo and receipt edit detection)
+- [EMA-VFI](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#ema-vfi) — 2D in-betweening (cartoon frame interpolation)
+- [EMAGE (PantoMatrix / character-policy)](../generation-image-3d-animation/audio-driven-gesture-and-dance-generation.md#emage-pantomatrix--character-policy) — Audio-driven gesture and dance generation
+- [Embedded Topic Model (ETM)](../time-series-tabular-classic-ml/topic-modelling.md#embedded-topic-model-etm) — Topic modelling
+- [Embedding Atlas](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#embedding-atlas) — Clustering and dimensionality reduction
+- [Embedding model plus logistic regression (linear probe)](../documents-text/zero-shot-and-few-shot-text-classification.md#embedding-model-plus-logistic-regression-linear-probe) — Zero-shot and few-shot text classification
+- [Embedding quantization in sentence-transformers (binary and int8)](../retrieval-embeddings/embedding-compression.md#embedding-quantization-in-sentence-transformers-binary-and-int8) — Embedding compression
+- [EmbeddingGemma 2](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#embeddinggemma-2) — Music and audio embeddings / similarity
+- [EmbeddingGemma 2 (full multimodal)](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#embeddinggemma-2-full-multimodal) — Multimodal embeddings (text + image + audio)
+- [EmbeddingGemma 2 (text-only 270M configuration)](../retrieval-embeddings/text-embeddings.md#embeddinggemma-2-text-only-270m-configuration) — Text embeddings
+- [EmbeddingGemma 300M](../tiny-tinyml-on-device/hash-embeddings.md#embeddinggemma-300m) — Hash embeddings
+- [embeddinggemma and Qwen3-VL-Embedding (Frigate semantic search)](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#embeddinggemma-and-qwen3-vl-embedding-frigate-semantic-search) — NVR / camera AI descriptions
+- [EmbeddingGemma Multimodal JEV (Indic)](../retrieval-embeddings/language-specific-retrieval-models.md#embeddinggemma-multimodal-jev-indic) — Language-specific retrieval models
+- [embeddinggemma-2](../ecosystems-hubs-catalogs/ollama-library.md#embeddinggemma-2) — Ollama library
+- [EmbeddingGemma-300m (v1)](../retrieval-embeddings/text-embeddings.md#embeddinggemma-300m-v1) — Text embeddings
+- [EmbeddingNandi (150M / 450M)](../retrieval-embeddings/text-embeddings.md#embeddingnandi-150m--450m) — Text embeddings
+- [Embeddings plus logistic regression or kNN](../agents-safety/decision-pick-one-of-n-encoders.md#embeddings-plus-logistic-regression-or-knn) — Decision / pick-one-of-N encoders
+- [EmbedRank (Swisscom)](../documents-text/keyword-and-keyphrase-extraction.md#embedrank-swisscom) — Keyword and keyphrase extraction
+- [EMBER (2018) and LightGBM baseline](../security-ops/malware-classification.md#ember-2018-and-lightgbm-baseline) — Malware classification
+- [EMBER2024 and thrember](../security-ops/malware-classification.md#ember2024-and-thrember) — Malware classification
+- [Embodied-R1 and Embodied-R1.5](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#embodied-r1-and-embodied-r15) — Embodied reasoning, drone and driving scene VLMs (RoboBrain, RynnBrain, UAV VLMs)
+- [emcee](../time-series-tabular-classic-ml/probabilistic-programming-and-bayesian-modelling-pymc-stan-numpyro.md#emcee) — Probabilistic programming and Bayesian modelling (PyMC, Stan, NumPyro)
+- [EMHASS](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#emhass) — Solar PV and home-energy forecasting
+- [EMHASS](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#emhass) — Home statistical sensors (Bayesian, filters)
+- [EMIT mineral mapping (emit-sds-l2b with Tetracorder)](../geospatial-earth-observation/hyperspectral-image-analysis-and-spectral-unmixing-including-mineral-m.md#emit-mineral-mapping-emit-sds-l2b-with-tetracorder) — Hyperspectral image analysis and spectral unmixing (including mineral mapping)
+- [EMIT-Data-Resources](../geospatial-earth-observation/hyperspectral-image-analysis-and-spectral-unmixing-including-mineral-m.md#emit-data-resources) — Hyperspectral image analysis and spectral unmixing (including mineral mapping)
+- [emlearn](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#emlearn) — Microcontroller model compilers and quantisers
+- [emlearn outlier detection on microcontrollers](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#emlearn-outlier-detection-on-microcontrollers) — Machine sound anomaly on microcontrollers
+- [EmotiEffLib (formerly HSEmotion)](../vision/facial-landmarks-blendshapes-expression-and-blink-detection.md#emotiefflib-formerly-hsemotion) — Facial landmarks, blendshapes, expression and blink detection
+- [emotion-english-distilroberta-base](../documents-text/sentiment-and-emotion-classification.md#emotion-english-distilroberta-base) — Sentiment and emotion classification
+- [emotion2vec plus (large, base, seed)](../speech-audio/speaker-traits-age-gender-emotion-from-voice.md#emotion2vec-plus-large-base-seed) — Speaker traits (age, gender, emotion from voice)
+- [emotion2vec+ (seed / base / large)](../speech-audio/rich-transcription-emotion-events-dialects.md#emotion2vec-seed--base--large) — Rich transcription (emotion, events, dialects)
+- [emotion2vec+ large](../ecosystems-hubs-catalogs/modelscope.md#emotion2vec-large) — ModelScope
+- [EMOVA (Qwen2.5-3B)](../speech-audio/small-omni-any-to-any-models-with-text-image-and-audio-in-and-speech-o.md#emova-qwen25-3b) — Small omni (any-to-any) models with text, image and audio in and speech out
+- [Empreinte (NILM for Home Assistant)](../geospatial-earth-observation/appliance-disaggregation-nilm.md#empreinte-nilm-for-home-assistant) — Appliance disaggregation (NILM)
+- [En Croissant](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#en-croissant) — Game-tree search engines (chess, Go)
+- [EnAmouur Qwen3.5-4B BetterNote v1 (French meeting notes)](../documents-text/summarization.md#enamouur-qwen35-4b-betternote-v1-french-meeting-notes) — Summarization
+- [EnCLAP](../speech-audio/audio-captioning.md#enclap) — Audio captioning
+- [EnCodec](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#encodec) — Neural audio codecs and vocoders
+- [End-to-end symbolic regression with transformers (E2E)](../time-series-tabular-classic-ml/symbolic-regression-and-equation-discovery-pysr-gplearn-pysindy.md#end-to-end-symbolic-regression-with-transformers-e2e) — Symbolic regression and equation discovery (PySR, gplearn, PySINDy)
+- [Endgame dga_predict](../security-ops/dga-and-malicious-domain-detection.md#endgame-dga_predict) — DGA and malicious-domain detection
+- [Energy and zero-crossing endpointing](../speech-audio/voice-activity-detection.md#energy-and-zero-crossing-endpointing) — Voice activity detection
+- [Energy-TSPulse](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#energy-tspulse) — Time-series anomaly, imputation and classification
+- [Enformer (PyTorch)](../science-bio-medical/dna-rna-and-genomic-language-models.md#enformer-pytorch) — DNA, RNA and genomic language models
+- [Engine-sound fault classification](../long-tail-domains/car-damage-and-vehicle-diagnostics.md#engine-sound-fault-classification) — Car damage and vehicle diagnostics
+- [enguard tiny-guard / small-guard / medium-guard](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#enguard-tiny-guard--small-guard--medium-guard) — Tiny jailbreak / guard classifiers
+- [ENHSP](../classic-cv-audio-signal-search-engines-pre-deep-learning/classical-ai-planning-pddl-planners-fast-downward.md#enhsp) — Classical AI planning (PDDL planners: Fast Downward)
+- [EnMAP-Box](../geospatial-earth-observation/hyperspectral-image-analysis-and-spectral-unmixing-including-mineral-m.md#enmap-box) — Hyperspectral image analysis and spectral unmixing (including mineral mapping)
+- [Ente on-device ML](../ecosystems-hubs-catalogs/self-hosted-suite-model-stores-immich-nextcloud-recognize-jellyfin-plu.md#ente-on-device-ml) — Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)
+- [eo-learn](../geospatial-earth-observation/land-cover-flood-and-change-detection-from-satellite-imagery.md#eo-learn) — Land cover, flood and change detection from satellite imagery
+- [EoH (Evolution of Heuristics)](../time-series-tabular-classic-ml/llm-driven-program-and-algorithm-evolution-openevolve-shinkaevolve-lla.md#eoh-evolution-of-heuristics) — LLM-driven program and algorithm evolution (OpenEvolve, ShinkaEvolve, LLaMEA)
+- [EoMT (Encoder-only Mask Transformer)](../vision/instance-segmentation-closed-set-real-time-yolo-seg-rtmdet-ins-mask-r-.md#eomt-encoder-only-mask-transformer) — Instance segmentation (closed-set, real-time: YOLO-seg, RTMDet-Ins, Mask R-CNN class)
+- [EoMT (Encoder-only Mask Transformer)](../vision/semantic-and-panoptic-segmentation.md#eomt-encoder-only-mask-transformer) — Semantic and panoptic segmentation
+- [EON Tuner](../ecosystems-hubs-catalogs/edge-impulse.md#eon-tuner) — Edge Impulse
+- [Epicenter Whispering](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#epicenter-whispering) — Desktop dictation apps
+- [Epitran](../documents-text/transliteration-romanisation-and-diacritic-restoration.md#epitran) — Transliteration, romanisation and diacritic restoration
+- [Epitran](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#epitran) — Grapheme-to-phoneme and phonemizers
+- [EPSS (Exploit Prediction Scoring System)](../security-ops/cve-severity-and-exploit-prediction.md#epss-exploit-prediction-scoring-system) — CVE severity and exploit prediction
+- [epub2tts-kokoro](../long-tail-domains/ebook-to-audiobook.md#epub2tts-kokoro) — Ebook to audiobook
+- [EquiBind](../science-bio-medical/molecular-docking-and-virtual-screening.md#equibind) — Molecular docking and virtual screening
+- [Equinox](../neural-networks-and-graph-learning/neural-network-training-toolkits-lightning-flax-optax-einops.md#equinox) — Neural network training toolkits (Lightning, Flax, Optax, einops)
+- [Era3D](../generation-image-3d-animation/multi-view-and-turnaround-image-generation-for-3d-pipelines.md#era3d) — Multi-view and turnaround image generation for 3D pipelines
+- [EraX-NSFW-V1.0](../vision/nsfw-image-detection.md#erax-nsfw-v10) — NSFW image detection
+- [ErisForge](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#erisforge) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
+- [ERNIE-Image / ERNIE-Image-Turbo](../generation-image-3d-animation/typography-and-visual-text-rendering-in-images-anytext-glyph-byt5.md#ernie-image--ernie-image-turbo) — Typography and visual text rendering in images (AnyText, Glyph-ByT5)
+- [ERNIE-Image / Turbo](../generation-image-3d-animation/text-to-image-general.md#ernie-image--turbo) — Text-to-image (general)
+- [ERNIE-Image Prompt Enhancer (Ministral 3B)](../generation-image-3d-animation/prompt-enhancers-and-text-encoder-llms-for-image-and-video-generators.md#ernie-image-prompt-enhancer-ministral-3b) — Prompt enhancers and text-encoder LLMs for image and video generators
+- [ERNIE-Image-Turbo](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#ernie-image-turbo) — Step-distillation LoRAs and few-step samplers (Lightning, Hyper-SD, DMD2, turbo LoRAs)
+- [Error level analysis, JPEG ghosts and copy-move matching](../security-ops/image-forgery-localisation-and-tamper-detection-trufor-claim-photo-and.md#error-level-analysis-jpeg-ghosts-and-copy-move-matching) — Image forgery localisation and tamper detection (TruFor, claim-photo and receipt edit detection)
+- [ESA SNAP (Sentinel-1 toolbox)](../geospatial-earth-observation/sar-imagery-analysis-and-ship-detection.md#esa-snap-sentinel-1-toolbox) — SAR imagery analysis and ship detection
+- [eScriptorium](../documents-text/handwriting-recognition.md#escriptorium) — Handwriting recognition
+- [ESM C (ESMC)](../science-bio-medical/protein-and-biomolecular-design.md#esm-c-esmc) — Protein and biomolecular design
+- [ESM Cambrian (ESMC) 300M and 600M](../science-bio-medical/protein-language-models.md#esm-cambrian-esmc-300m-and-600m) — Protein language models
+- [ESM++ (Synthyra, small and large)](../science-bio-medical/protein-language-models.md#esm-synthyra-small-and-large) — Protein language models
+- [ESM-2](../science-bio-medical/protein-and-biomolecular-design.md#esm-2) — Protein and biomolecular design
+- [ESM-2 (8M, 35M, 150M, 650M checkpoints)](../science-bio-medical/protein-language-models.md#esm-2-8m-35m-150m-650m-checkpoints) — Protein language models
+- [ESM3-open (esm3-sm-open-v1)](../science-bio-medical/protein-language-models.md#esm3-open-esm3-sm-open-v1) — Protein language models
+- [ESM3-open (small)](../science-bio-medical/protein-and-biomolecular-design.md#esm3-open-small) — Protein and biomolecular design
+- [ESMC-6B](../science-bio-medical/protein-language-models.md#esmc-6b) — Protein language models
+- [ESMFold (v1)](../science-bio-medical/protein-structure-and-complex-prediction.md#esmfold-v1) — Protein structure and complex prediction
+- [ESMFold v1](../science-bio-medical/protein-language-models.md#esmfold-v1) — Protein language models
+- [ESMFold2 / ESMFold2-Fast](../science-bio-medical/protein-structure-and-complex-prediction.md#esmfold2--esmfold2-fast) — Protein structure and complex prediction
+- [ESMFold2 and ESMFold2-Fast](../science-bio-medical/protein-language-models.md#esmfold2-and-esmfold2-fast) — Protein language models
+- [ESP-Detection and ESPDet-Pico (cat, dog, hand, pedestrian detectors)](../ecosystems-hubs-catalogs/espressif-esp-sr-esp-dl-esp-who.md#esp-detection-and-espdet-pico-cat-dog-hand-pedestrian-detectors) — Espressif ESP-SR / ESP-DL / ESP-WHO
+- [ESP-DL (deep learning inference library) and ESP-PPQ](../ecosystems-hubs-catalogs/espressif-esp-sr-esp-dl-esp-who.md#esp-dl-deep-learning-inference-library-and-esp-ppq) — Espressif ESP-SR / ESP-DL / ESP-WHO
+- [ESP-DL and ESP-PPQ](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#esp-dl-and-esp-ppq) — Microcontroller model compilers and quantisers
+- [ESP-DL and its model zoo](../ecosystems-hubs-catalogs/vendor-model-zoos-and-edge-device-catalogs.md#esp-dl-and-its-model-zoo) — Vendor model zoos and edge-device catalogs
+- [ESP-DL hand gesture, MobileNetV2 classifier, person re-identification and speaker verification models](../ecosystems-hubs-catalogs/espressif-esp-sr-esp-dl-esp-who.md#esp-dl-hand-gesture-mobilenetv2-classifier-person-re-identification-and-speaker-verification-models) — Espressif ESP-SR / ESP-DL / ESP-WHO
+- [ESP-DL HumanFaceDetect (MSR+MNP and ESPDet-Pico face)](../tiny-tinyml-on-device/face-detection-on-microcontrollers.md#esp-dl-humanfacedetect-msrmnp-and-espdet-pico-face) — Face detection on microcontrollers
+- [ESP-DL motion detection and colour detection (classical methods)](../ecosystems-hubs-catalogs/espressif-esp-sr-esp-dl-esp-who.md#esp-dl-motion-detection-and-colour-detection-classical-methods) — Espressif ESP-SR / ESP-DL / ESP-WHO
+- [ESP-DL YOLO11n and YOLO26 detection, pose and segmentation models](../ecosystems-hubs-catalogs/espressif-esp-sr-esp-dl-esp-who.md#esp-dl-yolo11n-and-yolo26-detection-pose-and-segmentation-models) — Espressif ESP-SR / ESP-DL / ESP-WHO
+- [ESP-NN, esp-tflite-micro and ESP-DSP](../ecosystems-hubs-catalogs/espressif-esp-sr-esp-dl-esp-who.md#esp-nn-esp-tflite-micro-and-esp-dsp) — Espressif ESP-SR / ESP-DL / ESP-WHO
+- [ESP-Skainet (voice assistant examples)](../ecosystems-hubs-catalogs/espressif-esp-sr-esp-dl-esp-who.md#esp-skainet-voice-assistant-examples) — Espressif ESP-SR / ESP-DL / ESP-WHO
+- [ESP-SR AFE and NSNet (Espressif)](../tiny-tinyml-on-device/tiny-audio-event-tagging-and-denoise.md#esp-sr-afe-and-nsnet-espressif) — Tiny audio event tagging and denoise
+- [ESP-SR audio front end (AFE)](../speech-audio/microphone-array-beamforming-and-sound-source-localisation.md#esp-sr-audio-front-end-afe) — Microphone-array beamforming and sound source localisation
+- [ESP-SR MultiNet](../tiny-tinyml-on-device/open-vocabulary-speech-recognition-on-microcontrollers.md#esp-sr-multinet) — Open-vocabulary speech recognition on microcontrollers
+- [ESP-SR MultiNet (Espressif)](../speech-audio/constrained-phrase-speech-recognition.md#esp-sr-multinet-espressif) — Constrained-phrase speech recognition
+- [ESP-SR MultiNet (offline speech commands)](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#esp-sr-multinet-offline-speech-commands) — Keyword spotting on microcontrollers
+- [ESP-SR speech recognition framework](../ecosystems-hubs-catalogs/espressif-esp-sr-esp-dl-esp-who.md#esp-sr-speech-recognition-framework) — Espressif ESP-SR / ESP-DL / ESP-WHO
+- [ESP-SR VADNet and AFE (Espressif)](../speech-audio/voice-activity-detection.md#esp-sr-vadnet-and-afe-espressif) — Voice activity detection
+- [ESP-SR WakeNet (Espressif)](../speech-audio/wake-word-detection.md#esp-sr-wakenet-espressif) — Wake word detection
+- [ESP-SR WakeNet (WakeNet9 / 9s / 9l / 10 / 10s)](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#esp-sr-wakenet-wakenet9--9s--9l--10--10s) — Keyword spotting on microcontrollers
+- [ESP-WHO (camera AI application framework)](../ecosystems-hubs-catalogs/espressif-esp-sr-esp-dl-esp-who.md#esp-who-camera-ai-application-framework) — Espressif ESP-SR / ESP-DL / ESP-WHO
+- [ESP32-CSI-Tool](../tiny-tinyml-on-device/wi-fi-csi-and-radio-sensing-presence-breathing-falls-claims-weakly-val.md#esp32-csi-tool) — Wi-Fi CSI and radio sensing (presence, breathing, falls; claims weakly validated)
+- [ESP32-LLM (llama2.c on ESP32-S3)](../tiny-tinyml-on-device/pico-story-models-10m.md#esp32-llm-llama2c-on-esp32-s3) — Pico story models (<10M)
+- [esp32-pie-asr (Kroko English, 2/4-bit)](../tiny-tinyml-on-device/open-vocabulary-speech-recognition-on-microcontrollers.md#esp32-pie-asr-kroko-english-24-bit) — Open-vocabulary speech recognition on microcontrollers
+- [ESP32-S3 BitNet LLM cluster](../tiny-tinyml-on-device/1-bit-ternary-llms.md#esp32-s3-bitnet-llm-cluster) — 1-bit / ternary LLMs
+- [Espaloma](../science-bio-medical/machine-learned-interatomic-potentials-and-md-engines.md#espaloma) — Machine-learned interatomic potentials and MD engines
+- [ESPDet-Pico (ESP-Detection)](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#espdet-pico-esp-detection) — Tiny object detection (CPU/NPU)
+- [eSpeak NG](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#espeak-ng) — Grapheme-to-phoneme and phonemizers
+- [eSpeak NG](../speech-audio/text-to-speech.md#espeak-ng) — Text-to-speech
+- [eSpeak NG](../tiny-tinyml-on-device/tiny-text-to-speech.md#espeak-ng) — Tiny text-to-speech
+- [eSpeak NG (synthesiser)](../speech-audio/classic-speech-synthesis.md#espeak-ng-synthesiser) — Classic speech synthesis
+- [ESPectre](../tiny-tinyml-on-device/wi-fi-csi-and-radio-sensing-presence-breathing-falls-claims-weakly-val.md#espectre) — Wi-Fi CSI and radio sensing (presence, breathing, falls; claims weakly validated)
+- [ESPHome LD2410 / LD2450 / LD2402 presence radar components](../tiny-tinyml-on-device/radar-gesture-and-presence-sensing.md#esphome-ld2410--ld2450--ld2402-presence-radar-components) — Radar gesture and presence sensing
+- [esphome_fp2_ng (Aqara FP2 on ESPHome)](../tiny-tinyml-on-device/radar-gesture-and-presence-sensing.md#esphome_fp2_ng-aqara-fp2-on-esphome) — Radar gesture and presence sensing
+- [ESPnet multi-talker Whisper (AMI) and Qwen3-ASR diarization fine-tunes](../speech-audio/joint-transcription-diarization.md#espnet-multi-talker-whisper-ami-and-qwen3-asr-diarization-fine-tunes) — Joint transcription + diarization
+- [ESPnet OpenBEATS-Large AudioCaptioner](../speech-audio/audio-captioning.md#espnet-openbeats-large-audiocaptioner) — Audio captioning
+- [ESPnet-Muskits](../speech-audio/singing-voice-synthesis.md#espnet-muskits) — Singing voice synthesis
+- [ESPresense](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#espresense) — Home statistical sensors (Bayesian, filters)
+- [Espressif esp-csi](../tiny-tinyml-on-device/wi-fi-csi-and-radio-sensing-presence-breathing-falls-claims-weakly-val.md#espressif-esp-csi) — Wi-Fi CSI and radio sensing (presence, breathing, falls; claims weakly validated)
+- [Espressif wake word customization and TTS-trained wake words](../ecosystems-hubs-catalogs/espressif-esp-sr-esp-dl-esp-who.md#espressif-wake-word-customization-and-tts-trained-wake-words) — Espressif ESP-SR / ESP-DL / ESP-WHO
+- [ESRGAN upscalers (4x-UltraSharp, Remacri, NMKD Superscale)](../ecosystems-hubs-catalogs/civitai.md#esrgan-upscalers-4x-ultrasharp-remacri-nmkd-superscale) — Civitai
+- [Essentia and librosa chroma tools](../long-tail-domains/chord-recognition.md#essentia-and-librosa-chroma-tools) — Chord recognition
+- [Essentia and MTG pretrained models (Discogs-EffNet, MAEST, MusiCNN)](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#essentia-and-mtg-pretrained-models-discogs-effnet-maest-musicnn) — Music and audio embeddings / similarity
+- [Essentia PredominantPitchMelodia](../speech-audio/pitch-f0-and-vocal-melody-tracking.md#essentia-predominantpitchmelodia) — Pitch (F0) and vocal melody tracking
+- [Essentia RhythmExtractor2013 and TempoCNN](../speech-audio/beat-tempo-and-downbeat-tracking.md#essentia-rhythmextractor2013-and-tempocnn) — Beat, tempo and downbeat tracking
+- [Essentia TensorFlow models (Discogs-EffNet, MTG-Jamendo, musicnn, TempoCNN)](../speech-audio/music-tagging-key-mood-and-genre-analysis.md#essentia-tensorflow-models-discogs-effnet-mtg-jamendo-musicnn-tempocnn) — Music tagging, key, mood and genre analysis
+- [Essentia.js](../speech-audio/music-tagging-key-mood-and-genre-analysis.md#essentiajs) — Music tagging, key, mood and genre analysis
+- [Estragon-9B](../mid-size-single-job-llms/engine-verified-language-coders.md#estragon-9b) — Engine-verified language coders
+- [ET-BERT](../security-ops/encrypted-traffic-classification-et-bert-netmamba-flowpic.md#et-bert) — Encrypted traffic classification (ET-BERT, NetMamba, FlowPic)
+- [ET-BERT](../security-ops/network-intrusion-detection-signatures-and-ml.md#et-bert) — Network intrusion detection (signatures and ML)
+- [ether0](../mid-size-single-job-llms/chemistry-llms.md#ether0) — Chemistry LLMs
+- [Ethereal](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#ethereal) — Game-tree search engines (chess, Go)
+- [ETS / Holt-Winters exponential smoothing](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#ets--holt-winters-exponential-smoothing) — Classic statistical forecasting (ARIMA, ETS, Theta)
+- [Ettin decoders (17M to 1B)](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#ettin-decoders-17m-to-1b) — Tiny language models (100-600M)
+- [Ettin encoders (17M to 1B)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#ettin-encoders-17m-to-1b) — Multiple-choice and fill-mask (BERT-era tasks)
+- [Ettin encoders (17M to 1B)](../documents-text/encoder-base-models.md#ettin-encoders-17m-to-1b) — Encoder base models
+- [ettin-reranker (17M / 32M / 68M / 150M / 400M / 1B)](../tiny-tinyml-on-device/tiny-rerankers.md#ettin-reranker-17m--32m--68m--150m--400m--1b) — Tiny rerankers
+- [ettin-reranker (17M / 32M / 68M / 150M)](../retrieval-embeddings/rerankers.md#ettin-reranker-17m--32m--68m--150m) — Rerankers
+- [Euclidean rhythm generators (Bjorklund algorithm; A-RYTH-MATIK)](../generation-video-music-sound/drum-pattern-generation.md#euclidean-rhythm-generators-bjorklund-algorithm-a-ryth-matik) — Drum pattern generation
+- [Euler-Legal-Embedding-V1](../mid-size-single-job-llms/legal-llms.md#euler-legal-embedding-v1) — Legal LLMs
+- [EuroBERT (210m, 610m, 2.1B)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#eurobert-210m-610m-21b) — Multiple-choice and fill-mask (BERT-era tasks)
+- [EuroBERT (210m, 610m, 2.1B)](../documents-text/encoder-base-models.md#eurobert-210m-610m-21b) — Encoder base models
+- [EuroEval mmBERT-small hallucination detectors](../agents-safety/hallucination-and-grounding-checks.md#euroeval-mmbert-small-hallucination-detectors) — Hallucination and grounding checks
+- [EuroLLM (1.7B and 9B Instruct)](../tiny-tinyml-on-device/on-device-translation.md#eurollm-17b-and-9b-instruct) — On-device translation
+- [EuroLLM-9B-Instruct](../documents-text/machine-translation.md#eurollm-9b-instruct) — Machine translation
+- [EuroLLM-9B-Instruct-2512 and 22B](../mid-size-single-job-llms/multilingual-small-chat.md#eurollm-9b-instruct-2512-and-22b) — Multilingual small chat
+- [EVA-CLIP / EVA02-CLIP](../vision/zero-shot-image-classification-and-image-search-clip.md#eva-clip--eva02-clip) — Zero-shot image classification and image search (CLIP)
+- [Eval harnesses that accept a local judge (prometheus-eval, DeepEval, Ragas, Inspect AI)](../agents-safety/judges-and-reward-models.md#eval-harnesses-that-accept-a-local-judge-prometheus-eval-deepeval-ragas-inspect-ai) — Judges and reward models
+- [EvalML](../time-series-tabular-classic-ml/automl.md#evalml) — AutoML
+- [Everything Presence One (ESPHome configs)](../tiny-tinyml-on-device/radar-gesture-and-presence-sensing.md#everything-presence-one-esphome-configs) — Radar gesture and presence sensing
+- [Evidently](../time-series-tabular-classic-ml/data-and-model-drift-monitoring-evidently-nannyml-alibi-detect-frouros.md#evidently) — Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)
+- [EVIE-4.5B / OmniEVIE-4B](../retrieval-embeddings/visual-document-retrieval.md#evie-45b--omnievie-4b) — Visual document retrieval
+- [Evo (v1)](../science-bio-medical/dna-rna-and-genomic-language-models.md#evo-v1) — DNA, RNA and genomic language models
+- [Evo 2](../science-bio-medical/dna-rna-and-genomic-language-models.md#evo-2) — DNA, RNA and genomic language models
+- [EvoCUA-32B-20260105 (UD-Q4_K_XL)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#evocua-32b-20260105-ud-q4_k_xl) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [EvoDiff](../science-bio-medical/protein-and-biomolecular-design.md#evodiff) — Protein and biomolecular design
+- [EvoJAX, scikit-optimize, GPyOpt and PySwarms](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#evojax-scikit-optimize-gpyopt-and-pyswarms) — Evolutionary and black-box optimisation
+- [EVOLAND sentinel2_superresolution](../geospatial-earth-observation/satellite-super-resolution-sen2sr-ldsr-s2.md#evoland-sentinel2_superresolution) — Satellite super-resolution (SEN2SR, LDSR-S2)
+- [Evolutionary model merging (Sakana) and mergekit](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#evolutionary-model-merging-sakana-and-mergekit) — Evolutionary and black-box optimisation
+- [evosax](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#evosax) — Evolutionary and black-box optimisation
+- [EvoTorch](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#evotorch) — Evolutionary and black-box optimisation
+- [EVREAL](../vision/event-camera-neuromorphic-vision.md#evreal) — Event-camera (neuromorphic) vision
+- [EXAONE 4.0.1 32B (Q4_K_M)](../mid-size-single-job-llms/multilingual-small-chat.md#exaone-401-32b-q4_k_m) — Multilingual small chat
+- [EXAONE Forecast for Finance 1.0](../mid-size-single-job-llms/finance-llms.md#exaone-forecast-for-finance-10) — Finance LLMs
+- [EXAONE Forecast for Finance 1.0](../time-series-tabular-classic-ml/financial-candlestick-models.md#exaone-forecast-for-finance-10) — Financial candlestick models
+- [EXAONE Tabular](../time-series-tabular-classic-ml/tabular-foundation-models.md#exaone-tabular) — Tabular foundation models
+- [EXAONE-3.5 (2.4B, 7.8B)](../mid-size-single-job-llms/multilingual-small-chat.md#exaone-35-24b-78b) — Multilingual small chat
+- [ExAvatar (Expressive Whole-Body 3D Gaussian Avatar)](../generation-image-3d-animation/3d-gaussian-head-and-body-avatars.md#exavatar-expressive-whole-body-3d-gaussian-avatar) — 3D Gaussian head and body avatars
+- [excel-formula-t5](../documents-text/text-to-regex-and-spreadsheet-formula-generation.md#excel-formula-t5) — Text-to-regex and spreadsheet formula generation
+- [Executable and rule verifiers (unit tests, exact match, regex, schema)](../agents-safety/answer-verifiers-and-process-reward-models-math-verify-general-verifie.md#executable-and-rule-verifiers-unit-tests-exact-match-regex-schema) — Answer verifiers and process reward models (Math-Verify, general-verifier, step-level PRMs)
+- [ExecuTorch](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#executorch) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
+- [ExecuTorch](../runtimes-tooling-serving/mobile-and-edge-llm-runtimes-with-npu-delegates-litert-lm-executorch-m.md#executorch) — Mobile and edge LLM runtimes with NPU delegates (LiteRT-LM, ExecuTorch, MLC, Cactus)
+- [ExecuTorch (microcontroller backends)](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#executorch-microcontroller-backends) — Microcontroller model compilers and quantisers
+- [EXIF GPS extraction (ExifLooter and ExifTool)](../geospatial-earth-observation/photo-geolocation-geoclip-streetclip.md#exif-gps-extraction-exiflooter-and-exiftool) — Photo geolocation (GeoCLIP, StreetCLIP)
+- [ExifTool](../security-ops/content-provenance-and-c2pa-credentials-for-audio-image-and-video-c2pa.md#exiftool) — Content provenance and C2PA credentials for audio, image and video (c2patool, c2pa-rs)
+- [ExifTool](../security-ops/file-type-identification.md#exiftool) — File type identification
+- [ExLlama cache quantisation](../runtimes-tooling-serving/kv-cache-compression-and-long-context-efficiency-kvpress-snapkv-stream.md#exllama-cache-quantisation) — KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)
+- [ExLlamaV3 and the EXL3 format](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#exllamav3-and-the-exl3-format) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
+- [Experta and PyKnow](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#experta-and-pyknow) — Rule engines and expert systems
+- [ExpyKit](../generation-image-3d-animation/motion-retargeting-and-skeleton-mapping.md#expykit) — Motion retargeting and skeleton mapping
+- [Extended Isolation Forest (eif)](../time-series-tabular-classic-ml/classic-anomaly-detection-isolation-forest-lof.md#extended-isolation-forest-eif) — Classic anomaly detection (isolation forest, LOF)
+- [Extractive and heuristic titling (first-line truncation, KeyBERT, YAKE, c-TF-IDF)](../documents-text/tiny-title-generation.md#extractive-and-heuristic-titling-first-line-truncation-keybert-yake-c-tf-idf) — Tiny title generation
+- [ExtraHop DGA training dataset](../security-ops/dga-and-malicious-domain-detection.md#extrahop-dga-training-dataset) — DGA and malicious-domain detection
+- [Eye Aspect Ratio (EAR) blink and drowsiness detection](../vision/facial-landmarks-blendshapes-expression-and-blink-detection.md#eye-aspect-ratio-ear-blink-and-drowsiness-detection) — Facial landmarks, blendshapes, expression and blink detection
+- [eyecite](../long-tail-domains/legal-text-models.md#eyecite) — Legal text models
+- [eyecite](../mid-size-single-job-llms/legal-llms.md#eyecite) — Legal LLMs
+- [EyeTrax](../long-tail-domains/gaze-tracking.md#eyetrax) — Gaze tracking
+- [EzAudio](../generation-video-music-sound/sound-effects-generation.md#ezaudio) — Sound effects generation

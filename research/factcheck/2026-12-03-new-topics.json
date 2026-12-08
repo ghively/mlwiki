@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-03",
+ "what": "new entries on graph neural networks, neural networks and causal tools",
+ "writer": "claude-sonnet-5-5, one free source per entry, no web search",
+ "judge": {
+  "model": "typesafe/jev-1.13",
+  "statements": 357,
+  "confirmed": 357,
+  "planted_false_claims_rejected": "8 of 8"
+ },
+ "spot_check": {
+  "by": "two reviewer agents, rubric in docs/spot-check-rubric.md",
+  "sampled": 20,
+  "of": 91,
+  "fine": 11,
+  "minor": 8,
+  "seriously_wrong": 1,
+  "limit": 1,
+  "result": "passed"
+ },
+ "serious": "micrograd shown as active: the date rule counted a README-only commit as development",
+ "after": "every fault the reviewers found was corrected in research/seeds/"
+}

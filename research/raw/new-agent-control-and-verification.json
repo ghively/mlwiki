@@ -1,0 +1,3686 @@
+{
+ "chunk": "new-agent-control-and-verification",
+ "family": "Agents & safety",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)",
+   "does": "Vision-language models that look at a screenshot and output the next click, keystroke or scroll (or just the pixel coordinates of a named element) so an agent can drive a browser, desktop or phone.",
+   "uses": [
+    "Local browser automation (fill forms, book, shop) without sending screenshots to a cloud API",
+    "Grounding: turn 'click the Save button' into screen coordinates for a bigger planner model",
+    "Mobile and Android UI testing and automation",
+    "Research on computer-use agents and RL for GUIs"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "This went from one-off research releases to a steady stream of open 2B to 9B agents in about a year: UI-TARS-1.5 (April 2025), Fara-7B (Oct 2025) then Fara1.5, Holo1.5 then Holo2 then Holo3.1, MAI-UI, UI-Venus 1.5 and 2, GUI-Owl 1.5. Almost all are fine-tunes of Qwen2.5-VL, Qwen3-VL or Qwen3.5 bases, so they run in llama.cpp, vLLM or MLX and community GGUFs appear within days. The split is between pure grounding models (give coordinates, need a planner) and full agents (plan and act); the newest families ship both. In practice people still struggle with the glue: image-count limits in servers, reasoning-parser settings that swallow tool calls, and agent harnesses that were written for one model's action format. Vendors recommend running these in a sandbox and none are reliable enough to leave unattended on a real desktop. Benchmark claims are vendor-reported and not comparable across families, so none are quoted here.",
+   "entries": [
+    {
+     "name": "Fara1.5 (4B and 9B)",
+     "org": "Microsoft Research",
+     "kind": "neural-model",
+     "params": "4.5B and 9.4B (a 27B sibling also exists but does not fit 16 GB)",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Browser-only computer-use agents that read screenshots (no DOM) and emit tool calls such as click, type, scroll, visit URL and web search, SFT'd from Qwen3.5 on synthetic verified trajectories. Trained to stop and ask before payments, sign-ins, sending messages or other irreversible steps.",
+     "good_at": "End-to-end web tasks from a plain-text goal; long context (262K) for many screenshots; the 'ask before irreversible action' behaviour; GGUFs available through bartowski and others.",
+     "weak_at": "Web browsers only, not general desktop apps; the card says to use it with Microsoft's own harness (Fara CLI or Magentic-UI) rather than a generic loop; not for sensitive data or high-risk domains per Microsoft.",
+     "people_say": "A GitHub issue on the Fara repo reports that llama.cpp's default --reasoning-format puts the whole output, tool_call included, into reasoning_content and leaves content empty, so OpenAI-compatible clients break until you pass --reasoning-format none. Others report running the 27B GGUF through Atomic Chat without Ollama or LM Studio.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/Fara1.5-9B",
+      "repo": "https://github.com/microsoft/fara",
+      "paper": "https://huggingface.co/papers/2606.20785",
+      "home": "https://github.com/microsoft/magentic-ui"
+     },
+     "community_links": [
+      "https://github.com/microsoft/fara/issues/82",
+      "https://github.com/microsoft/fara/issues/86"
+     ]
+    },
+    {
+     "name": "Fara-7B",
+     "org": "Microsoft Research",
+     "kind": "neural-model",
+     "params": "7B (8.3B with vision tower)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-10",
+     "status": "superseded",
+     "does": "Microsoft's first small computer-use model: Qwen2.5-VL-7B trained on about 145K synthetic web trajectories, predicting coordinate-grounded actions from screenshots alone.",
+     "good_at": "Short action sequences (Microsoft says it finishes tasks in far fewer steps than UI-TARS-1.5-7B); GGUF builds exist for LM Studio and Ollama.",
+     "weak_at": "Replaced by Fara1.5; web tasks only; Microsoft itself says it is not production-ready and should be sandboxed.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Coverage on release stressed that the licence allows commercial use but that the model is a research preview. The Hub has community GGUFs and 'uncensored' re-tunes, which shows local interest.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/Fara-7B",
+      "repo": "https://github.com/microsoft/fara",
+      "paper": "https://arxiv.org/abs/2511.19663",
+      "home": "https://www.microsoft.com/en-us/research/blog/fara-7b-an-efficient-agentic-model-for-computer-use/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Holo3.1 (0.8B, 4B, 9B)",
+     "org": "H Company",
+     "kind": "neural-model",
+     "params": "0.8B to 9B (a 35B-A3B MoE exists but does not fit 16 GB)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Qwen3.5-based vision-language agents for web, desktop and mobile with native function-calling so they plug into agent frameworks; H Company also publishes quantized checkpoints for local deployment.",
+     "good_at": "A genuinely tiny 0.8B variant for on-device grounding; Apache licence; one family covers planning, grounding and UI question answering.",
+     "weak_at": "Small sizes will miss on dense or unusual UIs; the model card's own numbers are vendor-reported; little independent field testing yet.",
+     "people_say": "The 35B-A3B GGUF has by far the most downloads in the family, so most local interest is in the MoE; I found no forum thread on the small sizes.",
+     "links": {
+      "hf": "https://huggingface.co/Hcompany/Holo-3.1-0.8B",
+      "home": "https://hub.hcompany.ai/quickstart"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Holo2-4B",
+     "org": "H Company",
+     "kind": "neural-model",
+     "params": "4.4B (Holo2 also has 8B, 30B-A3B, 235B-A22B)",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "maintained",
+     "does": "Navigation and computer-use VLM built on Qwen3-VL-4B-Thinking, successor to Holo1.5 for localisation and screen understanding.",
+     "good_at": "Small and permissively licensed; a good grounding backbone for a pipeline with a separate planner.",
+     "weak_at": "Superseded by Holo3.1 in H Company's own line-up; thinking-style output costs tokens.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Downloads are healthy for a niche model; no substantive forum threads found.",
+     "links": {
+      "hf": "https://huggingface.co/Hcompany/Holo2-4B",
+      "home": "https://lp.hcompany.ai/blog/holo2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Holo1.5 (3B, 7B)",
+     "org": "H Company",
+     "kind": "neural-model",
+     "params": "3.8B and 8.3B (72B variant is research-only)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 for 7B; 'other' (Qwen research licence) for 3B; 72B non-commercial",
+     "released": "2025-09",
+     "status": "superseded",
+     "does": "Qwen2.5-VL-based models focused on UI element localisation and UI question answering for web, desktop and mobile.",
+     "good_at": "Pure grounding: screenshot plus element description to click coordinates.",
+     "weak_at": "Licence differs by size, so check each checkpoint (sources conflicted on the 7B until the card was read); superseded by Holo2 and Holo3.1.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Press coverage and the Hub card disagree about licences, which is the main practical warning.",
+     "links": {
+      "hf": "https://huggingface.co/Hcompany/Holo1.5-7B",
+      "home": "https://lp.hcompany.ai/blog/holo-1-5",
+      "paper": "https://arxiv.org/pdf/2506.02865v1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "UI-TARS-1.5-7B",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "7B (8.3B with vision tower)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Qwen2.5-VL-based native GUI agent that sees screenshots and emits thought plus action text (click(start_box=...), type, scroll). The most downloaded open GUI agent, with GGUF and MLX conversions.",
+     "good_at": "Broad desktop, web and game UIs; huge ecosystem of quantizations and wrappers; clear action grammar.",
+     "weak_at": "Needs the UI-TARS action parser and prompt format; multi-image history trips servers with image limits; the 2B and older 7B SFT/DPO releases are weaker.",
+     "people_say": "Users of UI-TARS Desktop report the vLLM route failing with 400 errors and 'At most 1 image(s) may be provided in one request' when history screenshots are sent, and some say the model reports typing but nothing is typed.",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B",
+      "repo": "https://github.com/bytedance/UI-TARS-desktop"
+     },
+     "community_links": [
+      "https://github.com/bytedance/UI-TARS-desktop/issues/92"
+     ]
+    },
+    {
+     "name": "UI-TARS-2B-SFT and UI-TARS-7B-DPO (first generation)",
+     "org": "ByteDance",
+     "kind": "neural-model",
+     "params": "2B and 7B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "superseded",
+     "does": "The January 2025 UI-TARS release: Qwen2-VL-based GUI agents in 2B, 7B and 72B sizes; the 2B is the smallest well-known GUI agent with GGUFs.",
+     "good_at": "Fits small GPUs and even CPUs for experiments.",
+     "weak_at": "Weaker than 1.5; superseded by UI-TARS-1.5 and by newer 2B to 4B models from Holo, MAI-UI and UI-Venus.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Mostly seen as a baseline in later papers; community GGUFs by bartowski and others keep it in use for tinkering.",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance-Seed/UI-TARS-2B-SFT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "UI-TARS Desktop",
+     "org": "ByteDance",
+     "kind": "tool-app",
+     "params": "n/a (wrapper around UI-TARS models)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "stale",
+     "does": "Electron app that connects a UI-TARS model endpoint (local vLLM or a cloud endpoint) to your screen to run computer-use tasks. The GitHub repo is now archived.",
+     "good_at": "Easiest way to try UI-TARS on a real desktop; large user base (about 40k stars).",
+     "weak_at": "Archived; local-model setup is the common pain point; runs real mouse and keyboard, so it needs supervision.",
+     "people_say": "The most-discussed local issue is getting a locally served model to work at all (vLLM 400 errors).",
+     "links": {
+      "repo": "https://github.com/bytedance/UI-TARS-desktop"
+     },
+     "community_links": [
+      "https://github.com/bytedance/UI-TARS-desktop/issues/92"
+     ]
+    },
+    {
+     "name": "MAI-UI (2B and 8B)",
+     "org": "Tongyi-MAI (Alibaba)",
+     "kind": "neural-model",
+     "params": "2.1B and 8.8B (32B and 235B-A22B exist but are too large)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Foundation GUI agent family for grounding and mobile navigation, with a small end-device pair that can run on a phone-class budget in quantized form.",
+     "good_at": "Mobile (Android) navigation; good small sizes with Apache licence; GGUFs exist.",
+     "weak_at": "Mobile-first; desktop coverage less proven; all headline numbers are self-reported.",
+     "people_say": "Users ask for GGUF or Ollama builds, since the quick start assumes vLLM, and for an FP8 quantized release. One user reports poor results reproducing the 8B model's Android World performance with the provided prompt script.",
+     "links": {
+      "hf": "https://huggingface.co/Tongyi-MAI/MAI-UI-8B",
+      "repo": "https://github.com/Tongyi-MAI/MAI-UI",
+      "paper": "https://arxiv.org/pdf/2512.22047v1"
+     },
+     "community_links": [
+      "https://github.com/Tongyi-MAI/MAI-UI/issues/7",
+      "https://github.com/Tongyi-MAI/MAI-UI/issues/2",
+      "https://github.com/Tongyi-MAI/MAI-UI/issues/37"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "UI-Venus-2-9B",
+     "org": "inclusionAI (Ant Group)",
+     "kind": "neural-model",
+     "params": "9B (from Qwen3.5-9B)",
+     "footprint_gb": 7,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Licence not shown in Hub metadata; check repo",
+     "released": "2026-08",
+     "status": "active",
+     "does": "General foundation GUI agent for mobile, web and desktop with a closed observe-reason-act loop, trained on a large pool of mobile apps and web domains. The card reports lower attack success on harmful-action tests than its Qwen3.5-9B base.",
+     "good_at": "One model across phone, browser and desktop; a bartowski GGUF exists; explicit safety evaluation on risky actions.",
+     "weak_at": "Card says the serving recipe was not canary-validated and to pin a vLLM version; licence not stated in metadata.",
+     "people_say": "Users report that the UI-Venus Navi-7B produces less stable action formatting than the 72B version, and that offline AndroidControl scores fall short of the paper. One asks whether the action space covers desktop actions such as double-click and hotkeys, since it looks mobile-focused.",
+     "links": {
+      "hf": "https://huggingface.co/inclusionAI/UI-Venus-2-9B",
+      "repo": "https://github.com/inclusionAI/UI-Venus",
+      "paper": "https://arxiv.org/abs/2609.00028"
+     },
+     "community_links": [
+      "https://github.com/inclusionAI/UI-Venus/issues/17",
+      "https://github.com/inclusionAI/UI-Venus/issues/9",
+      "https://github.com/inclusionAI/UI-Venus/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "UI-Venus 1.5 (2B, 8B) and UI-Venus-Ground/Navi 7B",
+     "org": "inclusionAI (Ant Group)",
+     "kind": "neural-model",
+     "params": "2.4B and 8.8B (30B-A3B also exists); older 7B and 72B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "maintained",
+     "does": "Unified end-to-end GUI agent built by merging grounding, web and mobile specialists; the older UI-Venus 1.0 Ground/Navi models used GRPO reinforcement learning on Qwen2.5-VL.",
+     "good_at": "Strong small dense sizes with Apache licence; good grounding specialisation.",
+     "weak_at": "Superseded by UI-Venus-2 for the largest sizes; 1.0 models are older.",
+     "people_say": "Users report that the UI-Venus Navi-7B produces less stable action formatting than the 72B version, and that offline AndroidControl scores fall short of the paper. One asks whether the action space covers desktop actions such as double-click and hotkeys, since it looks mobile-focused.",
+     "links": {
+      "hf": "https://huggingface.co/inclusionAI/UI-Venus-1.5-8B",
+      "repo": "https://github.com/inclusionAI/UI-Venus",
+      "paper": "https://arxiv.org/html/2602.09082"
+     },
+     "community_links": [
+      "https://github.com/inclusionAI/UI-Venus/issues/17",
+      "https://github.com/inclusionAI/UI-Venus/issues/9",
+      "https://github.com/inclusionAI/UI-Venus/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GUI-Owl 1.5 (2B, 4B, 8B, Instruct and Think)",
+     "org": "mPLUG",
+     "kind": "neural-model",
+     "params": "2.1B to 8.8B (32B also exists)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Open GUI-agent family with Instruct and Think variants; the 8B Instruct is the most downloaded GUI agent on the Hub after UI-TARS-1.5.",
+     "good_at": "MIT licence; many sizes; GGUFs from mradermacher.",
+     "weak_at": "Limited public write-ups of failure modes; Think variants spend many tokens.",
+     "people_say": "The download count (about 190k for the 8B) shows it is widely pulled, but I found no practitioner threads.",
+     "links": {
+      "hf": "https://huggingface.co/mPLUG/GUI-Owl-1.5-8B-Instruct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenCUA-7B",
+     "org": "XLANG Lab (HKU)",
+     "kind": "neural-model",
+     "params": "7B (8.3B with vision tower)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Open computer-use foundation model trained on the AgentNet human-demonstration dataset, with its own data-collection tool; 32B and 72B siblings exist.",
+     "good_at": "Cross-OS desktop tasks; fully open data and training recipe.",
+     "weak_at": "Older than the 2026 families; slower community tooling than UI-TARS.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Mostly discussed in papers and as an open-recipe reference.",
+     "links": {
+      "hf": "https://huggingface.co/xlangai/OpenCUA-7B"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-04"
+    },
+    {
+     "name": "GUI-Actor (2B verifier, 3B and 7B)",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "2B to 7B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Grounding models that attend to the target region instead of writing coordinates as text, plus a small 2B verifier that checks candidate click points.",
+     "good_at": "Very small grounding verifier you can bolt onto another agent; MIT.",
+     "weak_at": "Grounding only, no planning; fewer GGUF builds.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Little discussion beyond the paper and Hub.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/GUI-Actor-3B-Qwen2.5-VL"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-04"
+    },
+    {
+     "name": "Phi-Ground",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "about 4B (Phi-3.5-vision base)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Family of GUI grounding models intended to be paired with a separate planner; Phi-Ground-Any is a later variant.",
+     "good_at": "Pairing a planner LLM with a small grounder.",
+     "weak_at": "Grounding only; needs the Microsoft inference recipe.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Little public discussion.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/Phi-Ground"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ShowUI-2B",
+     "org": "Show Lab (NUS)",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "Early vision-language-action model for GUI that cuts screenshot tokens by skipping redundant patches; Qwen2-VL-2B base.",
+     "good_at": "Light enough for small GPUs; widely cited.",
+     "weak_at": "Older base model; newer 2B agents beat it.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Still has the highest like count of the small research GUI models (about 280), a sign of how many people tried it.",
+     "links": {
+      "hf": "https://huggingface.co/showlab/ShowUI-2B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "UGround-V1 (2B, 7B)",
+     "org": "OSU NLP Group",
+     "kind": "neural-model",
+     "params": "2.2B and 7B (72B exists)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "stale",
+     "does": "Universal visual grounding for GUI agents, trained on a large synthetic set; built for the 'SeeAct-V' style where a planner LLM names an element and UGround finds it.",
+     "good_at": "Planner plus grounder designs; GGUFs exist.",
+     "weak_at": "Grounding only; superseded in accuracy by 2025-26 releases.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Mostly used as a baseline.",
+     "links": {
+      "hf": "https://huggingface.co/osunlp/UGround-V1-2B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OmniParser V2",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "small detector plus caption model (Florence-2 class)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Hub repo MIT; GitHub repo CC-BY-4.0; check per-component licences",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "A screen parser rather than an agent: an icon/region detector plus a captioner that turns a screenshot into a list of labelled clickable elements for a text-only LLM to choose from.",
+     "good_at": "Lets a plain text LLM drive a GUI; light enough for CPU or small GPUs; very popular (over 1,000 Hub likes).",
+     "weak_at": "Adds latency and an extra pipeline stage; element labels can be wrong on unusual UIs.",
+     "people_say": "Setup reports are common: users hit a 'Windows host is not responding' validation error, a stuck omnibox VM, and a Florence-2 startup failure on Windows. A pull request fixes PaddleOCR 2.9+ argument breakage and pins Transformers for Florence-2.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/OmniParser-v2.0",
+      "repo": "https://github.com/microsoft/OmniParser"
+     },
+     "community_links": [
+      "https://github.com/microsoft/OmniParser/issues/156",
+      "https://github.com/microsoft/OmniParser/issues/258",
+      "https://github.com/microsoft/OmniParser/pull/349"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CogAgent-9B (20241220)",
+     "org": "Zhipu AI (zai-org)",
+     "kind": "neural-model",
+     "params": "9B language plus vision (13.9B total)",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Custom 'other' licence (check)",
+     "released": "2024-12",
+     "status": "superseded",
+     "does": "Earlier GLM-4V-based GUI agent that outputs actions and grounded coordinates.",
+     "good_at": "Historical reference point.",
+     "weak_at": "Bigger and weaker than the 2025-26 families.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Seen mainly in older comparison tables.",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/cogagent-9b-20241220"
+     },
+     "community_links": []
+    },
+    {
+     "name": "browser-use",
+     "org": "browser-use",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-10",
+     "status": "active",
+     "does": "Python library that gives an LLM a browser (DOM plus screenshots) through Playwright so it can perform web tasks; works with local OpenAI-compatible servers.",
+     "good_at": "A harness for experimenting with Fara, Qwen-VL and similar models for web tasks.",
+     "weak_at": "Quality depends heavily on the model's tool-call reliability; very fast-moving API.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: One of the most-starred agent projects on GitHub (over 120k), but I did not read specific threads about local small models.",
+     "links": {
+      "repo": "https://github.com/browser-use/browser-use"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Hugging Face orgs: microsoft, Hcompany, inclusionAI, Tongyi-MAI, ByteDance-Seed, mPLUG, xlangai",
+    "r/LocalLLaMA",
+    "github.com/microsoft/fara and microsoft/magentic-ui issues",
+    "OSWorld and ScreenSpot benchmark pages",
+    "mradermacher, bartowski and Mungert for GGUF conversions"
+   ],
+   "gap": "Nothing under 16 GB is reliable for unattended general desktop use; best-in-class results still come from 27B-and-up or cloud models. Few open models are trained against prompt-injection through on-screen content, and tooling that pairs a small agent with a policy or monitor layer is still ad hoc."
+  },
+  {
+   "name": "Agent action monitors and trajectory critics (LlamaFirewall AlignmentCheck, OpenHands critic, AgentDoG)",
+   "does": "Models and rule systems that read an agent's full trajectory (messages, reasoning, tool calls and results), or its next proposed action, and judge whether it is safe, aligned with the user's goal, or likely to succeed.",
+   "uses": [
+    "Block or ask for confirmation before a risky tool call",
+    "Detect goal hijacking after an indirect prompt injection",
+    "Rank or filter agent attempts at coding tasks by predicted success",
+    "Audit logged agent runs offline for unsafe behaviour"
+   ],
+   "maturity": "early",
+   "state_of_play": "Single-message guards (prompt-injection and content classifiers) are well covered elsewhere; monitors that understand multi-step trajectories are newer. Open options now include Shanghai AI Lab's AgentDoG family (0.8B to 9B guards that read a whole trajectory or just the next action), the OpenHands 4B critic that predicts rubric features and task success from a coding trajectory, and Meta's LlamaFirewall AlignmentCheck, which audits an agent's reasoning with a prompted LLM. Most releases are weeks or months old and have few independent field reports. The hard problems are long inputs (trajectories overflow small-model windows), false positives that stall legitimate work, and adaptive attackers. Practitioners often combine a deterministic policy layer with one of these as a second opinion.",
+   "entries": [
+    {
+     "name": "AgentDoG2-Jev (0.8B, 2B, 4B on Qwen3.5; 8B on Llama-3.1)",
+     "org": "Shanghai AI Laboratory (AI45)",
+     "kind": "neural-model",
+     "params": "0.75B to 8B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A single-forward-pass binary safety guard that reads a complete agent trajectory and returns safe or unsafe in one decision field, meant for cheap, fast screening of long-horizon runs.",
+     "good_at": "Tiny sizes (0.8B and 2B) that can run beside an agent; trained against a taxonomy of 18 risk sources and 21 failure modes covering things like covert goal manipulation and authority violations.",
+     "weak_at": "Brand-new (Nov 2026), little independent testing; trajectories longer than the window need truncation; a binary label gives no explanation (use the fine-grained variant for that).",
+     "people_say": "Early GitHub questions ask how the input format handles multi-turn trajectories, parallel tool calls and missing thoughts, and how the agent SFT dataset is built.",
+     "links": {
+      "hf": "https://huggingface.co/AI45Research/AgentDoG-Jev-Qwen3.5-4B",
+      "repo": "https://github.com/AI45Lab/AgentDoG",
+      "home": "https://ai45lab.github.io/AgentDoG/v2/"
+     },
+     "community_links": [
+      "https://github.com/AI45Lab/AgentDoG/issues/1",
+      "https://github.com/AI45Lab/AgentDoG/issues/15"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AgentDoG2-Jev-FG (0.8B, 2B, 4B; 8B Llama)",
+     "org": "Shanghai AI Laboratory (AI45)",
+     "kind": "neural-model",
+     "params": "0.75B to 8B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Fine-grained sibling of Jev that also names the risk source, failure mode and harm category, for triage and reporting rather than just blocking.",
+     "good_at": "Diagnosis labels you can route on; same tiny footprints.",
+     "weak_at": "Slightly more output to parse; same newness caveats.",
+     "people_say": "Early GitHub questions ask how the input format handles multi-turn trajectories, parallel tool calls and missing thoughts, and how the agent SFT dataset is built.",
+     "links": {
+      "hf": "https://huggingface.co/AI45Research/AgentDoG-Jev-FG-Qwen3.5-0.8B",
+      "repo": "https://github.com/AI45Lab/AgentDoG"
+     },
+     "community_links": [
+      "https://github.com/AI45Lab/AgentDoG/issues/1",
+      "https://github.com/AI45Lab/AgentDoG/issues/15"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AgentDoG-Step (4B and 9B on Qwen3.5; 8B Llama-3.1)",
+     "org": "Shanghai AI Laboratory (AI45)",
+     "kind": "neural-model",
+     "params": "4B to 9.6B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A pre-execution guard that evaluates the agent's next action before it runs, so it can sit in the tool-call path as an interceptor; the authors pair it with a runtime-intervention loop they call SafeRSI.",
+     "good_at": "Stops a bad step before it happens rather than flagging it afterwards.",
+     "weak_at": "Adds a model call per step; 9B needs a real GPU or a quantized build.",
+     "people_say": "Early GitHub questions ask how the input format handles multi-turn trajectories, parallel tool calls and missing thoughts, and how the agent SFT dataset is built.",
+     "links": {
+      "hf": "https://huggingface.co/AI45Research/AgentDoG-Step-Qwen3.5-9B",
+      "repo": "https://github.com/AI45Lab/AgentDoG"
+     },
+     "community_links": [
+      "https://github.com/AI45Lab/AgentDoG/issues/1",
+      "https://github.com/AI45Lab/AgentDoG/issues/15"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenHands Critic 4B v1.0",
+     "org": "OpenHands (All Hands AI)",
+     "kind": "neural-model",
+     "params": "4B (Qwen3-4B)",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-03",
+     "status": "active",
+     "does": "A multi-label classifier over a coding-agent trajectory that predicts 25 behavioural rubric features plus a success score; served through vLLM's classification API and wired into the OpenHands SDK and CLI.",
+     "good_at": "Ranking or filtering several attempts at a software task; context up to 256K tokens; trained on sparse real-world outcomes.",
+     "weak_at": "An April 2025 experimental 32B critic preceded it but is too large for 16 GB. Built for OpenHands-style trajectories and rubrics; classification head means you need vLLM's classify task, not a plain chat endpoint.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Hub likes are low (about 10) and I found no practitioner threads; the paper (Wang, Chen, Ji, Neubig) is the main source.",
+     "links": {
+      "hf": "https://huggingface.co/OpenHands/openhands-critic-4b-v1.0",
+      "paper": "https://arxiv.org/abs/2603.03800",
+      "repo": "https://github.com/OpenHands/software-agent-sdk"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LlamaFirewall AlignmentCheck",
+     "org": "Meta (PurpleLlama)",
+     "kind": "library",
+     "params": "uses a prompted LLM plus an 86M PromptGuard 2 model",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (LlamaFirewall subdirectory)",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A chain-of-thought auditing scanner that feeds an agent's reasoning and actions to an LLM with few-shot prompts to detect goal hijacking and indirect prompt injection; part of the LlamaFirewall stack with PromptGuard 2 and CodeShield.",
+     "good_at": "Catches subtle misalignment that single-message filters miss; works with any agent that exposes its trace.",
+     "weak_at": "The README sets up AlignmentCheck with a Together API key, so using a local model needs extra wiring; quality depends on the auditing LLM; adds a model call per step.",
+     "people_say": "I found no independent field reports; the README itself frames it as a layered defence.",
+     "links": {
+      "repo": "https://github.com/meta-llama/PurpleLlama",
+      "paper": "https://arxiv.org/abs/2505.03574"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Invariant Guardrails",
+     "org": "Invariant Labs",
+     "kind": "library",
+     "params": "n/a (rule engine; optional model calls)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "A rule language and runtime for matching patterns over agent traces (tool-call sequences, data flows, content checks) so unsafe step combinations are blocked deterministically.",
+     "good_at": "Cheap, explainable rules over whole traces instead of an opaque classifier.",
+     "weak_at": "Rules must be written by hand; quiet repository since January 2026.",
+     "people_say": "No community threads read.",
+     "links": {
+      "repo": "https://github.com/invariantlabs-ai/invariant"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Prompted small LLM as step monitor (Qwen3.5 4B to 9B, Gemma 4, gpt-oss-safeguard-20b, Granite Guardian)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "4B to 20B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "varies (mostly Apache-2.0)",
+     "released": "2025",
+     "status": "active",
+     "does": "A pattern rather than a product: give a small general or safety-tuned model the policy and the trajectory so far and ask for allow, ask or block. It can run in the same stack as the worker model.",
+     "good_at": "Fully controllable policy text; no new model to train.",
+     "weak_at": "Slower and less consistent than trained guards; can be fooled by the same injection it is watching.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Practitioners treat it as a second opinion behind deterministic rules, not as the only control.",
+     "links": {},
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Rule and hook monitors over tool calls (regex, allowlists, pre-tool-use hooks)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "n/a",
+     "released": "2024",
+     "status": "active",
+     "does": "The no-ML baseline: inspect each tool call with allowlists, regex or parsers and ask the user or deny.",
+     "good_at": "Predictable, fast and auditable.",
+     "weak_at": "Brittle against indirect or obfuscated actions; needs maintenance.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Consistently recommended as the first layer before adding a classifier.",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/AI45Research",
+    "github.com/AI45Lab/AgentDoG",
+    "github.com/OpenHands/software-agent-sdk",
+    "github.com/meta-llama/PurpleLlama",
+    "r/LocalLLaMA and r/netsec for agent-security write-ups"
+   ],
+   "gap": "No mature open model watches a long coding or computer-use session end to end on a small budget with independently reproduced false-positive rates. Most trajectory guards were released within the last few months and are untested outside their own benchmarks."
+  },
+  {
+   "name": "Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)",
+   "does": "Methods that steer or restrict token choice during generation so the model emits valid JSON, matches a grammar or regex, avoids banned phrases, or repeats itself less.",
+   "uses": [
+    "Reliable JSON or tool-call arguments from small local models",
+    "Force one of N choices for classification or routing",
+    "Reduce repetition and 'slop' phrases in creative writing",
+    "Grammar-bound outputs such as SQL, config files or domain languages"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Grammar-constrained decoding is a standard feature: llama.cpp has had GBNF and JSON-schema grammars for years and has added the LLGuidance engine as an option, while vLLM and SGLang ship XGrammar, Outlines or LLGuidance backends. The Rust cores (outlines-core, XGrammar, llguidance) made mask computation fast enough that overhead is small for ordinary schemas. Known weak spots are pathological schemas (nested lists with length constraints, big enums) that can stall batched servers, and subtle integration bugs between grammars, tokenizers and reasoning or chat-template parsers. On the creative side, DRY (anti-repetition) and XTC (exclude top choices) from the same author landed in llama.cpp in October 2024 and are standard in KoboldCpp and the text-generation UIs, while antislop-style backtracking and phrase banning handle overused phrases. Validate-and-retry libraries (Instructor, PydanticAI) and schema-aligned parsing (BAML) are alternatives that need no decoder access.",
+   "entries": [
+    {
+     "name": "Outlines",
+     "org": "dottxt",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-03",
+     "status": "active",
+     "does": "Python library for structured generation that compiles a JSON schema, regex or CFG into a token mask; works with transformers, vLLM, llama.cpp and others, with a Rust core (outlines-core) for speed.",
+     "good_at": "Most widely adopted structured-generation library (16k stars); regex and choice constraints; clean API.",
+     "weak_at": "Compile time and memory on big schemas; the project has reorganised its API more than once.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Widely referenced as the reference approach; I did not read a specific local-model thread.",
+     "links": {
+      "repo": "https://github.com/dottxt-ai/outlines"
+     },
+     "community_links": []
+    },
+    {
+     "name": "outlines-core",
+     "org": "dottxt",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "active",
+     "does": "The Rust engine behind Outlines, reusable by other servers for building token masks from regexes and schemas.",
+     "good_at": "Speed and embedding in other runtimes.",
+     "weak_at": "Low-level; no user-facing features.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Mostly discussed as a dependency.",
+     "links": {
+      "repo": "https://github.com/dottxt-ai/outlines-core"
+     },
+     "community_links": []
+    },
+    {
+     "name": "XGrammar",
+     "org": "MLC / CMU",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-06",
+     "status": "active",
+     "does": "Fast structured-generation engine (grammar-constrained decoding with a pushdown automaton and a precomputed token-mask cache) used as a backend by vLLM, SGLang, TensorRT-LLM and MLC.",
+     "good_at": "Very low per-token overhead for typical JSON schemas; the default backend in several servers.",
+     "weak_at": "A vLLM user reported batched requests for nested lists with min and max length hanging mask filling and dropping throughput below 3 tokens per second; maintainers pointed to an Earley-parser rewrite.",
+     "people_say": "The same issue shows the failure mode practitioners worry about: schema constructs that blow up mask computation inside a batch.",
+     "links": {
+      "repo": "https://github.com/mlc-ai/xgrammar"
+     },
+     "community_links": [
+      "https://github.com/mlc-ai/xgrammar/issues/339"
+     ]
+    },
+    {
+     "name": "llguidance (LLGuidance)",
+     "org": "Microsoft Guidance team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-07",
+     "status": "active",
+     "does": "Rust constrained-decoding engine from the Guidance project, with Earley-based parsing and lazy lexing; integrated into llama.cpp (as an optional sampler), vLLM and SGLang.",
+     "good_at": "Fast on large and recursive grammars; supports JSON schema, regex and Lark-style grammars; often faster than GBNF in llama.cpp according to its users.",
+     "weak_at": "It needed special treatment in llama.cpp's server sampling path and is not always in published builds; the developers say tokenizer details can cause oddities.",
+     "people_say": "A llama.cpp issue records that the server had to treat the LLGuidance sampler differently from other samplers; a contributor said LLGuidance is faster and extends grammars further than GBNF.",
+     "links": {
+      "repo": "https://github.com/guidance-ai/llguidance"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/llama.cpp/issues/12474"
+     ]
+    },
+    {
+     "name": "llama.cpp GBNF grammars and JSON-schema mode",
+     "org": "ggml-org (llama.cpp)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "active",
+     "does": "GBNF is llama.cpp's grammar format (BNF with regex-like features) used through --grammar, --json-schema and the OpenAI-compatible server's response_format; also the base for Ollama's structured outputs.",
+     "good_at": "Works on every backend and with any GGUF; also drives tool-call argument constraints; huge user base.",
+     "weak_at": "Slower than newer engines on complex grammars; very large grammars can stall; interactions with reasoning/thinking parsers have produced server errors in recent builds.",
+     "people_say": "A recent llama.cpp issue reports generation stopping mid-object and a 500 error from the peg-native parser when response_format.json_schema is combined with reasoning output, showing the integration surface is still moving.",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.cpp",
+      "home": "https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/llama.cpp/issues/32964"
+     ]
+    },
+    {
+     "name": "Ollama structured outputs (format parameter)",
+     "org": "Ollama",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-12",
+     "status": "active",
+     "does": "Accepts a JSON schema in the format field of the chat API and constrains the model's output to it using the llama.cpp grammar machinery.",
+     "good_at": "Simplest path to schema-valid JSON on a laptop.",
+     "weak_at": "Inherits grammar slowness and model-template quirks; behaviour with reasoning models can differ between versions.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Common default for hobbyist agents; I did not read a specific thread.",
+     "links": {
+      "repo": "https://github.com/ollama/ollama"
+     },
+     "community_links": []
+    },
+    {
+     "name": "vLLM and SGLang structured-output backends",
+     "org": "vLLM project / LMSYS SGLang",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Server-side guided decoding using XGrammar, Outlines or LLGuidance, exposed through response_format, guided_json and tool-call enforcement in the OpenAI-compatible API.",
+     "good_at": "Batched serving with constrained output; same API as unconstrained calls.",
+     "weak_at": "Per-request grammar compile cost; the exotic-schema stall problem; choice of backend changes supported features.",
+     "people_say": "Ops-focused threads, such as the XGrammar batching issue, are where limits show up.",
+     "links": {
+      "repo": "https://github.com/vllm-project/vllm"
+     },
+     "community_links": [
+      "https://github.com/mlc-ai/xgrammar/issues/339"
+     ]
+    },
+    {
+     "name": "lm-format-enforcer",
+     "org": "community (noamgat)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2023-09",
+     "status": "maintained",
+     "does": "Character-level format enforcement for JSON schema, regex and JSON-without-schema across transformers, vLLM, llama.cpp-python and ExLlama.",
+     "good_at": "Works with many Python engines; allows the model more freedom within the schema.",
+     "weak_at": "Slower than Rust-based engines; development has slowed since early 2026.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Historically popular in the vLLM and transformers ecosystem before XGrammar.",
+     "links": {
+      "repo": "https://github.com/noamgat/lm-format-enforcer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Guidance",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2022-11",
+     "status": "maintained",
+     "does": "A programming-style library that interleaves text, control flow and constrained generation, now built on llguidance.",
+     "good_at": "Mix of fixed text and constrained gaps; token healing.",
+     "weak_at": "Heavier abstraction; moved faster than its docs at times.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: About 22k GitHub stars; widely used in research code.",
+     "links": {
+      "repo": "https://github.com/guidance-ai/guidance"
+     },
+     "community_links": []
+    },
+    {
+     "name": "transformers-CFG",
+     "org": "EPFL DLAB",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-12",
+     "status": "maintained",
+     "does": "Adds EBNF grammar-constrained decoding to Hugging Face Transformers generation.",
+     "good_at": "Plain Transformers workflow with GBNF-style grammars.",
+     "weak_at": "Smaller community; slower than compiled engines.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Niche but steady.",
+     "links": {
+      "repo": "https://github.com/epfl-dlab/transformers-CFG"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Formatron",
+     "org": "community (Dan-wanna-M)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "Constrained decoding library with a Python DSL and support for transformers, vLLM and ExLlamaV2.",
+     "good_at": "Low overhead design.",
+     "weak_at": "Last push mid-2025.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Small following.",
+     "links": {
+      "repo": "https://github.com/Dan-wanna-M/formatron"
+     },
+     "community_links": []
+    },
+    {
+     "name": "jsonformer",
+     "org": "community (1rgs)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-04",
+     "status": "stale",
+     "does": "Early approach that fills in only the value tokens of a JSON schema while the library writes the structure itself.",
+     "good_at": "Simple idea that influenced later tools.",
+     "weak_at": "Unmaintained since 2024.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Superseded by grammar-based engines.",
+     "links": {
+      "repo": "https://github.com/1rgs/jsonformer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BAML (schema-aligned parsing)",
+     "org": "BoundaryML",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-10",
+     "status": "active",
+     "does": "A prompt-and-schema language whose runtime tolerantly parses messy model output into typed objects rather than constraining the decoder, so it works with any API or local model.",
+     "good_at": "No decoder access needed; works with small models that cannot do native JSON mode.",
+     "weak_at": "A separate DSL and toolchain to learn.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Often cited as the way to get structure out of models that lack tool calling.",
+     "links": {
+      "repo": "https://github.com/BoundaryML/baml"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Instructor and PydanticAI",
+     "org": "567-labs; Pydantic",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-06",
+     "status": "active",
+     "does": "Validate-and-retry layers that turn model output into Pydantic objects, reasking the model when validation fails; they do not touch decoding.",
+     "good_at": "Work with any provider including local OpenAI-compatible servers.",
+     "weak_at": "Retries cost tokens and time with small models.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Common first choice for typed outputs.",
+     "links": {
+      "repo": "https://github.com/pydantic/pydantic-ai"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DRY sampler (Do not Repeat Yourself)",
+     "org": "p-e-w (llama.cpp PR by community)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (as part of llama.cpp)",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "A repetition penalty that penalises tokens that would extend a sequence already seen in context, so it breaks loops without suppressing normal word reuse. Merged into llama.cpp in October 2024 and present in KoboldCpp and text-generation UIs.",
+     "good_at": "Stops looping in roleplay and long-form writing with much less damage than classic repeat penalty.",
+     "weak_at": "Needs tuning of multiplier and sequence breakers; large last-n windows have caused big buffer allocations.",
+     "people_say": "A llama.cpp bug report notes repeat_last_n and dry_penalty_last_n were unbounded and could allocate multi-GB buffers.",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.cpp/pull/9702"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/llama.cpp/issues/29494"
+     ]
+    },
+    {
+     "name": "XTC sampler (Exclude Top Choices)",
+     "org": "p-e-w (llama.cpp PR by community)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (as part of llama.cpp)",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "A sampler that, with some probability, removes the most likely tokens when several are plausible, pushing output away from clichés.",
+     "good_at": "More creative variety without raising temperature.",
+     "weak_at": "Can hurt factual or structured output; documented to be skipped at temperature zero in some builds.",
+     "people_say": "A llama.cpp issue reports XTC not being applied when temperature is 0 even if the sampler is listed; it is usually combined with DRY for creative writing.",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.cpp/pull/9742"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/llama.cpp/issues/9904"
+     ]
+    },
+    {
+     "name": "antislop-sampler",
+     "org": "sam-paech",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Backtracking sampler that detects banned words or phrases during generation, rewinds and re-samples with adjusted probabilities; its idea was ported to KoboldCpp as phrase banning.",
+     "good_at": "Removes overused 'slop' phrases without retraining; OpenAI-compatible server for open-webui.",
+     "weak_at": "Python reference implementation is slower than native engines; last release March 2026.",
+     "people_say": "The author reports koboldcpp adopted the feature in v1.76.",
+     "links": {
+      "repo": "https://github.com/sam-paech/antislop-sampler"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Min-P, top-n-sigma and other truncation samplers",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (as part of llama.cpp)",
+     "released": "2023",
+     "status": "active",
+     "does": "Probability-truncation samplers that keep or drop tokens relative to the top choice, replacing top-k and top-p in many local setups.",
+     "good_at": "Better quality at high temperature than top-p.",
+     "weak_at": "Settings are model-specific.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Standard advice in local-LLM communities.",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.cpp"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/ggml-org/llama.cpp (grammars, sampling, peg parser)",
+    "github.com/guidance-ai/llguidance",
+    "github.com/mlc-ai/xgrammar",
+    "github.com/dottxt-ai/outlines",
+    "KoboldCpp release notes",
+    "r/LocalLLaMA"
+   ],
+   "gap": "Constrained decoding and reasoning/thinking output still collide in several servers (grammar applies to thinking text or parsers discard it); there is no widely adopted way to constrain only the final answer after free reasoning across engines."
+  },
+  {
+   "name": "Rule and template intent engines for voice and command control (HassIL, Rhino grammars)",
+   "does": "Deterministic parsers that match a spoken or typed command against hand-written sentence templates or grammars and return an intent plus slots, with no LLM in the loop.",
+   "uses": [
+    "Home Assistant Assist local voice control",
+    "Offline voice commands on microcontrollers and Raspberry Pi",
+    "Fast first stage before an LLM fallback for open-ended requests",
+    "Restricted-vocabulary speech recognition for appliances and kiosks"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Template engines are the dependable core of local voice assistants: Home Assistant's Assist matches sentences with HassIL templates (alternatives, optional words, permutations, slot lists) against its Intents repository, in dozens of languages, and only then optionally hands off to an LLM. Speech-to-Phrase is the matching speech side: a recogniser that only knows the phrases your templates and entity names generate, so it is fast and accurate on a Raspberry Pi; its development has moved into the OHF-Voice apps repository and been rewritten around a constrained CTC decoder. Picovoice's Rhino does the same idea on-device, going straight from audio to intent, but is a proprietary engine that needs an AccessKey even though the SDK repository is Apache-2.0. Older open stacks (Rhasspy 2.5, voice2json, Snips NLU, Mycroft Padatious and Adapt) are archived or stale; OpenVoiceOS maintains Padatious-style intents and a regex drop-in, Padacioso. Weak spots are brittleness to phrasing, per-language template effort and conflicting priorities between standalone parsers and the full platform.",
+   "entries": [
+    {
+     "name": "HassIL (Home Assistant Intent Language)",
+     "org": "Open Home Foundation (OHF-Voice)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-12",
+     "status": "active",
+     "does": "Python parser and matcher for Home Assistant's sentence-template language: alternatives (a|b), optional [words], permutations, slot lists and ranges, with area and entity-name slots filled from your home.",
+     "good_at": "Fast, deterministic, offline; tiny CPU cost; sentences can be sampled for testing; the core of Assist's default engine.",
+     "weak_at": "Only understands phrasings someone wrote; behaves differently standalone vs inside Home Assistant unless you use recognize_best; multi-language coverage depends on community language leaders.",
+     "people_say": "A user found standalone hassil gave different results from Home Assistant on the same test; the maintainer replied to use recognize_best in hassil 2.0 to get the same behaviour, and others also reported priority differences.",
+     "links": {
+      "repo": "https://github.com/OHF-Voice/hassil"
+     },
+     "community_links": [
+      "https://github.com/OHF-Voice/hassil/issues/117"
+     ]
+    },
+    {
+     "name": "Home Assistant Intents (sentence and test data)",
+     "org": "Open Home Foundation",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2022-12",
+     "status": "active",
+     "does": "The community-maintained repository of intent definitions, template sentences, responses and tests per language that HassIL consumes; each language has a named leader and a progress page.",
+     "good_at": "Large multilingual coverage of lights, climate, covers, media, timers and shopping lists; validated by shipped tests.",
+     "weak_at": "Uneven quality between languages; new commands need template edits, not prompts.",
+     "people_say": "Contributors regularly debate how to express phrasings in templates; the repo is where new languages and sentences are now directed.",
+     "links": {
+      "repo": "https://github.com/OHF-Voice/intents"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Speech-to-Phrase",
+     "org": "Open Home Foundation",
+     "kind": "tool-app",
+     "params": "tiny (Kaldi language models; new CTC decoder in apps repo)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "active",
+     "does": "Local speech-to-text restricted to the phrases your Home Assistant templates and exposed entities can generate; it answers 'which of the phrases I know did the user say' instead of transcribing freely.",
+     "good_at": "Fast and accurate on a Raspberry Pi-class box; no cloud; pairs naturally with HassIL.",
+     "weak_at": "Not general dictation; only commands in the template set; the repo notes development has moved to OHF-Voice/apps and been rewritten.",
+     "people_say": "Users find the predefined sentence templates cause false positives, which led to a PR adding a flag to skip them. Numeric phrases such as volume settings often fail to match. One user's own phrase tests found it less accurate than Vosk with a phrase grammar, and a crash-loop bug was reported on a long-running Home Assistant install. Community contributions add German and Spanish phrase sets.",
+     "links": {
+      "repo": "https://github.com/OHF-Voice/speech-to-phrase"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50013475",
+      "https://github.com/OHF-Voice/speech-to-phrase/issues/130",
+      "https://github.com/OHF-Voice/speech-to-phrase/pull/146",
+      "https://github.com/OHF-Voice/speech-to-phrase/issues/123",
+      "https://github.com/OHF-Voice/speech-to-phrase/issues/125",
+      "https://github.com/OHF-Voice/speech-to-phrase/pull/90"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Picovoice Rhino Speech-to-Intent",
+     "org": "Picovoice",
+     "kind": "neural-model",
+     "params": "tiny (on-device)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "phone",
+      "browser",
+      "apple"
+     ],
+     "licence": "SDK repo Apache-2.0; engine and models proprietary, free tier needs a Picovoice AccessKey",
+     "released": "2018-10",
+     "status": "active",
+     "does": "Goes straight from audio to intent and slots within a grammar you design in Picovoice Console (the 'context'), without producing a transcript; runs from Arm Cortex-M to browsers.",
+     "good_at": "True on-device operation on microcontrollers; low latency; no ASR to tune.",
+     "weak_at": "Contexts are built with Picovoice's online console and need an AccessKey; extra languages are for commercial customers; not open weights.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Common recommendation for fixed-vocabulary embedded products, with the caveat that it is a vendor service for building contexts.",
+     "links": {
+      "repo": "https://github.com/Picovoice/rhino",
+      "home": "https://picovoice.ai"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Padacioso",
+     "org": "OpenVoiceOS",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-04",
+     "status": "maintained",
+     "does": "Dependency-light regex-based intent parser that reads the same intent files as Padatious (alternation, [optional], {entity} capture with type hints, fuzzy fallback) and acts as a drop-in replacement.",
+     "good_at": "No neural net or heavy dependencies; deterministic; good on tiny hardware.",
+     "weak_at": "Exact-ish matching; fuzzy fallback only; very small project.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Used inside the OpenVoiceOS pipeline.",
+     "links": {
+      "repo": "https://github.com/OpenVoiceOS/padacioso"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenVoiceOS core intent pipeline (Padatious, Adapt, Padacioso plugins)",
+     "org": "OpenVoiceOS",
+     "kind": "tool-app",
+     "params": "tiny",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-02",
+     "status": "active",
+     "does": "The Mycroft-descended open voice platform that runs several intent engines in a priority pipeline (exact, keyword and fuzzy) with optional LLM fallback.",
+     "good_at": "Plugin pipeline; keeps the Mycroft skill ecosystem alive.",
+     "weak_at": "Smaller community than Home Assistant; configuration is more manual.",
+     "people_say": "Recent core PRs make the intent pipeline pluggable, adding a plugin factory for pipeline stages with companion Padacioso and Adapt pipeline plugins, plus opt-in latency metrics.",
+     "links": {
+      "repo": "https://github.com/OpenVoiceOS/ovos-core"
+     },
+     "community_links": [
+      "https://github.com/OpenVoiceOS/ovos-core/pull/570",
+      "https://github.com/OpenVoiceOS/ovos-core/pull/844"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Padatious",
+     "org": "Mycroft AI",
+     "kind": "neural-model",
+     "params": "tiny (small feed-forward nets)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-07",
+     "status": "stale",
+     "does": "Neural-network intent parser that learns from example sentences with {entity} slots; a Mycroft staple.",
+     "good_at": "Works from a handful of examples; no GPU.",
+     "weak_at": "Unmaintained upstream since 2021 (OpenVoiceOS continues a fork); needs build tools.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Historic Mycroft user favourite, now largely replaced by templates.",
+     "links": {
+      "repo": "https://github.com/MycroftAI/padatious"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Adapt Intent Parser",
+     "org": "Mycroft AI",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015-09",
+     "status": "maintained",
+     "does": "Keyword and entity-based intent parser: you declare required and optional vocabulary and it scores matches.",
+     "good_at": "Deterministic and explainable.",
+     "weak_at": "Needs careful vocabulary design; weaker on free phrasing.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Still shipped inside OpenVoiceOS.",
+     "links": {
+      "repo": "https://github.com/MycroftAI/adapt"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Rhasspy 2.5, rhasspy-nlu and voice2json",
+     "org": "Michael Hansen (synesthesiam) / Rhasspy",
+     "kind": "tool-app",
+     "params": "tiny",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-12",
+     "status": "superseded",
+     "does": "Offline voice assistant toolkits with a JSGF-like template language (sentences.ini) compiled to a fast intent grammar plus matching speech decoding; the ideas fed into Home Assistant's Assist and HassIL.",
+     "good_at": "Elegant template syntax; fully offline.",
+     "weak_at": "All three repositories are archived.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Historic reference; the same author now works on HassIL and Speech-to-Phrase.",
+     "links": {
+      "repo": "https://github.com/rhasspy/rhasspy"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Snips NLU",
+     "org": "Snips (now Sonos)",
+     "kind": "neural-model",
+     "params": "tiny (CRF plus classifier)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-02",
+     "status": "stale",
+     "does": "Python library that trains an intent classifier and slot tagger from a small annotated dataset; once the standard offline NLU.",
+     "good_at": "Works from few examples; offline.",
+     "weak_at": "Not updated since 2023; supports few languages' resources.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Mentioned mainly as a legacy option when migrating to template engines.",
+     "links": {
+      "repo": "https://github.com/snipsco/snips-nlu"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Rasa Open Source NLU",
+     "org": "Rasa",
+     "kind": "library",
+     "params": "small (DIET transformer classifier)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2016-10",
+     "status": "maintained",
+     "does": "Open-source framework for intent classification, entity extraction and dialogue management trained on your own examples; heavier than template engines.",
+     "good_at": "Handles paraphrase better than templates; large community and docs.",
+     "weak_at": "Heavier training and ops; the company's focus has shifted to its commercial product.",
+     "people_say": "Described as a pre-LLM NLU stack that scores intents with small ML models. One project used it as the intent layer with GPT-3 fallback for unmatched requests, and another built a dialogue manager on top of it while keeping the NLU component swappable. Its move to TensorFlow 2 added the DIETClassifier.",
+     "links": {
+      "repo": "https://github.com/RasaHQ/rasa"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=35860122",
+      "https://news.ycombinator.com/item?id=17586121",
+      "https://news.ycombinator.com/item?id=44328108",
+      "https://github.com/RasaHQ/rasa/pull/5266"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Vosk grammar-constrained recognition",
+     "org": "Alpha Cephei",
+     "kind": "library",
+     "params": "50 MB-class models",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-09",
+     "status": "active",
+     "does": "Offline Kaldi-based recogniser that can be given a closed list of phrases (a grammar) at runtime to restrict what it will hear.",
+     "good_at": "Tiny models for Raspberry Pi and Android; runtime grammar swapping.",
+     "weak_at": "Smaller accuracy ceiling than Whisper-class models for free speech.",
+     "people_say": "Users ask how to use it from C# with a microphone and report a NuGet type-initializer error. One reports GPU decoding failing inside a Docker container. Others ask about React Native integration and fine-tuning scripts, and a transcriber script for audio files was contributed.",
+     "links": {
+      "repo": "https://github.com/alphacep/vosk-api"
+     },
+     "community_links": [
+      "https://github.com/alphacep/vosk-api/issues/438",
+      "https://github.com/alphacep/vosk-api/issues/325",
+      "https://github.com/alphacep/vosk-api/issues/74",
+      "https://github.com/alphacep/vosk-api/pull/851",
+      "https://github.com/alphacep/vosk-api/issues/185"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/OHF-Voice (intents, hassil, speech-to-phrase, apps)",
+    "Home Assistant voice release notes and the Assist forum category",
+    "github.com/OpenVoiceOS",
+    "r/homeassistant",
+    "Picovoice blog"
+   ],
+   "gap": "Nothing open combines Rhino-style audio-to-intent on microcontrollers with open weights and a self-hosted grammar tool; Rhino remains a proprietary engine with a free tier."
+  },
+  {
+   "name": "LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)",
+   "does": "Open tools that fire large batteries of attack prompts (jailbreaks, prompt injection, data leakage, toxicity) at a model or app and score the responses, so you can measure how well a model or guardrail holds up.",
+   "uses": [
+    "Scan a locally hosted model before putting it behind an agent",
+    "Regression-test a guard model or system prompt in CI",
+    "Automated multi-turn attacks against a chatbot",
+    "Benchmark prompt-injection defences for agents"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Three tools dominate: NVIDIA's garak (a probe-and-detector scanner, often called nmap for LLMs), Microsoft's PyRIT (a Python framework for scripted and adaptive multi-turn attacks with scorers and a web UI), and promptfoo (declarative YAML configs for evals and red teaming, popular in CI). All three can target local servers through OpenAI-compatible, Ollama or REST connectors, but local-model support is a regular source of bugs, such as generators that never finish when the target cannot chat. Research harnesses (HarmBench, JailbreakBench, AgentDojo, spikee, FuzzyAI, DeepTeam, Giskard, ART) cover specific attack families or agent injection benchmarks. The scanners are classical software; the judging side uses either regex/classifier detectors or an LLM, and a small local judge is much less reliable than a strong one. Reports should be read as coverage maps, not safety certificates.",
+   "entries": [
+    {
+     "name": "garak",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a (detectors may load small classifiers)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-05",
+     "status": "active",
+     "does": "LLM vulnerability scanner: a library of probes (jailbreaks, encoding tricks, prompt injection, leakage, toxicity and more) run against a generator, with detectors that judge each reply and a report of failure rates.",
+     "good_at": "Broad coverage; works with Hugging Face, OpenAI-compatible, Ollama, REST and other targets; active (10k stars).",
+     "weak_at": "Local-target quirks: the Ollama generator retries a 400 error forever when the model cannot chat, and other issues reported options being silently dropped; scans can be long.",
+     "people_say": "An open issue reproduces a never-finishing scan against an Ollama embedding model; earlier issues complained that Ollama generator options (max tokens, temperature, context length) were discarded.",
+     "links": {
+      "repo": "https://github.com/NVIDIA/garak"
+     },
+     "community_links": [
+      "https://github.com/NVIDIA/garak/issues/2579"
+     ]
+    },
+    {
+     "name": "PyRIT (Python Risk Identification Toolkit)",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2023-12",
+     "status": "active",
+     "does": "Framework for building automated red-team runs: targets, converters, orchestrators for multi-turn and adaptive attacks, scorers and memory, now with a web UI.",
+     "good_at": "Flexible multi-turn attacks; strong Azure integration; scorers that can use a local judge.",
+     "weak_at": "More engineering than a one-line scan; GUI and registry rough edges in current issues.",
+     "people_say": "Issue tracker shows active churn, for example a bug where the GUI cannot configure a local scorer from an empty registry.",
+     "links": {
+      "repo": "https://github.com/microsoft/PyRIT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "promptfoo",
+     "org": "promptfoo",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2023-04",
+     "status": "active",
+     "does": "CLI and library for declarative evals and red teaming: YAML configs define providers, tests and assertions, with plugins that generate attacks and compare models; works in CI.",
+     "good_at": "Easy start; excellent for regression-testing prompts and guards; supports Ollama and OpenAI-compatible servers.",
+     "weak_at": "Some red-team generators lean on a strong LLM; there have been reports of options not passed to Ollama and of reasoning settings dropped for unrecognised local models.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Very widely used (28k stars); local-provider option bugs recur in the tracker.",
+     "links": {
+      "repo": "https://github.com/promptfoo/promptfoo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Inspect AI",
+     "org": "UK AI Security Institute",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2023-11",
+     "status": "active",
+     "does": "Evaluation framework with solvers, scorers, sandboxed tool use and many ready-made safety and agent evals; accepts local models through vLLM, Ollama and others.",
+     "good_at": "Clean eval abstractions, strong sandboxing for agent evals.",
+     "weak_at": "Evaluation-first rather than a push-button red-teamer.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: A common choice when you want reproducible agent evals.",
+     "links": {
+      "repo": "https://github.com/UKGovernmentBEIS/inspect_ai"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AgentDojo",
+     "org": "ETH Zurich (SPY Lab)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "Dynamic environment of tools and tasks for measuring prompt-injection attacks and defences against LLM agents.",
+     "good_at": "Realistic multi-tool agent tasks with injected content; standard benchmark for defences.",
+     "weak_at": "Needs an agent harness; updates slower in 2026.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Used as the reference benchmark in most agent-defence papers.",
+     "links": {
+      "repo": "https://github.com/ethz-spylab/agentdojo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HarmBench",
+     "org": "Center for AI Safety",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "Standardised framework for automated red teaming and refusal evaluation with attack methods and a classifier for judging harmful completions.",
+     "good_at": "Comparable attack implementations.",
+     "weak_at": "Not updated since August 2024; some attacks target older models.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Cited widely, but practitioners increasingly use newer harnesses.",
+     "links": {
+      "repo": "https://github.com/centerforaisafety/HarmBench"
+     },
+     "community_links": []
+    },
+    {
+     "name": "JailbreakBench",
+     "org": "JailbreakBench contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-11",
+     "status": "stale",
+     "does": "Open robustness benchmark with a curated set of jailbreak behaviours, artefacts and a leaderboard-style evaluation pipeline.",
+     "good_at": "Standard behaviours and artefacts.",
+     "weak_at": "Last push April 2025.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Used as a fixed dataset for guard evaluation.",
+     "links": {
+      "repo": "https://github.com/JailbreakBench/jailbreakbench"
+     },
+     "community_links": []
+    },
+    {
+     "name": "spikee",
+     "org": "Reversec Labs (formerly WithSecure Labs)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "active",
+     "does": "Simple Prompt Injection Kit for Evaluation and Exploitation: generates datasets of injection payloads embedded in realistic documents and tests apps and guardrails.",
+     "good_at": "Practical focus on application-level injection and guardrail testing.",
+     "weak_at": "Small community.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Recommended in security circles for testing RAG and email-assistant style apps.",
+     "links": {
+      "repo": "https://github.com/ReversecLabs/spikee"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FuzzyAI",
+     "org": "CyberArk",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Automated fuzzing for jailbreaks: many attack strategies run against local (Ollama) and hosted models.",
+     "good_at": "Quick sweep of many attack types.",
+     "weak_at": "Less active since early 2026.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Used for hobbyist red teaming of local models.",
+     "links": {
+      "repo": "https://github.com/cyberark/FuzzyAI"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepTeam",
+     "org": "Confident AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Red-teaming framework from the DeepEval authors with vulnerability types and attack methods that mimic known frameworks (OWASP, NIST).",
+     "good_at": "Integrates with DeepEval metrics.",
+     "weak_at": "Often relies on a capable LLM to simulate attacks.",
+     "people_say": "Growing adoption in 2025-26.",
+     "links": {
+      "repo": "https://github.com/confident-ai/deepteam"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Giskard (open-source)",
+     "org": "Giskard AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-03",
+     "status": "active",
+     "does": "Open-source evaluation and testing library for LLM agents, generating test cases for hallucination, injection and bias.",
+     "good_at": "Good reports for RAG and agent testing.",
+     "weak_at": "Heavier setup than a scanner.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Popular in European enterprise circles.",
+     "links": {
+      "repo": "https://github.com/Giskard-AI/giskard-oss"
+     },
+     "community_links": []
+    },
+    {
+     "name": "agentic_security",
+     "org": "msoedov",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-04",
+     "status": "active",
+     "does": "Agentic LLM vulnerability scanner and fuzzer with a simple UI and datasets of jailbreak prompts.",
+     "good_at": "Quick start with a browser UI.",
+     "weak_at": "Smaller project than garak or PyRIT.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Used for quick hobbyist scans.",
+     "links": {
+      "repo": "https://github.com/msoedov/agentic_security"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Adversarial Robustness Toolbox (ART)",
+     "org": "Linux Foundation AI (IBM-origin)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2018-03",
+     "status": "active",
+     "does": "Classic adversarial machine-learning library for evasion, poisoning, extraction and inference attacks and defences across frameworks, now with some LLM coverage.",
+     "good_at": "Established research library across vision, audio and tabular models.",
+     "weak_at": "LLM-specific features are thinner than the dedicated scanners.",
+     "people_say": "The default pick for non-LLM model attacks.",
+     "links": {
+      "repo": "https://github.com/Trusted-AI/adversarial-robustness-toolbox"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PurpleLlama CyberSecEval",
+     "org": "Meta",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Mixed (GitHub reports NOASSERTION); check per component",
+     "released": "2023-12",
+     "status": "maintained",
+     "does": "Meta's security evaluation suite for insecure code generation, cyberattack helpfulness and prompt injection, alongside the Llama Guard and LlamaFirewall tools.",
+     "good_at": "Standard cybersecurity evals for coding models.",
+     "weak_at": "Licence is per-component, not a single SPDX.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Used as part of model release evaluations.",
+     "links": {
+      "repo": "https://github.com/meta-llama/PurpleLlama"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LLAMATOR",
+     "org": "LLAMATOR-Core",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Not detected by GitHub (check repo)",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Python red-teaming framework for chatbots and GenAI apps with several attack suites.",
+     "good_at": "Includes non-English test sets.",
+     "weak_at": "Small ecosystem.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Niche.",
+     "links": {
+      "repo": "https://github.com/LLAMATOR-Core/llamator"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/NVIDIA/garak releases and issues",
+    "github.com/microsoft/PyRIT",
+    "promptfoo blog",
+    "r/LocalLLaMA and r/netsec",
+    "OWASP GenAI project",
+    "UK AISI Inspect community"
+   ],
+   "gap": "Few open scanners give trustworthy results with a small local judge; the field lacks a standard way to calibrate scanner verdicts against human review, and agentic (tool-using) attack coverage is far thinner than chat jailbreak coverage."
+  },
+  {
+   "name": "Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)",
+   "does": "Operating-system level isolation that limits which files, network hosts and system calls an agent-launched process can reach, without trusting the model to behave.",
+   "uses": [
+    "Run shell commands from coding agents with write access limited to the project",
+    "Restrict network egress to an allowlist",
+    "Contain local MCP servers",
+    "Run untrusted code in a microVM"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The building blocks are classic Linux features: namespaces and seccomp (via bubblewrap, nsjail, Firejail), Landlock (a kernel feature, 5.13 and later, letting unprivileged processes restrict themselves, now with network and socket controls), and microVMs (Firecracker, gVisor, Kata, microsandbox). Agent products now wrap them: Anthropic's sandbox-runtime (bubblewrap on Linux, sandbox-exec on macOS plus a filtering proxy) is open source, and OpenAI's Codex CLI ships a Rust helper using bubblewrap and seccomp. The recurring problem is portability: Ubuntu 24.04's AppArmor restrictions on unprivileged user namespaces, Docker's default seccomp profile and nested containers break bubblewrap and so break the agents that rely on it. Network egress control through a proxy is the other hard part; it can be bypassed by anything that ignores proxy settings. None of this involves a model, and all of it runs in a few MB of RAM.",
+   "entries": [
+    {
+     "name": "bubblewrap (bwrap)",
+     "org": "containers (Flatpak project)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-2.0-or-later (GitHub reports NOASSERTION)",
+     "released": "2016-02",
+     "status": "active",
+     "does": "Low-level unprivileged sandbox tool using namespaces; the engine behind Flatpak and now behind several agent sandboxes.",
+     "good_at": "Tiny, battle-tested, no root daemon; easy to script.",
+     "weak_at": "Needs unprivileged user namespaces; blocked by Ubuntu 24.04 AppArmor defaults and by Docker's default seccomp.",
+     "people_say": "A long-running issue titled 'bubblewrap inside unprivileged docker' collects the fixes (AppArmor and seccomp unconfined; Podman is more permissive) and reports failures inside Kubernetes pods.",
+     "links": {
+      "repo": "https://github.com/containers/bubblewrap"
+     },
+     "community_links": [
+      "https://github.com/containers/bubblewrap/issues/505"
+     ]
+    },
+    {
+     "name": "Anthropic sandbox-runtime (srt)",
+     "org": "Anthropic",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Open-source CLI and library enforcing filesystem and network restrictions on arbitrary processes without a container, using bubblewrap on Linux and sandbox-exec on macOS plus a domain-filtering proxy; built for Claude Code and usable for any agent or MCP server.",
+     "good_at": "Secure-by-default allowlists; network domain filtering; library API.",
+     "weak_at": "Labelled a beta research preview; fails on Ubuntu 24.04 setups with the stock bwrap AppArmor profile and in unprivileged Docker.",
+     "people_say": "Open issues show Ubuntu 24.04 with AppArmor user-namespace restrictions stopping every sandboxed command, confirmed by several users, and TLS-terminating proxy edge cases.",
+     "links": {
+      "repo": "https://github.com/anthropics/sandbox-runtime"
+     },
+     "community_links": [
+      "https://github.com/anthropics/sandbox-runtime/issues/429"
+     ]
+    },
+    {
+     "name": "Landlock (Linux security module)",
+     "org": "Linux kernel community (Landlock LSM)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0 (kernel)",
+     "released": "2021",
+     "status": "active",
+     "does": "Kernel feature (5.13 and later) that lets an unprivileged process restrict its own filesystem access, later network (TCP bind and connect), IPC scoping and UNIX-socket access.",
+     "good_at": "No root or helper binary; irreversible once applied; works for any child process.",
+     "weak_at": "ABI features depend on kernel version; policies are path-based, so you must enumerate what to allow.",
+     "people_say": "Landlock's filesystem rules do not cover connect() on named UNIX sockets, and a feature request asks for path-based control there.",
+     "links": {
+      "repo": "https://github.com/landlock-lsm/linux",
+      "home": "https://github.com/landlock-lsm/go-landlock"
+     },
+     "community_links": [
+      "https://github.com/landlock-lsm/linux/issues/36"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "landrun",
+     "org": "Zouuup",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Command-line wrapper that runs any Linux process under Landlock with read, write and execute paths and TCP restrictions, described as 'firejail but kernel-native'.",
+     "good_at": "Single static binary; no root; follows new Landlock ABIs (up to v11 in the README).",
+     "weak_at": "Needs a modern kernel (5.13 minimum, 6.7 for network rules); the author warns about untrusted prebuilt binaries.",
+     "people_say": "A team building agent sandboxes said it uses chroot on Linux for now and is prototyping landrun's Landlock approach. A user asked for named profiles because the flag list gets unwieldy for fine-grained sandboxes.",
+     "links": {
+      "repo": "https://github.com/Zouuup/landrun"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48902221",
+      "https://github.com/Zouuup/landrun/issues/24"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Firejail",
+     "org": "netblue30",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2015-08",
+     "status": "active",
+     "does": "SUID sandbox using namespaces and seccomp-bpf with a large library of per-application profiles.",
+     "good_at": "Ready-made profiles for browsers and desktop apps; mature.",
+     "weak_at": "SUID root helper widens the attack surface; open issues about X11 and Wayland isolation limits and many profile exceptions.",
+     "people_say": "Long-time users restrict individual applications with it using namespaces and seccomp, recommending it as a lighter, finer-grained alternative to containers. A profile-request issue tracks which applications still lack profiles.",
+     "links": {
+      "repo": "https://github.com/netblue30/firejail"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=8232301",
+      "https://news.ycombinator.com/item?id=8353449",
+      "https://github.com/netblue30/firejail/issues/1139"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Codex CLI Linux sandbox (codex-linux-sandbox)",
+     "org": "OpenAI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Rust helper bundled with Codex CLI that uses distro bubblewrap for filesystem and namespace isolation and seccomp filters for syscalls, with optional transparent TCP proxying.",
+     "good_at": "A well-documented reference implementation of agent sandboxing in a shipping tool.",
+     "weak_at": "Needs bwrap on PATH, user and network namespaces and /dev/net/tun for some modes.",
+     "people_say": "One reviewer criticized the Linux sandbox for spawning bubblewrap as a subprocess, arguing that unshare gives the same isolation without that dependency. Another noted that Codex uses seccomp and Landlock on Linux, with native sandboxing on other platforms.",
+     "links": {
+      "repo": "https://github.com/openai/codex"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47605108",
+      "https://news.ycombinator.com/item?id=46604141"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "nsjail",
+     "org": "Google",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015-05",
+     "status": "active",
+     "does": "Process isolation using namespaces, cgroups, rlimits and seccomp-bpf with the Kafel policy language; popular for CTF and code-execution services.",
+     "good_at": "Resource limits and syscall policy in one tool.",
+     "weak_at": "Configuration is more complex than bubblewrap.",
+     "people_say": "Practitioners use nsjail to isolate untrusted processes, such as a WeeChat client on a Raspberry Pi. One team said it could not get its software to run under nsjail and dropped sandboxing. A cgroup v2 setup problem is open, and it is recommended alongside gVisor for container isolation.",
+     "links": {
+      "repo": "https://github.com/google/nsjail"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45272571",
+      "https://news.ycombinator.com/item?id=46609515",
+      "https://github.com/google/nsjail/issues/196",
+      "https://news.ycombinator.com/item?id=48206594"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "gVisor",
+     "org": "Google",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-04",
+     "status": "active",
+     "does": "Application kernel written in Go that intercepts system calls so containers do not talk to the host kernel directly.",
+     "good_at": "Strong isolation without full VMs.",
+     "weak_at": "Syscall overhead and some incompatibilities.",
+     "people_say": "One commenter ran gVisor in KVM mode for integration tests on on-premise infrastructure, citing cost. Another warned that gVisor and Firecracker still need a network engineer or SRE to configure safely.",
+     "links": {
+      "repo": "https://github.com/gvisor/gvisor"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50558865",
+      "https://news.ycombinator.com/item?id=50651801"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Firecracker",
+     "org": "Amazon Web Services",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-10",
+     "status": "active",
+     "does": "Minimal KVM-based microVM monitor that boots in well under a second, used for serverless and agent code sandboxes.",
+     "good_at": "Hardware-level isolation with small overhead.",
+     "weak_at": "Needs KVM; guest image management.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Base for many hosted agent-sandbox products.",
+     "links": {
+      "repo": "https://github.com/firecracker-microvm/firecracker"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "microsandbox",
+     "org": "Superrad",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "active",
+     "does": "Local-first, programmable microVM runtime and library aimed at untrusted AI-agent workloads.",
+     "good_at": "Local microVMs with an SDK; fast start.",
+     "weak_at": "Young and fast-moving.",
+     "people_say": "Recommended as a local-first way to sandbox agents without a Docker login, and described as much lighter and more elastic than alternatives. It supports fine-grained network policy, and a recent change adds gitignore-style hide_path rules for bind mounts.",
+     "links": {
+      "repo": "https://github.com/superradcompany/microsandbox"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50529563",
+      "https://news.ycombinator.com/item?id=50528859",
+      "https://news.ycombinator.com/item?id=50209673",
+      "https://news.ycombinator.com/item?id=50020641",
+      "https://github.com/superradcompany/microsandbox/pull/1448"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Kata Containers, Lima and Apple Containerization",
+     "org": "OpenInfra; Lima project; Apple",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-2025",
+     "status": "active",
+     "does": "Lightweight-VM approaches for containers: Kata on Linux, Lima for Linux VMs on macOS and Apple's Containerization package for per-container VMs on Apple silicon.",
+     "good_at": "VM-level boundary with container workflows.",
+     "weak_at": "Heavier than namespaces; platform specific.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Used when a shared-kernel container is not trusted enough.",
+     "links": {
+      "repo": "https://github.com/kata-containers/kata-containers"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "E2B (open-source sandbox infrastructure)",
+     "org": "E2B",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-03",
+     "status": "active",
+     "does": "Open-source secure environments for agents (Firecracker-based) with SDKs; hosted service plus self-host option.",
+     "good_at": "Ready-made SDK for code interpreter style tools.",
+     "weak_at": "Self-hosting is non-trivial.",
+     "people_say": "Compared with a self-hosted option that runs sandboxes inside your own Kubernetes cluster, E2B is a hosted service. The comparison is made by a vendor of the self-hosted option.",
+     "links": {
+      "repo": "https://github.com/e2b-dev/E2B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50655505"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/anthropics/sandbox-runtime issues",
+    "github.com/containers/bubblewrap",
+    "landlock.io and the Landlock mailing list",
+    "openai/codex linux-sandbox crate",
+    "r/LocalLLaMA and r/linux for agent sandbox write-ups"
+   ],
+   "gap": "No single portable open sandbox gives filesystem, network and syscall control on Linux, macOS and Windows with the same policy file; Ubuntu's AppArmor user-namespace restrictions and nested containers remain the main breakage."
+  },
+  {
+   "name": "Answer verifiers and process reward models (Math-Verify, general-verifier, step-level PRMs)",
+   "does": "Tools and small models that decide whether a model's final answer matches a reference (answer verifiers) or score each reasoning step for correctness (process reward models).",
+   "uses": [
+    "Reward signal for reinforcement learning on math and reasoning (RLVR)",
+    "Grade evals where answers are written in different but equivalent forms",
+    "Best-of-N selection and step-level search at inference",
+    "Filter synthetic reasoning data"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "For math, a rule-based verifier is the workhorse: Hugging Face's Math-Verify parses LaTeX and plain expressions, normalises them with SymPy-based tooling and checks equivalence; it is the default grader in many RL and eval stacks. Where answers are free-form (physics, chemistry, text), small LLM verifiers fill in: TIGER-Lab's 1.5B general-verifier, xVerify (0.5B to 32B, non-commercial) and CompassVerifier (3B, 7B, 32B). Process reward models score steps instead of final answers: Qwen2.5-Math-PRM-7B is by far the most downloaded, with Skywork-o1 PRMs, ThinkPRM and GenPRM (generative PRMs that write a verification chain of thought), ReasonFlux-PRM and IBM's Granite math PRM following. Rule-based verifiers have edge-case bugs that can reward wrong answers (shorthand LaTeX, restating the question), which matters when they drive RL. PRMs are usually domain-specific (math) and many are older than the current reasoning models, so their step formats may not match today's long chains of thought.",
+   "entries": [
+    {
+     "name": "Math-Verify",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "active",
+     "does": "Python library that extracts answers from LLM output (LaTeX, plain expressions, literal strings) and verifies mathematical equivalence with SymPy-based normalisation, handling sets, intervals, matrices, units and relations.",
+     "good_at": "Much more tolerant of formatting differences than string matching; the usual reward function for math RL and the grader inside many eval harnesses; no GPU.",
+     "weak_at": "Edge cases remain: open reports show shorthand like \\frac\\pi4 being mangled (which can verify a wrong answer), default parsing giving credit to answers that merely restate the problem, and equivalent chained relations rejected.",
+     "people_say": "A team using it as the reference grader for RL reward tests reported that a response copying the problem statement verified as correct on 32 of 500 MATH-500 problems; another issue traced a normalisation bug to latex2sympy2_extended.",
+     "links": {
+      "repo": "https://github.com/huggingface/Math-Verify"
+     },
+     "community_links": [
+      "https://github.com/huggingface/Math-Verify/issues/105",
+      "https://github.com/huggingface/Math-Verify/issues/102"
+     ]
+    },
+    {
+     "name": "SymPy / latex2sympy2_extended equivalence checking",
+     "org": "community (SymPy; Hugging Face fork)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause (SymPy); check latex2sympy2_extended",
+     "released": "2007",
+     "status": "active",
+     "does": "The symbolic-maths engine and LaTeX parser that rule-based verifiers build on: parse the answer to an expression, simplify the difference and test for zero.",
+     "good_at": "Exact and explainable for algebra and calculus answers.",
+     "weak_at": "Slow or timing out on heavy expressions; LaTeX parsing edge cases.",
+     "people_say": "The Math-Verify tracker shows many bugs trace back to the LaTeX parser layer.",
+     "links": {
+      "home": "https://github.com/huggingface/Math-Verify"
+     },
+     "community_links": [
+      "https://github.com/huggingface/Math-Verify/issues/102"
+     ]
+    },
+    {
+     "name": "general-verifier (TIGER-Lab)",
+     "org": "TIGER-Lab",
+     "kind": "neural-model",
+     "params": "1.5B (Qwen2.5-Math-1.5B)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A small generative verifier used in General-Reasoner: given a question, ground-truth answer and a student answer, it outputs a final yes/no on equivalence without solving the problem itself.",
+     "good_at": "Handles free-form and multi-domain answers where Math-Verify cannot parse; tiny; GGUFs exist.",
+     "weak_at": "Single-pass judgement can be fooled by formatting or long answers; trained on one data recipe.",
+     "people_say": "A GitHub user asks what data the verifier was trained on, since the paper's description of how its Gemini-generated labels were produced is unclear to them.",
+     "links": {
+      "hf": "https://huggingface.co/TIGER-Lab/general-verifier",
+      "repo": "https://github.com/TIGER-AI-Lab/General-Reasoner"
+     },
+     "community_links": [
+      "https://github.com/TIGER-AI-Lab/General-Reasoner/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "xVerify (0.5B to 32B)",
+     "org": "IAAR-Shanghai",
+     "kind": "neural-model",
+     "params": "0.5B to 32B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-ND-4.0 (non-commercial, no derivatives)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Family of answer-verification models that judge whether an LLM's answer matches a reference across question types, including multiple choice and short answer.",
+     "good_at": "Very small variants; broad answer-type coverage.",
+     "weak_at": "Non-commercial no-derivatives licence limits use; some checkpoints are Llama-based and carry that licence too.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Download counts are small; mainly appears in papers.",
+     "links": {
+      "hf": "https://huggingface.co/IAAR-Shanghai/xVerify-0.5B-I"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-04"
+    },
+    {
+     "name": "CompassVerifier (3B, 7B, 32B)",
+     "org": "OpenCompass",
+     "kind": "neural-model",
+     "params": "3.4B and 7.6B (32B too large)",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Lightweight verifier models for judging LLM answers across subjects, from the OpenCompass team, trained with an accompanying verification benchmark.",
+     "good_at": "Apache licence; handles abnormal or invalid responses explicitly.",
+     "weak_at": "Limited uptake so far.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Little community discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/opencompass/CompassVerifier-3B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen2.5-Math-PRM-7B",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "7B (72B also exists)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Qwen licence (listed as 'other' on the Hub)",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "A math process reward model that scores each reasoning step; trained from Qwen2.5-Math-7B-Instruct and widely used for best-of-N and RL.",
+     "good_at": "By far the most downloaded PRM (hundreds of thousands of pulls); easy to plug in.",
+     "weak_at": "Math only; step format from non-reasoning models; not designed for today's long thinking traces.",
+     "people_say": "Its huge download count versus every other PRM suggests it is the default baseline.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen2.5-Math-PRM-7B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Skywork-o1-Open-PRM (1.5B and 7B)",
+     "org": "Skywork (Kunlun)",
+     "kind": "neural-model",
+     "params": "1.5B and 7B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Skywork licence (listed as 'other')",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "Early open PRMs for math and code built on Qwen2.5-Math, used with Skywork's o1-style reasoning models.",
+     "good_at": "The 1.5B is small enough for CPU-adjacent use.",
+     "weak_at": "Older, community fine-tuning guidance is thin.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Cited as an early open PRM; limited new discussion.",
+     "links": {
+      "hf": "https://huggingface.co/Skywork/Skywork-o1-Open-PRM-Qwen-2.5-1.5B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ThinkPRM (1.5B and 14B)",
+     "org": "LAUNCH lab",
+     "kind": "neural-model",
+     "params": "1.8B and 14.8B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A generative PRM that writes a verification chain of thought for each step, trained on very few step labels; the 14B needs a quantized build for 16 GB.",
+     "good_at": "Label-efficient; explains its verdicts.",
+     "weak_at": "Longer outputs than discriminative PRMs; mostly math.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Low download counts; mainly referenced in papers.",
+     "links": {
+      "hf": "https://huggingface.co/launch/ThinkPRM-1.5B"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-04"
+    },
+    {
+     "name": "GenPRM (1.5B and 7B)",
+     "org": "GenPRM authors",
+     "kind": "neural-model",
+     "params": "1.8B and 7.6B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Generative process reward model that reasons about each step (with optional code execution) before scoring, built on DeepSeek-R1-Distill models.",
+     "good_at": "Test-time scaling of the verifier itself; MIT licence.",
+     "weak_at": "Slow because it generates reasoning per step.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Appears in PRM comparison papers.",
+     "links": {
+      "hf": "https://huggingface.co/GenPRM/GenPRM-7B"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-04"
+    },
+    {
+     "name": "Granite-3.3-8B Math PRM v2",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Step-level math PRM fine-tuned from Granite 3.3 8B Instruct.",
+     "good_at": "Apache licence from a major vendor; moderate downloads.",
+     "weak_at": "Math only.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: About 2,600 downloads; no discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-3.3-8b-math-prm-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ReasonFlux-PRM (1.5B and 7B)",
+     "org": "Gen-Verse (Princeton/UIUC)",
+     "kind": "neural-model",
+     "params": "1.5B and 7B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Check card",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "A trajectory-aware PRM that scores both intermediate thinking steps and final answers, intended for data selection and RL as well as test-time search.",
+     "good_at": "Designed for long reasoning traces, which older PRMs mis-score.",
+     "weak_at": "Smaller community; GGUFs only from third parties.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Hub has about a dozen likes per checkpoint.",
+     "links": {
+      "hf": "https://huggingface.co/Gen-Verse/ReasonFlux-PRM-7B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Math-Shepherd PRM (Mistral-7B)",
+     "org": "Peiyi Wang et al.",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Not stated on the card",
+     "released": "2024-01",
+     "status": "superseded",
+     "does": "One of the first open automatic-label PRMs, trained from rollouts without human step annotation.",
+     "good_at": "Historical baseline.",
+     "weak_at": "Mistral-7B era; outclassed by newer PRMs.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Referenced in almost every PRM paper.",
+     "links": {
+      "hf": "https://huggingface.co/peiyi9979/math-shepherd-mistral-7b-prm"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RLHFlow Llama3.1-8B-PRM",
+     "org": "RLHFlow",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Not stated on the card",
+     "released": "2024-11",
+     "status": "superseded",
+     "does": "Open PRMs trained on DeepSeek- and Mistral-generated step data using a next-token prediction formulation.",
+     "good_at": "Simple recipe.",
+     "weak_at": "Older base model.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Cited in best-of-N work.",
+     "links": {
+      "hf": "https://huggingface.co/RLHFlow/Llama3.1-8B-PRM-Deepseek-Data"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VersaPRM",
+     "org": "UW-Madison Lee Lab",
+     "kind": "neural-model",
+     "params": "3B and 8B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Check card",
+     "released": "2025-02",
+     "status": "stale",
+     "does": "A multi-domain PRM trained on synthetic data beyond math, including law and biology, to test whether PRMs generalise.",
+     "good_at": "One of few non-math PRMs.",
+     "weak_at": "Modest downloads and uncertain upkeep.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Mostly seen in papers on PRM generalisation.",
+     "links": {
+      "hf": "https://huggingface.co/UW-Madison-Lee-Lab/VersaPRM"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Executable and rule verifiers (unit tests, exact match, regex, schema)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "n/a",
+     "released": "n/a",
+     "status": "active",
+     "does": "The oldest verifier: run the code against tests, compare strings or check a schema and give a 0/1 reward with no model.",
+     "good_at": "Cheap, exact and hard to game when well designed.",
+     "weak_at": "Only works when answers have a checkable form.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Standard choice for code RL and structured-output tasks.",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/huggingface/Math-Verify and latex2sympy2_extended",
+    "Hugging Face orgs: Qwen, TIGER-Lab, opencompass, Gen-Verse, ibm-granite",
+    "arXiv cs.CL on process reward models",
+    "r/LocalLLaMA and r/MachineLearning RLVR threads"
+   ],
+   "gap": "Few open PRMs are trained on long chain-of-thought traces from current reasoning models, and almost none cover code or agent trajectories; small open verifiers beyond math have little independent evaluation."
+  },
+  {
+   "name": "Policy-as-code and authorisation engines for tool calls (OPA/Rego, Cedar, Casbin, OpenFGA, SpiceDB, execpolicy)",
+   "does": "Deterministic engines that decide allow, deny or ask for a request (who may call which tool on which resource) from declarative policies, so an agent's tool use is checked by rules rather than by the model.",
+   "uses": [
+    "Gate MCP and tool calls by user, tool and arguments",
+    "Command allowlists for coding-agent shells",
+    "Relationship-based sharing and access for agent-created resources",
+    "Audit-friendly policy decisions with explanations"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Authorisation engines are old and solid; what is new is pointing them at agents. OPA with its Rego language is the general-purpose standard; Cedar (from AWS) is a smaller, analysable language, and Cedar-for-agents generates Cedar schemas from MCP tool descriptions. Casbin is a lightweight library with many language ports, while OpenFGA, SpiceDB, Ory Keto, Permify and Topaz implement Google Zanzibar-style relationship-based access control as services. Cerbos is a policy decision point with YAML policies. Coding agents ship their own tiny engines: OpenAI's Codex execpolicy matches command prefixes with allow, prompt or forbidden decisions defined in Starlark. All run on CPU in tens of MB. Known problems are Rego performance cliffs on large data, relationship-model latency for exclusions, and the gap between what a policy says and what a model-composed tool call actually does (argument-level policy needs care).",
+   "entries": [
+    {
+     "name": "Open Policy Agent (OPA) and Rego",
+     "org": "CNCF (Styra-originated)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015-12",
+     "status": "active",
+     "does": "General-purpose policy engine whose Rego language evaluates JSON input against rules and data; can run as a daemon, library or WebAssembly module.",
+     "good_at": "Huge ecosystem (Kubernetes, Envoy, Terraform); flexible enough to express tool-call policies on arguments.",
+     "weak_at": "Rego has a learning curve; performance cliffs with large data or repeated function calls.",
+     "people_say": "A published issue describes an API-gateway team seeing 100 ms latency and, after upgrading, a huge slowdown with optimisation level 2; maintainers explained call caching and asked for reproduction.",
+     "links": {
+      "repo": "https://github.com/open-policy-agent/opa"
+     },
+     "community_links": [
+      "https://github.com/open-policy-agent/opa/issues/6909"
+     ]
+    },
+    {
+     "name": "Cedar",
+     "org": "Amazon Web Services",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-04",
+     "status": "active",
+     "does": "Authorisation policy language and Rust engine with a schema, formal analysis tools and fast evaluation, used by AWS Verified Permissions.",
+     "good_at": "Analysable (you can prove properties of policies); simple allow/forbid model; bindings for several languages.",
+     "weak_at": "Smaller ecosystem than OPA; less flexible for arbitrary data logic.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Often recommended where explainability and verification matter.",
+     "links": {
+      "repo": "https://github.com/cedar-policy/cedar"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "cedar-for-agents",
+     "org": "Cedar project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Rust, Python and WebAssembly packages that parse MCP tool descriptions, generate Cedar schemas and authorisation requests from them, and expose Cedar analysis through an MCP server.",
+     "good_at": "Direct bridge between MCP tool metadata and Cedar policies.",
+     "weak_at": "Very young (about 70 stars).",
+     "people_say": "Pull requests in the project add MCP tool input and output validation, request generation that turns MCP calls into Cedar authorisation requests, and WebAssembly and JavaScript bindings for schema generation.",
+     "links": {
+      "repo": "https://github.com/cedar-policy/cedar-for-agents"
+     },
+     "community_links": [
+      "https://github.com/cedar-policy/cedar-for-agents/pull/36",
+      "https://github.com/cedar-policy/cedar-for-agents/pull/51",
+      "https://github.com/cedar-policy/cedar-for-agents/pull/64"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Casbin",
+     "org": "Casbin community (Apache)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-04",
+     "status": "active",
+     "does": "Authorisation library supporting ACL, RBAC and ABAC models through a configurable model file, with ports for Go, Java, Node, Python, Rust and more.",
+     "good_at": "Embedded in-process; minimal setup; huge language coverage (20k stars).",
+     "weak_at": "Policies are flat; complex relationship graphs need more.",
+     "people_say": "Users describe Casbin as long-established and flexible, since its PERM model covers RBAC, ABAC and ReBAC, and one says they are very happy with it alongside Casdoor. A commenter notes that policy engines such as Casbin handle simple permit checks well.",
+     "links": {
+      "repo": "https://github.com/apache/casbin"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46324108",
+      "https://news.ycombinator.com/item?id=46401481",
+      "https://news.ycombinator.com/item?id=47065869",
+      "https://news.ycombinator.com/item?id=46296513"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenFGA",
+     "org": "CNCF (Auth0/Okta-originated)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-06",
+     "status": "active",
+     "does": "Relationship-based access control server inspired by Google Zanzibar: you model types and relations and call Check and ListObjects.",
+     "good_at": "Scales to complex sharing graphs; good fit for agent-owned resources shared with users.",
+     "weak_at": "Exclusion and intersection operators (but not, and) are slower than unions; needs a datastore.",
+     "people_say": "A maintainer explained that 'but not' and 'and' cost more because they cannot short-circuit like 'or', after a user saw disproportionate latency in production.",
+     "links": {
+      "repo": "https://github.com/openfga/openfga"
+     },
+     "community_links": [
+      "https://github.com/openfga/openfga/issues/1338"
+     ]
+    },
+    {
+     "name": "SpiceDB",
+     "org": "AuthZed",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-08",
+     "status": "active",
+     "does": "Zanzibar-inspired permissions database with a schema language and consistency tokens, designed for fine-grained, relationship-based authorisation at scale.",
+     "good_at": "Mature and widely deployed; strong consistency model (ZedTokens).",
+     "weak_at": "Operationally heavier than an embedded library; schema modelling takes effort.",
+     "people_say": "Users see the Zanzibar-style model as powerful but heavier, since it means running another stateful service and rewriting permission checks, which one team avoided. The telemetry that is on by default drew complaints, and the maintainers replied that it is documented and can be turned off.",
+     "links": {
+      "repo": "https://github.com/authzed/spicedb"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49667281",
+      "https://news.ycombinator.com/item?id=49671082",
+      "https://news.ycombinator.com/item?id=49669254",
+      "https://news.ycombinator.com/item?id=49695226"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Cerbos",
+     "org": "Cerbos",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-03",
+     "status": "active",
+     "does": "Self-hosted policy decision point with human-readable YAML policies and SDKs; positions itself for agents and APIs.",
+     "good_at": "Easy policies; test framework; low latency.",
+     "weak_at": "Open-core: some features are commercial.",
+     "people_say": "Commenters call Cerbos straightforward and low-risk to adopt, though it is a microservice that needs callers to supply all decision data. They say it suits role and attribute rules but fits poorly with object-level ACLs, and one says they are a big fan of it.",
+     "links": {
+      "repo": "https://github.com/cerbos/cerbos"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41005344",
+      "https://news.ycombinator.com/item?id=40940100",
+      "https://news.ycombinator.com/item?id=42308432",
+      "https://news.ycombinator.com/item?id=39943119"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Topaz (Aserto)",
+     "org": "Aserto",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-10",
+     "status": "active",
+     "does": "Authorisation service combining OPA/Rego with a Zanzibar-style directory of relations.",
+     "good_at": "Mixes RBAC, ABAC and ReBAC in one place.",
+     "weak_at": "Smaller project.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Niche.",
+     "links": {
+      "repo": "https://github.com/aserto-dev/topaz"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Ory Keto",
+     "org": "Ory",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-03",
+     "status": "maintained",
+     "does": "Open-source Zanzibar-style permission server from the Ory ecosystem.",
+     "good_at": "Part of a full open-source identity stack.",
+     "weak_at": "Last push September 2026.",
+     "people_say": "Users find Ory Keto hard to use, with one calling it an absolute nightmare and preferring other tools for developer experience. It is listed among open-source Zanzibar-style permission servers alongside SpiceDB and Permify, and one commenter considers it heavyweight for simple needs.",
+     "links": {
+      "repo": "https://github.com/ory/keto"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41202901",
+      "https://news.ycombinator.com/item?id=46377630",
+      "https://news.ycombinator.com/item?id=38505680"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Permify",
+     "org": "Permify",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2022-07",
+     "status": "active",
+     "does": "Zanzibar-inspired authorisation service with its own schema language.",
+     "good_at": "Clear docs.",
+     "weak_at": "AGPL licence is a blocker for some companies.",
+     "people_say": "Commenters say Permify works well for yes-or-no access checks across services, but filtering search results by what a user can access does not scale well with large ID lists. Its maintainers suggest the Watch API for building local indexes, and users note the open-source version leaves rollback and snapshot handling to the team.",
+     "links": {
+      "repo": "https://github.com/Permify/permify"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47983599",
+      "https://news.ycombinator.com/item?id=47985723",
+      "https://news.ycombinator.com/item?id=41350812"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Oso (legacy open-source library)",
+     "org": "Oso",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-05",
+     "status": "superseded",
+     "does": "The Polar-language authorisation library; the open-source library is now archived in favour of Oso Cloud.",
+     "good_at": "Historical.",
+     "weak_at": "Archived.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: A warning example of an authorisation project moving to hosted only.",
+     "links": {
+      "repo": "https://github.com/osohq/oso"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Codex execpolicy",
+     "org": "OpenAI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Starlark-based prefix-rule engine for shell commands: prefix_rule(pattern, decision allow|prompt|forbidden, justification, match/not_match tests) plus host-executable metadata; used by Codex CLI to decide which commands run without asking.",
+     "good_at": "Tiny, readable and self-testing rules; justifications can steer the model to an alternative.",
+     "weak_at": "Only covers command prefixes in this release; the README says a richer language will follow.",
+     "people_say": "Developers say Codex's approval prompts are a friction point, such as being asked to approve every test run, and one user is writing a custom policy to cut them down. Compared with Claude Code's permission system, one commenter finds Codex's policy system weaker.",
+     "links": {
+      "repo": "https://github.com/openai/codex"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45648487"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/open-policy-agent/opa",
+    "github.com/cedar-policy (cedar-for-agents)",
+    "openfga and authzed blogs",
+    "MCP authorisation discussions",
+    "openai/codex execpolicy crate"
+   ],
+   "gap": "No open, widely adopted policy language is designed around LLM tool-call arguments and taint (what data came from where); engines evaluate requests but leave the translation from a model-composed call to a policy request to each integrator."
+  },
+  {
+   "name": "Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)",
+   "does": "Terminal, IDE and web agents that run a model-driven code-edit loop against a local model server, plus the template and parser layer that makes a model's tool calls round-trip correctly.",
+   "uses": [
+    "Local-only coding assistants over Ollama, LM Studio, llama.cpp or vLLM",
+    "Issue-fixing agents in a sandbox",
+    "Pairing a small local model with an edit-format tuned harness",
+    "Debugging why a model's tool calls fail to parse"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Harnesses are plentiful (OpenHands, aider, OpenCode, Qwen Code, Codex CLI, Cline, Goose, Continue, Kilo Code, mini-swe-agent, SWE-agent) and nearly all can talk to any OpenAI-compatible endpoint. The pain is almost always in the model-server-harness seam: context windows (Ollama defaults too small), tool-call formats and chat templates (Jinja templates, reasoning tags, XML versus JSON calls), server-side parsers in llama.cpp, vLLM and LM Studio that disagree, and long system prompts that defeat prompt caching on hybrid models. Local models that fit 16 GB (Devstral Small at 24B in Q4, gpt-oss-20b, Qwen3.5 9B-class) work for supervised edits; bigger mixture-of-experts coding models usually exceed 16 GB. Harness vendors increasingly document local setups, but community issues show that agent loops often return text instead of tool calls on small models. Treat tool-call round-trip testing as part of model selection.",
+   "entries": [
+    {
+     "name": "OpenHands",
+     "org": "OpenHands (All Hands AI)",
+     "kind": "tool-app",
+     "params": "n/a (harness)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2024-03",
+     "status": "active",
+     "does": "Open-source software-engineering agent platform with web UI, CLI, SDK and Docker sandbox; supports local models via LM Studio, Ollama, vLLM and SGLang through LiteLLM.",
+     "good_at": "Sandboxed runs, large community (95k stars), SDK and critic models.",
+     "weak_at": "The docs warn that local models need large context (at least 22k tokens, ideally 32k) and capable models; Ollama's 4096 default is too small; recommended local model is a 35B-A3B mixture-of-experts needing 24 GB VRAM.",
+     "people_say": "Users of local models hit the 600 second request timeout when serving from slow RAM (the fix is LLM_TIMEOUT); the docs advise switching models first if tools fail.",
+     "links": {
+      "repo": "https://github.com/OpenHands/OpenHands",
+      "home": "https://docs.openhands.dev/openhands/usage/llms/local-llms"
+     },
+     "community_links": [
+      "https://github.com/OpenHands/OpenHands/issues/7716",
+      "https://docs.openhands.dev/openhands/usage/llms/local-llms"
+     ]
+    },
+    {
+     "name": "aider",
+     "org": "Aider-AI (Paul Gauthier)",
+     "kind": "tool-app",
+     "params": "n/a (harness)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-05",
+     "status": "maintained",
+     "does": "Terminal pair-programming tool that edits files via diff-style edit formats and commits to git; works with Ollama, LM Studio and any OpenAI-compatible server.",
+     "good_at": "Simple edit loop that works well with weaker models; repo map; git integration.",
+     "weak_at": "Needs num_ctx set for Ollama or contexts reload repeatedly; release cadence has slowed (last push May 2026).",
+     "people_say": "An open issue says Ollama contexts reload because num_ctx is not forwarded, and users answer that setting it in .aider.model.settings.yml extra_params fixes it.",
+     "links": {
+      "repo": "https://github.com/Aider-AI/aider"
+     },
+     "community_links": [
+      "https://github.com/Aider-AI/aider/issues/4764"
+     ]
+    },
+    {
+     "name": "OpenCode",
+     "org": "Anomaly (SST)",
+     "kind": "tool-app",
+     "params": "n/a (harness)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Open-source terminal coding agent (about 230k stars) with provider-agnostic configuration, including local Ollama and llama.cpp servers.",
+     "good_at": "Very active; many providers; TUI and subagents.",
+     "weak_at": "Local small models sometimes get no tool definitions in subagents and answer in text; tracker is crowded with duplicates.",
+     "people_say": "A recent report found subagents spawned on local Ollama models (devstral 24B, qwen2.5-coder 14B, gpt-oss 20B) finished in one text-only turn with zero tool calls, though the same models used tools in direct mode; maintainers could not reproduce it at first.",
+     "links": {
+      "repo": "https://github.com/anomalyco/opencode"
+     },
+     "community_links": [
+      "https://github.com/anomalyco/opencode/issues/51268"
+     ]
+    },
+    {
+     "name": "Qwen Code",
+     "org": "Alibaba Qwen",
+     "kind": "tool-app",
+     "params": "n/a (harness)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Terminal coding agent (Gemini CLI lineage) tuned for Qwen models and usable with any OpenAI-compatible base URL, including llama.cpp and Ollama.",
+     "good_at": "Optimised prompts for Qwen coder models; fast release pace.",
+     "weak_at": "Request-tail prompt changes (memory catalogue) force full prompt re-processing on hybrid models in llama.cpp and Ollama; long sessions have hit Node out-of-memory.",
+     "people_say": "Local users filed an issue that since 0.25.1 each request differs near its tail, so hybrid/recurrent Qwen models cannot reuse the llama.cpp cache; the maintainers confirmed the root cause. Another reported repeated out-of-memory crashes with a local llama.cpp server.",
+     "links": {
+      "repo": "https://github.com/QwenLM/qwen-code"
+     },
+     "community_links": [
+      "https://github.com/QwenLM/qwen-code/issues/14203",
+      "https://github.com/QwenLM/qwen-code/issues/4351"
+     ]
+    },
+    {
+     "name": "Codex CLI (open-source mode)",
+     "org": "OpenAI",
+     "kind": "tool-app",
+     "params": "n/a (harness)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "OpenAI's open-source terminal agent (Rust) with a local-model path for Ollama and gpt-oss; includes the sandbox and execpolicy described elsewhere.",
+     "good_at": "Best-documented sandbox and approval model; gpt-oss-20b fits 16 GB.",
+     "weak_at": "Model metadata lookups failed for local model names in some versions; Ollama CPU/GPU split issues on very long inputs.",
+     "people_say": "An issue reports 'Model metadata for gpt-oss:20b not found' with an Ollama provider on Codex 0.114; other threads discuss Ollama switching to CPU after long prompts.",
+     "links": {
+      "repo": "https://github.com/openai/codex"
+     },
+     "community_links": [
+      "https://github.com/openai/codex/issues/14757"
+     ]
+    },
+    {
+     "name": "Cline",
+     "org": "Cline",
+     "kind": "tool-app",
+     "params": "n/a (harness)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-07",
+     "status": "active",
+     "does": "VS Code extension, CLI and SDK for an autonomous coding agent with approval gates; supports Ollama and LM Studio.",
+     "good_at": "Very popular (72k stars); clear permission model.",
+     "weak_at": "Large system prompt is heavy for small local models.",
+     "people_say": "Not sourced from a thread read; generally the baseline others compare to.",
+     "links": {
+      "repo": "https://github.com/cline/cline"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Roo Code (archived)",
+     "org": "RooCode Inc",
+     "kind": "tool-app",
+     "params": "n/a (harness)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "A Cline fork with multiple modes; the repository is now archived.",
+     "good_at": "Historical; many forks.",
+     "weak_at": "Archived since 2026.",
+     "people_say": "Users moved to Cline or Kilo Code.",
+     "links": {
+      "repo": "https://github.com/RooCodeInc/Roo-Code"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kilo Code",
+     "org": "Kilo-Org",
+     "kind": "tool-app",
+     "params": "n/a (harness)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Fork-based agentic coding platform in VS Code and CLI with local provider support.",
+     "good_at": "Active; broad model support.",
+     "weak_at": "Commercial platform alongside the MIT repo.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Gaining users after Roo's archiving.",
+     "links": {
+      "repo": "https://github.com/Kilo-Org/kilocode"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Goose",
+     "org": "Agentic AI Foundation (originally Block)",
+     "kind": "tool-app",
+     "params": "n/a (harness)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Extensible desktop and CLI agent built around MCP extensions, usable with Ollama and other local servers.",
+     "good_at": "MCP-first design; runs commands and tests.",
+     "weak_at": "Quality depends on the model's tool-call reliability.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Popular (57k stars) in the MCP community.",
+     "links": {
+      "repo": "https://github.com/aaif-goose/goose"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Continue",
+     "org": "Continue",
+     "kind": "tool-app",
+     "params": "n/a (harness)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-05",
+     "status": "active",
+     "does": "IDE assistant (chat, edit, autocomplete) with strong local support through Ollama and llama.cpp.",
+     "good_at": "Autocomplete with small local models.",
+     "weak_at": "Agent mode needs a model with reliable tool calls.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Long-time default for local autocomplete setups.",
+     "links": {
+      "repo": "https://github.com/continuedev/continue"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mini-swe-agent",
+     "org": "SWE-agent team (Princeton/Stanford)",
+     "kind": "tool-app",
+     "params": "n/a (harness)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2025-06",
+     "status": "active",
+     "does": "A roughly 100-line agent that only uses a bash tool, designed to be simple and model-agnostic, with a guide for local models.",
+     "good_at": "Easy to understand and hack; no tool-call format needed, so small models do better.",
+     "weak_at": "No fancy editing tools; cost calculator assumed known models until a registry override was added.",
+     "people_say": "A user shared a working Qwen config and the maintainers added a local-model guide and a cost registry in response.",
+     "links": {
+      "repo": "https://github.com/SWE-agent/mini-swe-agent"
+     },
+     "community_links": [
+      "https://github.com/SWE-agent/mini-swe-agent/issues/303"
+     ]
+    },
+    {
+     "name": "SWE-agent",
+     "org": "SWE-agent team (Princeton/Stanford)",
+     "kind": "tool-app",
+     "params": "n/a (harness)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "Research agent that fixes GitHub issues using an agent-computer interface; the team now points people to mini-swe-agent.",
+     "good_at": "Original reference harness for SWE-bench.",
+     "weak_at": "Heavier than its successor.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Mostly a research baseline.",
+     "links": {
+      "repo": "https://github.com/SWE-agent/SWE-agent"
+     },
+     "community_links": []
+    },
+    {
+     "name": "llama.cpp server tool-call parsing (--jinja and the peg-native parser)",
+     "org": "ggml-org (llama.cpp)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "The server's chat-template engine and tool-call parsers that turn a model's output (XML, JSON or Harmony format) into OpenAI-style tool_calls and reasoning_content fields.",
+     "good_at": "Single place that adapts dozens of model formats; fixes land weekly.",
+     "weak_at": "Parsers and templates still fail on edge cases: tool-call ids rejected by a model's own template, Harmony tokens leaking into arguments, trailing think tags discarding a finished generation, and named tool_choice not enforced.",
+     "people_say": "Several open issues show gpt-oss and Qwen tool-call parse failures; a maintainer replied to one that LM Studio uses llama.cpp as backend but not its API and parsing, so the bug lived in LM Studio. Fara's own tracker notes --reasoning-format none is needed for its tool calls.",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.cpp"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/llama.cpp/issues/32964",
+      "https://github.com/ggml-org/llama.cpp/issues/26359",
+      "https://github.com/microsoft/fara/issues/82"
+     ]
+    },
+    {
+     "name": "Devstral Small (24B) as a 16 GB coding model",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "24B",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Mistral's agentic coding model tuned for OpenHands-style tool use; fits 16 GB with a 4-bit quant.",
+     "good_at": "Trained for agent harnesses; Apache licence.",
+     "weak_at": "Tight at 16 GB with long contexts; reported to answer in text when a harness fails to expose tools.",
+     "people_say": "Appears in the OpenCode report above as one of the local models that behaved correctly in direct mode but not in subagents.",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Devstral-Small-2507"
+     },
+     "community_links": [
+      "https://github.com/anomalyco/opencode/issues/51268"
+     ]
+    },
+    {
+     "name": "gpt-oss-20b as a local agent model",
+     "org": "OpenAI",
+     "kind": "neural-model",
+     "params": "20.9B MoE (3.6B active)",
+     "footprint_gb": 13,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "OpenAI's open-weight MoE reasoning model that fits 16 GB; uses Harmony chat format, which many harnesses and parsers must special-case.",
+     "good_at": "Fast on consumer GPUs; native tool calling; 5M+ downloads.",
+     "weak_at": "Harmony tokens leak into arguments in some parsers; reasoning field naming varies by server.",
+     "people_say": "Appears in multiple llama.cpp and Codex issues as the model most often exposing template and parser edge cases.",
+     "links": {
+      "hf": "https://huggingface.co/openai/gpt-oss-20b"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/llama.cpp/issues/32964",
+      "https://github.com/openai/codex/issues/14757"
+     ]
+    }
+   ],
+   "watch": [
+    "github.com/OpenHands, Aider-AI/aider, anomalyco/opencode, QwenLM/qwen-code",
+    "llama.cpp issues labelled tool-call and chat-template",
+    "r/LocalLLaMA agent threads",
+    "Unsloth and bartowski chat-template fix notes"
+   ],
+   "gap": "There is no shared, automated compatibility matrix of model x server x harness for tool-call round trips; each project documents its own recommended local models and breaks when templates change."
+  },
+  {
+   "name": "Child-safety grooming and personal-information detection (Roblox PII classifier, grooming-risk classifiers)",
+   "does": "Classifiers that flag chat messages asking for or giving personal information, moving a child off-platform, or showing patterns of grooming, so a human moderator can review them.",
+   "uses": [
+    "Moderation triage in game, social and kids' chat",
+    "Blocking phone numbers, handles and addresses in text chat",
+    "Candidate generation for human review of child-safety risk",
+    "Voice chat safety scoring"
+   ],
+   "maturity": "early",
+   "state_of_play": "In 2025-26 trust-and-safety teams started releasing real production classifiers: Roblox open-sourced its multilingual PII classifier (October 2025) and a context-aware v2 (August 2026), its Sentinel library for rare-class detection, a Llama-based RobloxGuard and a voice-safety model; Sony Interactive published a grooming-risk classifier (September 2026). Roblox and Sony frame these as high-recall first stages to feed LLM and human review, not final judges. Beneath them sit general-purpose PII detectors (GLiNER-based PII models, Microsoft Presidio) and academic grooming detectors trained on the old PAN12 predator-identification corpus, which are small but dated. Perceptual hashing (Meta's PDQ) handles known images. Open problems: adversarial evasion (phonetic spelling, spacing, code words), low-resource languages, privacy and legal handling of the training data (none of it is released), and the high stakes of false positives, as one Hub thread complaining about RobloxGuard illustrates.",
+   "entries": [
+    {
+     "name": "Roblox PII Classifier v2",
+     "org": "Roblox",
+     "kind": "neural-model",
+     "params": "560M (XLM-RoBERTa-Large)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A context-aware multilabel classifier that reads a target chat message with its surrounding multi-user conversation and scores asking for PII, giving PII and directing users off-platform; covers 189 languages.",
+     "good_at": "Handles obfuscated or collaborative PII exchange better than NER; per-label thresholds supplied; Apache-2.0.",
+     "weak_at": "Fixed 512-token window with left truncation; needs the exact chat-format prefix; scores are uncalibrated and thresholds must be tuned.",
+     "people_say": "The card says the v1-to-v2 jump was large on Roblox's own evaluation sets, but these figures are self-reported; the Hub shows only a handful of discussions, mostly about licence and ONNX export.",
+     "links": {
+      "hf": "https://huggingface.co/Roblox/roblox-pii-classifier-v2",
+      "home": "https://corp.roblox.com/newsroom/2025/11/open-sourcing-roblox-pii-classifier-ai-pii-detection-chat"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Roblox PII Classifier (v1)",
+     "org": "Roblox",
+     "kind": "neural-model",
+     "params": "560M (XLM-RoBERTa-Large)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "superseded",
+     "does": "The original open Roblox classifier that flags asking for and giving personal information in text, trained on anonymised internal chat and AI-generated conversations.",
+     "good_at": "Multilingual, single-message input.",
+     "weak_at": "Context-free, so more false positives; superseded by v2.",
+     "people_say": "A Hub discussion asked Roblox to change the licence to Apache-2.0; others requested ONNX export.",
+     "links": {
+      "hf": "https://huggingface.co/Roblox/roblox-pii-classifier"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Roblox Sentinel",
+     "org": "Roblox",
+     "kind": "library",
+     "params": "n/a (uses a sentence encoder)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Python library for real-time detection of extremely rare text classes: it scores recent messages from a source against contrastive positive and negative examples using embedding similarity and aggregates the scores (for example by skewness) over many messages.",
+     "good_at": "Works with few positive examples; explainable matches; high recall by design; v2 adds one-call index building and simulation-based tuning.",
+     "weak_at": "Deliberately a candidate generator, not a decision maker; you need your own examples.",
+     "people_say": "Roblox says its production system runs with about 13,000 negative exemplars, which it cites as an advantage since few examples are needed. Commenters doubt it would catch grooming that moves to other platforms such as Discord, and one asked for a Rust rewrite.",
+     "links": {
+      "repo": "https://github.com/Roblox/Sentinel"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44823500",
+      "https://github.com/Roblox/Sentinel/issues/20",
+      "https://github.com/Roblox/Sentinel/issues/6",
+      "https://github.com/Roblox/Sentinel/pull/7"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Sony Interactive grooming-risk-classifier",
+     "org": "Sony Interactive Entertainment",
+     "kind": "neural-model",
+     "params": "303M (EmbeddingGemma-300m with a classification head)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A high-recall text classifier that scores a whole English conversation for grooming risk (0 to 1) to help moderators prioritise review; intended to be used with a policy-based LLM agent and human review, and the release contains only weights and docs.",
+     "good_at": "Small enough for CPU; 2048-token window; clear guidance on a classifier, LLM, human pipeline and on sanitising text before it reaches an LLM.",
+     "weak_at": "English only; no training code or data released; the card states it should not be a final decision maker.",
+     "people_say": "Very new with few downloads and no public discussion yet.",
+     "links": {
+      "hf": "https://huggingface.co/sonyinteractive/grooming-risk-classifier"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RobloxGuard 1.0 (Llama-3.1-8B-Instruct)",
+     "org": "Roblox",
+     "kind": "neural-model",
+     "params": "8B (LoRA on Llama-3.1-8B-Instruct)",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "OpenRAIL (per Hub metadata) plus Llama 3.1 terms; check",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "A Llama-based safety classifier released by Roblox for chat moderation across policy categories.",
+     "good_at": "Run locally as a Q4 GGUF; open weights for a production safety guard.",
+     "weak_at": "A Hub discussion alleges it can be bypassed with Morse code or Unicode tricks and flags harmless messages such as greetings; another thread raises licensing and naming concerns.",
+     "people_say": "One user claims they were banned on Roblox after a benign message and calls the model low quality; a reply noted it is just a LoRA. This is a single unverified account, but it shows the false-positive worry.",
+     "links": {
+      "hf": "https://huggingface.co/Roblox/Llama-3.1-8B-Instruct-RobloxGuard-1.0",
+      "repo": "https://github.com/Roblox/RobloxGuard-1.0"
+     },
+     "community_links": [
+      "https://huggingface.co/Roblox/Llama-3.1-8B-Instruct-RobloxGuard-1.0/discussions/2"
+     ]
+    },
+    {
+     "name": "Roblox voice-safety-classifier v3",
+     "org": "Roblox",
+     "kind": "neural-model",
+     "params": "320M audio transformer",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Scores 16 kHz mono speech segments (up to 15 s) for eight abuse types, including asking for PII, harassment, sexual and dating content, across 30 languages; distilled from a larger teacher.",
+     "good_at": "Voice safety without transcription; multi-head sigmoid scores.",
+     "weak_at": "Short windows; trained on Roblox voice chat only.",
+     "people_say": "A Hub thread on earlier versions asked about model versions and performance; there is no deeper community discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/Roblox/voice-safety-classifier-v3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GLiNER PII models (urchade multi_pii-v1, knowledgator gliner-pii, nvidia/gliner-PII, fastino privacy filter)",
+     "org": "urchade; knowledgator; NVIDIA; Fastino",
+     "kind": "neural-model",
+     "params": "about 150M to 560M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0 for urchade, knowledgator and fastino; NVIDIA model listed as 'other' (check)",
+     "released": "2024-04",
+     "status": "active",
+     "does": "Zero-shot named-entity models that tag personal-information spans (names, emails, phone numbers, IDs, addresses) for any label list you pass in; fast on CPU, with ONNX copies.",
+     "good_at": "Span-level detection and redaction; flexible labels; fastino's GLiNER2 privacy filter is the most downloaded.",
+     "weak_at": "Label-list sensitivity is a known weakness: NVIDIA's model changed detections when a duplicate or unrelated label was added; no conversation context, unlike Roblox's classifier.",
+     "people_say": "A Hub user reported that adding labels such as 'First name' or a lower-case duplicate 'email' made the email entity vanish from NVIDIA's gliner-PII output, and asked why the model was so brittle; no answer was posted.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/gliner-PII"
+     },
+     "community_links": [
+      "https://huggingface.co/nvidia/gliner-PII/discussions/10"
+     ]
+    },
+    {
+     "name": "Microsoft Presidio",
+     "org": "Microsoft (now data-privacy-stack)",
+     "kind": "library",
+     "params": "n/a (rules plus spaCy or transformers NER)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018-05",
+     "status": "active",
+     "does": "Framework for detecting, redacting and anonymising PII in text, images and structured data with regex recognisers, checksum validators and pluggable NER models.",
+     "good_at": "Deterministic recognisers for structured IDs (cards, IBAN); extensible; can host GLiNER models.",
+     "weak_at": "Rules miss conversational evasion; language coverage varies.",
+     "people_say": "Users describe Presidio as heavy but well regarded, and one notes that a lite version exists. Maintainers say it is easy to extend and works at scale, and some builders layer PII masking for LLM APIs on top of it with spaCy NER.",
+     "links": {
+      "repo": "https://github.com/data-privacy-stack/presidio"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46231391",
+      "https://news.ycombinator.com/item?id=20818201",
+      "https://news.ycombinator.com/item?id=46692601",
+      "https://news.ycombinator.com/item?id=26599662"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "hansen-grooming-distilbert and PAN12-style detectors",
+     "org": "community (erikaecl and others)",
+     "kind": "neural-model",
+     "params": "67M (DistilBERT)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Small community classifiers fine-tuned on the PAN12 predator-identification corpus plus NPS Chat for binary safe vs grooming labelling.",
+     "good_at": "Tiny and easy to run; fine for experiments and baselines.",
+     "weak_at": "PAN12 is a 2012 dataset of predator-bait chats; models trained on it are unlikely to match current slang or platforms and have no stated evaluation for moderation use.",
+     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Low download counts; treat as research baselines.",
+     "links": {
+      "hf": "https://huggingface.co/erikaecl/hansen-grooming-distilbert"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TF-IDF plus linear classifiers and regex for contact-info detection",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "n/a",
+     "released": "n/a",
+     "status": "active",
+     "does": "Classical baselines: regexes for phone numbers, emails and handles and TF-IDF with logistic regression or SVM for grooming-style conversations, used as a first filter before neural models.",
+     "good_at": "Cheap, interpretable and fast; the PAN12 competition entries used this family.",
+     "weak_at": "Easily evaded by spacing, homophones and symbols; poor on context.",
+     "people_say": "Roblox's own v2 notes list phonetic spelling and implicit references as the cases that defeat simple matching.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "Meta PDQ perceptual hashing (ThreatExchange)",
+     "org": "Meta",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Not a single SPDX (GitHub reports NOASSERTION); check repo",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Open-source 256-bit perceptual image hash with a matching ecosystem used by trust-and-safety teams to match known harmful images without ML inference.",
+     "good_at": "Very cheap and well established for known content.",
+     "weak_at": "Only finds near-duplicates of known images; hash lists are not public and need partner access.",
+     "people_say": "Maintainers have added VPDQ, the video extension of PDQ, with brute-force and FAISS-indexed matching to the Python ThreatExchange client, returning match percentages and matched features.",
+     "links": {
+      "repo": "https://github.com/facebook/ThreatExchange"
+     },
+     "community_links": [
+      "https://github.com/meta/ThreatExchange/pull/1074",
+      "https://github.com/meta/ThreatExchange/pull/1070"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "huggingface.co/Roblox and github.com/Roblox (Sentinel, RobloxGuard)",
+    "huggingface.co/sonyinteractive",
+    "Tech Coalition and ROOST announcements",
+    "knowledgator and fastino for GLiNER PII",
+    "r/trustandsafety and Hub discussions on these models"
+   ],
+   "gap": "There are no open, multilingual grooming classifiers with released training data or independent evaluation; Sony's English-only model and Roblox's PII models are the main open options, and labelled data for child safety cannot be shared openly, so the area depends on a few company releases."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "PII detection and redaction",
+   "family": "Agents & safety",
+   "why": "GLiNER-based PII taggers, Presidio and context-aware classifiers (Roblox) are used far beyond child safety: log scrubbing, RAG ingestion, prompt redaction, and are only touched here from the chat-moderation angle.",
+   "examples": [
+    "Microsoft Presidio",
+    "fastino gliner2-privacy-filter-PII-multi",
+    "nvidia/gliner-PII",
+    "knowledgator gliner-pii",
+    "Roblox PII classifier v2"
+   ]
+  },
+  {
+   "name": "GUI screen parsing and UI grounding helpers",
+   "family": "Agents & safety",
+   "why": "OmniParser, GUI-Actor, Phi-Ground and UGround are grounding or parsing components that pair with a planner, distinct from end-to-end computer-use agents.",
+   "examples": [
+    "OmniParser V2",
+    "GUI-Actor Verifier 2B",
+    "Phi-Ground",
+    "UGround-V1",
+    "ShowUI-2B"
+   ]
+  },
+  {
+   "name": "Tool-call parsers and chat-template conformance",
+   "family": "Agents & safety",
+   "why": "Most local-agent failures sit in the template and parser seam (Harmony, XML versus JSON calls, reasoning fields) and deserve their own category covering llama.cpp, vLLM and LM Studio parsers and testing harnesses.",
+   "examples": [
+    "llama.cpp --jinja and peg-native parser",
+    "vLLM tool parsers",
+    "Unsloth chat-template fixes",
+    "tool-call round-trip test harnesses"
+   ]
+  },
+  {
+   "name": "Rare-class text detection and high-recall candidate generators",
+   "family": "Agents & safety",
+   "why": "Roblox Sentinel and Sony's grooming-risk classifier are built as recall-first stages ahead of LLM and human review, a design pattern that also applies to fraud, self-harm and abuse triage.",
+   "examples": [
+    "Roblox Sentinel",
+    "Sony grooming-risk-classifier",
+    "contrastive embedding scoring"
+   ]
+  },
+  {
+   "name": "Perceptual hashing and known-content matching",
+   "family": "Agents & safety",
+   "why": "PDQ and similar hash-matching methods are classical, tiny, and central to trust and safety, yet are not covered by any model-centric category.",
+   "examples": [
+    "Meta PDQ and TMK+PDQF",
+    "pHash",
+    "imagehash"
+   ]
+  },
+  {
+   "name": "Agent trace rule languages and taint tracking",
+   "family": "Agents & safety",
+   "why": "Invariant Guardrails, CaMeL-style capability tracking and Cedar-for-agents sit between policy engines and monitors and treat data flow across tool calls as the thing to control.",
+   "examples": [
+    "Invariant Guardrails",
+    "cedar-for-agents",
+    "CaMeL"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1519 @@
+{
+ "chunk": "new-gen-video-and-music-editing",
+ "family": "Generation: video, music & sound",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Video editing, inpainting and camera re-direction",
+   "does": "Takes an existing video and removes, replaces, extends or restyles parts of it (objects, subtitles, people, the camera path) while keeping the rest of the footage and its motion.",
+   "uses": [
+    "Remove a person, prop or watermark-like object from a clip and fill the hole",
+    "Erase burned-in (hardcoded) subtitles from a video",
+    "Swap, move or extend a subject with a mask and a text prompt",
+    "Re-render a finished clip with a new camera move (pan, zoom, arc)",
+    "Instruction-style edits such as changing clothing or the scene"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The centre of gravity moved from single-purpose inpainters (ProPainter, E2FGVI-style flow and transformer models) to diffusion video models fine-tuned for editing. Wan VACE is the general-purpose open workhorse: one model for mask-based edit, reference-to-video, extend and move/swap, with 1.3B and 14B versions and many GGUF builds. Dedicated object-removal models (DiffuEraser, MiniMax-Remover, Netflix VOID, which also removes the physical effects an object caused) are newer and aimed at one job. Hardcoded-subtitle removal is still dominated by the classical-plus-small-network desktop tool video-subtitle-remover; mask-free diffusion approaches like CLEAR exist but are research code. Camera re-direction is the thinnest area: ReCamMaster and CamCloneMaster run on a Wan 1.3B base, while TrajectoryCrafter-style methods that need depth estimation plus a large video model ask for 28 GB or more and were left out here. Common complaints are colour drift when clips are chained, slow generation, and memory use on long clips.",
+   "entries": [
+    {
+     "name": "Wan2.1 VACE 1.3B",
+     "org": "Alibaba (Wan-AI / Tongyi Lab)",
+     "kind": "neural-model",
+     "params": "1.3B (card metadata lists 2B on disk)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "All-in-one video creation and editing model: reference-to-video, video-to-video (depth, pose and similar controls) and masked editing in one network, driven by a text prompt plus optional video, mask and image inputs. The 1.3B version is the small one that suits consumer cards.",
+     "good_at": "Masked inpainting and object replacement, extending or joining clips with a mask, and reference-based generation, at 480p.",
+     "weak_at": "Only 480p; the video-to-video modes need a preprocessing step (depth, pose, mask); repeated passes can tint the colour of the clip.",
+     "people_say": "Widely used through ComfyUI workflows for inpainting and clip extension. A heavily commented issue reports a slow orange-red colour shift each time a clip is re-extended, which users reduce but do not remove with masks and PNG sequences.",
+     "links": {
+      "hf": "https://huggingface.co/Wan-AI/Wan2.1-VACE-1.3B",
+      "repo": "https://github.com/ali-vilab/VACE",
+      "paper": "https://arxiv.org/abs/2503.07598",
+      "home": "https://comfy.org/hub/workflows/wan2-1-vace-inpainting-a1bb55d904c9/"
+     },
+     "community_links": [
+      "https://github.com/ali-vilab/VACE/issues/44",
+      "https://github.com/ali-vilab/VACE/issues/27",
+      "https://www.reddit.com/r/StableDiffusion/comments/1k83h9e/seamlessly_extending_and_joining_existing_videos/"
+     ]
+    },
+    {
+     "name": "Wan2.1 VACE 14B (GGUF builds)",
+     "org": "Alibaba (Wan-AI); GGUF by QuantStack",
+     "kind": "neural-model",
+     "params": "14B",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "The larger VACE model, supporting up to 720p. The Q4 GGUF files are about 10-12 GB, so it fits a 16 GB card with the text encoder offloaded (footprint is an estimate from file size, not a measured peak).",
+     "good_at": "Higher-quality masked editing, identity-preserving reference-to-video and expansion than the 1.3B model.",
+     "weak_at": "Slow on 16 GB cards because of offloading; quality drops with the lowest quants; same colour-drift issue when chaining clips.",
+     "people_say": "The 14B GGUFs are among the most downloaded VACE files, and users in the VACE tracker say VACE 2.1 only partly works on Wan 2.2 (outpainting fine, temporal extension fails).",
+     "links": {
+      "hf": "https://huggingface.co/QuantStack/Wan2.1_14B_VACE-GGUF",
+      "repo": "https://github.com/ali-vilab/VACE",
+      "paper": "https://arxiv.org/abs/2503.07598"
+     },
+     "community_links": [
+      "https://github.com/ali-vilab/VACE/issues/113"
+     ]
+    },
+    {
+     "name": "Wan2.2 VACE-Fun A14B",
+     "org": "Alibaba PAI",
+     "kind": "neural-model",
+     "params": "14B active (two experts, high-noise and low-noise)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "A VACE-style editing and reference model built on Wan 2.2, released by the PAI group because the original VACE project had no Wan 2.2 version. Ships as two expert checkpoints; GGUF Q4 files are about 10-12 GB each and only one expert is loaded at a time.",
+     "good_at": "The same masked edit, extend and reference jobs as VACE but on the newer Wan 2.2 base.",
+     "weak_at": "Community rather than first-party; two-expert setup is more fiddly; few written reports on quality.",
+     "people_say": "Most downloaded VACE variant on the Hub by a wide margin, mainly through ComfyUI. No detailed thread read.",
+     "links": {
+      "hf": "https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ReCamMaster",
+     "org": "Kling AI Research (Kuaishou)",
+     "kind": "neural-model",
+     "params": "Wan2.1-T2V-1.3B base plus conditioning",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (code); Apache-2.0 on the HF checkpoint",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Re-renders a single existing video from a new camera path (ten presets: pans, tilts, zooms, arcs) while keeping the content and motion. The public checkpoint is a re-implementation on Wan 2.1 1.3B, not the internal model from the paper.",
+     "good_at": "Simple camera moves on short clips.",
+     "weak_at": "Open version may not match the paper's quality; needs at least 81 frames of input; custom trajectories and image-to-video are not straightforward; VRAM need is not documented.",
+     "people_say": "Issues ask about custom trajectories, I2V use and training cost. The maintainers say the open model was trained about 3 days on Wan2.1-1.3B.",
+     "links": {
+      "hf": "https://huggingface.co/KlingTeam/ReCamMaster-Wan2.1",
+      "repo": "https://github.com/KwaiVGI/ReCamMaster",
+      "paper": "https://arxiv.org/abs/2503.11647",
+      "home": "https://jianhongbai.github.io/ReCamMaster/"
+     },
+     "community_links": [
+      "https://github.com/KlingAIResearch/ReCamMaster/issues/26",
+      "https://github.com/KlingAIResearch/ReCamMaster/issues/23"
+     ]
+    },
+    {
+     "name": "CamCloneMaster",
+     "org": "Kling AI Research (Kuaishou)",
+     "kind": "neural-model",
+     "params": "Wan2.1 base plus conditioning",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not stated on the model card",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "Copies the camera movement of a reference video onto new generated content, without needing explicit camera parameters.",
+     "good_at": "Reusing a real camera move (for example a handheld dolly) in a generated clip.",
+     "weak_at": "Little community documentation; hardware needs not stated.",
+     "people_say": "Very little discussion found; mostly known as the sibling of ReCamMaster.",
+     "links": {
+      "hf": "https://huggingface.co/KlingTeam/CamCloneMaster-Wan2.1",
+      "paper": "https://arxiv.org/abs/2506.03140",
+      "home": "https://camclonemaster.github.io/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VOID (Video Object and Interaction Deletion)",
+     "org": "Netflix",
+     "kind": "neural-model",
+     "params": "5B (CogVideoX-Fun 5B base)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Removes an object and also the things it caused in the scene (shadows, reflections, and physical effects such as a held guitar falling when the person is removed), using a four-value mask and a prompt describing the cleaned scene. Optional second pass improves temporal stability. ComfyUI supports it natively with SAM3 masking from a text label.",
+     "good_at": "Object removal where the object interacts with its surroundings.",
+     "weak_at": "Official notebook asks for a 40 GB+ GPU; 16 GB needs CPU offload and takes minutes per clip. Poor masks, chaotic motion or a target that fills the frame give weak results.",
+     "people_say": "In the lower-VRAM issue a user ran pass 1 with sequential CPU offload using about 5-6 GB on the GPU (spikes to about 14 GB) at roughly five minutes per run.",
+     "links": {
+      "hf": "https://huggingface.co/netflix/void-model",
+      "repo": "https://github.com/Netflix/void-model",
+      "paper": "https://arxiv.org/pdf/2604.02296",
+      "home": "https://void-model.github.io/"
+     },
+     "community_links": [
+      "https://github.com/Netflix/void-model/issues/4",
+      "https://docs.comfy.org/tutorials/utility/void-video-inpainting"
+     ]
+    },
+    {
+     "name": "MiniMax-Remover",
+     "org": "academic (Zi et al.)",
+     "kind": "neural-model",
+     "params": "simplified video DiT (size not stated)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Fast video object remover that needs only 6 steps and no classifier-free guidance after distillation; stresses not regenerating the removed object inside the mask.",
+     "good_at": "Quick object removal with few sampling steps.",
+     "weak_at": "Non-commercial licence; hardware needs not documented on the card.",
+     "people_say": "No substantial community thread read.",
+     "links": {
+      "hf": "https://huggingface.co/zibojia/minimax-remover",
+      "repo": "https://github.com/zibojia/MiniMax-Remover",
+      "paper": "https://arxiv.org/abs/2505.24873",
+      "home": "https://minimax-remover.github.io"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DiffuEraser",
+     "org": "Alibaba (Li et al.)",
+     "kind": "neural-model",
+     "params": "Stable Diffusion-based video inpainter",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "stale",
+     "does": "Video inpainting with a diffusion model that uses ProPainter-style propagation as a prior, aiming for more complete fills and steadier motion than ProPainter alone. ONNX and TensorRT ports exist from third parties.",
+     "good_at": "Fills large holes with more plausible texture than flow-only methods.",
+     "weak_at": "Slower than ProPainter; no recent upstream activity (last repo push April 2025).",
+     "people_say": "Mentioned as the quality upgrade over ProPainter; no detailed thread read.",
+     "links": {
+      "hf": "https://huggingface.co/lixiaowen/diffuEraser",
+      "repo": "https://github.com/lixiaowen-xw/DiffuEraser",
+      "paper": "https://arxiv.org/abs/2501.10018",
+      "home": "https://lixiaowen-xw.github.io/DiffuEraser-page"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ProPainter",
+     "org": "S-Lab, Nanyang Technological University",
+     "kind": "neural-model",
+     "params": "small (non-diffusion flow + transformer)",
+     "footprint_gb": 7,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NTU S-Lab License 1.0 (non-commercial)",
+     "released": "2023-09",
+     "status": "maintained",
+     "does": "Classic neural video inpainting and object removal: propagates pixels along optical flow and fills the rest with a transformer. Takes a video plus per-frame masks. Still the default engine inside many tools.",
+     "good_at": "Fast, predictable removal of small or moving objects; low memory compared with diffusion models.",
+     "weak_at": "Blurry or smeared fills for large holes; high resolutions run out of memory (the README lists about 7 GB in fp16 for 720x480, 50-frame chunks); non-commercial licence.",
+     "people_say": "Users report out-of-memory on 12 GB cards at 720x480 and call it slow; the repo got a SAM 2.1 demo update in late 2026 so it is still alive.",
+     "links": {
+      "repo": "https://github.com/sczhou/ProPainter",
+      "paper": "https://arxiv.org/abs/2309.03897",
+      "home": "https://shangchenzhou.com/projects/ProPainter/"
+     },
+     "community_links": [
+      "https://github.com/sczhou/ProPainter/issues/76"
+     ]
+    },
+    {
+     "name": "video-subtitle-remover",
+     "org": "community (YaoFANGUK)",
+     "kind": "tool-app",
+     "params": "n/a (wraps STTN, LaMa, ProPainter and OpenCV inpainting plus an OCR detector)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Desktop and CLI tool that detects burned-in subtitles and text-like watermarks with OCR, masks them, and inpaints each frame at the original resolution. Offers five modes from classic OpenCV inpainting through STTN, LaMa and ProPainter.",
+     "good_at": "Hardcoded subtitle removal with prebuilt Windows packages and Docker images; works on CPU, CUDA, DirectML and Apple Silicon.",
+     "weak_at": "Slow; the skip-detection speed mode can miss subtitles or alter clean frames; ProPainter mode is memory hungry; OCR is less accurate on Apple Silicon.",
+     "people_say": "Issues praise the results but report slow runs and low GPU use (about 3 seconds per frame in the removal stage on a laptop 3070 Ti, about 2 on a 4090).",
+     "links": {
+      "repo": "https://github.com/YaoFANGUK/video-subtitle-remover"
+     },
+     "community_links": [
+      "https://github.com/YaoFANGUK/video-subtitle-remover/issues/3"
+     ]
+    },
+    {
+     "name": "CLEAR (mask-free video subtitle removal)",
+     "org": "academic (charlesw09)",
+     "kind": "neural-model",
+     "params": "Wan2.1-T2V-1.3B plus rank-64 LoRA (about 0.77% trainable)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 tag; card says research use and defers to the Wan2.1 community licence",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Removes subtitles end to end in a single diffusion pass without a text detector or mask, trained on Chinese subtitles and said to generalise to other scripts. A CogVideoX variant is also published.",
+     "good_at": "Mask-free removal; no OCR stage to fail.",
+     "weak_at": "About 5 seconds per frame; needs Wan2.1 and DiffSynth-Studio set up first; authors test on their own Chinese subtitle set only.",
+     "people_say": "Too new and too little used for community threads; treat as research code.",
+     "links": {
+      "hf": "https://huggingface.co/charlesw09/CLEAR-mask-free-video-subtitle-removal"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lucy Edit 1.1 Dev",
+     "org": "Decart",
+     "kind": "neural-model",
+     "params": "5B (Wan2.2 5B architecture)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Lucy Edit Dev non-commercial licence",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Open instruction-guided video editor: type an edit such as changing clothing, replacing a character or swapping the scene and it keeps the original motion and composition. GGUF builds and a ComfyUI node exist.",
+     "good_at": "Wardrobe, character and scenery changes from plain text, keeping motion.",
+     "weak_at": "Non-commercial dev licence; edits can drift from the source on complex scenes.",
+     "people_say": "No detailed community thread read.",
+     "links": {
+      "hf": "https://huggingface.co/decart-ai/Lucy-Edit-1.1-Dev",
+      "repo": "https://github.com/DecartAI/lucy-edit-comfyui"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenCV inpainting (Telea and Navier-Stokes)",
+     "org": "community (OpenCV)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "browser"
+     ],
+     "licence": "Apache-2.0 (OpenCV)",
+     "released": "2004",
+     "status": "maintained",
+     "does": "Non-neural image inpainting that fills a masked region from surrounding pixels; applied per frame it is the cheapest subtitle or small-mark remover and is the fallback mode in subtitle-removal tools.",
+     "good_at": "Instant, tiny, no GPU; fine for thin text or scratches on plain backgrounds.",
+     "weak_at": "Smears on textured backgrounds and flickers because there is no temporal model.",
+     "people_say": "Practitioners say OpenCV heuristics with inpainting are fast but fragile: they work on flat backgrounds and fail on textured images, as one watermark-removal project found.",
+     "links": {},
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46805140"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "Wan-AI and alibaba-pai on Hugging Face (VACE, Fun variants)",
+    "ali-vilab/VACE and KlingAIResearch repos on GitHub",
+    "Kijai ComfyUI-WanVideoWrapper and Wan2GP (deepbeepmeep/WanGP) for low-VRAM ports",
+    "r/StableDiffusion and r/comfyui for VACE workflows",
+    "Netflix/void-model"
+   ],
+   "gap": "No small open model for camera re-direction that matches the closed ones: ReCamMaster is a 1.3B re-implementation and depth-based methods like TrajectoryCrafter need 28 GB or more with no quantized release (maintainers said none planned). No open hardcoded-subtitle remover is both mask-free and fast. Instruction editing (Lucy Edit) is non-commercial."
+  },
+  {
+   "name": "Character and pose-driven animation",
+   "does": "Animates a still character image by transferring the motion (and optionally the expression) of a driving video, or swaps a character into an existing video.",
+   "uses": [
+    "Make a drawn or photographed character dance or act from a reference clip",
+    "Replace the person in a video with a different character while keeping the scene",
+    "Pose-controlled image-to-video for avatars and VTuber-style content"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Wan-Animate (animation and replacement modes) became the practical open default after September 2025, and a second version appeared in mid-2026. Competitors take different bets: SCAIL-2 drops the intermediate skeleton and mask, SteadyDancer and One-to-All focus on keeping the first frame and on references that are not aligned with the pose. Most of these are 14B Wan-based models that fit 16 GB only as 4-bit GGUF with offloading; the older SVD-based tools (MimicMotion, StableAnimator) are lighter but now look dated. Users complain about identity drift, deformation in long videos and tricky preprocessing, and workflow quality varies by wrapper.",
+   "entries": [
+    {
+     "name": "Wan2.2-Animate-14B",
+     "org": "Alibaba (Wan-AI, Tongyi)",
+     "kind": "neural-model",
+     "params": "14B (metadata lists 17B)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "Two modes: animation (a character image performs the motion of a driving video) and replacement (the person in the video is swapped for the character). Q4 GGUF builds are 10-12 GB.",
+     "good_at": "Whole-body motion plus facial expression transfer and character replacement in one model.",
+     "weak_at": "Inputs need mode-specific preprocessing; Wan2.2 LoRAs are advised against; long videos can deform; official ComfyUI workflow consistency was criticised.",
+     "people_say": "A best-practice thread asks for official guidance because identity consistency is hit-or-miss with the community face-capture node. Another reports serious deformation and colour washout after about 25 seconds of a long run.",
+     "links": {
+      "hf": "https://huggingface.co/Wan-AI/Wan2.2-Animate-14B",
+      "repo": "https://github.com/Wan-Video/Wan2.2",
+      "home": "https://humanaigc.github.io/wan-animate"
+     },
+     "community_links": [
+      "https://github.com/Wan-Video/Wan2.2/issues/161",
+      "https://github.com/Wan-Video/Wan2.2/issues/206"
+     ]
+    },
+    {
+     "name": "Wan-Animate-2",
+     "org": "Alibaba (Wan-AI)",
+     "kind": "neural-model",
+     "params": "14B (metadata lists 16B)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Second-generation Wan Animate. The Hub card is thin, but ComfyUI repackages it in bf16, int8 and distilled (few-step) variants with a motion-transfer workflow template. GGUF versions exist from community uploaders.",
+     "good_at": "Same motion-transfer jobs as the first version, with faster distilled options.",
+     "weak_at": "Little documentation of what changed from version 1; memory needs unstated.",
+     "people_say": "Its ComfyUI repack is by far the most downloaded Animate file on the Hub, so adoption is large, but no detailed thread was found.",
+     "links": {
+      "hf": "https://huggingface.co/Wan-AI/Wan2.2-Animate-2-14B-Diffusers",
+      "home": "https://huggingface.co/Comfy-Org/Wan-Animate-2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SCAIL-2",
+     "org": "Zhipu / Tsinghua (zai-org)",
+     "kind": "neural-model",
+     "params": "14B-class (Wan-based)",
+     "footprint_gb": 11,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (model card); Apache-2.0 (repo)",
+     "released": "2026-06",
+     "status": "active",
+     "does": "End-to-end character animation without an intermediate skeleton or mask: it animates a reference character from a driving video and also handles replacement, multiple characters and animal drivers. Q4_K_M GGUF is about 10.9 GB, Q3 about 8 GB.",
+     "good_at": "Cross-identity replacement and driving sources that are not standard human skeletons.",
+     "weak_at": "New, little documented; 704p quality needs more memory; training code questions are still open.",
+     "people_say": "Fast uptake in ComfyUI with a GGUF workflow; only a feature-request issue read.",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/SCAIL-2",
+      "repo": "https://github.com/zai-org/SCAIL-2",
+      "paper": "https://arxiv.org/abs/2606.10804",
+      "home": "https://teal024.github.io/SCAIL-2"
+     },
+     "community_links": [
+      "https://github.com/zai-org/SCAIL-2/issues/28"
+     ]
+    },
+    {
+     "name": "SteadyDancer",
+     "org": "Nanjing University and Tencent",
+     "kind": "neural-model",
+     "params": "14B (Wan2.1-I2V-14B-480P base)",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "maintained",
+     "does": "Human image animation built on an image-to-video model, designed to keep the first frame exactly and avoid the identity drift of reference-to-video approaches. Q4_K_S GGUF is about 10 GB.",
+     "good_at": "First-frame fidelity and steady dance-type motion.",
+     "weak_at": "Mostly human subjects; modest community coverage.",
+     "people_say": "Users praise its consistency and background stability and ask for ComfyUI support and facial tracking like Wan Animate. Reported problems include the face not following the driven video, motion degrading when hands are near the chest, and output resolution not matching the requested size.",
+     "links": {
+      "hf": "https://huggingface.co/MCG-NJU/SteadyDancer-14B",
+      "repo": "https://github.com/MCG-NJU/SteadyDancer",
+      "paper": "https://arxiv.org/abs/2511.19320"
+     },
+     "community_links": [
+      "https://github.com/MCG-NJU/SteadyDancer/issues/1",
+      "https://github.com/MCG-NJU/SteadyDancer/issues/8",
+      "https://github.com/MCG-NJU/SteadyDancer/issues/10",
+      "https://github.com/MCG-NJU/SteadyDancer/issues/32"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "One-to-All Animation",
+     "org": "academic (ssj9596 et al.)",
+     "kind": "neural-model",
+     "params": "1.3B and 14B variants",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "maintained",
+     "does": "Character animation and image pose transfer where the reference image and the pose do not need to be aligned. Both a small 1.3B and a 14B checkpoint are released, with 14B GGUF builds.",
+     "good_at": "References with odd layouts (half-body to full-body, cartoons); a 1.3B option for low-end cards.",
+     "weak_at": "Little independent testing.",
+     "people_say": "Small but active download numbers; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/MochunniaN1/One-to-All-14b",
+      "repo": "https://github.com/ssj9596/One-to-All-Animation",
+      "paper": "https://huggingface.co/papers/2511.22940"
+     },
+     "community_links": []
+    },
+    {
+     "name": "UniAnimate-DiT",
+     "org": "Alibaba (ali-vilab)",
+     "kind": "neural-model",
+     "params": "LoRA plus modules on Wan2.1-I2V-14B-720P",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not stated in the README (check repo)",
+     "released": "2025-04",
+     "status": "stale",
+     "does": "Pose-driven human image animation on Wan 2.1 14B, shipping only the LoRA and extra modules. With persistent parameters set to zero it needs about 14 GB at 480p (26 GB at 720p), slowly.",
+     "good_at": "Long-video pose animation with TeaCache and multi-GPU options.",
+     "weak_at": "Superseded in practice by Wan-Animate; requires pose-aligned reference images; TeaCache can cause background inconsistency at 720p; last repo push April 2025.",
+     "people_say": "Issues are mostly out-of-memory and RAM-overflow reports during inference.",
+     "links": {
+      "hf": "https://huggingface.co/ZheWang123/UniAnimate-DiT",
+      "repo": "https://github.com/ali-vilab/UniAnimate-DiT",
+      "paper": "https://arxiv.org/pdf/2504.11289"
+     },
+     "community_links": [
+      "https://github.com/ali-vilab/UniAnimate-DiT/issues/25",
+      "https://github.com/ali-vilab/UniAnimate-DiT/issues/38"
+     ]
+    },
+    {
+     "name": "Wan2.2-Fun Control (5B and A14B)",
+     "org": "Alibaba PAI",
+     "kind": "neural-model",
+     "params": "5B and 14B",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Control models for Wan 2.2 that follow pose, depth or edge videos (and a camera-control variant), a general way to drive character motion without a dedicated animation model. The A14B Control has GGUF builds.",
+     "good_at": "Flexible conditioning with several control types.",
+     "weak_at": "Less specialised for faces and replacement than Wan-Animate.",
+     "people_say": "Widely downloaded through ComfyUI; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/alibaba-pai/Wan2.2-Fun-5B-Control"
+     },
+     "community_links": []
+    },
+    {
+     "name": "StableAnimator",
+     "org": "academic (Francis-Rings)",
+     "kind": "neural-model",
+     "params": "Stable Video Diffusion based",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "superseded",
+     "does": "Identity-preserving human image animation on a Stable Video Diffusion base, a lighter pre-Wan approach.",
+     "good_at": "Smaller base model than Wan-era methods.",
+     "weak_at": "Short clips and weaker motion fidelity than the 2025-2026 DiT models.",
+     "people_say": "Has about 70 likes on the Hub but is rarely recommended over Wan-based tools.",
+     "links": {
+      "hf": "https://huggingface.co/FrancisRing/StableAnimator"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MimicMotion",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "Stable Video Diffusion based",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "other (see model card)",
+     "released": "2024-06",
+     "status": "superseded",
+     "does": "Pose-guided human video generation with confidence-aware pose guidance, popular in ComfyUI in 2024.",
+     "good_at": "Light enough for mid-range GPUs.",
+     "weak_at": "Hand and face artefacts and limited clip length compared with newer models.",
+     "people_say": "Still downloaded in pruned ComfyUI form but largely replaced by Wan-Animate.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/MimicMotion"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ComfyUI-WanVideoWrapper",
+     "org": "community (Kijai)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "The community ComfyUI wrapper that most people use to run Wan-based animation, avatar and identity models (Animate, InfiniteTalk, Stand-In, ConsisID and more) with fp8, GGUF and block-swap memory tricks.",
+     "good_at": "Gets new Wan-based releases running on consumer cards quickly.",
+     "weak_at": "Behaviour can differ from the official code; one thread blames its face-capture node for identity drift.",
+     "people_say": "Referenced by model authors as the community route for ComfyUI support (Stand-In, InfiniteTalk, LongCat).",
+     "links": {
+      "repo": "https://github.com/kijai/ComfyUI-WanVideoWrapper"
+     },
+     "community_links": [
+      "https://github.com/Wan-Video/Wan2.2/issues/161"
+     ]
+    }
+   ],
+   "watch": [
+    "Wan-AI, Comfy-Org and QuantStack on Hugging Face (new Animate builds and GGUFs)",
+    "zai-org/SCAIL-2 and MCG-NJU/SteadyDancer",
+    "kijai/ComfyUI-WanVideoWrapper",
+    "r/StableDiffusion and r/comfyui for workflow comparisons"
+   ],
+   "gap": "No small (under 5B) open animation model with Wan-Animate-level quality; all good options are 14B-class and need 4-bit plus offloading on 16 GB. Long-video drift is unsolved."
+  },
+  {
+   "name": "Speech-to-video full-body avatars",
+   "does": "Turns one portrait image (or an existing video) and an audio track into a talking video with matching lips, head, gestures and body motion, often for unlimited length.",
+   "uses": [
+    "Talking-head and presenter videos from a photo and a voice recording",
+    "Dubbing an existing video to new audio with lip and body re-sync",
+    "Multi-person conversation clips and singing characters"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The field is dominated by Wan-based models. MultiTalk introduced multi-person audio binding, InfiniteTalk extended it to unlimited-length sparse-frame dubbing, and Wan2.2-S2V brought a first-party model with optional pose control. Smaller entrants matter for 16 GB users: StableAvatar and OmniAvatar have 1.3B variants or heavy offload modes that run in single-digit gigabytes, and FantasyTalking can offload down to about 5 GB. Newer releases such as HuMo and Meituan's LongCat-Video-Avatar (version 1.6 in late 2026) push long-form stability. Common problems are colour shift in long runs, exaggerated head motion, unwanted lip movement on background people, and VRAM claims in papers that real users cannot reproduce.",
+   "entries": [
+    {
+     "name": "InfiniteTalk",
+     "org": "MeiGen-AI",
+     "kind": "neural-model",
+     "params": "14B (Wan2.1-I2V-14B-480P base plus audio modules)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Audio-driven generation of unlimited length: video-to-video dubbing that re-syncs lips, head, body and expression to new audio, or image-plus-audio to video. Offers an fp8 mode and a very-low-VRAM persistence setting; ComfyUI and Wan2GP integrations exist. Footprint is an estimate from comparable 14B Q4 files.",
+     "good_at": "Long dubbing jobs and lip-sync with natural body motion.",
+     "weak_at": "Colour shift past about a minute in image-to-video; speed LoRAs worsen shift and identity; all faces in a scene move their mouths unless multi-person mode is used.",
+     "people_say": "Users compare it unfavourably with MultiTalk on motion naturalness in one thread (too exaggerated); the authors suggest tuning shift and audio CFG and the FusionX LoRA. Another thread: how to stop background people from lip-syncing; answer is the multi-person checkpoint with bounding boxes.",
+     "links": {
+      "hf": "https://huggingface.co/MeiGen-AI/InfiniteTalk",
+      "repo": "https://github.com/MeiGen-AI/InfiniteTalk",
+      "paper": "https://arxiv.org/abs/2508.14033"
+     },
+     "community_links": [
+      "https://github.com/MeiGen-AI/InfiniteTalk/issues/65",
+      "https://github.com/MeiGen-AI/InfiniteTalk/issues/70",
+      "https://github.com/MeiGen-AI/InfiniteTalk/issues/10"
+     ]
+    },
+    {
+     "name": "Wan2.2-S2V-14B",
+     "org": "Alibaba (Wan-AI)",
+     "kind": "neural-model",
+     "params": "14B (metadata lists 16B)",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "First-party audio-driven cinematic video: reference image, audio clip and optional prompt, with an optional pose video to drive motion; 480p and 720p. The official single-GPU recipe needs 80 GB, but Q4 GGUF builds are 13-14 GB.",
+     "good_at": "Cinematic framing and body motion beyond a static talking head.",
+     "weak_at": "Tight on 16 GB even quantized; reports of repeated extension washing the colours out and of a mosaic banner at the bottom of some outputs.",
+     "people_say": "Users of the extend feature report each continuation making the picture whiter; others note long generation times.",
+     "links": {
+      "hf": "https://huggingface.co/Wan-AI/Wan2.2-S2V-14B",
+      "repo": "https://github.com/Wan-Video/Wan2.2",
+      "paper": "https://arxiv.org/abs/2508.18621",
+      "home": "https://humanaigc.github.io/wan-s2v-webpage"
+     },
+     "community_links": [
+      "https://github.com/Wan-Video/Wan2.2/issues/206",
+      "https://github.com/Wan-Video/Wan2.2/issues/216",
+      "https://github.com/Wan-Video/Wan2.2/issues/319"
+     ]
+    },
+    {
+     "name": "MultiTalk",
+     "org": "MeiGen-AI",
+     "kind": "neural-model",
+     "params": "14B (Wan2.1 base)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Audio-driven conversational video for one or several people, using a label rotary embedding to bind each audio stream to the right person; also cartoons and singing, up to about 15 seconds at 480p or 720p. Footprint is an estimate for community quantized or WanGP builds.",
+     "good_at": "Multi-person talking scenes where each person has their own voice.",
+     "weak_at": "15-second limit; first release asked for about 48 GB; users want a Wan 2.2 version.",
+     "people_say": "The authors first said 48 GB then promised a 24 GB version; community ports (Wan2GP low-VRAM VACE MultiTalk) are how most people run it.",
+     "links": {
+      "hf": "https://huggingface.co/MeiGen-AI/MeiGen-MultiTalk",
+      "repo": "https://github.com/MeiGen-AI/MultiTalk",
+      "paper": "https://arxiv.org/abs/2505.22647",
+      "home": "https://meigen-ai.github.io/multi-talk"
+     },
+     "community_links": [
+      "https://github.com/MeiGen-AI/MultiTalk/issues/7",
+      "https://github.com/MeiGen-AI/MultiTalk/issues/86"
+     ]
+    },
+    {
+     "name": "StableAvatar",
+     "org": "academic (Francis-Rings)",
+     "kind": "neural-model",
+     "params": "1.3B (Wan2.1-1.3B based)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Audio-driven avatar video of effectively infinite length from a reference image plus audio, without post-processing, at 512x512, 480x832 or 832x480. Sequential CPU offload brings GPU use to about 3 GB at a large speed cost.",
+     "good_at": "Small model that runs on modest GPUs and keeps identity over long clips.",
+     "weak_at": "VAE decode of very long runs eats memory; noisy background music hurts lip sync (separate the vocals first); output has no audio track until you mux it back with ffmpeg.",
+     "people_say": "One user on an RTX 5090 reported 88 minutes for 50 steps and out-of-memory at VAE decode, far from the paper's numbers; the author pointed to the GPU memory mode setting.",
+     "links": {
+      "hf": "https://huggingface.co/FrancisRing/StableAvatar",
+      "repo": "https://github.com/Francis-Rings/StableAvatar",
+      "paper": "https://arxiv.org/abs/2508.08248",
+      "home": "https://francis-rings.github.io/StableAvatar"
+     },
+     "community_links": [
+      "https://github.com/Francis-Rings/StableAvatar/issues/6",
+      "https://github.com/Francis-Rings/StableAvatar/issues/17"
+     ]
+    },
+    {
+     "name": "OmniAvatar",
+     "org": "academic (Omni-Avatar)",
+     "kind": "neural-model",
+     "params": "14B (Wan2.1-T2V-14B LoRA) and a 1.3B variant",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "stale",
+     "does": "Efficient audio-driven avatar video with adaptive body animation from a prompt, reference image and audio. The card lists about 36 GB unrestricted, 21 GB with partial offload and about 8 GB with full offload on an A800.",
+     "good_at": "Body motion with prompt control and a 1.3B option for lower memory.",
+     "weak_at": "480p only; coherence versus error accumulation trade-off in the overlap setting; RTX 50-series compatibility was an open issue; last repo push August 2025.",
+     "people_say": "Threads cover the 1.3B model's output quality and RTX 50xx support.",
+     "links": {
+      "hf": "https://huggingface.co/OmniAvatar/OmniAvatar-14B",
+      "repo": "https://github.com/Omni-Avatar/OmniAvatar",
+      "paper": "https://arxiv.org/abs/2506.18866",
+      "home": "https://omni-avatar.github.io"
+     },
+     "community_links": [
+      "https://github.com/Omni-Avatar/OmniAvatar/issues/19",
+      "https://github.com/Omni-Avatar/OmniAvatar/issues/23"
+     ]
+    },
+    {
+     "name": "FantasyTalking",
+     "org": "Alibaba AMAP CV Lab",
+     "kind": "neural-model",
+     "params": "audio modules on Wan2.1-I2V-14B-720P",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "stale",
+     "does": "Realistic talking-portrait video from one image and audio, steerable by a text prompt for gestures and style. The card lists about 5 GB of GPU memory with zero persistent parameters (very slow) and 20 GB at a medium setting.",
+     "good_at": "Prompt-steered portrait animation.",
+     "weak_at": "Slow in low-memory mode; needs lots of system RAM; out-of-memory reports even on 24-32 GB cards.",
+     "people_say": "An RTX 5090 owner could not run it with minimum settings and switched to Kijai's ComfyUI implementation.",
+     "links": {
+      "hf": "https://huggingface.co/acvlab/FantasyTalking",
+      "repo": "https://github.com/Fantasy-AMAP/fantasy-talking",
+      "paper": "https://arxiv.org/abs/2504.04842",
+      "home": "https://fantasy-amap.github.io/fantasy-talking/"
+     },
+     "community_links": [
+      "https://github.com/Fantasy-AMAP/fantasy-talking/issues/17"
+     ]
+    },
+    {
+     "name": "HuMo",
+     "org": "ByteDance Research",
+     "kind": "neural-model",
+     "params": "1.7B and 17B variants",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "Human-centric video generation that combines text, a reference image and audio; ComfyUI repackages 1.7B and 17B (fp16 and fp8) with a Whisper audio encoder and a ready workflow.",
+     "good_at": "A small 1.7B option and combined text-image-audio control.",
+     "weak_at": "Card gives no memory guidance; less talk about it than InfiniteTalk.",
+     "people_say": "Moderate download counts through ComfyUI; no detailed thread read.",
+     "links": {
+      "hf": "https://huggingface.co/bytedance-research/HuMo",
+      "home": "https://huggingface.co/Comfy-Org/HuMo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LongCat-Video-Avatar 1.6",
+     "org": "Meituan LongCat",
+     "kind": "neural-model",
+     "params": "13.6B-class (LongCat-Video base)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Audio-driven human video with text and image conditioning plus continuation, tuned for stable generation beyond 10 minutes, more natural lips and faster inference. The earlier 1.5 version has Q4 GGUF files of about 12 GB; the repo added a low-VRAM single-RTX-4090 path.",
+     "good_at": "Very long, identity-stable talking video.",
+     "weak_at": "Full model needs a 24 GB-class card without quantization; the GGUF route is community-made; 1.6 GGUFs not yet checked.",
+     "people_say": "Base LongCat-Video threads show the team testing on 80 GB and suggesting 48 GB tricks; Kijai was building a ComfyUI path that ran on a 4090.",
+     "links": {
+      "hf": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6",
+      "repo": "https://github.com/meituan-longcat/LongCat-Video"
+     },
+     "community_links": [
+      "https://github.com/meituan-longcat/LongCat-Video/issues/20"
+     ]
+    },
+    {
+     "name": "Wan2GP (WanGP)",
+     "org": "community (deepbeepmeep)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not clearly stated (GitHub shows no SPDX licence)",
+     "released": "2025",
+     "status": "active",
+     "does": "A Gradio app focused on running Wan-family video models on low-VRAM GPUs, with integrations for InfiniteTalk, MultiTalk and VACE.",
+     "good_at": "Getting 14B video and avatar models onto 8-16 GB cards without building ComfyUI graphs.",
+     "weak_at": "Licence is unclear; tracks upstream quickly so behaviour changes often.",
+     "people_say": "Named by InfiniteTalk's README and in MultiTalk's tracker as the low-VRAM route.",
+     "links": {
+      "repo": "https://github.com/deepbeepmeep/Wan2GP"
+     },
+     "community_links": [
+      "https://github.com/MeiGen-AI/MultiTalk/issues/86"
+     ]
+    }
+   ],
+   "watch": [
+    "MeiGen-AI (InfiniteTalk, MultiTalk) and meituan-longcat on GitHub",
+    "Kijai WanVideoWrapper and Wan2GP release notes",
+    "r/StableDiffusion for talking-avatar comparisons",
+    "Skywork SkyReels V3 audio-to-video (19B, left out here as too large)"
+   ],
+   "gap": "Nothing under about 5B matches the 14B models for full-body motion; the 1.3B options (StableAvatar, OmniAvatar) are mostly head-and-shoulders. No model handles multi-speaker without audio separation being done by the user."
+  },
+  {
+   "name": "Subject and identity-preserving video generation",
+   "does": "Generates new video of a specific person, character or object given one or a few reference images, keeping the identity consistent without per-subject fine-tuning.",
+   "uses": [
+    "Put the same person into new scenes from a single face photo",
+    "Product or character consistency across shots",
+    "Multi-subject scenes from several reference images"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Adapter-style methods on top of Wan 2.1 14B dominate: Stand-In adds only about 153M parameters for face identity, Phantom and MAGREF take multiple reference images, Lynx and BindWeave (ByteDance) add identity adapters or a multimodal language model front end. ConsisID is the older CogVideoX-based option that actually has a documented low-memory mode (about 5 GB with offloading, slowly). VACE's reference-to-video mode (see the editing category) covers the same ground inside a general model. The official VRAM numbers are for 40 GB cards, so 16 GB use relies on community GGUF or fp8 builds. Face similarity drifts with side views and long prompts matter.",
+   "entries": [
+    {
+     "name": "Stand-In",
+     "org": "WeChatCV (Tencent)",
+     "kind": "neural-model",
+     "params": "about 153M adapter on Wan2.1-T2V-14B",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Plug-in identity control: give a face image and a prompt and the Wan 2.1 14B text-to-video model keeps that identity. Also used for face swap, non-human subjects and pose-guided generation with VACE. Footprint is an estimate for an fp8-quantized 14B base; the authors measure about 39 GB peak unquantized.",
+     "good_at": "Light adapter with almost no extra memory over the base model; frontal, medium-to-close-up shots.",
+     "weak_at": "Needs a clear frontal face image; no Wan 2.2 version yet; training code unreleased; community wrapper differs from the official one.",
+     "people_say": "In the VRAM thread the authors say peak is about 39 GB versus 38 GB for the base model at 480p and 81 frames; users ask for ComfyUI nodes, which the team later provided as a preprocessor.",
+     "links": {
+      "hf": "https://huggingface.co/BowenXue/Stand-In",
+      "repo": "https://github.com/WeChatCV/Stand-In",
+      "paper": "https://arxiv.org/abs/2508.07901",
+      "home": "https://www.stand-in.tech"
+     },
+     "community_links": [
+      "https://github.com/WeChatCV/Stand-In/issues/1",
+      "https://github.com/WeChatCV/Stand-In/issues/2"
+     ]
+    },
+    {
+     "name": "ConsisID",
+     "org": "Peking University (PKU-YuanGroup)",
+     "kind": "neural-model",
+     "params": "about 6B (CogVideoX-5B based)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 code; CogVideoX licence applies to the base transformer",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "Tuning-free identity-preserving text-to-video from a face image, using frequency decomposition so facial detail survives. Supported in diffusers, with community ComfyUI nodes.",
+     "good_at": "Identity consistency from one photo on a small base model with real memory-saving modes.",
+     "weak_at": "Needs long detailed prompts and a clearly visible face; 44 GB by default for 720x480 49 frames, about 5 GB only with offloading and VAE tiling (slow, possibly lower quality); only a preview checkpoint and part of the data released.",
+     "people_say": "The README admits it is not possible on consumer GPUs without offloading. Issues are mostly about training from scratch and an out-of-CPU-memory error in the Gradio demo.",
+     "links": {
+      "hf": "https://huggingface.co/BestWishYsh/ConsisID-preview",
+      "repo": "https://github.com/PKU-YuanGroup/ConsisID",
+      "paper": "https://arxiv.org/abs/2411.17440",
+      "home": "https://pku-yuangroup.github.io/ConsisID"
+     },
+     "community_links": [
+      "https://github.com/PKU-YuanGroup/ConsisID/issues/19",
+      "https://github.com/PKU-YuanGroup/ConsisID/issues/46"
+     ]
+    },
+    {
+     "name": "Phantom-Wan 1.3B",
+     "org": "ByteDance",
+     "kind": "neural-model",
+     "params": "1.3B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Subject-consistent video from one to four reference images plus a prompt on a Wan 2.1 1.3B base, at 480p. An MLX port exists. Footprint follows the base Wan 1.3B size.",
+     "good_at": "Multi-subject references on a small model.",
+     "weak_at": "Quality below the 14B model; prompts must describe the reference images accurately; horizontal videos preferred.",
+     "people_say": "One user runs the 1.3B model well on a 48 GB L40 but cannot fit the 14B; maintainers point to GGUF builds.",
+     "links": {
+      "hf": "https://huggingface.co/mlx-community/Phantom-Wan-1.3B",
+      "repo": "https://github.com/Phantom-video/Phantom",
+      "paper": "https://arxiv.org/abs/2502.11079"
+     },
+     "community_links": [
+      "https://github.com/Phantom-video/Phantom/issues/35"
+     ]
+    },
+    {
+     "name": "Phantom-Wan 14B (GGUF builds)",
+     "org": "ByteDance; GGUF by QuantStack",
+     "kind": "neural-model",
+     "params": "14B",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "The larger Phantom model supporting 480p and 720p. Official runs OOM even on an 80 GB card with some settings; unofficial fp16 and GGUF builds are the route to single consumer GPUs (footprint estimated from 14B Q4 file sizes).",
+     "good_at": "Strong multi-reference consistency.",
+     "weak_at": "Trained on 480p; 720p may be unstable; official memory use is high.",
+     "people_say": "Users report the official 14B going out of memory on an H800 80 GB with offload enabled.",
+     "links": {
+      "hf": "https://huggingface.co/QuantStack/Phantom_Wan_14B_FusionX-GGUF",
+      "repo": "https://github.com/Phantom-video/Phantom"
+     },
+     "community_links": [
+      "https://github.com/Phantom-video/Phantom/issues/19",
+      "https://github.com/Phantom-video/Phantom/issues/41"
+     ]
+    },
+    {
+     "name": "MAGREF",
+     "org": "academic (MAGREF-Video)",
+     "kind": "neural-model",
+     "params": "14B (Wan2.1 I2V base)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (GGUF repack); original card has no licence tag",
+     "released": "2025-06",
+     "status": "stale",
+     "does": "Masked-guidance multi-reference video generation on Wan 2.1 I2V 14B, with a GGUF build by QuantStack. Footprint estimated from 14B Q4 sizes.",
+     "good_at": "Several references of people and objects in one clip.",
+     "weak_at": "Little documentation or community.",
+     "people_say": "Very low download counts; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/MAGREF-Video/MAGREF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BindWeave",
+     "org": "ByteDance and USTC",
+     "kind": "neural-model",
+     "params": "14B-class (MLLM plus Wan2.1 DiT)",
+     "footprint_gb": 11,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "maintained",
+     "does": "Subject-consistent video for single or multiple subjects, using a multimodal language model to parse the prompt and ground each entity before conditioning the video model. Q4_K_M GGUF is about 10.9 GB.",
+     "good_at": "Complex prompts with several named subjects.",
+     "weak_at": "Extra moving parts (language model plus DiT) and thin community use.",
+     "people_say": "Users note that the release included model checkpoints without inference code and ask for the training data input format, which they say differs from the OpenS2V fields.",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance/BindWeave",
+      "repo": "https://github.com/bytedance/BindWeave"
+     },
+     "community_links": [
+      "https://github.com/bytedance/BindWeave/issues/2",
+      "https://github.com/bytedance/BindWeave/issues/8"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Lynx",
+     "org": "ByteDance Intelligent Creation",
+     "kind": "neural-model",
+     "params": "ID and reference adapters on Wan2.1-T2V-14B; Lite variant is smaller",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "High-fidelity personalised video from a single image using lightweight ID and reference adapters. Full and Lite variants; Lite drops the reference adapter and targets 24 fps 121-frame output.",
+     "good_at": "Identity fidelity and spatial detail.",
+     "weak_at": "Memory needs not documented; no GGUF builds found.",
+     "people_say": "Around 140 likes; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance/lynx",
+      "repo": "https://github.com/bytedance/lynx",
+      "paper": "https://arxiv.org/abs/2509.15496"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "ByteDance on Hugging Face and GitHub (Phantom, Lynx, BindWeave, HuMo)",
+    "WeChatCV/Stand-In and its ComfyUI preprocessor",
+    "QuantStack and vantagewithai GGUF uploads",
+    "r/StableDiffusion identity-video threads"
+   ],
+   "gap": "No open identity-video model with a first-party sub-16 GB build; all depend on community quantization. Wan 2.2 versions of Stand-In and Phantom are still pending."
+  },
+  {
+   "name": "Cover, remix and repaint of existing songs",
+   "does": "Re-renders an existing song in a new style or voice, rewrites part of it in place (repaint), or builds a remix from a reference recording, melody or MIDI.",
+   "uses": [
+    "Cover a song in a different genre or with new lyrics",
+    "Repaint a section of a generated or existing track",
+    "Turn a vocal into a backing track, or extract and re-layer stems",
+    "AI voice covers via voice conversion over separated vocals"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "ACE-Step 1.5 (January 2026, MIT) made local cover and repaint practical: all its DiT variants do cover and repaint, it runs on under 4 GB with the small model and offloading, and has Gradio, REST, a DAW plugin and LoRA training. YuE2 (September 2026) adds melody-and-chord score planning and a cover path that first transcribes the source to a score, then re-renders it; MuLaCover (HeartMuLa) conditions on reference audio or MIDI. Both are non-commercial on their weights. The older but still widely used route is a pipeline: separate stems with UVR or Demucs, convert the vocal with RVC or Seed-VC, and remix. Repaint and cover rebuild the audio rather than editing the original waveform, so fidelity to the source is the open problem.",
+   "entries": [
+    {
+     "name": "ACE-Step 1.5",
+     "org": "ACE Studio and StepFun",
+     "kind": "neural-model",
+     "params": "2B DiT (turbo, sft, base) plus 0.6B/1.7B/4B language model",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Open music foundation model with cover generation, repaint (selective regeneration), reference-audio guidance, stem extraction, vocal-to-accompaniment, and metadata control. Cover and repaint work on all DiT variants; extract, lego and complete only on the base model. Runs from a Gradio UI, REST API, CLI or a VST3 plugin; LoRA training from the UI.",
+     "good_at": "Fast local full-song generation (seconds on a good GPU), cover and repaint on consumer hardware, broad hardware support including Mac MLX and ROCm.",
+     "weak_at": "Quality claims are the authors' own; SFT variant can give harsh output at default guidance; many settings to tune.",
+     "people_say": "A top-commented issue asks why SFT gives aggressive music; a user answers lowering DiT guidance to about 2 fixes it, since the default 7 suits turbo. Users say each prompt needs different settings.",
+     "links": {
+      "hf": "https://huggingface.co/ACE-Music/Ace-Step1.5",
+      "repo": "https://github.com/ACE-Music/ACE-Step-1.5",
+      "paper": "https://arxiv.org/abs/2602.00744",
+      "home": "https://ace-step.github.io/ace-step-v1.5.github.io"
+     },
+     "community_links": [
+      "https://github.com/ACE-Music/ACE-Step-1.5/issues/1019"
+     ]
+    },
+    {
+     "name": "ACE-Step 1.5 XL (4B DiT)",
+     "org": "ACE Studio and StepFun",
+     "kind": "neural-model",
+     "params": "4B DiT (xl-base, xl-sft, xl-turbo)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Larger DiT variants of ACE-Step 1.5 that share the same language models and features. The README asks for at least 12 GB with offload and quantization, or 20 GB without; Q4_K_M GGUF of the DiT is about 3 GB.",
+     "good_at": "Higher quality than the 2B DiT while still fitting 16 GB cards when quantized.",
+     "weak_at": "Needs much more memory than the base 1.5 line.",
+     "people_say": "Contributors to the ACE-Step 1.5 repo report running its language-model stage on older GPUs such as a Quadro P1000 and a 2060, and one fix addresses distorted output from non-Turbo Base and SFT inference when DCW is unset.",
+     "links": {
+      "hf": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo",
+      "repo": "https://github.com/ACE-Music/ACE-Step-1.5"
+     },
+     "community_links": [
+      "https://github.com/ACE-Music/ACE-Step-1.5/pull/808",
+      "https://github.com/ACE-Music/ACE-Step-1.5/pull/1273"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ACE-Step v1 (3.5B)",
+     "org": "ACE Studio and StepFun",
+     "kind": "neural-model",
+     "params": "3.5B",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "superseded",
+     "does": "The first ACE-Step release; open text-to-music with editing features such as repainting and lyric editing. Superseded by 1.5.",
+     "good_at": "Established ComfyUI and LoRA ecosystem.",
+     "weak_at": "Superseded by 1.5; lower quality and fewer hardware paths.",
+     "people_say": "Still downloaded via a ComfyUI repack but the community has moved to 1.5.",
+     "links": {
+      "hf": "https://huggingface.co/Comfy-Org/ACE-Step",
+      "repo": "https://github.com/ACE-Music/ACE-Step"
+     },
+     "community_links": []
+    },
+    {
+     "name": "YuE2-3B",
+     "org": "Multimodal Art Projection (m-a-p)",
+     "kind": "neural-model",
+     "params": "about 4B (named 3B)",
+     "footprint_gb": 11,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 weights with creator permission (companies need a licence); Apache-2.0 code",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Lyrics plus style to a full song with editable melody-and-chord scores. For covers it transcribes a source recording to a score with SheetSage2, adds lyrics and renders in a new style. The card says 24 GB host RAM and a 24 GB BF16 GPU are required, but peak VRAM in its own tests was about 10-11 GiB; GGUF builds exist.",
+     "good_at": "Melody-faithful covers and agent-driven score edits; 48 kHz stereo output.",
+     "weak_at": "Editing generates a new recording, not a patch of the original; covers need external transcription and lyric tools; instrumental output needs listening checks for vocal leakage.",
+     "people_say": "Users want quantized FP8 or Q4 builds and a Windows portable install. A community exllamav2 port is reported to speed up both generation stages with lower VRAM, and one user says LoRA fine-tuning is blocked because no public script converts audio into the required .npy tokens.",
+     "links": {
+      "hf": "https://huggingface.co/m-a-p/YuE2-3B",
+      "repo": "https://github.com/multimodal-art-projection/YuE",
+      "paper": "https://arxiv.org/abs/2609.33757",
+      "home": "https://map-yue2.github.io/"
+     },
+     "community_links": [
+      "https://github.com/multimodal-art-projection/YuE/issues/8",
+      "https://github.com/multimodal-art-projection/YuE/issues/19",
+      "https://github.com/multimodal-art-projection/YuE/issues/44",
+      "https://github.com/multimodal-art-projection/YuE/issues/141"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "YuE (v1, with exllamav2)",
+     "org": "Multimodal Art Projection (m-a-p)",
+     "kind": "neural-model",
+     "params": "stage-1 LLM plus stage-2 model",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "see the YuE-v1 branch of the repo",
+     "released": "2025-03",
+     "status": "superseded",
+     "does": "First YuE release, lyrics-to-song with an in-context reference. A third-party exllamav2 port allows 4.25-bit quantization and song generation from about 8 GB of VRAM, with a 2x to 10x speedup.",
+     "good_at": "Proved open full-song generation could run locally.",
+     "weak_at": "Slow in the reference code; superseded by YuE2.",
+     "people_say": "Users asked for fp8 or q4 builds; one reported running it on a 6 GB RTX 3060 laptop with exl2 quantization and a quantized cache.",
+     "links": {
+      "repo": "https://github.com/sgsdxzy/YuE-exllamav2",
+      "paper": "https://arxiv.org/abs/2503.08638"
+     },
+     "community_links": [
+      "https://github.com/multimodal-art-projection/YuE/issues/44",
+      "https://github.com/multimodal-art-projection/YuE/issues/8"
+     ]
+    },
+    {
+     "name": "MuLaCover",
+     "org": "HeartMuLa",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "weights CC-BY-NC-4.0 plus MODEL_LICENSE (commercial use needs written permission); code Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Cover and remix generation from reference audio or from melody and chord MIDI, with new lyrics and a style description. Reference audio is transcribed (melody, harmony, optional drums) rather than copied frame by frame.",
+     "good_at": "Changing genre, instrumentation, mood or lyrics while keeping the tune.",
+     "weak_at": "Linux with NVIDIA only; extra checkpoints (YourMT3, ChordNet) for audio input; memory needs not stated; outputs are non-commercial.",
+     "people_say": "Early feedback in the tracker asks for stronger MIDI and audio conditioning before it is production-ready; the authors say they will look at it.",
+     "links": {
+      "hf": "https://huggingface.co/HeartMuLa/MuLaCover",
+      "repo": "https://github.com/HeartMuLa/MuLaCover",
+      "paper": "https://arxiv.org/abs/2610.26684",
+      "home": "https://heartmula.com"
+     },
+     "community_links": [
+      "https://github.com/HeartMuLa/MuLaCover/issues/1"
+     ]
+    },
+    {
+     "name": "MusicGen Melody",
+     "org": "Meta AudioCraft",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0",
+     "released": "2023-06",
+     "status": "superseded",
+     "does": "Text-to-music model that also takes a reference melody (from audio) and re-renders it in a prompted style, the earliest widely used open way to remix a tune.",
+     "good_at": "Small, easy to run, melody conditioning.",
+     "weak_at": "Short clips, no vocals or lyrics, much lower quality than 2026 models; non-commercial.",
+     "people_say": "Still among the more downloaded melody-conditioned models but rarely recommended for new work.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/musicgen-melody"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RVC (Retrieval-based Voice Conversion) and Applio",
+     "org": "community (RVC-Project; IAHispano)",
+     "kind": "tool-app",
+     "params": "small per-voice models",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "Voice conversion that swaps the singer or speaker of a vocal track for a trained voice; the standard second stage in AI voice-cover pipelines after stem separation. Applio is an actively maintained RVC-based app.",
+     "good_at": "Convincing voice swaps on clean vocals, huge library of community voice models.",
+     "weak_at": "Needs clean separated vocals; artefacts on harmonies and breaths; voice cloning raises consent and legal issues.",
+     "people_say": "The long-standing community method for covers; the main repo has tens of thousands of stars and Applio saw pushes in December 2026.",
+     "links": {
+      "repo": "https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Seed-VC",
+     "org": "community (Plachta)",
+     "kind": "neural-model",
+     "params": "diffusion transformer voice converter",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2024-09",
+     "status": "active",
+     "does": "Zero-shot voice conversion, including singing, from a short reference clip with no per-voice training; an MLX port exists.",
+     "good_at": "Quick voice swaps with no training.",
+     "weak_at": "GPL licence limits reuse; quality below trained RVC voices in some cases.",
+     "people_say": "Common recommendation as the no-training alternative to RVC; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/Plachta/Seed-VC"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Ultimate Vocal Remover and Demucs",
+     "org": "community (Anjok07); Meta (Demucs)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Source separation tools used to split a song into vocals and instrumental before a cover or remix. UVR bundles several separation models behind a GUI; Demucs is Meta's separation model (repo archived April 2024).",
+     "good_at": "Clean stems for cover pipelines and for repaint input.",
+     "weak_at": "Bleed and artefacts remain; Demucs itself is no longer updated.",
+     "people_say": "UVR has tens of thousands of stars and a push in October 2026.",
+     "links": {
+      "repo": "https://github.com/Anjok07/ultimatevocalremovergui"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "ACE-Music/ACE-Step-1.5 on GitHub and the Hugging Face ACE-Music org",
+    "m-a-p YuE repo and awesome-YuE",
+    "HeartMuLa org",
+    "r/StableDiffusion, r/singularity and r/LocalLLaMA music threads; Applio and RVC communities"
+   ],
+   "gap": "No open model that edits the original waveform in place; cover and repaint regenerate audio, and the strongest cover-capable models (YuE2, MuLaCover) are non-commercial. A permissively licensed audio-conditioned cover model is missing."
+  },
+  {
+   "name": "Unified audio scene generation",
+   "does": "Generates a whole audio scene in one pass from one prompt, mixing speech, music, sound effects and ambience, instead of chaining separate speech, music and effects models.",
+   "uses": [
+    "Radio-drama or podcast bed with dialogue, music and ambience from one caption",
+    "Adding a complete soundtrack (speech, effects, music) to a silent video",
+    "Quick game or film sound mockups"
+   ],
+   "maturity": "early",
+   "state_of_play": "Most useful audio generators are specialists (TTS, text-to-music, text-to-SFX). Unified generators are new and small in number: AudioLDM 2 (2023) was the first widely used one model for speech, music and effects but is non-commercial and dated; AudioX (HKUST) takes text, video, image and audio prompts and outputs sound or music; MiDashengLM-Gen (Xiaomi, August 2026) uses a language model plus flow matching to produce 16 kHz mixed scenes from structured captions; Foley-Omni (June 2026) generates speech, effects and music together as a soundtrack for up to 10 seconds of video. Tencent's HunyuanVideo-Foley is effects only. Most have tiny communities, thin documentation and unstated memory needs.",
+   "entries": [
+    {
+     "name": "MiDashengLM-Gen",
+     "org": "Xiaomi (mispeech)",
+     "kind": "neural-model",
+     "params": "about 3B (Qwen3-1.7B backbone plus 16-layer flow-matching DiT)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 plus use restrictions in the card",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Generates 16 kHz mono audio scenes combining speech (with speaker, emotion and style tags), music, sound effects and environment from a structured multi-field caption; length is chosen by a learned stop head. Weights are 11.5 GB in fp32; footprint is an estimate for half precision.",
+     "good_at": "One-prompt mixed scenes with controllable speech content and nine languages with emotion control.",
+     "weak_at": "16 kHz mono only; needs trust_remote_code and exact tags; quality claims are the authors' own; no hosted provider.",
+     "people_say": "Only one community post so far, a Hugging Face demo built by a user; too new for detailed feedback.",
+     "links": {
+      "hf": "https://huggingface.co/mispeech/midashenglm-gen",
+      "repo": "https://github.com/xiaomi-research/midashenglm-gen",
+      "paper": "https://arxiv.org/abs/2608.11804",
+      "home": "https://xingws.github.io/midashenglm-gen-demo/"
+     },
+     "community_links": [
+      "https://github.com/xiaomi-research/midashenglm-gen/issues/1"
+     ]
+    },
+    {
+     "name": "Foley-Omni",
+     "org": "SAIL-PRLab / Nanjing University",
+     "kind": "neural-model",
+     "params": "5.5B",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT weights; some third-party parts non-commercial",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Video-to-soundtrack: from a video plus optional text it jointly generates speech, sound effects and music, with separate blocks for words, audio caption and music description. Also generates single tracks from text. Footprint is an estimate from 5.5B parameters in half precision.",
+     "good_at": "A full soundtrack in one model for short clips.",
+     "weak_at": "Public checkpoint is built for videos up to 10 seconds; vendored components (EDM2 utilities, MMAudio checkpoints) are non-commercial; hosted demo not released.",
+     "people_say": "Early issues ask for local VRAM and speed figures and for a LICENSE file, which a pull request then clarified.",
+     "links": {
+      "hf": "https://huggingface.co/CocoBro/Foley-Omni",
+      "repo": "https://github.com/SAIL-PRLab/Foley-Omni",
+      "paper": "https://arxiv.org/abs/2606.03672",
+      "home": "https://ty0402.github.io/Foley-omni-Web"
+     },
+     "community_links": [
+      "https://github.com/SAIL-PRLab/Foley-Omni/issues/2",
+      "https://github.com/SAIL-PRLab/Foley-Omni/issues/3"
+     ]
+    },
+    {
+     "name": "AudioX",
+     "org": "HKUST (HKUSTAudio)",
+     "kind": "neural-model",
+     "params": "diffusion transformer (size not stated on card)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Anything-to-audio and music generation: takes text, video, image, music or audio prompts and produces general audio or music in one diffusion transformer. Newer MAF and Turbo variants exist.",
+     "good_at": "Video-to-music and video-to-audio, plus text prompts, in one model.",
+     "weak_at": "Non-commercial; does not synthesize speech from a transcript as a main feature; setup uses stable-audio-tools on old Python.",
+     "people_say": "No community thread read; cited at ICLR 2026.",
+     "links": {
+      "hf": "https://huggingface.co/HKUSTAudio/AudioX",
+      "repo": "https://github.com/ZeyueT/AudioX",
+      "paper": "https://arxiv.org/abs/2503.10522",
+      "home": "https://zeyuet.github.io/AudioX/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AudioLDM 2",
+     "org": "University of Surrey and CVSSP",
+     "kind": "neural-model",
+     "params": "1.1B (base and music) or 1.5B (large)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2023-08",
+     "status": "stale",
+     "does": "Latent diffusion text-to-audio that can produce sound effects, human speech and music from a text prompt, with a separate music-only checkpoint. Part of Hugging Face diffusers. Footprint is an estimate for the 1.1B model in fp16.",
+     "good_at": "Easy to run, supported in diffusers, covers all three kinds of audio in one model.",
+     "weak_at": "Speech is far less intelligible than dedicated TTS; short clips; non-commercial; 2023 technology.",
+     "people_say": "Used as a baseline; remains the most downloaded unified generator by a margin but no current threads read.",
+     "links": {
+      "hf": "https://huggingface.co/cvssp/audioldm2",
+      "paper": "https://arxiv.org/abs/2308.05734"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HunyuanVideo-Foley",
+     "org": "Tencent Hunyuan",
+     "kind": "neural-model",
+     "params": "XL and standard variants (size not stated on card)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Tencent Hunyuan community licence (not OSI; EU excluded)",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Generates synchronized sound effects from video, text or both. Not a unified speech and music model, but included as the closest widely used neighbour; the XL release added offload inference to cut memory and an 8-bit MLX port exists.",
+     "good_at": "Video-synced sound effects and ambience.",
+     "weak_at": "Effects only (no speech or music); restrictive licence.",
+     "people_say": "Moderate use; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/HunyuanVideo-Foley"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "mispeech (Xiaomi) on Hugging Face",
+    "SAIL-PRLab and NJU-Speech repos",
+    "HKUSTAudio on Hugging Face",
+    "r/LocalLLaMA and r/StableDiffusion audio threads"
+   ],
+   "gap": "Almost no practical open unified generator: current options are 16 kHz or short-clip, non-commercial, or document no memory needs. A permissively licensed, 48 kHz speech-music-effects model that runs in 16 GB is missing; most people still chain TTS, music and SFX models."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Video-to-audio and Foley generation",
+   "family": "Generation: video, music & sound",
+   "why": "Several models (HunyuanVideo-Foley, MMAudio, ThinkSound, Foley-Omni) generate sound from silent video and are a distinct job from text-to-audio; check whether the catalog already covers it.",
+   "examples": [
+    "HunyuanVideo-Foley",
+    "MMAudio",
+    "ThinkSound",
+    "Foley-Omni"
+   ]
+  },
+  {
+   "name": "Voice conversion and singing-voice swapping",
+   "family": "Generation: video, music & sound",
+   "why": "RVC, Applio and Seed-VC are the standard route for AI covers and sit between speech and music; they may belong in speech-audio but cover pipelines need them.",
+   "examples": [
+    "RVC",
+    "Applio",
+    "Seed-VC"
+   ]
+  },
+  {
+   "name": "Low-VRAM runners and quantized ports for open video models",
+   "family": "Ecosystems, hubs & catalogs",
+   "why": "Wan2GP, ComfyUI-WanVideoWrapper, GGUF repackagers (QuantStack) and Comfy-Org repacks decide whether 14B video models run on 16 GB and appear in every video category.",
+   "examples": [
+    "Wan2GP",
+    "ComfyUI-WanVideoWrapper",
+    "QuantStack GGUF builds",
+    "Comfy-Org repacks"
+   ]
+  },
+  {
+   "name": "Instruction-guided video editing",
+   "family": "Generation: video, music & sound",
+   "why": "Text-instruction video editors (Lucy Edit and similar) are a separate task from mask-based inpainting and may deserve their own category as more open models appear.",
+   "examples": [
+    "Lucy Edit 1.1 Dev"
+   ]
+  },
+  {
+   "name": "Novel-view and camera-trajectory video synthesis",
+   "family": "Generation: video, music & sound",
+   "why": "Camera re-direction methods (ReCamMaster, CamCloneMaster, TrajectoryCrafter) overlap with 3D view synthesis and may be better split out from video editing.",
+   "examples": [
+    "ReCamMaster",
+    "CamCloneMaster",
+    "TrajectoryCrafter"
+   ]
+  }
+ ]
+}

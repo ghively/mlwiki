@@ -1,0 +1,1878 @@
+{
+ "chunk": "new-geospatial-weather-and-data",
+ "family": "Geospatial & earth observation",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)",
+   "does": "Predicts the next minutes to hours of rainfall from radar or satellite frames (nowcasting), and turns coarse weather or climate fields into finer local ones (downscaling).",
+   "uses": [
+    "Short-range rain alerts from a national or local radar feed",
+    "Ensemble rainfall scenarios for flood and hydrology models",
+    "Blending radar extrapolation with a numerical weather forecast",
+    "Turning 25 km climate-model output into km-scale fields for impact studies",
+    "Home-lab radar nowcasting for a garden, farm or event"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The workhorse that people actually run is still pysteps, a classical optical-flow-plus-stochastic-noise toolkit that needs no GPU and gives probabilistic ensembles; a v2 release is being prepared. On the neural side, DeepMind's DGMR was ported to PyTorch by Open Climate Fix and remains the best-known open generative radar model, but the port is quiet and its open issues are mostly about getting sensible output from the pretrained weights. Newer diffusion and transformer research code (Earthformer, PreDiff, DiffCast, NowcastNet) is published for research, usually trained on one region's radar (SEVIR, MRMS, European or Chinese networks) with no ready global weights. For downscaling, NVIDIA's CorrDiff and IBM's Granite downscaling model on Prithvi WxC are the visible open options, and both are sized for data-centre GPUs, so a 16 GB card is a stretch. The open problem is a small, regionally portable, ready-to-run neural nowcaster with maintained weights; most people fall back on pysteps.",
+   "entries": [
+    {
+     "name": "pysteps",
+     "org": "pySTEPS community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2018",
+     "status": "active",
+     "does": "Python framework for short-term ensemble prediction: motion-field estimation (optical flow), advection extrapolation, stochastic STEPS/LINDA ensembles, blending with NWP and verification tools.",
+     "good_at": "Probabilistic radar nowcasts on a CPU, no training needed, well-documented, mature verification scores and a clean plugin design for radar readers.",
+     "weak_at": "Rainfall that grows or decays quickly (convective initiation) is beyond pure advection; setup needs GDAL-style geospatial dependencies; plotting and some scripts have open bugs.",
+     "people_say": "The GitHub tracker shows steady maintenance: a v2.0.0 preparation PR, a fixed memory regression in v2 STEPS blending, and open requests to publish a Python wheel and to speed up blending with MPI. Open bugs include a CRPS scoring error and a broken velocity-perturbation analysis script.",
+     "links": {
+      "repo": "https://github.com/pySTEPS/pysteps",
+      "home": "https://pysteps.readthedocs.io"
+     },
+     "community_links": [
+      "https://github.com/pySTEPS/pysteps/issues",
+      "https://github.com/pySTEPS/pysteps/issues/655",
+      "https://github.com/pySTEPS/pysteps/issues/641"
+     ]
+    },
+    {
+     "name": "rainymotion",
+     "org": "Georgy Ayzel (hydrogo)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "stale",
+     "does": "Python library for radar-based nowcasting with classic optical flow (Sparse, Dense, DenseRotation, Persistence); a simple, readable alternative to pysteps.",
+     "good_at": "Tiny and easy to read; good as a baseline against which to compare a neural model.",
+     "weak_at": "No updates since 2019; no ensembles or uncertainty; superseded by pysteps for production use.",
+     "people_say": "Last push October 2019, so treat it as a reference implementation rather than a living tool. No forum thread read.",
+     "links": {
+      "repo": "https://github.com/hydrogo/rainymotion"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RainNet",
+     "org": "Georgy Ayzel (hydrogo)",
+     "kind": "neural-model",
+     "params": "U-Net style CNN (size not read)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "stale",
+     "does": "Convolutional encoder-decoder trained on German DWD radar composites to predict the next radar frame.",
+     "good_at": "Simple, small, a clean example of a CNN radar nowcaster with published weights.",
+     "weak_at": "Trained for German radar; outputs blur at longer lead times; open issues ask basic questions about input shape and decoding the radar archive.",
+     "people_say": "Open issues are mostly how-to questions (input size and shape, decompressing the RADOLAN/RY data, where to get weights), a sign the repo is used as a teaching reference and is no longer maintained.",
+     "links": {
+      "repo": "https://github.com/hydrogo/rainnet"
+     },
+     "community_links": [
+      "https://github.com/hydrogo/rainnet/issues/17",
+      "https://github.com/hydrogo/rainnet/issues/15"
+     ]
+    },
+    {
+     "name": "DGMR (Deep Generative Model of Radar), PyTorch port",
+     "org": "Open Climate Fix (from Google DeepMind)",
+     "kind": "neural-model",
+     "params": "not stated on the card",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "maintained",
+     "does": "A GAN with a context stack, latent stack and sampler plus two discriminators that generates sharp, plausible radar sequences for the next hour; the PyTorch re-implementation ships weights on the Hub as separate parts.",
+     "good_at": "Realistic-looking, sharp rain structure and multiple plausible futures; Hugging Face weights exist for quick tries.",
+     "weak_at": "Hard to reproduce for a new region; the model card is unfilled; users report poor or odd output from the pretrained weights on their own data.",
+     "people_say": "The repo's open issues include 'Using pre trained weights, but the prediction results are poor', a failure when input_channels is not 1, and train/test dimension mismatches. Hub card has no training-data or limitations text.",
+     "links": {
+      "hf": "https://huggingface.co/openclimatefix/dgmr",
+      "repo": "https://github.com/openclimatefix/skillful_nowcasting"
+     },
+     "community_links": [
+      "https://github.com/openclimatefix/skillful_nowcasting/issues/86",
+      "https://github.com/openclimatefix/skillful_nowcasting/issues/85"
+     ]
+    },
+    {
+     "name": "MetNet and MetNet-2 (PyTorch port)",
+     "org": "Open Climate Fix",
+     "kind": "neural-model",
+     "params": "n/a (code only)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "maintained",
+     "does": "PyTorch re-implementation of Google Research's MetNet and MetNet-2 satellite/radar nowcasting networks; code to train your own, without published weights.",
+     "good_at": "A starting point if you have your own radar or satellite archive and want a MetNet-style model.",
+     "weak_at": "No pretrained weights; original MetNet inputs and scale are far beyond a single home GPU.",
+     "people_say": "Pushed in Nov 2026 alongside the DGMR port; no forum thread read.",
+     "links": {
+      "repo": "https://github.com/openclimatefix/metnet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NowcastNet (OneScience port)",
+     "org": "OneScience Group (from Tsinghua's NowcastNet)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-08",
+     "status": "early",
+     "does": "Physics-conditioned radar nowcaster that combines an advection-style evolution network with a generative network; this Hub repo carries the model code and inference script for the MRMS radar dataset.",
+     "good_at": "Reference code for a physics-plus-generative design; a recent, regional (US MRMS) re-implementation.",
+     "weak_at": "The Hub repo's weight folder holds only a placeholder, so you must train or find weights yourself; a handful of downloads so far.",
+     "people_say": "Hub page shows 9 downloads and no weight file in the listing. Other GitHub re-implementations (for example nowcastnet-rewritten) are tiny and unofficial.",
+     "links": {
+      "hf": "https://huggingface.co/OneScience-Group/NowcastNet_Earth"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Earthformer",
+     "org": "Amazon Science",
+     "kind": "neural-model",
+     "params": "not read",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "stale",
+     "does": "Space-time transformer with 'cuboid attention' for forecasting earth-system fields; includes SEVIR radar nowcasting configs.",
+     "good_at": "Strong research baseline for gridded spatio-temporal prediction with training code and configs.",
+     "weak_at": "No update since 2023; dependency pins on old PyTorch Lightning cause errors; users report weaker results than newer designs on their data.",
+     "people_say": "Open issues include PyTorch Lightning incompatibilities and a user finding it less accurate than a rival model on their own data.",
+     "links": {
+      "repo": "https://github.com/amazon-science/earth-forecasting-transformer"
+     },
+     "community_links": [
+      "https://github.com/amazon-science/earth-forecasting-transformer/issues/70",
+      "https://github.com/amazon-science/earth-forecasting-transformer/issues/67"
+     ]
+    },
+    {
+     "name": "PreDiff",
+     "org": "Zhihan Gao et al. (HKUST/Amazon)",
+     "kind": "neural-model",
+     "params": "not read",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Latent diffusion nowcaster built on Earthformer that adds a 'knowledge alignment' step so predictions respect physical constraints.",
+     "good_at": "Sharper, less blurry rain forecasts than regression models; NeurIPS 2023 reference.",
+     "weak_at": "Heavier than regression nowcasters; trained for SEVIR; no consumer-ready weights beyond the paper checkpoints.",
+     "people_say": "No forum thread read; repo last pushed Oct 2025.",
+     "links": {
+      "repo": "https://github.com/gaozhihan/PreDiff"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DiffCast",
+     "org": "Demin Yu et al.",
+     "kind": "neural-model",
+     "params": "not read",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Residual diffusion model for nowcasting: a deterministic predictor handles the large-scale motion and diffusion adds the chaotic small-scale detail (CVPR 2024).",
+     "good_at": "Fine detail and uncertainty on top of any backbone nowcaster.",
+     "weak_at": "Research code; copyleft GPL-3.0 limits reuse in closed products.",
+     "people_say": "No forum thread read; roughly 150 stars.",
+     "links": {
+      "repo": "https://github.com/DeminYu98/DiffCast"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenSTL",
+     "org": "Westlake University (Lirong Wu, Cheng Tan et al.)",
+     "kind": "library",
+     "params": "n/a (many models)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Benchmark and toolbox that re-implements dozens of spatio-temporal predictive models (ConvLSTM, PredRNN, SimVP and others) behind one training interface, including weather and radar datasets.",
+     "good_at": "Quick way to try many frame-prediction architectures on your own radar sequences.",
+     "weak_at": "A research benchmark, not an operational nowcaster; no ready regional weights.",
+     "people_say": "A user reproducing a SimVP variant on the MMNIST dataset with the shipped config on one GPU reports results short of the benchmark and asks which parameters to change.",
+     "links": {
+      "repo": "https://github.com/chengtan9907/OpenSTL",
+      "home": "https://openstl.readthedocs.io/en/latest/"
+     },
+     "community_links": [
+      "https://github.com/chengtan9907/OpenSTL/issues/99"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CorrDiff (CMIP6-ERA5 checkpoint)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "158M",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA Open Model License (card says usable commercially)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Corrector-diffusion U-Net that downscales coarse (2.8 degree) CMIP6 climate fields to an ERA5-like hourly 25 km global grid, 75 output variables, with ensembles.",
+     "good_at": "Turns coarse climate-model output into finer, plausible fields with uncertainty; runs inside PhysicsNeMo/Earth2Studio.",
+     "weak_at": "Card names Ampere, Hopper, Blackwell and Turing data-centre-class GPUs and gives no minimum memory; the card itself contradicts itself about output resolution.",
+     "people_say": "Hub shows 151 downloads and 13 likes. The sibling era5-hrrr checkpoint (678M, 1024x1792 grid over the continental US) was tested on an 80 GB H100 and likely does not fit 16 GB.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/corrdiff-cmip6-era5",
+      "paper": "https://arxiv.org/abs/2309.15214"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Granite geospatial WxC downscaling",
+     "org": "IBM and NASA",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CDLA-Permissive-2.0",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Fine-tune of the Prithvi WxC weather model that wraps convolutional up-sampling around the transformer layers to downscale fields such as 2 m temperature (MERRA-2) and wind (ECCC, EURO-CORDEX).",
+     "good_at": "One recipe across several data sources; MERRA-2 weights included; permissive licence.",
+     "weak_at": "Parent Prithvi WxC is a multi-billion-parameter model, so memory needs are probably above 16 GB; no hardware guidance; paper listed as to appear.",
+     "people_say": "37 Hub likes and 124 downloads; there are community re-uploads of related checkpoints. No forum thread read.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-geospatial-wxc-downscaling"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ClimaX",
+     "org": "Microsoft Research and UCLA",
+     "kind": "neural-model",
+     "params": "not stated on the repo page",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "superseded",
+     "does": "First widely used weather-and-climate foundation transformer; fine-tuning recipes cover forecasting and downscaling.",
+     "good_at": "Historical reference for pretrain-then-fine-tune climate models.",
+     "weak_at": "No pushes since Sep 2023; overtaken by newer weather foundation models.",
+     "people_say": "About 700 stars; repo dormant. No forum thread read.",
+     "links": {
+      "repo": "https://github.com/microsoft/ClimaX"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Earth2Studio",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Python framework that wraps data sources, weather and downscaling models (including CorrDiff and StormCast) and ensemble runners behind one API.",
+     "good_at": "The easiest route to try NVIDIA's downscaling checkpoints and run inference pipelines.",
+     "weak_at": "Targets NVIDIA GPUs; much of the model zoo is sized for data-centre cards.",
+     "people_say": "Very active (pushes on the day of research); its open issues are about evaluation tooling, ensemble verification and forecast initialisation rather than user complaints. ~1,300 stars.",
+     "links": {
+      "repo": "https://github.com/NVIDIA/earth2studio",
+      "home": "https://nvidia.github.io/earth2studio/"
+     },
+     "community_links": [
+      "https://github.com/NVIDIA/earth2studio/issues"
+     ]
+    },
+    {
+     "name": "PhysicsNeMo",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "Open framework for training and deploying physics-AI models; the home of the CorrDiff training recipes.",
+     "good_at": "Reproducible training recipes for diffusion downscaling.",
+     "weak_at": "Heavy framework aimed at multi-GPU training.",
+     "people_say": "~3,500 stars and pushed daily. No forum thread read.",
+     "links": {
+      "repo": "https://github.com/NVIDIA/physicsnemo",
+      "home": "https://developer.nvidia.com/physicsnemo"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/pySTEPS",
+    "github.com/openclimatefix",
+    "huggingface.co/nvidia (CorrDiff)",
+    "huggingface.co/OneScience-Group",
+    "NVIDIA/earth2studio",
+    "r/meteorology",
+    "r/weather"
+   ],
+   "gap": "No small, maintained, regionally portable neural radar nowcaster with ready weights that fits a laptop; DGMR and NowcastNet are research ports, and downscaling checkpoints are sized for data-centre GPUs."
+  },
+  {
+   "name": "Air quality, wildfire and ocean-wave forecasting",
+   "does": "Estimates future air pollution, fire danger, fire spread, smoke or wave height from model fields, sensors, camera images or satellite data.",
+   "uses": [
+    "Daily PM2.5 or NO2 forecast for a city",
+    "Correcting low-cost PurpleAir-type sensor readings",
+    "Camera-based early smoke detection on a ridge-top Raspberry Pi",
+    "Fire-weather index and fire-spread simulation for a landscape",
+    "Wave height and period forecasts for surf, boating or coastal engineering"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "This is three loosely related niches. Wildfire detection has the most practical small models: Pyronear publishes Apache-licensed edge software and YOLO smoke detectors that run through ONNX on CPU. Fire behaviour is dominated by classic simulators (ELMFIRE, Cell2Fire, WRF-SFIRE) and index libraries such as cffdrs, with neural spread models mostly research code. Air quality and waves are still led by physics models (GEOS-Chem, WAVEWATCH III) with ML arriving through Microsoft's Aurora fine-tunes for air pollution and ocean waves, and small satellite-based wave estimators. Most open weights here are research releases, so local, regionally calibrated and maintained tooling is thin.",
+   "entries": [
+    {
+     "name": "Pyronear pyro-engine",
+     "org": "Pyronear",
+     "kind": "library",
+     "params": "n/a (runs ONNX detectors)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "active",
+     "does": "Edge software that runs a wildfire-smoke model on camera frames, controls cameras (Reolink, Hikvision, RTSP and others) and sends alerts to the Pyronear API; an optional temporal service reduces false alarms.",
+     "good_at": "Runs on a Raspberry Pi class device with ONNX Runtime; open end to end including cameras and alerts.",
+     "weak_at": "Needs a camera network and the Pyronear alert API; the tracker shows startup and upload failures when the API is unreachable and autofocus loops.",
+     "people_say": "Open issues include the engine exiting when the alert API is unreachable, failed uploads skipping frame analysis, and autofocus re-triggering every round. About 20 stars, very active development.",
+     "links": {
+      "repo": "https://github.com/pyronear/pyro-engine"
+     },
+     "community_links": [
+      "https://github.com/pyronear/pyro-engine/issues/493",
+      "https://github.com/pyronear/pyro-engine/issues/494",
+      "https://github.com/pyronear/pyro-engine/issues/495"
+     ]
+    },
+    {
+     "name": "Pyronear YOLO11s smoke detector",
+     "org": "Pyronear",
+     "kind": "neural-model",
+     "params": "YOLO11s (count not stated)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "AGPL-3.0 (Ultralytics terms)",
+     "released": "2026-04",
+     "status": "active",
+     "does": "YOLO11s early wildfire-smoke detector at 1024x1024, with ONNX (CPU), NCNN and PyTorch weights, trained on the pyro-dataset.",
+     "good_at": "Small, CPU-runnable, purpose-built for faint distant smoke from tower cameras.",
+     "weak_at": "AGPL obligations for deployments; no published classes or precision/recall on the card; false alarms from fog and clouds are the usual field problem.",
+     "people_say": "Card gives conf=0.2 and iou=0.01 recommended settings without justification and says no Inference Provider hosts it.",
+     "links": {
+      "hf": "https://huggingface.co/pyronear/yolo11s_sensitive-detector"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pyro-vision",
+     "org": "Pyronear",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "Older PyTorch/ONNX vision library from Pyronear with ResNet, MobileNet and RexNet classifiers for wildfire frames; run on a Raspberry Pi.",
+     "good_at": "Tiny classifiers that run on very cheap hardware.",
+     "weak_at": "Last push April 2024; replaced by the YOLO detectors in pyro-engine.",
+     "people_say": "Hub classifiers from 2022 show only dozens to a few hundred downloads. No forum thread read.",
+     "links": {
+      "repo": "https://github.com/pyronear/pyro-vision",
+      "hf": "https://huggingface.co/pyronear/rexnet1_0x"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Prithvi-EO-2.0-300M-BurnScars",
+     "org": "IBM and NASA",
+     "kind": "neural-model",
+     "params": "300M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Fine-tune of Prithvi-EO-2.0 that segments burned area on 512x512 six-band HLS (Landsat/Sentinel-2 harmonised) chips; run with TerraTorch.",
+     "good_at": "Post-fire burned-area mapping with a permissive licence.",
+     "weak_at": "Fine-tuned on about 800 continental-US chips and evaluated on single timestamps; elsewhere expect retraining.",
+     "people_say": "Hub shows several thousand downloads and community re-uploads that reproduce the fine-tuning. No forum thread read.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-BurnScars"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ELMFIRE",
+     "org": "Chris Lautenberger / Cloudfire",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Commons Clause (source-available, no selling); a separate commercial licence exists",
+     "released": "2023",
+     "status": "active",
+     "does": "Fortran wildfire spread model using Rothermel and CFFDRS surface spread with level-set front tracking; used for real-time forecasts, burn-probability Monte Carlo and ember spotting.",
+     "good_at": "Operationally used in US fire forecasting (Pyrecast); runs from a laptop to a cluster.",
+     "weak_at": "Not a standard open-source licence; Linux and Fortran toolchain; configuration via namelist files.",
+     "people_say": "Issue tracker shows spotting-model bug fixes and a verification suite in the 1.1 line. No forum thread read.",
+     "links": {
+      "repo": "https://github.com/lautenberger/elmfire"
+     },
+     "community_links": [
+      "https://github.com/lautenberger/elmfire/issues/125"
+     ]
+    },
+    {
+     "name": "Cell2Fire",
+     "org": "Cell2Fire team (Pais et al.)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0 (README says for research use only)",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Cell-based forest-fire growth simulator with fuel models for the Canadian and US systems and a Python/C++ interface.",
+     "good_at": "Open, fast cell simulator for research and landscape scenarios.",
+     "weak_at": "Marked research-only; fewer operational integrations than ELMFIRE.",
+     "people_say": "A macOS arm64 user could not get it to compile on an M2 Max, because the resources sit in non-standard locations on that platform.",
+     "links": {
+      "repo": "https://github.com/cell2fire/Cell2Fire"
+     },
+     "community_links": [
+      "https://github.com/cell2fire/Cell2Fire/issues/122"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "WRF-SFIRE",
+     "org": "OpenWFM (Univ. of Colorado Denver and partners)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Custom WRF-style licence (listed as other)",
+     "released": "2019",
+     "status": "active",
+     "does": "Coupled weather-fire model: the WRF atmosphere model with a fire-spread module so fire and wind influence each other.",
+     "good_at": "Research-grade fire-atmosphere coupling.",
+     "weak_at": "A full atmospheric model; heavy build and compute for realistic domains.",
+     "people_say": "Pushed Nov 2026. No forum thread read.",
+     "links": {
+      "repo": "https://github.com/openwfm/WRF-SFIRE"
+     },
+     "community_links": []
+    },
+    {
+     "name": "cffdrs (R package)",
+     "org": "Canadian Forest Service community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Computes the Canadian Fire Weather Index (FWI) and Fire Behaviour Prediction (FBP) components from weather and fuel inputs.",
+     "good_at": "Standard fire-danger indices with no training data needed.",
+     "weak_at": "Rule-based; needs good weather inputs; R only.",
+     "people_say": "A user reports a performance fix that replaced ifelse calls and pre-allocated the fwi output made their test run markedly faster. Other reports include a bug where a supplied ISI is ignored in the FBP calculation, and a question about RSI for M3/M4 fuel types.",
+     "links": {
+      "repo": "https://github.com/cffdrs/cffdrs_r"
+     },
+     "community_links": [
+      "https://github.com/cffdrs/cffdrs_r/pull/42",
+      "https://github.com/cffdrs/cffdrs_r/issues/62",
+      "https://github.com/cffdrs/cffdrs_r/issues/47"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "xclim fire-weather indices",
+     "org": "Ouranos",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "active",
+     "does": "xarray-based library of climate indicators; among them are fire-weather (FWI) computations that work on gridded model output.",
+     "good_at": "Fire-danger indicators on large gridded datasets, with units and metadata handling.",
+     "weak_at": "A broad climate library rather than a fire tool; fire indices are a small corner.",
+     "people_say": "Pushed Dec 2026; ~400 stars. No forum thread read.",
+     "links": {
+      "repo": "https://github.com/Ouranosinc/xclim"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Aurora air-pollution and ocean-wave checkpoints",
+     "org": "Microsoft Research",
+     "kind": "neural-model",
+     "params": "1.3B-class fine-tunes (exact counts not on the pages read)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT on the Hub; repo LICENSE.txt, commercial users asked to contact Microsoft",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Fine-tuned versions of the Aurora foundation model: a 0.4 degree air-pollution model on CAMS data and a 0.25 degree wave model on HRES-WAM data, loaded through the aurora package.",
+     "good_at": "Open weights for global pollution and wave fields from one codebase.",
+     "weak_at": "Docs state no memory requirement, the full models are large, and the README says the code has not been tested for non-academic use; a 16 GB fit is unverified. Needs ERA5/CAMS-style inputs and static fields.",
+     "people_say": "Open threads in the repo ask for input-data recommendations for v1.5 and report that an interrupted rollout leaves noise accumulation switched on. Only the small pretrained weather checkpoint is a roughly 500 MB download.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/aurora",
+      "repo": "https://github.com/microsoft/aurora",
+      "home": "https://microsoft.github.io/aurora/models.html"
+     },
+     "community_links": [
+      "https://github.com/microsoft/aurora/issues/207",
+      "https://github.com/microsoft/aurora/issues/200"
+     ]
+    },
+    {
+     "name": "GEOS-Chem Classic",
+     "org": "GEOS-Chem community (Harvard, WashU and others)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Open source, custom GEOS-Chem licence (GitHub lists it as other)",
+     "released": "2018",
+     "status": "active",
+     "does": "Global atmospheric chemistry and transport model that simulates pollutants such as ozone, NO2 and aerosols; the Classic configuration runs on a single node or workstation.",
+     "good_at": "The scientific reference for air-pollution modelling; coarse global runs are possible without a cluster.",
+     "weak_at": "Needs meteorological input data in the tens to hundreds of GB and Fortran build skills; not an ML tool.",
+     "people_say": "Active (pushed Dec 2026). No forum thread read.",
+     "links": {
+      "repo": "https://github.com/geoschem/GCClassic"
+     },
+     "community_links": []
+    },
+    {
+     "name": "US EPA PurpleAir correction equations",
+     "org": "US EPA (Barkjohn et al. and follow-ups)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "browser"
+     ],
+     "licence": "Published equations (no licence file)",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Simple regression formulae (using relative humidity and temperature) that convert raw low-cost PurpleAir PM2.5 readings to values closer to regulatory monitors.",
+     "good_at": "Trivial to run on any device, widely used on public air-quality maps.",
+     "weak_at": "Calibrated for US conditions and one sensor family; high-smoke episodes need the extended form.",
+     "people_say": "Described from the published method; no thread read this session.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "Open-Meteo marine and air-quality APIs",
+     "org": "Open-Meteo",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 server; data CC BY 4.0; free API for non-commercial use, commercial needs contact",
+     "released": "2021",
+     "status": "active",
+     "does": "Self-hostable weather API whose product list includes Marine Forecast and Air Quality endpoints, fetched remotely and cached or downloaded into a local database.",
+     "good_at": "No-key HTTP access to wave and pollutant forecasts; can be self-hosted with Docker.",
+     "weak_at": "The page read gives no variable-level detail or hardware requirements for these endpoints; commercial use restricted on the public API.",
+     "people_say": "Over 6,700 GitHub stars; the page asks for fair use above 10,000 requests a day.",
+     "links": {
+      "repo": "https://github.com/open-meteo/open-meteo",
+      "home": "https://open-meteo.com/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "WAVEWATCH III",
+     "org": "NOAA EMC",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Open source (NOAA-EMC custom licence, listed as other)",
+     "released": "2019",
+     "status": "active",
+     "does": "The standard spectral ocean-wave model behind NOAA's global wave forecasts; forces on winds and computes wave height, period and direction.",
+     "good_at": "Physically based wave forecasting at any resolution you can afford.",
+     "weak_at": "Fortran/NetCDF stack with domain setup expertise; fine grids need a cluster.",
+     "people_say": "Active production repo; open issues are code and diagnostics changes rather than usability complaints. ~370 stars.",
+     "links": {
+      "repo": "https://github.com/NOAA-EMC/WW3"
+     },
+     "community_links": [
+      "https://github.com/NOAA-EMC/WW3/issues/1657"
+     ]
+    },
+    {
+     "name": "wavespectra",
+     "org": "wavespectra community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "Python library for reading, converting and analysing ocean wave spectra (partitioning, spectral moments, plotting) from models and buoys.",
+     "good_at": "Standard wave-spectrum tooling for post-processing model output.",
+     "weak_at": "Analysis only, not a forecaster.",
+     "people_say": "Recent merged fixes cover spectral peak definition and PTM5 partition bugs, showing a careful maintainer. ~120 stars.",
+     "links": {
+      "repo": "https://github.com/wavespectra/wavespectra"
+     },
+     "community_links": [
+      "https://github.com/wavespectra/wavespectra/issues/180"
+     ]
+    },
+    {
+     "name": "OceanSAR-1-wave",
+     "org": "Galeio",
+     "kind": "neural-model",
+     "params": "about 23.6M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Linear regression head on the OceanSAR-1 vision backbone that estimates significant wave height from 256x256 VV Sentinel-1 Wave Mode SAR images.",
+     "good_at": "Small enough for CPU and gives wave height from free Sentinel-1 satellite data.",
+     "weak_at": "Satellite imagery only: no forecast, just current-state estimation; the card's usage snippet points at the base repo.",
+     "people_say": "Few downloads (about 29) and 2 likes. No forum thread read.",
+     "links": {
+      "hf": "https://huggingface.co/galeio-research/OceanSAR-1-wave"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Samudra",
+     "org": "M2LInES (NYU and partners)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Global ocean emulator that reproduces sea-surface height, currents, temperature and salinity through depth, imitating a climate-model ocean component.",
+     "good_at": "Orders-of-magnitude cheaper than running the ocean model; free-tier Colab GPU quickstart.",
+     "weak_at": "An ocean-state emulator, not a wave forecaster; no released weights listed in the repo releases.",
+     "people_say": "Active (pushed Dec 2026) but small, ~30 stars. No forum thread read.",
+     "links": {
+      "repo": "https://github.com/m2lines/Samudra",
+      "paper": "https://arxiv.org/abs/2412.03795"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/pyronear",
+    "github.com/microsoft/aurora",
+    "Open-Meteo",
+    "NOAA-EMC/WW3",
+    "geoschem",
+    "r/wildfire",
+    "r/airquality",
+    "r/surfing (wave forecast tools)"
+   ],
+   "gap": "No small open neural model for local air-quality forecasts or for wave forecasts that runs on a 16 GB card with maintained weights; neural fire-spread models are research code only; the Aurora pollution and wave checkpoints have unverified memory needs."
+  },
+  {
+   "name": "Precomputed Earth embedding data products (TESSERA, Clay, AlphaEarth, OlmoEarth)",
+   "does": "Ships ready-made per-pixel or per-tile feature vectors from satellite foundation models, so you can classify, cluster or search places with a small classifier instead of running the big model yourself.",
+   "uses": [
+    "Land-cover or crop mapping with a few labelled points and a random forest",
+    "Similarity search ('find places that look like this')",
+    "Change detection between years",
+    "Canopy-height or biomass regression from embeddings",
+    "Cheap local analysis without any GPU"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Since 2025 the shift is from sharing model weights to sharing finished embedding layers. Google's AlphaEarth Satellite Embedding dataset (64 numbers per 10 m pixel for each year, CC-BY 4.0) is the best known, but the model that makes it is closed. Cambridge's TESSERA offers 128-channel, 10 m, global yearly embeddings for 2017 to 2025 plus the MIT-licensed model, and GeoTessera streams them locally. Ai2's OlmoEarth and Clay release open weights and some embeddings, and ESA-linked Major TOM hosts many small embedding sets on the Hub. Open problems are licence clarity (the TESSERA data licence is flagged as inconsistent in an open issue), incompatible variants across products, and the very large size of global layers.",
+   "entries": [
+    {
+     "name": "TESSERA embeddings via GeoTessera",
+     "org": "University of Cambridge (ucam-eo)",
+     "kind": "library",
+     "params": "n/a (data product and client)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Code MIT; data licence unclear (README says CC0, AWS Open Data entry says CC-BY-SA, per an open issue)",
+     "released": "2025",
+     "status": "active",
+     "does": "Global 10 m, 128-channel yearly embeddings made from Sentinel-1 and Sentinel-2 time series; the GeoTessera Python library and CLI stream regions from Zarr into float32 GeoTIFFs.",
+     "good_at": "Wall-to-wall coverage 2017 to 2025 on the v1.1 dataset; no GPU or model download required; processes large regions in strips so RAM stays low.",
+     "weak_at": "Per-product variants do not interoperate; v2 production is slow with no turnaround promise; global layers are huge; licence text is inconsistent.",
+     "people_say": "Open issue 470 asks which licence applies because the README and AWS entry disagree; many 'v2 pre-request' issues show users queuing regional requests; one contributor offered a 99 GB Croatia 2024 candidate.",
+     "links": {
+      "repo": "https://github.com/ucam-eo/geotessera"
+     },
+     "community_links": [
+      "https://github.com/ucam-eo/geotessera/issues/470",
+      "https://github.com/ucam-eo/geotessera/issues/459",
+      "https://github.com/ucam-eo/geotessera/issues"
+     ]
+    },
+    {
+     "name": "TESSERA model code",
+     "org": "University of Cambridge (ucam-eo)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Foundation model for satellite time series (CVPR 2026) used for land classification and canopy-height prediction; generates the TESSERA embeddings.",
+     "good_at": "Compact per-pixel temporal representation; open code under MIT.",
+     "weak_at": "Running it yourself means building your own Sentinel time-series stack; the project mainly serves the precomputed layers.",
+     "people_say": "About 830 stars, pushed Nov 2026. No forum thread read.",
+     "links": {
+      "repo": "https://github.com/ucam-eo/tessera"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Google Satellite Embedding V1 (AlphaEarth Foundations)",
+     "org": "Google and Google DeepMind",
+     "kind": "library",
+     "params": "n/a (dataset; model weights not released)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "CC-BY 4.0 (dataset only; model is not open)",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Annual global 10 m layers of 64-dimensional unit-length embedding vectors for 2017 to 2024 (v1.1 regenerated 2017), built from optical, radar, LiDAR and other sources.",
+     "good_at": "Excellent for few-shot mapping and similarity search; free to use and download from a Cloud Storage bucket as well as Earth Engine.",
+     "weak_at": "You cannot re-run or fine-tune the model; the bucket is set to provider-pays billing as noted on the page; bands only make sense used together.",
+     "people_say": "Community tools appeared quickly: an R package (alphaearth), a FAISS similarity-search UI, cosine-similarity heatmaps (VectorScope), and many small mapping projects on GitHub.",
+     "links": {
+      "home": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_SATELLITE_EMBEDDING_V1_ANNUAL"
+     },
+     "community_links": [
+      "https://github.com/spatial-tools/alphaearth",
+      "https://github.com/yagays/alphaearth-embeddings"
+     ]
+    },
+    {
+     "name": "Major TOM Core-AlphaEarth-Embeddings",
+     "org": "Major TOM (ESA Phi-lab and partners)",
+     "kind": "library",
+     "params": "n/a (dataset, 64-d)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Prototype subset of AlphaEarth embeddings re-gridded into Major TOM cells (about 10.7 km tiles, 62.5k rows, years about 2018 to 2023) as a Parquet dataset on the Hub.",
+     "good_at": "Tiny and easy to load with pandas or datasets for experiments and retrieval demos.",
+     "weak_at": "A prototype sample, not wall-to-wall; card text is thin.",
+     "people_say": "Hub shows around 600 downloads; three community discussions exist but were not read.",
+     "links": {
+      "hf": "https://huggingface.co/datasets/Major-TOM/Core-AlphaEarth-Embeddings"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Major TOM embedding collections (SigLIP, DINOv2, SSL4EO, DeCUR, MMEarth, Clay, OlmoEarth, SatCLIP, UniverSat)",
+     "org": "Major TOM (ESA Phi-lab and partners)",
+     "kind": "library",
+     "params": "n/a (datasets)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "CC-BY-SA-4.0",
+     "released": "2024-11",
+     "status": "active",
+     "does": "A family of Hub datasets of precomputed embeddings over the Major TOM Sentinel-1/2 grid from many backbones, including a 249k-patch Sentinel-2 subset embedded with Clay v1.5, OlmoEarth-Base and SatCLIP (the OlmoEarth one is a single 824 MB Parquet file).",
+     "good_at": "Lets you compare embedding models on the same patches without any GPU.",
+     "weak_at": "Patch-level (not pixel) embeddings; share-alike licence; coverage is the sampled grid, not the full planet.",
+     "people_say": "Download counts are small (tens to under a thousand) but the set grows steadily, with new entries as late as 2026.",
+     "links": {
+      "hf": "https://huggingface.co/datasets/Major-TOM/Core-S2L2A-249k-OlmoEarth-Base"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OlmoEarth (embedding models)",
+     "org": "Allen Institute for AI (Ai2)",
+     "kind": "neural-model",
+     "params": "Nano 1.4M, Tiny 6.2M to 12.5M, Small 35.6M, Base 89M to 114M, Large 308M (encoder)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "OlmoEarth Artifact License (custom, listed as other; read before commercial use)",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Multi-modal Sentinel-1/2 and Landsat foundation models; the Base model and a 128-d student generate OlmoEarth's global annual embeddings, and tutorials show how to compute your own.",
+     "good_at": "Nano and Tiny are small enough for CPU; versioned releases v1 to v1.3; open code and tutorials.",
+     "weak_at": "The precomputed global layer's download path was not found on the pages read; custom licence, not a plain OSI one.",
+     "people_say": "The repo is busy, with open threads on replication cost (a user with four GPUs asking how to reproduce pretraining) and fixes for evaluation masking.",
+     "links": {
+      "hf": "https://huggingface.co/allenai/OlmoEarth-v1_3-Base",
+      "repo": "https://github.com/allenai/olmoearth_pretrain"
+     },
+     "community_links": [
+      "https://github.com/allenai/olmoearth_pretrain/issues/634",
+      "https://github.com/allenai/olmoearth_pretrain/pull/643"
+     ]
+    },
+    {
+     "name": "Clay v1.5 and Clay training-data embeddings",
+     "org": "Clay Foundation",
+     "kind": "neural-model",
+     "params": "311M encoder",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (code and weights); released training-data embeddings ODC-BY",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Open Earth foundation model whose docs link precomputed embeddings of its v0 training data on Source Cooperative.",
+     "good_at": "Fully open weights and a clear licence; embeddings for any location and date via the model.",
+     "weak_at": "The published precomputed embeddings come from v0 training data, not a fresh global run; open issues show shape errors in the wall-to-wall notebook and a proposal to fail loudly on bad checkpoints.",
+     "people_say": "Open threads report an EinopsError in the wall-to-wall example and training-config errors; a pull request notes wrong checkpoints silently give random-weight embeddings.",
+     "links": {
+      "hf": "https://huggingface.co/made-with-clay/Clay",
+      "repo": "https://github.com/Clay-foundation/model",
+      "home": "https://clay-foundation.github.io/model/"
+     },
+     "community_links": [
+      "https://github.com/Clay-foundation/model/issues/375",
+      "https://github.com/Clay-foundation/model/pull/386"
+     ]
+    },
+    {
+     "name": "SatCLIP location embeddings",
+     "org": "Microsoft Research",
+     "kind": "neural-model",
+     "params": "location encoders (small)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-12",
+     "status": "maintained",
+     "does": "Pretrained location encoders that map latitude and longitude to a global embedding vector learned from Sentinel-2 imagery.",
+     "good_at": "Fast place-descriptor features for species, climate or socio-economic models with no imagery needed at inference.",
+     "weak_at": "Coarse, location-only features; no time dimension.",
+     "people_say": "Users report the repo was hard to run from source, with an ImportError for torchgeo's NonGeoDataset and a README config path problem, and one asks for pip-installable packaging. A user testing the released checkpoint on elevation found R2 close to the paper but a much higher MSE.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/SatCLIP-ViT16-L40",
+      "repo": "https://github.com/microsoft/satclip"
+     },
+     "community_links": [
+      "https://github.com/microsoft/satclip/issues/25",
+      "https://github.com/microsoft/satclip/pull/19",
+      "https://github.com/microsoft/satclip/issues/10",
+      "https://github.com/microsoft/satclip/issues/29",
+      "https://github.com/microsoft/satclip/pull/18"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "alphaearth (R package)",
+     "org": "spatial-tools",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unspecified on GitHub",
+     "released": "2025",
+     "status": "active",
+     "does": "R package for searching and retrieving AlphaEarth Satellite Embedding data.",
+     "good_at": "Gets embedding layers into the R spatial stack.",
+     "weak_at": "Small project (~14 stars) with no clear licence file.",
+     "people_say": "Pushed Nov 2026; appears in GitHub topic searches next to a handful of similar tools.",
+     "links": {
+      "repo": "https://github.com/spatial-tools/alphaearth"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "alphaearth-embeddings (FAISS search UI)",
+     "org": "yagays",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "unspecified on GitHub",
+     "released": "2026",
+     "status": "early",
+     "does": "FAISS kNN similarity search and a small web UI over AlphaEarth embeddings.",
+     "good_at": "Shows the 'find similar places' pattern on a laptop.",
+     "weak_at": "Tiny personal project (about 1 star), no licence.",
+     "people_say": "No forum thread read.",
+     "links": {
+      "repo": "https://github.com/yagays/alphaearth-embeddings"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/Major-TOM",
+    "github.com/ucam-eo",
+    "allenai/olmoearth_pretrain",
+    "Clay-foundation/model",
+    "source.coop",
+    "r/gis",
+    "r/remotesensing"
+   ],
+   "gap": "AlphaEarth's weights are not open, so only its precomputed layers can be used; TESSERA's data licence is inconsistent; no small open pipeline for refreshing global embeddings cheaply; OlmoEarth's precomputed global layer was not found as a direct download in the pages read."
+  },
+  {
+   "name": "Aerial LiDAR and forest point-cloud segmentation (SegmentAnyTree, ForestFormer3D, lasR)",
+   "does": "Turns raw laser-scanning point clouds of forests into ground surfaces, canopy models and individually segmented trees, from which height, stem and crown metrics follow.",
+   "uses": [
+    "Individual tree detection and crown outlines from airborne laser scanning",
+    "Forest inventory from terrestrial or mobile scans",
+    "Canopy height model and terrain model generation",
+    "Biomass and carbon estimates for plots",
+    "Ground classification before any further modelling"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The classic route is still the workhorse: ground classification and canopy-height-model segmentation in lidR or its faster C++ successor lasR, or PDAL and CloudCompare plugins such as the cloth simulation filter. Deep-learning tree segmenters (ForAINet, TreeLearn, SegmentAnyTree, ForestFormer3D) now handle dense point clouds, are open, but are Linux, CUDA and Docker affairs that break on new GPUs. ForestFormer3D is non-commercial, SegmentAnyTree and TreeLearn are MIT. Open problems are cross-sensor generalisation, dense stands where trees are missed, and installation on current hardware.",
+   "entries": [
+    {
+     "name": "SegmentAnyTree",
+     "org": "SmartForest (NMBU), Wielgosz et al.",
+     "kind": "neural-model",
+     "params": "n/a (torch-points3d model)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "Sensor-agnostic individual-tree segmentation for laser-scanned forests (LAS, LAZ, PLY), distributed as a ready Docker image.",
+     "good_at": "Works across airborne, mobile and terrestrial scans without retraining; simple Docker run.",
+     "weak_at": "Linux only; CUDA 11.8 image 'not well tested'; Minkowski Engine pins make newer GPUs hard.",
+     "people_say": "Open issues include 'Cannot install on RTX 5070 (Blackwell)' due to torch-points3d and Minkowski Engine, Docker pandas errors, a wrong pretrained checkpoint report, and questions about confidence thresholds.",
+     "links": {
+      "repo": "https://github.com/SmartForest-no/SegmentAnyTree"
+     },
+     "community_links": [
+      "https://github.com/SmartForest-no/SegmentAnyTree/issues/38",
+      "https://github.com/SmartForest-no/SegmentAnyTree/issues/33",
+      "https://github.com/SmartForest-no/SegmentAnyTree/issues/34"
+     ]
+    },
+    {
+     "name": "ForestFormer3D",
+     "org": "SmartForest (NMBU), Xiang et al. (ICCV 2025)",
+     "kind": "neural-model",
+     "params": "n/a (OneFormer3D based)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC BY-NC 4.0 (non-commercial)",
+     "released": "2025",
+     "status": "active",
+     "does": "End-to-end transformer that does semantic and tree-instance segmentation on forest point clouds in one pass; pretrained checkpoint on Zenodo.",
+     "good_at": "Unified ground, wood, leaf and instance output; reports a second-pass script for dense plots.",
+     "weak_at": "Non-commercial licence; hard install (Docker, patched libraries, hardcoded paths); trained on one A100, no small-GPU figure; misses trees in dense stands.",
+     "people_say": "Open issues ask for Blackwell/Hopper and PyTorch 2 support, report a missing build library in the README flow, and ask about missed detections in dense test data.",
+     "links": {
+      "repo": "https://github.com/SmartForest-no/ForestFormer3D"
+     },
+     "community_links": [
+      "https://github.com/SmartForest-no/ForestFormer3D/issues/32",
+      "https://github.com/SmartForest-no/ForestFormer3D/issues/31",
+      "https://github.com/SmartForest-no/ForestFormer3D/issues/35"
+     ]
+    },
+    {
+     "name": "TreeLearn",
+     "org": "ecker-lab (University of Goettingen)",
+     "kind": "neural-model",
+     "params": "n/a (sparse-conv network)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-09",
+     "status": "maintained",
+     "does": "Deep-learning segmentation of individual trees from ground-based laser-scanned forest point clouds, trained on 6,665 labelled trees; fine-tunable on your own labels.",
+     "good_at": "Fully automatic with little tuning; pretrained weights; open benchmark data.",
+     "weak_at": "spconv versions must match your CUDA stack; the Colab demo is broken; sloped road surfaces cause errors.",
+     "people_say": "Open issues include performance on sloped road surfaces and a shift in points; the README itself says the Colab demo is broken due to a CUDA 12.2 and spconv incompatibility.",
+     "links": {
+      "repo": "https://github.com/ecker-lab/TreeLearn"
+     },
+     "community_links": [
+      "https://github.com/ecker-lab/TreeLearn/issues/22",
+      "https://github.com/ecker-lab/TreeLearn/issues/20"
+     ]
+    },
+    {
+     "name": "ForAINet",
+     "org": "ETH Zurich PRS lab (Xiang et al.)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "custom (GitHub lists it as other)",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "3D deep-learning pipeline for semantic and instance segmentation of high-density airborne LiDAR point clouds for forest inventory.",
+     "good_at": "Early open deep-learning tree segmenter; basis of the FOR-instance style benchmarks.",
+     "weak_at": "Research code with complex 3D dependencies.",
+     "people_say": "No forum thread read; ~120 stars and a July 2026 push.",
+     "links": {
+      "repo": "https://github.com/prs-eth/ForAINet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FSCT (Forest Structural Complexity Tool)",
+     "org": "Sean Krisanski and Phil Wilkes forks",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2021",
+     "status": "stale",
+     "does": "Pipeline that segments terrestrial or mobile laser scans into ground, vegetation, stems, then single trees and measures diameters and heights.",
+     "good_at": "Packaged end to end, produces tree metrics, not just labels.",
+     "weak_at": "Last push Mar 2024 on the original (Jan 2025 on a fork); one fork advertises a 'faster, reproducible build'.",
+     "people_say": "A third-party 'FSCT-Turbo' repo exists to speed up and reproduce the tool, hinting at the original's rough edges.",
+     "links": {
+      "repo": "https://github.com/SKrisanski/FSCT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TLS2trees",
+     "org": "Phil Wilkes",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Pipeline for tree separation from terrestrial scans, using FSCT-style semantic labels followed by graph-based tree instance separation.",
+     "good_at": "Handles tropical and temperate TLS plots; used as a comparison baseline by TreeLearn.",
+     "weak_at": "Slow on large plots; depends on FSCT labels.",
+     "people_say": "TreeLearn's README says it outperforms TLS2trees on its benchmark.",
+     "links": {
+      "repo": "https://github.com/philwilkes/TLS2trees"
+     },
+     "community_links": []
+    },
+    {
+     "name": "3DFIN (3D Forest INventory)",
+     "org": "3DFIN team",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023-02",
+     "status": "maintained",
+     "does": "Point-cloud tool that computes tree height and diameter at breast height and basal area from terrestrial scans, with a GUI and a Python library.",
+     "good_at": "Practical forest-inventory numbers without GPU.",
+     "weak_at": "Needs clean ground-normalised clouds; tuned for terrestrial scans.",
+     "people_say": "A user reported that the pip-installed package did not load as a CloudCompare Python plugin, failing with a 'no module three_d_fin found' error even though the package was installed.",
+     "links": {
+      "repo": "https://github.com/3DFin/3DFin"
+     },
+     "community_links": [
+      "https://github.com/3DFin/3DFin/issues/45"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "lasR",
+     "org": "r-lidar (Jean-Romain Roussel)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0 (bundled LGPL/MIT/BSD parts)",
+     "released": "2023-11",
+     "status": "active",
+     "does": "C++ airborne LiDAR toolkit with R and Python APIs: composable pipelines for reading LAS/LAZ/COPC, noise filtering, DTM/DSM/CHM rasters, area metrics and individual tree segmentation; processes files in chunks.",
+     "good_at": "Fast, low memory, pipelines run over whole tile collections in parallel.",
+     "weak_at": "Not on CRAN (installed from r-universe); smaller community than lidR; ground classification is not described in detail on its README.",
+     "people_say": "Open threads and PRs cover CRS reprojection (transform_crs), faster point reading and tree-top fixes, a sign of fast active development.",
+     "links": {
+      "repo": "https://github.com/r-lidar/lasR"
+     },
+     "community_links": [
+      "https://github.com/r-lidar/lasR/issues/371",
+      "https://github.com/r-lidar/lasR/pull/364"
+     ]
+    },
+    {
+     "name": "lidR",
+     "org": "r-lidar (Jean-Romain Roussel)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2016-02",
+     "status": "active",
+     "does": "R package for airborne LiDAR forestry: ground classification, normalisation, CHM, several tree-segmentation algorithms (including li2012), metrics and catalogue processing.",
+     "good_at": "The most documented open route to individual tree detection from airborne data; large tutorials and community.",
+     "weak_at": "Holds points in memory as data frames; installation problems when dependencies leave CRAN; scaling varies with future backends.",
+     "people_say": "The tracker shows a CRAN removal (requires archived rlas), a macOS Sequoia build failure, S3 reading questions and a report that multisession processing does not scale on Linux while future.mirai does.",
+     "links": {
+      "repo": "https://github.com/r-lidar/lidR"
+     },
+     "community_links": [
+      "https://github.com/r-lidar/lidR/issues/851",
+      "https://github.com/r-lidar/lidR/issues/855",
+      "https://github.com/r-lidar/lidR/issues/846"
+     ]
+    },
+    {
+     "name": "PDAL",
+     "org": "PDAL project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD (GitHub reports mixed licences)",
+     "released": "2011",
+     "status": "active",
+     "does": "'GDAL for point clouds': a pipeline library and CLI for reading, filtering, ground-classifying and converting LAS/LAZ and many other point-cloud formats.",
+     "good_at": "Industry-standard for point-cloud ETL; scriptable; ground filters like SMRF.",
+     "weak_at": "Not forestry-specific; pipelines are JSON and need learning.",
+     "people_say": "PDAL is used alongside GDAL in Python-based LiDAR and machine learning workflows, since its tools have Python bindings. One user pointed to its Li tree filter as a starting point for tree segmentation while noting that perfect segmentation is hard, and another built a LiDAR viewer that avoids PDAL and GDAL.",
+     "links": {
+      "repo": "https://github.com/PDAL/PDAL"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47446115",
+      "https://news.ycombinator.com/item?id=47413016",
+      "https://news.ycombinator.com/item?id=48888458"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CSF (Cloth Simulation Filter)",
+     "org": "Jianbo Qi",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2016",
+     "status": "maintained",
+     "does": "Ground-point filter that drapes a simulated cloth over an inverted point cloud to separate ground from non-ground; available as a Python/C++ library and CloudCompare plugin.",
+     "good_at": "Few parameters, simple, widely used for bare-earth extraction under forest.",
+     "weak_at": "Struggles on steep terrain unless tuned; classic geometry, no learning.",
+     "people_say": "A user reported that building the Python module from source failed on 64-bit Windows with MinGW, and asked for help because they were unfamiliar with compiling from source.",
+     "links": {
+      "repo": "https://github.com/jianboqi/CSF"
+     },
+     "community_links": [
+      "https://github.com/jianboqi/CSF/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CloudCompare",
+     "org": "CloudCompare community (Daniel Girardeau-Montaut)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL (mixed GPL/LGPL; GitHub reports other)",
+     "released": "2012",
+     "status": "active",
+     "does": "Free desktop point-cloud viewer and editor with plugins such as CSF ground filter and manual segmentation.",
+     "good_at": "Visual QC and hand-labelling of tree and ground points; used to annotate deep-learning training data.",
+     "weak_at": "Not automatic tree segmentation by itself.",
+     "people_say": "TreeLearn issues show users asking how to annotate trees by hand in CloudCompare. ~4,900 stars.",
+     "links": {
+      "repo": "https://github.com/CloudCompare/CloudCompare"
+     },
+     "community_links": [
+      "https://github.com/ecker-lab/TreeLearn/issues/19"
+     ]
+    },
+    {
+     "name": "Pointcept (Point Transformer V3 and Sonata)",
+     "org": "Pointcept",
+     "kind": "library",
+     "params": "n/a (many models)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (PTv3 repo listed other)",
+     "released": "2023-03",
+     "status": "active",
+     "does": "Codebase for 3D point-cloud perception with Point Transformer V3 and self-supervised Sonata/Concerto/Utonia encoders; used as a general backbone for forest segmentation research.",
+     "good_at": "Strong general 3D backbone and trainer you can fine-tune on forest labels.",
+     "weak_at": "Not forest-specific; research dependency stack.",
+     "people_say": "~3,300 stars. No forum thread read.",
+     "links": {
+      "repo": "https://github.com/Pointcept/Pointcept"
+     },
+     "community_links": []
+    },
+    {
+     "name": "3D Forest (VUKOZ)",
+     "org": "VUKOZ (Czech forest research institute)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2020-06",
+     "status": "active",
+     "does": "Desktop application and plugin system for visualising and analysing forest LiDAR point clouds, handling files with terabytes of data.",
+     "good_at": "Open GUI for forest metrics that scales to big files.",
+     "weak_at": "Smaller user base; research focus.",
+     "people_say": "A user following the source install steps hit a linker error (undefined reference to pthread_create) when building the classification tool with CMake.",
+     "links": {
+      "repo": "https://github.com/VUKOZ-OEL/3d-forest"
+     },
+     "community_links": [
+      "https://github.com/VUKOZ-OEL/3d-forest/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/SmartForest-no",
+    "github.com/r-lidar",
+    "github.com/ecker-lab/TreeLearn",
+    "FOR-instance dataset",
+    "r/gis",
+    "r/remotesensing",
+    "r/lidar"
+   ],
+   "gap": "No small, maintained tree-segmentation model that installs cleanly on current NVIDIA cards; the best open deep models are Linux/CUDA/Docker research stacks and ForestFormer3D is non-commercial; nothing browser-side."
+  },
+  {
+   "name": "Geostatistics and spatial interpolation (kriging: PyKrige, gstools)",
+   "does": "Estimates values at unsampled places from nearby measurements using variograms and kriging or other interpolants, with uncertainty and spatial simulation.",
+   "uses": [
+    "Mapping soil, rainfall or temperature from scattered stations",
+    "Fusing gauge and satellite rainfall (external drift kriging)",
+    "Generating random fields and conditional simulations",
+    "Ore grade and groundwater estimation",
+    "Gridding survey data"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Kriging is a solved, classical method and runs on any laptop. In Python the main choices are PyKrige for quick ordinary and universal kriging, GSTools for variogram fitting, random fields and conditional simulation (Rust core, new multiple-point-statistics work), scikit-gstat for variograms, and Verde for general gridding. R has gstat and automap, Julia has GeoStats.jl, and gstlearn is a C++ library with Python and R bindings. Maintenance is the live issue: PyKrige has a review backlog and open bugs about large-data memory and overshooting in external-drift kriging. Neural options (graph kriging models, GP regression in GPyTorch) exist but mostly as research code.",
+   "entries": [
+    {
+     "name": "PyKrige",
+     "org": "GeoStat-Framework",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2014",
+     "status": "maintained",
+     "does": "Python kriging toolkit: 2D and 3D ordinary and universal kriging, regression kriging and classification kriging, built-in variogram models and a scikit-learn wrapper.",
+     "good_at": "Simple, fast to start, scikit-learn compatible with cross-validation tuning.",
+     "weak_at": "Dense algorithm that tries to build a full distance matrix, so very large datasets blow up memory; limited drift options.",
+     "people_say": "Open issue 310: with about 814,000 points it tried to allocate 2.41 TiB. Issue 306 reports severe overshooting in a rainfall external-drift kriging fusion. A contributor offered to help maintain it because six 2026 PRs had no review.",
+     "links": {
+      "repo": "https://github.com/GeoStat-Framework/PyKrige",
+      "home": "https://geostat-framework.readthedocs.io/projects/pykrige/en/stable/"
+     },
+     "community_links": [
+      "https://github.com/GeoStat-Framework/PyKrige/issues/310",
+      "https://github.com/GeoStat-Framework/PyKrige/issues/306",
+      "https://github.com/GeoStat-Framework/PyKrige/issues/318"
+     ]
+    },
+    {
+     "name": "GSTools",
+     "org": "GeoStat-Framework",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "2018-01",
+     "status": "active",
+     "does": "Geostatistical toolbox: many covariance models, random field generation, simple/ordinary/universal/external-drift kriging, conditional simulation and variogram estimation and fitting.",
+     "good_at": "The most complete open Python geostatistics stack; parallel with OpenMP or a Rust backend; supports geographic coordinates.",
+     "weak_at": "Random field generation without an analytic spectrum can be biased (open issues on Matern and spherical models); pip parallel builds need a compiler and OpenMP.",
+     "people_say": "Open issues 425 and 426 report biased fields for models lacking an analytic ppf; recent changes made the Rust gstools-core the default and a multiple-point-statistics module is in development.",
+     "links": {
+      "repo": "https://github.com/GeoStat-Framework/GSTools",
+      "home": "https://geostat-framework.org"
+     },
+     "community_links": [
+      "https://github.com/GeoStat-Framework/GSTools/issues/425",
+      "https://github.com/GeoStat-Framework/GSTools/issues/426",
+      "https://github.com/GeoStat-Framework/GSTools/pull/420"
+     ]
+    },
+    {
+     "name": "GSTools-Core",
+     "org": "GeoStat-Framework",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Rust implementation of GSTools' core algorithms; installed alongside GSTools for parallel speed.",
+     "good_at": "Parallel by default without OpenMP setup.",
+     "weak_at": "Small project (~14 stars); only useful with GSTools.",
+     "people_say": "Users describe GSTools-Core as a Rust speed-up layer for GSTools, with work focused on parallelising variogram and kriging routines. A pull request adds a pyproject.toml so the package can be pip-installed locally and later distributed through PyPI and conda, and maintainers have asked what typical problem sizes users run.",
+     "links": {
+      "repo": "https://github.com/GeoStat-Framework/GSTools-Core"
+     },
+     "community_links": [
+      "https://github.com/GeoStat-Framework/GSTools-Core/pull/15",
+      "https://github.com/GeoStat-Framework/GSTools-Core/issues/9",
+      "https://github.com/GeoStat-Framework/GSTools-Core/pull/7",
+      "https://github.com/GeoStat-Framework/GSTools-Core/pull/6"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "scikit-gstat",
+     "org": "Mirko Maelicke",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2017-07",
+     "status": "maintained",
+     "does": "Variogram estimation and analysis in a scipy style: many estimators, models, directional variograms, and Kriging classes.",
+     "good_at": "Excellent for exploring and fitting variograms with plots.",
+     "weak_at": "Open bugs on stale cached results after directional parameter changes and on non-numeric/precomputed distances.",
+     "people_say": "Issue 217 notes that changing azimuth or tolerance leaves stale counts and a different fitted sill; issue 207 asks for Python 3.13 installs.",
+     "links": {
+      "repo": "https://github.com/mmaelicke/scikit-gstat",
+      "home": "https://mmaelicke.github.io/scikit-gstat/"
+     },
+     "community_links": [
+      "https://github.com/mmaelicke/scikit-gstat/issues/217",
+      "https://github.com/mmaelicke/scikit-gstat/issues/207"
+     ]
+    },
+    {
+     "name": "Verde",
+     "org": "Fatiando a Terra",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2018-04",
+     "status": "maintained",
+     "does": "Python gridding library in scikit-learn style: splines, trend removal, block reduction and chained interpolators with cross-validation.",
+     "good_at": "Well-engineered gridding of geophysical data with spatially aware cross-validation.",
+     "weak_at": "Not kriging; v2.0 is under development and main may differ from 1.x.",
+     "people_say": "Tracking issue 564 says v2 work lives on main and 1.x would get a branch; a recent PR replaces scikit-learn pieces with in-house linear algebra.",
+     "links": {
+      "repo": "https://github.com/fatiando/verde",
+      "home": "https://www.fatiando.org/verde"
+     },
+     "community_links": [
+      "https://github.com/fatiando/verde/issues/564"
+     ]
+    },
+    {
+     "name": "SciPy RBFInterpolator",
+     "org": "SciPy",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2020",
+     "status": "active",
+     "does": "Radial-basis-function interpolation of scattered N-D data with smoothing and optional local neighbours.",
+     "good_at": "No extra dependency; handles large data with neighbour limits.",
+     "weak_at": "No uncertainty estimate or variogram.",
+     "people_say": "Standard part of SciPy; no thread read.",
+     "links": {
+      "repo": "https://github.com/scipy/scipy"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GeostatsPy",
+     "org": "Michael Pyrcz (GeostatsGuy)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018-06",
+     "status": "maintained",
+     "does": "Python package that began as a GSLIB reimplementation and wraps classic geostatistics (variograms, kriging, simulation) for teaching and mining/petroleum workflows.",
+     "good_at": "Excellent teaching material and Jupyter demos.",
+     "weak_at": "Aimed at education; not tuned for speed.",
+     "people_say": "GeostatsPy users mostly ask how to use it: how to build a variogram and what its parameters mean, and how to krige scattered (x, y) points instead of a regular grid. One user reported an AttributeError from several plotting functions, and another asked for axis arguments on the GSLIB plotting helpers.",
+     "links": {
+      "repo": "https://github.com/GeostatsGuy/GeostatsPy"
+     },
+     "community_links": [
+      "https://github.com/GeostatsGuy/GeostatsPy/issues/27",
+      "https://github.com/GeostatsGuy/GeostatsPy/issues/39",
+      "https://github.com/GeostatsGuy/GeostatsPy/issues/37",
+      "https://github.com/GeostatsGuy/GeostatsPy/issues/29"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GeoStats.jl",
+     "org": "JuliaEarth",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2015-04",
+     "status": "active",
+     "does": "Julia framework for geospatial data science: variograms, kriging, simulation, plus learning-based interpolators.",
+     "good_at": "Fast and extensible; very active.",
+     "weak_at": "Julia ecosystem and learning curve.",
+     "people_say": "Users bring real geostatistics problems to GeoStats.jl, such as kriging sparse global longitude and latitude data onto a grid, and asking for mining rotation conventions such as GSLIB's and Vulcan's. One Hacker News remark notes that the package's vocabulary differs from PostGIS or GeoPandas.",
+     "links": {
+      "repo": "https://github.com/JuliaEarth/GeoStats.jl"
+     },
+     "community_links": [
+      "https://github.com/JuliaEarth/GeoStats.jl/issues/62",
+      "https://github.com/JuliaEarth/GeoStats.jl/issues/96",
+      "https://news.ycombinator.com/item?id=37844983"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "gstat (R)",
+     "org": "r-spatial",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2015",
+     "status": "active",
+     "does": "Classic R package for spatial and spatio-temporal geostatistical modelling, prediction and simulation, long the reference implementation.",
+     "good_at": "Battle-tested kriging and variogram tools.",
+     "weak_at": "R-only; large datasets need neighbourhoods.",
+     "people_say": "A user reported a memory leak when calling gstat.cv in a loop: memory kept growing on each run and was not recovered even after deleting objects and calling gc(), until the machine ran out of memory.",
+     "links": {
+      "repo": "https://github.com/r-spatial/gstat"
+     },
+     "community_links": [
+      "https://github.com/r-spatial/gstat/issues/82"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "automap (R)",
+     "org": "Paul Hiemstra / J. Skoien",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "see CRAN",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "R package that automates variogram fitting and kriging on top of gstat.",
+     "good_at": "One-line automatic interpolation.",
+     "weak_at": "Automation hides modelling choices.",
+     "people_say": "GitHub copy is a read-only CRAN mirror; no thread read.",
+     "links": {
+      "repo": "https://github.com/cran/automap"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "gstlearn",
+     "org": "MINES Paris (Geostatistics group)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "custom (GitHub lists it as other)",
+     "released": "2021-06",
+     "status": "active",
+     "does": "C++ geostatistics and machine-learning library with Python and R bindings, from the group behind RGeostats.",
+     "good_at": "Industrial-strength modelling including non-stationary and spatio-temporal cases.",
+     "weak_at": "Smaller community (about 47 stars); custom licence.",
+     "people_say": "Pushed Dec 2026. No forum thread read.",
+     "links": {
+      "repo": "https://github.com/gstlearn/gstlearn"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GPyTorch",
+     "org": "Cornell and community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "active",
+     "does": "GPU-friendly Gaussian processes in PyTorch: the same mathematics as kriging with flexible kernels and scalable approximations.",
+     "good_at": "Large datasets and custom kernels on a GPU.",
+     "weak_at": "More machine-learning than geostatistics tooling; no variogram workflow.",
+     "people_say": "Users say GPyTorch is much faster than scikit-learn's Gaussian process code and that GPU support made large Gaussian process work feasible. One user found it easy to get high-performance regressors fitted, though designing the kernel takes more tinkering.",
+     "links": {
+      "repo": "https://github.com/cornellius-gp/gpytorch"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=30474522",
+      "https://news.ycombinator.com/item?id=36852950",
+      "https://news.ycombinator.com/item?id=27375178"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "pyinterpolate",
+     "org": "DataverseLabs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "custom (GitHub lists it as other)",
+     "released": "2020",
+     "status": "active",
+     "does": "Python package for kriging, Poisson kriging (area-to-point, rate data) and variogram analysis.",
+     "good_at": "Handles aggregated rate data with Poisson kriging, rare elsewhere.",
+     "weak_at": "Small user base.",
+     "people_say": "A user hit a numpy TypeError when integer data reached the distance function, and another reported that the package did not work with GeoPandas until a dependency update fixed it. A pyOpenSci reviewer found its single-object input for location and value data unusual compared with the rest of the ecosystem.",
+     "links": {
+      "repo": "https://github.com/DataverseLabs/pyinterpolate"
+     },
+     "community_links": [
+      "https://github.com/DataverseLabs/pyinterpolate/issues/306",
+      "https://github.com/DataverseLabs/pyinterpolate/pull/425",
+      "https://github.com/DataverseLabs/pyinterpolate/issues/499"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "pyKriging (surrogate modelling)",
+     "org": "capaulson",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2013",
+     "status": "maintained",
+     "does": "Kriging for engineering surrogate models and design of experiments rather than geography.",
+     "good_at": "Simple API for few-input regression with optimised sampling.",
+     "weak_at": "Not a geospatial tool; name can be confused with PyKrige.",
+     "people_say": "Users report that the 3D example crashed with a segmentation fault, that the package failed on Python 3 because of Python 2 syntax, and that a 1-D error estimate looked wrong. One user profiled the examples and found most of the time spent in the sampling-plan code.",
+     "links": {
+      "repo": "https://github.com/capaulson/pyKriging"
+     },
+     "community_links": [
+      "https://github.com/capaulson/pyKriging/issues/19",
+      "https://github.com/capaulson/pyKriging/issues/11",
+      "https://github.com/capaulson/pyKriging/issues/29",
+      "https://github.com/capaulson/pyKriging/issues/10",
+      "https://github.com/capaulson/pyKriging/issues/17"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "IGNNK and INCREASE (graph kriging)",
+     "org": "Kaimaoge / Zheng et al.",
+     "kind": "neural-model",
+     "params": "small GNN",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "IGNNK has no licence; INCREASE is Apache-2.0",
+     "released": "2020",
+     "status": "stale",
+     "does": "Inductive graph neural networks that predict values at unobserved sensor locations from nearby sensors' time series.",
+     "good_at": "Handles spatio-temporal sensor networks (traffic, air quality) without retraining on new nodes.",
+     "weak_at": "Research code from 2023 or earlier; no tuned packages.",
+     "people_say": "IGNNK about 130 stars, last pushed June 2023; INCREASE last pushed April 2023.",
+     "links": {
+      "repo": "https://github.com/Kaimaoge/IGNNK"
+     },
+     "community_links": []
+    },
+    {
+     "name": "jizai (fast RBF)",
+     "org": "unageek",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "Fast and memory-efficient radial basis function interpolation library.",
+     "good_at": "Aimed at large point sets.",
+     "weak_at": "Small and new; no ecosystem.",
+     "people_say": "~196 stars. No forum thread read.",
+     "links": {
+      "repo": "https://github.com/unageek/jizai"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/GeoStat-Framework",
+    "github.com/JuliaEarth",
+    "r-spatial",
+    "Fatiando a Terra",
+    "r/gis",
+    "r/rstats",
+    "GIS Stack Exchange"
+   ],
+   "gap": "Core kriging is well served; what is missing is a maintained, scalable (local-neighbourhood or GPU) kriging in Python for millions of points and neural interpolators with packaging and maintained releases."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Wildfire detection, spread and fire-danger tools",
+   "family": "Geospatial & earth observation",
+   "why": "Camera smoke detectors (Pyronear), burned-area segmentation, spread simulators and fire-danger indices form a coherent niche that could be split from the combined air/fire/wave category.",
+   "examples": [
+    "Pyronear pyro-engine",
+    "ELMFIRE",
+    "cffdrs",
+    "Prithvi-EO-2.0-300M-BurnScars"
+   ]
+  },
+  {
+   "name": "Ocean wave and marine state modelling",
+   "family": "Geospatial & earth observation",
+   "why": "WAVEWATCH III, wavespectra, SAR wave-height regressors and ocean emulators (Samudra) do not fit weather or EO categories.",
+   "examples": [
+    "WAVEWATCH III",
+    "wavespectra",
+    "OceanSAR-1-wave",
+    "Samudra"
+   ]
+  },
+  {
+   "name": "Weather and climate downscaling",
+   "family": "Geospatial & earth observation",
+   "why": "CorrDiff, Granite WxC downscaling and statistical downscaling are a separate task from nowcasting and could be their own category.",
+   "examples": [
+    "CorrDiff",
+    "Granite geospatial WxC downscaling",
+    "ClimaX"
+   ]
+  },
+  {
+   "name": "Spatial machine learning and gridding for scattered data",
+   "family": "Geospatial & earth observation",
+   "why": "Verde, RBF interpolators, Gaussian processes and graph kriging overlap with geostatistics but target broader gridding and sensor-network inference.",
+   "examples": [
+    "Verde",
+    "SciPy RBFInterpolator",
+    "GPyTorch",
+    "IGNNK"
+   ]
+  }
+ ]
+}

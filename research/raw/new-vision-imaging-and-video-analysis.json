@@ -1,0 +1,2380 @@
+{
+ "chunk": "new-vision-imaging-and-video-analysis",
+ "family": "Vision",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Photo and footage restoration and colourisation",
+   "does": "Cleans up damaged, noisy, blurry, compressed, hazy or black-and-white photos and video so they look closer to the original scene.",
+   "uses": [
+    "Repairing scanned family photos",
+    "Removing JPEG blockiness from old web images",
+    "Colourising black-and-white photos and film",
+    "Cleaning noisy phone or webcam video",
+    "Restoring faces in low-quality portraits"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Most of the models people actually run were published between 2020 and 2023 (SwinIR, Restormer, NAFNet, SCUNet, Real-ESRGAN, GFPGAN, CodeFormer, BasicVSR++) and are still the defaults inside desktop tools such as chaiNNer, Upscayl and Video2X. Several of the original research repos are now archived or untouched (DeOldify archived Oct 2024, Bringing-Old-Photos-Back-to-Life archived Oct 2026), so the practical story is community ports to ONNX, ncnn, LiteRT and GGUF rather than new official releases. Colourisation is the weakest area: DeOldify is frozen and DDColor is the usual newer pick, and both still guess colours rather than recover them. Video restoration models are heavier and fussier to install than image ones, and several have non-commercial licences (VRT, parts of CodeFormer). The open problem is trustworthy restoration: blind models can invent plausible detail, so results need a human eye for archival work. This sweep could not run forum searches (search quota was used up), so people_say fields lean on GitHub issue lists I actually opened.",
+   "entries": [
+    {
+     "name": "SCUNet",
+     "org": "Kai Zhang et al. (ETH / Nanjing Univ.)",
+     "kind": "neural-model",
+     "params": "18M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "phone",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "Blind denoiser for real camera noise that mixes a Swin-transformer branch and a convolution branch in a UNet. Trained purely on synthetic degradations (Gaussian, Poisson, JPEG, sensor noise, resizing), so it works on unknown noise.",
+     "good_at": "General real-photo denoising without needing a noise level; a PSNR variant for clean results and a GAN variant for more texture.",
+     "weak_at": "Fine skin or low-contrast texture can be smoothed away with the noise; no official training code released.",
+     "people_say": "Issue titles show users asking for ONNX and TensorRT export (the most discussed thread), for the training code, and complaining that skin texture is indistinguishable from noise. There is also an open question about the licence of the pretrained weights.",
+     "links": {
+      "repo": "https://github.com/cszn/SCUNet",
+      "paper": "https://arxiv.org/abs/2203.13278",
+      "hf": "https://huggingface.co/Binjia/scunet-color-real-psnr-litert"
+     },
+     "community_links": [
+      "https://github.com/cszn/SCUNet/issues"
+     ]
+    },
+    {
+     "name": "SwinIR",
+     "org": "Jingyun Liang et al. (ETH Zurich)",
+     "kind": "neural-model",
+     "params": "11.9M (classical SR model); S/M/L variants",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-08",
+     "status": "stale",
+     "does": "Swin-transformer image restoration covering super-resolution, grey and colour denoising and JPEG artefact removal with one family of checkpoints.",
+     "good_at": "Clean, predictable JPEG artefact removal and denoising at known quality levels; widely supported as an upscaler architecture in other tools.",
+     "weak_at": "Slower and more memory-hungry than CNN rivals; real-world SR may need tiling; latest repo news dates from 2022.",
+     "people_say": "Mostly cited as a solid baseline and as an architecture that tools like chaiNNer load. I did not read forum threads for it; the repo shows 73 open issues.",
+     "links": {
+      "repo": "https://github.com/JingyunLiang/SwinIR"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FBCNN",
+     "org": "Jiaxi Jiang et al.",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "stale",
+     "does": "Blind JPEG artefact remover that predicts the image's compression quality and lets you slide that setting to trade smoothing against detail.",
+     "good_at": "Removing blocking and ringing from old web JPEGs, including recompressed ones, with a user-controllable strength.",
+     "weak_at": "Struggles on badly misaligned double-JPEG images unless you set the quality manually; research-style scripts rather than an app.",
+     "people_say": "Not checked: no community threads read. The repo shows only a handful of open issues.",
+     "links": {
+      "repo": "https://github.com/jiaxi-jiang/FBCNN"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DPIR (DRUNet)",
+     "org": "Kai Zhang et al.",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "stale",
+     "does": "A noise-level-aware denoiser plugged into an iterative solver so one network can also do deblurring, super-resolution and demosaicing.",
+     "good_at": "Controllable denoising and non-blind deblurring when you know the blur kernel; OpenModelDB community workflows pair it at low strength with other restoration models.",
+     "weak_at": "Needs a noise level or kernel estimate; not a one-click blind fixer.",
+     "people_say": "Not checked beyond the repo page; OpenModelDB model notes recommend it at low strength as a clean-up pass.",
+     "links": {
+      "repo": "https://github.com/cszn/DPIR",
+      "home": "https://openmodeldb.info/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NAFNet",
+     "org": "Megvii Research",
+     "kind": "neural-model",
+     "params": "width32 and width64 variants (counts not stated on repo page)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "see LICENSE in repo (not stated on the page I read)",
+     "released": "2022",
+     "status": "stale",
+     "does": "Simple activation-free CNN for single-image deblurring and denoising. The SIDD-trained denoise weights are used inside darktable's neural restore.",
+     "good_at": "Motion deblurring and real-noise denoising with low compute for its class.",
+     "weak_at": "Old environment pins (Python 3.9, PyTorch 1.11); trained on specific datasets so it can fail off-distribution.",
+     "people_say": "Not checked beyond the repo; 130 open issues are listed. It is trusted enough that darktable and RawRefinery both build on it.",
+     "links": {
+      "repo": "https://github.com/megvii-research/NAFNet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Restormer",
+     "org": "Syed Waqas Zamir et al.",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021-11",
+     "status": "stale",
+     "does": "Efficient transformer for deraining, motion and defocus deblurring and real image denoising.",
+     "good_at": "High-quality deblur and denoise on single images with pretrained weights for several tasks.",
+     "weak_at": "Memory use rises with image size, so large images need tiling; no new development.",
+     "people_say": "Not checked: no forum threads read. It is the base code for PromptIR and CycleISP-era follow-ups.",
+     "links": {
+      "repo": "https://github.com/swz30/Restormer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PromptIR",
+     "org": "Vaishnav Potlapalli et al.",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "unclear (LICENSE.md present, type not shown on the page I read)",
+     "released": "2023-06",
+     "status": "stale",
+     "does": "One all-in-one network guided by learned prompts that handles denoising, deraining and dehazing without being told which one applies.",
+     "good_at": "Mixed-degradation batches where you do not know what is wrong with each image.",
+     "weak_at": "Only the default three degradations are covered; tile mode needed for large images.",
+     "people_say": "Not checked: no community threads read.",
+     "links": {
+      "repo": "https://github.com/va1shn9v/PromptIR",
+      "paper": "https://arxiv.org/abs/2306.13090"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DehazeFormer",
+     "org": "Yuda Song et al.",
+     "kind": "neural-model",
+     "params": "small and large variants (small is about 25% of FFA-Net's parameters)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "Swin-based single-image haze removal, released together with the RS-Haze remote-sensing dataset.",
+     "good_at": "Removing fog and haze from outdoor and aerial photos.",
+     "weak_at": "Synthetic training haze means real-world hazy photos can look off; old pinned environment (PyTorch 1.10).",
+     "people_say": "The authors themselves warn that synthetic training data is not realistic enough for some real scenes. No forum threads read.",
+     "links": {
+      "repo": "https://github.com/IDKiro/DehazeFormer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Real-ESRGAN",
+     "org": "Xintao Wang et al. (Tencent ARC)",
+     "kind": "neural-model",
+     "params": "unknown (x4plus is the RRDB 'plus' model; general-x4v3 is a small model)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2021",
+     "status": "stale",
+     "does": "Blind real-world upscaler and cleaner trained on synthetic degradations. Ships ncnn portable executables so no CUDA or PyTorch is needed, plus small anime and video models.",
+     "good_at": "Turning small compressed images into cleaner 2x or 4x versions with minimal setup; the baseline for most GUI upscalers.",
+     "weak_at": "Can over-smooth textures or hallucinate; ncnn tiling can leave visible seams; latest ncnn binaries date from 2022.",
+     "people_say": "Open issues are dominated by whether the pretrained weights (realesr-general-x4v3) may be used commercially, beginner usage confusion, and all-black output bugs. The tracker has about 588 open issues.",
+     "links": {
+      "repo": "https://github.com/xinntao/Real-ESRGAN"
+     },
+     "community_links": [
+      "https://github.com/xinntao/Real-ESRGAN/issues"
+     ]
+    },
+    {
+     "name": "CodeFormer",
+     "org": "Shangchen Zhou et al. (NTU S-Lab)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "NTU S-Lab License 1.0 (check terms before commercial use)",
+     "released": "2022",
+     "status": "stale",
+     "does": "Blind face restoration using a learned codebook, with a fidelity dial between pretty and faithful. Also does face colourisation and inpainting, and pairs with Real-ESRGAN for backgrounds.",
+     "good_at": "Rescuing badly degraded faces in old photos while staying more identity-faithful than GAN-prior methods at higher fidelity settings.",
+     "weak_at": "Whole-image mode can damage hair texture at the face/background seam; needs aligned crops for best results.",
+     "people_say": "Repo lists 264 open issues and the authors note many listed apps are unofficial deployments. No forum threads read.",
+     "links": {
+      "repo": "https://github.com/sczhou/CodeFormer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GFPGAN",
+     "org": "Tencent ARC",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "stale",
+     "does": "Face restoration using a pretrained StyleGAN2 face prior, with optional Real-ESRGAN background enhancement.",
+     "good_at": "Fast, one-pass face clean-up in old and low-resolution portraits; v1.4 keeps identity a bit better than v1.3.",
+     "weak_at": "v1.3 is not very sharp and can subtly change facial identity; the paper model needs CUDA extensions.",
+     "people_say": "Very widely used (37k stars) but the tracker holds 377 open issues, so support is thin. No forum threads read.",
+     "links": {
+      "repo": "https://github.com/TencentARC/GFPGAN"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Bringing Old Photos Back to Life",
+     "org": "Microsoft Research Asia",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "superseded",
+     "does": "Three-stage old-photo pipeline: detects scratches, restores the whole image with a triplet domain translation network, then refines faces.",
+     "good_at": "Scratched and torn scans, which most denoisers ignore.",
+     "weak_at": "Trained on 256 px images; research-grade code; scratch-label dataset was not released.",
+     "people_say": "The repo was archived by its owner in October 2026, so it is read-only. No forum threads read.",
+     "links": {
+      "repo": "https://github.com/microsoft/Bringing-Old-Photos-Back-to-Life"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DDColor",
+     "org": "DAMO Academy (Alibaba)",
+     "kind": "neural-model",
+     "params": "tiny and large variants (counts not stated on repo page)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "phone",
+      "npu"
+     ],
+     "licence": "Apache-2.0 (code and HF checkpoints)",
+     "released": "2023-05",
+     "status": "maintained",
+     "does": "Dual-decoder colouriser for black-and-white photos with paper, artistic, ModelScope and tiny checkpoints plus ONNX export; Qualcomm and CoreML/LiteRT ports exist.",
+     "good_at": "Natural, vivid colours on a wide range of photos; the tiny model is cheap enough for phones.",
+     "weak_at": "Still guesses colour, so historical accuracy is not guaranteed; repo news stops January 2024.",
+     "people_say": "Open issues ask for video colourisation commands, Colab and Docker setups, and report a segfault and odd output from the artistic model.",
+     "links": {
+      "repo": "https://github.com/piddnad/DDColor",
+      "paper": "https://huggingface.co/papers/2212.11613",
+      "hf": "https://huggingface.co/piddnad/ddcolor_paper_tiny"
+     },
+     "community_links": [
+      "https://github.com/piddnad/DDColor/issues"
+     ]
+    },
+    {
+     "name": "DeOldify",
+     "org": "Jason Antic (community)",
+     "kind": "neural-model",
+     "params": "unknown (resnet34 artistic, resnet101 stable/video backbones)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "superseded",
+     "does": "GAN colouriser with artistic, stable and video models; the tool that made photo colourisation popular.",
+     "good_at": "Vivid results from the artistic model and flicker-reduced video colourisation.",
+     "weak_at": "Linux-only support, needs render-factor tuning, stable model is dull, and the project is archived.",
+     "people_say": "The owner archived the repo on 2024-10-19 citing lack of time. The one open issue is about conflicting requirements.txt dependencies.",
+     "links": {
+      "repo": "https://github.com/jantic/DeOldify"
+     },
+     "community_links": [
+      "https://github.com/jantic/DeOldify/issues"
+     ]
+    },
+    {
+     "name": "Colorful Image Colorization (eccv16 / siggraph17)",
+     "org": "Richard Zhang et al.",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2016",
+     "status": "superseded",
+     "does": "Classic automatic colouriser, with the SIGGRAPH 2017 variant that also accepts user colour hints.",
+     "good_at": "Light CPU-capable colourisation and interactive hints; easy to embed.",
+     "weak_at": "Muted colours versus newer models; PyTorch port is test-time only.",
+     "people_say": "Not checked: no forum threads read.",
+     "links": {
+      "repo": "https://github.com/richzhang/colorization"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BasicVSR++",
+     "org": "Kelvin Chan et al. (NTU)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "stale",
+     "does": "Recurrent video super-resolution network that propagates features across frames; also has deblur, denoise and compressed-video checkpoints via MMEditing.",
+     "good_at": "Clean video upscaling and compression-artefact cleaning with temporal consistency.",
+     "weak_at": "Needs mmcv/OpenMIM install; README lists data preprocessing as to-be-added; 38 open issues.",
+     "people_say": "Not checked: no forum threads read.",
+     "links": {
+      "repo": "https://github.com/ckkelvinchan/BasicVSR_PlusPlus"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RealBasicVSR",
+     "org": "Kelvin Chan et al.",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "stale",
+     "does": "Real-world video super-resolution built on BasicVSR++ with a degradation pre-clean stage, for compressed and noisy source video.",
+     "good_at": "Old low-quality web video that classic upscalers handle poorly.",
+     "weak_at": "Old pinned environment (PyTorch 1.7), author says replies are slow.",
+     "people_say": "The author notes demo clips look worse than real output because of video compression. No forum threads read.",
+     "links": {
+      "repo": "https://github.com/ckkelvinchan/RealBasicVSR"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VRT (Video Restoration Transformer)",
+     "org": "Jingyun Liang et al.",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC (non-commercial) for most of the project",
+     "released": "2022-01",
+     "status": "superseded",
+     "does": "Transformer for video super-resolution, deblurring, denoising and interpolation; superseded by the authors' own RVRT which is lighter.",
+     "good_at": "Strong video deblur and denoise when you have the VRAM.",
+     "weak_at": "Heavy memory use; tiling lowers quality; non-commercial licence; old environment pins.",
+     "people_say": "The repo itself points users to RVRT as the more balanced successor. No forum threads read.",
+     "links": {
+      "repo": "https://github.com/JingyunLiang/VRT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Upscayl",
+     "org": "Upscayl community",
+     "kind": "tool-app",
+     "params": "n/a (bundles Real-ESRGAN-family models)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "AGPL-3.0 (free, open source)",
+     "released": "2022",
+     "status": "active",
+     "does": "Free desktop GUI for AI image upscaling for Windows, macOS and Linux using a Vulkan ncnn backend and custom community models.",
+     "good_at": "Click-through batch upscaling with no Python setup.",
+     "weak_at": "Needs a Vulkan-capable GPU; cannot fix blur or out-of-focus images.",
+     "people_say": "The README itself warns that many integrated GPUs fail and points to a workaround issue. No forum threads read.",
+     "links": {
+      "repo": "https://github.com/upscayl/upscayl"
+     },
+     "community_links": []
+    },
+    {
+     "name": "chaiNNer",
+     "org": "chaiNNer community",
+     "kind": "tool-app",
+     "params": "n/a (loads PyTorch, NCNN, ONNX, TensorRT models)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2021",
+     "status": "active",
+     "does": "Node-graph editor for chaining restoration and upscaling models; PyTorch support goes through Spandrel so many architectures load.",
+     "good_at": "Building repeatable multi-model restoration pipelines such as denoise, then deblock, then upscale.",
+     "weak_at": "NCNN on some non-Nvidia GPUs can give all-black outputs; node-graph learning curve.",
+     "people_say": "Not checked: no threads read.",
+     "links": {
+      "repo": "https://github.com/chaiNNer-org/chaiNNer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Video2X",
+     "org": "K4YT3X",
+     "kind": "tool-app",
+     "params": "n/a (Real-ESRGAN, Real-CUGAN, Anime4K, RIFE)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2018",
+     "status": "active",
+     "does": "Video upscaling and frame interpolation framework rewritten in C/C++ in v6, with Windows installer, AppImage and containers.",
+     "good_at": "End-to-end upscaling of whole video files without scripting.",
+     "weak_at": "Needs AVX2 CPU and Vulkan GPU; models are upscalers rather than true restoration.",
+     "people_say": "Not checked: no threads read.",
+     "links": {
+      "repo": "https://github.com/k4yt3x/video2x"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenModelDB",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a (672 listed models)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "site GPL-3.0; each model has its own licence",
+     "released": "2023",
+     "status": "active",
+     "does": "Community catalogue of upscaling and restoration models filterable by purpose (JPEG, denoise, debanding, deblur, dehalo, colourisation) and architecture (ESRGAN, HAT, SPAN, RealPLKSR).",
+     "good_at": "Finding a purpose-trained model for a specific kind of damage, such as film grain or anime compression.",
+     "weak_at": "Quality and licences vary per model; many are hobbyist trained.",
+     "people_say": "Not checked beyond the site; it states that models carry their own licences.",
+     "links": {
+      "home": "https://openmodeldb.info/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/XPixelGroup",
+    "github.com/xinntao",
+    "openmodeldb.info",
+    "chaiNNer and Spandrel repos",
+    "r/StableDiffusion and r/upscaling",
+    "Qualcomm AI Hub and litert-community on Hugging Face (ports of these models)"
+   ],
+   "gap": "No open model reliably restores old photos end to end (scratches, fading, colour and faces) in one pass; no recent official successor to DeOldify with permissive weights and video support."
+  },
+  {
+   "name": "Raw photo denoise and neural ISP",
+   "does": "Removes sensor noise from camera raw files, and in some cases replaces the camera's image-processing pipeline with a neural network.",
+   "uses": [
+    "High-ISO and low-light raw denoising before editing",
+    "Joint denoise and demosaic",
+    "Training sensor-specific denoisers",
+    "Phone camera pipelines",
+    "Raw compression with denoising"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The most important change is that darktable 5.6.0 (June 2026) added an optional AI subsystem with a neural restore module doing raw denoise, image denoise and upscale locally via ONNX Runtime, using open models such as NIND UNet, RawNIND UtNet2 and RealPLKSR. RawNIND (UCLouvain) supplies the first broad open paired raw dataset and models that generalise across sensors, and standalone apps like RawRefinery are appearing. Commercial tools (DxO PureRAW, Topaz Photo) are what most photographers still use and are paid local apps. Academic neural ISPs (PyNET, CycleISP, Learning to See in the Dark) are research code tied to specific sensors or non-commercial licences. Open problems are sensor generalisation, odd CFA layouts (X-Trans, Super CCD, quad Bayer), and colour or brightness drift after denoising.",
+   "entries": [
+    {
+     "name": "darktable neural restore",
+     "org": "darktable project",
+     "kind": "tool-app",
+     "params": "n/a (several small ONNX models)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "GPL-3.0 (app and model selection policy: GPL-compatible weights only)",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Optional AI module in the darktable raw editor, introduced in 5.6.0, that does raw denoise, image denoise and 2x/4x upscaling on the user's machine with GPU use optional and CPU fallback.",
+     "good_at": "Denoising at the raw stage inside a normal open-source raw workflow, with no cloud or telemetry.",
+     "weak_at": "AI is off unless built and enabled; refuses legacy Fuji Super CCD files; crashes and brightness drift were reported on some sensors and GPUs.",
+     "people_say": "Issue threads cover crashes on AMD GPUs and on large 44MP files, raw-denoise exports looking brighter than the source, ONNX Runtime library name problems on Ubuntu 26.04, and requests to control output naming. Fixes landed in 5.6.1 and 5.6.2.",
+     "links": {
+      "repo": "https://github.com/darktable-org/darktable-ai",
+      "home": "https://github.com/darktable-org/darktable/releases"
+     },
+     "community_links": [
+      "https://github.com/darktable-org/darktable/issues?q=neural+restore"
+     ]
+    },
+    {
+     "name": "RawNIND denoisers (Bayer and linear RGB)",
+     "org": "Benoit Brummer and Christophe De Vleeschouwer (UCLouvain)",
+     "kind": "neural-model",
+     "params": "UtNet2 class (counts not stated in sources I read)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "paper CC BY 4.0; code and weights licence not confirmed in sources I read",
+     "released": "2025-01",
+     "status": "active",
+     "does": "Two denoisers trained on a large paired raw dataset: one works on raw Bayer data, the other on linear RGB for better sensor generalisation. Also studies joint denoise and compression.",
+     "good_at": "Generalising across camera sensors and development workflows better than denoisers that work on developed images.",
+     "weak_at": "Standalone code location was not confirmed from the paper page; most people reach it through darktable.",
+     "people_say": "The Hugging Face paper page has no discussion. The main practical uptake is darktable shipping rawdenoise-nind built on it.",
+     "links": {
+      "paper": "https://arxiv.org/abs/2501.08924",
+      "home": "https://dataverse.uclouvain.be/dataset.xhtml?persistentId=doi:10.14428/DVN/DEQCIM"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "nind-denoise",
+     "org": "Benoit Brummer",
+     "kind": "neural-model",
+     "params": "UNet and UtNet",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "Thesis code for denoising photos with a CNN trained on the Natural Image Noise Dataset; UtNet is recommended over the plain U-Net.",
+     "good_at": "Real-photo denoising trained on genuine multi-ISO shots instead of synthetic noise.",
+     "weak_at": "Training needs a large GPU and about 30 GB of data; CPU is slow; no GIMP or darktable plugin in this repo.",
+     "people_say": "Not checked: repo notes it should be run on unsharpened images and sharpened afterwards.",
+     "links": {
+      "repo": "https://github.com/trougnouf/nind-denoise"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RawRefinery",
+     "org": "community (rymuelle)",
+     "kind": "tool-app",
+     "params": "NAFNet-based (about 500 MB download)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "Alpha open-source app for raw denoising and refinement that downloads a NAFNet-derived model on first run and runs on CUDA, MPS or CPU.",
+     "good_at": "A standalone raw denoise tool outside any raw editor.",
+     "weak_at": "Alpha software; Windows support listed as future work.",
+     "people_say": "Not checked: small project (about 109 stars).",
+     "links": {
+      "repo": "https://github.com/rymuelle/RawRefinery"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PMRID",
+     "org": "Megvii Research",
+     "kind": "neural-model",
+     "params": "small mobile-scale network (count not stated)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "stale",
+     "does": "ECCV 2020 practical raw denoiser designed for mobile devices, with a raw dataset from an OPPO Reno 10x and PyTorch and MegEngine weights.",
+     "good_at": "Cheap raw denoising aimed at phone ISPs.",
+     "weak_at": "Benchmark script targets MegEngine; repo has only 3 commits.",
+     "people_say": "Not checked.",
+     "links": {
+      "repo": "https://github.com/megvii-research/PMRID"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Learning to See in the Dark",
+     "org": "Chen Chen et al.",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "superseded",
+     "does": "Turns very dark short-exposure Sony or Fuji raw frames into bright images with an end-to-end network.",
+     "good_at": "Showed that raw-domain networks can beat brightening a JPEG.",
+     "weak_at": "Python 2.7 and TensorFlow 1 code; pretrained models do not transfer to other sensors; training needs 64 GB RAM by default.",
+     "people_say": "The author states it probably will not work on other camera sensors and does not support other cameras.",
+     "links": {
+      "repo": "https://github.com/cchen156/Learning-to-See-in-the-Dark"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PyNET",
+     "org": "Andrey Ignatov et al. (ETH)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC BY-NC-SA 4.0 (academic research only)",
+     "released": "2020",
+     "status": "stale",
+     "does": "Pyramid CNN that converts phone raw Bayer data to DSLR-style RGB, replacing the hand-built ISP.",
+     "good_at": "A reference neural ISP for the Zurich RAW-to-RGB task.",
+     "weak_at": "Non-commercial; TensorFlow 1.x; tied to one sensor and a Canon 5D look.",
+     "people_say": "Not checked.",
+     "links": {
+      "repo": "https://github.com/aiff22/PyNET"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CycleISP",
+     "org": "Syed Waqas Zamir et al.",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "see LICENSE.md in repo (type not shown on the page I read)",
+     "released": "2020",
+     "status": "stale",
+     "does": "Models the camera pipeline in both directions (sRGB to raw and back) to synthesise realistic noisy pairs for training raw and sRGB denoisers.",
+     "good_at": "Generating training data and denoising on the DND and SIDD style benchmarks.",
+     "weak_at": "Old PyTorch 1.1 and CUDA 9 environment.",
+     "people_say": "Not checked.",
+     "links": {
+      "repo": "https://github.com/swz30/CycleISP"
+     },
+     "community_links": []
+    },
+    {
+     "name": "openISP",
+     "org": "Crux (community)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Classical raw-to-RGB image signal processor in Python (and SystemVerilog) with demosaic, bilateral and non-local-means denoise, lens shading, white balance and tone steps.",
+     "good_at": "A transparent reference pipeline for experiments and for comparing neural denoisers.",
+     "weak_at": "Hand-tuned parameters; not state-of-the-art noise removal.",
+     "people_say": "Not checked; about 1.6k stars.",
+     "links": {
+      "repo": "https://github.com/cruxopen/openISP"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DxO PureRAW (DeepPRIME)",
+     "org": "DxO",
+     "kind": "tool-app",
+     "params": "n/a (closed)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "commercial, perpetual paid licence (closed weights; local app)",
+     "released": "2021",
+     "status": "active",
+     "does": "Paid desktop app that denoises and demosaics raw files with its DeepPRIME engine before editing in other software.",
+     "good_at": "Natural-looking high-ISO raw cleanup with camera and lens corrections.",
+     "weak_at": "Closed and paid; hardware requirements were not stated on the page I read.",
+     "people_say": "Not checked. It is the usual paid comparison point for darktable's open neural restore.",
+     "links": {
+      "home": "https://www.dxo.com/dxo-pureraw/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Topaz Photo",
+     "org": "Topaz Labs",
+     "kind": "tool-app",
+     "params": "n/a (closed)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "commercial subscription (closed weights; local rendering on the desktop app)",
+     "released": "2021",
+     "status": "active",
+     "does": "Paid desktop app and plugin for AI raw denoise, sharpening, upscaling, face recovery and dust and scratch removal; renders locally or in the cloud.",
+     "good_at": "One tool covering denoise, sharpen and upscale for many photographers.",
+     "weak_at": "Subscription pricing; closed models; commercial use limited on the personal plan.",
+     "people_say": "Not checked.",
+     "links": {
+      "home": "https://www.topazlabs.com/topaz-photo"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/darktable-org/darktable-ai",
+    "pixls.us forum (darktable community)",
+    "UCLouvain RawNIND dataverse",
+    "r/photography and r/darktable"
+   ],
+   "gap": "No open, sensor-agnostic raw denoiser with a polished standalone app; raw-domain models for X-Trans and quad-Bayer layouts are still weak, and open models for joint raw denoise plus super-resolution are rare."
+  },
+  {
+   "name": "Video embeddings and video-text retrieval",
+   "does": "Turns video clips and text into vectors in a shared space so you can search footage with a sentence, find near-duplicate clips, or classify clips without labels.",
+   "uses": [
+    "Text search over personal or security footage",
+    "Semantic deduplication of video datasets",
+    "Zero-shot clip classification",
+    "Video curation for robotics and driving data",
+    "Feeding video features to downstream classifiers"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Google's VideoPrism (JAX, Apache-2.0) and NVIDIA's Cosmos-Embed1 (NVIDIA Open Model License, commercial use allowed) are the two most prominent recent open encoders, alongside older CLIP-style models such as X-CLIP, ViCLIP, LanguageBind and InternVideo2. Since late 2025, general multimodal embedding models such as Qwen3-VL-Embedding accept video directly and run at 2B size, which blurs the line with dedicated video encoders. Practical usage is still frame-sampling CLIP/SigLIP embeddings averaged over time because tooling is simpler. Open problems are PyTorch ports of JAX models, long-video handling beyond 8 to 16 frames, and the public checkpoints being weaker than the papers because of data policy.",
+   "entries": [
+    {
+     "name": "VideoPrism",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "114M (B), 354M (L), 248M (LvT-B), 580M (LvT-L)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 code and weights; other materials CC-BY 4.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Foundation video encoder with B and L backbones plus LvT video-text variants for cross-modal retrieval. JAX/Flax with Hugging Face checkpoints.",
+     "good_at": "Strong general-purpose video features and text-to-video retrieval at small size; runs from a few hundred MB to 2.3 GB of weights.",
+     "weak_at": "JAX only (PyTorch listed as TODO); public models are slightly weaker than the paper's because they use different image-text data; tokenizer download had permission errors.",
+     "people_say": "Open issues ask for PyTorch and Hugging Face support (community ports exist), fine-tuning code, and report a blocked tokenizer bucket and a LayerNorm implementation question.",
+     "links": {
+      "repo": "https://github.com/google-deepmind/videoprism",
+      "hf": "https://huggingface.co/google/videoprism-lvt-base-f16r288",
+      "paper": "https://arxiv.org/abs/2402.13217"
+     },
+     "community_links": [
+      "https://github.com/google-deepmind/videoprism/issues"
+     ]
+    },
+    {
+     "name": "Cosmos-Embed1",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "not stated on the card section I read",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA Open Model License (commercial use allowed; gated download acceptance)",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Joint video-text embedder for physical AI (driving, robotics), QFormer-based, in 224p, 336p and 448p versions with 256 or 768-dim embeddings; also an anomaly-detection fine-tune.",
+     "good_at": "Text-to-video retrieval, inverse video search, semantic dedup and kNN classification on driving and robot footage.",
+     "weak_at": "Tuned for 8 frames sampled at 1 to 2 fps; domain is physical AI; terms include a clause ending rights if safety guardrails are bypassed.",
+     "people_say": "Not checked: no threads read. The 224p model has been downloaded hundreds of thousands of times.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Cosmos-Embed1-224p"
+     },
+     "community_links": []
+    },
+    {
+     "name": "X-CLIP",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "base and large CLIP-sized variants",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2022-08",
+     "status": "maintained",
+     "does": "Minimal video extension of CLIP trained on video-text pairs for zero-shot video classification and text-video retrieval; in Hugging Face transformers.",
+     "good_at": "Easy transformers integration and low memory; a good small baseline.",
+     "weak_at": "Short fixed 8 or 16 frame clips; older training data.",
+     "people_say": "A GitHub issue asks the authors for simple inference code to try open-set video recognition.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/xclip-base-patch32",
+      "repo": "https://github.com/microsoft/VideoX/tree/master/X-CLIP",
+      "paper": "https://arxiv.org/abs/2208.02816"
+     },
+     "community_links": [
+      "https://github.com/microsoft/VideoX/issues/57"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "InternVideo2 CLIP / distilled S, B, L",
+     "org": "OpenGVLab (Shanghai AI Lab)",
+     "kind": "neural-model",
+     "params": "S/B/L distilled from a 1B teacher (counts not stated)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Video foundation model family with small distilled and MobileCLIP-based variants for video-text retrieval and recognition; the 1B and 8B models are larger.",
+     "good_at": "Small distilled sizes that fit consumer GPUs; the repo is still updated (InternVideo3 announced 2026.06).",
+     "weak_at": "144 open issues and thin documentation of model sizes.",
+     "people_say": "Reports say the Stage 2 checkpoint gives disappointing zero-shot video-text retrieval in the demo, and that loading it needed code changes. The 6B Hugging Face checkpoint gave unusual results in the demo. Others ask how to extract features from raw video and for retrieval results of the finetuned 1B model.",
+     "links": {
+      "repo": "https://github.com/OpenGVLab/InternVideo",
+      "hf": "https://huggingface.co/OpenGVLab/InternVideo2_CLIP_S"
+     },
+     "community_links": [
+      "https://github.com/OpenGVLab/InternVideo/issues/107",
+      "https://github.com/OpenGVLab/InternVideo/issues/250",
+      "https://github.com/OpenGVLab/InternVideo/issues/182",
+      "https://github.com/OpenGVLab/InternVideo/issues/136"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ViCLIP",
+     "org": "OpenGVLab",
+     "kind": "neural-model",
+     "params": "ViT-B/16 and ViT-L/14 variants",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "not stated on the card I read",
+     "released": "2023",
+     "status": "stale",
+     "does": "CLIP-style video-text model trained on the InternVid dataset, usable as a plain video encoder.",
+     "good_at": "Simple, light video-text embedding with Hugging Face-format weights.",
+     "weak_at": "Minimal model card; set a tokenizer path by hand.",
+     "people_say": "Not checked.",
+     "links": {
+      "hf": "https://huggingface.co/OpenGVLab/ViCLIP-L-14-hf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LanguageBind (video)",
+     "org": "PKU-YuanGroup",
+     "kind": "neural-model",
+     "params": "Large and Huge video variants (counts not stated)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT code; VIDAL-10M dataset CC-BY-NC",
+     "released": "2023-10",
+     "status": "stale",
+     "does": "Binds video, audio, depth and thermal to a language embedding space; the video encoder is usable for text-video retrieval and the thermal encoder for zero-shot thermal image matching.",
+     "good_at": "One model family across several sensor modalities, including thermal.",
+     "weak_at": "Thermal and depth are LoRA-tuned only and show weak separation in the README example; last news from January 2024.",
+     "people_say": "Not checked.",
+     "links": {
+      "repo": "https://github.com/PKU-YuanGroup/LanguageBind",
+      "hf": "https://huggingface.co/LanguageBind/LanguageBind_Video_merge",
+      "paper": "https://arxiv.org/abs/2310.01852"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-VL-Embedding (2B)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "2B (also 8B)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Multimodal embedding model that takes text, images, screenshots and video (and mixes of them) into one vector space, with flexible output dimensions from 64 to 2048; GGUF conversions exist.",
+     "good_at": "One model for text, image and video retrieval in 30+ languages, paired with a separate reranker.",
+     "weak_at": "Larger than dedicated video encoders; GPU-class memory for video frames.",
+     "people_say": "Used in an offline semantic video search CLI as a local replacement for Gemini's embedding API, running on Apple Silicon (MPS) and NVIDIA (CUDA). The 2B variant is the suggested choice for smaller machines.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-VL-Embedding-2B",
+      "paper": "https://arxiv.org/abs/2601.04720"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47587873"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "huggingface.co/nvidia (Cosmos)",
+    "github.com/google-deepmind/videoprism",
+    "github.com/OpenGVLab",
+    "huggingface.co/Qwen",
+    "r/LocalLLaMA and r/MachineLearning"
+   ],
+   "gap": "Few small, permissively licensed PyTorch-native video encoders with long-clip support; local vector-search tooling for video is mostly homegrown frame-embedding pipelines."
+  },
+  {
+   "name": "Video moment retrieval and highlight detection",
+   "does": "Finds the start and end time of the part of a video that matches a text query, and scores which moments are highlights.",
+   "uses": [
+    "Jumping to a described moment in long footage",
+    "Auto-generating highlight reels",
+    "Clipping meeting or lecture videos",
+    "Temporal grounding for video Q&A",
+    "Audio moment retrieval from a sentence"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two lines coexist. The older line is small DETR-style models (Moment-DETR, QD-DETR, UniVTG, CG-DETR, UVCOM) that work on pre-extracted CLIP and SlowFast features and fit in a few GB, now collected in LINE's Lighthouse library. The newer line fine-tunes small video LLMs for temporal grounding: TimeLens (7B and 8B, Dec 2025) and TimeLens2 (4B and larger, July 2026) build on Qwen VL models, and Qwen3-VL itself advertises timestamp-grounded event localisation. DETR-style repos mostly pin Python 3.7 to 3.9 and old PyTorch, and some data links have expired. Open problems are noisy benchmarks, long videos beyond a few minutes, and getting these models into easy local apps.",
+   "entries": [
+    {
+     "name": "Lighthouse",
+     "org": "LINE Corporation",
+     "kind": "library",
+     "params": "n/a (wraps Moment-DETR, QD-DETR, EaTR, CG-DETR, UVCOM, TR-DETR, TaskWeave, R2-Tuning)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Python library and Gradio demo that bundles several moment-retrieval and highlight-detection models and also supports audio moment retrieval; inference on videos up to 150 seconds.",
+     "good_at": "Trying many MR/HD models behind one API with pretrained weights and downloaded features; CPU inference with CLIP features.",
+     "weak_at": "Tested on Python 3.9 and CUDA 11.8; CLIP+SlowFast features are very slow without a GPU.",
+     "people_say": "Not checked beyond the repo (about 275 stars, news into January 2026).",
+     "links": {
+      "repo": "https://github.com/line/lighthouse"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Moment-DETR / QVHighlights",
+     "org": "Jie Lei et al. (UNC)",
+     "kind": "neural-model",
+     "params": "small DETR-style model (count not stated)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT code; QVHighlights annotations CC BY-NC-SA 4.0",
+     "released": "2021",
+     "status": "stale",
+     "does": "First end-to-end transformer that predicts moment spans and saliency from a text query; also publishes the QVHighlights dataset.",
+     "good_at": "Light model that is the reference baseline for the field.",
+     "weak_at": "Pinned to Python 3.7 and PyTorch 1.9; features are about 8 GB and tied to the HERO extractor.",
+     "people_say": "Not checked beyond the repo; it lists 44 open issues.",
+     "links": {
+      "repo": "https://github.com/jayleicn/moment_detr"
+     },
+     "community_links": []
+    },
+    {
+     "name": "QD-DETR",
+     "org": "WonJun Moon et al.",
+     "kind": "neural-model",
+     "params": "small (count not stated)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "superseded",
+     "does": "Makes the video representation depend on the text query to improve moment retrieval and highlight detection; superseded by CG-DETR from the same group.",
+     "good_at": "Stronger query-video matching than Moment-DETR with a small footprint.",
+     "weak_at": "Python 3.7 required; QVHighlights feature link expired and the README points to CG-DETR.",
+     "people_say": "Not checked.",
+     "links": {
+      "repo": "https://github.com/wjun0830/QD-DETR"
+     },
+     "community_links": []
+    },
+    {
+     "name": "UniVTG",
+     "org": "Show Lab (NUS)",
+     "kind": "neural-model",
+     "params": "CLIP-B/16 encoders plus small head; runs in under 4 GB",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-07",
+     "status": "stale",
+     "does": "One pretrained model for moment retrieval, highlight curves and video summarisation, using unified temporal labels and CLIP pseudo-labelling.",
+     "good_at": "Multi-task temporal grounding on a single small GPU; Gradio demo provided.",
+     "weak_at": "Slurm-oriented training scripts; checkpoints on Google Drive; last news October 2023.",
+     "people_say": "Not checked; 21 open issues.",
+     "links": {
+      "repo": "https://github.com/showlab/UniVTG"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TimeLens (7B and 8B)",
+     "org": "Tencent ARC",
+     "kind": "neural-model",
+     "params": "7B (Qwen2.5-VL base) and 8B (Qwen3-VL base)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause (listed as 'other' with licence link)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Video LLM fine-tuned with reinforcement learning on cleaned data to output time spans for a text query; GGUF quantisations exist (Q4_K_S about 4.9 GB plus a 0.9 GB mmproj).",
+     "good_at": "Natural-language temporal grounding in one prompt, runnable through llama.cpp-style tooling.",
+     "weak_at": "Several GB of weights and frame budget; slower than DETR-style models.",
+     "people_say": "A GitHub issue asks the authors why directly applying RL to Qwen3-VL fails to improve results, questioning the paper's observation.",
+     "links": {
+      "hf": "https://huggingface.co/TencentARC/TimeLens-8B",
+      "repo": "https://github.com/TencentARC/TimeLens",
+      "paper": "https://arxiv.org/abs/2512.14698"
+     },
+     "community_links": [
+      "https://github.com/TencentARC/TimeLens/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TimeLens2 (4B)",
+     "org": "MCG-NJU (Nanjing University)",
+     "kind": "neural-model",
+     "params": "4B (also 8B, 9B, 27B, 35B-A3B variants)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Qwen3-VL-4B fine-tuned to return all matching time spans for a query, treating evidence as sets of intervals; GGUF quants exist for several sizes.",
+     "good_at": "Small enough for a laptop GPU and permissively licensed; handles queries with multiple matching segments.",
+     "weak_at": "Needs flash-attention in the reference code; brand new so little field feedback.",
+     "people_say": "Not checked.",
+     "links": {
+      "hf": "https://huggingface.co/MCG-NJU/TimeLens2-4B",
+      "paper": "https://arxiv.org/abs/2607.17423"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Qwen3-VL (4B Instruct) timestamp grounding",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "General vision-language model with text-timestamp alignment for second-level event localisation in long video; GGUF and FP8 builds are published.",
+     "good_at": "Zero-shot moment finding plus describing the video in the same model.",
+     "weak_at": "Less specialised than TimeLens fine-tunes; long video needs frame and context budgeting.",
+     "people_say": "Not checked beyond heavy download counts (over a million for the 4B).",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/line/lighthouse",
+    "github.com/TencentARC/TimeLens",
+    "huggingface.co/MCG-NJU",
+    "arXiv cs.CV on video temporal grounding"
+   ],
+   "gap": "No easy desktop app for text-query moment search over long local video; DETR-style repos are stuck on old Python and expired feature links."
+  },
+  {
+   "name": "Scene text detection and recognition",
+   "does": "Finds and reads text in natural photos such as street signs, shop fronts, product packaging and licence plates, not just clean scanned pages.",
+   "uses": [
+    "Reading signs and packaging for search or accessibility",
+    "Indexing street imagery",
+    "Retail shelf and label capture",
+    "Reading text on phones or Raspberry Pi cameras",
+    "Preprocessing for translation"
+   ],
+   "maturity": "mature",
+   "state_of_play": "PaddleOCR (Apache-2.0) is the most active open stack, with PP-OCRv5 and a newer PP-OCRv6 family at 1.5M, 7.7M and 34.5M parameters, ONNX/OpenVINO export, and a browser SDK. RapidOCR packages those models for ONNX Runtime on CPU, and EasyOCR (CRAFT plus CRNN) remains the beginner default although its last release was 2024. Research models such as PARSeq, SVTRv2 (OpenOCR), CLIP4STR and docTR's architectures give higher accuracy on hard in-the-wild text but are less packaged. Tesseract is classic and works on clean text, not on cluttered scenes. Open problems are curved and artistic text, low-resource scripts, and end-to-end text spotting (OpenOCR lists detection and spotting as TODO).",
+   "entries": [
+    {
+     "name": "PaddleOCR (PP-OCRv5 / PP-OCRv6)",
+     "org": "Baidu PaddlePaddle",
+     "kind": "library",
+     "params": "PP-OCRv6 tiers 1.5M / 7.7M / 34.5M; v5 multilingual recogniser about 2M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser",
+      "npu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "active",
+     "does": "Full OCR toolkit with detection plus recognition, scene-text-capable models for 100+ languages, and ONNX, OpenVINO and TensorRT export; also bigger PaddleOCR-VL document models.",
+     "good_at": "Small fast models that handle IDs, street views and industrial text on CPU; the most actively maintained.",
+     "weak_at": "PaddlePaddle dependency; recent issues mention silent network calls with no offline flag, and VL model repetition.",
+     "people_say": "Issue themes: Python 3.14 wheels, dependency CVE pinning, no offline mode for air-gapped use, and PaddleOCR-VL output looping until the token limit.",
+     "links": {
+      "repo": "https://github.com/PaddlePaddle/PaddleOCR"
+     },
+     "community_links": [
+      "https://github.com/PaddlePaddle/PaddleOCR/issues"
+     ]
+    },
+    {
+     "name": "RapidOCR",
+     "org": "RapidAI (community)",
+     "kind": "library",
+     "params": "PaddleOCR models converted to ONNX",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0 (models derived from PaddleOCR, also Apache-2.0)",
+     "released": "2021",
+     "status": "active",
+     "does": "Runs PaddleOCR-derived detection and recognition through ONNX Runtime, OpenVINO or MNN so no PaddlePaddle install is needed.",
+     "good_at": "pip install and run on CPU; also has Android, iOS, C++ and .NET ports.",
+     "weak_at": "Main docs are in Chinese; model licensing follows upstream.",
+     "people_say": "Not checked; about 8.7k stars.",
+     "links": {
+      "repo": "https://github.com/RapidAI/RapidOCR"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EasyOCR",
+     "org": "Jaided AI",
+     "kind": "library",
+     "params": "CRAFT detector plus CRNN recogniser",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "stale",
+     "does": "Beginner-friendly OCR library for 80+ languages using the CRAFT detector and CRNN recognisers.",
+     "good_at": "Three lines of Python for decent reading of signs and photos in many languages.",
+     "weak_at": "Last release 1.7.2 in Sept 2024; handwritten text is still upcoming; some language pairs cannot be loaded together.",
+     "people_say": "Open issues include users asking whether the repo is dead and whether maintainers are active, plus Japanese and Arabic accuracy problems and requests for ONNX export. The maintainers say issues older than six months are auto-closed.",
+     "links": {
+      "repo": "https://github.com/JaidedAI/EasyOCR"
+     },
+     "community_links": [
+      "https://github.com/JaidedAI/EasyOCR/issues"
+     ]
+    },
+    {
+     "name": "docTR",
+     "org": "Mindee",
+     "kind": "library",
+     "params": "mix (DBNet, LinkNet, FAST detectors; CRNN, SAR, MASTER, ViTSTR, PARSeq, VIPTR recognisers)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "active",
+     "does": "Two-stage OCR library with swappable detection and recognition architectures, with a Hugging Face demo.",
+     "good_at": "Choosing architectures freely; clean Python API.",
+     "weak_at": "Needs Python 3.11 or later; aimed more at documents than street scenes.",
+     "people_say": "Not checked.",
+     "links": {
+      "repo": "https://github.com/mindee/doctr"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PARSeq",
+     "org": "Darwin Bautista",
+     "kind": "neural-model",
+     "params": "23.8M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-07",
+     "status": "maintained",
+     "does": "Scene text recogniser using a permuted-language-model transformer that can decode autoregressively, in parallel, and with refinement.",
+     "good_at": "Accurate reading of cropped word images with torch.hub loading; small and fast.",
+     "weak_at": "Recognition only (needs a detector); examples show character slips on hard crops.",
+     "people_say": "A GitHub user asked whether the PARSeq model can be exported to ONNX, which suggests interest in deploying it outside PyTorch.",
+     "links": {
+      "repo": "https://github.com/baudm/parseq"
+     },
+     "community_links": [
+      "https://github.com/baudm/parseq/issues/12"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CRAFT",
+     "org": "Naver Clova",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-06",
+     "status": "stale",
+     "does": "Detector that finds text by scoring character regions and the links between them, handling curved and irregular text.",
+     "good_at": "Robust text localisation in photos; the detector inside EasyOCR.",
+     "weak_at": "No training code in the repo; old PyTorch minimums; weights on Google Drive.",
+     "people_say": "Not checked; 97 issues on the repo page.",
+     "links": {
+      "repo": "https://github.com/clovaai/CRAFT-pytorch"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DBNet / DBNet++",
+     "org": "Minghui Liao et al.",
+     "kind": "neural-model",
+     "params": "ResNet18 and ResNet50 backbones",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not shown on the repo page I read",
+     "released": "2020",
+     "status": "stale",
+     "does": "Real-time arbitrary-shape text detector using differentiable binarisation; the basis of PaddleOCR's and docTR's detectors.",
+     "good_at": "Fast detection of curved text.",
+     "weak_at": "Needs a deformable conv build with old CUDA and PyTorch 1.2; box threshold must be tuned per dataset.",
+     "people_say": "Not checked; 198 open issues.",
+     "links": {
+      "repo": "https://github.com/MhLiao/DB"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenOCR (SVTRv2)",
+     "org": "FVL Lab, Fudan University",
+     "kind": "neural-model",
+     "params": "UniRec-0.1B is 0.1B; SVTRv2 size not stated",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Open toolkit with scene-text recognisers such as SVTRv2 (CTC) trained on real-world data, plus ONNX export and server and mobile OCR variants.",
+     "good_at": "Reading in-the-wild text; one of the deepest reproductions list for scene text recognition.",
+     "weak_at": "Detection and spotting are TODO; accuracy claims are self-reported.",
+     "people_say": "A user training the SVTRv2 recogniser config reports running out of GPU memory, or training stopping, once they change the rec_svtrv2_ch.yml settings, while the ResNet34 version trains without problems.",
+     "links": {
+      "repo": "https://github.com/Topdu/OpenOCR"
+     },
+     "community_links": [
+      "https://github.com/Topdu/OpenOCR/issues/23"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CLIP4STR",
+     "org": "community re-implementation (VamosC)",
+     "kind": "neural-model",
+     "params": "CLIP ViT-B/16, L/14 and OpenCLIP ViT-H backbones",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Scene text recogniser using a pretrained vision-language model with a visual branch and a cross-modal refine branch.",
+     "good_at": "Hard occluded and artistic text where CLIP knowledge helps.",
+     "weak_at": "Training assumes 8 GPUs; recognition only.",
+     "people_say": "A user reported an error when running CLIP4STR inference with a released checkpoint through the provided read script.",
+     "links": {
+      "repo": "https://github.com/VamosC/CLIP4STR"
+     },
+     "community_links": [
+      "https://github.com/VamosC/CLIP4STR/issues/10"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Tesseract",
+     "org": "Tesseract OCR community (originally HP, then Google)",
+     "kind": "library",
+     "params": "LSTM line recogniser (sizes vary by language pack)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2006",
+     "status": "maintained",
+     "does": "Classic OCR engine with an LSTM recogniser for 100+ languages; line-based and best with clean, well-lit text.",
+     "good_at": "Ubiquitous and light; good on scans and screenshots.",
+     "weak_at": "The project does not address natural scenes; clutter, curved text and perspective need preprocessing.",
+     "people_say": "Not checked beyond the README advice that you often need to improve image quality first.",
+     "links": {
+      "repo": "https://github.com/tesseract-ocr/tesseract"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/PaddlePaddle/PaddleOCR",
+    "github.com/Topdu/OpenOCR",
+    "r/computervision and r/LocalLLaMA OCR threads",
+    "ICDAR competitions"
+   ],
+   "gap": "No compact open end-to-end text spotter that is as easy to install as EasyOCR but maintained and accurate on curved scene text; VLM-based OCR (Qwen3-VL and PaddleOCR-VL) is not yet compared fairly against these small models."
+  },
+  {
+   "name": "Event-camera (neuromorphic) vision",
+   "does": "Processes the sparse, microsecond-timed brightness-change streams from event cameras for tasks like video reconstruction, optical flow, object detection and spiking-network research.",
+   "uses": [
+    "High-speed and high-dynamic-range reconstruction",
+    "Optical flow for drones and robots",
+    "Object detection in driving scenes",
+    "Training spiking neural networks on DVS data",
+    "Simulating events from ordinary video"
+   ],
+   "maturity": "research-only",
+   "state_of_play": "The field is dominated by research code from the UZH Robotics and Perception Group (E2VID, E-RAFT, RVT, vid2e) and by SDKs and dataset libraries (OpenEB from Prophesee, Tonic, v2e). Hardware is niche and costly, so most people use public datasets or simulate events from video. Spiking-network frameworks (snnTorch, SpikingJelly) are the active, well-maintained end. Most model repos are tied to old PyTorch and CUDA, and few have packaged apps. Open problems are cheap sensors, shared model formats, and robust detection beyond the Gen1 and 1 Mpx benchmarks.",
+   "entries": [
+    {
+     "name": "E2VID",
+     "org": "UZH Robotics and Perception Group",
+     "kind": "neural-model",
+     "params": "lightweight recurrent model (count not stated)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "Recurrent network that turns an event stream into high-frame-rate, high-dynamic-range video, with optional colour for colour event cameras.",
+     "good_at": "The reference method for video from events.",
+     "weak_at": "Output depends on window size; no-recurrence mode flickers; PyTorch 1.x and CUDA 10 era setup.",
+     "people_say": "Not checked; 21 open issues on the repo.",
+     "links": {
+      "repo": "https://github.com/uzh-rpg/rpg_e2vid"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EVREAL",
+     "org": "Burak Ercan et al.",
+     "kind": "library",
+     "params": "n/a (benchmarks E2VID, FireNet, E2VID+, SPADE-E2VID, ET-Net, HyperE2VID and others)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Open framework to evaluate and compare event-to-video reconstruction networks on many datasets with full-reference and no-reference metrics.",
+     "good_at": "Side-by-side comparison of pretrained reconstruction methods.",
+     "weak_at": "Datasets must be converted to a custom memmap format; involved setup.",
+     "people_say": "Not checked.",
+     "links": {
+      "repo": "https://github.com/ercanburak/EVREAL"
+     },
+     "community_links": []
+    },
+    {
+     "name": "E-RAFT",
+     "org": "UZH Robotics and Perception Group",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "stale",
+     "does": "Dense optical flow from event cameras (RAFT adapted to events) with the DSEC-Flow dataset and checkpoints.",
+     "good_at": "The standard open event-flow baseline.",
+     "weak_at": "Python 3.7 environment; limited to the provided dataset configurations.",
+     "people_say": "Not checked.",
+     "links": {
+      "repo": "https://github.com/uzh-rpg/E-RAFT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RVT (Recurrent Vision Transformers)",
+     "org": "UZH Robotics and Perception Group",
+     "kind": "neural-model",
+     "params": "Base, Small and Tiny configs (counts not stated)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "stale",
+     "does": "Object detector for event streams with pretrained checkpoints for the Gen1 and 1 Mpx datasets.",
+     "good_at": "Fast event-based detection with small variants.",
+     "weak_at": "Python 3.9, PyTorch 2.0 pinned; single-GPU evaluation only; logging assumes Weights and Biases.",
+     "people_say": "Not checked.",
+     "links": {
+      "repo": "https://github.com/uzh-rpg/RVT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenEB (Prophesee Metavision open modules)",
+     "org": "Prophesee",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "see licensing folder in repo (not stated on the page I read)",
+     "released": "2021",
+     "status": "active",
+     "does": "Open-source SDK (HAL, Stream, Core, Core ML, UI) for talking to event cameras and processing events in C++ and Python.",
+     "good_at": "Working with Prophesee EVK3 and EVK4 cameras and recordings.",
+     "weak_at": "Ubuntu 22.04 or 24.04 and Windows 11 only; no pretrained models listed on the page I read.",
+     "people_say": "Not checked; about 317 stars.",
+     "links": {
+      "repo": "https://github.com/prophesee-ai/openeb"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Tonic",
+     "org": "neuromorphs community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Python library to download, transform and load event and spike datasets such as N-MNIST into PyTorch-style pipelines.",
+     "good_at": "Ready-made event datasets and transforms like denoise and frame conversion.",
+     "weak_at": "The project says it is looking for a new maintainer.",
+     "people_say": "The maintainer-wanted notice is the main signal.",
+     "links": {
+      "repo": "https://github.com/neuromorphs/tonic"
+     },
+     "community_links": []
+    },
+    {
+     "name": "v2e",
+     "org": "Institute of Neuroinformatics (SensorsINI)",
+     "kind": "library",
+     "params": "SuperSloMo checkpoint about 151 MB",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "active",
+     "does": "Converts ordinary video into realistic simulated event-camera streams with photoreceptor bandwidth, threshold variation and noise models.",
+     "good_at": "Making event training data from existing video.",
+     "weak_at": "Slow, 50 to 200 times slower than real time on a low-end GPU; intended for grayscale input.",
+     "people_say": "Not checked beyond the README's own speed warning.",
+     "links": {
+      "repo": "https://github.com/SensorsINI/v2e"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Video to Events (vid2e / ESIM)",
+     "org": "UZH Robotics and Perception Group",
+     "kind": "library",
+     "params": "n/a (uses Super-SloMo and FILM interpolation)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2020",
+     "status": "stale",
+     "does": "Recycles video datasets for event cameras by adaptive frame upsampling and the ESIM simulator, with Python bindings and a webcam demo.",
+     "good_at": "Generating synthetic event datasets such as N-Caltech101.",
+     "weak_at": "Setup depends on older CUDA 11.2 and Python 3.9 and a manual model download.",
+     "people_say": "Not checked.",
+     "links": {
+      "repo": "https://github.com/uzh-rpg/rpg_vid2e"
+     },
+     "community_links": []
+    },
+    {
+     "name": "snnTorch",
+     "org": "UCSC Neuromorphic Computing Group",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT (docs CC BY-SA 3.0)",
+     "released": "2021",
+     "status": "active",
+     "does": "PyTorch extension for training spiking neural networks, with spike encoding, Tonic dataset tutorials and NIR export for neuromorphic hardware.",
+     "good_at": "Teaching and experiments with spiking networks on event data.",
+     "weak_at": "Maturity of specific features is not documented on the page I read.",
+     "people_say": "Not checked; about 2.1k stars.",
+     "links": {
+      "repo": "https://github.com/jeshraghian/snntorch"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SpikingJelly",
+     "org": "Peking University and Peng Cheng Laboratory",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "PyTorch framework for spiking networks with 13 built-in neuromorphic datasets (CIFAR10-DVS, DVS128 Gesture, N-Caltech101 and more) and ANN-to-SNN conversion.",
+     "good_at": "Wide dataset coverage and fast spiking kernels; NIR and Lava exchange.",
+     "weak_at": "V2 needs Python 3.11 and Torch 2.6; minor versions may break APIs.",
+     "people_say": "Not checked; 125 open issues.",
+     "links": {
+      "repo": "https://github.com/fangwei123456/spikingjelly"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/uzh-rpg/event-based_vision_resources (community list)",
+    "github.com/prophesee-ai",
+    "neuromorphs.net community",
+    "CVPR Event-based Vision workshop"
+   ],
+   "gap": "No consumer-friendly event-camera app or compact general-purpose pretrained event model; open weights beyond Gen1 and DSEC are scarce."
+  },
+  {
+   "name": "Thermal and infrared image analysis",
+   "does": "Detects people and objects, fuses with visible images, finds small heat targets and handles thermal-specific imagery from infrared cameras.",
+   "uses": [
+    "Person and animal detection at night",
+    "Fever screening camera aim",
+    "Infrared small-target detection",
+    "Fusing thermal with visible images",
+    "Search and rescue drone footage"
+   ],
+   "maturity": "early",
+   "state_of_play": "Thermal vision has few polished open models. Practitioners mostly fine-tune standard detectors (YOLO families, RT-DETR) on public thermal datasets, and the Hub is full of such small fine-tunes of uneven quality. Research code covers infrared-visible fusion (CDDFuse), infrared small-target detection (BasicIRSTD) and synthetic thermal generation (ThermalGen). A few older deployable models exist, such as Thermal Face for TFLite and Coral. Licences deserve care because many detector fine-tunes inherit AGPL-3.0 from Ultralytics. Open problems are small datasets, sensor differences, and calibration to real temperature values.",
+   "entries": [
+    {
+     "name": "Thermal Face",
+     "org": "Max Braun",
+     "kind": "neural-model",
+     "params": "TFLite model (size not stated)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "npu",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "stale",
+     "does": "Face detector for thermal images, built for a contactless fever thermometer; runs on Raspberry Pi with a Coral USB Accelerator or via plain TFLite.",
+     "good_at": "Fast face detection in thermal frames on tiny hardware.",
+     "weak_at": "Thermal training data was small and less diverse than the visible-light data it was mixed with.",
+     "people_say": "Not checked; about 71 stars.",
+     "links": {
+      "repo": "https://github.com/maxbbraun/thermal-face"
+     },
+     "community_links": []
+    },
+    {
+     "name": "YOLOv8 human detection (thermal)",
+     "org": "pitangent-ds (community)",
+     "kind": "neural-model",
+     "params": "YOLOv8n base",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "YOLOv8n fine-tuned on a Roboflow thermal person dataset that works on pseudo-colour and grayscale thermal images.",
+     "good_at": "Quick person detection baseline in thermal frames.",
+     "weak_at": "Humans only; AGPL licence restricts closed-source use; tiny training set.",
+     "people_say": "Not checked beyond download counts.",
+     "links": {
+      "hf": "https://huggingface.co/pitangent-ds/YOLOv8-human-detection-thermal"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Ultralytics YOLO (thermal fine-tuning)",
+     "org": "Ultralytics",
+     "kind": "library",
+     "params": "YOLO26 nano 2.4M up to xlarge 55.7M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "AGPL-3.0 or paid Enterprise licence",
+     "released": "2023",
+     "status": "active",
+     "does": "The common route to a thermal detector: fine-tune a YOLO model on your own thermal dataset using the CLI or Python API.",
+     "good_at": "Small models that run in real time on edge devices.",
+     "weak_at": "No thermal-specific models or datasets on the page I read; copyleft licence.",
+     "people_say": "Not checked.",
+     "links": {
+      "repo": "https://github.com/ultralytics/ultralytics"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CDDFuse",
+     "org": "Zixiang Zhao et al.",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not shown on the repo page I read",
+     "released": "2023",
+     "status": "stale",
+     "does": "CVPR 2023 network that fuses infrared and visible images (and medical modalities) by separating shared and modality-specific features.",
+     "good_at": "Producing a single image that keeps thermal targets and visible detail.",
+     "weak_at": "Python 3.8.10 pin; training data downloaded separately; 45 open issues.",
+     "people_say": "Not checked.",
+     "links": {
+      "repo": "https://github.com/Zhaozixiang1228/MMIF-CDDFuse"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BasicIRSTD",
+     "org": "Xinyi Ying et al.",
+     "kind": "library",
+     "params": "toolbox: ACM, ALCNet, ISNet, RDIAN, DNA-Net, ISTDU-Net, UIU-Net",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not shown on the repo page I read",
+     "released": "2022",
+     "status": "stale",
+     "does": "PyTorch toolbox and benchmark for infrared small target detection, covering several published networks.",
+     "good_at": "Comparing methods on infrared small-target data.",
+     "weak_at": "No updates dated after May 2024; ISNet needs DCNv2 compiled; pretrained models on Baidu Drive.",
+     "people_say": "Not checked.",
+     "links": {
+      "repo": "https://github.com/XinyiYing/BasicIRSTD"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ThermalGen",
+     "org": "ARPL (NYU)",
+     "kind": "neural-model",
+     "params": "B, L and XL variants",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Image-to-image generator that turns visible images into thermal-style images, useful for synthesising thermal training data.",
+     "good_at": "Making synthetic thermal data from visible images.",
+     "weak_at": "Synthetic; not a replacement for real thermal calibration.",
+     "people_say": "A user found ThermalGen inference output worse than expected and suspected the dataset_idx domain embedding was the cause.",
+     "links": {
+      "hf": "https://huggingface.co/xjh19972/ThermalGen-B-2",
+      "repo": "https://github.com/arplaboratory/ThermalGen",
+      "paper": "https://www.arxiv.org/abs/2509.24878"
+     },
+     "community_links": [
+      "https://github.com/arplaboratory/ThermalGen/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Thermal object detection fine-tune (FODUU)",
+     "org": "FODUU AI",
+     "kind": "neural-model",
+     "params": "YOLOv8s",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not stated on the card I read",
+     "released": "2023-08",
+     "status": "stale",
+     "does": "YOLOv8s model card for detecting objects in thermal images.",
+     "good_at": "A starting point to try on thermal images.",
+     "weak_at": "The card text is largely templated and unclear about classes and data.",
+     "people_say": "Not checked.",
+     "links": {
+      "hf": "https://huggingface.co/foduucom/thermal-image-object-detection"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co tag 'thermal'",
+    "r/computervision thermal threads",
+    "FLIR ADAS and LLVIP dataset pages",
+    "github.com/ultralytics"
+   ],
+   "gap": "No maintained open general-purpose thermal foundation model or well-documented multi-class thermal detector with a clear permissive licence."
+  },
+  {
+   "name": "Saliency prediction and smart cropping",
+   "does": "Predicts where people will look in an image, or finds the most important object, so software can crop thumbnails and previews around what matters.",
+   "uses": [
+    "Automatic thumbnail cropping",
+    "Ad and layout attention analysis",
+    "Background removal and subject masks",
+    "Photo gallery previews",
+    "UX attention heatmaps"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Eye-fixation models (UniSal, TranSalNet, MSI-Net, DeepGaze) are mature research code, several now archived or tied to old TensorFlow or PyTorch, but small ports to LiteRT and OpenVINO exist. For practical cropping, people mostly use classic non-neural libraries (smartcrop.js, thumbor with face detection) or salient-object segmentation models (U2-Net, IS-Net, BiRefNet) that the background-removal ecosystem keeps alive. Twitter released its cropping-analysis code after its saliency crop was found biased, which pushed many teams toward user-controlled crops. Open problems are subject-aware crops that respect text and faces, and a fair, maintained neural alternative to smartcrop.js (its author is seeking a dataset for one).",
+   "entries": [
+    {
+     "name": "UniSal",
+     "org": "Richard Droste et al. (Oxford)",
+     "kind": "neural-model",
+     "params": "3.7M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "browser",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "stale",
+     "does": "Unified image and video saliency model with a MobileNetV2 encoder; a LiteRT conversion runs in a few milliseconds on phones and in browsers.",
+     "good_at": "Tiny, fast attention maps for images and video.",
+     "weak_at": "Original repo archived October 2026 with PyTorch 1.0-era pins.",
+     "people_say": "Not checked; the LiteRT port card records on-device timings across phone, Raspberry Pi 5 and browser.",
+     "links": {
+      "repo": "https://github.com/rdroste/unisal",
+      "hf": "https://huggingface.co/litert-community/UniSal-Saliency-LiteRT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TranSalNet",
+     "org": "Jianxun Lou et al.",
+     "kind": "neural-model",
+     "params": "ResNet-50 and DenseNet-161 backbones",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "CNN plus transformer saliency predictor fine-tuned on SALICON, with notebooks for testing and training.",
+     "good_at": "Perceptually relevant saliency maps for still images.",
+     "weak_at": "Fixed 384x288 input; weights on Google Drive and BaiduYun; old Python 3.8 and PyTorch 1.7.",
+     "people_say": "Not checked.",
+     "links": {
+      "repo": "https://github.com/LJOVO/TranSalNet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MSI-Net",
+     "org": "Alexander Kroner et al.",
+     "kind": "neural-model",
+     "params": "lightweight backbone (count not stated)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "stale",
+     "does": "Encoder-decoder with multi-scale dilated convolutions for saliency; a browser demo and newer TensorFlow 2 weights exist.",
+     "good_at": "Simple, lightweight saliency baseline.",
+     "weak_at": "Original code needs Python 3.6 and TensorFlow 1.13.",
+     "people_say": "Not checked.",
+     "links": {
+      "repo": "https://github.com/alexanderkroner/saliency"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepGaze (IIE, III)",
+     "org": "Matthias Kuemmerer et al.",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "not shown on the repo page I read",
+     "released": "2021",
+     "status": "maintained",
+     "does": "PyTorch implementations of fixation-density (IIE), scanpath (III) and CLIP/DINOv2-based (MSDB) models of where people look.",
+     "good_at": "Well-regarded for predicting fixation locations and viewing order.",
+     "weak_at": "Pre-MSDB models assume MIT1003 viewing geometry; III needs earlier fixations as input.",
+     "people_say": "Users report a conv1d input-shape RuntimeError when calling the model with image and center-bias tensors, and an HTTP 300 error when torch.hub loads densenet201 while building IIE. Others ask whether the code can be used commercially and how to predict scanpaths with DeepGaze III.",
+     "links": {
+      "repo": "https://github.com/matthias-k/DeepGaze"
+     },
+     "community_links": [
+      "https://github.com/matthias-k/DeepGaze/issues/3",
+      "https://github.com/matthias-k/DeepGaze/issues/4",
+      "https://github.com/matthias-k/DeepGaze/issues/15",
+      "https://github.com/matthias-k/DeepGaze/issues/9"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "U2-Net",
+     "org": "Xuebin Qin et al.",
+     "kind": "neural-model",
+     "params": "U2NET 176 MB file, U2NETP 4.7 MB file",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "stale",
+     "does": "Salient-object detector that powers many background-removal tools; the 4.7 MB variant is tiny and runs in the browser and on phones.",
+     "good_at": "Finding the main subject for cropping and cut-outs.",
+     "weak_at": "Hair-level accuracy is limited; needs 320x320 input for best results; 232 open issues.",
+     "people_say": "Not checked beyond repo notes that community projects use it for background removal.",
+     "links": {
+      "repo": "https://github.com/xuebinqin/U-2-Net",
+      "hf": "https://huggingface.co/BritishWerewolf/U-2-Netp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "IS-Net / DIS",
+     "org": "Xuebin Qin et al.",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0 code; DIS5K dataset has separate terms",
+     "released": "2022",
+     "status": "stale",
+     "does": "Highly accurate dichotomous image segmentation; the isnet-general-use weights are widely used in background removal and ONNX ports.",
+     "good_at": "Cleaner object edges than U2-Net for cropping to a subject.",
+     "weak_at": "Released model trained on DIS V1.0 and may fail on animals, people and cars.",
+     "people_say": "Not checked.",
+     "links": {
+      "repo": "https://github.com/xuebinqin/DIS",
+      "hf": "https://huggingface.co/imgly/isnet-general-onnx"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BiRefNet",
+     "org": "Peng Zheng et al.",
+     "kind": "neural-model",
+     "params": "Swin-L backbone default, Swin-T lite option",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "High-resolution salient and dichotomous segmentation covering camouflaged objects and matting; inference needs about 3.5 GB in FP16 and about 4.8 GB in FP32.",
+     "good_at": "High-resolution foreground masks for crops and cut-outs.",
+     "weak_at": "Larger than U2-Net; training needs 24 GB or more of VRAM.",
+     "people_say": "Background-removal users call BiRefNet one of the best pretrained segmentation models and use it most often through rembg. One user found BiRefNet v2 traced kids' drawings slightly better than SAM3, and another asked for a CoreML conversion to run it on Apple devices.",
+     "links": {
+      "repo": "https://github.com/ZhengPeng7/BiRefNet"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45986203",
+      "https://news.ycombinator.com/item?id=47766646",
+      "https://news.ycombinator.com/item?id=49427056",
+      "https://github.com/ZhengPeng7/BiRefNet/issues/45"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "smartcrop.js",
+     "org": "Jonas Wagner",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2014",
+     "status": "maintained",
+     "does": "Content-aware cropper using edge detection, skin tone and saturation scoring and a sliding window, in browser and Node.",
+     "good_at": "Zero-model, instant crops on thumbnails; add your own face boxes to bias results.",
+     "weak_at": "Can miss the real subject; no built-in face detection; author calls it fairly dumb image processing.",
+     "people_say": "Around 13k stars. The author is looking for a manually cropped dataset to build a machine-learning successor.",
+     "links": {
+      "repo": "https://github.com/jwagner/smartcrop.js"
+     },
+     "community_links": []
+    },
+    {
+     "name": "thumbor",
+     "org": "thumbor community",
+     "kind": "library",
+     "params": "n/a (OpenCV face and feature detectors)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2011",
+     "status": "active",
+     "does": "Image service that crops using face and feature detection (OpenCV optional) to avoid severed heads.",
+     "good_at": "Self-hosted on-the-fly smart crops for websites.",
+     "weak_at": "Classical detectors, not trained saliency; extras need installing.",
+     "people_say": "Not checked.",
+     "links": {
+      "repo": "https://github.com/thumbor/thumbor"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Twitter image-crop-analysis",
+     "org": "Twitter Research",
+     "kind": "library",
+     "params": "saliency model details not given on the page I read",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "stale",
+     "does": "Code and notebooks behind Twitter's published analysis of its saliency-based cropping bias, including a cropping walkthrough.",
+     "good_at": "A reference for how a saliency crop is built and audited.",
+     "weak_at": "Analysis code, not a maintained cropper.",
+     "people_say": "The accompanying paper on fairness metrics for cropping is the main reference; I did not read forum threads.",
+     "links": {
+      "repo": "https://github.com/twitter-research/image-crop-analysis"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/xuebinqin",
+    "github.com/ZhengPeng7",
+    "litert-community on Hugging Face (saliency ports)",
+    "MIT/Tuebingen saliency benchmarks pages"
+   ],
+   "gap": "No maintained, permissively licensed neural smart-crop model that handles faces, text and subjects together; saliency repos are mostly archived."
+  },
+  {
+   "name": "Floor-plan raster parsing",
+   "does": "Reads a floor-plan image and extracts walls, doors, windows and rooms as masks or vector shapes that can be turned into editable CAD or 3D models.",
+   "uses": [
+    "Converting scanned plans to vector walls",
+    "3D walkthroughs from a floor plan image",
+    "Real-estate listing automation",
+    "Room area and layout extraction",
+    "Training data for layout generation"
+   ],
+   "maturity": "early",
+   "state_of_play": "The standard open dataset is CubiCasa5K (5,000 annotated plans, CC BY-NC 4.0), and most open models either descend from the 2017 Raster-to-Vector pipeline or are simple U-Net and YOLO fine-tunes on CubiCasa. RoomFormer handles point-cloud density maps rather than raster plans. Since 2025, people fine-tune small vision-language models (Qwen2.5-VL-3B, Gemma) to output structured JSON of rooms and walls, though these adapters are non-commercial because of the data licence. Classic OpenCV pipelines like FloorplanToBlender3d still work for clean, small plans. Open problems are generalising beyond Nordic residential CAD style, hand-drawn sketches, and permissive-licence training data.",
+   "entries": [
+    {
+     "name": "CubiCasa5K model and dataset",
+     "org": "CubiCasa",
+     "kind": "neural-model",
+     "params": "multi-task network based on Raster-to-Vector",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC BY-NC 4.0 (non-commercial) per the dataset licence quoted on community cards",
+     "released": "2019",
+     "status": "stale",
+     "does": "Dataset of 5,000 annotated floor plans plus a multi-task segmentation and heatmap model that detects rooms, icons and wall junctions.",
+     "good_at": "The common training set and baseline for open floor-plan parsing.",
+     "weak_at": "Python 3.6 and PyTorch 1.0 era code; the LMDB is about 105 GB; non-commercial terms.",
+     "people_say": "Hub fine-tunes frequently note the data is dominated by Nordic residential plans.",
+     "links": {
+      "repo": "https://github.com/CubiCasa/CubiCasa5k",
+      "paper": "https://arxiv.org/abs/1904.01920",
+      "home": "https://doi.org/10.5281/zenodo.2613548"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Raster-to-Vector (FloorplanTransformation)",
+     "org": "Chen Liu et al. (WashU)",
+     "kind": "neural-model",
+     "params": "fine-tuned from a pose-estimation network",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2017",
+     "status": "superseded",
+     "does": "ICCV 2017 pipeline that detects junctions and icons with a network, then uses an integer-programming step to assemble a clean vector floor plan and 3D model.",
+     "good_at": "The classic approach that produces consistent vector output; PyTorch version uses a free solver.",
+     "weak_at": "Python 2.7, CUDA 8 era; the original needs Gurobi; training images were not released.",
+     "people_say": "Not checked; 28 open issues.",
+     "links": {
+      "repo": "https://github.com/art-programmer/FloorplanTransformation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RoomFormer",
+     "org": "ETH Zurich (Yuanwen Yue et al.)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "stale",
+     "does": "Single-stage transformer that outputs room polygons from top-down density maps projected from 3D scans (Structured3D, SceneCAD), with an extension for room types, doors and windows.",
+     "good_at": "Room polygons from scan data in one pass.",
+     "weak_at": "Not a raster-plan parser; compiled deformable attention; Python 3.8 and torch 1.9.",
+     "people_say": "Not checked.",
+     "links": {
+      "repo": "https://github.com/ywyue/RoomFormer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FloorplanToBlender3d",
+     "org": "grebtsew",
+     "kind": "classical-method",
+     "params": "n/a (OpenCV-based)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2021",
+     "status": "stale",
+     "does": "Image-processing library and server that turns a floor-plan image into a Blender 3D model with walls and rooms; no machine learning.",
+     "good_at": "Runs on low-end hardware, easy 3D output for clean plans.",
+     "weak_at": "Floor-plan images must be fairly small; tied to Blender 2.93 and Python 3.8.",
+     "people_say": "Not checked; about 648 stars.",
+     "links": {
+      "repo": "https://github.com/grebtsew/FloorplanToBlender3d"
+     },
+     "community_links": []
+    },
+    {
+     "name": "floorplan-to-3d-walls",
+     "org": "Yytsi (community)",
+     "kind": "neural-model",
+     "params": "UNet with ResNet-34 encoder (weights about 98 MB)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Segments a floor plan into floor, wall, door and window classes at 512 px and feeds a FastAPI server and Three.js viewer for 3D extrusion.",
+     "good_at": "A ready small model plus full pipeline for CubiCasa-style plans.",
+     "weak_at": "May miss elements on hand sketches or commercial blueprints; furniture and text are treated as floor.",
+     "people_say": "The model card itself warns CubiCasa5K is Nordic-dominated.",
+     "links": {
+      "hf": "https://huggingface.co/Yytsi/floorplan-to-3d-walls",
+      "repo": "https://github.com/Yytsi/floorplan-to-3d"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen2.5-VL-3B floor plan adapters (SFT and GRPO)",
+     "org": "mudasir13cs (community)",
+     "kind": "neural-model",
+     "params": "3B base with LoRA adapter",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "apache-2.0 tag, but intended for non-commercial research use because of CubiCasa5K CC BY-NC data and the Qwen licence",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Vision-language model adapters that read a plan and output structured JSON of rooms and walls, trained with supervised fine-tuning then GRPO with geometric rewards (method called FloorplanVLM).",
+     "good_at": "Direct raster to structured output without a hand-built post-processing chain.",
+     "weak_at": "Non-commercial data origin; needs an 8 GB class GPU; small community.",
+     "people_say": "Not checked beyond the Hub card (16 likes).",
+     "links": {
+      "hf": "https://huggingface.co/mudasir13cs/qwen25-vl-3b-floorplan-grpo",
+      "paper": "https://arxiv.org/abs/2602.06507"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RT-DETRv2 floor-plan doors",
+     "org": "joshlyman (community)",
+     "kind": "neural-model",
+     "params": "RT-DETRv2 r18 base",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "stale",
+     "does": "Detector fine-tuned on floor plan CAD to find doors.",
+     "good_at": "A tiny example of symbol spotting on CAD-style plans.",
+     "weak_at": "Auto-generated model card with no stated dataset or metrics.",
+     "people_say": "Not checked.",
+     "links": {
+      "hf": "https://huggingface.co/joshlyman/rtdetrv2-floorplancad-doors"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co tag 'floor-plan'",
+    "CubiCasa5K and FloorPlanCAD dataset pages",
+    "arXiv FloorplanVLM follow-ups",
+    "r/computervision and architecture-tech forums"
+   ],
+   "gap": "No permissively licensed, general raster floor-plan to vector walls model; most open weights inherit the CubiCasa non-commercial licence and fail on hand-drawn or non-Nordic styles."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Face restoration",
+   "family": "Vision",
+   "why": "GFPGAN, CodeFormer and RestoreFormer form a distinct sub-area from general photo restoration, with their own licences and failure modes.",
+   "examples": [
+    "GFPGAN",
+    "CodeFormer",
+    "RestoreFormer"
+   ]
+  },
+  {
+   "name": "Background removal and salient-object segmentation",
+   "family": "Vision",
+   "why": "U2-Net, IS-Net and BiRefNet power a large tool ecosystem (cut-outs, crops) and deserve their own category separate from saliency prediction.",
+   "examples": [
+    "U2-Net",
+    "IS-Net / DIS",
+    "BiRefNet",
+    "rembg"
+   ]
+  },
+  {
+   "name": "Infrared-visible image fusion",
+   "family": "Vision",
+   "why": "A research-active sub-area of thermal imaging with its own open codebases.",
+   "examples": [
+    "CDDFuse",
+    "TarDAL",
+    "SwinFusion"
+   ]
+  },
+  {
+   "name": "Spiking neural network frameworks",
+   "family": "Vision",
+   "why": "snnTorch and SpikingJelly are small-model training frameworks used beyond events, relevant to neuromorphic and edge work.",
+   "examples": [
+    "snnTorch",
+    "SpikingJelly",
+    "Lava"
+   ]
+  },
+  {
+   "name": "Multimodal (text-image-video) embedding models",
+   "family": "Vision",
+   "why": "Qwen3-VL-Embedding and VLM2Vec-style models embed text, image and video in one space and overlap video retrieval, image retrieval and document retrieval.",
+   "examples": [
+    "Qwen3-VL-Embedding-2B",
+    "VLM2Vec-V2",
+    "Cosmos-Embed1"
+   ]
+  },
+  {
+   "name": "Video temporal grounding with multimodal LLMs",
+   "family": "Vision",
+   "why": "TimeLens and TimeLens2 show small video LLMs fine-tuned for timestamp output, a different technique from DETR-style moment retrieval.",
+   "examples": [
+    "TimeLens",
+    "TimeLens2",
+    "Qwen3-VL"
+   ]
+  },
+  {
+   "name": "Low-light and dehazing image enhancement",
+   "family": "Vision",
+   "why": "DehazeFormer, PromptIR and low-light raw work are an enhancement niche separate from denoising.",
+   "examples": [
+    "DehazeFormer",
+    "PromptIR",
+    "Zero-DCE"
+   ]
+  }
+ ]
+}

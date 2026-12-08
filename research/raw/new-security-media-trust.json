@@ -1,0 +1,1197 @@
+{
+  "chunk": "new-security-media-trust",
+  "family": "Security & ops",
+  "researched": "2026-12-02",
+  "categories": [
+    {
+      "name": "Content provenance and C2PA credentials for audio, image and video (c2patool, c2pa-rs)",
+      "does": "Reads, validates and writes signed C2PA 'Content Credentials' manifests that record who made or edited a media file and how, so a viewer can check the history instead of guessing from pixels.",
+      "uses": [
+        "Checking whether a photo, clip or audio file carries a valid signed edit history",
+        "Signing the output of a local generator or editing pipeline with a manifest",
+        "Showing a provenance badge in a web page or newsroom tool",
+        "Capturing signed photos on a phone for later proof"
+      ],
+      "maturity": "moving-fast",
+      "state_of_play": "C2PA is a metadata and signature standard, not a classifier, so the 'models' here are mostly Rust/Python/JS libraries and CLIs with no GPU need. The reference implementation is the Content Authenticity Initiative's c2pa-rs (MIT or Apache-2.0, still 0.x with breaking changes batched on a roughly two-monthly release train), with Python, Node, browser-WASM and C bindings built on top. Format coverage is broad: many image types, MP4/MOV/AVI video, WAV/MP3/M4A/FLAC audio and PDF. The open problems are practical rather than algorithmic: manifests are stripped by most social platforms and re-encoders, trust depends on who is on the signer trust list, and the issue tracker is full of edge cases (large WAVs held whole in memory, BigTIFF, ODF files that LibreOffice refuses once a manifest is added, sidecar hashes breaking when a tag is added). A missing manifest proves nothing, which is why people pair C2PA with invisible watermarks as a soft binding.",
+      "entries": [
+        {
+          "name": "c2pa-rs",
+          "org": "Content Authenticity Initiative (Adobe-led)",
+          "kind": "library",
+          "params": "n/a",
+          "footprint_gb": 0.1,
+          "runs_on": [
+            "cpu",
+            "phone",
+            "browser"
+          ],
+          "licence": "MIT OR Apache-2.0",
+          "released": "unknown",
+          "status": "active",
+          "does": "The reference Rust SDK for creating, signing, embedding and validating C2PA manifests, plus CAWG identity assertions and a C API for other languages.",
+          "good_at": "Broad container support across image, video, audio and PDF; one core that all the other bindings reuse; signing and validating fully offline.",
+          "weak_at": "Still beta with breaking changes between releases; large files can be held whole in memory when signing; some formats (BigTIFF, ODF, PDF update manifests, MP3/FLAC sidecars) have open bugs.",
+          "people_say": "The issue tracker is large and busy, mostly format edge cases, validation strictness and trust-list questions. Implementers treat it as the thing to build on rather than re-implement the spec.",
+          "links": {
+            "repo": "https://github.com/contentauth/c2pa-rs",
+            "home": "https://c2pa.org/"
+          },
+          "community_links": [
+            "https://github.com/contentauth/c2pa-rs/issues",
+            "https://github.com/contentauth/c2pa-rs/blob/main/docs/supported-formats.md"
+          ]
+        },
+        {
+          "name": "c2patool",
+          "org": "Content Authenticity Initiative",
+          "kind": "tool-app",
+          "params": "n/a",
+          "footprint_gb": 0.1,
+          "runs_on": [
+            "cpu"
+          ],
+          "licence": "MIT OR Apache-2.0",
+          "released": "unknown",
+          "status": "active",
+          "does": "Command-line tool to print a summary or full low-level report of the manifests in a file, and to add a manifest to a supported file.",
+          "good_at": "Quick inspection and scripted signing in a shell pipeline; prebuilt binaries for macOS, Windows and Linux, plus Homebrew.",
+          "weak_at": "Only as capable as the c2pa-rs it wraps; no GUI; signing needs your own certificate and key setup.",
+          "people_say": "It is the first tool people reach for to see whether a file has Content Credentials. It now lives in its own repository (versions up to 0.27.15 are on the c2pa-rs releases page), which trips up people following older guides.",
+          "links": {
+            "repo": "https://github.com/contentauth/c2patool"
+          },
+          "community_links": [
+            "https://github.com/contentauth/c2patool"
+          ]
+        },
+        {
+          "name": "c2pa-python",
+          "org": "Content Authenticity Initiative",
+          "kind": "library",
+          "params": "n/a",
+          "footprint_gb": 0.1,
+          "runs_on": [
+            "cpu"
+          ],
+          "licence": "MIT OR Apache-2.0",
+          "released": "unknown",
+          "status": "active",
+          "does": "Python bindings over c2pa-rs (pip name c2pa-python) for reading, validating, signing and attaching manifests, assertions and ingredients.",
+          "good_at": "Dropping provenance checks or signing into an existing Python media or generation pipeline; pulls a prebuilt native library by default.",
+          "weak_at": "Needs Python 3.10 or later; the README does not spell out every OS target; it inherits c2pa-rs format limits.",
+          "people_say": "Small, steady project; most questions in the wild are about building the native library or certificate setup rather than the API.",
+          "links": {
+            "repo": "https://github.com/contentauth/c2pa-python"
+          },
+          "community_links": [
+            "https://github.com/contentauth/c2pa-python"
+          ]
+        },
+        {
+          "name": "c2pa-js (c2pa-web) and c2pa-node",
+          "org": "Content Authenticity Initiative",
+          "kind": "library",
+          "params": "n/a",
+          "footprint_gb": 0.1,
+          "runs_on": [
+            "browser",
+            "cpu"
+          ],
+          "licence": "MIT",
+          "released": "unknown",
+          "status": "active",
+          "does": "A monorepo with c2pa-web, a browser library (WASM) for reading and validating C2PA data client-side, and c2pa-node for reading, validating and signing in Node.js.",
+          "good_at": "Showing a provenance badge or verifying a file in the page without sending the file to a server.",
+          "weak_at": "Browser checks depend on the browser's networking for remote manifests, timestamps and revocation data; Node needs version 22 or later.",
+          "people_say": "The repo was reorganised in mid 2026: the node-v2 repo was merged in and the old browser repo became a deprecated 'legacy' repo, so older tutorials point at the wrong place.",
+          "links": {
+            "repo": "https://github.com/contentauth/c2pa-js"
+          },
+          "community_links": [
+            "https://github.com/contentauth/c2pa-js"
+          ]
+        },
+        {
+          "name": "ProofMode",
+          "org": "Guardian Project",
+          "kind": "tool-app",
+          "params": "n/a",
+          "footprint_gb": 0.1,
+          "runs_on": [
+            "phone"
+          ],
+          "licence": "GPL-3.0",
+          "released": "unknown",
+          "status": "active",
+          "does": "An Android camera and share utility that signs photos and videos with an OpenPGP key and records a sensor-data snapshot; version 3.x claims C2PA conformance.",
+          "good_at": "Capturing media on a phone with signed proof of when and where it was taken, aimed at journalists and human-rights work.",
+          "weak_at": "Capture-side only; it does not judge whether other people's files are authentic; the trust value depends on the signing key and device integrity.",
+          "people_say": "Seen as the practical open-source answer for capture provenance, with the GitHub repo being a mirror of the GitLab primary. I did not find independent user threads in this pass.",
+          "links": {
+            "repo": "https://github.com/guardianproject/proofmode-android"
+          },
+          "community_links": [
+            "https://github.com/guardianproject/proofmode-android"
+          ]
+        },
+        {
+          "name": "ExifTool",
+          "org": "Phil Harvey (community maintained)",
+          "kind": "classical-method",
+          "params": "n/a",
+          "footprint_gb": 0.1,
+          "runs_on": [
+            "cpu"
+          ],
+          "licence": "Perl Artistic License or GPL (GitHub lists GPL-3.0)",
+          "released": "2003",
+          "status": "active",
+          "does": "The standard Perl metadata reader and writer; it lists C2PA as read-only, so it can show the raw provenance block alongside camera, editing-software and timestamp tags.",
+          "good_at": "Spotting edit-software tags, missing or inconsistent camera metadata, and stripped fields; supports a huge range of formats.",
+          "weak_at": "Reads C2PA but does not validate signatures or trust; metadata is trivially removed or forged.",
+          "people_say": "A staple of claim-photo and receipt triage as the cheap first check before any model is run. It is a hint, not proof.",
+          "links": {
+            "repo": "https://github.com/exiftool/exiftool"
+          },
+          "community_links": [
+            "https://github.com/exiftool/exiftool"
+          ]
+        }
+      ],
+      "watch": [
+        "github.com/contentauth (c2pa-rs, c2patool, c2pa-python, c2pa-js)",
+        "c2pa.org conformance programme and trust list",
+        "Content Authenticity Initiative Discord",
+        "github.com/guardianproject"
+      ],
+      "gap": "There is no open, small model that 'detects' provenance: this is signed metadata, so stripped files stay unverifiable. Open tooling for audio-specific manifests in real workflows and for validating against the official trust list offline is thin. I did not find Reddit or Hacker News threads in this pass because web search was unavailable, so community voice comes from issue trackers."
+    },
+    {
+      "name": "Invisible image and video watermark detection (TrustMark, Video Seal, Stable Signature)",
+      "does": "Embeds an imperceptible bit-string in an image or video, or in a generator's outputs, and later detects and decodes it to show where the content came from.",
+      "uses": [
+        "Tagging your own generated images so you can recognise them later",
+        "Soft-binding a C2PA manifest so credentials can be recovered after metadata stripping",
+        "Checking whether a file carries a known watermark",
+        "Studying how fragile watermarks are against edits and attacks"
+      ],
+      "maturity": "moving-fast",
+      "state_of_play": "Open neural watermarkers now run on a laptop CPU or small GPU: Adobe's TrustMark (100-bit payload, ONNX runners in Rust, C++ and JavaScript, even a Raspberry Pi NPU build) and Meta's Video Seal family (Video Seal, PixelSeal, ChunkySeal) are MIT-licensed. Meta's earlier Stable Signature and Watermark Anything are research code with mixed licences, and classic frequency-domain tools like invisible-watermark are still widely installed because they are easy. Closed systems such as Google's SynthID are out of scope here. The big open problem is adversarial robustness: Meta itself published WmForger, a black-box method for forging or removing watermarks, and users report that heavy edits, screenshots, crops and re-encoding can defeat decoding. Detection is key-bound, so you can only read watermarks you have the model for.",
+      "entries": [
+        {
+          "name": "TrustMark",
+          "org": "Adobe (Content Authenticity Initiative)",
+          "kind": "neural-model",
+          "params": "unknown",
+          "footprint_gb": 0.5,
+          "runs_on": [
+            "cpu",
+            "nvidia",
+            "browser",
+            "npu"
+          ],
+          "licence": "MIT (code and model files)",
+          "released": "2023-11",
+          "status": "active",
+          "does": "A watermark encoder/decoder/remover for arbitrary-resolution images with a 100-bit payload and selectable error correction; designed to pair with C2PA.",
+          "good_at": "Runs on CPU; ONNX variants for Rust, C++, JavaScript (decode only) and a Hailo-8L NPU build; permissive licence on weights.",
+          "weak_at": "Image-focused, not video; weights are fetched separately; fidelity and robustness trade off by variant; not hardened against a determined remover.",
+          "people_say": "Issues are mostly about build and packaging (Windows binaries, local model paths) and one report that the Rust decoder loses watermarks because of how it resizes images. The variant Q ONNX encoder and decoder are small files (about 17 MB and 47 MB), mirrored by community uploaders.",
+          "links": {
+            "repo": "https://github.com/adobe/trustmark",
+            "hf": "https://huggingface.co/jean-is/trustmark-onnx",
+            "paper": "https://arxiv.org/abs/2311.18297"
+          },
+          "community_links": [
+            "https://github.com/adobe/trustmark/issues",
+            "https://github.com/adobe/trustmark/issues/37",
+            "https://github.com/adobe/trustmark/issues/41"
+          ]
+        },
+        {
+          "name": "Video Seal (with PixelSeal and ChunkySeal)",
+          "org": "Meta FAIR",
+          "kind": "neural-model",
+          "params": "unknown",
+          "footprint_gb": 4,
+          "runs_on": [
+            "nvidia",
+            "cpu"
+          ],
+          "licence": "MIT",
+          "released": "2024-12",
+          "status": "active",
+          "does": "Open image and video watermarking with 96/256/1024-bit capacities; extends an image watermarker to video by propagating the mark across frames instead of marking every frame.",
+          "good_at": "Video-aware design that survives common codecs; permissive licence; streaming script for longer clips; sibling models for higher capacity.",
+          "weak_at": "Strength setting trades visibility for robustness; the default script loads a whole video into memory; the pip package has had config-loading problems.",
+          "people_say": "Open issues ask for an official ONNX export, a video-optimised model, Hugging Face releases and help retraining. One user reports visible low-frequency blobs on smooth dark regions at high resolution, and another that extraction degrades after video processing. The 4 GB footprint is my estimate, not a stated figure.",
+          "links": {
+            "repo": "https://github.com/facebookresearch/videoseal",
+            "hf": "https://huggingface.co/facebook/video_seal",
+            "paper": "https://arxiv.org/abs/2412.09492"
+          },
+          "community_links": [
+            "https://github.com/facebookresearch/videoseal/issues",
+            "https://github.com/facebookresearch/videoseal/issues/94",
+            "https://github.com/facebookresearch/videoseal/issues/84",
+            "https://github.com/facebookresearch/videoseal/issues/22"
+          ]
+        },
+        {
+          "name": "Watermark Anything (WAM)",
+          "org": "Meta FAIR",
+          "kind": "neural-model",
+          "params": "unknown",
+          "footprint_gb": 4,
+          "runs_on": [
+            "nvidia",
+            "cpu"
+          ],
+          "licence": "MIT (SA-1B model and code); CC-BY-NC (COCO paper weights)",
+          "released": "2024-11",
+          "status": "stale",
+          "does": "Embeds one or several localized 32-bit messages and segments which parts of an image are watermarked, so mixed or partly edited images can be read.",
+          "good_at": "Spliced or composited images where only some regions carry a mark; falls back to CPU if no GPU.",
+          "weak_at": "Archived by Meta in August 2026, so no further fixes; the paper weights are non-commercial; needs the GitHub repo for helper code.",
+          "people_say": "No community threads read in this pass; the model card has no limitations section and the repo is now read-only, so expect to fork it if you depend on it.",
+          "links": {
+            "repo": "https://github.com/facebookresearch/watermark-anything",
+            "hf": "https://huggingface.co/facebook/watermark-anything",
+            "paper": "https://arxiv.org/abs/2411.07231"
+          },
+          "community_links": [
+            "https://github.com/facebookresearch/watermark-anything"
+          ]
+        },
+        {
+          "name": "Stable Signature",
+          "org": "Meta FAIR",
+          "kind": "neural-model",
+          "params": "n/a",
+          "footprint_gb": 8,
+          "runs_on": [
+            "nvidia"
+          ],
+          "licence": "CC-BY-NC (most code); MIT for the ldm and taming folders",
+          "released": "2023",
+          "status": "stale",
+          "does": "Fine-tunes a latent diffusion model's VAE decoder so every image it generates carries a fixed invisible watermark that a separate extractor reads back.",
+          "good_at": "Watermark is baked into the generator, so it adds no step after generation; statistical test for 'is this watermarked'.",
+          "weak_at": "Non-commercial licence; pinned to old PyTorch and Stable Diffusion versions; Diffusers integration marked work-in-progress; a more robust extractor costs image quality.",
+          "people_say": "The most-discussed issue is that messages do not decode correctly with the provided weights; many others ask how to fine-tune a decoder from Diffusers. The 8 GB footprint is my estimate for Stable Diffusion-class generation.",
+          "links": {
+            "repo": "https://github.com/facebookresearch/stable_signature"
+          },
+          "community_links": [
+            "https://github.com/facebookresearch/stable_signature/issues",
+            "https://github.com/facebookresearch/stable_signature/issues/29"
+          ]
+        },
+        {
+          "name": "IMATAG Stable Signature BZH detector and VAE decoders",
+          "org": "IMATAG",
+          "kind": "neural-model",
+          "params": "ResNet-18 backbone for the detector",
+          "footprint_gb": 0.5,
+          "runs_on": [
+            "cpu",
+            "nvidia"
+          ],
+          "licence": "MIT",
+          "released": "unknown",
+          "status": "maintained",
+          "does": "A ResNet-18 classifier that checks whether an image carries the specific watermark from IMATAG's SDXL-turbo demo, plus watermarked SDXL VAE decoders at several strengths.",
+          "good_at": "A small, runnable example of the Stable Signature idea on a modern SDXL pipeline.",
+          "weak_at": "Detects only that one demo watermark; exact p-values and tougher robustness need IMATAG's own API; the card admits occasional false positives.",
+          "people_say": "Low download counts; treat it as a demonstrator. The card says other keys, payloads and attack robustness require contacting the company.",
+          "links": {
+            "hf": "https://huggingface.co/imatag/stable-signature-bzh-detector-resnet18"
+          },
+          "community_links": [
+            "https://huggingface.co/imatag/stable-signature-bzh-detector-resnet18"
+          ]
+        },
+        {
+          "name": "invisible-watermark",
+          "org": "community (ShieldMnt)",
+          "kind": "classical-method",
+          "params": "n/a",
+          "footprint_gb": 0.1,
+          "runs_on": [
+            "cpu"
+          ],
+          "licence": "MIT",
+          "released": "unknown",
+          "status": "maintained",
+          "does": "Python library and CLI for blind watermarking with DWT-DCT, DWT-DCT-SVD and an optional RivaGAN neural encoder.",
+          "good_at": "Fast on CPU, no GPU or model download for the classic modes; survives JPEG, noise and brightness changes.",
+          "weak_at": "Not robust to resizing, rotation or crops that change aspect ratio; poor on screenshots and flat backgrounds; decoding is not guaranteed even without attacks.",
+          "people_say": "The README itself calls it still experimental. It is widely installed because some Stable Diffusion tooling used it as its built-in mark, which many users then strip.",
+          "links": {
+            "repo": "https://github.com/ShieldMnt/invisible-watermark"
+          },
+          "community_links": [
+            "https://github.com/ShieldMnt/invisible-watermark"
+          ]
+        },
+        {
+          "name": "Tree-Ring Watermarks",
+          "org": "University of Maryland (Wen et al.)",
+          "kind": "neural-model",
+          "params": "n/a",
+          "footprint_gb": 8,
+          "runs_on": [
+            "nvidia"
+          ],
+          "licence": "MIT",
+          "released": "2023-05",
+          "status": "stale",
+          "does": "Hides a key pattern in the Fourier space of the initial noise of a diffusion model, then detects it by inverting the image back to noise.",
+          "good_at": "No change to the diffusion pipeline and no fine-tuning; a different design from decoder-based marks.",
+          "weak_at": "Needs DDIM inversion, which breaks on newer diffusers versions; only works for images you generated yourself with the key.",
+          "people_say": "The README warns that newer diffusers may not work with the inversion code. No community threads read in this pass.",
+          "links": {
+            "repo": "https://github.com/YuxinWenRick/tree-ring-watermark",
+            "paper": "https://arxiv.org/abs/2305.20030"
+          },
+          "community_links": [
+            "https://github.com/YuxinWenRick/tree-ring-watermark"
+          ]
+        },
+        {
+          "name": "WmForger",
+          "org": "Meta FAIR",
+          "kind": "neural-model",
+          "params": "ConvNeXt-based preference model, size unknown",
+          "footprint_gb": 4,
+          "runs_on": [
+            "nvidia"
+          ],
+          "licence": "MIT (repository root licence; the subfolder does not restate it)",
+          "released": "2025-10",
+          "status": "maintained",
+          "does": "A black-box, one-shot method that uses an image preference model to forge or remove watermarks without knowing the watermarker.",
+          "good_at": "Red-teaming: shows how far a watermark can be attacked without access to its internals.",
+          "weak_at": "It is an attack tool; the README is unclear whether it removes or extracts marks.",
+          "people_say": "Users ask for clarification on the reported accuracies and on what the preference model's score means. It is the main reason to treat watermark detection as weak evidence.",
+          "links": {
+            "repo": "https://github.com/facebookresearch/videoseal/tree/main/wmforger"
+          },
+          "community_links": [
+            "https://github.com/facebookresearch/videoseal/issues/63",
+            "https://github.com/facebookresearch/videoseal/issues/68"
+          ]
+        }
+      ],
+      "watch": [
+        "github.com/adobe/trustmark",
+        "github.com/facebookresearch/videoseal",
+        "huggingface.co/imatag",
+        "huggingface.co/briaai (TrustMark weights)",
+        "arXiv cs.CR and cs.CV: watermark removal and forging attacks"
+      ],
+      "gap": "No open, widely trusted watermark detector that holds up against a determined adversary or against heavy re-encoding; no neutral third-party detector service for many vendors' marks. Closed schemes such as SynthID are excluded. I did not find Reddit or Hacker News threads in this pass; community voice is from issue trackers."
+    },
+    {
+      "name": "Image forgery localisation and tamper detection (TruFor, claim-photo and receipt edit detection)",
+      "does": "Produces a pixel map and an integrity score showing which regions of an image were spliced, copy-moved, inpainted or otherwise edited.",
+      "uses": [
+        "Screening insurance claim photos for edits",
+        "Flagging altered receipts, invoices and ID scans",
+        "Newsroom and OSINT image triage",
+        "Forensic research and benchmarking"
+      ],
+      "maturity": "early",
+      "state_of_play": "Academic localisers are plentiful and mostly run on a single consumer GPU, but practice is messier than the papers: many repos pin old TensorFlow or PyTorch, ship weights on Google Drive or Baidu, and carry non-commercial licences (TruFor, Noiseprint, ManTra-Net, the DocTamper data). TruFor is the usual starting point because it outputs a localisation map, a reliability map and an overall score; newer MIT or Apache options include IML-ViT, Mesorch, SAFIRE and FOCAL, and CAT-Net relaxed its licence in August 2026. Libraries such as PhotoHolmes and IMDLBenCo unify several methods. For claim photos and receipts, practitioners still lean on classical checks (metadata, error level analysis, JPEG ghosts, copy-move matching) because learned localisers generalise poorly to new editing tools and AI inpainting. There is no vetted open model specifically for receipts.",
+      "entries": [
+        {
+          "name": "TruFor",
+          "org": "GRIP-UNINA (University of Naples)",
+          "kind": "neural-model",
+          "params": "unknown",
+          "footprint_gb": 2,
+          "runs_on": [
+            "nvidia",
+            "cpu",
+            "apple"
+          ],
+          "licence": "non-commercial (informational and nonprofit use only)",
+          "released": "2023-06",
+          "status": "maintained",
+          "does": "Fuses RGB features with a learned camera-noise fingerprint (Noiseprint++) in a transformer to output a localisation map, a reliability map and an image-level integrity score.",
+          "good_at": "Handles both classic cheapfakes and some deep-learning edits; the reliability map warns where its own answer is shaky.",
+          "weak_at": "Non-commercial licence, so not usable in a claims product; training code for Noiseprint++ still missing; open reports that published localisation numbers cannot be reproduced.",
+          "people_say": "The issue tracker is dominated by questions about training Noiseprint++, a batch-processing failure, a licence-clarification request for the weights, and reproduction of reported results. A community port runs the Noiseprint++ part on Apple Core ML with about 1 GB peak on a 4-megapixel image, taking more than ten seconds per image on an M4. The 2 GB footprint is my estimate.",
+          "links": {
+            "repo": "https://github.com/grip-unina/TruFor",
+            "hf": "https://huggingface.co/alastorid/TruFor-DnCNN-CoreML-FP16"
+          },
+          "community_links": [
+            "https://github.com/grip-unina/TruFor/issues",
+            "https://github.com/grip-unina/TruFor/issues/36",
+            "https://github.com/grip-unina/TruFor/issues/32"
+          ]
+        },
+        {
+          "name": "Noiseprint",
+          "org": "GRIP-UNINA",
+          "kind": "neural-model",
+          "params": "unknown",
+          "footprint_gb": 2,
+          "runs_on": [
+            "nvidia",
+            "cpu"
+          ],
+          "licence": "non-commercial (informational and nonprofit use only)",
+          "released": "2019",
+          "status": "superseded",
+          "does": "A CNN that extracts a camera-model fingerprint residue from an image; inconsistencies in that residue reveal spliced regions.",
+          "good_at": "Camera-source consistency analysis without needing example forgeries.",
+          "weak_at": "Written for TensorFlow 1.2 and CUDA 8, so hard to run today; non-commercial; superseded by Noiseprint++ inside TruFor.",
+          "people_say": "Issue tracker is quiet and the stack is old; most people now use the Noiseprint++ inside TruFor instead.",
+          "links": {
+            "repo": "https://github.com/grip-unina/noiseprint"
+          },
+          "community_links": [
+            "https://github.com/grip-unina/noiseprint"
+          ]
+        },
+        {
+          "name": "CAT-Net (v1 and v2)",
+          "org": "Myung-Joon Kwon et al.",
+          "kind": "neural-model",
+          "params": "unknown",
+          "footprint_gb": 4,
+          "runs_on": [
+            "nvidia"
+          ],
+          "licence": "Apache-2.0 (code); CC-BY-4.0 (weights and datasets, relaxed August 2026)",
+          "released": "2021",
+          "status": "maintained",
+          "does": "Detects and localises manipulated regions by combining RGB with JPEG compression-artifact (DCT) features; v2 covers general forgery types, v1 splicing only.",
+          "good_at": "Spliced or double-compressed JPEGs; now has an open-commercial-friendly licence.",
+          "weak_at": "Relies on JPEG artifacts, so recompression or screenshots reduce its signal; documented setup is for Python 3.6 and PyTorch 1.1; weights on Google Drive and Baidu.",
+          "people_say": "44 open issues on the repo; the author has moved on to SAFIRE. The 4 GB footprint is my estimate.",
+          "links": {
+            "repo": "https://github.com/mjkwon2021/CAT-Net"
+          },
+          "community_links": [
+            "https://github.com/mjkwon2021/CAT-Net"
+          ]
+        },
+        {
+          "name": "IML-ViT",
+          "org": "SunnyHaze (Ma et al.)",
+          "kind": "neural-model",
+          "params": "ViT-based, size unknown",
+          "footprint_gb": 6,
+          "runs_on": [
+            "nvidia"
+          ],
+          "licence": "MIT",
+          "released": "2023-12",
+          "status": "maintained",
+          "does": "A plain Vision Transformer adapted for image manipulation detection and localisation, with high-resolution input and edge supervision.",
+          "good_at": "Permissive licence and released checkpoints; trained on public forgery datasets.",
+          "weak_at": "Training needs a 48 GB GPU in the README; inference documented on an old CUDA 11.7 stack; weights on Google Drive and Baidu.",
+          "people_say": "It is the usual MIT-licensed starting point and is now a baseline inside IMDLBenCo. The footprint is my estimate for inference.",
+          "links": {
+            "repo": "https://github.com/SunnyHaze/IML-ViT"
+          },
+          "community_links": [
+            "https://github.com/SunnyHaze/IML-ViT"
+          ]
+        },
+        {
+          "name": "Mesorch",
+          "org": "SCU-ZJZ group (IMDLBenCo authors)",
+          "kind": "neural-model",
+          "params": "unknown",
+          "footprint_gb": 4,
+          "runs_on": [
+            "nvidia"
+          ],
+          "licence": "MIT",
+          "released": "2025",
+          "status": "maintained",
+          "does": "A localiser that mixes micro and macro views of an image (AAAI 2025), built on the IMDLBenCo codebase with a Segformer encoder.",
+          "good_at": "Recent academic method with MIT licence and two released checkpoints.",
+          "weak_at": "Small repo, few users; checkpoints from Google Drive and Baidu; training needs extra Segformer weights.",
+          "people_say": "Very little community discussion yet (two open issues). The footprint is my estimate.",
+          "links": {
+            "repo": "https://github.com/scu-zjz/Mesorch"
+          },
+          "community_links": [
+            "https://github.com/scu-zjz/Mesorch"
+          ]
+        },
+        {
+          "name": "SAFIRE",
+          "org": "Myung-Joon Kwon et al.",
+          "kind": "neural-model",
+          "params": "SAM-based, size unknown",
+          "footprint_gb": 8,
+          "runs_on": [
+            "nvidia"
+          ],
+          "licence": "Apache-2.0 (code); CC-BY-4.0 (weights and dataset, relaxed August 2026)",
+          "released": "2024-12",
+          "status": "maintained",
+          "does": "A Segment-Anything-style forgery localiser that learns to separate regions by source image, handling multi-source forgeries (AAAI 2025).",
+          "good_at": "Pieces edited in from several different source images; licence now allows commercial use with attribution.",
+          "weak_at": "SAM-class model, heavier than CNN localisers; checkpoint on Google Drive; the README does not state size.",
+          "people_say": "Small but growing; 12 open issues. Footprint is my estimate.",
+          "links": {
+            "repo": "https://github.com/mjkwon2021/SAFIRE",
+            "paper": "https://arxiv.org/abs/2412.08197"
+          },
+          "community_links": [
+            "https://github.com/mjkwon2021/SAFIRE"
+          ]
+        },
+        {
+          "name": "FOCAL",
+          "org": "HighwayWu",
+          "kind": "neural-model",
+          "params": "unknown",
+          "footprint_gb": 4,
+          "runs_on": [
+            "nvidia"
+          ],
+          "licence": "MIT",
+          "released": "2025",
+          "status": "maintained",
+          "does": "Classifies pixels as forged or pristine using contrastive learning and unsupervised clustering at test time; features can also be bolted onto other localisers.",
+          "good_at": "Cross-dataset generalisation is the stated goal; MIT licence with pretrained weights.",
+          "weak_at": "Old pinned dependencies (torch 1.9); weights on Google Drive; test datasets are research-use only.",
+          "people_say": "Low-traffic repo with 3 open issues; no community threads found. Footprint is my estimate.",
+          "links": {
+            "repo": "https://github.com/HighwayWu/FOCAL"
+          },
+          "community_links": [
+            "https://github.com/HighwayWu/FOCAL"
+          ]
+        },
+        {
+          "name": "MVSS-Net",
+          "org": "dong03 (Dong et al.)",
+          "kind": "neural-model",
+          "params": "unknown",
+          "footprint_gb": 3,
+          "runs_on": [
+            "nvidia"
+          ],
+          "licence": "not stated in the repository",
+          "released": "2021",
+          "status": "stale",
+          "does": "Multi-view, multi-scale supervised network combining noise and edge views for manipulation localisation (ICCV 2021, with a later MVSS-Net++).",
+          "good_at": "Lightweight compared with transformer localisers; pretrained variants provided.",
+          "weak_at": "No licence stated; setup is Python 3.6 with NVIDIA Apex; weights on Baidu and Google Drive.",
+          "people_say": "Widely cited baseline, but 24 issues and an old stack make it awkward to run now.",
+          "links": {
+            "repo": "https://github.com/dong03/MVSS-Net"
+          },
+          "community_links": [
+            "https://github.com/dong03/MVSS-Net"
+          ]
+        },
+        {
+          "name": "ManTra-Net",
+          "org": "Yue Wu et al. (USC ISI)",
+          "kind": "neural-model",
+          "params": "unknown",
+          "footprint_gb": 3,
+          "runs_on": [
+            "nvidia",
+            "cpu"
+          ],
+          "licence": "non-commercial (commercial use needs a paid licence)",
+          "released": "2019",
+          "status": "stale",
+          "does": "A single fully-convolutional network that localises copy-move, splicing, removal and enhancement edits at any image size.",
+          "good_at": "Historically popular, works on arbitrary image sizes, inference code and a pretrained model are available.",
+          "weak_at": "Keras 2.2 and TensorFlow 1.8 only; training code not released; the released model differs from the paper's description; non-commercial.",
+          "people_say": "Frequently used as a demo and baseline, though people complain about the ancient TensorFlow requirement.",
+          "links": {
+            "repo": "https://github.com/ISICV/ManTraNet"
+          },
+          "community_links": [
+            "https://github.com/ISICV/ManTraNet"
+          ]
+        },
+        {
+          "name": "PSCC-Net",
+          "org": "proteus1991 (Liu et al.)",
+          "kind": "neural-model",
+          "params": "unknown",
+          "footprint_gb": 3,
+          "runs_on": [
+            "nvidia"
+          ],
+          "licence": "MIT",
+          "released": "2022",
+          "status": "stale",
+          "does": "Progressive spatio-channel correlation network that predicts manipulation masks coarse to fine (IEEE TCSVT).",
+          "good_at": "MIT licence and a synthetic-training recipe for creating training data.",
+          "weak_at": "Only 9 commits and 9 open issues; the training dataset sits on Baidu; weights are in a repo folder.",
+          "people_say": "Mentioned mainly as an academic baseline; no active user community seen.",
+          "links": {
+            "repo": "https://github.com/proteus1991/PSCC-Net"
+          },
+          "community_links": [
+            "https://github.com/proteus1991/PSCC-Net"
+          ]
+        },
+        {
+          "name": "IMDLBenCo",
+          "org": "SCU-ZJZ group",
+          "kind": "library",
+          "params": "n/a",
+          "footprint_gb": null,
+          "runs_on": [
+            "nvidia",
+            "cpu"
+          ],
+          "licence": "CC-BY-4.0",
+          "released": "2024",
+          "status": "active",
+          "does": "A modular benchmark and training codebase for image manipulation detection and localisation, installable from PyPI, with several models and released checkpoints.",
+          "good_at": "Comparing localisers on the same footing and building new ones from reusable parts.",
+          "weak_at": "Its CAT-Net protocol differs from the original; an earlier version had a bug in image-level metrics, so use the latest release.",
+          "people_say": "Maintainers promise long-term upkeep; a growing number of third-party papers build on it.",
+          "links": {
+            "repo": "https://github.com/scu-zjz/IMDLBenCo"
+          },
+          "community_links": [
+            "https://github.com/scu-zjz/IMDLBenCo"
+          ]
+        },
+        {
+          "name": "PhotoHolmes",
+          "org": "PhotoHolmes team",
+          "kind": "library",
+          "params": "n/a",
+          "footprint_gb": null,
+          "runs_on": [
+            "cpu",
+            "nvidia",
+            "apple"
+          ],
+          "licence": "Apache-2.0 base; individual methods such as TruFor add non-commercial limits",
+          "released": "unknown",
+          "status": "maintained",
+          "does": "An open-source Python library for running and benchmarking several forgery-detection methods behind one interface.",
+          "good_at": "Trying multiple methods side by side from one CLI or API.",
+          "weak_at": "Young project with few commits and no PyPI release yet; the licence depends on which method you use; MPS can give different outputs than CPU or CUDA.",
+          "people_say": "Small repo (54 stars at reading); the README is upfront that licences change with the method.",
+          "links": {
+            "repo": "https://github.com/photoholmes/photoholmes"
+          },
+          "community_links": [
+            "https://github.com/photoholmes/photoholmes"
+          ]
+        },
+        {
+          "name": "Sherloq",
+          "org": "Guido Bartoli (community)",
+          "kind": "tool-app",
+          "params": "n/a",
+          "footprint_gb": 0.5,
+          "runs_on": [
+            "cpu"
+          ],
+          "licence": "GPL-3.0",
+          "released": "unknown",
+          "status": "maintained",
+          "does": "A Qt desktop toolkit of classical forensic views: error level analysis, noise separation, PRNU camera fingerprinting, copy-move clone detection, JPEG ghost maps and more.",
+          "good_at": "Letting an analyst explore an image by hand with well-known methods and no model downloads.",
+          "weak_at": "Not an automatic verdict tool and the author warns of bugs and missing features; needs an analyst to read the views.",
+          "people_say": "Popular (about 3.3k stars) as the open desktop alternative to web-based ELA sites; users treat it as a research aid.",
+          "links": {
+            "repo": "https://github.com/GuidoBartoli/sherloq"
+          },
+          "community_links": [
+            "https://github.com/GuidoBartoli/sherloq"
+          ]
+        },
+        {
+          "name": "Error level analysis, JPEG ghosts and copy-move matching",
+          "org": "community (classic digital forensics)",
+          "kind": "classical-method",
+          "params": "n/a",
+          "footprint_gb": 0.1,
+          "runs_on": [
+            "cpu",
+            "browser"
+          ],
+          "licence": "n/a (methods; reference implementations such as Sherloq are GPL-3.0)",
+          "released": "unknown",
+          "status": "maintained",
+          "does": "Re-compress or compare an image to expose regions with different compression history, and match repeated keypoints to find cloned patches.",
+          "good_at": "Fast, explainable first look for receipts, screenshots and claim photos; works anywhere with OpenCV.",
+          "weak_at": "Easily misread; recompressed, resized or screenshot images wash out the signal; blind to AI inpainting that preserves statistics.",
+          "people_say": "Practitioners repeatedly warn that ELA only produces a hint that needs human interpretation and that false alarms are common on text and sharp edges.",
+          "links": {
+            "repo": "https://github.com/GuidoBartoli/sherloq"
+          },
+          "community_links": [
+            "https://github.com/GuidoBartoli/sherloq"
+          ]
+        },
+        {
+          "name": "DocTamper (DTD)",
+          "org": "qcf-568 (Qu et al.)",
+          "kind": "neural-model",
+          "params": "unknown",
+          "footprint_gb": 4,
+          "runs_on": [
+            "nvidia"
+          ],
+          "licence": "non-commercial; dataset restricted to universities and research institutes",
+          "released": "2023",
+          "status": "maintained",
+          "does": "Detects tampered text in document images (CVPR 2023) with a released large dataset and a detector tuned to compression artifacts in documents.",
+          "good_at": "The closest open research match to receipt and invoice text edits.",
+          "weak_at": "Dataset access needs an academic application; training code only on request; does not cover AI-generated text edits.",
+          "people_say": "No community threads read; the access conditions mean most commercial claims work needs its own data. Footprint is my estimate.",
+          "links": {
+            "repo": "https://github.com/qcf-568/DocTamper"
+          },
+          "community_links": [
+            "https://github.com/qcf-568/DocTamper"
+          ]
+        },
+        {
+          "name": "ElNeMeR Receipt-Forgery-Detector (ONNX)",
+          "org": "elnemer7 (individual publisher)",
+          "kind": "neural-model",
+          "params": "unknown",
+          "footprint_gb": null,
+          "runs_on": [
+            "cpu"
+          ],
+          "licence": "MIT",
+          "released": "unknown",
+          "status": "maintained",
+          "does": "An ONNX classifier that takes about 16 forensic signals (ELA spikes near amounts, copy-move cloning, font kerning, chroma subsampling breaks) and labels a payment screenshot or document as authentic or forged.",
+          "good_at": "It is one of the few Hub models aimed squarely at receipt and payment-screenshot edits.",
+          "weak_at": "No published training data, accuracy or evaluation; the card calls itself 'official' without evidence; tiny adoption.",
+          "people_say": "Unverified. Treat as a lead to test yourself, not a validated detector; the same publisher posts many similar 'tamper' ONNX models.",
+          "links": {
+            "hf": "https://huggingface.co/elnemer7/ElNeMeR-Receipt-Forgery-Detector-ONNX"
+          },
+          "community_links": [
+            "https://huggingface.co/elnemer7/ElNeMeR-Receipt-Forgery-Detector-ONNX"
+          ]
+        }
+      ],
+      "watch": [
+        "github.com/grip-unina",
+        "github.com/scu-zjz (IMDLBenCo, Mesorch)",
+        "github.com/mjkwon2021",
+        "arXiv cs.CV: image forgery localization",
+        "huggingface.co/models?search=forgery (mostly low-quality uploads)"
+      ],
+      "gap": "No validated open model for claim photos or receipts with published evaluation; licences on the best localisers are often non-commercial; most methods break on AI inpainting and on screenshots or heavy recompression. I did not find Reddit or Hacker News threads in this pass because web search was unavailable; community voice is from GitHub issue lists."
+    },
+    {
+      "name": "CAPTCHA and visual-challenge solving (threat model beside bot defence)",
+      "does": "Models and tools that read, click or drag their way through text, image-grid, slider and audio challenges, studied here as the threat that bot defences must plan for.",
+      "uses": [
+        "Red-teaming your own sign-up or login CAPTCHA to see how weak it is",
+        "Testing accessibility fallbacks and audio challenges",
+        "Choosing between image CAPTCHAs and proof-of-work or behavioural defences",
+        "Legitimate automation of your own legacy forms"
+      ],
+      "maturity": "moving-fast",
+      "state_of_play": "Classic text CAPTCHAs are solved by small OCR models: fine-tuned TrOCR checkpoints, CRNNs and the popular ddddocr library run on CPU through ONNX. Image-grid and click challenges are now handled by open vision-language models; the CaptchaKraken family fine-tunes small Qwen3.5 models (0.8B to 9B) that run locally through llama.cpp. A 2024 paper reported that YOLO-style models could pass Google's reCAPTCHAv2 image challenges and that the system leans heavily on cookies and browser history. Defenders have moved toward proof-of-work and behavioural checks (Cap, ALTCHA, Anubis), and away from pure image puzzles. This is a dual-use area: I list only openly published tools and describe what they are, without setup recipes.",
+      "entries": [
+        {
+          "name": "ddddocr",
+          "org": "community (sml2h3 and kerlomz)",
+          "kind": "library",
+          "params": "small ONNX models",
+          "footprint_gb": 0.5,
+          "runs_on": [
+            "cpu",
+            "nvidia"
+          ],
+          "licence": "MIT",
+          "released": "unknown",
+          "status": "active",
+          "does": "Offline Python library for general CAPTCHA recognition: text OCR, object detection for click targets, and slider-gap matching, with a FastAPI server and custom-model support.",
+          "good_at": "Plain-text and simple-distortion CAPTCHAs; tiny, CPU-only, runs on Windows, Linux and macOS; large user base (about 15k stars).",
+          "weak_at": "Struggles with complex or semantic challenges, rare characters, decoy sliders and maths puzzles; dependency conflicts with newer Python and numpy.",
+          "people_say": "Issues are full of install and version-compat errors, requests for newer Python support, and reports that custom models trained with its trainer return empty strings. Users also ask about challenges that even humans find hard.",
+          "links": {
+            "repo": "https://github.com/sml2h3/ddddocr"
+          },
+          "community_links": [
+            "https://github.com/sml2h3/ddddocr/issues",
+            "https://github.com/sml2h3/ddddocr/issues/289",
+            "https://github.com/sml2h3/ddddocr/issues/303"
+          ]
+        },
+        {
+          "name": "anuashok/ocr-captcha-v3 (TrOCR fine-tune)",
+          "org": "anuashok",
+          "kind": "neural-model",
+          "params": "0.3B",
+          "footprint_gb": 1.5,
+          "runs_on": [
+            "cpu",
+            "nvidia"
+          ],
+          "licence": "Apache-2.0",
+          "released": "unknown",
+          "status": "maintained",
+          "does": "A TrOCR-base-printed model fine-tuned to read one style of text CAPTCHA.",
+          "good_at": "Easy to load with Transformers; the most downloaded CAPTCHA model on the Hub.",
+          "weak_at": "Specialised to the style shown on its card; no stated behaviour on other styles; F32 weights.",
+          "people_say": "Widely reused in tutorials and demo Spaces; its popularity is a reminder that simple distorted-text CAPTCHAs are no longer a barrier.",
+          "links": {
+            "hf": "https://huggingface.co/anuashok/ocr-captcha-v3"
+          },
+          "community_links": [
+            "https://huggingface.co/anuashok/ocr-captcha-v3"
+          ]
+        },
+        {
+          "name": "trocr-base-printed_captcha_ocr",
+          "org": "DunnBC22",
+          "kind": "neural-model",
+          "params": "about 0.3B (TrOCR-base)",
+          "footprint_gb": 1.5,
+          "runs_on": [
+            "cpu",
+            "nvidia"
+          ],
+          "licence": "MIT",
+          "released": "unknown",
+          "status": "maintained",
+          "does": "TrOCR-base-printed fine-tuned on a Kaggle text-CAPTCHA dataset.",
+          "good_at": "Reading that dataset's style; an example of how cheap fine-tuning is.",
+          "weak_at": "The author calls it a demonstration; the training data has its own licence terms.",
+          "people_say": "Used mostly as a tutorial starting point; no notable threads.",
+          "links": {
+            "hf": "https://huggingface.co/DunnBC22/trocr-base-printed_captcha_ocr"
+          },
+          "community_links": [
+            "https://huggingface.co/DunnBC22/trocr-base-printed_captcha_ocr"
+          ]
+        },
+        {
+          "name": "CaptchaKraken v1.2",
+          "org": "CaptchaKraken (individual developer)",
+          "kind": "neural-model",
+          "params": "9B",
+          "footprint_gb": 7,
+          "runs_on": [
+            "nvidia",
+            "apple",
+            "cpu"
+          ],
+          "licence": "LGPL-3.0-only",
+          "released": "2026",
+          "status": "active",
+          "does": "A Qwen3.5-9B vision-language model with a merged adapter, shipped as GGUF for Ollama and llama.cpp, covering dozens of puzzle types across ten vendors including animated and typed-text challenges.",
+          "good_at": "Runs locally from a 5.6 GB Q4_K_M file plus a 0.9 GB vision projector; wide vendor coverage in one model.",
+          "weak_at": "GGUF builds lose some accuracy versus vLLM, mostly on grid and path puzzles; Ollama's default small context is too short for animated challenges; thinking mode must be off.",
+          "people_say": "The card is candid that the overall score is a graded measure, not a percentage solved, and that the quantised version is a little worse. It says nothing about legal use.",
+          "links": {
+            "hf": "https://huggingface.co/CaptchaKraken/CaptchaKraken-v1.2-GGUF"
+          },
+          "community_links": [
+            "https://huggingface.co/CaptchaKraken/CaptchaKraken-v1.2-GGUF",
+            "https://huggingface.co/CaptchaKraken"
+          ]
+        },
+        {
+          "name": "CaptchaKraken v2 (Sunlight 0.8B, Twilight 2B, Midnight 4B)",
+          "org": "CaptchaKraken (individual developer)",
+          "kind": "neural-model",
+          "params": "0.8B to 4B",
+          "footprint_gb": 1,
+          "runs_on": [
+            "cpu",
+            "nvidia",
+            "apple"
+          ],
+          "licence": "LGPL-3.0 (stated on the Sunlight card; assumed the same for siblings)",
+          "released": "2026",
+          "status": "active",
+          "does": "Smaller Qwen3.5-based captcha models plus separate 'pointer' heads for click, drag, slider, press-and-hold and grid challenges across many vendors.",
+          "good_at": "The 0.8B Q4_K_M file is about 0.5 GB with a 0.2 GB vision encoder and runs on CPU in a second or two per board.",
+          "weak_at": "GGUF alone is not enough: the pointer heads are separate and need a matching client version; some vendors (for example Yandex SmartCaptcha) are not solved at all, and mobile and animated puzzles are weaker.",
+          "people_say": "The author reports honest per-vendor failures on the card and says its accuracy table was carried over from the previous build rather than re-run.",
+          "links": {
+            "hf": "https://huggingface.co/CaptchaKraken/SunlightV2-0.8B-GGUF"
+          },
+          "community_links": [
+            "https://huggingface.co/CaptchaKraken/SunlightV2-0.8B-GGUF",
+            "https://huggingface.co/CaptchaKraken"
+          ]
+        },
+        {
+          "name": "CaptchaMind-7B",
+          "org": "ATH-MaaS",
+          "kind": "neural-model",
+          "params": "8B (listed; name says 7B)",
+          "footprint_gb": 6,
+          "runs_on": [
+            "nvidia",
+            "apple",
+            "cpu"
+          ],
+          "licence": "Apache-2.0",
+          "released": "unknown",
+          "status": "maintained",
+          "does": "A Hub-hosted vision-language model for CAPTCHA tasks with a community GGUF quantisation from mradermacher; the card is empty.",
+          "good_at": "Permissive licence; quantised builds fit a 16 GB machine.",
+          "weak_at": "No documentation, challenge types or evaluation; the base model is not named on the card.",
+          "people_say": "Modest downloads. Treat the 6 GB footprint as my estimate for a Q4 GGUF.",
+          "links": {
+            "hf": "https://huggingface.co/ATH-MaaS/CaptchaMind-7B"
+          },
+          "community_links": [
+            "https://huggingface.co/ATH-MaaS/CaptchaMind-7B"
+          ]
+        },
+        {
+          "name": "hcaptcha-challenger",
+          "org": "community (QIN2DIM)",
+          "kind": "library",
+          "params": "ONNX ResNet/YOLOv8/ViT plus an optional multimodal LLM",
+          "footprint_gb": 2,
+          "runs_on": [
+            "cpu",
+            "nvidia"
+          ],
+          "licence": "GPL-3.0",
+          "released": "unknown",
+          "status": "active",
+          "does": "A Playwright-based open-source project that tackles hCaptcha with a mix of local ONNX models for several challenge types and an agentic multimodal-LLM workflow for others.",
+          "good_at": "Shows the whole pipeline of a modern 'AI vs AI' solver in one repo.",
+          "weak_at": "The README does not say whether the LLM stage is local or a cloud API; chasing a moving target; GPL licence.",
+          "people_say": "About 2.6k stars with 42 open issues. Its existence is the standard cited example when people argue image CAPTCHAs are obsolete.",
+          "links": {
+            "repo": "https://github.com/QIN2DIM/hcaptcha-challenger"
+          },
+          "community_links": [
+            "https://github.com/QIN2DIM/hcaptcha-challenger"
+          ]
+        },
+        {
+          "name": "Buster",
+          "org": "Armin Sebastian",
+          "kind": "tool-app",
+          "params": "n/a",
+          "footprint_gb": null,
+          "runs_on": [
+            "browser"
+          ],
+          "licence": "GPL-3.0",
+          "released": "2018",
+          "status": "active",
+          "does": "A free browser extension that completes reCAPTCHA audio challenges using speech recognition, with an optional desktop helper that simulates user interaction.",
+          "good_at": "Built as an accessibility aid for people who cannot do the visual challenge; works on Chrome, Edge, Firefox and Opera.",
+          "weak_at": "The README does not say which speech engine is used or whether it is local; depends on the challenge type still being offered.",
+          "people_say": "About 9.4k stars and 52 open issues. Its popularity is evidence that audio fallbacks are as exposed as image grids.",
+          "links": {
+            "repo": "https://github.com/dessant/buster"
+          },
+          "community_links": [
+            "https://github.com/dessant/buster"
+          ]
+        },
+        {
+          "name": "mage-captcha-solver",
+          "org": "kirmorozov",
+          "kind": "neural-model",
+          "params": "small TF-Keras CNN",
+          "footprint_gb": 0.3,
+          "runs_on": [
+            "cpu"
+          ],
+          "licence": "Apache-2.0",
+          "released": "unknown",
+          "status": "maintained",
+          "does": "A Keras model that reads the default 200x50 Magento / Adobe Commerce text CAPTCHA.",
+          "good_at": "Illustrates how a store-default CAPTCHA falls to a small model trained on tens of thousands of samples.",
+          "weak_at": "Only that one default image style; card says it is meant to assist testing.",
+          "people_say": "Low downloads, but a useful warning for shop owners using stock Magento CAPTCHAs.",
+          "links": {
+            "hf": "https://huggingface.co/kirmorozov/mage-captcha-solver"
+          },
+          "community_links": [
+            "https://huggingface.co/kirmorozov/mage-captcha-solver"
+          ]
+        },
+        {
+          "name": "rwitz lfm3-vl-2b-recaptcha",
+          "org": "rwitz",
+          "kind": "neural-model",
+          "params": "2B",
+          "footprint_gb": 2.5,
+          "runs_on": [
+            "cpu",
+            "nvidia",
+            "apple"
+          ],
+          "licence": "not stated",
+          "released": "unknown",
+          "status": "maintained",
+          "does": "A 2B vision-language model fine-tune with a Q8 GGUF (1.85 GB) whose name indicates reCAPTCHA solving; no model card.",
+          "good_at": "Small enough to run on a laptop through llama.cpp, LM Studio or Ollama.",
+          "weak_at": "No card, licence, base model or evaluation.",
+          "people_say": "A handful of downloads; shows that anyone can LoRA a small VLM on challenge screenshots.",
+          "links": {
+            "hf": "https://huggingface.co/rwitz/lfm3-vl-2b-recaptcha-gguf-q8"
+          },
+          "community_links": [
+            "https://huggingface.co/rwitz/lfm3-vl-2b-recaptcha-gguf-q8"
+          ]
+        },
+        {
+          "name": "Cap",
+          "org": "tiagozip",
+          "kind": "library",
+          "params": "n/a",
+          "footprint_gb": 0.1,
+          "runs_on": [
+            "cpu",
+            "browser"
+          ],
+          "licence": "Apache-2.0",
+          "released": "unknown",
+          "status": "active",
+          "does": "A self-hosted CAPTCHA alternative that makes the visitor's browser do proof-of-work (GPU-resistant) with optional instrumentation checks aimed at bots and autonomous AI agents.",
+          "good_at": "No image puzzles to solve; deploys with Docker or on edge workers; says bunny.net and AdGuard use it.",
+          "weak_at": "Proof-of-work slows bots but does not tell humans from bots; instrumentation checks are an arms race.",
+          "people_say": "About 8.6k stars and few open issues; a popular self-hosted choice for people leaving Google reCAPTCHA.",
+          "links": {
+            "repo": "https://github.com/tiagozip/cap"
+          },
+          "community_links": [
+            "https://github.com/tiagozip/cap"
+          ]
+        },
+        {
+          "name": "ALTCHA",
+          "org": "ALTCHA (community)",
+          "kind": "library",
+          "params": "n/a",
+          "footprint_gb": 0.1,
+          "runs_on": [
+            "cpu",
+            "browser"
+          ],
+          "licence": "MIT",
+          "released": "unknown",
+          "status": "active",
+          "does": "A self-hosted web-component CAPTCHA that uses background proof-of-work in the browser (PBKDF2 or memory-hard options), with server libraries in many languages.",
+          "good_at": "Cookie-free and fingerprint-free; accessibility-conscious; version 3 is current.",
+          "weak_at": "An image or audio code fallback needs the separate Sentinel product or a custom server.",
+          "people_say": "About 2.9k stars; the README stresses privacy and WCAG compliance as the selling points.",
+          "links": {
+            "repo": "https://github.com/altcha-org/altcha"
+          },
+          "community_links": [
+            "https://github.com/altcha-org/altcha"
+          ]
+        },
+        {
+          "name": "Anubis",
+          "org": "TecharoHQ",
+          "kind": "tool-app",
+          "params": "n/a",
+          "footprint_gb": 0.2,
+          "runs_on": [
+            "cpu"
+          ],
+          "licence": "MIT",
+          "released": "unknown",
+          "status": "active",
+          "does": "A Go reverse-proxy web firewall that challenges incoming requests to throttle AI scrapers, with a policy file for allowing known good bots.",
+          "good_at": "Protects small self-hosted sites from scraper floods without a third-party CAPTCHA.",
+          "weak_at": "The README calls it a 'bit of a nuclear response'; can block smaller scrapers and legitimate bots.",
+          "people_say": "About 24.6k stars and over 300 open issues, so very widely deployed and busy.",
+          "links": {
+            "repo": "https://github.com/TecharoHQ/anubis"
+          },
+          "community_links": [
+            "https://github.com/TecharoHQ/anubis"
+          ]
+        }
+      ],
+      "watch": [
+        "huggingface.co/CaptchaKraken",
+        "github.com/sml2h3/ddddocr",
+        "github.com/QIN2DIM/hcaptcha-challenger",
+        "arXiv cs.CR: CAPTCHA breaking (for example 2409.08831)",
+        "github.com/TecharoHQ/anubis, tiagozip/cap, altcha-org/altcha (defence side)"
+      ],
+      "gap": "There is no open, independent measure of how well current defences hold up against local VLM solvers; claims come from the tool authors. Not covered: commercial solving services (cloud), which are out of scope. I did not find Reddit or Hacker News threads in this pass because web search was unavailable; community voice is from issue trackers."
+    }
+  ],
+  "new_categories": [
+    {
+      "name": "Watermark removal, forging and robustness attacks",
+      "family": "Security & ops",
+      "why": "WmForger and similar attacks decide whether any watermark detector is trustworthy; the catalog has detectors but not the red-team side.",
+      "examples": [
+        "WmForger (Meta)",
+        "removal attacks described in the literature",
+        "regeneration and diffusion-purification attacks"
+      ]
+    },
+    {
+      "name": "Steganalysis and hidden-data detection in media",
+      "family": "Security & ops",
+      "why": "Adjacent to watermark detection: finds hidden payloads in images and audio; uses classic statistical methods and small CNNs. Not researched in this pass.",
+      "examples": [
+        "zsteg",
+        "StegExpose",
+        "SRNet-style detectors"
+      ]
+    },
+    {
+      "name": "Camera fingerprint and source camera identification (PRNU, Noiseprint)",
+      "family": "Security & ops",
+      "why": "Used to tie an image to a device or detect inconsistent origin; shares code with tamper localisers and has its own methods.",
+      "examples": [
+        "Noiseprint",
+        "PRNU extractors in Sherloq"
+      ]
+    },
+    {
+      "name": "Document and ID tamper detection",
+      "family": "Security & ops",
+      "why": "Receipts, invoices, ID scans and cheques have their own tamper models and datasets, distinct from general image forgery localisation.",
+      "examples": [
+        "DocTamper (DTD)",
+        "ElNeMeR document-tamper ONNX models (unverified)"
+      ]
+    },
+    {
+      "name": "Proof-of-work and behavioural bot-gating (CAPTCHA alternatives)",
+      "family": "Security & ops",
+      "why": "The defence side of CAPTCHA solving: self-hosted gates that no longer rely on image puzzles.",
+      "examples": [
+        "Cap",
+        "ALTCHA",
+        "Anubis"
+      ]
+    },
+    {
+      "name": "Capture-side provenance on phones and cameras",
+      "family": "Security & ops",
+      "why": "Signing at the point of capture is different from verifying afterwards and has its own open apps.",
+      "examples": [
+        "ProofMode",
+        "C2PA-enabled camera apps"
+      ]
+    }
+  ]
+}

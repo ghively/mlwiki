@@ -1,0 +1,1475 @@
+{
+ "chunk": "new-app-level-uses",
+ "family": "How people use them (app-level categories)",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Meeting transcription and notes apps (diarization plus ASR plus summary, including LFM2-Transcript-style models)",
+   "does": "Turns a recorded or live meeting into a speaker-labelled transcript and then a summary with action items, by chaining a speech recogniser, a diarizer and a small language model, or by using one end-to-end model.",
+   "uses": [
+    "Local replacement for cloud note takers such as Otter or Granola",
+    "Interview transcripts for researchers and journalists",
+    "Sales-call and board-meeting notes where audio must not leave the machine",
+    "Action-item extraction from a transcript"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The usual local recipe is Whisper or Parakeet for text, pyannote or a Sortformer-family model for who-spoke-when, then a small LLM for the summary; many open desktop apps now wrap exactly that. The newest shift is single-pass models that emit speaker, timestamp and text together (VibeVoice-ASR, MOSS-Transcribe-Diarize) and summary models trained only for meeting transcripts (Liquid's LFM2-2.6B-Transcript, a 2.6B model that Liquid says needs under 3 GB of RAM). Diarization is still the weak link: overlapping speech, many speakers and system-audio capture on Linux and Windows are the usual complaints, and several small summary models only work well when the transcript is laid out in the exact format they were trained on. Summary quality from small local models is the open question: the Meetily author says summaries are accurate with models above 32B and lists small-model tuning as future work, while Liquid says its 2.6B model trails larger models on very long transcripts. Liquid's own newer LFM3-Audio-2B does transcription but, per a Liquid staff comment, is not strong at diarized multi-speaker output.",
+   "entries": [
+    {
+     "name": "LFM2-2.6B-Transcript",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "2.6B (Hub metadata shows about 3B)",
+     "footprint_gb": 2.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "npu"
+     ],
+     "licence": "LFM Open License v1.0 (model card lists lfm1.0); not an OSI licence",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Summarises a speaker-labelled meeting transcript into an executive summary, detailed summary, action items, key decisions, participants or topics. It only reads text; a separate speech-to-text step must make the transcript first.",
+     "good_at": "Private on-device summaries of 30 to 60 minute meetings in under 3 GB of RAM; ships as GGUF, ONNX and MLX builds; Liquid's cookbook CLI wraps llama.cpp.",
+     "weak_at": "English only; single-turn use in a fixed input format (title, date, participants, then **Speaker 1**: lines); Liquid says it slightly trails much larger models on 10K-token transcripts, and its tests used synthetic transcripts.",
+     "people_say": "Little independent discussion was found. A commenter on the LFM3 launch thread suggested the pattern of a small audio model for text plus a small LLM for action items, which is the pipeline this model targets.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM2-2.6B-Transcript",
+      "home": "https://www.liquid.ai/blog/the-future-of-meeting-summarization-local-fast-private-and-fully-secure",
+      "paper": "https://arxiv.org/pdf/2511.23404"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50262229"
+     ]
+    },
+    {
+     "name": "LFM3-Audio-2B",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "npu"
+     ],
+     "licence": "LFM Open License v1.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Compact audio model that transcribes speech in 18 languages and can talk back; Liquid positions it as the speech front end of an on-device pipeline whose text then goes to a small LLM.",
+     "good_at": "Fits laptops and edge devices; GGUF, MLX 4-bit and ONNX builds exist; a Liquid staff comment says it is stronger at ASR and TTS than the Omni sibling.",
+     "weak_at": "Not a diarizer: a Liquid staff comment says multi-speaker diarized output is not a strength and is a future goal; live ASR and voice chat are English only; one commenter dislikes the live mode restarting text every 30 seconds.",
+     "people_say": "Commenters suggested chaining it with LFM3-1.7B to pull action items, and some reported MLX builds failing to load in a few local apps.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM3-Audio-2B",
+      "home": "https://www.liquid.ai/blog/lfm3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50262229"
+     ]
+    },
+    {
+     "name": "Meetily",
+     "org": "Zackriya Solutions (community edition)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (Community Edition); a paid PRO edition exists",
+     "released": "2025",
+     "status": "active",
+     "does": "Tauri desktop app that records mic and system audio, transcribes with Whisper or Parakeet and summarises through a local Ollama model by default, or optional cloud providers.",
+     "good_at": "Bot-free capture on Windows, macOS and (since v0.5.0, Nov 2026) Linux; local-first; very popular on GitHub.",
+     "weak_at": "Still labelled pre-release; the standard Windows installer does not enable CUDA; speaker identification is listed as a PRO feature; local summary quality depends on the model you give it.",
+     "people_say": "The Show HN thread was small and friendly about the Tauri choice. The author himself says local summarisation works well only with models above roughly 32B and that small-model optimisation is future work.",
+     "links": {
+      "repo": "https://github.com/Zackriya-Solutions/meeting-minutes",
+      "home": "https://meetily.ai/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43137186"
+     ]
+    },
+    {
+     "name": "anarlog (formerly Hyprnote)",
+     "org": "Fastrepl",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "cpu",
+      "phone"
+     ],
+     "licence": "MIT for the community app; enterprise folder under a commercial licence",
+     "released": "unknown",
+     "status": "active",
+     "does": "Local-first AI notepad for meetings that captures device audio without a bot, transcribes on-device on supported Macs and can summarise with a local model through an OpenAI-compatible server such as Ollama or LM Studio.",
+     "good_at": "No meeting bot; Rust-native desktop on macOS, Windows and Linux with beta iOS and Android apps; local summary backends are pluggable.",
+     "weak_at": "On-device transcription needs a supported Mac; building from source is heavy; hosted features are opt-in cloud.",
+     "people_say": "No forum thread was read for this tool; the repo README is the only source used.",
+     "links": {
+      "repo": "https://github.com/fastrepl/hyprnote"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Scriberr",
+     "org": "community (rishikanthc)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Self-hosted audio transcription web app using Parakeet, Canary or Whisper with word timing, speaker diarization, and summaries or chat through Ollama or an OpenAI-compatible endpoint.",
+     "good_at": "Docker deployment for a home server; folder watcher and API; word-level timing.",
+     "weak_at": "The author paused development after a layoff; first start downloads models and can take minutes; RTX 50-series needs a Blackwell-specific image; SQLite permission quirks.",
+     "people_say": "No forum thread was read; the README itself documents the startup, permission and GPU-image gotchas.",
+     "links": {
+      "repo": "https://github.com/rishikanthc/Scriberr"
+     },
+     "community_links": []
+    },
+    {
+     "name": "noScribe",
+     "org": "Kai Droege (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0 (with a CUDA linking exception)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Desktop GUI that combines Whisper and pyannote to make speaker-labelled interview transcripts, with a built-in editor for corrections. It does not summarise.",
+     "good_at": "Qualitative-research and journalism workflows; about 60 languages; Windows, macOS, Linux and a Docker option; fully offline.",
+     "weak_at": "No summary or action-item step; language coverage is described as uneven; relies on donations for hardware.",
+     "people_say": "No forum thread was read. The repo warns that noscribe.ai is an unaffiliated site selling transcription services.",
+     "links": {
+      "repo": "https://github.com/kaixxx/noScribe",
+      "home": "https://noscribe.de"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ownscribe",
+     "org": "community (paberr)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "apple",
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Command-line tool that records meetings and system audio, transcribes with WhisperX, optionally diarizes with pyannote, then summarises with a bundled Phi-4-mini (about 2.4 GB) or an Ollama or LM Studio model.",
+     "good_at": "Markdown output, search over past meetings and a simple one-binary workflow on macOS.",
+     "weak_at": "Mainly optimised for macOS; system-audio capture needs macOS 14.2 or later and Screen Recording permission; diarization needs a Hugging Face token.",
+     "people_say": "The Show HN post got modest attention; the author says it is mainly tuned for macOS and Linux should only partly work.",
+     "links": {
+      "repo": "https://github.com/paberr/ownscribe"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47638532"
+     ]
+    },
+    {
+     "name": "millet",
+     "org": "community (pretyflaco)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Local meeting transcription with diarization, AI summaries and PDF output, one of many small GitHub projects with this recipe (others include mnemosyne for Linux, tingo and Transcripted for Mac).",
+     "good_at": "Shows the shape of the current wave of local meeting tools; PDF export.",
+     "weak_at": "Only the repository listing was read, so internals and platform support are unverified here.",
+     "people_say": "No community discussion was read for this project.",
+     "links": {
+      "repo": "https://github.com/pretyflaco/millet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "WhisperX",
+     "org": "community (m-bain)",
+     "kind": "library",
+     "params": "n/a (wraps Whisper, wav2vec2 and pyannote)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2023",
+     "status": "active",
+     "does": "Whisper pipeline with voice-activity pre-processing, batched inference, forced alignment for word timestamps and pyannote diarization. It is the engine inside many meeting tools.",
+     "good_at": "Fast batched transcription (README says under 8 GB GPU for large-v2 at beam size 5, less with int8); accurate word timing.",
+     "weak_at": "README admits diarization is far from perfect and overlapping speech is handled poorly; alignment needs a language-specific wav2vec2 model; diarization needs a Hugging Face token.",
+     "people_say": "A commenter on a self-hosted transcription thread says a dependency conflict slowed pyannote 3.0 inside WhisperX enough to cancel its speed advantage.",
+     "links": {
+      "repo": "https://github.com/m-bain/whisperX"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40487183"
+     ]
+    },
+    {
+     "name": "pyannote speaker-diarization-community-1 and 3.1",
+     "org": "pyannote",
+     "kind": "neural-model",
+     "params": "small (multi-model pipeline)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "community-1 CC-BY-4.0, 3.1 MIT; both gated on the Hub (accept terms and use a token)",
+     "released": "2025-09",
+     "status": "active",
+     "does": "The standard open who-spoke-when pipeline; community-1 adds better speaker counting and an exclusive-diarization output that is easier to align with transcripts. A paid pyannoteAI cloud model sits above it.",
+     "good_at": "Works on CPU; good on clear turn-taking such as two-person podcasts; the default choice in WhisperX, noScribe, ownscribe and Scriberr-style stacks.",
+     "weak_at": "Slow on CPU for long files; struggles with many voices talking over each other; gated access and token needs complicate offline installs (issues about deploying offline and token removal).",
+     "people_say": "One commenter says community-1 worked much better for them than Sortformer; others report it is fine for two-person clear speech but poor with overlapping voices, and slow compared with newer fast alternatives.",
+     "links": {
+      "hf": "https://huggingface.co/pyannote/speaker-diarization-community-1",
+      "repo": "https://github.com/pyannote/pyannote-audio"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48964953",
+      "https://github.com/pyannote/pyannote-audio/discussions"
+     ]
+    },
+    {
+     "name": "Nemotron-3-Diarization",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.1B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "OpenMDW-1.1 (card says commercial and non-commercial use allowed)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Streaming-capable diarizer for up to 8 speakers that outputs per-speaker activity; supports low-latency buffers from about 0.3 s to a 30 s offline mode with no maximum audio length.",
+     "good_at": "Tiny size; streaming and offline; GGUF, ONNX and Core ML community ports already exist.",
+     "weak_at": "Quality falls as speaker count rises; NVIDIA says to check it on your own data; designed around NVIDIA GPUs though small enough for CPU ports.",
+     "people_say": "One commenter calls Nemotron 3 Diarization a step above earlier attempts at real-time diarization, though they say real-time is still not where they want it. Another points to it as a single-stage, end-to-end option if you only need diarization. A third claims it isn't open, which would make it unusable locally, but this conflicts with the other comment linking its Hugging Face repo.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Nemotron-3-Diarization"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50169920",
+      "https://news.ycombinator.com/item?id=50170608"
+     ],
+     "voices_by": "claude-sonnet-5-5/f6441a07",
+     "voices_checked": "2026-12-04"
+    },
+    {
+     "name": "Streaming Sortformer 4spk (v2 and v2.1)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "about 0.1B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "v2 CC-BY-4.0; v2.1 NVIDIA open model licence (listed as other); v1 CC-BY-NC-4.0",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "Streaming end-to-end diarizer limited to four speakers; used in Apple Core ML and GGUF ports by dictation and meeting apps.",
+     "good_at": "Low latency and tiny size for four-person calls.",
+     "weak_at": "Hard four-speaker cap; one user found pyannote community-1 much better on their server recordings; superseded in NVIDIA's lineup by Nemotron-3-Diarization.",
+     "people_say": "A commenter on the Transcribe.cpp thread says community-1 outperformed Sortformer for them, while the maintainer says diarization was not an original goal but now looks important.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2.1"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48964953"
+     ]
+    },
+    {
+     "name": "MOSS-Transcribe-Diarize",
+     "org": "OpenMOSS",
+     "kind": "neural-model",
+     "params": "0.9B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "End-to-end model that produces timestamped, speaker-labelled transcripts of up to 90 minutes in one pass, with hotword prompts and acoustic event tags, in over 50 languages.",
+     "good_at": "One small model replaces the ASR plus diarizer chain; GGUF and LiteRT ports exist; Apache licence.",
+     "weak_at": "Speaker tags are relative to each file, not real identities; a higher-scoring Pro version is hosted only; long recordings need generation limits raised.",
+     "people_say": "Early adopters say it beats Whisper-style models in their own tests, especially on noisy and multilingual audio, and describe it as fast and small. One user runs a community MLX conversion and notes it is smaller than Parakeet, while others are lining it up for local diarization and a transcribe.cpp diarization PR, with one commenter saying other open-weight models rank better on a public speech-to-text leaderboard.",
+     "links": {
+      "hf": "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize",
+      "paper": "https://arxiv.org/abs/2601.01554"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48895623",
+      "https://news.ycombinator.com/item?id=48895704",
+      "https://news.ycombinator.com/item?id=48895575",
+      "https://news.ycombinator.com/item?id=48898359",
+      "https://news.ycombinator.com/item?id=48898868",
+      "https://news.ycombinator.com/item?id=48964768"
+     ],
+     "voices_by": "claude-sonnet-5-5/f6441a07",
+     "voices_checked": "2026-12-04"
+    },
+    {
+     "name": "VibeVoice-ASR (and BitNet build)",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "9B (BitNet build 0.3B)",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Transcribes up to 60 minutes in one pass while labelling who spoke and when, accepts hotwords and handles code-switching in 50-plus languages. The BitNet build compresses it to about 1.6 GB for CPU use but the card does not mention diarization for it.",
+     "good_at": "Whole-meeting context in one go; quantized GGUF builds bring the 9B model inside 16 GB; BitNet variant runs near real time on ordinary CPUs.",
+     "weak_at": "Full model is 9B (about 17 GB in BF16, so use quantized builds); BitNet build gives up accuracy on most tasks and lacks documented speaker labels.",
+     "people_say": "One user who has run VibeVoice-ASR heavily for a month finds it more reliable and functional out of the box than Whisper, Parakeet and similar models. They single out the built-in diarization as the big win, since it avoids running a separate model and the extra processing time that adds. Other commenters point to it as a model that does diarization, and one asks how newer models compare with it.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/VibeVoice-ASR",
+      "paper": "https://arxiv.org/abs/2601.18184"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47935982",
+      "https://news.ycombinator.com/item?id=46890241",
+      "https://news.ycombinator.com/item?id=47144580"
+     ],
+     "voices_by": "claude-sonnet-5-5/f6441a07",
+     "voices_checked": "2026-12-04"
+    },
+    {
+     "name": "DiariZen",
+     "org": "BUT-FIT (Brno University of Technology)",
+     "kind": "neural-model",
+     "params": "63M (pruned WavLM-Large plus Conformer)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Code MIT, weights CC-BY-NC-4.0 (non-commercial)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Open diarization toolkit built around a pruned WavLM encoder and a pyannote-style pipeline; the card says it beats pyannote 3.1 on its test sets.",
+     "good_at": "Strong research-grade accuracy on far-field meeting audio at small size.",
+     "weak_at": "Non-commercial weights; up to four overlapping speakers; trained on single-channel far-field audio.",
+     "people_say": "No forum discussion was read.",
+     "links": {
+      "hf": "https://huggingface.co/BUT-FIT/diarizen-wavlm-large-s80-md-v2",
+      "paper": "https://arxiv.org/abs/2505.24111"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DiarizationLM-Gemma-4 (12B and E4B)",
+     "org": "diarizers-community",
+     "kind": "neural-model",
+     "params": "12B (E4B variant about 4B effective)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "early",
+     "does": "Gemma 4 fine-tunes that repair speaker labels in a diarized transcript using language context (the DiarizationLM idea), so words at speaker boundaries land with the right speaker.",
+     "good_at": "Cheap post-fix on top of any ASR plus diarizer pipeline; GGUF builds exist.",
+     "weak_at": "Very new and barely downloaded; the 12B size needs a quantized build to fit 16 GB.",
+     "people_say": "No community discussion found; only a handful of downloads at the time of writing.",
+     "links": {
+      "hf": "https://huggingface.co/diarizers-community/DiarizationLM-Gemma-4-12B-v1",
+      "paper": "https://arxiv.org/abs/2401.03506"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FluidAudio",
+     "org": "FluidInference",
+     "kind": "library",
+     "params": "n/a (bundles Parakeet, pyannote community-1, LS-EEND, Sortformer)",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "npu",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (Sortformer model under NVIDIA's licence)",
+     "released": "2025",
+     "status": "active",
+     "does": "Swift SDK that runs speech-to-text, diarization and voice activity detection on the Apple Neural Engine; many Mac meeting apps build on it.",
+     "good_at": "Fast on-device Apple pipeline; online diarization up to 10 speakers with LS-EEND.",
+     "weak_at": "Apple platforms only; some models need iOS 18 or macOS 15; several features still beta.",
+     "people_say": "No forum thread was read; the README itself recommends community-1 for offline and LS-EEND for online use.",
+     "links": {
+      "repo": "https://github.com/FluidInference/FluidAudio"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MEETING_SUMMARY (BART-large-XSum fine-tune)",
+     "org": "knkarthick",
+     "kind": "neural-model",
+     "params": "0.4B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "superseded",
+     "does": "Older seq2seq summariser fine-tuned on AMI, SAMSum and DialogSum; the most downloaded meeting-summary model on the Hub for years.",
+     "good_at": "Tiny and fast on CPU; short dialogue summaries.",
+     "weak_at": "Short input window so long meetings need chunking; no action-item or decision extraction; the transformers v5 summarization pipeline no longer loads it.",
+     "people_say": "No recent discussion; modern small LLMs have taken over this job.",
+     "links": {
+      "hf": "https://huggingface.co/knkarthick/MEETING_SUMMARY"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Liquid AI (LFM2/LFM3 Nano models)",
+    "pyannote and NVIDIA NeMo diarization releases",
+    "r/LocalLLaMA and r/selfhosted",
+    "github.com topic: meeting-transcription",
+    "Hacker News Show HN for local meeting tools"
+   ],
+   "gap": "No small open model both diarizes well on overlapping speech and writes a trustworthy summary; the chain is still ASR, diarizer, summariser. This area overlaps with the existing diarization, joint transcription plus diarization and summarization categories: the entries here focus on the app-level glue and meeting-specific summarisers. Public Reddit threads could not be read in this run, so people_say leans on Hacker News and the model cards."
+  },
+  {
+   "name": "Dictation transcript clean-up and rewrite models",
+   "does": "Takes the raw text from a speech recogniser and removes fillers, resolves spoken self-corrections, adds punctuation and capitalisation, converts spoken numbers, and optionally restyles for the destination app.",
+   "uses": [
+    "Push-to-talk dictation into email, chat and code editors",
+    "Cleaning meeting or voice-note transcripts",
+    "Spoken list and punctuation commands",
+    "Replacing paid cleanup in tools like Wispr Flow and Superwhisper"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "In the last few months a cluster of 0.6B to 4B fine-tunes has appeared whose only job is to clean dictation: Superwhisper's S1-mini, Herald's 1.7B, Umless-Lite, Glimpse C1, and several one-person Qwen3 and Qwen3.5 LoRAs. Most are trained on synthetic or templated data, are English only and are not benchmarked independently, and their cards warn they can drop negations, change numbers or answer a dictated question instead of cleaning it. Apps therefore wrap them in guards: Umless checks the output for invented names or numbers and falls back to rules, and Whispering skips cleanup for very short text or when the answer looks wrong. Older non-LLM pieces still do the punctuation, casing and spoken-number conversion work cheaply: encoder punctuation models and NVIDIA's finite-state inverse text normalisation. Users on Hacker News keep asking for filler removal and mid-sentence correction and report that a transformation step sometimes answers the dictation instead of rewriting it.",
+   "entries": [
+    {
+     "name": "S1-mini",
+     "org": "Superwhisper",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 plus a clause that it must keep the name S1-mini by Superwhisper",
+     "released": "2026",
+     "status": "active",
+     "does": "Qwen3-0.6B fine-tune that cleans raw ASR output: removes fillers, resolves self-corrections, adds punctuation and casing and writes numbers, dates, currency and emails in written form.",
+     "good_at": "Very small (462 MiB quantized); runs in llama.cpp, Ollama, LM Studio, vLLM; controllable styling and structure via a control line.",
+     "weak_at": "Not a chat model; English only; needs the exact prompt format and thinking disabled or it outputs blanks or garbage; about 1,000 tokens per pass; the card reports it still makes errors.",
+     "people_say": "The evidence here is thin: one commenter hasn't run it but says it looks promising for transcript clean-up, and the Superwhisper team describes S1 Mini as a fast post-processing model that turns a raw transcript into the text you want to write. No hands-on praise or complaints from users appear in these comments.",
+     "links": {
+      "hf": "https://huggingface.co/superwhisper/s1-mini"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49471673",
+      "https://news.ycombinator.com/item?id=49375266"
+     ],
+     "voices_by": "claude-sonnet-5-5/f6441a07",
+     "voices_checked": "2026-12-04"
+    },
+    {
+     "name": "herald-cleanup-1.7B",
+     "org": "herald-dictation (community)",
+     "kind": "neural-model",
+     "params": "1.7B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Qwen3-1.7B LoRA fine-tune for the Herald offline dictation app; fixes punctuation, capitalisation, fillers and spoken corrections and returns only the cleaned text.",
+     "good_at": "About 1.8 GB Q8 file, aimed at 8 to 16 GB computers; trained on public speech transcripts plus synthetic dictations, with no personal data.",
+     "weak_at": "English only; run with thinking disabled; single quant published.",
+     "people_say": "No forum discussion found; very few downloads so far.",
+     "links": {
+      "hf": "https://huggingface.co/herald-dictation/herald-cleanup-1.7B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Umless-Lite-0.8B (and Umless app)",
+     "org": "community (jatinbishla)",
+     "kind": "neural-model",
+     "params": "0.8B (Qwen3.5-0.8B LoRA)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (bundled Parakeet CC-BY-4.0, Whisper MIT, Qwen Apache-2.0)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Rust dictation tool that runs Parakeet or Whisper, rule-based filler and number cleanup, then a small cleanup LLM, with a guard that reverts to rules-only text if the LLM invents names or numbers.",
+     "good_at": "Fully on-device; tiers from 0.8B to 4B; per-app style on macOS; open training pipeline.",
+     "weak_at": "Lite tier is English only; accuracy on real speech is lower than on its synthetic tests; Hinglish poor; Windows and Linux less tested and builds not code-signed.",
+     "people_say": "No forum thread found; the README itself concedes the real-speech gap.",
+     "links": {
+      "repo": "https://github.com/jatinbishla/Umless",
+      "hf": "https://huggingface.co/jatinbishla/Umless-Lite-0.8B-r3-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Glimpse C1 2B",
+     "org": "Glimpse",
+     "kind": "neural-model",
+     "params": "2B (LoRA on a ternary 2-bit Bonsai base)",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Custom Glimpse C1 licence (free in the Glimpse app and for personal use; redistribution, hosting and training on outputs need written permission); base is Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Cleanup adapter that removes false starts, resolves corrections, adds punctuation, handles spoken commands such as bullet lists and follows writing modes from formal email to chat.",
+     "good_at": "Very compact ternary base; runs in the Glimpse app on Mac (Metal) and Windows (Vulkan).",
+     "weak_at": "Can miss a correction in long tangled dictation; follows modes in about four of five held-out cases per the card; works best only with Glimpse's own prompt; restrictive licence.",
+     "people_say": "No community discussion found; essentially an app-bundled model.",
+     "links": {
+      "hf": "https://huggingface.co/Glimpse-Dictation/Glimpse-C1-2B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "dictation-cleanup-qwen3.5-4b",
+     "org": "community (hasanchadaram)",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "early",
+     "does": "Qwen3.5-4B LoRA that edits dictated text: strips fillers, applies self-corrections and spoken punctuation, and formats lists and email bodies while keeping names, numbers and negation.",
+     "good_at": "Q4_K_M file about 2.6 GiB; the card is unusually frank about its limits.",
+     "weak_at": "Trained on about 2,500 synthetic English examples from 98 templates; no formal benchmark; may invent words, change numbers, lose negation or answer a question instead of cleaning it.",
+     "people_say": "No forum discussion found; the author recommends keeping the original transcript and reviewing edits.",
+     "links": {
+      "hf": "https://huggingface.co/hasanchadaram/dictation-cleanup-qwen3.5-4b-gguf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "utter-dictation-cleanup (Qwen3-1.7B)",
+     "org": "community (hpal007)",
+     "kind": "neural-model",
+     "params": "1.7B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "early",
+     "does": "Qwen3-1.7B fine-tune for speech-to-text cleanup in English and Hindi, shipped as GGUF; also available as an MLX 6-bit build.",
+     "good_at": "Includes Hindi; small enough for a laptop.",
+     "weak_at": "Little documentation was read beyond the Hub tags; no published evaluation.",
+     "people_say": "No forum discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/hpal007/utter-dictation-cleanup-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "qwen3-0.6b-dictation-polish",
+     "org": "community (liangyue36)",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "early",
+     "does": "Tiny Qwen3-0.6B text normaliser for Chinese and English dictation output, shipped as GGUF.",
+     "good_at": "Smallest of the Qwen-based cleanup models; Chinese plus English.",
+     "weak_at": "Only Hub tags were read; no evaluation published.",
+     "people_say": "No forum discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/liangyue36/qwen3-0.6b-dictation-polish-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "transcription-cleanup-llama3.2-1b",
+     "org": "getonit (community)",
+     "kind": "neural-model",
+     "params": "1B (MLX 4-bit, about 695 MB)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "unknown (not shown on the card)",
+     "released": "2026-01",
+     "status": "stale",
+     "does": "A 1B Llama-architecture MLX model that, by its name, cleans transcripts; it has the highest download count of the cleanup models on the Hub.",
+     "good_at": "Runs in MLX LM and LM Studio on Apple silicon.",
+     "weak_at": "The model card is empty, so base model, licence, training data and limits are undocumented.",
+     "people_say": "No discussion found; downloads are high but nothing is documented.",
+     "links": {
+      "hf": "https://huggingface.co/getonit/transcription-cleanup-llama3.2-1b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Handy (with optional LLM post-processing)",
+     "org": "CJ Pais (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (name and logo not open)",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Free offline push-to-talk dictation app (Whisper, Parakeet, Silero VAD) for Windows, macOS and Linux with a custom-words list and an alpha LLM post-processing step before pasting.",
+     "good_at": "Fast, minimal and forkable; Parakeet V3 is widely praised as more accurate than macOS dictation; MIT licence.",
+     "weak_at": "Cleanup is hidden in a debug menu as alpha; Wayland and Windows-administrator paste limits; Bluetooth headset latency on macOS.",
+     "people_say": "HN commenters call it fast and streamlined, compare it favourably to paid Superwhisper, Wispr Flow and VoiceInk, and say OpenWhispr is more flexible with bring-your-own-key LLM cleanup. Users want coding-aware output such as turning spoken commands into shell syntax.",
+     "links": {
+      "repo": "https://github.com/cjpais/Handy",
+      "home": "https://handy.computer/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46628397"
+     ]
+    },
+    {
+     "name": "Whispering (Epicenter)",
+     "org": "Epicenter",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "AGPL-3.0 (parent repository epicenter)",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Tauri dictation app with Parakeet as default local model and an optional chat-model cleanup pass driven by an editable cleanup.md prompt that fixes text without reshaping it.",
+     "good_at": "Keeps recordings and transcripts as files; cleanup is skipped for under four words, after timeouts or when the answer looks wrong.",
+     "weak_at": "Earlier chained transformations were removed; browser tab needs a transcription server; Windows antivirus false positives were reported at launch.",
+     "people_say": "HN users wanted filler removal and mid-sentence corrections and suggested piping through an LLM; one says the transformation step sometimes answers the dictated text instead of rewriting it. Many prefer Parakeet over Whisper.",
+     "links": {
+      "repo": "https://github.com/epicenter-so/epicenter/tree/main/apps/whispering"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44942731"
+     ]
+    },
+    {
+     "name": "Sumi",
+     "org": "community (alan890104)",
+     "kind": "tool-app",
+     "params": "n/a (Whisper or Qwen3-ASR plus Qwen3-8B / Qwen2.5-7B / Llama 3 Taiwan 8B)",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Hotkey dictation app that polishes text with a local 7B or 8B model that adapts the wording to the active app.",
+     "good_at": "Fully local option with larger polishing models; macOS plus Windows builds.",
+     "weak_at": "Small project (about 30 stars); 7B to 8B cleanup models are heavier than the dedicated small fine-tunes; unsigned macOS build.",
+     "people_say": "Appeared as a quiet Show HN; no commentary read.",
+     "links": {
+      "repo": "https://github.com/alan890104/sumi"
+     },
+     "community_links": []
+    },
+    {
+     "name": "fullstop-punctuation-multilang-large",
+     "org": "oliverguhr",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Token-classification model that restores punctuation in transcribed speech for English, German, French and Italian via the deepmultilingualpunctuation package.",
+     "good_at": "Most downloaded punctuation restorer; works on any length text.",
+     "weak_at": "Trained on parliamentary speech so other domains vary; colons and hyphens are unreliable; no casing or filler removal.",
+     "people_say": "No fresh community discussion read.",
+     "links": {
+      "hf": "https://huggingface.co/oliverguhr/fullstop-punctuation-multilang-large"
+     },
+     "community_links": []
+    },
+    {
+     "name": "punctuators (punctuation_fullstop_truecase)",
+     "org": "community (1-800-BAD-CODE)",
+     "kind": "neural-model",
+     "params": "small (6-layer transformer, ONNX)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Restores punctuation, true-case and sentence boundaries in one pass and runs from an ONNX file via the punctuators package; multilingual variants exist.",
+     "good_at": "Light CPU-only step that can sit between an ASR engine and an LLM.",
+     "weak_at": "Trained on news text so conversational input can go wrong; acronym handling is unpredictable.",
+     "people_say": "No fresh community discussion read.",
+     "links": {
+      "hf": "https://huggingface.co/1-800-BAD-CODE/punctuation_fullstop_truecase_english"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-04"
+    },
+    {
+     "name": "NeMo text processing (inverse text normalization)",
+     "org": "NVIDIA",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Weighted finite-state grammars (built on Pynini) that turn spoken forms like numbers and dates into written forms for ASR output, and the reverse for TTS.",
+     "good_at": "Deterministic, no hallucination, near-zero cost; the rule-based counterpart to LLM cleanup.",
+     "weak_at": "Rule coverage is per language; does not remove fillers or resolve corrections.",
+     "people_say": "Contributors keep adding language grammars to the NeMo text-processing repo, such as a Northern Sami normalisation pull request.",
+     "links": {
+      "repo": "https://github.com/NVIDIA/NeMo-text-processing"
+     },
+     "community_links": [
+      "https://github.com/NVIDIA/NeMo-text-processing/pull/480"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "Hugging Face tag: dictation and transcript-cleanup",
+    "Superwhisper, Glimpse and Herald release notes",
+    "Handy and OpenWhispr GitHub repos",
+    "r/LocalLLaMA dictation threads"
+   ],
+   "gap": "No independent, real-speech evaluation of any cleanup model; all cards use synthetic or templated data and admit dropped negations or invented numbers. English dominates; non-English cleanup is thin. No shared prompt format or evaluation set across apps. This overlaps the existing Desktop dictation apps and Punctuation restoration categories, so these entries focus on the LLM cleanup stage. Public Reddit threads could not be read in this run."
+  },
+  {
+   "name": "OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)",
+   "does": "Uses the text-recognition engine that ships with the operating system or a platform SDK, so apps can read text from images on-device without bundling their own OCR model.",
+   "uses": [
+    "Copy text from screenshots (Live Text, PowerToys Text Extractor, Text-Grab)",
+    "Receipt and business-card scanning in mobile apps",
+    "Pre-extracting text locally before sending a document to an LLM",
+    "Accessibility and screen-reader helpers"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Every major platform now has a free on-device OCR: Apple Vision and Live Text on iOS and macOS, Windows.Media.Ocr plus a newer NPU-only Windows App SDK text recogniser, and Google's ML Kit on Android and iOS. They are fast, cost nothing and keep images on the device, which is why hobby tools wrap them: ocrmac and a Claude Code MCP server for Apple Vision, winocr for Windows, and the Windows screen-grab tools PowerToys Text Extractor and Text-Grab. Their limits are the platform lock-in, a fixed language list (Windows needs OCR language packs installed; ML Kit has five script libraries), and weak structure: ML Kit issues show recurring complaints about rotation, vertical text, Arabic and Cyrillic coverage, and a commenter says ML Kit output is awkward for tables. Chrome's Shape Detection text detector was never standardised because results differ across platforms. Developers on Hacker News call Apple Vision fast and surprisingly accurate on Mac, but note it ties an app to macOS.",
+   "entries": [
+    {
+     "name": "Apple Vision text recognition (VNRecognizeTextRequest / RecognizeTextRequest)",
+     "org": "Apple",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "phone",
+      "npu"
+     ],
+     "licence": "Proprietary, ships with iOS, iPadOS, macOS and visionOS (free to use in apps)",
+     "released": "2019",
+     "status": "active",
+     "does": "On-device OCR in the Vision framework with fast and accurate levels, language correction, custom words and bounding boxes per line; a newer Swift-native RecognizeTextRequest follows the older Objective-C style request.",
+     "good_at": "Fast on Apple silicon, free, private, multilingual with an accurate mode.",
+     "weak_at": "Apple platforms only; output is flat lines with boxes and no document structure; model is closed so you cannot tune it.",
+     "people_say": "HN commenters call it fast and surprisingly accurate and say it is faster and more accurate on Apple silicon than Tesseract.js, which one developer used only to stay portable. Another warns OCR output is not reliable enough to discard the source image.",
+     "links": {
+      "home": "https://developer.apple.com/documentation/vision/recognizing-text-in-images"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44879659"
+     ]
+    },
+    {
+     "name": "VisionKit Live Text (ImageAnalyzer) and RecognizeDocumentsRequest",
+     "org": "Apple",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "phone",
+      "npu"
+     ],
+     "licence": "Proprietary, ships with the OS",
+     "released": "unknown",
+     "status": "active",
+     "does": "Live Text lets users select and act on text in images; the ocrmac README says its Live Text path is stronger than the plain Vision OCR. Newer RecognizeDocumentsRequest returns structured paragraphs, lists and tables.",
+     "good_at": "Better recognition than the plain Vision call per the ocrmac README; structured document output in the newer request.",
+     "weak_at": "Needs recent OS versions and Apple silicon; Live Text via ocrmac gives no confidence scores; Apple's doc pages did not load in this run so versions are not verified here.",
+     "people_say": "Only the ocrmac README remark was found; no forum comparison was read.",
+     "links": {
+      "home": "https://developer.apple.com/documentation/visionkit/enabling-live-text-interactions-with-images",
+      "repo": "https://github.com/straussmaximilian/ocrmac"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ocrmac",
+     "org": "community (straussmaximilian)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Small Python wrapper around Apple Vision and Live Text that returns text, confidence and bounding box per string.",
+     "good_at": "One pip install gives Python access to the best free OCR on a Mac.",
+     "weak_at": "macOS only; Live Text mode has no recognition level or confidence control.",
+     "people_say": "No forum thread read; about 550 GitHub stars.",
+     "links": {
+      "repo": "https://github.com/straussmaximilian/ocrmac"
+     },
+     "community_links": []
+    },
+    {
+     "name": "macos-vision-mcp",
+     "org": "community (woladi)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-06",
+     "status": "early",
+     "does": "MCP server for Claude Code that uses Apple Vision for offline OCR of images and PDFs, plus face, barcode and rectangle detection and UI-element lookup, so the model gets extracted text rather than the image.",
+     "good_at": "Keeps screenshots and documents local; shows the trend of using OS OCR as a pre-processing step for LLM agents.",
+     "weak_at": "Tiny project (single-digit stars); Mac only.",
+     "people_say": "Posted as a Show HN with almost no discussion.",
+     "links": {
+      "repo": "https://github.com/woladi/macos-vision-mcp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "iOS-OCR-Server",
+     "org": "community (riddleling)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "phone"
+     ],
+     "licence": "unknown",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Turns an iPhone into a local OCR web server using the Vision framework so other machines can send images over the network.",
+     "good_at": "Lets non-Apple machines borrow Apple's OCR.",
+     "weak_at": "Phones are poor 24/7 servers; the author said early speed on an iPhone SE 2 was not great and improved after switching to RecognizeTextRequest.",
+     "people_say": "HN commenters asked about concurrency and said OCR is not reliable enough to isolate its output from the source image.",
+     "links": {
+      "repo": "https://github.com/riddleling/iOS-OCR-Server"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44879659"
+     ]
+    },
+    {
+     "name": "Windows.Media.Ocr (OcrEngine)",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Proprietary, ships with Windows 10 and 11",
+     "released": "2015",
+     "status": "maintained",
+     "does": "Built-in Windows OCR returning lines and words with positions; languages come from the user profile or installed Language.OCR capability packs.",
+     "good_at": "Free, offline and used by PowerToys Text Extractor, Text-Grab and ShareX.",
+     "weak_at": "Only languages with OCR packs installed; Microsoft's newer Windows App SDK docs call it the legacy engine and say the newer NPU APIs are faster and more accurate.",
+     "people_say": "HN commenters say PowerToys' OCR uses the built-in Windows engine, the same as ShareX, and one had good success with it on Windows 10.",
+     "links": {
+      "home": "https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr.ocrengine"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40557755"
+     ]
+    },
+    {
+     "name": "Windows App SDK Text Recognition (TextRecognizer)",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "Proprietary, part of Windows AI APIs",
+     "released": "unknown",
+     "status": "active",
+     "does": "Newer Windows AI API that finds characters, words, lines and polygon boundaries with confidence values; it runs only on devices with an NPU (Copilot+ PCs).",
+     "good_at": "Per Microsoft, faster and more accurate than the legacy OcrEngine; word polygons and confidence.",
+     "weak_at": "Exclusively NPU machines; small or illegible text gives wrong results per the docs.",
+     "people_say": "No forum discussion read; Text-Grab exposes it as its WinAI engine option.",
+     "links": {
+      "home": "https://learn.microsoft.com/en-us/windows/ai/apis/text-recognition"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PowerToys Text Extractor",
+     "org": "Microsoft (PowerToys, open source)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (PowerToys)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Win+Shift+T screen-region OCR that copies text to the clipboard, built on Text-Grab and the Windows OCR engine.",
+     "good_at": "Zero-install for PowerToys users; works on images and video frames.",
+     "weak_at": "Needs the language pack for your language; output needs proofreading; Microsoft suggests Snipping Tool for screenshots.",
+     "people_say": "A commenter reports good success for OCR on Windows 10, including pulling text out of an Android-only app run in an emulator.",
+     "links": {
+      "home": "https://learn.microsoft.com/en-us/windows/powertoys/text-extractor"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40557755"
+     ]
+    },
+    {
+     "name": "Text-Grab",
+     "org": "Joe Finney (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Windows OCR utility offering Windows OCR, the NPU Windows AI engine, Tesseract and direct UI-Automation text reading, with templates, regex and folder batch processing.",
+     "good_at": "Chooses between four engines; works offline; scoop and choco installs.",
+     "weak_at": "Windows only; quality depends on the engine and language packs.",
+     "people_say": "No forum thread read; PowerToys' Text Extractor is built from this code.",
+     "links": {
+      "repo": "https://github.com/TheJoeFin/Text-Grab"
+     },
+     "community_links": []
+    },
+    {
+     "name": "winocr",
+     "org": "community (GitHub30)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Python package that calls the Windows OCR engine on Pillow or OpenCV images and can serve it over a small web API.",
+     "good_at": "Gives scripts access to the built-in Windows engine.",
+     "weak_at": "Tiny project (about 26 stars); Windows only.",
+     "people_say": "No discussion found.",
+     "links": {
+      "repo": "https://github.com/GitHub30/winocr"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ML Kit Text Recognition v2",
+     "org": "Google",
+     "kind": "library",
+     "params": "small (bundled about 4 MB per script per architecture, unbundled about 260 KB)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone",
+      "cpu"
+     ],
+     "licence": "Proprietary free SDK (ML Kit terms)",
+     "released": "unknown",
+     "status": "active",
+     "does": "On-device OCR for Android and iOS with separate Latin, Chinese, Devanagari, Japanese and Korean libraries returning blocks, lines, words and symbols with boxes and detected language.",
+     "good_at": "Tiny model; real-time for Latin script on most devices; bundled or Play-services download.",
+     "weak_at": "Slower for non-Latin scripts; wants characters at least 16 by 16 pixels; recurring issues about rotation, vertical text, Arabic and Cyrillic gaps; poor on tabular output.",
+     "people_say": "GitHub issues complain about image rotation, vertical text, Chinese and Cyrillic coverage, missing Arabic support and startup crashes. A HN commenter on receipt parsing says the document-scanner output is hard to use for tables.",
+     "links": {
+      "home": "https://developers.google.com/ml-kit/vision/text-recognition/v2",
+      "repo": "https://github.com/googlesamples/mlkit"
+     },
+     "community_links": [
+      "https://github.com/googlesamples/mlkit/issues",
+      "https://news.ycombinator.com/item?id=40867744"
+     ]
+    },
+    {
+     "name": "Shape Detection API TextDetector (Chrome)",
+     "org": "Chrome / WICG",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "Web API (browser feature, behind a flag)",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Experimental browser text detector that returns text boxes and on some platforms the recognised characters, using the operating system's OCR.",
+     "good_at": "No library download if a platform supports it.",
+     "weak_at": "Behind an experimental flag; spec says it is not stable enough across platforms and scripts, so text detection was moved out of the standard track.",
+     "people_say": "No forum discussion read; the Chrome docs themselves say to handle NotSupportedError.",
+     "links": {
+      "home": "https://developer.chrome.com/docs/capabilities/shape-detection"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Apple Developer Vision release notes and WWDC",
+    "Windows AI APIs docs and PowerToys repo",
+    "googlesamples/mlkit issues",
+    "r/macapps and r/LocalLLaMA OCR threads"
+   ],
+   "gap": "No cross-platform view comparing these engines on real documents; most comparisons are old blog posts (ML Kit vs Tesseract in 2018). Closed model weights cannot be tuned or ported to Linux, so Linux has no OS-level OCR equivalent. This overlaps the existing Classic OCR engines category, which already lists Apple Vision, Windows.Media.Ocr and ML Kit; the extra value here is the Windows AI NPU API, Live Text and the wrappers and apps. Apple's doc pages returned only titles, so Apple version claims are limited to what the ocrmac README and OS docs summaries state."
+  },
+  {
+   "name": "Accessibility input: voice control and eye-gaze AAC (Talon, OptiKey)",
+   "does": "Lets people who cannot use a keyboard or mouse operate a computer and communicate through voice commands, head or eye tracking, switches, or symbol and predictive-text boards.",
+   "uses": [
+    "Hands-free programming after RSI or injury",
+    "Eye-gaze typing and speech for ALS and motor neurone disease",
+    "AAC symbol boards for speech and language impairment",
+    "Voice-controlled mouse and games"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The tools people actually use are mostly hand-built, community-maintained programs rather than models: Talon with its community command set and Cursorless for voice coding, OptiKey for eye-gaze typing on Windows, and AAC apps such as Cboard and AsTeRICS Grid. Talon ships its own speech engine and optional eye-tracker mouse but is closed source, free with donation-based beta access. Open Linux options are thinner (Numen, nerd-dictation on Vosk, Dragonfly with Kaldi). Webcam and head-tracking pointers are fragile: Google's Project Gameface was archived in September 2025 and WebGazer's maintainers no longer guarantee updates. HN users say Dragon is outdated, accuracy of even 95 percent causes cascading corrections, good voice control needs a custom shorthand, and eye trackers are expensive and struggle in bright light.",
+   "entries": [
+    {
+     "name": "Talon Voice",
+     "org": "Talon (Ryan Hileman, Patreon-funded)",
+     "kind": "tool-app",
+     "params": "n/a (own speech engine)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Closed source, free to use; beta features via Patreon donations",
+     "released": "unknown",
+     "status": "active",
+     "does": "Scriptable hands-free input: voice commands defined in .talon files, noise commands such as pop to click and hiss to scroll, and eye-tracking mouse control, on Windows, macOS and Linux (X11).",
+     "good_at": "Deeply customisable; large community of programmers; one user says it felt as comfortable as a keyboard after a few weeks.",
+     "weak_at": "Closed source with thin documentation per some commenters; eye tracking needs a Tobii tracker (Tobii 4 or 5 recommended); Linux limited to X11; steep setup.",
+     "people_say": "HN threads call it very nice to work with and a lifesaver for RSI, while others wish it were open source and one could not get eye tracking working without hardware.",
+     "links": {
+      "home": "https://talonvoice.com",
+      "repo": "https://github.com/talonhub/community"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=24978733",
+      "https://news.ycombinator.com/item?id=30117383",
+      "https://news.ycombinator.com/item?id=36432982"
+     ]
+    },
+    {
+     "name": "Talon community command set",
+     "org": "talonhub (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Community-supported voice command set for Talon (formerly knausj_talon) covering the alphabet, keys, symbols, formatters, mouse, editing, window management, terminals and programming-language support.",
+     "good_at": "The standard starting point for new Talon users; works with Cursorless and Rango.",
+     "weak_at": "Maintainers say they reply as time and health permit, so issues can sit.",
+     "people_say": "No separate thread read; sits behind the Talon discussions.",
+     "links": {
+      "repo": "https://github.com/talonhub/community"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Cursorless",
+     "org": "cursorless-dev (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "A spoken language for structural code editing: it decorates every token in VS Code so you can say short commands to select, move or delete semantic units.",
+     "good_at": "Fast code edits by voice without reading symbols aloud.",
+     "weak_at": "Depends on Talon today (a keyboard version is only planned); VS Code focus.",
+     "people_say": "No forum thread read; the repo shows 524 open issues and ongoing releases.",
+     "links": {
+      "repo": "https://github.com/cursorless-dev/cursorless"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Dragonfly (dragonfly2)",
+     "org": "community (dictation-toolbox)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Python framework for custom voice commands on top of Dragon NaturallySpeaking, Windows Speech Recognition, Kaldi or CMU Pocket Sphinx.",
+     "good_at": "Lets you use open engines like Kaldi instead of Dragon; basis of older voice-coding setups.",
+     "weak_at": "Linux support only on X11; Dragon support stops at version 16.",
+     "people_say": "No forum thread read.",
+     "links": {
+      "repo": "https://github.com/dictation-toolbox/dragonfly"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Numen",
+     "org": "community (John Gebbie)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "free (libre) software; exact licence not stated on the page read",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Offline, modal voice control for Linux that works as a context-free keyboard alternative.",
+     "good_at": "Fully local and free; recommended for people with broken wrists.",
+     "weak_at": "Linux only; docs read do not state engine or detailed features.",
+     "people_say": "The developer himself recommends it on HN for people with broken wrists; no outside review was read.",
+     "links": {
+      "home": "https://numenvoice.org/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=36432982"
+     ]
+    },
+    {
+     "name": "nerd-dictation",
+     "org": "community (ideasman42)",
+     "kind": "tool-app",
+     "params": "n/a (uses VOSK models)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Simple offline dictation for desktop Linux using the VOSK API, typing via xdotool, ydotool, dotool or wtype and customised by a Python config script.",
+     "good_at": "Hackable, no background process, spoken numbers to digits.",
+     "weak_at": "VOSK output is all lowercase; slow first start on slow disks; proper-noun capitalisation unsolved.",
+     "people_say": "No forum thread read; the README lists its own caveats.",
+     "links": {
+      "repo": "https://github.com/ideasman42/nerd-dictation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OptiKey",
+     "org": "Julius Sweetland and community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2015",
+     "status": "maintained",
+     "does": "Free on-screen keyboard for Windows that lets people with motor neurone disease type, speak and control the computer with a low-cost eye tracker, mouse or webcam.",
+     "good_at": "Works with consumer eye trackers; dwell selection; also supports switches and Glassouse; a Tobii Eye Tracker 5 plugin exists.",
+     "weak_at": "Windows only; the repo shows a v4.1.1 release in September 2024; docs read do not list tracker models.",
+     "people_say": "On HN a commenter whose mother has ALS says eye trackers work better in dim rooms because sunlight disturbs the infrared camera, another found Tobii software tracks one eye, and trackers are expensive; Dasher, head tracking and voice programming are mentioned as alternatives.",
+     "links": {
+      "repo": "https://github.com/OptiKey/OptiKey",
+      "home": "http://www.optikey.org"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=10198899"
+     ]
+    },
+    {
+     "name": "Project Gameface",
+     "org": "Google",
+     "kind": "tool-app",
+     "params": "small (MediaPipe face landmarks and blendshapes)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Head-movement and facial-gesture mouse control for Windows and Android built on MediaPipe face landmark detection.",
+     "good_at": "Works from an ordinary webcam with no special tracker.",
+     "weak_at": "The repository was archived and is read-only since 2025-09; not meant for life-critical use.",
+     "people_say": "A search for HN discussion returned no threads; no community commentary was found.",
+     "links": {
+      "repo": "https://github.com/google/project-gameface"
+     },
+     "community_links": []
+    },
+    {
+     "name": "WebGazer.js",
+     "org": "Brown HCI",
+     "kind": "library",
+     "params": "n/a (regression over eye features)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "GPL-3.0 (LGPL-3.0 for companies under a valuation limit)",
+     "released": "2016",
+     "status": "stale",
+     "does": "Webcam eye-tracking in the browser that learns the mapping from eye features to screen position from your clicks.",
+     "good_at": "No server or hardware; runs locally in JavaScript.",
+     "weak_at": "Maintainers say updates are no longer guaranteed; accuracy varies by setup and calibration.",
+     "people_say": "No fresh community thread was read.",
+     "links": {
+      "repo": "https://github.com/brownhci/WebGazer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Cboard",
+     "org": "Cboard community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser",
+      "phone"
+     ],
+     "licence": "GPL-3.0 (ARASAAC symbols CC BY-NC-SA, Mulberry CC BY-SA)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Open AAC web app that builds symbol boards from Mulberry, ARASAAC and Global Symbols and speaks them with the browser speech synthesiser.",
+     "good_at": "Free, works in a browser, over 40 languages, installable as a PWA or Docker image.",
+     "weak_at": "Translations are mostly machine-generated; speech voices depend on the platform; eye tracking is not described on the page read.",
+     "people_say": "No forum thread read.",
+     "links": {
+      "repo": "https://github.com/cboard-org/cboard"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AsTeRICS Grid",
+     "org": "AsTeRICS Foundation",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser",
+      "phone"
+     ],
+     "licence": "AGPL-3.0 (docs CC BY-SA; ResponsiveVoice text-to-speech is free for non-commercial use only)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Grid-based AAC app with offline use, eye-gaze, head-tracking, switch and scanning input, word prediction, pictogram search and smart-home control.",
+     "good_at": "Wide input-method support; funded research development through 2028; installs from the browser.",
+     "weak_at": "Needs external trackers for gaze; speech output uses a licensed TTS component.",
+     "people_say": "No forum thread read.",
+     "links": {
+      "repo": "https://github.com/asterics/AsTeRICS-Grid"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Dasher",
+     "org": "Dasher project",
+     "kind": "tool-app",
+     "params": "n/a (statistical language model)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Zooming predictive text-entry interface driven by pointer motion, aimed at people who cannot use a keyboard.",
+     "good_at": "Fast text entry with only a pointing input; supports many languages.",
+     "weak_at": "Learning curve; the README read gives no tracker or hardware details.",
+     "people_say": "Mentioned as an alternative to OptiKey in the OptiKey HN thread; no direct review read.",
+     "links": {
+      "repo": "https://github.com/dasher-project/dasher"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=10198899"
+     ]
+    }
+   ],
+   "watch": [
+    "talon.wiki and the Talon Slack",
+    "OptiKey GitHub issues",
+    "AsTeRICS Foundation",
+    "r/accessibility and r/ALS communities",
+    "Cursorless repo"
+   ],
+   "gap": "No modern open speech model built for voice control: Talon's engine is closed, and Whisper-class models are batch dictation engines that are poor for short commands. No open webcam eye-gaze system matches dedicated trackers, and the Google and Brown efforts are archived or unmaintained. Overlaps existing Gaze tracking, Desktop dictation and Constrained-phrase recognition categories. Public Reddit threads could not be read in this run."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Local meeting-notes pipelines (capture, ASR, diarization, summary glue)",
+   "family": "How people use them (app-level categories)",
+   "why": "Dozens of small GitHub projects now glue Whisper or Parakeet, pyannote and a local LLM into meeting note takers; the apps and their capture and summary quirks are a distinct layer from the underlying models.",
+   "examples": [
+    "Meetily",
+    "anarlog",
+    "ownscribe",
+    "millet",
+    "noScribe",
+    "Scriberr"
+   ]
+  },
+  {
+   "name": "Dictation app cleanup-stage models and guards",
+   "family": "How people use them (app-level categories)",
+   "why": "A cluster of 0.6B to 4B fine-tunes built only to clean dictation, with rule-based guards against invented words, deserves its own page apart from ASR engines.",
+   "examples": [
+    "S1-mini",
+    "herald-cleanup-1.7B",
+    "Umless-Lite",
+    "Glimpse C1",
+    "dictation-cleanup-qwen3.5-4b"
+   ]
+  },
+  {
+   "name": "OS OCR wrappers and screen-text capture tools",
+   "family": "How people use them (app-level categories)",
+   "why": "Tools that wrap the platform OCR (PowerToys Text Extractor, Text-Grab, ocrmac, macos-vision-mcp) are how most people meet OS OCR, separate from the OCR engines themselves.",
+   "examples": [
+    "PowerToys Text Extractor",
+    "Text-Grab",
+    "ocrmac",
+    "macos-vision-mcp",
+    "NormCap"
+   ]
+  },
+  {
+   "name": "Webcam head and facial-gesture pointer control",
+   "family": "How people use them (app-level categories)",
+   "why": "Gameface-style head and face tracking as a mouse substitute is a separate accessibility input class from eye-gaze trackers and voice control.",
+   "examples": [
+    "Project Gameface",
+    "EVA Facial Mouse",
+    "Camera Mouse"
+   ]
+  }
+ ]
+}

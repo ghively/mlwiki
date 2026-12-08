@@ -1,0 +1,3363 @@
+{
+ "chunk": "generation-video-music-sound-1",
+ "family": "Generation: video, music & sound",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Text-to-video",
+   "does": "Turns a text prompt into a short video clip (increasingly with matching audio) by running a diffusion transformer in a compressed latent space.",
+   "uses": [
+    "short cinematic clips and b-roll",
+    "concept and storyboard previews",
+    "game, music and social content",
+    "synthetic training video"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "In late 2026 the small-model story is audio-video: LTX-2.3/2.5, MiniMax-H3 and Kandinsky 6.0 produce sound with picture in one model, and community GGUF/int8/NVFP4 builds make 22-33B models workable on 12-16 GB with offload. Wan2.2 (apache-2.0) is still the most widely fine-tuned base, and HunyuanVideo-1.5 and SANA-Video fill the 5-8B efficient niche. Most pre-2025 models (CogVideoX, Mochi, ModelScope) are now historical. Open problems are speed on 16 GB (tens of minutes per clip), long coherent clips, licence limits (revenue caps and region exclusions) and tool churn between ComfyUI, Wan2GP and vendor repos.",
+   "entries": [
+    {
+     "name": "LTX-2.3",
+     "org": "Lightricks",
+     "kind": "neural-model",
+     "params": "22B (distilled and LoRA variants)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "LTX-2 Community License (free below USD 10M annual revenue, paid licence above; use restrictions apply)",
+     "released": "2026-03",
+     "status": "active",
+     "does": "A 22B diffusion-transformer that generates video and synchronized audio in one pass from text or an image; ships a distilled 8-step build, a distill LoRA and latent upscalers. Community GGUF builds (Q3_K_M about 10.6 GB, Q4_K_M about 14.2 GB) make it reachable on 12-16 GB cards.",
+     "good_at": "Fast iteration (8-step distilled), clips with sound and speech in one model, long 4K-capable clips with the upscalers, strong ComfyUI and Wan2GP support, many community fine-tunes.",
+     "weak_at": "Full bf16 checkpoint is 46 GB so 16 GB cards need GGUF/fp8 plus text-encoder offload; image-to-video sometimes returns a nearly frozen image; the licence is not OSI open and has revenue and competing-product limits.",
+     "people_say": "Users on the repo report text-to-video 'works well' while image-to-video can come back frozen unless the prompt describes a scene; a Hub thread says the latent spatial upscaler can distort faces and the first stage, so some people strip upscaling from their workflows. Community guides recommend GGUF Q4-class files for 12-16 GB and say fp8 looks better when VRAM allows.",
+     "links": {
+      "hf": "https://huggingface.co/Lightricks/LTX-2.3",
+      "repo": "https://github.com/Lightricks/LTX-2",
+      "paper": "https://arxiv.org/abs/2601.03233",
+      "home": "https://huggingface.co/unsloth/LTX-2.3-GGUF"
+     },
+     "community_links": [
+      "https://github.com/Lightricks/LTX-2/issues/11",
+      "https://huggingface.co/Lightricks/LTX-2.3/discussions/41",
+      "https://news.ycombinator.com/item?id=43944974"
+     ]
+    },
+    {
+     "name": "MiniMax-H3 (pruned, quantised)",
+     "org": "MiniMax",
+     "kind": "neural-model",
+     "params": "33B (pruned variants roughly 20B)",
+     "footprint_gb": 11.4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MiniMax H3 Community License (royalty-free; not authorised in the US, EU, UK and South Korea; permission needed above USD 20M revenue)",
+     "released": "2026-08",
+     "status": "active",
+     "does": "An omni-modal 33B system that makes 4-15 s video with 32 kHz stereo audio at 768p from text, first/last frames or up to 9 image, 3 video and 3 audio references. The pruned checkpoints plus Q4_K_M GGUF (11.4 GB) or Q2_K_M (6.7 GB) are what fit consumer hardware.",
+     "good_at": "Cinematic output with dialogue in 11 languages and reference-conditioned characters; broad tooling on day one (ComfyUI, Wan2GP, GGUF, Metal, ncnn ports).",
+     "weak_at": "The full 33B weights are about 42 GB even after pruning, so 12-16 GB cards depend on GGUF plus heavy offload and large system RAM; the official 2K regenerate stage is not in the weights (a separate community/NVlabs Open-H3-Regenerate-2K now exists); slow on laptops.",
+     "people_say": "On Hacker News people called the samples a leap over earlier open models and argued about the region-limited licence; a MacBook user reports about an hour for a 9 s 480p clip on Q5_K_M. A Hub thread shows one user running it on 8 GB VRAM and 16 GB RAM through ComfyUI offload with a ~34 GiB working set, and users were asking for 2K regenerate weights before Open-H3-Regenerate-2K appeared. A ComfyUI issue says the full int8/bf16 checkpoints flicker while the pruned ones are stable.",
+     "links": {
+      "hf": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+      "repo": "https://github.com/MiniMax-AI/MiniMax-H3",
+      "home": "https://huggingface.co/leejet/MiniMax-H3-GGUF"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49155629",
+      "https://news.ycombinator.com/item?id=49252179",
+      "https://github.com/MiniMax-AI/MiniMax-H3/issues/85",
+      "https://huggingface.co/MiniMaxAI/MiniMax-H3/discussions/104",
+      "https://huggingface.co/MiniMaxAI/MiniMax-H3/discussions/92"
+     ]
+    },
+    {
+     "name": "Sulphur-2 (community LTX-2.3 fine-tune)",
+     "org": "SulphurAI (FusionCow, single maintainer)",
+     "kind": "neural-model",
+     "params": "22B LTX-2.3 base (marketed as 9B effective); fp8mixed file 29 GB; GGUF builds exist",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "LTX-2 Community License (inherits the base; ships its own LICENSE.txt copy)",
+     "released": "2026-05",
+     "status": "active",
+     "does": "A community fine-tune of LTX-2.3 trained on 125k+ curated clips that keeps T2V, I2V and the other LTX-2.3 modes and bundles a small GGUF prompt-enhancer LLM; it is marketed as 'uncensored' and became one of the most-liked LTX derivatives.",
+     "good_at": "Very active community with distill LoRAs, quantised GGUF and many workflows; works anywhere LTX-2.3 does; prompt enhancer runs in LM Studio.",
+     "weak_at": "Single-maintainer project; official inference code was still 'coming soon' and the enhancer refuses some prompts; full files are 29-46 GB so 16 GB users need GGUF; inherits the LTX revenue-capped licence.",
+     "people_say": "Hub threads show users stuck on ComfyUI setup, Ollama/Colab errors and a prompt enhancer that still refuses NSFW prompts; one reply says there are 'multiple criticisms' of the bundled workflow and recommends other workflows with Q6/Q8 GGUF.",
+     "links": {
+      "hf": "https://huggingface.co/SulphurAI/Sulphur-2-base"
+     },
+     "community_links": [
+      "https://huggingface.co/SulphurAI/Sulphur-2-base/discussions/10"
+     ]
+    },
+    {
+     "name": "Wan2.2 TI2V-5B",
+     "org": "Alibaba (Wan-AI)",
+     "kind": "neural-model",
+     "params": "5B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "A dense 5B text-and-image-to-video model with a high-compression VAE that makes 720p/24fps clips; one checkpoint does both T2V and I2V. GGUF Q4_K_M is only 3.4 GB.",
+     "good_at": "Runs on 8 GB-class cards with GGUF, many community accelerators (FastWan, Lightning, Turbo LoRAs), easy to fine-tune; permissive licence.",
+     "weak_at": "Visibly weaker detail and motion than the 14B A14B pair; the high-compression VAE is memory hungry at 720p.",
+     "people_say": "A well-known Wan2.2 issue calls the 5B a 'flop' with deformations and slow runs, while replies say it is the best 5B model and about as fast as Wan2.1-1.3B at higher resolution. Most users treat it as the low-VRAM entry point, and a community C#/WebAssembly port runs it entirely in the browser through WebGPU, streaming the weights into GPU buffers.",
+     "links": {
+      "hf": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+      "repo": "https://github.com/Wan-Video/Wan2.2",
+      "paper": "https://arxiv.org/abs/2503.20314",
+      "home": "https://huggingface.co/QuantStack/Wan2.2-TI2V-5B-GGUF"
+     },
+     "community_links": [
+      "https://github.com/Wan-Video/Wan2.2/issues/32",
+      "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/discussions/14"
+     ]
+    },
+    {
+     "name": "Wan2.2 A14B (T2V and I2V)",
+     "org": "Alibaba (Wan-AI)",
+     "kind": "neural-model",
+     "params": "27B total, 14B active (two 14B experts)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Two 14B experts (high-noise and low-noise) used at different denoising stages; GGUF Q4_K_M is about 9.7 GB per expert and the experts load one after the other, so a 12-16 GB card can run it.",
+     "good_at": "Best open-weights motion and photoreal look among the pre-audio generation; huge ecosystem (VACE, Animate, S2V, 4-step Lightning and LightX2V LoRAs, GGUF, Wan2GP).",
+     "weak_at": "Slow (tens of minutes per clip without distill LoRAs on 16 GB); no audio; 480-720p and short clips; 14B at 1280x704 does not fit 24 GB without offload.",
+     "people_say": "Hacker News praised the open release as an alternative to Veo 3 and pointed to Wan2GP for 6 GB cards; GitHub users report the 14B at 1280x704 does not fit 24 GB VRAM plus 32 GB RAM without offload. LightX2V 4-step LoRAs are the usual fix for speed.",
+     "links": {
+      "hf": "https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B",
+      "repo": "https://github.com/Wan-Video/Wan2.2",
+      "paper": "https://arxiv.org/abs/2503.20314",
+      "home": "https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44928997",
+      "https://github.com/Wan-Video/Wan2.2/issues/32"
+     ]
+    },
+    {
+     "name": "Wan2.1 T2V-1.3B",
+     "org": "Alibaba (Wan-AI)",
+     "kind": "neural-model",
+     "params": "1.3B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "The small Wan2.1 model that made local text-to-video practical: 480p clips on about 8 GB of VRAM, plus the base for many distilled and streaming derivatives (Self-Forcing, CausVid, SkyReels-DF).",
+     "good_at": "Very low VRAM, fast, huge LoRA and accelerator ecosystem, still the base for real-time autoregressive distills.",
+     "weak_at": "Soft detail and simple motion compared with Wan2.2 and the new audio-video models; 480p; no audio.",
+     "people_say": "In the Wan2.2 issues some users say the 1.3B still looks better than the 5B in their tests, a sign it remains a practical baseline.",
+     "links": {
+      "hf": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B",
+      "repo": "https://github.com/Wan-Video/Wan2.2"
+     },
+     "community_links": [
+      "https://github.com/Wan-Video/Wan2.2/issues/32"
+     ]
+    },
+    {
+     "name": "HunyuanVideo 1.5",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "8.3B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Tencent Hunyuan Community License (not valid in the EU, UK and South Korea; use limits)",
+     "released": "2025-11",
+     "status": "active",
+     "does": "An 8.3B text and image-to-video model at 480p and 720p with 8-12 step distilled builds; GGUF Q4_K_M of the 480p T2V is about 5 GB.",
+     "good_at": "Smooth, stable motion for its size, official step-distilled and fp8 builds, usable on a 4090 in about a minute with the distilled build, good ComfyUI templates.",
+     "weak_at": "No audio; the licence excludes several regions; long clips and 720p push VAE memory (tiled decode needed); less community LoRA activity than Wan.",
+     "people_say": "In the GitHub 'what GPUs are enough' thread one user got it running on two old AMD MI25 cards at hours per clip and called ComfyUI far more convenient (about 11 minutes per clip), while another enforces small VAE tiles to avoid out-of-memory crashes.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/HunyuanVideo-1.5",
+      "repo": "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5",
+      "home": "https://huggingface.co/jayn7/HunyuanVideo-1.5_T2V_480p-GGUF"
+     },
+     "community_links": [
+      "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5/issues/12"
+     ]
+    },
+    {
+     "name": "Kandinsky 6.0 Video Lite",
+     "org": "Kandinsky Lab (Sber)",
+     "kind": "neural-model",
+     "params": "3B (Pro is 29B and does not fit)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A 3B diffusion model that generates 5-second clips with synchronized 44 kHz audio (including lip-sync) from text or an image, with a 10-step distilled checkpoint and a plug-in 1.4B super-resolution model to reach Full HD.",
+     "good_at": "Small enough for 8-12 GB with diffusers CPU offload; MIT licence; audio and video in one go; matching S2V avatar and VSR models from the same lab.",
+     "weak_at": "Only 5-second clips; Lite quality sits below the 29B Pro; very new with few community reports.",
+     "people_say": "Too new for much forum discussion; the Diffusers model card advertises enable_model_cpu_offload at 480x864 and 10 steps as the default path.",
+     "links": {
+      "hf": "https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+      "home": "https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-5s-Diffusers"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LongCat-Video",
+     "org": "Meituan",
+     "kind": "neural-model",
+     "params": "13.6B",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-10",
+     "status": "active",
+     "does": "A 13.6B model that does text-to-video, image-to-video and video continuation in one network and is trained for minutes-long clips without drift; it is also the base of the LongCat-Video-Avatar models.",
+     "good_at": "Long coherent clips and video continuation, MIT licence, coarse-to-fine 720p/30fps pipeline.",
+     "weak_at": "No verified quantised build of the base model (13.6B is about 14 GB at fp8 before text encoder and activations), so 16 GB is a stretch; no audio in the base model.",
+     "people_say": "Community ComfyUI conversions exist (Kijai) and GGUF builds appear for the Avatar variants, but few first-hand reports on 16 GB cards were found.",
+     "links": {
+      "hf": "https://huggingface.co/meituan-longcat/LongCat-Video",
+      "repo": "https://github.com/meituan-longcat/LongCat-Video"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SANA-Video (2B and 2.0 5B)",
+     "org": "NVIDIA / MIT / Efficient-Large-Model",
+     "kind": "neural-model",
+     "params": "2B (v1) and 4.5B (2.0)",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "A linear-attention video diffusion model built for efficiency: 2B at 480p/720p and a 2.0 5B model that reaches 736x1280, 8 s clips; it also has LongSANA self-forcing variants for long and streaming video.",
+     "good_at": "Cheap per frame and small, Apache licence, long-video variants, LiteRT NPU conversions exist.",
+     "weak_at": "Smaller community and less polish than Wan or LTX; no audio; text encoder (Gemma 2 2B) adds memory.",
+     "people_say": "Commenters mostly point to the released 2B weights on Hugging Face, including a roughly 5-second version, and highlight the 720p, 1-minute generation with 6-DoF camera control. One thread discusses licensing: the README says \"intended for research use only\", but the code is Apache 2.0 and the NVIDIA open model license reportedly allows commercial use and derivative models.",
+     "links": {
+      "hf": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.0_5B_720p",
+      "home": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2B_480p"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48164684",
+      "https://news.ycombinator.com/item?id=48163869",
+      "https://news.ycombinator.com/item?id=48162346"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Wan2GP (WanGP)",
+     "org": "deepbeepmeep (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Free to run locally; source-available custom licence (GitHub shows no SPDX identifier)",
+     "released": "2025-02",
+     "status": "active",
+     "does": "A Gradio app and model manager for 'GPU poor' video generation that wraps Wan 2.x, LTX-2.x, MiniMax H3, HunyuanVideo, LongCat, Kandinsky and more, with aggressive memory profiles (it claims 4-8 GB VRAM for many models).",
+     "good_at": "One install for dozens of video and audio models, VRAM-saving profiles and chunked decoding, quick support for new releases, LoRA and accelerator presets.",
+     "weak_at": "Heavy dependence on system RAM for the biggest models; frequent updates can break working setups; custom licence rather than OSI.",
+     "people_say": "Hacker News calls it the go-to tool for low-VRAM users, and its GitHub issues show regular post-update VRAM regressions that users report together.",
+     "links": {
+      "repo": "https://github.com/deepbeepmeep/WanGP"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44928997",
+      "https://github.com/deepbeepmeep/WanGP/issues/113"
+     ]
+    },
+    {
+     "name": "ComfyUI",
+     "org": "Comfy-Org / community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023-01",
+     "status": "active",
+     "does": "The node-graph runtime nearly every open video model ships a workflow for; it handles GGUF/fp8/int8 loaders, dynamic VRAM offloading and day-zero support for Wan, LTX, HunyuanVideo and MiniMax H3.",
+     "good_at": "Day-zero model support, offloading and tiled VAE fallbacks, huge custom-node ecosystem (KJNodes, GGUF, WanVideoWrapper).",
+     "weak_at": "Node graphs are fiddly; version drift between custom nodes and models; Mac paths still hit unsupported ops (e.g. int8 mm).",
+     "people_say": "On Hacker News Comfy's H3 launch thread is full of people running the model on 12 GB cards with offload, and GitHub issues about the new int8 path failing on Apple Silicon.",
+     "links": {
+      "repo": "https://github.com/Comfy-Org/ComfyUI",
+      "home": "https://blog.comfy.org/p/minimax-h3-day-0-support-in-comfyui"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49155629",
+      "https://github.com/MiniMax-AI/MiniMax-H3/issues/85"
+     ]
+    },
+    {
+     "name": "CogVideoX-2B / 5B",
+     "org": "Zhipu AI / Tsinghua (THUDM, zai-org)",
+     "kind": "neural-model",
+     "params": "2B and 5B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "2B Apache-2.0; 5B CogVideoX License (free for research, registration needed for commercial use)",
+     "released": "2024-08",
+     "status": "superseded",
+     "does": "The first widely run open DiT text-to-video model on consumer GPUs: 6-second 720x480 clips; the 2B runs in a few GB with diffusers offload and the 5B needs 12-20 GB.",
+     "good_at": "Stable diffusers integration, tiny 2B variant, many fine-tunes and I2V/interpolation add-ons.",
+     "weak_at": "Short low-resolution clips with muddy motion by today's standards; superseded by Wan, Hunyuan and LTX.",
+     "people_say": "A GitHub thread shows a 3090 24 GB hitting out-of-memory with the demo until PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True is set (maintainers say the demo needs about 24 GB without offload).",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/CogVideoX-5b",
+      "repo": "https://github.com/zai-org/CogVideo",
+      "paper": "https://arxiv.org/abs/2408.06072"
+     },
+     "community_links": [
+      "https://github.com/zai-org/CogVideo/issues/92"
+     ]
+    },
+    {
+     "name": "Mochi 1 preview",
+     "org": "Genmo",
+     "kind": "neural-model",
+     "params": "10B",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "superseded",
+     "does": "A 10B asymmetric diffusion transformer for 480p text-to-video with strong prompt following; community fp8 and GGUF builds trim it to roughly 12 GB.",
+     "good_at": "Good prompt adherence and motion for 2024, Apache licence.",
+     "weak_at": "Needs a large GPU or aggressive quantisation, 480p only, no image-to-video in the preview, effectively replaced by Wan2.2 and HunyuanVideo-1.5.",
+     "people_say": "A user asking whether a 48 GB M3 Max MacBook can run it was told no and then hit a wall porting it to Metal, which sums up the hardware gap at release.",
+     "links": {
+      "hf": "https://huggingface.co/genmo/mochi-1-preview",
+      "repo": "https://github.com/genmoai/mochi"
+     },
+     "community_links": [
+      "https://github.com/genmoai/mochi/issues/71"
+     ]
+    },
+    {
+     "name": "LTX-Video 0.9.x (2B and 13B)",
+     "org": "Lightricks",
+     "kind": "neural-model",
+     "params": "2B and 13B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "LTX Video open-weights licences (custom, per-version; see model card)",
+     "released": "2024-10",
+     "status": "superseded",
+     "does": "The first real-time-class open video diffusion model: 2B and 13B text and image-to-video with distilled builds that make a 5 s clip in seconds on a 4090.",
+     "good_at": "Very fast, small 2B model, strong ComfyUI nodes, kept alive by TeaCache-style and FP8 community work.",
+     "weak_at": "Quality below Wan and LTX-2.x, silent output, superseded by LTX-2.",
+     "people_say": "At the 13B launch Hacker News users asked if an 8 GB 3070 can run it and were told to try with offload or a quantised build; hardware tolerance was the main talking point.",
+     "links": {
+      "hf": "https://huggingface.co/Lightricks/LTX-Video",
+      "repo": "https://github.com/Lightricks/LTX-Video"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43944974"
+     ]
+    },
+    {
+     "name": "ModelScope text-to-video 1.7B and Zeroscope v2",
+     "org": "ModelScope (Alibaba DAMO) / cerspense",
+     "kind": "neural-model",
+     "params": "1.7B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0 (both ModelScope and Zeroscope: non-commercial)",
+     "released": "2023-03",
+     "status": "superseded",
+     "does": "The 2023 pioneers of local text-to-video: a 1.7B UNet that makes 2-second 256-576p clips, and the Zeroscope upscale/fine-tune built on it.",
+     "good_at": "Runs in 4-8 GB, historical baseline, tiny enough for experimentation and teaching.",
+     "weak_at": "Obviously dated: watermarks in training data, flickery short clips, non-commercial licence on the original.",
+     "people_say": "Mentioned today mainly as the historical starting point; practitioners recommend Wan2.1-1.3B or LTX instead.",
+     "links": {
+      "hf": "https://huggingface.co/ali-vilab/text-to-video-ms-1.7b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Allegro",
+     "org": "Rhymes AI",
+     "kind": "neural-model",
+     "params": "2.8B DiT + 175M VAE (about 3B)",
+     "footprint_gb": 9.3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "superseded",
+     "does": "Open text-to-video model that makes 6 s, 15 fps, 720x1280 clips; with sequential CPU offload the card quotes about 9.3 GB in bf16 (about 27.5 GB without offload).",
+     "good_at": "Apache licence and a small DiT; runs through Diffusers; output can be interpolated to 30 fps with EMA-VFI.",
+     "weak_at": "Offload makes it very slow; 100 sampling steps by default; overtaken by Wan2.x and LTX in motion quality and ecosystem.",
+     "people_say": "Model card notes sequential offload saves memory but significantly increases inference time; no recent forum threads were found, it has faded from community workflows. Card read directly.",
+     "links": {
+      "hf": "https://huggingface.co/rhymes-ai/Allegro"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pyramid Flow (SD3 and miniFLUX)",
+     "org": "community (Peking University / Kuaishou / Beijing University of Posts and Telecommunications authors)",
+     "kind": "neural-model",
+     "params": "not stated on card",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Stability AI Community licence (card tag stabilityai-ai-community)",
+     "released": "2024-10",
+     "status": "superseded",
+     "does": "Autoregressive flow-matching video generator that does T2V and I2V, up to 10 s at 768p/24 fps (5 s at 384p); a miniFLUX variant gives 1024p images and 384p video.",
+     "good_at": "Long clips from a training-efficient design; bf16 with VAE tiling and sequential CPU offload keeps memory low.",
+     "weak_at": "fp16 is not supported; VRAM is not documented; the author moved the backbone from SD3 to mini FLUX to fix human structure problems; superseded by Wan and LTX.",
+     "people_say": "Card read directly; it carries a note that the SD3 variant had weak human structure, which is why miniFLUX was added. No forum threads read.",
+     "links": {
+      "hf": "https://huggingface.co/rain1011/pyramid-flow-sd3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SkyReels-V2 Diffusion-Forcing 1.3B (540P)",
+     "org": "Skywork",
+     "kind": "neural-model",
+     "params": "1.3B",
+     "footprint_gb": 14.7,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Skywork licence (not an OSI licence; read the licence file before commercial use)",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A small diffusion-forcing video model that does T2V and I2V and can extend a clip from the last frames of the previous segment, so very long clips (up to a minute) are possible. Card quotes about 14.7 GB peak at 540P, less with a smaller base frame count.",
+     "good_at": "The only small open model built for infinite-length extension; also has 1.3B I2V; async mode improves instruction following.",
+     "weak_at": "Quality below Wan2.2; the 14B siblings need 40-50 GB; the prompt enhancer needs 64 GB+; long clips drift.",
+     "people_say": "Model card read directly: it recommends lowering base_num_frames to save VRAM and adding noise conditioning for smoother long clips. The SkyReels V2 14B variants are too large for 16 GB and are left out.",
+     "links": {
+      "hf": "https://huggingface.co/Skywork/SkyReels-V2-DF-1.3B-540P",
+      "paper": "https://arxiv.org/abs/2504.13074"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SANA-Video 2B LiteRT NPU build (phone)",
+     "org": "community (timmyboy26, port of NVIDIA SANA-Video)",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "Apache-2.0 (VAE decoders from LTX-2 follow the Lightricks licence)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Ahead-of-time compiled LiteRT graphs of SANA-Video 2B that make 832x480 clips (about 1 s or 5 s at 16 fps) on phone NPUs inside the LLM Hub Android app, with a Gemma-2 2B text encoder run through llama.cpp.",
+     "good_at": "Video generation fully on a phone; supports MediaTek Dimensity 9300/9400/9500 and Google Tensor G5/G6.",
+     "weak_at": "Slow: a 5 s clip takes roughly 10 to 43 minutes depending on chip; Snapdragon NPUs are unsupported because the graphs lose precision there; Tensor G5/G6 decode on CPU; Tensor G5 needs Android 17.",
+     "people_say": "Model card is candid about timings and the Snapdragon limitation; a proof of concept rather than something people use daily. No forum threads read.",
+     "links": {
+      "hf": "https://huggingface.co/timmyboy26/SANA-Video-LiteRT-NPU"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "r/StableDiffusion and r/comfyui",
+    "r/LocalLLaMA",
+    "github.com/deepbeepmeep/WanGP releases",
+    "Comfy-Org blog and workflow_templates",
+    "huggingface.co/Lightricks, Wan-AI, MiniMaxAI, tencent, kandinskylab, QuantStack, unsloth, city96, Kijai",
+    "banodoco Discord knowledge base"
+   ],
+   "gap": "No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload and long waits; MAGI-2 (114B MoE) and Kandinsky 6.0 Pro (29B) are open but out of scope; no good mobile/phone-class text-to-video.. Original HunyuanVideo (13B) and Step-Video-T2V (30B) are not listed: they only fit 16 GB with heavy offload or are too large."
+  },
+  {
+   "name": "Image-to-video",
+   "does": "Animates a still image into a short clip, optionally steered by a prompt, audio or a driving video.",
+   "uses": [
+    "bringing artwork or product photos to life",
+    "previz and animatics",
+    "social clips",
+    "character animation from a reference"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Image-to-video is now a mode of the main text-to-video families (Wan2.2, LTX-2.x, HunyuanVideo-1.5, MiniMax-H3 first/last-frame) rather than a separate model type, and the small-GPU path is GGUF plus offload. FramePack showed 6 GB can make minute-long clips; Wan-Animate and SCAIL-2 do reference-character animation from a driving video. Open issues are frozen or static first frames (LTX), identity drift on long clips and speed on 12-16 GB cards.",
+   "entries": [
+    {
+     "name": "Wan2.2 A14B (T2V and I2V)",
+     "org": "Alibaba (Wan-AI)",
+     "kind": "neural-model",
+     "params": "27B total, 14B active (two 14B experts)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Two 14B experts (high-noise and low-noise) used at different denoising stages; GGUF Q4_K_M is about 9.7 GB per expert and the experts load one after the other, so a 12-16 GB card can run it.",
+     "good_at": "Best open-weights motion and photoreal look among the pre-audio generation; huge ecosystem (VACE, Animate, S2V, 4-step Lightning and LightX2V LoRAs, GGUF, Wan2GP).",
+     "weak_at": "Slow (tens of minutes per clip without distill LoRAs on 16 GB); no audio; 480-720p and short clips; 14B at 1280x704 does not fit 24 GB without offload.",
+     "people_say": "Hacker News praised the open release as an alternative to Veo 3 and pointed to Wan2GP for 6 GB cards; GitHub users report the 14B at 1280x704 does not fit 24 GB VRAM plus 32 GB RAM without offload. LightX2V 4-step LoRAs are the usual fix for speed.",
+     "links": {
+      "hf": "https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B",
+      "repo": "https://github.com/Wan-Video/Wan2.2",
+      "paper": "https://arxiv.org/abs/2503.20314",
+      "home": "https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44928997",
+      "https://github.com/Wan-Video/Wan2.2/issues/32"
+     ]
+    },
+    {
+     "name": "Wan2.2 TI2V-5B",
+     "org": "Alibaba (Wan-AI)",
+     "kind": "neural-model",
+     "params": "5B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "A dense 5B text-and-image-to-video model with a high-compression VAE that makes 720p/24fps clips; one checkpoint does both T2V and I2V. GGUF Q4_K_M is only 3.4 GB.",
+     "good_at": "Runs on 8 GB-class cards with GGUF, many community accelerators (FastWan, Lightning, Turbo LoRAs), easy to fine-tune; permissive licence.",
+     "weak_at": "Visibly weaker detail and motion than the 14B A14B pair; the high-compression VAE is memory hungry at 720p.",
+     "people_say": "A well-known Wan2.2 issue calls the 5B a 'flop' with deformations and slow runs, while replies say it is the best 5B model and about as fast as Wan2.1-1.3B at higher resolution. Most users treat it as the low-VRAM entry point, and a community C#/WebAssembly port runs it entirely in the browser through WebGPU, streaming the weights into GPU buffers.",
+     "links": {
+      "hf": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+      "repo": "https://github.com/Wan-Video/Wan2.2",
+      "paper": "https://arxiv.org/abs/2503.20314",
+      "home": "https://huggingface.co/QuantStack/Wan2.2-TI2V-5B-GGUF"
+     },
+     "community_links": [
+      "https://github.com/Wan-Video/Wan2.2/issues/32",
+      "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/discussions/14"
+     ]
+    },
+    {
+     "name": "LTX-2.5",
+     "org": "Lightricks",
+     "kind": "neural-model",
+     "params": "22B (dev, distilled; Gemma-4-12B text encoder)",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "LTX-2 Community License (gated on Hugging Face; free below USD 10M revenue)",
+     "released": "2026-07",
+     "status": "active",
+     "does": "The current LTX audio-video model: text, image and audio-conditioned video with synchronized sound, 22B transformer in bf16, int8 and NVFP4 builds, distilled LoRA, spatial/temporal latent upscalers and a duration head. Unsloth and other GGUF builds exist.",
+     "good_at": "Image-to-video with matching sound and speech, 4K-class output through the upscaler path, workable on 16 GB with int8/NVFP4 or GGUF plus text-encoder offload; huge download counts and community LoRAs.",
+     "weak_at": "The weights are gated; the 22B bf16 file is about 45 GB so quantised builds are required; NVFP4 needs Blackwell GPUs for speed; sources disagree on the true VRAM floor (16 GB quantised versus 32 GB).",
+     "people_say": "Guides say 16 GB is the quantised floor with Blackwell-only NVFP4 speedups, and NVIDIA's own quick-start recommends 540p 4-second clips for 8-16 GB cards. LTX-2 repo issues note frozen-image I2V failures that prompts can fix. Hub threads report banding in saturated areas from the bf16 VAE decode and, after an early upload, a text-encoder checkpoint that did not match the video model and gave odd prompt following.",
+     "links": {
+      "hf": "https://huggingface.co/Lightricks/LTX-2.5",
+      "repo": "https://github.com/Lightricks/LTX-2",
+      "paper": "https://arxiv.org/abs/2601.03233",
+      "home": "https://huggingface.co/unsloth/LTX-2.5-GGUF"
+     },
+     "community_links": [
+      "https://github.com/Lightricks/LTX-2/issues/11",
+      "https://huggingface.co/Lightricks/LTX-2.5/discussions/89",
+      "https://huggingface.co/Lightricks/LTX-2.5/discussions/62"
+     ]
+    },
+    {
+     "name": "HunyuanVideo-1.5 I2V (480p step-distilled)",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "8.3B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Tencent Hunyuan Community License (not valid in the EU, UK and South Korea)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "The image-to-video variant of HunyuanVideo-1.5 with a 480p step-distilled build that makes a clip in 8-12 steps (Tencent says a single 4090 finishes a clip in about a minute) and community GGUF at 480p and 720p.",
+     "good_at": "Fast distilled I2V on one consumer GPU and strong subject consistency; good ComfyUI templates.",
+     "weak_at": "No audio, licence excludes the EU, UK and South Korea; 720p needs tiled VAE.",
+     "people_say": "In the repo's GPU-requirements thread users run it on everything from old AMD Instinct cards to 12-24 GB NVIDIA cards, trading hours for minutes with ComfyUI and Sage attention.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/HunyuanVideo-1.5",
+      "repo": "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5",
+      "home": "https://huggingface.co/jayn7/HunyuanVideo-1.5_I2V_480p-GGUF"
+     },
+     "community_links": [
+      "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5/issues/12"
+     ]
+    },
+    {
+     "name": "MiniMax-H3 (pruned, quantised)",
+     "org": "MiniMax",
+     "kind": "neural-model",
+     "params": "33B (pruned variants roughly 20B)",
+     "footprint_gb": 11.4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MiniMax H3 Community License (royalty-free; not authorised in the US, EU, UK and South Korea; permission needed above USD 20M revenue)",
+     "released": "2026-08",
+     "status": "active",
+     "does": "An omni-modal 33B system that makes 4-15 s video with 32 kHz stereo audio at 768p from text, first/last frames or up to 9 image, 3 video and 3 audio references. The pruned checkpoints plus Q4_K_M GGUF (11.4 GB) or Q2_K_M (6.7 GB) are what fit consumer hardware.",
+     "good_at": "Cinematic output with dialogue in 11 languages and reference-conditioned characters; broad tooling on day one (ComfyUI, Wan2GP, GGUF, Metal, ncnn ports).",
+     "weak_at": "The full 33B weights are about 42 GB even after pruning, so 12-16 GB cards depend on GGUF plus heavy offload and large system RAM; the official 2K regenerate stage is not in the weights (a separate community/NVlabs Open-H3-Regenerate-2K now exists); slow on laptops.",
+     "people_say": "On Hacker News people called the samples a leap over earlier open models and argued about the region-limited licence; a MacBook user reports about an hour for a 9 s 480p clip on Q5_K_M. A Hub thread shows one user running it on 8 GB VRAM and 16 GB RAM through ComfyUI offload with a ~34 GiB working set, and users were asking for 2K regenerate weights before Open-H3-Regenerate-2K appeared. A ComfyUI issue says the full int8/bf16 checkpoints flicker while the pruned ones are stable.",
+     "links": {
+      "hf": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+      "repo": "https://github.com/MiniMax-AI/MiniMax-H3",
+      "home": "https://huggingface.co/leejet/MiniMax-H3-GGUF"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49155629",
+      "https://news.ycombinator.com/item?id=49252179",
+      "https://github.com/MiniMax-AI/MiniMax-H3/issues/85",
+      "https://huggingface.co/MiniMaxAI/MiniMax-H3/discussions/104",
+      "https://huggingface.co/MiniMaxAI/MiniMax-H3/discussions/92"
+     ]
+    },
+    {
+     "name": "FramePack",
+     "org": "lllyasviel (Lvmin Zhang)",
+     "kind": "neural-model",
+     "params": "13B (HunyuanVideo-based)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A next-frame-prediction setup that compresses the history so a 13B HunyuanVideo-based model can generate a 60-second 30 fps clip in 6 GB of VRAM; ships as a one-click Windows package.",
+     "good_at": "Extremely low VRAM, long clips, simple GUI, sample-by-sample preview as the clip grows.",
+     "weak_at": "Slow on small laptops (users report 40+ minutes per second on a 4060 laptop), mostly image-to-video, drift on long clips, development has slowed since late 2025.",
+     "people_say": "A heavily commented GitHub thread says a 4060 laptop took over 40 minutes for one second and 'people's 3060s are faster'; replies blame the home-made memory manager and suggest lowering reserved VRAM.",
+     "links": {
+      "repo": "https://github.com/lllyasviel/FramePack"
+     },
+     "community_links": [
+      "https://github.com/lllyasviel/FramePack/issues/151"
+     ]
+    },
+    {
+     "name": "Wan2.2-Animate 14B",
+     "org": "Alibaba (Wan-AI)",
+     "kind": "neural-model",
+     "params": "14B (17B with extras)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "Animates a reference character image using the motion of a driving video, or swaps a character into an existing clip; GGUF builds by QuantStack and Wan-Animate-2 conversions by Comfy-Org make it reachable on 12-16 GB.",
+     "good_at": "Character animation and replacement with faithful expressions and body motion, strong ComfyUI/Wan2GP support.",
+     "weak_at": "Needs good driving video and offload; long clips drift; large downloads (about 17B parameters).",
+     "people_say": "One user testing Wan Animate in the official ComfyUI workflow says the features basically work but character consistency falls a bit short, and asks for official best practices on reference image size, CLIP vision size, mask drawing and prompts. Another thread documents a crash in the Animate pipeline (a NoneType error in prepare_source) along with its fix.",
+     "links": {
+      "hf": "https://huggingface.co/Wan-AI/Wan2.2-Animate-14B",
+      "repo": "https://github.com/Wan-Video/Wan2.2",
+      "home": "https://huggingface.co/QuantStack/Wan2.2-Animate-14B-GGUF"
+     },
+     "community_links": [
+      "https://github.com/Wan-Video/Wan2.2/issues/161",
+      "https://github.com/Wan-Video/Wan2.2/issues/243"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SCAIL-2",
+     "org": "Zhipu AI (zai-org)",
+     "kind": "neural-model",
+     "params": "n/a (Wan-based; Q4_K_M GGUF is 10.9 GB)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-06",
+     "status": "active",
+     "does": "End-to-end controlled character animation: moves a reference character with a driving video and supports character replacement and multi-character scenes without intermediate pose skeletons; GGUF Q4_K_M is 10.9 GB.",
+     "good_at": "Handles complex motion and multiple characters, permissive MIT licence, GGUF and ComfyUI packaging.",
+     "weak_at": "Large base model and text encoder (umt5-xxl 11 GB), slow, new.",
+     "people_say": "Community GGUF conversions rapidly appeared (several repos), a sign of local interest; first-hand quality reports were not found.",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/SCAIL-2",
+      "home": "https://huggingface.co/realrebelai/SCAIL-2_GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kandinsky 6.0 Video Lite",
+     "org": "Kandinsky Lab (Sber)",
+     "kind": "neural-model",
+     "params": "3B (Pro is 29B and does not fit)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A 3B diffusion model that generates 5-second clips with synchronized 44 kHz audio (including lip-sync) from text or an image, with a 10-step distilled checkpoint and a plug-in 1.4B super-resolution model to reach Full HD.",
+     "good_at": "Small enough for 8-12 GB with diffusers CPU offload; MIT licence; audio and video in one go; matching S2V avatar and VSR models from the same lab.",
+     "weak_at": "Only 5-second clips; Lite quality sits below the 29B Pro; very new with few community reports.",
+     "people_say": "Too new for much forum discussion; the Diffusers model card advertises enable_model_cpu_offload at 480x864 and 10 steps as the default path.",
+     "links": {
+      "hf": "https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+      "home": "https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-5s-Diffusers"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Stable Video Diffusion XT",
+     "org": "Stability AI",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Stability AI Community Licence (card: other; commercial use needs a Stability licence above a revenue limit)",
+     "released": "2023-11",
+     "status": "superseded",
+     "does": "A 1.5B latent video diffusion model that animates a 576x1024 still into 25 frames; the first widely adopted open image-to-video model.",
+     "good_at": "Fits in 12 GB, large number of community adaptors (AnimateLCM-SVD, StereoCrafter uses it), easy to run in ComfyUI.",
+     "weak_at": "Short, no text control, limited motion; displaced by Wan, LTX and HunyuanVideo-1.5.",
+     "people_say": "Still used as a component in stereo conversion (StereoCrafter) and as a lightweight baseline for 12 GB machines.",
+     "links": {
+      "hf": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "r/StableDiffusion",
+    "r/comfyui",
+    "github.com/kijai/ComfyUI-WanVideoWrapper",
+    "lightx2v distill LoRA releases",
+    "QuantStack and unsloth GGUF repos"
+   ],
+   "gap": "No small open I2V model matches the identity consistency of closed services; no good phone-class I2V; audio-conditioned I2V at 16 GB mostly depends on LTX-2.x and H3 offload."
+  },
+  {
+   "name": "Stylised / distilled fast animation",
+   "does": "Fast few-step video generators and style-specific animation models: distilled copies of big video models, SD-based motion modules and anime specialists that turn minutes into seconds.",
+   "uses": [
+    "fast preview renders",
+    "anime and illustration loops",
+    "game and VTuber assets",
+    "cutting 40-step 14B jobs to 4 steps"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Speed is now delivered by distillation LoRAs (LightX2V 4-step for Wan2.2, DMAD and Turbo for MiniMax-H3, 8-step distilled LTX-2.3) rather than separate small models, and Wan2GP ships them as accelerator profiles. The older SD1.5-based AnimateDiff family (Lightning, LCM) survives for stylised loops on 6-8 GB cards. Anime and cartoon specialists (Index-AniSora, ToonCrafter) fill style gaps general models blur. Problems are over-smoothed 4-step output, base-version lock-in and licence inheritance from restricted bases.",
+   "entries": [
+    {
+     "name": "LightX2V Wan2.2 distill LoRAs and engine",
+     "org": "ModelTC / LightX2V team",
+     "kind": "neural-model",
+     "params": "LoRA (about 0.5-1B) plus inference framework",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "4-step distilled LoRAs for Wan2.2 (and now MiniMax-H3 Turbo) paired with the LightX2V inference framework with quantisation and sparse attention, turning 40-step 14B generation into 4 steps.",
+     "good_at": "Order-of-magnitude speed-up with small quality loss; plugs into ComfyUI, Wan2GP and diffusers; covers T2V, I2V, S2V and H3.",
+     "weak_at": "LoRAs are tied to specific base versions; quality can look over-smoothed or oversaturated at 4 steps; many sibling variants cause confusion.",
+     "people_say": "The Wan2.2 Lightning/Distill LoRAs are among the most downloaded Wan add-ons on the Hub, and Wan2GP bundles them as 'accelerator profiles'.",
+     "links": {
+      "hf": "https://huggingface.co/lightx2v/Wan2.2-Distill-Loras",
+      "repo": "https://github.com/ModelTC/LightX2V",
+      "home": "https://huggingface.co/lightx2v/Wan2.2-Lightning"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FastWan / FastVideo",
+     "org": "Hao AI Lab (UCSD)",
+     "kind": "neural-model",
+     "params": "1.3B and 5B Wan derivatives",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Sparse-distilled Wan models (FastWan2.1-1.3B, FastWan2.2-TI2V-5B) trained with video sparse attention and DMD so 480-720p clips take a few denoising steps; the FastVideo repo also hosts training recipes.",
+     "good_at": "Few-step generation with an Apache licence and diffusers format; clear distillation recipe to reuse.",
+     "weak_at": "Distillation code is demanding (multi-GPU); bugs appear for custom distills (an issue about noise-only output with Wan2.1).",
+     "people_say": "The FastWan2.2-TI2V-5B diffusers checkpoint has 130k+ downloads; the repo's own issue tracker shows training problems for people distilling their own models.",
+     "links": {
+      "hf": "https://huggingface.co/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers",
+      "repo": "https://github.com/hao-ai-lab/FastVideo"
+     },
+     "community_links": [
+      "https://github.com/hao-ai-lab/FastVideo/issues/503"
+     ]
+    },
+    {
+     "name": "MiniMax-H3 Turbo, DMAD and pi-H3 few-step LoRAs",
+     "org": "LightX2V / Zhengming Yu et al. / community",
+     "kind": "neural-model",
+     "params": "LoRA on 33B base",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MiniMax H3 Community License (inherits base-model terms)",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Few-step (2, 4 or 8 step) distillations of MiniMax-H3, including LightX2V Turbo, DMAD distribution-matching adversarial distillation and the 'pi-H3 DWD' variant that skips the VAE decoder.",
+     "good_at": "Bring 33B-class audio-video generation to about 4-8 steps; included as accelerator profiles in Wan2GP.",
+     "weak_at": "Inherit the base model's region-limited licence; many overlapping versions (v1.0 to v1.3, 4 vs 8 step); flicker issues for some full-size checkpoints.",
+     "people_say": "Wan2GP's changelog treats the 8-step Lightx2v fusion LoRA as the recommended default and keeps adding variants.",
+     "links": {
+      "hf": "https://huggingface.co/lightx2v/Minimax-h3-Turbo",
+      "home": "https://huggingface.co/ZhengmingYu/DMAD",
+      "paper": "https://arxiv.org/abs/2610.02188"
+     },
+     "community_links": [
+      "https://github.com/MiniMax-AI/MiniMax-H3/issues/85"
+     ]
+    },
+    {
+     "name": "AnimateDiff-Lightning",
+     "org": "ByteDance",
+     "kind": "neural-model",
+     "params": "motion adapter (about 0.45B) on SD1.5",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "CreativeML OpenRAIL-M",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "A cross-model distilled motion module for Stable Diffusion 1.5 that produces animated clips in 1, 2, 4 or 8 steps, so any SD1.5 anime or illustration checkpoint can be animated in seconds.",
+     "good_at": "Very fast, tiny, works with thousands of existing SD1.5 style checkpoints and LoRAs, ideal for stylised loops and GIF-like animation.",
+     "weak_at": "Short 16-frame 512px loops with limited motion; SD1.5-era look; no real prompt-level camera control.",
+     "people_say": "The only comment given lists AnimateDiff-Lightning, released in March, as one of the trending open video models on Hugging Face, with heavy download counts compared with newer rivals like Mochi 1 and CogVideoX-5B. It says nothing about output quality or how people use it.",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance/AnimateDiff-Lightning"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42368898"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AnimateLCM",
+     "org": "G-U-N (Fu-Yun Wang) and collaborators",
+     "kind": "neural-model",
+     "params": "motion adapter on SD1.5; SVD and I2V variants",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (code); model card has no declared licence",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "Applies latent consistency distillation to AnimateDiff so personalised-style video needs only 2-4 steps, with AnimateLCM-SVD-xt and I2V variants.",
+     "good_at": "Four-step stylised animation and fast I2V from SVD on small GPUs.",
+     "weak_at": "Same 16-frame limits and SD1.5 look; updates stopped in 2024.",
+     "people_say": "AnimateDiff users asked for LCM sampler support early in 2023-24 and the AnimateLCM adaptor is the usual answer.",
+     "links": {
+      "hf": "https://huggingface.co/wangfuyun/AnimateLCM",
+      "repo": "https://github.com/G-U-N/AnimateLCM"
+     },
+     "community_links": [
+      "https://github.com/guoyww/AnimateDiff/issues/198"
+     ]
+    },
+    {
+     "name": "AnimateDiff",
+     "org": "Shanghai AI Lab / CUHK (guoyww)",
+     "kind": "neural-model",
+     "params": "motion modules (about 0.45B) on SD1.5/SDXL",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-07",
+     "status": "stale",
+     "does": "The original plug-and-play motion module that turns any personalised Stable Diffusion image model into a video generator; the base of the A1111/ComfyUI animation scene.",
+     "good_at": "Reuse of existing LoRAs and checkpoints, ControlNet and IP-Adapter support, cheap on 6-8 GB cards.",
+     "weak_at": "Short clips, flicker, weak temporal consistency compared with DiT video models; repo not updated since mid 2024.",
+     "people_say": "GitHub issues show many errors for SDXL and web-UI integration; the community kept it alive via ComfyUI and A1111 extensions.",
+     "links": {
+      "hf": "https://huggingface.co/guoyww/animatediff",
+      "repo": "https://github.com/guoyww/AnimateDiff"
+     },
+     "community_links": [
+      "https://github.com/guoyww/AnimateDiff/issues/198"
+     ]
+    },
+    {
+     "name": "Index-AniSora",
+     "org": "Bilibili (Index team)",
+     "kind": "neural-model",
+     "params": "5B and 14B (Wan2.1-based) variants",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "An anime-specialised image-to-video model family (series episodes, manga adaptations, VTuber, PV) with a 5B diffusers build and a 14B Wan2.1-based version with fp8 and GGUF conversions.",
+     "good_at": "Flat-shaded anime motion and style that general models blur; IJCAI'25 paper; works at 480p on mid-range GPUs with GGUF.",
+     "weak_at": "Anime only; the headline releases are 2025 and the HF activity is mostly community conversions.",
+     "people_say": "The only substantive comment notes that a 5B diffusers-format build of Index-AniSora exists, made by Disty of SD.Next, and that SD.Next's dev branch already supports it. Another comment just links the official Hugging Face release, so there are no real opinions on output quality or comparisons yet.",
+     "links": {
+      "hf": "https://huggingface.co/IndexTeam/Index-anisora",
+      "paper": "http://arxiv.org/abs/2412.10255"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44019326",
+      "https://news.ycombinator.com/item?id=44018003"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ToonCrafter",
+     "org": "Tencent ARC / CUHK (Doubiiu)",
+     "kind": "neural-model",
+     "params": "about 10 GB checkpoint (DynamiCrafter-based)",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "A generative cartoon interpolation model that fills in the motion between two keyframes (with optional sketch guidance) for 2D animation workflows.",
+     "good_at": "Hand-drawn style in-betweening that classic flow interpolation cannot do (big motion, occlusion).",
+     "weak_at": "512x320-class output, memory-hungry (users report 24-27 GB at first), slow, no updates since March 2025.",
+     "people_say": "A GitHub thread asked about VRAM: replies said it required 27 GB at release, one user ran it on 24 GB with crashes, another needed 12 minutes on a 4060 Ti 16 GB through a Windows fork.",
+     "links": {
+      "hf": "https://huggingface.co/Doubiiu/ToonCrafter",
+      "repo": "https://github.com/Doubiiu/ToonCrafter"
+     },
+     "community_links": [
+      "https://github.com/Doubiiu/ToonCrafter/issues/2",
+      "https://github.com/Doubiiu/ToonCrafter/issues/28"
+     ]
+    }
+   ],
+   "watch": [
+    "github.com/ModelTC/LightX2V",
+    "github.com/hao-ai-lab/FastVideo",
+    "huggingface.co/lightx2v",
+    "r/StableDiffusion (anime video threads)",
+    "Wan2GP changelog"
+   ],
+   "gap": "No open distilled model yet gives hand-drawn (non-CG) animation with consistent line art over many seconds; most anime tooling is Wan or SD1.5 LoRAs."
+  },
+  {
+   "name": "Real-time / streaming video generation",
+   "does": "Generates frames continuously as you watch (or play) with autoregressive few-step models, KV caches and 1-2 step distillations instead of rendering a clip then showing it.",
+   "uses": [
+    "interactive world models and game prototypes",
+    "live visuals and VJ tools",
+    "streaming avatars",
+    "low-latency previews"
+   ],
+   "maturity": "early",
+   "state_of_play": "Self-Forcing (1.3B, Apache) set the template in 2025, and 2026 brought LongLive 2.0 (5B), Matrix-Game 2.0/3.0/4.0, Overworld's Waypoint-1.5 (1B) with a local client and Apple's FastFrames-S. Real-time here usually means an RTX 4090/5090-class GPU at 480p, with quantised builds enabling RTX 30/40 cards at lower rates. Krea Realtime 14B and Hallo-Live need 32 GB or datacentre GPUs and are out of scope. Open problems are long-horizon memory (scenes morph), drift, and that most fast paths are Blackwell/CUDA only.",
+   "entries": [
+    {
+     "name": "Self-Forcing",
+     "org": "Adobe / UT Austin (Xun Huang et al.)",
+     "kind": "neural-model",
+     "params": "1.3B (Wan2.1-based autoregressive)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "A training method plus 1.3B checkpoints that turn Wan2.1-1.3B into a few-step autoregressive streaming generator with a KV cache, so frames appear continuously instead of after a full clip.",
+     "good_at": "Streams 480p video on a single RTX 4090-class GPU; Apache licence; the template for LongLive, Krea Realtime and many derivatives; GGUF and ComfyUI ports exist.",
+     "weak_at": "Official repo wants a 24 GB GPU and 64 GB RAM; drift on very long rollouts; 480p; community still debates how to reproduce the ODE initialisation.",
+     "people_say": "Hacker News posted it as 'real-time streaming video on a single RTX 4090' and the repo's most-discussed issue is about reproducing the ODE init step; Comfy users run the 1.3B VACE-merge GGUF builds on smaller cards.",
+     "links": {
+      "hf": "https://huggingface.co/gdhe17/Self-Forcing",
+      "repo": "https://github.com/guandeh17/Self-Forcing",
+      "home": "https://huggingface.co/Nichonauta/Self-Forcing2.1-T2V-1.3B-GGUF"
+     },
+     "community_links": [
+      "https://github.com/guandeh17/Self-Forcing/issues/64"
+     ]
+    },
+    {
+     "name": "Waypoint-1.5 (1B)",
+     "org": "Overworld",
+     "kind": "neural-model",
+     "params": "1.2B (1.86B including components)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "A real-time interactive video world model: give it a starting image or video plus keyboard/mouse input and it streams generated frames; ships a 720p and a 360p tier and a local desktop client (Biome, GPL-3.0).",
+     "good_at": "Runs locally on RTX 30 to 50 cards, Apache licence, quantised w8a8 builds, open client app.",
+     "weak_at": "Context memory lasts seconds, so scenes morph and blur as you move; best experience wants an RTX 5090.",
+     "people_say": "Hacker News users call it an open-weights Genie, report that a few seconds in the world blends into abstract sci-fi, and note that needing an RTX 5090 for the small model's real-time rates was 'not as unreasonable as I had feared'.",
+     "links": {
+      "hf": "https://huggingface.co/Overworld/Waypoint-1.5-1B",
+      "repo": "https://github.com/Overworldai/Biome"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46733301"
+     ]
+    },
+    {
+     "name": "Matrix-Game 2.0",
+     "org": "Skywork AI",
+     "kind": "neural-model",
+     "params": "1.8B (Wan-derived)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "An open interactive world model: from one image plus keyboard/mouse actions it streams minute-long game-like video autoregressively with few-step distillation.",
+     "good_at": "Real-time interactive control, small distilled checkpoints (6.5 GB), MIT licence, game-specific variants (Temple Run style).",
+     "weak_at": "Frame drift and consistency over long play; scenes restricted to its data domains; not text-driven.",
+     "people_say": "Hacker News posted it as an open Genie-3 alternative; GitHub issues are mostly about running real-time inference and model paths.",
+     "links": {
+      "hf": "https://huggingface.co/Skywork/Matrix-Game-2.0",
+      "repo": "https://github.com/SkyworkAI/Matrix-Game"
+     },
+     "community_links": [
+      "https://github.com/SkyworkAI/Matrix-Game/issues/21"
+     ]
+    },
+    {
+     "name": "Matrix-Game 3.0 / 4.0",
+     "org": "Skywork AI",
+     "kind": "neural-model",
+     "params": "5B (3.0); 4.0 unspecified",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (3.0 card); MIT (repo)",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Memory-augmented interactive world models for 720p long-horizon streaming; Matrix-Game 4.0 adds streaming neural rendering of low-poly game frames and optimised paths for RTX 5070 Ti, 5080 and 5090.",
+     "good_at": "Long-horizon memory, INT8/FP8 paths for consumer RTX 50-series.",
+     "weak_at": "Optimised paths target recent RTX 50 cards; 16 GB is the floor of those paths.",
+     "people_say": "Skywork's repo notes dedicated RTX 5080 and 5070 Ti inference guides, showing the 16 GB class is a target.",
+     "links": {
+      "hf": "https://huggingface.co/Skywork/Matrix-Game-3.0",
+      "repo": "https://github.com/SkyworkAI/Matrix-Game"
+     },
+     "community_links": [
+      "https://github.com/SkyworkAI/Matrix-Game/issues/21"
+     ]
+    },
+    {
+     "name": "LongLive 2.0 (and 1.3B)",
+     "org": "NVIDIA Labs (NVlabs) / MIT Han Lab",
+     "kind": "neural-model",
+     "params": "1.3B (v1) and 5B (v2, Wan2.2-TI2V-5B-based)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (code); 5B checkpoint licence 'other'",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Interactive real-time long-video generation: autoregressive Wan-based generators with DMD few-step LoRAs, prompt switching mid-stream and NVFP4 builds, aimed at RTX 5090/DGX Spark runtimes; also plug-ins for Wan2.2-5B and MiniMax-H3.",
+     "good_at": "Minutes-long streams with prompt changes, small 5B size, NVFP4 for Blackwell, active NVIDIA research repo.",
+     "weak_at": "Fast paths are Blackwell- or datacentre-oriented; 5B checkpoint licence is not plain Apache; documentation changes quickly.",
+     "people_say": "Repository emphasises RTX 5090 and DGX Spark deployment profiles; community discussion is small so far.",
+     "links": {
+      "hf": "https://huggingface.co/Efficient-Large-Model/LongLive-2.0-5B",
+      "repo": "https://github.com/NVlabs/LongLive",
+      "paper": "https://arxiv.org/abs/2605.18739"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FastFrames-S (and LingBot camera control)",
+     "org": "Apple ML Research",
+     "kind": "neural-model",
+     "params": "1.3B (FastFrames-L is 14B)",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apple AMLR licence (research use; non-commercial)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Two-step autoregressive video diffusion models distilled from Wan2.1 that reach interactive latency at 480p, plus an optimised LingBot 1.3B for camera-controlled interaction.",
+     "good_at": "Interactive-latency T2V and camera control from a small 1.3B model; training recipe published (arXiv 2611.23226).",
+     "weak_at": "Research licence (Apple AMLR; code under Apple Sample Code License, LingBot parts CC BY-NC-SA 4.0), CUDA-only; the 14B FastFrames-L is shown on 8 GPUs and is too large for 16 GB.",
+     "people_say": "Very new; downloads are minimal but it has hundreds of likes; no forum threads found.",
+     "links": {
+      "hf": "https://huggingface.co/apple/FastFrames-L",
+      "paper": "https://arxiv.org/abs/2611.23226",
+      "home": "https://huggingface.co/apple/FastFrames-S"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CausVid",
+     "org": "MIT / Adobe (Tianwei Yin et al.)",
+     "kind": "neural-model",
+     "params": "1.3B and 14B Wan2.1 distillations",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (HF checkpoints; code NOASSERTION)",
+     "released": "2025-03",
+     "status": "superseded",
+     "does": "The first distillation of a bidirectional video diffusion model into a few-step causal autoregressive generator; its Wan2.1-14B CausVid LoRA (by Kijai) became the default 4-step accelerator in ComfyUI before LightX2V.",
+     "good_at": "Showed the recipe for streaming generation; LoRA form is tiny and widely compatible.",
+     "weak_at": "Non-commercial checkpoint licence; replaced by Self-Forcing and LightX2V distills.",
+     "people_say": "Many Wan users still mention CausVid LoRAs as the origin of 4-step workflows; most have moved to Self-Forcing/LightX2V LoRAs.",
+     "links": {
+      "hf": "https://huggingface.co/tianweiy/CausVid",
+      "repo": "https://github.com/tianweiy/CausVid"
+     },
+     "community_links": []
+    },
+    {
+     "name": "StreamDiffusion",
+     "org": "Cumulo Autumn et al.",
+     "kind": "library",
+     "params": "SD1.5/SDXL-Turbo class (about 1B)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "A pipeline-level batching and caching scheme that makes image-diffusion models generate stylised video frames continuously (image-to-image on a webcam) at interactive rates.",
+     "good_at": "Real-time stylisation, live VJ/streaming use, runs on 8 GB cards.",
+     "weak_at": "Frame-to-frame flicker and style rather than true video model; repo untouched since December 2024.",
+     "people_say": "Still the base of many live-art demos, but practitioners now try Self-Forcing and Waypoint for coherent output.",
+     "links": {
+      "repo": "https://github.com/cumulo-autumn/StreamDiffusion"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/NVlabs/LongLive",
+    "github.com/SkyworkAI/Matrix-Game",
+    "huggingface.co/Overworld",
+    "github.com/Overworldai/Biome",
+    "r/StableDiffusion"
+   ],
+   "gap": "No open streaming generator keeps scenes coherent beyond seconds on a 16 GB card; 14B real-time models (Krea Realtime) need 32 GB-class GPUs; no AMD/Apple real-time path found."
+  },
+  {
+   "name": "Joint video + audio generation",
+   "does": "Generates picture and matching sound (speech, effects, ambience) together in one model so lip movement and sound events line up.",
+   "uses": [
+    "talking characters and dialogue scenes",
+    "ads and social clips with sound",
+    "game and film previz with temp audio",
+    "music-video style content"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "This became the headline category of 2026: Lightricks' LTX-2.x and MiniMax-H3 (33B, with pruned and Q4/Q2 GGUF builds) both make speech-bearing clips, and Kandinsky 6.0 Lite (3B, MIT) shows a small route. Community distillations (Turbo, DMAD) bring step counts to 4-8, and Wan2GP, ComfyUI and audio.cpp host them. Several big open models (MAGI-2 114B MoE, MOVA 32B, Ovi 11B needing 24 GB, daVinci-MagiHuman 15B) do not fit 16 GB and are excluded. Open problems: voice/identity bleed between reference subjects (reported on H3), 2K regenerate stages that are not open, and licences that exclude the US/EU/UK.",
+   "entries": [
+    {
+     "name": "LTX-2.5",
+     "org": "Lightricks",
+     "kind": "neural-model",
+     "params": "22B (dev, distilled; Gemma-4-12B text encoder)",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "LTX-2 Community License (gated on Hugging Face; free below USD 10M revenue)",
+     "released": "2026-07",
+     "status": "active",
+     "does": "The current LTX audio-video model: text, image and audio-conditioned video with synchronized sound, 22B transformer in bf16, int8 and NVFP4 builds, distilled LoRA, spatial/temporal latent upscalers and a duration head. Unsloth and other GGUF builds exist.",
+     "good_at": "Image-to-video with matching sound and speech, 4K-class output through the upscaler path, workable on 16 GB with int8/NVFP4 or GGUF plus text-encoder offload; huge download counts and community LoRAs.",
+     "weak_at": "The weights are gated; the 22B bf16 file is about 45 GB so quantised builds are required; NVFP4 needs Blackwell GPUs for speed; sources disagree on the true VRAM floor (16 GB quantised versus 32 GB).",
+     "people_say": "Guides say 16 GB is the quantised floor with Blackwell-only NVFP4 speedups, and NVIDIA's own quick-start recommends 540p 4-second clips for 8-16 GB cards. LTX-2 repo issues note frozen-image I2V failures that prompts can fix. Hub threads report banding in saturated areas from the bf16 VAE decode and, after an early upload, a text-encoder checkpoint that did not match the video model and gave odd prompt following.",
+     "links": {
+      "hf": "https://huggingface.co/Lightricks/LTX-2.5",
+      "repo": "https://github.com/Lightricks/LTX-2",
+      "paper": "https://arxiv.org/abs/2601.03233",
+      "home": "https://huggingface.co/unsloth/LTX-2.5-GGUF"
+     },
+     "community_links": [
+      "https://github.com/Lightricks/LTX-2/issues/11",
+      "https://huggingface.co/Lightricks/LTX-2.5/discussions/89",
+      "https://huggingface.co/Lightricks/LTX-2.5/discussions/62"
+     ]
+    },
+    {
+     "name": "LTX-2.3",
+     "org": "Lightricks",
+     "kind": "neural-model",
+     "params": "22B (distilled and LoRA variants)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "LTX-2 Community License (free below USD 10M annual revenue, paid licence above; use restrictions apply)",
+     "released": "2026-03",
+     "status": "active",
+     "does": "A 22B diffusion-transformer that generates video and synchronized audio in one pass from text or an image; ships a distilled 8-step build, a distill LoRA and latent upscalers. Community GGUF builds (Q3_K_M about 10.6 GB, Q4_K_M about 14.2 GB) make it reachable on 12-16 GB cards.",
+     "good_at": "Fast iteration (8-step distilled), clips with sound and speech in one model, long 4K-capable clips with the upscalers, strong ComfyUI and Wan2GP support, many community fine-tunes.",
+     "weak_at": "Full bf16 checkpoint is 46 GB so 16 GB cards need GGUF/fp8 plus text-encoder offload; image-to-video sometimes returns a nearly frozen image; the licence is not OSI open and has revenue and competing-product limits.",
+     "people_say": "Users on the repo report text-to-video 'works well' while image-to-video can come back frozen unless the prompt describes a scene; a Hub thread says the latent spatial upscaler can distort faces and the first stage, so some people strip upscaling from their workflows. Community guides recommend GGUF Q4-class files for 12-16 GB and say fp8 looks better when VRAM allows.",
+     "links": {
+      "hf": "https://huggingface.co/Lightricks/LTX-2.3",
+      "repo": "https://github.com/Lightricks/LTX-2",
+      "paper": "https://arxiv.org/abs/2601.03233",
+      "home": "https://huggingface.co/unsloth/LTX-2.3-GGUF"
+     },
+     "community_links": [
+      "https://github.com/Lightricks/LTX-2/issues/11",
+      "https://huggingface.co/Lightricks/LTX-2.3/discussions/41",
+      "https://news.ycombinator.com/item?id=43944974"
+     ]
+    },
+    {
+     "name": "MiniMax-H3",
+     "org": "MiniMax",
+     "kind": "neural-model",
+     "params": "33B (pruned variants roughly 20B)",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MiniMax H3 Community License (royalty-free; not authorised in the US, EU, UK and South Korea; permission needed above USD 20M revenue)",
+     "released": "2026-08",
+     "status": "active",
+     "does": "An omni-modal 33B system that makes 4-15 s video with 32 kHz stereo audio at 768p from text, first/last frames or up to 9 image, 3 video and 3 audio references. The pruned checkpoints plus Q4_K_M GGUF (11.4 GB) or Q2_K_M (6.7 GB) are what fit consumer hardware.",
+     "good_at": "Cinematic output with dialogue in 11 languages and reference-conditioned characters; broad tooling on day one (ComfyUI, Wan2GP, GGUF, Metal, ncnn ports).",
+     "weak_at": "The full 33B weights are about 42 GB even after pruning, so 12-16 GB cards depend on GGUF plus heavy offload and large system RAM; the 2K regenerate stage is not part of the open weights; slow on laptops.",
+     "people_say": "On Hacker News people called the samples a leap over earlier open models and argued about the region-limited licence; a MacBook user reports about an hour for a 9 s 480p clip on Q5_K_M. A Hub thread shows one user running it on 8 GB VRAM and 16 GB RAM through ComfyUI offload with a ~34 GiB working set, and the Hub is full of requests for the not-yet-released 2K regenerate weights. A ComfyUI issue says the full int8/bf16 checkpoints flicker while the pruned ones are stable.",
+     "links": {
+      "hf": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+      "repo": "https://github.com/MiniMax-AI/MiniMax-H3",
+      "home": "https://huggingface.co/leejet/MiniMax-H3-GGUF"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49155629",
+      "https://news.ycombinator.com/item?id=49252179",
+      "https://github.com/MiniMax-AI/MiniMax-H3/issues/85",
+      "https://huggingface.co/MiniMaxAI/MiniMax-H3/discussions/104",
+      "https://huggingface.co/MiniMaxAI/MiniMax-H3/discussions/92"
+     ]
+    },
+    {
+     "name": "MiniMax-H3-Tiny (community pruning)",
+     "org": "H3-Tiny project (fuyi25 and collaborators)",
+     "kind": "neural-model",
+     "params": "14B and 17B pruned from 33B",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MiniMax H3 Community License (inherits base terms)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Structured pruning of MiniMax-H3 into 17B (T2VA, FL2VA, Ref2VA) and 14B 'OKD' (Ref2VA) checkpoints with ComfyUI single-file packaging; int8 files are 15-18 GB and need no custom node except the few-step variant.",
+     "good_at": "Cuts the 33B model roughly in half while keeping joint audio and video; fewer weights to offload on 16 GB cards.",
+     "weak_at": "Still 15-18 GB at int8, so 16 GB cards depend on offload or GGUF; very new and version churn; inherited licence limits.",
+     "people_say": "Download counts reached 98k within days and a GitHub issue says the full int8/bf16 checkpoints flicker while pruned ones are stable, making pruned builds the practical choice.",
+     "links": {
+      "hf": "https://huggingface.co/H3-Tiny/MiniMax-H3-Tiny-ComfyUI",
+      "repo": "https://github.com/fuyi25/MiniMax-H3-Tiny"
+     },
+     "community_links": [
+      "https://github.com/MiniMax-AI/MiniMax-H3/issues/85"
+     ]
+    },
+    {
+     "name": "Kandinsky 6.0 Video Lite",
+     "org": "Kandinsky Lab (Sber)",
+     "kind": "neural-model",
+     "params": "3B (Pro is 29B and does not fit)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A 3B diffusion model that generates 5-second clips with synchronized 44 kHz audio (including lip-sync) from text or an image, with a 10-step distilled checkpoint and a plug-in 1.4B super-resolution model to reach Full HD.",
+     "good_at": "Small enough for 8-12 GB with diffusers CPU offload; MIT licence; audio and video in one go; matching S2V avatar and VSR models from the same lab.",
+     "weak_at": "Only 5-second clips; Lite quality sits below the 29B Pro; very new with few community reports.",
+     "people_say": "Too new for much forum discussion; the Diffusers model card advertises enable_model_cpu_offload at 480x864 and 10 steps as the default path.",
+     "links": {
+      "hf": "https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+      "home": "https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-5s-Diffusers"
+     },
+     "community_links": []
+    },
+    {
+     "name": "JavisDiT++",
+     "org": "JavisVerse (research group, ICLR 2026)",
+     "kind": "neural-model",
+     "params": "small (about 4-5 GB of weights)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A compact joint audio-video diffusion transformer with hierarchical spatio-temporal prior synchronisation, producing temporally aligned sounding clips from text; part of the JavisVerse project with a JavisGPT companion LLM.",
+     "good_at": "Tiny enough to run on modest GPUs; MIT licence; focuses on audio-video sync.",
+     "weak_at": "Lower fidelity and shorter clips than LTX-2.x/H3; modest community; checkpoints stored as .bin shards.",
+     "people_say": "Almost no forum chatter; downloads on the Hub are tiny; included as a research-grade small option.",
+     "links": {
+      "hf": "https://huggingface.co/JavisVerse/JavisDiT-v1.0-jav",
+      "paper": "https://arxiv.org/pdf/2602.19163"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/Lightricks/LTX-2",
+    "github.com/MiniMax-AI/MiniMax-H3",
+    "huggingface.co/kandinskylab",
+    "github.com/0xShug0/audio.cpp",
+    "github.com/deepbeepmeep/WanGP",
+    "Hacker News threads on H3 and LTX"
+   ],
+   "gap": "No sub-16 GB open model yet matches H3/LTX-2.5 dialogue quality natively; Ovi (11B, 24 GB with fp8), MOVA (about 30B), MAGI-2 (114B) and daVinci-MagiHuman (15B) lack workable 16 GB builds; a good tiny AV model with controllable voice is missing."
+  },
+  {
+   "name": "Video-to-video and video upscaling",
+   "does": "Restores, upscales or re-renders existing video: super-resolution, denoising, style or object editing, camera-path changes.",
+   "uses": [
+    "upscaling AI-generated clips to 1080p/4K",
+    "restoring old or compressed footage",
+    "anime remastering",
+    "video editing (inpaint, replace, retarget camera)"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "One-step diffusion restorers (SeedVR2, FlashVSR, Kandinsky VSR 2.0) have taken over high-quality upscaling from Real-ESRGAN-style GANs, while Real-ESRGAN, Video2X and Anime4K remain the cheap, fast, any-GPU baselines. For editing, Wan2.1 VACE and Bernini-R cover mask/instruction edits and ReCamMaster re-cameras footage. Memory (system RAM on long videos), flicker and licences (Waifu2x GUI personal-use-only, Video2X AGPL) are the daily pain points. Upscale-A-Video (OOM on 48 GB cards reported) and VEnhancer are not practical on 16 GB.",
+   "entries": [
+    {
+     "name": "SeedVR2 (3B and 7B)",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "3B and 7B",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "A one-step diffusion-transformer video restorer that upscales and cleans real-world or AI-generated footage to 1080p-4K without a separate degradation estimator. Community GGUF builds (3B Q4_K_M is 2.0 GB, 7B Q4_K_M 4.8 GB) and the numz ComfyUI node with tiling and block-swap make it run on 8-16 GB cards.",
+     "good_at": "Best-looking restoration of faces, text and AI-video artefacts among open models; one-step speed; tiled VAE and offload options; GGUF/fp8/int8 builds.",
+     "weak_at": "Very hungry for system RAM on long videos (batches of frames), 7B can show sharpening artifacts at scene transitions, hair flicker reported, VAE decode memory spikes on Apple MPS.",
+     "people_say": "ComfyUI node users report out-of-memory errors on hour-length videos even with 64 GB RAM, and an issue says the 7B v2.5 sharp variant creates sharpening artifacts at transitions while the 3B does not.",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance-Seed/SeedVR2-3B",
+      "repo": "https://github.com/ByteDance-Seed/SeedVR",
+      "home": "https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler"
+     },
+     "community_links": [
+      "https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler/issues/130",
+      "https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler/issues/249"
+     ]
+    },
+    {
+     "name": "FlashVSR v1.1",
+     "org": "OpenImagingLab (Shanghai AI Lab) / Junhao Zhuang",
+     "kind": "neural-model",
+     "params": "about 1.3B (Wan2.1-based streaming one-step VSR)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "A streaming one-step diffusion super-resolution model that upscales long video chunk by chunk with a sparse attention path; v1.1 and 'Plus' variants and several ComfyUI ports are available.",
+     "good_at": "Fast, designed for streaming long clips and for AI-generated videos; small 5.7 GB main checkpoint.",
+     "weak_at": "Needs custom block-sparse attention kernels (or a Sage-attention fork) that are hard to build, stripes and noise reported in high-frequency regions; CUDA only.",
+     "people_say": "In the repo a community fork replaced the sparse-attention kernel to avoid compilation and the author warned it was not trained that way; users also report striping and speed questions.",
+     "links": {
+      "hf": "https://huggingface.co/JunhaoZhuang/FlashVSR-v1.1",
+      "repo": "https://github.com/OpenImagingLab/FlashVSR"
+     },
+     "community_links": [
+      "https://github.com/OpenImagingLab/FlashVSR/issues/26"
+     ]
+    },
+    {
+     "name": "Kandinsky 6.0 VSR 2.0 (distilled 2-step)",
+     "org": "Kandinsky Lab (Sber)",
+     "kind": "neural-model",
+     "params": "1.4B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A 1.4B video super-resolution DiT distilled to two evaluations per tile, with tiled diffusion in KVAE latent space; upscales x2, x2.25 or x4 and is the plug-in upsampler for Kandinsky 6.0 outputs.",
+     "good_at": "Small, MIT-licensed, fast two-step tiled upscaling for long clips.",
+     "weak_at": "Diffusers pipeline is video-only (re-mux the audio); few third-party reports.",
+     "people_say": "Very new; no community threads found yet.",
+     "links": {
+      "hf": "https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Real-ESRGAN (video via ffmpeg / ncnn)",
+     "org": "Tencent ARC (Xintao Wang)",
+     "kind": "neural-model",
+     "params": "about 17M (x4plus); compact video models are smaller",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu",
+      "phone"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2021-07",
+     "status": "maintained",
+     "does": "A tiny GAN-based blind restoration upscaler whose compact 'animevideov3' model is the workhorse for anime and general video upscaling on any GPU via ncnn-Vulkan or ONNX.",
+     "good_at": "Runs on anything with Vulkan, frame-by-frame speed, huge installed base (Video2X, Waifu2x-Extension-GUI, Topaz-alikes); still the baseline for older footage.",
+     "weak_at": "Frame-by-frame so it can flicker; invents texture ('plastic skin'); last code release in 2024.",
+     "people_say": "Users report using Real-ESRGAN-ncnn-vulkan to extract frames from an old anime film, upscale them, and reassemble the result as 4K video, and also for blowing up a small still photo into a crisp poster. A contributor sped up the video inference script with batching and GPU-side processing. Some commenters question whether upscalers like Real-ESRGAN, Topaz, and RIFE are a good idea for video at all, and GitHub issues show practical pain points such as a vkQueueSubmit failure producing black output on an old GPU, CUDA out-of-memory during fine-tuning, and a missing-module install error.",
+     "links": {
+      "repo": "https://github.com/xinntao/Real-ESRGAN",
+      "home": "https://huggingface.co/Comfy-Org/Real-ESRGAN"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44987329",
+      "https://news.ycombinator.com/item?id=43178104",
+      "https://github.com/xinntao/Real-ESRGAN/pull/650",
+      "https://news.ycombinator.com/item?id=46469173",
+      "https://news.ycombinator.com/item?id=46466134",
+      "https://github.com/xinntao/Real-ESRGAN/issues/106"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Video2X",
+     "org": "K4YT3X (community)",
+     "kind": "tool-app",
+     "params": "n/a (wraps Real-ESRGAN, Real-CUGAN, RIFE, Anime4K)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2018-08",
+     "status": "maintained",
+     "does": "A cross-platform CLI/GUI/Docker upscaling and interpolation framework built on ffmpeg and ncnn/Vulkan that runs Real-ESRGAN, Real-CUGAN, Anime4K v4 and RIFE on any Vulkan GPU.",
+     "good_at": "One tool for batch upscaling and frame-rate boost, runs on AMD/Intel/NVIDIA, Docker image.",
+     "weak_at": "AGPL licence; version 6 rewrite left old documentation outdated; frequent 'output video is black' and driver issues.",
+     "people_say": "Users say it is easy to install and good enough for upscaling old low-quality anime DVD rips, and it embeds ffmpeg so the usual encoding options still work. Complaints include that its bundled models are tuned toward anime, and one Windows user reported output videos that stayed black to the end while the audio played.",
+     "links": {
+      "repo": "https://github.com/k4yt3x/video2x"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44988392",
+      "https://news.ycombinator.com/item?id=39893877",
+      "https://github.com/k4yt3x/video2x/issues/77"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Waifu2x-Extension-GUI",
+     "org": "Aaron Feng",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Free for personal use only (custom licence; not open source)",
+     "released": "2019-04",
+     "status": "active",
+     "does": "A Windows GUI that bundles waifu2x, Real-ESRGAN, Real-CUGAN, SRMD, RIFE, CAIN and DAIN for upscaling and frame interpolation of video, images and GIFs.",
+     "good_at": "One-click GUI for non-technical users, many engines, active updates (17k+ GitHub stars).",
+     "weak_at": "Windows-centric; licence forbids commercial use; heavy bundled engines.",
+     "people_say": "Users use it to upscale anime and photos and to batch-process video or GIFs by exporting frames, upscaling them and joining them back. Reported problems include copy-stream settings being ignored, the sleep-when-done option failing in a later version, skipped or doubled frames when upscaling GIFs, and one user finding v0.461 softer than v0.37.",
+     "links": {
+      "repo": "https://github.com/AaronFeng753/Waifu2x-Extension-GUI"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=26458376",
+      "https://github.com/AaronFeng753/Waifu2x-Extension-GUI/issues/228",
+      "https://github.com/AaronFeng753/Waifu2x-Extension-GUI/issues/286",
+      "https://github.com/AaronFeng753/Waifu2x-Extension-GUI/issues/5",
+      "https://github.com/AaronFeng753/Waifu2x-Extension-GUI/issues/32"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Anime4K",
+     "org": "bloc97",
+     "kind": "library",
+     "params": "tiny CNN GLSL shaders",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-08",
+     "status": "maintained",
+     "does": "Real-time GLSL shader upscalers and denoisers for anime that run inside mpv, PotPlayer and similar players with no preprocessing.",
+     "good_at": "Real-time on integrated GPUs, no files to re-encode, tuned presets for line art and denoise.",
+     "weak_at": "Anime and cartoon only (it can smear live action); shader chains are hand-tuned; CNN training scripts are messy.",
+     "people_say": "The 2019 Hacker News thread explained it as an edge-preserving upscaler that avoids both pixelation and blur, with debates on live-action failure; GitHub users still tune denoise chains in mpv.",
+     "links": {
+      "repo": "https://github.com/bloc97/Anime4K"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=20698721",
+      "https://github.com/bloc97/Anime4K/issues/104"
+     ]
+    },
+    {
+     "name": "Lanczos / bicubic resampling (FFmpeg scale, libplacebo)",
+     "org": "FFmpeg / libplacebo community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "LGPL/GPL (FFmpeg); LGPL (libplacebo)",
+     "released": "1990",
+     "status": "maintained",
+     "does": "Classical convolution resampling (bicubic, Lanczos, spline) and GPU variants like libplacebo and FSR, still the zero-risk upscale for clean sources and the pre-step before AI restoration.",
+     "good_at": "Predictable, no hallucination, essentially free in CPU/GPU cost, stable for batch pipelines.",
+     "weak_at": "Cannot recover detail; looks soft at 2x or more and shows ringing on sharp edges.",
+     "people_say": "In the Anime4K Hacker News thread commenters compare every neural upscaler against plain bilinear or pixel-doubling, which is why Lanczos/bicubic stays the control baseline.",
+     "links": {},
+     "community_links": [
+      "https://news.ycombinator.com/item?id=20698721"
+     ]
+    },
+    {
+     "name": "Wan2.1 VACE (1.3B and 14B)",
+     "org": "Alibaba Tongyi (ali-vilab)",
+     "kind": "neural-model",
+     "params": "1.3B and 14B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "An all-in-one video creation and editing model on top of Wan2.1: reference-to-video, video-to-video, masked editing, outpainting and subject swap in one framework; the 1.3B runs on about 8 GB and 14B has GGUF builds.",
+     "good_at": "Controllable editing (inpaint, outpaint, replace, pose/depth control) with a permissive licence and an A14B 'Fun' successor.",
+     "weak_at": "14B is heavy; results depend on good masks and control videos; Wan2.2 VACE-Fun builds are community-led.",
+     "people_say": "Users on the GitHub tracker call VACE \"really great\" for its all-in-one editing, but report limits: temporal extension shows a visible color shift where the extension begins, and face or image reference consistency degrades past about 81 frames. Others ask about longer-video support, a Wan2.2 version, how to use the Gradio demo with scribble or reference inputs, and how to fine-tune it for niche scenarios.",
+     "links": {
+      "hf": "https://huggingface.co/Wan-AI/Wan2.1-VACE-1.3B",
+      "repo": "https://github.com/ali-vilab/VACE",
+      "home": "https://huggingface.co/QuantStack/Wan2.1_14B_VACE-GGUF"
+     },
+     "community_links": [
+      "https://github.com/ali-vilab/VACE/issues/44",
+      "https://github.com/ali-vilab/VACE/issues/99",
+      "https://github.com/ali-vilab/VACE/issues/113",
+      "https://github.com/ali-vilab/VACE/issues/21",
+      "https://github.com/ali-vilab/VACE/issues/84"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Bernini-R",
+     "org": "ByteDance",
+     "kind": "neural-model",
+     "params": "1.3B (Wan2.1) and 14B-class (Wan2.2 high/low-noise)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-06",
+     "status": "active",
+     "does": "A reasoning-guided video editing model with Wan2.1-1.3B and Wan2.2 high-noise/low-noise checkpoints packaged for ComfyUI in fp8, int8 and mxfp8.",
+     "good_at": "Instruction-style video editing with ComfyUI templates and permissive licence.",
+     "weak_at": "New and lightly documented; 14B-class checkpoints require offload on 16 GB.",
+     "people_say": "Downloads are in the tens of thousands, but little first-hand discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/Comfy-Org/Bernini-R"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ReCamMaster",
+     "org": "Kling Team (Kuaishou) / ZJU",
+     "kind": "neural-model",
+     "params": "Wan2.1-based",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (code) / Apache-2.0 (Hub model)",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Re-renders an existing video along a new camera trajectory (arc, push-in, pan) with a Wan2.1-based generative renderer; ICCV 2025 best-paper finalist.",
+     "good_at": "Novel camera moves on existing footage with consistent scene content.",
+     "weak_at": "Short clips; trained on synthetic multi-camera data; fewer community integrations.",
+     "people_say": "The GitHub issues show people interested in training and adapting ReCamMaster, but they mostly ask for missing pieces rather than report results. Users ask for the training metadata.csv, the training cost and hardware needs (one reproduction attempt cites 8 H800 GPUs for about 3 days), how to define custom camera trajectories, and how to run image-to-video. One user notes the open-source Wan2.1 code seems to lack the Frame Dimension Conditioning described in the paper, which they say performed noticeably better.",
+     "links": {
+      "hf": "https://huggingface.co/KlingTeam/ReCamMaster-Wan2.1",
+      "repo": "https://github.com/KlingAIResearch/ReCamMaster"
+     },
+     "community_links": [
+      "https://github.com/KlingAIResearch/ReCamMaster/issues/11",
+      "https://github.com/KlingAIResearch/ReCamMaster/issues/23",
+      "https://github.com/KlingAIResearch/ReCamMaster/issues/42",
+      "https://github.com/KlingAIResearch/ReCamMaster/issues/26",
+      "https://github.com/KlingAIResearch/ReCamMaster/issues/48",
+      "https://github.com/KlingAIResearch/ReCamMaster/issues/25"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Open-H3-Regenerate-2K",
+     "org": "Efficient-Large-Model (NVlabs/Sana team)",
+     "kind": "neural-model",
+     "params": "LoRA rank 576 on MiniMax-H3 plus a 1.62B fast VAE decoder",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Mixed: MiniMax H3 Community License for refiner, VAE and base; other parts under their own licences",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Open replacement for the closed 2K regenerate stage of MiniMax-H3: a three-step refiner that takes a 768p draft (1344x768, 121 frames) and regenerates it at 2560x1440.",
+     "good_at": "Fills the gap that the open H3 release lacked a 2K stage; very high download count on the Hub; three Euler steps.",
+     "weak_at": "Needs the base H3 transformer, so it is only practical on quantised or offloaded setups; the card only reports B200 timings; the bundle is not under one licence.",
+     "people_say": "Card read directly: it is a merged-LoRA add-on, not a standalone model. No forum threads read; VRAM floor on 16 GB is unverified.",
+     "links": {
+      "hf": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lucy Edit Dev",
+     "org": "Decart AI",
+     "kind": "neural-model",
+     "params": "5B (Wan2.2 5B base)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Lucy Edit Dev non-commercial licence",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "Instruction-guided video editor: give it a clip and a text prompt and it changes outfits, accessories, objects or style while keeping the original motion and composition; 81 frames at 480x832.",
+     "good_at": "Clothing and accessory swaps; keeps motion and framing; small 5B backbone so it should fit 16 GB with offload.",
+     "weak_at": "Non-commercial; colour changes and object additions are less reliable; global scene changes can alter the subject identity; VRAM not stated.",
+     "people_say": "Card read directly: the authors say prompts of 20-30 descriptive words with trigger words like Change, Add, Replace work best. No forum threads read.",
+     "links": {
+      "hf": "https://huggingface.co/decart-ai/Lucy-Edit-Dev"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/numz/ComfyUI-SeedVR2_VideoUpscaler",
+    "github.com/OpenImagingLab/FlashVSR",
+    "github.com/k4yt3x/video2x",
+    "r/StableDiffusion upscale threads",
+    "r/DataHoarder AI upscaling threads",
+    "huggingface.co/ByteDance-Seed, kandinskylab"
+   ],
+   "gap": "No open model yet restores very long footage without large system RAM or flicker; no clearly better open alternative to paid local apps such as Topaz Video AI (Adobe announced a purchase of Topaz Labs in June 2026) for broadcast restoration; live-action video super-resolution that is both fast and temporally stable at 16 GB is still an engineering problem.. Netflix VOID (object removal with physics, Apache-2.0, 5B) needs 40 GB+ and JoyAI-Video-Edit is 16B, so both are left out."
+  },
+  {
+   "name": "Frame interpolation",
+   "does": "Synthesises extra frames between existing ones to raise frame rate, make slow motion or smooth AI-generated clips.",
+   "uses": [
+    "smoothing 16-24 fps AI video to 30/60 fps",
+    "slow motion",
+    "anime and game footage",
+    "bridging keyframes"
+   ],
+   "maturity": "mature",
+   "state_of_play": "RIFE (Practical-RIFE 4.25/4.26) is the de-facto standard with ports for ncnn, MLX, LiteRT and TensorRT, and it ships inside ComfyUI, Video2X, Flowframes and SVP. FILM (archived), GIMM-VFI and VFIMamba are quality or arbitrary-timestep alternatives, while ffmpeg minterpolate and OpenCV optical flow remain the classical baselines. Generative interpolation (ToonCrafter, LTX-2.3's latent temporal upscaler) handles large motion and cartoon in-betweening. Remaining issues are ghosting on occlusion, scene-cut handling and animation timing (twos/threes).",
+   "entries": [
+    {
+     "name": "RIFE / Practical-RIFE (v4.x)",
+     "org": "hzwer (Zhewei Huang) and community",
+     "kind": "neural-model",
+     "params": "about 10M (4.25 lite smaller; heavy variants larger)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2020-11",
+     "status": "maintained",
+     "does": "Real-time Intermediate Flow Estimation: a tiny optical-flow-plus-warp network that synthesises in-between frames; the Practical-RIFE 4.x series (4.25, 4.26, lite and heavy) is the de-facto default for local interpolation and for smoothing AI-generated video.",
+     "good_at": "Fast on any GPU, tiny weights, ports to ncnn-Vulkan, MLX, LiteRT and TensorRT, used inside ComfyUI, Video2X, Flowframes, SVP and ffmpeg pipelines.",
+     "weak_at": "Ghosting and warped limbs on fast, occluded or repeated motion; artefacts at scene changes; no animation timing awareness; newer 4.2x releases sometimes look less smooth at high multiples.",
+     "people_say": "Practical-RIFE issues compare versions (users say 4.7 had fewer artefacts than 4.6 inside SVP, others say 4.20 is less smooth at high multiples) and the author recommends 4.25 for most scenes; ComfyUI ports report no GPU use or MPS errors on Mac.",
+     "links": {
+      "repo": "https://github.com/hzwer/Practical-RIFE",
+      "home": "https://github.com/hzwer/ECCV2022-RIFE"
+     },
+     "community_links": [
+      "https://github.com/hzwer/Practical-RIFE/issues/34",
+      "https://github.com/Fannovel16/ComfyUI-Frame-Interpolation/issues/47"
+     ]
+    },
+    {
+     "name": "rife-ncnn-vulkan",
+     "org": "nihui",
+     "kind": "library",
+     "params": "RIFE weights via ncnn",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2021-01",
+     "status": "stale",
+     "does": "A portable ncnn/Vulkan command-line build of RIFE that needs no Python or CUDA and runs on AMD, Intel, NVIDIA and Apple GPUs.",
+     "good_at": "Dependency-free, works on any Vulkan GPU including phones and iGPUs, packaged in Video2X and GUI tools.",
+     "weak_at": "Bundles older RIFE versions; no commits since January 2024.",
+     "people_say": "Still the quickest way to try RIFE on non-NVIDIA cards, cited by Video2X as the interpolation engine.",
+     "links": {
+      "repo": "https://github.com/nihui/rife-ncnn-vulkan"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FILM (Frame Interpolation for Large Motion)",
+     "org": "Google Research",
+     "kind": "neural-model",
+     "params": "tens of millions",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-05",
+     "status": "stale",
+     "does": "A single-network interpolator trained on regular frames that handles large motion between two images and is much used for 'photo to video' morphs and bridging gaps in AI-generated clips; the research repo is archived.",
+     "good_at": "Large-motion and near-duplicate photo interpolation without separate flow or depth networks, TensorFlow and PyTorch ports, ComfyUI nodes.",
+     "weak_at": "Slower than RIFE; teeth and faces can appear ghosted; archived upstream (August 2024); fails on Mac in ComfyUI.",
+     "people_say": "The 2022 Hacker News thread debated the soap-opera effect for animation and noted a user pushing ffmpeg minterpolate for comparison; people in ComfyUI report TorchScript/MPS errors on Mac.",
+     "links": {
+      "repo": "https://github.com/google-research/frame-interpolation",
+      "home": "https://huggingface.co/Comfy-Org/Frame-Interpolation"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=34059744",
+      "https://github.com/Fannovel16/ComfyUI-Frame-Interpolation/issues/47"
+     ]
+    },
+    {
+     "name": "GIMM-VFI",
+     "org": "NTU S-Lab / Nanyang (Zujin Guo et al.), NeurIPS 2024",
+     "kind": "neural-model",
+     "params": "tens of millions (RAFT and FlowFormer variants)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "unknown (card has no licence; repo 'NOASSERTION')",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "Interpolation with implicit motion modelling so any intermediate timestamp (not only the midpoint) can be sampled, enabling smooth 8x or arbitrary-fps conversion.",
+     "good_at": "Arbitrary-timestep output and high quality at large multiples, Kijai ComfyUI conversion.",
+     "weak_at": "Slower than RIFE, CuPy dependency headaches, out-of-memory on T4 reported, unclear licence.",
+     "people_say": "Users on GitHub call it likely the best interpolation tool available and are impressed by its results, but report friction: an 80+ package requirements list that one user says needs a cleanup, unclear instructions on whether input should be frames or an mp4, CuPy/CUDA setup errors, and out-of-memory crashes on a T4 GPU. One person trying to reproduce training saw blur and ghosting in moving regions.",
+     "links": {
+      "repo": "https://github.com/GSeanCDAT/GIMM-VFI",
+      "hf": "https://huggingface.co/Kijai/GIMM-VFI_safetensors"
+     },
+     "community_links": [
+      "https://github.com/GSeanCDAT/GIMM-VFI/issues/3",
+      "https://github.com/GSeanCDAT/GIMM-VFI/issues/7",
+      "https://github.com/GSeanCDAT/GIMM-VFI/issues/15",
+      "https://github.com/GSeanCDAT/GIMM-VFI/issues/6",
+      "https://github.com/GSeanCDAT/GIMM-VFI/issues/14"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "VFIMamba and EMA-VFI",
+     "org": "Nanjing University MCG-NJU",
+     "kind": "neural-model",
+     "params": "small (tens of millions)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "Academic interpolation backbones: EMA-VFI (CVPR 2023, inter-frame attention) and VFIMamba (NeurIPS 2024, state space blocks), both with small and large checkpoints.",
+     "good_at": "Strong quality for their size and a good starting point for research or fine-tuning.",
+     "weak_at": "No ecosystem integration compared with RIFE; last updates in 2023/2024.",
+     "people_say": "Little community discussion; used mainly for experiments rather than production.",
+     "links": {
+      "repo": "https://github.com/MCG-NJU/VFIMamba",
+      "hf": "https://huggingface.co/MCG-NJU/VFIMamba"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LTX-2.3 temporal upscaler x2",
+     "org": "Lightricks",
+     "kind": "neural-model",
+     "params": "0.26 GB latent network",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "LTX-2 Community License",
+     "released": "2026-03",
+     "status": "active",
+     "does": "A latent-space frame-rate doubling network shipped with LTX-2.3 for multi-stage pipelines that generates at half the fps and doubles it before decoding.",
+     "good_at": "Cheaper than separate pixel-space interpolation, integrated with the LTX pipeline and audio.",
+     "weak_at": "Only usable with LTX latents, not arbitrary video.",
+     "people_say": "Mentioned in the model-card checkpoint table; few external opinions.",
+     "links": {
+      "hf": "https://huggingface.co/Lightricks/LTX-2.3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ToonCrafter",
+     "org": "Tencent ARC / CUHK (Doubiiu)",
+     "kind": "neural-model",
+     "params": "about 10 GB checkpoint (DynamiCrafter-based)",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "A generative cartoon interpolation model that fills in the motion between two keyframes (with optional sketch guidance) for 2D animation workflows.",
+     "good_at": "Hand-drawn style in-betweening that classic flow interpolation cannot do (big motion, occlusion).",
+     "weak_at": "512x320-class output, memory-hungry (users report 24-27 GB at first), slow, no updates since March 2025.",
+     "people_say": "A GitHub thread asked about VRAM: replies said it required 27 GB at release, one user ran it on 24 GB with crashes, another needed 12 minutes on a 4060 Ti 16 GB through a Windows fork.",
+     "links": {
+      "hf": "https://huggingface.co/Doubiiu/ToonCrafter",
+      "repo": "https://github.com/Doubiiu/ToonCrafter"
+     },
+     "community_links": [
+      "https://github.com/Doubiiu/ToonCrafter/issues/2",
+      "https://github.com/Doubiiu/ToonCrafter/issues/28"
+     ]
+    },
+    {
+     "name": "Flowframes",
+     "org": "n00mkrad",
+     "kind": "tool-app",
+     "params": "n/a (RIFE / DAIN / GMFSS wrappers)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2020-11",
+     "status": "maintained",
+     "does": "A Windows GUI that interpolates video frame rate with RIFE (CUDA or ncnn) or DAIN, with scene-change detection and loop/GIF handling.",
+     "good_at": "Easy to use for anime and gameplay smoothing, supports AMD via ncnn.",
+     "weak_at": "Windows only; subject to the artefacts of the underlying models.",
+     "people_say": "One restorer used Flowframes with RIFE to interpolate Super 8 footage to 60 fps after fixing its speed, and found the added frames brought out a lot of detail. Commenters call it a free option for frame interpolation with some features behind a Patreon, and one user reported it would not install because it could not download its required files.",
+     "links": {
+      "repo": "https://github.com/n00mkrad/flowframes"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39124067",
+      "https://news.ycombinator.com/item?id=32475014",
+      "https://github.com/n00mkrad/flowframes/issues/392"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SmoothVideo Project (SVP)",
+     "org": "SVP Team",
+     "kind": "tool-app",
+     "params": "n/a (RIFE/TensorRT or flow-based 'SVP' engines)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Proprietary freeware with paid Pro tier",
+     "released": "2010",
+     "status": "active",
+     "does": "A Windows (and Linux) real-time frame-rate converter that sits between mpv/VLC/MPC and the display, using either optical-flow SVP engines or RIFE via TensorRT.",
+     "good_at": "Real-time playback at 60+ fps with a choice of engines.",
+     "weak_at": "Interpolation artefacts at scene changes and with overlays; commercial Pro tier.",
+     "people_say": "A Practical-RIFE thread shows SVP users testing RIFE versions in the player and noting that artefacts remain on tricky shots.",
+     "links": {},
+     "community_links": [
+      "https://github.com/hzwer/Practical-RIFE/issues/34"
+     ]
+    },
+    {
+     "name": "FFmpeg minterpolate (motion-compensated interpolation)",
+     "org": "FFmpeg project",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL/GPL",
+     "released": "2015",
+     "status": "maintained",
+     "does": "A built-in block-matching motion-compensated interpolation filter (mci/obmc) that raises frame rate with no neural network.",
+     "good_at": "Available everywhere ffmpeg runs, no GPU needed, scriptable, deterministic.",
+     "weak_at": "Visible warping and blocking; slow on CPU; never as clean as RIFE.",
+     "people_say": "A Hacker News commenter raised Mad Max 2 from 24 to 100 fps with it and could see exactly which frames were synthesised when stepping through, a good summary of its limits.",
+     "links": {
+      "home": "https://ffmpeg.org/ffmpeg-filters.html#minterpolate"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=34059744"
+     ]
+    },
+    {
+     "name": "Optical-flow warping (OpenCV Farneback / DIS)",
+     "org": "OpenCV community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2003",
+     "status": "maintained",
+     "does": "Dense optical flow (Farneback, DIS, TV-L1) plus forward/backward warp and blend to synthesise in-between frames; the building block behind many classic slow-mo and morph tools.",
+     "good_at": "Runs on CPU, tiny and explainable, good for stabilising pipelines and for baselines.",
+     "weak_at": "Breaks on occlusions and large motion; needs hand tuning.",
+     "people_say": "Seen in the FILM thread as the baseline against which learned interpolators are compared; NVIDIA's optical flow SDK is the hardware-accelerated cousin.",
+     "links": {},
+     "community_links": [
+      "https://news.ycombinator.com/item?id=34059744"
+     ]
+    },
+    {
+     "name": "Waifu2x-Extension-GUI",
+     "org": "Aaron Feng",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Free for personal use only (custom licence; not open source)",
+     "released": "2019-04",
+     "status": "active",
+     "does": "A Windows GUI that bundles waifu2x, Real-ESRGAN, Real-CUGAN, SRMD, RIFE, CAIN and DAIN for upscaling and frame interpolation of video, images and GIFs.",
+     "good_at": "One-click GUI for non-technical users, many engines, active updates (17k+ GitHub stars).",
+     "weak_at": "Windows-centric; licence forbids commercial use; heavy bundled engines.",
+     "people_say": "Users use it to upscale anime and photos and to batch-process video or GIFs by exporting frames, upscaling them and joining them back. Reported problems include copy-stream settings being ignored, the sleep-when-done option failing in a later version, skipped or doubled frames when upscaling GIFs, and one user finding v0.461 softer than v0.37.",
+     "links": {
+      "repo": "https://github.com/AaronFeng753/Waifu2x-Extension-GUI"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=26458376",
+      "https://github.com/AaronFeng753/Waifu2x-Extension-GUI/issues/228",
+      "https://github.com/AaronFeng753/Waifu2x-Extension-GUI/issues/286",
+      "https://github.com/AaronFeng753/Waifu2x-Extension-GUI/issues/5",
+      "https://github.com/AaronFeng753/Waifu2x-Extension-GUI/issues/32"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Video2X",
+     "org": "K4YT3X (community)",
+     "kind": "tool-app",
+     "params": "n/a (wraps Real-ESRGAN, Real-CUGAN, RIFE, Anime4K)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2018-08",
+     "status": "maintained",
+     "does": "A cross-platform CLI/GUI/Docker upscaling and interpolation framework built on ffmpeg and ncnn/Vulkan that runs Real-ESRGAN, Real-CUGAN, Anime4K v4 and RIFE on any Vulkan GPU.",
+     "good_at": "One tool for batch upscaling and frame-rate boost, runs on AMD/Intel/NVIDIA, Docker image.",
+     "weak_at": "AGPL licence; version 6 rewrite left old documentation outdated; frequent 'output video is black' and driver issues.",
+     "people_say": "Users say it is easy to install and good enough for upscaling old low-quality anime DVD rips, and it embeds ffmpeg so the usual encoding options still work. Complaints include that its bundled models are tuned toward anime, and one Windows user reported output videos that stayed black to the end while the audio played.",
+     "links": {
+      "repo": "https://github.com/k4yt3x/video2x"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44988392",
+      "https://news.ycombinator.com/item?id=39893877",
+      "https://github.com/k4yt3x/video2x/issues/77"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/hzwer/Practical-RIFE",
+    "github.com/Fannovel16/ComfyUI-Frame-Interpolation",
+    "github.com/n00mkrad/flowframes",
+    "r/StableDiffusion",
+    "r/anime upscaling and interpolation threads",
+    "SVP forum"
+   ],
+   "gap": "No open model handles animation timing (holds, ones/twos) or fast occluding motion without visible ghosting; open generative interpolators are heavy and rarely fit 16 GB at HD."
+  },
+  {
+   "name": "Lip-sync",
+   "does": "Edits the mouth region of an existing video (or maps audio to mouth shapes) so lips match a new speech track.",
+   "uses": [
+    "video dubbing and translation",
+    "digital humans and virtual presenters",
+    "game/VTuber mouth animation",
+    "fixing AI-video speech sync"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Wav2Lip (2020, non-commercial) is still the dependable baseline in real-time stacks, MuseTalk 1.5 (MIT) is the real-time quality choice and LatentSync 1.5/1.6 (Apache-2.0) is the sharpest dubbing model; audio.cpp now ships a GGUF/CPU/Vulkan LatentSync that avoids Python. Whole-head dubbers (InfiniteTalk) and joint audio-video generators (LTX-2.x, H3) are absorbing lip-sync into generation. FaceFusion and LiveTalking package these models for users. Classical rule-based options (Rhubarb, uLipSync) remain the answer for 2D and Unity characters. Open problems are 256 px mouth blur, side views, silence handling and licence chains (InsightFace, Wav2Lip).",
+   "entries": [
+    {
+     "name": "LatentSync 1.5 / 1.6",
+     "org": "ByteDance",
+     "kind": "neural-model",
+     "params": "SD1.5-based temporal UNet plus Whisper encoder",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (code and weights); InsightFace face-detection weights in some bundles are non-commercial",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "An end-to-end audio-conditioned latent diffusion lip-sync model with temporal consistency; 1.5 needs about 8 GB VRAM, 1.6 renders at 512x512 but about 18 GB, and audio.cpp ships Q8/F16 GGUF builds (2.1 GB) that run without Python.",
+     "good_at": "Sharpest open lip-sync for dubbing real footage, handles Chinese and English, GGUF/ComfyUI/Wan2GP ports.",
+     "weak_at": "1.6 uses almost 20 GB in the reference code, slow, can show distorted mouths if configured with the wrong UNet YAML, quality degrades on clips longer than 30 seconds.",
+     "people_say": "Users on the repo report 1.6 mouths looking wrong until the config path is set to stage2_512.yaml, then complain it uses near 20 GB; others note quality decay after about 30 seconds.",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance/LatentSync-1.6",
+      "repo": "https://github.com/bytedance/LatentSync",
+      "home": "https://huggingface.co/audio-cpp/LatentSync-1.6-GGUF"
+     },
+     "community_links": [
+      "https://github.com/bytedance/LatentSync/issues/268"
+     ]
+    },
+    {
+     "name": "MuseTalk 1.5",
+     "org": "Tencent Music (Lyra Lab)",
+     "kind": "neural-model",
+     "params": "UNet working in the SD-VAE latent space",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-04",
+     "status": "active",
+     "does": "A latent-space inpainting lip-sync model for real-time dubbing at 256x256 face crops with a realtime pipeline; 1.5 improved clarity, identity and sync, and MLX (fp16/q4) ports exist for Apple Silicon.",
+     "good_at": "Real-time capable on a single consumer GPU, MIT licence, high-quality mouth region for a small model, popular in digital-human and dubbing stacks.",
+     "weak_at": "Mouth keeps moving in silences, visible split between upper and lower face when fine-tuned, 256 px face resolution, patchy results across faces.",
+     "people_say": "A frequently-cited Chinese-language thread concludes that Wav2Lip, VideoReTalking, GeneFace++ and MuseTalk are all academic releases that nobody can drop straight into production without extra work, and issues report the mouth moving during silent passages.",
+     "links": {
+      "hf": "https://huggingface.co/TMElyralab/MuseTalk",
+      "repo": "https://github.com/TMElyralab/MuseTalk",
+      "home": "https://huggingface.co/mlx-community/MuseTalk-1.5-fp16"
+     },
+     "community_links": [
+      "https://github.com/TMElyralab/MuseTalk/issues/150"
+     ]
+    },
+    {
+     "name": "Wav2Lip (and Wav2Lip-HD)",
+     "org": "IIIT Hyderabad (Rudrabha Mukhopadhyay et al.)",
+     "kind": "neural-model",
+     "params": "tens of millions (generator) plus SyncNet expert",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Non-commercial research only (open-source release); a separate commercial service exists",
+     "released": "2020-08",
+     "status": "stale",
+     "does": "A GAN that repaints the mouth region of any face video to match supplied speech, driven by a SyncNet lip-sync expert discriminator; HD variants and A1111/ComfyUI wrappers extend it.",
+     "good_at": "Tiny and fast, works on CPU or any GPU, robust on arbitrary faces and languages, ubiquitous in real-time digital-human stacks.",
+     "weak_at": "Blurry 96x96 mouth patches, poor on side views (users report a '90 degrees only' limit), no teeth detail, non-commercial licence.",
+     "people_say": "A GitHub thread asks how to fix the frontal-only limit and gets only face-alignment tips; many projects (LiveTalking, Wav2Lip-HD) still use it because nothing smaller is as dependable.",
+     "links": {
+      "repo": "https://github.com/Rudrabha/Wav2Lip",
+      "hf": "https://huggingface.co/commanderx/Wav2Lip-HD"
+     },
+     "community_links": [
+      "https://github.com/Rudrabha/Wav2Lip/issues/323"
+     ]
+    },
+    {
+     "name": "InfiniteTalk (video-to-video dubbing)",
+     "org": "MeiGen-AI (Meituan)",
+     "kind": "neural-model",
+     "params": "14B Wan2.1-based",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "A sparse-frame audio-driven model that re-animates the whole head, body and expression of an input video (or a still) to match new speech, with unlimited length via chunked streaming and a 'very low VRAM' mode.",
+     "good_at": "Natural full-face dubbing that keeps head and body motion in sync, long clips, GGUF/fp8 community builds, supported in Wan2GP.",
+     "weak_at": "Heavy base model; some users find movements too exaggerated or jerky; can make background people lip-sync; slow.",
+     "people_say": "Issues report movement looking exaggerated and fake versus MultiTalk, and ask how to stop background people lip-syncing; the repo itself recommends Wan2GP for low VRAM.",
+     "links": {
+      "hf": "https://huggingface.co/MeiGen-AI/InfiniteTalk",
+      "repo": "https://github.com/MeiGen-AI/InfiniteTalk"
+     },
+     "community_links": [
+      "https://github.com/MeiGen-AI/InfiniteTalk/issues/65"
+     ]
+    },
+    {
+     "name": "audio.cpp (LatentSync, SoulX-FlashHead, TalkingHead, DITTO ports)",
+     "org": "ShugoAI (0xShug0)",
+     "kind": "library",
+     "params": "n/a (GGUF models, ggml runtime)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "A pure-C++ ggml-based inference engine for 100+ audio models that now also ships lip-sync and talking-portrait GGUFs (LatentSync 1.6, SoulX-FlashHead Lite, Ampixa TalkingHead, DITTO, LiveAvatar), with CPU, CUDA, ROCm, Vulkan, Metal and WebGPU backends.",
+     "good_at": "No Python/ONNX dependency, small quantised models (LatentSync Q8 about 2.1 GB, FlashHead Lite Q8 2.85 GB), streaming audio input, browser (WebGPU) runtime.",
+     "weak_at": "Experimental lip-sync/talking-head ports, tied to upstream licences (the LatentSync package carries non-commercial InsightFace weights).",
+     "people_say": "Commenters say it is an easy way to run many different audio models, and one reports getting their best TTS results from models they ran through it. Reported problems include Higgs Audio voice cloning not working and generation hitting max_tokens before the end token on CPU, while an experimental ROCm backend PR reports a test on an AMD Strix Halo GPU.",
+     "links": {
+      "repo": "https://github.com/0xShug0/audio.cpp",
+      "hf": "https://huggingface.co/audio-cpp/LatentSync-1.6-GGUF"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49820311",
+      "https://news.ycombinator.com/item?id=48983487",
+      "https://github.com/0xShug0/audio.cpp/issues/471",
+      "https://github.com/0xShug0/audio.cpp/pull/48"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FaceFusion (lip syncer processor)",
+     "org": "Henry Ruhs (facefusion)",
+     "kind": "tool-app",
+     "params": "n/a (Wav2Lip-family models via ONNX Runtime)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "OpenRAIL-AS (use-restricted open licence)",
+     "released": "2023",
+     "status": "active",
+     "does": "A face-manipulation GUI/CLI that includes a lip-sync processor (Wav2Lip variants through ONNX Runtime) beside face swap and enhancement; runs on CUDA, ROCm, DirectML, CoreML and CPU.",
+     "good_at": "Easy install, cross-hardware ONNX execution, batch video processing.",
+     "weak_at": "Face-swap-centred and ethically sensitive (OpenRAIL-AS restricts misuse); lip-sync quality is capped by Wav2Lip.",
+     "people_say": "Commenters call it the most convincing open face-swap tool they have seen and note it also supports real-time webcam swapping, continuing the roop line after roop's repository was shut down. Others see paid web front ends built on it as adding little that is new.",
+     "links": {
+      "repo": "https://github.com/facefusion/facefusion"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41210407",
+      "https://news.ycombinator.com/item?id=39395518",
+      "https://news.ycombinator.com/item?id=39067149",
+      "https://news.ycombinator.com/item?id=37274608"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LiveTalking",
+     "org": "lipku (community)",
+     "kind": "tool-app",
+     "params": "n/a (wraps MuseTalk, Wav2Lip, ER-NeRF, Ultralight)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "A real-time interactive streaming digital-human platform that connects an LLM/TTS/ASR loop to MuseTalk, Wav2Lip or Ultralight avatars over WebRTC with interruption handling.",
+     "good_at": "Fully local talking-avatar stack with several lip-sync engines, concurrency options and active maintenance (11k+ stars).",
+     "weak_at": "Documentation is mostly Chinese; users report slow interruption response and stutter with multiple concurrent sessions even on a 4090.",
+     "people_say": "One Chinese-language issue reports that interruption is too weak for real-time use, with replies taking about three seconds at best. Clearing the TTS and speech buffers did not stop the lag, because WebRTC buffering and digital-human inference keep running.",
+     "links": {
+      "repo": "https://github.com/lipku/LiveTalking"
+     },
+     "community_links": [
+      "https://github.com/lipku/LiveTalking/issues/510"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Rhubarb Lip Sync",
+     "org": "Daniel Wolf",
+     "kind": "classical-method",
+     "params": "n/a (PocketSphinx-based phoneme recogniser)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2016",
+     "status": "maintained",
+     "does": "A command-line tool that turns speech audio into a timed sequence of mouth shapes (Preston Blair/Hanna-Barbera set) for 2D character animation, using classical speech recognition, not a generative model.",
+     "good_at": "Deterministic mouth cues for cartoon characters, Spine/Blender/After Effects exporters, tiny CPU footprint.",
+     "weak_at": "English-focused, struggles with music or noise before speech (segfault report), outputs shapes not video.",
+     "people_say": "A top issue shows a crash on files with music before speech, and the maintainer could not reproduce it, a typical rough edge of the tool.",
+     "links": {
+      "repo": "https://github.com/DanielSWolf/rhubarb-lip-sync"
+     },
+     "community_links": [
+      "https://github.com/DanielSWolf/rhubarb-lip-sync/issues/25"
+     ]
+    },
+    {
+     "name": "uLipSync",
+     "org": "hecomi",
+     "kind": "classical-method",
+     "params": "n/a (MFCC matching)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "maintained",
+     "does": "A Unity plugin that does real-time lip sync from microphone or audio using MFCC phoneme matching with Burst and Jobs; no neural net.",
+     "good_at": "Lightweight real-time mouth shapes for 3D/VTuber avatars on phones and desktop.",
+     "weak_at": "Needs per-voice calibration; vowel/phoneme set only; Unity-only.",
+     "people_say": "Users report the mouth often fails to move, including a WebGL build of the 3.0.2 package and a Unity project using VRM models where audio plays but the lips stay still. One pull request claims a delta-calculation change greatly improves phoneme identification, and a user asked how to calibrate MFCC profiles in editor mode from labelled recordings.",
+     "links": {
+      "repo": "https://github.com/hecomi/uLipSync"
+     },
+     "community_links": [
+      "https://github.com/hecomi/uLipSync/issues/57",
+      "https://github.com/hecomi/uLipSync/issues/59",
+      "https://github.com/hecomi/uLipSync/pull/44",
+      "https://github.com/hecomi/uLipSync/issues/60"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/bytedance/LatentSync",
+    "github.com/TMElyralab/MuseTalk",
+    "github.com/0xShug0/audio.cpp",
+    "github.com/lipku/LiveTalking",
+    "r/StableDiffusion (dubbing threads)",
+    "bilibili / Zhihu digital-human threads"
+   ],
+   "gap": "No open lip-sync model gives full-face, high-resolution, side-view-safe dubbing at 16 GB with cheap speed; the strongest commercial lip-sync is closed; multilingual lip movement quality for non-English/Chinese languages is thin."
+  },
+  {
+   "name": "Talking-head video",
+   "does": "Animates a single portrait (or a character) into a speaking or expressive video from audio and/or a driving video.",
+   "uses": [
+    "virtual presenters and avatars",
+    "dubbing a still image",
+    "VTubers and character puppeteering",
+    "interactive agents with a face"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Open talking-head work split into two lines: small, fast portrait animators (LivePortrait, Ditto, Ampixa TalkingHead at 173 MB, PersonaLive, SoulX-FlashHead) and large audio-driven video DiTs (InfiniteTalk, Wan2.2-S2V, LongCat-Video-Avatar, OmniAvatar, Kandinsky S2V, LTX-2.3 A2V) that animate the whole figure. GGUF, ONNX and C++ ports (audio.cpp, Ditto-GGUF) bring both to 8-16 GB or browsers. SadTalker and Hallo are legacy. Problems are licences (InsightFace non-commercial inside LivePortrait/Ditto-style pipelines), real-time claims that need multi-GPU, and long-clip identity drift.",
+   "entries": [
+    {
+     "name": "LivePortrait",
+     "org": "Kuaishou / Kling Research (KlingAIResearch)",
+     "kind": "neural-model",
+     "params": "small (well under 1B across modules)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT code; face-detector weights from InsightFace are non-commercial",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "An efficient portrait animation framework that transfers expression and head pose from a driving video or webcam onto a still portrait (also animals), via implicit keypoints with stitching and retargeting; ONNX, TensorRT and Apple ports exist.",
+     "good_at": "Very fast, small (runs on laptop GPUs/Apple Silicon), good expression fidelity, big ecosystem (ComfyUI nodes, ONNX/TensorRT ports, video pipelines), also the renderer inside Ditto and TalkingHead.",
+     "weak_at": "Not audio-driven by itself; InsightFace licensing blocks commercial use for many users; closed-mouth video2video issues.",
+     "people_say": "The 2024 Hacker News launch thread drew 200+ points: people see it feeding SD/animation workflows and animals, and warn that the InsightFace weights are non-commercial; the repo's biggest issue thread is a community ONNX conversion of its five networks.",
+     "links": {
+      "hf": "https://huggingface.co/KlingTeam/LivePortrait",
+      "repo": "https://github.com/KlingAIResearch/LivePortrait"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40876840",
+      "https://github.com/KlingAIResearch/LivePortrait/issues/126"
+     ]
+    },
+    {
+     "name": "Ditto",
+     "org": "Ant Group (antgroup)",
+     "kind": "neural-model",
+     "params": "LivePortrait-class renderer plus motion-space diffusion",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Motion-space diffusion for controllable real-time talking-head synthesis: audio to motion latents, then a LivePortrait-style renderer; TensorRT and ONNX builds, and audio.cpp ports run it in GGUF.",
+     "good_at": "Real-time on a consumer GPU, streaming-friendly, controllable gaze and pose, Windows build reported working.",
+     "weak_at": "TensorRT install pain (version mismatches), portrait-only.",
+     "people_say": "GitHub users reported installation failures with TensorRT 8.6.1 and a successful Windows run; downstream teams (Ampixa, audio.cpp) distilled it into much smaller packages.",
+     "links": {
+      "hf": "https://huggingface.co/digital-avatar/ditto-talkinghead",
+      "repo": "https://github.com/antgroup/ditto-talkinghead",
+      "home": "https://huggingface.co/audio-cpp/DITTO-GGUF"
+     },
+     "community_links": [
+      "https://github.com/antgroup/ditto-talkinghead/issues/2"
+     ]
+    },
+    {
+     "name": "Ampixa TalkingHead",
+     "org": "Ampixa",
+     "kind": "neural-model",
+     "params": "about 173 MB distilled from Ditto",
+     "footprint_gb": 2,
+     "runs_on": [
+      "apple",
+      "nvidia",
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A distilled Ditto pipeline that turns one photo and a speech clip into a lip-synced talking video in real time on a laptop (Apple Silicon ANE path) and in the browser; English and Nepali.",
+     "good_at": "Tiny (173 MB), real-time on laptops and in the browser, works with streaming audio via audio.cpp.",
+     "weak_at": "Early, limited languages and head motion range; very few external reports.",
+     "people_say": "The only feedback available is a GitHub issue from an M1 Mac user who hit install failures: pip reported dependency conflicts with packages like mlx-audio, tts, gradio, protobuf, and numpy versions. Nothing yet speaks to output quality or real-time performance.",
+     "links": {
+      "repo": "https://github.com/Ampixa/talkinghead",
+      "hf": "https://huggingface.co/audio-cpp/TalkingHead-GGUF"
+     },
+     "community_links": [
+      "https://github.com/Ampixa/talkinghead/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SoulX-FlashHead 1.3B (Lite and Pro)",
+     "org": "Soul AI Lab",
+     "kind": "neural-model",
+     "params": "1.3B (Wan-based, 6 GB checkpoints)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 weights (card lists 'other' for third-party parts)",
+     "released": "2026-02",
+     "status": "active",
+     "does": "An audio-driven streaming talking-head model built for infinite-length, real-time avatars; Lite and Pro checkpoints, LTX VAE, and GGUF Q8/BF16 builds via audio.cpp.",
+     "good_at": "Real-time-class streaming avatars on a single high-end GPU, small checkpoints, GGUF port.",
+     "weak_at": "Users report end-to-end speed far below the headline real-time claim on a single GPU (the fastest figures assume multi-GPU); teeth are unclear without a separate face upscaler.",
+     "people_say": "A GitHub issue says the headline speed needs multi-GPU parallelism, that on one 4090 a 52 s output took a little longer than real time end to end, and that the Lite model needs a face super-resolution pass.",
+     "links": {
+      "hf": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+      "repo": "https://github.com/Soul-AILab/SoulX-FlashHead",
+      "paper": "https://arxiv.org/pdf/2602.07449",
+      "home": "https://huggingface.co/audio-cpp/SoulX-FlashHead-GGUF"
+     },
+     "community_links": [
+      "https://github.com/Soul-AILab/SoulX-FlashHead/issues/18"
+     ]
+    },
+    {
+     "name": "PersonaLive",
+     "org": "GVCLab",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A real-time streamable diffusion framework for infinite-length expressive portrait animation driven by a video (CVPR 2026), with offline streaming on 12 GB VRAM and an online TensorRT mode.",
+     "good_at": "Streamable portrait animation for live streaming, Apache licence, 12 GB offline path.",
+     "weak_at": "TensorRT engine build is slow or stuck on Windows; no RTX 50-series support at first (xformers/sm_120 issues).",
+     "people_say": "A GitHub thread reports torch2trt hanging for over an hour on Windows (the authors tested on Linux A6000/H100 where it takes about 20 minutes) and another asks for Blackwell GPU support.",
+     "links": {
+      "hf": "https://huggingface.co/huaichang/PersonaLive",
+      "repo": "https://github.com/GVCLab/PersonaLive"
+     },
+     "community_links": [
+      "https://github.com/GVCLab/PersonaLive/issues/8"
+     ]
+    },
+    {
+     "name": "InfiniteTalk (video-to-video dubbing)",
+     "org": "MeiGen-AI (Meituan)",
+     "kind": "neural-model",
+     "params": "14B Wan2.1-based",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "A sparse-frame audio-driven model that re-animates the whole head, body and expression of an input video (or a still) to match new speech, with unlimited length via chunked streaming and a 'very low VRAM' mode.",
+     "good_at": "Natural full-face dubbing that keeps head and body motion in sync, long clips, GGUF/fp8 community builds, supported in Wan2GP.",
+     "weak_at": "Heavy base model; some users find movements too exaggerated or jerky; can make background people lip-sync; slow.",
+     "people_say": "Issues report movement looking exaggerated and fake versus MultiTalk, and ask how to stop background people lip-syncing; the repo itself recommends Wan2GP for low VRAM.",
+     "links": {
+      "hf": "https://huggingface.co/MeiGen-AI/InfiniteTalk",
+      "repo": "https://github.com/MeiGen-AI/InfiniteTalk"
+     },
+     "community_links": [
+      "https://github.com/MeiGen-AI/InfiniteTalk/issues/65"
+     ]
+    },
+    {
+     "name": "Wan2.2-S2V-14B",
+     "org": "Alibaba (Wan-AI)",
+     "kind": "neural-model",
+     "params": "14B",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Speech-to-video model that animates a reference image into a full-body, multi-shot talking or singing clip with cinematic motion; GGUF Q4-class builds by QuantStack make 12-16 GB possible.",
+     "good_at": "Whole-body expressive avatars and singing, Wan ecosystem tools and LoRAs, GGUF builds.",
+     "weak_at": "Heavy and slow; long clips need chunking; it is a full-body generator, not a dedicated dubbing tool, so mouth tightness varies.",
+     "people_say": "Popular in the Wan community (GGUF 85k+ downloads); no specific thread read.",
+     "links": {
+      "hf": "https://huggingface.co/Wan-AI/Wan2.2-S2V-14B",
+      "repo": "https://github.com/Wan-Video/Wan2.2",
+      "home": "https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LongCat-Video-Avatar 1.5 / 1.6",
+     "org": "Meituan LongCat",
+     "kind": "neural-model",
+     "params": "13.6B (LongCat-Video base)",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Audio-driven human video generation on LongCat-Video with minutes-long stable output, improved lip-audio sync in 1.6 and inference optimisations; Comfy-Org and community GGUF builds (vantagewithai) exist.",
+     "good_at": "Long (10+ minute) identity-stable talking videos with coordinated face and body motion, MIT licence.",
+     "weak_at": "13.6B base is heavy for 16 GB; GGUF is community-made; new.",
+     "people_say": "Users report that VRAM is a pain point: people hit out-of-memory errors on 48GB cards even after reducing frames and resolution, and ask what the minimum is for long videos. For Avatar 1.5, one issue says it is more expressive than 1.0 but often over-animates, with exaggerated expressions, excessive mouth and head motion, and facial drift that builds up over time, and says video reviewers see the same. Another report says enabling the distilled mode makes the lips progressively redder.",
+     "links": {
+      "hf": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6",
+      "repo": "https://github.com/meituan-longcat/LongCat-Video",
+      "home": "https://huggingface.co/vantagewithai/LongCat-Video-Avatar-1.5-GGUF-ComfyUI"
+     },
+     "community_links": [
+      "https://github.com/meituan-longcat/LongCat-Video/issues/79",
+      "https://github.com/meituan-longcat/LongCat-Video/issues/20",
+      "https://github.com/meituan-longcat/LongCat-Video/issues/7",
+      "https://github.com/meituan-longcat/LongCat-Video/issues/120",
+      "https://github.com/meituan-longcat/LongCat-Video/issues/113"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OmniAvatar 1.3B / 14B",
+     "org": "OmniAvatar team (Zhejiang University and collaborators)",
+     "kind": "neural-model",
+     "params": "1.3B and 14B (Wan2.1-based)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Audio-driven full-body avatar video generation on Wan2.1 with text-controlled gestures and backgrounds; a 1.3B variant is the low-VRAM option.",
+     "good_at": "Prompt-controlled gesture, emotion and scene around a talking avatar; small 1.3B variant.",
+     "weak_at": "Quality below the Wan2.2-S2V and LongCat families on long clips; moderate community.",
+     "people_say": "Few forum threads; present in several Comfy workflows as a lighter alternative.",
+     "links": {
+      "hf": "https://huggingface.co/OmniAvatar/OmniAvatar-1.3B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kandinsky S2V 1.0 Lite",
+     "org": "Kandinsky Lab (Sber)",
+     "kind": "neural-model",
+     "params": "2.3B (transformer 4.2 GiB) plus a Qwen2.5-Omni-based text encoder (16.6 GiB)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Speech-to-video avatar generation from a reference frame and speech track that animates the whole figure, with a distilled Lite checkpoint in Diffusers.",
+     "good_at": "MIT licence and small DiT, distilled for few-step generation.",
+     "weak_at": "The Omni text encoder is large (about 17 GiB) so 16 GB needs offload or quantisation; new, with no community threads.",
+     "people_say": "Too new for community discussion.",
+     "links": {
+      "hf": "https://huggingface.co/kandinskylab/Kandinsky-S2V-1.0-Lite-distill-Diffusers"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EchoMimic V2 / V3",
+     "org": "Ant Group (antgroup)",
+     "kind": "neural-model",
+     "params": "V2 see card; V3 1.3B",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "Audio-driven human animation: V1 editable landmark conditioning, V2 semi-body (hands and gestures), V3 a unified 1.3B model for multi-modal, multi-task avatars with an NF4 quantised build.",
+     "good_at": "Expressive half-body avatars from audio and a reference image, Apache licence, NF4 and ComfyUI wrappers.",
+     "weak_at": "Memory heavy at full precision; setup complexity; older versions are slow.",
+     "people_say": "Users trying EchoMimic V2 on their own images report unstable head results, noticeable deformation and flickering in the generated video. Practical questions center on hardware and setup: Windows support and minimum NVIDIA GPU, a confusing missing-safetensors error that doesn't stop inference, and app_acc.py failing while app.py works. One 24GB 3090 user can only generate about 15 seconds before running out of VRAM and is looking for ways to make much longer videos.",
+     "links": {
+      "hf": "https://huggingface.co/BadToBest/EchoMimicV3",
+      "repo": "https://github.com/antgroup/echomimic_v2"
+     },
+     "community_links": [
+      "https://github.com/antgroup/echomimic_v2/issues/35",
+      "https://github.com/antgroup/echomimic_v2/issues/73",
+      "https://github.com/antgroup/echomimic_v2/issues/3",
+      "https://github.com/antgroup/echomimic_v2/issues/104",
+      "https://github.com/antgroup/echomimic_v2/issues/133",
+      "https://github.com/antgroup/echomimic_v2/issues/111"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Hallo / Hallo2 / Hallo3",
+     "org": "Fudan University (fudan-generative-vision)",
+     "kind": "neural-model",
+     "params": "SD1.5-based (Hallo/2), CogVideoX-5B-based (Hallo3)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (Hallo, Hallo2); Hallo3 follows the CogVideoX licence of its base",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "A family of audio-driven portrait animation models using diffusion with hierarchical audio-visual attention; Hallo2 adds long, 4K output and Hallo3 uses a video diffusion transformer; Hallo4 and Hallo-Live followed.",
+     "good_at": "Higher-quality talking portraits than SadTalker with expression and pose control; long-duration support in Hallo2.",
+     "weak_at": "Heavy (needs 12-24 GB), slow, older Stable Diffusion era; real-time Hallo-Live needs two H200 GPUs.",
+     "people_say": "Used as a quality benchmark in repos and papers; most practical users have moved to EchoMimic, InfiniteTalk or LongCat-Avatar.",
+     "links": {
+      "hf": "https://huggingface.co/fudan-generative-ai/hallo2",
+      "repo": "https://github.com/fudan-generative-vision/hallo2",
+      "home": "https://huggingface.co/fudan-generative-ai/Hallo-Live"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SadTalker",
+     "org": "Xi'an Jiaotong University / Tencent AI Lab",
+     "kind": "neural-model",
+     "params": "n/a (several small networks)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "A single-image audio-driven talking-head model that predicts 3D motion coefficients (head pose and expression) and renders with a face renderer; the 2023 community darling.",
+     "good_at": "Runs on 4-6 GB, simple setup, whole-head motion from one photo, stylised faces work too.",
+     "weak_at": "Frontal/low-res (256-512 px) with rubbery motion and stiff expressions, installation breakage with modern Gradio, no commits since June 2024.",
+     "people_say": "GitHub issues are dominated by installation and WebUI errors; people recommend newer models (EchoMimic, Hallo, Ditto) when quality matters.",
+     "links": {
+      "repo": "https://github.com/OpenTalker/SadTalker"
+     },
+     "community_links": [
+      "https://github.com/OpenTalker/SadTalker/issues/78"
+     ]
+    },
+    {
+     "name": "MuseTalk 1.5",
+     "org": "Tencent Music (Lyra Lab)",
+     "kind": "neural-model",
+     "params": "UNet working in the SD-VAE latent space",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-04",
+     "status": "active",
+     "does": "A latent-space inpainting lip-sync model for real-time dubbing at 256x256 face crops with a realtime pipeline; 1.5 improved clarity, identity and sync, and MLX (fp16/q4) ports exist for Apple Silicon.",
+     "good_at": "Real-time capable on a single consumer GPU, MIT licence, high-quality mouth region for a small model, popular in digital-human and dubbing stacks.",
+     "weak_at": "Mouth keeps moving in silences, visible split between upper and lower face when fine-tuned, 256 px face resolution, patchy results across faces.",
+     "people_say": "A frequently-cited Chinese-language thread concludes that Wav2Lip, VideoReTalking, GeneFace++ and MuseTalk are all academic releases that nobody can drop straight into production without extra work, and issues report the mouth moving during silent passages.",
+     "links": {
+      "hf": "https://huggingface.co/TMElyralab/MuseTalk",
+      "repo": "https://github.com/TMElyralab/MuseTalk",
+      "home": "https://huggingface.co/mlx-community/MuseTalk-1.5-fp16"
+     },
+     "community_links": [
+      "https://github.com/TMElyralab/MuseTalk/issues/150"
+     ]
+    },
+    {
+     "name": "LTX-2.3 audio-to-video (talking and singing avatars)",
+     "org": "Lightricks / community",
+     "kind": "neural-model",
+     "params": "22B (same as LTX-2.3; talking-head LoRAs add small deltas)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "LTX-2 Community License",
+     "released": "2026-03",
+     "status": "active",
+     "does": "The LTX-2.3 audio-video model can take an audio track and an image and generate a clip in which the speaker talks or sings, and community LoRAs (e.g. a talking-head AV LoRA) refine it.",
+     "good_at": "One model for voice-driven faces plus their body and scene; works in ComfyUI/Wan2GP.",
+     "weak_at": "Not a dedicated lip-sync model; 22B requires GGUF and offload on 16 GB.",
+     "people_say": "A Show HN 'Audio-to-Video with LTX-2' post (23 points) showed the use case; follow-up threads on the repo discuss frozen I2V frames.",
+     "links": {
+      "hf": "https://huggingface.co/Lightricks/LTX-2.3",
+      "home": "https://huggingface.co/elix3r/LTX-2.3-22b-AV-LoRA-talking-head"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47214472",
+      "https://github.com/Lightricks/LTX-2/issues/11"
+     ]
+    },
+    {
+     "name": "Talking Head Anime 3",
+     "org": "Pramook Khungurn",
+     "kind": "neural-model",
+     "params": "small",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022-11",
+     "status": "stale",
+     "does": "A 2D anime-character puppeteer that turns one character image plus facial/pose parameters (or a webcam) into real-time animation, the base of many VTuber setups.",
+     "good_at": "Runs in real time on a laptop GPU, no 3D model needed.",
+     "weak_at": "Single-image anime characters only; no audio-driven mode on its own; repo largely static.",
+     "people_say": "A staple for VTubers who want animation from a single drawing; I found no new threads.",
+     "links": {
+      "hf": "https://huggingface.co/ksuriuri/talking-head-anime-3-models"
+     },
+     "community_links": []
+    },
+    {
+     "name": "audio.cpp (LatentSync, SoulX-FlashHead, TalkingHead, DITTO ports)",
+     "org": "ShugoAI (0xShug0)",
+     "kind": "library",
+     "params": "n/a (GGUF models, ggml runtime)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "A pure-C++ ggml-based inference engine for 100+ audio models that now also ships lip-sync and talking-portrait GGUFs (LatentSync 1.6, SoulX-FlashHead Lite, Ampixa TalkingHead, DITTO, LiveAvatar), with CPU, CUDA, ROCm, Vulkan, Metal and WebGPU backends.",
+     "good_at": "No Python/ONNX dependency, small quantised models (LatentSync Q8 about 2.1 GB, FlashHead Lite Q8 2.85 GB), streaming audio input, browser (WebGPU) runtime.",
+     "weak_at": "Experimental lip-sync/talking-head ports, tied to upstream licences (the LatentSync package carries non-commercial InsightFace weights).",
+     "people_say": "Commenters say it is an easy way to run many different audio models, and one reports getting their best TTS results from models they ran through it. Reported problems include Higgs Audio voice cloning not working and generation hitting max_tokens before the end token on CPU, while an experimental ROCm backend PR reports a test on an AMD Strix Halo GPU.",
+     "links": {
+      "repo": "https://github.com/0xShug0/audio.cpp",
+      "hf": "https://huggingface.co/audio-cpp/LatentSync-1.6-GGUF"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49820311",
+      "https://news.ycombinator.com/item?id=48983487",
+      "https://github.com/0xShug0/audio.cpp/issues/471",
+      "https://github.com/0xShug0/audio.cpp/pull/48"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LiveTalking",
+     "org": "lipku (community)",
+     "kind": "tool-app",
+     "params": "n/a (wraps MuseTalk, Wav2Lip, ER-NeRF, Ultralight)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "A real-time interactive streaming digital-human platform that connects an LLM/TTS/ASR loop to MuseTalk, Wav2Lip or Ultralight avatars over WebRTC with interruption handling.",
+     "good_at": "Fully local talking-avatar stack with several lip-sync engines, concurrency options and active maintenance (11k+ stars).",
+     "weak_at": "Documentation is mostly Chinese; users report slow interruption response and stutter with multiple concurrent sessions even on a 4090.",
+     "people_say": "One Chinese-language issue reports that interruption is too weak for real-time use, with replies taking about three seconds at best. Clearing the TTS and speech buffers did not stop the lag, because WebRTC buffering and digital-human inference keep running.",
+     "links": {
+      "repo": "https://github.com/lipku/LiveTalking"
+     },
+     "community_links": [
+      "https://github.com/lipku/LiveTalking/issues/510"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/antgroup/ditto-talkinghead",
+    "github.com/Soul-AILab/SoulX-FlashHead",
+    "github.com/GVCLab/PersonaLive",
+    "github.com/meituan-longcat/LongCat-Video",
+    "r/StableDiffusion",
+    "VTuber and Live2D communities"
+   ],
+   "gap": "No open model combines real-time speed, full-body expressiveness and commercial-safe licensing on 16 GB; Hallo-Live (2 H200) and SkyReels-V3-A2V (19B), HunyuanVideo-Avatar and LiveAvatar-14B-class models are too large for most GPUs."
+  },
+  {
+   "name": "2D-to-stereo 3D video",
+   "does": "Converts a flat video into a stereoscopic pair (side-by-side, over-under, anaglyph) for VR or 3D displays by estimating depth and synthesising the second eye.",
+   "uses": [
+    "watching movies in VR headsets",
+    "3D previews for AI video",
+    "legacy media conversion",
+    "spatial video prep"
+   ],
+   "maturity": "early",
+   "state_of_play": "The mainstream open path is depth + warp: nagadomi's iw3 (nunif) pairs Depth Anything V2, Video Depth Anything or Depth Pro with a lightweight learned warp and runs on 4-8 GB cards, even streaming your desktop in 3D. Generative approaches fill occlusions with video diffusion (StereoCrafter, StereoPilot, StereoSpace) but are heavy, flickery and licence-restricted; StereoCrafter2 is 17B and does not fit. Depth Anything 3 and Video Depth Anything provide stable depth, while Apple SHARP gives single-image splat views. Open problems are disocclusion quality at 16 GB, temporal flicker, VR180 and panoramas, and non-commercial depth models.",
+   "entries": [
+    {
+     "name": "iw3 (nunif)",
+     "org": "nagadomi",
+     "kind": "tool-app",
+     "params": "depth model plus a small grid-sample view-synthesis net",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu",
+      "amd"
+     ],
+     "licence": "MIT (PyAV wheels may make binaries GPL)",
+     "released": "2023",
+     "status": "active",
+     "does": "A GUI/CLI/desktop tool that converts any 2D image or video to side-by-side (or VR180/anaglyph) stereo 3D by estimating depth with Depth Anything V1/V2, Distill-Any-Depth, Video Depth Anything, ZoeDepth, Depth Pro or MoGe and warping with a lightweight learned view-synthesis network; iw3-desktop streams your PC screen as 3D in real time.",
+     "good_at": "Best-supported open path for watching 2D video in VR, runs on 4-8 GB cards (tested on a GTX 1050 Ti), many depth-model choices, batch and player tools, active development.",
+     "weak_at": "Pre-rendered formats are fixed (VR180 is discouraged by the author), panorama inputs unsupported, depth artefacts on thin objects, one-person project with limited support for 'personal' requests.",
+     "people_say": "A 100+ comment GitHub thread asks for a real-time mode (the author later shipped iw3-desktop); in another thread the author declines private requests and says panorama input is not supported and pre-rendered VR180 is not recommended unless needed for posting.",
+     "links": {
+      "repo": "https://github.com/nagadomi/nunif",
+      "home": "https://github.com/nagadomi/nunif/tree/master/iw3"
+     },
+     "community_links": [
+      "https://github.com/nagadomi/nunif/issues/333"
+     ]
+    },
+    {
+     "name": "Depth Anything V2",
+     "org": "HKU / TikTok (Lihe Yang et al.)",
+     "kind": "neural-model",
+     "params": "25M (Small) to 1.3B (Giant)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (Small); CC-BY-NC-4.0 (Base, Large, Giant)",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "A monocular relative-depth model whose small and base sizes run in real time; it is the depth backbone for most 2D-to-3D tools, ComfyUI nodes and the starting point of Video Depth Anything.",
+     "good_at": "Sharp edges and good generalisation; tiny Small model with Apache licence; ONNX, CoreML and web runtimes.",
+     "weak_at": "Per-frame use flickers on video; the bigger models are non-commercial.",
+     "people_say": "Practitioners describe it as a go-to depth backbone that beats MiDaS, and it's used for real-time webcam demos via transformers.js, segmentation annotation tools, and 2D-to-stereoscopic VR conversion (Nunif reportedly hits around 10 FPS on full HD on consumer hardware). Criticisms include foreground pixels bleeding into the background in novel-view synthesis (compared with Depth Pro), distorted point clouds versus ZoeDepth, and relative depth output that is confusing to convert to metric distance. Users also report trouble fine-tuning for metric depth.",
+     "links": {
+      "repo": "https://github.com/DepthAnything/Depth-Anything-V2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41178732",
+      "https://news.ycombinator.com/item?id=43051712",
+      "https://news.ycombinator.com/item?id=43817046",
+      "https://news.ycombinator.com/item?id=44073666",
+      "https://news.ycombinator.com/item?id=41744246",
+      "https://github.com/DepthAnything/Depth-Anything-V2/issues/128"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Video Depth Anything",
+     "org": "ByteDance (Depth Anything team)",
+     "kind": "neural-model",
+     "params": "28M (Small), Base, Large",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (Small); CC-BY-NC-4.0 (Base, Large)",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Adds a temporal head to Depth Anything V2 so depth maps for long videos stay consistent between frames, with metric-depth variants and community TensorRT/ONNX/MLX ports.",
+     "good_at": "Temporally stable depth for stereo conversion and VFX, small model is Apache licensed.",
+     "weak_at": "Larger models carry the non-commercial licence; high resolution costs memory.",
+     "people_say": "Users on GitHub mostly ask for extensions: real-time streaming support, metric-depth models, point-cloud export code, and a way to turn 2D video into stereo 3D side-by-side output. One person reported odd-looking point clouds from the bundled depth-to-pointcloud script, and another wanted CPU offloading so it could run on low-VRAM cards like an RTX 2060, noting that offloading helped them run DepthCrafter. It also gets a passing mention on Hacker News as part of the recent progress in vision models.",
+     "links": {
+      "hf": "https://huggingface.co/depth-anything/Video-Depth-Anything-Small",
+      "repo": "https://github.com/DepthAnything/Video-Depth-Anything"
+     },
+     "community_links": [
+      "https://github.com/DepthAnything/Video-Depth-Anything/issues/3",
+      "https://github.com/DepthAnything/Video-Depth-Anything/issues/12",
+      "https://github.com/DepthAnything/Video-Depth-Anything/issues/40",
+      "https://github.com/DepthAnything/Video-Depth-Anything/issues/1",
+      "https://github.com/DepthAnything/Video-Depth-Anything/issues/56",
+      "https://github.com/DepthAnything/Video-Depth-Anything/issues/16"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Depth Anything 3",
+     "org": "ByteDance Seed (Depth Anything team)",
+     "kind": "neural-model",
+     "params": "about 34M (small), 135M (base), giant larger",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (Small, Base); other sizes see card",
+     "released": "2025-11",
+     "status": "active",
+     "does": "A successor family that predicts depth and camera geometry from any number of views (single image to video), with ComfyUI repackaging by Comfy-Org.",
+     "good_at": "Consistent multi-view depth and pose, Apache-licensed small/base models, ComfyUI support.",
+     "weak_at": "Giant sizes are not for 16 GB; ecosystem integration for stereo is still catching up.",
+     "people_say": "Commenters say little about Depth Anything 3 itself. One asks how it performs in streaming mode, and another notes it is far too heavy for microcontrollers, where small CNNs still dominate because of tight memory limits.",
+     "links": {
+      "hf": "https://huggingface.co/depth-anything/DA3-SMALL",
+      "home": "https://huggingface.co/Comfy-Org/Depth-Anything-3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47931280",
+      "https://news.ycombinator.com/item?id=48389885"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DepthCrafter",
+     "org": "Tencent AI Lab",
+     "kind": "neural-model",
+     "params": "SVD-based video diffusion (about 1.5B)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Tencent custom licence ('other' on the Hub)",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "A video-diffusion model that generates temporally consistent depth sequences for open-world video; the depth step in StereoCrafter.",
+     "good_at": "Very consistent long-video depth, good for conversion pipelines.",
+     "weak_at": "Heavier and slower than Video Depth Anything, custom licence, fewer ports.",
+     "people_say": "Used by StereoCrafter users who ask for ways to reuse pre-computed DepthCrafter or Depth Anything maps.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/DepthCrafter"
+     },
+     "community_links": [
+      "https://github.com/TencentARC/StereoCrafter/issues/2"
+     ]
+    },
+    {
+     "name": "StereoCrafter",
+     "org": "Tencent ARC",
+     "kind": "neural-model",
+     "params": "SVD-based inpainting (about 1.5B) plus DepthCrafter",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Tencent ARC custom licence ('other' on the Hub)",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "A two-step pipeline: DepthCrafter depth, forward-splat to the second eye, then a video-diffusion inpainting model fills disoccluded regions; a v2 (17B, 17 GB at fp8) exists but does not fit 16 GB.",
+     "good_at": "Cleaner disocclusion inpainting than classical warping, designed for full-length movie conversion, community GUIs and ComfyUI nodes.",
+     "weak_at": "Memory heavy (users hit out-of-memory on 4090 and H100 runs), colour/brightness flicker in the inpainted eye, slow, custom licence.",
+     "people_say": "A GitHub user reports brightness flashing and red dominance every second in the inpainted right eye while the splatted clip is fine; other issues cover shape errors and 'outputs corrupted'.",
+     "links": {
+      "hf": "https://huggingface.co/TencentARC/StereoCrafter",
+      "repo": "https://github.com/TencentARC/StereoCrafter"
+     },
+     "community_links": [
+      "https://github.com/TencentARC/StereoCrafter/issues/17"
+     ]
+    },
+    {
+     "name": "StereoPilot",
+     "org": "Kling Team / HKUST",
+     "kind": "neural-model",
+     "params": "Wan2.1-1.3B base plus 2.8 GB adapter",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A feed-forward stereo conversion model that uses a pretrained video DiT to synthesise the second view directly (no depth-warp-inpaint chain), with a domain switcher for parallel and converged formats and the UniStereo dataset.",
+     "good_at": "Avoids depth-warp-inpaint artefacts; MIT licence; small base model.",
+     "weak_at": "README tests ran on an A800 at roughly 23 GB, so 16 GB fit is unproven; 480p/16 fps, 81-frame clips.",
+     "people_say": "No community threads found yet; included because it is the first small feed-forward video stereo converter.",
+     "links": {
+      "hf": "https://huggingface.co/KlingTeam/StereoPilot",
+      "repo": "https://github.com/KlingTeam/StereoPilot"
+     },
+     "community_links": []
+    },
+    {
+     "name": "StereoSpace",
+     "org": "ETH Zurich (prs-eth)",
+     "kind": "neural-model",
+     "params": "SD2-based latent diffusion (about 1B)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CreativeML OpenRAIL-M",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Depth-free single-image stereo view generation from a canonical space with a controllable baseline, by fine-tuning Stable Diffusion 2.",
+     "good_at": "Avoids explicit depth estimation and handles transparency or reflections better than depth-warp approaches in the authors' framing.",
+     "weak_at": "Single images only (not video), research code, SD2-class memory.",
+     "people_say": "No community threads read.",
+     "links": {
+      "hf": "https://huggingface.co/prs-eth/stereospace-v1-0"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Apple SHARP",
+     "org": "Apple ML Research",
+     "kind": "neural-model",
+     "params": "single-image Gaussian splat predictor",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apple AMLR research licence (non-commercial)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Predicts a 3D Gaussian splat from one photograph in a single pass so small head-movement stereo views can be rendered; ComfyUI nodes add a stereo viewer.",
+     "good_at": "Fast monocular 3D view synthesis with a stereo preview in ComfyUI, FP16 default.",
+     "weak_at": "Only small viewpoint changes, single frames not video, research-only licence.",
+     "people_say": "ComfyUI-SHARP-Gaussian-Stereo packages it with a Parallel/Toe-in stereo viewer; few user reports.",
+     "links": {
+      "hf": "https://huggingface.co/apple/Sharp",
+      "repo": "https://github.com/Well-Made/ComfyUI-SHARP-Gaussian-Stereo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Depth-image-based rendering (DIBR) with disparity warp and hole filling",
+     "org": "Classical computer vision",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "n/a (technique; OpenCV is Apache-2.0)",
+     "released": "2004",
+     "status": "maintained",
+     "does": "The classic 2D-to-3D recipe: estimate or supply a depth map, convert it to per-pixel disparity, shift pixels for each eye (forward warp or grid-sample), then fill the disoccluded holes by inpainting or edge-aware smoothing.",
+     "good_at": "Predictable, real-time on a GPU or CPU, easy to tune convergence and depth strength, the base of iw3's lightweight model and many VR video tools.",
+     "weak_at": "Stretching and ghost edges at foreground boundaries, hole-filling blur, no handling of transparency or reflections.",
+     "people_say": "iw3's README describes its pipeline as depth estimation plus a lightweight grid_sample-based warp, and the StereoPilot README names the depth-warp-inpaint chain as the limitation it wants to remove.",
+     "links": {},
+     "community_links": [
+      "https://github.com/nagadomi/nunif/issues/333"
+     ]
+    },
+    {
+     "name": "FFmpeg stereo3d / v360 filters",
+     "org": "FFmpeg project",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL/GPL",
+     "released": "2013",
+     "status": "maintained",
+     "does": "Format conversion filters that pack and unpack stereo video (side-by-side, over-under, anaglyph, frame-sequential) and reproject 180/360 video; the glue used after any neural stereo converter.",
+     "good_at": "Handles every container layout and VR projection, scriptable, CPU only.",
+     "weak_at": "Does not create depth or a second view; only repackages existing stereo content.",
+     "people_say": "No thread read; standard tooling for repackaging stereo files after conversion.",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/nagadomi/nunif (iw3)",
+    "github.com/TencentARC/StereoCrafter",
+    "github.com/KlingTeam/StereoPilot",
+    "r/3DvisionPC and r/virtualreality",
+    "r/StableDiffusion",
+    "huggingface.co/depth-anything"
+   ],
+   "gap": "No open feed-forward converter that runs in real time at 16 GB with clean disocclusions; paid local apps (e.g. Owl3D) and cloud tools lead on polish but were not verified here; VR180/360 conversion remains weak; StereoCrafter2 (17B) is out of range."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Video depth estimation (temporally consistent)",
+   "family": "Vision",
+   "why": "Video Depth Anything, DepthCrafter and Depth Anything 3 are the shared backbone of stereo conversion, relighting, VFX and camera-controlled generation, with licence splits (Small Apache vs Base/Large non-commercial) that deserve their own page.",
+   "examples": [
+    "Video Depth Anything",
+    "DepthCrafter",
+    "Depth Anything 3",
+    "Depth Pro"
+   ]
+  },
+  {
+   "name": "Video-to-audio / foley generation",
+   "family": "Generation: video, music & sound",
+   "why": "Models that add sound effects and music to silent video (MMAudio, HunyuanVideo-Foley, mlx 8-bit ports) are the complement of silent T2V models and fit in 16 GB.",
+   "examples": [
+    "MMAudio",
+    "HunyuanVideo-Foley",
+    "ThinkSound"
+   ]
+  },
+  {
+   "name": "Interactive world models / game generation",
+   "family": "Generation: video, music & sound",
+   "why": "Waypoint-1.5, Matrix-Game 2/3/4, FastFrames-S/LingBot are a distinct 2026 class (action-conditioned streaming video) that is neither T2V nor classic game engines.",
+   "examples": [
+    "Waypoint-1.5",
+    "Matrix-Game 3.0",
+    "FastFrames-S",
+    "LongLive 2.0"
+   ]
+  },
+  {
+   "name": "Video editing, inpainting and camera control",
+   "family": "Generation: video, music & sound",
+   "why": "VACE, Bernini-R, ReCamMaster, Wan-Animate and SCAIL-2 edit, replace or re-camera existing footage; they are bigger than 'video-to-video upscaling' and busy enough to deserve a page.",
+   "examples": [
+    "Wan2.1 VACE",
+    "Bernini-R",
+    "ReCamMaster",
+    "Wan2.2-Animate",
+    "SCAIL-2"
+   ]
+  },
+  {
+   "name": "Character / pose-driven animation",
+   "family": "Generation: video, music & sound",
+   "why": "Motion-transfer from a driving video onto a reference character (Wan-Animate, SCAIL-2, UniAnimate-DiT, LivePortrait) is distinct from audio-driven talking heads.",
+   "examples": [
+    "Wan2.2-Animate",
+    "SCAIL-2",
+    "UniAnimate-DiT",
+    "LivePortrait"
+   ]
+  },
+  {
+   "name": "Speech-to-video full-body avatars",
+   "family": "Generation: video, music & sound",
+   "why": "InfiniteTalk, Wan2.2-S2V, LongCat-Video-Avatar and Kandinsky S2V animate the whole figure from speech, a step beyond head-only talking-head models.",
+   "examples": [
+    "InfiniteTalk",
+    "Wan2.2-S2V",
+    "LongCat-Video-Avatar",
+    "Kandinsky S2V"
+   ]
+  },
+  {
+   "name": "Video generation runtimes, quantisation and offload",
+   "family": "Infrastructure",
+   "why": "GGUF/int8/NVFP4 builds, ComfyUI dynamic offload, Wan2GP profiles, LightX2V and audio.cpp decide whether 22-33B video models fit in 16 GB; a runtime/quantisation page is missing.",
+   "examples": [
+    "ComfyUI",
+    "Wan2GP",
+    "LightX2V",
+    "audio.cpp",
+    "city96 ComfyUI-GGUF"
+   ]
+  },
+  {
+   "name": "Prompt enhancers and context rewriters for video models",
+   "family": "Language",
+   "why": "H3-Context-IR, Sulphur's GGUF prompt enhancer and Hunyuan rewriters are small LLMs that markedly change video quality and fit alongside the generator.",
+   "examples": [
+    "MiniMax H3-Context-IR skills",
+    "Sulphur-2 prompt enhancer",
+    "HunyuanVideo-1.5 prompt rewrite"
+   ]
+  },
+  {
+   "name": "AI-generated video detection and provenance",
+   "family": "Safety & trust",
+   "why": "Open video models with audio and lip-sync make deepfake detection and C2PA/watermark tooling a needed neighbour category.",
+   "examples": [
+    "C2PA tools",
+    "deepfake detectors"
+   ]
+  },
+  {
+   "name": "Face detection and landmarking for video pipelines",
+   "family": "Vision",
+   "why": "InsightFace/SCRFD/106-point landmarks and licence caveats appear inside LivePortrait, Ditto, LatentSync and FaceFusion; the non-commercial weights matter to anyone shipping.",
+   "examples": [
+    "InsightFace SCRFD",
+    "MediaPipe Face Mesh",
+    "RetinaFace"
+   ]
+  },
+  {
+   "name": "Audio-driven gesture and dance generation",
+   "family": "Generation: video, music & sound",
+   "why": "Co-speech gesture and music-to-dance models (DiffGesture, LRCM) feed avatar pipelines and appear in the topic lists searched.",
+   "examples": [
+    "DiffGesture",
+    "LRCM"
+   ]
+  },
+  {
+   "name": "Image/video restoration (denoise, deblur, colourise) for old footage",
+   "family": "Vision",
+   "why": "Restoration beyond upscaling (BasicVSR++, VRT, RVRT, EvTexture) is a classic category with mature open models not covered by the generation pages.",
+   "examples": [
+    "BasicVSR++",
+    "VRT",
+    "RVRT",
+    "EvTexture"
+   ]
+  },
+  {
+   "name": "Video object removal and inpainting",
+   "family": "Generation: video, music & sound",
+   "why": "Netflix VOID, Wan VACE and ProPainter-style models remove or replace objects in footage; VOID is open but needs 40 GB+, so a 16 GB-class option is an open gap worth tracking.",
+   "examples": [
+    "Netflix VOID",
+    "ProPainter",
+    "Wan2.1 VACE"
+   ]
+  },
+  {
+   "name": "On-device (phone/NPU) generative media",
+   "family": "Infrastructure",
+   "why": "LiteRT NPU builds of SANA-Video and LTX-Video 2B and AXERA H3 ports show generation moving onto phone and edge NPUs, with chip-specific constraints.",
+   "examples": [
+    "SANA-Video LiteRT NPU",
+    "LTX-Video 2B distilled LiteRT NPU",
+    "AXERA MiniMax-H3-AX8860"
+   ]
+  },
+  {
+   "name": "Video LoRA and adapter ecosystem",
+   "family": "Generation: video, music & sound",
+   "why": "Much of the H3/LTX/Wan activity on the Hub is turbo, character-swap, controlnet and few-step LoRAs (MiniMax-H3 Turbo LoRA, Fun-Controlnet-Union, IC-LoRAs) that change what fits and how fast.",
+   "examples": [
+    "MiniMax-H3-Turbo-Lora",
+    "LTX-2.5 IC-LoRAs",
+    "Wan2.2-Lightning"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3152 @@
+{
+ "chunk": "new-vision-grounding-and-segmentation",
+ "family": "Vision",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Visual grounding and pointing (referring expressions to boxes or points)",
+   "does": "Takes an image plus a phrase such as 'the red mug left of the laptop' and returns the box or the pixel point(s) where it is.",
+   "uses": [
+    "Pointing a robot or a UI agent at a named object",
+    "Turning a text prompt into boxes for auto-labelling",
+    "Finding a person or object described in a sentence",
+    "Counting by pointing at each instance",
+    "Cropping a region before a second model looks at it"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two families coexist. Dedicated grounding detectors (Grounding DINO and its MMDetection re-trainings) are small, run on CPU or a modest GPU and give boxes for short noun phrases. General small vision-language models (Qwen3-VL, Molmo and MolmoPoint, Florence-2, PaliGemma 2, Moondream, Rex-Omni) emit boxes or points as text or special tokens and handle longer, relational phrases. The recent shift is toward points (Molmo, MolmoPoint, Rex-Omni's 'next point prediction') because they are cheap to emit and good for counting and GUI clicking. Output format is model-specific (inline text boxes, normalised 0-1000 coordinates, special tokens), so swapping models usually means rewriting the parser. Open gaps are long-referring-expression reliability in the sub-4B range and any ONNX/TensorRT export story for the DETR-style grounders.",
+   "entries": [
+    {
+     "name": "Grounding DINO (tiny / base)",
+     "org": "IDEA-Research",
+     "kind": "neural-model",
+     "params": "172M (tiny) to ~233M (base)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-03",
+     "status": "maintained",
+     "does": "Open-set detector that takes a text prompt (class names or a phrase) and returns boxes; available in Hugging Face transformers.",
+     "good_at": "Short noun-phrase prompts, zero-shot box proposals, being the teacher in labelling pipelines.",
+     "weak_at": "Long relational phrases, speed (it is a heavy DETR with a text encoder), and export to ONNX/TensorRT.",
+     "people_say": "Very widely used as the grounding half of Grounded-SAM style pipelines. People trying to speed it up with TensorRT or ONNX report a long, painful thread about the multi-modal inputs and unsupported operators.",
+     "links": {
+      "hf": "https://huggingface.co/IDEA-Research/grounding-dino-tiny",
+      "repo": "https://github.com/IDEA-Research/GroundingDINO",
+      "paper": "https://arxiv.org/abs/2303.05499"
+     },
+     "community_links": [
+      "https://github.com/IDEA-Research/GroundingDINO/issues/46"
+     ]
+    },
+    {
+     "name": "MM Grounding DINO",
+     "org": "OpenMMLab (community port on HF: openmmlab-community)",
+     "kind": "neural-model",
+     "params": "172M-344M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-01",
+     "status": "maintained",
+     "does": "An open re-training of Grounding DINO on public grounding data with tiny/base/large checkpoints, also ported into transformers.",
+     "good_at": "A fully open training recipe and checkpoints you can fine-tune; fits when you want to retrain the grounder.",
+     "weak_at": "Same limits as the original: noun-phrase oriented, no native points.",
+     "people_say": "Downloaded in the hundreds of thousands on HF; chosen mainly when people want the open recipe rather than the original weights.",
+     "links": {
+      "hf": "https://huggingface.co/openmmlab-community/mm_grounding_dino_large_all",
+      "paper": "https://arxiv.org/abs/2401.02361"
+     }
+    },
+    {
+     "name": "Florence-2 (base / large)",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "0.23B / 0.77B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Tiny multi-task vision model with task tokens for phrase grounding, detection, captioning, OCR and region-to-segmentation.",
+     "good_at": "Runs on almost anything, quick phrase grounding and detection, easy fine-tune.",
+     "weak_at": "Ignores complicated relational phrases; needs trust_remote_code custom code that breaks across transformers versions.",
+     "people_say": "Practitioners find Florence-2 surprisingly capable for document-style work and easy to fine-tune for a specific document type despite its small size. It is preferred over LLaVA for open-set descriptions, which it makes more descriptive, and is recommended with SAM for detailed masks. The base model is considered too small to be very smart, as seen in a browser demo.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/Florence-2-large",
+      "paper": "https://arxiv.org/abs/2311.06242",
+      "repo": "https://github.com/microsoft/unilm"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42978179",
+      "https://news.ycombinator.com/item?id=41774036",
+      "https://news.ycombinator.com/item?id=44429237",
+      "https://news.ycombinator.com/item?id=47659383"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Kosmos-2",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "1.7B",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-06",
+     "status": "stale",
+     "does": "Early grounded multimodal model that writes captions with linked boxes for the noun phrases it mentions.",
+     "good_at": "Grounded captions and simple referring boxes with a small model.",
+     "weak_at": "Low resolution (224px) and surpassed by newer small VLMs.",
+     "people_say": "Still downloaded millions of times as a baseline, mostly via transformers.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/kosmos-2-patch14-224",
+      "repo": "https://github.com/microsoft/unilm"
+     }
+    },
+    {
+     "name": "Molmo-7B-D",
+     "org": "Allen Institute for AI (Ai2)",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Open vision-language model trained on a point-annotation dataset; answers 'point to X' with pixel points and can count by pointing.",
+     "good_at": "Pointing and counting with plain-text point tags; fully open data.",
+     "weak_at": "Needs 4-bit quantisation to fit small cards; custom code; superseded by MolmoPoint for pointing.",
+     "people_say": "Practitioners say it gives usable x,y point coordinates and was a practical choice for the vision finder step in an Android-use agent. Reported pain points include a Colab loading error, a stuck Points dataset download, unclear steps for fine-tuning on custom pointing data, and weaker output when run locally than on the hosted demo.",
+     "links": {
+      "hf": "https://huggingface.co/allenai/Molmo-7B-D-0924",
+      "repo": "https://github.com/allenai/molmo",
+      "paper": "https://arxiv.org/abs/2409.17146"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44522441",
+      "https://news.ycombinator.com/item?id=46130230",
+      "https://github.com/allenai/molmo/issues/25",
+      "https://github.com/allenai/molmo/issues/24",
+      "https://github.com/allenai/molmo/issues/10"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MolmoPoint (8B image, GUI-8B, Vid-4B)",
+     "org": "Allen Institute for AI (Ai2)",
+     "kind": "neural-model",
+     "params": "8.7B (image), 4B (video)",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Molmo successor that points with dedicated grounding tokens instead of text coordinates; separate GUI and video variants. Built on Qwen3-8B.",
+     "good_at": "Precise pointing, GUI element clicks, point tracking in video.",
+     "weak_at": "8B means quantised builds only on 8-12 GB cards; new, little third-party tooling yet.",
+     "people_say": "Reported problems include the 4B pretrained checkpoint describing video input as a photograph while the 8B checkpoint describes it correctly, a VideoPoint dataset with empty point columns, and a missing molmo2-yt-vis dataset and loader files that dataset cards reference but the repo lacks.",
+     "links": {
+      "hf": "https://huggingface.co/allenai/MolmoPoint-8B",
+      "repo": "https://github.com/allenai/molmo2"
+     },
+     "community_links": [
+      "https://github.com/allenai/molmo2/issues/19",
+      "https://github.com/allenai/molmo2/issues/24",
+      "https://github.com/allenai/molmo2/issues/7",
+      "https://github.com/allenai/molmo2/issues/25"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Qwen3-VL (2B / 4B / 8B)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "2.1B / 4.4B / ~8B",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "General small VLMs that return boxes or points for referring phrases in a JSON-like text format, plus 3D boxes.",
+     "good_at": "Relational and multi-object phrases, one model for grounding plus everything else, widely quantised (GGUF, MLX, AWQ).",
+     "weak_at": "Coordinates are in the model's own scaled space, so the parser and image-resize step must match; not specialised for dense scenes.",
+     "people_say": "Frigate's docs name Qwen3-VL (4B example) as a recommended local vision model; by far the most downloaded of the group.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct",
+      "repo": "https://github.com/QwenLM/Qwen3-VL",
+      "paper": "https://arxiv.org/abs/2505.09388"
+     },
+     "community_links": [
+      "https://docs.frigate.video/configuration/genai/genai_config"
+     ]
+    },
+    {
+     "name": "Rex-Omni",
+     "org": "IDEA-Research",
+     "kind": "neural-model",
+     "params": "4.1B (Qwen2.5-VL-3B based)",
+     "footprint_gb": 4.0,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Other (IDEA research licence; check before commercial use)",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Frames detection, pointing, OCR boxes and keypoints as next-point prediction in a 3B-class VLM.",
+     "good_at": "Dense multi-object output (many boxes/points per prompt) from one model.",
+     "weak_at": "Non-standard licence; little third-party packaging.",
+     "people_say": "A GitHub report says fine-tuning it with SFT and GRPO on a small custom safety-scene dataset gave poor detection, with wrong classes and coordinates, false positives, misses and loose boxes.",
+     "links": {
+      "hf": "https://huggingface.co/IDEA-Research/Rex-Omni",
+      "repo": "https://github.com/IDEA-Research/Rex-Omni",
+      "paper": "https://arxiv.org/abs/2510.12798"
+     },
+     "community_links": [
+      "https://github.com/IDEA-Research/Rex-Omni/issues/41"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RexSeek",
+     "org": "IDEA-Research",
+     "kind": "neural-model",
+     "params": "3.9B",
+     "footprint_gb": 8.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Other (IDEA research licence)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Referring model aimed at 'any person or object matching this description', returning multiple matches rather than just one box.",
+     "good_at": "Multi-instance referring, people descriptions.",
+     "weak_at": "Custom code, non-standard licence, few quantised builds.",
+     "people_say": "A GitHub question asks how to construct negative samples for HumanRef-style training to reduce hallucinated matches.",
+     "links": {
+      "hf": "https://huggingface.co/IDEA-Research/RexSeek-3B",
+      "repo": "https://github.com/IDEA-Research/RexSeek",
+      "paper": "https://arxiv.org/abs/2503.08507"
+     },
+     "community_links": [
+      "https://github.com/IDEA-Research/RexSeek/issues/10"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Moondream (moondream2)",
+     "org": "Moondream (m87-labs)",
+     "kind": "neural-model",
+     "params": "1.9B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-03",
+     "status": "active",
+     "does": "Tiny vision-language model with built-in 'detect' and 'point' skills beside captioning and question answering.",
+     "good_at": "Small, fast, easy install; good enough pointing and detection for simple nouns.",
+     "weak_at": "Weaker on long relational phrases than 4B+ models.",
+     "people_say": "Users praise Moondream for pointing, counting, bounding boxes and visual grounded reasoning, and one calls it a beast. One user notes it is not as capable as frontier models but can handle this kind of grounding task. Another asks for multi-image support in Moondream2.",
+     "links": {
+      "hf": "https://huggingface.co/vikhyatk/moondream2",
+      "repo": "https://github.com/m87-labs/moondream"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49988784",
+      "https://news.ycombinator.com/item?id=48594235",
+      "https://news.ycombinator.com/item?id=48715538",
+      "https://news.ycombinator.com/item?id=48458089",
+      "https://github.com/m87-labs/moondream/issues/56"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PaliGemma 2 (3B)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 4.0,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Gemma terms (gated; accept licence on HF)",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Fine-tunable 3B VLM with 'detect X' and 'segment X' prompt tokens that output location tokens.",
+     "good_at": "Strong when fine-tuned on your own grounding data.",
+     "weak_at": "Gated weights, location-token output must be decoded, base checkpoints need fine-tuning.",
+     "people_say": "Users run PaliGemma 2 for fully local image description, including a Chrome tool for screen-reader users, and as the vision part of a hobby robot arm. One user notes that VLMs like it support open-vocabulary detection, and that fine-tuning keeps the detection ability intact.",
+     "links": {
+      "hf": "https://huggingface.co/google/paligemma2-3b-pt-448",
+      "paper": "https://arxiv.org/abs/2412.03555"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47952901",
+      "https://news.ycombinator.com/item?id=42454048",
+      "https://news.ycombinator.com/item?id=40931881"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Ferret",
+     "org": "Apple",
+     "kind": "neural-model",
+     "params": "7B / 13B",
+     "footprint_gb": 8.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Research / non-commercial (check repo; built on LLaMA-family weights)",
+     "released": "2023-10",
+     "status": "stale",
+     "does": "Early referring-and-grounding multimodal model that accepts points, boxes and scribbles as input regions as well as outputting boxes.",
+     "good_at": "Region-in, region-out conversations.",
+     "weak_at": "Large, restrictive licensing, no longer competitive with small modern VLMs.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/apple/ml-ferret"
+     }
+    },
+    {
+     "name": "Shikra",
+     "org": "SenseTime / HKU (community maintained)",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 8.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Non-commercial (LLaMA-based)",
+     "released": "2023-06",
+     "status": "superseded",
+     "does": "One of the first MLLMs that writes box coordinates directly in its text output.",
+     "good_at": "Historical baseline for referring boxes.",
+     "weak_at": "Superseded; restrictive licence.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/shikras/shikra"
+     }
+    }
+   ],
+   "watch": [
+    "huggingface.co/allenai",
+    "huggingface.co/IDEA-Research",
+    "github.com/QwenLM/Qwen3-VL",
+    "huggingface.co/vikhyatk (moondream)",
+    "r/computervision",
+    "r/LocalLLaMA"
+   ],
+   "gap": "UI/GUI grounding models are covered under screen parsing. No tiny (<1B) model is good at long relational referring phrases; the DETR-style grounders have no maintained ONNX/TensorRT export."
+  },
+  {
+   "name": "Reasoning and referring segmentation (LLM-driven masks: LISA-style models)",
+   "does": "Turns a sentence, sometimes an implicit question like 'which item would you use to cut this', into a pixel mask by letting a language model decide which object is meant.",
+   "uses": [
+    "Robot manipulation targets from a verbal request",
+    "Editing 'the object that would keep me dry'",
+    "Semi-automatic annotation of hard-to-name objects",
+    "Video object masks from a text reference"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The LISA recipe (a multimodal LLM emits a special [SEG] token whose embedding drives a SAM decoder) spawned GLaMM, Sa2VA and many follow-ups. The 7B+ LISA/GLaMM generation is hard to run on small cards and tricky to train. The newer line replaces the learned bridge with reinforcement-trained reasoning: Seg-Zero and VisionReasoner have a Qwen2.5-VL-7B output a box and points, then hand them to SAM 2. Sa2VA is the most practical because it ships 1B/4B/8B sizes and handles video too. Most of this is research code with custom loaders, so the realistic local setup is a small VLM for grounding plus a promptable segmenter chained together.",
+   "entries": [
+    {
+     "name": "LISA",
+     "org": "dvlab / JIA-Lab (CUHK)",
+     "kind": "neural-model",
+     "params": "7B / 13B + SAM ViT-H",
+     "footprint_gb": 9.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (code); weights inherit LLaMA/LLaVA terms",
+     "released": "2023-08",
+     "status": "stale",
+     "does": "The original reasoning-segmentation model: an LLM generates a [SEG] token that conditions SAM's decoder to produce a mask from complex or implicit text.",
+     "good_at": "Reasoning-style queries that need world knowledge.",
+     "weak_at": "Heavy and old; reproducing training is a recurring pain; a single mask per query.",
+     "people_say": "Issue threads show people running fine-tuning on two 24 GB RTX 4090s but struggling to reproduce the reported training results.",
+     "links": {
+      "repo": "https://github.com/JIA-Lab-research/LISA",
+      "hf": "https://huggingface.co/xinlai/LISA-7B-v1"
+     },
+     "community_links": [
+      "https://github.com/JIA-Lab-research/LISA/issues/147",
+      "https://github.com/JIA-Lab-research/LISA/issues/188"
+     ]
+    },
+    {
+     "name": "GLaMM",
+     "org": "MBZUAI",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 10.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-11",
+     "status": "stale",
+     "does": "Grounding large multimodal model that generates captions with per-phrase masks and does referring segmentation.",
+     "good_at": "Pixel-grounded conversation and region captioning.",
+     "weak_at": "Large; older LLaVA-style stack; little maintenance.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/mbzuai-oryx/groundingLMM",
+      "hf": "https://huggingface.co/MBZUAI/GLaMM-FullScope",
+      "paper": "https://arxiv.org/abs/2311.03356"
+     }
+    },
+    {
+     "name": "Sa2VA (1B / 4B / 8B)",
+     "org": "ByteDance",
+     "kind": "neural-model",
+     "params": "1.2B / 3.9B / 8.3B",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "active",
+     "does": "Combines SAM 2 with an InternVL-type VLM so one model does image/video chat, referring segmentation and video mask tracking from text.",
+     "good_at": "Referring segmentation in images and video with a model small enough for a 12 GB card; three sizes.",
+     "weak_at": "Custom code (trust_remote_code), no easy GGUF route.",
+     "people_say": "One user reported a shape-mismatch RuntimeError and a floating point exception when running the demo script on their own image and video.",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance/Sa2VA-4B",
+      "repo": "https://github.com/bytedance/Sa2VA",
+      "paper": "https://arxiv.org/abs/2501.04001"
+     },
+     "community_links": [
+      "https://github.com/bytedance/Sa2VA/issues/33"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Seg-Zero",
+     "org": "dvlab / JIA-Lab",
+     "kind": "neural-model",
+     "params": "7B (Qwen2.5-VL) + SAM 2",
+     "footprint_gb": 8.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (code); model card says 'other'",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Reinforcement-learned reasoning: the VLM thinks, outputs box and points, SAM 2 makes the mask; trained without reasoning-mask supervision.",
+     "good_at": "Reasoning chain before segmentation; transfers to unseen queries.",
+     "weak_at": "7B plus SAM 2; no small variant.",
+     "people_say": "Users report install trouble because flash-attn fails to build against the torch version the project pins, and out-of-memory crashes during training of a Qwen2.5-VL-3B run. Others find inference and evaluation results that differ from the paper's reported results.",
+     "links": {
+      "repo": "https://github.com/JIA-Lab-research/Seg-Zero",
+      "hf": "https://huggingface.co/Ricky06662/Seg-Zero-7B",
+      "paper": "https://arxiv.org/abs/2503.06520"
+     },
+     "community_links": [
+      "https://github.com/JIA-Lab-research/Seg-Zero/issues/16",
+      "https://github.com/JIA-Lab-research/Seg-Zero/issues/107",
+      "https://github.com/JIA-Lab-research/Seg-Zero/issues/89",
+      "https://github.com/JIA-Lab-research/Seg-Zero/issues/83",
+      "https://github.com/JIA-Lab-research/Seg-Zero/issues/96"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "VisionReasoner",
+     "org": "dvlab / JIA-Lab",
+     "kind": "neural-model",
+     "params": "7B (Qwen2.5-VL)",
+     "footprint_gb": 8.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Seg-Zero follow-up: one RL-trained reasoning model for detection, segmentation and counting through a shared output format.",
+     "good_at": "Unifies grounding, segmentation and counting.",
+     "weak_at": "Same 7B footprint.",
+     "people_say": "Users report inference errors, ask whether the Qwen2.5-VL weights can be served with vLLM, and note that the thinking trace sometimes does not match the output coordinates. Others ask for the missing dataset-generation code and for detection results that match the Qwen2.5-VL report.",
+     "links": {
+      "repo": "https://github.com/JIA-Lab-research/VisionReasoner",
+      "hf": "https://huggingface.co/Ricky06662/VisionReasoner-7B",
+      "paper": "https://arxiv.org/abs/2505.12081"
+     },
+     "community_links": [
+      "https://github.com/JIA-Lab-research/VisionReasoner/issues/5",
+      "https://github.com/JIA-Lab-research/VisionReasoner/issues/14",
+      "https://github.com/JIA-Lab-research/VisionReasoner/issues/11",
+      "https://github.com/JIA-Lab-research/VisionReasoner/issues/21",
+      "https://github.com/JIA-Lab-research/VisionReasoner/issues/17"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CLIPSeg",
+     "org": "University of Goettingen (CIDAS)",
+     "kind": "neural-model",
+     "params": "151M",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-12",
+     "status": "maintained",
+     "does": "Text- or image-prompted segmentation on top of CLIP; returns a low-resolution mask for a phrase.",
+     "good_at": "Small, CPU-friendly, in transformers; a cheap first pass for simple noun phrases.",
+     "weak_at": "Coarse masks, no reasoning, confused by relations.",
+     "people_say": "One user found CLIPSeg slower than YOLO but still fast, and much better for their objects without any training. Another said Stable Diffusion with ControlNet and CLIPSeg covers most of their Photoshop work.",
+     "links": {
+      "hf": "https://huggingface.co/CIDAS/clipseg-rd64-refined",
+      "paper": "https://arxiv.org/abs/2112.10003"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48640535",
+      "https://news.ycombinator.com/item?id=35989947"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Grounded-SAM-2 (VLM + SAM 2 chain)",
+     "org": "IDEA-Research",
+     "kind": "library",
+     "params": "n/a (chains models)",
+     "footprint_gb": 4.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "maintained",
+     "does": "Glue that takes boxes from Grounding DINO or Florence-2 and passes them to SAM 2 to get masks and video tracks from a text prompt.",
+     "good_at": "The most common practical way to get referring masks locally.",
+     "weak_at": "Not a reasoning model: it resolves a noun phrase, not an implied question.",
+     "people_say": "See the auto-labelling category; it is the de-facto baseline.",
+     "links": {
+      "repo": "https://github.com/IDEA-Research/Grounded-SAM-2"
+     }
+    }
+   ],
+   "watch": [
+    "github.com/JIA-Lab-research",
+    "github.com/bytedance/Sa2VA",
+    "huggingface.co/papers (referring segmentation)",
+    "r/computervision"
+   ],
+   "gap": "No small (<=2B) open reasoning-segmentation model with easy quantised deployment; most releases are research code with fragile loaders and 7B+ backbones."
+  },
+  {
+   "name": "Class-agnostic and exemplar-based object counting (including crowd density counting)",
+   "does": "Counts how many of something are in an image, given a few example crops or a text description (class-agnostic), or estimates people density in crowds.",
+   "uses": [
+    "Inventory and stock counts from a photo",
+    "Counting cells, seeds, birds or cars",
+    "Crowd size estimates at events",
+    "Counting items that have no trained detector"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Class-agnostic counting grew from FamNet (2021) through exemplar-attention and detection-based methods to CountGD and CountGD++, which take text plus visual exemplars on top of a Grounding DINO backbone. Crowd counting is a separate older line (CSRNet, DM-Count, P2PNet) that predicts density maps or head points and is still used for dense crowds. In practice many people now count by running a detector plus a tracker, or by asking a pointing VLM (Molmo, MolmoPoint) to mark every instance. Training on a custom class is still awkward: repos expect specific annotation formats and the maintainers' fine-tuning guides arrive late.",
+   "entries": [
+    {
+     "name": "CountGD / CountGD++",
+     "org": "University of Oxford (VGG)",
+     "kind": "neural-model",
+     "params": "234M",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-07",
+     "status": "active",
+     "does": "Open-world counting built on Grounding DINO that accepts text, visual exemplars or both; ++ adds negative and mixed prompts.",
+     "good_at": "Counting arbitrary things from a phrase and a few boxes, dense scenes.",
+     "weak_at": "Training on a custom dataset needs the odvg annotation format; repo is GPU-oriented.",
+     "people_say": "Issues show users asking for custom-dataset fine-tuning instructions and the author promising a guide; one HF user shared a litter-counting variant.",
+     "links": {
+      "hf": "https://huggingface.co/nikigoli/CountGDPlusPlus",
+      "repo": "https://github.com/niki-amini-naieni/CountGD",
+      "paper": "https://arxiv.org/abs/2512.23351"
+     },
+     "community_links": [
+      "https://github.com/niki-amini-naieni/CountGD/issues/40"
+     ]
+    },
+    {
+     "name": "GeCo2",
+     "org": "University of Ljubljana (jerpelhan)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Check repo (not stated by GitHub)",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Generalized-scale few-shot counter using gradual query aggregation, aimed at objects that vary a lot in size.",
+     "good_at": "Objects at very different scales in one image.",
+     "weak_at": "Research code.",
+     "people_say": "One user asked whether GeCo2 supports batch inference or cross-image prompts.",
+     "links": {
+      "repo": "https://github.com/jerpelhan/GECO2",
+      "hf": "https://huggingface.co/jerpelhan/geco2fscd147"
+     },
+     "community_links": [
+      "https://github.com/jerpelhan/GECO2/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DAVE",
+     "org": "University of Ljubljana (jerpelhan)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-03",
+     "status": "stale",
+     "does": "Low-shot counter that first detects candidates then verifies them against the exemplars.",
+     "good_at": "Reducing false counts of look-alike objects.",
+     "weak_at": "Superseded by GeCo2 from the same group.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/jerpelhan/DAVE"
+     }
+    },
+    {
+     "name": "FamNet (Learning To Count Everything)",
+     "org": "Stony Brook (cvlab)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021-04",
+     "status": "superseded",
+     "does": "The paper that introduced the few-shot class-agnostic counting task and its FSC-147 dataset; predicts a density map from a few exemplar boxes.",
+     "good_at": "Historic baseline.",
+     "weak_at": "Weaker than attention-based successors.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/cvlab-stonybrook/LearningToCountEverything"
+     }
+    },
+    {
+     "name": "CLIP-EBC",
+     "org": "Yiming-M (community)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-03",
+     "status": "stale",
+     "does": "Crowd counting that classifies density bins with CLIP text prompts instead of regressing counts.",
+     "good_at": "Dense crowd scenes.",
+     "weak_at": "Repository is archived.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/Yiming-M/CLIP-EBC",
+      "hf": "https://huggingface.co/Yiming-M/CLIP-EBC"
+     }
+    },
+    {
+     "name": "DM-Count",
+     "org": "Stony Brook (cvlab)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020-09",
+     "status": "stale",
+     "does": "Crowd counting with optimal-transport loss on density maps.",
+     "good_at": "A solid classic crowd-density baseline.",
+     "weak_at": "Domain-specific; people only, no exemplars.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/cvlab-stonybrook/DM-Count"
+     }
+    },
+    {
+     "name": "P2PNet",
+     "org": "Tencent Youtu",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Non-standard (check repo)",
+     "released": "2021-08",
+     "status": "stale",
+     "does": "Predicts a point per head directly, so it both counts and localises people in a crowd.",
+     "good_at": "Counting plus localisation of individuals.",
+     "weak_at": "Not maintained; licence unclear.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/TencentYoutuResearch/CrowdCounting-P2PNet"
+     }
+    },
+    {
+     "name": "CSRNet",
+     "org": "community (leeyeehoo PyTorch port)",
+     "kind": "neural-model",
+     "params": "16M",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "No licence stated",
+     "released": "2018-02",
+     "status": "superseded",
+     "does": "Dilated-convolution density-map regressor for congested scenes.",
+     "good_at": "Tiny and trivial to run; a common teaching and baseline model.",
+     "weak_at": "Blurry density maps, no exemplar prompts.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/leeyeehoo/CSRNet-pytorch"
+     }
+    },
+    {
+     "name": "Counting by pointing (Molmo / MolmoPoint)",
+     "org": "Ai2",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "active",
+     "does": "Ask the VLM to point to every instance of a thing; the number of points is the count.",
+     "good_at": "Open-ended objects with no setup; you can also see which items were counted.",
+     "weak_at": "Misses or double-counts in very dense scenes; 8B means heavy hardware.",
+     "people_say": "Pointing-based counting is an advertised capability of the Molmo family; see the grounding category. Accuracy in very dense scenes is the open question.",
+     "links": {
+      "hf": "https://huggingface.co/allenai/MolmoPoint-8B"
+     },
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Intel object-counting (DL Streamer + OpenVINO)",
+     "org": "Intel",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-08",
+     "status": "active",
+     "does": "OpenVINO packaging of a YOLO26/DETR detector for object counting inside Intel's DL Streamer pipelines.",
+     "good_at": "Counting with Intel CPU/iGPU/NPU video pipelines.",
+     "weak_at": "Closed-set COCO classes only.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "hf": "https://huggingface.co/Intel/object-counting"
+     }
+    },
+    {
+     "name": "Supervision line and polygon zones",
+     "org": "Roboflow",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022-11",
+     "status": "active",
+     "does": "Python helpers (LineZone, PolygonZone) that turn tracked detections into entry/exit and in-zone counts.",
+     "good_at": "Counting passes across a line or objects in a region from any detector plus a tracker.",
+     "weak_at": "Counts detections, so it is only as good as the detector.",
+     "people_say": "Roboflow documents these zone tools alongside its trackers; the library has over 50k GitHub stars.",
+     "links": {
+      "repo": "https://github.com/roboflow/supervision"
+     }
+    },
+    {
+     "name": "OpenCV blob and connected-component counting",
+     "org": "OpenCV community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2000",
+     "status": "active",
+     "does": "Thresholding, morphology, distance-transform watershed or Hough circles to count uniform items such as colonies, grains or coins.",
+     "good_at": "Controlled backgrounds, uniform objects, zero training data, runs anywhere.",
+     "weak_at": "Falls apart with clutter, touching items or varied appearance.",
+     "people_say": "No thread read; this is long-established classic practice for controlled backgrounds.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     }
+    }
+   ],
+   "watch": [
+    "github.com/niki-amini-naieni",
+    "github.com/jerpelhan",
+    "huggingface.co/nikigoli",
+    "r/computervision"
+   ],
+   "gap": "No maintained, small, easily fine-tuned class-agnostic counter packaged for ONNX or edge devices. Crowd-counting repos are mostly unmaintained research code."
+  },
+  {
+   "name": "Instance segmentation (closed-set, real-time: YOLO-seg, RTMDet-Ins, Mask R-CNN class)",
+   "does": "Detects each object of a fixed set of classes and outlines it with its own mask, so touching objects of the same class stay separate.",
+   "uses": [
+    "Measuring or cutting out individual parts on a conveyor",
+    "Robot grasp planning",
+    "Counting and sizing fruit, cells or boxes",
+    "Per-object masks for video editing",
+    "Training-data masks for downstream models"
+   ],
+   "maturity": "mature",
+   "state_of_play": "For a fixed class list you train your own small model, and the default choice is Ultralytics YOLO-seg (v8, 11, 26) because the tooling is easy; the catch is its AGPL-3.0 licence unless you buy an enterprise licence. Permissive alternatives are RF-DETR's segmentation heads (Roboflow, Apache-2.0 for most sizes), Detectron2 Mask R-CNN and OpenMMLab's RTMDet-Ins. OpenMMLab and AdelaiDet repos have gone quiet since 2024, so they are mostly useful as recipes. A new twist is YOLOE, which keeps the YOLO-seg speed but accepts text or visual prompts or runs prompt-free. Mask quality at the edges and small instances remain the weak spots.",
+   "entries": [
+    {
+     "name": "Ultralytics YOLO-seg (YOLOv8 / YOLO11 / YOLO26)",
+     "org": "Ultralytics",
+     "kind": "neural-model",
+     "params": "~3M to ~60M by size",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "npu",
+      "browser"
+     ],
+     "licence": "AGPL-3.0 (enterprise licence sold separately)",
+     "released": "2023-01",
+     "status": "active",
+     "does": "Real-time one-stage instance segmentation heads on the YOLO family with training, export (ONNX, TensorRT, OpenVINO, CoreML, TFLite) and tracking in one package.",
+     "good_at": "Easiest train-to-deploy path, many sizes, runs on tiny devices.",
+     "weak_at": "AGPL licence makes closed products awkward; fine boundaries are coarse.",
+     "people_say": "Users ask how to adapt YOLOv8 to four-channel RGB-D input. A fix PR addresses TFLite static int8 models that detected nothing, and a PR adds ROCm and MIGraphX export for AMD GPUs. The AGPL-3.0 license is a recurring point of discussion.",
+     "links": {
+      "repo": "https://github.com/ultralytics/ultralytics",
+      "hf": "https://huggingface.co/Ultralytics/YOLO26",
+      "home": "https://docs.ultralytics.com"
+     },
+     "community_links": [
+      "https://github.com/ultralytics/ultralytics/issues/3432",
+      "https://github.com/ultralytics/ultralytics/pull/1695",
+      "https://github.com/ultralytics/ultralytics/pull/24137",
+      "https://news.ycombinator.com/item?id=46015130",
+      "https://news.ycombinator.com/item?id=46014866"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "YOLOv5-seg",
+     "org": "Ultralytics",
+     "kind": "neural-model",
+     "params": "2M-88M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2022-11",
+     "status": "maintained",
+     "does": "Segmentation branch of the older YOLOv5 codebase, still widely deployed.",
+     "good_at": "Stable, many tutorials, many existing deployments.",
+     "weak_at": "Superseded by newer Ultralytics models; same AGPL licence.",
+     "people_say": "Users praise YOLOv5's small weights for embedded deployment and its export paths to TFLite, ONNX and TensorFlow. One user suggests YOLOv8 now handles this kind of segmentation extremely well.",
+     "links": {
+      "repo": "https://github.com/ultralytics/yolov5"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=23482277",
+      "https://news.ycombinator.com/item?id=38334416",
+      "https://github.com/ultralytics/yolov5/pull/1127",
+      "https://github.com/ultralytics/yolov5/pull/9052"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RF-DETR Segmentation (nano to xlarge)",
+     "org": "Roboflow",
+     "kind": "neural-model",
+     "params": "~30M and up",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0 for the code and most sizes (check each size card)",
+     "released": "2025",
+     "status": "active",
+     "does": "DINOv2-backed real-time DETR that adds a segmentation head, with six sizes from nano to xlarge.",
+     "good_at": "Permissive licence and fine-tunes well on small custom datasets.",
+     "weak_at": "Newer, so fewer deployment recipes than YOLO; segmentation was a long-promised feature on the tracker.",
+     "people_say": "The maintainers answered a rotated-box request by saying segmentation was planned and no oriented-box support was scheduled.",
+     "links": {
+      "repo": "https://github.com/roboflow/rf-detr",
+      "hf": "https://huggingface.co/Roboflow/rf-detr-seg-nano"
+     },
+     "community_links": [
+      "https://github.com/roboflow/rf-detr/issues/56"
+     ]
+    },
+    {
+     "name": "YOLOE (segmentation variants)",
+     "org": "Tsinghua MIG",
+     "kind": "neural-model",
+     "params": "n/a (several sizes)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "YOLO-speed model that segments by text prompt, visual prompt or with no prompt at all (a built-in vocabulary).",
+     "good_at": "Open-vocabulary segmentation at real-time speed.",
+     "weak_at": "AGPL; precision under free-text prompts is below a purpose-trained closed-set model.",
+     "people_say": "One user reported a shape error at inference with specified classes after fine-tuning YOLOE11-seg on a custom class set, while the official pretrained model did not show the error.",
+     "links": {
+      "repo": "https://github.com/THU-MIG/yoloe",
+      "hf": "https://huggingface.co/jameslahm/yoloe"
+     },
+     "community_links": [
+      "https://github.com/THU-MIG/yoloe/issues/128"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Mask R-CNN (Detectron2 / torchvision)",
+     "org": "Meta AI (FAIR)",
+     "kind": "neural-model",
+     "params": "44M (R50-FPN)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017",
+     "status": "maintained",
+     "does": "The classic two-stage instance segmenter, available in Detectron2 and torchvision with pretrained weights.",
+     "good_at": "Permissively licensed, well understood, accurate masks.",
+     "weak_at": "Slow compared with one-stage models; not edge friendly.",
+     "people_say": "Users recall Mask R-CNN as the instance segmenter they shipped with before YOLO, and one says YOLO now dominates that segment. Others place it among older options next to U-Net and SAM, and a Detectron2 PR fixes ONNX-only export.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/detectron2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45704393",
+      "https://news.ycombinator.com/item?id=38966482",
+      "https://news.ycombinator.com/item?id=48472627",
+      "https://github.com/facebookresearch/detectron2/pull/4120"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RTMDet-Ins",
+     "org": "OpenMMLab",
+     "kind": "neural-model",
+     "params": "5M-100M",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-12",
+     "status": "stale",
+     "does": "Real-time instance segmentation from MMDetection with tiny to extra-large sizes; OpenVINO conversions exist.",
+     "good_at": "Fast, permissive licence, MMDetection tooling.",
+     "weak_at": "MMDetection hasn't had a push since 2024-08, so expect dependency friction.",
+     "people_say": "OpenVINO published tiny fp16/int8 builds on HF in 2026.",
+     "links": {
+      "repo": "https://github.com/open-mmlab/mmdetection",
+      "hf": "https://huggingface.co/OpenVINO/rtmdet_inst_tiny-int8-ov"
+     }
+    },
+    {
+     "name": "YOLACT / YOLACT++",
+     "org": "UC Davis (dbolya)",
+     "kind": "neural-model",
+     "params": "35M",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-04",
+     "status": "superseded",
+     "does": "First widely used real-time instance segmenter based on prototype masks.",
+     "good_at": "MIT licence, simple to read and hack.",
+     "weak_at": "Older accuracy and no active development.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/dbolya/yolact"
+     }
+    },
+    {
+     "name": "SparseInst",
+     "org": "HUST (hustvl)",
+     "kind": "neural-model",
+     "params": "~30M",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-03",
+     "status": "stale",
+     "does": "Fast query-based instance segmentation in Detectron2.",
+     "good_at": "Speed-accuracy balance for its time; permissive.",
+     "weak_at": "Last update 2023.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/hustvl/SparseInst"
+     }
+    },
+    {
+     "name": "SOLOv2 / CondInst (AdelaiDet)",
+     "org": "University of Adelaide",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Academic-use licence (repo licence shown as non-standard; check before commercial use)",
+     "released": "2020-03",
+     "status": "stale",
+     "does": "Box-free and conditional-convolution instance segmentation methods.",
+     "good_at": "Boundary quality and historical significance.",
+     "weak_at": "Licence and maintenance.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/aim-uofa/AdelaiDet"
+     }
+    },
+    {
+     "name": "EoMT (Encoder-only Mask Transformer)",
+     "org": "TU Eindhoven",
+     "kind": "neural-model",
+     "params": "ViT-S to ViT-L",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-12",
+     "status": "active",
+     "does": "Drops the pixel decoder and runs mask classification directly in a plain ViT, supporting panoptic, instance and semantic.",
+     "good_at": "A simple, fast universal-segmentation model in a permissive licence.",
+     "weak_at": "Larger than YOLO-seg; needs a GPU.",
+     "people_say": "One user suggests EoMT as a segmentation model to fine-tune on DINOv2 and swap in a DINOv3 backbone. Another struggled to load Lightning-saved checkpoints with torch.load.",
+     "links": {
+      "repo": "https://github.com/tue-mps/eomt"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44913209",
+      "https://github.com/tue-mps/eomt/issues/62"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Mask DINO",
+     "org": "IDEA-Research",
+     "kind": "neural-model",
+     "params": "~50M-200M",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-06",
+     "status": "stale",
+     "does": "Unified detection and segmentation DETR with strong accuracy.",
+     "good_at": "Accuracy when you can afford the GPU.",
+     "weak_at": "Not real-time on small cards, last update 2023.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/IDEA-Research/MaskDINO"
+     }
+    }
+   ],
+   "watch": [
+    "github.com/ultralytics",
+    "github.com/roboflow/rf-detr",
+    "huggingface.co/Roboflow",
+    "r/computervision",
+    "r/MachineLearning"
+   ],
+   "gap": "Permissively licensed real-time instance segmenters that match YOLO's tooling are few (RF-DETR is the main one); OpenMMLab and AdelaiDet projects have stalled."
+  },
+  {
+   "name": "Small-object, tiled and oriented-box detection (aerial, drone, SAHI tiling, rotated DETRs)",
+   "does": "Finds tiny objects in very large images by slicing them into overlapping tiles, or finds objects at arbitrary angles by predicting rotated rather than axis-aligned boxes.",
+   "uses": [
+    "Vehicle and ship detection in satellite or drone imagery",
+    "Pedestrians in wide-angle security video",
+    "Buildings, tanks and silos in remote sensing",
+    "Text lines and parts at angles",
+    "Detecting people far from a high-resolution camera"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Tiling is a solved wrapper: SAHI (slice, detect, merge) and Roboflow's supervision InferenceSlicer sit around any detector, trading speed for small-object recall. Oriented boxes are well served by Ultralytics YOLO-OBB and by the OpenMMLab family (MMRotate: Oriented R-CNN, RTMDet-R, ReDet), but MMRotate hasn't been updated since 2024-09 and users report trouble reproducing its published numbers. Rotated DETR-style detectors are mostly paper code. RF-DETR's maintainers said in a thread that oriented boxes are not planned. Many people simply train on DOTA-style data with YOLO-OBB and tile at inference.",
+   "entries": [
+    {
+     "name": "SAHI (Slicing Aided Hyper Inference)",
+     "org": "OBSS",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2021-01",
+     "status": "active",
+     "does": "Wraps Ultralytics, MMDetection, Detectron2, torchvision, Hugging Face and others to slice an image, run the detector per tile and merge boxes or masks.",
+     "good_at": "Detecting small objects in 4K-plus images with a standard detector, no retraining.",
+     "weak_at": "Multiplies inference time; duplicate merging needs tuning.",
+     "people_say": "Ultralytics threads about satellite images and 8K cameras repeatedly end with 'use sliding-window or train at higher resolution'; SAHI and similar patch libraries are the community answer.",
+     "links": {
+      "repo": "https://github.com/obss/sahi"
+     },
+     "community_links": [
+      "https://github.com/ultralytics/ultralytics/issues/772"
+     ]
+    },
+    {
+     "name": "supervision InferenceSlicer",
+     "org": "Roboflow",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2022-11",
+     "status": "active",
+     "does": "Tile-and-merge helper in the supervision library that works with any detector's output.",
+     "good_at": "Drop-in with supervision's annotators, trackers and zones.",
+     "weak_at": "Same tiling cost trade-off as SAHI.",
+     "people_say": "Listed in the supervision library next to the zone and annotator tools; no separate thread read.",
+     "links": {
+      "repo": "https://github.com/roboflow/supervision"
+     }
+    },
+    {
+     "name": "Ultralytics YOLO-OBB",
+     "org": "Ultralytics",
+     "kind": "neural-model",
+     "params": "~3M to ~60M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "npu"
+     ],
+     "licence": "AGPL-3.0 (enterprise licence available)",
+     "released": "2024-01",
+     "status": "active",
+     "does": "YOLO variants that predict rotated boxes, pretrained on the DOTA aerial dataset; export to ONNX, TensorRT, OpenVINO and mobile runtimes.",
+     "good_at": "Simplest path to rotated boxes; community fine-tunes for aircraft, cards, ships.",
+     "weak_at": "AGPL; angle regression at the 90 degree boundary can wobble on elongated objects.",
+     "people_say": "Hub search turns up many hobby and domain OBB models (collectible cards, aircraft, assembly parts).",
+     "links": {
+      "repo": "https://github.com/ultralytics/ultralytics",
+      "hf": "https://huggingface.co/openvision/yolo26-n-obb"
+     },
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MMRotate (Oriented R-CNN, RTMDet-R, RoI-Transformer family)",
+     "org": "OpenMMLab",
+     "kind": "library",
+     "params": "varies",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-02",
+     "status": "stale",
+     "does": "Benchmark toolbox of rotated detectors with DOTA and HRSC2016 recipes.",
+     "good_at": "A wide range of published rotated detectors under a permissive licence.",
+     "weak_at": "No push since 2024-09; reproduction issues are common.",
+     "people_say": "The most-commented issue reports reproduced accuracy well below the official numbers for RTMDet, Oriented R-CNN and RetinaNet.",
+     "links": {
+      "repo": "https://github.com/open-mmlab/mmrotate"
+     },
+     "community_links": [
+      "https://github.com/open-mmlab/mmrotate/issues/1036"
+     ]
+    },
+    {
+     "name": "MMYOLO (RTMDet-Rotated)",
+     "org": "OpenMMLab",
+     "kind": "library",
+     "params": "varies",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022-09",
+     "status": "stale",
+     "does": "YOLO-family toolbox with the rotated RTMDet.",
+     "good_at": "Real-time rotated detection recipes.",
+     "weak_at": "GPL and abandoned since 2024.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/open-mmlab/mmyolo"
+     }
+    },
+    {
+     "name": "ReDet",
+     "org": "Wuhan University",
+     "kind": "neural-model",
+     "params": "~30M",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-01",
+     "status": "stale",
+     "does": "Rotation-equivariant detector for aerial objects (CVPR 2021).",
+     "good_at": "Reference method for rotated detection.",
+     "weak_at": "Old and unmaintained.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/csuhan/ReDet"
+     }
+    },
+    {
+     "name": "OBBDetection",
+     "org": "jbwang1997",
+     "kind": "library",
+     "params": "varies",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-04",
+     "status": "stale",
+     "does": "Oriented object detection library on MMDetection with Gliding Vertex, Oriented R-CNN.",
+     "good_at": "Convenient before MMRotate existed.",
+     "weak_at": "Superseded by MMRotate.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/jbwang1997/OBBDetection"
+     }
+    },
+    {
+     "name": "LSKNet",
+     "org": "Nankai University",
+     "kind": "neural-model",
+     "params": "~4M-30M backbone",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Non-standard (check repo)",
+     "released": "2023-03",
+     "status": "maintained",
+     "does": "Lightweight remote-sensing backbone with large selective kernels, used inside oriented detectors.",
+     "good_at": "Strong small backbone for aerial scenes.",
+     "weak_at": "Research licence ambiguity; MMRotate ecosystem.",
+     "people_say": "One user asked how to convert the FAIR1M 1.0 dataset into DOTA format for use with LSKNet.",
+     "links": {
+      "repo": "https://github.com/zcablii/LSKNet"
+     },
+     "community_links": [
+      "https://github.com/zcablii/LSKNet/issues/88"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RT-DETR / D-FINE / DEIM (real-time DETR family)",
+     "org": "Baidu / USTC / Intellindust",
+     "kind": "neural-model",
+     "params": "~10M-70M",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (RT-DETR, D-FINE); DEIM licence not stated by GitHub",
+     "released": "2023-05",
+     "status": "active",
+     "does": "Real-time end-to-end DETR detectors, commonly fine-tuned on small-object datasets and run with tiling.",
+     "good_at": "NMS-free, strong with small objects when trained at higher resolution.",
+     "weak_at": "No oriented-box heads in the main releases.",
+     "people_say": "Users report multi-GPU training hangs with NCCL timeouts, FP16 TensorRT engines missing many detections, and a segfault when converting ONNX to TensorRT. Others ask about keeping image aspect ratio and about fine-tuning results on VisDrone.",
+     "links": {
+      "repo": "https://github.com/Peterande/D-FINE"
+     },
+     "community_links": [
+      "https://github.com/Peterande/D-FINE/issues/39",
+      "https://github.com/Peterande/D-FINE/issues/44",
+      "https://github.com/Peterande/D-FINE/issues/84",
+      "https://github.com/Peterande/D-FINE/issues/139",
+      "https://github.com/Peterande/D-FINE/issues/37"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DOTA devkit (image splitting utilities)",
+     "org": "Wuhan University",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "No licence stated",
+     "released": "2018-03",
+     "status": "stale",
+     "does": "Scripts to split huge DOTA images into overlapping patches and merge rotated detections back.",
+     "good_at": "The standard way aerial datasets were tiled for training.",
+     "weak_at": "Python 2-era code, no licence.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/CAPTAIN-WHU/DOTA_devkit"
+     }
+    },
+    {
+     "name": "OpenCV minAreaRect from masks",
+     "org": "OpenCV community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2000",
+     "status": "active",
+     "does": "Fit a rotated rectangle around a segmentation mask or contour; a cheap way to get oriented boxes from any instance segmenter.",
+     "good_at": "No oriented training data needed.",
+     "weak_at": "Only as good as the mask; overlapping objects merge.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     }
+    }
+   ],
+   "watch": [
+    "github.com/obss/sahi",
+    "github.com/ultralytics/ultralytics",
+    "github.com/roboflow/supervision",
+    "DOTA / DIOR / VisDrone dataset pages",
+    "r/computervision"
+   ],
+   "gap": "No actively maintained open rotated-DETR with a pip-install experience; oriented support is concentrated in Ultralytics (AGPL) and an OpenMMLab that has stopped moving."
+  },
+  {
+   "name": "Auto-labelling and teacher-student distillation pipelines (SAM 3, Grounding DINO, autodistill to a tiny closed-set model)",
+   "does": "Uses big open-vocabulary models to label images automatically, then trains a small fast closed-set detector or segmenter on those labels so you can deploy something tiny.",
+   "uses": [
+    "Starting a detector with zero hand labels",
+    "Pre-annotating a dataset for human review",
+    "Distilling a heavy grounding model into a YOLO for an edge box",
+    "Bootstrapping masks for video datasets"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The standard recipe is: prompt a foundation model (Grounding DINO or Florence-2 for boxes, SAM 2 or SAM 3 for masks) with class names, review the labels, train a YOLO or RT-DETR on them. Autodistill packaged that as a plugin framework; Grounded-SAM and Grounded-SAM-2 are the underlying chains; SAM 3 adds native concept prompts so one model can name-and-mask. Annotation UIs (CVAT, X-AnyLabeling, Label Studio with an ML backend) embed these models for human-in-the-loop correction. Honest limits: rare or fine-grained classes labelled by the teacher come out wrong, and the student inherits the errors, so people still review a sample.",
+   "entries": [
+    {
+     "name": "autodistill",
+     "org": "Roboflow (autodistill org)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4.0,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-06",
+     "status": "maintained",
+     "does": "Plugin framework: a base model (Grounding DINO, SAM, Florence-2, CLIP and others) labels images from an ontology, then a target model (YOLO, RT-DETR and others) is trained.",
+     "good_at": "Images in, small deployable model out, with minimal code.",
+     "weak_at": "Quality depends on the teacher; unusual objects (the example given was electronic components) often yield empty label folders.",
+     "people_say": "Issues are mostly environment errors and questions about labelling uncommon classes; one user reported no labels produced for sockets and ICs.",
+     "links": {
+      "repo": "https://github.com/autodistill/autodistill"
+     },
+     "community_links": [
+      "https://github.com/autodistill/autodistill/issues/130"
+     ]
+    },
+    {
+     "name": "Grounded-Segment-Anything",
+     "org": "IDEA-Research",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-04",
+     "status": "stale",
+     "does": "Original chain combining Grounding DINO with SAM (and Stable Diffusion, RAM tagging demos) for text-to-box-to-mask labelling.",
+     "good_at": "The reference pipeline; countless forks and tutorials.",
+     "weak_at": "Superseded by Grounded-SAM-2; setup is fiddly (CUDA builds).",
+     "people_say": "High star count (17k+) and the origin of most Grounded-SAM tutorials.",
+     "links": {
+      "repo": "https://github.com/IDEA-Research/Grounded-Segment-Anything"
+     }
+    },
+    {
+     "name": "Grounded-SAM-2",
+     "org": "IDEA-Research",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "maintained",
+     "does": "Same idea on SAM 2 so labels propagate across video frames, with Grounding DINO or Florence-2 as the grounder.",
+     "good_at": "Labelling video clips with consistent instance IDs.",
+     "weak_at": "Heavy; still a research repo.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/IDEA-Research/Grounded-SAM-2"
+     }
+    },
+    {
+     "name": "SAM 3 (Segment Anything with concepts)",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "860M",
+     "footprint_gb": 4.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "SAM licence (gated on Hugging Face; Meta custom terms)",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Promptable segmentation that accepts a short noun phrase or exemplar and returns every matching instance with masks, plus video tracking.",
+     "good_at": "One model to name and mask all instances, extremely popular as a labeller.",
+     "weak_at": "Gated weights and custom licence; no official ONNX/TensorRT export yet.",
+     "people_say": "Tens of millions of downloads; the second most-commented issue asks Meta for official ONNX and TensorRT export scripts for edge deployment.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/sam3",
+      "hf": "https://huggingface.co/facebook/sam3"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/sam3/issues/224"
+     ]
+    },
+    {
+     "name": "X-AnyLabeling",
+     "org": "CVHub",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023-05",
+     "status": "active",
+     "does": "Free desktop annotation app that runs YOLO, SAM, Grounding DINO and other models locally for assisted labelling and exports to YOLO/COCO.",
+     "good_at": "Offline labelling with built-in model-assisted annotation.",
+     "weak_at": "Some exports and model plugins break across versions.",
+     "people_say": "A busy issue tracker: complaints about empty 0 KB YOLO label exports and segmentation errors alongside many feature requests.",
+     "links": {
+      "repo": "https://github.com/CVHub520/X-AnyLabeling"
+     }
+    },
+    {
+     "name": "CVAT",
+     "org": "CVAT.ai (originally Intel)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018-06",
+     "status": "active",
+     "does": "Self-hostable annotation platform with auto-annotation via serverless functions running models such as SAM and YOLO.",
+     "good_at": "Team annotation with model assistance on your own server.",
+     "weak_at": "Heavier to host than a desktop labeller.",
+     "people_say": "A long-standing standard for self-hosted labelling.",
+     "links": {
+      "repo": "https://github.com/cvat-ai/cvat"
+     }
+    },
+    {
+     "name": "Label Studio ML backend",
+     "org": "HumanSignal",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-04",
+     "status": "active",
+     "does": "Boilerplates for wiring a model (SAM, Grounding DINO, YOLO) into Label Studio for pre-annotation.",
+     "good_at": "Fits an existing Label Studio workflow.",
+     "weak_at": "You maintain the model glue yourself.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/HumanSignal/label-studio-ml-backend"
+     }
+    },
+    {
+     "name": "FiftyOne (with model zoo)",
+     "org": "Voxel51",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-04",
+     "status": "active",
+     "does": "Dataset curation tool that applies zoo models (including open-vocabulary detectors) to label a dataset and surfaces label errors.",
+     "good_at": "Reviewing and fixing auto-labels before training.",
+     "weak_at": "Not a labeller by itself.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/voxel51/fiftyone"
+     }
+    },
+    {
+     "name": "Lightly Train (distillation pretraining)",
+     "org": "Lightly AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Training toolkit that distils large vision foundation models (DINOv3) into YOLO, RT-DETR and ViT students on your unlabelled images.",
+     "good_at": "Making a small model good without labels.",
+     "weak_at": "AGPL; needs a real GPU for the teacher.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/lightly-ai/lightly-train"
+     }
+    },
+    {
+     "name": "Ultralytics auto_annotate",
+     "org": "Ultralytics",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2023-10",
+     "status": "active",
+     "does": "Built-in helper that runs a YOLO detector plus SAM to write segmentation labels for a folder of images.",
+     "good_at": "Fastest route when the teacher is a COCO-trained YOLO.",
+     "weak_at": "Limited to the teacher's classes.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/ultralytics/ultralytics"
+     }
+    }
+   ],
+   "watch": [
+    "github.com/autodistill",
+    "github.com/facebookresearch/sam3",
+    "github.com/IDEA-Research",
+    "github.com/voxel51/fiftyone",
+    "r/computervision"
+   ],
+   "gap": "No single open, small teacher is reliable on rare or fine-grained classes; every pipeline still needs a human review step. SAM 3 weights are gated under a custom licence."
+  },
+  {
+   "name": "Visual anomaly detection for industrial inspection (Anomalib: PatchCore, PaDiM, EfficientAD, WinCLIP)",
+   "does": "Learns what 'normal' parts look like from good images only, then flags and localises anything that deviates, with no defect labels needed.",
+   "uses": [
+    "Surface defect detection on a production line",
+    "Spotting a missing component on a PCB",
+    "Quality screening where defects are rare and varied",
+    "Zero-shot first-pass inspection with no training images"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Anomalib (now under the Open Edge Platform org) is the umbrella library: a long list of image models (PatchCore, PaDiM, STFPM, FastFlow, CFlow, Reverse Distillation, EfficientAD, DRAEM, WinCLIP, plus recent entries such as AnomalyDINO, Dinomaly and a VLM-based detector) with training, benchmarking and OpenVINO/ONNX export. PatchCore remains the accuracy workhorse and EfficientAD the fast-on-CPU choice. Zero-shot methods (WinCLIP, AnomalyCLIP, AdaCLIP) need no good images but are less precise than a few-shot memory-bank model. Real-world friction is export mismatches (ONNX output differing from the torch engine) and the non-commercial licence of the MVTec benchmark images people test on. Models trained on your own good images are yours to use; check each backbone's licence.",
+   "entries": [
+    {
+     "name": "Anomalib",
+     "org": "Open Edge Platform (Intel)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "npu"
+     ],
+     "licence": "Apache-2.0 (check third-party-programs file for components)",
+     "released": "2021-11",
+     "status": "active",
+     "does": "Library and CLI that trains, benchmarks and exports dozens of anomaly detection models, with OpenVINO and ONNX export and datamodules for MVTec-style folders.",
+     "good_at": "One API for many algorithms, Intel-hardware deployment, active releases (2.x line).",
+     "weak_at": "Export parity issues; a lot of models means choosing by trial.",
+     "people_say": "A recent bug report shows a PaDiM model giving different results via ONNX than via the training engine even on release 2.2.0; users otherwise praise the breadth.",
+     "links": {
+      "repo": "https://github.com/open-edge-platform/anomalib"
+     },
+     "community_links": [
+      "https://github.com/open-edge-platform/anomalib/issues/2944"
+     ]
+    },
+    {
+     "name": "PatchCore",
+     "org": "Amazon Science",
+     "kind": "neural-model",
+     "params": "WideResNet-50 backbone (~69M) + memory bank",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-06",
+     "status": "maintained",
+     "does": "Stores a coreset of patch features from normal images and scores test patches by nearest-neighbour distance.",
+     "good_at": "Top-tier accuracy with few normal images; localises defects.",
+     "weak_at": "Memory bank grows with image count; nearest-neighbour search slows on CPU; no defect semantics.",
+     "people_say": "The original reference repo draws questions on training and re-implementation details; most people actually use the Anomalib version.",
+     "links": {
+      "repo": "https://github.com/amazon-science/patchcore-inspection"
+     },
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PaDiM",
+     "org": "Defard et al. (paper); Anomalib implementation",
+     "kind": "neural-model",
+     "params": "ResNet or WideResNet backbone",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "Apache-2.0 (via Anomalib)",
+     "released": "2020-11",
+     "status": "maintained",
+     "does": "Fits a Gaussian per patch position over pretrained features and scores by Mahalanobis distance.",
+     "good_at": "Very simple and fast to fit, no gradient training.",
+     "weak_at": "Needs aligned objects; memory heavy at high resolution.",
+     "people_say": "Shows up in an Anomalib ONNX-versus-engine mismatch report.",
+     "links": {
+      "repo": "https://github.com/open-edge-platform/anomalib"
+     },
+     "community_links": [
+      "https://github.com/open-edge-platform/anomalib/issues/2944"
+     ]
+    },
+    {
+     "name": "EfficientAD",
+     "org": "MVTec (paper); implementations in Anomalib",
+     "kind": "neural-model",
+     "params": "~8M (small) to ~16M (medium)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (Anomalib and the unofficial reimplementation)",
+     "released": "2023-03",
+     "status": "maintained",
+     "does": "Student-teacher plus autoencoder design that runs at millisecond latency per image.",
+     "good_at": "Real-time on CPU or small GPU, small model, strong for the speed.",
+     "weak_at": "Training is slower to tune; sensitive to input-size settings.",
+     "people_say": "A widely-commented Anomalib bug is a padded-input-size error from EfficientAD with unusual image sizes.",
+     "links": {
+      "paper": "https://arxiv.org/abs/2303.14535",
+      "repo": "https://github.com/nelson1425/EfficientAD",
+      "hf": "https://huggingface.co/thangkt/visionqc-efficientad-medium-pcb1"
+     },
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "WinCLIP",
+     "org": "AWS AI (paper); Anomalib and community ports",
+     "kind": "neural-model",
+     "params": "ViT-B CLIP (~150M)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (community re-implementation); Anomalib via [clip] extra",
+     "released": "2023-03",
+     "status": "maintained",
+     "does": "Zero-/few-shot anomaly classification and segmentation by comparing windowed CLIP image features with 'normal' and 'damaged' text prompts.",
+     "good_at": "Works with zero training images; prompts can be edited per product.",
+     "weak_at": "Coarser localisation and lower precision than memory-bank methods.",
+     "people_say": "One user reported that the WinCLIP code did not reproduce the paper's results and asked for the parameter settings used.",
+     "links": {
+      "repo": "https://github.com/caoyunkang/WinClip"
+     },
+     "community_links": [
+      "https://github.com/caoyunkang/WinClip/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AnomalyCLIP",
+     "org": "Zhejiang University",
+     "kind": "neural-model",
+     "params": "ViT-L CLIP",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-10",
+     "status": "maintained",
+     "does": "Learns object-agnostic text prompts so one CLIP model flags anomalies across domains without per-category training.",
+     "good_at": "Zero-shot generalisation from industrial to medical images.",
+     "weak_at": "Needs a GPU for comfortable speed; research code.",
+     "people_say": "Users report confusion about training loss values, a ROC AUC error on a dataset with only anomalous samples, and a mismatch between the paper's feature-list layers and the released scripts. One user asks why training on a custom dataset appears to read test-folder images.",
+     "links": {
+      "repo": "https://github.com/zqhang/AnomalyCLIP"
+     },
+     "community_links": [
+      "https://github.com/zqhang/AnomalyCLIP/issues/16",
+      "https://github.com/zqhang/AnomalyCLIP/issues/36",
+      "https://github.com/zqhang/AnomalyCLIP/issues/82",
+      "https://github.com/zqhang/AnomalyCLIP/issues/44"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AdaCLIP",
+     "org": "Caoyunkang et al.",
+     "kind": "neural-model",
+     "params": "ViT-L CLIP",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "CLIP adapted with hybrid learnable prompts for zero-shot anomaly detection.",
+     "good_at": "Cross-dataset zero-shot results with a modest add-on.",
+     "weak_at": "Research code only.",
+     "people_say": "A GitHub issue reports a training crash, a RuntimeError about an in-place operation modifying a tensor needed for gradient computation.",
+     "links": {
+      "repo": "https://github.com/caoyunkang/AdaCLIP"
+     },
+     "community_links": [
+      "https://github.com/caoyunkang/AdaCLIP/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Segment-Any-Anomaly",
+     "org": "Caoyunkang et al.",
+     "kind": "library",
+     "params": "chains Grounding DINO + SAM",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-04",
+     "status": "stale",
+     "does": "Training-free pipeline: Grounding DINO proposes anomaly boxes from text, SAM refines masks, with hybrid prompt regularisation.",
+     "good_at": "No training and an explainable text prompt.",
+     "weak_at": "Heavy for an inspection line; hand-tuned prompts.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/caoyunkang/Segment-Any-Anomaly"
+     }
+    },
+    {
+     "name": "Dinomaly",
+     "org": "Guo et al.",
+     "kind": "neural-model",
+     "params": "DINOv2 ViT-S/B/L",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "active",
+     "does": "Multi-class unsupervised anomaly detection using a DINOv2 encoder and a simple decoder: one model for many product types.",
+     "good_at": "Single model across categories instead of one model per product.",
+     "weak_at": "ViT size; GPU recommended.",
+     "people_say": "Praised as a minimalist design that gets strong results. One GitHub issue reports that swapping the DINOv2 encoder for DINOv3 significantly reduced performance.",
+     "links": {
+      "repo": "https://github.com/guojiajeremy/Dinomaly"
+     },
+     "community_links": [
+      "https://github.com/guojiajeremy/Dinomaly/issues/21"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AnomalyDINO",
+     "org": "Horwitz and Hoshen (also in Anomalib)",
+     "kind": "neural-model",
+     "params": "DINOv2 ViT-S/B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Check repo (in Anomalib under Apache-2.0)",
+     "released": "2024-05",
+     "status": "active",
+     "does": "Few-shot, training-free patch matching with DINOv2 features and a memory bank, effective with only a handful of normal images.",
+     "good_at": "Few-shot inspection with no training loop.",
+     "weak_at": "Not yet widely deployed; mostly research.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/open-edge-platform/anomalib"
+     },
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SimpleNet",
+     "org": "Liu et al.",
+     "kind": "neural-model",
+     "params": "~13M head on WideResNet-50",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "maintained",
+     "does": "Adds Gaussian noise in feature space to train a small discriminator that separates normal from perturbed features.",
+     "good_at": "Fast inference with strong accuracy for its size.",
+     "weak_at": "Needs training (unlike pure memory-bank methods).",
+     "people_say": "A GitHub issue (in Chinese) reports poor results when training SimpleNet on the MVTec dataset and asks what causes it and how to fix it.",
+     "links": {
+      "repo": "https://github.com/DonaldRR/SimpleNet"
+     },
+     "community_links": [
+      "https://github.com/DonaldRR/SimpleNet/issues/32"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DRAEM",
+     "org": "Zavrtanik et al.",
+     "kind": "neural-model",
+     "params": "~100M",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021-08",
+     "status": "stale",
+     "does": "Reconstruction plus discriminative network trained on synthetically generated anomalies.",
+     "good_at": "Uses simulated defects so it can learn what a defect looks like.",
+     "weak_at": "Needs texture sources for the synthetic anomalies; tuning heavy.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/VitjanZ/DRAEM"
+     }
+    },
+    {
+     "name": "FastFlow / CFlow / STFPM / Reverse Distillation (Anomalib models)",
+     "org": "various",
+     "kind": "neural-model",
+     "params": "10M-80M",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "Apache-2.0 (via Anomalib)",
+     "released": "2020-2022",
+     "status": "maintained",
+     "does": "Normalizing-flow, student-teacher and reverse-distillation detectors all available through one Anomalib config.",
+     "good_at": "Mid-range accuracy and speed options once PatchCore is too slow or large.",
+     "weak_at": "Each one needs hyperparameter tuning per dataset.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/open-edge-platform/anomalib"
+     },
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Mahalanobis feature-distribution baseline",
+     "org": "Rippel et al. / community",
+     "kind": "classical-method",
+     "params": "pretrained CNN + Gaussian",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-07",
+     "status": "stale",
+     "does": "Fit one multivariate Gaussian to pretrained CNN features of normal images and score by Mahalanobis distance.",
+     "good_at": "A statistical baseline you can implement in a few lines with scikit-learn or numpy.",
+     "weak_at": "Coarse localisation; assumes aligned images.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/byungjae89/MahalanobisAD-pytorch"
+     }
+    }
+   ],
+   "watch": [
+    "github.com/open-edge-platform/anomalib",
+    "arXiv: cs.CV 'anomaly detection' + MVTec AD 2",
+    "r/computervision",
+    "r/MachineLearning"
+   ],
+   "gap": "Benchmarks use the non-commercial MVTec/VisA images, so open weights are mostly train-your-own. Few maintained VLM-based anomaly models are small enough to deploy beyond a research setup. ONNX/OpenVINO parity is still a recurring bug source."
+  },
+  {
+   "name": "Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)",
+   "does": "CLIP-style image-text encoders re-trained on a narrow domain so that search, zero-shot classification and clustering work on specialist content instead of web photos.",
+   "uses": [
+    "Zero-shot species identification from photos",
+    "Fashion product search and tagging",
+    "Remote-sensing image retrieval",
+    "Pathology slide patch retrieval and zero-shot grading",
+    "Radiology and biomedical image-text search",
+    "Clustering or de-duplicating a domain photo archive"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Most domains now have at least one open CLIP-style encoder: BioCLIP (tree-of-life, now at 2.5), FashionCLIP and Marqo's fashion CLIP/SigLIP, RemoteCLIP, GeoRSCLIP and SkyCLIP, Microsoft's BiomedCLIP, and pathology encoders such as PLIP and CONCH. They are small (hundreds of millions of parameters), run on CPU or a laptop GPU and are drop-in through open_clip or transformers. Pathology and medical ones are often gated or non-commercial, so the licence decides what you can ship. Domain CLIPs usually beat generic CLIP on in-domain retrieval but can be worse on out-of-domain queries, and there are known quirks such as image-embedding differences between wrappers.",
+   "entries": [
+    {
+     "name": "BioCLIP / BioCLIP 2 / BioCLIP 2.5",
+     "org": "Imageomics Institute",
+     "kind": "neural-model",
+     "params": "ViT-B/16 (BioCLIP) to ViT-H/14 (2.5)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "MIT on model cards (repo licence listed as non-standard; check)",
+     "released": "2023-06",
+     "status": "active",
+     "does": "CLIP-style encoders trained on the tree of life (iNaturalist-scale taxonomy), for zero-shot species and taxon classification and embedding search.",
+     "good_at": "Species-level and higher-taxon recognition with taxonomic text labels; TFLite ports exist for phones.",
+     "weak_at": "Inference slows when you score thousands of candidate labels; limited on non-biological images.",
+     "people_say": "A GitHub thread asks how to speed up inference over ~6000 categories; the maintainers point to the pybioclip package. BioCLIP 2 has about a quarter of a million downloads.",
+     "links": {
+      "hf": "https://huggingface.co/imageomics/bioclip-2",
+      "repo": "https://github.com/Imageomics/bioclip"
+     },
+     "community_links": [
+      "https://github.com/Imageomics/bioclip/issues/20"
+     ]
+    },
+    {
+     "name": "pybioclip",
+     "org": "Imageomics Institute",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-03",
+     "status": "active",
+     "does": "Python package and CLI that wraps the BioCLIP family for classification and embedding.",
+     "good_at": "Easy deployment of BioCLIP.",
+     "weak_at": "Thin wrapper only.",
+     "people_say": "Recommended by the maintainers for inference-only use.",
+     "links": {
+      "repo": "https://github.com/Imageomics/pybioclip"
+     }
+    },
+    {
+     "name": "SpeciesNet (camera-trap classifier)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "active",
+     "does": "Not a CLIP model but the neighbouring wildlife tool: a detector plus a classifier trained on camera-trap images with geographic priors.",
+     "good_at": "Camera-trap filtering with country-aware species lists.",
+     "weak_at": "Memory use when running the classifier over many crops on a GPU.",
+     "people_say": "A GitHub issue describes running out of VRAM when the classifier runs on many pre-made crops.",
+     "links": {
+      "repo": "https://github.com/google/cameratrapai"
+     },
+     "community_links": [
+      "https://github.com/google/cameratrapai/issues/17"
+     ]
+    },
+    {
+     "name": "FashionCLIP",
+     "org": "Farfetch / Patrick John Chia et al.",
+     "kind": "neural-model",
+     "params": "~150M",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2022-05",
+     "status": "maintained",
+     "does": "CLIP fine-tuned on fashion product images and descriptions for retrieval and zero-shot attribute classification.",
+     "good_at": "Fashion product search and tagging; ONNX and transformers.js ports exist.",
+     "weak_at": "Narrow domain; the repo wrapper and the HF model give slightly different embeddings.",
+     "people_say": "A GitHub issue documents an embedding discrepancy caused by an image-preprocessing step in the wrapper; the HF model is hugely downloaded (hundreds of thousands).",
+     "links": {
+      "hf": "https://huggingface.co/patrickjohncyh/fashion-clip",
+      "repo": "https://github.com/patrickjohncyh/fashion-clip"
+     },
+     "community_links": [
+      "https://github.com/patrickjohncyh/fashion-clip/issues/14"
+     ]
+    },
+    {
+     "name": "Marqo-FashionCLIP / Marqo-FashionSigLIP",
+     "org": "Marqo",
+     "kind": "neural-model",
+     "params": "~150M (CLIP) / ~200M (SigLIP)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "maintained",
+     "does": "Fashion CLIP and SigLIP models trained with generalised contrastive learning on large product catalogues.",
+     "good_at": "Product search with multiple fields; an Apache licence.",
+     "weak_at": "Fashion only.",
+     "people_say": "A GitHub issue reports an error when loading the model from Hugging Face with trust_remote_code. Another reports that cosine-similarity scores look very low when the embeddings are used with Qdrant, and another asks what the training data was.",
+     "links": {
+      "hf": "https://huggingface.co/Marqo/marqo-fashionCLIP",
+      "repo": "https://github.com/marqo-ai/marqo-FashionCLIP"
+     },
+     "community_links": [
+      "https://github.com/marqo-ai/marqo-FashionCLIP/issues/6",
+      "https://github.com/marqo-ai/marqo-FashionCLIP/issues/4",
+      "https://github.com/marqo-ai/marqo-FashionCLIP/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RemoteCLIP",
+     "org": "ChenDelong1999 et al.",
+     "kind": "neural-model",
+     "params": "RN50 / ViT-B/32 / ViT-L/14",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-07",
+     "status": "maintained",
+     "does": "CLIP continually pre-trained on remote-sensing image-text pairs (RS-specific captions).",
+     "good_at": "Zero-shot and retrieval on satellite and aerial scenes.",
+     "weak_at": "Low-resolution input; not for pixel-level tasks.",
+     "people_say": "GitHub questions concern zero-shot inference details and embedding normalisation.",
+     "links": {
+      "hf": "https://huggingface.co/MVRL/remote-clip-vit-base-patch32",
+      "repo": "https://github.com/ChenDelong1999/RemoteCLIP"
+     },
+     "community_links": [
+      "https://github.com/ChenDelong1999/RemoteCLIP/issues/22"
+     ]
+    },
+    {
+     "name": "GeoRSCLIP (RS5M)",
+     "org": "Zilun Zhang et al.",
+     "kind": "neural-model",
+     "params": "ViT-B/32 to ViT-H/14",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (RS5M repo)",
+     "released": "2023-06",
+     "status": "maintained",
+     "does": "CLIP models trained on the 5-million-pair RS5M remote-sensing dataset.",
+     "good_at": "Remote-sensing retrieval and zero-shot classification at several sizes.",
+     "weak_at": "Weights hosted by multiple mirrors; check the one you use.",
+     "people_say": "Users report failing to reproduce the reported RSICD and RSITMD results, and fine-tuning on those sets falling short of the paper's performance. Others report an inference error when using LoRA weights and ask when the fine-tuned CLIP weights will be released.",
+     "links": {
+      "hf": "https://huggingface.co/Zilun/GeoRSCLIP",
+      "repo": "https://github.com/om-ai-lab/RS5M"
+     },
+     "community_links": [
+      "https://github.com/om-ai-lab/RS5M/issues/23",
+      "https://github.com/om-ai-lab/RS5M/issues/12",
+      "https://github.com/om-ai-lab/RS5M/issues/24",
+      "https://github.com/om-ai-lab/RS5M/issues/6",
+      "https://github.com/om-ai-lab/RS5M/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SkyCLIP (SkyScript)",
+     "org": "Wang et al.",
+     "kind": "neural-model",
+     "params": "ViT-B/32, ViT-L/14",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-12",
+     "status": "maintained",
+     "does": "CLIP models trained on SkyScript, a large dataset of satellite images paired with OpenStreetMap-derived captions; TorchGeo hosts weights.",
+     "good_at": "Fine-grained land-use and object semantics beyond generic RS CLIPs.",
+     "weak_at": "Mostly research use.",
+     "people_say": "A GitHub issue asks how to use the remote-sensing CLIP model for classification and what input prompt to use.",
+     "links": {
+      "hf": "https://huggingface.co/torchgeo/vit_large_patch14_224_skyclip_50pct",
+      "repo": "https://github.com/wangzhecheng/SkyScript"
+     },
+     "community_links": [
+      "https://github.com/wangzhecheng/SkyScript/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GeoCLIP",
+     "org": "UCF (Vivanco Cepeda et al.); MVRL hosts weights",
+     "kind": "neural-model",
+     "params": "CLIP ViT-L/14 + location encoder",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Check card",
+     "released": "2023-09",
+     "status": "maintained",
+     "does": "Aligns photos with GPS coordinates, so it can guess a photo's location or score images against a place.",
+     "good_at": "Image geolocation without a database.",
+     "weak_at": "Coarse; privacy implications of geolocating photos.",
+     "people_say": "Transformers.js and ONNX ports are on the Hub.",
+     "links": {
+      "hf": "https://huggingface.co/Xenova/geoclip-large-patch14"
+     },
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BiomedCLIP",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "~190M (ViT-B/16 + PubMedBERT)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "maintained",
+     "does": "CLIP trained on 15 million PubMed figure-caption pairs for biomedical retrieval and zero-shot classification.",
+     "good_at": "Broad biomedical retrieval; permissive licence.",
+     "weak_at": "Not a diagnostic tool; text encoder length limit (256 tokens).",
+     "people_say": "About 130k downloads on HF.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224"
+     },
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MedSigLIP-448",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "~0.9B",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Health AI Developer Foundations terms (gated, accept on HF)",
+     "released": "2025-07",
+     "status": "active",
+     "does": "SigLIP-based image/text encoder tuned for medical imagery (radiology, dermatology, pathology, ophthalmology).",
+     "good_at": "Zero-shot medical image classification and embeddings from a Google-maintained model.",
+     "weak_at": "Gated licence with usage restrictions.",
+     "people_say": "Hundreds of likes; many derived fine-tunes appear on the Hub.",
+     "links": {
+      "hf": "https://huggingface.co/google/medsiglip-448"
+     }
+    },
+    {
+     "name": "UniMed-CLIP",
+     "org": "MBZUAI (UzairK upload)",
+     "kind": "neural-model",
+     "params": "ViT-B/16, ViT-L/14",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Check card",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Unified CLIP over many medical imaging modalities with open data.",
+     "good_at": "One encoder across X-ray, CT, MRI, pathology-style modalities.",
+     "weak_at": "Research release.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "hf": "https://huggingface.co/UzairK/unimed-clip-vit-b16"
+     }
+    },
+    {
+     "name": "PLIP",
+     "org": "Stanford (James Zou lab)",
+     "kind": "neural-model",
+     "params": "~150M",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "No licence stated in the repo",
+     "released": "2023-02",
+     "status": "stale",
+     "does": "Pathology language-image pretraining from Twitter pathology image-text pairs; retrieval and zero-shot on histology patches.",
+     "good_at": "Free and ungated pathology baseline.",
+     "weak_at": "Noisy training data; outclassed by CONCH on benchmarks.",
+     "people_say": "About 32k downloads on HF.",
+     "links": {
+      "hf": "https://huggingface.co/vinid/plip",
+      "repo": "https://github.com/PathologyFoundation/plip"
+     }
+    },
+    {
+     "name": "CONCH / CONCH-Z",
+     "org": "Mahmood Lab (Harvard / BWH)",
+     "kind": "neural-model",
+     "params": "ViT-B (~90M image tower)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-ND 4.0 style research licence, gated (accept on HF)",
+     "released": "2023-12",
+     "status": "maintained",
+     "does": "Vision-language pathology foundation model trained on over a million pathology image-caption pairs for zero-shot slide patch classification and retrieval.",
+     "good_at": "The reference open pathology CLIP; used as a text-aligned patch encoder.",
+     "weak_at": "Non-commercial gated licence; GitHub issues are about reproducing the paper's zero-shot results.",
+     "people_say": "Over 100k downloads; users report zero-shot results above or below the paper depending on prompts.",
+     "links": {
+      "hf": "https://huggingface.co/MahmoodLab/CONCH",
+      "repo": "https://github.com/mahmoodlab/CONCH"
+     },
+     "community_links": [
+      "https://github.com/mahmoodlab/CONCH/issues/5"
+     ]
+    }
+   ],
+   "watch": [
+    "huggingface.co/imageomics",
+    "huggingface.co/MahmoodLab",
+    "huggingface.co/Marqo",
+    "github.com/mlfoundations/open_clip",
+    "torchgeo model zoo",
+    "r/MachineLearning"
+   ],
+   "gap": "No fine-tuned open CLIP for several domains (food, art, industrial parts, retail packaging). Pathology and medical encoders are gated or non-commercial."
+  },
+  {
+   "name": "Visual yes/no verification and decision models (cropped-detection checks, false-alarm filtering, typed answers over image state)",
+   "does": "Looks at a crop or a frame and answers a narrow question, mostly yes/no or a typed value, such as 'is this really a person?' or 'is the garage door open?' to confirm or throw away a detector's output.",
+   "uses": [
+    "Filtering camera false alarms before alerting someone",
+    "Checking that a detected object is really the class claimed",
+    "Reading state: door open, light on, bin full",
+    "Gating expensive actions behind a visual confirmation"
+   ],
+   "maturity": "early",
+   "state_of_play": "There is no dedicated open 'verifier' model class; people assemble this from three parts. First, a small VLM (Qwen3-VL 2B/4B, Moondream, SmolVLM2, PaliGemma) asked a yes/no question on a crop. Second, a tiny supervised crop classifier trained on your own true/false-positive crops, which is faster and more consistent than a VLM. Third, structured output (JSON schema or grammar-constrained decoding in llama.cpp, Ollama or Outlines) so the answer is a parseable yes/no or enum. Home-automation tools (Frigate, LLM Vision, Viseron) glue these into NVR pipelines. Open questions: calibrated confidence from a small VLM, and avoiding long, narrative answers when you wanted a bool.",
+   "entries": [
+    {
+     "name": "Frigate GenAI review",
+     "org": "Frigate (open source NVR)",
+     "kind": "tool-app",
+     "params": "n/a (calls a local VLM)",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2019-01",
+     "status": "active",
+     "does": "Frigate's NVR can send object snapshots or review items to a local or cloud vision model for descriptions, chat and semantic search; supports Ollama, llama.cpp and OpenAI-compatible local servers.",
+     "good_at": "Summarising and describing detections from your own cameras with a local VLM.",
+     "weak_at": "The documentation describes descriptions and threat-level style summaries, not a dedicated false-positive filter; over-specific prompts can skew results.",
+     "people_say": "Docs recommend Qwen3-VL (4B example) and Gemma-family models and warn that 7B models want at least 8 GB and not CPU.",
+     "links": {
+      "repo": "https://github.com/blakeblackshear/frigate",
+      "home": "https://docs.frigate.video/configuration/genai/genai_config"
+     },
+     "community_links": [
+      "https://docs.frigate.video/configuration/genai/genai_config"
+     ]
+    },
+    {
+     "name": "LLM Vision (Home Assistant)",
+     "org": "valentinfrlch (community)",
+     "kind": "tool-app",
+     "params": "n/a (calls a VLM)",
+     "footprint_gb": 4.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "active",
+     "does": "Home Assistant integration that sends images, video or Frigate events to a multimodal model (Ollama, Open WebUI, LocalAI or any OpenAI-compatible server) and returns text or sensor values.",
+     "good_at": "Turning 'is the car in the driveway?' questions into automations.",
+     "weak_at": "Its README does not describe structured yes/no output; much of the tracker is about cloud-provider errors.",
+     "people_say": "The busiest threads are provider quota errors and blueprint problems rather than local-model quality.",
+     "links": {
+      "repo": "https://github.com/valentinfrlch/ha-llmvision"
+     }
+    },
+    {
+     "name": "Viseron",
+     "org": "roflcoopter",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2020-08",
+     "status": "active",
+     "does": "Self-hosted local NVR with object detection, image classification and face recognition components that can be chained.",
+     "good_at": "Fully local pipelines where a second classifier can confirm or reject a detection.",
+     "weak_at": "Smaller community than Frigate.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/roflcoopter/viseron"
+     }
+    },
+    {
+     "name": "Moondream (query / detect skills)",
+     "org": "Moondream (m87-labs)",
+     "kind": "neural-model",
+     "params": "1.9B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-03",
+     "status": "active",
+     "does": "Tiny VLM that answers visual questions and can return boxes, so a crop plus 'is this a dog? answer yes or no' is a typical use.",
+     "good_at": "Cheap per-frame checks on edge hardware.",
+     "weak_at": "Not calibrated; verbose answers unless constrained.",
+     "people_say": "Praised as a capable tiny VLM that can point, count, draw bounding boxes and reason about visual grounding, and one user calls it a beast. One reply says it is not as smart as frontier models but handles this kind of visual task. A GitHub issue asks for multi-image support in Moondream2.",
+     "links": {
+      "hf": "https://huggingface.co/vikhyatk/moondream2",
+      "repo": "https://github.com/m87-labs/moondream"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48594235",
+      "https://news.ycombinator.com/item?id=48458089",
+      "https://news.ycombinator.com/item?id=48715538",
+      "https://news.ycombinator.com/item?id=49988784",
+      "https://github.com/m87-labs/moondream/issues/56"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Qwen3-VL (2B / 4B) as verifier",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "2.1B / 4.4B",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Small instruct VLMs good enough to answer yes/no or return a JSON field about an image crop.",
+     "good_at": "Reliable instruction following and JSON output at small sizes; widely quantised.",
+     "weak_at": "Per-image latency is much higher than a classifier.",
+     "people_say": "Named by Frigate's documentation as a recommended local model.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct",
+      "repo": "https://github.com/QwenLM/Qwen3-VL"
+     },
+     "community_links": [
+      "https://docs.frigate.video/configuration/genai/genai_config"
+     ]
+    },
+    {
+     "name": "SmolVLM2 (256M / 500M / 2.2B)",
+     "org": "Hugging Face",
+     "kind": "neural-model",
+     "params": "0.26B-2.2B",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Very small VLM family that fits on-device; usable for simple yes/no state checks.",
+     "good_at": "Smallest practical VLM for edge verification.",
+     "weak_at": "Weak on subtle or small details.",
+     "people_say": "Used as the number-recognition stage in a Roboflow sports-tracking notebook, and described as very fast thanks to its small size, which suits real-time video surveillance. Also mentioned as an interesting option next to CLIP for semantic search.",
+     "links": {
+      "repo": "https://github.com/huggingface/smollm"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46294477",
+      "https://news.ycombinator.com/item?id=43943706",
+      "https://news.ycombinator.com/item?id=44429236"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PaliGemma 2 (fine-tuned for yes/no)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 4.0,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Gemma terms (gated)",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Designed to be fine-tuned on narrow tasks; a binary-answer fine-tune on your own crops is a known recipe.",
+     "good_at": "A specialised yes/no verifier after fine-tuning.",
+     "weak_at": "Base checkpoints need training; gated.",
+     "people_say": "Used in a locally run Chrome image-description tool, which the author reports takes about 30 seconds per image on CPU. Also used as the vision part of a robot-arm project, and recommended as a VLM that can handle bounding boxes; one comment notes that fine-tuning tends to keep the model's earlier detection abilities.",
+     "links": {
+      "hf": "https://huggingface.co/google/paligemma2-3b-pt-448"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47952901",
+      "https://news.ycombinator.com/item?id=42454048",
+      "https://news.ycombinator.com/item?id=42813653",
+      "https://news.ycombinator.com/item?id=40931881"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Ultralytics YOLO classification (crop verifier)",
+     "org": "Ultralytics",
+     "kind": "neural-model",
+     "params": "~2M-60M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "npu"
+     ],
+     "licence": "AGPL-3.0 (enterprise licence available)",
+     "released": "2023-01",
+     "status": "active",
+     "does": "Train a small image classifier on cropped true and false detections and run it as a second stage after the detector.",
+     "good_at": "Millisecond-level, consistent decisions once trained on your own data.",
+     "weak_at": "Needs labelled crops for each deployment; AGPL.",
+     "people_say": "Reported to give good results when fine-tuned for image classification and detection, with accuracy depending mainly on the quality of the labelled data.",
+     "links": {
+      "repo": "https://github.com/ultralytics/ultralytics"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39948279"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "llama.cpp grammar-constrained output (GBNF)",
+     "org": "ggml-org",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "active",
+     "does": "Lets a local VLM be forced to output only 'yes' or 'no' or a JSON enum with a grammar or schema.",
+     "good_at": "Guarantees parseable answers.",
+     "weak_at": "Does not make the answer more correct.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.cpp"
+     }
+    },
+    {
+     "name": "Outlines",
+     "org": "dottxt",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-03",
+     "status": "active",
+     "does": "Structured-generation library (schemas, regex, choice) that constrains a model to typed answers.",
+     "good_at": "Typed outputs such as bool, enum and numeric values from Transformers or vLLM VLMs.",
+     "weak_at": "Adds integration work.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/dottxt-ai/outlines"
+     }
+    },
+    {
+     "name": "Ollama structured outputs",
+     "org": "Ollama",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-06",
+     "status": "active",
+     "does": "Local model runner that supports JSON-schema constrained responses with vision models.",
+     "good_at": "Easy local VLM serving for Frigate or LLM Vision.",
+     "weak_at": "Model-specific vision support and quantisation quirks.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/ollama/ollama"
+     }
+    }
+   ],
+   "watch": [
+    "docs.frigate.video",
+    "github.com/valentinfrlch/ha-llmvision",
+    "r/homeassistant",
+    "r/LocalLLaMA",
+    "github.com/blakeblackshear/frigate/discussions"
+   ],
+   "gap": "No open, purpose-built small 'verifier' model with calibrated confidence; this is mostly assembled from general VLMs or custom crop classifiers. Overlaps heavily with the small-VLM and VQA categories already in the catalog."
+  },
+  {
+   "name": "Multi-object tracking, detector-agnostic (SORT family, ByteTrack, BoxMOT, Norfair, Roboflow trackers)",
+   "does": "Takes the boxes a detector produces each frame and links them across frames so each object keeps a stable ID.",
+   "uses": [
+    "Counting people or vehicles without double counting",
+    "Dwell time and zone analytics",
+    "Following animals or sports players",
+    "Giving each detection a track for downstream reasoning"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Tracking-by-detection won: a Kalman filter plus an assignment step (SORT), then the second-pass low-confidence association of ByteTrack, observation-centric fixes in OC-SORT, camera-motion compensation and appearance embeddings in BoT-SORT and Deep OC-SORT. Libraries package these: BoxMOT (many trackers plus ReID models, AGPL), Roboflow's trackers (clean-room SORT, ByteTrack, OC-SORT, BoT-SORT, C-BIoU, McByte, Apache-2.0), Norfair (lightweight, BSD) and the trackers built into Ultralytics. Appearance (ReID) trackers help with occlusion but cost GPU time and can behave worse on unusual domains. Research-only end-to-end trackers (MOTR, FairMOT) have not displaced detector-plus-tracker pipelines in practice.",
+   "entries": [
+    {
+     "name": "BoxMOT",
+     "org": "Mikel Brostrom",
+     "kind": "library",
+     "params": "n/a (+ optional ReID models)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2020-06",
+     "status": "active",
+     "does": "Pluggable Python and C++ tracking modules (ByteTrack, OC-SORT, BoT-SORT, StrongSORT, Deep OC-SORT, BoostTrack and others) for axis-aligned and oriented boxes, with ReID backbones and evaluation modes.",
+     "good_at": "One interface to many trackers, easy to benchmark on your own data.",
+     "weak_at": "AGPL licence; tuning needed per domain.",
+     "people_say": "A long issue thread on bad StrongSORT results on floating-plastic imagery ended with the maintainer pointing to unstable detections; another asks why OC-SORT beat DeepOC-SORT on MOT17.",
+     "links": {
+      "repo": "https://github.com/mikel-brostrom/boxmot"
+     },
+     "community_links": [
+      "https://github.com/mikel-brostrom/boxmot/issues/669"
+     ]
+    },
+    {
+     "name": "Roboflow trackers",
+     "org": "Roboflow",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Clean-room reimplementations of SORT, ByteTrack, OC-SORT, BoT-SORT, C-BIoU and McByte that speak supervision.Detections and have a CLI with benchmark helpers.",
+     "good_at": "Permissive licence, consistent interface, works with any detector.",
+     "weak_at": "Young library; custom videos sometimes need tuning.",
+     "people_say": "Issues show users asking for hyperparameter tuning in the CLI and reporting tracking failures on custom videos.",
+     "links": {
+      "repo": "https://github.com/roboflow/trackers"
+     }
+    },
+    {
+     "name": "Norfair",
+     "org": "Tryolabs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2020-07",
+     "status": "maintained",
+     "does": "Lightweight Python library that adds a configurable distance-based tracker to any detector, with optional embeddings.",
+     "good_at": "Very small, easy to customise distance functions, runs on a Raspberry Pi class device.",
+     "weak_at": "Little active development since 2025-04; appearance embedding support is DIY.",
+     "people_say": "Early issue threads show users storing embeddings in the detection data and asking for tracker-level fields.",
+     "links": {
+      "repo": "https://github.com/tryolabs/norfair"
+     },
+     "community_links": [
+      "https://github.com/tryolabs/norfair/issues/36"
+     ]
+    },
+    {
+     "name": "ByteTrack",
+     "org": "FoundationVision / HUST",
+     "kind": "neural-model",
+     "params": "n/a (Kalman + matching; uses YOLOX detector)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021-08",
+     "status": "maintained",
+     "does": "Associates every detection box, including low-confidence ones, in a second matching pass.",
+     "good_at": "Simple, fast, strong on crowded scenes without appearance features.",
+     "weak_at": "Struggles with long occlusions and camera motion; the repo is tied to YOLOX unless adapted.",
+     "people_say": "Described as one of the best available multi-object trackers, and used in a tutorial that tracks football players with YOLOv5. A GitHub issue asks how to run ByteTrack with YOLOv5 weights instead of YOLOX.",
+     "links": {
+      "repo": "https://github.com/ifzhang/ByteTrack"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37314744",
+      "https://news.ycombinator.com/item?id=33901897",
+      "https://github.com/FoundationVision/ByteTrack/issues/99"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OC-SORT",
+     "org": "Cao et al.",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "Observation-centric SORT that corrects Kalman drift during occlusion.",
+     "good_at": "Non-linear motion and occlusion recovery with no appearance model.",
+     "weak_at": "Needs tuning on dataset-specific motion.",
+     "people_say": "Issue threads discuss combining it with ByteTrack and DanceTrack evaluation.",
+     "links": {
+      "repo": "https://github.com/noahcao/OC_SORT"
+     }
+    },
+    {
+     "name": "Deep OC-SORT",
+     "org": "Maggiolino et al.",
+     "kind": "library",
+     "params": "n/a + ReID",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022-10",
+     "status": "stale",
+     "does": "OC-SORT with adaptive appearance weighting and camera-motion compensation.",
+     "good_at": "Better identity preservation than OC-SORT in dense motion.",
+     "weak_at": "Needs a ReID network.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/GerardMaggiolino/Deep-OC-SORT",
+      "paper": "https://arxiv.org/abs/2302.11813"
+     }
+    },
+    {
+     "name": "BoT-SORT",
+     "org": "Aharon et al.",
+     "kind": "library",
+     "params": "n/a + ReID",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022-07",
+     "status": "stale",
+     "does": "Adds camera-motion compensation and appearance features to ByteTrack-style association; also the default option in Ultralytics' tracker.",
+     "good_at": "Moving-camera footage.",
+     "weak_at": "Repo not updated since 2024; mainly used via other libraries.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/NirAharon/BoT-SORT"
+     }
+    },
+    {
+     "name": "SORT",
+     "org": "Alex Bewley",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "phone"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2016-02",
+     "status": "stale",
+     "does": "Kalman filter for motion and the Hungarian algorithm for box assignment; the root of the family.",
+     "good_at": "Extremely cheap; a few hundred lines; the best starting point on a tiny device.",
+     "weak_at": "Identity switches under occlusion; GPL in the original repo.",
+     "people_say": "Everything else in this category started here.",
+     "links": {
+      "repo": "https://github.com/abewley/sort"
+     }
+    },
+    {
+     "name": "DeepSORT",
+     "org": "Nicolai Wojke",
+     "kind": "classical-method",
+     "params": "n/a + ReID (~3M)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2017-02",
+     "status": "superseded",
+     "does": "SORT plus a small appearance descriptor network for identity re-association.",
+     "good_at": "Historic baseline and teaching example.",
+     "weak_at": "Superseded by ByteTrack, OC-SORT and BoT-SORT.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/nwojke/deep_sort"
+     }
+    },
+    {
+     "name": "StrongSORT",
+     "org": "Du et al.",
+     "kind": "library",
+     "params": "n/a + ReID",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022-03",
+     "status": "stale",
+     "does": "Modernised DeepSORT with better detector, embedding and camera-motion and NSA Kalman changes.",
+     "good_at": "Strong identity consistency in the benchmark setting.",
+     "weak_at": "Reported to underperform on custom data when detections are unstable.",
+     "people_say": "The most-commented BoxMOT thread concerns poor StrongSORT results on a custom floating-plastic dataset.",
+     "links": {
+      "repo": "https://github.com/dyhBUPT/StrongSORT"
+     },
+     "community_links": [
+      "https://github.com/mikel-brostrom/boxmot/issues/669"
+     ]
+    },
+    {
+     "name": "Ultralytics built-in trackers (BoT-SORT, ByteTrack)",
+     "org": "Ultralytics",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2023-01",
+     "status": "active",
+     "does": "model.track() wires BoT-SORT or ByteTrack into the YOLO predict loop with one argument.",
+     "good_at": "Zero-setup tracking when you already use a YOLO model.",
+     "weak_at": "AGPL; tied to Ultralytics detectors.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/ultralytics/ultralytics"
+     }
+    },
+    {
+     "name": "FairMOT / JDE (joint detection and embedding)",
+     "org": "HUST / Microsoft Research Asia",
+     "kind": "neural-model",
+     "params": "~20M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019-09",
+     "status": "stale",
+     "does": "One network that predicts detections and ReID embeddings in the same pass.",
+     "good_at": "Single-pass speed for people tracking.",
+     "weak_at": "Superseded by tracking-by-detection with modern detectors.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/ifzhang/FairMOT"
+     }
+    },
+    {
+     "name": "MOTR",
+     "org": "Megvii",
+     "kind": "neural-model",
+     "params": "~40M",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Non-standard (check repo)",
+     "released": "2021-03",
+     "status": "stale",
+     "does": "End-to-end tracking transformer with track queries.",
+     "good_at": "End-to-end association.",
+     "weak_at": "Heavy, slow to train, mostly research.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/megvii-research/MOTR"
+     }
+    },
+    {
+     "name": "SAMURAI",
+     "org": "University of Washington",
+     "kind": "neural-model",
+     "params": "SAM 2 sized",
+     "footprint_gb": 4.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "Training-free motion-aware memory on SAM 2 for zero-shot single-object visual tracking.",
+     "good_at": "Robust single-object tracking through occlusion from a box or click.",
+     "weak_at": "Single object, not a multi-target tracker.",
+     "people_say": "High star count (7k).",
+     "links": {
+      "repo": "https://github.com/yangchris11/samurai"
+     }
+    },
+    {
+     "name": "Torchreid",
+     "org": "Kaiyang Zhou",
+     "kind": "library",
+     "params": "OSNet ~2M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2018-03",
+     "status": "maintained",
+     "does": "Library of person re-identification models (OSNet and others) used as the appearance embedder in trackers.",
+     "good_at": "Small, fast ReID features to plug into BoxMOT or Norfair.",
+     "weak_at": "People only; domain shift to other classes.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/KaiyangZhou/deep-person-reid"
+     }
+    },
+    {
+     "name": "TrackEval",
+     "org": "Jonathon Luiten",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020-09",
+     "status": "stale",
+     "does": "Reference implementation of HOTA and other MOT metrics for checking your own tracker on your own sequences.",
+     "good_at": "Reliable evaluation code.",
+     "weak_at": "No push since 2024-07.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/JonathonLuiten/TrackEval"
+     }
+    },
+    {
+     "name": "multi-object-tracker (motrackers)",
+     "org": "adipandas",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018-09",
+     "status": "maintained",
+     "does": "Plain Python trackers (centroid, IOU, SORT, ByteTrack-style) with OpenCV detector wrappers.",
+     "good_at": "Easy classical trackers with minimal dependencies.",
+     "weak_at": "Smaller community than BoxMOT or supervision.",
+     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
+     "links": {
+      "repo": "https://github.com/adipandas/multi-object-tracker"
+     }
+    }
+   ],
+   "watch": [
+    "github.com/mikel-brostrom/boxmot",
+    "github.com/roboflow/trackers",
+    "github.com/tryolabs/norfair",
+    "MOTChallenge / DanceTrack / SportsMOT pages",
+    "r/computervision"
+   ],
+   "gap": "Overlaps with the existing 'Person re-identification and tracking' category for ReID models. Maintained detector-agnostic trackers outside AGPL and Apache families are few; the original SORT and DeepSORT repos are GPL."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Camera-trap and wildlife detection",
+   "family": "Vision",
+   "why": "SpeciesNet (Google) and similar detector+classifier tools for ecology are a distinct, widely used niche with their own licensing and data conventions.",
+   "examples": [
+    "SpeciesNet",
+    "MegaDetector",
+    "BioCLIP"
+   ]
+  },
+  {
+   "name": "NVR and camera analytics apps",
+   "family": "Vision",
+   "why": "Frigate, Viseron and Home Assistant integrations bundle detection, tracking, verification and VLM review into self-hosted products people actually deploy.",
+   "examples": [
+    "Frigate",
+    "Viseron",
+    "LLM Vision",
+    "Scrypted"
+   ]
+  },
+  {
+   "name": "Dataset curation and label-error detection",
+   "family": "Vision",
+   "why": "FiftyOne-style tooling and label-quality checks are the review step that auto-labelling pipelines depend on.",
+   "examples": [
+    "FiftyOne",
+    "cleanlab",
+    "CVAT",
+    "X-AnyLabeling"
+   ]
+  },
+  {
+   "name": "Structured and constrained decoding for vision-language models",
+   "family": "Vision",
+   "why": "Grammar and schema-constrained outputs (llama.cpp GBNF, Outlines, Ollama structured outputs) are what make small VLMs usable as typed yes/no or enum verifiers.",
+   "examples": [
+    "llama.cpp grammars",
+    "Outlines",
+    "Ollama structured outputs"
+   ]
+  },
+  {
+   "name": "Image geolocation and location encoders",
+   "family": "Vision",
+   "why": "GeoCLIP-style models align photos with coordinates and form a small separate niche beside remote-sensing CLIPs.",
+   "examples": [
+    "GeoCLIP",
+    "SatCLIP"
+   ]
+  }
+ ]
+}

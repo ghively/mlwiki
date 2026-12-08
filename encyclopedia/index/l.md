@@ -1,0 +1,573 @@
+# L
+
+569 entries. [All letters](../INDEX.md) · [families](../README.md)
+
+- [L1BSR](../geospatial-earth-observation/satellite-super-resolution-sen2sr-ldsr-s2.md#l1bsr) — Satellite super-resolution (SEN2SR, LDSR-S2)
+- [L2CS-Gaze360 LiteRT (litert-community)](../long-tail-domains/gaze-tracking.md#l2cs-gaze360-litert-litert-community) — Gaze tracking
+- [L2CS-Net](../long-tail-domains/gaze-tracking.md#l2cs-net) — Gaze tracking
+- [Label Studio](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#label-studio) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
+- [Label Studio ML backend](../vision/auto-labelling-and-teacher-student-distillation-pipelines-sam-3-ground.md#label-studio-ml-backend) — Auto-labelling and teacher-student distillation pipelines (SAM 3, Grounding DINO, autodistill to a tiny closed-set model)
+- [Label Studio ML Backend (examples)](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#label-studio-ml-backend-examples) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
+- [labelme](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#labelme) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
+- [LaBraM](../science-bio-medical/eeg-and-brain-computer-interface-models.md#labram) — EEG and brain-computer-interface models
+- [LaBraM](../science-bio-medical/biosignals-sleep-ecg-ppg.md#labram) — Biosignals: sleep, ECG, PPG
+- [LaBSE source-translation similarity](../documents-text/machine-translation-quality-estimation-comet-kiwi-style-reference-free.md#labse-source-translation-similarity) — Machine-translation quality estimation (COMET-Kiwi style, reference-free)
+- [LabVLA-5B-Base](../robotics-games-simulation/robot-vision-language-action-policies.md#labvla-5b-base) — Robot vision-language-action policies
+- [LaCAM (original)](../classic-cv-audio-signal-search-engines-pre-deep-learning/multi-agent-path-finding-and-crowd-avoidance-lacam-pibt-rvo2-orca.md#lacam-original) — Multi-agent path finding and crowd avoidance (LaCAM, PIBT, RVO2/ORCA)
+- [LaCAM2](../classic-cv-audio-signal-search-engines-pre-deep-learning/multi-agent-path-finding-and-crowd-avoidance-lacam-pibt-rvo2-orca.md#lacam2) — Multi-agent path finding and crowd avoidance (LaCAM, PIBT, RVO2/ORCA)
+- [LaCAM2 and PIBT2 (multi-agent path finding)](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#lacam2-and-pibt2-multi-agent-path-finding) — Pathfinding and classic game AI
+- [LaCAM3 (Engineering LaCAM*)](../classic-cv-audio-signal-search-engines-pre-deep-learning/multi-agent-path-finding-and-crowd-avoidance-lacam-pibt-rvo2-orca.md#lacam3-engineering-lacam) — Multi-agent path finding and crowd avoidance (LaCAM, PIBT, RVO2/ORCA)
+- [LACONIC (1B / 3B / 8B)](../retrieval-embeddings/sparse-retrieval-encoders.md#laconic-1b--3b--8b) — Sparse retrieval encoders
+- [Lag-Llama](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#lag-llama) — Time-series foundation models (zero-shot forecasting)
+- [Laigter](../generation-image-3d-animation/pbr-texture-and-material-generation.md#laigter) — PBR texture and material generation
+- [Laigter](../generation-image-3d-animation/local-prompt-to-game-asset-studios.md#laigter) — Local prompt-to-game-asset studios
+- [LAION aesthetic predictor (improved-aesthetic-predictor, CLIP ViT-L/14 plus MLP)](../long-tail-domains/photo-quality-metrics.md#laion-aesthetic-predictor-improved-aesthetic-predictor-clip-vit-l14-plus-mlp) — Photo quality metrics
+- [LAION aesthetic predictor (v1 linear and improved MLP v2)](../vision/aesthetic-scoring-and-photo-culling.md#laion-aesthetic-predictor-v1-linear-and-improved-mlp-v2) — Aesthetic scoring and photo culling
+- [LAION CLAP (retrieval-style captioning)](../speech-audio/audio-captioning.md#laion-clap-retrieval-style-captioning) — Audio captioning
+- [LAION CLAP and CLAP2](../speech-audio/audio-question-decision-models.md#laion-clap-and-clap2) — Audio question ("decision") models
+- [LAION CLAP music checkpoints (larger_clap_music)](../speech-audio/music-tagging-key-mood-and-genre-analysis.md#laion-clap-music-checkpoints-larger_clap_music) — Music tagging, key, mood and genre analysis
+- [LAION CLIP+MLP aesthetic predictor and ports](../long-tail-domains/photo-culling-bursts-blinks-best-shot.md#laion-clipmlp-aesthetic-predictor-and-ports) — Photo culling (bursts, blinks, best shot)
+- [LAION CLIP-based NSFW Detector](../vision/nsfw-image-detection.md#laion-clip-based-nsfw-detector) — NSFW image detection
+- [LAION improved aesthetic predictor](../generation-image-3d-animation/generated-image-preference-and-reward-scorers-pickscore-imagereward-hp.md#laion-improved-aesthetic-predictor) — Generated-image preference and reward scorers (PickScore, ImageReward, HPS)
+- [LAION VoiceCLAP attribute heads and Empathic Insight Voice](../speech-audio/speaker-traits-age-gender-emotion-from-voice.md#laion-voiceclap-attribute-heads-and-empathic-insight-voice) — Speaker traits (age, gender, emotion from voice)
+- [LAION Whisper Large v3 Turbo Audio Captioner (BUD-E)](../speech-audio/audio-captioning.md#laion-whisper-large-v3-turbo-audio-captioner-bud-e) — Audio captioning
+- [LAION-CLAP (clap-htsat-fused)](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#laion-clap-clap-htsat-fused) — Music and audio embeddings / similarity
+- [LAION-CLAP (clap-htsat-fused)](../tiny-tinyml-on-device/tiny-audio-event-tagging-and-denoise.md#laion-clap-clap-htsat-fused) — Tiny audio event tagging and denoise
+- [LAION-CLAP (htsat-fused, larger_clap)](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#laion-clap-htsat-fused-larger_clap) — Multimodal embeddings (text + image + audio)
+- [Lajavaness wav2vec2 XLSR French emotion](../speech-audio/speaker-traits-age-gender-emotion-from-voice.md#lajavaness-wav2vec2-xlsr-french-emotion) — Speaker traits (age, gender, emotion from voice)
+- [lakeFS](../runtimes-tooling-serving/dataset-versioning-and-data-validation-dvc-lakefs-great-expectations-p.md#lakefs) — Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)
+- [LAM (Large Avatar Model)](../generation-image-3d-animation/3d-gaussian-head-and-body-avatars.md#lam-large-avatar-model) — 3D Gaussian head and body avatars
+- [LAMA (in Fast Downward)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classical-ai-planning-pddl-planners-fast-downward.md#lama-in-fast-downward) — Classical AI planning (PDDL planners: Fast Downward)
+- [LaMa (Large Mask Inpainting) / IOPaint](../generation-image-3d-animation/image-editing-and-inpainting.md#lama-large-mask-inpainting--iopaint) — Image editing and inpainting
+- [LambdaMART](../retrieval-embeddings/learning-to-rank-and-personalised-reranking.md#lambdamart) — Learning-to-rank and personalised reranking
+- [Laminar](../runtimes-tooling-serving/llm-application-tracing-and-observability-langfuse-arize-phoenix-opik.md#laminar) — LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)
+- [LanceDB](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#lancedb) — Vector indexes and local vector databases
+- [LanceDB (full-text search)](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#lancedb-full-text-search) — Classic keyword search ranking (BM25)
+- [LanceDB hybrid search](../retrieval-embeddings/hybrid-search-fusion.md#lancedb-hybrid-search) — Hybrid search fusion
+- [Lanczos / bicubic resampling (FFmpeg scale, libplacebo)](../generation-video-music-sound/video-to-video-and-video-upscaling.md#lanczos--bicubic-resampling-ffmpeg-scale-libplacebo) — Video-to-video and video upscaling
+- [Landlock (Linux security module)](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#landlock-linux-security-module) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
+- [Landmark-based challenge-response (MediaPipe)](../security-ops/face-liveness-anti-spoofing.md#landmark-based-challenge-response-mediapipe) — Face liveness / anti-spoofing
+- [landrun](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#landrun) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
+- [Landsat-8 and Sentinel-2 harmonization and super-resolution](../geospatial-earth-observation/satellite-super-resolution-sen2sr-ldsr-s2.md#landsat-8-and-sentinel-2-harmonization-and-super-resolution) — Satellite super-resolution (SEN2SR, LDSR-S2)
+- [LaneATT](../robotics-games-simulation/lane-and-road-scene-perception-lane-detection-traffic-sign-recognition.md#laneatt) — Lane and road-scene perception (lane detection, traffic sign recognition)
+- [LaneNet (TensorFlow implementation)](../robotics-games-simulation/lane-and-road-scene-perception-lane-detection-traffic-sign-recognition.md#lanenet-tensorflow-implementation) — Lane and road-scene perception (lane detection, traffic sign recognition)
+- [LaneSegNet and MapTR (online map building)](../robotics-games-simulation/lane-and-road-scene-perception-lane-detection-traffic-sign-recognition.md#lanesegnet-and-maptr-online-map-building) — Lane and road-scene perception (lane detection, traffic sign recognition)
+- [LangChain SemanticChunker](../documents-text/semantic-chunking-for-search.md#langchain-semanticchunker) — Semantic chunking for search
+- [LangChain text splitters (Recursive, Markdown-header)](../documents-text/semantic-chunking-for-search.md#langchain-text-splitters-recursive-markdown-header) — Semantic chunking for search
+- [langdetect](../documents-text/language-identification.md#langdetect) — Language identification
+- [LangExtract](../agents-safety/memory-extraction-and-query-expansion.md#langextract) — Memory extraction and query expansion
+- [LangExtract](../documents-text/claim-extraction.md#langextract) — Claim extraction
+- [LangExtract](../documents-text/schema-driven-structured-information-extraction.md#langextract) — Schema-driven structured information extraction
+- [Langfuse](../runtimes-tooling-serving/llm-application-tracing-and-observability-langfuse-arize-phoenix-opik.md#langfuse) — LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)
+- [langid.py](../documents-text/code-switching-and-token-level-language-identification.md#langidpy) — Code-switching and token-level language identification
+- [langid.py and py3langid](../documents-text/language-identification.md#langidpy-and-py3langid) — Language identification
+- [LangMem](../agents-safety/memory-extraction-and-query-expansion.md#langmem) — Memory extraction and query expansion
+- [Language-specific BERTs (CamemBERT, BERTimbau, BETO, Japanese BERT, ModernBERT-ja)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#language-specific-berts-camembert-bertimbau-beto-japanese-bert-modernbert-ja) — Multiple-choice and fill-mask (BERT-era tasks)
+- [Language-specific coref checkpoints (Thai han-coref, Ukrainian coref-ua, literary coref)](../documents-text/coreference-resolution.md#language-specific-coref-checkpoints-thai-han-coref-ukrainian-coref-ua-literary-coref) — Coreference resolution
+- [Language-specific punctuation and capitalisation models](../documents-text/punctuation-restoration.md#language-specific-punctuation-and-capitalisation-models) — Punctuation restoration
+- [Language-specific Whisper fine-tunes (kotoba-whisper, ivrit-ai, antony66 Russian, primeline German)](../speech-audio/speech-to-text-offline-transcription.md#language-specific-whisper-fine-tunes-kotoba-whisper-ivrit-ai-antony66-russian-primeline-german) — Speech-to-text (offline transcription)
+- [LanguageBind (video)](../vision/video-embeddings-and-video-text-retrieval.md#languagebind-video) — Video embeddings and video-text retrieval
+- [LanguageTool](../documents-text/spelling-and-grammar-checking.md#languagetool) — Spelling and grammar checking
+- [LanguageTool](../documents-text/text-simplification-and-generation-from-tables.md#languagetool) — Text simplification and generation-from-tables
+- [LanguageTool](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#languagetool) — Classic NLP pipelines
+- [LanguageTool (self-hosted)](../documents-text/prose-linting-and-style-checking-vale-proselint-write-good.md#languagetool-self-hosted) — Prose linting and style checking (Vale, proselint, write-good)
+- [Laplacian-variance blur check (OpenCV)](../long-tail-domains/photo-quality-metrics.md#laplacian-variance-blur-check-opencv) — Photo quality metrics
+- [larger_clap_music / larger_clap_general / music_and_speech](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#larger_clap_music--larger_clap_general--music_and_speech) — Music and audio embeddings / similarity
+- [LarsNet](../speech-audio/drum-transcription-and-drum-stem-separation.md#larsnet) — Drum transcription and drum stem separation
+- [LarsNet (drum stem separation)](../speech-audio/music-stem-separation.md#larsnet-drum-stem-separation) — Music stem separation
+- [laspy](../classic-cv-audio-signal-search-engines-pre-deep-learning/point-cloud-processing-and-registration-open3d-pcl-cloudcompare-pdal-k.md#laspy) — Point-cloud processing and registration (Open3D, PCL, CloudCompare, PDAL, KISS-ICP)
+- [lasR](../geospatial-earth-observation/tree-crowns-and-aerial-wildlife-counting.md#lasr) — Tree crowns and aerial wildlife counting
+- [lasR](../geospatial-earth-observation/aerial-lidar-and-forest-point-cloud-segmentation-segmentanytree-forest.md#lasr) — Aerial LiDAR and forest point-cloud segmentation (SegmentAnyTree, ForestFormer3D, lasR)
+- [Late chunking](../documents-text/semantic-chunking-for-search.md#late-chunking) — Semantic chunking for search
+- [Latent2RGB (linear latent preview)](../generation-image-3d-animation/fast-preview-decoders.md#latent2rgb-linear-latent-preview) — Fast preview decoders
+- [LatentSync 1.5 / 1.6](../generation-image-3d-animation/portrait-animation.md#latentsync-15--16) — Portrait animation
+- [LatentSync 1.5 / 1.6](../generation-video-music-sound/lip-sync.md#latentsync-15--16) — Lip-sync
+- [LateOn (149M)](../retrieval-embeddings/late-interaction-retrieval-colbert.md#lateon-149m) — Late-interaction retrieval (ColBERT)
+- [LateOn-Code-edge / LateOn-Code](../retrieval-embeddings/code-embeddings-and-code-search.md#lateon-code-edge--lateon-code) — Code embeddings and code search
+- [Lattice (and Lattice-tiny)](../time-series-tabular-classic-ml/tabular-foundation-models.md#lattice-and-lattice-tiny) — Tabular foundation models
+- [Lava](../neural-networks-and-graph-learning/alternative-architectures-continuous-time-spiking-state-space-and-liqu.md#lava) — Alternative architectures: continuous-time, spiking, state-space and liquid networks
+- [LavaSR (v2)](../speech-audio/audio-super-resolution-bandwidth-extension.md#lavasr-v2) — Audio super-resolution (bandwidth extension)
+- [Lawma (135M, 360M, 3B, 8B)](../long-tail-domains/legal-text-models.md#lawma-135m-360m-3b-8b) — Legal text models
+- [Lawma 8B (also 360M and 135M)](../mid-size-single-job-llms/legal-llms.md#lawma-8b-also-360m-and-135m) — Legal LLMs
+- [Laya (decision model)](../ecosystems-hubs-catalogs/ollama-library.md#laya-decision-model) — Ollama library
+- [laya-telegram-spam](../security-ops/chat-spam-detection.md#laya-telegram-spam) — Chat spam detection
+- [LayerD](../generation-image-3d-animation/layer-decomposition-and-transparent-rgba-generation-layerdiffuse-qwen-.md#layerd) — Layer decomposition and transparent RGBA generation (LayerDiffuse, Qwen-Image RGBA, See-through image-to-PSD)
+- [LayerDiffuse](../generation-image-3d-animation/layer-decomposition-and-transparent-rgba-generation-layerdiffuse-qwen-.md#layerdiffuse) — Layer decomposition and transparent RGBA generation (LayerDiffuse, Qwen-Image RGBA, See-through image-to-PSD)
+- [LayoutLMv3 and LayoutXLM](../documents-text/layout-and-table-structure-detection.md#layoutlmv3-and-layoutxlm) — Layout and table structure detection
+- [LayoutLMv3 invoice and receipt token classifiers](../documents-text/receipt-and-invoice-extraction-to-json.md#layoutlmv3-invoice-and-receipt-token-classifiers) — Receipt and invoice extraction to JSON
+- [LayoutNet and LayoutNet v2](../vision/room-layout-estimation.md#layoutnet-and-layoutnet-v2) — Room layout estimation
+- [LBM relighting (Latent Bridge Matching)](../generation-image-3d-animation/image-relighting-ic-light-and-relighting-models.md#lbm-relighting-latent-bridge-matching) — Image relighting (IC-Light and relighting models)
+- [Lc0 (Leela Chess Zero)](../robotics-games-simulation/game-playing-and-npc-agents.md#lc0-leela-chess-zero) — Game-playing and NPC agents
+- [Lc0 networks (BT4, BT3, T-series)](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#lc0-networks-bt4-bt3-t-series) — Game-tree search engines (chess, Go)
+- [LCM / LCM-LoRA](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#lcm--lcm-lora) — Step-distillation LoRAs and few-step samplers (Lightning, Hyper-SD, DMD2, turbo LoRAs)
+- [LCO-Embedding-Omni (3B / 7B, 2605 update)](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#lco-embedding-omni-3b--7b-2605-update) — Multimodal embeddings (text + image + audio)
+- [LCO-Embedding-Omni (3B / 7B, GGUF builds)](../retrieval-embeddings/visual-document-retrieval.md#lco-embedding-omni-3b--7b-gguf-builds) — Visual document retrieval
+- [LCO-Embedding-Omni (audio route)](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#lco-embedding-omni-audio-route) — Music and audio embeddings / similarity
+- [LDM CelebA-HQ 256](../generation-image-3d-animation/unconditional-class-conditional-image-generation.md#ldm-celeba-hq-256) — Unconditional / class-conditional image generation
+- [ldm3d-4c](../generation-image-3d-animation/text-to-3d.md#ldm3d-4c) — Text-to-3D
+- [LDNOOBW and Surge profanity word lists](../documents-text/toxicity-and-profanity-detection.md#ldnoobw-and-surge-profanity-word-lists) — Toxicity and profanity detection
+- [LDSR-S2 (opensr-model)](../geospatial-earth-observation/satellite-super-resolution-sen2sr-ldsr-s2.md#ldsr-s2-opensr-model) — Satellite super-resolution (SEN2SR, LDSR-S2)
+- [LEAF and mdbr-leaf-ir / mdbr-leaf-mt](../retrieval-embeddings/embedding-fine-tuning-and-distillation-toolkits.md#leaf-and-mdbr-leaf-ir--mdbr-leaf-mt) — Embedding fine-tuning and distillation toolkits
+- [LEAN (base, large)](../documents-text/prompt-compression-and-context-pruning.md#lean-base-large) — Prompt compression and context pruning
+- [Lean 4 (with Mathlib)](../mid-size-single-job-llms/formal-verification-of-code-dafny-verus-lean-program-proofs.md#lean-4-with-mathlib) — Formal verification of code (Dafny, Verus, Lean program proofs)
+- [Lean 4 and Mathlib](../time-series-tabular-classic-ml/automated-theorem-provers-and-classical-proof-assistants-vampire-e-isa.md#lean-4-and-mathlib) — Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)
+- [Lean 4 built-in automation (simp, omega, decide) and Aesop](../mid-size-single-job-llms/theorem-proving-lean-4.md#lean-4-built-in-automation-simp-omega-decide-and-aesop) — Theorem proving (Lean 4)
+- [Lean 4 verifiers and servers (kimina-lean-server, lean-lsp-mcp)](../mid-size-single-job-llms/theorem-proving-lean-4.md#lean-4-verifiers-and-servers-kimina-lean-server-lean-lsp-mcp) — Theorem proving (Lean 4)
+- [Lean Copilot](../mid-size-single-job-llms/theorem-proving-lean-4.md#lean-copilot) — Theorem proving (Lean 4)
+- [Lean Copilot](../mid-size-single-job-llms/formal-verification-of-code-dafny-verus-lean-program-proofs.md#lean-copilot) — Formal verification of code (Dafny, Verus, Lean program proofs)
+- [Leanabell-Prover-V2 7B](../mid-size-single-job-llms/theorem-proving-lean-4.md#leanabell-prover-v2-7b) — Theorem proving (Lean 4)
+- [LeanDojo ReProver (ByT5 tactic generator)](../mid-size-single-job-llms/theorem-proving-lean-4.md#leandojo-reprover-byt5-tactic-generator) — Theorem proving (Lean 4)
+- [LeanDojo ReProver (ByT5-small tactic generator)](../mid-size-single-job-llms/formal-verification-of-code-dafny-verus-lean-program-proofs.md#leandojo-reprover-byt5-small-tactic-generator) — Formal verification of code (Dafny, Verus, Lean program proofs)
+- [LEANN](../retrieval-embeddings/embedding-compression.md#leann) — Embedding compression
+- [Learning to See in the Dark](../vision/raw-photo-denoise-and-neural-isp.md#learning-to-see-in-the-dark) — Raw photo denoise and neural ISP
+- [Learning to See in the Dark (SID)](../long-tail-domains/image-denoise-and-low-light-enhancement.md#learning-to-see-in-the-dark-sid) — Image denoise and low-light enhancement
+- [LED large book-summary (Longformer-Encoder-Decoder)](../documents-text/summarization.md#led-large-book-summary-longformer-encoder-decoder) — Summarization
+- [led-large-book-summary](../long-tail-domains/book-and-long-document-summarisation.md#led-large-book-summary) — Book and long-document summarisation
+- [LED2-Net](../vision/room-layout-estimation.md#led2-net) — Room layout estimation
+- [Leela Chess Zero (Lc0)](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#leela-chess-zero-lc0) — Game-tree search engines (chess, Go)
+- [Leela Chess Zero (Lc0)](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#leela-chess-zero-lc0) — Reinforcement learning (agents that learn by trial and error)
+- [Leela Zero](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#leela-zero) — Game-tree search engines (chess, Go)
+- [Leffa](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#leffa) — Virtual try-on (CatVTON, IDM-VTON class)
+- [Legal rerankers and retrieval benchmarks (LegalBenchRAG Ettin-150M reranker, MLEB)](../long-tail-domains/legal-text-models.md#legal-rerankers-and-retrieval-benchmarks-legalbenchrag-ettin-150m-reranker-mleb) — Legal text models
+- [LEGAL-BERT (base and small)](../mid-size-single-job-llms/legal-llms.md#legal-bert-base-and-small) — Legal LLMs
+- [LEGAL-BERT family (small, base, contracts, ECHR, EURLEX)](../long-tail-domains/legal-text-models.md#legal-bert-family-small-base-contracts-echr-eurlex) — Legal text models
+- [legal-bert, SciBERT, FinBERT (domain BERTs)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#legal-bert-scibert-finbert-domain-berts) — Multiple-choice and fill-mask (BERT-era tasks)
+- [legal-pegasus](../long-tail-domains/legal-text-models.md#legal-pegasus) — Legal text models
+- [Legal-XLM-R and Legal-XLM-Longformer](../long-tail-domains/legal-text-models.md#legal-xlm-r-and-legal-xlm-longformer) — Legal text models
+- [LegalEvolver-Qwen3-8B](../mid-size-single-job-llms/legal-llms.md#legalevolver-qwen3-8b) — Legal LLMs
+- [LegalOne-8B (and LegalOne-R1-8B)](../mid-size-single-job-llms/legal-llms.md#legalone-8b-and-legalone-r1-8b) — Legal LLMs
+- [LegalParam](../mid-size-single-job-llms/legal-llms.md#legalparam) — Legal LLMs
+- [LEGATO-2](../long-tail-domains/optical-music-recognition-sheet-music-to-musicxml.md#legato-2) — Optical music recognition (sheet music to MusicXML)
+- [LEGATO-small](../long-tail-domains/optical-music-recognition-sheet-music-to-musicxml.md#legato-small) — Optical music recognition (sheet music to MusicXML)
+- [legged_gym and rsl_rl](../robotics-games-simulation/robot-locomotion-and-whole-body-control-policies-rl-trained-onnx-polic.md#legged_gym-and-rsl_rl) — Robot locomotion and whole-body control policies (RL-trained ONNX policies, GEAR-SONIC)
+- [LegoACE](../generation-image-3d-animation/voxel-and-brick-models.md#legoace) — Voxel and brick models
+- [Leiden algorithm](../time-series-tabular-classic-ml/classic-graph-algorithms-and-community-detection-networkx-igraph-rustw.md#leiden-algorithm) — Classic graph algorithms and community detection (NetworkX, igraph, rustworkx, Leiden)
+- [leidenalg](../time-series-tabular-classic-ml/classic-graph-algorithms-and-community-detection-networkx-igraph-rustw.md#leidenalg) — Classic graph algorithms and community detection (NetworkX, igraph, rustworkx, Leiden)
+- [leidenalg (graph community detection)](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#leidenalg-graph-community-detection) — Clustering and dimensionality reduction
+- [Lemonade](../ecosystems-hubs-catalogs/self-hosted-model-servers-with-built-in-galleries.md#lemonade) — Self-hosted model servers with built-in galleries
+- [Lemonade](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#lemonade) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
+- [Lemonade (local AI server and SDK)](../ecosystems-hubs-catalogs/amd-ryzen-ai-vitis-ai.md#lemonade-local-ai-server-and-sdk) — AMD Ryzen AI / Vitis AI
+- [Lemonade server router features](../runtimes-tooling-serving/model-swap-and-routing-proxies-for-local-servers-llama-swap-llama-cpp-.md#lemonade-server-router-features) — Model-swap and routing proxies for local servers (llama-swap, llama.cpp router mode)
+- [LensKit for Python](../time-series-tabular-classic-ml/recommender-systems.md#lenskit-for-python) — Recommender systems
+- [Leopard (batch speech-to-text)](../ecosystems-hubs-catalogs/picovoice-proprietary-voice-stack.md#leopard-batch-speech-to-text) — Picovoice (proprietary voice stack)
+- [LeRobot](../robotics-games-simulation/imitation-learning-visuomotor-policies-act-diffusion-policy-lerobot.md#lerobot) — Imitation-learning visuomotor policies (ACT, Diffusion Policy, LeRobot)
+- [LeRobot](../robotics-games-simulation/robot-vision-language-action-policies.md#lerobot) — Robot vision-language-action policies
+- [Letta](../agents-safety/memory-extraction-and-query-expansion.md#letta) — Memory extraction and query expansion
+- [LettuceDetect (ModernBERT base and large)](../agents-safety/judges-and-reward-models.md#lettucedetect-modernbert-base-and-large) — Judges and reward models
+- [LettuceDetect (ModernBERT, EuroBERT, mmBERT v2)](../agents-safety/hallucination-and-grounding-checks.md#lettucedetect-modernbert-eurobert-mmbert-v2) — Hallucination and grounding checks
+- [Levanti diacritics-to-transliteration and Yoruba diacritics models](../documents-text/transliteration-romanisation-and-diacritic-restoration.md#levanti-diacritics-to-transliteration-and-yoruba-diacritics-models) — Transliteration, romanisation and diacritic restoration
+- [Levenshtein (python-Levenshtein)](../documents-text/fuzzy-string-matching-and-text-clean-up-utilities.md#levenshtein-python-levenshtein) — Fuzzy string matching and text clean-up utilities
+- [Lexical features plus gradient boosting or n-gram models](../security-ops/dga-and-malicious-domain-detection.md#lexical-features-plus-gradient-boosting-or-n-gram-models) — DGA and malicious-domain detection
+- [Lexical URL features plus random forest or gradient boosting](../security-ops/phishing-url-detection.md#lexical-url-features-plus-random-forest-or-gradient-boosting) — Phishing URL detection
+- [Lexical, number and entity overlap checks](../agents-safety/hallucination-and-grounding-checks.md#lexical-number-and-entity-overlap-checks) — Hallucination and grounding checks
+- [Lexical-first retrieval (BM25 and trigram or ripgrep before vectors)](../retrieval-embeddings/hybrid-search-fusion.md#lexical-first-retrieval-bm25-and-trigram-or-ripgrep-before-vectors) — Hybrid search fusion
+- [LexLM (legal-roberta and legal-longformer)](../long-tail-domains/legal-text-models.md#lexlm-legal-roberta-and-legal-longformer) — Legal text models
+- [LexNLP](../long-tail-domains/legal-text-models.md#lexnlp) — Legal text models
+- [LexNLP](../mid-size-single-job-llms/legal-llms.md#lexnlp) — Legal LLMs
+- [LFM2 (350M, 700M, 1.2B)](../ecosystems-hubs-catalogs/lm-studio-catalog.md#lfm2-350m-700m-12b) — LM Studio catalog
+- [LFM2-1.2B-Tool and LFM2.5 (350M, 1.2B)](../agents-safety/tool-function-calling-small-llms.md#lfm2-12b-tool-and-lfm25-350m-12b) — Tool / function calling small LLMs
+- [LFM2-2.6B-Transcript](../documents-text/summarization.md#lfm2-26b-transcript) — Summarization
+- [LFM2-2.6B-Transcript](../how-people-use-them-app-level-categories/meeting-transcription-and-notes-apps-diarization-plus-asr-plus-summary.md#lfm2-26b-transcript) — Meeting transcription and notes apps (diarization plus ASR plus summary, including LFM2-Transcript-style models)
+- [LFM2-350M / LFM2-700M](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#lfm2-350m--lfm2-700m) — Tiny language models (100-600M)
+- [LFM2-350M-ENJP-MT](../documents-text/machine-translation.md#lfm2-350m-enjp-mt) — Machine translation
+- [LFM2-350M-ENJP-MT](../tiny-tinyml-on-device/on-device-translation.md#lfm2-350m-enjp-mt) — On-device translation
+- [LFM2-350M-Extract](../tiny-tinyml-on-device/task-distilled-specialist-small-lms-teacher-to-student-single-task-270.md#lfm2-350m-extract) — Task-distilled specialist small LMs (teacher-to-student single-task 270M-4B models)
+- [LFM2-350M-Extract](../tiny-tinyml-on-device/tiny-tool-callers.md#lfm2-350m-extract) — Tiny tool callers
+- [LFM2-350M-Extract and LFM2-1.2B-Extract](../agents-safety/memory-extraction-and-query-expansion.md#lfm2-350m-extract-and-lfm2-12b-extract) — Memory extraction and query expansion
+- [LFM2-350M-PII-Extract-JP](../documents-text/pii-detection-and-scrubbing.md#lfm2-350m-pii-extract-jp) — PII detection and scrubbing
+- [LFM2.5 230M / 350M and LFM2-1.2B-Tool](../tiny-tinyml-on-device/tiny-tool-callers.md#lfm25-230m--350m-and-lfm2-12b-tool) — Tiny tool callers
+- [LFM2.5 350M](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#lfm25-350m) — Background task models for chat apps
+- [LFM2.5 DSpark sidecars (1.2B, 2.6B, 8B-A1B, 24B-A2B)](../agents-safety/speculative-decoding-drafters.md#lfm25-dspark-sidecars-12b-26b-8b-a1b-24b-a2b) — Speculative-decoding drafters
+- [LFM2.5-1.2B-Instruct (and LFM2.5-350M / 230M)](../documents-text/summarization.md#lfm25-12b-instruct-and-lfm25-350m--230m) — Summarization
+- [LFM2.5-230M](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#lfm25-230m) — Tiny language models (100-600M)
+- [LFM2.5-230M OpenCode Title Generator](../documents-text/tiny-title-generation.md#lfm25-230m-opencode-title-generator) — Tiny title generation
+- [LFM2.5-230M-Chess](../classic-cv-audio-signal-search-engines-pre-deep-learning/human-like-game-engines.md#lfm25-230m-chess) — Human-like game engines
+- [LFM2.5-230M-Chess](../robotics-games-simulation/game-playing-and-npc-agents.md#lfm25-230m-chess) — Game-playing and NPC agents
+- [LFM2.5-24B-A2B (mixture of experts)](../agents-safety/tool-function-calling-small-llms.md#lfm25-24b-a2b-mixture-of-experts) — Tool / function calling small LLMs
+- [LFM2.5-24B-A2B-Uncensored (AtomicChat)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#lfm25-24b-a2b-uncensored-atomicchat) — Abliterated / uncensored builds
+- [LFM2.5-350M](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#lfm25-350m) — Tiny language models (100-600M)
+- [LFM2.5-350M ONNX](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#lfm25-350m-onnx) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
+- [LFM2.5-8B-A1B](../mid-size-single-job-llms/small-coding-agents.md#lfm25-8b-a1b) — Small coding agents
+- [LFM2.5-8B-A1B](../mid-size-single-job-llms/multilingual-small-chat.md#lfm25-8b-a1b) — Multilingual small chat
+- [LFM2.5-Audio-1.5B](../speech-audio/small-audio-llms-and-speech-to-speech.md#lfm25-audio-15b) — Small audio LLMs and speech-to-speech
+- [LFM2.5-ColBERT-350M](../retrieval-embeddings/late-interaction-retrieval-colbert.md#lfm25-colbert-350m) — Late-interaction retrieval (ColBERT)
+- [LFM2.5-ColBERT-350M](../tiny-tinyml-on-device/tiny-rerankers.md#lfm25-colbert-350m) — Tiny rerankers
+- [LFM2.5-Embedding-350M](../retrieval-embeddings/text-embeddings.md#lfm25-embedding-350m) — Text embeddings
+- [LFM2.5-Encoder (230M, 350M)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#lfm25-encoder-230m-350m) — Multiple-choice and fill-mask (BERT-era tasks)
+- [LFM2.5-Encoder-350M-Diffusion](../mid-size-single-job-llms/diffusion-language-models.md#lfm25-encoder-350m-diffusion) — Diffusion language models
+- [LFM2.5-Encoder-350M-PII-Detector](../documents-text/named-entity-and-relation-extraction.md#lfm25-encoder-350m-pii-detector) — Named-entity and relation extraction
+- [LFM2.5-Encoder-350M-PII-Detector](../documents-text/pii-detection-and-scrubbing.md#lfm25-encoder-350m-pii-detector) — PII detection and scrubbing
+- [LFM2.5-VL (450M, 1.6B, 3B)](../vision/small-vision-language-models-image-chat.md#lfm25-vl-450m-16b-3b) — Small vision-language models (image chat)
+- [LFM3 1.7B](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#lfm3-17b) — Background task models for chat apps
+- [LFM3 family (1.7B, VL-2B, Audio-2B, Omni-2B)](../ecosystems-hubs-catalogs/ollama-library.md#lfm3-family-17b-vl-2b-audio-2b-omni-2b) — Ollama library
+- [LFM3-1.7B meeting-protocol (Russian)](../documents-text/summarization.md#lfm3-17b-meeting-protocol-russian) — Summarization
+- [lfm3-1.7b-sweep-sft](../mid-size-single-job-llms/next-edit-prediction.md#lfm3-17b-sweep-sft) — Next-edit prediction
+- [LFM3-Audio-2B](../how-people-use-them-app-level-categories/meeting-transcription-and-notes-apps-diarization-plus-asr-plus-summary.md#lfm3-audio-2b) — Meeting transcription and notes apps (diarization plus ASR plus summary, including LFM2-Transcript-style models)
+- [LFM3-Audio-2B](../speech-audio/small-audio-llms-and-speech-to-speech.md#lfm3-audio-2b) — Small audio LLMs and speech-to-speech
+- [LFM3-Omni-2B](../speech-audio/small-omni-any-to-any-models-with-text-image-and-audio-in-and-speech-o.md#lfm3-omni-2b) — Small omni (any-to-any) models with text, image and audio in and speech out
+- [LFM3-Omni-2B](../vision/small-vision-language-models-image-chat.md#lfm3-omni-2b) — Small vision-language models (image chat)
+- [LFM3-VL-2B](../ecosystems-hubs-catalogs/lm-studio-catalog.md#lfm3-vl-2b) — LM Studio catalog
+- [LFM3-VL-2B](../vision/video-question-answering-small-video-llms.md#lfm3-vl-2b) — Video question answering (small video LLMs)
+- [LGM (Large Multi-View Gaussian Model)](../generation-image-3d-animation/text-to-3d.md#lgm-large-multi-view-gaussian-model) — Text-to-3D
+- [LGM and Wonder3D (earlier generation)](../vision/image-to-3d-single-object.md#lgm-and-wonder3d-earlier-generation) — Image-to-3D (single object)
+- [LGT-Net](../vision/room-layout-estimation.md#lgt-net) — Room layout estimation
+- [LHM and LHM++ (Large Animatable Human Model)](../generation-image-3d-animation/3d-gaussian-head-and-body-avatars.md#lhm-and-lhm-large-animatable-human-model) — 3D Gaussian head and body avatars
+- [LHRS-Bot (Nova)](../geospatial-earth-observation/remote-sensing-vision-language-models-geochat-earthdial-skysensegpt.md#lhrs-bot-nova) — Remote-sensing vision-language models (GeoChat, EarthDial, SkySenseGPT)
+- [libigl](../generation-image-3d-animation/mesh-repair-remeshing-and-retopology.md#libigl) — Mesh repair, remeshing and retopology
+- [libkeyfinder (KeyFinder)](../speech-audio/music-tagging-key-mood-and-genre-analysis.md#libkeyfinder-keyfinder) — Music tagging, key, mood and genre analysis
+- [LibKGE](../retrieval-embeddings/knowledge-graph-embeddings-and-link-prediction.md#libkge) — Knowledge-graph embeddings and link prediction
+- [LIBLINEAR](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#liblinear) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
+- [liblouis](../long-tail-domains/braille-ocr.md#liblouis) — Braille OCR
+- [liblouis](../long-tail-domains/braille-translation-liblouis-louis-rs.md#liblouis) — Braille translation (liblouis, louis-rs)
+- [libmagic / file(1)](../security-ops/file-type-identification.md#libmagic--file1) — File type identification
+- [libpointmatcher](../classic-cv-audio-signal-search-engines-pre-deep-learning/point-cloud-processing-and-registration-open3d-pcl-cloudcompare-pdal-k.md#libpointmatcher) — Point-cloud processing and registration (Open3D, PCL, CloudCompare, PDAL, KISS-ICP)
+- [libpostal](../documents-text/address-parsing-and-toponym-normalisation.md#libpostal) — Address parsing and toponym normalisation
+- [libpostal](../geospatial-earth-observation/geocoding-and-routing-non-ml-infrastructure.md#libpostal) — Geocoding and routing (non-ML infrastructure)
+- [libpostal](../time-series-tabular-classic-ml/record-linkage-and-entity-resolution-splink-dedupe-recordlinkage.md#libpostal) — Record linkage and entity resolution (Splink, dedupe, recordlinkage)
+- [libpostal](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#libpostal) — Classic NLP pipelines
+- [LibreChat titleModel](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#librechat-titlemodel) — Background task models for chat apps
+- [LibRecommender](../time-series-tabular-classic-ml/recommender-systems.md#librecommender) — Recommender systems
+- [LibreFace](../vision/facial-landmarks-blendshapes-expression-and-blink-detection.md#libreface) — Facial landmarks, blendshapes, expression and blink detection
+- [LibreLog](../security-ops/log-template-mining.md#librelog) — Log template mining
+- [LibrePhotos](../ecosystems-hubs-catalogs/self-hosted-suite-model-stores-immich-nextcloud-recognize-jellyfin-plu.md#librephotos) — Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)
+- [LibreSprite](../generation-image-3d-animation/sprite-animation.md#libresprite) — Sprite animation
+- [LibreTranslate](../documents-text/machine-translation.md#libretranslate) — Machine translation
+- [LibreTranslate](../tiny-tinyml-on-device/on-device-translation.md#libretranslate) — On-device translation
+- [LibreYOLO](../vision/object-detection.md#libreyolo) — Object detection
+- [librosa](../generation-video-music-sound/loops-and-samples.md#librosa) — Loops and samples
+- [librosa](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#librosa) — Music and audio embeddings / similarity
+- [librosa beat_track and tempo](../speech-audio/beat-tempo-and-downbeat-tracking.md#librosa-beat_track-and-tempo) — Beat, tempo and downbeat tracking
+- [libSGM](../vision/stereo-matching-and-disparity.md#libsgm) — Stereo matching and disparity
+- [libSGM (CUDA semi-global matching)](../vision/metric-depth-estimation.md#libsgm-cuda-semi-global-matching) — Metric depth estimation
+- [LIBSVM](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#libsvm) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
+- [libvips](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#libvips) — Classic feature detection and image processing (OpenCV)
+- [Licence lineage check by hand (base_model chain and NOTICE files)](../security-ops/model-provenance-licence-and-supply-chain-checks.md#licence-lineage-check-by-hand-base_model-chain-and-notice-files) — Model provenance, licence and supply-chain checks
+- [lichess-bot](../classic-cv-audio-signal-search-engines-pre-deep-learning/human-like-game-engines.md#lichess-bot) — Human-like game engines
+- [LichtFeld Studio](../vision/gaussian-splat-and-nerf-training-from-posed-photos.md#lichtfeld-studio) — Gaussian-splat and NeRF training from posed photos
+- [lidR](../geospatial-earth-observation/tree-crowns-and-aerial-wildlife-counting.md#lidr) — Tree crowns and aerial wildlife counting
+- [lidR](../geospatial-earth-observation/aerial-lidar-and-forest-point-cloud-segmentation-segmentanytree-forest.md#lidr) — Aerial LiDAR and forest point-cloud segmentation (SegmentAnyTree, ForestFormer3D, lasR)
+- [LIEF](../security-ops/malware-classification.md#lief) — Malware classification
+- [lifelines](../time-series-tabular-classic-ml/predictive-maintenance-and-remaining-useful-life-estimation.md#lifelines) — Predictive maintenance and remaining-useful-life estimation
+- [lifelines](../time-series-tabular-classic-ml/survival-analysis-and-time-to-event-models-lifelines-scikit-survival.md#lifelines) — Survival analysis and time-to-event models (lifelines, scikit-survival)
+- [LigandMPNN](../science-bio-medical/protein-and-biomolecular-design.md#ligandmpnn) — Protein and biomolecular design
+- [LigandMPNN](../science-bio-medical/protein-language-models.md#ligandmpnn) — Protein language models
+- [light-curve (feature extraction package)](../science-bio-medical/astronomy-source-detection-and-light-curve-classification.md#light-curve-feature-extraction-package) — Astronomy source detection and light-curve classification
+- [Light-R1-14B-DS](../mid-size-single-job-llms/small-math-reasoners.md#light-r1-14b-ds) — Small math reasoners
+- [light-weight-face-anti-spoofing](../security-ops/face-liveness-anti-spoofing.md#light-weight-face-anti-spoofing) — Face liveness / anti-spoofing
+- [LightAutoML](../time-series-tabular-classic-ml/automl.md#lightautoml) — AutoML
+- [LightFM](../time-series-tabular-classic-ml/recommender-systems.md#lightfm) — Recommender systems
+- [LightGBM](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#lightgbm) — Gradient-boosted trees for tables
+- [LightGBM (lambdarank and rank_xendcg)](../retrieval-embeddings/learning-to-rank-and-personalised-reranking.md#lightgbm-lambdarank-and-rank_xendcg) — Learning-to-rank and personalised reranking
+- [LightGlue](../vision/visual-relocalisation-and-relative-camera-pose.md#lightglue) — Visual relocalisation and relative camera pose
+- [LightGlue](../vision/feature-matching.md#lightglue) — Feature matching
+- [Lighthouse](../vision/video-moment-retrieval-and-highlight-detection.md#lighthouse) — Video moment retrieval and highlight detection
+- [Lightkurve](../science-bio-medical/astronomy-source-detection-and-light-curve-classification.md#lightkurve) — Astronomy source detection and light-curve classification
+- [LightLog](../security-ops/log-anomaly-detection.md#lightlog) — Log anomaly detection
+- [Lightly (LightlyTrain library)](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#lightly-lightlytrain-library) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
+- [Lightly Train (distillation pretraining)](../vision/auto-labelling-and-teacher-student-distillation-pipelines-sam-3-ground.md#lightly-train-distillation-pretraining) — Auto-labelling and teacher-student distillation pipelines (SAM 3, Grounding DINO, autodistill to a tiny closed-set model)
+- [LightNav-0](../robotics-games-simulation/robot-vision-language-action-policies.md#lightnav-0) — Robot vision-language-action policies
+- [LightNav-0.5](../robotics-games-simulation/robot-vision-language-action-policies.md#lightnav-05) — Robot vision-language-action policies
+- [Lightning Pose](../long-tail-domains/pet-breed-and-animal-pose.md#lightning-pose) — Pet breed and animal pose
+- [Lightning Pose](../science-bio-medical/lab-animal-pose-and-behaviour-tracking.md#lightning-pose) — Lab animal pose and behaviour tracking
+- [LightOnOCR historic German handwriting fine-tune](../documents-text/handwriting-recognition.md#lightonocr-historic-german-handwriting-fine-tune) — Handwriting recognition
+- [LightOnOCR-2 1B](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#lightonocr-2-1b) — Document-management AI (paperless pipelines)
+- [LightOnOCR-2-1B](../documents-text/document-ocr-and-parsing-small-vlms.md#lightonocr-2-1b) — Document OCR and parsing (small VLMs)
+- [LightOnOCR-3](../documents-text/document-ocr-and-parsing-small-vlms.md#lightonocr-3) — Document OCR and parsing (small VLMs)
+- [LightX2V Wan2.2 distill LoRAs and engine](../generation-video-music-sound/stylised-distilled-fast-animation.md#lightx2v-wan22-distill-loras-and-engine) — Stylised / distilled fast animation
+- [LightZero](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#lightzero) — Reinforcement learning (agents that learn by trial and error)
+- [LILAC](../security-ops/log-template-mining.md#lilac) — Log template mining
+- [LiliPixel V1 190M](../generation-image-3d-animation/tiny-trainable-text-to-image.md#lilipixel-v1-190m) — Tiny / trainable text-to-image
+- [LiliPixel-V1-190M](../generation-image-3d-animation/pixel-art-and-sprites.md#lilipixel-v1-190m) — Pixel art and sprites
+- [Lily-Cybersecurity-7B and ZySec-7B](../security-ops/soc-alert-triage.md#lily-cybersecurity-7b-and-zysec-7b) — SOC alert triage
+- [Lily-Cybersecurity-7B-v0.2](../security-ops/security-domain-and-offensive-security-llms.md#lily-cybersecurity-7b-v02) — Security-domain and offensive-security LLMs
+- [LimboAI](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#limboai) — Pathfinding and classic game AI
+- [LIME](../time-series-tabular-classic-ml/model-explanation-and-interpretable-models-shap-ebm-imodels-pygam.md#lime) — Model explanation and interpretable models (SHAP, EBM, imodels, pyGAM)
+- [LimiX (2M, 16M)](../time-series-tabular-classic-ml/tabular-foundation-models.md#limix-2m-16m) — Tabular foundation models
+- [LIMU-BERT (and LIMU-BERT-X)](../tiny-tinyml-on-device/human-activity-recognition-imu.md#limu-bert-and-limu-bert-x) — Human activity recognition (IMU)
+- [Lindera](../documents-text/morphological-analysers-and-language-specific-tokenisers.md#lindera) — Morphological analysers and language-specific tokenisers
+- [Linear or logistic head on frozen embeddings (scikit-learn)](../vision/image-classification.md#linear-or-logistic-head-on-frozen-embeddings-scikit-learn) — Image classification
+- [linearmodels](../time-series-tabular-classic-ml/treatment-effects-and-quasi-experiments-grf-matchit-causalimpact-synth.md#linearmodels) — Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)
+- [LineVul](../security-ops/source-code-vulnerability-detection.md#linevul) — Source-code vulnerability detection
+- [linfa](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#linfa) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
+- [LiNGAM (lingam)](../time-series-tabular-classic-ml/causal-inference-and-uplift-modelling-econml-dowhy-causalml.md#lingam-lingam) — Causal inference and uplift modelling (EconML, DoWhy, CausalML)
+- [Lingarr](../long-tail-domains/subtitle-translation-and-matching.md#lingarr) — Subtitle translation and matching
+- [LingBot-Depth](../vision/metric-depth-estimation.md#lingbot-depth) — Metric depth estimation
+- [LingBot-Map](../vision/multi-view-3d-reconstruction.md#lingbot-map) — Multi-view 3D reconstruction
+- [LingBot-Map 2.0 (base streaming)](../vision/multi-view-3d-reconstruction.md#lingbot-map-20-base-streaming) — Multi-view 3D reconstruction
+- [LingBot-VLA v2](../robotics-games-simulation/robot-vision-language-action-policies.md#lingbot-vla-v2) — Robot vision-language-action policies
+- [LingBot-World V2 (1.3B causal-fast)](../robotics-games-simulation/world-models-and-interactive-video.md#lingbot-world-v2-13b-causal-fast) — World models and interactive video
+- [LingMess coref](../documents-text/coreference-resolution.md#lingmess-coref) — Coreference resolution
+- [Lingshu-32B (Q4_K_M + mmproj)](../science-bio-medical/medical-imaging-zero-shot.md#lingshu-32b-q4_k_m--mmproj) — Medical imaging zero-shot
+- [Lingshu-32B (Q4_K_M)](../mid-size-single-job-llms/medical-llms.md#lingshu-32b-q4_k_m) — Medical LLMs
+- [Lingshu-7B](../science-bio-medical/medical-imaging-zero-shot.md#lingshu-7b) — Medical imaging zero-shot
+- [Lingshu-7B (and 32B)](../mid-size-single-job-llms/medical-llms.md#lingshu-7b-and-32b) — Medical LLMs
+- [Lingua (lingua-py)](../documents-text/code-switching-and-token-level-language-identification.md#lingua-lingua-py) — Code-switching and token-level language identification
+- [Lingua (lingua-py, lingua-rs)](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#lingua-lingua-py-lingua-rs) — Classic NLP pipelines
+- [Lingua (lingua-py, lingua-rs, lingua-go)](../documents-text/language-identification.md#lingua-lingua-py-lingua-rs-lingua-go) — Language identification
+- [linkding](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#linkding) — Bookmark and note auto-tagging
+- [Linkwarden local AI tagging](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#linkwarden-local-ai-tagging) — Bookmark and note auto-tagging
+- [LinUCB, Thompson sampling and epsilon-greedy (bandit policies)](../time-series-tabular-classic-ml/contextual-bandits-and-online-learning-vowpal-wabbit-river.md#linucb-thompson-sampling-and-epsilon-greedy-bandit-policies) — Contextual bandits and online learning (Vowpal Wabbit, River)
+- [Linux 802.11n CSI Tool](../tiny-tinyml-on-device/wi-fi-csi-and-radio-sensing-presence-breathing-falls-claims-weakly-val.md#linux-80211n-csi-tool) — Wi-Fi CSI and radio sensing (presence, breathing, falls; claims weakly validated)
+- [Linux Voice Assistant (OHF-Voice)](../ecosystems-hubs-catalogs/home-assistant-add-ons-and-hacs.md#linux-voice-assistant-ohf-voice) — Home Assistant add-ons and HACS
+- [LIO-SAM](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#lio-sam) — SLAM (live mapping and localisation)
+- [LIO-SAM](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#lio-sam) — Kalman filters and state estimation
+- [Lip2Wav](../speech-audio/lip-reading.md#lip2wav) — Lip reading
+- [LipNet (Keras)](../speech-audio/lip-reading.md#lipnet-keras) — Lip reading
+- [Liquid AI d1 (omni-600M, 2B, 3B)](../agents-safety/decision-pick-one-of-n-encoders.md#liquid-ai-d1-omni-600m-2b-3b) — Decision / pick-one-of-N encoders
+- [liquid-dsp](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-dsp-filtering-and-spectral-analysis-scipy-signal-wavelets-filt.md#liquid-dsp) — Classic DSP filtering and spectral analysis (SciPy signal, wavelets, filter design)
+- [LISA](../vision/reasoning-and-referring-segmentation-llm-driven-masks-lisa-style-model.md#lisa) — Reasoning and referring segmentation (LLM-driven masks: LISA-style models)
+- [LISA (reasoning segmentation)](../vision/promptable-segmentation-cut-out-by-click-or-text.md#lisa-reasoning-segmentation) — Promptable segmentation (cut out by click or text)
+- [Lite-Whisper](../speech-audio/speech-to-text-offline-transcription.md#lite-whisper) — Speech-to-text (offline transcription)
+- [LiteLLM proxy](../runtimes-tooling-serving/model-swap-and-routing-proxies-for-local-servers-llama-swap-llama-cpp-.md#litellm-proxy) — Model-swap and routing proxies for local servers (llama-swap, llama.cpp router mode)
+- [LiteRT (TensorFlow Lite successor)](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#litert-tensorflow-lite-successor) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
+- [LiteRT (TensorFlow Lite successor)](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#litert-tensorflow-lite-successor) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
+- [LiteRT converter and quantisation tooling](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#litert-converter-and-quantisation-tooling) — Microcontroller model compilers and quantisers
+- [LiteRT-LM](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#litert-lm) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
+- [LiteRT-LM](../runtimes-tooling-serving/mobile-and-edge-llm-runtimes-with-npu-delegates-litert-lm-executorch-m.md#litert-lm) — Mobile and edge LLM runtimes with NPU delegates (LiteRT-LM, ExecuTorch, MLC, Cactus)
+- [LiteRT-LM](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#litert-lm) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
+- [LitGPT](../tiny-tinyml-on-device/from-scratch-small-lm-training-recipes-nanochat-nanogpt-llama2-c-smoll.md#litgpt) — From-scratch small LM training recipes (nanochat, nanoGPT, llama2.c, SmolLM recipes)
+- [LittleLamb 0.3B Tool-Calling](../agents-safety/tool-function-calling-small-llms.md#littlelamb-03b-tool-calling) — Tool / function calling small LLMs
+- [Live2D Cubism Editor and SDK](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#live2d-cubism-editor-and-sdk) — 2D puppet rigging (Live2D-style)
+- [LiveChess2FEN](../robotics-games-simulation/board-photo-to-position-fen.md#livechess2fen) — Board photo to position (FEN)
+- [LiveKit Agents](../speech-audio/voice-agent-frameworks-and-pipeline-orchestration.md#livekit-agents) — Voice agent frameworks and pipeline orchestration
+- [LiveKit Agents](../speech-audio/small-audio-llms-and-speech-to-speech.md#livekit-agents) — Small audio LLMs and speech-to-speech
+- [LiveKit turn-detector](../speech-audio/end-of-turn-turn-taking-detection.md#livekit-turn-detector) — End-of-turn (turn-taking) detection
+- [livekit-wakeword](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#livekit-wakeword) — Keyword spotting on microcontrollers
+- [LivePortrait](../generation-image-3d-animation/portrait-animation.md#liveportrait) — Portrait animation
+- [LivePortrait](../generation-video-music-sound/talking-head-video.md#liveportrait) — Talking-head video
+- [LiveTalking](../generation-video-music-sound/lip-sync.md#livetalking) — Lip-sync
+- [LiveTalking](../generation-video-music-sound/talking-head-video.md#livetalking) — Talking-head video
+- [LLaDA-8B Core ML port (mlboydaisuke)](../mid-size-single-job-llms/diffusion-language-models.md#llada-8b-core-ml-port-mlboydaisuke) — Diffusion language models
+- [LLaDA-8B-Instruct](../mid-size-single-job-llms/diffusion-language-models.md#llada-8b-instruct) — Diffusion language models
+- [LLaDA-Image](../generation-image-3d-animation/text-to-image-general.md#llada-image) — Text-to-image (general)
+- [LLaDA-MoE-7B-A1B-Instruct](../mid-size-single-job-llms/diffusion-language-models.md#llada-moe-7b-a1b-instruct) — Diffusion language models
+- [LLaDA2.1-mini (and 2.0-mini)](../mid-size-single-job-llms/diffusion-language-models.md#llada21-mini-and-20-mini) — Diffusion language models
+- [Llama (llama.app) desktop app](../ecosystems-hubs-catalogs/hugging-face-hub.md#llama-llamaapp-desktop-app) — Hugging Face Hub
+- [Llama 3.1 Nemotron Safety Guard 8B v3](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#llama-31-nemotron-safety-guard-8b-v3) — Tiny jailbreak / guard classifiers
+- [Llama 3.2 (1B, 3B instruct)](../documents-text/summarization.md#llama-32-1b-3b-instruct) — Summarization
+- [Llama 3.2 1B Instruct](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#llama-32-1b-instruct) — Background task models for chat apps
+- [Llama 3.2 1B Instruct](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#llama-32-1b-instruct) — Tiny language models (100-600M)
+- [Llama 3.2 Vision 11B](../vision/small-vision-language-models-image-chat.md#llama-32-vision-11b) — Small vision-language models (image chat)
+- [Llama Guard 3 (1B and 8B)](../agents-safety/safety-and-content-moderation-guards.md#llama-guard-3-1b-and-8b) — Safety and content-moderation guards
+- [Llama Guard 3 11B Vision](../vision/image-safety-moderation-beyond-nudity.md#llama-guard-3-11b-vision) — Image safety moderation beyond nudity
+- [Llama Guard 3 1B](../long-tail-domains/kids-safe-text-filtering.md#llama-guard-3-1b) — Kids-safe text filtering
+- [Llama Guard 3 1B (and INT4)](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#llama-guard-3-1b-and-int4) — Tiny jailbreak / guard classifiers
+- [Llama Guard 3 1B and ShieldGemma 2B](../documents-text/toxicity-and-profanity-detection.md#llama-guard-3-1b-and-shieldgemma-2b) — Toxicity and profanity detection
+- [Llama Guard 3 8B](../long-tail-domains/kids-safe-text-filtering.md#llama-guard-3-8b) — Kids-safe text filtering
+- [Llama Guard 4 (12B)](../agents-safety/safety-and-content-moderation-guards.md#llama-guard-4-12b) — Safety and content-moderation guards
+- [Llama Guard 4 12B](../long-tail-domains/kids-safe-text-filtering.md#llama-guard-4-12b) — Kids-safe text filtering
+- [Llama Guard 4 12B](../vision/image-safety-moderation-beyond-nudity.md#llama-guard-4-12b) — Image safety moderation beyond nudity
+- [Llama Guard 4 12B](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#llama-guard-4-12b) — Tiny jailbreak / guard classifiers
+- [Llama Guard 4 12B (bf16)](../long-tail-domains/kids-safe-text-filtering.md#llama-guard-4-12b-bf16) — Kids-safe text filtering
+- [Llama Prompt Guard 2 (22M / 86M)](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#llama-prompt-guard-2-22m--86m) — Tiny jailbreak / guard classifiers
+- [Llama Prompt Guard 2 (22M)](../agents-safety/prompt-injection-detection.md#llama-prompt-guard-2-22m) — Prompt-injection detection
+- [Llama Prompt Guard 2 (86M)](../agents-safety/prompt-injection-detection.md#llama-prompt-guard-2-86m) — Prompt-injection detection
+- [Llama-3-Groq-8B-Tool-Use, Gorilla OpenFunctions v2 and NexusRaven V2 (legacy)](../agents-safety/tool-function-calling-small-llms.md#llama-3-groq-8b-tool-use-gorilla-openfunctions-v2-and-nexusraven-v2-legacy) — Tool / function calling small LLMs
+- [llama-3-sqlcoder-8b](../documents-text/table-question-answering-legacy.md#llama-3-sqlcoder-8b) — Table question answering (legacy)
+- [llama-3.1-8b-ocr-correction](../documents-text/ocr-quality-estimation-and-post-correction.md#llama-31-8b-ocr-correction) — OCR quality estimation and post-correction
+- [Llama-3.1-Nemotron-8B-UltraLong (1M / 2M / 4M)](../mid-size-single-job-llms/long-context-specialists.md#llama-31-nemotron-8b-ultralong-1m--2m--4m) — Long-context specialists
+- [Llama-3.1-Nemotron-Safety-Guard-8B v3 and NemoGuard 8B (content safety, topic control)](../agents-safety/safety-and-content-moderation-guards.md#llama-31-nemotron-safety-guard-8b-v3-and-nemoguard-8b-content-safety-topic-control) — Safety and content-moderation guards
+- [Llama-3.2-Taiwan-Legal-3B-Instruct](../mid-size-single-job-llms/legal-llms.md#llama-32-taiwan-legal-3b-instruct) — Legal LLMs
+- [Llama-AVSR](../speech-audio/lip-reading.md#llama-avsr) — Lip reading
+- [llama-cpp-python](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#llama-cpp-python) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
+- [llama-embed-nemotron-8b](../retrieval-embeddings/text-embeddings.md#llama-embed-nemotron-8b) — Text embeddings
+- [Llama-Guard-4-12B (bf16)](../agents-safety/safety-and-content-moderation-guards.md#llama-guard-4-12b-bf16) — Safety and content-moderation guards
+- [llama-guard3](../ecosystems-hubs-catalogs/ollama-library.md#llama-guard3) — Ollama library
+- [Llama-Karmx-Indic-Embedding-bge-m3](../retrieval-embeddings/language-specific-retrieval-models.md#llama-karmx-indic-embedding-bge-m3) — Language-specific retrieval models
+- [LLaMA-Mesh (GGUF builds)](../generation-image-3d-animation/text-to-3d.md#llama-mesh-gguf-builds) — Text-to-3D
+- [llama-midi (dx2102)](../generation-video-music-sound/text-to-midi-and-symbolic-music.md#llama-midi-dx2102) — Text-to-MIDI and symbolic music
+- [llama-nemotron-rerank-1b-v2](../tiny-tinyml-on-device/tiny-rerankers.md#llama-nemotron-rerank-1b-v2) — Tiny rerankers
+- [LLaMA-Omni (Llama-3.1-8B-Omni, bf16)](../speech-audio/small-audio-llms-and-speech-to-speech.md#llama-omni-llama-31-8b-omni-bf16) — Small audio LLMs and speech-to-speech
+- [LLaMA-Omni / LLaMA-Omni2](../speech-audio/small-audio-llms-and-speech-to-speech.md#llama-omni--llama-omni2) — Small audio LLMs and speech-to-speech
+- [Llama-Primus-Merged](../security-ops/security-domain-and-offensive-security-llms.md#llama-primus-merged) — Security-domain and offensive-security LLMs
+- [Llama-Primus-Merged](../security-ops/soc-alert-triage.md#llama-primus-merged) — SOC alert triage
+- [llama-swap](../runtimes-tooling-serving/model-swap-and-routing-proxies-for-local-servers-llama-swap-llama-cpp-.md#llama-swap) — Model-swap and routing proxies for local servers (llama-swap, llama.cpp router mode)
+- [Llama-Unreal (UELlama)](../robotics-games-simulation/game-engine-llm-plugins-nobodywho-llmunity-godot-llm.md#llama-unreal-uellama) — Game-engine LLM plugins (NobodyWho, LLMUnity, godot-llm)
+- [llama.cpp (libmtmd multimodal)](../vision/small-vision-language-models-image-chat.md#llamacpp-libmtmd-multimodal) — Small vision-language models (image chat)
+- [llama.cpp /v1/rerank endpoint](../retrieval-embeddings/rerankers.md#llamacpp-v1rerank-endpoint) — Rerankers
+- [llama.cpp and the GGUF format](../ecosystems-hubs-catalogs/hugging-face-hub.md#llamacpp-and-the-gguf-format) — Hugging Face Hub
+- [llama.cpp control vectors (cvector-generator and --control-vector)](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#llamacpp-control-vectors-cvector-generator-and---control-vector) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
+- [llama.cpp embeddings and reranking endpoints](../runtimes-tooling-serving/embedding-and-reranker-serving-runtimes-tei-fastembed-llama-cpp-rerank.md#llamacpp-embeddings-and-reranking-endpoints) — Embedding and reranker serving runtimes (TEI, FastEmbed, llama.cpp rerank)
+- [llama.cpp GBNF grammars and JSON-schema mode](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#llamacpp-gbnf-grammars-and-json-schema-mode) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
+- [llama.cpp grammar-constrained output (GBNF)](../vision/visual-yes-no-verification-and-decision-models-cropped-detection-check.md#llamacpp-grammar-constrained-output-gbnf) — Visual yes/no verification and decision models (cropped-detection checks, false-alarm filtering, typed answers over image state)
+- [llama.cpp grammars and JSON-schema mode](../documents-text/schema-driven-structured-information-extraction.md#llamacpp-grammars-and-json-schema-mode) — Schema-driven structured information extraction
+- [llama.cpp KV-cache quantisation (cache-type-k / cache-type-v)](../runtimes-tooling-serving/kv-cache-compression-and-long-context-efficiency-kvpress-snapkv-stream.md#llamacpp-kv-cache-quantisation-cache-type-k--cache-type-v) — KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)
+- [llama.cpp long-context controls (YaRN, KV-cache quantisation, flash attention)](../mid-size-single-job-llms/long-context-specialists.md#llamacpp-long-context-controls-yarn-kv-cache-quantisation-flash-attention) — Long-context specialists
+- [llama.cpp LoRA adapters (llama-server hot-swap)](../agents-safety/lora-adapter-multiplexing-one-small-base-model-many-specialist-adapter.md#llamacpp-lora-adapters-llama-server-hot-swap) — LoRA adapter multiplexing (one small base model, many specialist adapters)
+- [llama.cpp multimodal (libmtmd, llama-server, llama-mtmd-cli)](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#llamacpp-multimodal-libmtmd-llama-server-llama-mtmd-cli) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
+- [llama.cpp ngram-cache and llama-lookup (static ngram cache)](../how-people-use-them-app-level-categories/model-free-speculative-decoding-n-gram-drafting.md#llamacpp-ngram-cache-and-llama-lookup-static-ngram-cache) — Model-free speculative decoding (n-gram drafting)
+- [llama.cpp ngram-map-k and ngram-map-k4v](../how-people-use-them-app-level-categories/model-free-speculative-decoding-n-gram-drafting.md#llamacpp-ngram-map-k-and-ngram-map-k4v) — Model-free speculative decoding (n-gram drafting)
+- [llama.cpp ngram-mod](../how-people-use-them-app-level-categories/model-free-speculative-decoding-n-gram-drafting.md#llamacpp-ngram-mod) — Model-free speculative decoding (n-gram drafting)
+- [llama.cpp ngram-simple](../how-people-use-them-app-level-categories/model-free-speculative-decoding-n-gram-drafting.md#llamacpp-ngram-simple) — Model-free speculative decoding (n-gram drafting)
+- [llama.cpp router mode (llama-server)](../runtimes-tooling-serving/model-swap-and-routing-proxies-for-local-servers-llama-swap-llama-cpp-.md#llamacpp-router-mode-llama-server) — Model-swap and routing proxies for local servers (llama-swap, llama.cpp router mode)
+- [llama.cpp server tool-call parsing (--jinja and the peg-native parser)](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#llamacpp-server-tool-call-parsing---jinja-and-the-peg-native-parser) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
+- [llama.cpp speculative decoding (drafter consumer)](../runtimes-tooling-serving/speculative-decoding-drafter-training-toolkits-vllm-speculators-specfo.md#llamacpp-speculative-decoding-drafter-consumer) — Speculative-decoding drafter training toolkits (vLLM speculators, SpecForge, AngelSlim)
+- [llama.cpp speculative decoding (llama-server --spec-type)](../agents-safety/speculative-decoding-drafters.md#llamacpp-speculative-decoding-llama-server---spec-type) — Speculative-decoding drafters
+- [llama.cpp-omni](../speech-audio/small-omni-any-to-any-models-with-text-image-and-audio-in-and-speech-o.md#llamacpp-omni) — Small omni (any-to-any) models with text, image and audio in and speech out
+- [llama.vim](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#llamavim) — Fill-in-the-middle code completion
+- [llama.vscode](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#llamavscode) — Fill-in-the-middle code completion
+- [llama2.c](../tiny-tinyml-on-device/from-scratch-small-lm-training-recipes-nanochat-nanogpt-llama2-c-smoll.md#llama2c) — From-scratch small LM training recipes (nanochat, nanoGPT, llama2.c, SmolLM recipes)
+- [llama2.c tinyllamas (stories260K, 15M, 42M, 110M)](../tiny-tinyml-on-device/pico-story-models-10m.md#llama2c-tinyllamas-stories260k-15m-42m-110m) — Pico story models (<10M)
+- [Llama3-8B-1.58-100B-tokens](../tiny-tinyml-on-device/1-bit-ternary-llms.md#llama3-8b-158-100b-tokens) — 1-bit / ternary LLMs
+- [Llama3-Med42-8B](../mid-size-single-job-llms/medical-llms.md#llama3-med42-8b) — Medical LLMs
+- [Llama3-OpenBioLLM-8B](../mid-size-single-job-llms/medical-llms.md#llama3-openbiollm-8b) — Medical LLMs
+- [llamafile](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#llamafile) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
+- [LlamaFirewall](../agents-safety/prompt-injection-detection.md#llamafirewall) — Prompt-injection detection
+- [LlamaFirewall](../agents-safety/agent-defence-frameworks.md#llamafirewall) — Agent defence frameworks
+- [LlamaFirewall](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#llamafirewall) — Tiny jailbreak / guard classifiers
+- [LlamaFirewall AlignmentCheck](../agents-safety/agent-action-monitors-and-trajectory-critics-llamafirewall-alignmentch.md#llamafirewall-alignmentcheck) — Agent action monitors and trajectory critics (LlamaFirewall AlignmentCheck, OpenHands critic, AgentDoG)
+- [LlamaGen](../generation-image-3d-animation/unconditional-class-conditional-image-generation.md#llamagen) — Unconditional / class-conditional image generation
+- [LlamaIndex SemanticSplitterNodeParser](../documents-text/semantic-chunking-for-search.md#llamaindex-semanticsplitternodeparser) — Semantic chunking for search
+- [LLamaSharp](../robotics-games-simulation/game-engine-llm-plugins-nobodywho-llmunity-godot-llm.md#llamasharp) — Game-engine LLM plugins (NobodyWho, LLMUnity, godot-llm)
+- [LLAMATOR](../agents-safety/llm-red-teaming-scanners-and-guard-evaluation-harnesses-garak-pyrit-pr.md#llamator) — LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)
+- [LLaMEA](../time-series-tabular-classic-ml/llm-driven-program-and-algorithm-evolution-openevolve-shinkaevolve-lla.md#llamea) — LLM-driven program and algorithm evolution (OpenEvolve, ShinkaEvolve, LLaMEA)
+- [LLaMEA and OpenELM](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#llamea-and-openelm) — Evolutionary and black-box optimisation
+- [Llasa-8B (bf16)](../speech-audio/voice-cloning-and-expressive-speech.md#llasa-8b-bf16) — Voice cloning and expressive speech
+- [LlaSMol-Mistral-7B](../mid-size-single-job-llms/chemistry-llms.md#llasmol-mistral-7b) — Chemistry LLMs
+- [LLaVA 1.5 and LLaVA-NeXT](../vision/small-vision-language-models-image-chat.md#llava-15-and-llava-next) — Small vision-language models (image chat)
+- [LLaVA-OneVision 0.5B and 1.5 (8B)](../vision/small-vision-language-models-image-chat.md#llava-onevision-05b-and-15-8b) — Small vision-language models (image chat)
+- [LLaVA-OneVision-1.5 (4B / 8B)](../vision/video-question-answering-small-video-llms.md#llava-onevision-15-4b--8b) — Video question answering (small video LLMs)
+- [LLaVA-Video / LLaVA-NeXT-Video (7B)](../vision/video-question-answering-small-video-llms.md#llava-video--llava-next-video-7b) — Video question answering (small video LLMs)
+- [LlavaGuard v1.2 (0.5B / 7B)](../vision/nsfw-image-detection.md#llavaguard-v12-05b--7b) — NSFW image detection
+- [LlavaGuard v1.2 0.5B](../vision/image-safety-moderation-beyond-nudity.md#llavaguard-v12-05b) — Image safety moderation beyond nudity
+- [LlavaGuard v1.2 7B (OV)](../vision/image-safety-moderation-beyond-nudity.md#llavaguard-v12-7b-ov) — Image safety moderation beyond nudity
+- [lleaves](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#lleaves) — Gradient-boosted trees for tables
+- [llguidance (LLGuidance)](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#llguidance-llguidance) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
+- [LLM for Unity (LLMUnity)](../robotics-games-simulation/game-engine-llm-plugins-nobodywho-llmunity-godot-llm.md#llm-for-unity-llmunity) — Game-engine LLM plugins (NobodyWho, LLMUnity, godot-llm)
+- [LLM for Unity (LLMUnity)](../robotics-games-simulation/npc-dialogue-fine-tunes.md#llm-for-unity-llmunity) — NPC dialogue fine-tunes
+- [LLM Guard](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#llm-guard) — Tiny jailbreak / guard classifiers
+- [LLM Guard (ProtectAI)](../agents-safety/prompt-injection-detection.md#llm-guard-protectai) — Prompt-injection detection
+- [LLM Guard Anonymize scanner](../documents-text/pii-detection-and-scrubbing.md#llm-guard-anonymize-scanner) — PII detection and scrubbing
+- [LLM text encoders for new image models (Qwen3-4B / Qwen3-VL, SmolLM3-3B)](../generation-image-3d-animation/prompt-enhancers-and-text-encoder-llms-for-image-and-video-generators.md#llm-text-encoders-for-new-image-models-qwen3-4b--qwen3-vl-smollm3-3b) — Prompt enhancers and text-encoder LLMs for image and video generators
+- [LLM Vision](../ecosystems-hubs-catalogs/home-assistant-add-ons-and-hacs.md#llm-vision) — Home Assistant add-ons and HACS
+- [LLM Vision (Home Assistant)](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#llm-vision-home-assistant) — NVR / camera AI descriptions
+- [LLM Vision (Home Assistant)](../vision/visual-yes-no-verification-and-decision-models-cropped-detection-check.md#llm-vision-home-assistant) — Visual yes/no verification and decision models (cropped-detection checks, false-alarm filtering, typed answers over image state)
+- [LLM writes pandas or SQL, you execute it (method)](../documents-text/table-question-answering-legacy.md#llm-writes-pandas-or-sql-you-execute-it-method) — Table question answering (legacy)
+- [llm-abliteration (norm-preserving)](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#llm-abliteration-norm-preserving) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
+- [LLM-Blender (PairRanker and GenFuser)](../agents-safety/ensembles-voting-and-mixture-of-agents-with-small-models.md#llm-blender-pairranker-and-genfuser) — Ensembles, voting and mixture-of-agents with small models
+- [llm-compressor](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#llm-compressor) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
+- [llm.c](../tiny-tinyml-on-device/from-scratch-small-lm-training-recipes-nanochat-nanogpt-llama2-c-smoll.md#llmc) — From-scratch small LM training recipes (nanochat, nanoGPT, llama2.c, SmolLM recipes)
+- [LLM4Decompile-22B-v2](../security-ops/neural-decompilation.md#llm4decompile-22b-v2) — Neural decompilation
+- [LLM4Decompile-33B (Q4_K_M)](../security-ops/neural-decompilation.md#llm4decompile-33b-q4_k_m) — Neural decompilation
+- [LLM4Decompile-End v1.5 and v1.6](../security-ops/neural-decompilation.md#llm4decompile-end-v15-and-v16) — Neural decompilation
+- [LLM4Decompile-Ref v2 (1.3B, 6.7B, 9B)](../security-ops/neural-decompilation.md#llm4decompile-ref-v2-13b-67b-9b) — Neural decompilation
+- [llm_multiagent_debate and LLM-Agora](../agents-safety/ensembles-voting-and-mixture-of-agents-with-small-models.md#llm_multiagent_debate-and-llm-agora) — Ensembles, voting and mixture-of-agents with small models
+- [LLMDet](../vision/open-vocabulary-detection.md#llmdet) — Open-vocabulary detection
+- [llmfit](../ecosystems-hubs-catalogs/self-hosted-model-servers-with-built-in-galleries.md#llmfit) — Self-hosted model servers with built-in galleries
+- [llmfit](../runtimes-tooling-serving/hardware-fit-and-memory-estimators-hf-mem-llmfit-hub-hardware-panel.md#llmfit) — Hardware-fit and memory estimators (hf-mem, llmfit, Hub hardware panel)
+- [LLMLean](../mid-size-single-job-llms/theorem-proving-lean-4.md#llmlean) — Theorem proving (Lean 4)
+- [LLMLean-Optimize-9B](../mid-size-single-job-llms/theorem-proving-lean-4.md#llmlean-optimize-9b) — Theorem proving (Lean 4)
+- [LLMLingua (original) and LongLLMLingua](../documents-text/prompt-compression-and-context-pruning.md#llmlingua-original-and-longllmlingua) — Prompt compression and context pruning
+- [LLMLingua-2](../documents-text/prompt-compression-and-context-pruning.md#llmlingua-2) — Prompt compression and context pruning
+- [LLMLingua-2](../how-people-use-them-app-level-categories/helper-model-slots-for-local-agents-vision-compression-web-extract-app.md#llmlingua-2) — Helper model slots for local agents (vision, compression, web extract, approval, delegation, titles, MCP routing, goal judge, memory flush)
+- [llmlingua-2-js](../documents-text/prompt-compression-and-context-pruning.md#llmlingua-2-js) — Prompt compression and context pruning
+- [LLMRouter](../agents-safety/model-routers.md#llmrouter) — Model routers
+- [LM Studio](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#lm-studio) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
+- [LM Studio (desktop app and llmster)](../ecosystems-hubs-catalogs/lm-studio-catalog.md#lm-studio-desktop-app-and-llmster) — LM Studio catalog
+- [LM Studio mlx-engine](../ecosystems-hubs-catalogs/lm-studio-catalog.md#lm-studio-mlx-engine) — LM Studio catalog
+- [lm-format-enforcer](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#lm-format-enforcer) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
+- [LMCache](../runtimes-tooling-serving/kv-cache-compression-and-long-context-efficiency-kvpress-snapkv-stream.md#lmcache) — KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)
+- [lms CLI and LM Studio SDKs](../ecosystems-hubs-catalogs/lm-studio-catalog.md#lms-cli-and-lm-studio-sdks) — LM Studio catalog
+- [LMT-USV-Toolbox](../speech-audio/laboratory-ultrasonic-vocalisation-analysis.md#lmt-usv-toolbox) — Laboratory ultrasonic vocalisation analysis
+- [Local Binary Patterns and texture features + SVM or random forest](../vision/image-classification.md#local-binary-patterns-and-texture-features--svm-or-random-forest) — Image classification
+- [Local vision](../ecosystems-hubs-catalogs/few-shot-camera-state-sensors-local-vision.md#local-vision) — Few-shot camera-state sensors (Local vision)
+- [local-ai-cad-agent](../long-tail-domains/text-to-cad.md#local-ai-cad-agent) — Text-to-CAD
+- [local-wake](../speech-audio/wake-word-detection.md#local-wake) — Wake word detection
+- [local-wake](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#local-wake) — Keyword spotting on microcontrollers
+- [LocalAI](../ecosystems-hubs-catalogs/self-hosted-model-servers-with-built-in-galleries.md#localai) — Self-hosted model servers with built-in galleries
+- [LocalAI](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#localai) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
+- [LocalRetro](../science-bio-medical/retrosynthesis-and-reaction-prediction.md#localretro) — Retrosynthesis and reaction prediction
+- [LocalVQE](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#localvqe) — Speech enhancement, isolation and echo cancellation
+- [LocateAnything 3B](../vision/open-vocabulary-detection.md#locateanything-3b) — Open-vocabulary detection
+- [LODGE](../generation-image-3d-animation/audio-driven-gesture-and-dance-generation.md#lodge) — Audio-driven gesture and dance generation
+- [LoFTR](../vision/feature-matching.md#loftr) — Feature matching
+- [LogBERT](../security-ops/log-anomaly-detection.md#logbert) — Log anomaly detection
+- [LoGeR](../vision/multi-view-3d-reconstruction.md#loger) — Multi-view 3D reconstruction
+- [LogFormer](../security-ops/log-anomaly-detection.md#logformer) — Log anomaly detection
+- [Loghi](../documents-text/handwriting-recognition.md#loghi) — Handwriting recognition
+- [Loghi](../documents-text/historical-archival-and-non-latin-script-ocr-htr.md#loghi) — Historical, archival and non-Latin-script OCR/HTR
+- [Loghub and Loghub-2.0 (datasets)](../security-ops/log-template-mining.md#loghub-and-loghub-20-datasets) — Log template mining
+- [Logica](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#logica) — Rule engines and expert systems
+- [LogicNets](../tiny-tinyml-on-device/fpga-machine-learning-compilers-hls4ml-finn-brevitas.md#logicnets) — FPGA machine-learning compilers (hls4ml, FINN, Brevitas)
+- [LogLead](../security-ops/log-anomaly-detection.md#loglead) — Log anomaly detection
+- [Loglizer](../security-ops/log-anomaly-detection.md#loglizer) — Log anomaly detection
+- [LogLLM](../security-ops/log-anomaly-detection.md#logllm) — Log anomaly detection
+- [logpare](../security-ops/log-template-mining.md#logpare) — Log template mining
+- [logparser toolkit (AEL, IPLoM, LenMa, Spell, LogMine, Logram, Brain and more)](../security-ops/log-template-mining.md#logparser-toolkit-ael-iplom-lenma-spell-logmine-logram-brain-and-more) — Log template mining
+- [LogPPT](../security-ops/log-template-mining.md#logppt) — Log template mining
+- [LogRAG](../security-ops/log-anomaly-detection.md#lograg) — Log anomaly detection
+- [Loki pattern ingester](../security-ops/log-template-mining.md#loki-pattern-ingester) — Log template mining
+- [LoMa](../vision/feature-matching.md#loma) — Feature matching
+- [LoMa (local feature matching revisited)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#loma-local-feature-matching-revisited) — Classic feature detection and image processing (OpenCV)
+- [Long short-term memory (LSTM)](../neural-networks-and-graph-learning/core-neural-network-architectures-mlp-cnn-lstm-transformer-autoencoder.md#long-short-term-memory-lstm) — Core neural network architectures (MLP, CNN, LSTM, transformer, autoencoder)
+- [Long-CLIP](../generation-image-3d-animation/prompt-enhancers-and-text-encoder-llms-for-image-and-video-generators.md#long-clip) — Prompt enhancers and text-encoder LLMs for image and video generators
+- [long-t5-tglobal-base-16384-book-summary](../long-tail-domains/book-and-long-document-summarisation.md#long-t5-tglobal-base-16384-book-summary) — Book and long-document summarisation
+- [long-t5-tglobal-base-sci-simplify](../documents-text/text-simplification-and-generation-from-tables.md#long-t5-tglobal-base-sci-simplify) — Text simplification and generation-from-tables
+- [long-t5-tglobal-xl-16384-book-summary](../long-tail-domains/book-and-long-document-summarisation.md#long-t5-tglobal-xl-16384-book-summary) — Book and long-document summarisation
+- [LongCat-Image](../generation-image-3d-animation/text-to-image-general.md#longcat-image) — Text-to-image (general)
+- [LongCat-Image-Edit](../generation-image-3d-animation/image-editing-and-inpainting.md#longcat-image-edit) — Image editing and inpainting
+- [LongCat-Video](../generation-video-music-sound/text-to-video.md#longcat-video) — Text-to-video
+- [LongCat-Video 13.6B (quantized)](../generation-video-music-sound/text-to-video.md#longcat-video-136b-quantized) — Text-to-video
+- [LongCat-Video-Avatar (quantized)](../generation-video-music-sound/speech-to-video-full-body-avatars.md#longcat-video-avatar-quantized) — Speech-to-video full-body avatars
+- [LongCat-Video-Avatar 1.5 / 1.6](../generation-video-music-sound/talking-head-video.md#longcat-video-avatar-15--16) — Talking-head video
+- [LongCat-Video-Avatar 1.6](../generation-video-music-sound/speech-to-video-full-body-avatars.md#longcat-video-avatar-16) — Speech-to-video full-body avatars
+- [LongCLIP (zer0int GmP fine-tune)](../vision/zero-shot-image-classification-and-image-search-clip.md#longclip-zer0int-gmp-fine-tune) — Zero-shot image classification and image search (CLIP)
+- [LongLive 2.0 (and 1.3B)](../generation-video-music-sound/real-time-streaming-video-generation.md#longlive-20-and-13b) — Real-time / streaming video generation
+- [LongT5 book-summary (tglobal-base-16384)](../documents-text/summarization.md#longt5-book-summary-tglobal-base-16384) — Summarization
+- [LongWriter-glm4-9b](../mid-size-single-job-llms/long-context-specialists.md#longwriter-glm4-9b) — Long-context specialists
+- [Lookahead Decoding](../how-people-use-them-app-level-categories/model-free-speculative-decoding-n-gram-drafting.md#lookahead-decoding) — Model-free speculative decoding (n-gram drafting)
+- [Lookyloo](../security-ops/phishing-url-detection.md#lookyloo) — Phishing URL detection
+- [looped mdlARC](../mid-size-single-job-llms/tiny-recursive-puzzle-solvers.md#looped-mdlarc) — Tiny recursive puzzle solvers
+- [LoRAX (LoRA eXchange)](../agents-safety/lora-adapter-multiplexing-one-small-base-model-many-specialist-adapter.md#lorax-lora-exchange) — LoRA adapter multiplexing (one small base model, many specialist adapters)
+- [Lossless Scaling](../generation-image-3d-animation/neural-rendering-for-games-on-mobile-arm-neural-super-sampling-neural-.md#lossless-scaling) — Neural rendering for games on mobile (Arm Neural Super Sampling, neural frame-rate upscaling)
+- [Lotus (depth and normal)](../generation-image-3d-animation/pbr-texture-and-material-generation.md#lotus-depth-and-normal) — PBR texture and material generation
+- [Lotus (depth and normal)](../vision/surface-normals-and-intrinsic-image-decomposition.md#lotus-depth-and-normal) — Surface normals and intrinsic image decomposition
+- [Lotus (v1)](../vision/relative-depth-estimation.md#lotus-v1) — Relative depth estimation
+- [louis-rs](../long-tail-domains/braille-ocr.md#louis-rs) — Braille OCR
+- [louis-rs](../long-tail-domains/braille-translation-liblouis-louis-rs.md#louis-rs) — Braille translation (liblouis, louis-rs)
+- [Low-pass, median (Hampel) and moving-average smoothing (methods)](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#low-pass-median-hampel-and-moving-average-smoothing-methods) — Home statistical sensors (Bayesian, filters)
+- [LP-MusicCaps](../speech-audio/audio-captioning.md#lp-musiccaps) — Audio captioning
+- [LPCNet and FARGAN](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#lpcnet-and-fargan) — Neural audio codecs and vocoders
+- [LPD-YuNet (OpenCV Zoo)](../vision/licence-plate-recognition.md#lpd-yunet-opencv-zoo) — Licence plate recognition
+- [LPRNet, BodyPoseNet and other NGC TAO recognisers](../ecosystems-hubs-catalogs/nvidia-ngc-riva-tao.md#lprnet-bodyposenet-and-other-ngc-tao-recognisers) — NVIDIA NGC (Riva, TAO)
+- [LSKNet](../vision/small-object-tiled-and-oriented-box-detection-aerial-drone-sahi-tiling.md#lsknet) — Small-object, tiled and oriented-box detection (aerial, drone, SAHI tiling, rotated DETRs)
+- [LTeX+](../documents-text/prose-linting-and-style-checking-vale-proselint-write-good.md#ltex) — Prose linting and style checking (Vale, proselint, write-good)
+- [LTX-2 (19B audio-video, GGUF/fp8 builds)](../generation-video-music-sound/text-and-image-to-video-generation.md#ltx-2-19b-audio-video-gguffp8-builds) — Text and image to video generation
+- [LTX-2 19B (fp4)](../generation-video-music-sound/joint-video-audio-generation.md#ltx-2-19b-fp4) — Joint video + audio generation
+- [LTX-2.3](../generation-video-music-sound/text-to-video.md#ltx-23) — Text-to-video
+- [LTX-2.3](../generation-video-music-sound/joint-video-audio-generation.md#ltx-23) — Joint video + audio generation
+- [LTX-2.3 22B (UD-Q4_K_M GGUF)](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#ltx-23-22b-ud-q4_k_m-gguf) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
+- [LTX-2.3 22B distilled (GGUF Q4_0)](../generation-video-music-sound/joint-video-audio-generation.md#ltx-23-22b-distilled-gguf-q4_0) — Joint video + audio generation
+- [LTX-2.3 audio-to-video (talking and singing avatars)](../generation-video-music-sound/talking-head-video.md#ltx-23-audio-to-video-talking-and-singing-avatars) — Talking-head video
+- [LTX-2.3 temporal upscaler x2](../generation-video-music-sound/frame-interpolation.md#ltx-23-temporal-upscaler-x2) — Frame interpolation
+- [LTX-2.5](../generation-video-music-sound/image-to-video.md#ltx-25) — Image-to-video
+- [LTX-2.5](../generation-video-music-sound/joint-video-audio-generation.md#ltx-25) — Joint video + audio generation
+- [LTX-Video (2B original line)](../generation-video-music-sound/text-and-image-to-video-generation.md#ltx-video-2b-original-line) — Text and image to video generation
+- [LTX-Video 0.9.8 13B distilled](../generation-video-music-sound/text-and-image-to-video-generation.md#ltx-video-098-13b-distilled) — Text and image to video generation
+- [LTX-Video 0.9.x (2B and 13B)](../generation-video-music-sound/text-to-video.md#ltx-video-09x-2b-and-13b) — Text-to-video
+- [LTX-Video 13B 0.9.8 (fp8)](../generation-video-music-sound/text-to-video.md#ltx-video-13b-098-fp8) — Text-to-video
+- [LTX-Video 13B I2V (fp8)](../generation-video-music-sound/image-to-video.md#ltx-video-13b-i2v-fp8) — Image-to-video
+- [LTX-Video-Trainer](../runtimes-tooling-serving/generative-model-lora-trainers-for-image-video-and-music-ai-toolkit-mu.md#ltx-video-trainer) — Generative-model LoRA trainers for image, video and music (ai-toolkit, musubi-tuner, diffusion-pipe, stable-audio-tools)
+- [LUAR (MUD / CRUD)](../documents-text/authorship-attribution-and-stylometry.md#luar-mud--crud) — Authorship attribution and stylometry
+- [Lucas-Kanade and Farneback optical flow (OpenCV)](../classic-cv-audio-signal-search-engines-pre-deep-learning/motion-and-background-subtraction-detection.md#lucas-kanade-and-farneback-optical-flow-opencv) — Motion and background-subtraction detection
+- [Lucida](../vision/background-removal-and-matting.md#lucida) — Background removal and matting
+- [lucidml GTA world model (Summaryformer)](../robotics-games-simulation/world-models-and-interactive-video.md#lucidml-gta-world-model-summaryformer) — World models and interactive video
+- [Lucy Edit 1.1 Dev](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#lucy-edit-11-dev) — Video editing, inpainting and camera re-direction
+- [Lucy Edit Dev](../generation-video-music-sound/video-to-video-and-video-upscaling.md#lucy-edit-dev) — Video-to-video and video upscaling
+- [Ludwig](../time-series-tabular-classic-ml/automl.md#ludwig) — AutoML
+- [Lue](../long-tail-domains/ebook-to-audiobook.md#lue) — Ebook to audiobook
+- [lumen](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#lumen) — Commit message and PR review models
+- [Lumina-Image 2.0](../generation-image-3d-animation/text-to-image-general.md#lumina-image-20) — Text-to-image (general)
+- [Lumine 2](../robotics-games-simulation/game-playing-and-npc-agents.md#lumine-2) — Game-playing and NPC agents
+- [Luminol](../security-ops/metric-anomaly-detection.md#luminol) — Metric anomaly detection
+- [lungmask](../science-bio-medical/medical-image-segmentation.md#lungmask) — Medical image segmentation
+- [Lunr.js](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#lunrjs) — Classic keyword search ranking (BM25)
+- [Luxonis Model Zoo (HubAI)](../ecosystems-hubs-catalogs/luxonis-oak-and-coral-edge-tpu-model-zoos.md#luxonis-model-zoo-hubai) — Luxonis OAK and Coral Edge TPU model zoos
+- [Luxonis Model Zoo (HubAI)](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#luxonis-model-zoo-hubai) — Other hardware-vendor edge model zoos
+- [lv-chordia](../long-tail-domains/chord-recognition.md#lv-chordia) — Chord recognition
+- [LVCD](../generation-image-3d-animation/line-art-colourisation-and-paint-bucket-automation.md#lvcd) — Line-art colourisation and paint-bucket automation
+- [LW-DETR](../vision/object-detection.md#lw-detr) — Object detection
+- [LXMERT / VisualBERT VQA heads](../vision/visual-question-answering-classic.md#lxmert--visualbert-vqa-heads) — Visual question answering (classic)
+- [Lynis](../security-ops/host-intrusion-detection-and-file-integrity-monitoring-wazuh-ossec-fai.md#lynis) — Host intrusion detection and file integrity monitoring (Wazuh, OSSEC, fail2ban, OpenSnitch)
+- [Lynx](../generation-video-music-sound/subject-and-identity-preserving-video-generation.md#lynx) — Subject and identity-preserving video generation
+- [LZJD (pyLZJD)](../security-ops/fuzzy-and-similarity-hashing.md#lzjd-pylzjd) — Fuzzy and similarity hashing

@@ -1,0 +1,221 @@
+{
+ "date": "2026-12-03",
+ "writer": "claude-haiku (batch)",
+ "judge": "typesafe/jev-1.13",
+ "threshold": 0.5,
+ "rules": 2,
+ "totals": {
+  "entries": 6998,
+  "judged": 6994,
+  "statements": 97053,
+  "confirmed": 76655,
+  "entries_all_confirmed": 916,
+  "entries_with_a_flag": 5691,
+  "entries_nothing_to_check": 387,
+  "entries_without_readable_docs": 652,
+  "entries_with_something_to_check": 6607
+ },
+ "spot_check": {
+  "sample": 20,
+  "reviewers": "two independent reviewer agents, random sample",
+  "entries": [
+   {
+    "id": "classicnlppipelines/snowballstemmers",
+    "name": "Snowball stemmers",
+    "reviewer_grade": "serious",
+    "judge_confirmed": 12,
+    "judge_total": 13,
+    "judge_flagged_a_serious_statement": false,
+    "error": "One commenter's expectation reported as several people's experience"
+   },
+   {
+    "id": "audiodrivengestureanddancegeneration/lodge",
+    "name": "LODGE",
+    "reviewer_grade": "serious",
+    "judge_confirmed": 14,
+    "judge_total": 14,
+    "judge_flagged_a_serious_statement": false,
+    "error": "Install file name is wrong because the project's README is wrong"
+   },
+   {
+    "id": "desktopdictationapps/whisperlive",
+    "name": "WhisperLive",
+    "reviewer_grade": "minor",
+    "judge_confirmed": 15,
+    "judge_total": 16
+   },
+   {
+    "id": "htmltomarkdownconversion/mozillareadabilityjs",
+    "name": "Mozilla Readability.js",
+    "reviewer_grade": "fine",
+    "judge_confirmed": 12,
+    "judge_total": 13
+   },
+   {
+    "id": "gaussianprocessesbayesianandhyperparameteroptimisationgpytorchbotorchaxsmac3optunahyperopt/optunahub",
+    "name": "OptunaHub",
+    "reviewer_grade": "serious",
+    "judge_confirmed": 12,
+    "judge_total": 19,
+    "judge_flagged_a_serious_statement": true,
+    "error": "A fixed bug presented as a current limitation"
+   },
+   {
+    "id": "htmltomarkdownconversion/html2text",
+    "name": "html2text",
+    "reviewer_grade": "minor",
+    "judge_confirmed": 10,
+    "judge_total": 13
+   },
+   {
+    "id": "browserruntimeswebllmtransformersjslitertlm/whispertinyentransformersjs",
+    "name": "Whisper tiny.en (Transformers.js)",
+    "reviewer_grade": "serious",
+    "judge_confirmed": 13,
+    "judge_total": 18,
+    "judge_flagged_a_serious_statement": true,
+    "error": "A download size taken from a thread about a different build"
+   },
+   {
+    "id": "pathfindingandclassicgameai/recastnavigationrecastanddetour",
+    "name": "Recast Navigation (Recast and Detour)",
+    "reviewer_grade": "fine",
+    "judge_confirmed": 16,
+    "judge_total": 18
+   },
+   {
+    "id": "kagglemodels/yamnet",
+    "name": "YAMNet",
+    "reviewer_grade": "serious",
+    "judge_confirmed": 2,
+    "judge_total": 2,
+    "judge_flagged_a_serious_statement": false,
+    "error": "Suggestions reported as praise"
+   },
+   {
+    "id": "classicspeechrecognitionkaldiera/sphinx4",
+    "name": "Sphinx4",
+    "reviewer_grade": "minor",
+    "judge_confirmed": 2,
+    "judge_total": 2
+   },
+   {
+    "id": "wificsiandradiosensingpresencebreathingfallsclaimsweaklyvalidated/espectre",
+    "name": "ESPectre",
+    "reviewer_grade": "serious",
+    "judge_confirmed": 13,
+    "judge_total": 16,
+    "judge_flagged_a_serious_statement": true,
+    "error": "A limitation that no source states"
+   },
+   {
+    "id": "causalinferenceandupliftmodellingeconmldowhycausalml/pgmpy",
+    "name": "pgmpy",
+    "reviewer_grade": "fine",
+    "judge_confirmed": 12,
+    "judge_total": 15
+   },
+   {
+    "id": "robotlocomotionandwholebodycontrolpoliciesrltrainedonnxpoliciesgearsonic/unitreerlgymunitreerllabandunitreerlmjlab",
+    "name": "Unitree RL Gym, unitree_rl_lab and unitree_rl_mjlab",
+    "reviewer_grade": "serious",
+    "judge_confirmed": 13,
+    "judge_total": 15,
+    "judge_flagged_a_serious_statement": true,
+    "error": "Supported robots of one repository applied to all three"
+   },
+   {
+    "id": "osbuiltinandsdkspeechrecognition/vosk",
+    "name": "Vosk",
+    "reviewer_grade": "minor",
+    "judge_confirmed": 11,
+    "judge_total": 17
+   },
+   {
+    "id": "lyricstranscriptionlyricstoaudioalignmentandsingingnotetranscription/basicpitchasasungnotetranscriber",
+    "name": "Basic Pitch (as a sung-note transcriber)",
+    "reviewer_grade": "minor",
+    "judge_confirmed": 16,
+    "judge_total": 17
+   },
+   {
+    "id": "mediasegmentmarkersintroscreditsads/plexmediaservermarkersintrocreditsads",
+    "name": "Plex Media Server markers (intro, credits, ads)",
+    "reviewer_grade": "serious",
+    "judge_confirmed": 0,
+    "judge_total": 0,
+    "judge_flagged_a_serious_statement": false,
+    "error": "Guessed mechanism and a missing paid requirement; no source to check against"
+   },
+   {
+    "id": "smallomnianytoanymodelswithtextimageandaudioinandspeechout/qwen25omni7bbf16",
+    "name": "Qwen2.5-Omni-7B (bf16)",
+    "reviewer_grade": "serious",
+    "judge_confirmed": 8,
+    "judge_total": 12,
+    "judge_flagged_a_serious_statement": true,
+    "error": "A model needing about 31 GB described as fine on a laptop"
+   },
+   {
+    "id": "symbolicregressionandequationdiscoverypysrgplearnpysindy/pykankolmogorovarnoldnetworks",
+    "name": "pykan (Kolmogorov-Arnold Networks)",
+    "reviewer_grade": "minor",
+    "judge_confirmed": 12,
+    "judge_total": 15
+   },
+   {
+    "id": "slamlivemappingandlocalisation/cartographer",
+    "name": "Cartographer",
+    "reviewer_grade": "serious",
+    "judge_confirmed": 7,
+    "judge_total": 15,
+    "judge_flagged_a_serious_statement": true,
+    "error": "A sensor called optional that 3D mapping requires"
+   },
+   {
+    "id": "conformalpredictionandcalibrateduncertaintymapiecrepes/mapie",
+    "name": "MAPIE",
+    "reviewer_grade": "serious",
+    "judge_confirmed": 14,
+    "judge_total": 15,
+    "judge_flagged_a_serious_statement": false,
+    "error": "One method's requirement applied to the whole library"
+   }
+  ]
+ },
+ "command_checks": [
+  {
+   "round": 1,
+   "filter": "copied word for word",
+   "sample": 30,
+   "install_serious": "5 of 21",
+   "example_serious": "2 of 22",
+   "links_serious": "0 of 15"
+  },
+  {
+   "round": 2,
+   "filter": "one-line install of the entry's own package by name; library code only",
+   "sample": 40,
+   "install_serious": "3 of 31",
+   "example_serious": "7 of 32",
+   "kept_by_filter": {
+    "install": 1600,
+    "example": 1619,
+    "of_before": {
+     "install": 3055,
+     "example": 2812
+    }
+   }
+  }
+ ],
+ "published": "discussion links only",
+ "pilot": {
+  "rules": 1,
+  "sample": 20,
+  "fine": 5,
+  "minor": 9,
+  "serious": 6,
+  "errors_matched_to_judge_scores": 15,
+  "of_those_marked_by_judge": 8
+ }
+}

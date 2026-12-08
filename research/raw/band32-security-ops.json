@@ -1,0 +1,190 @@
+{
+ "chunk": "band32-security-ops",
+ "family": "Security & ops",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Security-domain and offensive-security LLMs",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Security-tuned fine-tunes of 27-35B bases fit 32 GB at Q4; most are community fine-tunes on mixed public security datasets, not vendor-validated. Larger vendor models (Trendyol 70B, Foundation-Sec 8B family) fall outside the band.",
+   "entries": [
+    {
+     "name": "Trendyol-Cybersecurity-LLM Qwen3-32B (Q4_K_M)",
+     "org": "Trendyol",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Qwen3-32B fine-tuned on a cybersecurity instruction dataset (English and Turkish); Q4_K_M GGUF is 19.8 GB, plus context.",
+     "good_at": "General security Q&A, threat explanation, incident-response drafting.",
+     "weak_at": "Community fine-tune; no verification layer, can state wrong CVE details. Q8 is 34.8 GB, out of band.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/mradermacher/Trendyol-Cybersecurity-LLM-Qwen3-32B-Q8_0-GGUF-i1-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "WhiteRabbitNeo-33B v1.5 (Q4_K_M)",
+     "org": "WhiteRabbitNeo",
+     "kind": "neural-model",
+     "params": "33B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "other (see model card)",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "Offensive-security coding model on DeepSeek-Coder-33B; Q4_K_M GGUF is 19.9 GB, Q5_K_M 23.5 GB.",
+     "good_at": "Writing exploit and recon scripts, pentest tooling code.",
+     "weak_at": "Old base, superseded by the Qwen-based WhiteRabbitNeo 2.5/V3 (7B, below band). Licence terms restrictive.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/manuelgutierrez/WhiteRabbitNeo-33B-v1.5-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwensploit-V2 27B CyberSecurity (Q4_K_M)",
+     "org": "xtools-at",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "other",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Vision-capable 27B merge fine-tuned on offensive-security and reasoning datasets; Q4_K_M GGUF is 17.4 GB, Q6_K 23.9 GB, plus a 0.9 GB mmproj.",
+     "good_at": "Pentest and CTF-style reasoning with image input.",
+     "weak_at": "Community merge, uncensored; unverified output quality, licence unclear.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/bartowski/xtools-at_Qwensploit-V2-27B-CyberSecurity-Qwen3.8-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RavenX-CyberAgent 35B-A3B (Q4_K_M)",
+     "org": "deadbydawn101",
+     "kind": "neural-model",
+     "params": "35B MoE (3B active)",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "apache-2.0",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Abliterated Qwen3.6-35B-A3B MoE tuned for pentesting, bug-bounty and tool calling; Q4_K_M GGUF is 21.7 GB.",
+     "good_at": "Agentic security workflows with tool calling; fast decode since only ~3B active.",
+     "weak_at": "Abliterated community model; safety removed, claims unverified.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/deadbydawn101/RavenX-CyberAgent-Qwen3.6-35B-A3B-Opus-4.7-OpenMythos-Pentester-BugHunter-RATH-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Foundation-Sec larger variants",
+    "Qwen3-32B security fine-tunes"
+   ],
+   "gap": "No vendor-validated security model between 8B and 70B."
+  },
+  {
+   "name": "Detection-rule generation (Sigma, YARA, Suricata)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "One fine-tune targets Sigma rule writing at 26B MoE, which lands just over 16 GB at Q4.",
+   "entries": [
+    {
+     "name": "Gemma-4-26B-A4B sigma-rules (Q4_K_M)",
+     "org": "SASVAAI",
+     "kind": "neural-model",
+     "params": "26B MoE (4B active)",
+     "footprint_gb": 18,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "unspecified",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Gemma 4 26B-A4B fine-tuned to write Sigma detection rules; Q4_K_M GGUF is 16.8 GB, Q6_K 22.6 GB.",
+     "good_at": "Drafting Sigma YAML from threat descriptions.",
+     "weak_at": "Small community project; rules need validation against a Sigma linter and real logs.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/SASVAAI/Gemma-4-26B-A4B-sigma-rules"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": "No YARA or Suricata-specific fine-tunes found in this band."
+  },
+  {
+   "name": "Neural decompilation",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "The LLM4Decompile family has 22B v2 (13 GB at Q4, below band) and an older 33B; only the 33B is in band.",
+   "entries": [
+    {
+     "name": "LLM4Decompile-33B (Q4_K_M)",
+     "org": "LLM4Binary",
+     "kind": "neural-model",
+     "params": "33B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "mit",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "DeepSeek-Coder-33B based assembly-to-C decompiler; Q4_K_M GGUF is 19.9 GB.",
+     "good_at": "Turning disassembly into readable C.",
+     "weak_at": "Older v1 generation; the v2 22B/9B models are smaller and newer.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/mradermacher/llm4decompile-33b-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "llm4decompile-22b-v2 Q8 (23.6 GB)"
+   ],
+   "gap": ""
+  }
+ ],
+ "new_categories": []
+}

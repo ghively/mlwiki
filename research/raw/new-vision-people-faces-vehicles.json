@@ -1,0 +1,2942 @@
+{
+ "chunk": "new-vision-people-faces-vehicles",
+ "family": "Vision",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Human parsing and human-centric dense prediction",
+   "does": "Labels every pixel of a person image with body parts and clothing classes (and, for the largest models, also predicts depth, surface normals, pointmaps, pose and matting for humans).",
+   "uses": [
+    "virtual try-on and fashion segmentation",
+    "face and hair region masks for editing",
+    "body-part masks for ControlNet / inpainting pipelines",
+    "human surface normal and depth for relighting",
+    "privacy masking of body regions"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two generations coexist. The classic parsers (SCHP, BiSeNet face parsing, SegFormer fine-tunes on ATR/LIP/CelebAMask-HQ) are small, run anywhere and are what most open-source try-on and editing tools still load. Meta's Sapiens family (2024) and Sapiens2 (April 2026, with matting added in May 2026) are much larger foundation models that do segmentation, pose, normals and depth from one backbone; the 0.3-0.4B sizes fit easily on consumer GPUs and the 5B size fits in 16 GB only in bf16. Licences are the main trap: Sapiens v1 weights are CC-BY-NC, Sapiens2 uses a custom Meta licence, the SegFormer fine-tunes inherit NVIDIA's research licence and the face parsers inherit CelebAMask-HQ non-commercial terms. Fashion-specific parsers (FASHN Human Parser) are the newest practical option for clothing classes.",
+   "entries": [
+    {
+     "name": "Sapiens2 (seg / pose / normal / pointmap / matting)",
+     "org": "Meta (FAIR)",
+     "kind": "neural-model",
+     "params": "0.4B / 0.8B / 1B / 5B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Sapiens2 License (custom Meta licence, not OSI-open)",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Second-generation high-resolution human vision transformers pretrained on about a billion human images, with separate fine-tuned checkpoints for 29-class body-part segmentation, pose, surface normals, pointmaps and (1B) human matting. Input is 1024x768.",
+     "good_at": "Fine-grained part segmentation of people in the wild, normals and pointmaps, one consistent backbone for several human tasks.",
+     "weak_at": "Large for a segmentation model (0.4B segmentation checkpoint is 1.6 GB in fp32); no official CPU or mobile builds; custom licence needs reading for commercial use.",
+     "people_say": "A GitHub user praised the Sapiens2 results but asked when the albedo and 4K downstream checkpoints described in the paper would be released.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/sapiens2-seg-0.4b",
+      "repo": "https://github.com/facebookresearch/sapiens2",
+      "paper": "https://arxiv.org/abs/2604.21681"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/sapiens2/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Sapiens (v1: pose, part segmentation, depth, normal)",
+     "org": "Meta (FAIR)",
+     "kind": "neural-model",
+     "params": "0.3B / 0.6B / 1B / 2B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2024-08",
+     "status": "maintained",
+     "does": "ECCV 2024 foundation models for human-centric tasks: 2D pose (up to 308 keypoints), 28-part body segmentation, relative depth and surface normals. A Sapiens-Lite install gives inference-only use with torchscript checkpoints.",
+     "good_at": "High-resolution part segmentation and normals on in-the-wild people; the 0.3B and 0.6B sizes run in real time on a GPU according to the authors.",
+     "weak_at": "Non-commercial licence; heavy mmcv-based full install; no webcam mode; superseded in the same org by Sapiens2.",
+     "people_say": "Users report long hangs or hours-long runtimes when the install or CUDA/PyTorch pairing is wrong (a 45 s video taking more than 2 hours on Colab). The maintainer says the 0.3B/0.6B models can run in real time on a GPU but no webcam mode is planned.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/sapiens-seg-0.3b",
+      "repo": "https://github.com/facebookresearch/sapiens",
+      "paper": "https://arxiv.org/abs/2408.12569"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/sapiens/issues/110",
+      "https://github.com/facebookresearch/sapiens/issues/91"
+     ]
+    },
+    {
+     "name": "SCHP (Self-Correction for Human Parsing)",
+     "org": "Peike Li et al. (academic)",
+     "kind": "neural-model",
+     "params": "~67M (ResNet-101)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "stale",
+     "does": "Out-of-the-box human parsing with checkpoints for LIP (20 classes), ATR (18) and Pascal-Person-Part (7), using self-correction training to clean noisy labels.",
+     "good_at": "Reliable clothing and body-part labels for single people; the de facto reference parser in many virtual try-on repos.",
+     "weak_at": "Last code push 2024-08, old CUDA-extension install, CPU path needs patching; weaker than SegFormer-class models on unusual poses.",
+     "people_say": "Issues are dominated by install problems (ninja / CUDA extension, running on CPU). Community ports (for example a pip-friendly SCHP on the Hub under MIT) exist because the original setup is awkward.",
+     "links": {
+      "repo": "https://github.com/GoGoDuck912/Self-Correction-Human-Parsing",
+      "hf": "https://huggingface.co/pirocheto/schp-lip-20",
+      "paper": "https://arxiv.org/abs/1910.09777"
+     },
+     "community_links": [
+      "https://github.com/GoGoDuck912/Self-Correction-Human-Parsing/issues/76",
+      "https://github.com/GoGoDuck912/Self-Correction-Human-Parsing/issues/56"
+     ]
+    },
+    {
+     "name": "segformer_b2_clothes",
+     "org": "Matt Mdjaga (community)",
+     "kind": "neural-model",
+     "params": "27M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser",
+      "apple"
+     ],
+     "licence": "other (NVIDIA SegFormer research licence; check before commercial use)",
+     "released": "2022-11",
+     "status": "maintained",
+     "does": "SegFormer-B2 fine-tuned on the ATR dataset to label clothing items and body parts (hair, face, upper clothes, pants, shoes, bag and so on). Has ONNX and transformers.js builds.",
+     "good_at": "Quick clothes masks with a tiny model; by far the most downloaded human-parsing model on the Hub (hundreds of thousands of downloads).",
+     "weak_at": "ATR labels are coarse (no fine garment types), single-person framing works best, licence inherits NVIDIA's non-commercial terms.",
+     "people_say": "Widely reused as the default clothes segmenter in ComfyUI and try-on workflows; people treat it as good enough but not precise at edges.",
+     "links": {
+      "hf": "https://huggingface.co/mattmdjaga/segformer_b2_clothes",
+      "repo": "https://github.com/mattmdjaga/segformer_b2_clothes"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FASHN Human Parser",
+     "org": "FASHN AI",
+     "kind": "neural-model",
+     "params": "64M (SegFormer-B4)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "other (NVIDIA SegFormer licence; check before commercial use)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "SegFormer-B4 trained for 18 fashion-oriented classes (face, hair, arms, hands, legs, feet, torso, top, dress, skirt, pants, belt, scarf, bag, hat, glasses, jewellery) at 384x576 input.",
+     "good_at": "Fashion and virtual try-on masks with finer garment and accessory classes than ATR models; plugs into the transformers pipeline.",
+     "weak_at": "Tuned for fashion photography framing; the NVIDIA licence restricts commercial use.",
+     "people_say": "Quickly picked up (tens of thousands of downloads within months of release) as an upgrade path from segformer_b2_clothes; an ONNX conversion by a third party already exists.",
+     "links": {
+      "hf": "https://huggingface.co/fashn-ai/fashn-human-parser"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SegFormer-B5 face parsing (jonathandinu)",
+     "org": "Jonathan Dinu (community)",
+     "kind": "neural-model",
+     "params": "85M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "non-commercial research and education only (inherits SegFormer and CelebAMask-HQ terms)",
+     "released": "2022-07",
+     "status": "maintained",
+     "does": "SegFormer-B5 fine-tuned on CelebAMask-HQ to segment faces into 19 classes: skin, brows, eyes, nose, lips, teeth, hair, ears, neck, clothing, hat, glasses.",
+     "good_at": "Clean face-region masks for editing, makeup and hair tools; ONNX and transformers.js builds make it usable in a browser.",
+     "weak_at": "Non-commercial licence; trained on celebrity-style portrait crops so profile or occluded faces degrade.",
+     "people_say": "Heavily used (over 130k downloads) as a drop-in face parser in image pipelines; the card is explicit about the non-commercial restriction.",
+     "links": {
+      "hf": "https://huggingface.co/jonathandinu/face-parsing"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BiSeNet face parsing (face-parsing.PyTorch)",
+     "org": "zllrunning (community)",
+     "kind": "neural-model",
+     "params": "13M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT code (weights trained on CelebAMask-HQ, whose terms are non-commercial)",
+     "released": "2019",
+     "status": "stale",
+     "does": "A BiSeNet face parser with 19 classes (same label set as CelebAMask-HQ). The workhorse behind many face-swap, face-restoration and beauty tools.",
+     "good_at": "Very fast and small; ports exist for CoreML, LiteRT, MLX and ONNX, and it is bundled in libraries such as UniFace.",
+     "weak_at": "Low-resolution mask output (512 px), old code, dataset licence is not commercial-friendly.",
+     "people_say": "Issues are mostly how to produce binary masks and how to cite it; its long life comes from being copied into other projects rather than from active development.",
+     "links": {
+      "repo": "https://github.com/zllrunning/face-parsing.PyTorch",
+      "hf": "https://huggingface.co/mlx-community/face-parsing-bisenet-bf16"
+     },
+     "community_links": [
+      "https://github.com/zllrunning/face-parsing.PyTorch/issues/23"
+     ]
+    },
+    {
+     "name": "PP-HumanSeg (OpenCV Zoo build)",
+     "org": "Baidu PaddleSeg / OpenCV",
+     "kind": "neural-model",
+     "params": "small (Lite variants)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Real-time person-versus-background segmentation (not part labels), shipped as an ONNX model in the OpenCV Model Zoo.",
+     "good_at": "Video-call style background removal on CPU or phone with a tiny model.",
+     "weak_at": "Binary mask only: no body parts or clothing classes.",
+     "people_say": "A contributor added an evaluation script for the PP-HumanSeg person-segmentation model in the OpenCV Zoo, adapted from PaddleSeg's validation script.",
+     "links": {
+      "hf": "https://huggingface.co/opencv/human_segmentation_pphumanseg",
+      "repo": "https://github.com/opencv/opencv_zoo"
+     },
+     "community_links": [
+      "https://github.com/opencv/opencv_zoo/pull/130"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Cloth-Segmentation U2Net (LiteRT build)",
+     "org": "litert-community (port of U2Net cloth segmentation)",
+     "kind": "neural-model",
+     "params": "unknown (U2Net)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "phone",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-07",
+     "status": "active",
+     "does": "A LiteRT conversion of a U2Net clothing segmentation model for on-device use on Android.",
+     "good_at": "Mobile and edge deployment of a clothes mask without a Python stack.",
+     "weak_at": "Few classes (upper, lower, full-body style) compared with SegFormer parsers; very small community.",
+     "people_say": "Little discussion yet; included because it shows the Google AI Edge route for on-device human parsing.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/Cloth-Segmentation-U2Net-LiteRT"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "facebookresearch/sapiens2 and sapiens on GitHub",
+    "Hugging Face org facebook (sapiens2-* checkpoints)",
+    "fashn-ai on Hugging Face",
+    "litert-community and onnx-community conversions",
+    "ComfyUI try-on and segmentation node packs",
+    "r/StableDiffusion and r/comfyui for clothes-mask workflows"
+   ],
+   "gap": "No permissively licensed (Apache/MIT weights and data) fine-grained clothing parser; every strong open model inherits a research-only dataset or NVIDIA SegFormer licence. Sapiens-class quality is not yet available below about 0.4B parameters with CPU builds."
+  },
+  {
+   "name": "3D human pose, mesh recovery and markerless motion capture",
+   "does": "Recovers 3D joint positions, body meshes or full-body motion (including hands and sometimes face) from ordinary photos or video, without markers or suits.",
+   "uses": [
+    "indie game and film animation capture from phone video",
+    "sports and gait biomechanics with joint angles",
+    "clinical movement assessment",
+    "robot motion retargeting",
+    "VTuber and avatar driving"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two worlds. Research-grade monocular models (SAM 3D Body from Meta in late 2025, NVIDIA GEM-X in 2026, GVHMR, WHAM, 4D-Humans, TokenHMR, NLF) produce meshes or SMPL-style parameters from a single camera, but weights often carry non-commercial or custom licences and the SMPL body model itself is non-commercial. Biomechanics toolchains (Pose2Sim, Sports2D, OpenCap, FreeMoCap) combine 2D detectors such as RTMPose with triangulation and OpenSim inverse kinematics and are open source and commercially usable. Real-time lightweight options (MediaPipe Pose) trade accuracy for speed. Hands, global trajectories under camera motion and occlusion remain the weak points.",
+   "entries": [
+    {
+     "name": "SAM 3D Body",
+     "org": "Meta Superintelligence Labs",
+     "kind": "neural-model",
+     "params": "checkpoints 1.7 GB (ViT-H) and 2.1 GB (DINOv3)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "SAM License (gated on Hugging Face; use restrictions); Momentum Human Rig is Apache-2.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Promptable single-image full-body mesh recovery (body, feet and hands) on the Momentum Human Rig; accepts 2D keypoints and masks as prompts and a separate hand decoder.",
+     "good_at": "Robust per-frame body and hand reconstruction in difficult in-the-wild images; the encoder is reused by NVIDIA GEM-X.",
+     "weak_at": "Single frame only (no temporal smoothing or world-space motion); needs a detector and FOV estimator around it; detectron2 install is painful on Windows; licence is custom and gated.",
+     "people_say": "Users struggle with detectron2 and EGL on Windows and ask for Blender add-ons and MHR-to-SMPL-X conversion; practitioners treat it as the best single-image option and a base for video pipelines.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/sam-3d-body",
+      "hf": "https://huggingface.co/facebook/sam-3d-body-dinov3",
+      "paper": "https://arxiv.org/abs/2602.15989"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/sam-3d-body/issues/58"
+     ]
+    },
+    {
+     "name": "GEM-X",
+     "org": "NVIDIA (NVlabs)",
+     "kind": "neural-model",
+     "params": "checkpoints ~3.5 GB body, 3.4 GB hand/ViTPose, 0.2 GB motion",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Code Apache-2.0; weights NVIDIA Open Model License",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Monocular body pose, hand pose and temporal body motion (camera-space and world-space) on the SOMA body model, with 77-joint output, BVH export and retargeting to a Unitree G1 humanoid.",
+     "good_at": "Video-to-animation with world-space trajectories; a commercially oriented licence (a rare thing for this class of model).",
+     "weak_at": "Model card says tested on an A100 80 GB; partial-body-out-of-frame tracking failures reported; weights are initialised from SAM 3D Body so its terms may also matter.",
+     "people_say": "Maintainers explain it uses SAM 3D Body only for image features and adds video motion; a developer asked whether shipped game animation derived from it is allowed and the licence relation to SAM 3D Body weights was still being clarified.",
+     "links": {
+      "repo": "https://github.com/NVlabs/GEM-X",
+      "hf": "https://huggingface.co/nvidia/GEM-X"
+     },
+     "community_links": [
+      "https://github.com/NVlabs/GEM-X/issues/7",
+      "https://github.com/NVlabs/GEM-X/issues/32"
+     ]
+    },
+    {
+     "name": "GENMO / GEM (SMPL variant)",
+     "org": "NVIDIA (NVlabs)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA noncommercial terms for the SMPL variant (repo not auto-detected)",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "ICCV 2025 generalist human motion model that estimates motion from video and can also generate it, on the SMPL body model; the predecessor of GEM-X.",
+     "good_at": "Video motion estimation with global trajectories; ONNX and TensorRT demo acceleration added in 2025.",
+     "weak_at": "SMPL licence and NVIDIA noncommercial terms; hands and face are better in GEM-X.",
+     "people_say": "Directed to GEM-X for hands and face; little independent discussion read.",
+     "links": {
+      "repo": "https://github.com/NVlabs/GENMO"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GVHMR",
+     "org": "Zhejiang University (zju3dv)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "non-commercial research and educational use only (ZJU licence; derivatives must be open source); also depends on SMPL terms",
+     "released": "2024",
+     "status": "maintained",
+     "does": "World-grounded human motion recovery from monocular video using gravity-view coordinates, outputting SMPL motion with global trajectory.",
+     "good_at": "Stable world-space body motion without a calibrated camera; commonly named by practitioners as a strong open baseline.",
+     "weak_at": "No hand tracking; SMPL licence limits commercial use.",
+     "people_say": "In a GEM-X thread a user calls GVHMR already quite good and says hands are the missing piece since GVHMR does not support them.",
+     "links": {
+      "repo": "https://github.com/zju3dv/GVHMR"
+     },
+     "community_links": [
+      "https://github.com/NVlabs/GEM-X/issues/7"
+     ]
+    },
+    {
+     "name": "WHAM",
+     "org": "Yohan Shin et al. (academic)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT code; SMPL model non-commercial",
+     "released": "2023",
+     "status": "stale",
+     "does": "Estimates world-grounded SMPL motion with foot contact from video, combining 2D keypoints, image features and motion priors.",
+     "good_at": "Reasonable global trajectories and foot-ground contact in video.",
+     "weak_at": "Last code push 2024-04; superseded by GVHMR and GEM-style models on most comparisons people post.",
+     "people_say": "Appears mainly as the earlier baseline other video mocap repos compare against.",
+     "links": {
+      "repo": "https://github.com/yohanshin/WHAM"
+     },
+     "community_links": []
+    },
+    {
+     "name": "4D-Humans / HMR 2.0",
+     "org": "UC Berkeley (Goel et al.)",
+     "kind": "neural-model",
+     "params": "~0.6B ViT-H",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT code; SMPL body model non-commercial",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Transformer-based mesh recovery with tracking (PHALP) for multiple people in video, outputting SMPL meshes.",
+     "good_at": "Multi-person tracking with meshes over time; used as a baseline and training-data generator for later models.",
+     "weak_at": "Superseded in single-image accuracy by SAM 3D Body; SMPL licence.",
+     "people_say": "Compared directly against SAM 3D Body and NLF in Meta's qualitative figures, which indicates it remains the standard open reference.",
+     "links": {
+      "repo": "https://github.com/shubham-goel/4D-Humans"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TokenHMR",
+     "org": "Max Planck / Meshcapade (Dwivedi et al.)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Max Planck software licence for non-commercial scientific research",
+     "released": "2024",
+     "status": "maintained",
+     "does": "CVPR 2024 mesh recovery using a tokenized pose representation to reduce physically implausible poses.",
+     "good_at": "Plausible poses from single images.",
+     "weak_at": "Research-only licence terms.",
+     "people_say": "Little community discussion read; appears in comparison tables.",
+     "links": {
+      "repo": "https://github.com/saidwivedi/TokenHMR"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NLF (Neural Localizer Fields) / MeTRAbs",
+     "org": "Istvan Sarandi (RWTH Aachen)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "NeurIPS 2024 model estimating absolute 3D joint positions and SMPL parameters for arbitrary skeletons from RGB images; the successor to MeTRAbs.",
+     "good_at": "Absolute-scale 3D pose with flexible skeleton definitions, permissive MIT licence on the code.",
+     "weak_at": "Mesh output still ties into SMPL-family body models.",
+     "people_say": "Named by Meta as a comparison baseline for SAM 3D Body; otherwise low-volume discussion.",
+     "links": {
+      "repo": "https://github.com/isarandi/nlf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MotionBERT",
+     "org": "Zhu et al. (Peking University / SenseTime)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Lifts 2D keypoint sequences to 3D skeleton motion with a pretrained motion encoder, also usable for action recognition and mesh recovery.",
+     "good_at": "Light 2D-to-3D lifting that bolts onto any 2D detector; permissive licence.",
+     "weak_at": "Depends on the quality of the 2D keypoints; skeleton only unless the mesh head is added.",
+     "people_say": "Users share 3D skeleton demos from MotionBERT and call the results impressive, and one says the output looks good in real-time visualisation. Common questions cover whether the Lite variant is fast enough for real-time use, how to map hip coordinates to world space, and the JSON input format for in-the-wild 2D keypoints.",
+     "links": {
+      "repo": "https://github.com/Walter0807/MotionBERT"
+     },
+     "community_links": [
+      "https://github.com/Walter0807/MotionBERT/issues/31",
+      "https://github.com/Walter0807/MotionBERT/issues/29",
+      "https://github.com/Walter0807/MotionBERT/issues/28",
+      "https://github.com/Walter0807/MotionBERT/issues/16"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RTMPose / RTMW via rtmlib",
+     "org": "OpenMMLab / community (rtmlib)",
+     "kind": "neural-model",
+     "params": "tiny to large (about 3M to 100M)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Fast 2D whole-body pose models (body, feet, hands, face). rtmlib runs them with ONNX Runtime without installing the heavy mmpose stack.",
+     "good_at": "Real-time 2D keypoints on CPU or GPU; this is the detector inside Pose2Sim and Sports2D.",
+     "weak_at": "2D only; mmpose itself has seen no push since 2025-08.",
+     "people_say": "rtmlib users ask whether the models can be used commercially and find the model zoo hard to browse. One contributor says the YOLOX and RTMDet detectors rtmlib relies on are dated and asks for RF-DETR to be added.",
+     "links": {
+      "repo": "https://github.com/Tau-J/rtmlib"
+     },
+     "community_links": [
+      "https://github.com/Tau-J/rtmlib/issues/65",
+      "https://github.com/Tau-J/rtmlib/issues/36",
+      "https://github.com/Tau-J/rtmlib/issues/71"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Pose2Sim",
+     "org": "David Pagnon (community / INSA Lyon)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2021",
+     "status": "active",
+     "does": "Multi-camera markerless kinematics: runs RTMPose (or custom) 2D detection, synchronises and calibrates cameras, triangulates, filters and feeds an OpenSim model for joint angles.",
+     "good_at": "Research-grade 3D joint angles from cheap cameras (phones, webcams, GoPros), multi-person support, fully local and GDPR-friendly.",
+     "weak_at": "Calibration and synchronisation take work; many support threads are about calibration and triangulation errors.",
+     "people_say": "The most-discussed threads are camera calibration failures and triangulation errors with empty arrays; the author is highly responsive in GitHub issues.",
+     "links": {
+      "repo": "https://github.com/perfanalytics/pose2sim",
+      "home": "https://perfanalytics.github.io/pose2sim/"
+     },
+     "community_links": [
+      "https://github.com/perfanalytics/pose2sim/issues/39",
+      "https://github.com/perfanalytics/pose2sim/issues/108"
+     ]
+    },
+    {
+     "name": "Sports2D",
+     "org": "David Pagnon (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2023",
+     "status": "active",
+     "does": "Computes 2D keypoint trajectories and joint and segment angles from a single video or webcam, with optional OpenSim kinematics.",
+     "good_at": "Quick, free analysis of motion in the sagittal or frontal plane for sport and clinic use.",
+     "weak_at": "Only valid when movement stays in the image plane; angle accuracy limited by the pose model.",
+     "people_say": "Issues show confusion about angle differences between similar poses and first-run Colab errors; the README itself warns about the planar-motion limit.",
+     "links": {
+      "repo": "https://github.com/davidpagnon/Sports2D",
+      "home": "https://davidpagnon.github.io/Sports2D"
+     },
+     "community_links": [
+      "https://github.com/davidpagnon/Sports2D/issues/31"
+     ]
+    },
+    {
+     "name": "FreeMoCap",
+     "org": "FreeMoCap Foundation",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2021",
+     "status": "active",
+     "does": "Free multi-camera motion capture app with a GUI: records from webcams, calibrates with a charuco board, tracks skeletons and exports to Blender.",
+     "good_at": "Approachable markerless mocap for artists and hobbyists with a GUI and Blender export.",
+     "weak_at": "Accuracy below biomechanics-grade pipelines; AGPL licence is copyleft.",
+     "people_say": "Large GitHub following (over ten thousand stars) and very active development.",
+     "links": {
+      "repo": "https://github.com/freemocap/freemocap"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenCap (opencap-core)",
+     "org": "Stanford Neuromuscular Biomechanics Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "active",
+     "does": "Open pipeline behind the OpenCap smartphone mocap project: video from two or more phones to 3D kinematics and estimated dynamics via OpenSim.",
+     "good_at": "Clinical and sports biomechanics from smartphones with a validated workflow.",
+     "weak_at": "The usual workflow is a web service; running the core pipeline yourself needs more setup.",
+     "people_say": "Used in research groups for accessible gait analysis; little casual hobbyist discussion.",
+     "links": {
+      "repo": "https://github.com/opencap-org/opencap-core"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MediaPipe Pose (BlazePose)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "~3M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Real-time single-person pose landmarks (33 points with approximate depth) designed for phones and browsers.",
+     "good_at": "Runs on a phone or in the browser at video rate; easy install; widely used in fitness apps and in FreeMoCap-style pipelines.",
+     "weak_at": "Single person; depth is relative, not metric; less accurate than RTMPose or SAM-class models for biomechanics.",
+     "people_say": "Hobbyists run MediaPipe pose in the browser for kids' motion games and like that it runs locally with nothing uploaded. Others doubt that a general body-pose estimator is accurate enough to judge exercise form.",
+     "links": {
+      "repo": "https://github.com/google-ai-edge/mediapipe",
+      "home": "https://ai.google.dev/edge/mediapipe"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49682478",
+      "https://news.ycombinator.com/item?id=43334727"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenPose",
+     "org": "Carnegie Mellon (CMU Perceptual Computing Lab)",
+     "kind": "neural-model",
+     "params": "n/a (multi-stage CNN)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "academic non-commercial (commercial licence from CMU)",
+     "released": "2017",
+     "status": "superseded",
+     "does": "The original real-time multi-person 2D keypoint detector (body, hands, face, feet) that started the open pose field; originally the front end of Pose2Sim.",
+     "good_at": "Historical baseline; huge back catalogue of tutorials.",
+     "weak_at": "Hard to build, non-commercial licence, no code push since 2024-08; replaced by RTMPose and others in current pipelines.",
+     "people_say": "The Pose2Sim README itself notes it was swapped for RTMPose.",
+     "links": {
+      "repo": "https://github.com/CMU-Perceptual-Computing-Lab/openpose"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "facebookresearch/sam-3d-body and MHR",
+    "NVlabs/GEM-X and SOMA-X",
+    "perfanalytics/pose2sim and davidpagnon/Sports2D",
+    "zju3dv/GVHMR",
+    "r/computervision and r/gamedev (indie mocap threads)",
+    "OpenSim community forum",
+    "FreeMoCap Discord"
+   ],
+   "gap": "No fully permissive (Apache/MIT weights, commercial-safe body model) monocular video-to-motion model: SMPL is non-commercial, SAM 3D Body is gated under a custom licence, and GEM-X weights are under NVIDIA's model licence derived from SAM 3D Body. Real-time and CPU-friendly mesh recovery is also missing; most strong models assume an NVIDIA GPU."
+  },
+  {
+   "name": "Facial landmarks, blendshapes, expression and blink detection",
+   "does": "Finds a face and returns dense landmarks, head pose, expression coefficients (blendshapes or action units) and eye state so that gaze, blinks, emotion or an avatar can be driven.",
+   "uses": [
+    "driver drowsiness and blink counting",
+    "VTuber and avatar face tracking",
+    "AR filters and virtual makeup",
+    "affective computing and user-study analysis",
+    "liveness and gaze-aware UI"
+   ],
+   "maturity": "mature",
+   "state_of_play": "MediaPipe Face Landmarker is the practical default: 478 3D landmarks plus 52 ARKit-style blendshape scores and a head transformation matrix from a tiny model bundle that runs in a browser, on a phone or on CPU. For research on facial action units and emotion, OpenFace 2.x (non-commercial) is the long-standing reference, now joined by OpenFace 3.0, Py-Feat and LibreFace. Libraries such as UniFace bundle landmarks, gaze and face-state models behind one Python API. Blink and drowsiness detection is usually still the classic eye-aspect-ratio formula on top of any landmark model. Licensing of weights (iBUG, AffectNet and CelebA-derived training data) is the main trap for commercial use.",
+   "entries": [
+    {
+     "name": "MediaPipe Face Landmarker",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "small (three tiny models: BlazeFace detector, landmark, blendshape)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "Returns 478 3D face landmarks, 52 blendshape scores (when enabled) and an optional 4x4 facial transformation matrix for one or more faces, in image, video or livestream mode.",
+     "good_at": "Real-time expression and blink signals on phones and browsers; the standard choice for avatar driving and webcam apps.",
+     "weak_at": "Blendshape quality is not documented against other landmark models; temporal smoothing only applies when tracking a single face; install problems on Raspberry Pi and Windows are common.",
+     "people_say": "Users ask for documentation comparing the older FaceMesh landmarks with the Face Landmarker, and for how to get blink triggers (usually via eye landmark ratios). Maintainers often leave such questions to go stale.",
+     "links": {
+      "repo": "https://github.com/google-ai-edge/mediapipe",
+      "home": "https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker"
+     },
+     "community_links": [
+      "https://github.com/google-ai-edge/mediapipe/issues/5129",
+      "https://github.com/google-ai-edge/mediapipe/issues/2313"
+     ]
+    },
+    {
+     "name": "OpenFace 2.x",
+     "org": "Carnegie Mellon University (Tadas Baltrusaitis)",
+     "kind": "neural-model",
+     "params": "small CLNF/CE-CLM and CNN models",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "academic / non-profit non-commercial research only; commercial licence available from CMU",
+     "released": "2016",
+     "status": "stale",
+     "does": "Toolkit for 2D and 3D facial landmarks, head pose, eye gaze and facial action unit detection from images, video and webcam.",
+     "good_at": "Action-unit intensity and gaze output that researchers can cite; runs on CPU.",
+     "weak_at": "C++ build pain (Visual Studio, old Ubuntu), non-commercial licence, last push 2024-06.",
+     "people_say": "Frequently asked whether it can be used commercially; the maintainer answers that a commercial licence is available from CMU. Many issues are build failures on current platforms.",
+     "links": {
+      "repo": "https://github.com/TadasBaltrusaitis/OpenFace"
+     },
+     "community_links": [
+      "https://github.com/TadasBaltrusaitis/OpenFace/issues/113"
+     ]
+    },
+    {
+     "name": "OpenFace 3.0",
+     "org": "CMU MultiComp Lab",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "academic / non-profit non-commercial research only (CMU licence agreement)",
+     "released": "2025",
+     "status": "maintained",
+     "does": "A PyTorch rewrite: RetinaFace detection, STAR landmarks, a multitask head for action-unit intensity and 8-class emotion, and a gaze (yaw and pitch) model.",
+     "good_at": "Python-native alternative to the C++ OpenFace with AU, emotion and gaze in one package.",
+     "weak_at": "Weights are downloaded separately; last push 2025-06; licence needs checking; small community.",
+     "people_say": "Users report that the demo scripts and the openface detect-video command crash or fail, and that installing from pip fails on Pillow. Others ask why only 8 action units are output when the DISFA dataset has 12.",
+     "links": {
+      "repo": "https://github.com/CMU-MultiComp-Lab/OpenFace-3.0"
+     },
+     "community_links": [
+      "https://github.com/CMU-MultiComp-Lab/OpenFace-3.0/issues/17",
+      "https://github.com/CMU-MultiComp-Lab/OpenFace-3.0/issues/5",
+      "https://github.com/CMU-MultiComp-Lab/OpenFace-3.0/issues/13",
+      "https://github.com/CMU-MultiComp-Lab/OpenFace-3.0/issues/9"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "UniFace",
+     "org": "Yakhyokhuja Valikhujaev (community)",
+     "kind": "library",
+     "params": "n/a (bundles many ONNX models)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "MIT code; some pretrained weights carry other licences",
+     "released": "2024-11",
+     "status": "active",
+     "does": "Python face analysis library on ONNX Runtime: RetinaFace/SCRFD/YOLO detectors, 106-point, PIPNet and 468/478-point face-mesh landmarks, BiSeNet parsing, MobileGaze, MiniFASNet liveness, emotion, head pose, face-state (eyes, glasses, mask), tracking and anonymisation.",
+     "good_at": "One install for landmarks, gaze, parsing and recognition on CPU, Apple Silicon or CUDA; very active (daily pushes).",
+     "weak_at": "No blendshape output listed; check each weight licence before commercial use; GPU provider conflicts when both onnxruntime and onnxruntime-gpu are installed.",
+     "people_say": "Issues show the usual ONNX Runtime friction: GPU not detected when both onnxruntime packages are installed.",
+     "links": {
+      "repo": "https://github.com/yakhyo/uniface"
+     },
+     "community_links": [
+      "https://github.com/yakhyo/uniface/issues/107",
+      "https://github.com/yakhyo/uniface/issues/77"
+     ]
+    },
+    {
+     "name": "Py-Feat",
+     "org": "Cosanlab (Dartmouth)",
+     "kind": "library",
+     "params": "n/a (several detector models)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT code; pretrained weights, third-party code and datasets under separate terms",
+     "released": "2021",
+     "status": "active",
+     "does": "Facial expression analysis toolbox that detects faces, landmarks, action units and emotions in images and video and provides analysis and plotting tools; Detectorv1 supports CPU, CUDA and Apple Metal.",
+     "good_at": "Research workflow (detect, analyse, visualise) in one Python package, with stated licence notices per model.",
+     "weak_at": "Weight and dataset permissions are split out and some are flagged as unresolved, so commercial use needs legal reading.",
+     "people_say": "Popular in psychology and neuroscience labs; the README is unusually explicit that model weights and datasets have separate terms.",
+     "links": {
+      "repo": "https://github.com/cosanlab/py-feat"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenSeeFace",
+     "org": "Emiliana (emilianavt)",
+     "kind": "neural-model",
+     "params": "MobileNetV3-based, four size tiers",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Realtime face and landmark tracking on CPU with ONNX Runtime at 30 to 60 fps for one face; the tracker behind VSeeFace avatars, with Unity sample and VMC protocol requests.",
+     "good_at": "Stability in low light and noisy webcams and across wide head poses (author says it is more stable than MediaPipe landmarks in adverse conditions).",
+     "weak_at": "Landmarks are close to iBUG 68 rather than the dense mesh; no blendshape model, expression is derived; Python 3.7-era scripts.",
+     "people_say": "Issue threads ask for training code and ways to rescale the network; VTuber users rely on it daily through VSeeFace.",
+     "links": {
+      "repo": "https://github.com/emilianavt/OpenSeeFace"
+     },
+     "community_links": [
+      "https://github.com/emilianavt/OpenSeeFace/issues/1"
+     ]
+    },
+    {
+     "name": "LibreFace",
+     "org": "USC Institute for Creative Technologies",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "USC Research licence (non-commercial research; see LICENSE.rst)",
+     "released": "2023",
+     "status": "active",
+     "does": "Open-source toolkit for facial action unit detection and intensity estimation plus facial expression recognition (WACV 2024; LibreFace 2.0 in FG 2026 trains with synthetic data).",
+     "good_at": "AU intensity and expression from a Python package built for research use.",
+     "weak_at": "Licence unclear from the repository metadata; modest community.",
+     "people_say": "A user reports that pip install of LibreFace 0.1.0 fails because it pins mediapipe==0.9.3, a version their index does not offer.",
+     "links": {
+      "repo": "https://github.com/ihp-lab/LibreFace"
+     },
+     "community_links": [
+      "https://github.com/ihp-lab/LibreFace/issues/10"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "EmotiEffLib (formerly HSEmotion)",
+     "org": "HSE University / sb-ai-lab",
+     "kind": "library",
+     "params": "EfficientNet and MobileNet variants",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "active",
+     "does": "Lightweight emotion and engagement recognition for photos and videos in Python and C++ with PyTorch and ONNX backends; predicts basic emotions and valence/arousal.",
+     "good_at": "Small, fast emotion recognition with an Apache-licensed library and a C++ implementation.",
+     "weak_at": "Models were trained on AffectNet, so use under that dataset's terms; emotion labels are a coarse proxy for real affect.",
+     "people_say": "Used in many hobby and research pipelines as the easy emotion add-on; less discussion about accuracy than about integration.",
+     "links": {
+      "repo": "https://github.com/sb-ai-lab/EmotiEffLib"
+     },
+     "community_links": []
+    },
+    {
+     "name": "dlib 68-point shape predictor",
+     "org": "Davis King (dlib)",
+     "kind": "classical-method",
+     "params": "ensemble of regression trees (~100 MB model file)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "BSL-1.0 library; the 68-landmark model file is trained on iBUG 300-W (research terms, check before commercial use)",
+     "released": "2014",
+     "status": "maintained",
+     "does": "Classic HOG face detector plus ensemble-of-regression-trees landmark model that gives 68 points; still the entry point for many blink and head-pose tutorials.",
+     "good_at": "Runs anywhere on CPU with a few lines of code; the 68-point layout makes eye-aspect-ratio blink code trivial.",
+     "weak_at": "Frontal faces only, jittery landmarks, no expression output; superseded by MediaPipe and ONNX models for new work.",
+     "people_say": "Ubiquitous in drowsiness tutorials; people now recommend MediaPipe or similar when faces are not frontal.",
+     "links": {
+      "repo": "https://github.com/davisking/dlib"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Eye Aspect Ratio (EAR) blink and drowsiness detection",
+     "org": "Soukupova and Cech (published method)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "phone",
+      "browser"
+     ],
+     "licence": "n/a (published formula, implementations are free)",
+     "released": "2016",
+     "status": "maintained",
+     "does": "Computes the ratio of eye height to width from six eye landmarks; a sustained drop below a threshold means a blink or closed eyes, and a long closure signals drowsiness (PERCLOS-style counting).",
+     "good_at": "Needs no extra model beyond any landmark detector; trivial to run in real time on cheap hardware.",
+     "weak_at": "Thresholds depend on the person, camera angle and landmark model; glasses and head tilt cause false alarms; can be improved with MediaPipe blendshape eyeBlink scores.",
+     "people_say": "Developers asking for blink triggers on MediaPipe web demos are pointed at landmark-based eye ratios, and liveness (blink-to-prove-human) use cases are common but spoofable.",
+     "links": {},
+     "community_links": [
+      "https://github.com/google-ai-edge/mediapipe/issues/2313"
+     ]
+    },
+    {
+     "name": "face-alignment (FAN)",
+     "org": "Adrian Bulat",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause (check weights terms)",
+     "released": "2017",
+     "status": "maintained",
+     "does": "PyTorch library for 2D and 3D face landmark detection with the Face Alignment Network, using 68 points.",
+     "good_at": "Robust 68-point landmarks under pose variation with a one-line API.",
+     "weak_at": "Slower than MediaPipe or OpenSeeFace for live video; no expression outputs.",
+     "people_say": "A user wanted to plug in their own face detector and found that passing face_detector=None raises an error, so they asked for a way to pass boxes or cropped faces to get_landmarks.",
+     "links": {
+      "repo": "https://github.com/1adrianb/face-alignment"
+     },
+     "community_links": [
+      "https://github.com/1adrianb/face-alignment/issues/163"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "3DDFA_V2",
+     "org": "Jianzhu Guo (cleardusk)",
+     "kind": "neural-model",
+     "params": "MobileNet-based, a few million",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT code (3DMM basis from BFM has its own terms)",
+     "released": "2020",
+     "status": "stale",
+     "does": "Fast 3D dense face alignment regressing 3DMM parameters; gives landmarks, pose and a mesh at video rate on CPU.",
+     "good_at": "Head pose and sparse and dense landmarks quickly on CPU.",
+     "weak_at": "Code unchanged since 2024-02; expression parameters are limited.",
+     "people_say": "Often cited as the quick 3DMM option before MediaPipe became easy.",
+     "links": {
+      "repo": "https://github.com/cleardusk/3DDFA_V2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SMIRK / EMOCA (3D expression capture)",
+     "org": "Retsinas et al. (SMIRK); Max Planck (EMOCA)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "SMIRK MIT code; EMOCA custom; both depend on FLAME model terms (non-commercial)",
+     "released": "2022-2024",
+     "status": "stale",
+     "does": "Recovers FLAME 3D face meshes with expression and jaw pose from a single image, targeting emotionally accurate reconstruction (EMOCA) and fine expression (SMIRK).",
+     "good_at": "Subtle 3D expressions for animation and research.",
+     "weak_at": "FLAME licence restricts commercial use; GPU needed; code mostly unchanged since 2024.",
+     "people_say": "Appears in research comparisons rather than forum threads.",
+     "links": {
+      "repo": "https://github.com/georgeretsi/smirk"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "google-ai-edge/mediapipe and mediapipe-samples",
+    "yakhyo/uniface",
+    "cosanlab/py-feat",
+    "CMU-MultiComp-Lab/OpenFace-3.0",
+    "VSeeFace / VTuber communities",
+    "r/computervision and r/VirtualYoutubers"
+   ],
+   "gap": "No openly licensed model with MediaPipe-like blendshapes (ARKit 52) that also has permissive weights and training data you can inspect; the open AU models are mostly research-licensed. Robust blink detection for glasses, extreme angles and eyes-only IR cameras (driver monitoring) has no strong open model."
+  },
+  {
+   "name": "Animal individual re-identification",
+   "does": "Recognises which individual animal is in a photo (not just the species) by matching patterns such as stripes, spots, fins and fur against a database.",
+   "uses": [
+    "wildlife population monitoring and mark-recapture",
+    "camera-trap individual counts",
+    "livestock and pet identification",
+    "marine mammal and turtle photo-ID",
+    "poaching and trafficking investigations"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The field converged on feature-extractor backbones trained on many species at once. MegaDescriptor (Swin, plus DINOv2 and CLIP variants) from the WildlifeDatasets group and MiewID from Wild Me / Conservation X Labs are the two open general-purpose embeddings, both small enough for a laptop GPU. WildlifeDatasets and wildlife-tools collect over sixty public datasets and give training and matching baselines. Classical keypoint matchers such as HotSpotter remain in the Wildbook platform for patterned species. MegaDescriptor weights are CC-BY-NC, which blocks commercial use. Closed-set versus open-set and out-of-distribution species remain unsolved.",
+   "entries": [
+    {
+     "name": "MegaDescriptor (T / S / B / L Swin family)",
+     "org": "BVRA / Brno University of Technology (WildlifeDatasets)",
+     "kind": "neural-model",
+     "params": "about 28M (T-224) to 229M (L-384)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2023-09",
+     "status": "maintained",
+     "does": "Swin-Transformer feature extractors pretrained on a union of animal re-identification datasets; returns an embedding for nearest-neighbour matching of individuals. Sizes from Tiny (224 px) to Large (384 px).",
+     "good_at": "Strong general baseline across many species without per-species training; very widely downloaded (hundreds of thousands of downloads for several sizes).",
+     "weak_at": "Non-commercial licence; needs fine-tuning for unseen species or unusual views; needs a database of known individuals.",
+     "people_say": "Users trying it on newts and salamanders found it good for some species and weaker for others and asked for training examples that actually run; authors point to the L-384 model for the paper results and answer questions quickly.",
+     "links": {
+      "hf": "https://huggingface.co/BVRA/MegaDescriptor-L-384",
+      "repo": "https://github.com/WildlifeDatasets/wildlife-tools",
+      "paper": "https://openaccess.thecvf.com/content/WACV2024/html/Cermak_WildlifeDatasets_An_Open-Source_Toolkit_for_Animal_Re-Identification_WACV_2024_paper.html"
+     },
+     "community_links": [
+      "https://github.com/WildlifeDatasets/wildlife-tools/issues/23",
+      "https://github.com/WildlifeDatasets/wildlife-tools/issues/29"
+     ]
+    },
+    {
+     "name": "MegaDescriptor-DINOv2-518 and -CLIP-336",
+     "org": "BVRA / Brno University of Technology",
+     "kind": "neural-model",
+     "params": "304M (DINOv2 ViT-L)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Newer MegaDescriptor variants built on DINOv2 (518 px) and CLIP (336 px) backbones, supervised on the same animal re-ID datasets.",
+     "good_at": "Higher-capacity embeddings for harder species; DINOv2 variant has over 150k downloads.",
+     "weak_at": "Heavier than Swin-T; same non-commercial licence.",
+     "people_say": "Recent enough to have little independent comparison; downloads show wide use in AnimalCLEF-style competition work.",
+     "links": {
+      "hf": "https://huggingface.co/BVRA/MegaDescriptor-DINOv2-518"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MiewID (msv2 / msv3)",
+     "org": "Wild Me / Conservation X Labs",
+     "kind": "neural-model",
+     "params": "51M (EfficientNetV2-M backbone)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "not stated on the model card (check Wild Me repository)",
+     "released": "2024-07",
+     "status": "active",
+     "does": "Multi-species wildlife re-identification feature extractor trained with contrastive learning on 64 species (fins, flukes, flanks, faces); input 440 x 440, used inside Wildbook.",
+     "good_at": "One model for many species, plus species retrieval by embedding; very high adoption (about 700k downloads for msv3).",
+     "weak_at": "Licence not declared on the card; best results inside the Wildbook workflow.",
+     "people_say": "Used as the embedding model behind Wildbook matching; also ONNX and PyTorch re-exports appear from third parties.",
+     "links": {
+      "hf": "https://huggingface.co/conservationxlabs/miewid-msv3",
+      "repo": "https://github.com/WildMeOrg/wbia-plugin-miew-id"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "wildlife-tools",
+     "org": "WildlifeDatasets group",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "Open-source toolkit for animal re-identification: feature extraction, training losses (softmax, ArcFace, triplet), similarity matching and baseline inference notebooks for MegaDescriptor.",
+     "good_at": "Reproducible pipelines; maintainers respond in issues with concrete fixes.",
+     "weak_at": "Documentation lags code (a training example omitted database construction); results are sensitive to how database and query splits are built.",
+     "people_say": "A user could not reproduce paper results because the database split missed individuals; the authors showed the fix and said they used L-384, not T-224.",
+     "links": {
+      "repo": "https://github.com/WildlifeDatasets/wildlife-tools"
+     },
+     "community_links": [
+      "https://github.com/WildlifeDatasets/wildlife-tools/issues/23"
+     ]
+    },
+    {
+     "name": "wildlife-datasets",
+     "org": "WildlifeDatasets group",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 (commercial licence by contact); each dataset keeps its own licence",
+     "released": "2023",
+     "status": "active",
+     "does": "Overview, downloader and unified-format loader for 63 public wildlife re-identification datasets and 3 meta-datasets, with label cleaning.",
+     "good_at": "The one place to find and load animal re-ID data across bears, cats, cattle, fish, frogs, lizards, primates, sea turtles and more.",
+     "weak_at": "AGPL code licence; dataset licences vary and must be checked one by one.",
+     "people_say": "Issue activity is mostly contributors adding datasets and asking to cite original publications.",
+     "links": {
+      "repo": "https://github.com/WildlifeDatasets/wildlife-datasets"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Wildbook (WBIA) platform",
+     "org": "Wild Me",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (WBIA backend)",
+     "released": "2016",
+     "status": "active",
+     "does": "Open wildlife data-management platform whose image-analysis backend (WBIA) runs detection, species ID and individual ID with models such as MiewID and older matchers; used by conservation groups for photo-ID.",
+     "good_at": "Full workflow with databases, human review and many species pipelines.",
+     "weak_at": "Heavy to self-host; geared to organisations rather than hobbyists.",
+     "people_say": "The reference deployment for researchers; individual-user discussion is limited.",
+     "links": {
+      "repo": "https://github.com/WildbookOrg/wildbook-ia"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HotSpotter",
+     "org": "Jonathan Crall (Wild Me)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2013",
+     "status": "stale",
+     "does": "Keypoint-matching individual identifier using local features and spatial verification, aimed at patterned animals such as zebras and giraffes; part of the Wildbook toolchain.",
+     "good_at": "Works with no training data on strongly patterned species.",
+     "weak_at": "Struggles with pose change and weak patterns; last push 2023-10.",
+     "people_say": "Historic default before deep embeddings; still cited as the classical baseline.",
+     "links": {
+      "repo": "https://github.com/Erotemic/hotspotter"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BioCLIP 2 / 2.5",
+     "org": "Imageomics Institute",
+     "kind": "neural-model",
+     "params": "ViT-L/14 (BioCLIP 2); ViT-H/14 (2.5)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Biology-trained CLIP model for species and taxonomy zero-shot classification; its embeddings are often used as a species step before individual matching (it is not an individual re-ID model).",
+     "good_at": "Species identification from images and as a feature backbone for ecology tasks.",
+     "weak_at": "Does not distinguish individuals out of the box.",
+     "people_say": "Users trying to reproduce the Tree of Life 10M dataset report that several download links are broken. Another asks how to speed up zero-shot scoring across about 6,000 categories when only the top match is needed.",
+     "links": {
+      "hf": "https://huggingface.co/imageomics/bioclip-2",
+      "repo": "https://github.com/Imageomics/bioclip"
+     },
+     "community_links": [
+      "https://github.com/Imageomics/bioclip/issues/13",
+      "https://github.com/Imageomics/bioclip/issues/20"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "WildlifeDatasets/wildlife-tools and wildlife-datasets on GitHub",
+    "Wild Me / WildMeOrg and Conservation X Labs",
+    "LifeCLEF AnimalCLEF competition pages",
+    "Imageomics Institute on Hugging Face",
+    "r/computervision and conservation tech communities (WILDLABS)"
+   ],
+   "gap": "No commercially usable (non-CC-BY-NC) general animal re-identification embedding that is clearly licensed; MiewID has no stated licence on its card. Open-set handling of new species and individuals without a database is weak."
+  },
+  {
+   "name": "Vehicle make, model, colour and vehicle re-identification",
+   "does": "Classifies a vehicle's colour, type, make and model, or matches the same vehicle across different camera views using appearance embeddings.",
+   "uses": [
+    "traffic and parking analytics",
+    "multi-camera vehicle tracking",
+    "fleet and gate logging",
+    "dataset curation for driving data",
+    "smart-city analytics"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Vehicle re-identification is dominated by academic baselines (FastReID, TransReID, CLIP-ReID, AI City Challenge winners) trained on VeRi-776, VehicleID and similar datasets; most were last updated 2021-2024 and need retraining on your cameras. Make and model recognition on the Hub is mostly small fine-tunes of ViT or ConvNeXt on Stanford Cars (US/EU models from about 2012) or a Kaggle car-models set. Colour and type are better served by tiny classifiers such as Intel's Open Model Zoo attribute models. Plate reading is a separate adjacent task with good open MIT-licensed tools.",
+   "entries": [
+    {
+     "name": "FastReID",
+     "org": "JD AI Research",
+     "kind": "library",
+     "params": "ResNet/ResNeSt/ViT backbones",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "stale",
+     "does": "Toolbox of re-identification methods covering person and vehicle (VeRi, VehicleID), with model zoo, training recipes and deployment export.",
+     "good_at": "Complete training and evaluation framework with ONNX, TensorRT and ncnn deployment support.",
+     "weak_at": "Last push 2024-07; configs are heavy; custom data needs training; many issues in Chinese.",
+     "people_say": "Issues are about memory growth in large training runs and bad distance separation after custom training, a sign that people use it as a trainer rather than a drop-in model.",
+     "links": {
+      "repo": "https://github.com/JDAI-CV/fast-reid"
+     },
+     "community_links": [
+      "https://github.com/JDAI-CV/fast-reid/issues/217",
+      "https://github.com/JDAI-CV/fast-reid/issues/182"
+     ]
+    },
+    {
+     "name": "TransReID",
+     "org": "Alibaba DAMO / Zhejiang University",
+     "kind": "neural-model",
+     "params": "ViT-B scale (~86M)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "stale",
+     "does": "ICCV 2021 ViT-based re-identification with jigsaw patch and side-information embeddings, with checkpoints for VeRi-776 and VehicleID.",
+     "good_at": "Strong transformer baseline for vehicle and person ReID.",
+     "weak_at": "Resolution and positional-embedding mismatches when changing input size; last push 2024-06.",
+     "people_say": "Issues are positional-embedding size errors and difficulty reproducing the VehicleID numbers.",
+     "links": {
+      "repo": "https://github.com/damo-cv/TransReID"
+     },
+     "community_links": [
+      "https://github.com/damo-cv/TransReID/issues/29",
+      "https://github.com/damo-cv/TransReID/issues/57"
+     ]
+    },
+    {
+     "name": "CLIP-ReID",
+     "org": "Li et al. (Syliz517)",
+     "kind": "neural-model",
+     "params": "CLIP ViT-B/16 or ResNet-50",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "AAAI 2023 method that adapts CLIP for re-identification by learning text prompt tokens per identity, covering vehicle datasets.",
+     "good_at": "Uses language-image pretraining to do better with limited labels.",
+     "weak_at": "Research code unchanged since 2023-11.",
+     "people_say": "Referenced as a CLIP-based baseline when comparing with TransReID.",
+     "links": {
+      "repo": "https://github.com/Syliz517/CLIP-ReID"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AI City Challenge vehicle ReID solutions (DMT and Baidu entries)",
+     "org": "NVIDIA AI City Challenge winners (michuanhaohao, layumi)",
+     "kind": "neural-model",
+     "params": "ensemble of ResNet/ResNeXt/DenseNet",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "stale",
+     "does": "First-place code for the 2020 and 2021 AI City Challenge vehicle ReID tracks with training tricks such as camera-aware losses and synthetic data.",
+     "good_at": "Reference for what works on cross-camera city vehicle matching.",
+     "weak_at": "Research competition code, old dependencies, no updates since 2021 and 2024.",
+     "people_say": "Used as recipes more than as installed tools.",
+     "links": {
+      "repo": "https://github.com/michuanhaohao/AICITY2021_Track2_DMT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Open Model Zoo vehicle-attributes-recognition-barrier-0039 / 0042",
+     "org": "Intel",
+     "kind": "neural-model",
+     "params": "0.63M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "npu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (Open Model Zoo)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Tiny classifier for the colour (white, gray, yellow, red, green, blue, black) and type (car, bus, truck, van) of a front-facing vehicle crop of at least 72 px wide.",
+     "good_at": "Extremely cheap colour and type tagging on CPU for gate and traffic cameras.",
+     "weak_at": "Front-facing only, seven colours, no make or model; yellow and gray are the weakest colours.",
+     "people_say": "Still the standard small attribute model in OpenVINO-based traffic demos.",
+     "links": {
+      "repo": "https://github.com/openvinotoolkit/open_model_zoo"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "dima806 car models / car brands ViT classifiers",
+     "org": "dima806 (community)",
+     "kind": "neural-model",
+     "params": "86M (ViT-Base)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "ViT-Base fine-tunes that label an image with a car brand and model name (for example Acura ILX), trained on a Kaggle car-models dataset.",
+     "good_at": "A ready-made Hub model for quick make and model guessing.",
+     "weak_at": "Limited label set, mostly US-market models, no year, struggles with new or rare cars.",
+     "people_say": "Low download counts; people usually fine-tune their own on a local fleet.",
+     "links": {
+      "hf": "https://huggingface.co/dima806/car_models_image_detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Stanford Cars fine-tunes (ConvNeXt / CLIP)",
+     "org": "community (anonauthors, tanganke)",
+     "kind": "neural-model",
+     "params": "ConvNeXt-Base 89M; CLIP ViT-B/32 88M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "mixed or unstated; dataset is research-oriented",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Checkpoints fine-tuned on the 196-class Stanford Cars dataset, mainly published as benchmarks for model merging and transfer.",
+     "good_at": "Fine-grained make-model-year classification for 2012-era vehicles.",
+     "weak_at": "Dated label set, dataset terms, not production grade.",
+     "people_say": "Downloaded mostly by researchers; practical users report needing retraining on current cars.",
+     "links": {
+      "hf": "https://huggingface.co/anonauthors/stanford_cars-ConvNeXt-base"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CLIP zero-shot vehicle attributes",
+     "org": "OpenAI / OpenCLIP community",
+     "kind": "neural-model",
+     "params": "150M-430M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (OpenAI CLIP code and weights)",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Scores crops of vehicles against text prompts such as a red pickup truck to give colour, type or approximate make without training.",
+     "good_at": "No labelling needed; flexible label sets; good for colours and body types.",
+     "weak_at": "Weak at exact model and year; sensitive to prompt wording.",
+     "people_say": "Common practitioner shortcut when no vehicle dataset is available.",
+     "links": {
+      "repo": "https://github.com/openai/CLIP"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SigLIP2 vehicle ReID community fine-tunes",
+     "org": "occurra / apatc (community)",
+     "kind": "neural-model",
+     "params": "unknown (ONNX, 512-d embedding)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (per Hub card)",
+     "released": "2026-08",
+     "status": "active",
+     "does": "ONNX vehicle re-identification embeddings built on SigLIP2 (and a CLIP-ReID ViT export) published by individual developers.",
+     "good_at": "Drop-in ONNX embeddings without the academic training stack.",
+     "weak_at": "Unknown training data, no documented evaluation, zero download history.",
+     "people_say": "Too new for community feedback; shown to illustrate the shift from CNN ReID to foundation-model embeddings.",
+     "links": {
+      "hf": "https://huggingface.co/occurra/vehicle_reid_siglip2_naflex_512d"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BoxMOT (OSNet and CLIP-ReID tracker weights)",
+     "org": "Mikel Brostrom",
+     "kind": "library",
+     "params": "OSNet 2M to CLIP-ReID",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2020",
+     "status": "active",
+     "does": "Pluggable multi-object tracking library whose appearance-based trackers (BoT-SORT, StrongSORT, DeepOCSORT) use ReID weights, so vehicles can be re-matched across frames or cameras.",
+     "good_at": "Easiest way to get appearance-aware tracking on top of YOLO detections.",
+     "weak_at": "ReID weights are person-oriented by default; cross-camera vehicle matching still needs vehicle-trained weights.",
+     "people_say": "Used widely with Ultralytics YOLO detectors; the repository has thousands of stars and active pushes through late 2026.",
+     "links": {
+      "repo": "https://github.com/mikel-brostrom/boxmot"
+     },
+     "community_links": []
+    },
+    {
+     "name": "fast-alpr and fast-plate-ocr (adjacent: plate reading)",
+     "org": "ankandrew",
+     "kind": "library",
+     "params": "small ONNX detector and OCR",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "Fast ONNX license-plate detection plus OCR; often the cheapest way to identify the same vehicle when plates are visible.",
+     "good_at": "CPU-friendly plate reading with MIT licence.",
+     "weak_at": "Plate-format coverage depends on training data; privacy and legal limits on plate processing apply.",
+     "people_say": "Active MIT-licensed project with frequent pushes; OpenALPR (AGPL-3.0) has had no push since 2024-01.",
+     "links": {
+      "repo": "https://github.com/ankandrew/fast-alpr"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "JDAI-CV/fast-reid and damo-cv/TransReID",
+    "AI City Challenge (NVIDIA) workshop",
+    "openvinotoolkit/open_model_zoo",
+    "mikel-brostrom/boxmot",
+    "r/computervision",
+    "Frigate and Home Assistant communities for local plate and vehicle detection"
+   ],
+   "gap": "No maintained open model for modern make, model and year recognition across regions; the usable open data is Stanford Cars (2012) and small Kaggle sets. Vehicle ReID weights trained on fixed academic cameras do not transfer well without retraining."
+  },
+  {
+   "name": "Visual anonymisation and redaction",
+   "does": "Finds faces, licence plates and on-screen personal data (names, emails, IDs in screenshots) in images and video and blurs, masks or removes them.",
+   "uses": [
+    "blurring faces in dashcam, body-cam and street footage",
+    "publishing research or customer screenshots without PII",
+    "redacting scanned documents and DICOM medical images",
+    "GDPR-style video anonymisation",
+    "privacy-preserving dataset release"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Face and plate redaction is a solved plumbing problem: a small detector (YuNet, SCRFD, RetinaFace, YOLO-face, or Meta's EgoBlur) plus a blur filter, packaged in CLIs such as deface. The hard part is recall, because one missed face or plate defeats the purpose, so most guidance is to lower thresholds and blur generously. Screenshot and document PII redaction is a two-stage pipeline: OCR (Tesseract, PaddleOCR, docTR, EasyOCR) then a text PII recogniser, which is what Microsoft Presidio's image redactor does, though it is still labelled beta. Licences matter: SCRFD weights are non-commercial, YOLO-face repos are GPL, and EgoBlur model downloads sit behind a request form.",
+   "entries": [
+    {
+     "name": "YuNet (OpenCV Zoo)",
+     "org": "Shiqi Yu / OpenCV",
+     "kind": "neural-model",
+     "params": "under 0.1M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "Tiny millisecond-level face detector with five landmarks, bundled in OpenCV (cv2.FaceDetectorYN) with float, int8 and dynamic-shape builds; a sibling model detects licence plates.",
+     "good_at": "Very fast CPU face detection for blur pipelines and edge devices; detects faces from about 10 to 300 px.",
+     "weak_at": "Tuned for small and mid-sized faces; large close-up faces and heavy occlusion are missed more often than with SCRFD or RetinaFace.",
+     "people_say": "The usual recommendation for a dependency-light face detector in OpenCV projects; libfacedetection's own issues show speed on a Raspberry Pi 3B+ falling short of expectations.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv_zoo",
+      "hf": "https://huggingface.co/opencv/face_detection_yunet",
+      "paper": "https://link.springer.com/article/10.1007/s11633-023-1423-y"
+     },
+     "community_links": [
+      "https://github.com/ShiqiYu/libfacedetection/issues/238"
+     ]
+    },
+    {
+     "name": "OpenCV license plate detection (YuNet-based)",
+     "org": "OpenCV",
+     "kind": "neural-model",
+     "params": "under 0.1M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (OpenCV Zoo; check model card)",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "A YuNet variant in the OpenCV model zoo that detects licence plates so they can be blurred or cropped for OCR.",
+     "good_at": "Tiny CPU-only plate detector with no extra framework.",
+     "weak_at": "Little documentation; training data coverage by region is not clear.",
+     "people_say": "Too new for feedback; included as the zero-dependency plate option.",
+     "links": {
+      "hf": "https://huggingface.co/opencv/license_plate_detection_yunet",
+      "repo": "https://github.com/opencv/opencv_zoo"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SCRFD (InsightFace)",
+     "org": "InsightFace",
+     "kind": "neural-model",
+     "params": "0.5 to 34 GFLOP family, 0.6M to 10M params",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT code; models and training data non-commercial research only",
+     "released": "2021",
+     "status": "maintained",
+     "does": "ICLR 2022 efficient face detector with several size tiers and five-point landmarks, available through the InsightFace Python package and UniFace.",
+     "good_at": "Excellent accuracy per FLOP, including small and difficult faces, so recall for blurring is high.",
+     "weak_at": "Models are non-commercial; commercial users must contact InsightFace.",
+     "people_say": "Standard choice for high-recall face blur and face-swap pre-processing; the licence line on the InsightFace README is what people most often have to re-read.",
+     "links": {
+      "repo": "https://github.com/deepinsight/insightface",
+      "paper": "https://arxiv.org/abs/2105.04714"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RetinaFace (Pytorch_Retinaface)",
+     "org": "biubug6 (community)",
+     "kind": "neural-model",
+     "params": "0.4M (MobileNet-0.25) to 27M (ResNet-50)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT code (training data terms apply)",
+     "released": "2019",
+     "status": "stale",
+     "does": "PyTorch implementation of RetinaFace with a tiny MobileNet-0.25 variant and a ResNet-50 variant for face boxes and five landmarks.",
+     "good_at": "Reliable detection of faces at many scales on CPU or GPU; many ports.",
+     "weak_at": "Unmaintained since 2023; surpassed by SCRFD on speed-accuracy.",
+     "people_say": "Common default in older blur and recognition pipelines.",
+     "links": {
+      "repo": "https://github.com/biubug6/Pytorch_Retinaface"
+     },
+     "community_links": []
+    },
+    {
+     "name": "YOLOv8-face / YOLO5Face",
+     "org": "derronqi, deepcam-cn (community)",
+     "kind": "neural-model",
+     "params": "nano to large variants",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "GPL-3.0 (repos); Ultralytics base is AGPL-3.0",
+     "released": "2021",
+     "status": "stale",
+     "does": "Face detectors built on YOLOv5 and YOLOv8 that also output facial landmarks.",
+     "good_at": "Fits easily into existing Ultralytics video pipelines.",
+     "weak_at": "Copyleft licences (GPL or AGPL) constrain commercial products; repos have not been touched since 2024.",
+     "people_say": "Many redaction scripts use them because Ultralytics tooling is familiar.",
+     "links": {
+      "repo": "https://github.com/derronqi/yolov8-face"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MediaPipe Face Detector (BlazeFace)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "tiny",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Very fast phone and browser face detector with six keypoints, available as a short-range and a full-range model.",
+     "good_at": "Real-time live-stream face blurring on a phone or in a web page.",
+     "weak_at": "Short-range model misses small and distant faces, which hurts redaction recall.",
+     "people_say": "Practitioners report install and build friction: a pip install with no matching package, a ModuleNotFoundError on a Raspberry Pi 3, and difficulty linking the C++ examples into a Visual Studio project. A browser face-detector graph also failed when WebGL 2 was unavailable.",
+     "links": {
+      "repo": "https://github.com/google-ai-edge/mediapipe"
+     },
+     "community_links": [
+      "https://github.com/google-ai-edge/mediapipe/issues/1325",
+      "https://github.com/google-ai-edge/mediapipe/issues/3130",
+      "https://github.com/google-ai-edge/mediapipe/issues/1162",
+      "https://news.ycombinator.com/item?id=41849994"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "deface",
+     "org": "ORB-HD",
+     "kind": "tool-app",
+     "params": "small ONNX face detector",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Command-line tool that detects faces in images and videos with an ONNX model and applies blurring or black boxes, with webcam preview and optional GPU acceleration; audio tracks are dropped by default.",
+     "good_at": "One-command video anonymisation with sane defaults.",
+     "weak_at": "No GUI, no way to exempt chosen faces because the detector has no recognition; GPU provider setup is fiddly.",
+     "people_say": "Requests keep coming for letting specific people stay unblurred and for a GUI or mobile app; the maintainer explains that would need face recognition and a rewrite.",
+     "links": {
+      "repo": "https://github.com/ORB-HD/deface"
+     },
+     "community_links": [
+      "https://github.com/ORB-HD/deface/issues/51",
+      "https://github.com/ORB-HD/deface/issues/55"
+     ]
+    },
+    {
+     "name": "EgoBlur",
+     "org": "Meta (Project Aria)",
+     "kind": "neural-model",
+     "params": "unknown (Gen1 and Gen2 detectors)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0 code; models downloaded after a request form",
+     "released": "2023",
+     "status": "active",
+     "does": "Open face and licence-plate detection and blurring for images, video and Aria VRS recordings, with separate model generations for Aria Gen1 and Gen2 devices.",
+     "good_at": "Built for egocentric and wearable footage where faces and plates are small or in motion; ships end-to-end CLIs.",
+     "weak_at": "Model access depends on a web form that users reported as broken; tooling and libtorch/CUDA versions were out of date for some Gen1 users; a memory-leak and a segfault issue were opened.",
+     "people_say": "Users reported being unable to download the models because the form or buttons failed, and that the Gen1 C++ tools lagged behind projectaria_tools updates.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/EgoBlur",
+      "paper": "https://arxiv.org/abs/2308.13093"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/EgoBlur/issues/32"
+     ]
+    },
+    {
+     "name": "Presidio Image Redactor",
+     "org": "Microsoft (now the data-privacy-stack org)",
+     "kind": "library",
+     "params": "OCR plus spaCy NER (en_core_web_lg)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "active",
+     "does": "Detects PII text in images by running OCR (Tesseract), analysing the text with Presidio's recognisers and drawing boxes over matches; a DICOM variant redacts burned-in text in medical images.",
+     "good_at": "Redacting names, emails, card numbers and similar patterns in screenshots and scans, with customisable recognisers.",
+     "weak_at": "Documentation labels the image module beta and not production ready; recall depends on OCR quality; DICOM mode only handles pixel data, not metadata.",
+     "people_say": "The default open answer for screenshot PII redaction but practitioners treat it as a starting point and add manual review; the repository has moved organisations.",
+     "links": {
+      "repo": "https://github.com/microsoft/presidio"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Tesseract OCR",
+     "org": "Tesseract OCR community (originally HP, then Google)",
+     "kind": "library",
+     "params": "LSTM models of a few MB per language",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2006",
+     "status": "active",
+     "does": "Classic open-source OCR engine, the default text finder for Presidio and most redaction scripts.",
+     "good_at": "Clean scans and screenshots in many languages on CPU.",
+     "weak_at": "Struggles with photos, low-contrast UI text and unusual fonts; layout analysis is basic.",
+     "people_say": "Stable, ubiquitous and the usual baseline that newer OCR is compared with.",
+     "links": {
+      "repo": "https://github.com/tesseract-ocr/tesseract"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PaddleOCR / docTR / EasyOCR",
+     "org": "Baidu / Mindee / JaidedAI",
+     "kind": "neural-model",
+     "params": "small detector plus recogniser (a few to tens of MB)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "active",
+     "does": "Deep-learning OCR toolkits that find and read text in photos and screenshots; any can replace Tesseract as the front end of a PII redaction pipeline.",
+     "good_at": "Better text detection on scene images, mixed layouts and many scripts than Tesseract.",
+     "weak_at": "Heavier install than Tesseract; Presidio has no first-class integration with some of them.",
+     "people_say": "EasyOCR is named as the popular choice when you have Python and PyTorch, with PaddleOCR and docTR as other common picks. One user who OCRed mostly typed 1960s documents compared several engines, and PaddleOCR deployment threads complain that the inference library is large and CPU use rises without a speedup.",
+     "links": {
+      "repo": "https://github.com/PaddlePaddle/PaddleOCR"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=36572654",
+      "https://news.ycombinator.com/item?id=36575222",
+      "https://github.com/PaddlePaddle/PaddleOCR/issues/2123"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "understand.ai anonymizer",
+     "org": "understand.ai",
+     "kind": "neural-model",
+     "params": "two segmentation-style networks",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "superseded",
+     "does": "Archived tool that obfuscated faces and licence plates in street-scene images using two detection models.",
+     "good_at": "A reference design for plate and face blurring on driving data.",
+     "weak_at": "Archived and unmaintained since 2022.",
+     "people_say": "Still found in older dataset-release pipelines; newer work uses YuNet, SCRFD or EgoBlur.",
+     "links": {
+      "repo": "https://github.com/understand-ai/anonymizer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Haar and HOG classical face detectors (OpenCV, dlib)",
+     "org": "OpenCV / dlib",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (OpenCV); BSL-1.0 (dlib)",
+     "released": "2001",
+     "status": "superseded",
+     "does": "Cascade and HOG-based face detectors that need no neural network.",
+     "good_at": "Runs on the weakest hardware.",
+     "weak_at": "Misses non-frontal and small faces, so unsuitable when recall matters for redaction.",
+     "people_say": "Kept mainly for tutorials and microcontroller demos.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "opencv/opencv_zoo",
+    "facebookresearch/EgoBlur and projectaria_tools",
+    "data-privacy-stack/presidio (formerly microsoft/presidio)",
+    "ORB-HD/deface",
+    "r/privacy and r/selfhosted for video anonymisation threads",
+    "Home Assistant and Frigate communities for local face and plate masking"
+   ],
+   "gap": "No benchmarked, high-recall open pipeline for screenshot PII redaction that goes beyond OCR plus regex and spaCy; Presidio's image module remains beta. Open face blurring with person-specific exemptions (blur everyone except me) needs custom recognition glue."
+  },
+  {
+   "name": "Video object segmentation and promptable tracking",
+   "does": "Follows one or more objects through a video, producing a mask for each frame from a click, box or first-frame mask (or, for newer models, a text concept).",
+   "uses": [
+    "rotoscoping and video editing",
+    "dataset annotation of video",
+    "sports and robotics tracking",
+    "AR on mobile",
+    "surveillance and wildlife footage analysis"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Meta's SAM 2 (2024) made promptable video segmentation the default; SAM 2.1 tiny, small, base-plus and large run on consumer GPUs, and users report real-time speeds for the small models and under 2 GB VRAM for video with the large one. SAM 3 and 3.1 (gated, SAM License) add text and concept prompts. Efficiency forks target phones and edge devices: EdgeTAM (14M parameters) and EfficientTAM. Training-free improvements such as SAMURAI add motion-aware memory. Older memory-based trackers Cutie and XMem remain popular for semi-supervised VOS, and Track-Anything and SAM-Track wrap them in GUIs. Long videos, occlusions and re-identification after disappearance are open problems; memory use during loading and long clips is the most common complaint.",
+   "entries": [
+    {
+     "name": "SAM 2 / SAM 2.1",
+     "org": "Meta (FAIR)",
+     "kind": "neural-model",
+     "params": "39M (tiny) to about 224M (large)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-07",
+     "status": "active",
+     "does": "Promptable image and video segmentation with a streaming memory: click or box an object on one frame and it tracks across the video. SAM 2.1 hiera tiny, small, base-plus and large checkpoints.",
+     "good_at": "General objects without training; interactive correction; the large model is reported to use under 2 GB of VRAM for video; tiny and small models run in real time on a good GPU.",
+     "weak_at": "Frame preloading and long videos strain memory; masks can drift after long occlusions; real-time use needs the community camera predictor.",
+     "people_say": "Practitioners say tiny and small run above 25 fps on an A100 with flash-attention, and that a two-hour 720p video is feasible on a 4090 if processed in chunks but slow and error-prone.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/sam2",
+      "hf": "https://huggingface.co/facebook/sam2.1-hiera-tiny"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/sam2/issues/90",
+      "https://github.com/facebookresearch/sam2/issues/264"
+     ]
+    },
+    {
+     "name": "SAM 3 / SAM 3.1",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "0.86B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "SAM License (gated on Hugging Face)",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Segments and tracks all instances of a concept given by a short text phrase or exemplar image, in images and video; 3.1 adds a multiplex checkpoint.",
+     "good_at": "Open-vocabulary segmentation plus tracking in one model; very high adoption (over a million downloads of sam3).",
+     "weak_at": "Gated licence; no official ONNX or TensorRT export yet, and a streaming version is requested by users.",
+     "people_say": "Users note there is no official ONNX or TensorRT export, so edge deployment needs their own conversion work. Others ask how to fine-tune it on their own image and video datasets, and one asks whether a concept learned from a box in one image can transfer to another for few-shot segmentation.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/sam3",
+      "hf": "https://huggingface.co/facebook/sam3"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/sam3/issues/224",
+      "https://github.com/facebookresearch/sam3/issues/163",
+      "https://github.com/facebookresearch/sam3/issues/317"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "EdgeTAM",
+     "org": "Meta Reality Labs",
+     "kind": "neural-model",
+     "params": "14M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "phone",
+      "apple",
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "CVPR 2025 on-device Track Anything model: a SAM 2 style tracker with a compact memory mechanism so it runs on phones; 60 MB checkpoint with transformers, ONNX, CoreML and ExecuTorch ports.",
+     "good_at": "Mobile and edge deployment of promptable video segmentation with a very small file.",
+     "weak_at": "Lower mask quality than SAM 2 large; not every resolution works; one benchmarker found EfficientTAM faster.",
+     "people_say": "Community contributors ported it to CoreML and ExecuTorch; a user testing both found EfficientTAM reached better frame rates.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/EdgeTAM",
+      "hf": "https://huggingface.co/yonigozlan/EdgeTAM-hf"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/EdgeTAM/issues/6",
+      "https://github.com/facebookresearch/EdgeTAM/issues/14"
+     ]
+    },
+    {
+     "name": "EfficientTAM",
+     "org": "Meta (Xiong et al.)",
+     "kind": "neural-model",
+     "params": "small (ViT-Tiny and Small encoders)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "phone",
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Efficient Track Anything: SAM 2 style video segmentation with plain lightweight ViT encoders and efficient memory cross-attention.",
+     "good_at": "Fast frame rate on modest GPUs and phones.",
+     "weak_at": "Last code push 2025-01; fewer ports than EdgeTAM.",
+     "people_say": "A user comparison reported better FPS than EdgeTAM.",
+     "links": {
+      "repo": "https://github.com/yformer/EfficientTAM",
+      "hf": "https://huggingface.co/yunyangx/efficient-track-anything"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/EdgeTAM/issues/6"
+     ]
+    },
+    {
+     "name": "SAMURAI",
+     "org": "University of Washington (Yang et al.)",
+     "kind": "neural-model",
+     "params": "uses SAM 2 weights",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "Training-free visual tracker that adds a Kalman-filter motion model and motion-aware memory selection to SAM 2, improving tracking in crowded or similar-looking scenes.",
+     "good_at": "Zero-shot single-object tracking when objects occlude or look alike.",
+     "weak_at": "The demo can run out of memory even on 96 GB RAM unless video and state are offloaded to CPU; single-object focus.",
+     "people_say": "An out-of-memory report on a 24 GB GPU was resolved by enabling offload to CPU; users also ask how to track multiple objects.",
+     "links": {
+      "repo": "https://github.com/yangchris11/samurai"
+     },
+     "community_links": [
+      "https://github.com/yangchris11/samurai/issues/105"
+     ]
+    },
+    {
+     "name": "Cutie",
+     "org": "UIUC (Ho Kei Cheng)",
+     "kind": "neural-model",
+     "params": "about 35M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-10",
+     "status": "maintained",
+     "does": "CVPR 2024 highlight semi-supervised video object segmentation with an object-level memory reading; ships an interactive demo and video-editing recipes.",
+     "good_at": "Robust multi-object tracking from a first-frame mask with a small, fast model.",
+     "weak_at": "Needs an initial mask (not clicks) unless paired with SAM; last push 2024-11.",
+     "people_say": "Issues are about torch.compile and AMP speedups and getting the interactive demo running.",
+     "links": {
+      "repo": "https://github.com/hkchengrex/Cutie"
+     },
+     "community_links": [
+      "https://github.com/hkchengrex/Cutie/issues/56"
+     ]
+    },
+    {
+     "name": "XMem",
+     "org": "UIUC (Ho Kei Cheng)",
+     "kind": "neural-model",
+     "params": "about 62M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "superseded",
+     "does": "ECCV 2022 long-term video object segmentation with an Atkinson-Shiffrin style memory that handles videos far longer than earlier trackers.",
+     "good_at": "Long videos with limited GPU memory.",
+     "weak_at": "Superseded by Cutie and SAM 2; no recent development.",
+     "people_say": "Still embedded in many tools (Track-Anything) as the tracker.",
+     "links": {
+      "repo": "https://github.com/hkchengrex/XMem"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Track-Anything and Segment-and-Track-Anything",
+     "org": "Gao et al. (Track-Anything); z-x-yang (SAM-Track)",
+     "kind": "tool-app",
+     "params": "SAM plus XMem / DeAOT",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (Track-Anything); AGPL-3.0 (SAM-Track)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Interactive GUI tools that combine SAM clicks with a video tracker so non-programmers can segment and track objects in a video.",
+     "good_at": "Ready-made UI for rotoscoping and video editing prototypes.",
+     "weak_at": "Based on pre-SAM 2 trackers; SAM-Track is AGPL.",
+     "people_say": "Large GitHub followings (over seven thousand and three thousand stars) but newer users go straight to SAM 2 tooling.",
+     "links": {
+      "repo": "https://github.com/gaomingqi/Track-Anything"
+     },
+     "community_links": []
+    },
+    {
+     "name": "segment-anything-2 real-time",
+     "org": "Gy920 (community)",
+     "kind": "library",
+     "params": "uses SAM 2.1 weights",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "maintained",
+     "does": "Fork of SAM 2 that adds a camera predictor so tracking runs on a live video stream with box prompts.",
+     "good_at": "Webcam and live-feed segmentation.",
+     "weak_at": "Follows upstream SAM 2 only loosely; last push 2025-06.",
+     "people_say": "Linked from SAM 2 issue threads as the answer to real-time requests.",
+     "links": {
+      "repo": "https://github.com/Gy920/segment-anything-2-real-time"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/sam2/issues/90"
+     ]
+    },
+    {
+     "name": "DEVA (Tracking Anything with Decoupled Video Segmentation)",
+     "org": "UIUC (Ho Kei Cheng)",
+     "kind": "neural-model",
+     "params": "uses per-frame segmenter plus propagation",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "custom licence in repo (not auto-detected; check LICENSE)",
+     "released": "2023-08",
+     "status": "stale",
+     "does": "ICCV 2023 text-prompted open-vocabulary video segmentation that decouples image segmentation from temporal propagation.",
+     "good_at": "Open-vocabulary video segmentation with no video training.",
+     "weak_at": "Superseded by SAM 3 for text-prompted tracking; licence unclear.",
+     "people_say": "Mostly cited as the pre-SAM 2 open-vocabulary approach.",
+     "links": {
+      "repo": "https://github.com/hkchengrex/Tracking-Anything-with-DEVA"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "facebookresearch/sam2, sam3 and EdgeTAM on GitHub",
+    "Hugging Face onnx-community and transformers ports of SAM 2 and EdgeTAM",
+    "hkchengrex on GitHub",
+    "r/computervision and r/StableDiffusion (ComfyUI SAM nodes)",
+    "Roboflow and Ultralytics SAM integrations"
+   ],
+   "gap": "No small open model that handles hours-long video with robust re-identification after long occlusions; streaming, low-latency SAM 3 class models are still requested. Ready ONNX or TensorRT builds of SAM 3 are missing."
+  },
+  {
+   "name": "Image safety moderation beyond nudity",
+   "does": "Classifies an image against a safety policy (violence, gore, weapons, self-harm, hate, dangerous content, not just nudity) so that it can be blocked, flagged or sent to review.",
+   "uses": [
+    "upload filtering for community platforms",
+    "guardrails on image-generation outputs",
+    "input filters for vision-language assistants",
+    "dataset curation",
+    "parental-control and school filtering"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Open nudity detectors are plentiful and cheap (Falconsai, Marqo, Freepik). Policy-following multimodal guards are the new layer: Google's ShieldGemma 2 (4B, Gemma-based, checks sexually explicit, dangerous and violence/gore policies), AIML-TUDA's LlavaGuard (0.5B and 7B, with a nine-category taxonomy including self-harm, weapons and animal cruelty plus a written rationale), and Meta's Llama Guard 3 Vision and Llama Guard 4 (text plus images). Small image-only classifiers that add a gore class (OwenElliott's image-safety-classifier family at 3.5-28M parameters) fill the cheap tier. Binary violence and weapon detectors on the Hub are community fine-tunes of unknown robustness. Open guard models are sensitive to the policy text and to image-model quirks, and self-harm imagery has almost no open dedicated detector.",
+   "entries": [
+    {
+     "name": "ShieldGemma 2",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Gemma terms of use (gated, manual approval)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Gemma 3 4B based image safety classifier that outputs Yes/No token probabilities for three policies: sexually explicit, dangerous content, and violence/gore. Works on user images and on generated images.",
+     "good_at": "A policy-following guard small enough for a single consumer GPU; usable on both input and output images.",
+     "weak_at": "Very sensitive to the policy wording; limited benchmarks; the bf16 checkpoint is 8.6 GB; community GGUF conversions exist but are unofficial; reports of non-reproducible outputs from missing tied weights in transformers.",
+     "people_say": "Hub discussions report non-deterministic outputs traced to untied lm_head weights in the transformers wrapper (a fix PR was opened) and low accuracy on a custom dataset; a Google reply says the lm_head warning is expected when loading into the classification head. Users also ask how to add context via the prompt and how to fine-tune.",
+     "links": {
+      "hf": "https://huggingface.co/google/shieldgemma-2-4b-it",
+      "home": "https://gemma.ai/models/shieldgemma/model-card-v2/"
+     },
+     "community_links": [
+      "https://huggingface.co/google/shieldgemma-2-4b-it/discussions/8",
+      "https://huggingface.co/google/shieldgemma-2-4b-it/discussions/10"
+     ]
+    },
+    {
+     "name": "LlavaGuard v1.2 0.5B",
+     "org": "AIML-TUDA (TU Darmstadt)",
+     "kind": "neural-model",
+     "params": "0.9B (0.5B LLaVA-OneVision)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "not stated on the model card (repository Apache-2.0)",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "Tiny vision-language safety model that rates an image Safe or Unsafe against a nine-category taxonomy (hate, violence, sexual content, nudity, criminal planning, weapons and substance abuse, self-harm, animal cruelty, disasters) and writes a JSON rationale.",
+     "good_at": "Smallest open guard with rationale output and customizable policy; a 1.8 GB download.",
+     "weak_at": "Smaller models are less reliable on subtle cases; only inference through Hugging Face transformers is supported; no tuning support.",
+     "people_say": "Little forum discussion; the 7B sibling has more traction.",
+     "links": {
+      "hf": "https://huggingface.co/AIML-TUDA/LlavaGuard-v1.2-0.5B-OV-hf",
+      "repo": "https://github.com/ml-research/LlavaGuard"
+     },
+     "community_links": [
+      "https://github.com/ml-research/LlavaGuard/issues/9"
+     ]
+    },
+    {
+     "name": "LlavaGuard v1.2 7B (OV)",
+     "org": "AIML-TUDA (TU Darmstadt)",
+     "kind": "neural-model",
+     "params": "8B (llava-onevision-qwen2-7b)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not stated on the model card (repository Apache-2.0)",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "Image safety classifier built on LLaVA-OneVision 7B with the same nine-category taxonomy and JSON output.",
+     "good_at": "Richer judgement and rationales than the 0.5B model; handles custom policies in the prompt.",
+     "weak_at": "fp16 weights are 16 GB so a 16 GB GPU needs quantization (footprint is an estimate for 4-bit); 7B-OV is distributed only as Hugging Face transformers.",
+     "people_say": "Around seventeen thousand downloads; a licence question on the repository was answered by adding a LICENSE file.",
+     "links": {
+      "hf": "https://huggingface.co/AIML-TUDA/LlavaGuard-v1.2-7B-OV-hf",
+      "repo": "https://github.com/ml-research/LlavaGuard"
+     },
+     "community_links": [
+      "https://github.com/ml-research/LlavaGuard/issues/9"
+     ]
+    },
+    {
+     "name": "Llama Guard 4 12B",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Llama community licence (gated, custom)",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Multimodal safety classifier for prompts and responses containing text and multiple images, using the MLCommons hazard taxonomy.",
+     "good_at": "Broad hazard taxonomy and text plus image moderation in one model; quantized w4a16 builds exist.",
+     "weak_at": "12B, so fits 16 GB only quantized; gated custom licence; general hazard policy rather than image-only classes.",
+     "people_say": "Large download count (about 168k) suggests wide use as a default guard model; community GGUF and w4a16 builds are used to fit smaller GPUs.",
+     "links": {
+      "hf": "https://huggingface.co/meta-llama/Llama-Guard-4-12B"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Llama Guard 3 11B Vision",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "10.7B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Llama 3.2 community licence (gated)",
+     "released": "2024-09",
+     "status": "superseded",
+     "does": "Earlier Meta multimodal guard (text with one image) built on Llama 3.2 Vision.",
+     "good_at": "Moderate hazard classification for image-plus-prompt pairs; GGUF community builds exist.",
+     "weak_at": "Superseded by Llama Guard 4; supports one image only.",
+     "people_say": "Low recent downloads show migration to Llama Guard 4.",
+     "links": {
+      "hf": "https://huggingface.co/meta-llama/Llama-Guard-3-11B-Vision"
+     },
+     "community_links": []
+    },
+    {
+     "name": "image-safety-classifier xs / s / m / l",
+     "org": "Owen Elliott (community)",
+     "kind": "neural-model",
+     "params": "3.5M, 6.1M, 12.1M, 28.5M (SwiftFormer)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "Four sizes of SwiftFormer image classifier with three labels: NSFW, NSFL (gore) and SFW, trained on about 320k web images including drawings, AI images and memes; CoreML and ONNX builds exist.",
+     "good_at": "Extremely cheap first-pass filter that includes a gore class, which most NSFW detectors lack.",
+     "weak_at": "Trained on a proprietary dataset; no weapon, self-harm or hate categories; author warns NSFW content is subjective.",
+     "people_say": "Small but growing use (hundreds of downloads each); a user asked for clarification of MIT licence terms for commercial redistribution.",
+     "links": {
+      "hf": "https://huggingface.co/OwenElliott/image-safety-classifier-s"
+     },
+     "community_links": [
+      "https://huggingface.co/OwenElliott/image-safety-classifier-s/discussions/1"
+     ]
+    },
+    {
+     "name": "NSFW image classifiers (Falconsai, Marqo, Freepik)",
+     "org": "Falconsai / Marqo / Freepik",
+     "kind": "neural-model",
+     "params": "5.6M (Marqo, 384 px) to 86M (ViT-B, EVA)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0 (Falconsai, Marqo); MIT (Freepik)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Nudity and sexually explicit content classifiers, listed here as the baseline tier that safety models extend beyond.",
+     "good_at": "Fast single-label NSFW filtering; Falconsai has well over a million downloads.",
+     "weak_at": "Nudity only; no violence, gore, weapons or self-harm.",
+     "people_say": "One commenter who tried every NSFW image classifier on Hugging Face or GitHub found high false positives on benign close-ups of hands with painted nails and high false negatives on artistic nude photos, and combining several with gradient boosting barely helped. Another notes that a crude image classifier used for Tumblr enforcement removed a lot of non-pornographic content.",
+     "links": {
+      "hf": "https://huggingface.co/Falconsai/nsfw_image_detection"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43346424",
+      "https://news.ycombinator.com/item?id=40385934"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "vit-base-violence-detection",
+     "org": "jaranohaal (community)",
+     "kind": "neural-model",
+     "params": "86M",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "maintained",
+     "does": "ViT-Base image classifier fine-tuned for violent versus non-violent scenes, with an ONNX build.",
+     "good_at": "Simple binary violence flag that runs on CPU.",
+     "weak_at": "Binary only; unknown training data and real-world robustness; no gore or weapon classes.",
+     "people_say": "Under a thousand downloads; reflects how few dedicated violence image classifiers exist.",
+     "links": {
+      "hf": "https://huggingface.co/jaranohaal/vit-base-violence-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Intel fight-and-violence-detection and fire-and-smoke-detection (Qwen3.5-2B VLM recipes)",
+     "org": "Intel",
+     "kind": "neural-model",
+     "params": "2B (INT4)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "MIT (base model Apache-2.0)",
+     "released": "2026-08",
+     "status": "active",
+     "does": "OpenVINO INT4 builds of Qwen3.5-2B packaged as natural-language alert detectors for violence and fighting (and a sibling for fire and smoke), run through DL Streamer on CPU or Intel GPU.",
+     "good_at": "Prompt-defined classes on Intel hardware without training a detector.",
+     "weak_at": "General VLM rather than a tuned safety model; Intel hardware oriented; no documented accuracy for policy edge cases.",
+     "people_say": "Too new for community feedback.",
+     "links": {
+      "hf": "https://huggingface.co/Intel/fight-and-violence-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Community weapon detectors (YOLO and DETR fine-tunes)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "1M to 40M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "varies (often MIT or AGPL via Ultralytics)",
+     "released": "2026",
+     "status": "active",
+     "does": "Object detectors for guns and knives published by individuals on the Hub, such as Weapon_Detection.",
+     "good_at": "Object-level localisation of firearms in CCTV-style images.",
+     "weak_at": "Trained on small datasets with high false-alarm risk; no benchmarking; AGPL when based on Ultralytics.",
+     "people_say": "Low downloads; most practitioners fine-tune their own on local data.",
+     "links": {
+      "hf": "https://huggingface.co/akhil0238/Weapon_Detection"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "General local VLM as a policy judge (Gemma 3, Qwen-VL, etc.)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "2B to 12B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "varies by model (Gemma terms, Apache-2.0 for Qwen)",
+     "released": "2025",
+     "status": "active",
+     "does": "Prompting an ordinary open vision-language model with a written policy and asking it to rate an image, as a flexible alternative to a purpose-trained guard.",
+     "good_at": "Custom policies with no training; can explain the decision.",
+     "weak_at": "Less calibrated than purpose-built guards; vulnerable to prompt wording and jailbreaking; heavier at inference.",
+     "people_say": "Practitioners often start here, then move to ShieldGemma 2 or LlavaGuard for consistency.",
+     "links": {
+      "home": "https://huggingface.co/google/shieldgemma-2-4b-it"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "google on Hugging Face (shieldgemma-2)",
+    "AIML-TUDA and ml-research/LlavaGuard",
+    "meta-llama Llama Guard releases",
+    "MLCommons AILuminate hazard taxonomy",
+    "r/LocalLLaMA for GGUF guard-model threads",
+    "Trust and Safety professional forums (TSPA)"
+   ],
+   "gap": "No open dedicated model for self-harm imagery and few for weapons beyond small community YOLO fine-tunes; open guards are all general VLMs or small classifiers with policy sensitivity. No independent, shared evaluation set that open guard builders agree on."
+  },
+  {
+   "name": "Near-duplicate image detection and perceptual hashing",
+   "does": "Finds images that look the same or nearly the same (resized, recompressed, cropped, watermarked) by comparing compact perceptual hashes or learned embeddings instead of exact bytes.",
+   "uses": [
+    "cleaning photo libraries and dataset deduplication",
+    "content moderation hash matching (known-bad image lists)",
+    "copy and leak detection",
+    "removing near-duplicates before training",
+    "finding duplicate frames and screenshots"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Classical perceptual hashes (average, difference, wavelet and DCT-based pHash) in the imagehash library are still the first tool people reach for because they are tiny and need no GPU. Meta's PDQ is the production-grade 256-bit DCT hash used in trust-and-safety hash sharing, with C++, Python, Java and WASM implementations. For stronger robustness to crops and edits, learned descriptors (SSCD) or generic CLIP or DINOv2 embeddings searched with FAISS beat hashes but cost a model and an index. Consumer apps wrap this: czkawka and Krokiet (Rust), dupeGuru and AntiDupl find similar images on disk, and Immich uses its CLIP embeddings to surface duplicates in photo libraries. Scaling past a million images and similar-but-different shots (burst photos, product variants) are the practical difficulties.",
+   "entries": [
+    {
+     "name": "imagehash",
+     "org": "Johannes Buchner (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2013",
+     "status": "active",
+     "does": "Python library of perceptual hashes: average, perceptual (pHash), difference (dHash), wavelet, HSV colour hash and crop-resistant hashing, compared by Hamming distance.",
+     "good_at": "Tiny and instant; a few lines of code; good for resizes, recompression and minor edits.",
+     "weak_at": "Struggles with crops, rotations, flips and heavy edits (except the crop-resistant variant); comparing every pair is quadratic without an index.",
+     "people_say": "The default Python answer to find similar images; old issues show packaging confusion around versions on PyPI.",
+     "links": {
+      "repo": "https://github.com/JohannesBuchner/imagehash"
+     },
+     "community_links": [
+      "https://github.com/JohannesBuchner/imagehash/issues/30"
+     ]
+    },
+    {
+     "name": "PDQ and TMK+PDQF",
+     "org": "Meta (ThreatExchange)",
+     "kind": "classical-method",
+     "params": "n/a (256-bit hash)",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "BSD (ThreatExchange repository)",
+     "released": "2019",
+     "status": "active",
+     "does": "PDQ is a DCT-based perceptual hash for images that outputs a 256-bit hash and a quality score so featureless images can be skipped; TMK+PDQF is its video counterpart. Reference implementations in C++, PHP, Python, Java and WASM; third-party bindings exist in Python, C# and Rust.",
+     "good_at": "Production-tested at scale for matching known images under resizing and compression; easy to index with Hamming-distance search.",
+     "weak_at": "Like all hashes, it does not catch heavy crops or semantic similarity; GitHub does not auto-detect the licence.",
+     "people_say": "Widely adopted in trust-and-safety tooling; Python users usually install the pdqhash binding.",
+     "links": {
+      "repo": "https://github.com/facebook/ThreatExchange",
+      "home": "https://github.com/faustomorales/pdqhash-python"
+     },
+     "community_links": []
+    },
+    {
+     "name": "imagededup",
+     "org": "idealo",
+     "kind": "library",
+     "params": "MobileNetV3 for the CNN method",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "Finds exact and near duplicates with perceptual hashes (pHash, dHash, wHash, aHash) or CNN encodings, with an evaluation framework and plotting.",
+     "good_at": "One package that offers both hashes and CNN features plus an evaluator.",
+     "weak_at": "Keeps all encodings in memory so it struggles beyond roughly a million images; no push since 2025-08.",
+     "people_say": "A user asked for disk-backed encodings for a million-plus collection; the maintainers said large-scale frameworks were being tested; commenters suggested hardlinking and hash-indexed storage.",
+     "links": {
+      "repo": "https://github.com/idealo/imagededup"
+     },
+     "community_links": [
+      "https://github.com/idealo/imagededup/issues/191"
+     ]
+    },
+    {
+     "name": "czkawka / Krokiet / Cedinia",
+     "org": "Rafal Mikrut (qarmin)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "MIT for core, CLI and Krokiet; icons CC BY 4.0",
+     "released": "2020",
+     "status": "active",
+     "does": "Rust duplicate cleaner with tools for exact duplicates, similar images (perceptual hashes), similar videos, broken files, empty folders and more; has a CLI, the Krokiet GUI and an Android app (Cedinia). The older GTK czkawka reached its last release at 12.0.",
+     "good_at": "Fast multi-threaded scanning with caching, a free GUI and no telemetry; the most popular open-source duplicate tool (over 35k stars).",
+     "weak_at": "Similar-videos mode needs clips of at least 30 seconds; the older GTK app is no longer released; hash-based, so not robust to large crops.",
+     "people_say": "Users hit the 30-second similar-video limit; the author explained it is a limit of the underlying vid_dup_finder library.",
+     "links": {
+      "repo": "https://github.com/qarmin/czkawka"
+     },
+     "community_links": [
+      "https://github.com/qarmin/czkawka/issues/605"
+     ]
+    },
+    {
+     "name": "dupeGuru",
+     "org": "Voltaic Ideas / arsenetar",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2006",
+     "status": "maintained",
+     "does": "Cross-platform Qt GUI duplicate finder with a picture mode that compares images with fuzzy matching.",
+     "good_at": "Mature, friendly GUI.",
+     "weak_at": "Maintainers say they still need help with macOS and Linux maintenance; slower than czkawka.",
+     "people_say": "Long-time recommendation from forum threads on photo clean-up, now more often replaced by czkawka.",
+     "links": {
+      "repo": "https://github.com/arsenetar/dupeguru"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AntiDupl",
+     "org": "Yermalayeu Ihar (ermig1979)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2017",
+     "status": "active",
+     "does": "Windows program that searches for similar and defective pictures on disk using SIMD-optimised comparisons.",
+     "good_at": "Fast on Windows with large image folders.",
+     "weak_at": "Windows only.",
+     "people_say": "Niche but steady use among Windows photo hoarders.",
+     "links": {
+      "repo": "https://github.com/ermig1979/AntiDupl"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SSCD (Self-Supervised Descriptor for Copy Detection)",
+     "org": "Meta (FAIR)",
+     "kind": "neural-model",
+     "params": "ResNet-50 / ResNeXt-based",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "CVPR 2022 learned image fingerprint trained with contrastive learning and entropy regularisation for image copy detection; pretrained TorchScript models plus training code.",
+     "good_at": "Robust to crops, overlays, filters and other heavy edits that defeat simple hashes.",
+     "weak_at": "Needs a model and an embedding index; code unchanged since 2022; released models differ slightly from the reproducible training code.",
+     "people_say": "The reference descriptor for copy detection benchmarks; hobbyists more often start with DINOv2 or CLIP embeddings.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/sscd-copy-detection",
+      "paper": "https://arxiv.org/abs/2202.10261"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CLIP or DINOv2 embeddings with FAISS",
+     "org": "OpenAI / Meta / community",
+     "kind": "neural-model",
+     "params": "86M to 300M (ViT-B to ViT-L)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (CLIP, FAISS); Apache-2.0 (DINOv2)",
+     "released": "2021",
+     "status": "active",
+     "does": "Generic image embeddings searched by cosine distance with FAISS to find near-duplicates and semantically similar images at million-image scale.",
+     "good_at": "Handles crops, colour edits and similar shots; scales with an approximate nearest-neighbour index.",
+     "weak_at": "Needs a GPU for large collections; the threshold between same and similar is a judgment call; semantic similarity flags different shots of the same scene.",
+     "people_say": "The usual scalable suggestion when hash methods hit their limits.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/faiss",
+      "home": "https://github.com/facebookresearch/dinov2"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Immich duplicate detection",
+     "org": "Immich",
+     "kind": "tool-app",
+     "params": "uses Immich CLIP model",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2022",
+     "status": "active",
+     "does": "Self-hosted photo manager that includes a duplicates utility built on the same machine-learning embeddings it uses for search.",
+     "good_at": "Finds near-duplicate photos inside a self-hosted library without extra tools.",
+     "weak_at": "Only inside Immich; details of thresholds and models change between releases (not verified here).",
+     "people_say": "Common recommendation in r/selfhosted for people already running Immich.",
+     "links": {
+      "repo": "https://github.com/immich-app/immich"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenCV img_hash module",
+     "org": "OpenCV contrib",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2016",
+     "status": "maintained",
+     "does": "C++ and Python hash algorithms in OpenCV contrib: average, block-mean, colour-moment, Marr-Hildreth, radial-variance and pHash.",
+     "good_at": "Fast hashes inside an existing OpenCV pipeline.",
+     "weak_at": "Less documentation and fewer helper tools than imagehash.",
+     "people_say": "Used when a C++ or embedded implementation is needed.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv_contrib"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "JohannesBuchner/imagehash",
+    "facebook/ThreatExchange (PDQ) and the Hasher-Matcher-Actioner project",
+    "qarmin/czkawka releases",
+    "idealo/imagededup",
+    "r/DataHoarder and r/selfhosted for dedupe threads",
+    "FAISS and DINOv2 releases"
+   ],
+   "gap": "No single maintained tool combines robust near-duplicate detection (crop, rotate, edit tolerant) with million-image scale and a friendly UI; users glue embeddings to FAISS themselves. A robust open video-fingerprint library under permissive terms is also thin."
+  },
+  {
+   "name": "Fire and smoke detection",
+   "does": "Detects flames and smoke in camera images or video so a person can be alerted early.",
+   "uses": [
+    "wildfire watchtower and PTZ camera early warning",
+    "CCTV and warehouse fire alerts",
+    "forestry and drone patrols",
+    "home camera add-ons",
+    "industrial safety monitoring"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The practical open approach is a small object detector (YOLOv8, YOLO11 or newer, often exported to ONNX) trained on fire and smoke images, and almost every Hub model is a hobbyist or student fine-tune of Ultralytics YOLO, which makes it AGPL. The serious open effort is Pyronear, a French non-profit, with a full chain: dataset (pyro-dataset), training pipeline, edge engine, camera API and alert API, plus temporal models that require smoke to persist across consecutive frames. The D-Fire dataset (21,000+ images) is the common benchmark data but its trained weights are not distributed. Newer experiments use small vision-language models (Qwen3.5-2B, LFM2.5-VL) as natural-language fire alerts. Classic colour and motion rules (HSV or YCbCr flame colour plus flicker) still exist but give many false alarms, and thin early smoke far away is the hard case.",
+   "entries": [
+    {
+     "name": "Pyronear (pyro-engine, pyro-train, models and dataset)",
+     "org": "Pyronear (non-profit)",
+     "kind": "library",
+     "params": "YOLO11n/s detectors, small temporal model",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (code and temporal model); YOLO weights AGPL-3.0",
+     "released": "2020",
+     "status": "active",
+     "does": "End-to-end open wildfire-detection stack: PyroEngine runs the model on edge devices and talks to a camera control API and an alert API; pyro-train trains YOLO models with DVC and exports them to ONNX and NCNN, with a temporal model and grid search over consecutive-frame and confidence settings.",
+     "good_at": "Purpose-built for early smoke on tower cameras, with persistence logic that cuts false alarms and real field deployments.",
+     "weak_at": "Aimed at the organisation's own camera deployment; AGPL on the YOLO weights; documentation assumes DIY hardware knowledge.",
+     "people_say": "Very active repositories (daily pushes in late 2026); open issues show real field problems such as autofocus and camera-API warnings rather than model complaints.",
+     "links": {
+      "repo": "https://github.com/pyronear/pyro-engine",
+      "hf": "https://huggingface.co/pyronear/yolo11s_rapid-raccoon_v8.1.0",
+      "home": "https://github.com/pyronear/pyro-train"
+     },
+     "community_links": [
+      "https://github.com/pyronear/pyro-engine/issues/495"
+     ]
+    },
+    {
+     "name": "D-Fire dataset and baseline detectors",
+     "org": "Gaia Solutions on Demand",
+     "kind": "neural-model",
+     "params": "YOLO-family baselines",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "dataset terms in repo (not auto-detected); trained weights not distributed",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Over 21,000 images with YOLO-format boxes for fire (14.7k) and smoke (11.9k), plus a companion repository with training code.",
+     "good_at": "Large labelled set with images that contain neither fire nor smoke as negatives.",
+     "weak_at": "Download links break; authors say they cannot publish trained weights for copyright reasons.",
+     "people_say": "Users keep asking for pre-trained smoke weights; the authors point to the companion repo and say weights cannot be shared.",
+     "links": {
+      "repo": "https://github.com/gaiasd/DFireDataset"
+     },
+     "community_links": [
+      "https://github.com/gaia-solutions-on-demand/DFireDataset/issues/5"
+     ]
+    },
+    {
+     "name": "YOLO fire and smoke fine-tunes (rabahdev, fireviewer and others)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "3M (nano) to 25M (medium/large)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "AGPL-3.0 (Ultralytics derived)",
+     "released": "2026",
+     "status": "active",
+     "does": "Dozens of YOLOv8, YOLO11 and YOLO26 detectors for flame and smoke published on the Hub; the most downloaded (fire-smoke-yolov8n) is a nano model.",
+     "good_at": "Ready-made detectors that run on CPU, Jetson or phones after export.",
+     "weak_at": "Unknown or small training sets, little validation on distant haze versus cloud or steam; AGPL.",
+     "people_say": "People treat them as starting points; practitioners warn that false alarms from sunsets, steam and lights are the main issue.",
+     "links": {
+      "hf": "https://huggingface.co/rabahdev/fire-smoke-yolov8n"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Intel fire-and-smoke-detection (Qwen3.5-2B VLM)",
+     "org": "Intel",
+     "kind": "neural-model",
+     "params": "2B (INT4)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "MIT (base model Apache-2.0)",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A Qwen3.5-2B vision-language model in OpenVINO INT4 prepared for fire and smoke alerting from prompts, intended for DL Streamer pipelines.",
+     "good_at": "Describes what it sees and can be steered by prompt; runs on CPU or Intel GPU.",
+     "weak_at": "Slow compared with a YOLO detector; no documented accuracy.",
+     "people_say": "Too new for community feedback.",
+     "links": {
+      "hf": "https://huggingface.co/Intel/fire-and-smoke-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Fire-Detection-Siglip2 and vit-fire-detection",
+     "org": "prithivMLmods; Edoardo Bianchi",
+     "kind": "neural-model",
+     "params": "93M (SigLIP2 base); ViT-base",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Image classifiers that label an image as fire, smoke or normal (SigLIP2) or fire versus not (ViT).",
+     "good_at": "Cheap whole-image alert without box labels.",
+     "weak_at": "No localisation, so small distant smoke is easily missed; evaluation on a benchmark of similar images may overstate real-world accuracy.",
+     "people_say": "Low download counts; used as a simple baseline.",
+     "links": {
+      "hf": "https://huggingface.co/prithivMLmods/Fire-Detection-Siglip2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Small wildfire VLMs (Qwen2-Wildfire-2B, lfm2.5-vl-450m-wildfire)",
+     "org": "community (hiko1999, badluma)",
+     "kind": "neural-model",
+     "params": "2.2B; 0.45B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Vision-language models fine-tuned to describe or flag wildfire scenes; the 450M model is small enough for edge boxes and GGUF builds of the 2B model exist.",
+     "good_at": "Natural-language output on a tiny model.",
+     "weak_at": "No benchmark, tiny user base and unclear training data.",
+     "people_say": "Experimental, used by hobbyists on local runtimes.",
+     "links": {
+      "hf": "https://huggingface.co/badluma/lfm2.5-vl-450m-wildfire"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FireNET and YOLOv5 fire detection repos",
+     "org": "Moses Olafenwa; spacewalk01",
+     "kind": "neural-model",
+     "params": "small CNN; YOLOv5s",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT code (YOLOv5 weights AGPL)",
+     "released": "2019",
+     "status": "stale",
+     "does": "Early open fire detectors for video and camera streams, widely copied in tutorials.",
+     "good_at": "Simple starting points.",
+     "weak_at": "Old frameworks, no smoke class in the original FireNET, unmaintained since 2023-2024.",
+     "people_say": "Still ranked in tutorials but largely replaced by YOLO11-class models.",
+     "links": {
+      "repo": "https://github.com/OlafenwaMoses/FireNET"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Colour and motion rule-based flame and smoke detection",
+     "org": "classical computer vision (Celik, Chen and others)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "phone"
+     ],
+     "licence": "n/a (published methods; OpenCV Apache-2.0)",
+     "released": "2004",
+     "status": "superseded",
+     "does": "Rules that flag pixels in flame colour ranges (RGB, HSV or YCbCr), check flicker and growth over frames and apply background subtraction.",
+     "good_at": "Needs no model or training; runs on microcontrollers and cheap cameras.",
+     "weak_at": "Many false alarms from lights, sunsets and red objects; poor on grey smoke.",
+     "people_say": "Common as a first project and for IoT demos; replaced by learned detectors for real alerts.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "pyronear on GitHub and Hugging Face",
+    "gaiasd D-Fire dataset",
+    "Ultralytics releases and Roboflow Universe fire datasets",
+    "r/computervision and r/homeassistant",
+    "Frigate community (custom detectors)",
+    "ALERTCalifornia and AI wildfire camera projects"
+   ],
+   "gap": "No small open detector with commercial-friendly weights (everything is Ultralytics AGPL or research data), no widely agreed benchmark for early distant smoke, and almost no open smoke-versus-cloud-versus-steam hard-negative sets."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Face recognition, verification and anti-spoofing",
+   "family": "Vision",
+   "why": "UniFace, InsightFace, SCRFD, MiniFASNet and AdaFace/ArcFace models appeared repeatedly in the face and anonymisation sweeps and have heavy licence traps (non-commercial weights); a dedicated category would compare them.",
+   "examples": [
+    "InsightFace ArcFace",
+    "AdaFace",
+    "EdgeFace",
+    "MiniFASNet liveness",
+    "UniFace"
+   ]
+  },
+  {
+   "name": "Gaze estimation and head pose",
+   "family": "Vision",
+   "why": "MobileGaze, OpenFace gaze, 6DRepNet and L2CS-style models are used for attention, driver monitoring and UI control and are separate from landmark tools.",
+   "examples": [
+    "MobileGaze",
+    "6DRepNet",
+    "OpenFace gaze",
+    "L2CS-Net"
+   ]
+  },
+  {
+   "name": "Person re-identification and multi-object tracking",
+   "family": "Vision",
+   "why": "BoxMOT, Torchreid/OSNet, FastReID and ByteTrack-style trackers cover person and generic ReID that vehicle and animal ReID share methods with.",
+   "examples": [
+    "BoxMOT",
+    "Torchreid / OSNet",
+    "ByteTrack",
+    "BoT-SORT"
+   ]
+  },
+  {
+   "name": "License plate detection and recognition (ALPR)",
+   "family": "Vision",
+   "why": "fast-alpr, fast-plate-ocr, OpenALPR and OpenCV's YuNet plate detector are a self-contained task that bridges vehicle identification and anonymisation.",
+   "examples": [
+    "fast-alpr",
+    "fast-plate-ocr",
+    "OpenALPR",
+    "YuNet plate detector"
+   ]
+  },
+  {
+   "name": "Human and portrait matting / background removal",
+   "family": "Vision",
+   "why": "Sapiens2 matting, RMBG, MODNet, RVM and PP-HumanSeg are a distinct small-model niche next to human parsing.",
+   "examples": [
+    "Sapiens2 matting",
+    "RobustVideoMatting",
+    "MODNet",
+    "BiRefNet"
+   ]
+  },
+  {
+   "name": "Hand pose and gesture recognition",
+   "family": "Vision",
+   "why": "MediaPipe Hands, GEM-X hand pose and palm detectors in OpenCV Zoo form a separate set of tiny models for gesture control.",
+   "examples": [
+    "MediaPipe Hands",
+    "GEM-X hand pose",
+    "OpenCV Zoo palm detection",
+    "RTMW hands"
+   ]
+  },
+  {
+   "name": "Camera-trap and wildlife detection",
+   "family": "Vision",
+   "why": "Animal re-ID depends on upstream detectors and species classifiers (MegaDetector, SpeciesNet, BioCLIP) that deserve their own catalog entry.",
+   "examples": [
+    "MegaDetector",
+    "SpeciesNet",
+    "BioCLIP 2",
+    "AddaxAI"
+   ]
+  },
+  {
+   "name": "Video fingerprinting and copy detection",
+   "family": "Vision",
+   "why": "PDQ/TMK+PDQF, SSCD and vid_dup_finder-style methods are specific to matching known media rather than general deduplication.",
+   "examples": [
+    "TMK+PDQF",
+    "SSCD",
+    "vid_dup_finder_lib",
+    "Hasher-Matcher-Actioner"
+   ]
+  }
+ ]
+}

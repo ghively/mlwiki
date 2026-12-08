@@ -1,0 +1,271 @@
+# Q
+
+267 entries. [All letters](../INDEX.md) · [families](../README.md)
+
+- [Q-Align / OneAlign](../long-tail-domains/photo-quality-metrics.md#q-align--onealign) — Photo quality metrics
+- [Q-Align / OneAlign](../vision/aesthetic-scoring-and-photo-culling.md#q-align--onealign) — Aesthetic scoring and photo culling
+- [Q-Align / OneAlign and pyiqa](../generation-image-3d-animation/generated-image-preference-and-reward-scorers-pickscore-imagereward-hp.md#q-align--onealign-and-pyiqa) — Generated-image preference and reward scorers (PickScore, ImageReward, HPS)
+- [Q-ReAlign](../vision/aesthetic-scoring-and-photo-culling.md#q-realign) — Aesthetic scoring and photo culling
+- [Q-ReAlign (Mini 0.8B, Lite 4B, Pro 9B)](../long-tail-domains/photo-quality-metrics.md#q-realign-mini-08b-lite-4b-pro-9b) — Photo quality metrics
+- [Qari-OCR-0.1-VL-2B](../documents-text/document-ocr-and-parsing-small-vlms.md#qari-ocr-01-vl-2b) — Document OCR and parsing (small VLMs)
+- [QD-DETR](../vision/video-moment-retrieval-and-highlight-detection.md#qd-detr) — Video moment retrieval and highlight detection
+- [QDax and pyribs (quality-diversity)](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#qdax-and-pyribs-quality-diversity) — Evolutionary and black-box optimisation
+- [Qdrant](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#qdrant) — Vector indexes and local vector databases
+- [Qdrant hybrid queries (prefetch, RRF, weighted RRF, DBSF)](../retrieval-embeddings/hybrid-search-fusion.md#qdrant-hybrid-queries-prefetch-rrf-weighted-rrf-dbsf) — Hybrid search fusion
+- [Qdrant quantization (scalar, product, binary, 1.5/2-bit, TurboQuant)](../retrieval-embeddings/embedding-compression.md#qdrant-quantization-scalar-product-binary-152-bit-turboquant) — Embedding compression
+- [Qianfan-OCR](../documents-text/document-ocr-and-parsing-small-vlms.md#qianfan-ocr) — Document OCR and parsing (small VLMs)
+- [QKMRZScanner](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#qkmrzscanner) — Barcode, QR code and machine-readable-zone reading
+- [Qlib](../time-series-tabular-classic-ml/financial-candlestick-models.md#qlib) — Financial candlestick models
+- [QMD (local hybrid search CLI and MCP server)](../agents-safety/memory-extraction-and-query-expansion.md#qmd-local-hybrid-search-cli-and-mcp-server) — Memory extraction and query expansion
+- [qmd expansion variants (Qwen3.5-2B, Japanese, Russian, LFM2.5-1.2B, Granite-1B MLX)](../agents-safety/memory-extraction-and-query-expansion.md#qmd-expansion-variants-qwen35-2b-japanese-russian-lfm25-12b-granite-1b-mlx) — Memory extraction and query expansion
+- [QMD query-expansion models (tobil)](../documents-text/query-rewriting.md#qmd-query-expansion-models-tobil) — Query rewriting
+- [qmd-query-expansion language variants (Japanese, Russian, Qwen3.5-2B, LFM2.5)](../documents-text/query-rewriting.md#qmd-query-expansion-language-variants-japanese-russian-qwen35-2b-lfm25) — Query rewriting
+- [qmd-query-expansion-1.7B](../agents-safety/memory-extraction-and-query-expansion.md#qmd-query-expansion-17b) — Memory extraction and query expansion
+- [QONNX](../tiny-tinyml-on-device/fpga-machine-learning-compilers-hls4ml-finn-brevitas.md#qonnx) — FPGA machine-learning compilers (hls4ml, FINN, Brevitas)
+- [QtMeshEditor](../generation-image-3d-animation/automatic-rigging.md#qtmesheditor) — Automatic rigging
+- [QuadriFlow](../generation-image-3d-animation/part-aware-and-artist-style-meshes.md#quadriflow) — Part-aware and artist-style meshes
+- [QuadriFlow](../generation-image-3d-animation/mesh-repair-remeshing-and-retopology.md#quadriflow) — Mesh repair, remeshing and retopology
+- [QuadWild (BiMDF)](../generation-image-3d-animation/mesh-repair-remeshing-and-retopology.md#quadwild-bimdf) — Mesh repair, remeshing and retopology
+- [Quagga2](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#quagga2) — Barcode, QR code and machine-readable-zone reading
+- [Qualcomm AI Hub Apps](../ecosystems-hubs-catalogs/qualcomm-ai-hub.md#qualcomm-ai-hub-apps) — Qualcomm AI Hub
+- [Qualcomm AI Hub EyeGaze (EyeNet)](../long-tail-domains/gaze-tracking.md#qualcomm-ai-hub-eyegaze-eyenet) — Gaze tracking
+- [Qualcomm AI Hub model zoo](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#qualcomm-ai-hub-model-zoo) — Tiny object detection (CPU/NPU)
+- [Qualcomm AI Hub Models](../ecosystems-hubs-catalogs/vendor-model-zoos-and-edge-device-catalogs.md#qualcomm-ai-hub-models) — Vendor model zoos and edge-device catalogs
+- [Qualcomm AI Hub Models](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#qualcomm-ai-hub-models) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
+- [Qualcomm AI Hub Models](../vision/object-detection.md#qualcomm-ai-hub-models) — Object detection
+- [Qualcomm AI Hub Models (qai-hub-models)](../ecosystems-hubs-catalogs/qualcomm-ai-hub.md#qualcomm-ai-hub-models-qai-hub-models) — Qualcomm AI Hub
+- [Qualcomm AI Hub pose exports (RTMPose-Body2d, LiteHRNet, PoseNet)](../vision/keypoint-and-pose-estimation.md#qualcomm-ai-hub-pose-exports-rtmpose-body2d-litehrnet-posenet) — Keypoint and pose estimation
+- [Qualcomm AI Hub super-resolution models (QuickSRNet, SESR-M5, XLSR)](../generation-image-3d-animation/neural-rendering-for-games-on-mobile-arm-neural-super-sampling-neural-.md#qualcomm-ai-hub-super-resolution-models-quicksrnet-sesr-m5-xlsr) — Neural rendering for games on mobile (Arm Neural Super Sampling, neural frame-rate upscaling)
+- [Qualcomm AI Hub Workbench](../ecosystems-hubs-catalogs/qualcomm-ai-hub.md#qualcomm-ai-hub-workbench) — Qualcomm AI Hub
+- [Qualcomm Lightweight-Face-Detection](../vision/face-recognition-and-clustering.md#qualcomm-lightweight-face-detection) — Face recognition and clustering
+- [QuantLib](../mid-size-single-job-llms/finance-llms.md#quantlib) — Finance LLMs
+- [Quark-Engine](../security-ops/android-app-malware-analysis.md#quark-engine) — Android app malware analysis
+- [query-expansion Qwen2.5 and Llama-3.2 GGUFs (s-emanuilov)](../documents-text/query-rewriting.md#query-expansion-qwen25-and-llama-32-ggufs-s-emanuilov) — Query rewriting
+- [Query-expansion-Qwen2.5 (3B, 7B) GGUF](../agents-safety/memory-extraction-and-query-expansion.md#query-expansion-qwen25-3b-7b-gguf) — Memory extraction and query expansion
+- [QuickMT](../documents-text/machine-translation.md#quickmt) — Machine translation
+- [QuickPiperAudiobook](../long-tail-domains/ebook-to-audiobook.md#quickpiperaudiobook) — Ebook to audiobook
+- [QuickSRNet Small / Medium / Large (Qualcomm AI Hub)](../tiny-tinyml-on-device/tiny-super-resolution.md#quicksrnet-small--medium--large-qualcomm-ai-hub) — Tiny super-resolution
+- [QuickSRNetSmall int8 for Arm Ethos-U (ExecuTorch)](../tiny-tinyml-on-device/tiny-super-resolution.md#quicksrnetsmall-int8-for-arm-ethos-u-executorch) — Tiny super-resolution
+- [Quickwit](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#quickwit) — Classic keyword search ranking (BM25)
+- [QuiltNet-B-32 (Quilt-1M)](../science-bio-medical/pathology-and-histology-foundation-models.md#quiltnet-b-32-quilt-1m) — Pathology and histology foundation models
+- [QuPath](../science-bio-medical/pathology-and-histology-foundation-models.md#qupath) — Pathology and histology foundation models
+- [QuRater-1.3B (QuRating)](../documents-text/readability-and-text-quality-scoring-readability-formulas-fineweb-edu-.md#qurater-13b-qurating) — Readability and text-quality scoring (readability formulas, FineWeb-Edu-style quality classifiers)
+- [Qwen Code](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#qwen-code) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
+- [Qwen Code and Mistral Vibe](../mid-size-single-job-llms/small-coding-agents.md#qwen-code-and-mistral-vibe) — Small coding agents
+- [qwen-32B-legal (Q4_K_M)](../mid-size-single-job-llms/legal-llms.md#qwen-32b-legal-q4_k_m) — Legal LLMs
+- [Qwen-Audio-3.1-Jev-Tiny](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#qwen-audio-31-jev-tiny) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
+- [Qwen-Image](../generation-image-3d-animation/typography-and-visual-text-rendering-in-images-anytext-glyph-byt5.md#qwen-image) — Typography and visual text rendering in images (AnyText, Glyph-ByT5)
+- [Qwen-Image (original / 2512)](../generation-image-3d-animation/text-to-image-general.md#qwen-image-original--2512) — Text-to-image (general)
+- [Qwen-Image (Q8_0 GGUF)](../generation-image-3d-animation/text-to-image-general.md#qwen-image-q8_0-gguf) — Text-to-image (general)
+- [Qwen-Image 2.1](../generation-image-3d-animation/text-to-image-general.md#qwen-image-21) — Text-to-image (general)
+- [Qwen-Image 2.1 (edit modes)](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-21-edit-modes) — Image editing and inpainting
+- [Qwen-Image 2.1 Turbo](../generation-image-3d-animation/text-to-image-general.md#qwen-image-21-turbo) — Text-to-image (general)
+- [Qwen-Image 20B (Q8_0 GGUF)](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#qwen-image-20b-q8_0-gguf) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
+- [Qwen-Image-Edit 2509 / 2511](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#qwen-image-edit-2509--2511) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
+- [Qwen-Image-Edit multiple-angles / relight / texture-apply LoRAs](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-multiple-angles--relight--texture-apply-loras) — Image editing and inpainting
+- [Qwen-Image-Edit Multiple-Angles LoRA (2511 / 2509 / Qwen-Image 2.1)](../generation-image-3d-animation/multi-view-and-turnaround-image-generation-for-3d-pipelines.md#qwen-image-edit-multiple-angles-lora-2511--2509--qwen-image-21) — Multi-view and turnaround image generation for 3D pipelines
+- [Qwen-Image-Edit relight LoRA](../generation-image-3d-animation/image-relighting-ic-light-and-relighting-models.md#qwen-image-edit-relight-lora) — Image relighting (IC-Light and relighting models)
+- [Qwen-Image-Edit try-on LoRA (FoxBaze alpha)](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#qwen-image-edit-try-on-lora-foxbaze-alpha) — Virtual try-on (CatVTON, IDM-VTON class)
+- [Qwen-Image-Edit-2509 (Q8_0 GGUF)](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-2509-q8_0-gguf) — Image editing and inpainting
+- [Qwen-Image-Edit-2511](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-2511) — Image editing and inpainting
+- [Qwen-Image-Edit-2511](../generation-image-3d-animation/identity-preserving-portraits.md#qwen-image-edit-2511) — Identity-preserving portraits
+- [Qwen-Image-Edit-2511 (Q8 equivalent)](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-2511-q8-equivalent) — Image editing and inpainting
+- [Qwen-Image-Edit-2511 Lightning (4-step)](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-2511-lightning-4-step) — Image editing and inpainting
+- [Qwen-Image-Layered](../generation-image-3d-animation/layer-decomposition-and-transparent-rgba-generation-layerdiffuse-qwen-.md#qwen-image-layered) — Layer decomposition and transparent RGBA generation (LayerDiffuse, Qwen-Image RGBA, See-through image-to-PSD)
+- [Qwen-Image-Layered (Q8-class)](../generation-image-3d-animation/layer-decomposition-and-transparent-rgba-generation-layerdiffuse-qwen-.md#qwen-image-layered-q8-class) — Layer decomposition and transparent RGBA generation (LayerDiffuse, Qwen-Image RGBA, See-through image-to-PSD)
+- [Qwen-Image-Lightning (and Edit / 2512 / 2.1 variants)](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#qwen-image-lightning-and-edit--2512--21-variants) — Step-distillation LoRAs and few-step samplers (Lightning, Hyper-SD, DMD2, turbo LoRAs)
+- [Qwen2-Audio-7B-Instruct](../speech-audio/audio-question-decision-models.md#qwen2-audio-7b-instruct) — Audio question ("decision") models
+- [Qwen2-Audio-7B-Instruct (bf16)](../speech-audio/audio-question-decision-models.md#qwen2-audio-7b-instruct-bf16) — Audio question ("decision") models
+- [Qwen2-VL nutrition-table detectors](../long-tail-domains/shelf-price-tag-and-nutrition-label-extraction.md#qwen2-vl-nutrition-table-detectors) — Shelf price-tag and nutrition-label extraction
+- [Qwen2.5-0.5B-Instruct](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#qwen25-05b-instruct) — Tiny language models (100-600M)
+- [Qwen2.5-1.5B pedagogical reward model](../long-tail-domains/tutoring-and-question-generation.md#qwen25-15b-pedagogical-reward-model) — Tutoring and question generation
+- [Qwen2.5-7B query rewriters (caraman)](../documents-text/query-rewriting.md#qwen25-7b-query-rewriters-caraman) — Query rewriting
+- [Qwen2.5-7B-Instruct-1M](../documents-text/summarization.md#qwen25-7b-instruct-1m) — Summarization
+- [Qwen2.5-7B/14B-Instruct-1M](../mid-size-single-job-llms/long-context-specialists.md#qwen25-7b14b-instruct-1m) — Long-context specialists
+- [Qwen2.5-Coder (7B and 14B Instruct) as general SQL generator](../documents-text/text-to-sql.md#qwen25-coder-7b-and-14b-instruct-as-general-sql-generator) — Text-to-SQL
+- [Qwen2.5-Coder 1.5B (base)](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#qwen25-coder-15b-base) — Fill-in-the-middle code completion
+- [Qwen2.5-Coder 3B (base)](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#qwen25-coder-3b-base) — Fill-in-the-middle code completion
+- [Qwen2.5-Coder 7B (base)](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#qwen25-coder-7b-base) — Fill-in-the-middle code completion
+- [Qwen2.5-Coder-32B (Q4_K_M)](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#qwen25-coder-32b-q4_k_m) — Fill-in-the-middle code completion
+- [Qwen2.5-Coder-32B-Instruct (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen25-coder-32b-instruct-q4_k_m) — Small coding agents
+- [Qwen2.5-Coder-7B CadQuery](../mid-size-single-job-llms/blender-bpy-and-3d-scripting-coders.md#qwen25-coder-7b-cadquery) — Blender / bpy and 3D scripting coders
+- [qwen2.5-coder-7b-cadquery](../long-tail-domains/text-to-cad.md#qwen25-coder-7b-cadquery) — Text-to-CAD
+- [Qwen2.5-Coder-7B-Instruct](../documents-text/table-question-answering-legacy.md#qwen25-coder-7b-instruct) — Table question answering (legacy)
+- [Qwen2.5-Math 1.5B Instruct](../mid-size-single-job-llms/small-math-reasoners.md#qwen25-math-15b-instruct) — Small math reasoners
+- [Qwen2.5-Math-PRM-7B](../agents-safety/judges-and-reward-models.md#qwen25-math-prm-7b) — Judges and reward models
+- [Qwen2.5-Math-PRM-7B](../agents-safety/answer-verifiers-and-process-reward-models-math-verify-general-verifie.md#qwen25-math-prm-7b) — Answer verifiers and process reward models (Math-Verify, general-verifier, step-level PRMs)
+- [Qwen2.5-Math-PRM-7B](../mid-size-single-job-llms/small-math-reasoners.md#qwen25-math-prm-7b) — Small math reasoners
+- [Qwen2.5-Omni (3B and 7B)](../speech-audio/small-audio-llms-and-speech-to-speech.md#qwen25-omni-3b-and-7b) — Small audio LLMs and speech-to-speech
+- [Qwen2.5-Omni 3B](../vision/small-vision-language-models-image-chat.md#qwen25-omni-3b) — Small vision-language models (image chat)
+- [Qwen2.5-Omni-3B](../speech-audio/small-omni-any-to-any-models-with-text-image-and-audio-in-and-speech-o.md#qwen25-omni-3b) — Small omni (any-to-any) models with text, image and audio in and speech out
+- [Qwen2.5-Omni-7B](../speech-audio/small-omni-any-to-any-models-with-text-image-and-audio-in-and-speech-o.md#qwen25-omni-7b) — Small omni (any-to-any) models with text, image and audio in and speech out
+- [Qwen2.5-Omni-7B (bf16)](../speech-audio/small-omni-any-to-any-models-with-text-image-and-audio-in-and-speech-o.md#qwen25-omni-7b-bf16) — Small omni (any-to-any) models with text, image and audio in and speech out
+- [Qwen2.5-VL 3B / 7B](../vision/small-vision-language-models-image-chat.md#qwen25-vl-3b--7b) — Small vision-language models (image chat)
+- [Qwen2.5-VL-32B-Instruct (Q4_K_M)](../documents-text/document-ocr-and-parsing-small-vlms.md#qwen25-vl-32b-instruct-q4_k_m) — Document OCR and parsing (small VLMs)
+- [Qwen2.5-VL-3B](../vision/video-question-answering-small-video-llms.md#qwen25-vl-3b) — Video question answering (small video LLMs)
+- [Qwen2.5-VL-3B floor plan adapters (SFT and GRPO)](../vision/floor-plan-raster-parsing.md#qwen25-vl-3b-floor-plan-adapters-sft-and-grpo) — Floor-plan raster parsing
+- [Qwen3 0.6B and 1.7B](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#qwen3-06b-and-17b) — Background task models for chat apps
+- [Qwen3 small claim-extraction fine-tunes (ezstance)](../documents-text/claim-extraction.md#qwen3-small-claim-extraction-fine-tunes-ezstance) — Claim extraction
+- [Qwen3-0.6B](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#qwen3-06b) — Tiny language models (100-600M)
+- [Qwen3-0.6B (as a distillation base)](../tiny-tinyml-on-device/task-distilled-specialist-small-lms-teacher-to-student-single-task-270.md#qwen3-06b-as-a-distillation-base) — Task-distilled specialist small LMs (teacher-to-student single-task 270M-4B models)
+- [qwen3-0.6b-dictation-polish](../how-people-use-them-app-level-categories/dictation-transcript-clean-up-and-rewrite-models.md#qwen3-06b-dictation-polish) — Dictation transcript clean-up and rewrite models
+- [Qwen3-1.7B](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#qwen3-17b) — Tiny language models (100-600M)
+- [Qwen3-30B-A3B (Q4_K_M GGUF)](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#qwen3-30b-a3b-q4_k_m-gguf) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
+- [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../documents-text/summarization.md#qwen3-30b-a3b-instruct-2507-q4_k_m) — Summarization
+- [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../documents-text/schema-driven-structured-information-extraction.md#qwen3-30b-a3b-instruct-2507-q4_k_m) — Schema-driven structured information extraction
+- [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../generation-image-3d-animation/prompt-enhancers-and-text-encoder-llms-for-image-and-video-generators.md#qwen3-30b-a3b-instruct-2507-q4_k_m) — Prompt enhancers and text-encoder LLMs for image and video generators
+- [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../long-tail-domains/book-and-long-document-summarisation.md#qwen3-30b-a3b-instruct-2507-q4_k_m) — Book and long-document summarisation
+- [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen3-30b-a3b-instruct-2507-q4_k_m) — Small coding agents
+- [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../mid-size-single-job-llms/long-context-specialists.md#qwen3-30b-a3b-instruct-2507-q4_k_m) — Long-context specialists
+- [Qwen3-30B-A3B-Thinking-2507 (Q4_K_M)](../mid-size-single-job-llms/small-math-reasoners.md#qwen3-30b-a3b-thinking-2507-q4_k_m) — Small math reasoners
+- [Qwen3-32B (Q4_K_M GGUF)](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#qwen3-32b-q4_k_m-gguf) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
+- [Qwen3-32B (Q4_K_M)](../documents-text/summarization.md#qwen3-32b-q4_k_m) — Summarization
+- [Qwen3-32B (Q4_K_M)](../documents-text/schema-driven-structured-information-extraction.md#qwen3-32b-q4_k_m) — Schema-driven structured information extraction
+- [Qwen3-32B (Q4_K_M)](../long-tail-domains/legal-text-models.md#qwen3-32b-q4_k_m) — Legal text models
+- [Qwen3-32B (Q4_K_M)](../long-tail-domains/tutoring-and-question-generation.md#qwen3-32b-q4_k_m) — Tutoring and question generation
+- [Qwen3-32B (Q4_K_M)](../long-tail-domains/automated-essay-and-short-answer-grading.md#qwen3-32b-q4_k_m) — Automated essay and short-answer grading
+- [Qwen3-32B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen3-32b-q4_k_m) — Small coding agents
+- [Qwen3-4B-Instruct-2507](../documents-text/summarization.md#qwen3-4b-instruct-2507) — Summarization
+- [Qwen3-4B-Instruct-2507 and similar small instruct models as quiz and tutor engines](../long-tail-domains/tutoring-and-question-generation.md#qwen3-4b-instruct-2507-and-similar-small-instruct-models-as-quiz-and-tutor-engines) — Tutoring and question generation
+- [Qwen3-4B-RPG-Roleplay-V2](../mid-size-single-job-llms/creative-writing-and-roleplay.md#qwen3-4b-rpg-roleplay-v2) — Creative writing and roleplay
+- [Qwen3-4B-Thinking-2507](../mid-size-single-job-llms/small-math-reasoners.md#qwen3-4b-thinking-2507) — Small math reasoners
+- [Qwen3-8B Cooking Assistant](../long-tail-domains/recipe-generation.md#qwen3-8b-cooking-assistant) — Recipe generation
+- [Qwen3-8B Houdini VEX v11](../mid-size-single-job-llms/engine-verified-language-coders.md#qwen3-8b-houdini-vex-v11) — Engine-verified language coders
+- [Qwen3-ASR (0.6B and 1.7B)](../ecosystems-hubs-catalogs/modelscope.md#qwen3-asr-06b-and-17b) — ModelScope
+- [Qwen3-ASR (1.7B and 0.6B)](../long-tail-domains/subtitle-generation.md#qwen3-asr-17b-and-06b) — Subtitle generation
+- [Qwen3-ASR 0.6B](../speech-audio/speech-to-text-offline-transcription.md#qwen3-asr-06b) — Speech-to-text (offline transcription)
+- [Qwen3-ASR 0.6B](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#qwen3-asr-06b) — Tiny speech recognition (CPU/phone)
+- [Qwen3-ASR 0.6B and 1.7B](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#qwen3-asr-06b-and-17b) — Desktop dictation apps
+- [Qwen3-ASR 1.7B](../speech-audio/speech-to-text-offline-transcription.md#qwen3-asr-17b) — Speech-to-text (offline transcription)
+- [Qwen3-Coder-30B-A3B-Instruct](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#qwen3-coder-30b-a3b-instruct) — Fill-in-the-middle code completion
+- [Qwen3-Coder-30B-A3B-Instruct](../mid-size-single-job-llms/small-coding-agents.md#qwen3-coder-30b-a3b-instruct) — Small coding agents
+- [Qwen3-Coder-30B-A3B-Instruct (Q4_K_M GGUF)](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#qwen3-coder-30b-a3b-instruct-q4_k_m-gguf) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
+- [Qwen3-Coder-30B-A3B-Instruct (Q4_K_M)](../agents-safety/tool-function-calling-small-llms.md#qwen3-coder-30b-a3b-instruct-q4_k_m) — Tool / function calling small LLMs
+- [Qwen3-Coder-30B-A3B-Instruct (Q4_K_M)](../documents-text/text-to-sql.md#qwen3-coder-30b-a3b-instruct-q4_k_m) — Text-to-SQL
+- [Qwen3-Coder-30B-A3B-Instruct (Q4_K_M)](../documents-text/text-to-regex-and-spreadsheet-formula-generation.md#qwen3-coder-30b-a3b-instruct-q4_k_m) — Text-to-regex and spreadsheet formula generation
+- [qwen3-embedding](../ecosystems-hubs-catalogs/ollama-library.md#qwen3-embedding) — Ollama library
+- [Qwen3-Embedding-0.6B](../retrieval-embeddings/text-embeddings.md#qwen3-embedding-06b) — Text embeddings
+- [Qwen3-Embedding-4B](../retrieval-embeddings/text-embeddings.md#qwen3-embedding-4b) — Text embeddings
+- [Qwen3-Embedding-8B](../retrieval-embeddings/text-embeddings.md#qwen3-embedding-8b) — Text embeddings
+- [Qwen3-ForcedAligner-0.6B](../long-tail-domains/subtitle-generation.md#qwen3-forcedaligner-06b) — Subtitle generation
+- [Qwen3-ForcedAligner-0.6B](../speech-audio/forced-alignment.md#qwen3-forcedaligner-06b) — Forced alignment
+- [Qwen3-Omni-30B-A3B-Instruct (4-bit estimate)](../speech-audio/small-omni-any-to-any-models-with-text-image-and-audio-in-and-speech-o.md#qwen3-omni-30b-a3b-instruct-4-bit-estimate) — Small omni (any-to-any) models with text, image and audio in and speech out
+- [Qwen3-Omni-30B-A3B-Instruct (Q4_K_M GGUF)](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#qwen3-omni-30b-a3b-instruct-q4_k_m-gguf) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
+- [Qwen3-Reranker (0.6B / 4B / 8B)](../retrieval-embeddings/rerankers.md#qwen3-reranker-06b--4b--8b) — Rerankers
+- [Qwen3-Reranker as zero-shot classifier](../documents-text/zero-shot-and-few-shot-text-classification.md#qwen3-reranker-as-zero-shot-classifier) — Zero-shot and few-shot text classification
+- [Qwen3-Reranker-0.6B](../tiny-tinyml-on-device/tiny-rerankers.md#qwen3-reranker-06b) — Tiny rerankers
+- [Qwen3-Reranker-8B (bf16)](../retrieval-embeddings/rerankers.md#qwen3-reranker-8b-bf16) — Rerankers
+- [Qwen3-Swallow-8B-RL (v0.2)](../mid-size-single-job-llms/multilingual-small-chat.md#qwen3-swallow-8b-rl-v02) — Multilingual small chat
+- [Qwen3-TTS](../long-tail-domains/ebook-to-audiobook.md#qwen3-tts) — Ebook to audiobook
+- [Qwen3-TTS (0.6B and 1.7B)](../speech-audio/voice-cloning-and-expressive-speech.md#qwen3-tts-06b-and-17b) — Voice cloning and expressive speech
+- [Qwen3-TTS 12Hz 0.6B](../tiny-tinyml-on-device/tiny-text-to-speech.md#qwen3-tts-12hz-06b) — Tiny text-to-speech
+- [Qwen3-VL (2B / 4B / 8B)](../vision/visual-grounding-and-pointing-referring-expressions-to-boxes-or-points.md#qwen3-vl-2b--4b--8b) — Visual grounding and pointing (referring expressions to boxes or points)
+- [Qwen3-VL (2B / 4B / 8B)](../vision/video-question-answering-small-video-llms.md#qwen3-vl-2b--4b--8b) — Video question answering (small video LLMs)
+- [Qwen3-VL (2B / 4B) as verifier](../vision/visual-yes-no-verification-and-decision-models-cropped-detection-check.md#qwen3-vl-2b--4b-as-verifier) — Visual yes/no verification and decision models (cropped-detection checks, false-alarm filtering, typed answers over image state)
+- [Qwen3-VL (4B Instruct) timestamp grounding](../vision/video-moment-retrieval-and-highlight-detection.md#qwen3-vl-4b-instruct-timestamp-grounding) — Video moment retrieval and highlight detection
+- [Qwen3-VL 2B / 4B / 8B](../vision/small-vision-language-models-image-chat.md#qwen3-vl-2b--4b--8b) — Small vision-language models (image chat)
+- [Qwen3-VL 4B / 8B Instruct (as a captioner)](../vision/image-captioning.md#qwen3-vl-4b--8b-instruct-as-a-captioner) — Image captioning
+- [Qwen3-VL 4B Instruct](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#qwen3-vl-4b-instruct) — NVR / camera AI descriptions
+- [Qwen3-VL and Qwen3.5 (grounding with boxes and points)](../vision/open-vocabulary-detection.md#qwen3-vl-and-qwen35-grounding-with-boxes-and-points) — Open-vocabulary detection
+- [Qwen3-VL as a general screen reader](../vision/screen-and-gui-parsing.md#qwen3-vl-as-a-general-screen-reader) — Screen and GUI parsing
+- [Qwen3-VL-2B / 4B and similar small VLMs for labels](../long-tail-domains/shelf-price-tag-and-nutrition-label-extraction.md#qwen3-vl-2b--4b-and-similar-small-vlms-for-labels) — Shelf price-tag and nutrition-label extraction
+- [Qwen3-VL-2B NABirds LoRA (vision-language fine-tune)](../science-bio-medical/bird-photo-classification.md#qwen3-vl-2b-nabirds-lora-vision-language-fine-tune) — Bird photo classification
+- [Qwen3-VL-2B-Instruct](../documents-text/document-question-answering-legacy.md#qwen3-vl-2b-instruct) — Document question answering (legacy)
+- [Qwen3-VL-30B-A3B-Instruct (Q4_K_M + mmproj)](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#qwen3-vl-30b-a3b-instruct-q4_k_m--mmproj) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
+- [Qwen3-VL-30B-A3B-Instruct (Q4_K_M GGUF)](../geospatial-earth-observation/remote-sensing-vision-language-models-geochat-earthdial-skysensegpt.md#qwen3-vl-30b-a3b-instruct-q4_k_m-gguf) — Remote-sensing vision-language models (GeoChat, EarthDial, SkySenseGPT)
+- [Qwen3-VL-30B-A3B-Instruct (Q4_K_M)](../documents-text/document-ocr-and-parsing-small-vlms.md#qwen3-vl-30b-a3b-instruct-q4_k_m) — Document OCR and parsing (small VLMs)
+- [Qwen3-VL-30B-A3B-Instruct (Q4_K_M)](../documents-text/receipt-and-invoice-extraction-to-json.md#qwen3-vl-30b-a3b-instruct-q4_k_m) — Receipt and invoice extraction to JSON
+- [Qwen3-VL-30B-A3B-Instruct (Q4_K_M)](../long-tail-domains/meal-photo-calorie-estimation.md#qwen3-vl-30b-a3b-instruct-q4_k_m) — Meal photo calorie estimation
+- [Qwen3-VL-30B-A3B-Instruct (Q4_K_M)](../long-tail-domains/shelf-price-tag-and-nutrition-label-extraction.md#qwen3-vl-30b-a3b-instruct-q4_k_m) — Shelf price-tag and nutrition-label extraction
+- [Qwen3-VL-30B-A3B-Instruct (Q4_K_M)](../mid-size-single-job-llms/mid-size-vision-language-models.md#qwen3-vl-30b-a3b-instruct-q4_k_m) — Mid-size vision-language models
+- [Qwen3-VL-30B-A3B-Instruct (Q4_K_M, MoE)](../vision/small-vision-language-models-image-chat.md#qwen3-vl-30b-a3b-instruct-q4_k_m-moe) — Small vision-language models (image chat)
+- [Qwen3-VL-32B-Instruct (Q4_K_M + mmproj)](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#qwen3-vl-32b-instruct-q4_k_m--mmproj) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
+- [Qwen3-VL-32B-Instruct (Q4_K_M GGUF)](../geospatial-earth-observation/remote-sensing-vision-language-models-geochat-earthdial-skysensegpt.md#qwen3-vl-32b-instruct-q4_k_m-gguf) — Remote-sensing vision-language models (GeoChat, EarthDial, SkySenseGPT)
+- [Qwen3-VL-32B-Instruct (Q4_K_M)](../documents-text/document-ocr-and-parsing-small-vlms.md#qwen3-vl-32b-instruct-q4_k_m) — Document OCR and parsing (small VLMs)
+- [Qwen3-VL-32B-Instruct (Q4_K_M)](../documents-text/receipt-and-invoice-extraction-to-json.md#qwen3-vl-32b-instruct-q4_k_m) — Receipt and invoice extraction to JSON
+- [Qwen3-VL-32B-Instruct (Q4_K_M)](../documents-text/chart-and-figure-to-data-table.md#qwen3-vl-32b-instruct-q4_k_m) — Chart and figure to data table
+- [Qwen3-VL-32B-Instruct (Q4_K_M)](../documents-text/image-text-translation-translate-text-inside-images-translategemma-hy-.md#qwen3-vl-32b-instruct-q4_k_m) — Image text translation (translate text inside images: TranslateGemma, Hy-MT3)
+- [Qwen3-VL-32B-Instruct (Q4_K_M)](../long-tail-domains/meal-photo-calorie-estimation.md#qwen3-vl-32b-instruct-q4_k_m) — Meal photo calorie estimation
+- [Qwen3-VL-32B-Instruct (Q4_K_M)](../long-tail-domains/shelf-price-tag-and-nutrition-label-extraction.md#qwen3-vl-32b-instruct-q4_k_m) — Shelf price-tag and nutrition-label extraction
+- [Qwen3-VL-32B-Instruct (Q4_K_M)](../long-tail-domains/retail-product-recognition-and-shelf-analytics.md#qwen3-vl-32b-instruct-q4_k_m) — Retail product recognition and shelf analytics
+- [Qwen3-VL-32B-Instruct (Q4_K_M)](../mid-size-single-job-llms/mid-size-vision-language-models.md#qwen3-vl-32b-instruct-q4_k_m) — Mid-size vision-language models
+- [Qwen3-VL-32B-Instruct (Q4_K_M)](../vision/small-vision-language-models-image-chat.md#qwen3-vl-32b-instruct-q4_k_m) — Small vision-language models (image chat)
+- [Qwen3-VL-32B-Instruct (Q4_K_M)](../vision/visual-grounding-and-pointing-referring-expressions-to-boxes-or-points.md#qwen3-vl-32b-instruct-q4_k_m) — Visual grounding and pointing (referring expressions to boxes or points)
+- [Qwen3-VL-32B-Instruct (Q4_K_M)](../vision/video-question-answering-small-video-llms.md#qwen3-vl-32b-instruct-q4_k_m) — Video question answering (small video LLMs)
+- [Qwen3-VL-32B-Instruct (Q4_K_M)](../vision/screen-and-gui-parsing.md#qwen3-vl-32b-instruct-q4_k_m) — Screen and GUI parsing
+- [Qwen3-VL-8B-Instruct (bf16)](../vision/small-vision-language-models-image-chat.md#qwen3-vl-8b-instruct-bf16) — Small vision-language models (image chat)
+- [qwen3-vl-cadquery](../long-tail-domains/text-to-cad.md#qwen3-vl-cadquery) — Text-to-CAD
+- [Qwen3-VL-Embedding (2B / 8B)](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#qwen3-vl-embedding-2b--8b) — Multimodal embeddings (text + image + audio)
+- [Qwen3-VL-Embedding (2B / 8B)](../retrieval-embeddings/visual-document-retrieval.md#qwen3-vl-embedding-2b--8b) — Visual document retrieval
+- [Qwen3-VL-Embedding (2B)](../vision/video-embeddings-and-video-text-retrieval.md#qwen3-vl-embedding-2b) — Video embeddings and video-text retrieval
+- [Qwen3-VL-Embedding (2B, 8B) and Reranker](../vision/zero-shot-image-classification-and-image-search-clip.md#qwen3-vl-embedding-2b-8b-and-reranker) — Zero-shot image classification and image search (CLIP)
+- [Qwen3-VL-Embedding-8B (bf16)](../retrieval-embeddings/text-embeddings.md#qwen3-vl-embedding-8b-bf16) — Text embeddings
+- [Qwen3-VL-Reranker-2B](../retrieval-embeddings/rerankers.md#qwen3-vl-reranker-2b) — Rerankers
+- [Qwen3-VL-Reranker-8B (bf16)](../retrieval-embeddings/rerankers.md#qwen3-vl-reranker-8b-bf16) — Rerankers
+- [Qwen3.5 (0.8B / 2B / 4B / 9B)](../vision/video-question-answering-small-video-llms.md#qwen35-08b--2b--4b--9b) — Video question answering (small video LLMs)
+- [Qwen3.5 (2B, 4B, 9B) in LM Studio](../ecosystems-hubs-catalogs/lm-studio-catalog.md#qwen35-2b-4b-9b-in-lm-studio) — LM Studio catalog
+- [Qwen3.5 / Qwen3.6 built-in MTP heads (Unsloth MTP GGUFs)](../agents-safety/speculative-decoding-drafters.md#qwen35--qwen36-built-in-mtp-heads-unsloth-mtp-ggufs) — Speculative-decoding drafters
+- [Qwen3.5 0.8B](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#qwen35-08b) — Background task models for chat apps
+- [Qwen3.5 0.8B / 2B as VQA replacement](../vision/visual-question-answering-classic.md#qwen35-08b--2b-as-vqa-replacement) — Visual question answering (classic)
+- [Qwen3.5 0.8B and 2B](../vision/small-vision-language-models-image-chat.md#qwen35-08b-and-2b) — Small vision-language models (image chat)
+- [Qwen3.5 4B (as a captioner)](../vision/image-captioning.md#qwen35-4b-as-a-captioner) — Image captioning
+- [Qwen3.5 4B and 9B](../how-people-use-them-app-level-categories/helper-model-slots-for-local-agents-vision-compression-web-extract-app.md#qwen35-4b-and-9b) — Helper model slots for local agents (vision, compression, web extract, approval, delegation, titles, MCP routing, goal judge, memory flush)
+- [Qwen3.5 4B and 9B](../vision/small-vision-language-models-image-chat.md#qwen35-4b-and-9b) — Small vision-language models (image chat)
+- [Qwen3.5 9B](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#qwen35-9b) — Document-management AI (paperless pipelines)
+- [Qwen3.5 9B (for Frigate GenAI)](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#qwen35-9b-for-frigate-genai) — NVR / camera AI descriptions
+- [Qwen3.5 small family (0.8B, 2B, 4B, 9B) and Qwen3-4B-Instruct-2507](../agents-safety/tool-function-calling-small-llms.md#qwen35-small-family-08b-2b-4b-9b-and-qwen3-4b-instruct-2507) — Tool / function calling small LLMs
+- [Qwen3.5 small instruct (0.8B, 2B, 4B, 9B)](../documents-text/summarization.md#qwen35-small-instruct-08b-2b-4b-9b) — Summarization
+- [Qwen3.5 small models as fine-tune targets (0.8B, 2B, 4B)](../documents-text/text-to-sql.md#qwen35-small-models-as-fine-tune-targets-08b-2b-4b) — Text-to-SQL
+- [Qwen3.5 small series (0.8B, 2B, 4B, 9B)](../mid-size-single-job-llms/multilingual-small-chat.md#qwen35-small-series-08b-2b-4b-9b) — Multilingual small chat
+- [qwen3.5 small sizes (0.8B-9B)](../ecosystems-hubs-catalogs/ollama-library.md#qwen35-small-sizes-08b-9b) — Ollama library
+- [Qwen3.5-0.8B](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#qwen35-08b) — Tiny language models (100-600M)
+- [Qwen3.5-27B (Q4_K_M)](../long-tail-domains/legal-text-models.md#qwen35-27b-q4_k_m) — Legal text models
+- [Qwen3.5-27B (Q4_K_M)](../long-tail-domains/tutoring-and-question-generation.md#qwen35-27b-q4_k_m) — Tutoring and question generation
+- [Qwen3.5-27B (Q4_K_M)](../long-tail-domains/automated-essay-and-short-answer-grading.md#qwen35-27b-q4_k_m) — Automated essay and short-answer grading
+- [Qwen3.5-27B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen35-27b-q4_k_m) — Small coding agents
+- [Qwen3.5-27B (Q4_K_M)](../vision/small-vision-language-models-image-chat.md#qwen35-27b-q4_k_m) — Small vision-language models (image chat)
+- [Qwen3.5-2B (general VLM for document QA)](../documents-text/document-question-answering-legacy.md#qwen35-2b-general-vlm-for-document-qa) — Document question answering (legacy)
+- [Qwen3.5-35B-A3B (Q4_K_M)](../long-tail-domains/book-and-long-document-summarisation.md#qwen35-35b-a3b-q4_k_m) — Book and long-document summarisation
+- [Qwen3.5-35B-A3B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen35-35b-a3b-q4_k_m) — Small coding agents
+- [Qwen3.5-35B-A3B (Q4_K_M, MoE)](../vision/small-vision-language-models-image-chat.md#qwen35-35b-a3b-q4_k_m-moe) — Small vision-language models (image chat)
+- [Qwen3.5-4B (thinking)](../mid-size-single-job-llms/small-math-reasoners.md#qwen35-4b-thinking) — Small math reasoners
+- [Qwen3.5-4B 3D-Coder and GLB-3D-Coder](../mid-size-single-job-llms/blender-bpy-and-3d-scripting-coders.md#qwen35-4b-3d-coder-and-glb-3d-coder) — Blender / bpy and 3D scripting coders
+- [Qwen3.5-4B and Gemma 4 E2B/E4B as proofreaders](../documents-text/spelling-and-grammar-checking.md#qwen35-4b-and-gemma-4-e2be4b-as-proofreaders) — Spelling and grammar checking
+- [Qwen3.5-4B and Qwen3-4B-Instruct-2507](../long-tail-domains/book-and-long-document-summarisation.md#qwen35-4b-and-qwen3-4b-instruct-2507) — Book and long-document summarisation
+- [Qwen3.5-4B-3D-Coder (CCORE)](../generation-image-3d-animation/text-to-3d.md#qwen35-4b-3d-coder-ccore) — Text-to-3D
+- [Qwen3.5-4B-GLB-3D-Coder and Qwen3-1.7B-GLB-3D-Coder (CCORE)](../generation-image-3d-animation/text-to-3d.md#qwen35-4b-glb-3d-coder-and-qwen3-17b-glb-3d-coder-ccore) — Text-to-3D
+- [qwen3.5-4b-memory-v2 (ZeroMem)](../agents-safety/memory-extraction-and-query-expansion.md#qwen35-4b-memory-v2-zeromem) — Memory extraction and query expansion
+- [Qwen3.5-4B-SFT-decompiler-O0 (community fine-tune)](../security-ops/neural-decompilation.md#qwen35-4b-sft-decompiler-o0-community-fine-tune) — Neural decompilation
+- [Qwen3.5-4B-Wazuh-Triage-LoRA](../security-ops/log-anomaly-detection.md#qwen35-4b-wazuh-triage-lora) — Log anomaly detection
+- [Qwen3.5-9B](../mid-size-single-job-llms/small-coding-agents.md#qwen35-9b) — Small coding agents
+- [Qwen3.5-9B](../mid-size-single-job-llms/long-context-specialists.md#qwen35-9b) — Long-context specialists
+- [Qwen3.5-9B (thinking)](../mid-size-single-job-llms/small-math-reasoners.md#qwen35-9b-thinking) — Small math reasoners
+- [Qwen3.5-9B / Gemma-4-E4B Uncensored 'Aggressive'](../mid-size-single-job-llms/abliterated-uncensored-builds.md#qwen35-9b--gemma-4-e4b-uncensored-aggressive) — Abliterated / uncensored builds
+- [Qwen3.5-9B Defiant Fable (Heretic, NEO IMATRIX, MTP)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#qwen35-9b-defiant-fable-heretic-neo-imatrix-mtp) — Abliterated / uncensored builds
+- [Qwen3.5-9B-OpenSCAD-Instruct](../long-tail-domains/text-to-cad.md#qwen35-9b-openscad-instruct) — Text-to-CAD
+- [Qwen3.6-27B (Q4_K_M)](../agents-safety/tool-function-calling-small-llms.md#qwen36-27b-q4_k_m) — Tool / function calling small LLMs
+- [Qwen3.6-27B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-27b-q4_k_m) — Small coding agents
+- [Qwen3.6-27B (Q4_K_M)](../vision/small-vision-language-models-image-chat.md#qwen36-27b-q4_k_m) — Small vision-language models (image chat)
+- [Qwen3.6-27B (Q4_K_M)](../vision/visual-grounding-and-pointing-referring-expressions-to-boxes-or-points.md#qwen36-27b-q4_k_m) — Visual grounding and pointing (referring expressions to boxes or points)
+- [Qwen3.6-35B-A3B (Q4_K_M, MoE)](../vision/small-vision-language-models-image-chat.md#qwen36-35b-a3b-q4_k_m-moe) — Small vision-language models (image chat)
+- [Qwen3.6-35B-A3B (Q4_K_M, MoE)](../vision/video-question-answering-small-video-llms.md#qwen36-35b-a3b-q4_k_m-moe) — Video question answering (small video LLMs)
+- [Qwen3.6-35B-A3B (UD-Q4_K_M)](../agents-safety/tool-function-calling-small-llms.md#qwen36-35b-a3b-ud-q4_k_m) — Tool / function calling small LLMs
+- [Qwen3.6-35B-A3B (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-35b-a3b-ud-q4_k_m) — Small coding agents
+- [Qwen3Guard (Gen 0.6B, 4B and Stream 0.6B)](../documents-text/toxicity-and-profanity-detection.md#qwen3guard-gen-06b-4b-and-stream-06b) — Toxicity and profanity detection
+- [Qwen3Guard-Gen (0.6B / 4B / 8B)](../agents-safety/safety-and-content-moderation-guards.md#qwen3guard-gen-06b--4b--8b) — Safety and content-moderation guards
+- [Qwen3Guard-Gen (0.6B / 4B / 8B)](../how-people-use-them-app-level-categories/helper-model-slots-for-local-agents-vision-compression-web-extract-app.md#qwen3guard-gen-06b--4b--8b) — Helper model slots for local agents (vision, compression, web extract, approval, delegation, titles, MCP routing, goal judge, memory flush)
+- [Qwen3Guard-Gen (0.6B, 4B, 8B)](../agents-safety/agent-defence-frameworks.md#qwen3guard-gen-06b-4b-8b) — Agent defence frameworks
+- [Qwen3Guard-Gen (0.6B, 4B, 8B) and Qwen3Guard-Stream-0.6B](../long-tail-domains/kids-safe-text-filtering.md#qwen3guard-gen-06b-4b-8b-and-qwen3guard-stream-06b) — Kids-safe text filtering
+- [Qwen3Guard-Gen-0.6B and Qwen3Guard-Stream-0.6B](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#qwen3guard-gen-06b-and-qwen3guard-stream-06b) — Tiny jailbreak / guard classifiers
+- [Qwen3Guard-Stream (0.6B / 4B / 8B)](../agents-safety/safety-and-content-moderation-guards.md#qwen3guard-stream-06b--4b--8b) — Safety and content-moderation guards
+- [Qwen4-35B-A3B abliterated-Strata](../mid-size-single-job-llms/abliterated-uncensored-builds.md#qwen4-35b-a3b-abliterated-strata) — Abliterated / uncensored builds
+- [Qwen4-35B-A3B GGUF (Unsloth)](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#qwen4-35b-a3b-gguf-unsloth) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
+- [Qwen4-35B-A3B-Dflash2](../agents-safety/speculative-decoding-drafters.md#qwen4-35b-a3b-dflash2) — Speculative-decoding drafters
+- [Qwen4-35B-A3B-Heretic-GGUF](../mid-size-single-job-llms/abliterated-uncensored-builds.md#qwen4-35b-a3b-heretic-gguf) — Abliterated / uncensored builds
+- [Qwen4-35B-A3B-UNCENSORED-GGUF](../mid-size-single-job-llms/abliterated-uncensored-builds.md#qwen4-35b-a3b-uncensored-gguf) — Abliterated / uncensored builds
+- [Qwensploit and other abliterated cyber merges (community)](../security-ops/security-domain-and-offensive-security-llms.md#qwensploit-and-other-abliterated-cyber-merges-community) — Security-domain and offensive-security LLMs
+- [Qwensploit-V2 27B CyberSecurity (Q4_K_M)](../security-ops/security-domain-and-offensive-security-llms.md#qwensploit-v2-27b-cybersecurity-q4_k_m) — Security-domain and offensive-security LLMs
+- [Qwopus3.5-9B-Coder](../mid-size-single-job-llms/small-coding-agents.md#qwopus35-9b-coder) — Small coding agents
+- [QwQ-32B (Q4_K_M)](../mid-size-single-job-llms/small-math-reasoners.md#qwq-32b-q4_k_m) — Small math reasoners
+- [Qwythos-9B (Claude-Mythos-5-1M)](../mid-size-single-job-llms/long-context-specialists.md#qwythos-9b-claude-mythos-5-1m) — Long-context specialists
+- [Qwythos-9B (uncensored base, Claude traces)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#qwythos-9b-uncensored-base-claude-traces) — Abliterated / uncensored builds

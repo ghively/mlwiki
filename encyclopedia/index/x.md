@@ -1,0 +1,56 @@
+# X
+
+52 entries. [All letters](../INDEX.md) · [families](../README.md)
+
+- [X-AnyLabeling](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#x-anylabeling) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
+- [X-AnyLabeling](../vision/auto-labelling-and-teacher-student-distillation-pipelines-sam-3-ground.md#x-anylabeling) — Auto-labelling and teacher-student distillation pipelines (SAM 3, Grounding DINO, autodistill to a tiny closed-set model)
+- [X-AnyLabeling and AnyLabeling](../vision/promptable-segmentation-cut-out-by-click-or-text.md#x-anylabeling-and-anylabeling) — Promptable segmentation (cut out by click or text)
+- [X-CLIP](../vision/video-embeddings-and-video-text-retrieval.md#x-clip) — Video embeddings and video-text retrieval
+- [X-CLIP](../vision/video-understanding-action-recognition.md#x-clip) — Video understanding (action recognition)
+- [X-codec2](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#x-codec2) — Neural audio codecs and vocoders
+- [X-LoRA and mistral.rs per-request adapters](../agents-safety/lora-adapter-multiplexing-one-small-base-model-many-specialist-adapter.md#x-lora-and-mistralrs-per-request-adapters) — LoRA adapter multiplexing (one small base model, many specialist adapters)
+- [X-VLA](../robotics-games-simulation/robot-vision-language-action-policies.md#x-vla) — Robot vision-language-action policies
+- [Xapian](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#xapian) — Classic keyword search ranking (BM25)
+- [xclim fire-weather indices](../geospatial-earth-observation/air-quality-wildfire-and-ocean-wave-forecasting.md#xclim-fire-weather-indices) — Air quality, wildfire and ocean-wave forecasting
+- [xCOMET (XL / XXL)](../documents-text/machine-translation-quality-estimation-comet-kiwi-style-reference-free.md#xcomet-xl--xxl) — Machine-translation quality estimation (COMET-Kiwi style, reference-free)
+- [xCOMET-lite](../documents-text/machine-translation-quality-estimation-comet-kiwi-style-reference-free.md#xcomet-lite) — Machine-translation quality estimation (COMET-Kiwi style, reference-free)
+- [Xenova all-MiniLM-L6-v2 (ONNX)](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#xenova-all-minilm-l6-v2-onnx) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
+- [Xenova SponsorBlock text classifiers](../classic-cv-audio-signal-search-engines-pre-deep-learning/media-segment-markers-intros-credits-ads.md#xenova-sponsorblock-text-classifiers) — Media segment markers (intros, credits, ads)
+- [XFeat](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#xfeat) — Classic feature detection and image processing (OpenCV)
+- [XFeat (accelerated features)](../vision/feature-matching.md#xfeat-accelerated-features) — Feature matching
+- [XGBoost](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#xgboost) — Gradient-boosted trees for tables
+- [XGBoost ranking (rank:ndcg, rank:pairwise, rank:map)](../retrieval-embeddings/learning-to-rank-and-personalised-reranking.md#xgboost-ranking-rankndcg-rankpairwise-rankmap) — Learning-to-rank and personalised reranking
+- [XGBSE (XGBoost Survival Embeddings)](../time-series-tabular-classic-ml/survival-analysis-and-time-to-event-models-lifelines-scikit-survival.md#xgbse-xgboost-survival-embeddings) — Survival analysis and time-to-event models (lifelines, scikit-survival)
+- [xGen-MM (BLIP-3) phi3-mini](../vision/small-vision-language-models-image-chat.md#xgen-mm-blip-3-phi3-mini) — Small vision-language models (image chat)
+- [XGrammar](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#xgrammar) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
+- [XGrammar](../documents-text/schema-driven-structured-information-extraction.md#xgrammar) — Schema-driven structured information extraction
+- [Xiaomi-Lens-0 (4B)](../vision/promptable-segmentation-cut-out-by-click-or-text.md#xiaomi-lens-0-4b) — Promptable segmentation (cut out by click or text)
+- [Xiaomi-OCR-0](../documents-text/document-ocr-and-parsing-small-vlms.md#xiaomi-ocr-0) — Document OCR and parsing (small VLMs)
+- [xinsir SDXL controlnets (openpose, canny, depth, tile)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#xinsir-sdxl-controlnets-openpose-canny-depth-tile) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
+- [XiYanSQL-QwenCoder (3B, 7B, 14B)](../documents-text/text-to-sql.md#xiyansql-qwencoder-3b-7b-14b) — Text-to-SQL
+- [xLAM-2 (1B, 3B, 8B function-calling)](../agents-safety/tool-function-calling-small-llms.md#xlam-2-1b-3b-8b-function-calling) — Tool / function calling small LLMs
+- [xLAM-2 1B / 3B function-calling](../tiny-tinyml-on-device/tiny-tool-callers.md#xlam-2-1b--3b-function-calling) — Tiny tool callers
+- [xLearn](../time-series-tabular-classic-ml/recommender-systems.md#xlearn) — Recommender systems
+- [XLM-RoBERTa (base, large)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#xlm-roberta-base-large) — Multiple-choice and fill-mask (BERT-era tasks)
+- [XLM-RoBERTa base](../documents-text/encoder-base-models.md#xlm-roberta-base) — Encoder base models
+- [xlm-roberta-base-finetuned-recipe-all](../long-tail-domains/ingredient-parsing.md#xlm-roberta-base-finetuned-recipe-all) — Ingredient parsing
+- [xlm-roberta-base-finetuned-recipe-all](../long-tail-domains/ingredient-substitution-and-food-pairing.md#xlm-roberta-base-finetuned-recipe-all) — Ingredient substitution and food pairing
+- [xlm-roberta-base-language-detection](../documents-text/language-identification.md#xlm-roberta-base-language-detection) — Language identification
+- [xlm-roberta-base-squad2 (and large)](../documents-text/extractive-question-answering-legacy.md#xlm-roberta-base-squad2-and-large) — Extractive question answering (legacy)
+- [xlm-roberta-large-ner-hrl and WikiNEuRal](../documents-text/named-entity-and-relation-extraction.md#xlm-roberta-large-ner-hrl-and-wikineural) — Named-entity and relation extraction
+- [xlm-roberta_punctuation_fullstop_truecase (pcs_47lang ONNX)](../documents-text/punctuation-restoration.md#xlm-roberta_punctuation_fullstop_truecase-pcs_47lang-onnx) — Punctuation restoration
+- [XLS-R and w2v-BERT 2.0 (pretrained encoders)](../speech-audio/low-resource-and-dialect-speech-recognition.md#xls-r-and-w2v-bert-20-pretrained-encoders) — Low-resource and dialect speech recognition
+- [XLSR (Qualcomm AI Hub)](../tiny-tinyml-on-device/tiny-super-resolution.md#xlsr-qualcomm-ai-hub) — Tiny super-resolution
+- [xLSTM](../neural-networks-and-graph-learning/alternative-architectures-continuous-time-spiking-state-space-and-liqu.md#xlstm) — Alternative architectures: continuous-time, spiking, state-space and liquid networks
+- [XMem](../vision/video-object-segmentation-and-promptable-tracking.md#xmem) — Video object segmentation and promptable tracking
+- [xournalpp_htr and OnlineHTR](../documents-text/handwriting-recognition.md#xournalpp_htr-and-onlinehtr) — Handwriting recognition
+- [XProvence (xprovence-reranker-bgem3-v2)](../documents-text/prompt-compression-and-context-pruning.md#xprovence-xprovence-reranker-bgem3-v2) — Prompt compression and context pruning
+- [xRAG](../documents-text/prompt-compression-and-context-pruning.md#xrag) — Prompt compression and context pruning
+- [XRD-AutoAnalyzer](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#xrd-autoanalyzer) — Spectroscopy and mass-spec machine learning
+- [XRD-AutoAnalyzer (autoXRD)](../science-bio-medical/mineral-and-rock-identification.md#xrd-autoanalyzer-autoxrd) — Mineral and rock identification
+- [xtb (GFN-xTB semi-empirical)](../science-bio-medical/molecular-property-prediction.md#xtb-gfn-xtb-semi-empirical) — Molecular property prediction
+- [xtb (GFN2-xTB, GFN-FF)](../science-bio-medical/machine-learned-interatomic-potentials-and-md-engines.md#xtb-gfn2-xtb-gfn-ff) — Machine-learned interatomic potentials and MD engines
+- [XTC sampler (Exclude Top Choices)](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#xtc-sampler-exclude-top-choices) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
+- [XTTS-v2](../speech-audio/voice-cloning-and-expressive-speech.md#xtts-v2) — Voice cloning and expressive speech
+- [XTTS-v2](../tiny-tinyml-on-device/tiny-text-to-speech.md#xtts-v2) — Tiny text-to-speech
+- [xVerify (0.5B to 32B)](../agents-safety/answer-verifiers-and-process-reward-models-math-verify-general-verifie.md#xverify-05b-to-32b) — Answer verifiers and process reward models (Math-Verify, general-verifier, step-level PRMs)

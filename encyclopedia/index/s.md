@@ -1,0 +1,986 @@
+# S
+
+982 entries. [All letters](../INDEX.md) · [families](../README.md)
+
+- [S-LoRA](../agents-safety/lora-adapter-multiplexing-one-small-base-model-many-specialist-adapter.md#s-lora) — LoRA adapter multiplexing (one small base model, many specialist adapters)
+- [s-nlp roberta_toxicity_classifier and textdetox classifiers](../documents-text/toxicity-and-profanity-detection.md#s-nlp-roberta_toxicity_classifier-and-textdetox-classifiers) — Toxicity and profanity detection
+- [S1-mini](../how-people-use-them-app-level-categories/dictation-transcript-clean-up-and-rewrite-models.md#s1-mini) — Dictation transcript clean-up and rewrite models
+- [s2cloudless (Sentinel Hub cloud detector)](../geospatial-earth-observation/satellite-cloud-and-shadow-masking-omnicloudmask.md#s2cloudless-sentinel-hub-cloud-detector) — Satellite cloud and shadow masking (OmniCloudMask)
+- [S2Mosaic](../geospatial-earth-observation/satellite-cloud-and-shadow-masking-omnicloudmask.md#s2mosaic) — Satellite cloud and shadow masking (OmniCloudMask)
+- [Sa2VA (1B / 4B / 8B)](../vision/reasoning-and-referring-segmentation-llm-driven-masks-lisa-style-model.md#sa2va-1b--4b--8b) — Reasoning and referring segmentation (LLM-driven masks: LISA-style models)
+- [Sa2VA (1B, 4B, Qwen3-VL-4B, Qwen3-VL-4B-SAM3)](../vision/promptable-segmentation-cut-out-by-click-or-text.md#sa2va-1b-4b-qwen3-vl-4b-qwen3-vl-4b-sam3) — Promptable segmentation (cut out by click or text)
+- [Saaya (on-device scam-call warning for Android)](../speech-audio/voice-moderation-and-scam-call-detection.md#saaya-on-device-scam-call-warning-for-android) — Voice moderation and scam-call detection
+- [Sabaki](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#sabaki) — Game-tree search engines (chess, Go)
+- [SacreBLEU](../documents-text/text-generation-evaluation-metrics-rouge-bertscore-sari-easse-textstat.md#sacrebleu) — Text-generation evaluation metrics (ROUGE, BERTScore, SARI, EASSE, textstat)
+- [SadTalker](../generation-image-3d-animation/portrait-animation.md#sadtalker) — Portrait animation
+- [SadTalker](../generation-video-music-sound/talking-head-video.md#sadtalker) — Talking-head video
+- [SAFE (Self-Attentive Function Embeddings)](../security-ops/binary-code-similarity-and-function-matching.md#safe-self-attentive-function-embeddings) — Binary code similarity and function matching
+- [SAFE-GPT / SAFE](../science-bio-medical/molecular-generation-and-de-novo-design.md#safe-gpt--safe) — Molecular generation and de novo design
+- [SafeEar](../speech-audio/audio-deepfake-and-ai-music-detection.md#safeear) — Audio deepfake and AI-music detection
+- [SafeLine](../security-ops/web-attack-and-waf-request-classification-coraza-plus-owasp-crs-crowds.md#safeline) — Web attack and WAF request classification (Coraza plus OWASP CRS, CrowdSec AppSec)
+- [safetensors](../security-ops/model-provenance-licence-and-supply-chain-checks.md#safetensors) — Model provenance, licence and supply-chain checks
+- [SAFIRE](../security-ops/image-forgery-localisation-and-tamper-detection-trufor-claim-photo-and.md#safire) — Image forgery localisation and tamper detection (TruFor, claim-photo and receipt edit detection)
+- [SAFMN (spatially-adaptive feature modulation)](../tiny-tinyml-on-device/tiny-super-resolution.md#safmn-spatially-adaptive-feature-modulation) — Tiny super-resolution
+- [Sage](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#sage) — Spectroscopy and mass-spec machine learning
+- [SAGE spelling correction](../documents-text/spelling-and-grammar-checking.md#sage-spelling-correction) — Spelling and grammar checking
+- [SageMath](../time-series-tabular-classic-ml/computer-algebra-systems-sympy-maxima-pari-gp.md#sagemath) — Computer algebra systems (SymPy, Maxima, PARI/GP)
+- [SAHI (sliced inference) and Roboflow supervision](../vision/object-detection.md#sahi-sliced-inference-and-roboflow-supervision) — Object detection
+- [SAHI (Slicing Aided Hyper Inference)](../vision/small-object-tiled-and-oriented-box-detection-aerial-drone-sahi-tiling.md#sahi-slicing-aided-hyper-inference) — Small-object, tiled and oriented-box detection (aerial, drone, SAHI tiling, rotated DETRs)
+- [SAITS](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#saits) — Time-series anomaly, imputation and classification
+- [SALAD](../geospatial-earth-observation/photo-geolocation-geoclip-streetclip.md#salad) — Photo geolocation (GeoCLIP, StreetCLIP)
+- [SALAD](../vision/visual-place-recognition-and-loop-closure.md#salad) — Visual place recognition and loop closure
+- [Salamandra-7B-instruct (and 2B)](../mid-size-single-job-llms/multilingual-small-chat.md#salamandra-7b-instruct-and-2b) — Multilingual small chat
+- [SalamandraTA-7B](../tiny-tinyml-on-device/on-device-translation.md#salamandrata-7b) — On-device translation
+- [SAM 2 / SAM 2.1](../vision/video-object-segmentation-and-promptable-tracking.md#sam-2--sam-21) — Video object segmentation and promptable tracking
+- [SAM 2 and SAM 2.1 (tiny, small, base+, large)](../vision/promptable-segmentation-cut-out-by-click-or-text.md#sam-2-and-sam-21-tiny-small-base-large) — Promptable segmentation (cut out by click or text)
+- [SAM 2.1](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#sam-21) — Aerial building and feature segmentation
+- [SAM 2.1 Core ML (tiny and small)](../ecosystems-hubs-catalogs/apple-core-ml-models-and-foundation-models-adapters.md#sam-21-core-ml-tiny-and-small) — Apple Core ML models and Foundation Models adapters
+- [SAM 3 (Segment Anything with concepts)](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#sam-3-segment-anything-with-concepts) — Aerial building and feature segmentation
+- [SAM 3 (Segment Anything with concepts)](../vision/auto-labelling-and-teacher-student-distillation-pipelines-sam-3-ground.md#sam-3-segment-anything-with-concepts) — Auto-labelling and teacher-student distillation pipelines (SAM 3, Grounding DINO, autodistill to a tiny closed-set model)
+- [SAM 3 (text-prompted detection)](../vision/open-vocabulary-detection.md#sam-3-text-prompted-detection) — Open-vocabulary detection
+- [SAM 3 / SAM 3.1](../vision/video-object-segmentation-and-promptable-tracking.md#sam-3--sam-31) — Video object segmentation and promptable tracking
+- [SAM 3 and SAM 3.1](../vision/promptable-segmentation-cut-out-by-click-or-text.md#sam-3-and-sam-31) — Promptable segmentation (cut out by click or text)
+- [SAM 3D Body](../vision/3d-human-pose-mesh-recovery-and-markerless-motion-capture.md#sam-3d-body) — 3D human pose, mesh recovery and markerless motion capture
+- [SAM 3D Body](../vision/keypoint-and-pose-estimation.md#sam-3d-body) — Keypoint and pose estimation
+- [SAM 3D Objects](../generation-image-3d-animation/scene-level-image-to-3d-multi-object.md#sam-3d-objects) — Scene-level image-to-3D (multi-object)
+- [SAM 3D Objects for Apple silicon (MLX bf16)](../generation-image-3d-animation/scene-level-image-to-3d-multi-object.md#sam-3d-objects-for-apple-silicon-mlx-bf16) — Scene-level image-to-3D (multi-object)
+- [SAM 3D Objects GGUF (sam-3d-objects-ggml)](../generation-image-3d-animation/scene-level-image-to-3d-multi-object.md#sam-3d-objects-gguf-sam-3d-objects-ggml) — Scene-level image-to-3D (multi-object)
+- [SAM Audio (small / base / large)](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#sam-audio-small--base--large) — Speech enhancement, isolation and echo cancellation
+- [SAM Audio (small, base, large)](../speech-audio/target-speaker-extraction-and-multi-speaker-speech-separation.md#sam-audio-small-base-large) — Target-speaker extraction and multi-speaker speech separation
+- [SAM Audio (text-prompted separation)](../speech-audio/music-stem-separation.md#sam-audio-text-prompted-separation) — Music stem separation
+- [SAM-6D](../robotics-games-simulation/6-dof-object-pose-estimation-foundationpose-and-similar.md#sam-6d) — 6-DoF object pose estimation (FoundationPose and similar)
+- [SAM-Med3D](../science-bio-medical/medical-image-segmentation.md#sam-med3d) — Medical image segmentation
+- [SAM-Road](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#sam-road) — Aerial building and feature segmentation
+- [SAM-Road](../geospatial-earth-observation/road-network-and-vector-map-extraction-sam-road-sat2graph.md#sam-road) — Road network and vector map extraction (SAM-Road, Sat2Graph)
+- [SAM3-CPU and ONNX/MLX/GGUF ports of SAM 3](../vision/promptable-segmentation-cut-out-by-click-or-text.md#sam3-cpu-and-onnxmlxgguf-ports-of-sam-3) — Promptable segmentation (cut out by click or text)
+- [SAM3D (Segment Anything in 3D Scenes)](../generation-image-3d-animation/3d-part-segmentation.md#sam3d-segment-anything-in-3d-scenes) — 3D part segmentation
+- [sam3d.cpp](../generation-image-3d-animation/scene-level-image-to-3d-multi-object.md#sam3dcpp) — Scene-level image-to-3D (multi-object)
+- [Same-family small draft models (Qwen3-0.6B for Qwen3, Qwen3.5-0.8B for Qwen3.5, Llama-3.2-1B for Llama-3.1-8B)](../agents-safety/speculative-decoding-drafters.md#same-family-small-draft-models-qwen3-06b-for-qwen3-qwen35-08b-for-qwen35-llama-32-1b-for-llama-31-8b) — Speculative-decoding drafters
+- [Sami92 XLM-R-Large ClaimDetection](../documents-text/claim-extraction.md#sami92-xlm-r-large-claimdetection) — Claim extraction
+- [Sammie-Roto 2](../vision/video-matting.md#sammie-roto-2) — Video matting
+- [SAMPart3D](../generation-image-3d-animation/3d-part-segmentation.md#sampart3d) — 3D part segmentation
+- [Sample Factory and EnvPool](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#sample-factory-and-envpool) — Reinforcement learning (agents that learn by trial and error)
+- [SAMSONE (99M, 134M, 356M)](../speech-audio/audio-captioning.md#samsone-99m-134m-356m) — Audio captioning
+- [SAMSONE (99M, 134M, 356M)](../speech-audio/audio-question-decision-models.md#samsone-99m-134m-356m) — Audio question ("decision") models
+- [Samudra](../geospatial-earth-observation/air-quality-wildfire-and-ocean-wave-forecasting.md#samudra) — Air quality, wildfire and ocean-wave forecasting
+- [SAMURAI](../vision/multi-object-tracking-detector-agnostic-sort-family-bytetrack-boxmot-n.md#samurai) — Multi-object tracking, detector-agnostic (SORT family, ByteTrack, BoxMOT, Norfair, Roboflow trackers)
+- [SAMURAI](../vision/video-object-segmentation-and-promptable-tracking.md#samurai) — Video object segmentation and promptable tracking
+- [SAMURAI](../vision/person-re-identification-and-tracking.md#samurai) — Person re-identification and tracking
+- [SANA 1.5 / SANA 1.6B](../generation-image-3d-animation/tiny-trainable-text-to-image.md#sana-15--sana-16b) — Tiny / trainable text-to-image
+- [SANA-Sprint](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#sana-sprint) — Step-distillation LoRAs and few-step samplers (Lightning, Hyper-SD, DMD2, turbo LoRAs)
+- [SANA-Sprint 0.6B](../generation-image-3d-animation/tiny-trainable-text-to-image.md#sana-sprint-06b) — Tiny / trainable text-to-image
+- [SANA-Video (2B and 2.0 5B)](../generation-video-music-sound/text-to-video.md#sana-video-2b-and-20-5b) — Text-to-video
+- [SANA-Video 2B LiteRT NPU build (phone)](../generation-video-music-sound/text-to-video.md#sana-video-2b-litert-npu-build-phone) — Text-to-video
+- [sanoTTS](../speech-audio/text-to-speech.md#sanotts) — Text-to-speech
+- [SAP RPT-1 OSS](../time-series-tabular-classic-ml/tabular-foundation-models.md#sap-rpt-1-oss) — Tabular foundation models
+- [SapBERT and PubMedBERT embeddings](../science-bio-medical/clinical-and-biomedical-text-nlp-including-de-identification.md#sapbert-and-pubmedbert-embeddings) — Clinical and biomedical text NLP, including de-identification
+- [Sapiens (v1: pose, part segmentation, depth, normal)](../vision/human-parsing-and-human-centric-dense-prediction.md#sapiens-v1-pose-part-segmentation-depth-normal) — Human parsing and human-centric dense prediction
+- [Sapiens2 (seg / pose / normal / pointmap / matting)](../vision/human-parsing-and-human-centric-dense-prediction.md#sapiens2-seg--pose--normal--pointmap--matting) — Human parsing and human-centric dense prediction
+- [Sapiens2 human matting (1B)](../vision/background-removal-and-matting.md#sapiens2-human-matting-1b) — Background removal and matting
+- [Sapiens2 pose](../vision/keypoint-and-pose-estimation.md#sapiens2-pose) — Keypoint and pose estimation
+- [Sapiens2 pose (0.4B to 5B)](../long-tail-domains/exercise-pose-and-rep-counting.md#sapiens2-pose-04b-to-5b) — Exercise pose and rep counting
+- [SaProt](../science-bio-medical/protein-and-biomolecular-design.md#saprot) — Protein and biomolecular design
+- [SaProt 650M (structure-aware)](../science-bio-medical/protein-language-models.md#saprot-650m-structure-aware) — Protein language models
+- [SAR2SAR despeckling](../geospatial-earth-observation/sar-imagery-analysis-and-ship-detection.md#sar2sar-despeckling) — SAR imagery analysis and ship detection
+- [SARCLIP](../geospatial-earth-observation/sar-imagery-analysis-and-ship-detection.md#sarclip) — SAR imagery analysis and ship detection
+- [SARfish](../geospatial-earth-observation/sar-imagery-analysis-and-ship-detection.md#sarfish) — SAR imagery analysis and ship detection
+- [Sarvam-1](../mid-size-single-job-llms/multilingual-small-chat.md#sarvam-1) — Multilingual small chat
+- [sas-sample-generator (Stable Audio 3 one-shot and instrument packs)](../generation-video-music-sound/loops-and-samples.md#sas-sample-generator-stable-audio-3-one-shot-and-instrument-packs) — Loops and samples
+- [SASRec (and PyTorch port)](../time-series-tabular-classic-ml/recommender-systems.md#sasrec-and-pytorch-port) — Recommender systems
+- [SaT (Segment any Text) / wtpsplit](../documents-text/sentence-boundary-detection-and-text-segmentation.md#sat-segment-any-text--wtpsplit) — Sentence boundary detection and text segmentation
+- [Sat2Graph](../geospatial-earth-observation/road-network-and-vector-map-extraction-sam-road-sat2graph.md#sat2graph) — Road network and vector map extraction (SAM-Road, Sat2Graph)
+- [SatCLIP](../geospatial-earth-observation/earth-observation-foundation-models.md#satclip) — Earth-observation foundation models
+- [SatCLIP location embeddings](../geospatial-earth-observation/precomputed-earth-embedding-data-products-tessera-clay-alphaearth-olmo.md#satclip-location-embeddings) — Precomputed Earth embedding data products (TESSERA, Clay, AlphaEarth, OlmoEarth)
+- [Satlas super-resolution (ESRGAN family)](../geospatial-earth-observation/satellite-super-resolution-sen2sr-ldsr-s2.md#satlas-super-resolution-esrgan-family) — Satellite super-resolution (SEN2SR, LDSR-S2)
+- [SatlasPretrain models](../geospatial-earth-observation/earth-observation-foundation-models.md#satlaspretrain-models) — Earth-observation foundation models
+- [SATO (Strips as Tokens)](../generation-image-3d-animation/part-aware-and-artist-style-meshes.md#sato-strips-as-tokens) — Part-aware and artist-style meshes
+- [Satori](../security-ops/iot-device-fingerprinting.md#satori) — IoT device fingerprinting
+- [Saul-7B (SaulLM)](../long-tail-domains/legal-text-models.md#saul-7b-saullm) — Legal text models
+- [SaulLM-7B-Instruct](../mid-size-single-job-llms/legal-llms.md#saullm-7b-instruct) — Legal LLMs
+- [SavvyCAN](../long-tail-domains/vehicle-can-bus-and-obd-ii-telemetry-decoding-intrusion-and-anomaly-de.md#savvycan) — Vehicle CAN-bus and OBD-II telemetry (decoding, intrusion and anomaly detection)
+- [sbb_binarization](../documents-text/document-image-pre-processing-orientation-deskew-dewarp-binarisation.md#sbb_binarization) — Document image pre-processing (orientation, deskew, dewarp, binarisation)
+- [sbb_ocr_postcorrection](../documents-text/ocr-quality-estimation-and-post-correction.md#sbb_ocr_postcorrection) — OCR quality estimation and post-correction
+- [sbi](../time-series-tabular-classic-ml/probabilistic-programming-and-bayesian-modelling-pymc-stan-numpyro.md#sbi) — Probabilistic programming and Bayesian modelling (PyMC, Stan, NumPyro)
+- [scadcoder-qwen3.5-9b](../long-tail-domains/text-to-cad.md#scadcoder-qwen35-9b) — Text-to-CAD
+- [SCAIL-2](../generation-video-music-sound/image-to-video.md#scail-2) — Image-to-video
+- [SCAIL-2](../generation-video-music-sound/character-and-pose-driven-animation.md#scail-2) — Character and pose-driven animation
+- [Scallop](../time-series-tabular-classic-ml/logic-programming-and-datalog-swi-prolog-scryer-clingo-souffle-problog.md#scallop) — Logic programming and Datalog (SWI-Prolog, Scryer, clingo, Souffle, ProbLog)
+- [ScanCode Toolkit](../security-ops/model-provenance-licence-and-supply-chain-checks.md#scancode-toolkit) — Model provenance, licence and supply-chain checks
+- [ScaNN](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#scann) — Vector indexes and local vector databases
+- [Scanpy](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#scanpy) — Single-cell and transcriptomics foundation models
+- [ScanTailor Advanced](../documents-text/document-image-pre-processing-orientation-deskew-dewarp-binarisation.md#scantailor-advanced) — Document image pre-processing (orientation, deskew, dewarp, binarisation)
+- [scBERT](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#scbert) — Single-cell and transcriptomics foundation models
+- [SceneGen](../generation-image-3d-animation/scene-level-image-to-3d-multi-object.md#scenegen) — Scene-level image-to-3D (multi-object)
+- [SceneScript](../vision/room-layout-estimation.md#scenescript) — Room layout estimation
+- [scFoundation](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#scfoundation) — Single-cell and transcriptomics foundation models
+- [scGPT](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#scgpt) — Single-cell and transcriptomics foundation models
+- [SCHP (Self-Correction for Human Parsing)](../vision/human-parsing-and-human-centric-dense-prediction.md#schp-self-correction-for-human-parsing) — Human parsing and human-centric dense prediction
+- [SCI (Self-Calibrated Illumination)](../long-tail-domains/image-denoise-and-low-light-enhancement.md#sci-self-calibrated-illumination) — Image denoise and low-light enhancement
+- [Science Parse](../documents-text/scholarly-pdf-and-reference-parsing.md#science-parse) — Scholarly PDF and reference parsing
+- [scientific_abstract_simplification](../documents-text/text-simplification-and-generation-from-tables.md#scientific_abstract_simplification) — Text simplification and generation-from-tables
+- [Scikit Digital Health (SKDH)](../tiny-tinyml-on-device/human-activity-recognition-imu.md#scikit-digital-health-skdh) — Human activity recognition (IMU)
+- [scikit-gstat](../geospatial-earth-observation/geostatistics-and-spatial-interpolation-kriging-pykrige-gstools.md#scikit-gstat) — Geostatistics and spatial interpolation (kriging: PyKrige, gstools)
+- [scikit-image](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#scikit-image) — Classic feature detection and image processing (OpenCV)
+- [scikit-image segmentation (watershed, SLIC, Felzenszwalb, random walker)](../vision/semantic-and-panoptic-segmentation.md#scikit-image-segmentation-watershed-slic-felzenszwalb-random-walker) — Semantic and panoptic segmentation
+- [scikit-image thresholding and watershed (classical baseline)](../science-bio-medical/microscopy-cell-segmentation-and-restoration.md#scikit-image-thresholding-and-watershed-classical-baseline) — Microscopy cell segmentation and restoration
+- [scikit-image Wiener / Richardson-Lucy deconvolution](../vision/face-restoration.md#scikit-image-wiener--richardson-lucy-deconvolution) — Face restoration
+- [scikit-learn](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#scikit-learn) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
+- [scikit-learn (cluster and decomposition)](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#scikit-learn-cluster-and-decomposition) — Clustering and dimensionality reduction
+- [scikit-learn GaussianProcessRegressor and GaussianProcessClassifier](../time-series-tabular-classic-ml/gaussian-processes-bayesian-and-hyperparameter-optimisation-gpytorch-b.md#scikit-learn-gaussianprocessregressor-and-gaussianprocessclassifier) — Gaussian processes, Bayesian and hyperparameter optimisation (GPyTorch, BoTorch/Ax, SMAC3, Optuna, Hyperopt)
+- [scikit-learn HashingVectorizer / feature hashing](../tiny-tinyml-on-device/hash-embeddings.md#scikit-learn-hashingvectorizer--feature-hashing) — Hash embeddings
+- [scikit-learn HistGradientBoosting and random forests](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#scikit-learn-histgradientboosting-and-random-forests) — Gradient-boosted trees for tables
+- [scikit-learn IsolationForest](../time-series-tabular-classic-ml/classic-anomaly-detection-isolation-forest-lof.md#scikit-learn-isolationforest) — Classic anomaly detection (isolation forest, LOF)
+- [scikit-learn IsolationForest, LocalOutlierFactor and OneClassSVM](../security-ops/metric-anomaly-detection.md#scikit-learn-isolationforest-localoutlierfactor-and-oneclasssvm) — Metric anomaly detection
+- [scikit-learn LatentDirichletAllocation and NMF](../time-series-tabular-classic-ml/topic-modelling.md#scikit-learn-latentdirichletallocation-and-nmf) — Topic modelling
+- [scikit-learn LocalOutlierFactor](../time-series-tabular-classic-ml/classic-anomaly-detection-isolation-forest-lof.md#scikit-learn-localoutlierfactor) — Classic anomaly detection (isolation forest, LOF)
+- [scikit-learn OneClassSVM and EllipticEnvelope](../time-series-tabular-classic-ml/classic-anomaly-detection-isolation-forest-lof.md#scikit-learn-oneclasssvm-and-ellipticenvelope) — Classic anomaly detection (isolation forest, LOF)
+- [scikit-learn text feature extraction (TF-IDF, hashing, Naive Bayes)](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#scikit-learn-text-feature-extraction-tf-idf-hashing-naive-bayes) — Classic NLP pipelines
+- [scikit-learn TF-IDF with linear models or Naive Bayes](../documents-text/zero-shot-and-few-shot-text-classification.md#scikit-learn-tf-idf-with-linear-models-or-naive-bayes) — Zero-shot and few-shot text classification
+- [scikit-learn-extra (k-medoids) and kmodes](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#scikit-learn-extra-k-medoids-and-kmodes) — Clustering and dimensionality reduction
+- [scikit-learn-intelex (Extension for Scikit-learn)](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#scikit-learn-intelex-extension-for-scikit-learn) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
+- [scikit-maad (acoustic indices) and spectral template matching](../speech-audio/bioacoustics-birds-bats-wildlife.md#scikit-maad-acoustic-indices-and-spectral-template-matching) — Bioacoustics (birds, bats, wildlife)
+- [scikit-mine](../time-series-tabular-classic-ml/association-rule-mining-and-frequent-patterns-apriori-fp-growth-mlxten.md#scikit-mine) — Association rule mining and frequent patterns (Apriori, FP-Growth, mlxtend)
+- [scikit-mol](../science-bio-medical/cheminformatics-toolkits.md#scikit-mol) — Cheminformatics toolkits
+- [scikit-multiflow](../time-series-tabular-classic-ml/contextual-bandits-and-online-learning-vowpal-wabbit-river.md#scikit-multiflow) — Contextual bandits and online learning (Vowpal Wabbit, River)
+- [scikit-network](../time-series-tabular-classic-ml/classic-graph-algorithms-and-community-detection-networkx-igraph-rustw.md#scikit-network) — Classic graph algorithms and community detection (NetworkX, igraph, rustworkx, Leiden)
+- [scikit-opt](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#scikit-opt) — Evolutionary and black-box optimisation
+- [scikit-optimize (skopt)](../time-series-tabular-classic-ml/gaussian-processes-bayesian-and-hyperparameter-optimisation-gpytorch-b.md#scikit-optimize-skopt) — Gaussian processes, Bayesian and hyperparameter optimisation (GPyTorch, BoTorch/Ax, SMAC3, Optuna, Hyperopt)
+- [scikit-survival](../time-series-tabular-classic-ml/predictive-maintenance-and-remaining-useful-life-estimation.md#scikit-survival) — Predictive maintenance and remaining-useful-life estimation
+- [scikit-survival](../time-series-tabular-classic-ml/survival-analysis-and-time-to-event-models-lifelines-scikit-survival.md#scikit-survival) — Survival analysis and time-to-event models (lifelines, scikit-survival)
+- [scikit-uplift](../time-series-tabular-classic-ml/causal-inference-and-uplift-modelling-econml-dowhy-causalml.md#scikit-uplift) — Causal inference and uplift modelling (EconML, DoWhy, CausalML)
+- [SCimilarity](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#scimilarity) — Single-cell and transcriptomics foundation models
+- [SCIP Optimization Suite](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#scip-optimization-suite) — Constraint, SAT and optimisation solvers
+- [scipdf_parser](../documents-text/scholarly-pdf-and-reference-parsing.md#scipdf_parser) — Scholarly PDF and reference parsing
+- [SciPy optimize (differential_evolution, dual_annealing, shgo, basinhopping)](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#scipy-optimize-differential_evolution-dual_annealing-shgo-basinhopping) — Evolutionary and black-box optimisation
+- [SciPy RBFInterpolator](../geospatial-earth-observation/geostatistics-and-spatial-interpolation-kriging-pykrige-gstools.md#scipy-rbfinterpolator) — Geostatistics and spatial interpolation (kriging: PyKrige, gstools)
+- [SciPy signal (scipy.signal)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-dsp-filtering-and-spectral-analysis-scipy-signal-wavelets-filt.md#scipy-signal-scipysignal) — Classic DSP filtering and spectral analysis (SciPy signal, wavelets, filter design)
+- [scispaCy](../science-bio-medical/clinical-and-biomedical-text-nlp-including-de-identification.md#scispacy) — Clinical and biomedical text NLP, including de-identification
+- [SCNet (sparse compression network)](../speech-audio/music-stem-separation.md#scnet-sparse-compression-network) — Music stem separation
+- [ScreenParser (docling-project)](../vision/screen-and-gui-parsing.md#screenparser-docling-project) — Screen and GUI parsing
+- [screenpipe pii-redactor](../documents-text/pii-detection-and-scrubbing.md#screenpipe-pii-redactor) — PII detection and scrubbing
+- [SCRFD](../tiny-tinyml-on-device/face-detection-on-microcontrollers.md#scrfd) — Face detection on microcontrollers
+- [SCRFD (InsightFace)](../vision/visual-anonymisation-and-redaction.md#scrfd-insightface) — Visual anonymisation and redaction
+- [SCRFD face detector](../vision/face-recognition-and-clustering.md#scrfd-face-detector) — Face recognition and clustering
+- [Scriberr](../how-people-use-them-app-level-categories/meeting-transcription-and-notes-apps-diarization-plus-asr-plus-summary.md#scriberr) — Meeting transcription and notes apps (diarization plus ASR plus summary, including LFM2-Transcript-style models)
+- [Scriberr](../speech-audio/joint-transcription-diarization.md#scriberr) — Joint transcription + diarization
+- [scrubadub](../documents-text/pii-detection-and-scrubbing.md#scrubadub) — PII detection and scrubbing
+- [Scrutiny](../time-series-tabular-classic-ml/predictive-maintenance-and-remaining-useful-life-estimation.md#scrutiny) — Predictive maintenance and remaining-useful-life estimation
+- [Scryer Prolog](../time-series-tabular-classic-ml/logic-programming-and-datalog-swi-prolog-scryer-clingo-souffle-problog.md#scryer-prolog) — Logic programming and Datalog (SWI-Prolog, Scryer, clingo, Souffle, ProbLog)
+- [Scryer Prolog and Trealla Prolog](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#scryer-prolog-and-trealla-prolog) — Rule engines and expert systems
+- [Scrypted](../ecosystems-hubs-catalogs/open-source-nvr-hubs-scrypted.md#scrypted) — Open-source NVR hubs (Scrypted)
+- [Scrypted](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#scrypted) — NVR / camera AI descriptions
+- [SCScore](../science-bio-medical/retrosynthesis-and-reaction-prediction.md#scscore) — Retrosynthesis and reaction prediction
+- [SCUNet](../long-tail-domains/image-denoise-and-low-light-enhancement.md#scunet) — Image denoise and low-light enhancement
+- [SCUNet](../vision/photo-and-footage-restoration-and-colourisation.md#scunet) — Photo and footage restoration and colourisation
+- [scVI / scvi-tools](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#scvi--scvi-tools) — Single-cell and transcriptomics foundation models
+- [Scythe-Spaghetti-detection](../long-tail-domains/3d-print-failure-detection.md#scythe-spaghetti-detection) — 3D-print failure detection
+- [SD 1.5 realism checkpoints (Realistic Vision, DreamShaper, majicMIX, epiCRealism)](../ecosystems-hubs-catalogs/civitai.md#sd-15-realism-checkpoints-realistic-vision-dreamshaper-majicmix-epicrealism) — Civitai
+- [SD PixelArt SpriteSheet Generator](../generation-image-3d-animation/pixel-art-and-sprites.md#sd-pixelart-spritesheet-generator) — Pixel art and sprites
+- [sd-scripts](../runtimes-tooling-serving/generative-model-lora-trainers-for-image-video-and-music-ai-toolkit-mu.md#sd-scripts) — Generative-model LoRA trainers for image, video and music (ai-toolkit, musubi-tuner, diffusion-pipe, stable-audio-tools)
+- [SD-Turbo / SDXL-Turbo](../generation-image-3d-animation/tiny-trainable-text-to-image.md#sd-turbo--sdxl-turbo) — Tiny / trainable text-to-image
+- [SD-Turbo / SDXL-Turbo as live engines](../generation-image-3d-animation/real-time-image-to-image-streamdiffusion-sd-turbo-lcm-live-canvas-and-.md#sd-turbo--sdxl-turbo-as-live-engines) — Real-time image-to-image (StreamDiffusion, SD-Turbo, LCM live canvas and webcam)
+- [SDAR (1.7B, 4B, 8B, 30B-A3B)](../mid-size-single-job-llms/diffusion-language-models.md#sdar-17b-4b-8b-30b-a3b) — Diffusion language models
+- [sdhash](../security-ops/fuzzy-and-similarity-hashing.md#sdhash) — Fuzzy and similarity hashing
+- [SDMetrics](../time-series-tabular-classic-ml/synthetic-tabular-data-generation-sdv-ctgan.md#sdmetrics) — Synthetic tabular data generation (SDV, CTGAN)
+- [sdn-identity-engine](../security-ops/iot-device-fingerprinting.md#sdn-identity-engine) — IoT device fingerprinting
+- [SDV (Synthetic Data Vault)](../time-series-tabular-classic-ml/synthetic-tabular-data-generation-sdv-ctgan.md#sdv-synthetic-data-vault) — Synthetic tabular data generation (SDV, CTGAN)
+- [SDXL / SD1.5 inpainting checkpoints (+ControlNet inpaint)](../generation-image-3d-animation/image-editing-and-inpainting.md#sdxl--sd15-inpainting-checkpoints-controlnet-inpaint) — Image editing and inpainting
+- [SDXL realism checkpoints (RealVisXL V5, DreamShaper XL, epiCRealism XL)](../ecosystems-hubs-catalogs/civitai.md#sdxl-realism-checkpoints-realvisxl-v5-dreamshaper-xl-epicrealism-xl) — Civitai
+- [SDXL-Lightning](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#sdxl-lightning) — Step-distillation LoRAs and few-step samplers (Lightning, Hyper-SD, DMD2, turbo LoRAs)
+- [SDXL-Lightning / Hyper-SD (step-distillation LoRAs)](../generation-image-3d-animation/tiny-trainable-text-to-image.md#sdxl-lightning--hyper-sd-step-distillation-loras) — Tiny / trainable text-to-image
+- [SDXL-Turbo / SD-Turbo](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#sdxl-turbo--sd-turbo) — Step-distillation LoRAs and few-step samplers (Lightning, Hyper-SD, DMD2, turbo LoRAs)
+- [SDXS-512](../generation-image-3d-animation/tiny-trainable-text-to-image.md#sdxs-512) — Tiny / trainable text-to-image
+- [SEA-RAFT](../vision/optical-flow-and-point-tracking.md#sea-raft) — Optical flow and point tracking
+- [SeamlessM4T v2 (large and medium)](../speech-audio/speech-translation-speech-to-text-and-speech-to-speech.md#seamlessm4t-v2-large-and-medium) — Speech translation, speech-to-text and speech-to-speech
+- [SeamlessM4T v2 large](../documents-text/machine-translation.md#seamlessm4t-v2-large) — Machine translation
+- [SeamlessM4T v2 large](../long-tail-domains/subtitle-translation-and-matching.md#seamlessm4t-v2-large) — Subtitle translation and matching
+- [SeamlessM4T v2 large (speech and text translation)](../tiny-tinyml-on-device/on-device-translation.md#seamlessm4t-v2-large-speech-and-text-translation) — On-device translation
+- [SeamlessStreaming](../speech-audio/speech-translation-speech-to-text-and-speech-to-speech.md#seamlessstreaming) — Speech translation, speech-to-text and speech-to-speech
+- [search-and-learn](../agents-safety/ensembles-voting-and-mixture-of-agents-with-small-models.md#search-and-learn) — Ensembles, voting and mixture-of-agents with small models
+- [Search-R1 and ZeroSearch (3B, 7B)](../agents-safety/memory-extraction-and-query-expansion.md#search-r1-and-zerosearch-3b-7b) — Memory extraction and query expansion
+- [searchless_chess (270M transformer)](../robotics-games-simulation/game-playing-and-npc-agents.md#searchless_chess-270m-transformer) — Game-playing and NPC agents
+- [searchless_chess (DeepMind)](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#searchless_chess-deepmind) — Game-tree search engines (chess, Go)
+- [SecBERT and SecRoBERTa](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#secbert-and-secroberta) — Threat-intel extraction: security NER and ATT&CK mapping
+- [SecGPT (1.5B, 7B, 14B)](../security-ops/security-domain-and-offensive-security-llms.md#secgpt-15b-7b-14b) — Security-domain and offensive-security LLMs
+- [SECOND (second.pytorch)](../vision/3d-lidar-object-detection.md#second-secondpytorch) — 3D lidar object detection
+- [secretlint](../security-ops/secret-detection-in-code-and-logs.md#secretlint) — Secret detection in code and logs
+- [secrets-patterns-db](../security-ops/secret-detection-in-code-and-logs.md#secrets-patterns-db) — Secret detection in code and logs
+- [SecureBERT (v1) and SecureBERT+](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#securebert-v1-and-securebert) — Threat-intel extraction: security NER and ATT&CK mapping
+- [SecureBERT 2.0 (base, NER, bi-encoder, cross-encoder)](../security-ops/soc-alert-triage.md#securebert-20-base-ner-bi-encoder-cross-encoder) — SOC alert triage
+- [SecureBERT 2.0 base](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#securebert-20-base) — Threat-intel extraction: security NER and ATT&CK mapping
+- [SecureBERT 2.0 bi-encoder](../retrieval-embeddings/command-line-embeddings.md#securebert-20-bi-encoder) — Command-line embeddings
+- [SecureBERT 2.0 bi-encoder and cross-encoder](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#securebert-20-bi-encoder-and-cross-encoder) — Threat-intel extraction: security NER and ATT&CK mapping
+- [SecureBERT 2.0 code vulnerability detector](../security-ops/source-code-vulnerability-detection.md#securebert-20-code-vulnerability-detector) — Source-code vulnerability detection
+- [SecureBERT 2.0 code-vulnerability detection](../security-ops/cve-severity-and-exploit-prediction.md#securebert-20-code-vulnerability-detection) — CVE severity and exploit prediction
+- [SecureBERT 2.0 NER](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#securebert-20-ner) — Threat-intel extraction: security NER and ATT&CK mapping
+- [SecureBERT-NER (CyberPeace Institute)](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#securebert-ner-cyberpeace-institute) — Threat-intel extraction: security NER and ATT&CK mapping
+- [Security Onion](../security-ops/network-intrusion-detection-signatures-and-ml.md#security-onion) — Network intrusion detection (signatures and ML)
+- [SecurityClaw](../security-ops/soc-alert-triage.md#securityclaw) — SOC alert triage
+- [See-through](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#see-through) — 2D puppet rigging (Live2D-style)
+- [See-through (LayerDiff 3D + Marigold depth)](../generation-image-3d-animation/layer-decomposition-and-transparent-rgba-generation-layerdiffuse-qwen-.md#see-through-layerdiff-3d--marigold-depth) — Layer decomposition and transparent RGBA generation (LayerDiffuse, Qwen-Image RGBA, See-through image-to-PSD)
+- [Seed-Coder-8B-Base](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#seed-coder-8b-base) — Fill-in-the-middle code completion
+- [Seed-Coder-8B-Reasoning](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#seed-coder-8b-reasoning) — Competitive-programming reasoners (14B and under, RL-trained)
+- [Seed-OSS-36B-Instruct (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#seed-oss-36b-instruct-q4_k_m) — Small coding agents
+- [Seed-OSS-36B-Instruct (Q4_K_M)](../mid-size-single-job-llms/long-context-specialists.md#seed-oss-36b-instruct-q4_k_m) — Long-context specialists
+- [Seed-VC](../generation-video-music-sound/cover-remix-and-repaint-of-existing-songs.md#seed-vc) — Cover, remix and repaint of existing songs
+- [Seed-VC](../speech-audio/voice-and-singing-conversion.md#seed-vc) — Voice and singing conversion
+- [Seed-X (Instruct and PPO 7B)](../documents-text/machine-translation.md#seed-x-instruct-and-ppo-7b) — Machine translation
+- [Seed-X-PPO-7B](../tiny-tinyml-on-device/on-device-translation.md#seed-x-ppo-7b) — On-device translation
+- [SeedVR2 (3B / 7B)](../vision/image-upscaling-super-resolution.md#seedvr2-3b--7b) — Image upscaling (super-resolution)
+- [SeedVR2 (3B and 7B)](../generation-video-music-sound/video-to-video-and-video-upscaling.md#seedvr2-3b-and-7b) — Video-to-video and video upscaling
+- [SeedVR2-3B](../tiny-tinyml-on-device/tiny-super-resolution.md#seedvr2-3b) — Tiny super-resolution
+- [SeedVR2-7B (fp16)](../vision/photo-and-footage-restoration-and-colourisation.md#seedvr2-7b-fp16) — Photo and footage restoration and colourisation
+- [SeedVR2-7B (fp16)](../vision/image-upscaling-super-resolution.md#seedvr2-7b-fp16) — Image upscaling (super-resolution)
+- [Seeed 60 GHz mmWave fall-detection modules (MR60FDA1, MR60FDA2) with ESPHome](../tiny-tinyml-on-device/fall-detection.md#seeed-60-ghz-mmwave-fall-detection-modules-mr60fda1-mr60fda2-with-esphome) — Fall detection
+- [Seeed digital_meter_water (YOLOv5 Tiny seven-segment)](../long-tail-domains/meter-and-gauge-reading-ai-on-the-edge-device-analogue-dials.md#seeed-digital_meter_water-yolov5-tiny-seven-segment) — Meter and gauge reading (AI-on-the-edge-device, analogue dials)
+- [seek-tune (Go Shazam-style)](../classic-cv-audio-signal-search-engines-pre-deep-learning/audio-fingerprinting.md#seek-tune-go-shazam-style) — Audio fingerprinting
+- [SeekStorm](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#seekstorm) — Classic keyword search ranking (BM25)
+- [Seer](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#seer) — Game-tree search engines (chess, Go)
+- [SeeThrough-GGUF-Win](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#seethrough-gguf-win) — 2D puppet rigging (Live2D-style)
+- [SeFi-Image (1B / 2B / 5B)](../generation-image-3d-animation/text-to-image-general.md#sefi-image-1b--2b--5b) — Text-to-image (general)
+- [Seg-Zero](../vision/reasoning-and-referring-segmentation-llm-driven-masks-lisa-style-model.md#seg-zero) — Reasoning and referring segmentation (LLM-driven masks: LISA-style models)
+- [SegFormer](../vision/semantic-and-panoptic-segmentation.md#segformer) — Semantic and panoptic segmentation
+- [SegFormer clothes and face-parsing fine-tunes](../vision/semantic-and-panoptic-segmentation.md#segformer-clothes-and-face-parsing-fine-tunes) — Semantic and panoptic segmentation
+- [SegFormer land-cover fine-tunes (DeepGlobe, LoveDA, OpenEarthMap)](../geospatial-earth-observation/land-cover-flood-and-change-detection-from-satellite-imagery.md#segformer-land-cover-fine-tunes-deepglobe-loveda-openearthmap) — Land cover, flood and change detection from satellite imagery
+- [SegFormer-B5 face parsing (jonathandinu)](../vision/human-parsing-and-human-centric-dense-prediction.md#segformer-b5-face-parsing-jonathandinu) — Human parsing and human-centric dense prediction
+- [segformer_b2_clothes](../vision/human-parsing-and-human-centric-dense-prediction.md#segformer_b2_clothes) — Human parsing and human-centric dense prediction
+- [SegGPT](../vision/promptable-segmentation-cut-out-by-click-or-text.md#seggpt) — Promptable segmentation (cut out by click or text)
+- [Segment Anything (SAM 1)](../ecosystems-hubs-catalogs/kaggle-models.md#segment-anything-sam-1) — Kaggle Models
+- [Segment Anything (SAM 1)](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#segment-anything-sam-1) — Aerial building and feature segmentation
+- [Segment Anything (SAM 1: ViT-B, L, H)](../vision/promptable-segmentation-cut-out-by-click-or-text.md#segment-anything-sam-1-vit-b-l-h) — Promptable segmentation (cut out by click or text)
+- [Segment-Any-Anomaly](../vision/visual-anomaly-detection-for-industrial-inspection-anomalib-patchcore-.md#segment-any-anomaly) — Visual anomaly detection for industrial inspection (Anomalib: PatchCore, PaDiM, EfficientAD, WinCLIP)
+- [segment-anything-2 real-time](../vision/video-object-segmentation-and-promptable-tracking.md#segment-anything-2-real-time) — Video object segmentation and promptable tracking
+- [segment-geospatial (samgeo)](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#segment-geospatial-samgeo) — Aerial building and feature segmentation
+- [SegmentAnyTree](../geospatial-earth-observation/tree-crowns-and-aerial-wildlife-counting.md#segmentanytree) — Tree crowns and aerial wildlife counting
+- [SegmentAnyTree](../geospatial-earth-observation/aerial-lidar-and-forest-point-cloud-segmentation-segmentanytree-forest.md#segmentanytree) — Aerial LiDAR and forest point-cloud segmentation (SegmentAnyTree, ForestFormer3D, lasR)
+- [Segmentation on AI Hub (MobileSAM, EdgeTAM, FastSAM, Mask2Former, DeepLabV3+, FFNet)](../ecosystems-hubs-catalogs/qualcomm-ai-hub.md#segmentation-on-ai-hub-mobilesam-edgetam-fastsam-mask2former-deeplabv3-ffnet) — Qualcomm AI Hub
+- [segmentation_models.pytorch](../vision/semantic-and-panoptic-segmentation.md#segmentation_modelspytorch) — Semantic and panoptic segmentation
+- [segmentation_models_pytorch](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#segmentation_models_pytorch) — Aerial building and feature segmentation
+- [Segmind Vega / SSD-1B](../generation-image-3d-animation/tiny-trainable-text-to-image.md#segmind-vega--ssd-1b) — Tiny / trainable text-to-image
+- [Seismic](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#seismic) — Vector indexes and local vector databases
+- [Seismic](../retrieval-embeddings/sparse-retrieval-encoders.md#seismic) — Sparse retrieval encoders
+- [SelaVPR and CricaVPR](../vision/visual-place-recognition-and-loop-closure.md#selavpr-and-cricavpr) — Visual place recognition and loop closure
+- [SELDnet and DCASE SELD baselines](../speech-audio/microphone-array-beamforming-and-sound-source-localisation.md#seldnet-and-dcase-seld-baselines) — Microphone-array beamforming and sound source localisation
+- [Seldon and Seldon-mini](../time-series-tabular-classic-ml/tabular-foundation-models.md#seldon-and-seldon-mini) — Tabular foundation models
+- [Selective Context](../documents-text/prompt-compression-and-context-pruning.md#selective-context) — Prompt compression and context pruning
+- [Selene-1-Mini-Llama-3.1-8B](../agents-safety/judges-and-reward-models.md#selene-1-mini-llama-31-8b) — Judges and reward models
+- [Self-consistency (majority voting over sampled answers)](../agents-safety/ensembles-voting-and-mixture-of-agents-with-small-models.md#self-consistency-majority-voting-over-sampled-answers) — Ensembles, voting and mixture-of-agents with small models
+- [Self-Correction Human Parsing (SCHP)](../vision/semantic-and-panoptic-segmentation.md#self-correction-human-parsing-schp) — Semantic and panoptic segmentation
+- [Self-Forcing](../generation-video-music-sound/real-time-streaming-video-generation.md#self-forcing) — Real-time / streaming video generation
+- [Self-Forcing](../robotics-games-simulation/world-models-and-interactive-video.md#self-forcing) — World models and interactive video
+- [SelfCheckGPT](../agents-safety/hallucination-and-grounding-checks.md#selfcheckgpt) — Hallucination and grounding checks
+- [semantic-highlight-bilingual-v1](../documents-text/prompt-compression-and-context-pruning.md#semantic-highlight-bilingual-v1) — Prompt compression and context pruning
+- [semantic-router](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#semantic-router) — Tool and skill retrieval for agents
+- [semantic-router (aurelio-labs)](../agents-safety/model-routers.md#semantic-router-aurelio-labs) — Model routers
+- [Semble](../retrieval-embeddings/code-embeddings-and-code-search.md#semble) — Code embeddings and code search
+- [semchunk](../documents-text/semantic-chunking-for-search.md#semchunk) — Semantic chunking for search
+- [Semgrep and reviewdog](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#semgrep-and-reviewdog) — Commit message and PR review models
+- [Semgrep CE and OpenGrep](../security-ops/source-code-vulnerability-detection.md#semgrep-ce-and-opengrep) — Source-code vulnerability detection
+- [SEN2SR (SEN2SRLite and SEN2SR)](../geospatial-earth-observation/satellite-super-resolution-sen2sr-ldsr-s2.md#sen2sr-sen2srlite-and-sen2sr) — Satellite super-resolution (SEN2SR, LDSR-S2)
+- [Senko](../speech-audio/speaker-diarization-who-spoke-when.md#senko) — Speaker diarization (who spoke when)
+- [SenseFi / WiFi-CSI-Sensing-Benchmark](../tiny-tinyml-on-device/wi-fi-csi-and-radio-sensing-presence-breathing-falls-claims-weakly-val.md#sensefi--wifi-csi-sensing-benchmark) — Wi-Fi CSI and radio sensing (presence, breathing, falls; claims weakly validated)
+- [SEnSeI (Sensor-Independent cloud masking)](../geospatial-earth-observation/satellite-cloud-and-shadow-masking-omnicloudmask.md#sensei-sensor-independent-cloud-masking) — Satellite cloud and shadow masking (OmniCloudMask)
+- [sensemakr](../time-series-tabular-classic-ml/treatment-effects-and-quasi-experiments-grf-matchit-causalimpact-synth.md#sensemakr) — Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)
+- [SenseNova-Loop-9B](../vision/small-vision-language-models-image-chat.md#sensenova-loop-9b) — Small vision-language models (image chat)
+- [SenseNova-U1.6 8B MoT](../generation-image-3d-animation/text-to-image-general.md#sensenova-u16-8b-mot) — Text-to-image (general)
+- [SenseVoice emotion tags](../speech-audio/backchannel-and-tone-detection.md#sensevoice-emotion-tags) — Backchannel and tone detection
+- [SenseVoice Small](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#sensevoice-small) — Desktop dictation apps
+- [SenseVoice-Small](../speech-audio/low-resource-and-dialect-speech-recognition.md#sensevoice-small) — Low-resource and dialect speech recognition
+- [SenseVoice-Small](../speech-audio/speech-to-text-offline-transcription.md#sensevoice-small) — Speech-to-text (offline transcription)
+- [SenseVoice-Small](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#sensevoice-small) — Tiny speech recognition (CPU/phone)
+- [SenseVoice-Small (emotion and event tags)](../speech-audio/rich-transcription-emotion-events-dialects.md#sensevoice-small-emotion-and-event-tags) — Rich transcription (emotion, events, dialects)
+- [SenseVoiceSmall](../ecosystems-hubs-catalogs/modelscope.md#sensevoicesmall) — ModelScope
+- [SenseVoiceSmall](../speech-audio/speaker-traits-age-gender-emotion-from-voice.md#sensevoicesmall) — Speaker traits (age, gender, emotion from voice)
+- [Sentence embeddings + logistic regression (scikit-learn)](../tiny-tinyml-on-device/intent-classification-voice-assistants.md#sentence-embeddings--logistic-regression-scikit-learn) — Intent classification (voice assistants)
+- [Sentence Transformers SparseEncoder](../retrieval-embeddings/sparse-retrieval-encoders.md#sentence-transformers-sparseencoder) — Sparse retrieval encoders
+- [sentence-splitter (mediacloud)](../documents-text/sentence-boundary-detection-and-text-segmentation.md#sentence-splitter-mediacloud) — Sentence boundary detection and text segmentation
+- [sentence-transformers](../runtimes-tooling-serving/embedding-and-reranker-serving-runtimes-tei-fastembed-llama-cpp-rerank.md#sentence-transformers) — Embedding and reranker serving runtimes (TEI, FastEmbed, llama.cpp rerank)
+- [sentence-transformers](../retrieval-embeddings/embedding-fine-tuning-and-distillation-toolkits.md#sentence-transformers) — Embedding fine-tuning and distillation toolkits
+- [sentence-transformers (library)](../retrieval-embeddings/text-embeddings.md#sentence-transformers-library) — Text embeddings
+- [Sentence-Transformers SPLADE models (French, Dutch, Portuguese)](../retrieval-embeddings/sparse-retrieval-encoders.md#sentence-transformers-splade-models-french-dutch-portuguese) — Sparse retrieval encoders
+- [Sentence-Transformers static embedding models](../tiny-tinyml-on-device/hash-embeddings.md#sentence-transformers-static-embedding-models) — Hash embeddings
+- [Sentiment-Analysis-7B](../documents-text/sentiment-and-emotion-classification.md#sentiment-analysis-7b) — Sentiment and emotion classification
+- [sentiment-roberta-large-english (SiEBERT)](../documents-text/sentiment-and-emotion-classification.md#sentiment-roberta-large-english-siebert) — Sentiment and emotion classification
+- [Sentinel PII Redaction (Granite 4.0 Micro)](../documents-text/pii-detection-and-scrubbing.md#sentinel-pii-redaction-granite-40-micro) — PII detection and scrubbing
+- [SEP (Source Extractor as a Python library)](../science-bio-medical/astronomy-source-detection-and-light-curve-classification.md#sep-source-extractor-as-a-python-library) — Astronomy source detection and light-curve classification
+- [SepFormer (SpeechBrain)](../speech-audio/target-speaker-extraction-and-multi-speaker-speech-separation.md#sepformer-speechbrain) — Target-speaker extraction and multi-speaker speech separation
+- [seqlearn](../time-series-tabular-classic-ml/hidden-markov-models-and-conditional-random-fields-hmmlearn-crfsuite.md#seqlearn) — Hidden Markov models and conditional random fields (hmmlearn, CRFsuite)
+- [Sequence-to-point NILM (seq2point-nilm)](../geospatial-earth-observation/appliance-disaggregation-nilm.md#sequence-to-point-nilm-seq2point-nilm) — Appliance disaggregation (NILM)
+- [Sesame CSM-1B](../speech-audio/voice-cloning-and-expressive-speech.md#sesame-csm-1b) — Voice cloning and expressive speech
+- [Sesame CSM-1B](../tiny-tinyml-on-device/tiny-text-to-speech.md#sesame-csm-1b) — Tiny text-to-speech
+- [SESR-M5 (Qualcomm AI Hub)](../tiny-tinyml-on-device/tiny-super-resolution.md#sesr-m5-qualcomm-ai-hub) — Tiny super-resolution
+- [SetFit](../agents-safety/decision-pick-one-of-n-encoders.md#setfit) — Decision / pick-one-of-N encoders
+- [SetFit](../documents-text/zero-shot-and-few-shot-text-classification.md#setfit) — Zero-shot and few-shot text classification
+- [SetFit](../tiny-tinyml-on-device/intent-classification-voice-assistants.md#setfit) — Intent classification (voice assistants)
+- [SetFit ABSA (aspect-based sentiment)](../documents-text/sentiment-and-emotion-classification.md#setfit-absa-aspect-based-sentiment) — Sentiment and emotion classification
+- [SetFit stance for Spanish news headlines](../documents-text/stance-detection-and-argument-mining.md#setfit-stance-for-spanish-news-headlines) — Stance detection and argument mining
+- [SetFit-ABSA](../documents-text/aspect-based-sentiment-analysis.md#setfit-absa) — Aspect-based sentiment analysis
+- [SevenNet](../science-bio-medical/machine-learned-interatomic-potentials-and-md-engines.md#sevennet) — Machine-learned interatomic potentials and MD engines
+- [SFace (OpenCV Zoo)](../vision/face-recognition-and-clustering.md#sface-opencv-zoo) — Face recognition and clustering
+- [SFR-Embedding-Code (400M / 2B)](../retrieval-embeddings/code-embeddings-and-code-search.md#sfr-embedding-code-400m--2b) — Code embeddings and code search
+- [SGLang multi-LoRA serving](../agents-safety/lora-adapter-multiplexing-one-small-base-model-many-specialist-adapter.md#sglang-multi-lora-serving) — LoRA adapter multiplexing (one small base model, many specialist adapters)
+- [SGLang NGRAM speculative decoding](../how-people-use-them-app-level-categories/model-free-speculative-decoding-n-gram-drafting.md#sglang-ngram-speculative-decoding) — Model-free speculative decoding (n-gram drafting)
+- [SGMSE+ (score-based diffusion enhancement)](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#sgmse-score-based-diffusion-enhancement) — Speech enhancement, isolation and echo cancellation
+- [SGuard-ContentFilter-2B](../agents-safety/safety-and-content-moderation-guards.md#sguard-contentfilter-2b) — Safety and content-moderation guards
+- [SGuard-JailbreakFilter-2B](../agents-safety/prompt-injection-detection.md#sguard-jailbreakfilter-2b) — Prompt-injection detection
+- [SHAP](../time-series-tabular-classic-ml/model-explanation-and-interpretable-models-shap-ebm-imodels-pygam.md#shap) — Model explanation and interpretable models (SHAP, EBM, imodels, pyGAM)
+- [SHAP](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#shap) — Gradient-boosted trees for tables
+- [Shap-E](../generation-image-3d-animation/text-to-3d.md#shap-e) — Text-to-3D
+- [Shapash](../time-series-tabular-classic-ml/model-explanation-and-interpretable-models-shap-ebm-imodels-pygam.md#shapash) — Model explanation and interpretable models (SHAP, EBM, imodels, pyGAM)
+- [Shape Detection API TextDetector (Chrome)](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#shape-detection-api-textdetector-chrome) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)
+- [SHARK2 and template-matching decoders](../documents-text/swipe-keyboard-decoding.md#shark2-and-template-matching-decoders) — Swipe-keyboard decoding
+- [SHARP (ml-sharp)](../generation-image-3d-animation/image-to-gaussian-splat.md#sharp-ml-sharp) — Image-to-Gaussian splat
+- [SHARP (single-image view synthesis to 3D Gaussians)](../ecosystems-hubs-catalogs/apple-core-ml-models-and-foundation-models-adapters.md#sharp-single-image-view-synthesis-to-3d-gaussians) — Apple Core ML models and Foundation Models adapters
+- [Sharpness and eye-aspect-ratio checks (OpenCV)](../long-tail-domains/photo-culling-bursts-blinks-best-shot.md#sharpness-and-eye-aspect-ratio-checks-opencv) — Photo culling (bursts, blinks, best shot)
+- [Sheet Music Scanner (Finder and Reader)](../long-tail-domains/optical-music-recognition-sheet-music-to-musicxml.md#sheet-music-scanner-finder-and-reader) — Optical music recognition (sheet music to MusicXML)
+- [Sheet Music Transformer (SMT and SMT++)](../long-tail-domains/optical-music-recognition-sheet-music-to-musicxml.md#sheet-music-transformer-smt-and-smt) — Optical music recognition (sheet music to MusicXML)
+- [Sheet Sage](../long-tail-domains/chord-recognition.md#sheet-sage) — Chord recognition
+- [Shelf product detectors (YOLOv8 retail)](../long-tail-domains/shelf-price-tag-and-nutrition-label-extraction.md#shelf-product-detectors-yolov8-retail) — Shelf price-tag and nutrition-label extraction
+- [ShellCheck and bashlex](../agents-safety/shell-command-risk-classification.md#shellcheck-and-bashlex) — Shell-command risk classification
+- [Shenava Rizeh v1.5](../speech-audio/low-resource-and-dialect-speech-recognition.md#shenava-rizeh-v15) — Low-resource and dialect speech recognition
+- [Sherloq](../security-ops/image-forgery-localisation-and-tamper-detection-trufor-claim-photo-and.md#sherloq) — Image forgery localisation and tamper detection (TruFor, claim-photo and receipt edit detection)
+- [sherpa-onnx](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#sherpa-onnx) — Classic speech recognition (Kaldi-era)
+- [sherpa-onnx](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#sherpa-onnx) — OS built-in and SDK speech recognition
+- [sherpa-onnx](../speech-audio/streaming-speech-to-text.md#sherpa-onnx) — Streaming speech-to-text
+- [sherpa-onnx](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#sherpa-onnx) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
+- [sherpa-onnx](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#sherpa-onnx) — Tiny speech recognition (CPU/phone)
+- [sherpa-onnx audio tagging (zipformer / CED)](../speech-audio/sound-event-tagging.md#sherpa-onnx-audio-tagging-zipformer--ced) — Sound-event tagging
+- [sherpa-onnx keyword spotting](../speech-audio/constrained-phrase-speech-recognition.md#sherpa-onnx-keyword-spotting) — Constrained-phrase speech recognition
+- [sherpa-onnx keyword spotting (as wake word)](../speech-audio/wake-word-detection.md#sherpa-onnx-keyword-spotting-as-wake-word) — Wake word detection
+- [sherpa-onnx keyword spotting (zipformer 3M)](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#sherpa-onnx-keyword-spotting-zipformer-3m) — Keyword spotting on microcontrollers
+- [sherpa-onnx speaker diarization](../speech-audio/speaker-diarization-who-spoke-when.md#sherpa-onnx-speaker-diarization) — Speaker diarization (who spoke when)
+- [sherpa-onnx speaker embedding and speaker ID](../speech-audio/speaker-verification-voiceprint.md#sherpa-onnx-speaker-embedding-and-speaker-id) — Speaker verification (voiceprint)
+- [Shield Small (ZeroLeaks)](../agents-safety/prompt-injection-detection.md#shield-small-zeroleaks) — Prompt-injection detection
+- [ShieldAgent](../agents-safety/agent-defence-frameworks.md#shieldagent) — Agent defence frameworks
+- [ShieldGemma (2B / 9B)](../agents-safety/safety-and-content-moderation-guards.md#shieldgemma-2b--9b) — Safety and content-moderation guards
+- [ShieldGemma 2](../vision/image-safety-moderation-beyond-nudity.md#shieldgemma-2) — Image safety moderation beyond nudity
+- [ShieldGemma 2 (4B image safety)](../agents-safety/safety-and-content-moderation-guards.md#shieldgemma-2-4b-image-safety) — Safety and content-moderation guards
+- [ShieldGemma 2 (4B)](../vision/nsfw-image-detection.md#shieldgemma-2-4b) — NSFW image detection
+- [ShieldGemma 2B](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#shieldgemma-2b) — Tiny jailbreak / guard classifiers
+- [ShieldGemma 2B and 9B](../long-tail-domains/kids-safe-text-filtering.md#shieldgemma-2b-and-9b) — Kids-safe text filtering
+- [ShieldGemma-27B (Q4, approx)](../agents-safety/safety-and-content-moderation-guards.md#shieldgemma-27b-q4-approx) — Safety and content-moderation guards
+- [Shieldstral 1.0 (3B)](../agents-safety/safety-and-content-moderation-guards.md#shieldstral-10-3b) — Safety and content-moderation guards
+- [Shikra](../vision/visual-grounding-and-pointing-referring-expressions-to-boxes-or-points.md#shikra) — Visual grounding and pointing (referring expressions to boxes or points)
+- [ShinkaEvolve](../time-series-tabular-classic-ml/llm-driven-program-and-algorithm-evolution-openevolve-shinkaevolve-lla.md#shinkaevolve) — LLM-driven program and algorithm evolution (OpenEvolve, ShinkaEvolve, LLaMEA)
+- [ShinkaEvolve](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#shinkaevolve) — Evolutionary and black-box optimisation
+- [Shogun](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#shogun) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
+- [SHOP3](../classic-cv-audio-signal-search-engines-pre-deep-learning/classical-ai-planning-pddl-planners-fast-downward.md#shop3) — Classical AI planning (PDDL planners: Fast Downward)
+- [Shotdetect](../classic-cv-audio-signal-search-engines-pre-deep-learning/shot-boundary-and-scene-detection-pyscenedetect-transnet-v2-autoshot.md#shotdetect) — Shot boundary and scene detection (PySceneDetect, TransNet V2, AutoShot)
+- [ShotSieve](../long-tail-domains/photo-culling-bursts-blinks-best-shot.md#shotsieve) — Photo culling (bursts, blinks, best shot)
+- [ShowUI-2B](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#showui-2b) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [ShowUI-2B](../vision/screen-and-gui-parsing.md#showui-2b) — Screen and GUI parsing
+- [Sico-GUI-4B](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#sico-gui-4b) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [Sidon (speech restoration)](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#sidon-speech-restoration) — Speech enhancement, isolation and echo cancellation
+- [Siegfried](../security-ops/file-type-identification.md#siegfried) — File type identification
+- [siem-triage (4B, 9B, 35B)](../security-ops/soc-alert-triage.md#siem-triage-4b-9b-35b) — SOC alert triage
+- [SIFT (scale-invariant feature transform)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#sift-scale-invariant-feature-transform) — Classic feature detection and image processing (OpenCV)
+- [SIFT / ORB / AKAZE with RANSAC (OpenCV)](../vision/feature-matching.md#sift--orb--akaze-with-ransac-opencv) — Feature matching
+- [SigLIP (v1, so400m and base)](../vision/zero-shot-image-classification-and-image-search-clip.md#siglip-v1-so400m-and-base) — Zero-shot image classification and image search (CLIP)
+- [SigLIP 2](../vision/image-feature-backbones.md#siglip-2) — Image feature backbones
+- [SigLIP 2](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#siglip-2) — Multimodal embeddings (text + image + audio)
+- [SigLIP 2 (as a pet-breed backbone or zero-shot classifier)](../long-tail-domains/pet-breed-and-animal-pose.md#siglip-2-as-a-pet-breed-backbone-or-zero-shot-classifier) — Pet breed and animal pose
+- [SigLIP 2 (base)](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#siglip-2-base) — Tiny image backbones and zero-shot
+- [SigLIP 2 (base, large, so400m, giant; NaFlex)](../vision/zero-shot-image-classification-and-image-search-clip.md#siglip-2-base-large-so400m-giant-naflex) — Zero-shot image classification and image search (CLIP)
+- [SigLIP2 plus DINOv2 ensemble (Bombek1)](../security-ops/image-and-video-deepfake-detection.md#siglip2-plus-dinov2-ensemble-bombek1) — Image and video deepfake detection
+- [SigLIP2 vehicle ReID community fine-tunes](../vision/vehicle-make-model-colour-and-vehicle-re-identification.md#siglip2-vehicle-reid-community-fine-tunes) — Vehicle make, model, colour and vehicle re-identification
+- [Sigma rules and pySigma](../security-ops/soc-alert-triage.md#sigma-rules-and-pysigma) — SOC alert triage
+- [Sigma, SigmaHQ rules, pySigma and sigma-cli](../security-ops/detection-rule-generation-sigma-yara-suricata.md#sigma-sigmahq-rules-pysigma-and-sigma-cli) — Detection-rule generation (Sigma, YARA, Suricata)
+- [SigmaForge rule generator](../security-ops/detection-rule-generation-sigma-yara-suricata.md#sigmaforge-rule-generator) — Detection-rule generation (Sigma, YARA, Suricata)
+- [SigmAIQ](../security-ops/detection-rule-generation-sigma-yara-suricata.md#sigmaiq) — Detection-rule generation (Sigma, YARA, Suricata)
+- [SigmaShift Suricata Rule Generator v1](../security-ops/detection-rule-generation-sigma-yara-suricata.md#sigmashift-suricata-rule-generator-v1) — Detection-rule generation (Sigma, YARA, Suricata)
+- [sign-language-translator (Python library)](../long-tail-domains/sign-language-recognition-and-translation.md#sign-language-translator-python-library) — Sign language recognition and translation
+- [sign.mt (sign/translate)](../long-tail-domains/sign-language-recognition-and-translation.md#signmt-signtranslate) — Sign language recognition and translation
+- [sign/translate (sign.mt)](../long-tail-domains/sign-language-production-text-to-sign-pose-or-avatar.md#signtranslate-signmt) — Sign language production (text to sign pose or avatar)
+- [SignalIQ radio-modulation-classifier](../security-ops/radio-frequency-signal-classification-for-sdr-modulation-recognition.md#signaliq-radio-modulation-classifier) — Radio-frequency signal classification for SDR (modulation recognition)
+- [signature_extractor](../documents-text/marks-signatures-stamps-and-checkbox-detection.md#signature_extractor) — Marks, signatures, stamps and checkbox detection
+- [signwriting-animation](../long-tail-domains/sign-language-production-text-to-sign-pose-or-avatar.md#signwriting-animation) — Sign language production (text to sign pose or avatar)
+- [Sigstore model-transparency (model signing)](../security-ops/model-provenance-licence-and-supply-chain-checks.md#sigstore-model-transparency-model-signing) — Model provenance, licence and supply-chain checks
+- [Silence-timer endpointing](../speech-audio/end-of-turn-turn-taking-detection.md#silence-timer-endpointing) — End-of-turn (turn-taking) detection
+- [Silent-Face LiteRT port](../security-ops/face-liveness-anti-spoofing.md#silent-face-litert-port) — Face liveness / anti-spoofing
+- [Silent-Face-Anti-Spoofing (MiniFASNet)](../vision/face-recognition-and-clustering.md#silent-face-anti-spoofing-minifasnet) — Face recognition and clustering
+- [Silent-Face-Anti-Spoofing (MiniFASNet)](../security-ops/face-liveness-anti-spoofing.md#silent-face-anti-spoofing-minifasnet) — Face liveness / anti-spoofing
+- [SilentCipher](../speech-audio/audio-watermarking.md#silentcipher) — Audio watermarking
+- [Silero text enhancement (silero_te)](../documents-text/punctuation-restoration.md#silero-text-enhancement-silero_te) — Punctuation restoration
+- [Silero VAD](../speech-audio/voice-activity-detection.md#silero-vad) — Voice activity detection
+- [Silero VAD](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#silero-vad) — Keyword spotting on microcontrollers
+- [Silero VAD](../tiny-tinyml-on-device/tiny-audio-event-tagging-and-denoise.md#silero-vad) — Tiny audio event tagging and denoise
+- [Silicon Labs Machine Learning Toolkit (MLTK)](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#silicon-labs-machine-learning-toolkit-mltk) — Microcontroller model compilers and quantisers
+- [SiliconMind-V1 (4B, 7B, 8B)](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#siliconmind-v1-4b-7b-8b) — Hardware description (Verilog/RTL) coders
+- [SillyTavern](../mid-size-single-job-llms/creative-writing-and-roleplay.md#sillytavern) — Creative writing and roleplay
+- [SillyTavern](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#sillytavern) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
+- [SimBA (Simple Behavioral Analysis)](../science-bio-medical/lab-animal-pose-and-behaviour-tracking.md#simba-simple-behavioral-analysis) — Lab animal pose and behaviour tracking
+- [simcse_recipe_ingredients](../long-tail-domains/ingredient-substitution-and-food-pairing.md#simcse_recipe_ingredients) — Ingredient substitution and food pairing
+- [simdkalman](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#simdkalman) — Kalman filters and state estimation
+- [simhash-py](../security-ops/fuzzy-and-similarity-hashing.md#simhash-py) — Fuzzy and similarity hashing
+- [SimLingo (CarLLaVA)](../robotics-games-simulation/autonomous-driving-vla-and-driving-world-models-alpamayo-cosmos-deriva.md#simlingo-carllava) — Autonomous-driving VLA and driving world models (Alpamayo, Cosmos derivatives)
+- [Simon Tatham's Portable Puzzle Collection](../classic-cv-audio-signal-search-engines-pre-deep-learning/puzzle-solvers.md#simon-tathams-portable-puzzle-collection) — Puzzle solvers
+- [SimpleHTR](../documents-text/handwriting-recognition.md#simplehtr) — Handwriting recognition
+- [SimpleNet](../vision/visual-anomaly-detection-for-industrial-inspection-anomalib-patchcore-.md#simplenet) — Visual anomaly detection for industrial inspection (Anomalib: PatchCore, PaDiM, EfficientAD, WinCLIP)
+- [SimpleNLG (template and realiser NLG)](../documents-text/text-simplification-and-generation-from-tables.md#simplenlg-template-and-realiser-nlg) — Text simplification and generation-from-tables
+- [SimpleStories (1.25M, 5M, 11M, 35M)](../tiny-tinyml-on-device/pico-story-models-10m.md#simplestories-125m-5m-11m-35m) — Pico story models (<10M)
+- [SimpleTuner](../runtimes-tooling-serving/generative-model-lora-trainers-for-image-video-and-music-ai-toolkit-mu.md#simpletuner) — Generative-model LoRA trainers for image, video and music (ai-toolkit, musubi-tuner, diffusion-pipe, stable-audio-tools)
+- [Simplified graph convolution (SGC)](../neural-networks-and-graph-learning/graph-neural-network-architectures-gcn-graphsage-gat-gin-message-passi.md#simplified-graph-convolution-sgc) — Graph neural network architectures (GCN, GraphSAGE, GAT, GIN, message passing)
+- [SimSwap](../generation-image-3d-animation/face-swap-and-live-face-replacement-deep-live-cam-facefusion-reactor-c.md#simswap) — Face swap and live face replacement (Deep-Live-Cam, FaceFusion, ReActor; consent and licence notes)
+- [Sinergise field-delineation (ResUNet-a)](../geospatial-earth-observation/field-boundary-and-agricultural-parcel-delineation-delineate-anything-.md#sinergise-field-delineation-resunet-a) — Field boundary and agricultural parcel delineation (Delineate Anything, Fields of the World)
+- [Singular](../time-series-tabular-classic-ml/computer-algebra-systems-sympy-maxima-pari-gp.md#singular) — Computer algebra systems (SymPy, Maxima, PARI/GP)
+- [Sinsy (HMM singing synthesis)](../speech-audio/singing-voice-synthesis.md#sinsy-hmm-singing-synthesis) — Singing voice synthesis
+- [Sint Albedo Tileable Textures LoRA](../generation-image-3d-animation/seamless-texture-tiling.md#sint-albedo-tileable-textures-lora) — Seamless texture tiling
+- [SIRIUS](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#sirius) — Spectroscopy and mass-spec machine learning
+- [SisFall-style classical ML (SVM, random forest, XGBoost)](../tiny-tinyml-on-device/fall-detection.md#sisfall-style-classical-ml-svm-random-forest-xgboost) — Fall detection
+- [SiT (Scalable Interpolant Transformers)](../generation-image-3d-animation/unconditional-class-conditional-image-generation.md#sit-scalable-interpolant-transformers) — Unconditional / class-conditional image generation
+- [SK2Decompile (struct and ident, 6.7B)](../security-ops/neural-decompilation.md#sk2decompile-struct-and-ident-67b) — Neural decompilation
+- [Skeletonize-and-trace (scikit-image, sknw, OSMnx)](../geospatial-earth-observation/road-network-and-vector-map-extraction-sam-road-sat2graph.md#skeletonize-and-trace-scikit-image-sknw-osmnx) — Road network and vector map extraction (SAM-Road, Sat2Graph)
+- [skforecast](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#skforecast) — Classic statistical forecasting (ARIMA, ETS, Theta)
+- [Skill-Venus-Embedding-0.6B](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#skill-venus-embedding-06b) — Tool and skill retrieval for agents
+- [Skill-Venus-Embedding-0.6B](../retrieval-embeddings/text-embeddings.md#skill-venus-embedding-06b) — Text embeddings
+- [SkillFinder](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#skillfinder) — Tool and skill retrieval for agents
+- [SkillFlow](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#skillflow) — Tool and skill retrieval for agents
+- [Skin-colour segmentation and convexity-defect finger counting (OpenCV)](../tiny-tinyml-on-device/hand-gesture-recognition.md#skin-colour-segmentation-and-convexity-defect-finger-counting-opencv) — Hand gesture recognition
+- [Skin-colour thresholding with OpenCV](../vision/nsfw-image-detection.md#skin-colour-thresholding-with-opencv) — NSFW image detection
+- [SkinTokens (TokenRig)](../generation-image-3d-animation/automatic-rigging.md#skintokens-tokenrig) — Automatic rigging
+- [sklearn-crfsuite](../time-series-tabular-classic-ml/hidden-markov-models-and-conditional-random-fields-hmmlearn-crfsuite.md#sklearn-crfsuite) — Hidden Markov models and conditional random fields (hmmlearn, CRFsuite)
+- [skope-rules](../time-series-tabular-classic-ml/association-rule-mining-and-frequent-patterns-apriori-fp-growth-mlxten.md#skope-rules) — Association rule mining and frequent patterns (Apriori, FP-Growth, mlxtend)
+- [skops](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#skops) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
+- [skorch](../neural-networks-and-graph-learning/neural-network-training-toolkits-lightning-flax-optax-einops.md#skorch) — Neural network training toolkits (Lightning, Flax, Optax, einops)
+- [skrl](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#skrl) — Reinforcement learning (agents that learn by trial and error)
+- [sktime](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#sktime) — Classic statistical forecasting (ARIMA, ETS, Theta)
+- [sktime](../tiny-tinyml-on-device/human-activity-recognition-imu.md#sktime) — Human activity recognition (IMU)
+- [SKU-110K detector (Soft-IoU and EM-Merger)](../long-tail-domains/retail-product-recognition-and-shelf-analytics.md#sku-110k-detector-soft-iou-and-em-merger) — Retail product recognition and shelf analytics
+- [SkyCLIP (SkyScript)](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#skyclip-skyscript) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
+- [Skyfall-36B-v2 (Q4_K_M)](../mid-size-single-job-llms/creative-writing-and-roleplay.md#skyfall-36b-v2-q4_k_m) — Creative writing and roleplay
+- [SkyGPT](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#skygpt) — Solar PV and home-energy forecasting
+- [Skyline (earthgecko)](../security-ops/metric-anomaly-detection.md#skyline-earthgecko) — Metric anomaly detection
+- [SkyReels-V2 Diffusion-Forcing 1.3B (540P)](../generation-video-music-sound/text-to-video.md#skyreels-v2-diffusion-forcing-13b-540p) — Text-to-video
+- [SkySenseGPT (SkySense-Chat)](../geospatial-earth-observation/remote-sensing-vision-language-models-geochat-earthdial-skysensegpt.md#skysensegpt-skysense-chat) — Remote-sensing vision-language models (GeoChat, EarthDial, SkySenseGPT)
+- [skytnt midi-model (tv2o-medium)](../generation-video-music-sound/text-to-midi-and-symbolic-music.md#skytnt-midi-model-tv2o-medium) — Text-to-MIDI and symbolic music
+- [Skywork-o1-Open-PRM (1.5B and 7B)](../agents-safety/answer-verifiers-and-process-reward-models-math-verify-general-verifie.md#skywork-o1-open-prm-15b-and-7b) — Answer verifiers and process reward models (Math-Verify, general-verifier, step-level PRMs)
+- [Skywork-o1-Open-PRM (1.5B, 7B)](../agents-safety/judges-and-reward-models.md#skywork-o1-open-prm-15b-7b) — Judges and reward models
+- [Skywork-OR1 (Math-7B, 7B)](../mid-size-single-job-llms/small-math-reasoners.md#skywork-or1-math-7b-7b) — Small math reasoners
+- [Skywork-OR1-32B (Q4_K_M)](../mid-size-single-job-llms/small-math-reasoners.md#skywork-or1-32b-q4_k_m) — Small math reasoners
+- [Skywork-OR1-7B](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#skywork-or1-7b) — Competitive-programming reasoners (14B and under, RL-trained)
+- [Skywork-Reward-Gemma-2-27B-v0.2 (Q4, approx)](../agents-safety/judges-and-reward-models.md#skywork-reward-gemma-2-27b-v02-q4-approx) — Judges and reward models
+- [Skywork-Reward-V2 (0.6B and 1B models)](../agents-safety/ensembles-voting-and-mixture-of-agents-with-small-models.md#skywork-reward-v2-06b-and-1b-models) — Ensembles, voting and mixture-of-agents with small models
+- [Skywork-Reward-V2 larger siblings (Qwen3-1.7B/4B/8B, Llama-3.2-1B/3B, Llama-3.1-8B)](../agents-safety/judges-and-reward-models.md#skywork-reward-v2-larger-siblings-qwen3-17b4b8b-llama-32-1b3b-llama-31-8b) — Judges and reward models
+- [Skywork-Reward-V2-Qwen3-0.6B](../agents-safety/judges-and-reward-models.md#skywork-reward-v2-qwen3-06b) — Judges and reward models
+- [SLAM-AAC (SLAM-LLM)](../speech-audio/audio-captioning.md#slam-aac-slam-llm) — Audio captioning
+- [SLAM3R](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#slam3r) — SLAM (live mapping and localisation)
+- [slam_toolbox](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#slam_toolbox) — SLAM (live mapping and localisation)
+- [SLANet and SLANet_plus](../documents-text/layout-and-table-structure-detection.md#slanet-and-slanet_plus) — Layout and table structure detection
+- [SLEAP](../long-tail-domains/pet-breed-and-animal-pose.md#sleap) — Pet breed and animal pose
+- [SLEAP](../long-tail-domains/precision-agriculture-vision-weeds-crop-disease-fruit-counting-livesto.md#sleap) — Precision agriculture vision (weeds, crop disease, fruit counting, livestock monitoring)
+- [SLEAP](../vision/keypoint-and-pose-estimation.md#sleap) — Keypoint and pose estimation
+- [SLEAP](../science-bio-medical/lab-animal-pose-and-behaviour-tracking.md#sleap) — Lab animal pose and behaviour tracking
+- [sleap-nn](../science-bio-medical/lab-animal-pose-and-behaviour-tracking.md#sleap-nn) — Lab animal pose and behaviour tracking
+- [SleepECG](../science-bio-medical/biosignals-sleep-ecg-ppg.md#sleepecg) — Biosignals: sleep, ECG, PPG
+- [SleepFM](../science-bio-medical/biosignals-sleep-ecg-ppg.md#sleepfm) — Biosignals: sleep, ECG, PPG
+- [SlimPLM query rewriting](../documents-text/query-rewriting.md#slimplm-query-rewriting) — Query rewriting
+- [Slips (Stratosphere Linux IPS)](../security-ops/network-intrusion-detection-signatures-and-ml.md#slips-stratosphere-linux-ips) — Network intrusion detection (signatures and ML)
+- [SLM-MUX](../agents-safety/pipelines-and-teams-of-small-specialist-models-orchestrator-and-worker.md#slm-mux) — Pipelines and teams of small specialist models (orchestrator and workers, compound systems)
+- [slop-forensics and antislop-sampler](../documents-text/ai-text-slop-detection.md#slop-forensics-and-antislop-sampler) — AI-text ("slop") detection
+- [SlopTotal](../documents-text/ai-text-slop-detection.md#sloptotal) — AI-text ("slop") detection
+- [SMAC3](../time-series-tabular-classic-ml/gaussian-processes-bayesian-and-hyperparameter-optimisation-gpytorch-b.md#smac3) — Gaussian processes, Bayesian and hyperparameter optimisation (GPyTorch, BoTorch/Ax, SMAC3, Optuna, Hyperopt)
+- [SMAC3](../time-series-tabular-classic-ml/automl.md#smac3) — AutoML
+- [SMAC3](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#smac3) — Evolutionary and black-box optimisation
+- [Small authorship-verification fine-tunes (bert-authorship-verification, ModernBERT-base-authorship-verification)](../documents-text/authorship-attribution-and-stylometry.md#small-authorship-verification-fine-tunes-bert-authorship-verification-modernbert-base-authorship-verification) — Authorship attribution and stylometry
+- [Small draft models (llama.cpp --model-draft style)](../how-people-use-them-app-level-categories/model-free-speculative-decoding-n-gram-drafting.md#small-draft-models-llamacpp---model-draft-style) — Model-free speculative decoding (n-gram drafting)
+- [Small embeddable detectors (ELD, whichlang, whatlang-rs, TinyLD)](../documents-text/language-identification.md#small-embeddable-detectors-eld-whichlang-whatlang-rs-tinyld) — Language identification
+- [Small general instruct LLMs as title generators (Gemma 3 270M, Qwen3 0.6B, Qwen3.5 0.8B, SmolLM2 360M, LFM2 350M)](../documents-text/tiny-title-generation.md#small-general-instruct-llms-as-title-generators-gemma-3-270m-qwen3-06b-qwen35-08b-smollm2-360m-lfm2-350m) — Tiny title generation
+- [Small instruct LLM plus readability gate (recipe)](../documents-text/text-simplification-and-generation-from-tables.md#small-instruct-llm-plus-readability-gate-recipe) — Text simplification and generation-from-tables
+- [Small instruct LLM with constrained decoding (Qwen3.5, Gemma 4 E2B/E4B)](../documents-text/zero-shot-and-few-shot-text-classification.md#small-instruct-llm-with-constrained-decoding-qwen35-gemma-4-e2be4b) — Zero-shot and few-shot text classification
+- [Small Language Models are the Future of Agentic AI (position paper)](../agents-safety/pipelines-and-teams-of-small-specialist-models-orchestrator-and-worker.md#small-language-models-are-the-future-of-agentic-ai-position-paper) — Pipelines and teams of small specialist models (orchestrator and workers, compound systems)
+- [Small Language Models for Agentic Systems: survey](../agents-safety/pipelines-and-teams-of-small-specialist-models-orchestrator-and-worker.md#small-language-models-for-agentic-systems-survey) — Pipelines and teams of small specialist models (orchestrator and workers, compound systems)
+- [Small LLMs on AI Hub (Qwen3, Qwen3.5, Gemma 4 E2B and E4B, Llama 3.2, Phi-4-mini, LFM, Granite 4.0 Micro)](../ecosystems-hubs-catalogs/qualcomm-ai-hub.md#small-llms-on-ai-hub-qwen3-qwen35-gemma-4-e2b-and-e4b-llama-32-phi-4-mini-lfm-granite-40-micro) — Qualcomm AI Hub
+- [Small toxicity encoders (rubert-tiny-toxicity, s-nlp roberta, textdetox, Horizon-Labs multilingual-toxicity)](../agents-safety/safety-and-content-moderation-guards.md#small-toxicity-encoders-rubert-tiny-toxicity-s-nlp-roberta-textdetox-horizon-labs-multilingual-toxicity) — Safety and content-moderation guards
+- [Small VLM LaTeX-OCR fine-tunes (Qwen3.5 0.8B to 4B, Qwen3-VL 2B)](../documents-text/math-formula-ocr.md#small-vlm-latex-ocr-fine-tunes-qwen35-08b-to-4b-qwen3-vl-2b) — Math formula OCR
+- [Small VLM receipt-to-JSON fine-tunes (Qwen3-VL, LFM2-VL, Qwen3.5)](../documents-text/receipt-and-invoice-extraction-to-json.md#small-vlm-receipt-to-json-fine-tunes-qwen3-vl-lfm2-vl-qwen35) — Receipt and invoice extraction to JSON
+- [Small VLMs prompted for meals (Qwen3-VL-4B, Gemma 4 E4B)](../long-tail-domains/meal-photo-calorie-estimation.md#small-vlms-prompted-for-meals-qwen3-vl-4b-gemma-4-e4b) — Meal photo calorie estimation
+- [Small wildfire VLMs (Qwen2-Wildfire-2B, lfm2.5-vl-450m-wildfire)](../vision/fire-and-smoke-detection.md#small-wildfire-vlms-qwen2-wildfire-2b-lfm25-vl-450m-wildfire) — Fire and smoke detection
+- [small-text](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#small-text) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
+- [small_gicp](../classic-cv-audio-signal-search-engines-pre-deep-learning/point-cloud-processing-and-registration-open3d-pcl-cloudcompare-pdal-k.md#small_gicp) — Point-cloud processing and registration (Open3D, PCL, CloudCompare, PDAL, KISS-ICP)
+- [small_gicp](../retrieval-embeddings/3d-point-cloud-encoders.md#small_gicp) — 3D point-cloud encoders
+- [SmallReason-ColBERT-32M](../retrieval-embeddings/late-interaction-retrieval-colbert.md#smallreason-colbert-32m) — Late-interaction retrieval (ColBERT)
+- [Smart Turn v2](../speech-audio/end-of-turn-turn-taking-detection.md#smart-turn-v2) — End-of-turn (turn-taking) detection
+- [Smart Turn v3.x](../speech-audio/end-of-turn-turn-taking-detection.md#smart-turn-v3x) — End-of-turn (turn-taking) detection
+- [smartcrop.js](../vision/saliency-prediction-and-smart-cropping.md#smartcropjs) — Saliency prediction and smart cropping
+- [SmartNoise Synth](../time-series-tabular-classic-ml/synthetic-tabular-data-generation-sdv-ctgan.md#smartnoise-synth) — Synthetic tabular data generation (SDV, CTGAN)
+- [Smaug-AI-Image-Detector](../security-ops/image-and-video-deepfake-detection.md#smaug-ai-image-detector) — Image and video deepfake detection
+- [SMI-TED (materials.smi-ted)](../science-bio-medical/molecular-property-prediction.md#smi-ted-materialssmi-ted) — Molecular property prediction
+- [Smile (Statistical Machine Intelligence and Learning Engine)](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#smile-statistical-machine-intelligence-and-learning-engine) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
+- [smina](../science-bio-medical/molecular-docking-and-virtual-screening.md#smina) — Molecular docking and virtual screening
+- [SMIRK / EMOCA (3D expression capture)](../vision/facial-landmarks-blendshapes-expression-and-blink-detection.md#smirk--emoca-3d-expression-capture) — Facial landmarks, blendshapes, expression and blink detection
+- [smolagents](../agents-safety/pipelines-and-teams-of-small-specialist-models-orchestrator-and-worker.md#smolagents) — Pipelines and teams of small specialist models (orchestrator and workers, compound systems)
+- [SmolDocling-256M-preview](../documents-text/document-ocr-and-parsing-small-vlms.md#smoldocling-256m-preview) — Document OCR and parsing (small VLMs)
+- [SmolLM 135M / 360M (v1)](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#smollm-135m--360m-v1) — Tiny language models (100-600M)
+- [smollm2 (135M, 360M, 1.7B)](../ecosystems-hubs-catalogs/ollama-library.md#smollm2-135m-360m-17b) — Ollama library
+- [SmolLM2 135M / 360M](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#smollm2-135m--360m) — Tiny language models (100-600M)
+- [SmolLM2 135M / 360M / 1.7B Instruct (as distillation bases)](../tiny-tinyml-on-device/task-distilled-specialist-small-lms-teacher-to-student-single-task-270.md#smollm2-135m--360m--17b-instruct-as-distillation-bases) — Task-distilled specialist small LMs (teacher-to-student single-task 270M-4B models)
+- [SmolLM2-1.7B-Instruct](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#smollm2-17b-instruct) — Tiny language models (100-600M)
+- [Smollm2-360M-Essay-Scoring](../long-tail-domains/automated-essay-and-short-answer-grading.md#smollm2-360m-essay-scoring) — Automated essay and short-answer grading
+- [SmolLM3 3B](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#smollm3-3b) — Background task models for chat apps
+- [SmolLM3 training recipe (SmolLM family)](../tiny-tinyml-on-device/from-scratch-small-lm-training-recipes-nanochat-nanogpt-llama2-c-smoll.md#smollm3-training-recipe-smollm-family) — From-scratch small LM training recipes (nanochat, nanoGPT, llama2.c, SmolLM recipes)
+- [SmolLM3-3B](../agents-safety/tool-function-calling-small-llms.md#smollm3-3b) — Tool / function calling small LLMs
+- [SmolLM3-3B](../documents-text/summarization.md#smollm3-3b) — Summarization
+- [SmolLM3-3B](../long-tail-domains/book-and-long-document-summarisation.md#smollm3-3b) — Book and long-document summarisation
+- [SmolVLA](../robotics-games-simulation/robot-vision-language-action-policies.md#smolvla) — Robot vision-language-action policies
+- [SmolVLM-256M](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#smolvlm-256m) — Tiny image backbones and zero-shot
+- [SmolVLM-256M cadquery fine-tune](../long-tail-domains/text-to-cad.md#smolvlm-256m-cadquery-fine-tune) — Text-to-CAD
+- [SmolVLM2 (256M / 500M / 2.2B video)](../vision/video-question-answering-small-video-llms.md#smolvlm2-256m--500m--22b-video) — Video question answering (small video LLMs)
+- [SmolVLM2 (256M / 500M / 2.2B)](../vision/visual-yes-no-verification-and-decision-models-cropped-detection-check.md#smolvlm2-256m--500m--22b) — Visual yes/no verification and decision models (cropped-detection checks, false-alarm filtering, typed answers over image state)
+- [SmolVLM2 (256M, 500M, 2.2B)](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#smolvlm2-256m-500m-22b) — NVR / camera AI descriptions
+- [SmolVLM2 (256M, 500M, 2.2B) and SmolVLM](../vision/small-vision-language-models-image-chat.md#smolvlm2-256m-500m-22b-and-smolvlm) — Small vision-language models (image chat)
+- [SmolVLM2 (500M and 2.2B)](../documents-text/document-question-answering-legacy.md#smolvlm2-500m-and-22b) — Document question answering (legacy)
+- [SmolVLM2 256M and 500M](../vision/image-captioning.md#smolvlm2-256m-and-500m) — Image captioning
+- [SmoothVideo Project (SVP)](../generation-video-music-sound/frame-interpolation.md#smoothvideo-project-svp) — Frame interpolation
+- [SMPyBandits](../time-series-tabular-classic-ml/contextual-bandits-and-online-learning-vowpal-wabbit-river.md#smpybandits) — Contextual bandits and online learning (Vowpal Wabbit, River)
+- [SNAC (Multi-Scale Neural Audio Codec)](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#snac-multi-scale-neural-audio-codec) — Neural audio codecs and vocoders
+- [Snapdragon Game Super Resolution (SGSR 1 and 2)](../generation-image-3d-animation/neural-rendering-for-games-on-mobile-arm-neural-super-sampling-neural-.md#snapdragon-game-super-resolution-sgsr-1-and-2) — Neural rendering for games on mobile (Arm Neural Super Sampling, neural frame-rate upscaling)
+- [SnapKV](../runtimes-tooling-serving/kv-cache-compression-and-long-context-efficiency-kvpress-snapkv-stream.md#snapkv) — KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)
+- [SnapMoGen (MoMask++)](../generation-image-3d-animation/text-to-motion-3d-character-animation.md#snapmogen-momask) — Text-to-motion (3D character animation)
+- [SnapRef Moss PRE1](../generation-video-music-sound/character-and-pose-driven-animation.md#snapref-moss-pre1) — Character and pose-driven animation
+- [Snapshot Classifier (Teachable Machine)](../ecosystems-hubs-catalogs/few-shot-camera-state-sensors-local-vision.md#snapshot-classifier-teachable-machine) — Few-shot camera-state sensors (Local vision)
+- [Snips NLU](../agents-safety/rule-and-template-intent-engines-for-voice-and-command-control-hassil-.md#snips-nlu) — Rule and template intent engines for voice and command control (HassIL, Rhino grammars)
+- [Snips NLU](../tiny-tinyml-on-device/intent-classification-voice-assistants.md#snips-nlu) — Intent classification (voice assistants)
+- [snnTorch](../vision/event-camera-neuromorphic-vision.md#snntorch) — Event-camera (neuromorphic) vision
+- [Snort 3](../security-ops/network-intrusion-detection-signatures-and-ml.md#snort-3) — Network intrusion detection (signatures and ML)
+- [Snowball stemmers](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#snowball-stemmers) — Classic NLP pipelines
+- [snowflake-arctic-embed-l-v2.0](../retrieval-embeddings/text-embeddings.md#snowflake-arctic-embed-l-v20) — Text embeddings
+- [snowflake-arctic-embed-xs / m-v2.0](../retrieval-embeddings/text-embeddings.md#snowflake-arctic-embed-xs--m-v20) — Text embeddings
+- [SO-ARM100 / SO-101 low-cost arms](../robotics-games-simulation/imitation-learning-visuomotor-policies-act-diffusion-policy-lerobot.md#so-arm100--so-101-low-cost-arms) — Imitation-learning visuomotor policies (ACT, Diffusion Policy, LeRobot)
+- [so-vits-svc (original SoftVC VITS)](../speech-audio/voice-and-singing-conversion.md#so-vits-svc-original-softvc-vits) — Voice and singing conversion
+- [so-vits-svc-fork](../speech-audio/voice-and-singing-conversion.md#so-vits-svc-fork) — Voice and singing conversion
+- [SocraticLM](../long-tail-domains/tutoring-and-question-generation.md#socraticlm) — Tutoring and question generation
+- [Soda Core](../runtimes-tooling-serving/dataset-versioning-and-data-validation-dvc-lakefs-great-expectations-p.md#soda-core) — Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)
+- [SOFA (Singing-Oriented Forced Aligner)](../speech-audio/lyrics-transcription-lyrics-to-audio-alignment-and-singing-note-transc.md#sofa-singing-oriented-forced-aligner) — Lyrics transcription, lyrics-to-audio alignment and singing note transcription
+- [SOFA and MakeDiffSinger (voicebank tools)](../speech-audio/singing-voice-synthesis.md#sofa-and-makediffsinger-voicebank-tools) — Singing voice synthesis
+- [Solar Forecast ML (SFML)](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#solar-forecast-ml-sfml) — Solar PV and home-energy forecasting
+- [Solaris and SpaceNet challenge solutions](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#solaris-and-spacenet-challenge-solutions) — Aerial building and feature segmentation
+- [SolNet](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#solnet) — Solar PV and home-energy forecasting
+- [SOLOv2 / CondInst (AdelaiDet)](../vision/instance-segmentation-closed-set-real-time-yolo-seg-rtmdet-ins-mask-r-.md#solov2--condinst-adelaidet) — Instance segmentation (closed-set, real-time: YOLO-seg, RTMDet-Ins, Mask R-CNN class)
+- [SOLV3R](../vision/multi-view-3d-reconstruction.md#solv3r) — Multi-view 3D reconstruction
+- [SOMA Retargeter](../generation-image-3d-animation/motion-retargeting-and-skeleton-mapping.md#soma-retargeter) — Motion retargeting and skeleton mapping
+- [Sonata](../retrieval-embeddings/3d-point-cloud-encoders.md#sonata) — 3D point-cloud encoders
+- [SongBloom](../generation-video-music-sound/song-generation-with-vocals.md#songbloom) — Song generation (with vocals)
+- [SongEval aesthetics scorer](../speech-audio/audio-quality-aesthetics-scoring.md#songeval-aesthetics-scorer) — Audio quality / aesthetics scoring
+- [SongGeneration v2 (LeVo, medium / large)](../generation-video-music-sound/song-generation-with-vocals.md#songgeneration-v2-levo-medium--large) — Song generation (with vocals)
+- [SONICS SpecTTTra](../speech-audio/audio-deepfake-and-ai-music-detection.md#sonics-spectttra) — Audio deepfake and AI-music detection
+- [Sony grooming-risk classifier](../long-tail-domains/kids-safe-text-filtering.md#sony-grooming-risk-classifier) — Kids-safe text filtering
+- [Sony Interactive grooming-risk-classifier](../agents-safety/child-safety-grooming-and-personal-information-detection-roblox-pii-cl.md#sony-interactive-grooming-risk-classifier) — Child-safety grooming and personal-information detection (Roblox PII classifier, grooming-risk classifiers)
+- [Sony Model Compression Toolkit (MCT)](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#sony-model-compression-toolkit-mct) — Microcontroller model compilers and quantisers
+- [Sony Model Compression Toolkit (MCT) and Edge-MDT](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#sony-model-compression-toolkit-mct-and-edge-mdt) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
+- [Sophon-Realtime-4B-Flash](../speech-audio/small-audio-llms-and-speech-to-speech.md#sophon-realtime-4b-flash) — Small audio LLMs and speech-to-speech
+- [Soprano 1.1 80M](../speech-audio/text-to-speech.md#soprano-11-80m) — Text-to-speech
+- [Soprano-80M](../tiny-tinyml-on-device/tiny-text-to-speech.md#soprano-80m) — Tiny text-to-speech
+- [SOREL-20M](../security-ops/malware-classification.md#sorel-20m) — Malware classification
+- [SORT](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#sort) — Kalman filters and state estimation
+- [SORT](../vision/multi-object-tracking-detector-agnostic-sort-family-bytetrack-boxmot-n.md#sort) — Multi-object tracking, detector-agnostic (SORT family, ByteTrack, BoxMOT, Norfair, Roboflow trackers)
+- [Souffle](../time-series-tabular-classic-ml/logic-programming-and-datalog-swi-prolog-scryer-clingo-souffle-problog.md#souffle) — Logic programming and Datalog (SWI-Prolog, Scryer, clingo, Souffle, ProbLog)
+- [Soufflé](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#soufflé) — Rule engines and expert systems
+- [SoulX-FlashHead 1.3B (Lite and Pro)](../generation-video-music-sound/talking-head-video.md#soulx-flashhead-13b-lite-and-pro) — Talking-head video
+- [SoulX-Singer (singing synthesis)](../speech-audio/singing-voice-synthesis.md#soulx-singer-singing-synthesis) — Singing voice synthesis
+- [SoulX-Singer (singing voice conversion)](../speech-audio/voice-and-singing-conversion.md#soulx-singer-singing-voice-conversion) — Voice and singing conversion
+- [SoundFingerprinting (.NET)](../classic-cv-audio-signal-search-engines-pre-deep-learning/audio-fingerprinting.md#soundfingerprinting-net) — Audio fingerprinting
+- [Source Extractor (SExtractor)](../science-bio-medical/astronomy-source-detection-and-light-curve-classification.md#source-extractor-sextractor) — Astronomy source detection and light-curve classification
+- [SourceXtractor++](../science-bio-medical/astronomy-source-detection-and-light-curve-classification.md#sourcextractor) — Astronomy source detection and light-curve classification
+- [spaCy](../documents-text/named-entity-and-relation-extraction.md#spacy) — Named-entity and relation extraction
+- [spaCy](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#spacy) — Classic NLP pipelines
+- [spaCy Entity Linker (egerber)](../documents-text/entity-linking-and-knowledge-graph-triple-extraction.md#spacy-entity-linker-egerber) — Entity linking and knowledge-graph triple extraction
+- [spaCy HashEmbed / MultiHashEmbed (Bloom embeddings)](../tiny-tinyml-on-device/hash-embeddings.md#spacy-hashembed--multihashembed-bloom-embeddings) — Hash embeddings
+- [spaCy Matcher and EntityRuler patterns](../documents-text/rule-based-entity-extraction-dates-quantities-and-regex-fst.md#spacy-matcher-and-entityruler-patterns) — Rule-based entity extraction: dates, quantities and regex/FST
+- [spaCy sentence segmentation](../documents-text/semantic-chunking-for-search.md#spacy-sentence-segmentation) — Semantic chunking for search
+- [spaCy sentence segmentation plus rules](../documents-text/claim-extraction.md#spacy-sentence-segmentation-plus-rules) — Claim extraction
+- [spaCy sentencizer and parser-based boundaries](../documents-text/sentence-boundary-detection-and-text-segmentation.md#spacy-sentencizer-and-parser-based-boundaries) — Sentence boundary detection and text segmentation
+- [spaCy trained pipelines (en_core_web_sm / md / lg / trf and others)](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#spacy-trained-pipelines-en_core_web_sm--md--lg--trf-and-others) — Classic NLP pipelines
+- [spacy-experimental coref (CoreferenceResolver + SpanResolver)](../documents-text/coreference-resolution.md#spacy-experimental-coref-coreferenceresolver--spanresolver) — Coreference resolution
+- [spacy-llm](../documents-text/schema-driven-structured-information-extraction.md#spacy-llm) — Schema-driven structured information extraction
+- [SPAI (spectral AI-image detection)](../security-ops/image-and-video-deepfake-detection.md#spai-spectral-ai-image-detection) — Image and video deepfake detection
+- [spam-usernames-classifier](../security-ops/chat-spam-detection.md#spam-usernames-classifier) — Chat spam detection
+- [spam_deberta_v4 and alt-gnome spam-detector](../security-ops/chat-spam-detection.md#spam_deberta_v4-and-alt-gnome-spam-detector) — Chat spam detection
+- [SPAN (Swift Parameter-free Attention Network)](../vision/image-upscaling-super-resolution.md#span-swift-parameter-free-attention-network) — Image upscaling (super-resolution)
+- [SPAN (Swift Parameter-free Attention Network)](../tiny-tinyml-on-device/tiny-super-resolution.md#span-swift-parameter-free-attention-network) — Tiny super-resolution
+- [span-marker keyphrase (tomaarsen)](../documents-text/keyword-and-keyphrase-extraction.md#span-marker-keyphrase-tomaarsen) — Keyword and keyphrase extraction
+- [Spandrel](../vision/image-upscaling-super-resolution.md#spandrel) — Image upscaling (super-resolution)
+- [SpanMarker](../documents-text/named-entity-and-relation-extraction.md#spanmarker) — Named-entity and relation extraction
+- [Spark MLlib](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#spark-mllib) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
+- [Spark MLlib FP-Growth and PrefixSpan](../time-series-tabular-classic-ml/association-rule-mining-and-frequent-patterns-apriori-fp-growth-mlxten.md#spark-mllib-fp-growth-and-prefixspan) — Association rule mining and frequent patterns (Apriori, FP-Growth, mlxtend)
+- [Spark NLP](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#spark-nlp) — Classic NLP pipelines
+- [Spark NLP (open source library)](../science-bio-medical/clinical-and-biomedical-text-nlp-including-de-identification.md#spark-nlp-open-source-library) — Clinical and biomedical text NLP, including de-identification
+- [Spark-TTS 0.5B](../speech-audio/voice-cloning-and-expressive-speech.md#spark-tts-05b) — Voice cloning and expressive speech
+- [Spark-X2.6-4B-Blender](../mid-size-single-job-llms/blender-bpy-and-3d-scripting-coders.md#spark-x26-4b-blender) — Blender / bpy and 3D scripting coders
+- [SparkFun VL53L5CX Arduino Library](../tiny-tinyml-on-device/time-of-flight-and-thermal-array-gesture-and-presence-sensing.md#sparkfun-vl53l5cx-arduino-library) — Time-of-flight and thermal-array gesture and presence sensing
+- [Sparrowhawk](../speech-audio/text-normalisation-inverse-text-normalisation-and-truecasing.md#sparrowhawk) — Text normalisation, inverse text normalisation and truecasing
+- [SparseDrive and UniAD](../robotics-games-simulation/autonomous-driving-vla-and-driving-world-models-alpamayo-cosmos-deriva.md#sparsedrive-and-uniad) — Autonomous-driving VLA and driving world models (Alpamayo, Cosmos derivatives)
+- [SparseInst](../vision/instance-segmentation-closed-set-real-time-yolo-seg-rtmdet-ins-mask-r-.md#sparseinst) — Instance segmentation (closed-set, real-time: YOLO-seg, RTMDet-Ins, Mask R-CNN class)
+- [SpatialLM](../vision/room-layout-estimation.md#spatiallm) — Room layout estimation
+- [SpatialVLA, UniVLA, NORA, FLOWER, MiniVLA, TinyVLA](../robotics-games-simulation/robot-vision-language-action-policies.md#spatialvla-univla-nora-flower-minivla-tinyvla) — Robot vision-language-action policies
+- [spconv](../retrieval-embeddings/3d-point-cloud-encoders.md#spconv) — 3D point-cloud encoders
+- [Speakeasy](../security-ops/dynamic-malware-analysis-and-sandbox-report-classification.md#speakeasy) — Dynamic malware analysis and sandbox report classification
+- [SpeakerKit (Argmax OSS)](../speech-audio/speaker-diarization-who-spoke-when.md#speakerkit-argmax-oss) — Speaker diarization (who spoke when)
+- [speakrs and pyannote-rs (Rust ports)](../speech-audio/speaker-diarization-who-spoke-when.md#speakrs-and-pyannote-rs-rust-ports) — Speaker diarization (who spoke when)
+- [Spec2Vec](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#spec2vec) — Spectroscopy and mass-spec machine learning
+- [SpecForge](../runtimes-tooling-serving/speculative-decoding-drafter-training-toolkits-vllm-speculators-specfo.md#specforge) — Speculative-decoding drafter training toolkits (vLLM speculators, SpecForge, AngelSlim)
+- [species-classifier-fungi (MobileNetV2, int8)](../science-bio-medical/fungi-identification.md#species-classifier-fungi-mobilenetv2-int8) — Fungi identification
+- [species-classifiers (fungi, insects, plants, birds for microcontrollers)](../science-bio-medical/species-identification-photos-all-taxa.md#species-classifiers-fungi-insects-plants-birds-for-microcontrollers) — Species identification (photos, all taxa)
+- [SpeciesNet](../ecosystems-hubs-catalogs/kaggle-models.md#speciesnet) — Kaggle Models
+- [SpeciesNet](../long-tail-domains/pet-breed-and-animal-pose.md#speciesnet) — Pet breed and animal pose
+- [SpeciesNet](../science-bio-medical/camera-trap-wildlife-detection.md#speciesnet) — Camera-trap wildlife detection
+- [SpeciesNet (as a general animal classifier)](../science-bio-medical/species-identification-photos-all-taxa.md#speciesnet-as-a-general-animal-classifier) — Species identification (photos, all taxa)
+- [SpeciesNet (camera-trap classifier)](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#speciesnet-camera-trap-classifier) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
+- [SpeciesNet community builds (ONNX and fine-tunes)](../science-bio-medical/camera-trap-wildlife-detection.md#speciesnet-community-builds-onnx-and-fine-tunes) — Camera-trap wildlife detection
+- [SpecRNet and RawNetLite](../speech-audio/audio-deepfake-and-ai-music-detection.md#specrnet-and-rawnetlite) — Audio deepfake and AI-music detection
+- [Spectra-AASIST and AASIST3](../speech-audio/audio-deepfake-and-ai-music-detection.md#spectra-aasist-and-aasist3) — Audio deepfake and AI-music detection
+- [spectral (Spectral Python)](../science-bio-medical/mineral-and-rock-identification.md#spectral-spectral-python) — Mineral and rock identification
+- [Spectral angle mapper and linear unmixing (classical mineral mapping)](../science-bio-medical/mineral-and-rock-identification.md#spectral-angle-mapper-and-linear-unmixing-classical-mineral-mapping) — Mineral and rock identification
+- [Spectral angle mapper, linear unmixing and band-ratio mineral indices](../geospatial-earth-observation/hyperspectral-image-analysis-and-spectral-unmixing-including-mineral-m.md#spectral-angle-mapper-linear-unmixing-and-band-ratio-mineral-indices) — Hyperspectral image analysis and spectral unmixing (including mineral mapping)
+- [Spectral clustering and VBx over x-vectors (classical)](../speech-audio/speaker-diarization-who-spoke-when.md#spectral-clustering-and-vbx-over-x-vectors-classical) — Speaker diarization (who spoke when)
+- [Spectral Python (SPy)](../geospatial-earth-observation/hyperspectral-image-analysis-and-spectral-unmixing-including-mineral-m.md#spectral-python-spy) — Hyperspectral image analysis and spectral unmixing (including mineral mapping)
+- [SpectralEarth](../geospatial-earth-observation/hyperspectral-image-analysis-and-spectral-unmixing-including-mineral-m.md#spectralearth) — Hyperspectral image analysis and spectral unmixing (including mineral mapping)
+- [SpectralGPT](../geospatial-earth-observation/hyperspectral-image-analysis-and-spectral-unmixing-including-mineral-m.md#spectralgpt) — Hyperspectral image analysis and spectral unmixing (including mineral mapping)
+- [SpectroStream](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#spectrostream) — Neural audio codecs and vocoders
+- [SpectrumAlert](../security-ops/radio-frequency-signal-classification-for-sdr-modulation-recognition.md#spectrumalert) — Radio-frequency signal classification for SDR (modulation recognition)
+- [Speech Commands keyword classifiers (DS-CNN, AST, wav2vec2)](../speech-audio/constrained-phrase-speech-recognition.md#speech-commands-keyword-classifiers-ds-cnn-ast-wav2vec2) — Constrained-phrase speech recognition
+- [Speech Note (dsnote)](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#speech-note-dsnote) — Desktop dictation apps
+- [Speech recognition beyond Whisper on AI Hub (Parakeet-TDT-0.6B-v3, Qwen3-ASR, Zipformer, FunASR)](../ecosystems-hubs-catalogs/qualcomm-ai-hub.md#speech-recognition-beyond-whisper-on-ai-hub-parakeet-tdt-06b-v3-qwen3-asr-zipformer-funasr) — Qualcomm AI Hub
+- [Speech-to-Phrase](../agents-safety/rule-and-template-intent-engines-for-voice-and-command-control-hassil-.md#speech-to-phrase) — Rule and template intent engines for voice and command control (HassIL, Rhino grammars)
+- [Speech-to-Phrase](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#speech-to-phrase) — Classic speech recognition (Kaldi-era)
+- [Speech-to-Phrase](../ecosystems-hubs-catalogs/home-assistant-add-ons-and-hacs.md#speech-to-phrase) — Home Assistant add-ons and HACS
+- [Speech-to-Phrase](../speech-audio/constrained-phrase-speech-recognition.md#speech-to-phrase) — Constrained-phrase speech recognition
+- [Speech-to-Phrase](../tiny-tinyml-on-device/intent-classification-voice-assistants.md#speech-to-phrase) — Intent classification (voice assistants)
+- [SpeechBrain CommonLanguage ECAPA](../speech-audio/spoken-language-identification.md#speechbrain-commonlanguage-ecapa) — Spoken language identification
+- [SpeechBrain ECAPA-TDNN (spkrec-ecapa-voxceleb)](../speech-audio/speaker-verification-voiceprint.md#speechbrain-ecapa-tdnn-spkrec-ecapa-voxceleb) — Speaker verification (voiceprint)
+- [SpeechBrain emotion diarization (WavLM large)](../speech-audio/speaker-traits-age-gender-emotion-from-voice.md#speechbrain-emotion-diarization-wavlm-large) — Speaker traits (age, gender, emotion from voice)
+- [SpeechBrain emotion recognition (wav2vec2 on IEMOCAP)](../speech-audio/speaker-traits-age-gender-emotion-from-voice.md#speechbrain-emotion-recognition-wav2vec2-on-iemocap) — Speaker traits (age, gender, emotion from voice)
+- [speechbrain emotion-recognition-wav2vec2-IEMOCAP](../speech-audio/rich-transcription-emotion-events-dialects.md#speechbrain-emotion-recognition-wav2vec2-iemocap) — Rich transcription (emotion, events, dialects)
+- [SpeechBrain multi-mic processing](../speech-audio/microphone-array-beamforming-and-sound-source-localisation.md#speechbrain-multi-mic-processing) — Microphone-array beamforming and sound source localisation
+- [SpeechBrain SepFormer (DNS4 16 kHz)](../tiny-tinyml-on-device/tiny-audio-event-tagging-and-denoise.md#speechbrain-sepformer-dns4-16-khz) — Tiny audio event tagging and denoise
+- [SpeechBrain SepFormer and MetricGAN+ enhancement/separation models](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#speechbrain-sepformer-and-metricgan-enhancementseparation-models) — Speech enhancement, isolation and echo cancellation
+- [SpeechBrain SoundChoice G2P](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#speechbrain-soundchoice-g2p) — Grapheme-to-phoneme and phonemizers
+- [SpeechBrain VoxLingua107 ECAPA-TDNN](../speech-audio/spoken-language-identification.md#speechbrain-voxlingua107-ecapa-tdnn) — Spoken language identification
+- [SpeechT5 TTS](../speech-audio/text-to-speech.md#speecht5-tts) — Text-to-speech
+- [SpeexDSP (preprocessor and echo canceller)](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#speexdsp-preprocessor-and-echo-canceller) — Speech enhancement, isolation and echo cancellation
+- [Spektral](../neural-networks-and-graph-learning/graph-neural-network-libraries-and-toolkits.md#spektral) — Graph neural network libraries and toolkits
+- [SpEL](../documents-text/entity-linking-and-knowledge-graph-triple-extraction.md#spel) — Entity linking and knowledge-graph triple extraction
+- [Spellcast3D Marigold albedo (Qwen-Image 2.1)](../generation-image-3d-animation/pbr-texture-and-material-generation.md#spellcast3d-marigold-albedo-qwen-image-21) — PBR texture and material generation
+- [spelling-correction-english-base](../documents-text/keyboard-next-word-prediction-and-autocorrect-language-models.md#spelling-correction-english-base) — Keyboard next-word prediction and autocorrect language models
+- [spelling-correction-english-base (and German, multilingual)](../documents-text/spelling-and-grammar-checking.md#spelling-correction-english-base-and-german-multilingual) — Spelling and grammar checking
+- [Spero-1](../speech-audio/text-to-speech.md#spero-1) — Text-to-speech
+- [Sphinx4](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#sphinx4) — Classic speech recognition (Kaldi-era)
+- [SphinxTrain and CMUdict](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#sphinxtrain-and-cmudict) — Classic speech recognition (Kaldi-era)
+- [SpiceDB](../agents-safety/policy-as-code-and-authorisation-engines-for-tool-calls-opa-rego-cedar.md#spicedb) — Policy-as-code and authorisation engines for tool calls (OPA/Rego, Cedar, Casbin, OpenFGA, SpiceDB, execpolicy)
+- [SpiceDB](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#spicedb) — Rule engines and expert systems
+- [spikee](../agents-safety/llm-red-teaming-scanners-and-guard-evaluation-harnesses-garak-pyrit-pr.md#spikee) — LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)
+- [SpikingJelly](../vision/event-camera-neuromorphic-vision.md#spikingjelly) — Event-camera (neuromorphic) vision
+- [Spirula Studio](../vision/gaussian-splat-and-nerf-training-from-posed-photos.md#spirula-studio) — Gaussian-splat and NeRF training from posed photos
+- [SPLADE (learned sparse retrieval)](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#splade-learned-sparse-retrieval) — Classic keyword search ranking (BM25)
+- [SPLADE and Splade_PP (learned sparse expansion)](../documents-text/query-rewriting.md#splade-and-splade_pp-learned-sparse-expansion) — Query rewriting
+- [SPLADE v3](../tiny-tinyml-on-device/tiny-rerankers.md#splade-v3) — Tiny rerankers
+- [SPLADE++ (CoCondenser-EnsembleDistil / SelfDistil)](../retrieval-embeddings/sparse-retrieval-encoders.md#splade-cocondenser-ensembledistil--selfdistil) — Sparse retrieval encoders
+- [SPLADE-Code 0.6B](../retrieval-embeddings/sparse-retrieval-encoders.md#splade-code-06b) — Sparse retrieval encoders
+- [SPLADE-Code 8B](../retrieval-embeddings/sparse-retrieval-encoders.md#splade-code-8b) — Sparse retrieval encoders
+- [splade-tiny / mini / small](../retrieval-embeddings/sparse-retrieval-encoders.md#splade-tiny--mini--small) — Sparse retrieval encoders
+- [SPLADE-v3](../retrieval-embeddings/learned-sparse-and-lexical-retrieval.md#splade-v3) — Learned sparse and lexical retrieval
+- [SPLADE-v3](../retrieval-embeddings/sparse-retrieval-encoders.md#splade-v3) — Sparse retrieval encoders
+- [SPLADE-v3-DistilBERT](../retrieval-embeddings/sparse-retrieval-encoders.md#splade-v3-distilbert) — Sparse retrieval encoders
+- [Splade_PP_en_v1 (FastEmbed build)](../retrieval-embeddings/sparse-retrieval-encoders.md#splade_pp_en_v1-fastembed-build) — Sparse retrieval encoders
+- [Splade_PP_en_v2](../retrieval-embeddings/sparse-retrieval-encoders.md#splade_pp_en_v2) — Sparse retrieval encoders
+- [Splatter Image](../generation-image-3d-animation/image-to-gaussian-splat.md#splatter-image) — Image-to-Gaussian splat
+- [Spleeter](../speech-audio/music-stem-separation.md#spleeter) — Music stem separation
+- [Splink](../time-series-tabular-classic-ml/record-linkage-and-entity-resolution-splink-dedupe-recordlinkage.md#splink) — Record linkage and entity resolution (Splink, dedupe, recordlinkage)
+- [Splinter (few-shot span selection)](../documents-text/extractive-question-answering-legacy.md#splinter-few-shot-span-selection) — Extractive question answering (legacy)
+- [SPMF](../time-series-tabular-classic-ml/association-rule-mining-and-frequent-patterns-apriori-fp-growth-mlxten.md#spmf) — Association rule mining and frequent patterns (Apriori, FP-Growth, mlxtend)
+- [spoken-to-signed-translation](../long-tail-domains/sign-language-recognition-and-translation.md#spoken-to-signed-translation) — Sign language recognition and translation
+- [spoken-to-signed-translation](../long-tail-domains/sign-language-production-text-to-sign-pose-or-avatar.md#spoken-to-signed-translation) — Sign language production (text to sign pose or avatar)
+- [Spokenly](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#spokenly) — Desktop dictation apps
+- [SponsorBlock](../classic-cv-audio-signal-search-engines-pre-deep-learning/media-segment-markers-intros-credits-ads.md#sponsorblock) — Media segment markers (intros, credits, ads)
+- [Sports2D](../vision/3d-human-pose-mesh-recovery-and-markerless-motion-capture.md#sports2d) — 3D human pose, mesh recovery and markerless motion capture
+- [Sports2D and Pose2Sim](../long-tail-domains/exercise-pose-and-rep-counting.md#sports2d-and-pose2sim) — Exercise pose and rep counting
+- [Spotlight](../time-series-tabular-classic-ml/recommender-systems.md#spotlight) — Recommender systems
+- [sprite-diffusion](../generation-image-3d-animation/pixel-art-and-sprites.md#sprite-diffusion) — Pixel art and sprites
+- [sprite-flow](../generation-image-3d-animation/pixel-art-and-sprites.md#sprite-flow) — Pixel art and sprites
+- [Sprite-Sheet-Diffusion](../generation-image-3d-animation/sprite-animation.md#sprite-sheet-diffusion) — Sprite animation
+- [spritehatch](../generation-image-3d-animation/sprite-animation.md#spritehatch) — Sprite animation
+- [SpriteKiln](../generation-image-3d-animation/pixel-art-and-sprites.md#spritekiln) — Pixel art and sprites
+- [SpriteKiln](../generation-image-3d-animation/local-prompt-to-game-asset-studios.md#spritekiln) — Local prompt-to-game-asset studios
+- [SQL-R1 (3B, 7B, 14B)](../documents-text/text-to-sql.md#sql-r1-3b-7b-14b) — Text-to-SQL
+- [SQLCoder 34B alpha (Q4_K_M)](../documents-text/text-to-sql.md#sqlcoder-34b-alpha-q4_k_m) — Text-to-SQL
+- [SQLCoder-7b-2](../documents-text/table-question-answering-legacy.md#sqlcoder-7b-2) — Table question answering (legacy)
+- [SQLCoder-7b-2 and llama-3-sqlcoder-8b](../documents-text/text-to-sql.md#sqlcoder-7b-2-and-llama-3-sqlcoder-8b) — Text-to-SQL
+- [sqlglot](../documents-text/table-question-answering-legacy.md#sqlglot) — Table question answering (legacy)
+- [sqlglot](../documents-text/text-to-sql.md#sqlglot) — Text-to-SQL
+- [SQLite FTS5](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#sqlite-fts5) — Classic keyword search ranking (BM25)
+- [SQLite FTS5](../retrieval-embeddings/hybrid-search-fusion.md#sqlite-fts5) — Hybrid search fusion
+- [SQLite FTS5 / Meilisearch / Typesense (local lexical search engines)](../retrieval-embeddings/learned-sparse-and-lexical-retrieval.md#sqlite-fts5--meilisearch--typesense-local-lexical-search-engines) — Learned sparse and lexical retrieval
+- [SQLite FTS5 plus sqlite-vec RRF recipe](../retrieval-embeddings/hybrid-search-fusion.md#sqlite-fts5-plus-sqlite-vec-rrf-recipe) — Hybrid search fusion
+- [sqlite-vec](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#sqlite-vec) — Vector indexes and local vector databases
+- [sqlite-vector](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#sqlite-vector) — Vector indexes and local vector databases
+- [sqlite-vector quantised scans](../retrieval-embeddings/embedding-compression.md#sqlite-vector-quantised-scans) — Embedding compression
+- [sqlite-vss](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#sqlite-vss) — Vector indexes and local vector databases
+- [SqueakOut](../speech-audio/laboratory-ultrasonic-vocalisation-analysis.md#squeakout) — Laboratory ultrasonic vocalisation analysis
+- [Squirrel-RIFE](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#squirrel-rife) — 2D in-betweening (cartoon frame interpolation)
+- [SR4RS](../geospatial-earth-observation/satellite-super-resolution-sen2sr-ldsr-s2.md#sr4rs) — Satellite super-resolution (SEN2SR, LDSR-S2)
+- [SRILM](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#srilm) — Classic speech recognition (Kaldi-era)
+- [srs-benchmark](../long-tail-domains/spaced-repetition-and-knowledge-tracing-fsrs-pykt.md#srs-benchmark) — Spaced repetition and knowledge tracing (FSRS, pyKT)
+- [SSCD (Self-Supervised Descriptor for Copy Detection)](../vision/near-duplicate-image-detection-and-perceptual-hashing.md#sscd-self-supervised-descriptor-for-copy-detection) — Near-duplicate image detection and perceptual hashing
+- [ssdeep](../security-ops/fuzzy-and-similarity-hashing.md#ssdeep) — Fuzzy and similarity hashing
+- [SSL anti-spoofing (wav2vec 2.0 plus AASIST)](../speech-audio/voice-moderation-and-scam-call-detection.md#ssl-anti-spoofing-wav2vec-20-plus-aasist) — Voice moderation and scam-call detection
+- [ssl4asd (self-supervised ASD)](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#ssl4asd-self-supervised-asd) — Machine sound anomaly on microcontrollers
+- [SSL4EO-S12 and SSL4EO Landsat backbones](../geospatial-earth-observation/earth-observation-foundation-models.md#ssl4eo-s12-and-ssl4eo-landsat-backbones) — Earth-observation foundation models
+- [ssm (Bayesian state-space models)](../time-series-tabular-classic-ml/hidden-markov-models-and-conditional-random-fields-hmmlearn-crfsuite.md#ssm-bayesian-state-space-models) — Hidden Markov models and conditional random fields (hmmlearn, CRFsuite)
+- [ssocr (Seven Segment Optical Character Recognition)](../long-tail-domains/meter-and-gauge-reading-ai-on-the-edge-device-analogue-dials.md#ssocr-seven-segment-optical-character-recognition) — Meter and gauge reading (AI-on-the-edge-device, analogue dials)
+- [ssqueezepy](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-dsp-filtering-and-spectral-analysis-scipy-signal-wavelets-filt.md#ssqueezepy) — Classic DSP filtering and spectral analysis (SciPy signal, wavelets, filter design)
+- [SSVC (Stakeholder-Specific Vulnerability Categorization)](../security-ops/cve-severity-and-exploit-prediction.md#ssvc-stakeholder-specific-vulnerability-categorization) — CVE severity and exploit prediction
+- [SSVP-SLT](../long-tail-domains/sign-language-recognition-and-translation.md#ssvp-slt) — Sign language recognition and translation
+- [ST Edge AI Core, Model Zoo and Model Explorer](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#st-edge-ai-core-model-zoo-and-model-explorer) — Microcontroller model compilers and quantisers
+- [ST Edge AI Model Explorer (successor to STM32 AI Model Zoo)](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#st-edge-ai-model-explorer-successor-to-stm32-ai-model-zoo) — Other hardware-vendor edge model zoos
+- [ST FP-AI-MONITOR1 condition monitoring function pack](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#st-fp-ai-monitor1-condition-monitoring-function-pack) — Machine sound anomaly on microcontrollers
+- [ST GMP HAR (global-max-pooling CNN)](../tiny-tinyml-on-device/human-activity-recognition-imu.md#st-gmp-har-global-max-pooling-cnn) — Human activity recognition (IMU)
+- [ST IGN HAR (Ignatov-style CNN)](../tiny-tinyml-on-device/human-activity-recognition-imu.md#st-ign-har-ignatov-style-cnn) — Human activity recognition (IMU)
+- [ST MoveNet and YOLOv8n-pose (STM32 zoo pose backbones)](../tiny-tinyml-on-device/fall-detection.md#st-movenet-and-yolov8n-pose-stm32-zoo-pose-backbones) — Fall detection
+- [Stable Audio 3 Medium](../generation-video-music-sound/instrumental-music-generation.md#stable-audio-3-medium) — Instrumental music generation
+- [Stable Audio 3 Small-Music](../generation-video-music-sound/instrumental-music-generation.md#stable-audio-3-small-music) — Instrumental music generation
+- [Stable Audio 3 Small-Music (loop and one-shot use)](../generation-video-music-sound/loops-and-samples.md#stable-audio-3-small-music-loop-and-one-shot-use) — Loops and samples
+- [Stable Audio 3 Small-SFX](../generation-video-music-sound/sound-effects-generation.md#stable-audio-3-small-sfx) — Sound effects generation
+- [Stable Audio Open 1.0](../generation-video-music-sound/instrumental-music-generation.md#stable-audio-open-10) — Instrumental music generation
+- [Stable Audio Open Small](../generation-video-music-sound/loops-and-samples.md#stable-audio-open-small) — Loops and samples
+- [Stable Cascade](../generation-image-3d-animation/text-to-image-general.md#stable-cascade) — Text-to-image (general)
+- [Stable Codec (TAAE) speech 16k](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#stable-codec-taae-speech-16k) — Neural audio codecs and vocoders
+- [Stable Diffusion 1.5](../generation-image-3d-animation/text-to-image-general.md#stable-diffusion-15) — Text-to-image (general)
+- [Stable Diffusion 3.5 Medium](../generation-image-3d-animation/text-to-image-general.md#stable-diffusion-35-medium) — Text-to-image (general)
+- [Stable Diffusion Safety Checker](../vision/nsfw-image-detection.md#stable-diffusion-safety-checker) — NSFW image detection
+- [Stable Diffusion v1.5, v2.1 and ControlNet-Canny on AI Hub](../ecosystems-hubs-catalogs/qualcomm-ai-hub.md#stable-diffusion-v15-v21-and-controlnet-canny-on-ai-hub) — Qualcomm AI Hub
+- [Stable Diffusion WebUI Forge](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#stable-diffusion-webui-forge) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
+- [Stable Diffusion x4 Upscaler](../vision/image-upscaling-super-resolution.md#stable-diffusion-x4-upscaler) — Image upscaling (super-resolution)
+- [Stable Diffusion XL 1.0 + Illustrious / NoobAI-XL](../generation-image-3d-animation/text-to-image-general.md#stable-diffusion-xl-10--illustrious--noobai-xl) — Text-to-image (general)
+- [Stable Fast 3D (SF3D)](../generation-image-3d-animation/text-to-3d.md#stable-fast-3d-sf3d) — Text-to-3D
+- [Stable Fast 3D (SF3D) and SPAR3D](../vision/image-to-3d-single-object.md#stable-fast-3d-sf3d-and-spar3d) — Image-to-3D (single object)
+- [Stable Point-Aware 3D (SPAR3D)](../generation-image-3d-animation/text-to-3d.md#stable-point-aware-3d-spar3d) — Text-to-3D
+- [Stable Signature](../security-ops/invisible-image-and-video-watermark-detection-trustmark-video-seal-sta.md#stable-signature) — Invisible image and video watermark detection (TrustMark, Video Seal, Stable Signature)
+- [Stable Video 3D (SV3D) and Stable Zero123](../generation-image-3d-animation/multi-view-and-turnaround-image-generation-for-3d-pipelines.md#stable-video-3d-sv3d-and-stable-zero123) — Multi-view and turnaround image generation for 3D pipelines
+- [Stable Video Diffusion (img2vid-xt)](../generation-video-music-sound/text-and-image-to-video-generation.md#stable-video-diffusion-img2vid-xt) — Text and image to video generation
+- [Stable Video Diffusion XT](../generation-video-music-sound/image-to-video.md#stable-video-diffusion-xt) — Image-to-video
+- [stable-audio-tools](../runtimes-tooling-serving/generative-model-lora-trainers-for-image-video-and-music-ai-toolkit-mu.md#stable-audio-tools) — Generative-model LoRA trainers for image, video and music (ai-toolkit, musubi-tuner, diffusion-pipe, stable-audio-tools)
+- [Stable-Baselines3 (with SB3-Contrib)](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#stable-baselines3-with-sb3-contrib) — Reinforcement learning (agents that learn by trial and error)
+- [Stable-Baselines3 and CleanRL](../robotics-games-simulation/game-playing-and-npc-agents.md#stable-baselines3-and-cleanrl) — Game-playing and NPC agents
+- [Stable-DiffCoder-8B-Instruct](../mid-size-single-job-llms/diffusion-language-models.md#stable-diffcoder-8b-instruct) — Diffusion language models
+- [stable-diffusion.cpp](../generation-image-3d-animation/text-to-image-general.md#stable-diffusioncpp) — Text-to-image (general)
+- [stable-diffusion.cpp](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#stable-diffusioncpp) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
+- [stable-fast and Nunchaku (speed engines)](../generation-image-3d-animation/real-time-image-to-image-streamdiffusion-sd-turbo-lcm-live-canvas-and-.md#stable-fast-and-nunchaku-speed-engines) — Real-time image-to-image (StreamDiffusion, SD-Turbo, LCM live canvas and webcam)
+- [stable-ts](../long-tail-domains/subtitle-generation.md#stable-ts) — Subtitle generation
+- [StableAnimator](../generation-video-music-sound/character-and-pose-driven-animation.md#stableanimator) — Character and pose-driven animation
+- [StableAvatar](../generation-image-3d-animation/portrait-animation.md#stableavatar) — Portrait animation
+- [StableAvatar](../generation-video-music-sound/speech-to-video-full-body-avatars.md#stableavatar) — Speech-to-video full-body avatars
+- [StableGen](../generation-image-3d-animation/scene-texturing-projection.md#stablegen) — Scene texturing / projection
+- [StableMaterials](../generation-image-3d-animation/pbr-texture-and-material-generation.md#stablematerials) — PBR texture and material generation
+- [StableMaterials (tileable mode)](../generation-image-3d-animation/seamless-texture-tiling.md#stablematerials-tileable-mode) — Seamless texture tiling
+- [StableNormal](../generation-image-3d-animation/pbr-texture-and-material-generation.md#stablenormal) — PBR texture and material generation
+- [StableNormal (and StableNormal-turbo)](../vision/surface-normals-and-intrinsic-image-decomposition.md#stablenormal-and-stablenormal-turbo) — Surface normals and intrinsic image decomposition
+- [StableVITON](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#stableviton) — Virtual try-on (CatVTON, IDM-VTON class)
+- [StackOne Defender](../agents-safety/prompt-injection-detection.md#stackone-defender) — Prompt-injection detection
+- [StackOne Defender (22MB prompt-injection classifier)](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#stackone-defender-22mb-prompt-injection-classifier) — Tiny jailbreak / guard classifiers
+- [STag](../classic-cv-audio-signal-search-engines-pre-deep-learning/camera-calibration-and-fiducial-markers-opencv-calib-kalibr-apriltag-a.md#stag) — Camera calibration and fiducial markers (OpenCV calib, Kalibr, AprilTag, ArUco)
+- [Stalwart spam and phishing filter](../security-ops/mail-spam-filtering-in-server.md#stalwart-spam-and-phishing-filter) — Mail spam filtering (in-server)
+- [Stan](../time-series-tabular-classic-ml/probabilistic-programming-and-bayesian-modelling-pymc-stan-numpyro.md#stan) — Probabilistic programming and Bayesian modelling (PyMC, Stan, NumPyro)
+- [Stand-In](../generation-video-music-sound/subject-and-identity-preserving-video-generation.md#stand-in) — Subject and identity-preserving video generation
+- [Stanford Cars fine-tunes (ConvNeXt / CLIP)](../vision/vehicle-make-model-colour-and-vehicle-re-identification.md#stanford-cars-fine-tunes-convnext--clip) — Vehicle make, model, colour and vehicle re-identification
+- [Stanford CoreNLP](../documents-text/entity-linking-and-knowledge-graph-triple-extraction.md#stanford-corenlp) — Entity linking and knowledge-graph triple extraction
+- [Stanford CoreNLP](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#stanford-corenlp) — Classic NLP pipelines
+- [Stanford deidentifier (base, v2, radiology and i2b2)](../science-bio-medical/clinical-and-biomedical-text-nlp-including-de-identification.md#stanford-deidentifier-base-v2-radiology-and-i2b2) — Clinical and biomedical text NLP, including de-identification
+- [Stanza](../documents-text/named-entity-and-relation-extraction.md#stanza) — Named-entity and relation extraction
+- [Stanza](../documents-text/morphological-analysers-and-language-specific-tokenisers.md#stanza) — Morphological analysers and language-specific tokenisers
+- [Stanza](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#stanza) — Classic NLP pipelines
+- [StarCoder2 3B / 7B](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#starcoder2-3b--7b) — Fill-in-the-middle code completion
+- [StarDist](../science-bio-medical/microscopy-cell-segmentation-and-restoration.md#stardist) — Microscopy cell segmentation and restoration
+- [StarDist](../science-bio-medical/medical-imaging-zero-shot.md#stardist) — Medical imaging zero-shot
+- [StartLux-Decision v1.1 (4B, 9B)](../agents-safety/decision-pick-one-of-n-encoders.md#startlux-decision-v11-4b-9b) — Decision / pick-one-of-N encoders
+- [StarVector (1B and 8B im2svg)](../generation-image-3d-animation/image-to-vector-svg.md#starvector-1b-and-8b-im2svg) — Image to vector (SVG)
+- [State](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#state) — Single-cell and transcriptomics foundation models
+- [static-embedding-japanese](../retrieval-embeddings/language-specific-retrieval-models.md#static-embedding-japanese) — Language-specific retrieval models
+- [static-retrieval-mrl-en-v1 and static-similarity-mrl-multilingual-v1](../retrieval-embeddings/static-lookup-table-embeddings.md#static-retrieval-mrl-en-v1-and-static-similarity-mrl-multilingual-v1) — Static (lookup-table) embeddings
+- [statmorph](../science-bio-medical/galaxy-morphology.md#statmorph) — Galaxy morphology
+- [StatsForecast](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#statsforecast) — Classic statistical forecasting (ARIMA, ETS, Theta)
+- [statsmodels (tsa)](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#statsmodels-tsa) — Classic statistical forecasting (ARIMA, ETS, Theta)
+- [statsmodels state-space (SARIMAX, UnobservedComponents, DynamicFactor)](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#statsmodels-state-space-sarimax-unobservedcomponents-dynamicfactor) — Kalman filters and state estimation
+- [StatsPAI](../time-series-tabular-classic-ml/treatment-effects-and-quasi-experiments-grf-matchit-causalimpact-synth.md#statspai) — Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)
+- [SteadyDancer](../generation-video-music-sound/character-and-pose-driven-animation.md#steadydancer) — Character and pose-driven animation
+- [steering-vectors and llm_steer-oobabooga](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#steering-vectors-and-llm_steer-oobabooga) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
+- [stella-pl-retrieval (8k and mini-8k)](../retrieval-embeddings/language-specific-retrieval-models.md#stella-pl-retrieval-8k-and-mini-8k) — Language-specific retrieval models
+- [stella_en_400M_v5](../retrieval-embeddings/text-embeddings.md#stella_en_400m_v5) — Text embeddings
+- [stella_vslam (OpenVSLAM community fork)](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#stella_vslam-openvslam-community-fork) — SLAM (live mapping and localisation)
+- [StellarGraph](../neural-networks-and-graph-learning/graph-neural-network-libraries-and-toolkits.md#stellargraph) — Graph neural network libraries and toolkits
+- [StemDeck](../speech-audio/music-stem-separation.md#stemdeck) — Music stem separation
+- [Step-Audio 2 mini](../speech-audio/small-audio-llms-and-speech-to-speech.md#step-audio-2-mini) — Small audio LLMs and speech-to-speech
+- [Step-Audio-2-mini (bf16)](../speech-audio/small-audio-llms-and-speech-to-speech.md#step-audio-2-mini-bf16) — Small audio LLMs and speech-to-speech
+- [Step-Audio-EditX](../speech-audio/voice-cloning-and-expressive-speech.md#step-audio-editx) — Voice cloning and expressive speech
+- [Step-Audio-R1 (33B, 4-bit estimate)](../speech-audio/small-audio-llms-and-speech-to-speech.md#step-audio-r1-33b-4-bit-estimate) — Small audio LLMs and speech-to-speech
+- [Step1X-3D](../vision/image-to-3d-single-object.md#step1x-3d) — Image-to-3D (single object)
+- [Step1X-Edit](../generation-image-3d-animation/image-editing-and-inpainting.md#step1x-edit) — Image editing and inpainting
+- [Step3-VL-10B](../vision/small-vision-language-models-image-chat.md#step3-vl-10b) — Small vision-language models (image chat)
+- [stepcount (Oxford wrist step counter)](../tiny-tinyml-on-device/human-activity-recognition-imu.md#stepcount-oxford-wrist-step-counter) — Human activity recognition (IMU)
+- [StepFun-Prover-Preview 7B](../mid-size-single-job-llms/theorem-proving-lean-4.md#stepfun-prover-preview-7b) — Theorem proving (Lean 4)
+- [StepFun-Prover-Preview-32B (Q4_K_M)](../mid-size-single-job-llms/theorem-proving-lean-4.md#stepfun-prover-preview-32b-q4_k_m) — Theorem proving (Lean 4)
+- [Steppe H3 to FLUX.2 latent translator](../generation-image-3d-animation/fast-preview-decoders.md#steppe-h3-to-flux2-latent-translator) — Fast preview decoders
+- [Stereo Anywhere](../vision/stereo-matching-and-disparity.md#stereo-anywhere) — Stereo matching and disparity
+- [StereoCrafter](../generation-video-music-sound/2d-to-stereo-3d-video.md#stereocrafter) — 2D-to-stereo 3D video
+- [StereoPilot](../generation-video-music-sound/2d-to-stereo-3d-video.md#stereopilot) — 2D-to-stereo 3D video
+- [StereoSpace](../generation-video-music-sound/2d-to-stereo-3d-video.md#stereospace) — 2D-to-stereo 3D video
+- [StereoSplat](../generation-image-3d-animation/image-to-gaussian-splat.md#stereosplat) — Image-to-Gaussian splat
+- [STgram-MFN](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#stgram-mfn) — Machine sound anomaly on microcontrollers
+- [Stillpoint (open-hardware 60 GHz ceiling sensor)](../tiny-tinyml-on-device/radar-gesture-and-presence-sensing.md#stillpoint-open-hardware-60-ghz-ceiling-sensor) — Radar gesture and presence sensing
+- [STL / MSTL decomposition](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#stl--mstl-decomposition) — Classic statistical forecasting (ARIMA, ETS, Theta)
+- [stm (Structural Topic Model, R)](../time-series-tabular-classic-ml/topic-modelling.md#stm-structural-topic-model-r) — Topic modelling
+- [STM32 Model Zoo hand_posture service (st_cnn2d_handposture)](../tiny-tinyml-on-device/time-of-flight-and-thermal-array-gesture-and-presence-sensing.md#stm32-model-zoo-hand_posture-service-st_cnn2d_handposture) — Time-of-flight and thermal-array gesture and presence sensing
+- [stm32duino VL53L5CX driver](../tiny-tinyml-on-device/time-of-flight-and-thermal-array-gesture-and-presence-sensing.md#stm32duino-vl53l5cx-driver) — Time-of-flight and thermal-array gesture and presence sensing
+- [Stockfish](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#stockfish) — Game-tree search engines (chess, Go)
+- [Stockfish](../robotics-games-simulation/game-playing-and-npc-agents.md#stockfish) — Game-playing and NPC agents
+- [Stockfish (NNUE)](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#stockfish-nnue) — Reinforcement learning (agents that learn by trial and error)
+- [Stockfish strength limiting (UCI_LimitStrength, Skill Level)](../classic-cv-audio-signal-search-engines-pre-deep-learning/human-like-game-engines.md#stockfish-strength-limiting-uci_limitstrength-skill-level) — Human-like game engines
+- [Stone Soup](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#stone-soup) — Kalman filters and state estimation
+- [Stormphrax](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#stormphrax) — Game-tree search engines (chess, Go)
+- [Strand-Rust-Coder-14B-v1](../mid-size-single-job-llms/engine-verified-language-coders.md#strand-rust-coder-14b-v1) — Engine-verified language coders
+- [strands-decider](../ecosystems-hubs-catalogs/ollama-library.md#strands-decider) — Ollama library
+- [StreamDiffusion](../generation-image-3d-animation/real-time-image-to-image-streamdiffusion-sd-turbo-lcm-live-canvas-and-.md#streamdiffusion) — Real-time image-to-image (StreamDiffusion, SD-Turbo, LCM live canvas and webcam)
+- [StreamDiffusion](../generation-video-music-sound/real-time-streaming-video-generation.md#streamdiffusion) — Real-time / streaming video generation
+- [StreamDiffusionV2](../generation-image-3d-animation/real-time-image-to-image-streamdiffusion-sd-turbo-lcm-live-canvas-and-.md#streamdiffusionv2) — Real-time image-to-image (StreamDiffusion, SD-Turbo, LCM live canvas and webcam)
+- [Streaming Sortformer (diar_streaming_sortformer_4spk v2 / v2.1) and Sortformer v1](../speech-audio/speaker-diarization-who-spoke-when.md#streaming-sortformer-diar_streaming_sortformer_4spk-v2--v21-and-sortformer-v1) — Speaker diarization (who spoke when)
+- [Streaming Sortformer 4spk (v2 and v2.1)](../how-people-use-them-app-level-categories/meeting-transcription-and-notes-apps-diarization-plus-asr-plus-summary.md#streaming-sortformer-4spk-v2-and-v21) — Meeting transcription and notes apps (diarization plus ASR plus summary, including LFM2-Transcript-style models)
+- [StreamingLLM (attention sinks)](../runtimes-tooling-serving/kv-cache-compression-and-long-context-efficiency-kvpress-snapkv-stream.md#streamingllm-attention-sinks) — KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)
+- [StreamSpeech](../speech-audio/speech-translation-speech-to-text-and-speech-to-speech.md#streamspeech) — Speech translation, speech-to-text and speech-to-speech
+- [StreamTalk](../generation-image-3d-animation/audio-driven-gesture-and-dance-generation.md#streamtalk) — Audio-driven gesture and dance generation
+- [StreamVGGT](../classic-cv-audio-signal-search-engines-pre-deep-learning/photogrammetry-photos-to-3d.md#streamvggt) — Photogrammetry (photos to 3D)
+- [StreamVGGT](../vision/multi-view-3d-reconstruction.md#streamvggt) — Multi-view 3D reconstruction
+- [StreetCLIP](../geospatial-earth-observation/photo-geolocation-geoclip-streetclip.md#streetclip) — Photo geolocation (GeoCLIP, StreetCLIP)
+- [Stretchy Studio](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#stretchy-studio) — 2D puppet rigging (Live2D-style)
+- [StrongSORT](../vision/multi-object-tracking-detector-agnostic-sort-family-bytetrack-boxmot-n.md#strongsort) — Multi-object tracking, detector-agnostic (SORT family, ByteTrack, BoxMOT, Norfair, Roboflow trackers)
+- [StructLM (7B, 13B)](../documents-text/table-question-answering-legacy.md#structlm-7b-13b) — Table question answering (legacy)
+- [STUMPY (FLUSS segmentation)](../time-series-tabular-classic-ml/change-point-detection-ruptures-bocpd.md#stumpy-fluss-segmentation) — Change-point detection (ruptures, BOCPD)
+- [STUMPY (matrix profile)](../time-series-tabular-classic-ml/predictive-maintenance-and-remaining-useful-life-estimation.md#stumpy-matrix-profile) — Predictive maintenance and remaining-useful-life estimation
+- [STUMPY (matrix profile)](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#stumpy-matrix-profile) — Time-series anomaly, imputation and classification
+- [STUMPY (matrix profile)](../security-ops/metric-anomaly-detection.md#stumpy-matrix-profile) — Metric anomaly detection
+- [STUMPY (matrix profile)](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#stumpy-matrix-profile) — Machine sound anomaly on microcontrollers
+- [Style and concept LoRAs](../ecosystems-hubs-catalogs/civitai.md#style-and-concept-loras) — Civitai
+- [Style-Embedding](../documents-text/authorship-attribution-and-stylometry.md#style-embedding) — Authorship attribution and stylometry
+- [Style-transfer LoRA for Qwen-Image-Edit-2511 (zooeyy)](../generation-image-3d-animation/neural-style-transfer.md#style-transfer-lora-for-qwen-image-edit-2511-zooeyy) — Neural style transfer
+- [style2paints](../generation-image-3d-animation/line-art-colourisation-and-paint-bucket-automation.md#style2paints) — Line-art colourisation and paint-bucket automation
+- [StyleGAN-XL](../generation-image-3d-animation/unconditional-class-conditional-image-generation.md#stylegan-xl) — Unconditional / class-conditional image generation
+- [StyleGAN2-ADA / StyleGAN3](../generation-image-3d-animation/unconditional-class-conditional-image-generation.md#stylegan2-ada--stylegan3) — Unconditional / class-conditional image generation
+- [StyleShot](../generation-image-3d-animation/neural-style-transfer.md#styleshot) — Neural style transfer
+- [StyleTTS 2](../speech-audio/text-to-speech.md#styletts-2) — Text-to-speech
+- [stylo (R package)](../documents-text/authorship-attribution-and-stylometry.md#stylo-r-package) — Authorship attribution and stylometry
+- [stylometry (jpotts18)](../documents-text/authorship-attribution-and-stylometry.md#stylometry-jpotts18) — Authorship attribution and stylometry
+- [StyTR-2](../generation-image-3d-animation/neural-style-transfer.md#stytr-2) — Neural style transfer
+- [subarr](../long-tail-domains/subtitle-generation.md#subarr) — Subtitle generation
+- [Subgen](../long-tail-domains/subtitle-generation.md#subgen) — Subtitle generation
+- [subliminal](../long-tail-domains/subtitle-translation-and-matching.md#subliminal) — Subtitle translation and matching
+- [SuBSENSE, PAWCS and LOBSTER](../classic-cv-audio-signal-search-engines-pre-deep-learning/motion-and-background-subtraction-detection.md#subsense-pawcs-and-lobster) — Motion and background-subtraction detection
+- [subtile-ocr](../long-tail-domains/subtitle-ocr-pgs-vobsub-bitmap-subtitles-to-srt.md#subtile-ocr) — Subtitle OCR (PGS/VobSub bitmap subtitles to SRT)
+- [Subtitle Edit](../long-tail-domains/subtitle-generation.md#subtitle-edit) — Subtitle generation
+- [Subtitle Edit](../long-tail-domains/subtitle-ocr-pgs-vobsub-bitmap-subtitles-to-srt.md#subtitle-edit) — Subtitle OCR (PGS/VobSub bitmap subtitles to SRT)
+- [subtitles-ai-ocr](../long-tail-domains/subtitle-translation-and-matching.md#subtitles-ai-ocr) — Subtitle translation and matching
+- [Sudachi.rs](../documents-text/morphological-analysers-and-language-specific-tokenisers.md#sudachirs) — Morphological analysers and language-specific tokenisers
+- [SudachiPy](../documents-text/morphological-analysers-and-language-specific-tokenisers.md#sudachipy) — Morphological analysers and language-specific tokenisers
+- [SudachiPy](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#sudachipy) — Classic NLP pipelines
+- [Sudoku Explainer (Sukaku Explainer fork)](../classic-cv-audio-signal-search-engines-pre-deep-learning/puzzle-solvers.md#sudoku-explainer-sukaku-explainer-fork) — Puzzle solvers
+- [Suffix Decoding (Arctic Inference)](../how-people-use-them-app-level-categories/model-free-speculative-decoding-n-gram-drafting.md#suffix-decoding-arctic-inference) — Model-free speculative decoding (n-gram drafting)
+- [Sulphur-2 (community LTX-2.3 fine-tune)](../generation-video-music-sound/text-to-video.md#sulphur-2-community-ltx-23-fine-tune) — Text-to-video
+- [Sumi](../how-people-use-them-app-level-categories/dictation-transcript-clean-up-and-rewrite-models.md#sumi) — Dictation transcript clean-up and rewrite models
+- [summa TextRank](../documents-text/keyword-and-keyphrase-extraction.md#summa-textrank) — Keyword and keyphrase extraction
+- [Summarization-based headline models (PEGASUS-XSum, BART-XSum, Falconsai text_summarization)](../documents-text/tiny-title-generation.md#summarization-based-headline-models-pegasus-xsum-bart-xsum-falconsai-text_summarization) — Tiny title generation
+- [SummLlama3 (3B / 8B)](../documents-text/summarization.md#summllama3-3b--8b) — Summarization
+- [sumy](../documents-text/summarization.md#sumy) — Summarization
+- [sumy](../long-tail-domains/book-and-long-document-summarisation.md#sumy) — Book and long-document summarisation
+- [Sundial](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#sundial) — Solar PV and home-energy forecasting
+- [Sundial](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#sundial) — Time-series foundation models (zero-shot forecasting)
+- [Sunfish](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#sunfish) — Game-tree search engines (chess, Go)
+- [sup-to-srt](../long-tail-domains/subtitle-ocr-pgs-vobsub-bitmap-subtitles-to-srt.md#sup-to-srt) — Subtitle OCR (PGS/VobSub bitmap subtitles to SRT)
+- [sup2srt](../long-tail-domains/subtitle-ocr-pgs-vobsub-bitmap-subtitles-to-srt.md#sup2srt) — Subtitle OCR (PGS/VobSub bitmap subtitles to SRT)
+- [super-image (EDSR, MSRN and other small SR models)](../tiny-tinyml-on-device/tiny-super-resolution.md#super-image-edsr-msrn-and-other-small-sr-models) — Tiny super-resolution
+- [SuperAnimal-Quadruped (DeepLabCut Model Zoo)](../long-tail-domains/pet-breed-and-animal-pose.md#superanimal-quadruped-deeplabcut-model-zoo) — Pet breed and animal pose
+- [SuperAnnotate ai-detector](../documents-text/ai-text-slop-detection.md#superannotate-ai-detector) — AI-text ("slop") detection
+- [SuperCollider](../generation-video-music-sound/sound-effects-generation.md#supercollider) — Sound effects generation
+- [SuperGlue](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#superglue) — Classic feature detection and image processing (OpenCV)
+- [SuperGlue](../vision/feature-matching.md#superglue) — Feature matching
+- [SuperPicky](../long-tail-domains/photo-culling-bursts-blinks-best-shot.md#superpicky) — Photo culling (bursts, blinks, best shot)
+- [SuperPicky](../vision/aesthetic-scoring-and-photo-culling.md#superpicky) — Aesthetic scoring and photo culling
+- [SuperPoint](../vision/feature-matching.md#superpoint) — Feature matching
+- [SuperPoint with LightGlue](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#superpoint-with-lightglue) — Classic feature detection and image processing (OpenCV)
+- [SuperSplat](../vision/gaussian-splat-and-nerf-training-from-posed-photos.md#supersplat) — Gaussian-splat and NeRF training from posed photos
+- [SuperSplat Editor](../generation-image-3d-animation/image-to-gaussian-splat.md#supersplat-editor) — Image-to-Gaussian splat
+- [Supertonic](../long-tail-domains/ebook-to-audiobook.md#supertonic) — Ebook to audiobook
+- [Supertonic 3](../speech-audio/text-to-speech.md#supertonic-3) — Text-to-speech
+- [Supertonic 3](../tiny-tinyml-on-device/tiny-text-to-speech.md#supertonic-3) — Tiny text-to-speech
+- [Supervision](../ecosystems-hubs-catalogs/frigate-and-roboflow-universe.md#supervision) — Frigate+ and Roboflow Universe
+- [supervision](../vision/person-re-identification-and-tracking.md#supervision) — Person re-identification and tracking
+- [supervision InferenceSlicer](../vision/small-object-tiled-and-oriented-box-detection-aerial-drone-sahi-tiling.md#supervision-inferenceslicer) — Small-object, tiled and oriented-box detection (aerial, drone, SAHI tiling, rotated DETRs)
+- [Supervision line and polygon zones](../vision/class-agnostic-and-exemplar-based-object-counting-including-crowd-dens.md#supervision-line-and-polygon-zones) — Class-agnostic and exemplar-based object counting (including crowd density counting)
+- [Superwhisper](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#superwhisper) — Desktop dictation apps
+- [SUPIR](../vision/image-upscaling-super-resolution.md#supir) — Image upscaling (super-resolution)
+- [SurfPerch](../speech-audio/underwater-and-marine-passive-acoustic-monitoring.md#surfperch) — Underwater and marine passive acoustic monitoring
+- [SURGE](../vision/multi-view-3d-reconstruction.md#surge) — Multi-view 3D reconstruction
+- [Suricata](../security-ops/network-intrusion-detection-signatures-and-ml.md#suricata) — Network intrusion detection (signatures and ML)
+- [Suricata](../security-ops/network-and-runtime-intrusion-detection.md#suricata) — Network and runtime intrusion detection
+- [Suricata and suricata-update](../security-ops/detection-rule-generation-sigma-yara-suricata.md#suricata-and-suricata-update) — Detection-rule generation (Sigma, YARA, Suricata)
+- [Surprise (scikit-surprise)](../time-series-tabular-classic-ml/recommender-systems.md#surprise-scikit-surprise) — Recommender systems
+- [SurvivalEVAL](../time-series-tabular-classic-ml/survival-analysis-and-time-to-event-models-lifelines-scikit-survival.md#survivaleval) — Survival analysis and time-to-event models (lifelines, scikit-survival)
+- [Surya layout2](../documents-text/layout-and-table-structure-detection.md#surya-layout2) — Layout and table structure detection
+- [Surya OCR](../how-people-use-them-app-level-categories/classic-ocr-engines.md#surya-ocr) — Classic OCR engines
+- [Surya OCR (handwriting use)](../documents-text/handwriting-recognition.md#surya-ocr-handwriting-use) — Handwriting recognition
+- [Surya OCR 2.5](../documents-text/document-ocr-and-parsing-small-vlms.md#surya-ocr-25) — Document OCR and parsing (small VLMs)
+- [SushiOrbit tinyaya-global-medical](../mid-size-single-job-llms/medical-llms.md#sushiorbit-tinyaya-global-medical) — Medical LLMs
+- [Sutura](../generation-image-3d-animation/printable-watertight-3d-generation.md#sutura) — Printable (watertight) 3D generation
+- [SVDQuant (DeepCompressor)](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#svdquant-deepcompressor) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
+- [SVDQuant / Nunchaku (4-bit FLUX and Qwen-Image builds)](../generation-image-3d-animation/text-to-image-general.md#svdquant--nunchaku-4-bit-flux-and-qwen-image-builds) — Text-to-image (general)
+- [SVGcode](../generation-image-3d-animation/image-to-vector-svg.md#svgcode) — Image to vector (SVG)
+- [SVGFaith-Decomposer](../generation-image-3d-animation/image-to-vector-svg.md#svgfaith-decomposer) — Image to vector (SVG)
+- [SVOX Pico](../speech-audio/classic-speech-synthesis.md#svox-pico) — Classic speech synthesis
+- [SWE-agent](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#swe-agent) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
+- [SWE-agent and SWE-smith](../mid-size-single-job-llms/small-coding-agents.md#swe-agent-and-swe-smith) — Small coding agents
+- [SWE-agent-LM-32B (Q4, approx)](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#swe-agent-lm-32b-q4-approx) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
+- [SWE-agent-LM-7B](../mid-size-single-job-llms/small-coding-agents.md#swe-agent-lm-7b) — Small coding agents
+- [SWE-Dev-7B](../mid-size-single-job-llms/small-coding-agents.md#swe-dev-7b) — Small coding agents
+- [swedish-ocr-correction (viklofg)](../documents-text/ocr-quality-estimation-and-post-correction.md#swedish-ocr-correction-viklofg) — OCR quality estimation and post-correction
+- [sweep-next-edit 0.5B](../mid-size-single-job-llms/next-edit-prediction.md#sweep-next-edit-05b) — Next-edit prediction
+- [sweep-next-edit 1.5B](../mid-size-single-job-llms/next-edit-prediction.md#sweep-next-edit-15b) — Next-edit prediction
+- [sweep-next-edit v2 7B](../mid-size-single-job-llms/next-edit-prediction.md#sweep-next-edit-v2-7b) — Next-edit prediction
+- [SWI-Prolog](../time-series-tabular-classic-ml/logic-programming-and-datalog-swi-prolog-scryer-clingo-souffle-problog.md#swi-prolog) — Logic programming and Datalog (SWI-Prolog, Scryer, clingo, Souffle, ProbLog)
+- [SWI-Prolog](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#swi-prolog) — Rule engines and expert systems
+- [SWI-Prolog (CLP(FD))](../classic-cv-audio-signal-search-engines-pre-deep-learning/puzzle-solvers.md#swi-prolog-clpfd) — Puzzle solvers
+- [Swift Inkling 2 Mini GSQ-RCO GGUF](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#swift-inkling-2-mini-gsq-rco-gguf) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
+- [SwiftF0](../speech-audio/pitch-f0-and-vocal-melody-tracking.md#swiftf0) — Pitch (F0) and vocal melody tracking
+- [Swin Transformer V2 (tiny to base)](../vision/image-classification.md#swin-transformer-v2-tiny-to-base) — Image classification
+- [Swin2SR](../vision/image-upscaling-super-resolution.md#swin2sr) — Image upscaling (super-resolution)
+- [Swin2SR (Transformers port)](../tiny-tinyml-on-device/tiny-super-resolution.md#swin2sr-transformers-port) — Tiny super-resolution
+- [SwinIR](../long-tail-domains/image-denoise-and-low-light-enhancement.md#swinir) — Image denoise and low-light enhancement
+- [SwinIR](../vision/photo-and-footage-restoration-and-colourisation.md#swinir) — Photo and footage restoration and colourisation
+- [SwinIR](../vision/image-upscaling-super-resolution.md#swinir) — Image upscaling (super-resolution)
+- [SwinIR](../tiny-tinyml-on-device/tiny-super-resolution.md#swinir) — Tiny super-resolution
+- [SwinV2 mineral classifiers (tiny, small, base, large)](../science-bio-medical/mineral-and-rock-identification.md#swinv2-mineral-classifiers-tiny-small-base-large) — Mineral and rock identification
+- [Swiss German Whisper-large-v3-turbo fine-tune](../speech-audio/low-resource-and-dialect-speech-recognition.md#swiss-german-whisper-large-v3-turbo-fine-tune) — Low-resource and dialect speech recognition
+- [SYARA (Super YARA)](../security-ops/detection-rule-generation-sigma-yara-suricata.md#syara-super-yara) — Detection-rule generation (Sigma, YARA, Suricata)
+- [SYBA](../science-bio-medical/retrosynthesis-and-reaction-prediction.md#syba) — Retrosynthesis and reaction prediction
+- [Symbolica](../time-series-tabular-classic-ml/computer-algebra-systems-sympy-maxima-pari-gp.md#symbolica) — Computer algebra systems (SymPy, Maxima, PARI/GP)
+- [SymbolicRegression.jl](../time-series-tabular-classic-ml/symbolic-regression-and-equation-discovery-pysr-gplearn-pysindy.md#symbolicregressionjl) — Symbolic regression and equation discovery (PySR, gplearn, PySINDy)
+- [SymEngine](../time-series-tabular-classic-ml/computer-algebra-systems-sympy-maxima-pari-gp.md#symengine) — Computer algebra systems (SymPy, Maxima, PARI/GP)
+- [SymK](../classic-cv-audio-signal-search-engines-pre-deep-learning/classical-ai-planning-pddl-planners-fast-downward.md#symk) — Classical AI planning (PDDL planners: Fast Downward)
+- [SymPy](../mid-size-single-job-llms/small-math-reasoners.md#sympy) — Small math reasoners
+- [SymPy](../time-series-tabular-classic-ml/computer-algebra-systems-sympy-maxima-pari-gp.md#sympy) — Computer algebra systems (SymPy, Maxima, PARI/GP)
+- [SymPy / latex2sympy2_extended equivalence checking](../agents-safety/answer-verifiers-and-process-reward-models-math-verify-general-verifie.md#sympy--latex2sympy2_extended-equivalence-checking) — Answer verifiers and process reward models (Math-Verify, general-verifier, step-level PRMs)
+- [SymSpell](../documents-text/spelling-and-grammar-checking.md#symspell) — Spelling and grammar checking
+- [SymSpell](../documents-text/query-rewriting.md#symspell) — Query rewriting
+- [SymSpell (and symspellpy)](../documents-text/keyboard-next-word-prediction-and-autocorrect-language-models.md#symspell-and-symspellpy) — Keyboard next-word prediction and autocorrect language models
+- [Synaptics Astra SR100 person detection (256x480, 480x640) and person pose](../tiny-tinyml-on-device/person-detection-visual-wake-word.md#synaptics-astra-sr100-person-detection-256x480-480x640-and-person-pose) — Person detection / visual wake word
+- [SyncDreamer](../generation-image-3d-animation/multi-view-and-turnaround-image-generation-for-3d-pipelines.md#syncdreamer) — Multi-view and turnaround image generation for 3D pipelines
+- [Syne Tune](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#syne-tune) — Evolutionary and black-box optimisation
+- [SynFormer](../science-bio-medical/molecular-generation-and-de-novo-design.md#synformer) — Molecular generation and de novo design
+- [Synonym, stemming and WordNet expansion (Lucene, Elasticsearch, NLTK)](../documents-text/query-rewriting.md#synonym-stemming-and-wordnet-expansion-lucene-elasticsearch-nltk) — Query rewriting
+- [Synthcity](../time-series-tabular-classic-ml/synthetic-tabular-data-generation-sdv-ctgan.md#synthcity) — Synthetic tabular data generation (SDV, CTGAN)
+- [synthdid](../time-series-tabular-classic-ml/treatment-effects-and-quasi-experiments-grf-matchit-causalimpact-synth.md#synthdid) — Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)
+- [SyntheMol](../science-bio-medical/molecular-generation-and-de-novo-design.md#synthemol) — Molecular generation and de novo design
+- [Syntheseus](../science-bio-medical/retrosynthesis-and-reaction-prediction.md#syntheseus) — Retrosynthesis and reaction prediction
+- [Synthesizer V Studio (Basic)](../speech-audio/singing-voice-synthesis.md#synthesizer-v-studio-basic) — Singing voice synthesis
+- [Synthetic Data Kit](../documents-text/synthetic-training-data-generation-for-language-models-distilabel-data.md#synthetic-data-kit) — Synthetic training data generation for language models (distilabel, DataDreamer, Bonito)
+- [SyntheticControlMethods](../time-series-tabular-classic-ml/treatment-effects-and-quasi-experiments-grf-matchit-causalimpact-synth.md#syntheticcontrolmethods) — Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)
+- [SynthID Text (google-deepmind/synthid-text)](../documents-text/text-watermarking-for-llm-output-synthid-text-and-open-schemes.md#synthid-text-google-deepmindsynthid-text) — Text watermarking for LLM output (SynthID-Text and open schemes)
+- [SynthID Text in Hugging Face Transformers](../documents-text/text-watermarking-for-llm-output-synthid-text-and-open-schemes.md#synthid-text-in-hugging-face-transformers) — Text watermarking for LLM output (SynthID-Text and open schemes)
+- [SynthPose (ViTPose-huge fine-tune)](../vision/keypoint-and-pose-estimation.md#synthpose-vitpose-huge-fine-tune) — Keypoint and pose estimation
+- [SynthTab](../long-tail-domains/guitar-tab-conversion-and-transcription.md#synthtab) — Guitar tab conversion and transcription
+- [syntok](../documents-text/sentence-boundary-detection-and-text-segmentation.md#syntok) — Sentence boundary detection and text segmentation
+- [Syzygy endgame tablebases](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#syzygy-endgame-tablebases) — Game-tree search engines (chess, Go)

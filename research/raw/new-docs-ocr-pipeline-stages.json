@@ -1,0 +1,3463 @@
+{
+ "chunk": "new-docs-ocr-pipeline-stages",
+ "family": "Documents & text",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Chart and figure to data table",
+   "does": "Reads a chart image (bar, line, pie, scatter) and writes out the underlying numbers as a table, CSV or SVG instead of just describing it.",
+   "uses": [
+    "Turning charts in scanned reports or PDFs into spreadsheet rows",
+    "Feeding chart data into RAG pipelines alongside the text",
+    "Recovering data from old papers where only the plot survives",
+    "Redrawing a chart as editable SVG"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Chart derendering went from specialised image-to-text models (DePlot, MatCha, UniChart, about 0.3B) to small vision-language models fine-tuned for chart-to-table (PP-Chart2Table, Granite chart2csv, PyMuPDF Chart) that slot into document parsers like PaddleOCR PP-StructureV3 and Docling. dots.mocr added chart-to-SVG as a general feature of a 3B document model. Most of these are 1-4B and fit on a single consumer GPU or in a quantized GGUF. Weak spots are charts with many series, dense scatter plots, overlapping labels and charts without printed values, where models tend to invent plausible numbers. Classical semi-automatic digitisers (WebPlotDigitizer) remain the accurate route when a human can click axes.",
+   "entries": [
+    {
+     "name": "PP-Chart2Table",
+     "org": "PaddlePaddle (Baidu)",
+     "kind": "neural-model",
+     "params": "small VLM (count not stated on card)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Chart-parsing model that turns a chart image into a pipe-separated data table. It ships as a module of PaddleOCR / PaddleX and as the chart step inside PP-StructureV3.",
+     "good_at": "Chinese and English charts inside a full document-parsing pipeline; easy to call from PaddleOCR.",
+     "weak_at": "The card itself says a single model's ability is limited and hard cases are left to the pipeline; supports Chinese and English only; claims come from the team's in-house benchmark.",
+     "people_say": "The model card is candid that it is one stage of a pipeline rather than a stand-alone solution. No independent forum comparison was found in this sweep.",
+     "links": {
+      "hf": "https://huggingface.co/PaddlePaddle/PP-Chart2Table",
+      "repo": "https://github.com/PaddlePaddle/PaddleOCR"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "dots.mocr",
+     "org": "rednote-hilab (dots team)",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Multilingual document-parsing VLM (successor of dots.ocr) that also converts structured graphics such as charts, UI layouts and scientific figures directly into SVG code. A sibling dots.mocr-svg is tuned for image-to-SVG.",
+     "good_at": "Document parsing in many languages plus chart/figure to SVG from one model; GGUF and MLX 4-bit/8-bit builds exist so it can run quantized on small GPUs and Macs.",
+     "weak_at": "Primarily a document parser; a GitHub issue reports garbage and repeated text on scene-text photos, and the maintainers say it is not tuned for scene spotting. SVG output is not the same as a clean numeric table.",
+     "people_say": "A user report on the repo shows hallucinated text on non-document images, with the maintainers answering that the model targets documents and suggesting a vLLM version bug as another possible cause.",
+     "links": {
+      "hf": "https://huggingface.co/dots-studio/dots.mocr",
+      "repo": "https://github.com/studio-dots-ai/dots.mocr",
+      "paper": "https://arxiv.org/abs/2603.13032v1"
+     },
+     "community_links": [
+      "https://github.com/studio-dots-ai/dots.mocr/issues/1"
+     ]
+    },
+    {
+     "name": "dots.mocr-svg",
+     "org": "rednote-hilab (dots team)",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Variant of dots.mocr optimised for robust image-to-SVG parsing of charts, diagrams and UI graphics.",
+     "good_at": "Producing editable vector output for structured graphics; quantized GGUF builds are on the Hub.",
+     "weak_at": "Output is vector markup rather than a data table, so numbers still have to be read from the SVG; limited independent testing seen.",
+     "people_say": "People running the dots.mocr base model under vLLM report hallucinated or repeated-character output that ignores the prompt, and layout prompts that tag real text as a picture. Another user asks when the code and dataset will be released.",
+     "links": {
+      "hf": "https://huggingface.co/dots-studio/dots.mocr-svg",
+      "repo": "https://github.com/studio-dots-ai/dots.mocr"
+     },
+     "community_links": [
+      "https://github.com/studio-dots-ai/dots.mocr/issues/1",
+      "https://github.com/studio-dots-ai/dots.mocr/issues/3",
+      "https://github.com/studio-dots-ai/dots.mocr/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Granite Vision 3.3 2B chart2csv (preview)",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "3.0B (card name says 2B)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Fine-tune of granite-vision-3.3-2b that outputs machine-readable CSV from chart images. Trained on code-guided synthetic chart data (ChartGen method) to improve numeric fidelity and cut hallucination. A GGUF build is published.",
+     "good_at": "CSV output that plugs into Docling's chart-extraction example; permissive licence; synthetic training aimed at faithful numbers.",
+     "weak_at": "Marked as a preview; trained on synthetic charts so real-world scanned or photographed charts may differ; no independent evaluation found.",
+     "people_say": "The card positions it as the chart step of Docling-based pipelines. No forum threads comparing it with PP-Chart2Table were found.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-vision-3.3-2b-chart2csv-preview",
+      "repo": "https://github.com/docling-project/docling/blob/main/docs/examples/chart_extraction.py",
+      "paper": "https://arxiv.org/abs/2507.19492"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PyMuPDF Chart 0.1.0",
+     "org": "Artifex",
+     "kind": "neural-model",
+     "params": "0.9B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Vision-language model fine-tuned from PaddleOCR-VL that reads one chart image at a time and writes its data as a table, meant to be used from PyMuPDF to convert charts found on PDF pages.",
+     "good_at": "Very small memory use (about 2 GB of GPU memory per the card); English and Korean; tied into the PyMuPDF PDF toolkit.",
+     "weak_at": "CUDA GPU required, CPU inference is not supported; needs a very recent transformers release; version 0.1.0 so unproven.",
+     "people_say": "Brand new at the time of this sweep; no community feedback found.",
+     "links": {
+      "hf": "https://huggingface.co/artifex-software/pymupdf-chart-to-table"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DePlot",
+     "org": "Google Research",
+     "kind": "neural-model",
+     "params": "0.28B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-04",
+     "status": "superseded",
+     "does": "Pix2Struct-based plot-to-table translator that outputs a linearised data table, designed to be chained with an LLM for chart question answering.",
+     "good_at": "Small enough for CPU; a long-standing baseline with many fine-tunes and an ONNX port; clean Apache licence.",
+     "weak_at": "Struggles with unusual chart styles, many series and non-English text; superseded by chart-tuned VLMs.",
+     "people_say": "Still the most downloaded chart-to-table checkpoint on the Hub, which suggests many pipelines still depend on it even though newer models exist.",
+     "links": {
+      "hf": "https://huggingface.co/google/deplot",
+      "repo": "https://github.com/google-research/pix2struct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MatCha",
+     "org": "Google Research",
+     "kind": "neural-model",
+     "params": "0.28B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-04",
+     "status": "superseded",
+     "does": "Pix2Struct pretrained further on chart derendering and maths reasoning; checkpoints for ChartQA and chart summarisation (Statista, Pew) are published.",
+     "good_at": "Chart question answering and chart captioning at small size; base for later fine-tunes (for example Kaggle chart-derendering work).",
+     "weak_at": "Not a table extractor out of the box; old and outclassed by instruction-following VLMs.",
+     "people_say": "Mostly seen as a fine-tuning base in competition code rather than a finished tool.",
+     "links": {
+      "hf": "https://huggingface.co/google/matcha-base",
+      "repo": "https://github.com/google-research/pix2struct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "UniChart",
+     "org": "York University / MBZUAI (vis-nlp)",
+     "kind": "neural-model",
+     "params": "about 0.2B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0 (HF checkpoint tag); repo MIT",
+     "released": "2023-05",
+     "status": "stale",
+     "does": "Chart-specific encoder-decoder pretrained on large chart corpora for chart-to-table, summarisation and QA.",
+     "good_at": "Small chart-specialised model with variants for table extraction.",
+     "weak_at": "Licence inconsistency between the Hub tag and the repo; low activity; trained mostly on clean synthetic or web charts.",
+     "people_say": "Appears in competition and research code; no recent practitioner threads found.",
+     "links": {
+      "hf": "https://huggingface.co/ahmed-masry/unichart-base-960",
+      "repo": "https://github.com/vis-nlp/UniChart"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ChartGemma",
+     "org": "Ahmed Masry et al.",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (card tag); base PaliGemma carries Gemma terms",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "PaliGemma-based chart understanding model instruction-tuned on data generated from chart images, for QA, summarisation and chart-to-table style prompts.",
+     "good_at": "General chart reasoning and instruction following at 3B.",
+     "weak_at": "Not trained purely for faithful table dumps; may paraphrase or approximate values.",
+     "people_say": "Used as a reference small chart VLM; a handful of community fine-tunes (for example Indonesian charts) exist.",
+     "links": {
+      "hf": "https://huggingface.co/ahmed-masry/chartgemma"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TinyChart-3B-768",
+     "org": "mPLUG (Alibaba)",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not stated on the HF card",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "Efficient chart-understanding VLM using visual token merging and program-of-thoughts learning for numeric reasoning over charts.",
+     "good_at": "Chart QA with computed answers at small size.",
+     "weak_at": "Licence unclear on the Hub; older and not maintained as a table extractor.",
+     "people_say": "Appears mostly as a base for community fine-tunes; little current discussion.",
+     "links": {
+      "hf": "https://huggingface.co/mPLUG/TinyChart-3B-768"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ChartVerse (2B / 8B)",
+     "org": "community (prithivMLmods GGUF builds)",
+     "kind": "neural-model",
+     "params": "2B and 8B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (2B GGUF card)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Chart-reasoning VLMs distributed as quantized GGUF for llama.cpp-style runtimes.",
+     "good_at": "Runs locally in quantized form; useful for chart question answering and table-style prompts.",
+     "weak_at": "Third-party GGUF repackaging; little documentation of chart-to-table fidelity.",
+     "people_say": "Quantized builds have a few hundred to a thousand downloads; no practitioner write-ups found.",
+     "links": {
+      "hf": "https://huggingface.co/prithivMLmods/ChartVerse-2B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "chart-to-table-multilingual-small",
+     "org": "northlight-ai",
+     "kind": "neural-model",
+     "params": "0.26B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-12",
+     "status": "active",
+     "does": "A 257M parameter chart-to-table model aimed at multiple languages, published this month.",
+     "good_at": "Tiny footprint that should run on CPU.",
+     "weak_at": "Brand new with almost no usage; behaviour on real charts unknown.",
+     "people_say": "No community feedback yet.",
+     "links": {
+      "hf": "https://huggingface.co/northlight-ai/chart-to-table-multilingual-small"
+     },
+     "community_links": []
+    },
+    {
+     "name": "chart2table-qwen3.5-4b-v1",
+     "org": "Samsung SAIL Montreal",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Qwen3.5-based 4B VLM fine-tuned to turn charts into tables.",
+     "good_at": "Open weights on a current small multimodal base.",
+     "weak_at": "No downloads or discussion recorded yet; unverified quality.",
+     "people_say": "No community feedback found.",
+     "links": {
+      "hf": "https://huggingface.co/SamsungSAILMontreal/chart2table-qwen3.5-4b-v1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "WebPlotDigitizer",
+     "org": "automeris.io (Ankit Rohatgi)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2010",
+     "status": "active",
+     "does": "Computer-vision-assisted tool where you calibrate axes on a plot image and it extracts data points, curves and bars; runs locally in the browser or as a desktop app.",
+     "good_at": "Accurate recovery of scatter, line and bar data when a person supervises; no hallucinated values.",
+     "weak_at": "Manual calibration per chart; not suited to bulk automatic extraction.",
+     "people_say": "Practitioners use it to pull data out of plot images, including datasheet curves, and one says it works great. Some note that later versions stopped being open source and moved to a paid, login-gated build with AI advertising terms, and look for alternatives such as Engauge Digitizer.",
+     "links": {
+      "repo": "https://github.com/automeris-io/WebPlotDigitizer"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40078354",
+      "https://news.ycombinator.com/item?id=28194130",
+      "https://news.ycombinator.com/item?id=40584132",
+      "https://news.ycombinator.com/item?id=34795458",
+      "https://github.com/automeris-io/WebPlotDigitizer/pull/211"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "PaddlePaddle / PaddleOCR releases",
+    "docling-project (chart extraction examples)",
+    "rednote-hilab / dots team",
+    "ibm-granite on the Hub",
+    "Hugging Face tags: chart-to-table, chart2code"
+   ],
+   "gap": "No open model is trusted for faithful numeric extraction from dense, photographed or multi-series charts; all published numbers come from synthetic or in-house sets. Chart-to-SVG exists only as a side feature of dots.mocr."
+  },
+  {
+   "name": "Document image pre-processing (orientation, deskew, dewarp, binarisation)",
+   "does": "Cleans up a page image before OCR by fixing rotation, skew, page curl and perspective, and separating ink from background.",
+   "uses": [
+    "Straightening phone-captured pages",
+    "Auto-rotating scanned batches with mixed orientation",
+    "Binarising faded archive scans for OCR",
+    "Flattening curled book pages"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Right-angle orientation is solved with tiny classifiers (PP-LCNet at about 7 MB, docTR's MobileNet heads, Tesseract OSD). Fine skew is still usually handled by classical code (projection profiles, Hough, Fourier methods) in libraries like deskew and jdeskew, or by OCRmyPDF and unpaper. Page dewarping has deep options (UVDoc, DocTr, DocScanner, DewarpNet, DvD) next to the classical page_dewarp cubic-sheet fitter. Binarisation is dominated by classical thresholds (Otsu, Sauvola, Wolf) with a few neural historic-document binarisers. Modern VLM OCR models often skip these stages, but they still help older engines and noisy photos.",
+   "entries": [
+    {
+     "name": "PP-LCNet_x1_0_doc_ori",
+     "org": "PaddlePaddle (Baidu)",
+     "kind": "neural-model",
+     "params": "about 7 MB model",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Classifies a whole document image into 0, 90, 180 or 270 degrees so it can be rotated upright before OCR. Used as the first step of PaddleOCR's doc_preprocessor pipeline.",
+     "good_at": "Tiny and fast; drop-in for scans and ID photos with mixed orientation.",
+     "weak_at": "Only four right-angle classes; does not estimate arbitrary skew. The card says a single model is limited and the pipeline handles harder cases.",
+     "people_say": "Widely downloaded because it is the default orientation stage in PaddleOCR 3.x; no complaints found in this sweep.",
+     "links": {
+      "hf": "https://huggingface.co/PaddlePaddle/PP-LCNet_x1_0_doc_ori",
+      "repo": "https://github.com/PaddlePaddle/PaddleOCR"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PP-LCNet_x1_0_textline_ori",
+     "org": "PaddlePaddle (Baidu)",
+     "kind": "neural-model",
+     "params": "small CNN",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Tells whether a cropped text line is upright or upside down (0 or 180 degrees) so recognition runs the right way round.",
+     "good_at": "Fixing flipped lines after text detection; very cheap.",
+     "weak_at": "Line-level only; does not handle vertical text beyond what it was trained for.",
+     "people_say": "Part of the standard PP-OCR pipeline; little separate discussion.",
+     "links": {
+      "hf": "https://huggingface.co/PaddlePaddle/PP-LCNet_x1_0_textline_ori",
+      "repo": "https://github.com/PaddlePaddle/PaddleOCR"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "UVDoc",
+     "org": "PaddlePaddle (Baidu), method from the UVDoc paper",
+     "kind": "neural-model",
+     "params": "small CNN",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Document unwarping model that corrects curl, perspective and distortion so text lines become straight. Available through PaddleOCR (text_image_unwarping), as ONNX and as safetensors, and enabled in PP-StructureV3 with use_doc_unwarping.",
+     "good_at": "Flattening phone photos and curved pages before OCR; ONNX and GGUF ports make it easy to embed.",
+     "weak_at": "Can blur or distort text if applied to already flat pages; output quality still depends on input resolution.",
+     "people_say": "Downloaded hundreds of thousands of times because PaddleOCR pulls it automatically; the card reports only one error figure on the DocUNet set.",
+     "links": {
+      "hf": "https://huggingface.co/PaddlePaddle/UVDoc",
+      "repo": "https://github.com/PaddlePaddle/PaddleOCR"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "docTR page and crop orientation models",
+     "org": "Mindee",
+     "kind": "neural-model",
+     "params": "MobileNetV3-small head",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "docTR ships MobileNetV3-small classifiers that detect page orientation (0/90/180/270) and crop orientation; ONNX (OnnxTR) builds and Arabic fine-tunes exist on the Hub.",
+     "good_at": "Small and easy to enable inside docTR's OCR predictor; ONNX variants run without a deep-learning framework.",
+     "weak_at": "Coarse right-angle orientation only.",
+     "people_say": "A contributor added a rotate_page function that tracks page-level angles for docTR, kept disabled by default. The thread concerns that one orientation feature, not the classifier models themselves.",
+     "links": {
+      "hf": "https://huggingface.co/Felix92/onnxtr-mobilenet-v3-small-page-orientation",
+      "repo": "https://github.com/mindee/doctr"
+     },
+     "community_links": [
+      "https://github.com/mindee/doctr/pull/488"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Tesseract OSD (orientation and script detection)",
+     "org": "Tesseract OCR community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2006",
+     "status": "maintained",
+     "does": "Tesseract's page segmentation mode 0 estimates page rotation and writing script from a page image using the osd traineddata file.",
+     "good_at": "Already installed with most OCR stacks; OCRmyPDF uses it for auto-rotation.",
+     "weak_at": "Needs enough text on the page; unreliable on sparse pages, forms or tables.",
+     "people_say": "The common first answer for rotating scans, with the usual caveat that it fails on pages with little text.",
+     "links": {
+      "repo": "https://github.com/tesseract-ocr/tesseract",
+      "home": "https://github.com/tesseract-ocr/tessdoc"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "deskew (sbrunner)",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-04",
+     "status": "active",
+     "does": "Python library that estimates the skew angle of a scanned document with a Hough-line approach and rotates it back.",
+     "good_at": "Fast, dependency-light fine deskew for clean scans.",
+     "weak_at": "Struggles with photos, heavy noise and pages dominated by images.",
+     "people_say": "Users report it straightens skewed scans but does not fix a 90-degree rotation, where text can end up running the wrong way. It is often paired with unpaper as a standard clean-up step before OCR.",
+     "links": {
+      "repo": "https://github.com/sbrunner/deskew"
+     },
+     "community_links": [
+      "https://github.com/sbrunner/deskew/issues/9",
+      "https://news.ycombinator.com/item?id=9776143"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "jdeskew (Adaptive Radial Projection)",
+     "org": "Pham Quang Luan et al.",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021-10",
+     "status": "maintained",
+     "does": "Skew estimation using adaptive radial projection on the Fourier magnitude spectrum, from an ICIP 2022 paper; pip-installable.",
+     "good_at": "Skew estimation over a wide angle range without training.",
+     "weak_at": "Best on text-dense pages; no unwarping.",
+     "people_say": "The main contributor activity on record is a pull request adding type hints and speeding up the radial projection code.",
+     "links": {
+      "repo": "https://github.com/phamquiluan/jdeskew"
+     },
+     "community_links": [
+      "https://github.com/phamquiluan/jdeskew/pull/27"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "page_dewarp",
+     "org": "Matt Zucker",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2016-08",
+     "status": "stale",
+     "does": "Fits a cubic-sheet model to detected text lines and optimises it to flatten a photographed page, with no neural network.",
+     "good_at": "Good results on text-heavy book pages and handwritten notes with no GPU.",
+     "weak_at": "Fails when text lines are sparse or the page has large figures; slow optimisation and manual tuning.",
+     "people_say": "A well-known no-training answer to the dewarping question, though the repo has not seen a recent release.",
+     "links": {
+      "repo": "https://github.com/mzucker/page_dewarp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DocTr / DocScanner",
+     "org": "University of Science and Technology of China (fh2019ustc)",
+     "kind": "neural-model",
+     "params": "tens of millions",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "no clear licence (GitHub shows NOASSERTION)",
+     "released": "2021-10",
+     "status": "maintained",
+     "does": "Transformer-based (DocTr) and progressive-refinement (DocScanner) document rectification models, with a companion illumination-correction network.",
+     "good_at": "Strong research baselines for geometric unwarping and shadow removal.",
+     "weak_at": "No explicit licence in the repos; research code, not packaged for production.",
+     "people_say": "Users ask for the training code, report that the inference script calls .cuda() and fails on CPU-only PyTorch installs, and find that outputs from the released model do not match the results shipped alongside it. Reproducing the illumination-correction training also raises dataset questions.",
+     "links": {
+      "repo": "https://github.com/fh2019ustc/DocTr"
+     },
+     "community_links": [
+      "https://github.com/fh2019ustc/DocTr/issues/14",
+      "https://github.com/fh2019ustc/DocTr/issues/25",
+      "https://github.com/fh2019ustc/DocTr/issues/16",
+      "https://github.com/fh2019ustc/DocTr/issues/18",
+      "https://github.com/fh2019ustc/DocTr/issues/9"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DewarpNet",
+     "org": "Stony Brook CVLab",
+     "kind": "neural-model",
+     "params": "tens of millions",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-10",
+     "status": "stale",
+     "does": "Single-image document unwarping using stacked 3D and 2D regression networks, with the Doc3D synthetic training dataset.",
+     "good_at": "Established method with permissive code licence and a public dataset.",
+     "weak_at": "Superseded by later rectification models; little maintenance.",
+     "people_say": "Mostly cited as the origin of Doc3D data and a historical baseline.",
+     "links": {
+      "repo": "https://github.com/cvlab-stonybrook/DewarpNet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DvD (generative document dewarping)",
+     "org": "Hanquan Sanren et al.",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2025",
+     "status": "active",
+     "does": "SIGGRAPH Asia 2025 method that uses a generative approach to dewarping with a released implementation.",
+     "good_at": "Recent research approach aimed at harder distortions.",
+     "weak_at": "Small community (about 37 stars) and AGPL licence.",
+     "people_say": "No practitioner discussion found.",
+     "links": {
+      "repo": "https://github.com/hanquansanren/DvD"
+     },
+     "community_links": []
+    },
+    {
+     "name": "sbb_binarization",
+     "org": "Staatsbibliothek zu Berlin (qurator-spk)",
+     "kind": "neural-model",
+     "params": "small U-Net-style CNN",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-12",
+     "status": "maintained",
+     "does": "Pixel-wise neural binarisation of document images, developed for historical prints and used in the OCR-D toolchain.",
+     "good_at": "Faded, stained or show-through historical pages where thresholds fail.",
+     "weak_at": "Slower than classical thresholding; trained for historical material.",
+     "people_say": "Users report the sbb_binarize command failing on image input with unhelpful errors, and a published model archive containing a stray __MACOSX folder that breaks the OCR-D wrapper. Maintainers pinned library versions because newer releases could not load the serialized h5 models.",
+     "links": {
+      "repo": "https://github.com/qurator-spk/sbb_binarization"
+     },
+     "community_links": [
+      "https://github.com/qurator-spk/sbb_binarization/issues/30",
+      "https://github.com/qurator-spk/sbb_binarization/issues/55",
+      "https://github.com/qurator-spk/sbb_binarization/pull/44"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Classical binarisation (Otsu, Sauvola, Wolf) in scikit-image, OpenCV and Leptonica",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "BSD / Apache-2.0 depending on library",
+     "released": "1979-2000s",
+     "status": "maintained",
+     "does": "Global (Otsu) and local-adaptive (Sauvola, Wolf, Niblack) thresholding turns a grey page into black and white, available in scikit-image, OpenCV and Leptonica (which Tesseract uses).",
+     "good_at": "Instant, no model download; adequate for most clean scans.",
+     "weak_at": "Breaks on uneven lighting, bleed-through and very faded ink.",
+     "people_say": "Still the first thing most OCR guides recommend before trying neural cleaners.",
+     "links": {
+      "repo": "https://github.com/scikit-image/scikit-image",
+      "home": "https://github.com/DanBloomberg/leptonica"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OCRmyPDF (with unpaper)",
+     "org": "James Barlow and contributors",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MPL-2.0",
+     "released": "2013-12",
+     "status": "active",
+     "does": "Adds a text layer to scanned PDFs and offers automatic rotation (via Tesseract OSD), deskew and optional unpaper clean-up before OCR.",
+     "good_at": "One command that wires orientation, deskew and OCR together for whole archives.",
+     "weak_at": "Page-level pre-processing is coarse; no neural dewarping.",
+     "people_say": "Practitioners use it with Tesseract to add a searchable text layer to scanned PDFs, and note that it replaces image-only pages with text layers. Some users look for alternatives that run well on consumer hardware without heavy customization, and one reported good local results with an Apple OCR plugin on macOS 13 or later. A feature request asks for much smaller output files by trading away image quality.",
+     "links": {
+      "repo": "https://github.com/ocrmypdf/OCRmyPDF"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47577356",
+      "https://news.ycombinator.com/item?id=46046731",
+      "https://news.ycombinator.com/item?id=46041979",
+      "https://github.com/ocrmypdf/OCRmyPDF/issues/541"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ScanTailor Advanced",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022-02",
+     "status": "maintained",
+     "does": "Desktop tool for interactive batch post-processing of scans: deskew, margin cropping, dewarping and binarisation.",
+     "good_at": "Human-in-the-loop clean-up of book scans before OCR.",
+     "weak_at": "Manual and not scriptable at scale.",
+     "people_say": "Often recommended as the tool for interactive deskew, unwarping and margin cleanup of book scans, and the maintained fork is the one people name. Some run the Linux build on macOS through Docker and XQuartz, and an open pull request adds a manual and automatic oblique deskew option.",
+     "links": {
+      "repo": "https://github.com/ScanTailor-Advanced/scantailor-advanced"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47565740",
+      "https://news.ycombinator.com/item?id=35507506",
+      "https://news.ycombinator.com/item?id=30810548",
+      "https://github.com/ScanTailor-Advanced/scantailor-advanced/pull/110"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "PaddlePaddle / PaddleOCR (doc_preprocessor)",
+    "mindee/doctr",
+    "OCR-D project",
+    "Hugging Face tags: image-classification + document orientation"
+   ],
+   "gap": "No single open model does skew, dewarp and illumination correction jointly with a clear permissive licence; fine-skew deep models are scarce and most pipelines still lean on classical code."
+  },
+  {
+   "name": "Scholarly PDF and reference parsing",
+   "does": "Turns academic PDFs into structured data: title, authors, sections and, above all, individual parsed references with their fields.",
+   "uses": [
+    "Building citation graphs from PDFs",
+    "Importing a reading library with clean metadata",
+    "Training-data preparation from papers",
+    "Checking reference lists against Crossref"
+   ],
+   "maturity": "mature",
+   "state_of_play": "GROBID is the de facto open tool: a Java service with CRF models by default and optional deep-learning (DeLFT) models for better reference parsing, used in production by large scholarly services. CERMINE, Science Parse and ParsCit are older and mostly stale. AnyStyle (Ruby, CRF) is popular for parsing raw reference strings. Neural PDF-to-markup models (Nougat, Docling, Marker, dots) read papers but do not replace field-level reference parsers. A newcomer, citeparse, tries small local LLMs for reference strings. Open problems include non-English references, books and web sources, and consolidating matches with DOIs.",
+   "entries": [
+    {
+     "name": "GROBID",
+     "org": "Patrice Lopez / kermitt2 community (grobidOrg)",
+     "kind": "library",
+     "params": "CRF models; optional deep-learning models",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2008",
+     "status": "active",
+     "does": "Machine-learning service that extracts header metadata, full text, citations and parsed references from scholarly PDFs into TEI XML, with PDF coordinates, name and date parsing, and funder and licence detection. Defaults to CRF models; DeLFT models add accuracy for references.",
+     "good_at": "Reference extraction and parsing at scale; used by large scholarly services; runs on ordinary CPUs; clients in Python, Java and Node.",
+     "weak_at": "Windows is no longer officially supported; the official Docker image has not worked on Apple Silicon; deep-learning mode needs Python/JEP and ideally a GPU; layout-heavy or scanned PDFs need OCR first.",
+     "people_say": "A maintainer thread says the grobid/grobid image fails on M1/M2 Macs while a separate arm build works, and that the team is short on time for packaging fixes. The README itself calls it production ready.",
+     "links": {
+      "repo": "https://github.com/kermitt2/grobid",
+      "home": "https://github.com/kermitt2/grobid"
+     },
+     "community_links": [
+      "https://github.com/grobidOrg/grobid/issues/1089"
+     ]
+    },
+    {
+     "name": "DeLFT",
+     "org": "kermitt2",
+     "kind": "library",
+     "params": "RNN / transformer sequence labellers",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-04",
+     "status": "active",
+     "does": "Deep-learning framework for text sequence labelling that GROBID can use for its better reference and header models.",
+     "good_at": "Higher-accuracy citation parsing than the CRF defaults according to the GROBID README.",
+     "weak_at": "Heavier install and runtime than CRF; GPU recommended.",
+     "people_say": "Pull requests on the project have mainly added feature-channel and layout feature handling for its sequence labelling models.",
+     "links": {
+      "repo": "https://github.com/kermitt2/delft"
+     },
+     "community_links": [
+      "https://github.com/kermitt2/delft/pull/82"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "biblio-glutton",
+     "org": "kermitt2",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not stated by GitHub",
+     "released": "2017-08",
+     "status": "active",
+     "does": "Bibliographic lookup service that matches parsed references to DOIs and metadata; GROBID uses it to consolidate extracted citations.",
+     "good_at": "Fast local matching against a Crossref/other data dump.",
+     "weak_at": "Needs to ingest and index large bibliographic dumps, so disk use is much larger than the parser itself.",
+     "people_say": "Users building its local database have hit import errors, including an unrecognised field when loading a newer Unpaywall dump and a crash from a missing _id field in the latest Crossref dump. One user found a PDF page whose references failed lookup here but resolved through Crossref.",
+     "links": {
+      "repo": "https://github.com/kermitt2/biblio-glutton"
+     },
+     "community_links": [
+      "https://github.com/kermitt2/biblio-glutton/issues/37",
+      "https://github.com/kermitt2/biblio-glutton/pull/50",
+      "https://github.com/kermitt2/biblio-glutton/issues/121"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CERMINE",
+     "org": "CeON (University of Warsaw)",
+     "kind": "library",
+     "params": "SVM / CRF classifiers",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2013",
+     "status": "stale",
+     "does": "Java system that extracts metadata, full text and parsed references from scientific PDFs.",
+     "good_at": "Self-contained Java tool with a simple web service.",
+     "weak_at": "No commits since 2022; AGPL; accuracy generally behind current GROBID.",
+     "people_say": "Appears in older comparison papers; most new projects pick GROBID.",
+     "links": {
+      "repo": "https://github.com/CeON/CERMINE"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AnyStyle",
+     "org": "Sylvester Keil (inukshuk)",
+     "kind": "library",
+     "params": "CRF models",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-style (GitHub could not detect; check repo)",
+     "released": "2011-08",
+     "status": "maintained",
+     "does": "Ruby gem and web tool that parses raw bibliographic reference strings into fields using CRF models you can retrain with your own examples.",
+     "good_at": "Quick parsing of plain-text reference lists, including humanities styles with footnotes; trainable.",
+     "weak_at": "Works on text, not PDFs; no commits since 2025-05.",
+     "people_say": "Reported to work well on endnote-style citations but to miss footnote citations, and one user asked whether anyone was training it on footnote examples.",
+     "links": {
+      "repo": "https://github.com/inukshuk/anystyle"
+     },
+     "community_links": [
+      "https://github.com/inukshuk/anystyle/issues/129"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Science Parse",
+     "org": "Allen Institute for AI",
+     "kind": "library",
+     "params": "CRF + heuristics",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015-08",
+     "status": "superseded",
+     "does": "Parses scientific PDFs into title, authors, sections and references; the AI2 team later moved on to other tooling.",
+     "good_at": "Historical dataset building (Semantic Scholar corpus).",
+     "weak_at": "Last pushed in 2024 and widely regarded as superseded by GROBID.",
+     "people_say": "No current practitioner threads; cited mostly in older work.",
+     "links": {
+      "repo": "https://github.com/allenai/science-parse"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ParsCit",
+     "org": "National University of Singapore (knmnyn)",
+     "kind": "library",
+     "params": "CRF",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "2010-07",
+     "status": "stale",
+     "does": "CRF-based reference-string parser and citation-context locator in Perl.",
+     "good_at": "Lightweight and simple for plain-text reference strings.",
+     "weak_at": "Dormant since about 2020; accuracy behind newer neural parsers.",
+     "people_say": "Mentioned in older comparisons only.",
+     "links": {
+      "repo": "https://github.com/knmnyn/ParsCit"
+     },
+     "community_links": []
+    },
+    {
+     "name": "refextract (INSPIRE)",
+     "org": "INSPIRE-HEP / CERN",
+     "kind": "library",
+     "params": "rule-based",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2016-01",
+     "status": "maintained",
+     "does": "Extracts and normalises bibliographic references from (mainly high-energy-physics) articles using rules and journal-title knowledge bases.",
+     "good_at": "Physics citations with journal abbreviations.",
+     "weak_at": "Tuned to HEP conventions; GPL.",
+     "people_say": "Users report install and import trouble, including an import failure under both Python 2 and Python 3 after a pip install. Recent contributions refactor knowledge-base file handling and add texkey extraction from PDFs.",
+     "links": {
+      "repo": "https://github.com/inspirehep/refextract"
+     },
+     "community_links": [
+      "https://github.com/inspirehep/refextract/issues/57",
+      "https://github.com/inspirehep/refextract/pull/27",
+      "https://github.com/inspirehep/refextract/pull/18"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "scipdf_parser",
+     "org": "Titipat Achakulvisut",
+     "kind": "library",
+     "params": "n/a (wraps GROBID)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-07",
+     "status": "stale",
+     "does": "Python wrapper that calls a GROBID server and returns parsed content and figures as Python dictionaries.",
+     "good_at": "Quick access to GROBID output from Python.",
+     "weak_at": "Needs a GROBID server running; not updated since 2024-03.",
+     "people_say": "A convenience wrapper; the official GROBID Python client is the usual alternative.",
+     "links": {
+      "repo": "https://github.com/titipata/scipdf_parser"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Nougat",
+     "org": "Meta AI",
+     "kind": "neural-model",
+     "params": "about 0.35B (base)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "code MIT; weights CC-BY-NC (non-commercial)",
+     "released": "2023-06",
+     "status": "stale",
+     "does": "Vision-transformer model that converts academic page images to Markdown with LaTeX, without a separate OCR step.",
+     "good_at": "Equations and tables in arXiv-style papers.",
+     "weak_at": "Repeats and hallucinates on pages unlike its training set; not a field-level reference parser; weights are non-commercial; no commits since 2025-02.",
+     "people_say": "Was the first neural paper-to-Markdown tool; most users have since moved to Marker, Docling or newer VLM parsers.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/nougat"
+     },
+     "community_links": []
+    },
+    {
+     "name": "citeparse",
+     "org": "community (un-seen)",
+     "kind": "neural-model",
+     "params": "small local model (not stated)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Converts reference strings to CSL-JSON or BibTeX with a small local model and includes a checker for fake or hallucinated references.",
+     "good_at": "Explicitly aimed at checking for invented citations as well as parsing.",
+     "weak_at": "One-star, month-old repo; unproven.",
+     "people_say": "No community discussion yet.",
+     "links": {
+      "repo": "https://github.com/un-seen/citeparse"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "kermitt2 / grobidOrg on GitHub",
+    "OpenAlex and Crossref developer lists",
+    "Zotero forums (reference parsing)",
+    "Hugging Face: scholarly PDF models"
+   ],
+   "gap": "No open, small neural reference parser clearly beats GROBID's DeLFT models across languages and styles; Japanese, humanities and book-style citations are thin."
+  },
+  {
+   "name": "Barcode, QR code and machine-readable-zone reading",
+   "does": "Finds and decodes 1D/2D barcodes, QR codes and the machine-readable zone on passports and ID cards from an image.",
+   "uses": [
+    "Scanning shipping and retail labels",
+    "Reading Data Matrix on parts",
+    "Extracting MRZ data from passport photos",
+    "Splitting scanned batches by separator QR codes"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Decoding is a classical-algorithm space: zxing-cpp is the actively developed open choice with bindings for Python, Rust, Go, .NET, Android, iOS and WebAssembly, while ZBar remains common on Linux and in older Python code. OpenCV has built-in QR detectors and a CNN-assisted WeChat QR module in opencv_contrib. Deep learning mainly helps find hard-to-locate codes (YOLO barcode detectors, classical localisers like BarBeR). MRZ reading is OCR on a standardised font: PassportEye wraps Tesseract, fastmrz is a lightweight alternative and mobile SDKs exist for scanning. Damaged, tiny or blurred codes remain the hard cases.",
+   "entries": [
+    {
+     "name": "zxing-cpp",
+     "org": "community (zxing-cpp)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2016",
+     "status": "active",
+     "does": "C++ port of ZXing that reads and writes many 1D and 2D formats (QR including Micro and rMQR, Data Matrix, Aztec, PDF417, Code 128/39/93, EAN/UPC, DataBar, Codabar, ITF, partial MaxiCode). Wrappers cover Python, Rust, Go, .NET, Kotlin, Android, iOS and WebAssembly.",
+     "good_at": "Broad format coverage, no third-party dependencies, fast, packaged in vcpkg, Conan, Homebrew and Linux distributions.",
+     "weak_at": "MaxiCode only partly supported; some formats are write-only or read-only; heavy damage still defeats it.",
+     "people_say": "The project's own issue tracker shows active API redesign work (the writer API discussion) and heavy Qt usage; maintainers respond quickly.",
+     "links": {
+      "repo": "https://github.com/zxing-cpp/zxing-cpp"
+     },
+     "community_links": [
+      "https://github.com/zxing-cpp/zxing-cpp/issues/128",
+      "https://github.com/zxing-cpp/zxing-cpp/issues/883"
+     ]
+    },
+    {
+     "name": "ZXing (Java)",
+     "org": "ZXing authors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2007",
+     "status": "maintained",
+     "does": "The original Java barcode library behind a large share of Android scanners.",
+     "good_at": "Universal support and documentation.",
+     "weak_at": "The C++ port has newer formats and speed improvements.",
+     "people_say": "Practitioners recall the Android Barcode Reader app built on ZXing working reliably, while early iPhone apps built on ZXing only read QR codes and lacked EAN/UPC support.",
+     "links": {
+      "repo": "https://github.com/zxing/zxing"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=866905",
+      "https://news.ycombinator.com/item?id=866965",
+      "https://news.ycombinator.com/item?id=926070"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ZBar",
+     "org": "community (mchehab maintained fork)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "LGPL-2.1",
+     "released": "2007",
+     "status": "maintained",
+     "does": "C barcode reader for images, video and webcams with bindings and a command-line tool, with an active fork after the original project went quiet.",
+     "good_at": "Fast on clean 1D barcodes and QR; widely packaged by Linux distributions.",
+     "weak_at": "Fewer 2D formats than zxing-cpp (no Aztec or Data Matrix); LGPL.",
+     "people_say": "Maintainer threads concern Debian packaging and distribution, reflecting its role as a system library; the original ZBar repo has been dormant since 2024.",
+     "links": {
+      "repo": "https://github.com/mchehab/zbar"
+     },
+     "community_links": [
+      "https://github.com/mchehab/zbar/issues/15",
+      "https://github.com/mchehab/zbar/issues/79"
+     ]
+    },
+    {
+     "name": "pyzbar",
+     "org": "Natural History Museum",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2016-11",
+     "status": "stale",
+     "does": "ctypes Python wrapper around ZBar for reading 1D barcodes and QR codes.",
+     "good_at": "Simplest Python route to ZBar.",
+     "weak_at": "No release since 2023; installation needs the system ZBar library.",
+     "people_say": "Ubiquitous in tutorials; many projects now suggest zxing-cpp's Python module.",
+     "links": {
+      "repo": "https://github.com/NaturalHistoryMuseum/pyzbar"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenCV QRCodeDetector and WeChat QR module",
+     "org": "OpenCV / Tencent WeChat",
+     "kind": "library",
+     "params": "small CNN (WeChat module)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "active",
+     "does": "OpenCV ships a built-in QR detector/decoder; the wechat_qrcode module in opencv_contrib adds a CNN-assisted detector with super-resolution for small or blurry codes.",
+     "good_at": "Already in the OpenCV install most vision projects have; WeChat module handles small codes better than the plain detector.",
+     "weak_at": "QR only (no 1D barcodes); the built-in detector is less robust than ZXing/WeChat on poor images.",
+     "people_say": "Common recommendation when QR must be read inside an OpenCV pipeline, with ZXing as the next step when it fails.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv_contrib"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "zxing-js",
+     "org": "zxing-js community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-12",
+     "status": "maintained",
+     "does": "TypeScript/JavaScript port of ZXing for in-browser and Node barcode scanning.",
+     "good_at": "No server needed; used under several web scanner libraries.",
+     "weak_at": "Slower and less sensitive than the C++ build compiled to WebAssembly.",
+     "people_say": "Users say it decodes QR and Code 128 well in the browser, but scanning depends heavily on camera resolution and needs a high-resolution capture for PDF417. One team found it needed perfectly sized, flat, glare-free codes and moved to a paid SDK. Open issues ask for PDF417 support, and a pull request adds Aztec 2D.",
+     "links": {
+      "repo": "https://github.com/zxing-js/library"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=38915158",
+      "https://news.ycombinator.com/item?id=30621488",
+      "https://news.ycombinator.com/item?id=30623002",
+      "https://github.com/zxing-js/library/issues/59",
+      "https://github.com/zxing-js/library/pull/294"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "rxing",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-08",
+     "status": "active",
+     "does": "Rust port of ZXing for reading and writing barcodes.",
+     "good_at": "Memory-safe native library for Rust and WebAssembly builds.",
+     "weak_at": "Smaller community than zxing-cpp.",
+     "people_say": "Preferred by Rust developers who want to avoid C++ dependencies.",
+     "links": {
+      "repo": "https://github.com/rxing-core/rxing"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "zbar-wasm",
+     "org": "undecaf",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "LGPL-2.1",
+     "released": "2021-12",
+     "status": "stale",
+     "does": "WebAssembly build of ZBar for in-browser scanning.",
+     "good_at": "Fast browser decoding of 1D barcodes and QR.",
+     "weak_at": "No release since mid-2024.",
+     "people_say": "Used as an alternative to zxing-js where speed matters.",
+     "links": {
+      "repo": "https://github.com/undecaf/zbar-wasm"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Quagga2",
+     "org": "Eric Blade and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2015-09",
+     "status": "active",
+     "does": "JavaScript/TypeScript barcode scanner for browsers that locates and decodes 1D barcodes from a live camera or images.",
+     "good_at": "Live webcam scanning of 1D codes in a web page.",
+     "weak_at": "1D formats only; accuracy depends heavily on camera quality.",
+     "people_say": "Early commenters described QuaggaJS as the step that locates barcodes, which ZXing does not do, and one suggested pairing it with a hand-made ZXing-style decoder. A contributor added a Pharmacode reader in a pull request.",
+     "links": {
+      "repo": "https://github.com/ericblade/quagga2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=8660014",
+      "https://github.com/ericblade/quagga2/pull/636"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "html5-qrcode",
+     "org": "Minhaz (mebjas)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015-10",
+     "status": "maintained",
+     "does": "Cross-platform HTML5 QR and barcode scanning widget with camera UI.",
+     "good_at": "Drop-in scanner UI for web apps.",
+     "weak_at": "Depends on browser camera support; decoding quality limited by the underlying engine.",
+     "people_say": "One developer used it to build a phone browser scanner, and it is named as a free open-source option that wraps a JavaScript port of ZXing. Reported problems include a console error loop of 'No MultiFormat Readers' messages on desktop Chrome, and a request to translate its UI strings.",
+     "links": {
+      "repo": "https://github.com/mebjas/html5-qrcode"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43625802",
+      "https://news.ycombinator.com/item?id=28462294",
+      "https://github.com/mebjas/html5-qrcode/issues/202",
+      "https://github.com/mebjas/html5-qrcode/issues/132"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "YOLOv8s barcode detector (Piero2411)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "11M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "YOLOv8-small object detector that locates barcodes in images so a decoder (ZBar, ZXing) can be run on the crop.",
+     "good_at": "Finding small or off-centre barcodes in cluttered photos; the most downloaded barcode detector on the Hub.",
+     "weak_at": "Localises only; AGPL licence from Ultralytics.",
+     "people_say": "Typical pipeline pairs a YOLO barcode detector with pyzbar or zxing, as in several GitHub demos.",
+     "links": {
+      "hf": "https://huggingface.co/Piero2411/YOLOV8s-Barcode-Detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BarBeR",
+     "org": "Henvezz95 (University research)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2023-07",
+     "status": "maintained",
+     "does": "Collection of 1D and 2D barcode localisation algorithms (classical and learned) with a benchmark dataset, to find where a code is before decoding.",
+     "good_at": "Compares many localisation methods in one codebase.",
+     "weak_at": "Research code; AGPL.",
+     "people_say": "The benchmark dataset link was reported dead, and a user asked for an updated location.",
+     "links": {
+      "repo": "https://github.com/Henvezz95/BarBeR"
+     },
+     "community_links": [
+      "https://github.com/Henvezz95/BarBeR/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PassportEye",
+     "org": "Konstantin Tretyakov",
+     "kind": "library",
+     "params": "classical image processing plus Tesseract",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2016",
+     "status": "maintained",
+     "does": "Python package that locates the MRZ on a passport, visa or ID image, OCRs it with Tesseract and validates the check digits.",
+     "good_at": "Finds the MRZ anywhere on the page without a template; easy to run from the command line.",
+     "weak_at": "Slow (the README says 10 seconds or more for some documents); about 80% success on clearly visible MRZs in the author's tests; fails when the MRZ sits right next to other printed content.",
+     "people_say": "Users found that adding the OCRB Tesseract language file gave a noticeable accuracy boost though it hallucinated filler characters; another thread shows MRZs too close to the card border breaking detection and the maintainer lacking resources to fix it. Install problems with scientific Python dependencies are a recurring theme.",
+     "links": {
+      "repo": "https://github.com/konstantint/PassportEye"
+     },
+     "community_links": [
+      "https://github.com/konstantint/PassportEye/issues/11",
+      "https://github.com/konstantint/PassportEye/issues/63"
+     ]
+    },
+    {
+     "name": "fastmrz",
+     "org": "Sivakumar Mahalingam",
+     "kind": "library",
+     "params": "small segmentation model plus OCR",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "Extracts the MRZ from passport or ID document images using a lightweight detector and OCR, aimed at speed.",
+     "good_at": "Lighter and faster alternative to PassportEye.",
+     "weak_at": "Small project with limited public testing.",
+     "people_say": "A user reports it works well on passports but fails on ID cards, returning a no-MRZ-detected error.",
+     "links": {
+      "repo": "https://github.com/sivakumar-mahalingam/fastmrz"
+     },
+     "community_links": [
+      "https://github.com/sivakumar-mahalingam/fastmrz/issues/6"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "mrz (Arg0s1080)",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2020",
+     "status": "stale",
+     "does": "Python library that generates and validates machine readable zones for travel documents (TD1, TD2, TD3, MRVA/B) and checks check digits.",
+     "good_at": "Validating OCR output from any MRZ reader before trusting it.",
+     "weak_at": "Does not read images; GPL.",
+     "people_say": "Used as the validation step after OCR.",
+     "links": {
+      "repo": "https://github.com/Arg0s1080/mrz"
+     },
+     "community_links": []
+    },
+    {
+     "name": "QKMRZScanner",
+     "org": "Matej Dorcak (Mattijah)",
+     "kind": "library",
+     "params": "Vision + Tesseract",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "maintained",
+     "does": "iOS library for live camera scanning of MRZ on passports, IDs and visas.",
+     "good_at": "On-device camera scanning with a ready-made UI.",
+     "weak_at": "iOS only.",
+     "people_say": "Users praise its live accuracy but report it is slow to recognise. Reported problems include a SwiftUI crash, a Tesseract LSTM load error, an archive failure against the libtesseract minimum OS version in Xcode 15.3, and memory growing during continuous scanning.",
+     "links": {
+      "repo": "https://github.com/Mattijah/QKMRZScanner"
+     },
+     "community_links": [
+      "https://github.com/Mattijah/QKMRZScanner/issues/2",
+      "https://github.com/Mattijah/QKMRZScanner/issues/10",
+      "https://github.com/Mattijah/QKMRZScanner/issues/9",
+      "https://github.com/Mattijah/QKMRZScanner/issues/35",
+      "https://github.com/Mattijah/QKMRZScanner/issues/8"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "zxing-cpp releases",
+    "opencv_contrib wechat_qrcode",
+    "ICAO MRZ document 9303 implementations",
+    "r/computervision barcode threads"
+   ],
+   "gap": "No strong open neural decoder for damaged or tiny barcodes; open MRZ readers are Tesseract-based and lag modern OCR VLMs on messy photos."
+  },
+  {
+   "name": "Document and page-type classification",
+   "does": "Labels a page or figure by type (invoice, letter, form, memo; or bar chart, logo, signature) from its image or text.",
+   "uses": [
+    "Routing scanned mail to the right extraction pipeline",
+    "Filtering figures before chart extraction",
+    "Splitting a mixed batch of PDFs",
+    "Choosing the right OCR or parser per page"
+   ],
+   "maturity": "mature",
+   "state_of_play": "RVL-CDIP (16 document classes) remains the classic benchmark and DiT and Donut checkpoints fine-tuned on it are the usual downloads. For figures inside documents, Docling's EfficientNet-based DocumentFigureClassifier now has 26 classes including chart types, logos, signatures and barcodes. Practical pipelines often skip image classifiers and use OCR text with TF-IDF and a linear model, or a small VLM with a prompt. RVL-CDIP classes are old US tobacco-litigation documents, so real business documents usually need custom fine-tuning.",
+   "entries": [
+    {
+     "name": "DocumentFigureClassifier-v2.5 (Docling)",
+     "org": "Docling project (IBM Research)",
+     "kind": "neural-model",
+     "params": "4M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-03",
+     "status": "active",
+     "does": "EfficientNet-B0 classifier for figures in documents with 26 classes including logo, photograph, icon, table, bar/pie/line chart, signature, QR code, bar code and chemistry structure.",
+     "good_at": "Tiny and fast; lets Docling decide which figures deserve chart extraction or captioning; ONNX available.",
+     "weak_at": "Macro F1 on the card shows rarer classes are still weak; trained on a subset of FinePDFs.",
+     "people_say": "Downloaded about 100,000 times in a month because Docling fetches it automatically; the card shows clear gains over v2.0.",
+     "links": {
+      "hf": "https://huggingface.co/docling-project/DocumentFigureClassifier-v2.5",
+      "repo": "https://github.com/docling-project/docling-ibm-models"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DocumentFigureClassifier (v2.0)",
+     "org": "Docling project (IBM Research)",
+     "kind": "neural-model",
+     "params": "4M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-01",
+     "status": "superseded",
+     "does": "Previous version of the Docling figure classifier.",
+     "good_at": "Same lightweight design.",
+     "weak_at": "Lower accuracy than v2.5 per the newer card.",
+     "people_say": "Older Docling installs still pull this version.",
+     "links": {
+      "hf": "https://huggingface.co/ds4sd/DocumentFigureClassifier"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DiT-base fine-tuned on RVL-CDIP",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "86M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "Document Image Transformer, a BEiT-style self-supervised model pretrained on millions of document images, fine-tuned to classify the 16 RVL-CDIP page types.",
+     "good_at": "Image-only classification with no OCR; a standard starting point for fine-tuning to your own document types.",
+     "weak_at": "RVL-CDIP categories are dated and US-centred; large variant is heavier.",
+     "people_say": "Its Hub page shows tens of thousands of monthly downloads and many community fine-tunes for custom classes.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/dit-base-finetuned-rvlcdip",
+      "repo": "https://github.com/microsoft/unilm"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DiT-large fine-tuned on RVL-CDIP",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "304M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "Large DiT variant fine-tuned on RVL-CDIP page types.",
+     "good_at": "Higher capacity than the base model for fine-grained page types.",
+     "weak_at": "Slower; fewer downloads suggests most people choose the base model.",
+     "people_say": "Little separate discussion.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/dit-large-finetuned-rvlcdip",
+      "repo": "https://github.com/microsoft/unilm"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Donut fine-tuned on RVL-CDIP",
+     "org": "NAVER CLOVA",
+     "kind": "neural-model",
+     "params": "about 0.2B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-07",
+     "status": "stale",
+     "does": "OCR-free encoder-decoder that reads the page image and generates the class name; also the base model for Donut document parsing.",
+     "good_at": "Single model that can be reused for classification and key-information extraction.",
+     "weak_at": "Slower than an image classifier; superseded by newer VLM-based approaches.",
+     "people_say": "Common tutorial example for OCR-free document understanding.",
+     "links": {
+      "hf": "https://huggingface.co/naver-clova-ix/donut-base-finetuned-rvlcdip"
+     },
+     "community_links": []
+    },
+    {
+     "name": "chart-recognizer",
+     "org": "Stephan Akkerman",
+     "kind": "neural-model",
+     "params": "4M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "Small image classifier that tells chart types apart from other images.",
+     "good_at": "Quick filter in front of chart-to-table extraction.",
+     "weak_at": "Limited classes; narrow training data.",
+     "people_say": "Few downloads and no discussions; the Docling classifier covers similar ground.",
+     "links": {
+      "hf": "https://huggingface.co/StephanAkkerman/chart-recognizer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "adaptive-classifier document-type",
+     "org": "adaptive-classifier project",
+     "kind": "neural-model",
+     "params": "0.9M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Tiny text-classification head that guesses a document type from its text and can keep learning from new examples.",
+     "good_at": "Runs anywhere and adapts online to new labels.",
+     "weak_at": "Text only; very small training set behind it.",
+     "people_say": "Low usage so far.",
+     "links": {
+      "hf": "https://huggingface.co/adaptive-classifier/document-type"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OCR text + TF-IDF + linear classifier",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "BSD (scikit-learn)",
+     "released": "classic",
+     "status": "maintained",
+     "does": "OCR the page, turn the text into TF-IDF features and train logistic regression or a linear SVM; add simple layout features if needed.",
+     "good_at": "Strong, cheap baseline for text-heavy business documents; trains in seconds on a few hundred labelled pages.",
+     "weak_at": "Cannot distinguish pages that differ only in layout, or pages with poor OCR.",
+     "people_say": "One practitioner found TF-IDF with Naive Bayes fast to train but less accurate than word-vector CNN models on a large many-class text task. The comparison concerns text classification in general rather than OCR page classification specifically.",
+     "links": {
+      "home": "https://github.com/microsoft/unilm"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=16501760"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "docling-project on the Hub",
+    "microsoft/unilm (DiT, LayoutLM family)",
+    "Hugging Face tag: document-image-classification"
+   ],
+   "gap": "No open model covers modern business document types (contracts, utility bills, bank statements, IDs) out of the box; people fine-tune on private data."
+  },
+  {
+   "name": "OCR quality estimation and post-correction",
+   "does": "Scores how trustworthy OCR text is and, where needed, repairs recognition errors with language models or dictionaries.",
+   "uses": [
+    "Deciding which pages to re-OCR",
+    "Cleaning historical newspaper text for search",
+    "Filtering noisy PDF text out of training corpora",
+    "Fixing Tesseract output with a small language model"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Quality estimation is split between classical signals (Tesseract word confidence, dictionary and unigram hit rates as in the Impresso Bloom-filter assessor) and small classifiers such as the BERT-tiny OCR-quality models and FineWeb's FinePDFs OCR-quality classifier. Post-correction has gone from toolkits like OCHRE, PICCL/TICCL and sbb_ocr_postcorrection to fine-tuned seq2seq models (ByT5, T5) per language and a few LLM fine-tunes. A recurring concern is that a language model can fluently rewrite text that was correct, so correction models are usually validated against ground truth with tools like ocreval or dinglehopper. Modern VLM OCR has reduced the need for correction on clean prints but not for historic material.",
+   "entries": [
+    {
+     "name": "impresso OCR quality assessor (unigram)",
+     "org": "Impresso project (UZH)",
+     "kind": "classical-method",
+     "params": "Bloom filters of known words",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Scores OCR text for French and German by the share of words found in Bloom filters of known unigrams; a lighter pipeline version is on the Hub.",
+     "good_at": "Fast and CPU-only; good for filtering historical newspaper segments.",
+     "weak_at": "Only French and German; the card warns scores are approximate and best at line or segment level; Bloom filters allow false positives.",
+     "people_say": "Used in the Impresso historical newspaper pipeline; low download count outside that project.",
+     "links": {
+      "hf": "https://huggingface.co/impresso-project/ocr-quality-assessor-unigram-light"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OCR-quality classifiers (pszemraj)",
+     "org": "community (Peter Szemraj)",
+     "kind": "neural-model",
+     "params": "4.8M (bert-L-4) up to MiniLM size",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "Tiny BERT-family text classifiers trained to flag noisy OCR text, for cleaning scraped PDF corpora.",
+     "good_at": "Very cheap per-chunk filter that runs on CPU at high throughput.",
+     "weak_at": "English-oriented; trained on a specific noisy-text dataset.",
+     "people_say": "Low download counts; mostly used by dataset builders.",
+     "links": {
+      "hf": "https://huggingface.co/pszemraj/bert-L-4_H-128_A-2-OCR-quality"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FinePDFs OCR quality classifier (English)",
+     "org": "Hugging Face FineWeb team",
+     "kind": "neural-model",
+     "params": "0.4B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Classifier used to decide whether PDF-extracted English text is clean enough to keep when building the FinePDFs corpus.",
+     "good_at": "Large-scale filtering of PDF-derived text.",
+     "weak_at": "English only; tuned to the FinePDFs pipeline.",
+     "people_say": "Little discussion outside dataset-building circles.",
+     "links": {
+      "hf": "https://huggingface.co/HuggingFaceFW/finepdfs_ocr_quality_classifier_eng_Latn"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Tesseract word confidence and hOCR scores",
+     "org": "Tesseract OCR community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2006",
+     "status": "maintained",
+     "does": "Tesseract reports per-word confidence in TSV and hOCR output; averages of these are used as a cheap OCR quality signal.",
+     "good_at": "Free signal already produced by the engine.",
+     "weak_at": "Confidence is often overconfident on wrong words and varies across engines.",
+     "people_say": "Standard first filter before sending pages to a stronger OCR or a person.",
+     "links": {
+      "repo": "https://github.com/tesseract-ocr/tesseract"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "KBLab swedish-ocr-correction",
+     "org": "KBLab (National Library of Sweden)",
+     "kind": "neural-model",
+     "params": "0.3B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "T5-based model trained on Swedish newspaper OCR from 1818 to 2018 that corrects Abbyy and Tesseract output.",
+     "good_at": "Cuts character and word error on Swedish newspaper OCR per the card; small enough for CPU or a modest GPU.",
+     "weak_at": "Only Swedish newspapers; accuracy on other documents is not reported.",
+     "people_say": "Reported as improving over the earlier community version after longer training; a clear example of per-language correction models.",
+     "links": {
+      "hf": "https://huggingface.co/KBLab/swedish-ocr-correction"
+     },
+     "community_links": []
+    },
+    {
+     "name": "swedish-ocr-correction (viklofg)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "about 0.3B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not stated on card",
+     "released": "2023-12",
+     "status": "superseded",
+     "does": "Earlier Swedish OCR correction T5 that KBLab's model updates.",
+     "good_at": "Established the approach.",
+     "weak_at": "Replaced by the KBLab version.",
+     "people_say": "Referenced by KBLab as the predecessor.",
+     "links": {
+      "hf": "https://huggingface.co/viklofg/swedish-ocr-correction"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ByT5 OCR correction models (English, Dutch)",
+     "org": "community (yelpfeast, ml6team)",
+     "kind": "neural-model",
+     "params": "ByT5-base (about 0.6B)",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not stated on cards",
+     "released": "2022",
+     "status": "stale",
+     "does": "Byte-level T5 fine-tunes that map noisy OCR text to corrected text for English and Dutch.",
+     "good_at": "Byte-level input avoids vocabulary issues with garbled words.",
+     "weak_at": "Slow for long text; no licence stated; little validation outside the authors' data.",
+     "people_say": "Typical tutorial-level community models with a few hundred downloads.",
+     "links": {
+      "hf": "https://huggingface.co/ml6team/byt5-base-dutch-ocr-correction"
+     },
+     "community_links": []
+    },
+    {
+     "name": "llama-3.1-8b-ocr-correction",
+     "org": "community (pbevan11)",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Llama 3.1 community licence",
+     "released": "2024-07",
+     "status": "stale",
+     "does": "Llama-3.1-8B fine-tuned for OCR post-correction; fits in about 5-6 GB when quantized.",
+     "good_at": "Handles context-dependent fixes better than small seq2seq models.",
+     "weak_at": "Can rewrite correct text; heavy compared with T5; custom licence.",
+     "people_say": "Few downloads; little evidence of validation beyond the author's samples.",
+     "links": {
+      "hf": "https://huggingface.co/pbevan11/llama-3.1-8b-ocr-correction"
+     },
+     "community_links": []
+    },
+    {
+     "name": "arabic-ocr-post-correction-0.5b",
+     "org": "community (Sheeda)",
+     "kind": "neural-model",
+     "params": "0.5B",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Small causal language model fine-tuned to fix Arabic OCR errors.",
+     "good_at": "Fills a language gap with a model small enough for CPU.",
+     "weak_at": "New with unknown validation.",
+     "people_say": "No community feedback found.",
+     "links": {
+      "hf": "https://huggingface.co/Sheeda/arabic-ocr-post-correction-0.5b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OCHRE",
+     "org": "KB Netherlands research (KBNLresearch)",
+     "kind": "library",
+     "params": "LSTM seq2seq",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "stale",
+     "does": "Toolbox for training OCR post-correction models with character-level neural networks.",
+     "good_at": "Documented workflow from the National Library of the Netherlands.",
+     "weak_at": "Last updated 2019; TensorFlow-1-era code.",
+     "people_say": "Cited in the post-correction literature; little current use.",
+     "links": {
+      "repo": "https://github.com/KBNLresearch/ochre"
+     },
+     "community_links": []
+    },
+    {
+     "name": "sbb_ocr_postcorrection",
+     "org": "Staatsbibliothek zu Berlin (qurator-spk)",
+     "kind": "neural-model",
+     "params": "seq2seq",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "stale",
+     "does": "Two-step approach to OCR post-correction (error detection then correction) for German historical texts.",
+     "good_at": "Fits into the OCR-D workflow.",
+     "weak_at": "Not updated since 2024; German only.",
+     "people_say": "No community threads found.",
+     "links": {
+      "repo": "https://github.com/qurator-spk/sbb_ocr_postcorrection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PICCL / TICCL",
+     "org": "Language Machines (Radboud University / KNAW)",
+     "kind": "tool-app",
+     "params": "dictionary and edit-distance statistics",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-style (repo shows other)",
+     "released": "2013",
+     "status": "stale",
+     "does": "Workflow for corpus building: OCR, then correction using lexicon and corpus-driven variant detection (TICCL), then normalisation.",
+     "good_at": "Statistical correction without neural nets; strong for Dutch historical text.",
+     "weak_at": "Complicated installation; last pushed in 2022.",
+     "people_say": "A reference approach in Dutch digital humanities.",
+     "links": {
+      "repo": "https://github.com/LanguageMachines/PICCL"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ocr-post-correction (Rijhwani et al.)",
+     "org": "Carnegie Mellon University",
+     "kind": "neural-model",
+     "params": "seq2seq with attention",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "not clearly stated",
+     "released": "2020",
+     "status": "stale",
+     "does": "Post-correction toolkit for endangered-language documents using multi-source transfer from the high-resource translation.",
+     "good_at": "Works with very little in-language training data.",
+     "weak_at": "Research code from 2020; last pushed 2024-03.",
+     "people_say": "Frequently cited for low-resource OCR post-correction.",
+     "links": {
+      "repo": "https://github.com/shrutirij/ocr-post-correction"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ocreval (ISRI tools) and dinglehopper",
+     "org": "ISRI / UNLV update by Eddie Antonio Santos; OCR-D",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015 / 2018",
+     "status": "maintained",
+     "does": "Evaluation tools that measure character and word errors between OCR output and ground truth, used to check whether post-correction actually helped.",
+     "good_at": "Quantifying whether a correction model improves or damages text.",
+     "weak_at": "Need ground truth; they do not correct anything.",
+     "people_say": "Users report that ocreval's accuracy and wordacc tools fail with 'text stream is too long' on large files, such as documents over 20,000 words or Devanagari text, and one hit a segfault in its binary search. Others ask how to report accuracy for specific letters like ä, ö and å, or how to run the tools on UTF-8 input.",
+     "links": {
+      "repo": "https://github.com/eddieantonio/ocreval",
+      "home": "https://github.com/OCR-D/dinglehopper"
+     },
+     "community_links": [
+      "https://github.com/eddieantonio/ocreval/issues/28",
+      "https://github.com/eddieantonio/ocreval/issues/22",
+      "https://github.com/eddieantonio/ocreval/issues/10",
+      "https://github.com/eddieantonio/ocreval/issues/14",
+      "https://github.com/eddieantonio/ocreval/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "Impresso project (impresso-project on the Hub)",
+    "KBLab",
+    "OCR-D project",
+    "ICDAR competition on post-OCR text correction"
+   ],
+   "gap": "No general multilingual open post-correction model with trustworthy validation; LLM-based clean-up risks silent rewriting and is rarely evaluated on held-out ground truth."
+  },
+  {
+   "name": "Marks, signatures, stamps and checkbox detection",
+   "does": "Finds and classifies non-text marks on documents: handwritten signatures, stamps and seals, and ticked checkboxes or form fields.",
+   "uses": [
+    "Verifying a contract page is signed",
+    "Reading ticked boxes on paper forms",
+    "Auto-creating fillable PDF fields",
+    "Flagging stamped or sealed pages"
+   ],
+   "maturity": "early",
+   "state_of_play": "This is a thin area with mostly small community fine-tunes of general detectors (YOLOS, YOLOv8, RT-DETR) rather than curated models. The notable dataset-backed effort is CommonForms, which released FFDNet models that detect text boxes, checkboxes and signature fields on PDF pages. Licensing is often entangled with Ultralytics' AGPL. Checkbox state (ticked or empty) is usually handled with classical OpenCV contour analysis or a small crop classifier. Stamp and seal detection is mostly regional (Vietnamese and Chinese seals) and unmaintained.",
+   "entries": [
+    {
+     "name": "FFDNet-L and FFDNet-S (CommonForms)",
+     "org": "Joe Barrow (jbarrow)",
+     "kind": "neural-model",
+     "params": "25M (L)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not stated on model cards (weights licence unresolved in GitHub issue; code Apache)",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Object detectors trained on the CommonForms dataset to find text fields, choice buttons (checkboxes) and signature fields on page images, packaged as a CLI that turns a flat PDF into a fillable PDF.",
+     "good_at": "Form-field detection on CPU with a pip-installable CLI; the card reports signature fields as the best class.",
+     "weak_at": "Dependency footprint is large; a GitHub issue shows signature fields sometimes returned as text boxes; the weights licence was still being sorted out, with the author planning Apache-licensed DETR models.",
+     "people_say": "An issue thread asks about licensing because the models derive from YOLO, and another reports signature detection failing on the repo's own test PDF until a community fallback patch was merged.",
+     "links": {
+      "hf": "https://huggingface.co/jbarrow/FFDNet-L",
+      "repo": "https://github.com/jbarrow/commonforms",
+      "paper": "https://arxiv.org/abs/2509.16506"
+     },
+     "community_links": [
+      "https://github.com/jbarrow/commonforms/issues/9",
+      "https://github.com/jbarrow/commonforms/issues/33"
+     ]
+    },
+    {
+     "name": "yolos-tiny-signature-detection",
+     "org": "community (mdefrance)",
+     "kind": "neural-model",
+     "params": "6.5M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Tiny YOLOS object detector for handwritten signatures on document images; small and base versions and an ONNX conversion exist.",
+     "good_at": "Permissive licence, very small, browser-capable through ONNX.",
+     "weak_at": "Trained on public signature datasets only; accuracy on messy scans unknown.",
+     "people_say": "Most downloaded signature detector on the Hub, which suggests it is a common starting point.",
+     "links": {
+      "hf": "https://huggingface.co/mdefrance/yolos-tiny-signature-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "yolos-base-signature-detection",
+     "org": "community (mdefrance)",
+     "kind": "neural-model",
+     "params": "128M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Larger YOLOS signature detector in the same family.",
+     "good_at": "More capacity than the tiny version; ONNX community conversion available.",
+     "weak_at": "Slower; same limited training data.",
+     "people_say": "Less used than the tiny variant.",
+     "links": {
+      "hf": "https://huggingface.co/mdefrance/yolos-base-signature-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "yolov8s-signature-detector",
+     "org": "Tech4Humans",
+     "kind": "neural-model",
+     "params": "about 11M (YOLOv8s)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "weights AGPL-3.0 (gated download); code Apache-2.0",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "YOLOv8-small fine-tuned on a merge of Tobacco800 and another public set to detect handwritten signatures, with PyTorch, ONNX and TensorRT exports.",
+     "good_at": "Fast on CPU (the card reports about 170 ms per image on ONNX CPU) and documented training pipeline.",
+     "weak_at": "Trained on only about 2,800 images from two sources; AGPL weights; access is gated.",
+     "people_say": "The card's honest note on the AGPL terms makes it a reference for how to publish such a model.",
+     "links": {
+      "hf": "https://huggingface.co/tech4humans/yolov8s-signature-detector"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ooredoo-stamp-detection",
+     "org": "Ooredoo Group",
+     "kind": "neural-model",
+     "params": "31M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Object detector for stamps on documents published by a telecoms company.",
+     "good_at": "Open weights for a stamp class, which is rare.",
+     "weak_at": "Very low usage; training data not described in detail.",
+     "people_say": "No community feedback found.",
+     "links": {
+      "hf": "https://huggingface.co/Ooredoo-Group/ooredoo-stamp-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "checkbox-classifier",
+     "org": "community (wendys-llc)",
+     "kind": "neural-model",
+     "params": "4M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "Tiny image classifier that decides whether a cropped checkbox is ticked.",
+     "good_at": "Cheap second stage after any checkbox localiser.",
+     "weak_at": "Single-purpose, small dataset, few downloads.",
+     "people_say": "No discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/wendys-llc/checkbox-classifier"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Classical checkbox and mark detection with OpenCV",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0 (OpenCV)",
+     "released": "classic",
+     "status": "maintained",
+     "does": "Find square contours, then measure ink coverage inside to decide ticked or empty; small GitHub projects (for example medical-form checkbox detectors) implement this.",
+     "good_at": "No training data; very fast; transparent thresholds.",
+     "weak_at": "Breaks on scribbles, crossed-out boxes and low-resolution scans.",
+     "people_say": "Small GitHub demos exist but no standard library; teams reimplement it per form.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "signature_extractor",
+     "org": "Ahmet Ozlu",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "stale",
+     "does": "Lightweight image-processing algorithm that finds and extracts overlapping signatures from scanned documents using connected components.",
+     "good_at": "No training and simple code.",
+     "weak_at": "Not updated since 2023; works only on clean scans.",
+     "people_say": "A well-starred baseline for signature extraction.",
+     "links": {
+      "repo": "https://github.com/ahmetozlu/signature_extractor"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DocumentFigureClassifier signature and barcode classes",
+     "org": "Docling project",
+     "kind": "neural-model",
+     "params": "4M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-03",
+     "status": "active",
+     "does": "The Docling figure classifier includes signature, QR code and bar code among its 26 classes, so it can flag signature crops after figure detection.",
+     "good_at": "Free if you already use Docling.",
+     "weak_at": "Classifies crops rather than locating marks on full pages.",
+     "people_say": "No dedicated discussion of the signature class found.",
+     "links": {
+      "hf": "https://huggingface.co/docling-project/DocumentFigureClassifier-v2.5"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "jbarrow/commonforms",
+    "Roboflow Universe open datasets (signature, stamp)",
+    "Hugging Face tag: object-detection signature",
+    "Docling issues for figure classes"
+   ],
+   "gap": "No maintained open model with a clean permissive licence that detects signatures, stamps and checkbox states together on real scanned forms; most weights are AGPL YOLO descendants or hobby fine-tunes."
+  },
+  {
+   "name": "Historical, archival and non-Latin-script OCR/HTR",
+   "does": "Recognises text in manuscripts, early prints, newspapers and non-Latin or right-to-left scripts, usually with trainable models and layout analysis suited to archives.",
+   "uses": [
+    "Transcribing medieval manuscripts",
+    "Digitising old newspapers and Fraktur prints",
+    "Handwritten text recognition for archives",
+    "Arabic, Hebrew, Syriac, Coptic and Tibetan text"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The established open toolchain is Kraken with eScriptorium, Calamari, OCR4all, PyLaia, PERO-OCR and Loghi, plus Tesseract with historic-script models. Many community models are published per script or collection (Yiddish, Avestan, Coptic, Syriac, Medieval Latin via CATMuS, Swedish handwriting). Recently, VLM-based tools such as CHURRO and fine-tuned dots.ocr variants entered, trading much larger models for fewer training steps. The weak points are line segmentation on messy layouts (a recurring Kraken complaint), licence terms on VLM weights, and shared ground-truth data. Transkribus is the popular hosted option but is closed and therefore outside this catalogue.",
+   "entries": [
+    {
+     "name": "Kraken",
+     "org": "Benjamin Kiessling (mittagessen)",
+     "kind": "library",
+     "params": "CNN/RNN models; sizes vary",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015",
+     "status": "active",
+     "does": "Trainable OCR engine for historical and non-Latin material with layout analysis, reading order and recognition. Handles right-to-left, bidirectional and top-to-bottom scripts, exports ALTO, PageXML, hOCR, and has a public model zoo on Zenodo and a front end in eScriptorium.",
+     "good_at": "Training on your own manuscripts or prints; many scripts; standard archival output formats.",
+     "weak_at": "Line segmentation can produce bad polygons on complex pages; Python-version-sensitive install.",
+     "people_say": "A well-supported GitHub thread shows users hitting bad polygons with the stock segmentation model on a medieval manuscript and one contributor saying Transkribus's polygons were noticeably more reliable. Training and segmentation configuration questions dominate other long threads.",
+     "links": {
+      "repo": "https://github.com/mittagessen/kraken"
+     },
+     "community_links": [
+      "https://github.com/mittagessen/kraken/issues/619",
+      "https://github.com/mittagessen/kraken/issues/319"
+     ]
+    },
+    {
+     "name": "Kraken community models (Yiddish, Avestan, blla base)",
+     "org": "community (wjbmattingly, Nikyek, small-models-for-glam)",
+     "kind": "neural-model",
+     "params": "small recognisers",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "varies; kraken-blla-base is Apache-2.0, others not stated",
+     "released": "2025",
+     "status": "active",
+     "does": "Hub-hosted Kraken recognition and segmentation models for Yiddish, Avestan and a base layout model, showing how per-script models are shared.",
+     "good_at": "Fill gaps for scripts with no commercial support.",
+     "weak_at": "Training data size and licence differ per model; quality evidence is thin.",
+     "people_say": "Hundreds to thousands of downloads suggest real use, but no write-ups were found.",
+     "links": {
+      "hf": "https://huggingface.co/wjbmattingly/kraken-yiddish"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CATMuS models (Kraken)",
+     "org": "CATMuS consortium (via Zenodo)",
+     "kind": "neural-model",
+     "params": "Kraken recognisers",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "open on Zenodo (check individual record)",
+     "released": "2023-11",
+     "status": "active",
+     "does": "Large cross-collection transcription models for medieval and early modern Latin-script manuscripts and prints, released as Kraken models.",
+     "good_at": "General recogniser for medieval hands that works without per-manuscript training.",
+     "weak_at": "Quality depends on correct line segmentation, as shown in the Kraken polygon thread.",
+     "people_say": "Used as a reference model in Kraken user reports.",
+     "links": {
+      "home": "https://zenodo.org/records/10066219"
+     },
+     "community_links": [
+      "https://github.com/mittagessen/kraken/issues/619"
+     ]
+    },
+    {
+     "name": "Calamari",
+     "org": "Christoph Wick and Calamari-OCR community",
+     "kind": "library",
+     "params": "CNN-LSTM line recogniser",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2018",
+     "status": "maintained",
+     "does": "Line-based text recognition engine built on OCRopy and Kraken ideas, with a Python API and command line; pretrained models are in separate repositories.",
+     "good_at": "High-quality line recognition for early printed books; combining several models (voting); GPU optional.",
+     "weak_at": "Line input required so you need a segmenter; GPL licence; training problems fill the issue tracker.",
+     "people_say": "Issue threads cover licence questions, training workflow and Arabic datasets; community HTR models for Coptic, Syriac, Greek and Armenian are published with it.",
+     "links": {
+      "repo": "https://github.com/Calamari-OCR/calamari",
+      "hf": "https://huggingface.co/nomikos-project/coptic-htr-calamari"
+     },
+     "community_links": [
+      "https://github.com/Calamari-OCR/calamari/issues/230",
+      "https://github.com/Calamari-OCR/calamari/issues/215"
+     ]
+    },
+    {
+     "name": "OCR4all",
+     "org": "OCR4all team (University of Wurzburg)",
+     "kind": "tool-app",
+     "params": "wraps Calamari and others",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019-01",
+     "status": "active",
+     "does": "Web application that bundles layout analysis, OCR (Calamari) and training into a workflow aimed at early printed books.",
+     "good_at": "Non-programmers can train models on their own prints; Docker packaging.",
+     "weak_at": "Heavy stack; focused on printed rather than handwritten sources.",
+     "people_say": "Users object that OCR4all's setup leans on Docker, which one said conflicts with its claim to suit non-technical users. A GitHub report says that on one machine the Recognition step finishes in seconds and produces no output in the Docker build of version 0.5.0.",
+     "links": {
+      "repo": "https://github.com/OCR4all/OCR4all"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43046899",
+      "https://news.ycombinator.com/item?id=43046782",
+      "https://github.com/OCR4all/OCR4all/issues/106"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Loghi",
+     "org": "KNAW Humanities Cluster (knaw-huc)",
+     "kind": "library",
+     "params": "HTR network plus layout models",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-04",
+     "status": "active",
+     "does": "Open toolkit for handwritten text recognition covering layout analysis, HTR and post-processing, built for Dutch archives and used in large-scale archive transcription projects.",
+     "good_at": "End-to-end archive pipeline with active development.",
+     "weak_at": "Most documentation and models target Dutch material.",
+     "people_say": "One Dutch user reported a CUDA error when running Loghi's inference pipeline on a new RTX 5060 under Ubuntu 24 LTS, with a warning that the GPU's CUDA capability is not supported by the build.",
+     "links": {
+      "repo": "https://github.com/knaw-huc/loghi"
+     },
+     "community_links": [
+      "https://github.com/knaw-huc/loghi/issues/51"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PyLaia",
+     "org": "Joan Puigcerver and community",
+     "kind": "library",
+     "params": "CNN-LSTM-CTC",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2017-10",
+     "status": "maintained",
+     "does": "Deep-learning toolkit for handwritten document analysis, used in Transkribus and independent HTR projects.",
+     "good_at": "Proven HTR line model with open code.",
+     "weak_at": "Needs separate layout analysis; modest maintenance.",
+     "people_say": "A pull request reports PyLaia training crashing with a ValueError when some line images are too narrow for the convolution stack, and proposes padding them to a minimum width.",
+     "links": {
+      "repo": "https://github.com/jpuigcerver/PyLaia"
+     },
+     "community_links": [
+      "https://github.com/jpuigcerver/PyLaia/pull/65"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PERO-OCR",
+     "org": "Brno University of Technology (DCGM)",
+     "kind": "library",
+     "params": "CNN-based line and layout models",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019-12",
+     "status": "active",
+     "does": "OCR and layout toolkit for historical documents and newspapers, with released models for printed Czech and other material.",
+     "good_at": "Strong on historical printed newspapers and books.",
+     "weak_at": "Smaller user community and documentation than Kraken.",
+     "people_say": "A pull request adds PAGE-XML and ALTO-XML export methods to PERO-OCR's layout code.",
+     "links": {
+      "repo": "https://github.com/DCGM/pero-ocr"
+     },
+     "community_links": [
+      "https://github.com/DCGM/pero-ocr/pull/83"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TrOCR handwritten (small, base, large)",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "62M / 334M / 558M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "Transformer encoder-decoder for single-line text recognition, with printed and handwritten checkpoints pretrained on IAM-style data; a base for many historical fine-tunes.",
+     "good_at": "Easy Transformers API and a huge ecosystem of fine-tunes.",
+     "weak_at": "Single line input only; off-the-shelf checkpoints transfer poorly to historical hands.",
+     "people_say": "Users ask how to fine-tune TrOCR on their own handwriting or text-line dataset and what dataset format it expects.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/trocr-base-handwritten",
+      "repo": "https://github.com/microsoft/unilm"
+     },
+     "community_links": [
+      "https://github.com/microsoft/unilm/issues/627"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "trocr-base-handwritten-hist-swe-2",
+     "org": "Riksarkivet (Swedish National Archives)",
+     "kind": "neural-model",
+     "params": "0.38B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "active",
+     "does": "TrOCR fine-tuned on historical Swedish handwriting from the national archives.",
+     "good_at": "Open weights from an archive institution for a real historical hand.",
+     "weak_at": "Specific to Swedish handwriting of the covered periods.",
+     "people_say": "Downloaded about 35,000 times a month, more than most archive-specific models.",
+     "links": {
+      "hf": "https://huggingface.co/Riksarkivet/trocr-base-handwritten-hist-swe-2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CHURRO",
+     "org": "Stanford OVAL",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "code Apache-2.0; weights Qwen research licence; dataset research-only",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Toolkit and 3B vision-language model for transcribing historical handwritten and printed documents, trained on a dataset of about 100,000 pages from 155 collections spanning 22 centuries and 46 language clusters.",
+     "good_at": "Wide coverage of eras, scripts and languages in one model.",
+     "weak_at": "Weights are research-licence rather than open source; no hardware guidance on the page.",
+     "people_say": "One user ran the CHURRO demo on a 16 GB GPU and hit a CUDA out-of-memory error. Another wanted to run it inside Apptainer on an HPC cluster, without the Docker-launched vLLM the project uses.",
+     "links": {
+      "repo": "https://github.com/stanford-oval/Churro"
+     },
+     "community_links": [
+      "https://github.com/stanford-oval/Churro/issues/14",
+      "https://github.com/stanford-oval/Churro/issues/13"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Tesseract with historic-script models",
+     "org": "Tesseract OCR community",
+     "kind": "library",
+     "params": "LSTM models",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2006",
+     "status": "active",
+     "does": "General open OCR engine with trained data for over 100 languages and scripts, including Fraktur and several historic variants; tessdata_best offers higher accuracy and tessdata_fast smaller models.",
+     "good_at": "Ubiquitous, CPU-only, runs anywhere; fine-tunable.",
+     "weak_at": "Struggles with handwriting, degraded prints and complex layouts.",
+     "people_say": "Still the baseline that digital libraries compare against and retrain.",
+     "links": {
+      "repo": "https://github.com/tesseract-ocr/tesseract",
+      "home": "https://github.com/tesseract-ocr/tessdata_best"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Ocular",
+     "org": "Taylor Berg-Kirkpatrick et al.",
+     "kind": "classical-method",
+     "params": "generative language and typesetting model",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2013",
+     "status": "stale",
+     "does": "Unsupervised historical OCR system that learns the printing process's fonts and noise along with a language model, so it needs no labelled transcriptions.",
+     "good_at": "Works without ground truth on old printed books.",
+     "weak_at": "Slow Java code, last pushed 2024; surpassed by neural trainable engines.",
+     "people_say": "Mostly a research reference now.",
+     "links": {
+      "repo": "https://github.com/tberg12/ocular"
+     },
+     "community_links": []
+    },
+    {
+     "name": "dots.ocr community fine-tunes (old church slavonic and others)",
+     "org": "dots team and community",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "active",
+     "does": "dots.ocr is a 3B multilingual document OCR model; community GGUF builds and fine-tunes (for example for Old Church Slavonic) apply it to rare scripts.",
+     "good_at": "One small model with broad multilingual support and permissive licence; quantizes well.",
+     "weak_at": "Not designed for handwriting or damaged manuscripts; GitHub threads are dominated by installation and flash-attention version problems.",
+     "people_say": "The most commented issues on its repo concern Mac support, flash-attention versions, fine-tuning and NPU support.",
+     "links": {
+      "hf": "https://huggingface.co/dots-studio/dots.ocr",
+      "repo": "https://github.com/studio-dots-ai/dots.ocr"
+     },
+     "community_links": [
+      "https://github.com/studio-dots-ai/dots.ocr/issues/1",
+      "https://github.com/studio-dots-ai/dots.ocr/issues/56"
+     ]
+    }
+   ],
+   "watch": [
+    "eScriptorium and Kraken releases",
+    "HTR-United / CATMuS on Zenodo",
+    "OCR-D project",
+    "small-models-for-glam on the Hub",
+    "r/digitalhumanities and Digital Humanities Slack communities"
+   ],
+   "gap": "Open HTR still lags hosted services on polygon and layout quality, shared ground-truth licensing is patchy, and the best new VLM-based models carry research-only or restrictive weights."
+  },
+  {
+   "name": "Schema-driven structured information extraction",
+   "does": "Takes text (or a page image) and a schema or template and returns the fields in structured form such as JSON, with the right types.",
+   "uses": [
+    "Extracting invoice or contract fields as JSON",
+    "Zero-shot entity extraction with custom labels",
+    "PII detection and redaction",
+    "Pulling structured records from reports or clinical notes"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Three styles compete. Encoder models such as GLiNER, GLiNER2 and GLiNER2.5 (about 0.2-0.5B) do zero-shot entity, classification and structured extraction quickly on CPU. Generative extractors such as the NuExtract family (0.5B to 4B, text and vision) fill a JSON template and handle long documents and images. General LLMs with constrained decoding (Outlines, XGrammar, llama.cpp grammars, Instructor) or wrappers like LangExtract turn any local model into an extractor. Common problems are hallucinated values for missing fields, context-length limits (GLiNER2 reportedly caps around 2,048 tokens) and licence differences between model sizes.",
+   "entries": [
+    {
+     "name": "NuExtract3",
+     "org": "NuMind",
+     "kind": "neural-model",
+     "params": "4.5B (card calls it 4B)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Qwen3.5-4B-based extractor that fills a JSON template (typed fields, enums, arrays) from text, images or multi-page PDFs rendered as images; can also convert pages to Markdown. GGUF, FP8 and W4A16 builds are published.",
+     "good_at": "Typed extraction with null for missing values, image input, permissive licence and quantized builds that fit in about 4-5 GB.",
+     "weak_at": "No official VRAM figure; recommends reducing context and image count if memory runs out; vLLM-first serving.",
+     "people_say": "The model has the largest download count of the family and 400 likes; the GitHub repo's few issues are mostly template-definition and language-support questions.",
+     "links": {
+      "hf": "https://huggingface.co/numind/NuExtract3",
+      "repo": "https://github.com/numindai/nuextract"
+     },
+     "community_links": [
+      "https://github.com/numindai/nuextract/issues/5",
+      "https://github.com/numindai/nuextract/issues/1"
+     ]
+    },
+    {
+     "name": "NuExtract-2.0 (2B, 4B, 8B)",
+     "org": "NuMind",
+     "kind": "neural-model",
+     "params": "2.2B / 3.8B / 8B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT (2B and 4B cards)",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Multimodal template-driven extraction models in three sizes; GGUF builds exist for the 2B and 4B.",
+     "good_at": "Mixed text and image input in a small size.",
+     "weak_at": "Superseded by NuExtract3 for new work.",
+     "people_say": "GGUF quantized builds are used in LM Studio-style setups; few public comparisons.",
+     "links": {
+      "hf": "https://huggingface.co/numind/NuExtract-2.0-2B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NuExtract-1.5 and NuExtract-1.5-tiny",
+     "org": "NuMind",
+     "kind": "neural-model",
+     "params": "3.8B / 0.5B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-09",
+     "status": "superseded",
+     "does": "Text-only structured extraction models (Phi-3.5-mini based and a 0.5B tiny) that return JSON from a template; multilingual.",
+     "good_at": "The tiny version runs on CPU and phones; GGUF builds in widespread use.",
+     "weak_at": "Text only; small models miss fields on long documents.",
+     "people_say": "Popular in LM Studio and bartowski GGUF form with several thousand downloads each.",
+     "links": {
+      "hf": "https://huggingface.co/numind/NuExtract-1.5",
+      "repo": "https://github.com/numindai/nuextract"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NuExtract-tiny",
+     "org": "NuMind",
+     "kind": "neural-model",
+     "params": "0.46B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2024-05",
+     "status": "superseded",
+     "does": "First small NuExtract model, a Qwen-1.5-0.5B-sized extractor that fills JSON templates.",
+     "good_at": "Smallest template-driven extractor; runs on CPU.",
+     "weak_at": "English-centric and replaced by 1.5-tiny.",
+     "people_say": "Still downloaded about 18,000 times a month, mostly in edge demos.",
+     "links": {
+      "hf": "https://huggingface.co/numind/NuExtract-tiny"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GLiNER2 (base, large)",
+     "org": "Fastino",
+     "kind": "neural-model",
+     "params": "0.21B (base) / 0.49B (large)",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Unified schema-based extractor that does entity recognition, text classification, structured extraction and relation extraction with one small encoder model and a single API.",
+     "good_at": "Fast CPU extraction with custom labels and descriptions; multilingual checkpoint available.",
+     "weak_at": "A user thread reports about 2,048 token limit and degraded results when the text is chunked; GPU use needs the model moved to the device explicitly.",
+     "people_say": "One user measured about a second per call versus 30-50 ms for GLiNER v1 on a GPU server, and another asked about multilingual support, which the author later answered with the multilingual checkpoint.",
+     "links": {
+      "hf": "https://huggingface.co/fastino/gliner2-base-v1",
+      "repo": "https://github.com/fastino-ai/GLiNER2",
+      "paper": "https://arxiv.org/abs/2507.18546"
+     },
+     "community_links": [
+      "https://github.com/fastino-ai/GLiNER2/issues/17",
+      "https://github.com/fastino-ai/GLiNER2/issues/42",
+      "https://github.com/fastino-ai/GLiNER2/issues/6"
+     ]
+    },
+    {
+     "name": "GLiNER2.5 (base, multi)",
+     "org": "Fastino",
+     "kind": "neural-model",
+     "params": "0.19B base / 0.29B multilingual",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Newer GLiNER2 generation on a boundary-based architecture adding constrained classification, joint entity-relation extraction, span attributes and long-document helpers.",
+     "good_at": "Highest download counts among GLiNER2 releases; small enough for CPU; multilingual variant.",
+     "weak_at": "Needs the newer AutoExtractor loader; fewer community write-ups so far.",
+     "people_say": "Users report GLiNER2 not using the GPU through .to('cuda') and running slower than GLiNER v1, and ask about multilingual models and aspect-level sentiment. Contributors added multi-GPU DDP training and cleaner imports for vLLM serving.",
+     "links": {
+      "hf": "https://huggingface.co/fastino/gliner2.5-base-v1",
+      "repo": "https://github.com/fastino-ai/GLiNER2"
+     },
+     "community_links": [
+      "https://github.com/fastino-ai/GLiNER2/issues/17",
+      "https://github.com/fastino-ai/GLiNER2/issues/11",
+      "https://github.com/fastino-ai/GLiNER2/issues/6",
+      "https://github.com/fastino-ai/GLiNER2/pull/55",
+      "https://github.com/fastino-ai/GLiNER2/pull/144"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GLiNER (v1 family)",
+     "org": "Urchade Zaratiana (Knowledgator and community)",
+     "kind": "neural-model",
+     "params": "about 0.1-0.5B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-11",
+     "status": "active",
+     "does": "Generalist lightweight bidirectional-encoder NER that extracts any user-defined entity types zero-shot; many PII-redaction and multilingual fine-tunes exist.",
+     "good_at": "Fast, CPU-friendly and good for custom entity labels without LLM cost.",
+     "weak_at": "Entities and spans only, not nested schemas; accuracy drops on unusual entity types.",
+     "people_say": "Considered the practical alternative to prompting an LLM for NER; the GLiNER2 thread compares its GPU latency favourably.",
+     "links": {
+      "hf": "https://huggingface.co/urchade/gliner_multi-v2.1",
+      "repo": "https://github.com/urchade/GLiNER"
+     },
+     "community_links": [
+      "https://github.com/fastino-ai/GLiNER2/issues/17"
+     ]
+    },
+    {
+     "name": "GLiNER multitask (Knowledgator)",
+     "org": "Knowledgator",
+     "kind": "neural-model",
+     "params": "about 0.4B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "GLiNER variant trained for multiple tasks (NER, relation extraction, summarisation-style spans) with one checkpoint.",
+     "good_at": "More tasks from one encoder than plain GLiNER.",
+     "weak_at": "Low download count; overlapped by GLiNER2.",
+     "people_say": "Little independent discussion.",
+     "links": {
+      "hf": "https://huggingface.co/knowledgator/gliner-multitask-large-v0.5"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LangExtract",
+     "org": "Google (not an officially supported product)",
+     "kind": "library",
+     "params": "n/a (uses your LLM)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Python library that extracts structured data from long text with few-shot examples and maps each extraction back to its exact source span, with an interactive HTML review view. Supports local models through Ollama and cloud providers.",
+     "good_at": "Source grounding and visual review; works with small local models via Ollama.",
+     "weak_at": "Ollama does not support the library's schema constraint; the LLM can copy few-shot examples; heavy cloud use needs paid quotas.",
+     "people_say": "Users describe LangExtract as LLM-only, unlike a small local NER model, and note that its README covers local models through Ollama, with Gemini classes also in the code. One suggested it for indexing the questions a text can answer at ingest time.",
+     "links": {
+      "repo": "https://github.com/google/langextract"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46234442",
+      "https://news.ycombinator.com/item?id=44777793",
+      "https://news.ycombinator.com/item?id=45062258"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Outlines",
+     "org": "dottxt",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-03",
+     "status": "active",
+     "does": "Structured-generation library that forces any local model to emit valid JSON, regex or grammar-conforming output by masking tokens.",
+     "good_at": "Guarantees schema-valid JSON from small local models.",
+     "weak_at": "Valid format does not mean correct content; speed varies by backend.",
+     "people_say": "A pull request added a logits processor for llama-family models, which its author described as very early.",
+     "links": {
+      "repo": "https://github.com/dottxt-ai/outlines"
+     },
+     "community_links": [
+      "https://github.com/dottxt-ai/outlines/pull/556"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "XGrammar",
+     "org": "MLC / CMU",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-06",
+     "status": "active",
+     "does": "Fast portable structured-generation engine for grammar and JSON schema constraints, used in several inference servers.",
+     "good_at": "Low overhead constrained decoding.",
+     "weak_at": "Mostly consumed through other servers rather than directly.",
+     "people_say": "Users list XGrammar with Outlines and Guidance as mature open-source options for grammar and JSON-schema constrained decoding. One caveat raised is that constrained decoding guarantees valid syntax, not semantic correctness.",
+     "links": {
+      "repo": "https://github.com/mlc-ai/xgrammar"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46654094",
+      "https://news.ycombinator.com/item?id=45931870",
+      "https://news.ycombinator.com/item?id=46715740"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "llama.cpp grammars and JSON-schema mode",
+     "org": "ggml-org",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "active",
+     "does": "GBNF grammars and JSON-schema constraints that restrict a quantized local model's output to a schema.",
+     "good_at": "Runs with any GGUF model; no extra dependency.",
+     "weak_at": "Complex schemas can slow decoding.",
+     "people_say": "Users report that llama.cpp's BNF grammars can force a quantized model into a JSON schema, and that JSON Schema can be converted to its grammar format, including oneOf choices. One user found it much easier than controlling output token by token.",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.cpp"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=38428789",
+      "https://news.ycombinator.com/item?id=38786333",
+      "https://news.ycombinator.com/item?id=39672495"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Instructor",
+     "org": "567 Labs (Jason Liu)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-06",
+     "status": "active",
+     "does": "Python library that uses Pydantic models as the extraction schema and retries until the LLM's reply validates; works with local servers such as Ollama and llama.cpp.",
+     "good_at": "Very simple developer experience for typed extraction.",
+     "weak_at": "Retries cost tokens; relies on the model following the schema.",
+     "people_say": "One of the most common libraries recommended for schema extraction with any LLM backend.",
+     "links": {
+      "repo": "https://github.com/567-labs/instructor"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "spacy-llm",
+     "org": "Explosion",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "maintained",
+     "does": "Integrates local and hosted LLMs into spaCy pipelines for NER, text classification and other structured tasks with configurable prompts.",
+     "good_at": "Lets you mix cheap classical spaCy components with an LLM.",
+     "weak_at": "Slower than dedicated extractors like GLiNER.",
+     "people_say": "The Swirl search project said it uses spacy-llm for similarity matching, reranking merged results from several sources.",
+     "links": {
+      "repo": "https://github.com/explosion/spacy-llm"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37587354"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ReaderLM-v2",
+     "org": "Jina AI",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Small language model that converts raw HTML to Markdown or to JSON following a given schema.",
+     "good_at": "HTML-to-structured conversion at 1.5B.",
+     "weak_at": "Non-commercial licence; HTML only.",
+     "people_say": "Used for scraping workflows; licence limits business use.",
+     "links": {
+      "hf": "https://huggingface.co/jinaai/ReaderLM-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Rules and gazetteers (spaCy EntityRuler, regular expressions)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "MIT (spaCy)",
+     "released": "classic",
+     "status": "maintained",
+     "does": "Pattern and dictionary matching for well-formatted fields such as dates, IDs and amounts, often used to validate or pre-fill LLM extraction.",
+     "good_at": "Deterministic, auditable, free.",
+     "weak_at": "Brittle on layout changes and free text.",
+     "people_say": "An ML engineer at a PDF extraction company says hand-written regexes and gazetteers remain the backbone of invoice and receipt extraction, with ML as a fallback. They also note that the regexes build up tech debt and maintenance cost.",
+     "links": {
+      "repo": "https://github.com/explosion/spaCy"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=22481895"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "numind and fastino organisations on the Hub",
+    "knowledgator",
+    "google/langextract issues",
+    "r/LocalLLaMA structured-output threads",
+    "dottxt-ai and mlc-ai repos"
+   ],
+   "gap": "Small open extractors do not reliably report that a field is absent instead of inventing it on long scanned documents, and there is no standard open evaluation set for template-based extraction."
+  },
+  {
+   "name": "Address parsing and toponym normalisation",
+   "does": "Splits a free-form address into labelled parts (street, city, postcode) and finds and resolves place names in text to standard entries.",
+   "uses": [
+    "Cleaning customer address data",
+    "Deduplicating addresses with normalisation",
+    "Geocoding preparation",
+    "Finding place names in historical text or news"
+   ],
+   "maturity": "mature",
+   "state_of_play": "libpostal is the long-standing global parser and normaliser, trained on OpenStreetMap and OpenAddresses, with a roughly 1.8 GB model and bindings for many languages. Deepparse (Montreal's GRAAL lab) offers neural seq2seq parsers with small Model2Vec options. usaddress is a US-only CRF; country-specific NER models exist for India, Russia, Japan, China and Vietnam. For place names in running text, Mordecai 3 resolves them to GeoNames, and domain-specific models handle historical newspapers. Geocoders (Nominatim, Photon, Pelias) sit next to these tools for turning addresses into coordinates. Parsing errors still cluster in languages with different address conventions.",
+   "entries": [
+    {
+     "name": "libpostal",
+     "org": "OpenVenues community",
+     "kind": "library",
+     "params": "CRF parser; 1.8 GB model on disk",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (training data under ODbL and CC-BY)",
+     "released": "2015",
+     "status": "maintained",
+     "does": "C library that parses international street addresses into components and normalises them (abbreviation expansion) for deduplication and search. Trained on over a billion addresses from OpenStreetMap and OpenAddresses; bindings for Python, Ruby, Go, Java, PHP, NodeJS and R.",
+     "good_at": "Handles addresses worldwide on CPU; fast; large language coverage.",
+     "weak_at": "Large model download; not a geocoder and does not validate addresses; Apple Silicon builds need SSE2 disabled; Windows is hard; failing countries need training-data fixes; many open issues.",
+     "people_say": "An old thread shows strange results on Russian addresses with maintainers pointing to an unmerged parser-data branch; long-running threads concern Windows support and file installation errors.",
+     "links": {
+      "repo": "https://github.com/openvenues/libpostal"
+     },
+     "community_links": [
+      "https://github.com/openvenues/libpostal/issues/138",
+      "https://github.com/openvenues/libpostal/issues/219"
+     ]
+    },
+    {
+     "name": "pypostal",
+     "org": "OpenVenues community",
+     "kind": "library",
+     "params": "n/a (bindings)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2016-01",
+     "status": "active",
+     "does": "Python bindings for libpostal's parser and normaliser.",
+     "good_at": "Easy Python access to libpostal.",
+     "weak_at": "Requires the compiled libpostal and its data first.",
+     "people_say": "The standard way libpostal is used from Python.",
+     "links": {
+      "repo": "https://github.com/openvenues/pypostal"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Deepparse",
+     "org": "GRAAL Research (Laval / Polytechnique Montreal)",
+     "kind": "neural-model",
+     "params": "seq2seq; FastText model 9.6M parameters on the Hub, Model2Vec 8M tiny",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "active",
+     "does": "Library that tags address components with a Seq2Seq neural network using FastText, BPEmb or Model2Vec subword embeddings; models were trained on 20 countries, tested zero-shot on 41 others, and can be retrained with new tags.",
+     "good_at": "Handles previously unseen address formats; retrainable; MIT; small Model2Vec options.",
+     "weak_at": "Embedding downloads for FastText can be large; the page does not state memory requirements; fewer countries than libpostal.",
+     "people_say": "The README claims 98.9% to 99.97% accuracy on clean data for trained countries; independent community comparisons were not found in this sweep.",
+     "links": {
+      "hf": "https://huggingface.co/deepparse/fasttext-base",
+      "repo": "https://github.com/GRAAL-Research/deepparse"
+     },
+     "community_links": []
+    },
+    {
+     "name": "usaddress",
+     "org": "DataMade",
+     "kind": "library",
+     "params": "CRF",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2014-07",
+     "status": "maintained",
+     "does": "Python library that tags US address strings into components with a conditional random field trained with the companion parserator tool.",
+     "good_at": "Light, fast and retrainable for US addresses.",
+     "weak_at": "US only; does not validate or normalise; can misparse addresses with person names and extra commas.",
+     "people_say": "A long thread covers wrong tags when a name and address share commas, and a feature request for normalisation that was pointed to a downstream library.",
+     "links": {
+      "repo": "https://github.com/datamade/usaddress"
+     },
+     "community_links": [
+      "https://github.com/datamade/usaddress/issues/149",
+      "https://github.com/datamade/usaddress/issues/83"
+     ]
+    },
+    {
+     "name": "Pelias parser and libpostal-service",
+     "org": "Pelias community",
+     "kind": "library",
+     "params": "rule and classifier based",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "Pelias's natural-language classification engine for geocoding queries and a Docker libpostal REST service used by Pelias.",
+     "good_at": "Designed to sit in front of an Elasticsearch geocoder.",
+     "weak_at": "Tied to the Pelias stack.",
+     "people_say": "A user reported that parser.solve took very long on queries over 2,000 characters, enough to block the API that called it. Contributions add handling for Dutch address examples, unit numbers, Romanian street prefixes and suffix-less street names such as Broadway.",
+     "links": {
+      "repo": "https://github.com/pelias/parser",
+      "home": "https://github.com/pelias/libpostal-service"
+     },
+     "community_links": [
+      "https://github.com/pelias/parser/issues/57",
+      "https://github.com/pelias/parser/pull/126",
+      "https://github.com/pelias/parser/pull/87",
+      "https://github.com/pelias/parser/pull/114",
+      "https://github.com/pelias/parser/pull/141"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "open-tinybert-indian-address-ner",
+     "org": "Shiprocket",
+     "kind": "neural-model",
+     "params": "66M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "TinyBERT NER model for Indian address components, aimed at logistics address clean-up.",
+     "good_at": "Small and tuned for Indian formats where libpostal is weak.",
+     "weak_at": "India only; limited public evaluation.",
+     "people_say": "Over 1,500 downloads in a month, suggesting actual logistics use.",
+     "links": {
+      "hf": "https://huggingface.co/shiprocket-ai/open-tinybert-indian-address-ner"
+     },
+     "community_links": []
+    },
+    {
+     "name": "address-ner-ru",
+     "org": "community (aidarmusin)",
+     "kind": "neural-model",
+     "params": "0.43B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "Token-classification model for Russian addresses.",
+     "good_at": "Covers Cyrillic addresses where libpostal has had problems.",
+     "weak_at": "Large for the task; Russian only.",
+     "people_say": "Moderate downloads; no discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/aidarmusin/address-ner-ru"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ja-address-ner-v1 and chinese-address-ner",
+     "org": "community (japan-opendata, jiaqianjing)",
+     "kind": "neural-model",
+     "params": "0.11B (ja)",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "BERT-style NER taggers for Japanese and Chinese address strings.",
+     "good_at": "Handles scripts and address orders libpostal struggles with.",
+     "weak_at": "Each covers one country; little documentation of accuracy.",
+     "people_say": "Small downloads; mostly hobby or open-data projects.",
+     "links": {
+      "hf": "https://huggingface.co/japan-opendata/ja-address-ner-v1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mordecai 3",
+     "org": "Andrew Halterman",
+     "kind": "library",
+     "params": "spaCy transformer + neural ranker",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "Geoparser that finds place names in text with spaCy and resolves each to a GeoNames entry with coordinates using a local Elasticsearch index and a neural ranker.",
+     "good_at": "Full-text toponym resolution; throughput of tens to over a hundred documents per second on one RTX 4090 according to the README.",
+     "weak_at": "Needs a 1.5 GB prebuilt GeoNames index plus Elasticsearch; errors in spaCy's place detection carry through; dependency version errors are common in the issues.",
+     "people_say": "Issues show repeated installation errors with the transformer output object after spaCy updates; the README says about 1% of mentions return no match.",
+     "links": {
+      "repo": "https://github.com/ahalterman/mordecai3"
+     },
+     "community_links": [
+      "https://github.com/ahalterman/mordecai3/issues/21",
+      "https://github.com/ahalterman/mordecai3/issues/25"
+     ]
+    },
+    {
+     "name": "toponym-19thC-en",
+     "org": "Living with Machines (Alan Turing Institute)",
+     "kind": "neural-model",
+     "params": "BERT-base size (about 0.11B)",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2023-07",
+     "status": "maintained",
+     "does": "BERT token classifier that tags locations, buildings and streets in 19th-century English newspaper text.",
+     "good_at": "Historical newspaper place names including street and building types.",
+     "weak_at": "Trained on a few thousand annotated examples; hyphenated names get wrong tags per the card; performance on noisy OCR untested.",
+     "people_say": "The card itself spells out the training-data bias toward four English locations.",
+     "links": {
+      "hf": "https://huggingface.co/Livingwithmachines/toponym-19thC-en"
+     },
+     "community_links": []
+    },
+    {
+     "name": "reddit-ner-place_names",
+     "org": "community (cjber)",
+     "kind": "neural-model",
+     "params": "0.11B",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-09",
+     "status": "stale",
+     "does": "BERT place-name tagger trained on Reddit posts about places.",
+     "good_at": "Informal text and abbreviated place names.",
+     "weak_at": "Trained on social media; old.",
+     "people_say": "Moderate downloads; no threads found.",
+     "links": {
+      "hf": "https://huggingface.co/cjber/reddit-ner-place_names"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GeoLM base toponym recognition",
+     "org": "Knowledge Computing Lab (USC)",
+     "kind": "neural-model",
+     "params": "0.11B",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-2.0 (non-commercial)",
+     "released": "2023-07",
+     "status": "maintained",
+     "does": "Language model pretrained with geographic coordinates for toponym recognition.",
+     "good_at": "Geospatial context from map and text pretraining.",
+     "weak_at": "Non-commercial licence.",
+     "people_say": "Research-oriented with few downloads.",
+     "links": {
+      "hf": "https://huggingface.co/knowledge-computing/geolm-base-toponym-recognition"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Nominatim",
+     "org": "OpenStreetMap community",
+     "kind": "tool-app",
+     "params": "n/a (database search)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2012-03",
+     "status": "active",
+     "does": "Self-hostable geocoder built on OpenStreetMap data that turns names and addresses into coordinates and back.",
+     "good_at": "Free, local, global; city or country extracts keep disk and RAM small.",
+     "weak_at": "Full planet imports need hundreds of GB of disk; coverage depends on OSM data quality.",
+     "people_say": "Users find Nominatim works for many addresses but poorly for much of Asia. One self-hosts it with OSM data and PostGIS, while another found bulk lookups of millions of coordinates too slow.",
+     "links": {
+      "repo": "https://github.com/osm-search/Nominatim"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9295650",
+      "https://news.ycombinator.com/item?id=9281504",
+      "https://news.ycombinator.com/item?id=9281335",
+      "https://news.ycombinator.com/item?id=9281344"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Photon",
+     "org": "Komoot",
+     "kind": "tool-app",
+     "params": "n/a (search index)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2013-08",
+     "status": "active",
+     "does": "Open-source geocoder for OpenStreetMap with search-as-you-type, based on OpenSearch/Elasticsearch.",
+     "good_at": "Fast autocomplete and typo tolerance.",
+     "weak_at": "Needs a large index for planet-wide data.",
+     "people_say": "Photon runs on Elasticsearch, and a pull request migrated its backend to Elasticsearch 5.",
+     "links": {
+      "repo": "https://github.com/komoot/photon"
+     },
+     "community_links": [
+      "https://github.com/komoot/photon/pull/254"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Pelias",
+     "org": "Pelias community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 16,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2013-11",
+     "status": "maintained",
+     "does": "Modular open-source geocoder on Elasticsearch that combines OSM, OpenAddresses and other sources with libpostal parsing.",
+     "good_at": "Rich address search with libpostal and Who's on First integration.",
+     "weak_at": "Heavy to deploy; full planet builds are large.",
+     "people_say": "An early user said Pelias was hard to install without Vagrant, so they had to read its Chef cookbook to set it up. Recent discussion says good self-hosted search needs layers such as Photon and Pelias with OpenAddresses, and a GitHub issue reports rural Czech house numbers without street names not returning results.",
+     "links": {
+      "repo": "https://github.com/pelias/pelias"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9281349",
+      "https://news.ycombinator.com/item?id=48810895",
+      "https://github.com/pelias/pelias/issues/642"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "openvenues/libpostal",
+    "GRAAL-Research on GitHub and the Hub",
+    "OpenStreetMap and OpenAddresses communities",
+    "Living with Machines (Turing Institute)",
+    "r/gis and r/selfhosted geocoder threads"
+   ],
+   "gap": "No small open model parses addresses well across all scripts and countries; libpostal is the only global option and it is big, while per-country transformer taggers are scattered with little evaluation."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Form field detection and PDF form creation",
+   "family": "Documents & text",
+   "why": "CommonForms and FFDNet turn flat PDFs into fillable forms; this is distinct from checkbox/signature detection as an annotation task and has its own dataset and models.",
+   "examples": [
+    "CommonForms FFDNet-S/L",
+    "PyMuPDF form tools"
+   ]
+  },
+  {
+   "name": "Constrained decoding and structured output for local LLMs",
+   "family": "Agents & developer tooling",
+   "why": "Outlines, XGrammar, llama.cpp grammars and Instructor are a distinct method family used well beyond document extraction.",
+   "examples": [
+    "Outlines",
+    "XGrammar",
+    "llama.cpp GBNF",
+    "Instructor"
+   ]
+  },
+  {
+   "name": "Geocoding and self-hosted geocoders",
+   "family": "Geospatial & Earth observation",
+   "why": "Nominatim, Photon and Pelias turn parsed addresses into coordinates and are the natural next stage after address parsing.",
+   "examples": [
+    "Nominatim",
+    "Photon",
+    "Pelias",
+    "Mordecai 3"
+   ]
+  },
+  {
+   "name": "Zero-shot named entity recognition and PII detection",
+   "family": "Documents & text",
+   "why": "GLiNER, GLiNER2 and PII-tuned variants form a lightweight encoder-model family used for redaction and entity extraction independent of schema extraction.",
+   "examples": [
+    "GLiNER",
+    "GLiNER2.5",
+    "gliner2-privacy-filter-PII-multi",
+    "knowledgator gliner-pii"
+   ]
+  },
+  {
+   "name": "Document-parsing small VLMs (page to Markdown/JSON)",
+   "family": "Documents & text",
+   "why": "dots.ocr/dots.mocr, PaddleOCR-VL, Granite-Docling, NuExtract3 and similar 1-4B models are now the main route from page image to text and tables and deserve their own category if not already covered.",
+   "examples": [
+    "dots.mocr",
+    "PaddleOCR-VL",
+    "Granite-Docling",
+    "Marker"
+   ]
+  }
+ ]
+}

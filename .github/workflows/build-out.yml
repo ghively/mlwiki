@@ -1,0 +1,144 @@
+name: Entry build-out
+
+# Started by hand. The daily schedule is paused: the build-out is not held to the daily share of the budget,
+# and while the release gate holds the written guides back, most of what it pays for stays unpublished.
+# To resume, put back:   schedule: [{cron: "47 20 * * *"}] Only what the release gate in agent/safety.py allows is ever published;
+# the writer's full output stays in the run's artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        type: choice
+        options: [catch-up, submit, collect]
+        default: catch-up
+      limit:
+        description: "Entries to send (0 = all that are left)"
+        type: string
+        default: "60"
+      hold:
+        description: "Publish nothing, not even what the release gate allows"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: daily-research   # both write the spend ledger, so never at the same time
+  cancel-in-progress: false
+
+jobs:
+  work:
+    if: github.repository == 'ghively/mlwiki'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    outputs:
+      sha: ${{ steps.base.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - id: base
+        # dotted, because GitHub silently drops a job output that happens to contain a secret's text
+        run: echo "sha=$(git rev-parse HEAD | sed 's/./&./g')" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: agent/requirements.txt
+      - run: pip install --require-hashes -r agent/requirements.txt
+      - name: Collect, then send what is still missing
+        shell: bash
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BUDGET_USD: ${{ secrets.BUDGET_USD }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}   # optional: the second-model check is skipped without it
+          COMMAND: ${{ inputs.command || 'catch-up' }}
+          LIMIT: ${{ inputs.limit || '2000' }}
+        run: |
+          {
+            if [ "$COMMAND" = catch-up ]; then
+              python agent/buildout.py collect
+              # an unmerged build-out pull request means those entries still look missing: do not pay for them twice
+              if [ -n "$(gh pr list -R "$GITHUB_REPOSITORY" --state open --json headRefName --jq '.[].headRefName | select(startswith("agent/buildout-"))')" ]; then
+                echo "submitted nothing: a build-out pull request is still open"
+              else
+                python agent/buildout.py submit --limit "$LIMIT"
+              fi
+            else
+              python agent/buildout.py "$COMMAND" --limit "$LIMIT"
+            fi
+            if [ -n "$OPENROUTER_API_KEY" ] && compgen -G "research/held/*.json" >/dev/null; then
+              python agent/buildout.py check
+            else
+              echo "second-model check skipped"
+            fi
+          } 2>&1 | tee run.log
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: buildout-result
+          path: |
+            research/buildout
+            research/held
+            agent/state.json
+            agent/buildout_state.json
+            run.log
+
+  publish:
+    needs: work
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Read the commit the first job worked on
+        id: base
+        env:
+          DOTTED: ${{ needs.work.outputs.sha }}
+        run: |
+          sha="${DOTTED//./}"
+          if ! [[ "$sha" =~ ^[0-9a-f]{7,64}$ ]]; then echo "::error::no commit id from the first job: see docs/runbook.md"; exit 1; fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.base.outputs.sha }}
+          fetch-depth: 0
+      - name: Refuse a commit that is not on main
+        # the first job is untrusted, so the commit it names must already be part of main
+        env:
+          SHA: ${{ steps.base.outputs.sha }}
+        run: |
+          git fetch -q origin main
+          git merge-base --is-ancestor "$SHA" origin/main || { echo "::error::commit $SHA is not on main"; exit 1; }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: buildout-result
+          path: ${{ runner.temp }}/incoming
+      - name: Take only data files from the work job
+        run: |
+          cd "$RUNNER_TEMP/incoming"
+          mkdir -p "$GITHUB_WORKSPACE/research/buildout"
+          # replace the folder as a whole, so an older copy the first job removed cannot linger
+          if compgen -G "research/buildout/*.json" >/dev/null; then
+            rm -f "$GITHUB_WORKSPACE"/research/buildout/*.json
+            find research/buildout -maxdepth 1 -type f -name '*.json' -exec cp {} "$GITHUB_WORKSPACE/research/buildout/" \;
+          fi
+          for f in agent/state.json agent/buildout_state.json run.log; do
+            if [ -f "$f" ] && [ ! -L "$f" ]; then cp "$f" "$GITHUB_WORKSPACE/$f"; fi
+          done
+      - name: Validate and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KIND: buildout
+          HOLD: ${{ inputs.hold || 'false' }}
+        run: |
+          git config user.name "mlwiki-research-agent"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash tools/publish.sh

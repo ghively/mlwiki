@@ -1,0 +1,4234 @@
+{
+ "chunk": "science-bio-medical-1",
+ "family": "Science, bio & medical",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Protein language models",
+   "does": "Models that read amino-acid sequences (sometimes plus 3D structure tokens) and produce embeddings, mutation-effect scores, designed sequences or predicted structures.",
+   "uses": [
+    "Embedding proteins for function, localisation or binding-site classifiers",
+    "Scoring mutations without wet-lab data",
+    "Designing sequences for a given backbone",
+    "Fast homology and structure search over sequence collections"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The small end is dominated by the ESM family: ESM-2 (8M to 650M) is still the most downloaded protein model on the Hub, and the newer ESM Cambrian 300M and 600M checkpoints are drop-in upgrades. The ESM code and weights now live under the Biohub organisation on GitHub and Hugging Face (older facebook/ and EvolutionaryScale/ names still resolve). Challengers include Profluent E1 (150M to 600M, can take homologous sequences as extra context), AMPLIFY, ProtTrans T5 encoders and Ankh. Structure-aware variants (SaProt, ProSST, ProstT5) use Foldseek 3Di tokens, and classical tools (MMseqs2, Foldseek, HMMER) remain the workhorses for search. Licences are the main trap: several of the best are non-commercial or click-through, and the ESMC licence is described inconsistently across hosts. Open problems are long sequences, memory for the largest folding models and the lack of independent, community-written comparisons. In late 2026 the ESM line moved to Biohub: ESMC now has a 6B model and ESMFold2 (all-atom, ligands and nucleic acids) replaces ESMFold v1. Open structure predictors (Boltz, Chai-1, Protenix, OpenFold3) and design models (RFD4-Proteina, Proteina-Complexa, RFdiffusion2) now cover the AlphaFold3 workflow with permissive licences, but most want more than 16 GB for large complexes. Check licences per checkpoint: ProGen3 and Ankh weights are non-commercial.",
+   "entries": [
+    {
+     "name": "ESM-2 (8M, 35M, 150M, 650M checkpoints)",
+     "org": "Meta FAIR (now hosted under Biohub)",
+     "kind": "neural-model",
+     "params": "8M / 35M / 150M / 650M (3B and 15B exist but are too large here)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Masked protein language model producing per-residue and per-protein embeddings; the default backbone for protein classifiers, LoRA fine-tunes and mutation scoring.",
+     "good_at": "Runs on a laptop CPU at the 8M and 35M sizes; works with plain Hugging Face transformers; huge amount of downstream tooling and fine-tunes (localisation, binding sites, secondary structure).",
+     "weak_at": "Older training data than the newer ESMC and E1 models; no structure input; maximum useful sequence length is limited (about 1,000 residues in common use).",
+     "people_say": "Hub discussion threads are mostly basic usage questions (maximum sequence length, how to get fixed-size embeddings, whether a CLS token was used in pre-training). The Hub shows tens of millions of downloads for the 8M, 150M and 650M checkpoints, which makes it the de facto starting point.",
+     "links": {
+      "hf": "https://hf.co/biohub/esm2_t33_650M_UR50D",
+      "repo": "https://github.com/Biohub/esm"
+     },
+     "community_links": [
+      "https://huggingface.co/biohub/esm2_t33_650M_UR50D/discussions/5",
+      "https://huggingface.co/biohub/esm2_t33_650M_UR50D/discussions/4"
+     ]
+    },
+    {
+     "name": "ESM Cambrian (ESMC) 300M and 600M",
+     "org": "EvolutionaryScale / Biohub",
+     "kind": "neural-model",
+     "params": "333M and 575M on the Hub (the 6B sibling, listed separately, fits in 16 GB only in half precision or lower)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Hub cards tag 'mit' and 'other' (third-party notice); earlier announcements described a non-commercial Cambrian licence for some weights, so read the licence file on the exact repo before commercial use",
+     "released": "2024-12",
+     "status": "active",
+     "does": "Representation model trained to replace ESM-2 as a drop-in embedding model; the 300M and 600M checkpoints are over-trained small variants released for local inference and fine-tuning.",
+     "good_at": "Better embeddings than ESM-2 at similar size per the makers; small enough for a consumer GPU or CPU; has a pip package and transformers loading path.",
+     "weak_at": "Custom code and licence ambiguity; install problems with flash-attn on CPU have been reported; the 6B flagship cannot run in 16 GB.",
+     "people_say": "The Biohub GitHub issues show users hitting install and loading problems and asking about training data and model access rather than quality. The Hub community tab for the 300M card holds only a pinned community-invite post.",
+     "links": {
+      "hf": "https://hf.co/biohub/ESMC-300M",
+      "repo": "https://github.com/Biohub/esm",
+      "paper": "https://www.biorxiv.org/content/10.64898/2026.06.03.729735",
+      "home": "https://evolutionaryscale.ai/blog/esm-cambrian"
+     },
+     "community_links": [
+      "https://github.com/Biohub/esm/issues/399",
+      "https://github.com/Biohub/esm/issues/296",
+      "https://huggingface.co/biohub/ESMC-300M/discussions/1"
+     ]
+    },
+    {
+     "name": "ESM3-open (esm3-sm-open-v1)",
+     "org": "EvolutionaryScale / Biohub",
+     "kind": "neural-model",
+     "params": "1.4B",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "The EvolutionaryScale model card says MIT; a Hub page seen earlier called it the Cambrian Non-Commercial licence. Treat as unclear and check before commercial use",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Generative multimodal protein model that can complete a protein from partial sequence, structure and function prompts.",
+     "good_at": "Prompt-based protein design that mixes sequence, structure and function tokens; small enough for one consumer GPU.",
+     "weak_at": "Viral and select-agent data were removed from training so some design tasks refuse or fail; the open model is the smallest of the family; licence wording is inconsistent.",
+     "people_say": "The Biohub repo issues show people struggling with partial-structure prompts, HETATM handling and batch training. No independent head-to-head threads were read.",
+     "links": {
+      "hf": "https://hf.co/biohub/esm3-sm-open-v1",
+      "repo": "https://github.com/Biohub/esm"
+     },
+     "community_links": [
+      "https://github.com/Biohub/esm/issues/287",
+      "https://github.com/Biohub/esm/issues/288",
+      "https://github.com/Biohub/esm/issues/260"
+     ]
+    },
+    {
+     "name": "ESMFold v1",
+     "org": "Meta FAIR (now hosted under Biohub)",
+     "kind": "neural-model",
+     "params": "about 3B language-model trunk plus folding head",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "superseded",
+     "does": "Predicts a protein 3D structure from a single sequence with no multiple sequence alignment, using an ESM-2 language model inside. Biohub now ships ESMFold2 (listed below) for all-atom prediction including ligands, DNA and RNA; v1 stays useful because it is smaller and needs no MSA.",
+     "good_at": "Very fast single-sequence folding; one transformers class (EsmForProteinFolding); useful for screening thousands of designed sequences.",
+     "weak_at": "Memory grows quickly with sequence length so long proteins exceed 16 GB; lower quality than MSA-based tools on hard natural proteins; a newer ESMFold2 on a 6B backbone does not fit.",
+     "people_say": "Hub spaces and downloads (over a hundred million) show it is embedded in many pipelines. The Biohub issues list shows ESMFold2 reports (ligand naming, precomputed hidden states) rather than ESMFold v1 complaints.",
+     "links": {
+      "hf": "https://hf.co/biohub/esmfold_v1",
+      "repo": "https://github.com/Biohub/esm"
+     },
+     "community_links": [
+      "https://github.com/Biohub/esm/issues/421",
+      "https://github.com/Biohub/esm/issues/420"
+     ]
+    },
+    {
+     "name": "Profluent E1 (150M, 300M, 600M)",
+     "org": "Profluent",
+     "kind": "neural-model",
+     "params": "150M / 274M (300m) / 600M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Code Apache-2.0; weights under a Profluent click-through licence with attribution requirements (permissive for research and commercial use per the makers)",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Retrieval-augmented protein encoder: it can embed a sequence on its own or with homologous sequences prepended as context, designed as a drop-in for ESM models.",
+     "good_at": "Retrieval mode lets you inject homologs instead of retraining; three small sizes; code supports CPU and GPU.",
+     "weak_at": "Recommends BF16 Ampere-class GPUs and flash-attn for speed; custom licence and attribution duty; young project with few third-party write-ups.",
+     "people_say": "Praised as an impressive model. Installation is limited by a hard Python 3.12-only requirement in pyproject.toml. Questions have come up about the role of the 1 and 2 tokens beyond bos/eos, and whether the training code will be released.",
+     "links": {
+      "hf": "https://hf.co/Profluent-Bio/E1-300m",
+      "repo": "https://github.com/Profluent-AI/E1",
+      "paper": "https://www.biorxiv.org/content/10.1101/2025.11.12.688125.full.pdf",
+      "home": "https://www.profluent.bio/showcase/e1"
+     },
+     "community_links": [
+      "https://github.com/Profluent-AI/E1/issues/8",
+      "https://github.com/Profluent-AI/E1/issues/3",
+      "https://github.com/Profluent-AI/E1/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AMPLIFY (120M, 350M)",
+     "org": "Chandar Lab (Mila / Polytechnique Montreal)",
+     "kind": "neural-model",
+     "params": "120M / 350M",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Protein masked language model trained on a curated UniRef100-derived set with a modern transformer; positioned as a cheaper-to-train ESM-2 alternative.",
+     "good_at": "Small sizes and permissive licence; trained with data-curation emphasis rather than just scale.",
+     "weak_at": "Custom code on the Hub; smaller ecosystem of fine-tunes than ESM-2.",
+     "people_say": "No forum thread read. The Hub shows hundreds of thousands of downloads for the 350M model, so it has real use.",
+     "links": {
+      "hf": "https://hf.co/chandar-lab/AMPLIFY_350M"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ESM++ (Synthyra, small and large)",
+     "org": "Synthyra",
+     "kind": "neural-model",
+     "params": "333M (small) / 575M (large)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT (see ESMC licence caveat on the upstream weights)",
+     "released": "2024",
+     "status": "active",
+     "does": "Faster reimplementation of the ESMC architecture with Hugging Face compatibility and efficient attention.",
+     "good_at": "Easy transformers loading and fast batched embedding.",
+     "weak_at": "Custom code; derived from ESMC so the upstream licence question applies.",
+     "people_say": "No thread read. Hub download counts near 600K for each size suggest a lot of pipelines use it as the easy path to ESMC-class embeddings.",
+     "links": {
+      "hf": "https://hf.co/Synthyra/ESMplusplus_small"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ProtT5-XL-U50 (ProtTrans)",
+     "org": "Rostlab (TU Munich)",
+     "kind": "neural-model",
+     "params": "about 3B full, encoder-only half-precision build about 1.2B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT (the ProtTrans repository LICENSE file is MIT; the Hub card does not state it)",
+     "released": "2021",
+     "status": "maintained",
+     "does": "T5-based protein language model; the encoder half is widely used for per-protein embeddings.",
+     "good_at": "Strong, long-standing choice for per-protein embeddings; half-precision encoder-only build is small enough for 16 GB cards.",
+     "weak_at": "Slower and heavier than ESM-2 at equal quality; no licence stated on the Hub card.",
+     "people_say": "Discussion threads read are housekeeping (tokenizer config, a load error, safetensors request). The half-precision encoder-only build has several hundred thousand downloads, which shows that is the variant people actually run.",
+     "links": {
+      "hf": "https://hf.co/Rostlab/prot_t5_xl_uniref50"
+     },
+     "community_links": [
+      "https://huggingface.co/Rostlab/prot_t5_xl_uniref50/discussions/2"
+     ]
+    },
+    {
+     "name": "ProstT5",
+     "org": "Rostlab (TU Munich)",
+     "kind": "neural-model",
+     "params": "about 3B (half-precision build available)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Translates between amino-acid sequences and Foldseek 3Di structure strings, so you can get structure-like tokens without a folding step.",
+     "good_at": "Lets Foldseek search from sequences alone; works on CPU or GPU.",
+     "weak_at": "3Di strings are an approximation of structure; large batches are slow without a GPU.",
+     "people_say": "The Foldseek README documents ProstT5 as the way to build a structural database straight from FASTA, which is how most people meet it.",
+     "links": {
+      "hf": "https://hf.co/Rostlab/ProstT5"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Ankh, Ankh2 and Ankh3",
+     "org": "Elnaggar Lab",
+     "kind": "neural-model",
+     "params": "base about 450M, large about 1.1B, Ankh3 up to a few B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2023-01",
+     "status": "maintained",
+     "does": "Encoder-decoder protein language models built for efficiency; the Ankh3 line trains with multi-task objectives.",
+     "good_at": "Reasonable quality at base size and low compute; useful when you can accept non-commercial terms.",
+     "weak_at": "Non-commercial licence; the base paper's claims are the authors' own comparisons; a later preprint found Ankh embeddings did not combine well with other embeddings.",
+     "people_say": "No forum thread read. Papers comparing embedders disagree on a clear winner, and ESM-2 stays easier to run locally.",
+     "links": {
+      "hf": "https://hf.co/ElnaggarLab/ankh-base",
+      "paper": "https://arxiv.org/abs/2301.06568"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SaProt 650M (structure-aware)",
+     "org": "Westlake University (westlake-repl)",
+     "kind": "neural-model",
+     "params": "650M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Protein language model whose tokens combine each residue with a Foldseek 3Di structure letter, so it reads sequence and local structure together.",
+     "good_at": "Mutation-effect and function tasks where structure helps; uses ordinary ESM-style loading.",
+     "weak_at": "Needs a predicted or experimental structure plus Foldseek to build inputs; extra preprocessing step.",
+     "people_say": "No thread read. Over a million Hub downloads show it is a common choice in mutation-scoring pipelines.",
+     "links": {
+      "hf": "https://hf.co/westlake-repl/SaProt_650M_AF2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ProSST",
+     "org": "AI4Protein",
+     "kind": "neural-model",
+     "params": "117M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "not stated on the Hub card",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "Structure-aware protein language model that quantises local structure into tokens, aimed at zero-shot mutation-effect scoring.",
+     "good_at": "Small enough for CPU or a modest GPU; targets mutation effects.",
+     "weak_at": "Custom code; no licence stated; modest community.",
+     "people_say": "No thread read; the Hub shows a couple hundred thousand downloads for the 2048-codebook model.",
+     "links": {
+      "hf": "https://hf.co/AI4Protein/ProSST-2048"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ProGen2 (small, Hub port)",
+     "org": "Salesforce Research (Hub port by hugohrban)",
+     "kind": "neural-model",
+     "params": "151M (small); larger sizes exist",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2022-06",
+     "status": "stale",
+     "does": "Autoregressive protein generator that continues a sequence prompt; also scores sequence likelihood.",
+     "good_at": "Generating protein-like sequences and likelihood scoring with a permissive licence.",
+     "weak_at": "Older; custom code; the original repo ships no local-run instructions in its README.",
+     "people_say": "No thread read. The community Hub port has a few hundred thousand downloads, indicating it is still used as a generative baseline.",
+     "links": {
+      "hf": "https://hf.co/hugohrban/progen2-small",
+      "repo": "https://github.com/salesforce/progen",
+      "paper": "https://arxiv.org/abs/2206.13517"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ProtGPT2",
+     "org": "Noelia Ferruz lab",
+     "kind": "neural-model",
+     "params": "738M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "stale",
+     "does": "GPT-2 style generator that writes novel protein sequences that look like natural ones.",
+     "good_at": "Loads as a normal transformers text-generation model; a classic baseline for de novo sequence generation.",
+     "weak_at": "Superseded by structure-conditioned design tools; no conditioning on function.",
+     "people_say": "No thread read. Roughly two million Hub downloads show lasting use as a baseline.",
+     "links": {
+      "hf": "https://hf.co/nferruz/ProtGPT2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Dayhoff (170M)",
+     "org": "Microsoft Research",
+     "kind": "neural-model",
+     "params": "170M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "active",
+     "does": "Hybrid attention-state-space protein generator trained on a large atlas of natural and synthetic sequences.",
+     "good_at": "Small, permissively licensed generative model trained with metagenomic diversity.",
+     "weak_at": "Little community validation so far; low download count.",
+     "people_say": "No thread read; the card shows only a few thousand downloads.",
+     "links": {
+      "hf": "https://hf.co/microsoft/Dayhoff-170m-UR90",
+      "paper": "https://arxiv.org/abs/2502.12479"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DSM (Diffusion Sequence Model, 650M)",
+     "org": "Gleghorn Lab",
+     "kind": "neural-model",
+     "params": "653M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "other (custom; read the card)",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Masked-diffusion protein model built on an ESM-style backbone that both embeds and generates sequences.",
+     "good_at": "One model for generation and embeddings in the ESM weight format.",
+     "weak_at": "Custom licence; very young.",
+     "people_say": "No thread read; few downloads.",
+     "links": {
+      "hf": "https://hf.co/GleghornLab/DSM_650",
+      "paper": "https://arxiv.org/abs/2506.08293"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "gLM2 650M (genomic language model with proteins)",
+     "org": "Tatta Bio",
+     "kind": "neural-model",
+     "params": "671M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Mixed-modality model trained on metagenomic contigs that reads proteins together with their genomic neighbourhood.",
+     "good_at": "Captures operon and context signals that single-protein models miss.",
+     "weak_at": "Custom code; narrower tooling than ESM.",
+     "people_say": "No thread read; around 140K Hub downloads.",
+     "links": {
+      "hf": "https://hf.co/tattabio/gLM2_650M"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ProTrek 650M (community encoder conversion)",
+     "org": "Westlake University (conversion by community user)",
+     "kind": "neural-model",
+     "params": "650M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "unknown; check the repo",
+     "released": "2025",
+     "status": "maintained",
+     "does": "Contrastive protein encoder that links sequence, structure and text so you can search proteins with natural-language queries.",
+     "good_at": "Text-to-protein and protein-to-text retrieval.",
+     "weak_at": "Only a community conversion of the encoder was found on the Hub; licence unclear.",
+     "people_say": "No thread read; the conversion has under a thousand downloads.",
+     "links": {
+      "hf": "https://hf.co/yosshstd/ProTrek_650M_UniRef50_protein_encoder"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ProteinMPNN",
+     "org": "Baker Lab (Institute for Protein Design)",
+     "kind": "neural-model",
+     "params": "about 1.7M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Given a protein backbone, proposes amino-acid sequences likely to fold into it; includes CA-only and fixed-position options.",
+     "good_at": "Tiny and fast; the standard sequence-design step after backbone generation.",
+     "weak_at": "Needs a backbone as input; fixed-position and chain options confuse users; the default random seed is not reported.",
+     "people_say": "The issue tracker is full of usage questions: chain and fixed-position JSON options not behaving as expected, unclear sampling modes, a request to print the effective seed.",
+     "links": {
+      "repo": "https://github.com/dauparas/ProteinMPNN"
+     },
+     "community_links": [
+      "https://github.com/dauparas/ProteinMPNN/issues/154",
+      "https://github.com/dauparas/ProteinMPNN/issues/148",
+      "https://github.com/dauparas/ProteinMPNN/issues/149"
+     ]
+    },
+    {
+     "name": "MMseqs2",
+     "org": "Steinegger Lab / Soding Lab",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2017",
+     "status": "active",
+     "does": "Very fast protein and nucleotide sequence search and clustering; memory is about one byte per residue and the target database can be split to fit a RAM cap.",
+     "good_at": "Clustering and searching millions of sequences on one machine; static binaries; the engine behind many MSA servers.",
+     "weak_at": "Alignment-based so it misses remote homologs that language models or profile HMMs can catch.",
+     "people_say": "No thread read; widely reported as the standard first step before any protein language model pipeline.",
+     "links": {
+      "repo": "https://github.com/soedinglab/MMseqs2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Foldseek",
+     "org": "Steinegger Lab",
+     "kind": "classical-method",
+     "params": "n/a (can call ProstT5)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022",
+     "status": "active",
+     "does": "Searches and clusters protein structures by encoding backbones as 3Di letters; can also start from FASTA using ProstT5.",
+     "good_at": "Structure search at database scale on CPU; optional GPU speed-up; multimer and interface modes.",
+     "weak_at": "Large databases are RAM-hungry (the full AlphaFold clustered set needs tens to over a hundred GB), so on 16 GB use small databases or the public web server.",
+     "people_say": "No thread read; the README documents memory options and the ProstT5 route.",
+     "links": {
+      "repo": "https://github.com/steineggerlab/foldseek"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HMMER (profile hidden Markov models)",
+     "org": "Eddy / Rivas Lab (Harvard)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "1998",
+     "status": "maintained",
+     "does": "Builds and searches profile HMMs to find remote homologs and assign protein families (the engine behind Pfam).",
+     "good_at": "Sensitive family detection with well understood statistics; runs in tiny memory.",
+     "weak_at": "Slower than MMseqs2 for huge searches; no learned embeddings.",
+     "people_say": "No thread read; still the reference method that new protein language models are compared against in papers.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "ESMC-6B",
+     "org": "Biohub (formerly EvolutionaryScale)",
+     "kind": "neural-model",
+     "params": "6.35B (80 layers)",
+     "footprint_gb": 7,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Hub cards tag 'mit' and 'other'; see the third-party notice in the Biohub esm repo",
+     "released": "2026-05",
+     "status": "active",
+     "does": "The large Cambrian protein language model; ESMFold2 is trained on top of its frozen weights. Embeddings and variant-effect scoring at the top of the open ESM range.",
+     "good_at": "Richest open protein embeddings from the ESM line; also has a sparse-autoencoder release for interpretability.",
+     "weak_at": "About 13 GB in bf16, so it fits a 16 GB card only barely; 8-bit or 4-bit builds are the practical way. Little independent comparison against the 600M model exists.",
+     "people_say": "Users ask how to pull per-sequence embeddings from ESMC for similarity search or property prediction with a simple linear head. One report says the sequence head fails a basic reconstruction test, returning something other than the input sequence.",
+     "links": {
+      "hf": "https://huggingface.co/biohub/ESMC-6B",
+      "repo": "https://github.com/Biohub/esm"
+     },
+     "community_links": [
+      "https://github.com/Biohub/esm/issues/176",
+      "https://github.com/Biohub/esm/issues/165",
+      "https://github.com/Biohub/esm/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ESMFold2 and ESMFold2-Fast",
+     "org": "Biohub (formerly EvolutionaryScale)",
+     "kind": "neural-model",
+     "params": "6.58B",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (with third-party notice)",
+     "released": "2026-05",
+     "status": "active",
+     "does": "All-atom structure predictor trained on the frozen ESMC 6B model. Handles proteins, small molecules, DNA, RNA and modified residues from a single sequence, with optional MSA input; the Fast variant is single-sequence only and tuned for speed.",
+     "good_at": "Single-sequence prediction without an MSA search, so it is quick; confidence outputs (pLDDT, pAE, pTM, ipTM) included.",
+     "weak_at": "The weights alone are about 13 GB in bf16, so only a 16 GB card with short sequences works; longer complexes need more. Brand new, little community mileage.",
+     "people_say": "A reported concern is that ESMFold2 assigns high pLDDT confidence to disordered regions of proteins. The report compares its output against AlphaFold2 and AlphaFold3 on disordered proteins.",
+     "links": {
+      "hf": "https://huggingface.co/biohub/ESMFold2",
+      "repo": "https://github.com/Biohub/esm",
+      "paper": "https://www.biorxiv.org/content/10.64898/2026.06.03.729735"
+     },
+     "community_links": [
+      "https://github.com/Biohub/esm/issues/326"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ProGen3 (112M to 3B)",
+     "org": "Profluent",
+     "kind": "neural-model",
+     "params": "112M, 219M, 339M, 762M, 1B, 3B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Weights CC-BY-NC-SA-4.0 (non-commercial); code Apache-2.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Sparse protein language model family that generates new protein sequences, with a range of sizes small enough for one consumer GPU.",
+     "good_at": "Sequence generation and likelihood scoring across a scaling ladder of open sizes.",
+     "weak_at": "Non-commercial weights; the repo has had no push since mid 2025.",
+     "people_say": "Users report installation trouble with the megablocks and flash-attn dependencies under uv on Linux. Others ask for a fine-tuning package like the one ProGen2 has, and report that batched logits differ from unbatched runs of the 3B model.",
+     "links": {
+      "hf": "https://huggingface.co/Profluent-Bio/progen3-3b",
+      "repo": "https://github.com/Profluent-AI/progen3"
+     },
+     "community_links": [
+      "https://github.com/Profluent-AI/progen3/issues/3",
+      "https://github.com/Profluent-AI/progen3/issues/7",
+      "https://github.com/Profluent-AI/progen3/issues/6"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RFD4-Proteina",
+     "org": "Baker Lab with NVIDIA",
+     "kind": "neural-model",
+     "params": "436M",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Flow-matching model that designs protein sequence and all-atom structure together, conditioned on a binding target, enzyme motif, ligand or other context (including nucleic-acid and glycan targets).",
+     "good_at": "Joint sequence and structure design with rich conditioning; permissive licence.",
+     "weak_at": "Memory needs for long targets are not stated on the card; a hosted Studio demo exists, which hints that people expect to run it on a GPU.",
+     "people_say": "Very new, so there is no real forum record; the repo already has several hundred stars.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/RFD4-Proteina",
+      "repo": "https://github.com/RosettaCommons/RFD4-Proteina",
+      "home": "https://rfd4-proteina.org/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Proteina-Complexa (160M)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "160M",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA Open Model License (commercial use allowed)",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Generative model that designs fully atomistic protein binders to protein or small-molecule targets and can scaffold enzyme motifs.",
+     "good_at": "Binder design to ligand targets as well as proteins; small checkpoint.",
+     "weak_at": "NVIDIA licence, not an OSI licence; limited community tooling beyond the official repo.",
+     "people_say": "No practitioner threads found; official repo only.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/NV-Proteina-Complexa-Protein-Target-160M-v1",
+      "repo": "https://github.com/NVIDIA-Digital-Bio/Proteina-Complexa"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RFdiffusion and RFdiffusion2",
+     "org": "Baker Lab (RosettaCommons)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "RFdiffusion: BSD-style licence file in repo (GitHub does not detect it); RFdiffusion2: BSD-3-Clause",
+     "released": "2023-03",
+     "status": "maintained",
+     "does": "Diffusion models that generate protein backbones for binders, symmetric assemblies and enzyme active sites, later fed to ProteinMPNN or LigandMPNN for sequences.",
+     "good_at": "The standard open starting point for backbone design.",
+     "weak_at": "Heavy install; v1 is largely superseded by the newer RFD4-Proteina and RFdiffusion2.",
+     "people_say": "The Ask HN thread on computational-biology tooling notes people mostly run RFdiffusion, AlphaFold and ESMFold from Colab notebooks that time out often.",
+     "links": {
+      "repo": "https://github.com/RosettaCommons/RFdiffusion"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40162413"
+     ]
+    },
+    {
+     "name": "LigandMPNN",
+     "org": "Dauparas et al.",
+     "kind": "neural-model",
+     "params": "small",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "Sequence-design network like ProteinMPNN that also sees ligands, nucleotides and metals around the pocket.",
+     "good_at": "Designing pockets that bind small molecules or metals.",
+     "weak_at": "No push since early 2025; needs a backbone from elsewhere.",
+     "people_say": "Users report that ligands such as a lanthanum metal or a lysine in the pocket are not always recognised as input, and that installation hits CUDA and tree-module errors. One user reports a bug in how the redesigned-residue list is parsed when multiple lists are supplied.",
+     "links": {
+      "repo": "https://github.com/dauparas/LigandMPNN"
+     },
+     "community_links": [
+      "https://github.com/dauparas/LigandMPNN/issues/23",
+      "https://github.com/dauparas/LigandMPNN/issues/32",
+      "https://github.com/dauparas/LigandMPNN/issues/58",
+      "https://github.com/dauparas/LigandMPNN/issues/17",
+      "https://github.com/dauparas/LigandMPNN/issues/9"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Boltz-1 and Boltz-2 (structure prediction)",
+     "org": "Boltz (MIT and others)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT (code and weights)",
+     "released": "2024-11",
+     "status": "active",
+     "does": "Open biomolecular structure predictors for proteins, nucleic acids and ligands; Boltz-2 adds a binding-affinity head (see the molecular category).",
+     "good_at": "Fully permissive licence including weights; runs on CPU or Apple GPU at low speed.",
+     "weak_at": "Memory grows quickly with sequence length (a 40 GB card failed on a 2100-residue homodimer early on; a low-memory mode followed). On CPU, Boltz 2 needs the --no_trifast flag or folds come out wrong.",
+     "people_say": "A maintainer replied that it can run on a personal computer but slowly, and that M1 speeds are reasonable. Users report CPU times of minutes to hours.",
+     "links": {
+      "repo": "https://github.com/jwohlwend/boltz",
+      "hf": "https://huggingface.co/boltz-community/boltz-2"
+     },
+     "community_links": [
+      "https://github.com/jwohlwend/boltz/issues/341",
+      "https://github.com/jwohlwend/boltz/issues/17"
+     ]
+    },
+    {
+     "name": "Chai-1",
+     "org": "Chai Discovery",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (code and weights)",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Multi-modal structure predictor for proteins, nucleic acids, ligands and glycans with optional restraints and single-sequence mode.",
+     "good_at": "Apache-2.0 weights; works without an MSA.",
+     "weak_at": "The README recommends 40 to 80 GB cards; an A10 or A30 handles smaller complexes and an RTX 4090 has been reported to work. With 16 GB only small complexes fit.",
+     "people_say": "Users ask whether Chai-1 can run CPU-only and how to supply structural templates for a chain with a known structure. One user reports protein-ligand predictions that differ from RoseTTAFold-All-Atom, and a GPU-cluster user reports failures when the model tries to download its dependency assets over the network.",
+     "links": {
+      "repo": "https://github.com/chaidiscovery/chai-lab",
+      "hf": "https://huggingface.co/chaidiscovery/chai-1"
+     },
+     "community_links": [
+      "https://github.com/chaidiscovery/chai-lab/issues/19",
+      "https://github.com/chaidiscovery/chai-lab/issues/101",
+      "https://github.com/chaidiscovery/chai-lab/issues/42",
+      "https://github.com/chaidiscovery/chai-lab/issues/318"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Protenix (and Protenix-Mini)",
+     "org": "ByteDance",
+     "kind": "neural-model",
+     "params": "about 464M (v2); Mini is smaller",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 for released weights; README says Protenix-v2 weights are proprietary and not released",
+     "released": "2024-11",
+     "status": "active",
+     "does": "AlphaFold3-style open reproduction with lightweight Mini variants that cut inference cost.",
+     "good_at": "Permissive licence and active development; Mini variants target low-cost inference.",
+     "weak_at": "The newest model (v2) is not released; memory needs of released models are not stated in the README.",
+     "people_say": "Issues discuss kernel choices (cuEquivariance vs DeepSpeed) and long-RNA inference settings.",
+     "links": {
+      "repo": "https://github.com/bytedance/Protenix"
+     },
+     "community_links": [
+      "https://github.com/bytedance/Protenix/issues/163"
+     ]
+    },
+    {
+     "name": "OpenFold3",
+     "org": "OpenFold consortium (AlQuraishi Lab)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Open reproduction of AlphaFold3 trained and released by the OpenFold consortium; current default weights are the OpenBind-0 set.",
+     "good_at": "Fully open and Apache-2.0; has a low-memory inference mode and ongoing pull requests that cut peak memory.",
+     "weak_at": "Still labelled a research preview; memory needs for 16 GB cards are not documented in the README.",
+     "people_say": "Development discussion is about environment setup and peak memory; no end-user threads read.",
+     "links": {
+      "repo": "https://github.com/aqlaboratory/openfold-3",
+      "hf": "https://huggingface.co/OpenFold/OpenFold3"
+     },
+     "community_links": [
+      "https://github.com/aqlaboratory/openfold-3/pull/321"
+     ]
+    },
+    {
+     "name": "ColabFold (local)",
+     "org": "Sergey Ovchinnikov, Martin Steinegger and Milot Mirdita",
+     "kind": "library",
+     "params": "n/a (wraps AlphaFold2 weights)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT code; AlphaFold2 weights CC-BY-4.0",
+     "released": "2021-07",
+     "status": "active",
+     "does": "Fast AlphaFold2 pipeline that replaces the slow database search with MMseqs2 and can be run locally.",
+     "good_at": "Quick folds of monomers and multimers on one GPU.",
+     "weak_at": "Large sequences need more than 16 GB; local runs need an MSA server or big databases.",
+     "people_say": "The standard answer to how most people run folding without a cluster; Colab timeouts are the common complaint.",
+     "links": {
+      "repo": "https://github.com/sokrypton/ColabFold"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40162413"
+     ]
+    },
+    {
+     "name": "BioEmu",
+     "org": "Microsoft Research",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "stale",
+     "does": "Generative model that samples the ensemble of shapes a protein takes at equilibrium, a cheap stand-in for long molecular dynamics runs.",
+     "good_at": "Thousands of structures per hour per GPU, according to the repo.",
+     "weak_at": "The GitHub repo is archived.",
+     "people_say": "No forum discussion found.",
+     "links": {
+      "repo": "https://github.com/microsoft/bioemu",
+      "hf": "https://huggingface.co/microsoft/bioemu"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Biohub (formerly facebookresearch/esm and EvolutionaryScale)",
+    "Profluent-AI on GitHub and Profluent-Bio on Hugging Face",
+    "chandar-lab (AMPLIFY)",
+    "Rostlab and ElnaggarLab on Hugging Face",
+    "steineggerlab (Foldseek, MMseqs2, ProstT5 users)",
+    "ProteinGym benchmark repository for new mutation-effect models",
+    "r/bioinformatics and r/proteomics",
+    "bioRxiv bioinformatics feed",
+    "huggingface.co/biohub",
+    "github.com/RosettaCommons",
+    "github.com/jwohlwend/boltz",
+    "github.com/aqlaboratory/openfold-3",
+    "r/bioinformatics"
+   ],
+   "gap": "Almost no independent community comparisons exist (most evidence is the makers' own papers). No small open model matches ESM3-style joint sequence-structure-function generation with a clean permissive licence; the 6B ESMC and ESMFold2 do not fit in 16 GB."
+  },
+  {
+   "name": "Molecular property prediction",
+   "does": "Predicts chemical properties (solubility, toxicity, activity, energies) from a molecule given as SMILES, a graph or 3D coordinates, using fingerprints, graph networks, chemical language models or learned interatomic potentials.",
+   "uses": [
+    "ADMET screening of drug candidates",
+    "Ranking virtual libraries before docking",
+    "Energies and forces for molecular dynamics",
+    "Property regression on a small in-house dataset"
+   ],
+   "maturity": "mature",
+   "state_of_play": "For small datasets the dependable recipe is still RDKit fingerprints or descriptors plus gradient boosting, or Chemprop message-passing networks trained from scratch. Pretrained chemical language models (ChemBERTa, MoLFormer, SMI-TED, roberta_zinc) are popular as frozen feature extractors but practitioners report mixed gains over fingerprints on small data. ADMET-AI wraps Chemprop models trained on the TDC datasets and runs on CPU. A newer wave is machine-learned interatomic potentials (MACE, AIMNet2, TorchANI, UMA) that replace quantum chemistry for energies and forces, with licences that vary by checkpoint. Open problems are out-of-distribution molecules, honest uncertainty and reproducibility across dataset splits. Newer entries to watch: CheMeleon (a descriptor-pretrained Chemprop) and the universal interatomic potentials (Orb, MatterSim), plus xtb as a cheap quantum step. GROMACS-style molecular dynamics is out of scope for models but OpenMM is the usual engine for GPU dynamics.",
+   "entries": [
+    {
+     "name": "Chemprop (v2)",
+     "org": "MIT / community",
+     "kind": "library",
+     "params": "n/a (trains small graph networks)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "Directed message-passing neural networks for molecular property prediction with a command line, uncertainty options and hyperparameter search; v2 is a ground-up rewrite and v1 is no longer supported.",
+     "good_at": "Strong default for training your own property model on thousands of molecules; ensembles and conformal uncertainty.",
+     "weak_at": "Apple-silicon accelerator detection and Ray Tune hyperparameter search have repeated problems; v1 to v2 migration is rough.",
+     "people_say": "The GitHub discussions are full of Ray Tune errors, Apple M1 accelerator issues, checkpoint and conversion failures, and questions on uncertainty calibration and custom atom descriptors.",
+     "links": {
+      "repo": "https://github.com/chemprop/chemprop"
+     },
+     "community_links": [
+      "https://github.com/chemprop/chemprop/discussions/1347",
+      "https://github.com/chemprop/chemprop/discussions/1201",
+      "https://github.com/chemprop/chemprop/discussions/1277"
+     ]
+    },
+    {
+     "name": "ADMET-AI",
+     "org": "Swanson et al. (Stanford)",
+     "kind": "library",
+     "params": "ensemble of Chemprop models",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "Predicts many absorption, distribution, metabolism, excretion and toxicity endpoints for SMILES using Chemprop models trained on Therapeutics Data Commons data, with a CLI, Python API and local web server.",
+     "good_at": "Pip install and run on CPU; batch predictions with a local web UI; v2 is faster after dropping RDKit fingerprints.",
+     "weak_at": "Predictions are limited to the training chemistry and v2 retrained models do not exactly match v1.",
+     "people_say": "No thread read; the README stresses that v2 results differ from v1.",
+     "links": {
+      "repo": "https://github.com/swansonk14/admet_ai"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RDKit",
+     "org": "RDKit community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2006",
+     "status": "active",
+     "does": "Cheminformatics toolkit that parses SMILES, generates fingerprints and descriptors, does substructure and similarity search and conformers.",
+     "good_at": "The foundation under nearly every other tool here; fingerprints plus scikit-learn or XGBoost are the baseline to beat.",
+     "weak_at": "Not a predictor by itself; learning curve for the API.",
+     "people_say": "No thread read; the other libraries in this category (DeepChem, Chemprop, ADMET-AI) all list it as a dependency.",
+     "links": {
+      "repo": "https://github.com/rdkit/rdkit"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Fingerprints plus gradient boosting or random forest",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD / Apache (scikit-learn, XGBoost, LightGBM)",
+     "released": "2010",
+     "status": "active",
+     "does": "Turn each molecule into an ECFP/Morgan fingerprint or descriptor vector with RDKit and train a tree ensemble on it.",
+     "good_at": "Fast, cheap, hard to beat on small datasets; trains in seconds on CPU; easy to explain.",
+     "weak_at": "No transfer from big pre-training; weak on activity cliffs and unseen scaffolds.",
+     "people_say": "No single thread read; this is the baseline that papers on chemical language models are expected to compare against.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "DeepChem",
+     "org": "DeepChem community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2016",
+     "status": "maintained",
+     "does": "Toolchain for deep learning in drug discovery and materials with featurisers, models and dataset loaders across TensorFlow, PyTorch and JAX.",
+     "good_at": "Broad range of models and datasets in one package.",
+     "weak_at": "Heavy, backend-dependent installs; README lists Python 3.7 to 3.10 which looks dated.",
+     "people_say": "No thread read. The ChemBERTa checkpoints it hosts attract hundreds of thousands to millions of downloads.",
+     "links": {
+      "repo": "https://github.com/deepchem/deepchem"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Therapeutics Data Commons (PyTDC)",
+     "org": "Harvard (Zitnik Lab)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT code; individual datasets keep their own licences",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Provides ready-to-load drug-discovery datasets (including ADMET sets) with scaffold splits.",
+     "good_at": "Saves the effort of collecting and splitting public ADMET data.",
+     "weak_at": "Still labelled beta; dataset licences vary.",
+     "people_say": "No thread read; it is the data source ADMET-AI cites for training.",
+     "links": {
+      "repo": "https://github.com/mims-harvard/TDC"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ChemBERTa (DeepChem 5M to 100M, seyonec zinc-base)",
+     "org": "DeepChem / Seyone Chithrananda",
+     "kind": "neural-model",
+     "params": "5M, 10M, 77M, 100M",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not stated on the Hub cards (check the repo)",
+     "released": "2020",
+     "status": "stale",
+     "does": "RoBERTa models pre-trained on SMILES strings, used as frozen or fine-tuned feature extractors for property tasks.",
+     "good_at": "Tiny; runs anywhere; easy to try on a new dataset.",
+     "weak_at": "Weak tokenizer handling reported by users; no stated licence; older than newer chemical language models.",
+     "people_say": "Hub threads on the 77M model report a broken tokenizer twice and ask what the licence is, and one user says there was no readme or usage guide. Despite that it sits at millions of downloads.",
+     "links": {
+      "hf": "https://hf.co/DeepChem/ChemBERTa-77M-MLM"
+     },
+     "community_links": [
+      "https://huggingface.co/DeepChem/ChemBERTa-77M-MLM/discussions/3",
+      "https://huggingface.co/DeepChem/ChemBERTa-77M-MLM/discussions/5",
+      "https://huggingface.co/DeepChem/ChemBERTa-77M-MLM/discussions/6"
+     ]
+    },
+    {
+     "name": "MoLFormer-XL (10 percent checkpoint)",
+     "org": "IBM Research",
+     "kind": "neural-model",
+     "params": "46.8M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Linear-attention SMILES language model with rotary embeddings; the released checkpoint was trained on about 10 percent of ZINC and PubChem, not the full XL run.",
+     "good_at": "Compact frozen embeddings for property regression; Apache licence.",
+     "weak_at": "The released weights are the partial 10 percent version; custom code; the original repo was only tested on V100 GPUs.",
+     "people_say": "Hub threads ask whether the full MolFormer-XL will be released, how to fine-tune on custom SMILES, and report difficulty reproducing QM9 results and an attribute error on load.",
+     "links": {
+      "hf": "https://hf.co/ibm-research/MoLFormer-XL-both-10pct",
+      "repo": "https://github.com/IBM/molformer",
+      "paper": "https://arxiv.org/abs/2106.09553"
+     },
+     "community_links": [
+      "https://huggingface.co/ibm-research/MoLFormer-XL-both-10pct/discussions/5",
+      "https://huggingface.co/ibm-research/MoLFormer-XL-both-10pct/discussions/3",
+      "https://huggingface.co/ibm-research/MoLFormer-XL-both-10pct/discussions/2"
+     ]
+    },
+    {
+     "name": "SMI-TED (materials.smi-ted)",
+     "org": "IBM Research",
+     "kind": "neural-model",
+     "params": "about 289M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "Encoder-decoder SMILES foundation model from IBM's FM4M family for embeddings and property prediction.",
+     "good_at": "Apache licence and demos for property prediction.",
+     "weak_at": "Larger than other chemistry encoders without clear gains reported by independent users; custom code.",
+     "people_say": "No thread read; nearly 800K Hub downloads.",
+     "links": {
+      "hf": "https://hf.co/ibm-research/materials.smi-ted",
+      "paper": "https://arxiv.org/abs/2407.20267"
+     },
+     "community_links": []
+    },
+    {
+     "name": "roberta_zinc_480m",
+     "org": "entropy (community)",
+     "kind": "neural-model",
+     "params": "102M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not stated on the Hub card",
+     "released": "2024",
+     "status": "maintained",
+     "does": "RoBERTa trained on about 480M ZINC SMILES, used for molecular embeddings.",
+     "good_at": "Larger pretraining set than ChemBERTa at similar size.",
+     "weak_at": "Community model with no stated licence.",
+     "people_say": "No thread read; around 390K downloads.",
+     "links": {
+      "hf": "https://hf.co/entropy/roberta_zinc_480m"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MolT5 (base, small)",
+     "org": "Edwards et al. (UIUC)",
+     "kind": "neural-model",
+     "params": "60M small / 220M base",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-04",
+     "status": "stale",
+     "does": "T5 models that translate between SMILES and plain-language captions in both directions.",
+     "good_at": "Caption a molecule or generate one from a text description.",
+     "weak_at": "Not a numeric property predictor; older.",
+     "people_say": "No thread read; the base model has about 100K downloads.",
+     "links": {
+      "hf": "https://hf.co/laituan245/molt5-base",
+      "paper": "https://arxiv.org/abs/2204.11817"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Uni-Mol and Uni-Mol2",
+     "org": "DP Technology",
+     "kind": "neural-model",
+     "params": "Uni-Mol2 from about 84M up to 1.1B (README also mentions 8.4M)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "active",
+     "does": "3D molecular pretraining on hundreds of millions of conformations; unimol-tools wraps property prediction and embedding extraction.",
+     "good_at": "Uses 3D conformer information; one pip package for training property models.",
+     "weak_at": "README gives no hardware requirements; the largest Uni-Mol2 sizes exceed 16 GB fp32.",
+     "people_say": "Users report script errors when running the molecular property prediction pipeline, and warnings that fused kernels are not installed. A pad-handling fix for the pretraining and docking-pose code has been submitted, and a user asks for help getting the models running at all.",
+     "links": {
+      "repo": "https://github.com/deepmodeling/Uni-Mol",
+      "hf": "https://hf.co/dptech/Uni-Mol-Models"
+     },
+     "community_links": [
+      "https://github.com/deepmodeling/Uni-Mol/issues/301",
+      "https://github.com/deepmodeling/Uni-Mol/issues/184",
+      "https://github.com/deepmodeling/Uni-Mol/pull/211",
+      "https://github.com/deepmodeling/Uni-Mol/issues/289"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MACE (MACE-MP, MACE-OFF foundation models)",
+     "org": "Csanyi group (Cambridge) and collaborators",
+     "kind": "neural-model",
+     "params": "small, medium and large variants",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Code MIT; MACE-MP-0a and 0b3 MIT; several other checkpoints (MACE-OFF23, OMAT-0, OMOL-0, MH) under the Academic Software License",
+     "released": "2022",
+     "status": "active",
+     "does": "Equivariant machine-learned interatomic potentials with general-purpose models for materials (89 elements) and organic molecules (10 elements).",
+     "good_at": "Energies and forces near quantum-chemistry quality at far lower cost; runs on CPU, CUDA or Apple MPS.",
+     "weak_at": "Licences vary per checkpoint; a v1.0 rewrite will break code and checkpoint compatibility; physics-correctness bugs are still being found.",
+     "people_say": "Open issues describe silently dropped config, forces that are not the energy gradient, DDP deadlocks and resume-training off-by-one errors.",
+     "links": {
+      "repo": "https://github.com/ACEsuit/mace"
+     },
+     "community_links": [
+      "https://github.com/ACEsuit/mace/issues/1840",
+      "https://github.com/ACEsuit/mace/issues/1825",
+      "https://github.com/ACEsuit/mace/issues/1843"
+     ]
+    },
+    {
+     "name": "AIMNet2",
+     "org": "Isayev Lab (Carnegie Mellon)",
+     "kind": "neural-model",
+     "params": "small neural potential (size not stated)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "Neural-network potential for organic, open-shell, reactive and palladium chemistry predicting energies, forces, charges and Hessians.",
+     "good_at": "Charges and long-range Coulomb and dispersion handled in the model; CUDA-graph replay speeds up MD.",
+     "weak_at": "GPU-oriented; README does not say whether CPU-only use is supported or how it performs; limited element list.",
+     "people_say": "Recent pull requests add compiled inference and training paths, opt-in CUDA-graph inference with padded batches, and integration of a neighbour-list ops library. Development is focused on speeding up the calculator rather than on user reports.",
+     "links": {
+      "repo": "https://github.com/isayevlab/aimnetcentral"
+     },
+     "community_links": [
+      "https://github.com/isayevlab/aimnetcentral/pull/135",
+      "https://github.com/isayevlab/aimnetcentral/pull/146",
+      "https://github.com/isayevlab/aimnetcentral/pull/35"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TorchANI (ANI-2x)",
+     "org": "Roitberg Group (University of Florida)",
+     "kind": "library",
+     "params": "small ensembles",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "maintained",
+     "does": "PyTorch library for ANI neural-network potentials on small organic molecules.",
+     "good_at": "Mature, simple energy and force predictions.",
+     "weak_at": "CUDA strongly recommended; untested on Apple MPS and AMD; narrower chemistry than newer potentials.",
+     "people_say": "No thread read; README lists one open issue and a migration guide for breaking changes.",
+     "links": {
+      "repo": "https://github.com/aiqm/torchani"
+     },
+     "community_links": []
+    },
+    {
+     "name": "UMA (Universal Model for Atoms) and fairchem",
+     "org": "Meta FAIR Chemistry",
+     "kind": "neural-model",
+     "params": "UMA-S about 6.6M active / 290M total; UMA-M about 50M active / 1.4B total",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "gated on Hugging Face; fairchem code MIT but checkpoint licences vary by application area",
+     "released": "2025",
+     "status": "active",
+     "does": "One family of interatomic potentials covering molecules, materials, catalysis, MOFs and molecular crystals through task heads.",
+     "good_at": "UMA-S is the fast general-purpose small model; one API across chemistries.",
+     "weak_at": "Gated access and mixed licences; default fast mode needs Ampere or newer NVIDIA GPUs; the UMA-M model is heavier.",
+     "people_say": "Recent changes add on-the-fly normalization and element references to training, NVIDIA GPU-accelerated neighbour lists, and datasets that load structures directly from ASE.",
+     "links": {
+      "hf": "https://hf.co/facebook/UMA",
+      "repo": "https://github.com/facebookresearch/fairchem"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/fairchem/pull/715",
+      "https://github.com/facebookresearch/fairchem/pull/1737",
+      "https://github.com/facebookresearch/fairchem/pull/492"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Boltz-2 (affinity head)",
+     "org": "MIT / Recursion (Boltz team)",
+     "kind": "neural-model",
+     "params": "not stated in README",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT (code and weights)",
+     "released": "2025",
+     "status": "active",
+     "does": "Predicts biomolecular complex structures and, for small molecules, a binding probability and an estimated affinity value.",
+     "good_at": "Adds a learned affinity estimate to structure prediction; MIT licence permits commercial use.",
+     "weak_at": "README gives no GPU memory figure; CPU path is described as much slower; large complexes may not fit in 16 GB.",
+     "people_say": "No thread read; the README claims accuracy close to physics-based free-energy methods at far lower cost, which is the makers' claim.",
+     "links": {
+      "repo": "https://github.com/jwohlwend/boltz"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CheMeleon",
+     "org": "Jackson Burns (MIT) and collaborators",
+     "kind": "neural-model",
+     "params": "Chemprop-sized (about 10M)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Chemprop message-passing network pre-trained on molecular descriptors (rather than labels); fine-tunes as a drop-in start for small property datasets.",
+     "good_at": "Small-data property prediction; plugs straight into Chemprop.",
+     "weak_at": "Gains over fingerprints plus boosted trees depend on the dataset; checkpoint size is not stated on the repo front page.",
+     "people_say": "One GitHub user asks whether other pretrained models of this kind exist for different property endpoints or molecule datasets, since this one is pretrained on molecular descriptors computed for PubChem molecules.",
+     "links": {
+      "repo": "https://github.com/jacksonburns/chemeleon"
+     },
+     "community_links": [
+      "https://github.com/JacksonBurns/chemeleon/issues/28"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Open Babel",
+     "org": "Open Babel community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2008-12",
+     "status": "maintained",
+     "does": "Chemistry file-format converter and descriptor toolbox that speaks over 100 formats, plus basic force fields and fingerprints.",
+     "good_at": "Format conversion and quick descriptors when RDKit is not wanted.",
+     "weak_at": "GPL licence is awkward in closed products; fewer ML hooks than RDKit.",
+     "people_say": "Still the default for conversion scripts; the repo had a push in September 2026.",
+     "links": {
+      "repo": "https://github.com/openbabel/openbabel"
+     },
+     "community_links": []
+    },
+    {
+     "name": "xtb (GFN-xTB semi-empirical)",
+     "org": "Grimme group",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "2019-09",
+     "status": "active",
+     "does": "Fast semi-empirical quantum method that gives geometries, energies and charges for molecules of hundreds of atoms in seconds on a laptop.",
+     "good_at": "Cheap quantum-chemistry features for small-molecule ML and pre-optimisation of conformers.",
+     "weak_at": "Less accurate than DFT; large metal systems are hit-and-miss.",
+     "people_say": "The usual middle step between RDKit conformers and full DFT in screening pipelines.",
+     "links": {
+      "repo": "https://github.com/grimme-lab/xtb"
+     },
+     "community_links": []
+    },
+    {
+     "name": "datamol and molfeat",
+     "org": "datamol-io",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-02",
+     "status": "active",
+     "does": "Thin RDKit wrappers (datamol) and a hub of molecular featurisers (molfeat) with a common API, including pretrained models.",
+     "good_at": "Less boilerplate around RDKit; one interface for many fingerprints and learned embeddings.",
+     "weak_at": "Another dependency layer; both track RDKit changes.",
+     "people_say": "Both repos were pushed to within the last two weeks.",
+     "links": {
+      "repo": "https://github.com/datamol-io/datamol",
+      "home": "https://github.com/datamol-io/molfeat"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Orb models",
+     "org": "Orbital Materials",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Pretrained universal interatomic potentials for relaxing and simulating materials and molecules.",
+     "good_at": "Fast forces and energies across the periodic table.",
+     "weak_at": "Per-checkpoint licences can differ; check the repo for the exact weights you load.",
+     "people_say": "Users ask whether Orb runs in float16 or bfloat16 and whether D3 dispersion variants will be released for Orb-V3. Recent work adds OrbMol-v2 with learnable electrostatics, and a user requests batch relaxation support.",
+     "links": {
+      "repo": "https://github.com/orbital-materials/orb-models"
+     },
+     "community_links": [
+      "https://github.com/orbital-materials/orb-models/issues/71",
+      "https://github.com/orbital-materials/orb-models/issues/95",
+      "https://github.com/orbital-materials/orb-models/issues/127",
+      "https://github.com/orbital-materials/orb-models/pull/162"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MatterSim",
+     "org": "Microsoft Research",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-09",
+     "status": "active",
+     "does": "Universal machine-learned force field for materials across elements, temperatures and pressures.",
+     "good_at": "Materials property and molecular-dynamics workflows on one GPU.",
+     "weak_at": "Trained for materials rather than drug-like molecules.",
+     "people_say": "A recent pull request adds batched graph construction that can run on the GPU to speed up input preparation.",
+     "links": {
+      "repo": "https://github.com/microsoft/mattersim"
+     },
+     "community_links": [
+      "https://github.com/microsoft/mattersim/pull/138"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TxGemma 2B and 9B (predict)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "2.6B and 9.2B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Health AI Developer Foundations terms; gated",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Gemma 2 models fine-tuned on therapeutic data to predict properties such as toxicity and binding from SMILES, protein or text prompts.",
+     "good_at": "One small text-in, text-out model for many drug-discovery tasks.",
+     "weak_at": "Gated licence; the 2B model is a weaker predictor than the 9B; quantised builds are community-made.",
+     "people_say": "The 2B model has tens of thousands of Hub downloads, the 9B very few.",
+     "links": {
+      "hf": "https://huggingface.co/google/txgemma-2b-predict"
+     },
+     "community_links": []
+    },
+    {
+     "name": "IBM biomed.omics MAMMAL (458M)",
+     "org": "IBM Research",
+     "kind": "neural-model",
+     "params": "458M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "Multi-domain encoder-decoder over proteins and small molecules, with fine-tuned heads such as protein solubility.",
+     "good_at": "One model over protein and chemistry text.",
+     "weak_at": "Few downstream checkpoints and little community use.",
+     "people_say": "Only a few hundred downloads for the checkpoint read, suggesting little uptake.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-research/biomed.omics.bl.sm.ma-ted-458m"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "chemprop and DeepChem discussions on GitHub",
+    "IBM Research FM4M on Hugging Face",
+    "ACEsuit/mace and facebookresearch/fairchem releases",
+    "Therapeutics Data Commons",
+    "r/cheminformatics and r/comp_chem",
+    "OpenMol and Open Catalyst datasets"
+   ],
+   "gap": "No clean, permissively licensed, community-validated chemical language model that clearly beats fingerprints plus boosting on small data; uncertainty estimates are still weak. Most interatomic-potential checkpoints carry non-standard or gated licences."
+  },
+  {
+   "name": "Medical imaging zero-shot",
+   "does": "Models that classify, retrieve or segment medical images from text prompts or a box without task-specific training, using CLIP-style encoders, medical vision-language models or promptable segmenters.",
+   "uses": [
+    "Zero-shot labelling of chest X-ray, pathology or skin images",
+    "Image-text retrieval over a local archive",
+    "Interactive segmentation with a drawn box",
+    "Embeddings to train small classifiers"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Open options split into CLIP-style encoders (BiomedCLIP, PubMedCLIP, QuiltNet, MedSigLIP), medical vision-language chat models (MedGemma, Lingshu, CheXagent) and promptable segmenters (MedSAM, BiomedParse). Google's Health AI models (MedGemma, MedSigLIP, CXR and Derm Foundation) are the most-used newer family but sit behind a gated Health AI licence. Pathology foundation models (UNI, CONCH, Virchow2) are strong but non-commercial, no-derivatives and gated. Segmentation toolkits like TotalSegmentator, nnU-Net and MONAI are the practical workhorses. Nothing here is a cleared diagnostic device; the open question is calibrated, validated zero-shot behaviour on local data. Pathology has become its own crowded sub-field: Prov-GigaPath, H-optimus-0, Hibou-L and Midnight are permissively licensed, while UNI, CONCH, TITAN, Virchow2 and H-optimus-1 are CC-BY-NC-ND and gated. Skeptics argue slide models lose accuracy across hospitals. Microscopy segmenters (Cellpose, StarDist, micro-sam) are the mature, widely used end of the field.",
+   "entries": [
+    {
+     "name": "BiomedCLIP",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "about 200M (ViT-B/16 plus PubMedBERT text tower)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "CLIP model trained on millions of PubMed figure-caption pairs for zero-shot classification and image-text retrieval across biomedical image types.",
+     "good_at": "Small, MIT-licensed, works through open_clip; a common first embedder for medical image search.",
+     "weak_at": "Config and loading friction outside open_clip; 2D images only; prompt wording matters a lot.",
+     "people_say": "Hub threads are about loading (no config.json for from_pretrained), differences between hosted inference and local results, zero-shot prompts for a lung dataset, 3D inputs and fine-tuning. It has about 14 million downloads.",
+     "links": {
+      "hf": "https://hf.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224"
+     },
+     "community_links": [
+      "https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/discussions/26",
+      "https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/discussions/21",
+      "https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/discussions/22"
+     ]
+    },
+    {
+     "name": "PubMedCLIP",
+     "org": "Eslami et al. (community release by flaviagiammarino)",
+     "kind": "neural-model",
+     "params": "about 150M (ViT-B/32)",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2021-12",
+     "status": "stale",
+     "does": "CLIP fine-tuned on medical figures and captions from PubMed.",
+     "good_at": "Plain transformers CLIP loading; tiny.",
+     "weak_at": "Older and weaker than BiomedCLIP or MedSigLIP.",
+     "people_say": "No thread read; about 3 million Hub downloads.",
+     "links": {
+      "hf": "https://hf.co/flaviagiammarino/pubmed-clip-vit-base-patch32",
+      "paper": "https://arxiv.org/abs/2112.13906"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MedSigLIP-448",
+     "org": "Google (Health AI Developer Foundations)",
+     "kind": "neural-model",
+     "params": "878M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "gated; Health AI Developer Foundations terms (licence listed as other)",
+     "released": "2025-07",
+     "status": "active",
+     "does": "SigLIP image-text encoder tuned on radiology, dermatology, pathology and ophthalmology data for zero-shot classification and retrieval at 448 px.",
+     "good_at": "One encoder across several modalities; the vision tower of MedGemma.",
+     "weak_at": "Gated licence; not for diagnostic use per Google terms; no 3D.",
+     "people_say": "No thread read; the Hub shows hundreds of thousands of downloads despite gating. A developer who tried MedSigLIP for melanoma detection from phone-captured photos posted a lessons-learned write-up on Hacker News (the Medium article itself was not readable from here).",
+     "links": {
+      "hf": "https://hf.co/google/medsiglip-448",
+      "paper": "https://arxiv.org/abs/2507.05201"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47322140"
+     ]
+    },
+    {
+     "name": "MedGemma 4B (and MedGemma 1.5 4B)",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "4.3B (the 27B siblings do not fit)",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "gated; Health AI Developer Foundations terms",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Gemma-3-based vision-language model fine-tuned on medical images and text for report drafting, image Q and A and triage-style prompts.",
+     "good_at": "Fits consumer GPUs and runs quantized; works as a local assistant for radiology, dermatology and pathology images; 1.5 is the 2026 refresh.",
+     "weak_at": "Gated; can hallucinate findings; Google states it is not for clinical decisions.",
+     "people_say": "The Hub shows seven million downloads for the 4B instruction model and many demo spaces. The discussions page was blocked (HTTP 403) so no thread was read.",
+     "links": {
+      "hf": "https://hf.co/google/medgemma-4b-it"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CXR Foundation",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "gated; Health AI Developer Foundations terms",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Chest X-ray embedding and zero-shot text-conditioned model in TensorFlow format.",
+     "good_at": "Strong embeddings for training small chest X-ray classifiers with little data.",
+     "weak_at": "Gated; TF-Keras only; chest X-ray only.",
+     "people_say": "No thread read; modest download count for a gated model.",
+     "links": {
+      "hf": "https://hf.co/google/cxr-foundation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Derm Foundation",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "gated; Health AI Developer Foundations terms",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Skin-image embedding model for training dermatology classifiers on small datasets.",
+     "good_at": "Data-efficient embeddings for skin images.",
+     "weak_at": "Gated; embeddings only, no text zero-shot; TF-Keras.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://hf.co/google/derm-foundation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RAD-DINO",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "86.6M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (stated on the Hub model card)",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "DINOv2 vision model trained on chest X-rays for image-only features and linear-probe or segmentation heads.",
+     "good_at": "Small, strong image-only embeddings for chest X-ray tasks; plain transformers loading.",
+     "weak_at": "No text side so no zero-shot prompts; chest X-ray only.",
+     "people_say": "No thread read; nearly 6 million Hub downloads.",
+     "links": {
+      "hf": "https://hf.co/microsoft/rad-dino",
+      "paper": "https://arxiv.org/abs/2311.13668"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CheXagent-2-3b",
+     "org": "Stanford AIMI",
+     "kind": "neural-model",
+     "params": "3.1B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-01",
+     "status": "maintained",
+     "does": "Chest X-ray vision-language model that answers questions and writes findings.",
+     "good_at": "Small enough for a consumer GPU; MIT licence; used inside agent frameworks such as MedRAX.",
+     "weak_at": "Custom code; chest X-ray only; can hallucinate.",
+     "people_say": "No thread read; many Hub spaces use it as the chest X-ray tool inside medical-agent demos.",
+     "links": {
+      "hf": "https://hf.co/StanfordAIMI/CheXagent-2-3b",
+      "paper": "https://arxiv.org/abs/2401.12208"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lingshu-7B",
+     "org": "Lingshu medical MLLM team (Alibaba DAMO)",
+     "kind": "neural-model",
+     "params": "8.3B (Qwen2.5-VL base)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-06",
+     "status": "active",
+     "does": "General medical vision-language model for X-ray, CT, MRI, pathology and fundus images and report generation.",
+     "good_at": "Broad modality coverage with a permissive licence; quantizes to fit 16 GB.",
+     "weak_at": "Hallucination risk; not validated for clinical use.",
+     "people_say": "No thread read; around 440K Hub downloads.",
+     "links": {
+      "hf": "https://hf.co/lingshu-medical-mllm/Lingshu-7B",
+      "paper": "https://arxiv.org/abs/2506.07044"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PLIP and QuiltNet-B-32 (pathology CLIP models)",
+     "org": "Stanford (PLIP) / Quilt authors",
+     "kind": "neural-model",
+     "params": "about 150M each (ViT-B/32 CLIP)",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "QuiltNet MIT; PLIP card states none",
+     "released": "2023",
+     "status": "stale",
+     "does": "CLIP models trained on pathology images and captions for zero-shot tissue classification and search.",
+     "good_at": "Open, small pathology text-image models with straightforward loading.",
+     "weak_at": "Surpassed by gated foundation models for most tasks; PLIP licence unclear.",
+     "people_say": "No thread read; PLIP has about 6 million Hub downloads.",
+     "links": {
+      "hf": "https://hf.co/wisdomik/QuiltNet-B-32"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CONCH, UNI2-h and Virchow2 (pathology foundation models)",
+     "org": "Mahmood Lab (Harvard) / Paige",
+     "kind": "neural-model",
+     "params": "CONCH ViT-B scale; UNI2-h and Virchow2 about 630M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-ND-4.0, gated, non-commercial and no derivatives",
+     "released": "2024",
+     "status": "active",
+     "does": "Pathology slide-patch encoders (CONCH also reads text) used for zero-shot tissue classification and slide-level classifiers.",
+     "good_at": "Strong feature extractors for whole-slide-image pipelines; CONCH supports text prompts.",
+     "weak_at": "Non-commercial, no-derivatives and gated licences block redistribution and commercial products; a whole slide needs many patches so throughput is the limit, not memory.",
+     "people_say": "No thread read; the Hub shows millions of downloads for each, so they are the default in research pipelines. A 2025 Hacker News thread on an article titled \"Why Foundation Models in Pathology Are Failing\" argues these models lose accuracy at other hospitals because of stain and scanner differences, still give confident answers, and that bigger is not reliably better; none of the FDA-cleared pathology AI tools are foundation models. Commenters there also questioned whether the article rehashed a preprint, so treat it as opinion.",
+     "links": {
+      "hf": "https://hf.co/MahmoodLab/CONCH"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45753015",
+      "https://rewirebio.io/blog/why-foundation-models-in-pathology-are-failing-and-what-comes-next/"
+     ]
+    },
+    {
+     "name": "Hibou-B",
+     "org": "HistAI",
+     "kind": "neural-model",
+     "params": "85.7M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (gated download)",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "DINOv2-style pathology encoder with a permissive licence.",
+     "good_at": "Apache licence is rare for pathology encoders; small.",
+     "weak_at": "Image-only; gated download; fewer third-party evaluations.",
+     "people_say": "No thread read; about 390K downloads.",
+     "links": {
+      "hf": "https://hf.co/histai/hibou-b",
+      "paper": "https://arxiv.org/abs/2406.05074"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MedSAM and MedSAM2",
+     "org": "Bo Wang Lab (Toronto)",
+     "kind": "neural-model",
+     "params": "ViT-B scale (about 90M) for MedSAM; MedSAM2 for 3D and video",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-04",
+     "status": "active",
+     "does": "Segment-anything model adapted to medical images: you draw a box and it returns a mask; MedSAM2 adds 3D volumes and video.",
+     "good_at": "Interactive segmentation across CT, MR, ultrasound, endoscopy and more; has a desktop GUI and a lighter LiteMedSAM.",
+     "weak_at": "Needs a box prompt, not text; fine-tuning on small GPUs runs out of memory.",
+     "people_say": "Open issues include out-of-memory on a 4 GB GPU, black-mask outputs, broken model links, requests for custom-data fine-tuning and train-test split clarification.",
+     "links": {
+      "repo": "https://github.com/bowang-lab/MedSAM",
+      "hf": "https://hf.co/wanglab/medsam-vit-base"
+     },
+     "community_links": [
+      "https://github.com/bowang-lab/MedSAM/issues/414",
+      "https://github.com/bowang-lab/MedSAM/issues/408",
+      "https://github.com/bowang-lab/MedSAM/issues/403"
+     ]
+    },
+    {
+     "name": "BiomedParse",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "not stated on the Hub card",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0, gated",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "Text-prompted segmentation, detection and recognition across nine biomedical modalities.",
+     "good_at": "Segment by naming the structure rather than drawing a box.",
+     "weak_at": "Non-commercial licence; gated.",
+     "people_say": "No thread read; about 4.7 million Hub downloads. The issue tracker is dominated by installation failures (mpi4py and detectron2 builds on Linux), which fits its research-code origin.",
+     "links": {
+      "hf": "https://hf.co/microsoft/BiomedParse"
+     },
+     "community_links": [
+      "https://github.com/microsoft/BiomedParse/issues/72",
+      "https://github.com/microsoft/BiomedParse/issues/34"
+     ]
+    },
+    {
+     "name": "TotalSegmentator",
+     "org": "University Hospital Basel",
+     "kind": "tool-app",
+     "params": "nnU-Net ensembles",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0 code; some task models need a licence key with free non-commercial use and a paid commercial licence; one task is CC-BY-NC with no commercial licence",
+     "released": "2022",
+     "status": "active",
+     "does": "Segments more than 100 anatomical structures in CT and MR scans from the command line, Python or Docker; fast mode uses a lower-resolution model.",
+     "good_at": "Works out of the box on CT and MR; has CPU and Apple MPS paths and --fast for low memory.",
+     "weak_at": "Licence keys for some tasks; output-quality problems on some structures; weights download can hang.",
+     "people_say": "Recent issues cover skull and vertebra label errors, surface terracing in high-resolution output, a request for an academic licence key and a download that hangs forever.",
+     "links": {
+      "repo": "https://github.com/wasserth/TotalSegmentator"
+     },
+     "community_links": [
+      "https://github.com/wasserth/TotalSegmentator/issues/635",
+      "https://github.com/wasserth/TotalSegmentator/issues/628",
+      "https://github.com/wasserth/TotalSegmentator/issues/639",
+      "https://github.com/wasserth/TotalSegmentator/issues/500"
+     ]
+    },
+    {
+     "name": "nnU-Net",
+     "org": "DKFZ (MIC-DKFZ)",
+     "kind": "library",
+     "params": "configured per dataset",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "active",
+     "does": "Self-configuring segmentation framework that analyses your dataset and builds a U-Net pipeline end to end.",
+     "good_at": "Strong default for supervised medical segmentation; TotalSegmentator is built on it.",
+     "weak_at": "Needs labelled training data; README gives no VRAM numbers.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/MIC-DKFZ/nnUNet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MONAI and MONAI Model Zoo",
+     "org": "Project MONAI (NVIDIA, King's College London and others)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "active",
+     "does": "PyTorch toolkit for medical imaging with transforms, networks, losses, metrics and a zoo of pretrained model bundles.",
+     "good_at": "Standard glue for medical-imaging pipelines; ROCm Dockerfile for AMD.",
+     "weak_at": "Large dependency surface; zoo bundles have mixed licences.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/Project-MONAI/MONAI"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Prov-GigaPath",
+     "org": "Microsoft with Providence and UW",
+     "kind": "neural-model",
+     "params": "about 1.1B tile encoder plus slide encoder",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (gated download); the repo asks commercial users to contact the team",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "Pathology foundation model with a tile encoder and a whole-slide encoder for slide-level tasks.",
+     "good_at": "Whole-slide context rather than just tiles.",
+     "weak_at": "Fine-tuning ran out of GPU memory for users; a promised smaller model took time to appear.",
+     "people_say": "GitHub issues ask about out-of-memory fine-tuning, minimum GPU memory and a commercial licence; the team asked people to email.",
+     "links": {
+      "hf": "https://huggingface.co/prov-gigapath/prov-gigapath",
+      "repo": "https://github.com/prov-gigapath/prov-gigapath"
+     },
+     "community_links": [
+      "https://github.com/prov-gigapath/prov-gigapath/issues/26",
+      "https://github.com/prov-gigapath/prov-gigapath/issues/76",
+      "https://github.com/prov-gigapath/prov-gigapath/issues/12"
+     ]
+    },
+    {
+     "name": "H-optimus-0 and H-optimus-1",
+     "org": "Bioptimus",
+     "kind": "neural-model",
+     "params": "about 1.1B (ViT-g class)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "H-optimus-0 Apache-2.0 (gated); H-optimus-1 CC-BY-NC-ND-4.0 (gated, non-commercial)",
+     "released": "2024-07",
+     "status": "active",
+     "does": "Large histology tile encoders for pathology slide features.",
+     "good_at": "H-optimus-0 is one of the few permissively licensed tile encoders at this scale.",
+     "weak_at": "H-optimus-1 cannot be used commercially.",
+     "people_say": "Tens of thousands of downloads; no practitioner threads read.",
+     "links": {
+      "hf": "https://huggingface.co/bioptimus/H-optimus-0"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Phikon-v2",
+     "org": "Owkin",
+     "kind": "neural-model",
+     "params": "303M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "other (check card; not an OSI licence)",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "DINOv2 ViT-L trained on public histology images (TCGA, CPTAC, GTEx) for biomarker-style slide tasks.",
+     "good_at": "Trained only on public data; ungated download.",
+     "weak_at": "Custom licence wording; research focus.",
+     "people_say": "Over 12,000 downloads; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/owkin/phikon-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hibou-L",
+     "org": "HistAI",
+     "kind": "neural-model",
+     "params": "304M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (gated download)",
+     "released": "2024-08",
+     "status": "maintained",
+     "does": "Larger sibling of Hibou-B, a DINOv2-based histology tile encoder.",
+     "good_at": "Apache-2.0 at a size that fits any consumer GPU.",
+     "weak_at": "Gated; fewer public tests than UNI or Virchow.",
+     "people_say": "A few thousand downloads; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/histai/hibou-L"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Midnight (kaiko.ai)",
+     "org": "kaiko.ai",
+     "kind": "neural-model",
+     "params": "about 1.1B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Pathology tile encoder from kaiko with an ungated MIT-licensed release.",
+     "good_at": "Permissive licence and open download.",
+     "weak_at": "Moderate uptake; limited independent review.",
+     "people_say": "A few thousand downloads; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/kaiko-ai/midnight"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TITAN",
+     "org": "Mahmood Lab",
+     "kind": "neural-model",
+     "params": "159M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-ND-4.0 (gated, non-commercial)",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Whole-slide pathology model that turns UNI-style tile features into a slide vector and can write reports.",
+     "good_at": "Slide-level retrieval and zero-shot classification.",
+     "weak_at": "Non-commercial, no derivatives.",
+     "people_say": "Around 80,000 downloads, the same licence trap as UNI and CONCH.",
+     "links": {
+      "hf": "https://huggingface.co/MahmoodLab/TITAN"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Cellpose",
+     "org": "Pachitariu and Stringer lab (MouseLand)",
+     "kind": "neural-model",
+     "params": "small U-Net family (Cellpose-SAM is larger)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2020-02",
+     "status": "active",
+     "does": "Generalist cell and nucleus segmentation for microscopy that works across stains without retraining and supports human-in-the-loop fine-tuning.",
+     "good_at": "Instance segmentation across tissue types and modalities.",
+     "weak_at": "Very large 3D volumes need distributed runs.",
+     "people_say": "The repo has thousands of stars and recent cluster-scale work; the big complaints are about huge image stacks.",
+     "links": {
+      "repo": "https://github.com/MouseLand/cellpose"
+     },
+     "community_links": [
+      "https://github.com/MouseLand/cellpose/issues/1292"
+     ]
+    },
+    {
+     "name": "StarDist",
+     "org": "Schmidt, Weigert and collaborators",
+     "kind": "neural-model",
+     "params": "small",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2018-06",
+     "status": "maintained",
+     "does": "Cell and nucleus detection using star-convex polygons, fast on H&E and fluorescence images.",
+     "good_at": "Crowded nuclei; Fiji and QuPath plugins.",
+     "weak_at": "Poor on non-convex shapes.",
+     "people_say": "Users praise its boundary quality, with one reporting that cells in fluorescence images separate well with no boundary problems. Reported friction includes an error about a missing _tile_overlap attribute, kernel crashes in the 3D training notebook, and requests for multiclass output and bioimage.io export.",
+     "links": {
+      "repo": "https://github.com/stardist/stardist"
+     },
+     "community_links": [
+      "https://github.com/stardist/stardist/issues/33",
+      "https://github.com/stardist/stardist/issues/68",
+      "https://github.com/stardist/stardist/issues/121",
+      "https://github.com/stardist/stardist/pull/124",
+      "https://github.com/stardist/stardist/pull/171"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "micro-sam (Segment Anything for Microscopy)",
+     "org": "computational-cell-analytics",
+     "kind": "neural-model",
+     "params": "ViT-B, ViT-L, ViT-H variants",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-05",
+     "status": "active",
+     "does": "SAM fine-tuned for light and electron microscopy with a napari plugin for interactive segmentation and tracking.",
+     "good_at": "Interactive annotation of cells and organelles.",
+     "weak_at": "The big ViT-H model needs a stronger GPU.",
+     "people_say": "Users adapting the fine-tuning notebook to multi-channel fluorescence images report difficulty with the channel setup. Main recent work is the napari plugin, batched and pipelined SAM2 inference, and fixes for missing-layer errors in the annotator click menu.",
+     "links": {
+      "repo": "https://github.com/computational-cell-analytics/micro-sam"
+     },
+     "community_links": [
+      "https://github.com/computational-cell-analytics/micro-sam/issues/701",
+      "https://github.com/computational-cell-analytics/micro-sam/pull/165",
+      "https://github.com/computational-cell-analytics/micro-sam/pull/1303",
+      "https://github.com/computational-cell-analytics/micro-sam/pull/943"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MedVLM-R1",
+     "org": "UCSC-VLAA / community",
+     "kind": "neural-model",
+     "params": "2.2B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Qwen2-VL-2B fine-tuned with reinforcement learning to reason through medical image questions.",
+     "good_at": "Small vision-language reasoning model for radiology-style questions.",
+     "weak_at": "Research checkpoint, not for clinical use.",
+     "people_say": "About 1,000 downloads and 21 likes; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/JZPeterPan/MedVLM-R1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NV-Reason-CXR-3B",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "3.75B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "other (NVIDIA licence)",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "Chest-X-ray vision-language model that writes its reasoning before an answer.",
+     "good_at": "Reasoned chest X-ray reads on one consumer GPU.",
+     "weak_at": "Custom licence; chest X-rays only.",
+     "people_say": "Mid-thousands of downloads; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/NV-Reason-CXR-3B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CheXagent-8b",
+     "org": "Stanford AIMI",
+     "kind": "neural-model",
+     "params": "8.4B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not stated on Hub metadata",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "Earlier larger chest X-ray vision-language assistant; 4 to 8-bit quantised it fits 16 GB.",
+     "good_at": "Chest X-ray interpretation and report generation.",
+     "weak_at": "Older and superseded by the 2-3b model; licence unclear.",
+     "people_say": "Hub downloads and likes are modest.",
+     "links": {
+      "hf": "https://huggingface.co/StanfordAIMI/CheXagent-8b"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "google (Health AI Developer Foundations) on Hugging Face",
+    "microsoft BiomedCLIP, BiomedParse and RAD-DINO",
+    "bowang-lab MedSAM releases",
+    "Project-MONAI model zoo",
+    "MahmoodLab and paige-ai for pathology",
+    "r/MachineLearning and r/LocalLLaMA for MedGemma threads",
+    "MICCAI and MIDL proceedings",
+    "QuPath community forum",
+    "image.sc forum",
+    "github.com/MouseLand"
+   ],
+   "gap": "Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts are scarce; the best pathology and Google models are gated or non-commercial. There is little independent evidence of calibration on a clinic's own images."
+  },
+  {
+   "name": "Biosignals: sleep, ECG, PPG",
+   "does": "Methods that clean, segment and classify physiological waveforms (ECG, PPG, EEG, EDA) to get heart rate, HRV, arrhythmia labels or sleep stages.",
+   "uses": [
+    "Heart rate and HRV from wearables",
+    "Sleep staging from EEG or ECG",
+    "ECG arrhythmia screening research",
+    "Feature embeddings for small clinical classifiers"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The working core is classical signal processing in Python: NeuroKit2, HeartPy, wfdb, MNE and YASA for sleep staging, plus SleepECG for ECG-only staging. Neural foundation models arrived recently for each signal: ECG (ECGFounder, ECG-FM, HuBERT-ECG), PPG (PaPaGei), EEG (CBraMod) and polysomnography (SleepFM). Many carry non-commercial licences. Issue trackers show that peak detection and HRV details (sampling-rate handling, artifact correction) are where users get bitten. Open problems are noisy wrist PPG, domain shift between hospital and consumer devices and the shortage of commercially usable weights. EEG foundation models have multiplied (LaBraM, REVE, EEGPT) and now come in Braindecode-ready packaging; licences vary from MIT to custom responsible-use terms. Language models that read time series (OpenTSLM) are early.",
+   "entries": [
+    {
+     "name": "NeuroKit2",
+     "org": "neuropsychology community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "Python toolbox for ECG, PPG, EDA, RSP, EMG and EOG processing, peak and wave delineation, HRV indices and simulation, with two-line pipelines.",
+     "good_at": "Broad coverage and friendly API; includes signal simulators for testing.",
+     "weak_at": "Issue tracker shows sampling-rate-dependent parameters, HRV edge cases and artifact correction that differs from Kubios.",
+     "people_say": "Open issues include PPG peak correction shrinking as sampling rate rises, implausible LF and HF values, a TINN HRV bug and artifact detection that differs from Kubios HRV.",
+     "links": {
+      "repo": "https://github.com/neuropsychology/NeuroKit"
+     },
+     "community_links": [
+      "https://github.com/neuropsychology/NeuroKit/issues/1275",
+      "https://github.com/neuropsychology/NeuroKit/issues/1218",
+      "https://github.com/neuropsychology/NeuroKit/issues/1261"
+     ]
+    },
+    {
+     "name": "HeartPy",
+     "org": "Paul van Gent",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "stale",
+     "does": "Heart rate and HRV analysis for PPG and ECG with time and frequency measures, built for noisy field recordings.",
+     "good_at": "Simple and aimed at noisy wearable data.",
+     "weak_at": "The to-do list calls PPG morphology unstable; no automatic NaN handling; little recent activity.",
+     "people_say": "No thread read; the author's own to-do list flags PPG as unstable.",
+     "links": {
+      "repo": "https://github.com/paulvangentcom/heartrate_analysis_python"
+     },
+     "community_links": []
+    },
+    {
+     "name": "wfdb-python",
+     "org": "MIT Laboratory for Computational Physiology (PhysioNet)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2016",
+     "status": "active",
+     "does": "Reads, writes and plots PhysioNet waveform and annotation files and offers resampling and QRS detection.",
+     "good_at": "Direct physionet:// reads of public ECG datasets such as MIT-BIH.",
+     "weak_at": "Data I/O, not modelling.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/MIT-LCP/wfdb-python"
+     },
+     "community_links": []
+    },
+    {
+     "name": "YASA",
+     "org": "Raphael Vallat",
+     "kind": "library",
+     "params": "gradient-boosted classifiers",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019",
+     "status": "active",
+     "does": "Open-source sleep toolbox: automatic sleep staging, spindle, slow-wave and REM detection, spectral analysis and hypnogram tools.",
+     "good_at": "Runs on a CPU; widely used in sleep research; compares wearables against polysomnography.",
+     "weak_at": "Human-tuned defaults struggle with mice or short epochs; loading a user-supplied classifier file can run arbitrary code (open security issue).",
+     "people_say": "Open issues cover arbitrary code execution when loading a classifier, persisting trained LightGBM models, epoch fragmentation on short epochs and adapting it to mice.",
+     "links": {
+      "repo": "https://github.com/raphaelvallat/yasa"
+     },
+     "community_links": [
+      "https://github.com/raphaelvallat/yasa/issues/287",
+      "https://github.com/raphaelvallat/yasa/issues/139",
+      "https://github.com/raphaelvallat/yasa/issues/189"
+     ]
+    },
+    {
+     "name": "SleepECG",
+     "org": "Clemens Brunner and contributors",
+     "kind": "library",
+     "params": "small classical or neural stagers",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2022",
+     "status": "active",
+     "does": "Sleep-stage classification from ECG alone, with heartbeat detection, feature extraction and loaders for open polysomnography datasets.",
+     "good_at": "Staging when no EEG is available; JOSS-published and installable from pip.",
+     "weak_at": "Coarser than EEG staging; README does not state whether pretrained models ship.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/cbrnr/sleepecg"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MNE-Python",
+     "org": "MNE community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2011",
+     "status": "active",
+     "does": "Standard Python package for EEG, MEG, sEEG and ECoG: loading, preprocessing, source estimation, time-frequency analysis and decoding.",
+     "good_at": "De facto base layer for EEG; large documentation.",
+     "weak_at": "Needs Python 3.11 or newer; steep learning curve.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/mne-tools/mne-python"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Braindecode",
+     "org": "Braindecode community",
+     "kind": "library",
+     "params": "small EEG networks",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "mostly BSD-3-Clause with some CC BY-NC components",
+     "released": "2017",
+     "status": "active",
+     "does": "PyTorch toolbox for deep learning on EEG, ECoG, MEG and ECG with datasets, augmentations and standard architectures.",
+     "good_at": "Reference implementations of EEG decoders.",
+     "weak_at": "Mixed per-file licences; README does not list pretrained foundation models.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/braindecode/braindecode"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PaPaGei (PPG foundation model)",
+     "org": "Nokia Bell Labs",
+     "kind": "neural-model",
+     "params": "small ResNet with mixture of experts (exact size not stated)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause for the repo; weights licence not stated",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "Open PPG foundation model pretrained on about 20 million public PPG segments; outputs 512-dimension embeddings for cardiovascular, sleep and wellbeing tasks.",
+     "good_at": "Tiny and open; runs on CPU for inference.",
+     "weak_at": "Weights are on Zenodo, not the Hub; weights licence unspecified.",
+     "people_say": "No thread read; the makers claim it beats larger time-series foundation models.",
+     "links": {
+      "repo": "https://github.com/Nokia-Bell-Labs/papagei-foundation-model"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ECGFounder",
+     "org": "Peking University Digital Health",
+     "kind": "neural-model",
+     "params": "not stated in README",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "ECG foundation model trained on more than 10 million recordings with a 150-class classification head and fine-tuning examples.",
+     "good_at": "Permissive licence; checkpoint on Hugging Face.",
+     "weak_at": "Lead configuration and size not stated in the README.",
+     "people_say": "No thread read; the Hub shows only a few thousand downloads.",
+     "links": {
+      "hf": "https://hf.co/PKUDigitalHealth/ECGFounder",
+      "repo": "https://github.com/PKUDigitalHealth/ECGFounder",
+      "paper": "https://arxiv.org/abs/2410.04133"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ECG-FM",
+     "org": "Bo Wang Lab (Toronto)",
+     "kind": "neural-model",
+     "params": "90.9M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "wav2vec 2.0 style ECG foundation model pretrained on MIMIC-IV-ECG and PhysioNet 2021, with a finetuned checkpoint.",
+     "good_at": "Small and MIT-licensed; weights on Hugging Face (wanglab/ecg-fm).",
+     "weak_at": "Training recipes assume multi-GPU; hospital data only.",
+     "people_say": "Users report that installation is hard, with dependency clashes between hydra-core and fairseq-signals and questions about which Python version to use. Others ask how to load the PhysioNet-finetuned checkpoint for inference, and one reports that the fairseq-signals repository it depends on cannot be found.",
+     "links": {
+      "repo": "https://github.com/bowang-lab/ECG-FM"
+     },
+     "community_links": [
+      "https://github.com/bowang-lab/ecg-fm/issues/7",
+      "https://github.com/bowang-lab/ecg-fm/issues/1",
+      "https://github.com/bowang-lab/ecg-fm/issues/14",
+      "https://github.com/bowang-lab/ecg-fm/issues/2",
+      "https://github.com/bowang-lab/ecg-fm/issues/13"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "HuBERT-ECG (base and small)",
+     "org": "Edoardo Coppola et al.",
+     "kind": "neural-model",
+     "params": "93.1M base",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2024",
+     "status": "maintained",
+     "does": "HuBERT-style self-supervised ECG encoder with transformers loading and fine-tuned CardioLearning variants.",
+     "good_at": "Plain transformers loading; base and small sizes.",
+     "weak_at": "Non-commercial licence; custom code.",
+     "people_say": "No thread read; about 30K downloads for the base model.",
+     "links": {
+      "hf": "https://hf.co/Edoardo-Coppola/hubert-ecg-base"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SleepFM",
+     "org": "Stanford (Zou group)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Multimodal sleep foundation model trained on polysomnography with checkpoints for sleep staging and disease-risk prediction.",
+     "good_at": "Reads multiple PSG montages; staging and diagnosis checkpoints released.",
+     "weak_at": "README recommends 32 GB RAM and 8 CPU cores for the pipeline; whether inference fits in 16 GB with small batches is not stated.",
+     "people_say": "No thread read; the README says smaller GPUs can work by reducing batch size.",
+     "links": {
+      "repo": "https://github.com/zou-group/sleepfm-clinical"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CBraMod",
+     "org": "Wang et al.",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (repo) and Apache-2.0 (Hub weights card)",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "EEG foundation model (ICLR 2025) for clinical and brain-computer-interface decoding with a pretrained checkpoint.",
+     "good_at": "Open weights for EEG decoding; CPU fallback in the quick start.",
+     "weak_at": "Size not stated; few independent reports.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://hf.co/weighting666/CBraMod",
+      "repo": "https://github.com/wjq-learning/CBraMod"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MOMENT-1-large",
+     "org": "Carnegie Mellon Auton Lab",
+     "kind": "neural-model",
+     "params": "346M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "General time-series foundation model for forecasting, classification, anomaly detection and imputation, often tried on ECG and other biosignals.",
+     "good_at": "One model for several time-series tasks; works on any sensor signal without signal-specific setup.",
+     "weak_at": "Not trained specifically on physiology; specialised ECG and PPG models are usually better.",
+     "people_say": "No thread read; over 3 million Hub downloads.",
+     "links": {
+      "hf": "https://hf.co/AutonLab/MOMENT-1-large",
+      "paper": "https://arxiv.org/abs/2402.03885"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LaBraM",
+     "org": "Wei-Bang Jiang et al. (ICLR 2024)",
+     "kind": "neural-model",
+     "params": "about 5M to 369M by size",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT (repo)",
+     "released": "2024-01",
+     "status": "maintained",
+     "does": "Large EEG foundation model that tokenises signal patches and is pre-trained on thousands of hours of EEG.",
+     "good_at": "Transfer to new EEG tasks with small labelled sets.",
+     "weak_at": "Needs matching channel layouts; last repo push was in 2025.",
+     "people_say": "Users trying to reproduce LaBraM report trouble getting the toy example and fine-tuning to run, including NaN or Inf warnings during finetuning. Common questions cover preprocessing: handling datasets whose channel count varies from 19 to 23, and missing preprocessing code for SEED-V and MoBI.",
+     "links": {
+      "repo": "https://github.com/935963004/LaBraM"
+     },
+     "community_links": [
+      "https://github.com/935963004/LaBraM/issues/1",
+      "https://github.com/935963004/LaBraM/issues/45",
+      "https://github.com/935963004/LaBraM/issues/8",
+      "https://github.com/935963004/LaBraM/issues/48"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BIOT",
+     "org": "Yang et al.",
+     "kind": "neural-model",
+     "params": "small",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-05",
+     "status": "stale",
+     "does": "Cross-data biosignal transformer for EEG and ECG with variable channel counts.",
+     "good_at": "Handles mismatched channel sets.",
+     "weak_at": "No push since late 2023.",
+     "people_say": "Used as an older baseline.",
+     "links": {
+      "repo": "https://github.com/ycq091044/BIOT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "REVE (base 69M, large 390M)",
+     "org": "brain-bzh",
+     "kind": "neural-model",
+     "params": "69M and 390M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "REVE Responsible Use License v1.0 (not OSI)",
+     "released": "2025-11",
+     "status": "active",
+     "does": "EEG foundation model designed to work across electrode layouts and recording setups.",
+     "good_at": "Flexible electrode positions; ungated download.",
+     "weak_at": "Custom licence with use restrictions.",
+     "people_say": "The base model has over 70,000 downloads, far more than other EEG checkpoints.",
+     "links": {
+      "hf": "https://huggingface.co/brain-bzh/reve-base"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EEGPT (Braindecode port)",
+     "org": "braindecode",
+     "kind": "neural-model",
+     "params": "25M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Pretrained EEG transformer packaged for the Braindecode library.",
+     "good_at": "Plug into Braindecode training loops.",
+     "weak_at": "Port of an existing model.",
+     "people_say": "About 6,000 downloads.",
+     "links": {
+      "hf": "https://huggingface.co/braindecode/eegpt-pretrained"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PULSE-7B",
+     "org": "PULSE-ECG",
+     "kind": "neural-model",
+     "params": "7.06B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "LLaVA-style vision-language model that reads ECG images and answers questions about them.",
+     "good_at": "Reads ECG photos and printouts, not just raw signals.",
+     "weak_at": "Fine-tune of a 7B model; quantised it fits 16 GB; not a clinical tool.",
+     "people_say": "Few hundred downloads.",
+     "links": {
+      "hf": "https://huggingface.co/PULSE-ECG/PULSE-7B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenTSLM",
+     "org": "Stanford BDHG and ETH collaborators",
+     "kind": "neural-model",
+     "params": "1.7B to 3B-class (Llama 3.2 1B default)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (code); Hub checkpoints tagged other",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Time-series language models that treat sensor streams as a native input next to text, aimed at questions about ECG and activity data.",
+     "good_at": "Natural-language questions over vitals and wearable data.",
+     "weak_at": "Needs access to gated Llama or Gemma base models; early.",
+     "people_say": "A 2025 Hacker News thread questioned whether baking time series into the model beats letting an LLM call a time-series library from a script, and a commenter noted the exciting medical work is disease signals humans cannot see.",
+     "links": {
+      "repo": "https://github.com/StanfordBDHG/OpenTSLM",
+      "home": "https://www.opentslm.com/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45440431"
+     ]
+    }
+   ],
+   "watch": [
+    "PhysioNet challenges and datasets",
+    "neuropsychology/NeuroKit and mne-tools",
+    "Nokia Bell Labs, bowang-lab, PKUDigitalHealth, zou-group on GitHub",
+    "r/biosignals and r/QuantifiedSelf",
+    "Sleep Research Society and arXiv eess.SP"
+   ],
+   "gap": "No well-documented, commercially usable foundation model for wrist PPG on consumer hardware; most ECG and sleep foundation models are non-commercial or hospital-trained. Independent comparisons against plain signal processing are rare."
+  },
+  {
+   "name": "Species identification (photos, all taxa)",
+   "does": "Names an organism from a photo across animals, plants and fungi, either with a taxonomy-aware CLIP model that matches photos against species names or with a species classifier trained on iNaturalist-style data.",
+   "uses": [
+    "Zero-shot species labelling of field photos",
+    "Taxonomic rank fallback when species is uncertain",
+    "Embedding search over a personal observation library",
+    "Offline identification on phones and microcontrollers"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The Imageomics BioCLIP line is the open standard: BioCLIP (ViT-B/16), BioCLIP 2 (ViT-L/14) and BioCLIP 2.5 Huge (ViT-H/14) are all MIT-licensed, use open_clip and cover animals, plants and fungi through taxonomy-aware text prompts. The pybioclip package gives a command line and Python API. Narrower tools beat generalists for a single group (Pl@ntNet models for plants, SpeciesNet for camera-trap animals). Community conversions to ONNX and TFLite make local and mobile runs possible. The big consumer identifiers (iNaturalist's server model, Seek, Merlin) are not open, so a gap remains for a fully open, offline, all-taxa identifier with a calibrated rank fallback. BioCLIP 2.5 appeared on the Hub in February 2026 and the group also released BioCAP and hyperbolic BioCLIP variants.",
+   "entries": [
+    {
+     "name": "BioCLIP",
+     "org": "Imageomics Institute (Ohio State)",
+     "kind": "neural-model",
+     "params": "about 150M (ViT-B/16 plus small text encoder)",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-12",
+     "status": "maintained",
+     "does": "CLIP trained on TreeOfLife-10M with full taxonomic name strings so it can name a photo at any rank from kingdom to species.",
+     "good_at": "Zero-shot and few-shot species recognition across the tree of life; tiny; open_clip loading.",
+     "weak_at": "Superseded by BioCLIP 2 and 2.5 for most uses; the training data cannot be fully redistributed.",
+     "people_say": "The GitHub issue tracker held three open issues when read (access to the few-shot rare-species data, a training question and dependency pinning). No wider forum thread read.",
+     "links": {
+      "hf": "https://hf.co/imageomics/bioclip",
+      "repo": "https://github.com/Imageomics/bioclip"
+     },
+     "community_links": [
+      "https://github.com/Imageomics/bioclip/issues/34",
+      "https://github.com/Imageomics/bioclip/issues/9"
+     ]
+    },
+    {
+     "name": "BioCLIP 2",
+     "org": "Imageomics Institute",
+     "kind": "neural-model",
+     "params": "about 430M image tower (ViT-L/14) plus text tower",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-05",
+     "status": "active",
+     "does": "ViT-L/14 CLIP trained on TreeOfLife-200M covering animals, plants and fungi; default model in pybioclip.",
+     "good_at": "Best-known open all-taxa zero-shot identifier at a size a consumer GPU handles; community ONNX and TFLite conversions exist.",
+     "weak_at": "Rare species and hard fine-grained groups remain error-prone; no calibrated confidence by default.",
+     "people_say": "One wildlife monitoring user who sorts about 200 camera videos a month said BioCLIP is worth knowing about and would like to automate that sorting. Another asked how it compares with SpeciesNet and iNaturalist's model.",
+     "links": {
+      "hf": "https://hf.co/imageomics/bioclip-2",
+      "paper": "https://arxiv.org/abs/2505.23883"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41849942",
+      "https://news.ycombinator.com/item?id=47635829"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BioCLIP 2.5 Huge",
+     "org": "Imageomics Institute",
+     "kind": "neural-model",
+     "params": "ViT-H/14 backbone (roughly one billion with text tower)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Larger BioCLIP trained on an updated TreeOfLife-200M with 19M extra images; the makers report better species and broader biological-task results.",
+     "good_at": "Newest open model for species and broader biology visual tasks.",
+     "weak_at": "Roughly double the memory of BioCLIP 2; few community reports yet; the Hub dataset card is marked as still to be updated.",
+     "people_say": "No thread read; about 20K downloads and community TFLite conversions already exist.",
+     "links": {
+      "hf": "https://hf.co/imageomics/bioclip-2.5-vith14"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pybioclip",
+     "org": "Imageomics Institute",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "Python package and CLI that predicts taxonomic labels, makes embeddings and batch-processes images with BioCLIP and BioCLIP 2.",
+     "good_at": "Fastest way to try BioCLIP on a folder of photos; Docker and Apptainer files provided.",
+     "weak_at": "Hardware requirements are only in external docs.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/Imageomics/pybioclip"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BioTrove-CLIP",
+     "org": "BGLab (Washington State University)",
+     "kind": "neural-model",
+     "params": "about 150M (CLIP ViT-B/16)",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "CLIP fine-tuned on the BioTrove biodiversity image set for zero-shot species classification.",
+     "good_at": "Alternative open all-taxa embedder with a different training set.",
+     "weak_at": "Little uptake; low downloads.",
+     "people_say": "No thread read; about 1.5K downloads.",
+     "links": {
+      "hf": "https://hf.co/BGLab/BioTrove-CLIP",
+      "paper": "https://arxiv.org/abs/2406.17720"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pl@ntNet-300K v2 baselines",
+     "org": "Pl@ntNet (INRIA / CIRAD)",
+     "kind": "neural-model",
+     "params": "ConvNeXt-Tiny/Small/Base and ViT-S/S+/B",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "BSD-2-Clause code; each image keeps its own licence; the DINOv3 starting weights are gated",
+     "released": "2025",
+     "status": "active",
+     "does": "Plant species classifiers over 1,000 species trained on a long-tailed 306K-image set, with training and inference code.",
+     "good_at": "Open plant identification at small sizes with documented data licences.",
+     "weak_at": "Plants only and 1,000 species; DINOv3 initialisation weights require licence acceptance.",
+     "people_say": "Users report confusion over the label files: the mapping from numeric IDs to species names was hard to find, and some species appear under more than one label. Others hit errors when training the baseline on Windows with CUDA.",
+     "links": {
+      "repo": "https://github.com/plantnet/PlantNet-300K"
+     },
+     "community_links": [
+      "https://github.com/plantnet/PlantNet-300K/issues/11",
+      "https://github.com/plantnet/PlantNet-300K/issues/6",
+      "https://github.com/plantnet/PlantNet-300K/issues/16",
+      "https://github.com/plantnet/PlantNet-300K/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Pl@ntNet MobileNetV4 PlantCLEF 2024 models",
+     "org": "Pl@ntNet",
+     "kind": "neural-model",
+     "params": "MobileNetV4 conv-small and hybrid-medium",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "nvidia"
+     ],
+     "licence": "not stated in search listing",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Small plant classifiers trained for the PlantCLEF 2024 challenge.",
+     "good_at": "Mobile-sized plant identification.",
+     "weak_at": "Plants only; I did not read the card so licence and species count are unverified.",
+     "people_say": "No thread read; a few hundred downloads.",
+     "links": {
+      "hf": "https://hf.co/PlantNet/mobilenetv4-conv-s-plantclef2024"
+     },
+     "community_links": []
+    },
+    {
+     "name": "species-classifiers (fungi, insects, plants, birds for microcontrollers)",
+     "org": "mlgraham (community)",
+     "kind": "neural-model",
+     "params": "MobileNet-class, 3 to 5 MB int8",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "mcu",
+      "phone",
+      "cpu",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Rescues Google's older AIY Vision Kit insect, plant and bird models and adds a new fungi model, all compiled to int8 TFLite and Edge TPU for ESP32 and Coral boards.",
+     "good_at": "Runs on a few megabytes; Edge TPU and Ethos-U builds provided.",
+     "weak_at": "The AIY models are trained on 2017 data and the repo states results are rough; a fungus guess is wrong often enough that it warns never to use it for edibility.",
+     "people_say": "No third-party thread read. The author is explicit that the comparisons are not like-for-like and calibration images matter.",
+     "links": {
+      "repo": "https://github.com/mlgraham/species-classifiers",
+      "hf": "https://hf.co/mlgraham/species-classifier-fungi"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SpeciesNet (as a general animal classifier)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "EfficientNetV2-M classifier plus MegaDetector",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Classifies motion-triggered wildlife photos into more than 2,000 labels with country-level geofencing; see the camera-trap category for details.",
+     "good_at": "Best open animal classifier for trail-camera style images.",
+     "weak_at": "Not meant for plants or fungi.",
+     "people_say": "Users say SpeciesNet works straight out of the box, but they hit GPU memory limits when running the classifier on many crops. Other reports include only the top species being returned for images with several animals, a read-only filesystem error on Kaggle, and a dingo label that did not sit under carnivora like other canids.",
+     "links": {
+      "repo": "https://github.com/google/cameratrapai"
+     },
+     "community_links": [
+      "https://github.com/google/cameratrapai/issues/17",
+      "https://github.com/google/cameratrapai/issues/8",
+      "https://github.com/google/cameratrapai/issues/46",
+      "https://github.com/google/cameratrapai/issues/37"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BioCLIP 2 ONNX conversion with iNaturalist embeddings",
+     "org": "LocalNaturalist (community)",
+     "kind": "neural-model",
+     "params": "BioCLIP 2 scale",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "unknown; inherits MIT from BioCLIP 2 but check the repo",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Community ONNX build of BioCLIP 2 that ships precomputed species embeddings so local apps can match photos without the PyTorch stack.",
+     "good_at": "Easier deployment in non-Python apps.",
+     "weak_at": "I only saw it in a Hub search listing, not its card; very new.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://hf.co/LocalNaturalist/bioclip2-onnx-fp32-with-inat-embeddings"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Imageomics on Hugging Face and GitHub",
+    "plantnet on GitHub",
+    "iNaturalist forum (forum.inaturalist.org)",
+    "FathomNet and BIOSCAN-5M for marine and insect data",
+    "r/inaturalist and r/biodiversity",
+    "CVPR FGVC and LifeCLEF workshops"
+   ],
+   "gap": "No fully open all-taxa identifier ships a calibrated confidence with automatic rank fallback and an offline phone build comparable to iNaturalist's server model, whose weights are not released."
+  },
+  {
+   "name": "Fungi identification",
+   "does": "Names mushroom and fungus species from photos, with models trained on large expert-labelled sets like Danish Fungi and FungiTastic or on iNaturalist data.",
+   "uses": [
+    "Citizen-science recording and naturalist note-taking",
+    "Narrowing down a genus before consulting a field guide or expert",
+    "Ecology surveys of fungal diversity"
+   ],
+   "maturity": "unsolved",
+   "state_of_play": "Fine-grained fungi recognition is open-ended: thousands of species, a heavy long tail and many look-alikes. The best open data is FungiTastic (about 350K observations over roughly 5K species, expert-labelled, BSD-3 code) with pretrained timm baselines from the BVRA group under a non-commercial licence, and a community DINOv3-small fine-tune that ships as TFLite for Android. Tiny iNaturalist-based models exist for microcontrollers. General taxonomy-aware models (BioCLIP 2 and 2.5) also cover fungi. Every model card and README that was read says not to use it for edibility decisions, and per-species accuracy drops sharply for rare species. Good apps (Atlas of Danish Fungi, iNaturalist) are closed or cloud-based.",
+   "entries": [
+    {
+     "name": "FungiTastic baselines (BVRA timm checkpoints)",
+     "org": "Visual Recognition Group, CTU Prague (BVRA)",
+     "kind": "neural-model",
+     "params": "ResNet50, EfficientNet, ConvNeXt-Base, ViT-Base, BEiT, Swin (about 25M to 90M)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial) for the Hub checkpoints; benchmark code BSD-3-Clause",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Dozens of timm image classifiers (224 and 384 px, full and mini subsets) fine-tuned on the FungiTastic species benchmark.",
+     "good_at": "Reference models trained on expert-verified labels with DNA-sequenced test ground truth; many size choices.",
+     "weak_at": "Non-commercial licence; species-level accuracy is poor for species with few training photos; benchmark covers one region mostly.",
+     "people_say": "No forum thread read. The GitHub tracker holds a single open issue asking for the dataset on Hugging Face; Hub downloads per checkpoint are only in the hundreds.",
+     "links": {
+      "hf": "https://hf.co/BVRA/tf_efficientnetv2_b3.in1k_ft_fungitastic_384",
+      "repo": "https://github.com/BohemianVRA/FungiTastic",
+      "paper": "https://arxiv.org/abs/2408.13632"
+     },
+     "community_links": [
+      "https://github.com/BohemianVRA/FungiTastic/issues/6"
+     ]
+    },
+    {
+     "name": "FungiTastic DINOv3 ViT-S/16 (TFLite, Android)",
+     "org": "paulbauriegel (community)",
+     "kind": "neural-model",
+     "params": "22.7M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "phone",
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "DINOv3 licence (other)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Small DINOv3 ViT fine-tuned on FungiTastic over 2,827 species and exported to TFLite with preprocessing built in so a phone app can feed raw camera frames.",
+     "good_at": "Mobile-ready (91 MB float32 or 46 MB fp16); honest per-bucket reporting showing accuracy depends on training images per species.",
+     "weak_at": "Rare species are weak; custom DINOv3 licence; single-image prediction only.",
+     "people_say": "No thread read; the card itself says the main limitation is that accuracy depends strongly on how many training images a species has.",
+     "links": {
+      "hf": "https://hf.co/paulbauriegel/fungitastic-dinov3-vits16-384"
+     },
+     "community_links": []
+    },
+    {
+     "name": "species-classifier-fungi (MobileNetV2, int8)",
+     "org": "mlgraham (community)",
+     "kind": "neural-model",
+     "params": "MobileNetV2, 3.1 MB",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "mcu",
+      "phone",
+      "cpu",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "341-class fungus and lichen classifier trained on iNaturalist 2021 data, compiled for TFLite Micro, Coral Edge TPU and Ethos-U.",
+     "good_at": "Tiny, runs on an ESP32-S3 or Coral board; distinctive shapes are named well.",
+     "weak_at": "Only 341 species; the card warns a wrong top answer is common and says not for edibility decisions; its test set was small.",
+     "people_say": "No third-party thread read; the card is blunt about its own limits.",
+     "links": {
+      "hf": "https://hf.co/mlgraham/species-classifier-fungi",
+      "repo": "https://github.com/mlgraham/species-classifiers"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BioCLIP 2 and 2.5 (fungi via taxonomy prompts)",
+     "org": "Imageomics Institute",
+     "kind": "neural-model",
+     "params": "ViT-L/14 and ViT-H/14",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Taxonomy-aware CLIP models whose Hub tags list fungi among covered groups, usable by listing candidate species names or a regional checklist.",
+     "good_at": "No retraining: supply a local species list and get ranked matches.",
+     "weak_at": "Fungi photos are a hard case for any generalist; you must supply a candidate list.",
+     "people_say": "No fungi-specific thread read.",
+     "links": {
+      "hf": "https://hf.co/imageomics/bioclip-2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "dima806 mushroom classifiers",
+     "org": "dima806 (community)",
+     "kind": "neural-model",
+     "params": "ViT-class (about 85M)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not read",
+     "released": "2024",
+     "status": "stale",
+     "does": "Small fine-tuned image classifiers over a few hundred mushroom types from a Kaggle-style dataset.",
+     "good_at": "Quick to try.",
+     "weak_at": "Small coverage; narrow dataset; no safety guidance read.",
+     "people_say": "No thread read; the Hub shows only 75 to 173 downloads.",
+     "links": {
+      "hf": "https://hf.co/dima806/mushrooms_image_detection"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "BohemianVRA on GitHub and Hugging Face (FungiCLEF, DanishFungi)",
+    "Atlas of Danish Fungi and Mushroom Observer for datasets",
+    "iNaturalist forum fungi threads",
+    "r/mycology and r/mycologyresearch",
+    "LifeCLEF and FGVC workshops"
+   ],
+   "gap": "No open model with a calibrated danger-aware output for look-alike toxic species; no open offline field app; accuracy for rare species is weak. Nothing should be used for edibility decisions."
+  },
+  {
+   "name": "Camera-trap wildlife detection",
+   "does": "Finds animals, people and vehicles in motion-triggered camera-trap photos and can then name the species, so researchers skip the blank images.",
+   "uses": [
+    "Filtering empty images from huge trail-camera archives",
+    "Species tallies for ecology surveys",
+    "Counting and flagging humans for privacy",
+    "Local pipelines on a laptop with no cloud"
+   ],
+   "maturity": "mature",
+   "state_of_play": "MegaDetector is the long-established detector and Google's open SpeciesNet adds species classification with geofencing on top of it. AddaxAI (formerly EcoAssist) puts these models behind a desktop app for Windows, macOS and Linux, and the megadetector PyPI package serves scripting. Microsoft's PyTorch-Wildlife has been discontinued in favour of SPARROW, so older tutorials point at a dead project. Community fine-tunes and ONNX conversions of SpeciesNet are appearing. Open problems are small or surface-water animals, reptiles, downward-facing cameras and regional species the global model has never seen.",
+   "entries": [
+    {
+     "name": "MegaDetector (MDv5 and the MDv1000 family)",
+     "org": "Dan Morris and community (originally Microsoft AI for Earth)",
+     "kind": "neural-model",
+     "params": "YOLO-family detectors; MDv1000 includes redwood, cedar, larch, sorrel and spruce sizes",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Repo MIT; check each model release page for weight terms",
+     "released": "2019",
+     "status": "active",
+     "does": "Detects animal, person and vehicle boxes in camera-trap images; does not identify species. MDv5a and MDv5b (2022) and the 2025 MDv1000 family are current.",
+     "good_at": "Removing blank images by the hundred thousand per day on one GPU; the author's page says a laptop CPU handles roughly tens of thousands of images per day; huge adoption by ecology groups.",
+     "weak_at": "Poor on downward-facing small-animal cameras, animals on water, tiny single-frame animals and reptiles (improved but hit-or-miss); author says test on your own data.",
+     "people_say": "The author's guide says to pick the largest model you can run and not trust reported accuracy without testing on your data. The tracker lists one open issue (a new issue-tracking mechanism).",
+     "links": {
+      "repo": "https://github.com/agentmorris/MegaDetector"
+     },
+     "community_links": [
+      "https://github.com/agentmorris/MegaDetector/blob/main/megadetector.md",
+      "https://github.com/agentmorris/MegaDetector/issues/176"
+     ]
+    },
+    {
+     "name": "SpeciesNet",
+     "org": "Google (Wildlife Insights / camera trap AI)",
+     "kind": "neural-model",
+     "params": "EfficientNetV2-M classifier plus MegaDetector cascade",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Two-stage ensemble: MegaDetector then a classifier over more than 2,000 labels, with country and optional US-state geofencing, rollup to higher taxa and an unknown fallback. Version 4.0.3a crops detections; 4.0.3b classifies the whole image.",
+     "good_at": "Best open species classifier for trail-camera images; geofencing cuts impossible answers; runs on CPU.",
+     "weak_at": "A reported issue shows a species mixup in training data (Mountain Quail used for California Quail); regional rarities are weak.",
+     "people_say": "Only one open issue was visible, a data-quality report about Mountain Quail being used for California Quail training. A list of community fine-tunes as of October 2026 is on the README.",
+     "links": {
+      "repo": "https://github.com/google/cameratrapai"
+     },
+     "community_links": [
+      "https://github.com/google/cameratrapai/issues/49"
+     ]
+    },
+    {
+     "name": "SpeciesNet community builds (ONNX and fine-tunes)",
+     "org": "community (Addax Data Science, boquila, others)",
+     "kind": "neural-model",
+     "params": "same as SpeciesNet",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "inherits Apache-2.0; check each repo",
+     "released": "2025",
+     "status": "active",
+     "does": "Hub repos holding ONNX conversions and regional fine-tunes of SpeciesNet.",
+     "good_at": "ONNX deployment outside PyTorch; local retraining for a region.",
+     "weak_at": "Unreviewed community uploads; I only saw listings, not model cards.",
+     "people_say": "No thread read; most listings have zero to a few hundred downloads.",
+     "links": {
+      "hf": "https://hf.co/Addax-Data-Science/SPECIESNET-v4-0-2-A"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AddaxAI (formerly EcoAssist)",
+     "org": "Peter van Lunteren",
+     "kind": "tool-app",
+     "params": "n/a (wraps MegaDetector and classifier models)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "active",
+     "does": "Free desktop app for AI-assisted camera trap analysis: detection, species recognition, verification, dashboards and exports.",
+     "good_at": "No coding needed; Windows, macOS and Linux; exports for downstream tools.",
+     "weak_at": "README does not list models or say whether it works fully offline.",
+     "people_say": "No thread read; the MegaDetector README lists it as the recommended GUI.",
+     "links": {
+      "repo": "https://github.com/PetervanLunteren/AddaxAI"
+     },
+     "community_links": []
+    },
+    {
+     "name": "megadetector (PyPI package)",
+     "org": "Dan Morris",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "Python package with utilities to run MegaDetector, post-process results, find repeat detections and prepare data for review tools like Timelapse.",
+     "good_at": "Scriptable batch runs and repeat-false-positive elimination.",
+     "weak_at": "Requires comfort with the command line.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/agentmorris/MegaDetector"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PyTorch-Wildlife (discontinued, now SPARROW)",
+     "org": "Microsoft AI for Good Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not stated on the page read",
+     "released": "2023",
+     "status": "superseded",
+     "does": "Framework hosting MegaDetector and classification models; now archived, with SPARROW Playground and Sparrow Engine as the successor.",
+     "good_at": "Historical: one place to load detection and classification models.",
+     "weak_at": "Discontinued: version 1.3.1 is the final release and needs extra packages the release does not declare.",
+     "people_say": "The README itself announces the discontinuation and tells users to move to SPARROW; no community thread read.",
+     "links": {
+      "repo": "https://github.com/microsoft/CameraTraps"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepFaune",
+     "org": "CNRS and French wildlife partners",
+     "kind": "neural-model",
+     "params": "ViT-based classifier (details not verified here)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not verified; check project site",
+     "released": "2022",
+     "status": "active",
+     "does": "Free software and models that classify European mammals and birds in camera-trap photos and videos.",
+     "good_at": "Regional specialisation for European fauna.",
+     "weak_at": "Facts here come from general knowledge: I could not read the project page, so size, licence and species list are unverified.",
+     "people_say": "No thread read.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "Motion and background-subtraction triggers",
+     "org": "community (OpenCV)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (OpenCV)",
+     "released": "2000",
+     "status": "maintained",
+     "does": "Frame differencing and background subtraction that decide when something moved so a heavier detector only runs on those frames.",
+     "good_at": "Runs on an ESP32-class board or Raspberry Pi; free power saving before a neural step.",
+     "weak_at": "Wind, shadows and sun spots cause false triggers; cannot say what moved.",
+     "people_say": "No thread read; mentioned here as the standard first stage in cheap trail-camera builds.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "Zamba",
+     "org": "DrivenData",
+     "kind": "library",
+     "params": "n/a (several video models)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018-03",
+     "status": "maintained",
+     "does": "Python package for identifying hundreds of kinds of animals in camera-trap video, training custom models and estimating distance.",
+     "good_at": "Video clips of African and European wildlife.",
+     "weak_at": "Video-first; images need other tools.",
+     "people_say": "Repo still gets pushes; no threads read.",
+     "links": {
+      "repo": "https://github.com/drivendataorg/zamba"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "agentmorris/MegaDetector",
+    "google/cameratrapai",
+    "PetervanLunteren/AddaxAI",
+    "WILDLABS forum and AI for Conservation Slack",
+    "r/wildlifebiology and r/trailcams",
+    "Sparrow Engine (successor to PyTorch-Wildlife)",
+    "github.com/agentmorris/MegaDetector",
+    "github.com/drivendataorg/zamba"
+   ],
+   "gap": "No open model handles regional species well out of the box without fine-tuning; downward-facing and underwater cameras remain weak; video-first models are thinner than image ones."
+  },
+  {
+   "name": "Bird photo classification",
+   "does": "Names a bird species from a photograph, using small fine-tuned classifiers, a camera-feed model like Frigate's bird sub-labels, or a taxonomy-aware CLIP model.",
+   "uses": [
+    "Feeder and backyard camera sub-labels in a home NVR",
+    "Birdwatching photo logs",
+    "Zero-shot checks against a local checklist",
+    "Edge identification on small boards"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Photo-based bird ID is a mature fine-grained task: small CNNs fine-tuned on the Birds 525 or NABirds sets run on a CPU, and BioCLIP 2 handles global species zero-shot. Frigate NVR ships a MobileNet iNat bird model as an opt-in enrichment that works offline after the first download. Google's older AIY birds model survives in community microcontroller builds. Merlin and the iNaturalist server model are not open. Audio-based identification (BirdNET) is a separate task. Open problems are looking past partial views and feeder-camera angles, region filtering and honest confidence.",
+   "entries": [
+    {
+     "name": "Frigate bird classification (MobileNet iNat)",
+     "org": "Frigate project",
+     "kind": "neural-model",
+     "params": "quantised MobileNet",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "follows the Frigate project and the model source; check docs",
+     "released": "2025",
+     "status": "active",
+     "does": "Optional Frigate enrichment that labels detected birds with a common name as a sub-label, using a quantized TensorFlow model on CPU.",
+     "good_at": "Free addition to a home NVR; fully offline after one download; confidence threshold defaults to 0.9.",
+     "weak_at": "Only labels species on its supported list; camera field of view and feeder-box angles hurt results.",
+     "people_say": "Discussion titles show users asking for geolocation filtering using the BirdNET geomodel, struggling with a birdbox camera's field of view, and building wildlife observatories on Frigate. I read titles only.",
+     "links": {
+      "home": "https://docs.frigate.video/configuration/bird_classification"
+     },
+     "community_links": [
+      "https://github.com/blakeblackshear/frigate/discussions/24985",
+      "https://github.com/blakeblackshear/frigate/discussions/24609",
+      "https://github.com/blakeblackshear/frigate/discussions/23858"
+     ]
+    },
+    {
+     "name": "bird-species-classifier (EfficientNet, Birds 525)",
+     "org": "chriamue (community)",
+     "kind": "neural-model",
+     "params": "8.5M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "EfficientNet fine-tuned on a 500-plus species bird photo dataset, available as ONNX and safetensors.",
+     "good_at": "Tiny, CPU-friendly and easy to deploy; heavily used in demos.",
+     "weak_at": "Closed species list; photos on clean datasets look easier than feeder-cam frames.",
+     "people_say": "No thread read; it has over half a million downloads and many demo spaces.",
+     "links": {
+      "hf": "https://hf.co/chriamue/bird-species-classifier"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BioCLIP 2 for birds (checklist zero-shot)",
+     "org": "Imageomics Institute",
+     "kind": "neural-model",
+     "params": "ViT-L/14",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Zero-shot bird naming by scoring a photo against a regional checklist of scientific or common names.",
+     "good_at": "No retraining; supply the local bird list and get a ranked answer.",
+     "weak_at": "Slower than a MobileNet; needs a candidate list.",
+     "people_say": "Users find zero-shot scoring slow with thousands of category names, since every label gets scored even when only the top match is needed. Reproducing the Tree of Life 10M dataset is reported as hard because several download links are broken.",
+     "links": {
+      "hf": "https://hf.co/imageomics/bioclip-2",
+      "repo": "https://github.com/Imageomics/bioclip"
+     },
+     "community_links": [
+      "https://github.com/Imageomics/bioclip/issues/20",
+      "https://github.com/Imageomics/bioclip/issues/13"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AIY birds_V1 (rescued TFLite)",
+     "org": "Google (rescued by mlgraham)",
+     "kind": "neural-model",
+     "params": "MobileNet-class, 4.0 MB int8",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "mcu",
+      "phone",
+      "cpu",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017",
+     "status": "stale",
+     "does": "964-class bird classifier from Google's AIY Vision Kit, repackaged for TFLite Micro and Edge TPU.",
+     "good_at": "Smallest bird model found; microcontroller-ready.",
+     "weak_at": "Trained on 2017 data; the repo says results are only roughly comparable and quality is moderate.",
+     "people_say": "The repo author notes the older models do worse than newer ones and that calibration images matter.",
+     "links": {
+      "repo": "https://github.com/mlgraham/species-classifiers"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PDiscoFormer (NABirds part-discovery models)",
+     "org": "ananthu-aniraj (research)",
+     "kind": "neural-model",
+     "params": "ViT-class",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not read",
+     "released": "2024-09",
+     "status": "stale",
+     "does": "Fine-grained classifiers that learn object parts on NABirds, aimed at interpretability.",
+     "good_at": "Shows which bird parts drive a prediction.",
+     "weak_at": "Research code; tiny usage.",
+     "people_say": "No thread read; a couple of dozen downloads.",
+     "links": {
+      "hf": "https://hf.co/ananthu-aniraj/pdiscoformer_nabirds_k_11"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AXERA bird classifier (NPU build)",
+     "org": "AXERA-TECH",
+     "kind": "neural-model",
+     "params": "small CNN (not stated)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "not read",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Bird species classifier compiled for AXERA edge NPU boards.",
+     "good_at": "Runs on cheap camera SoCs.",
+     "weak_at": "Vendor-specific NPU format; I read only the listing.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://hf.co/AXERA-TECH/Bird-Species-Classification"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-VL-2B NABirds LoRA (vision-language fine-tune)",
+     "org": "Yalexk (community)",
+     "kind": "neural-model",
+     "params": "2B base plus LoRA",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "not read",
+     "released": "2026-11",
+     "status": "active",
+     "does": "LoRA adapters that teach a small vision-language model to name NABirds species.",
+     "good_at": "Lets a small VLM answer bird questions in text.",
+     "weak_at": "Experimental; I only saw the listing.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://hf.co/Yalexk/qwen3-vl-2b-nabirds-lora-lm"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepForest bird detector",
+     "org": "Weecology",
+     "kind": "neural-model",
+     "params": "small detector",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018-03",
+     "status": "active",
+     "does": "Detects birds and tree crowns in aerial RGB imagery, with a pretrained bird model on the Hub.",
+     "good_at": "Counting birds from drones.",
+     "weak_at": "Aerial only, not a species identifier.",
+     "people_say": "A recent pull request confirms that every model in the Weecology repository can be read and loaded, fixing a crop model that was missing load behaviour. Other recent work reworks the dataset classes and augmentations for multi-GPU and multi-sensor use.",
+     "links": {
+      "repo": "https://github.com/weecology/DeepForest",
+      "hf": "https://huggingface.co/weecology/deepforest-bird"
+     },
+     "community_links": [
+      "https://github.com/weecology/DeepForest/pull/1125",
+      "https://github.com/weecology/DeepForest/pull/1057"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "Frigate GitHub discussions",
+    "Imageomics BioCLIP releases",
+    "Cornell Lab and eBird for data (not open weights)",
+    "r/birdwatching and r/selfhosted for Frigate threads",
+    "BirdNET (audio, separate category)"
+   ],
+   "gap": "No open, maintained, all-species photo model with per-region species lists and feeder-camera robustness; Merlin Photo ID and iNaturalist weights are not released."
+  },
+  {
+   "name": "Galaxy morphology",
+   "does": "Classifies galaxy shapes (spiral, elliptical, bars, mergers) or measures morphology from survey images using trained networks or classical statistics.",
+   "uses": [
+    "Sorting survey images by morphology",
+    "Finding rare types such as rings and mergers",
+    "Embedding and similarity search over galaxy images",
+    "Measuring concentration, asymmetry and Sersic profiles"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Zoobot is the established toolkit: encoders pretrained on Galaxy Zoo volunteer votes, fine-tunable on small labelled sets, runs on CPU and is part of the Euclid pipeline. Newer multimodal foundation models (AstroCLIP, AION-1, AstroPT) provide embeddings from images and spectra, with MIT, MIT and AGPL or CC-BY-SA terms. Classical measurements (statmorph, photutils-style segmentation, Sersic fits) remain the standard for non-parametric morphology. Open problems are domain shift between surveys, labelling noise and fitting foundation models in 16 GB.",
+   "entries": [
+    {
+     "name": "Zoobot",
+     "org": "Mike Walmsley (Galaxy Zoo)",
+     "kind": "library",
+     "params": "ConvNeXt (pico, nano, tiny, base, large), EfficientNetV2, MaxViT encoders",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0 code; Hub encoders tagged Apache-2.0",
+     "released": "2021",
+     "status": "active",
+     "does": "Pretrained galaxy morphology encoders trained on millions of Galaxy Zoo answers for fine-tuning on your own label (rings, bars, mergers) with classification or regression.",
+     "good_at": "Fine-tunes on a few hundred labelled galaxies; CPU works; Colab notebook; used in the Euclid pipeline.",
+     "weak_at": "Dependency drift (timm and Albumentations changes broke older checkpoints and code); TensorFlow support deprecated.",
+     "people_say": "Open issues are about an unexpected keyword argument (layer_decay), Albumentations 2.0 breaking changes and documentation gaps around the data module.",
+     "links": {
+      "repo": "https://github.com/mwalmsley/zoobot",
+      "hf": "https://hf.co/mwalmsley/zoobot-encoder-convnext_nano"
+     },
+     "community_links": [
+      "https://github.com/mwalmsley/zoobot/issues/125",
+      "https://github.com/mwalmsley/zoobot/issues/120"
+     ]
+    },
+    {
+     "name": "AstroCLIP",
+     "org": "Polymathic AI",
+     "kind": "neural-model",
+     "params": "370M (302M image ViT plus 43M spectrum encoder)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-10",
+     "status": "maintained",
+     "does": "Cross-modal galaxy model aligning DESI Legacy Survey images with DESI spectra in one embedding space for similarity search and property prediction.",
+     "good_at": "Embedding search and few-shot property regression from images alone.",
+     "weak_at": "Training needed many A100s; Linux and PyTorch 2 only tested; fixed to DESI-style inputs.",
+     "people_say": "Users report that the Hugging Face dataset download times out shortly after starting, and that loading the legacy_survey dataset fails. Others found the legacy survey image files too large to use and asked for a cross-matched version.",
+     "links": {
+      "repo": "https://github.com/PolymathicAI/AstroCLIP",
+      "hf": "https://hf.co/polymathic-ai/astroclip",
+      "paper": "https://arxiv.org/abs/2310.03024"
+     },
+     "community_links": [
+      "https://github.com/PolymathicAI/AstroCLIP/issues/18",
+      "https://github.com/PolymathicAI/AstroCLIP/issues/15",
+      "https://github.com/PolymathicAI/AstroCLIP/issues/21"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AION-1 (base)",
+     "org": "Polymathic AI",
+     "kind": "neural-model",
+     "params": "318M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Omnimodal astronomy model trained across Legacy Survey, HSC, Gaia, SDSS and DESI data that maps between modalities.",
+     "good_at": "One model for images, spectra and catalogue data; base size fits easily.",
+     "weak_at": "Larger siblings may not fit; early adoption.",
+     "people_say": "No thread read; about 48K downloads.",
+     "links": {
+      "hf": "https://hf.co/polymathic-ai/aion-base",
+      "paper": "https://arxiv.org/abs/2510.17960"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AstroPT",
+     "org": "Michael Smith (Aspia Space) and collaborators",
+     "kind": "neural-model",
+     "params": "about 95M (v2.0, per example path)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 code; Hub v2.0 weights CC-BY-SA-4.0",
+     "released": "2023",
+     "status": "active",
+     "does": "Autoregressive transformer for astronomical images and SEDs derived from nanoGPT, with DESI Legacy and Euclid checkpoints.",
+     "good_at": "Small foundation model that is easy to fine-tune; Euclid variants exist.",
+     "weak_at": "Copyleft licences (AGPL code, share-alike weights) complicate reuse.",
+     "people_say": "Users report that loading GalaxyImageDataset failed in astropt v2.0 when training linear probes. Recent changes add HDF5 image input and a BERT-style masked autoencoder training loop.",
+     "links": {
+      "repo": "https://github.com/Smith42/astroPT",
+      "hf": "https://hf.co/Smith42/astroPT_v2.0"
+     },
+     "community_links": [
+      "https://github.com/Smith42/astroPT/issues/32",
+      "https://github.com/Smith42/astroPT/pull/51",
+      "https://github.com/Smith42/astroPT/pull/67"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Galaxy10 DECaLS community classifiers",
+     "org": "matthieulel (community)",
+     "kind": "neural-model",
+     "params": "ViT-B 85.8M; ConvNeXt V2 femto and atto",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Hub fine-tunes (ViT, BEiT, ConvNeXt V2) on the 10-class Galaxy10 DECaLS set.",
+     "good_at": "Drop-in ten-class morphology labelling with tiny models.",
+     "weak_at": "Only ten coarse classes; download counts are small.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://hf.co/matthieulel/galaxy10_decals_vit"
+     },
+     "community_links": []
+    },
+    {
+     "name": "statmorph",
+     "org": "Vicente Rodriguez-Gomez",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Python package computing non-parametric morphological diagnostics and Sersic fits for galaxy images.",
+     "good_at": "Reproducible morphology numbers with no training; on PyPI and conda-forge.",
+     "weak_at": "Needs good segmentation maps and point-spread functions; README does not enumerate statistics.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/vrodgom/statmorph"
+     },
+     "community_links": []
+    },
+    {
+     "name": "photutils (source detection and segmentation)",
+     "org": "Astropy project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2013",
+     "status": "active",
+     "does": "Astropy package for detecting sources, building segmentation maps and doing aperture and isophote photometry, the usual front end for morphology measurements.",
+     "good_at": "Standard Python pipeline step before statmorph; well documented.",
+     "weak_at": "Not a classifier; facts here are from general knowledge, not a page I read.",
+     "people_say": "No thread read.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "Galaxy Zoo label sets",
+     "org": "Galaxy Zoo / Zooniverse",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "dataset terms vary; check each release",
+     "released": "2007",
+     "status": "active",
+     "does": "Volunteer vote catalogues (GZ DECaLS, GZ DESI, GZ Evo with about 107M labels) used to train morphology models.",
+     "good_at": "Largest open pool of human morphology labels.",
+     "weak_at": "Votes are noisy and survey-specific.",
+     "people_say": "Referenced as the training source in the Zoobot README.",
+     "links": {
+      "repo": "https://github.com/mwalmsley/zoobot"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "mwalmsley/zoobot",
+    "polymathic-ai on Hugging Face",
+    "Smith42 on Hugging Face",
+    "Galaxy Zoo and Zooniverse blog",
+    "r/astrophotography and r/askastronomy",
+    "arXiv astro-ph.GA and astro-ph.IM"
+   ],
+   "gap": "No small open model handles multiple surveys (Euclid, Rubin, DESI) with calibrated uncertainty out of the box; foundation models above the base size do not fit in 16 GB."
+  },
+  {
+   "name": "Mineral and rock identification",
+   "does": "Names minerals or rocks from photos, or identifies mineral phases from spectra and diffraction patterns, using image classifiers, spectral matching and phase-identification networks.",
+   "uses": [
+    "Hobbyist rock and mineral photo ID",
+    "Mineral phase identification from X-ray diffraction patterns",
+    "Raman spectrum matching in a lab",
+    "Hyperspectral mineral mapping"
+   ],
+   "maturity": "early",
+   "state_of_play": "This is a genuinely thin area. For photos, the only open models found are a handful of Hugging Face fine-tunes (SwinV2 sizes by one user, a ten-class DeiT) with no model card detail, and a small public mineral photo set. The mature work is in spectra and diffraction: XRD-AutoAnalyzer identifies phases with a CNN, RamanSPy handles Raman preprocessing and unmixing, and pymatgen handles crystal structures. Large geoscience language models (GeoGPT) are open-weight but 70B and above, so they do not fit in 16 GB. There is no maintained open mineral-photo identifier comparable to what exists for plants, birds or fungi.",
+   "entries": [
+    {
+     "name": "XRD-AutoAnalyzer (autoXRD)",
+     "org": "Szymanski, Ceder group (UC Berkeley)",
+     "kind": "library",
+     "params": "CNN trained per chemical space",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Identifies crystalline phases from X-ray diffraction patterns with a CNN trained on simulated patterns from CIF files, optionally merges PDF-based predictions and estimates weight fractions with Rietveld refinement.",
+     "good_at": "About ten seconds per spectrum on one CPU; train your own model from a folder of CIFs.",
+     "weak_at": "Only knows phases in its training set; assumes Cu K-alpha; default limit of three phases; low-confidence phases below 40 percent are unreliable per the README.",
+     "people_say": "The README itself urges caution below the default confidence cutoff and says it only works inside the trained chemical space. No third-party thread read.",
+     "links": {
+      "repo": "https://github.com/njszym/XRD-AutoAnalyzer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RamanSPy",
+     "org": "Barahona Research Group (Imperial College)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2023",
+     "status": "active",
+     "does": "Python package for Raman spectroscopy: loaders, baseline removal, denoising, normalisation, NFINDR spectral unmixing and ML integration.",
+     "good_at": "Complete preprocessing and unmixing pipeline for spectra of minerals and other materials.",
+     "weak_at": "README does not say whether mineral spectra are bundled.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/barahona-research-group/RamanSPy"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pymatgen",
+     "org": "Materials Project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2011",
+     "status": "active",
+     "does": "Python library for crystal structures, composition, phase diagrams and CIF I/O; the usual way to build reference structures and simulate patterns for phase matching.",
+     "good_at": "Standard structure handling; Materials Project API integration.",
+     "weak_at": "Not a classifier; I could not confirm XRD calculation features from the page I read.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/materialsproject/pymatgen"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SwinV2 mineral classifiers (tiny, small, base, large)",
+     "org": "minatosnow (community)",
+     "kind": "neural-model",
+     "params": "28M to 197M depending on size",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-07",
+     "status": "stale",
+     "does": "Hub image classifiers fine-tuned on an unspecified mineral image folder dataset.",
+     "good_at": "Quick starting point for a photo mineral classifier.",
+     "weak_at": "The model card says only that it was trained on an imagefolder dataset; number of classes and limitations are not stated.",
+     "people_say": "No thread read; the models have only tens to low hundreds of downloads.",
+     "links": {
+      "hf": "https://hf.co/minatosnow/swinv2-base-patch4-window8-256-mineral"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mineral-classification-deit (10 classes)",
+     "org": "DariaZielinska (community)",
+     "kind": "neural-model",
+     "params": "DeiT (about 22M to 86M, exact size not stated)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not stated",
+     "released": "2026-10",
+     "status": "active",
+     "does": "DeiT classifier for ten minerals (quartz, topaz, chalcedony, cassiterite, hematite, agate, magnetite, beryl, silver, gold) trained on a balanced slice of the Mineral Image 5K set.",
+     "good_at": "Transparent card that states its small dataset and ten-class limit.",
+     "weak_at": "Only ten minerals; performance on other minerals and photo conditions is not expected to hold.",
+     "people_say": "No thread read; the card itself says performance may be lower for other minerals and image conditions.",
+     "links": {
+      "hf": "https://hf.co/DariaZielinska/mineral-classification-deit"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HyperspectralViTs (on-board hyperspectral mineral and methane detection)",
+     "org": "research group (arXiv paper)",
+     "kind": "neural-model",
+     "params": "small ViT architecture",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "unknown",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "Paper describing a vision-transformer architecture for hyperspectral satellite data aimed at methane and mineral detection with fast inference.",
+     "good_at": "Reported as faster and more accurate than classical and earlier deep methods for hyperspectral mineral detection.",
+     "weak_at": "I saw only the paper summary, not weights or code; treat as research-only.",
+     "people_say": "No thread read.",
+     "links": {
+      "paper": "https://arxiv.org/abs/2410.17248"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Spectral angle mapper and linear unmixing (classical mineral mapping)",
+     "org": "community (remote sensing)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "various open implementations",
+     "released": "1993",
+     "status": "maintained",
+     "does": "Matches measured spectra to library mineral spectra by angle or solves for end-member abundances; NFINDR unmixing is available in RamanSPy.",
+     "good_at": "No training data; interpretable; the long-standing method for hyperspectral mineral maps.",
+     "weak_at": "Needs a good reference library; mixtures and noise confuse it.",
+     "people_say": "No thread read; stated here from general knowledge with the RamanSPy NFINDR example as the link.",
+     "links": {
+      "repo": "https://github.com/barahona-research-group/RamanSPy"
+     },
+     "community_links": []
+    },
+    {
+     "name": "spectral (Spectral Python)",
+     "org": "Thomas Boggs and community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2014-02",
+     "status": "active",
+     "does": "Python library for hyperspectral imagery with spectral angle mapper, classification and unmixing.",
+     "good_at": "The classical route to mineral mapping from hyperspectral cubes.",
+     "weak_at": "No pretrained models.",
+     "people_say": "Repo pushed on 30 Nov 2026.",
+     "links": {
+      "repo": "https://github.com/spectralpython/spectral"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "RRUFF and Mindat databases (data, not models)",
+    "Hugging Face datasets and models tagged mineral",
+    "Materials Project and pymatgen releases",
+    "GeoGPT-Research-Project (too large but watch for small variants)",
+    "r/geology and r/mineralcollectors",
+    "arXiv physics.geo-ph and cond-mat.mtrl-sci"
+   ],
+   "gap": "No maintained open mineral or rock photo identifier exists; the only photo models are unreviewed fine-tunes on small sets. The open geoscience language models (GeoGPT 70B and 72B) do not fit in 16 GB. Mineral photo ID needs a community dataset with locality and lighting metadata."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Protein structure and biomolecular complex prediction",
+   "family": "Science, bio & medical",
+   "why": "ESMFold, Boltz-2, Chai-style and OpenFold-style predictors have their own memory limits, licences and community, separate from protein language models.",
+   "examples": [
+    "ESMFold v1",
+    "Boltz-2",
+    "ColabFold",
+    "OpenFold"
+   ]
+  },
+  {
+   "name": "DNA, RNA and genomic language models",
+   "family": "Science, bio & medical",
+   "why": "Models like gLM2, Nucleotide Transformer, HyenaDNA, Caduceus and Evo read nucleic-acid sequences and need their own category with variant-effect use cases.",
+   "examples": [
+    "gLM2",
+    "Nucleotide Transformer",
+    "Caduceus",
+    "HyenaDNA"
+   ]
+  },
+  {
+   "name": "Single-cell and transcriptomics foundation models",
+   "family": "Science, bio & medical",
+   "why": "scGPT, Geneformer and UCE style models run on small hardware for cell-type annotation and perturbation prediction.",
+   "examples": [
+    "scGPT",
+    "Geneformer",
+    "UCE",
+    "scanpy"
+   ]
+  },
+  {
+   "name": "Pathology and histology foundation models",
+   "family": "Science, bio & medical",
+   "why": "UNI2-h, CONCH, Virchow2, Hibou, PLIP and QuiltNet have a distinct slide-patch workflow and distinct non-commercial licence traps; they were folded into medical imaging zero-shot here but deserve their own page.",
+   "examples": [
+    "UNI2-h",
+    "CONCH",
+    "Virchow2",
+    "Hibou-B",
+    "QuiltNet"
+   ]
+  },
+  {
+   "name": "Medical image segmentation tools",
+   "family": "Science, bio & medical",
+   "why": "TotalSegmentator, nnU-Net, MONAI and MedSAM are supervised or promptable segmenters, a different job from zero-shot labelling.",
+   "examples": [
+    "TotalSegmentator",
+    "nnU-Net",
+    "MedSAM2",
+    "MONAI"
+   ]
+  },
+  {
+   "name": "Machine-learned interatomic potentials and materials property models",
+   "family": "Science, bio & medical",
+   "why": "MACE, UMA, AIMNet2, TorchANI and CHGNet replace quantum chemistry for energies and forces and have unusual per-checkpoint licences.",
+   "examples": [
+    "MACE-MP",
+    "UMA-S",
+    "AIMNet2",
+    "TorchANI",
+    "CHGNet"
+   ]
+  },
+  {
+   "name": "Molecular docking and virtual screening",
+   "family": "Science, bio & medical",
+   "why": "Vina-style and learned docking tools (GNINA, DiffDock) run locally and are a standard step next to property prediction.",
+   "examples": [
+    "AutoDock Vina",
+    "GNINA",
+    "DiffDock",
+    "Boltz-2 affinity"
+   ]
+  },
+  {
+   "name": "Retrosynthesis and reaction prediction",
+   "family": "Science, bio & medical",
+   "why": "Open local planners (AiZynthFinder, Chemformer, RXN-style models) are a missing sibling of property prediction.",
+   "examples": [
+    "AiZynthFinder",
+    "Chemformer",
+    "Molecular Transformer"
+   ]
+  },
+  {
+   "name": "Spectroscopy and mass-spec machine learning",
+   "family": "Science, bio & medical",
+   "why": "Raman, IR, NMR and mass-spectrometry ID models (RamanSPy, XRD phase ID, spectral foundation models) cover mineral, chemical and metabolite ID and need a home.",
+   "examples": [
+    "RamanSPy",
+    "XRD-AutoAnalyzer",
+    "DreaMS",
+    "RamanBench models"
+   ]
+  },
+  {
+   "name": "EEG and brain-computer-interface foundation models",
+   "family": "Science, bio & medical",
+   "why": "CBraMod, LaBraM, BIOT and Braindecode have enough open material to be their own category separate from sleep and ECG.",
+   "examples": [
+    "CBraMod",
+    "LaBraM",
+    "Braindecode",
+    "MNE-Python"
+   ]
+  },
+  {
+   "name": "Wearable activity recognition and health time-series models",
+   "family": "Science, bio & medical",
+   "why": "Activity and health inference from accelerometers, PPG and watches overlaps biosignals but uses different datasets and models.",
+   "examples": [
+    "MOMENT",
+    "PaPaGei",
+    "HARNet-style models"
+   ]
+  },
+  {
+   "name": "Insect, plant disease and marine species identification",
+   "family": "Science, bio & medical",
+   "why": "Group-specific identifiers (BIOSCAN insects, plant disease classifiers, FathomNet marine models, Pl@ntNet) beat all-taxa models for their groups.",
+   "examples": [
+    "Pl@ntNet-300K",
+    "BIOSCAN-5M models",
+    "FathomNet",
+    "plant-disease MobileNets"
+   ]
+  },
+  {
+   "name": "Astronomy source detection and light-curve classification",
+   "family": "Science, bio & medical",
+   "why": "SExtractor, photutils, transient and variable-star classifiers, and exoplanet transit models are a distinct astronomy workflow beyond galaxy morphology.",
+   "examples": [
+    "photutils",
+    "SEP",
+    "light-curve classifiers",
+    "transit detection CNNs"
+   ]
+  },
+  {
+   "name": "Hyperspectral and remote-sensing mineral mapping",
+   "family": "Science, bio & medical",
+   "why": "Spectral unmixing and HyperspectralViTs-style models are the mature route to mineral identification and deserve an earth-science entry.",
+   "examples": [
+    "PySptools",
+    "HyperspectralViTs",
+    "spectral angle mapper"
+   ]
+  },
+  {
+   "name": "Ophthalmology and dermatology image models",
+   "family": "Science, bio & medical",
+   "why": "Retinal-fundus and skin-lesion foundation models (Derm Foundation, MedSigLIP tasks, RETFound) have specialist communities.",
+   "examples": [
+    "Derm Foundation",
+    "RETFound",
+    "MedSigLIP"
+   ]
+  },
+  {
+   "name": "Bioacoustics and bird-sound identification",
+   "family": "Science, bio & medical",
+   "why": "BirdNET-Analyzer (MIT code) and BirdNET-Pi run on a Raspberry Pi; Google Perch (Apache-2.0) is the large alternative. Hacker News threads from 2021 and 2025 show heavy use, with caveats on night flight calls and noise.",
+   "examples": [
+    "BirdNET-Analyzer",
+    "BirdNET-Pi",
+    "Perch"
+   ]
+  },
+  {
+   "name": "Animal pose estimation and behaviour tracking",
+   "family": "Science, bio & medical",
+   "why": "DeepLabCut (LGPL-3.0) and SLEAP (BSD-3-Clause-Clear) are the working tools for lab animals; they are neural but tiny.",
+   "examples": [
+    "DeepLabCut",
+    "SLEAP",
+    "idtracker.ai"
+   ]
+  },
+  {
+   "name": "Cell and microscopy segmentation",
+   "family": "Science, bio & medical",
+   "why": "Cellpose, StarDist and micro-sam are separate from clinical imaging and have their own community (image.sc).",
+   "examples": [
+    "Cellpose",
+    "StarDist",
+    "micro-sam"
+   ]
+  },
+  {
+   "name": "Biomedical and clinical text NLP",
+   "family": "Science, bio & medical",
+   "why": "Biomedical NER and clinical-note models (OpenMed NER, PubMedBERT, scispaCy) are the most downloaded biomedical models on the Hub.",
+   "examples": [
+    "OpenMed NER",
+    "PubMedBERT",
+    "scispaCy"
+   ]
+  },
+  {
+   "name": "Protein and biomolecular design",
+   "family": "Science, bio & medical",
+   "why": "RFD4-Proteina, Proteina-Complexa, RFdiffusion2, LigandMPNN and ProGen3 form a design pipeline separate from embeddings.",
+   "examples": [
+    "RFD4-Proteina",
+    "Proteina-Complexa",
+    "RFdiffusion2",
+    "LigandMPNN"
+   ]
+  },
+  {
+   "name": "Therapeutic-text and single-cell language models",
+   "family": "Science, bio & medical",
+   "why": "TxGemma, Cell2Sentence and IBM MAMMAL treat biology as text prompts for small LLMs.",
+   "examples": [
+    "TxGemma",
+    "Cell2Sentence-Pythia",
+    "MAMMAL"
+   ]
+  },
+  {
+   "name": "Molecular dynamics and quantum-chemistry engines",
+   "family": "Science, bio & medical",
+   "why": "OpenMM, xtb and GROMACS are the classical engines surrounding ML potentials.",
+   "examples": [
+    "OpenMM",
+    "xtb",
+    "GROMACS"
+   ]
+  }
+ ]
+}

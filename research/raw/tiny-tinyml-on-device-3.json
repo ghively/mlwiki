@@ -1,0 +1,3794 @@
+{
+ "chunk": "tiny-tinyml-on-device-3",
+ "family": "Tiny, TinyML & on-device",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Human activity recognition (IMU)",
+   "does": "Classifies what a person is doing (walking, sitting, running, stairs, cycling and so on) from short windows of accelerometer and gyroscope data.",
+   "uses": [
+    "step and activity tracking on watches, bands and phones",
+    "gesture or exercise recognition on a microcontroller",
+    "free-living physical-activity research from wrist accelerometers",
+    "context signal for fall detection, gait analysis and sleep"
+   ],
+   "maturity": "mature",
+   "state_of_play": "There are two practical camps. The first is microcontroller-ready tiny CNNs such as ST's GMP and IGN models (about 1.5K and 3K parameters, pretrained on WISDM and an ST dataset) plus vendor AutoML tools (Edge Impulse, NanoEdge) that turn your own labelled windows into a C library. The second is the open time-series classification stack (aeon and sktime with ROCKET-style kernels, tsai, tsfresh plus a random forest), which many practitioners treat as the strong default for small labelled datasets. Pretrained wearable foundation models exist but are few and often licence-limited: Oxford's HARNet/ssl-wearables and stepcount are academic-use only, LIMU-BERT is MIT, and general time-series models (MOMENT, Mantis) are permissive but not IMU-specific. Smartwatch-vendor models are closed, and Google's SensorLM paper had no downloadable weights that I could find. The open problems are domain shift between devices, wear positions and sampling rates, scarce labels, and old pinned environments that make pretrained checkpoints hard to load.",
+   "entries": [
+    {
+     "name": "ST GMP HAR (global-max-pooling CNN)",
+     "org": "STMicroelectronics",
+     "kind": "neural-model",
+     "params": "1.5K",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "ST custom licence SLA0044 (shown as 'other' on Hugging Face); read before shipping",
+     "released": "2024-12",
+     "status": "active",
+     "does": "A very small CNN that classifies activity from 3-axis accelerometer windows (24 or 48 samples) after gravity rotation and suppression filtering. Pretrained on the public WISDM dataset and an ST-collected 'mobility' dataset, aimed at STM32L4 and STM32U5 boards.",
+     "good_at": "Tiny flash and RAM use, a ready path through ST's STM32Cube AI toolchain, and a model you can retrain on your own windows from the same repo.",
+     "weak_at": "Accelerometer only, a fixed small set of classes, and tied to ST's toolchain and licence; no gyroscope or heart-rate fusion.",
+     "people_say": "I found no practitioner threads about this specific model; the ST model card and zoo docs are the main voice. The wider TinyML discussion on Hacker News says deployed TinyML mostly hides inside products rather than getting talked about.",
+     "links": {
+      "hf": "https://huggingface.co/STMicroelectronics/GMP-HAR-model",
+      "repo": "https://github.com/STMicroelectronics/stm32ai-modelzoo-services",
+      "home": "https://edgeai.st.com/model-explorer/models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39014866"
+     ]
+    },
+    {
+     "name": "ST IGN HAR (Ignatov-style CNN)",
+     "org": "STMicroelectronics",
+     "kind": "neural-model",
+     "params": "3.1K",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "ST custom licence SLA0044 (shown as 'other' on Hugging Face); read before shipping",
+     "released": "2024-12",
+     "status": "active",
+     "does": "A slightly larger convolutional HAR model than GMP (3,064 parameters) based on a published accelerometer CNN design, trained on WISDM and ST's mobility data with 24 or 48 sample windows.",
+     "good_at": "Small footprint with a bit more capacity than GMP; same ST deployment path and retraining workflow.",
+     "weak_at": "Same limits as GMP: 3-axis accelerometer, few classes, ST-specific tooling.",
+     "people_say": "No dedicated forum discussion found; documentation and model cards are the only voice.",
+     "links": {
+      "hf": "https://huggingface.co/STMicroelectronics/IGN-HAR-model",
+      "repo": "https://github.com/STMicroelectronics/stm32ai-modelzoo-services",
+      "home": "https://edgeai.st.com/model-explorer/models"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "HARNet / ssl-wearables (Oxford)",
+     "org": "University of Oxford (OxWearables)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Oxford Academic Use Licence (non-commercial research only)",
+     "released": "2022-06",
+     "status": "maintained",
+     "does": "Self-supervised 1D CNN feature extractors (harnet5, harnet10, harnet30) pretrained on about 700,000 person-days of wrist accelerometer data; you attach and train a small classifier head for your own activity labels. Assumes 30 Hz input.",
+     "good_at": "Strong generic wrist-accelerometer features when you have few labels; loads in one torch.hub call.",
+     "weak_at": "Academic-use-only licence blocks products; the README pins Python 3.7 and an old Torch; the classifier head ships untrained.",
+     "people_say": "Recent GitHub issues show users on modern Python and Torch failing to load the pretrained checkpoint, and the maintainers advise dropping to Python 3.8 and Torch 2.0. People also ask how to reproduce the UK Biobank setup.",
+     "links": {
+      "repo": "https://github.com/OxWearables/ssl-wearables",
+      "paper": "https://arxiv.org/abs/2206.02909"
+     },
+     "community_links": [
+      "https://github.com/OxWearables/ssl-wearables/issues/29"
+     ]
+    },
+    {
+     "name": "stepcount (Oxford wrist step counter)",
+     "org": "University of Oxford (OxWearables)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Oxford Academic Use Licence (non-commercial research only)",
+     "released": "2024",
+     "status": "active",
+     "does": "Command-line step counting and walking detection for wrist accelerometers, built on the self-supervised foundation model above and fine-tuned on the OxWalk dataset. Reads Axivity files directly and raw CSV from consumer watches.",
+     "good_at": "Free-living step and walking estimates from raw wrist data without writing your own pipeline.",
+     "weak_at": "Research-only licence; consumer-device data has to be converted to raw CSV first.",
+     "people_say": "Little forum chatter; it is used mostly in epidemiology and digital-health research rather than discussed by hobbyists.",
+     "links": {
+      "repo": "https://github.com/OxWearables/stepcount"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GGIR",
+     "org": "community (Accelting / WADPAC)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "R package that processes raw multi-day accelerometer files into sleep, physical-activity and non-wear metrics using rules and signal processing rather than a neural network.",
+     "good_at": "The standard open, transparent pipeline for research-grade accelerometer data; very active (commits within days of this research).",
+     "weak_at": "R-only and file-oriented; it outputs summary metrics rather than a per-window activity label you can run on a device.",
+     "people_say": "No forum threads read this pass; documentation and the CRAN package page are its main presence.",
+     "links": {
+      "repo": "https://github.com/wadpac/GGIR",
+      "home": "https://wadpac.github.io/GGIR/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Scikit Digital Health (SKDH)",
+     "org": "Pfizer open source",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Python package for reading wearable IMU files and running ready-made algorithms for gait, sit-to-stand, sleep and activity.",
+     "good_at": "Clinically oriented, interpretable algorithms with file readers for Axivity and GeneActiv.",
+     "weak_at": "Not a general activity classifier and not built for microcontrollers.",
+     "people_say": "No community threads read; used mainly in digital-health research.",
+     "links": {
+      "repo": "https://github.com/PfizerRD/scikit-digital-health",
+      "home": "https://scikit-digital-health.readthedocs.io/en/latest/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LIMU-BERT (and LIMU-BERT-X)",
+     "org": "HKUST / WANDS lab",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2021-11",
+     "status": "maintained",
+     "does": "A lightweight BERT-style model pretrained on unlabelled phone IMU data that produces embeddings for a small GRU classifier. LIMU-BERT-X is a later release trained on about 1.43 million hours of real-world phone sensor data.",
+     "good_at": "Makes a good HAR classifier from few labels and was designed to be light enough for phones.",
+     "weak_at": "Shipped checkpoints are per-dataset and tied to a specific window layout; research-code ergonomics.",
+     "people_say": "A GitHub issue shows a user getting near-chance accuracy because they loaded the wrong dataset's checkpoint and then hit a sequence-length mismatch (classifier trained on 20-step sequences, embeddings made at 120). The authors point to a reshape fix.",
+     "links": {
+      "repo": "https://github.com/dapowan/LIMU-BERT-Public",
+      "paper": "https://dl.acm.org/doi/10.1145/3485730.3485937",
+      "home": "https://github.com/WANDS-HKUST/LIMU-BERT_Experience"
+     },
+     "community_links": [
+      "https://github.com/dapowan/LIMU-BERT-Public/issues/14"
+     ]
+    },
+    {
+     "name": "tsai (timeseriesAI)",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A PyTorch and fastai library of time-series deep-learning models (InceptionTime, ROCKET variants, transformers, PatchTST) for classification, regression and forecasting.",
+     "good_at": "Fast experiments with many architectures on sensor windows using one API.",
+     "weak_at": "Training-side only; you still have to export and shrink the result for a device.",
+     "people_say": "No community threads read this pass.",
+     "links": {
+      "repo": "https://github.com/timeseriesAI/tsai"
+     },
+     "community_links": []
+    },
+    {
+     "name": "aeon (time-series classification toolkit)",
+     "org": "aeon-toolkit community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "unknown",
+     "status": "active",
+     "does": "Scikit-learn-style library covering time-series classification, regression, clustering, forecasting and anomaly detection, with contributions from the researchers behind the algorithms (including the convolution-kernel ROCKET family and deep models).",
+     "good_at": "Quick, strong baselines for HAR windows on a plain CPU; maintained by algorithm authors.",
+     "weak_at": "Desktop Python only; the fastest classifiers are not trivially portable to a microcontroller.",
+     "people_say": "No forum threads read; commit activity was within a day of this research.",
+     "links": {
+      "repo": "https://github.com/aeon-toolkit/aeon",
+      "home": "https://www.aeon-toolkit.org/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "sktime",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "unknown",
+     "status": "active",
+     "does": "Unified Python interface to time-series classification, clustering, forecasting and anomaly or change-point detection, compatible with scikit-learn tools.",
+     "good_at": "Pipelines, tuning and validation across many time-series estimators.",
+     "weak_at": "Breadth over speed; not an embedded runtime.",
+     "people_say": "No threads read this pass; version 1.3.0 was current.",
+     "links": {
+      "repo": "https://github.com/sktime/sktime",
+      "home": "https://www.sktime.net/en/stable/users.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hand-crafted features + tree ensembles (tsfresh, scikit-learn)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "MIT (tsfresh) and BSD-3-Clause (scikit-learn)",
+     "released": "unknown",
+     "status": "active",
+     "does": "The classic recipe: compute statistical and spectral features from each sensor window with tsfresh or by hand, then classify with a random forest or gradient-boosted trees. The trees can later be converted to C for a microcontroller (see emlearn).",
+     "good_at": "Small data, interpretable features, trivial to run and debug; often hard to beat on a few hundred labelled windows.",
+     "weak_at": "Feature design is manual work and feature extraction can be heavy on a device.",
+     "people_say": "An old but heavily upvoted Hacker News LSTM-for-HAR thread asked why HAR never became commercially popular, which reflects how often simple features plus trees end up being the shipped answer.",
+     "links": {
+      "repo": "https://github.com/blue-yonder/tsfresh",
+      "home": "https://github.com/scikit-learn/scikit-learn"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=13049143"
+     ]
+    },
+    {
+     "name": "MOMENT (small / base / large)",
+     "org": "CMU Auton Lab",
+     "kind": "neural-model",
+     "params": "38M (small) to 346M (large)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "Open time-series foundation model family usable for classification, forecasting, anomaly detection and imputation; the small variant is cheap enough to embed sensor windows on a laptop CPU.",
+     "good_at": "Zero-code embeddings plus a linear head for unseen sensor tasks; one model for several time-series jobs.",
+     "weak_at": "Not trained specifically on IMU activity data and far too big for a microcontroller.",
+     "people_say": "A user found the docs unclear on whether forecast generation runs on a GPU, multiple GPUs or across nodes, and asked for guidance.",
+     "links": {
+      "hf": "https://huggingface.co/AutonLab/MOMENT-1-small",
+      "repo": "https://github.com/moment-timeseries-foundation-model/moment",
+      "paper": "https://arxiv.org/abs/2402.03885"
+     },
+     "community_links": [
+      "https://github.com/moment-timeseries-foundation-model/moment/issues/24"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Mantis (8M) and MantisV2 (4M)",
+     "org": "Huawei Noah's Ark (paris-noah)",
+     "kind": "neural-model",
+     "params": "8.1M (Mantis), 4.2M (MantisV2)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "active",
+     "does": "A small open foundation model aimed specifically at time-series classification; use it frozen to extract features and train a classifier, or fine-tune it on one GPU or even a CPU. Published at ICML 2026 and updated to version 1.1.0.",
+     "good_at": "Small enough to fine-tune cheaply; designed for classification and for well-calibrated confidence.",
+     "weak_at": "Generic time series rather than IMU-specific; still too large for microcontrollers.",
+     "people_say": "A GitHub user asked which downstream classifier the paper used for its UCR-91 results, Random Forest or logistic regression with StandardScaler.",
+     "links": {
+      "hf": "https://huggingface.co/paris-noah/Mantis-8M",
+      "repo": "https://github.com/vfeofanov/mantis",
+      "paper": "https://arxiv.org/abs/2502.15637"
+     },
+     "community_links": [
+      "https://github.com/vfeofanov/mantis/issues/21"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Edge Impulse (motion classification)",
+     "org": "Edge Impulse (owned by Qualcomm since 2025)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Hosted platform; free Developer plan for prototyping, paid Enterprise for production and distribution; exported C++ SDK is BSD",
+     "released": "2019",
+     "status": "active",
+     "does": "A web studio where you record IMU data, pick DSP features plus a small NN or anomaly block, and export a C++ library or firmware. EON Tuner searches DSP and model combinations that fit your device.",
+     "good_at": "The fastest route from sensor to running firmware for a non-specialist, with many board targets.",
+     "weak_at": "Closed hosted service; free tier limits compute time, projects and production use; platform dependency.",
+     "people_say": "A Hacker News commenter says they 'cannot overstate how amazing Edge Impulse is' for getting started on small embedded devices. Qualcomm's March 2025 acquisition drew little comment.",
+     "links": {
+      "repo": "https://github.com/edgeimpulse/example-standalone-inferencing",
+      "home": "https://edgeimpulse.com/pricing"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=27324844",
+      "https://news.ycombinator.com/item?id=43318195"
+     ]
+    },
+    {
+     "name": "NanoEdge AI Studio",
+     "org": "STMicroelectronics",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "ST proprietary freeware desktop tool (closed source, generates a static library)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Desktop AutoML tool that benchmarks many small classical and neural models on your sensor data and emits a compact library for an STM32 or other MCU, with anomaly detection, classification and regression modes.",
+     "good_at": "Very small generated libraries and no-code workflow for vibration, motion and current signals.",
+     "weak_at": "Closed tool; I could not open ST's product page this pass, so licence details here come from general knowledge and should be checked.",
+     "people_say": "No community threads read this pass.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "Arduino TensorFlow Lite Micro motion tutorials",
+     "org": "Arduino",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "no licence file detected in the tutorial repo; check before reuse",
+     "released": "2020",
+     "status": "stale",
+     "does": "Worked examples that train a small Keras model on Nano 33 BLE Sense IMU data (for example gesture to emoji) and run it with TensorFlow Lite Micro.",
+     "good_at": "A friendly first end-to-end motion-classification project on a cheap board.",
+     "weak_at": "Not updated since 2021; toolchain steps have moved on.",
+     "people_say": "A Hacker News commenter on the TinyML discussion said they would love an Arduino that recognises gestures but found few people excited, reflecting how hobby gesture projects rarely cross into products.",
+     "links": {
+      "repo": "https://github.com/arduino/ArduinoTensorFlowLiteTutorials"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=35439326"
+     ]
+    }
+   ],
+   "watch": [
+    "OxWearables GitHub org",
+    "STMicroelectronics stm32ai-modelzoo-services and ST Edge AI Model Explorer",
+    "UbiComp / IMWUT and SenSys paper tracks",
+    "Awesome-Human-Activity-Recognition list (haoranD)",
+    "aeon-toolkit and sktime releases",
+    "Hugging Face paris-noah and AutonLab orgs"
+   ],
+   "gap": "No permissive, well-maintained, pretrained IMU activity foundation model with a clean licence (HARNet is academic-only, SensorLM has no weights). No standard cross-device benchmark for tiny models. Most HF 'human activity recognition' uploads are one-off student LSTMs with no licence and no downloads."
+  },
+  {
+   "name": "Fall detection",
+   "does": "Detects that a person has fallen, from a wearable accelerometer, a camera pose, a radar or Wi-Fi signal, and raises an alert.",
+   "uses": [
+    "elder care and assisted living",
+    "lone-worker safety",
+    "bathroom or bedroom monitoring without a camera",
+    "smart-home alerts"
+   ],
+   "maturity": "unsolved",
+   "state_of_play": "There is no validated, permissively licensed, ready-to-flash fall model; what exists is a scatter of research and hobby projects in four families. Wearable IMU detectors are mostly threshold rules or small classifiers trained on datasets like SisFall. Camera systems run a pose model (OpenPifPaf, YOLO-pose, MoveNet) and add an LSTM or geometry rule, and several popular ones inherit AGPL terms. mmWave radar is the most promising privacy-friendly route and has cheap hardware (Seeed 60 GHz modules, open-hardware Stillpoint) but placement-sensitive firmware. Wi-Fi CSI sensing on ESP32 boards has many repos but practitioners report it cannot reliably separate a fall from lying down. Real-world false alarms and missed falls on older adults remain the open problem.",
+   "entries": [
+    {
+     "name": "Threshold and posture heuristics (classical accelerometer)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu",
+      "phone",
+      "cpu"
+     ],
+     "licence": "varies by repo; many have no licence",
+     "released": "2013",
+     "status": "stale",
+     "does": "The original approach: detect a free-fall dip, an impact spike and then stillness or a changed orientation in accelerometer magnitude, using fixed thresholds. Open Android and Arduino examples show the pattern.",
+     "good_at": "Runs on anything, no training data, explainable.",
+     "weak_at": "Sensitive to wear location; confuses sitting down hard, dropping the device and bed transfers with falls.",
+     "people_say": "On Hacker News, a commenter on a radar fall sensor asked whether an accelerometer would not simply suit fall detection better, which captures why wearables remain the default despite compliance problems.",
+     "links": {
+      "repo": "https://github.com/BharadwajS/Fall-detection-in-Android"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=30146374"
+     ]
+    },
+    {
+     "name": "SisFall-style classical ML (SVM, random forest, XGBoost)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "varies; most example repos have no licence",
+     "released": "2018",
+     "status": "maintained",
+     "does": "Feature-based classifiers trained on public wearable fall datasets (SisFall; a wrist heart-rate plus IMU dataset called HIFD with 19 scenarios including falls, near-falls and daily activities).",
+     "good_at": "Small and interpretable; good for prototyping a wearable and for comparing against deep models.",
+     "weak_at": "Datasets are young-adult actors simulating falls, so real elderly performance is unknown; repos are unlicensed student projects.",
+     "people_say": "Repos mostly report results on the dataset they were trained on; I found no independent field validation.",
+     "links": {
+      "repo": "https://github.com/MelihCan9/Fall_Detection-Sisfall",
+      "home": "https://github.com/nhoyh/HR_IMU_falldetection_dataset"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HumanFallDetection (OpenPifPaf + LSTM)",
+     "org": "community (taufeeque9)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT repo, but depends on OpenPifPaf which is AGPL-3.0 or later",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Real-time multi-person, multi-camera fall detector: OpenPifPaf finds body keypoints, five spatial and temporal features are extracted, and an LSTM labels 'fall' or 'no fall'.",
+     "good_at": "A complete runnable camera pipeline with tracking across cameras.",
+     "weak_at": "AGPL dependency is a licence trap for products; needs a reasonably fast CPU or GPU and cameras that see the person.",
+     "people_say": "Users report no output on a sample video and a TypeError about the force_complete_pose argument after installing the requirements. One reported a very low frame rate on an M2 MacBook, and others asked for the training script and data and how to save detected falls to a file.",
+     "links": {
+      "repo": "https://github.com/taufeeque9/HumanFallDetection"
+     },
+     "community_links": [
+      "https://github.com/taufeeque9/HumanFallDetection/issues/13",
+      "https://github.com/taufeeque9/HumanFallDetection/issues/6",
+      "https://github.com/taufeeque9/HumanFallDetection/issues/20",
+      "https://github.com/taufeeque9/HumanFallDetection/issues/9",
+      "https://github.com/taufeeque9/HumanFallDetection/issues/15"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "YOLOv8-pose rule-based fall detector (ncnn)",
+     "org": "community (zhahoi)",
+     "kind": "neural-model",
+     "params": "3M-11M (YOLOv8 nano/small pose)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0 repo; the YOLOv8 pose weights it relies on are AGPL-3.0 from Ultralytics",
+     "released": "2024",
+     "status": "stale",
+     "does": "Uses YOLOv8-pose keypoints and geometric rules between body points to flag a fall, deployed with the ncnn runtime and a ByteTrack tracker.",
+     "good_at": "Light enough for edge CPUs and a clear, hackable rule layer on top of a pose model.",
+     "weak_at": "Rule thresholds are camera-angle dependent; the author notes they could not find a free pre-built fall model so built their own.",
+     "people_say": "The author wrote that existing fall-detection resources they found were either paid or had dead links, which is a common complaint in this space.",
+     "links": {
+      "repo": "https://github.com/zhahoi/yolov8-pose-fall-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Human Fall Detection (YOLO11 fine-tune)",
+     "org": "community (melihuzunoglu)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2026-01",
+     "status": "maintained",
+     "does": "An Ultralytics YOLO11 detector fine-tuned to label people as fallen, sitting or standing at 640 by 640 input.",
+     "good_at": "One-file download and three clear classes; the most-downloaded fall model on Hugging Face (hundreds of downloads).",
+     "weak_at": "AGPL terms; per-frame detection with no temporal logic, so a person lying down on purpose looks like a fall.",
+     "people_say": "No discussion threads exist on the model page; downloads suggest hobbyist use.",
+     "links": {
+      "hf": "https://huggingface.co/melihuzunoglu/human-fall-detection"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ST MoveNet and YOLOv8n-pose (STM32 zoo pose backbones)",
+     "org": "STMicroelectronics",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "mcu",
+      "npu"
+     ],
+     "licence": "ST custom licence (shown as 'other' on Hugging Face)",
+     "released": "2024-12",
+     "status": "active",
+     "does": "Quantised pose estimation models packaged for ST's STM32 edge AI toolchain; they give you body keypoints on a camera-equipped STM32, but the fall logic is left to you.",
+     "good_at": "Gets a person-pose backbone onto a microcontroller-class NPU board.",
+     "weak_at": "No fall classifier is included; ST's licence terms apply.",
+     "people_say": "Users deploying the model zoo's models to STM32N6 boards report deployment errors, and one custom object detection model trained fine but did not detect anything from the camera. Another user could not get a pose model to overfit a 10-image training set.",
+     "links": {
+      "hf": "https://huggingface.co/STMicroelectronics/movenet",
+      "repo": "https://github.com/STMicroelectronics/stm32ai-modelzoo-services",
+      "home": "https://edgeai.st.com/model-explorer/models"
+     },
+     "community_links": [
+      "https://github.com/STMicroelectronics/stm32ai-modelzoo-services/issues/9",
+      "https://github.com/STMicroelectronics/stm32ai-modelzoo-services/issues/46",
+      "https://github.com/STMicroelectronics/stm32ai-modelzoo-services/issues/29"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "mmFall (4D mmWave radar + variational RNN autoencoder)",
+     "org": "radar-lab (research)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "no licence file detected",
+     "released": "2020",
+     "status": "stale",
+     "does": "Treats a fall as an anomaly in radar point-cloud motion: a hybrid variational RNN autoencoder scores how unlike normal movement the current body motion is.",
+     "good_at": "Trains on normal motion only, which avoids collecting scarce real fall data.",
+     "weak_at": "Research code last updated in 2022 and tied to a specific TI radar.",
+     "people_say": "No forum threads read; the repo is mainly a paper companion.",
+     "links": {
+      "repo": "https://github.com/radar-lab/mmfall",
+      "paper": "https://arxiv.org/abs/2003.02386"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MMWave radar multi-human tracking and fall detection",
+     "org": "community (DarkSZChao)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Companion code for a 2024 Sensors paper: tracks several people with mmWave radars and classifies body status including falls in real time.",
+     "good_at": "MIT-licensed, multi-person, and recently updated (late 2025).",
+     "weak_at": "Needs the paper's radar hardware setup; no pretrained plug-and-play model for other sensors.",
+     "people_say": "Users adapting the code to their own mmWave radars report ghost detections in the visualizer and ask how to set radar pos_offset and facing_angle values in the demo_3R configuration, and how point cloud density affects results.",
+     "links": {
+      "repo": "https://github.com/DarkSZChao/MMWave-radar-human-tracking-and-fall-detection"
+     },
+     "community_links": [
+      "https://github.com/DarkSZChao/MMWave-radar-human-tracking-and-fall-detection/issues/2",
+      "https://github.com/DarkSZChao/MMWave-radar-human-tracking-and-fall-detection/issues/1",
+      "https://github.com/DarkSZChao/MMWave-radar-human-tracking-and-fall-detection/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MAFN (mmWave radar + wearable IMU fusion)",
+     "org": "community (bursonz)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-06",
+     "status": "active",
+     "does": "A lightweight fusion network that does 12-class activity recognition and binary fall detection from radar point clouds, IMU, or both, with one checkpoint that tolerates a missing sensor.",
+     "good_at": "Graceful degradation when one modality drops out, small design.",
+     "weak_at": "Repo has model definition and evaluation only; training code and baselines are not included.",
+     "people_say": "Too new for community discussion.",
+     "links": {
+      "repo": "https://github.com/bursonz/MAFN"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Seeed 60 GHz mmWave fall-detection modules (MR60FDA1, MR60FDA2) with ESPHome",
+     "org": "Seeed Studio",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "commercial hardware with closed on-module firmware; community ESPHome integrations have varied or no licences",
+     "released": "2022",
+     "status": "active",
+     "does": "Ready-made radar boards that report presence and fall events over a serial protocol and integrate with Home Assistant through ESPHome; a US$40-class module was posted to Hacker News in 2022 and an ESP32-C6 kit in 2024.",
+     "good_at": "The cheapest off-the-shelf privacy-preserving fall sensor path today.",
+     "weak_at": "Not an open model; the author of a popular ESPHome integration says the Seeed forums are full of threads about how fall detection depends on placement, angle and field of view. Power draw of about 500 mW drew criticism.",
+     "people_say": "Hacker News commenters liked the idea of replacing wearables with a wireless sensor but questioned the 500 mW draw and whether an accelerometer would be simpler. Home Assistant users repeatedly report placement sensitivity.",
+     "links": {
+      "repo": "https://github.com/DuncanIdahoCT/espresence-mr60fda1-mmwave-sensor",
+      "home": "https://www.seeedstudio.com/24GHz-mmWave-Radar-Sensor-Fall-Detection-Module-p-5268.html"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=30146374",
+      "https://news.ycombinator.com/item?id=41913821"
+     ]
+    },
+    {
+     "name": "WiSense (Wi-Fi CSI presence, falls, breathing)",
+     "org": "community (collabray)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "Python package for Wi-Fi channel-state-information sensing: presence, falls, breathing rate, coarse activity and occupant count, with a statistical (non-ML) path that needs no model file and no GPU.",
+     "good_at": "Camera-free sensing from cheap ESP32 CSI streams; honest about alpha status.",
+     "weak_at": "Version 0.1.0 alpha; fall accuracy in real homes is unproven.",
+     "people_say": "One experimenter who fused Wi-Fi CSI with a 60 GHz module concluded single-antenna CSI could not reliably tell a fall from lying down in bed or sitting still, so radar was needed.",
+     "links": {
+      "repo": "https://github.com/collabray/wisense"
+     },
+     "community_links": [
+      "https://github.com/ki-sum/kisum-fall-detection"
+     ]
+    },
+    {
+     "name": "FallLab v2.1 (dual ESP32-S3 Wi-Fi CSI fall detector)",
+     "org": "community (TonyBucket)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "mcu",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "Two ESP32-S3 boards stream about 100 Hz Wi-Fi CSI; a signal-processing chain and a three-phase state machine decide fall or not, with an optional YOLO11n-pose tool to auto-label training data.",
+     "good_at": "Fully open pipeline from firmware to kiosk, rule-based so easy to inspect.",
+     "weak_at": "Student science-fair project; no external validation.",
+     "people_say": "No community discussion yet.",
+     "links": {
+      "repo": "https://github.com/TonyBucket/wifi-csi-falldetect"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kisum fall-detection prototype (Wi-Fi CSI + 60 GHz fusion)",
+     "org": "community (ki-sum)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "mcu",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-07",
+     "status": "maintained",
+     "does": "A Python dashboard fusing two ESP32-C6 Wi-Fi CSI boards with Seeed MR60FDA2 and MR60BHA2 radar modules, published with an unusually candid lab notebook.",
+     "good_at": "A reality check: shows what worked and what did not for one home setup.",
+     "weak_at": "Explicitly one person, one home, one hardware set; not a validated study.",
+     "people_say": "The author's main finding is that single-antenna Wi-Fi CSI could not separate a fall from lying down or sitting still, and that Wi-Fi sensing is oversold.",
+     "links": {
+      "repo": "https://github.com/ki-sum/kisum-fall-detection"
+     },
+     "community_links": [
+      "https://github.com/ki-sum/kisum-fall-detection"
+     ]
+    },
+    {
+     "name": "csi-pose (Wi-Fi CSI pose with rule-based fall detection)",
+     "org": "community (sel00000)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "Estimates a 2D 18-joint skeleton from Wi-Fi CSI across six ESP32-S3 boards (3 by 3 link matrix), using a webcam pose model as teacher, then applies rules for falls.",
+     "good_at": "Camera needed only for training, not at inference.",
+     "weak_at": "Needs six boards and per-room training; a port of research hardware ideas.",
+     "people_say": "A GitHub user asked detailed questions about the project's experimental setup, hardware configuration and data collection process.",
+     "links": {
+      "repo": "https://github.com/sel00000/csi-pose"
+     },
+     "community_links": [
+      "https://github.com/sel00000/csi-pose/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RuView (WiFi sensing platform)",
+     "org": "community (ruvnet)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "A large project that markets 'seeing through walls with WiFi': presence, breathing, heart rate and movement from ordinary Wi-Fi signals with Home Assistant integrations.",
+     "good_at": "Very actively developed and heavily integrated with smart-home ecosystems.",
+     "weak_at": "Claims are broad; another experimenter writing up a prototype called Wi-Fi DensePose-style sensing oversold for fall detection.",
+     "people_say": "Treat the headline claims with caution; independent testing (see the Kisum notes) found Wi-Fi alone unreliable for falls.",
+     "links": {
+      "repo": "https://github.com/ruvnet/RuView"
+     },
+     "community_links": [
+      "https://github.com/ki-sum/kisum-fall-detection"
+     ]
+    },
+    {
+     "name": "MediaPipe Pose Landmarker (BlazePose)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "about 3M (lite variant)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "phone",
+      "browser",
+      "cpu",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "active",
+     "does": "On-device single-person body landmark tracking used as the front end for rule-based fall and posture checks.",
+     "good_at": "Real-time on phones, browsers and CPUs with no training.",
+     "weak_at": "Single person; falls need extra logic on top; occlusion and camera angle hurt.",
+     "people_say": "Users report install and import problems with MediaPipe, including pip not finding the package and a ModuleNotFoundError for mediapipe.python._framework_bindings on a Raspberry Pi 3. Others ask how to integrate its graphs into C++ Visual Studio or web projects.",
+     "links": {
+      "repo": "https://github.com/google-ai-edge/mediapipe"
+     },
+     "community_links": [
+      "https://github.com/google-ai-edge/mediapipe/issues/1325",
+      "https://github.com/google-ai-edge/mediapipe/issues/3130",
+      "https://github.com/google-ai-edge/mediapipe/issues/1162",
+      "https://github.com/google-ai-edge/mediapipe/issues/2506"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RTMPose / MMPose",
+     "org": "OpenMMLab",
+     "kind": "neural-model",
+     "params": "from about 3M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Real-time pose estimation models (RTMPose, RTMO, RTMW whole-body) in the MMPose toolbox, often used for fall detectors on edge boxes.",
+     "good_at": "Fast multi-person pose at low compute; whole-body variants.",
+     "weak_at": "Last tagged release in view is v1.3.0 (January 2024); many open issues.",
+     "people_say": "Stars around 8k and 310 open issues; a common alternative to YOLO-pose.",
+     "links": {
+      "repo": "https://github.com/open-mmlab/mmpose"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "radar-lab (UCI) GitHub",
+    "Home Assistant community and ESPHome Seeed/LD radar integrations",
+    "Seeed Studio mmWave forums",
+    "r/homeassistant",
+    "SisFall, MobiAct and UP-Fall dataset updates",
+    "IEEE Sensors Journal and Sensors (MDPI) papers on fall detection"
+   ],
+   "gap": "No open, validated fall model that is permissively licensed and tested on real older adults. No pretrained IMU fall model with a clean licence on Hugging Face (the downloaded ones are camera YOLO fine-tunes under AGPL). No ST or Edge Impulse reference fall model I could verify. No shared field benchmark for false alarms."
+  },
+  {
+   "name": "Radar gesture and presence sensing",
+   "does": "Uses a small mmWave or pulsed radar chip to detect presence, micro-motion and hand gestures without a camera.",
+   "uses": [
+    "touchless gestures on wearables and appliances",
+    "room occupancy and people counting",
+    "sleep and breathing monitoring",
+    "smart-home presence"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The commodity route is ready-made presence and gesture sensors (Hi-Link LD2410 and LD2450, Aqara FP2, Seeed modules) that output presence over UART, with ESPHome and Home Assistant as the glue. Chip vendors such as Infineon (BGT60TR13C) and Acconeer (A121) publish gesture and presence libraries, but Infineon's are binary-only under a vendor licence while Acconeer's example code is BSD. The open research artefacts are mostly datasets and small CNN or LSTM recipes (deep-soli from Google's Soli, RadHAR, a BGT60 CNN+LSTM, TI IWR6843 TinyML projects), and Google's own production Soli models are closed. Open permissive pretrained gesture models for 60 GHz chips are scarce, and what exists is trained on a few people in one room. Hacker News commenters ask for sensors open enough to tinker with.",
+   "entries": [
+    {
+     "name": "Infineon XENSIV Radar Gestures library",
+     "org": "Infineon",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Infineon Radar Embedded Solution Software Licence Agreement (proprietary, binary library)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Ready-made static library that detects push and four swipe directions from a XENSIV 60 GHz FMCW radar at 0.2 to 1.0 m using neural networks plus DSP, in under a second.",
+     "good_at": "Production-grade gestures with three simple API calls on a PSoC or similar MCU.",
+     "weak_at": "Closed binary, five fixed gestures, Infineon radar only, vendor licence.",
+     "people_say": "No forum threads read; the Infineon README and code examples are the only voice.",
+     "links": {
+      "repo": "https://github.com/Infineon/xensiv-radar-gestures",
+      "home": "https://github.com/Infineon/mtb-example-psoc6-radar-gestures"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Infineon XENSIV Radar Presence library",
+     "org": "Infineon",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Infineon Radar Embedded Solution Software Licence Agreement (proprietary, binary library)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Detects macro (walking) and micro (breathing-scale) movement in a configurable range band from the radar's FMCW data, with selectable modes and sensitivity thresholds.",
+     "good_at": "Handles still people through micro-motion, runs on small MCUs.",
+     "weak_at": "Classical DSP not a learned model; closed licence.",
+     "people_say": "No community threads read.",
+     "links": {
+      "repo": "https://github.com/Infineon/xensiv-radar-presence"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Infineon BGT60 drivers and sensor-dsp (open MIT/Apache)",
+     "org": "Infineon",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Apache-2.0 (sensor-xensiv-bgt60trxx, sensor-dsp) and MIT (Arduino and MicroPython drivers)",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Open drivers for the BGT60TR13C 60 GHz radar (ModusToolbox, Arduino, MicroPython) and a signal-processing library of FFT and filter primitives for building your own radar pipelines.",
+     "good_at": "Lets hobbyists pull raw radar frames and train their own models.",
+     "weak_at": "Raw access only; the finished gesture and presence logic is in the closed libraries.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/Infineon/sensor-xensiv-bgt60trxx",
+      "home": "https://github.com/Infineon/micropython-radar-bgt60"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Acconeer A121 gesture control and Exploration Tool",
+     "org": "Acconeer",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu",
+      "cpu"
+     ],
+     "licence": "BSD",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Open example that records radar data, trains a small classifier in a notebook and runs it in real time; the companion Python exploration tool streams and visualises the pulsed coherent radar.",
+     "good_at": "A complete open record-train-deploy gesture example with a permissive licence.",
+     "weak_at": "Acconeer sensors only; the gesture repo has not changed since April 2023.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/acconeer/acconeer-a121-gesture-control",
+      "home": "https://github.com/acconeer/acconeer-python-exploration"
+     },
+     "community_links": []
+    },
+    {
+     "name": "deep-soli (Google Soli gesture dataset and model)",
+     "org": "ETH Zurich with Google ATAP",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2016",
+     "status": "stale",
+     "does": "Open evaluation code, dataset and trained network for fine-grained dynamic gesture recognition from Google's Project Soli radar.",
+     "good_at": "The classic public radar gesture dataset, still used for pretraining and comparison.",
+     "weak_at": "Last updated in 2018 and uses the early Soli sensor data, not today's chips.",
+     "people_say": "On Hacker News the 2016 Soli threads were long-running and enthusiastic; later Pixel use was described as rumoured before launch. The open dataset is what practitioners still reuse.",
+     "links": {
+      "repo": "https://github.com/simonwsw/deep-soli"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=12016155"
+     ]
+    },
+    {
+     "name": "FMCW gesture recognition for BGT60TR13C (CNN + LSTM)",
+     "org": "community (4uf04eG)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "no licence file detected",
+     "released": "2024",
+     "status": "stale",
+     "does": "A CNN plus LSTM pretrained on the Soli dataset and fine-tuned on a small self-recorded set from a BGT60TR13C radar, with seven gesture classes.",
+     "good_at": "A worked example of transfer from Soli data to an off-the-shelf 60 GHz chip.",
+     "weak_at": "The author states it is not production-ready: about 350 samples from one person.",
+     "people_say": "The author's own warning is the main voice here.",
+     "links": {
+      "repo": "https://github.com/4uf04eG/FMCW-gesture-recognition"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TI IWR6843 gesture TinyML projects",
+     "org": "community (gigwegbe)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "LGPL-2.1 (tinyml repo) and MIT (companion IWR6843 repo)",
+     "released": "2022",
+     "status": "stale",
+     "does": "Data collection scripts and models for gesture recognition on a Texas Instruments mmWave radar, aimed at running small models on microcontrollers.",
+     "good_at": "Shows a full TI radar to TinyML flow including firmware flashing.",
+     "weak_at": "Needs TI mmWave SDK 2.01 and a specific board; stale since early 2023.",
+     "people_say": "No community discussion found.",
+     "links": {
+      "repo": "https://github.com/gigwegbe/gesture-recognition-with-mmwave-radar-tinyml"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenRadar (PreSense)",
+     "org": "PreSense team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "Python implementation of TI's mmWave DSP stack (raw ADC reading, range-Doppler processing, tracking, clustering) plus demos.",
+     "good_at": "A transparent open version of the usual TI radar processing chain.",
+     "weak_at": "Last commit March 2020; older TI hardware.",
+     "people_say": "No community threads read.",
+     "links": {
+      "repo": "https://github.com/PreSenseRadar/OpenRadar",
+      "home": "https://openradar.readthedocs.io/en/latest/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RadHAR (point-cloud activity recognition)",
+     "org": "UCLA NESL",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD",
+     "released": "2019",
+     "status": "stale",
+     "does": "Code and data for classifying human activities from voxelised mmWave radar point clouds, from a 2019 MobiCom-affiliated workshop paper.",
+     "good_at": "A reference baseline for radar point-cloud HAR.",
+     "weak_at": "Old research code; last commit 2024 but model recipes predate current practice.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/nesl/RadHAR"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RadarStream (TI MIMO raw-data toolchain)",
+     "org": "community (Tkwer)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Creative Commons Attribution-NonCommercial 4.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Real-time raw radar data capture, multi-dimensional processing and gesture recognition for TI MIMO mmWave radars, with a visual dashboard.",
+     "good_at": "An integrated capture-to-gesture tool that was updated in 2026.",
+     "weak_at": "Non-commercial licence; TI hardware.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/Tkwer/RadarStream"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ESPHome LD2410 / LD2450 / LD2402 presence radar components",
+     "org": "ESPHome community (Hi-Link sensors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "ESPHome: MIT (Python) plus GPL-3.0 (C++ runtime)",
+     "released": "2022",
+     "status": "active",
+     "does": "ESPHome support for cheap 24 GHz Hi-Link radars: the LD2450 tracks up to three targets with x/y position and speed and supports polygon zones; the LD2410 family reports moving and still presence with per-distance sensitivity.",
+     "good_at": "Dollar-class modules working in Home Assistant with zones and still-person detection.",
+     "weak_at": "Only three targets, firmware version quirks that can silence the UART, throttled default reporting, and calibration used to require a Bluetooth phone app.",
+     "people_say": "A long-running ESPHome pull request added an engineering mode and gate-threshold tuning to LD2410 because calibration otherwise needed the vendor's Bluetooth app. HN readers asked for exactly this kind of open, tinker-friendly radar.",
+     "links": {
+      "home": "https://esphome.io/components/sensor/ld2450.html",
+      "repo": "https://github.com/Mc-Joung/hlk_ld2402_esphome"
+     },
+     "community_links": [
+      "https://github.com/esphome/esphome/pull/4434",
+      "https://news.ycombinator.com/item?id=42882593"
+     ]
+    },
+    {
+     "name": "esphome_fp2_ng (Aqara FP2 on ESPHome)",
+     "org": "community (JameZUK)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "Replaces the Aqara FP2's firmware with ESPHome over Wi-Fi to unlock per-zone people counting, live maps, heat-map history and sleep tracking with no cloud, and can restore stock firmware.",
+     "good_at": "Turns a consumer mmWave presence sensor into an open local sensor without opening the case.",
+     "weak_at": "Linux-only migration tool; only three units reported migrated at the time of writing.",
+     "people_say": "No outside threads read; the project page invites trying it with a one-command rollback.",
+     "links": {
+      "repo": "https://github.com/JameZUK/esphome_fp2_ng"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Stillpoint (open-hardware 60 GHz ceiling sensor)",
+     "org": "community (techmiguel)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "CERN-OHL-S-2.0 for the hardware; check the repo for firmware terms",
+     "released": "2026",
+     "status": "active",
+     "does": "KiCad board and C firmware for a camera-free ceiling sensor using the BGT60TR13C that counts people, reports posture and falls, finds still people by their breathing, and speaks Matter over Thread to Home Assistant.",
+     "good_at": "A fully open radar presence and fall design with local processing.",
+     "weak_at": "Hand-built hobby hardware; no independent validation yet.",
+     "people_say": "Too new for community threads.",
+     "links": {
+      "repo": "https://github.com/techmiguel/stillpoint"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Everything Presence One (ESPHome configs)",
+     "org": "Everything Smart Technology",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "no licence file seen in the repo; hardware is a commercial product",
+     "released": "2022",
+     "status": "active",
+     "does": "An open-config presence sensor combining mmWave, PIR, light and climate sensing with ready-made ESPHome YAML for Home Assistant.",
+     "good_at": "Reliable presence in smart homes with tuned open configs.",
+     "weak_at": "Radar output is classical presence logic, not a trained gesture model.",
+     "people_say": "The repo has about 540 stars and 420 commits with many hardware-variant configs; a popular reference design in Home Assistant circles.",
+     "links": {
+      "repo": "https://github.com/EverythingSmartHome/everything-presence-one"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Infineon radar GitHub org and ModusToolbox examples",
+    "Acconeer GitHub org",
+    "Home Assistant community radar threads and ESPHome release notes",
+    "Hi-Link LD24xx firmware changelogs",
+    "TI Radar Toolbox",
+    "MiliPoint and RadHAR dataset follow-ups"
+   ],
+   "gap": "No permissive, pretrained, well-maintained gesture model for a mainstream 60 GHz chip that works across users and rooms. Google's Soli production models are closed. No common gesture vocabulary or benchmark across vendors."
+  },
+  {
+   "name": "Machine sound anomaly on microcontrollers",
+   "does": "Learns what a healthy machine sounds like (or vibrates like) and flags when the sound or vibration drifts, often with only normal data to train on.",
+   "uses": [
+    "predictive maintenance on pumps, fans, bearings and motors",
+    "factory line condition monitoring",
+    "appliance fault detection",
+    "vibration alarms on cheap sensor nodes"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The research baseline is the yearly DCASE Task 2 challenge on unsupervised anomalous sound detection; the official autoencoder baseline now supports the 2026 edition, which is noise-aware with a near and a far microphone channel. For microcontrollers, the MLCommons MLPerf Tiny anomaly benchmark uses a small ToyADMOS autoencoder with ready TFLite and quantised versions, and vendor AutoML tools (NanoEdge AI Studio, Edge Impulse) generate unsupervised detectors from a few minutes of normal data. Stronger research systems use self-supervised or generic audio embeddings such as BEATs, which are too large for MCUs but fit a Raspberry Pi. Practitioners struggle with domain shift (new noise, a new machine) and with choosing a threshold without any anomalies to test on. Open end-to-end MCU examples exist but are mostly small hobby repos.",
+   "entries": [
+    {
+     "name": "DCASE Task 2 baseline autoencoder (2023 to 2026)",
+     "org": "NTT (DCASE organisers)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "custom NTT licence (LICENSEv2.1.pdf in repo); read before commercial use",
+     "released": "2023",
+     "status": "active",
+     "does": "PyTorch autoencoder baseline for first-shot and noise-aware anomalous sound detection with two scoring modes (reconstruction error, or a Mahalanobis distance). The 2026 version takes a two-channel near-mic and far-mic input.",
+     "good_at": "The reference everyone compares to, with download scripts for each year's data.",
+     "weak_at": "Per machine-type models, sensitive to background noise; a user asked about adapting it to a machine in real, windy and rainy conditions and was pointed to research papers rather than a recipe.",
+     "people_say": "A GitHub issue asks whether it can classify a real rotating machine under outdoor noise and the maintainers refer to challenge papers, which tells you the baseline is a starting point, not a deployable product.",
+     "links": {
+      "repo": "https://github.com/nttcslab/dcase2023_task2_baseline_ae",
+      "home": "https://dcase.community/challenge2026/"
+     },
+     "community_links": [
+      "https://github.com/nttcslab/dcase2023_task2_baseline_ae/issues/26"
+     ]
+    },
+    {
+     "name": "MLPerf Tiny anomaly detection reference (ToyADMOS autoencoder)",
+     "org": "MLCommons",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.0005,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "A small dense autoencoder derived from the DCASE 2020 baseline, shipped with pretrained, TFLite and quantised versions plus scripts to verify the quantised model, as the anomaly benchmark for microcontroller hardware.",
+     "good_at": "A known microcontroller-sized anomaly model with a reproducible quantisation path.",
+     "weak_at": "Trained on one benchmark data set of toy machines; thresholds are not portable to your machine.",
+     "people_say": "Users porting the reference to microcontrollers asked how the EEMBC runner interfaces with it, and one found the anomaly submitter's addQuantize and addDequantize calls confusing and had trouble importing the files they need.",
+     "links": {
+      "repo": "https://github.com/mlcommons/tiny"
+     },
+     "community_links": [
+      "https://github.com/mlcommons/tiny/issues/60",
+      "https://github.com/mlcommons/tiny/issues/101"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "STgram-MFN",
+     "org": "community (liuyoude)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "no licence file detected",
+     "released": "2022",
+     "status": "stale",
+     "does": "Anomalous sound detection that fuses spectral and temporal-gram features and uses a MobileFaceNet to classify machine IDs for self-supervised training on DCASE 2020 data.",
+     "good_at": "A popular, simple stable baseline for the 2020 challenge.",
+     "weak_at": "Last updated 2023, no licence, config tied to the 2020 machine IDs.",
+     "people_say": "GitHub issues are mostly about setting the number of ID classes and dataset layout, which is typical of research code.",
+     "links": {
+      "repo": "https://github.com/liuyoude/STgram-MFN"
+     },
+     "community_links": [
+      "https://github.com/liuyoude/STgram-MFN/issues/8"
+     ]
+    },
+    {
+     "name": "Noisy-ArcMix / TASTgram-MFN",
+     "org": "KAIST (soonhyeon)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "stale",
+     "does": "Adds a noisy angular-margin loss with mixup to the STgram family so the normal-sound cluster is more compact and easier to separate from anomalies.",
+     "good_at": "MIT-licensed training recipe that improves a familiar baseline.",
+     "weak_at": "Research code last touched in August 2024.",
+     "people_say": "No community threads read.",
+     "links": {
+      "repo": "https://github.com/soonhyeon/Noisy-ArcMix"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TWFR-GMM (time-weighted frequency features + Gaussian mixture)",
+     "org": "community (liuyoude)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "stale",
+     "does": "A non-neural pipeline: a weighted frequency-domain audio representation fed to a Gaussian mixture model estimator for anomaly scoring on DCASE data.",
+     "good_at": "Tiny, trains in seconds, easy to port to C.",
+     "weak_at": "Needs hand-set features and per-machine tuning.",
+     "people_say": "No community discussion found.",
+     "links": {
+      "repo": "https://github.com/liuyoude/TWFR-GMM"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AE-ASD (autoencoder and IDNN methods)",
+     "org": "community (liuyoude)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "Reimplements the DCASE 2020 autoencoder baseline and an interpolation-deep-neural-network (IDNN) variant for anomalous sound detection.",
+     "good_at": "Small models that are quick to retrain.",
+     "weak_at": "Not updated since January 2023.",
+     "people_say": "No community discussion found.",
+     "links": {
+      "repo": "https://github.com/liuyoude/AE-ASD"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ssl4asd (self-supervised ASD)",
+     "org": "community (wilkinghoff)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023",
+     "status": "stale",
+     "does": "A DCASE 2023 first-shot system combining supervised and self-supervised learning of machine and attribute labels, from a researcher who has run a long series of DCASE entries.",
+     "good_at": "A well-regarded research recipe for domain-shifted anomaly detection.",
+     "weak_at": "GPL-3.0 copyleft; research repo.",
+     "people_say": "No forum discussion read; mainly used by challenge participants.",
+     "links": {
+      "repo": "https://github.com/wilkinghoff/ssl4asd"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GenRepASD (BEATs generic representations for ASD)",
+     "org": "community (Phuriches)",
+     "kind": "neural-model",
+     "params": "about 90M (BEATs backbone)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "ICASSP 2025 code that uses a generic pretrained audio model (BEATs) and a simple scorer for domain-generalised anomalous sound detection across DCASE 2020 and 2023 data.",
+     "good_at": "Strong, simple approach that avoids training a new deep model per machine.",
+     "weak_at": "BEATs is far too large for an MCU; needs a Pi-class device or PC.",
+     "people_say": "No community threads read.",
+     "links": {
+      "repo": "https://github.com/Phuriches/GenRepASD",
+      "paper": "https://arxiv.org/abs/2409.05035"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BEATs audio embeddings",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "about 90M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (unilm repo); weights are distributed through OneDrive links",
+     "released": "2022-12",
+     "status": "maintained",
+     "does": "Self-supervised audio pretraining with acoustic tokenizers; its frozen embeddings are a common feature extractor for sound-event and anomaly tasks.",
+     "good_at": "A strong general audio feature extractor that is easy to use frozen.",
+     "weak_at": "Weights are on OneDrive rather than a hub; far above microcontroller scale.",
+     "people_say": "Used heavily in DCASE-style papers; I read no forum threads.",
+     "links": {
+      "repo": "https://github.com/microsoft/unilm",
+      "paper": "https://arxiv.org/abs/2212.09058"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Edge Impulse anomaly detection blocks",
+     "org": "Edge Impulse (Qualcomm)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu",
+      "cpu"
+     ],
+     "licence": "Hosted platform; free Developer plan for prototyping, paid for production; exported library BSD",
+     "released": "2021",
+     "status": "active",
+     "does": "Record normal vibration or audio, pick spectral features, and train an unsupervised K-means or Gaussian-mixture style anomaly block or a small autoencoder, then export C++ for a board.",
+     "good_at": "No-code path to a working on-device anomaly detector with visual score thresholds.",
+     "weak_at": "Closed hosted service; free tier limits.",
+     "people_say": "A community thread on Hacker News in 2020 asked for open-source projects on sound-based predictive maintenance and got few answers, which is why hosted tools dominate.",
+     "links": {
+      "home": "https://edgeimpulse.com/pricing"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=25491386"
+     ]
+    },
+    {
+     "name": "NanoEdge AI Studio (anomaly detection)",
+     "org": "STMicroelectronics",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "ST proprietary freeware desktop tool (closed source, generates a static library)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Desktop AutoML that tests many small unsupervised detectors on your normal data and exports the best as a compact library that can keep learning on the device.",
+     "good_at": "Very small generated code and a no-ML-expert workflow for vibration and sound.",
+     "weak_at": "Closed; I could not open ST's pages this pass, so licence and feature details should be verified.",
+     "people_say": "No community threads read this pass.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "ST FP-AI-MONITOR1 condition monitoring function pack",
+     "org": "STMicroelectronics",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "ST software licence (not verified this pass)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "STM32 firmware package demonstrating on-sensor condition monitoring (anomaly detection and classification) on a vibration sensor node.",
+     "good_at": "A ready STM32 reference design for vibration monitoring.",
+     "weak_at": "ST pages timed out this pass so details are from general knowledge; the GitHub mirror README could not be fetched.",
+     "people_say": "No community threads read.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "Isolation Forest, One-Class SVM and PyOD (classical outlier detection)",
+     "org": "scikit-learn and PyOD community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause (scikit-learn); BSD (PyOD)",
+     "released": "2007",
+     "status": "active",
+     "does": "General-purpose outlier detectors trained on 'normal' feature vectors (spectral bands, RMS, crest factor); PyOD 3 bundles dozens of algorithms and now ships agentic helpers.",
+     "good_at": "Strong baseline for vibration features on a cheap gateway; trivial to run and explain.",
+     "weak_at": "Needs sensible features; not directly an MCU deployment.",
+     "people_say": "No forum threads read this pass.",
+     "links": {
+      "repo": "https://github.com/yzhao062/pyod",
+      "home": "https://github.com/scikit-learn/scikit-learn"
+     },
+     "community_links": []
+    },
+    {
+     "name": "emlearn outlier detection on microcontrollers",
+     "org": "community (emlearn)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 5e-05,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "active",
+     "does": "Converts scikit-learn anomaly and outlier detectors to portable C99 code with no dynamic allocation, usable from about 2 kB of flash.",
+     "good_at": "Gets a classical anomaly model onto any chip with a C compiler.",
+     "weak_at": "Fixed-point support is mainly for tree-based models and was under-documented.",
+     "people_say": "Issue threads show users hitting fixed-point and tree-size limits, which the maintainer addressed with documentation.",
+     "links": {
+      "repo": "https://github.com/emlearn/emlearn",
+      "home": "https://emlearn.readthedocs.io/en/latest/anomaly_detection.html"
+     },
+     "community_links": [
+      "https://github.com/emlearn/emlearn/issues/75"
+     ]
+    },
+    {
+     "name": "MOMENT anomaly detection mode",
+     "org": "CMU Auton Lab",
+     "kind": "neural-model",
+     "params": "38M to 346M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "The MOMENT time-series foundation model can reconstruct a vibration or sensor series and flag points with large reconstruction error.",
+     "good_at": "Pretrained, zero-training baseline for gateway-side vibration monitoring.",
+     "weak_at": "Not for audio waveforms at 16 kHz and not for microcontrollers.",
+     "people_say": "A GitHub user found the docs unclear on whether MOMENT forecast generation can run on one GPU, several GPUs or several nodes, and asked for guidance.",
+     "links": {
+      "hf": "https://huggingface.co/AutonLab/MOMENT-1-small",
+      "repo": "https://github.com/moment-timeseries-foundation-model/moment"
+     },
+     "community_links": [
+      "https://github.com/moment-timeseries-foundation-model/moment/issues/24"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "1D-CNN vibration predictive maintenance on ESP32",
+     "org": "community (Hemanth-M-1806)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.0005,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "no licence file detected",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A complete example: MPU6050 vibration data logging, a small 1D CNN that detects misalignment and imbalance in rotating machinery, and an ESP32 that triggers a braking routine.",
+     "good_at": "End-to-end data to device example that you can read in an afternoon.",
+     "weak_at": "Hobby scale with no licence; trained on a lab rig.",
+     "people_say": "No community discussion.",
+     "links": {
+      "repo": "https://github.com/Hemanth-M-1806/predictive-maintance-1dcnn"
+     },
+     "community_links": []
+    },
+    {
+     "name": "STUMPY (matrix profile)",
+     "org": "TD Ameritrade / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019",
+     "status": "active",
+     "does": "A Python library that computes the matrix profile of a time series, finding repeated patterns (motifs) and the most unusual subsequences (discords) with no training step.",
+     "good_at": "Training-free anomaly and motif discovery on vibration or sensor streams.",
+     "weak_at": "Works on windows of data on a PC or Pi-class board, not on microcontrollers; sensitive to window length choice.",
+     "people_say": "The repo tags anomaly-detection and lists motif discovery, segmentation and time series chains as supported tasks. I did not read forum threads.",
+     "links": {
+      "repo": "https://github.com/TDAmeritrade/stumpy"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "DCASE community Task 2 pages and workshop proceedings",
+    "MLCommons Tiny benchmark repo",
+    "Awesome-Anomalous-Sound-Detection-Methods list",
+    "Hitachi MIMII and NTT ToyADMOS2 datasets on Zenodo",
+    "Edge Impulse and ST NanoEdge blogs",
+    "Hugging Face audio-classification and tabular tags"
+   ],
+   "gap": "No pretrained, permissively licensed, microcontroller-sized machine-sound anomaly model that generalises to unseen machines. Hugging Face has almost nothing here (a handful of dataset mirrors and one student CNN). No standard threshold-selection method without labelled anomalies."
+  },
+  {
+   "name": "Tiny super-resolution",
+   "does": "Upscales images or video with very small models or classical filters that run in real time on a phone, microcontroller-class NPU, browser or video player.",
+   "uses": [
+    "real-time video upscaling in mpv and games",
+    "on-phone photo enlargement",
+    "embedded camera previews",
+    "mobile gaming upscaling and low-power graphics"
+   ],
+   "maturity": "mature",
+   "state_of_play": "At the tiny end, vendor models are only tens of thousands of parameters: Qualcomm's XLSR (28K), QuickSRNet Small (33K) and SESR-M5 (343K) come with ONNX and int8 exports, and Arm has an int8 ExecuTorch build of QuickSRNet Small for an Ethos-U85 NPU board. Arm's Neural Super Sampling is a new mobile-GPU temporal upscaler for games under a custom permissive community licence. On the desktop, the long-standing practical answers are Real-ESRGAN's compact models (general-x4v3 and the anime video model), Anime4K and mpv shaders for real-time video, waifu2x and Real-CUGAN for anime art, and the ncnn Vulkan binaries that run on any GPU. Research small-SR networks (SPAN, RLFN, SAFMN) win efficiency challenges but are used less in apps. The community debates sharpening versus invented detail, and licence mixes (AGPL apps, non-commercial community models) are the usual trap. Heavier restorers now fit 16 GB too: SwinIR and Swin2SR at about 12M, AuraSR at 618M and SeedVR2-3B for video.",
+   "entries": [
+    {
+     "name": "XLSR (Qualcomm AI Hub)",
+     "org": "Qualcomm",
+     "kind": "neural-model",
+     "params": "28K",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "phone",
+      "npu",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2024-02",
+     "status": "active",
+     "does": "A very small extra-light super-resolution network designed for real-time upscaling on phones; exports for ONNX and Qualcomm runtimes at 128 by 128 input tiles.",
+     "good_at": "Extremely small (115 KB float, about 46 KB w8a8); runs on NPUs and CPUs.",
+     "weak_at": "Quality is limited to what 28K parameters can do; Qualcomm export workflow is chip-oriented.",
+     "people_say": "A Hugging Face discussion shows a developer hitting a C++ runtime error on a Windows ARM64 Snapdragon laptop; little other community chatter.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/XLSR",
+      "repo": "https://github.com/qualcomm/ai-hub-models"
+     },
+     "community_links": [
+      "https://huggingface.co/qualcomm/XLSR/discussions/1"
+     ]
+    },
+    {
+     "name": "QuickSRNet Small / Medium / Large (Qualcomm AI Hub)",
+     "org": "Qualcomm",
+     "kind": "neural-model",
+     "params": "33K (Small), 436K (Large)",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "phone",
+      "npu",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2024-02",
+     "status": "active",
+     "does": "Mobile-oriented real-time image sharpening and upscaling networks with float and int8 exports for several runtimes.",
+     "good_at": "Three size steps from tens of KB to under 2 MB, ready-exported.",
+     "weak_at": "Distortion-oriented upscaling rather than hallucinating fine texture.",
+     "people_say": "No forum threads found; mostly consumed through Qualcomm's hub.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/QuickSRNetSmall",
+      "repo": "https://github.com/qualcomm/ai-hub-models"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "QuickSRNetSmall int8 for Arm Ethos-U (ExecuTorch)",
+     "org": "Arm",
+     "kind": "neural-model",
+     "params": "33K",
+     "footprint_gb": 0.0002,
+     "runs_on": [
+      "npu",
+      "mcu",
+      "phone"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Qualcomm's QuickSRNetSmall quantised to int8 and exported as an ExecuTorch .pte for the Ethos-U85 NPU on an Alif Ensemble E8 (Cortex-M55) board; sibling builds target Raspberry Pi 5 and phones.",
+     "good_at": "A rare example of image super-resolution running on a microcontroller-class NPU with an open recipe.",
+     "weak_at": "Small tiles and modest scale; latency on the E8 board is still hundreds of milliseconds.",
+     "people_say": "Too new for forum discussion.",
+     "links": {
+      "hf": "https://huggingface.co/Arm/qai-quicksrnetsmall-int8-ethos-u-executorch-alif-dk-e8"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SESR-M5 (Qualcomm AI Hub)",
+     "org": "Qualcomm (from Arm Research SESR)",
+     "kind": "neural-model",
+     "params": "343K",
+     "footprint_gb": 0.001,
+     "runs_on": [
+      "phone",
+      "npu",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2024-02",
+     "status": "active",
+     "does": "A collapsible-linear-block super-resolution network that trains with wide blocks and collapses to a thin, fast inference network.",
+     "good_at": "Good efficiency for its size; int8 exports available.",
+     "weak_at": "Small networks smooth fine texture.",
+     "people_say": "No forum discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/SESR-M5"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Arm Neural Super Sampling (NSS) v1",
+     "org": "Arm",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "Arm AI Model Community License (permissive, custom; shown as 'other')",
+     "released": "2025-08",
+     "status": "active",
+     "does": "A temporal super-sampling network for mobile games: renders low resolution and reconstructs a higher-resolution frame using depth and motion, with high, mid and low quality modes. A retraining toolkit (Neural Graphics Model Gym) lets studios retrain on their own art.",
+     "good_at": "Designed for mobile GPUs with neural accelerators; retrainable.",
+     "weak_at": "Needs engine integration and motion vectors; not a drop-in image upscaler.",
+     "people_say": "Hacker News posts about it drew almost no comments so far.",
+     "links": {
+      "hf": "https://huggingface.co/Arm/neural-super-sampling",
+      "repo": "https://github.com/arm/neural-graphics-model-gym"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45141036"
+     ]
+    },
+    {
+     "name": "Real-ESRGAN compact models (realesr-general-x4v3, realesr-animevideov3)",
+     "org": "Xintao Wang (Tencent ARC) and community",
+     "kind": "neural-model",
+     "params": "1.21M (general-x4v3)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2021",
+     "status": "maintained",
+     "does": "The small variants of Real-ESRGAN: a compact VGG-style network for general photos and an extra-small anime-video model that also does x1 to x3. Exports exist for ONNX, LiteRT (Android), ncnn and GGUF.",
+     "good_at": "The sweet spot of speed and quality for phones, video frames and CPU fallbacks; many ports.",
+     "weak_at": "Can look over-sharpened or smooth faces and text; last upstream commit April 2024.",
+     "people_say": "Hacker News readers repeatedly point out Upscayl is a wrapper around Real-ESRGAN and that the output is sharper but loses some detail compared to commercial tools.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/real-esrgan-x4v3-litert",
+      "repo": "https://github.com/xinntao/Real-ESRGAN",
+      "home": "https://huggingface.co/qualcomm/Real-ESRGAN-General-x4v3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=32628761",
+      "https://news.ycombinator.com/item?id=39887931"
+     ]
+    },
+    {
+     "name": "Real-ESRGAN x4plus",
+     "org": "Xintao Wang (Tencent ARC)",
+     "kind": "neural-model",
+     "params": "16.7M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2021",
+     "status": "maintained",
+     "does": "The full-size Real-ESRGAN generator for restoring real-world photos at 4x scale (64 MB float, about 17 MB w8a8 in Qualcomm's export).",
+     "good_at": "The default photo upscaler many tools bundle; plenty of weights and ports.",
+     "weak_at": "Slow on CPUs; invents texture; tiling needed for big images.",
+     "people_say": "A top Hacker News comment says the Upscayl app is 'just relabeled Real-ESRGAN', which is still 'a very good solution'.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/Real-ESRGAN-x4plus",
+      "repo": "https://github.com/xinntao/Real-ESRGAN"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=32628761"
+     ]
+    },
+    {
+     "name": "Real-ESRGAN ncnn Vulkan (portable executables)",
+     "org": "community (xinntao, nihui)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "stale",
+     "does": "Self-contained command-line builds of Real-ESRGAN on the ncnn engine using Vulkan, so no CUDA or Python is needed on Intel, AMD, NVIDIA or Apple GPUs.",
+     "good_at": "Runs anywhere with a Vulkan driver, easy to script with ffmpeg.",
+     "weak_at": "Last updated April 2022.",
+     "people_say": "A user on the Upscayl HN thread asked what Upscayl's ncnn fork changes from the original and found 'nothing substantial'.",
+     "links": {
+      "repo": "https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39887931"
+     ]
+    },
+    {
+     "name": "waifu2x (ncnn Vulkan and nunif)",
+     "org": "nagadomi, nihui",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2015",
+     "status": "maintained",
+     "does": "The original CNN upscaler and denoiser for anime-style art, now continued as a PyTorch project (nunif); the ncnn Vulkan build runs on Intel, AMD, NVIDIA and Apple silicon.",
+     "good_at": "Clean line art and noise removal; the baseline everyone compares to.",
+     "weak_at": "Older architecture; less natural on photos.",
+     "people_say": "A Hacker News commenter says waifu2x is still much nicer for art, though another quoted a paper claiming it did poorly on anime video.",
+     "links": {
+      "repo": "https://github.com/nihui/waifu2x-ncnn-vulkan",
+      "home": "https://github.com/nagadomi/waifu2x"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=20698721"
+     ]
+    },
+    {
+     "name": "realsr-ncnn-vulkan",
+     "org": "nihui",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "stale",
+     "does": "ncnn Vulkan port of RealSR (kernel estimation and noise injection) for real-world photos.",
+     "good_at": "No CUDA or Python needed.",
+     "weak_at": "Last update July 2022; superseded by Real-ESRGAN for most uses.",
+     "people_say": "Cited as the ancestor of the Real-ESRGAN ncnn builds; little current discussion.",
+     "links": {
+      "repo": "https://github.com/nihui/realsr-ncnn-vulkan"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Real-CUGAN",
+     "org": "Bilibili AI Lab",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "Cascaded U-Net upscaler for anime images and video with several denoise strengths and 2x, 3x and 4x scales.",
+     "good_at": "Fast anime upscaling with tunable denoise.",
+     "weak_at": "Aimed at anime only; repo quiet since August 2023.",
+     "people_say": "No forum threads read this pass.",
+     "links": {
+      "repo": "https://github.com/bilibili/ailab"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Anime4K",
+     "org": "bloc97 and community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "maintained",
+     "does": "A set of simple real-time GLSL shaders (including small CNN variants) for upscaling and denoising anime in mpv, browsers and some TV boxes.",
+     "good_at": "Real-time on modest GPUs, no install beyond a shader file.",
+     "weak_at": "Sharp lines can look unnatural; mpv-android shader compile problems; not for photos.",
+     "people_say": "HN readers said edges and lines can look unnatural and asked why 1080p to 4K is impressive. GitHub issues show people tuning denoise presets and fixing Android shader compile errors.",
+     "links": {
+      "repo": "https://github.com/bloc97/Anime4K"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=20698721",
+      "https://github.com/bloc97/Anime4K/issues/104",
+      "https://github.com/bloc97/Anime4K/issues/99"
+     ]
+    },
+    {
+     "name": "mpv-prescalers (RAVU, NNEDI3-style shaders)",
+     "org": "community (bjin)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "LGPL",
+     "released": "2018",
+     "status": "stale",
+     "does": "User shaders for mpv that prescale video using trained predictors (non-deep), with faster gather and compute variants.",
+     "good_at": "Light GPU cost and good edge handling for real-time video.",
+     "weak_at": "Last update January 2024; no learned texture.",
+     "people_say": "Recommended in mpv setups as a cheaper alternative to heavy neural upscalers.",
+     "links": {
+      "repo": "https://github.com/bjin/mpv-prescalers"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FSRCNN (and FSRCNNX shaders)",
+     "org": "CUHK; TensorFlow port by igv",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0 (TensorFlow port)",
+     "released": "2016",
+     "status": "superseded",
+     "does": "Fast Super-Resolution CNN, the small three-stage network that popularised real-time learned upscaling; its trained weights were also converted to mpv shaders.",
+     "good_at": "Tiny and historically important baseline.",
+     "weak_at": "Superseded by newer light networks; repo last updated 2021.",
+     "people_say": "Still shows up as the lightest learned option in video-player setups.",
+     "links": {
+      "repo": "https://github.com/igv/FSRCNN-TensorFlow"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AMD FSR 1.0 and NVIDIA Image Scaling (spatial upscalers)",
+     "org": "AMD; NVIDIA",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "MIT-style permissive (both)",
+     "released": "2021",
+     "status": "stale",
+     "does": "Non-ML spatial upscaling plus sharpening shaders that games and tools embed; they run on nearly any GPU.",
+     "good_at": "Near-zero cost and trivial integration with permissive code.",
+     "weak_at": "No learned detail; both repos last updated 2021 to 2022.",
+     "people_say": "Used as the zero-cost comparison point for neural upscalers.",
+     "links": {
+      "repo": "https://github.com/GPUOpen-Effects/FidelityFX-FSR",
+      "home": "https://github.com/NVIDIAGameWorks/NVIDIAImageScaling"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenCV dnn_superres (EDSR, ESPCN, FSRCNN, LapSRN)",
+     "org": "OpenCV community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "maintained",
+     "does": "A module in opencv_contrib that runs several classic small super-resolution networks through OpenCV's DNN engine with a few lines of code.",
+     "good_at": "No deep-learning framework needed, easy to ship in C++ or Python.",
+     "weak_at": "Dated models; ships separately in the contrib repository.",
+     "people_say": "No forum threads read this pass.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv_contrib"
+     },
+     "community_links": []
+    },
+    {
+     "name": "super-image (EDSR, MSRN and other small SR models)",
+     "org": "community (eugenesiow)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "PyTorch package and Hugging Face models giving easy 2x, 3x and 4x upscaling with a set of lightweight pretrained networks.",
+     "good_at": "pip-install, two lines to upscale.",
+     "weak_at": "Models are classic benchmark-style networks, not real-world GAN quality.",
+     "people_say": "The EDSR-base model is among the more-downloaded SR checkpoints on Hugging Face.",
+     "links": {
+      "hf": "https://huggingface.co/eugenesiow/edsr-base",
+      "repo": "https://github.com/eugenesiow/super-image"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SPAN (Swift Parameter-free Attention Network)",
+     "org": "NTIRE efficient-SR challenge team",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "A lightweight super-resolution network that won an efficient-SR challenge in 2024 (a lighter SPAN-F variant placed in 2025), built on BasicSR.",
+     "good_at": "Among the most efficient accurate SR networks and widely adopted in community models.",
+     "weak_at": "Research code; checkpoints distributed via Google Drive.",
+     "people_say": "A user of the BasicSR port praised its speed and low memory use, but flagged that the default img_range of 255 is wrong for BasicSR's [0,1] input normalisation.",
+     "links": {
+      "repo": "https://github.com/hongyuanyu/SPAN",
+      "paper": "https://arxiv.org/abs/2311.12770"
+     },
+     "community_links": [
+      "https://github.com/hongyuanyu/SPAN/issues/6"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RLFN (Residual Local Feature Network)",
+     "org": "ByteDance (ByteESR)",
+     "kind": "neural-model",
+     "params": "0.32M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-07",
+     "status": "stale",
+     "does": "An efficient SR network that took first place in the runtime track of the NTIRE 2022 challenge.",
+     "good_at": "Very small and fast for a learned upscaler.",
+     "weak_at": "Repo untouched since 2022.",
+     "people_say": "No forum threads read.",
+     "links": {
+      "repo": "https://github.com/bytedance/RLFN"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SAFMN (spatially-adaptive feature modulation)",
+     "org": "Nanjing University of Science and Technology",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "no licence file detected",
+     "released": "2023",
+     "status": "maintained",
+     "does": "ICCV 2023 efficient super-resolution network with demos on Hugging Face Spaces and a weights repo.",
+     "good_at": "A compact SR design that is easy to try in a hosted demo.",
+     "weak_at": "No licence file found in the repo.",
+     "people_say": "A GitHub user asked how the SAFM module was validated in the ablation study, whether removing it meant dropping it or swapping in another module, and how the feature-map visualizations were made.",
+     "links": {
+      "repo": "https://github.com/sunny2109/SAFMN"
+     },
+     "community_links": [
+      "https://github.com/sunny2109/SAFMN/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Upscayl",
+     "org": "Upscayl community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 (free open-source desktop app)",
+     "released": "2022-08",
+     "status": "active",
+     "does": "A free cross-platform GUI for AI image upscaling built on Real-ESRGAN ncnn models with custom model loading.",
+     "good_at": "The easiest way for non-technical users to upscale images locally.",
+     "weak_at": "A wrapper over existing models; no video; an HN user noticed it contacted a GitHub CDN every 45 seconds.",
+     "people_say": "HN threads call it a thin Real-ESRGAN wrapper but defend the value of a good UI; one says quality trails the commercial state of the art and another that it sharpens but loses detail.",
+     "links": {
+      "repo": "https://github.com/upscayl/upscayl",
+      "home": "https://upscayl.org"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=32628761",
+      "https://news.ycombinator.com/item?id=39887931"
+     ]
+    },
+    {
+     "name": "Video2X",
+     "org": "k4yt3x",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2018",
+     "status": "maintained",
+     "does": "A C/C++ video upscaling and frame-interpolation pipeline (version 6 rewrite) wrapping Real-ESRGAN, Real-CUGAN and similar models for Windows and Linux.",
+     "good_at": "Offline batch video upscaling with a GUI.",
+     "weak_at": "AGPL; heavy compute per video.",
+     "people_say": "On the Upscayl HN threads, users asked for video support and were pointed to tools like this.",
+     "links": {
+      "repo": "https://github.com/k4yt3x/video2x"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=32628761"
+     ]
+    },
+    {
+     "name": "AnimeJaNai (mpv 2x anime upscaler)",
+     "org": "the-database",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "CC BY-NC-SA 4.0 (non-commercial)",
+     "released": "2023",
+     "status": "active",
+     "does": "ONNX 2x upscaling models plus a custom mpv build that upscales 1080p anime to 4K in real time with TensorRT or DirectML.",
+     "good_at": "High-quality real-time anime upscaling for personal viewing.",
+     "weak_at": "Non-commercial licence and a GPU requirement.",
+     "people_say": "Active community around a Discord server for pre-release models.",
+     "links": {
+      "repo": "https://github.com/the-database/mpv-upscale-2x_animejanai"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenModelDB, Spandrel and chaiNNer (model registry and runners)",
+     "org": "chaiNNer organisation and community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "GPL-3.0 (OpenModelDB, chaiNNer) and MIT (Spandrel)",
+     "released": "2021",
+     "status": "active",
+     "does": "OpenModelDB catalogues 600+ community upscaling models with metadata and samples; Spandrel loads most of those architectures in one library; chaiNNer is the node-based GUI to chain them.",
+     "good_at": "The practical place to find a specialised small upscaler for a given content type.",
+     "weak_at": "Each listed model carries its own licence, often non-commercial.",
+     "people_say": "No forum threads read; the registry itself is the community signal.",
+     "links": {
+      "repo": "https://github.com/OpenModelDB/open-model-database",
+      "home": "https://github.com/chaiNNer-org/spandrel"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BasicSR (training toolbox)",
+     "org": "XPixelGroup / xinntao",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "stale",
+     "does": "The open-source PyTorch toolbox on which SPAN, ESRGAN, EDSR and many community upscalers are trained.",
+     "good_at": "The common training base for small SR networks.",
+     "weak_at": "Last commit May 2024.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/XPixelGroup/BasicSR"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SwinIR",
+     "org": "Jingyun Liang et al.",
+     "kind": "neural-model",
+     "params": "11.9M (classical x4)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-08",
+     "status": "stale",
+     "does": "A Swin-transformer restoration network for classical, lightweight and real-world super-resolution, plus denoising and JPEG artefact removal.",
+     "good_at": "High-quality upscaling at small size and one model family for several restoration jobs.",
+     "weak_at": "Slower than CNN compact models; repo last news is 2022.",
+     "people_say": "A long-standing baseline that many newer tools still load; the repo has about 5.6k stars, but I did not read recent threads on it.",
+     "links": {
+      "repo": "https://github.com/JingyunLiang/SwinIR"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Swin2SR (Transformers port)",
+     "org": "Conde et al. / community",
+     "kind": "neural-model",
+     "params": "12.2M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-09",
+     "status": "maintained",
+     "does": "A SwinIR successor available directly in Hugging Face Transformers for x2 and x4 upscaling.",
+     "good_at": "Easy to load with a few lines of Transformers code.",
+     "weak_at": "Not fast on CPU; modest quality versus current GAN and diffusion options on real photos.",
+     "people_say": "About 120K downloads and several community upscaler Spaces use it.",
+     "links": {
+      "hf": "https://hf.co/caidas/swin2SR-classical-sr-x4-64",
+      "paper": "https://arxiv.org/abs/2209.11345"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AuraSR v2",
+     "org": "fal",
+     "kind": "neural-model",
+     "params": "618M",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "maintained",
+     "does": "A GAN-based 4x upscaler tuned to clean up AI-generated images.",
+     "good_at": "Sharp upscaling of generated images in a single pass.",
+     "weak_at": "Aimed at generated art; no video pipeline of its own.",
+     "people_say": "350 likes and use inside several community Spaces suggest steady hobbyist use.",
+     "links": {
+      "hf": "https://hf.co/fal/AuraSR-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SeedVR2-3B",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "A one-step diffusion-transformer restorer for video and images; the 3B variant is the one that fits consumer cards.",
+     "good_at": "Restores detail on degraded video and stills without a long diffusion loop.",
+     "weak_at": "Needs a real GPU and plenty of VRAM; quantised community builds exist but I did not verify them.",
+     "people_say": "About 315K downloads, 150+ likes and dozens of community Spaces show strong hobbyist interest. I did not read forum threads.",
+     "links": {
+      "hf": "https://hf.co/ByteDance-Seed/SeedVR2-3B",
+      "paper": "https://arxiv.org/abs/2506.05301"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AMD FidelityFX SDK (FSR upscalers, MIT)",
+     "org": "AMD",
+     "kind": "library",
+     "params": "n/a (FSR 4 upscaler is a small ML model)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "AMD's open FSR samples and SDK include temporal FSR upscalers (versions 2.3.x and 3.1.x) and an ML upscaler (4.x), for game engines rather than still photos.",
+     "good_at": "Real-time game upscaling; temporal versions run on any recent GPU.",
+     "weak_at": "Needs engine integration (motion vectors, depth); not a drop-in photo upscaler.",
+     "people_say": "Repo shows about 1.9k stars and 140 open issues; first-pass entry covers the older FSR 1.0 spatial version.",
+     "links": {
+      "repo": "https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "OpenModelDB",
+    "NTIRE efficient super-resolution challenge reports (CVPR workshops)",
+    "Qualcomm AI Hub and Arm Neural Graphics Model Gym",
+    "mpv and Anime4K community threads",
+    "r/ZZZ/r/StableDiffusion upscaler threads",
+    "Hugging Face litert-community and Arm orgs"
+   ],
+   "gap": "No standard open benchmark for real-time perceptual quality on small models; many community upscalers are non-commercial. Few tiny SR models target audio-visual codecs or text-heavy screenshots."
+  },
+  {
+   "name": "On-device translation",
+   "does": "Translates text or speech fully offline on a laptop, phone, browser or small board using compact neural machine translation models or small LLMs.",
+   "uses": [
+    "offline translation in a browser or phone",
+    "private document translation",
+    "subtitle and chat translation",
+    "travel and field devices without connectivity"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two generations coexist. The older stack is small per-language-pair neural machine translation models (Marian/Bergamot in Firefox, Opus-MT, Argos Translate on CTranslate2), a few tens of megabytes each and CPU-friendly. Since 2025 specialist translation LLMs have taken over the interesting end: Tencent's Hy-MT line (1.8B and 7B under Apache-2.0 in generations 2 and 3), Google's TranslateGemma (4B and 12B under the Gemma licence), Liquid AI's 350M English-Japanese model, and EuroLLM. Older multilingual models like NLLB are still very widely used but non-commercial, and MADLAD-400 3B and M2M100 are the permissive big-multilingual options. Licence traps are common (NLLB CC-BY-NC, Tower and Tiny Aya non-commercial, Hy-MT 1.5 excluding the EU, UK and South Korea). Common complaints are source-language handling, chat-template breakage in llama.cpp, and uneven low-resource language quality. Two gaps in the first pass: Indian-language translation (IndicTrans2 distilled models, MIT, about 200M) and classical rule-based Apertium, which still serves related language pairs offline. Hy-MT3 1.8B was checked on Hugging Face and is Apache-2.0 with a 2026-11 release.",
+   "entries": [
+    {
+     "name": "Bergamot translator and Firefox Translations models",
+     "org": "Mozilla (Bergamot project)",
+     "kind": "neural-model",
+     "params": "tens of millions per language pair",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MPL-2.0 (engine and model files)",
+     "released": "2021",
+     "status": "active",
+     "does": "CPU-optimised Marian-based models and a WebAssembly or native engine that power Firefox's built-in page translation (Firefox 118 onward); the training pipeline and model registry are public.",
+     "good_at": "Small, fast, private, one model per language direction; fully open pipeline.",
+     "weak_at": "Quality below larger LLM translators for hard text; one model per pair; the original extension had awkward UX.",
+     "people_say": "On Hacker News, a user who tried the extension found it good for what it is but with odd UX decisions, and others asked for a standalone command-line engine and an Android version.",
+     "links": {
+      "repo": "https://github.com/mozilla/translations",
+      "home": "https://github.com/browsermt/bergamot-translator"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=32384307"
+     ]
+    },
+    {
+     "name": "translateLocally",
+     "org": "community (XapaJIaMnu, Bergamot-based)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "no licence file detected in the repo; check the releases",
+     "released": "2021",
+     "status": "maintained",
+     "does": "A native desktop GUI on Windows, Linux and macOS that runs Bergamot and Marian models locally.",
+     "good_at": "Fast, secure, standalone offline translation with no browser.",
+     "weak_at": "Language coverage follows Mozilla's model set.",
+     "people_say": "HN readers asked for a standalone way to call the Firefox translation engine offline; this is the community answer.",
+     "links": {
+      "repo": "https://github.com/XapaJIaMnu/translateLocally",
+      "home": "https://translatelocally.com"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=32384307"
+     ]
+    },
+    {
+     "name": "Opus-MT (Helsinki-NLP)",
+     "org": "University of Helsinki",
+     "kind": "neural-model",
+     "params": "about 75M per pair",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0 or CC-BY-4.0 depending on the pair",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Hundreds of per-language-pair Marian translation models trained on OPUS data, widely mirrored for ONNX, CTranslate2 and Transformers.js.",
+     "good_at": "Small, cheap, permissively licensed, ideal for pipelines and browsers.",
+     "weak_at": "One model per direction; weaker than modern LLM translators on idiom and long context.",
+     "people_say": "An HN commenter recommended Opus-MT as truly open compared to NLLB when a local translation app was criticised for NLLB's non-commercial terms.",
+     "links": {
+      "hf": "https://huggingface.co/Helsinki-NLP/opus-mt-en-de",
+      "repo": "https://github.com/Helsinki-NLP/Opus-MT"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40722317"
+     ]
+    },
+    {
+     "name": "Argos Translate",
+     "org": "community (argosopentech)",
+     "kind": "library",
+     "params": "tens of millions per pair",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "active",
+     "does": "Open-source offline translation library, CLI and GUI using OpenNMT and CTranslate2 with downloadable .argosmodel packs; it pivots through English to link pairs.",
+     "good_at": "Easy pip install and a growing package index of languages.",
+     "weak_at": "Quality trails LLM translators; early model downloads were hosted awkwardly.",
+     "people_say": "At launch on HN people praised a local-only app with a native GUI; one could not download models from Google Drive and another asked for quality metrics per language.",
+     "links": {
+      "repo": "https://github.com/argosopentech/argos-translate",
+      "home": "https://www.argosopentech.com"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=25477301"
+     ]
+    },
+    {
+     "name": "LibreTranslate",
+     "org": "LibreTranslate community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2021-02",
+     "status": "active",
+     "does": "A self-hosted translation web app and API built on Argos Translate models.",
+     "good_at": "Drop-in self-hostable alternative to commercial translation APIs.",
+     "weak_at": "AGPL; same quality limits as Argos models.",
+     "people_say": "Launched on Hacker News in 2021 as an open-source translation API; I did not read its comments this pass.",
+     "links": {
+      "repo": "https://github.com/LibreTranslate/LibreTranslate",
+      "home": "https://libretranslate.com"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CTranslate2",
+     "org": "OpenNMT",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "A fast C++ and Python inference engine for Transformer models with int8 quantisation and layer fusion, used under Argos, faster-whisper and many NLLB and M2M100 int8 conversions.",
+     "good_at": "Makes NLLB, M2M100 and MADLAD models fit and run fast on ordinary CPUs.",
+     "weak_at": "Not a model; conversion step needed.",
+     "people_say": "Hugging Face is full of community ct2-int8 conversions of NLLB and MADLAD, which shows it is the default way to shrink them.",
+     "links": {
+      "repo": "https://github.com/OpenNMT/CTranslate2",
+      "home": "https://opennmt.net/CTranslate2/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hy-MT3 (1.8B and 7B)",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "1.8B and 7.5B",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Third-generation Tencent translation models covering 102 languages with terminology, context and format control; GGUF builds are published officially, and a 30B-A3B MoE sibling exists but is too big for 16 GB at useful quality.",
+     "good_at": "Apache-licensed, very small 1.8B option, and instruction-level control over terms and style.",
+     "weak_at": "Brand new, little independent testing; vendor claims are benchmark-based.",
+     "people_say": "Too new for deep community reaction. For its predecessor Hy-MT2, a user reported it ran on CPU with llama.cpp using under 4 GB RAM and a good speed, and another said it competes with models 3 to 4x larger and is the only one with built-in term and style control.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hy-MT3-1.8B",
+      "home": "https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/tencent/Hy-MT2-1.8B/discussions/2",
+      "https://huggingface.co/tencent/Hy-MT2-1.8B/discussions/4"
+     ]
+    },
+    {
+     "name": "Hy-MT2 (1.8B and 7B)",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "2.0B and 7B",
+     "footprint_gb": 1.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-05",
+     "status": "maintained",
+     "does": "Second-generation Tencent translation models covering 38 languages, with official GGUF files, now superseded by Hy-MT3.",
+     "good_at": "Proven fast on CPU; Apache licence.",
+     "weak_at": "Fewer languages than Hy-MT3 and superseded by it; source-language handling is done through the prompt rather than a language-code field.",
+     "people_say": "A user measured about 40 tokens per second on 24 CPU cores with under 25 percent utilisation and 4 GB of RAM; another said it competes with models several times its size.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hy-MT2-1.8B"
+     },
+     "community_links": [
+      "https://huggingface.co/tencent/Hy-MT2-1.8B/discussions/2"
+     ]
+    },
+    {
+     "name": "HY-MT1.5 (1.8B and 7B)",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "2.0B and 7B",
+     "footprint_gb": 1.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Tencent HY Community Licence, which does NOT apply in the EU, UK or South Korea",
+     "released": "2025-12",
+     "status": "superseded",
+     "does": "First Tencent MT release in this line with terminology, contextual and formatted translation, covering 33 languages plus dialects; the 1.8B can be quantised for edge devices.",
+     "good_at": "Proven small multilingual translator with a large like count.",
+     "weak_at": "Territory-limited licence; superseded by Hy-MT2 and Hy-MT3.",
+     "people_say": "A user reported a clearly poor Japanese-to-Vietnamese result in a Hugging Face discussion.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/HY-MT1.5-1.8B"
+     },
+     "community_links": [
+      "https://huggingface.co/tencent/HY-MT1.5-1.8B/discussions/6"
+     ]
+    },
+    {
+     "name": "TranslateGemma (4B and 12B)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "4.3B and 12.2B",
+     "footprint_gb": 2.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Gemma Terms of Use (gated, manual approval)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Open translation models fine-tuned from Gemma with explicit source and target language codes; 4B and 12B fit consumer hardware (a 27B sibling does not fit 16 GB comfortably) and run in the browser through WebGPU.",
+     "good_at": "A fully offline Google-Translate-style model with strong ecosystem support (GGUF, vLLM, WebGPU).",
+     "weak_at": "Needs the exact ISO source code in the template (no auto-detect); gated; llama.cpp's stricter template parsing broke loading until users supplied a custom Jinja template.",
+     "people_say": "HN: someone said this finally gives a fully offline Google Translate; another asked why it was not a T5Gemma and wanted fine-tuning use cases. Hugging Face threads cover missing language codes, llama.cpp template breakage and context passing.",
+     "links": {
+      "hf": "https://huggingface.co/google/translategemma-4b-it",
+      "home": "https://huggingface.co/spaces/webml-community/TranslateGemma-WebGPU"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46637252",
+      "https://news.ycombinator.com/item?id=46679430",
+      "https://huggingface.co/google/translategemma-4b-it/discussions/15",
+      "https://huggingface.co/google/translategemma-4b-it/discussions/19"
+     ]
+    },
+    {
+     "name": "LFM2-350M-ENJP-MT",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "350M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "apple",
+      "browser"
+     ],
+     "licence": "LFM Open License v1.0 (free for organisations under US$10M annual revenue)",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "A 350-million-parameter model fine-tuned for near real-time two-way English and Japanese translation of short to medium text, with GGUF, ONNX, MLX and MNN ports.",
+     "good_at": "Tiny enough for phones and browsers; fast for English-Japanese.",
+     "weak_at": "Only one language pair; revenue-threshold licence; vendor claims comparison to much larger models.",
+     "people_say": "Mostly housekeeping on its Hugging Face page; I found no independent reviews.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM2-350M-ENJP-MT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NLLB-200 distilled (600M and 1.3B)",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "600M and 1.3B",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2022-07",
+     "status": "maintained",
+     "does": "A single model that translates among 200 languages including many low-resource ones; the distilled versions are the practical local sizes, often run as int8 via CTranslate2.",
+     "good_at": "Coverage of low-resource languages that other small models lack.",
+     "weak_at": "Non-commercial licence; older quality; known language-code issues.",
+     "people_say": "A Hugging Face user praised it for Indian languages 'with restrictive license' and another asked how to deploy it in production given the licence. On HN, a commenter warned a local translation app of the CC-BY-NC problem.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/nllb-200-distilled-600M"
+     },
+     "community_links": [
+      "https://huggingface.co/facebook/nllb-200-distilled-600M/discussions/43",
+      "https://news.ycombinator.com/item?id=40722317"
+     ]
+    },
+    {
+     "name": "M2M100 (418M)",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "418M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "superseded",
+     "does": "Many-to-many multilingual translation across 100 languages without pivoting through English; MIT-licensed, with CTranslate2 and Transformers.js conversions.",
+     "good_at": "Permissive licence for a multilingual model.",
+     "weak_at": "Superseded by NLLB and newer LLM translators on quality.",
+     "people_say": "Hugging Face shows heavy usage and ct2 int8 conversions; no recent forum discussion.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/m2m100_418M"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MADLAD-400 (3B MT)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "2.9B (7B and 10B siblings)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "T5-style multilingual translation model trained on 419 languages, available as GGUF and int8 CTranslate2 builds.",
+     "good_at": "Huge language coverage under a permissive licence.",
+     "weak_at": "Older design; the model card discussion shows users asking for licence clarification for offline redistribution.",
+     "people_say": "A Hugging Face thread asks for licence clarification for commercial offline redistribution; another reports a llama.cpp server EOF error with the GGUF build.",
+     "links": {
+      "hf": "https://huggingface.co/google/madlad400-3b-mt"
+     },
+     "community_links": [
+      "https://huggingface.co/google/madlad400-3b-mt/discussions/16"
+     ]
+    },
+    {
+     "name": "SeamlessM4T v2 large (speech and text translation)",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "2.3B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "One model for speech-to-speech, speech-to-text and text translation across about 100 languages.",
+     "good_at": "Direct speech translation without a separate ASR step.",
+     "weak_at": "Non-commercial; bigger than text-only options.",
+     "people_say": "A Hacker News commenter pushed back on the claim that no open-source audio-to-audio models exist, pointing to SeamlessM4T v2 large and saying translation still seems useful even though it is not general purpose.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/seamless-m4t-v2-large"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40752351"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "EuroLLM (1.7B and 9B Instruct)",
+     "org": "UTTER / EuroLLM consortium",
+     "kind": "neural-model",
+     "params": "1.7B and 9B",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "maintained",
+     "does": "A multilingual LLM family trained for all EU languages and more, with translation as a core strength; 22B models also exist.",
+     "good_at": "Apache licence and strong European language coverage at small sizes.",
+     "weak_at": "General LLM, not a translation-only model.",
+     "people_say": "A commenter noted EuroLLM-22B among the open non-US models in the roughly 22B class. Someone reading the EuroLLM paper pointed out that its pretraining filter drops any page containing the word javascript or curly brackets. A user testing a model built on EuroLLM pretraining got a generic 'complex and sensitive' answer on Taiwan but descriptions of the Tiananmen protests and the tank man photo.",
+     "links": {
+      "hf": "https://huggingface.co/utter-project/EuroLLM-1.7B-Instruct"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49223622",
+      "https://news.ycombinator.com/item?id=48568699",
+      "https://news.ycombinator.com/item?id=48751823"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Tiny Aya (global, earth, fire, water)",
+     "org": "Cohere Labs",
+     "kind": "neural-model",
+     "params": "3.35B",
+     "footprint_gb": 2.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial, gated automatic)",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A 3.35B-parameter multilingual model family with regional variants and GGUF builds aimed at on-device use.",
+     "good_at": "Broad language coverage in a phone-sized package.",
+     "weak_at": "Non-commercial licence.",
+     "people_say": "Popular on Hugging Face (hundreds of likes); I did not read a specific thread.",
+     "links": {
+      "hf": "https://huggingface.co/CohereLabs/tiny-aya-global"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Tower-Plus-9B",
+     "org": "Unbabel",
+     "kind": "neural-model",
+     "params": "9.2B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Open translation and multilingual LLM for translation-related tasks such as post-editing, with GGUF builds.",
+     "good_at": "Strong translation-focused fine-tune that fits a 16 GB machine when quantised.",
+     "weak_at": "Non-commercial and share-alike licence.",
+     "people_say": "No threads read.",
+     "links": {
+      "hf": "https://huggingface.co/Unbabel/Tower-Plus-9B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Seed-X-PPO-7B",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "7.5B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "custom 'other' licence on the model card; read before commercial use",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "7B multilingual translation model tuned with reinforcement learning, with GGUF builds.",
+     "good_at": "High interest (hundreds of likes) as a dedicated translator.",
+     "weak_at": "Custom licence terms.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SalamandraTA-7B",
+     "org": "Barcelona Supercomputing Center",
+     "kind": "neural-model",
+     "params": "7.8B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "A 7B translation specialist for Iberian and European languages with GGUF builds.",
+     "good_at": "Strong for Catalan, Spanish, Portuguese and other Iberian languages.",
+     "weak_at": "GPL-3.0 copyleft; small user base.",
+     "people_say": "No threads read.",
+     "links": {
+      "hf": "https://huggingface.co/BSC-LT/salamandraTA-7B-instruct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma Translator (offline voice translator appliance)",
+     "org": "Google (google-gemma GitHub)",
+     "kind": "tool-app",
+     "params": "Gemma 4 E2B (about 2B effective)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (code)",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A reference project for a fully offline handheld voice translator on a Raspberry Pi 5 (8 GB) using Gemma 4 E2B through LiteRT-LM and Moonshine for speech.",
+     "good_at": "Shows an end-to-end hardware recipe for private offline translation.",
+     "weak_at": "Demo-quality software; Pi 5 with 8 GB recommended.",
+     "people_say": "Posted to Hacker News without comments so far.",
+     "links": {
+      "repo": "https://github.com/google-gemma/gemma-translator"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49202123"
+     ]
+    },
+    {
+     "name": "RTranslator (Android real-time conversation translator)",
+     "org": "niedev",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 3,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "Apache-2.0 (app code); a Hacker News commenter notes the NLLB models it uses are CC-BY-NC",
+     "released": "2024",
+     "status": "maintained",
+     "does": "An open Android app that listens, translates and speaks in real time between two phones over Bluetooth headsets, with offline models.",
+     "good_at": "A rare open, working conversation-mode translator app.",
+     "weak_at": "Quality and TTS initialisation problems reported; NLLB models are non-commercial; last commit mid-2024.",
+     "people_say": "HN reactions: nice clean UI, but a first test (Bonjour to English) was wrong, TTS failed to initialise for some users, F-Droid was requested, and one commenter flagged the NLLB non-commercial licence.",
+     "links": {
+      "repo": "https://github.com/niedev/RTranslator"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40722317"
+     ]
+    },
+    {
+     "name": "IndicTrans2 (AI4Bharat)",
+     "org": "AI4Bharat",
+     "kind": "neural-model",
+     "params": "200M distilled / 1B base",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (code and checkpoints)",
+     "released": "2023",
+     "status": "active",
+     "does": "Translation between English and the 22 scheduled Indian languages, in several scripts. Distilled models of about 200M (English-Indic, Indic-English) and 320M (Indic-Indic) sit beside the 1B base models; CTranslate2 ports are provided for fast inference.",
+     "good_at": "Indic-language coverage that general multilingual models handle poorly; small distilled sizes run on CPU.",
+     "weak_at": "Narrow to Indic languages plus English; the Hugging Face checkpoints are gated and need custom code.",
+     "people_say": "Users report setup and fine-tuning trouble: fairseq training errors (an MMapIndexedDataset AttributeError and a --user-dir argument failure), a missing vocab directory after fine-tuning, and a Hugging Face example that would not run. One report says numbers changed in translated output.",
+     "links": {
+      "hf": "https://hf.co/ai4bharat/indictrans2-en-indic-dist-200M",
+      "repo": "https://github.com/AI4Bharat/IndicTrans2"
+     },
+     "community_links": [
+      "https://github.com/AI4Bharat/IndicTrans2/issues/45",
+      "https://github.com/AI4Bharat/IndicTrans2/issues/26",
+      "https://github.com/AI4Bharat/IndicTrans2/issues/107",
+      "https://github.com/AI4Bharat/IndicTrans2/issues/49",
+      "https://github.com/AI4Bharat/IndicTrans2/issues/106",
+      "https://github.com/AI4Bharat/IndicTrans2/issues/24"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Apertium",
+     "org": "Apertium community",
+     "kind": "classical-method",
+     "params": "n/a (rule-based)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "GPL-2.0 / GPL-3.0 (varies by repo; check each language pair)",
+     "released": "2005",
+     "status": "maintained",
+     "does": "A free rule-based, shallow-transfer machine translation platform: hand-written dictionaries and rules per language pair, run as a pipeline of small modules.",
+     "good_at": "Closely related and low-resource language pairs, fully offline, tiny footprint, predictable output.",
+     "weak_at": "Coverage is limited to pairs volunteers have built; fluency on distant pairs is far below neural models.",
+     "people_say": "Documentation and papers describe use for Wikipedia content translation and crisis translation for under-resourced languages; an Android app with offline mode is mentioned in a conference slide deck, which I could not verify as current.",
+     "links": {
+      "repo": "https://github.com/apertium/apertium",
+      "home": "https://en.wikipedia.org/wiki/Apertium"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Marian NMT",
+     "org": "Microsoft Translator and community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "active",
+     "does": "A C++ neural machine translation framework for training and fast GPU or CPU decoding of RNN and Transformer models. It is the engine under Opus-MT-style models and Bergamot.",
+     "good_at": "Fast, dependency-light inference and training of small translation models.",
+     "weak_at": "A toolkit rather than a model; most people reach it through Opus-MT, Bergamot or CTranslate2 conversions.",
+     "people_say": "The dev repo has over 5,000 commits and about 110 open issues; it is a working engine more than a community talking point.",
+     "links": {
+      "repo": "https://github.com/marian-nmt/marian-dev"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mBART-50 many-to-many",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "611M",
+     "footprint_gb": 1.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not stated on the Hugging Face card (fairseq release is MIT); check before commercial use",
+     "released": "2020-08",
+     "status": "superseded",
+     "does": "A single 611M multilingual model translating directly between 50 languages.",
+     "good_at": "One model covers many directions; still a common baseline and fine-tuning start.",
+     "weak_at": "Older and weaker than NLLB, MADLAD and the 2025-2026 small LLM translators.",
+     "people_say": "Still shows roughly 9.5 million Hugging Face downloads and many demo Spaces, mostly from legacy pipelines.",
+     "links": {
+      "hf": "https://hf.co/facebook/mbart-large-50-many-to-many-mmt",
+      "paper": "https://arxiv.org/abs/2008.00401"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Mozilla translations repo and model registry",
+    "Hugging Face tencent, google (translategemma, madlad), LiquidAI and utter-project orgs",
+    "Argos Translate and LibreTranslate community forum",
+    "r/LocalLLaMA translation threads",
+    "WMT shared tasks",
+    "webml-community Spaces for in-browser translation"
+   ],
+   "gap": "No small, permissively licensed speech-to-speech translator; few good small models for low-resource languages that are commercially usable (NLLB is non-commercial); automatic source-language detection remains awkward in TranslateGemma-style templates."
+  },
+  {
+   "name": "Microcontroller model compilers and quantisers",
+   "does": "Turns a trained model into a tiny, quantised C or runtime package that fits in kilobytes of flash and RAM on a microcontroller or small NPU.",
+   "uses": [
+    "deploying keyword spotting, vision and sensor models on MCUs",
+    "quantising models to int8 or lower",
+    "generating dependency-free C inference code",
+    "benchmarking MCU AI hardware"
+   ],
+   "maturity": "mature",
+   "state_of_play": "TensorFlow Lite for Microcontrollers (now under Google's LiteRT umbrella) with Arm's CMSIS-NN kernels is the default open runtime and is actively developed (new compression and DECODE operators in 2025 to 2026). Newer paths are ExecuTorch with Arm Ethos-U or Cortex-M backends, Apache TVM, IREE, and a wave of small ahead-of-time compilers that emit plain C (onnx2c, emlearn for classical models, Z-Ant in Zig, MicroFlow in Rust). Vendors ship their own full stacks: ST Edge AI Core and Model Explorer, Espressif ESP-DL with ESP-PPQ, TI's edgeai-tensorlab, Ambiq neuralSPOT, and Edge Impulse and NanoEdge as hosted or desktop AutoML. Research compilers (MCUNet and TinyEngine, EdgeML SeeDot) are influential but have gone quiet. Quantisation tools for training are Brevitas, QKeras, TensorFlow Model Optimization Toolkit and TinyNeuralNetwork. Common pain points are non-bit-exact outputs between desktop and MCU, missing operators, and dependence on a specific chip family. Vendor toolchains churn: Silicon Labs archived its MLTK in August 2026, while Sony, ADI and Edge Impulse tools remain active.",
+   "entries": [
+    {
+     "name": "TensorFlow Lite for Microcontrollers (TFLM)",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2e-05,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "The standard interpreter-based runtime for running quantised LiteRT/TFLite models on bare-metal Cortex-M, Xtensa, RISC-V and DSP targets in tens of kilobytes.",
+     "good_at": "The widest hardware and kernel support and the most tutorials; actively maintained with recent compression and DECODE operator work.",
+     "weak_at": "Interpreter overhead and flash use versus ahead-of-time compilers; operator gaps.",
+     "people_say": "The engineer who launched TFLM at Google says TinyML is an unsexy but pervasive field; another HN commenter was surprised TFLite was used instead of handwritten C. Others say TinyML is hard to get excited about because use cases are dull or hidden.",
+     "links": {
+      "repo": "https://github.com/tensorflow/tflite-micro",
+      "home": "https://github.com/google-ai-edge/LiteRT"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39014866",
+      "https://news.ycombinator.com/item?id=35439326"
+     ]
+    },
+    {
+     "name": "LiteRT converter and quantisation tooling",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "phone",
+      "cpu",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017",
+     "status": "active",
+     "does": "Google's on-device runtime (formerly TensorFlow Lite) whose converter and int8 quantisation specification are what TFLM and CMSIS-NN consume.",
+     "good_at": "The common upstream format for MCU models; nightly wheel builds.",
+     "weak_at": "Training-side tooling now lives in several different repos.",
+     "people_say": "No community threads read.",
+     "links": {
+      "repo": "https://github.com/google-ai-edge/LiteRT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CMSIS-NN",
+     "org": "Arm",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1e-05,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "active",
+     "does": "Optimised neural-network kernels for Arm Cortex-M that follow the TFLite int8 and int16 quantisation spec and are bit-exact with TFLM reference kernels in most cases; experimental float32 and float16 APIs were added.",
+     "good_at": "Big speedups on Cortex-M with minimal memory; used under TFLM, TinyEngine and vendor stacks.",
+     "weak_at": "Arm only; not a full runtime.",
+     "people_say": "TinyEngine users report mismatches between CMSIS-NN output and hand calculations, which is a recurring bit-exactness complaint.",
+     "links": {
+      "repo": "https://github.com/ARM-software/CMSIS-NN"
+     },
+     "community_links": [
+      "https://github.com/mit-han-lab/tinyengine/issues/37"
+     ]
+    },
+    {
+     "name": "ExecuTorch (microcontroller backends)",
+     "org": "Meta (PyTorch)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0005,
+     "runs_on": [
+      "mcu",
+      "phone",
+      "cpu",
+      "npu"
+     ],
+     "licence": "BSD",
+     "released": "2023",
+     "status": "active",
+     "does": "PyTorch's native edge stack: capture a model with torch.export, quantise and delegate to a backend, including Arm Ethos-U NPUs and Cortex-M targets, and run via a small C++ runtime.",
+     "good_at": "PyTorch-native path to Ethos-U boards (Arm publishes int8 ExecuTorch models for the Alif E8); extremely active.",
+     "weak_at": "Younger than TFLM; microcontroller footprint is larger than minimal interpreters.",
+     "people_say": "No forum threads read; Arm and Alif model uploads show real MCU-class use.",
+     "links": {
+      "repo": "https://github.com/pytorch/executorch",
+      "home": "https://huggingface.co/Arm/qai-quicksrnetsmall-int8-ethos-u-executorch-alif-dk-e8"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Apache TVM (microTVM and ahead-of-time compilation)",
+     "org": "Apache Software Foundation",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0002,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2016",
+     "status": "active",
+     "does": "An open machine-learning compiler that generates optimised code for many targets, including microcontroller deployment paths.",
+     "good_at": "Compiler-level optimisation and many backends.",
+     "weak_at": "Steeper learning curve; I could not confirm the current status of the microcontroller-specific docs.",
+     "people_say": "No forum threads read this pass.",
+     "links": {
+      "repo": "https://github.com/apache/tvm"
+     },
+     "community_links": []
+    },
+    {
+     "name": "IREE",
+     "org": "IREE community (originally Google)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.001,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "An MLIR-based compiler and runtime that lowers models to a unified IR from datacenter to mobile and embedded targets.",
+     "good_at": "Modern compiler architecture and very active development.",
+     "weak_at": "Embedded paths are less documented than TFLM.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/iree-org/iree",
+      "home": "https://iree.dev/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MCUNet and TinyEngine",
+     "org": "MIT HAN Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0002,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "stale",
+     "does": "A co-designed pair: TinyNAS searches networks that fit an MCU's memory and TinyEngine is a code-generating inference library (including patch-based inference and on-device training) that cuts SRAM use.",
+     "good_at": "Fits larger models into tiny SRAM through memory scheduling; influential research.",
+     "weak_at": "Needs Cortex-M4 or M7 DSP features; last commits in 2024.",
+     "people_say": "Issues show users wanting build guidance for non-STM32 chips and the maintainers saying it depends on Arm DSP instructions; there are also reports of results differing from the Python model.",
+     "links": {
+      "repo": "https://github.com/mit-han-lab/tinyengine",
+      "home": "https://github.com/mit-han-lab/mcunet"
+     },
+     "community_links": [
+      "https://github.com/mit-han-lab/tinyengine/issues/1",
+      "https://news.ycombinator.com/item?id=32653936"
+     ]
+    },
+    {
+     "name": "emlearn",
+     "org": "community (Jon Nordby)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 5e-05,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "active",
+     "does": "Converts scikit-learn and Keras models (random forests, decision trees, MLPs, anomaly detectors) to portable C99 code without dynamic allocation, starting from about 2 kB of flash and 50 bytes of RAM.",
+     "good_at": "The go-to option for classical models and small MLPs on MCUs; fixed-point trees.",
+     "weak_at": "Limited neural support; tree size limit of about 32K nodes caught a user.",
+     "people_say": "GitHub issues show users asking how to use fixed point (answer: it works for tree models once inputs are scaled to integers) and hitting overflow with very large random forests.",
+     "links": {
+      "repo": "https://github.com/emlearn/emlearn",
+      "home": "https://emlearn.readthedocs.io/en/latest/"
+     },
+     "community_links": [
+      "https://github.com/emlearn/emlearn/issues/75",
+      "https://github.com/emlearn/emlearn/issues/80"
+     ]
+    },
+    {
+     "name": "Microsoft EdgeML (Bonsai, ProtoNN, FastGRNN, SeeDot)",
+     "org": "Microsoft Research India",
+     "kind": "library",
+     "params": "kilobytes",
+     "footprint_gb": 1e-05,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "stale",
+     "does": "Algorithms designed to fit in a few kilobytes (a tree classifier, a prototype nearest-neighbour model, tiny gated RNN cells, DROCC one-class anomaly detection), SeeDot float-to-fixed quantisation, and application demos such as GesturePod gestures and a multi-scale RNN for radar data.",
+     "good_at": "Models that run in KB of RAM on an Arduino-class board.",
+     "weak_at": "Last commit in late 2022; research toolchain.",
+     "people_say": "No forum discussion read.",
+     "links": {
+      "repo": "https://github.com/microsoft/EdgeML"
+     },
+     "community_links": []
+    },
+    {
+     "name": "uTensor",
+     "org": "uTensor community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2e-05,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017",
+     "status": "stale",
+     "does": "An early extremely light inference framework for Arm targets with a runtime library and an offline translation tool.",
+     "good_at": "Historical importance; tiny core runtime.",
+     "weak_at": "Last commit in late 2023; overtaken by TFLM and CMSIS-NN.",
+     "people_say": "A 2017 Hacker News post about TensorFlow on a 256 KB microcontroller drew a long discussion at launch.",
+     "links": {
+      "repo": "https://github.com/uTensor/uTensor"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=15623739"
+     ]
+    },
+    {
+     "name": "NNoM",
+     "org": "community (majianjia)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2e-05,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "A high-level inference library that deploys a Keras model to an MCU with one line of code, supporting Inception, ResNet and DenseNet-style structures and CMSIS-NN backends.",
+     "good_at": "Simple Keras-to-C workflow.",
+     "weak_at": "Last commit April 2024.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/majianjia/nnom",
+      "home": "https://majianjia.github.io/nnom/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "onnx2c",
+     "org": "community (kraiskil)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2e-05,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "BSD-style (see repo LICENSE)",
+     "released": "2019",
+     "status": "active",
+     "does": "An ONNX-to-C compiler that emits a single C file with compile-time allocated buffers and no library dependency beyond the standard maths library.",
+     "good_at": "Dependency-free C that any toolchain can compile.",
+     "weak_at": "Float-oriented; floating-point hardware recommended.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/kraiskil/onnx2c"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Z-Ant",
+     "org": "Z-Ant Foundation (Politecnico di Milano origins)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2e-05,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "A Zig-based ONNX compiler producing a single static library with static memory planning, quantisation and pruning for ARM Cortex-M, RISC-V and x86.",
+     "good_at": "Zero dependencies and static planning that fixes memory at compile time.",
+     "weak_at": "Young project with a limited operator set (about 30).",
+     "people_say": "Development discussion is mostly in pull requests (static memory planning, output-shape refactors).",
+     "links": {
+      "repo": "https://github.com/ZantFoundation/Z-Ant"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MicroFlow",
+     "org": "community (Matteo Carnelos)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2e-05,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "no licence file found at the repo root (check Cargo metadata)",
+     "released": "2024",
+     "status": "active",
+     "does": "A Rust compiler-based TinyML inference engine from a master's thesis at the University of Padova, built for embedded systems.",
+     "good_at": "Memory-safe Rust approach with ahead-of-time generation.",
+     "weak_at": "Thesis-origin project; small user base.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/matteocarnelos/microflow-rs"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ESP-DL and ESP-PPQ",
+     "org": "Espressif",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0003,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "MIT (ESP-DL), Apache-2.0 (ESP-PPQ and ESP-NN)",
+     "released": "2020",
+     "status": "active",
+     "does": "ESP-DL is the inference framework for ESP chips; ESP-PPQ quantises ONNX, PyTorch or TensorFlow models into the ESP-DL format with chip-specific rules; ESP-NN supplies optimised kernels for ESP32-S3, P4 and others.",
+     "good_at": "The right stack for ESP32-S3 and P4 vision and audio models; all of it is open source.",
+     "weak_at": "ESP-specific.",
+     "people_say": "A 2023 Hacker News demo of an AI camera on a 3-dollar ESP32 drew sceptical questions about real frame rates and resolution.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-dl",
+      "home": "https://github.com/espressif/esp-ppq"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=34632571"
+     ]
+    },
+    {
+     "name": "ST Edge AI Core, Model Zoo and Model Explorer",
+     "org": "STMicroelectronics",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu",
+      "npu"
+     ],
+     "licence": "Core tool is proprietary freeware for STM32; model-zoo services scripts are Apache-2.0; models use ST licences",
+     "released": "2019",
+     "status": "active",
+     "does": "Converts and quantises models for STM32 (including the STM32N6 NPU), with a zoo covering HAR, audio events, hand posture, pose, detection, depth and speech enhancement, now browsed through the ST Edge AI Model Explorer.",
+     "good_at": "The most complete vendor path with ready models for many tasks and YAML-driven train, quantise, benchmark, deploy services.",
+     "weak_at": "ST-only; the old modelzoo repo is deprecated in favour of the Explorer.",
+     "people_say": "No forum threads read this pass.",
+     "links": {
+      "repo": "https://github.com/STMicroelectronics/stm32ai-modelzoo-services",
+      "home": "https://edgeai.st.com/model-explorer/models"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Edge Impulse (EON compiler and EON Tuner)",
+     "org": "Edge Impulse (Qualcomm)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "phone",
+      "npu"
+     ],
+     "licence": "Hosted platform; free Developer plan for prototyping, paid Enterprise for production and distribution; exported SDK BSD",
+     "released": "2019",
+     "status": "active",
+     "does": "Hosted studio with a compiler that reduces RAM and flash versus an interpreter and an AutoML search for DSP plus model combos that fit a device budget; also exports to Rust, C++ and many boards.",
+     "good_at": "Fastest path from data to firmware across many boards.",
+     "weak_at": "Closed service; free tier compute and project limits; Qualcomm ownership since 2025.",
+     "people_say": "A Hacker News user said they could not overstate how amazing Edge Impulse is for newcomers to embedded ML.",
+     "links": {
+      "repo": "https://github.com/edgeimpulse/example-standalone-inferencing",
+      "home": "https://edgeimpulse.com/pricing"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=27324844",
+      "https://news.ycombinator.com/item?id=43318195"
+     ]
+    },
+    {
+     "name": "NanoEdge AI Studio",
+     "org": "STMicroelectronics",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "ST proprietary freeware desktop tool; check ST's licence",
+     "released": "unknown",
+     "status": "active",
+     "does": "Desktop AutoML that benchmarks many small models on sensor data and exports a compact static library for classification, anomaly detection and regression.",
+     "good_at": "Smallest generated footprints for sensor-only tasks.",
+     "weak_at": "Closed; details here are from general knowledge because ST's page timed out.",
+     "people_say": "No community threads read.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "TI edgeai-tensorlab",
+     "org": "Texas Instruments",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "mcu",
+      "npu"
+     ],
+     "licence": "BSD",
+     "released": "2023",
+     "status": "active",
+     "does": "TI's open toolkit for training, quantising, compiling and benchmarking models for its edge AI parts, with a model zoo and a 2026 release tied to TIDL tools.",
+     "good_at": "End-to-end open training to deployment for TI parts.",
+     "weak_at": "TI hardware only.",
+     "people_say": "No community threads read.",
+     "links": {
+      "repo": "https://github.com/TexasInstruments/edgeai-tensorlab"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Ambiq neuralSPOT (and neuralSPOT-X)",
+     "org": "Ambiq",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0002,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "BSD",
+     "released": "2022",
+     "status": "active",
+     "does": "Ambiq's AI SDK for its ultra-low-power Apollo MCUs; the README now points to a modular successor, neuralSPOT-X.",
+     "good_at": "Reference firmware modules for always-on AI on Ambiq silicon.",
+     "weak_at": "Ambiq only; migration to the new SDK in progress.",
+     "people_say": "No community threads read.",
+     "links": {
+      "repo": "https://github.com/AmbiqAI/neuralSPOT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Brevitas and QKeras (quantisation-aware training)",
+     "org": "AMD Research; Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD (Brevitas) and Apache-2.0 (QKeras)",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Brevitas gives PyTorch both post-training quantisation and quantisation-aware training with low-bit weights; QKeras adds drop-in quantised Keras layers. Both feed FPGA and MCU flows such as FINN and hls4ml.",
+     "good_at": "Low-bit (below 8) training for extremely small deployments.",
+     "weak_at": "Research-oriented; output must be converted for a specific runtime.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/Xilinx/brevitas",
+      "home": "https://github.com/google/qkeras"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TensorFlow Model Optimization Toolkit and TinyNeuralNetwork",
+     "org": "Google; Alibaba",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "mcu"
+     ],
+     "licence": "Apache-2.0 (TF MOT) and MIT (TinyNeuralNetwork)",
+     "released": "2019",
+     "status": "maintained",
+     "does": "TF MOT offers Keras quantisation and weight-pruning APIs; TinyNeuralNetwork is a PyTorch compression framework with pruning, quantisation and conversion used in Alibaba deployments.",
+     "good_at": "Mainstream paths to int8 models for TFLite and MCU converters.",
+     "weak_at": "Not MCU-specific; output formats vary.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/tensorflow/model-optimization",
+      "home": "https://github.com/alibaba/TinyNeuralNetwork"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Glow and tinymlgen (legacy converters)",
+     "org": "PyTorch (Glow); community (eloquentarduino)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (Glow); tinymlgen repo licence not detected",
+     "released": "2018",
+     "status": "superseded",
+     "does": "Glow was PyTorch's ahead-of-time ML compiler (with bundles for Arm); tinymlgen simply exports a TFLite model as a C array for Arduino.",
+     "good_at": "Historical reference points for AOT compilation and the simplest Arduino export.",
+     "weak_at": "Both stale (Glow last commit May 2024, tinymlgen 2020).",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/pytorch/glow",
+      "home": "https://github.com/eloquentarduino/tinymlgen"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MLPerf Tiny benchmark suite",
+     "org": "MLCommons",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0005,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Reference models and benchmarking code for keyword spotting, visual wake words, image classification and anomaly detection on microcontrollers, built on TFLM.",
+     "good_at": "Lets you compare compilers and chips on equal footing; ships quantised reference models.",
+     "weak_at": "Reference models are small and dated.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/mlcommons/tiny"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Silicon Labs Machine Learning Toolkit (MLTK)",
+     "org": "Silicon Labs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Zlib",
+     "released": "2021",
+     "status": "stale",
+     "does": "A Python package for training, quantising, profiling and generating audio features for Silicon Labs EFR32 chips on TensorFlow Lite Micro.",
+     "good_at": "Complete audio keyword spotting and sensor workflows for one vendor.",
+     "weak_at": "The repo was archived read-only in August 2026 and Silicon Labs points users to its AI/ML Extension instead.",
+     "people_say": "The README itself states it is no longer supported; treat it as legacy reference.",
+     "links": {
+      "repo": "https://github.com/SiliconLabs/mltk"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ADI ai8x-training and ai8x-synthesis (MAX78000/MAX78002)",
+     "org": "Analog Devices",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0003,
+     "runs_on": [
+      "mcu",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Training and code-generation tools for the hardware CNN accelerator on ADI MAX78000 and MAX78002 microcontrollers.",
+     "good_at": "Runs small CNNs on a milliwatt-class accelerator with quantisation-aware training.",
+     "weak_at": "Locked to two ADI chips.",
+     "people_say": "Repo shows about 117 stars and 100+ forks; niche but actively forked.",
+     "links": {
+      "repo": "https://github.com/analogdevicesinc/ai8x-training"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sony Model Compression Toolkit (MCT)",
+     "org": "Sony Semiconductor",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "npu",
+      "mcu",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "active",
+     "does": "A PyTorch and Keras toolkit for post-training quantisation, gradient-based and quantisation-aware training, mixed precision and pruning, tested against Sony IMX500 converter versions.",
+     "good_at": "Hardware-aware quantisation for the IMX500 AI camera and other targets.",
+     "weak_at": "Needs a pre-trained float model; target platform rules are version-sensitive.",
+     "people_say": "Repo is maintained with about 1,500 commits and a CI matrix per converter release; few forum discussions seen.",
+     "links": {
+      "repo": "https://github.com/sony/model_optimization"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "tensorflow/tflite-micro and google-ai-edge/LiteRT releases",
+    "pytorch/executorch release notes",
+    "Arm developer AI Model Optimizer and Ethos-U tooling",
+    "ST Edge AI Model Explorer",
+    "Espressif esp-dl and esp-ppq",
+    "tinyML Foundation talks and Harvard TinyML course",
+    "MLCommons Tiny submissions"
+   ],
+   "gap": "No single open toolchain covers quantise, compile and verify across vendors with bit-exact checks. Operator coverage for modern small transformers on MCUs is thin. Several well-known academic tools (MCUNet, EdgeML, uTensor) have stopped moving."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Wi-Fi CSI and radio sensing (presence, breathing, falls)",
+   "family": "Tiny, TinyML & on-device",
+   "why": "A burst of open ESP32 projects (WiSense, FallLab, csi-pose, RuView, Kisum notes) sense people from Wi-Fi channel data; claims are strong and independent validation is thin, so a catalog entry with honest caveats is useful.",
+   "examples": [
+    "collabray/wisense",
+    "ruvnet/RuView",
+    "TonyBucket/wifi-csi-falldetect",
+    "sel00000/csi-pose"
+   ]
+  },
+  {
+   "name": "Time-series classification and foundation models",
+   "family": "Tiny, TinyML & on-device",
+   "why": "aeon, sktime, tsai, MOMENT and Mantis serve HAR, vibration and many sensor tasks but fit no current category; a general time-series family (classification, forecasting, anomaly) belongs in the catalog.",
+   "examples": [
+    "aeon-toolkit/aeon",
+    "AutonLab/MOMENT-1-small",
+    "paris-noah/Mantis-8M",
+    "timeseriesAI/tsai"
+   ]
+  },
+  {
+   "name": "Anomaly and outlier detection (tabular and time series)",
+   "family": "Tiny, TinyML & on-device",
+   "why": "Classical detectors (Isolation Forest, GMM, PyOD, DROCC) and DCASE-style audio detectors are used for predictive maintenance and need a home beyond machine sound.",
+   "examples": [
+    "yzhao062/pyod",
+    "scikit-learn Isolation Forest",
+    "microsoft/EdgeML DROCC"
+   ]
+  },
+  {
+   "name": "Wearable sleep staging and step counting",
+   "family": "Tiny, TinyML & on-device",
+   "why": "Oxford's asleep and stepcount, GGIR and scikit-digital-health are widely used open tools for accelerometer-derived sleep and steps, separate from activity classification.",
+   "examples": [
+    "OxWearables/asleep",
+    "OxWearables/stepcount",
+    "wadpac/GGIR"
+   ]
+  },
+  {
+   "name": "Wearable biosignal models (PPG, ECG)",
+   "family": "Tiny, TinyML & on-device",
+   "why": "PaPaGei is an open BSD-licensed PPG foundation model for wearable heart signals; PPG and ECG deserve their own small-model category.",
+   "examples": [
+    "Nokia-Bell-Labs/papagei-foundation-model"
+   ]
+  },
+  {
+   "name": "Neural graphics for mobile (neural super sampling and frame-rate upscaling)",
+   "family": "Generation, image, 3D & animation",
+   "why": "Arm's Neural Super Sampling and Neural Frame Rate Upscaling plus the Neural Graphics Model Gym are open game-graphics models for mobile GPUs and NPUs that are neither classic super-resolution nor generation.",
+   "examples": [
+    "Arm/neural-super-sampling",
+    "Arm/neural-frame-rate-upscaling",
+    "arm/neural-graphics-model-gym"
+   ]
+  },
+  {
+   "name": "Vendor edge-AI model zoos and explorers",
+   "family": "Tiny, TinyML & on-device",
+   "why": "ST Edge AI Model Explorer, Qualcomm AI Hub, TI edgeai-tensorlab and Arm/Alif exports act as curated catalogs of small pretrained models and have their own licences; worth a reference category.",
+   "examples": [
+    "ST Edge AI Model Explorer",
+    "qualcomm AI Hub models",
+    "TexasInstruments/edgeai-tensorlab"
+   ]
+  },
+  {
+   "name": "FPGA machine-learning compilers",
+   "family": "Tiny, TinyML & on-device",
+   "why": "hls4ml and FINN with Brevitas compile tiny neural nets to FPGAs for ultra-low-latency sensing; adjacent to MCU compilers but a different target.",
+   "examples": [
+    "hls-fpga-machine-learning/hls4ml",
+    "Xilinx/finn",
+    "Xilinx/brevitas"
+   ]
+  },
+  {
+   "name": "Offline speech-to-speech translation appliances",
+   "family": "Speech & audio",
+   "why": "Projects such as Gemma Translator and RTranslator assemble ASR, MT and TTS into one offline device; the combined pipeline is an end-user category distinct from text MT.",
+   "examples": [
+    "google-gemma/gemma-translator",
+    "niedev/RTranslator"
+   ]
+  },
+  {
+   "name": "Small time-series forecasting foundation models",
+   "family": "Tiny, TinyML & on-device",
+   "why": "Chronos-Bolt tiny (8.7M, Apache-2.0) and TimesFM 2.0 (500M, Apache-2.0) were verified on Hugging Face and run in well under 16 GB.",
+   "examples": [
+    "amazon/chronos-bolt-tiny",
+    "google/timesfm-2.0-500m-pytorch"
+   ]
+  },
+  {
+   "name": "Keyword spotting and wake-word on microcontrollers",
+   "family": "Speech & audio",
+   "why": "The top MCU workload alongside vision; vendor toolchains such as Silicon Labs MLTK target it.",
+   "examples": [
+    "Silicon Labs MLTK",
+    "MLPerf Tiny keyword spotting"
+   ]
+  },
+  {
+   "name": "Small pose estimation",
+   "family": "Vision",
+   "why": "MediaPipe Pose and RTMPose underpin fall and activity detection and deserve their own category.",
+   "examples": [
+    "google-ai-edge/mediapipe",
+    "open-mmlab/mmpose"
+   ]
+  },
+  {
+   "name": "Edge AI camera and NPU toolchains",
+   "family": "Tiny, TinyML & on-device",
+   "why": "Sony IMX500 MCT and ADI MAX78000 are hardware-bound toolchains that are neither MCU compilers nor model zoos.",
+   "examples": [
+    "sony/model_optimization",
+    "analogdevicesinc/ai8x-training"
+   ]
+  }
+ ]
+}

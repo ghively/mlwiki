@@ -1,0 +1,3458 @@
+{
+ "chunk": "long-tail-domains-1",
+ "family": "Long-tail domains",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "3D-print failure detection",
+   "does": "Watches a printer camera (or compares frames to the expected layer) and flags or pauses a print that has turned to spaghetti, come loose, or otherwise failed.",
+   "uses": [
+    "Pause an overnight print when it spaghettifies",
+    "Send a snapshot alert to a phone or Home Assistant",
+    "Run a local watchdog next to Klipper, OctoPrint or an Elegoo/Bambu printer without any cloud"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Obico (the old Spaghetti Detective) is still the best-known open option, but its detector is a roughly 200 MB YOLO-style model and it officially targets OctoPrint and Klipper. In 2026 a wave of lighter local tools appeared. PrintGuard (v3, Nov 2026) distilled its model to a ConvNeXt-Atto of about 13 MB that runs on a Raspberry Pi CPU, and other projects now reuse its weights. Most small tools only detect spaghetti well; layer shifts, warping and stringing usually need a bigger model or a cloud LLM judge. Every project warns that false alarms on unusual parts (Gridfinity bins, shiny enclosure walls) and missed failures both happen, so shadow mode and alert-only first is the common advice. Bambu printers have closed on-printer detection, so Bambu owners run the Obico model through Home Assistant or MQTT bridges. There is no independent, shared benchmark; each author tests on their own frames.",
+   "entries": [
+    {
+     "name": "PrintGuard",
+     "org": "oliverbravery",
+     "kind": "neural-model",
+     "params": "ConvNeXt-Atto (Standard ~13 MB); Light and Legacy are smaller",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "npu"
+     ],
+     "licence": "GPL-2.0-only app; Standard/Light weights moving to AGPL-3.0 plus a commercial licence (maintainer, v3.0.2 plan)",
+     "released": "2025",
+     "status": "active",
+     "does": "Self-hosted hub that watches printer cameras locally, scores frames with a tiny classifier, and pauses or cancels the print through OctoPrint, Klipper, Creality, Elegoo, Prusa, Bambu or Ultimaker. Ships as Docker (amd64, arm64, Intel and NVIDIA tags) and as macOS/Windows apps.",
+     "good_at": "Runs on a Raspberry Pi CPU, supports many printer brands, has a review flow for false positives and Home Assistant/MQTT discovery",
+     "weak_at": "Its own vendor-run test caught only about half of the failed prints in a curated set; no user logins so it must sit behind a tunnel or auth proxy",
+     "people_say": "A Centauri Carbon 2 owner reported it flagged Gridfinity bins as failures until v3 retrained the model; another project replaced Obico's 200 MB model with it and saw much smaller and faster CPU inference. Weights licensing was changing at v3.0.2.",
+     "links": {
+      "repo": "https://github.com/oliverbravery/PrintGuard"
+     },
+     "community_links": [
+      "https://github.com/oliverbravery/PrintGuard/issues/204",
+      "https://github.com/oliverbravery/PrintGuard/issues/217"
+     ]
+    },
+    {
+     "name": "Obico (obico-server ML API)",
+     "org": "TheSpaghettiDetective / Obico",
+     "kind": "neural-model",
+     "params": "YOLO-style detector, ~200 MB weights",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2019",
+     "status": "active",
+     "does": "Self-hostable server that checks webcam snapshots with a deep-learning spaghetti detector and pauses OctoPrint or Klipper prints. Accelerated by CUDA, OpenVINO or the RK3588 NPU.",
+     "good_at": "Largest user base and longest history; many other projects reuse its model; works with Mainsail, Fluidd and Creality K1",
+     "weak_at": "Heavy compared with newer tools; official docs list no Bambu support; setup needs Docker and an SMTP account; the vendor's own comparison blog gives no accuracy data",
+     "people_say": "Long-standing issues show false alarms from metallic enclosure walls and similar scenes, and users lower sensitivity to cope. Home Assistant users commonly run its ML API standalone behind Bambu and Elegoo integrations.",
+     "links": {
+      "repo": "https://github.com/TheSpaghettiDetective/obico-server",
+      "home": "https://www.obico.io/blog/best-3d-printer-failure-detection/"
+     },
+     "community_links": [
+      "https://github.com/TheSpaghettiDetective/obico-server/issues/170",
+      "https://github.com/TheSpaghettiDetective/obico-server/issues/305"
+     ]
+    },
+    {
+     "name": "OctoPrint-PiNozCam",
+     "org": "DrAlexLiu",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "npu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2023-09",
+     "status": "active",
+     "does": "OctoPrint plugin that runs a failure model on the Pi itself (or an NPU, Jetson or Apple Neural Engine) and can alert, pause or stop. Designed around a nozzle camera or an overview camera.",
+     "good_at": "Very low footprint: OctoPrint plus the plugin stays under 512 MB; masks (undetect zones) for clips and logos",
+     "weak_at": "Model architecture is not disclosed; no Windows, Intel Mac or Octo4a support; sends images to Telegram/Discord if you enable them",
+     "people_say": "Users report the Pi 4 hits full CPU during snapshots, which pauses print head movement, and some see false detections on certain printers. Installation fails on some setups because the onnxruntime dependency is unavailable for their Python or OS, and the plugin does not restart automatically when a new print begins.",
+     "links": {
+      "repo": "https://github.com/DrAlexLiu/OctoPrint-PiNozCam"
+     },
+     "community_links": [
+      "https://github.com/DrAlexLiu/OctoPrint-PiNozCam/issues/11",
+      "https://github.com/DrAlexLiu/OctoPrint-PiNozCam/issues/24",
+      "https://github.com/DrAlexLiu/OctoPrint-PiNozCam/issues/16",
+      "https://github.com/DrAlexLiu/OctoPrint-PiNozCam/issues/31"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OctoPrint PrintSheriff",
+     "org": "xeonqq",
+     "kind": "neural-model",
+     "params": "unknown (TFLite)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0-or-later",
+     "released": "2026-09",
+     "status": "active",
+     "does": "OctoPrint plugin that scores timelapse frames with an on-device TensorFlow Lite model and sends an ntfy push alert with the frame after several consecutive failed frames.",
+     "good_at": "Fully offline once the model is cached; simple alert pipeline for Pi/OctoPi",
+     "weak_at": "Alerts only, it does not pause the print; needs timelapse enabled; spaghetti only; the model is downloaded from the author's server",
+     "people_say": "Brand new and tiny (no stars), so there is no community feedback yet; opt-in frame uploads are deleted after 14 days according to the README.",
+     "links": {
+      "repo": "https://github.com/xeonqq/octoprint_printsheriff"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Forgetti",
+     "org": "willuhmjs",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-01",
+     "status": "maintained",
+     "does": "Docker-deployed alternative to Obico-style failure detection; the repo carries a models list and docs site.",
+     "good_at": "Permissive MIT licence and a Docker-compose install",
+     "weak_at": "README gives no model, hardware or printer details, so fit has to be checked on the docs site",
+     "people_say": "Only 20 stars and no outside discussion found.",
+     "links": {
+      "repo": "https://github.com/willuhmjs/forgetti"
+     },
+     "community_links": []
+    },
+    {
+     "name": "klipper-print-failure-detection",
+     "org": "CookiezRGood",
+     "kind": "neural-model",
+     "params": "YOLO-based TFLite, size unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unspecified",
+     "released": "2025-11",
+     "status": "maintained",
+     "does": "Local TensorFlow Lite detector for Klipper hosts using Moonraker and Crowsnest cameras; looks for spaghetti, blobs, cracks and warping.",
+     "good_at": "Covers more failure types than most small tools; integrates with Mobileraker notifications",
+     "weak_at": "No metrics or dataset description; you must tune your own trigger threshold; no licence file; checking during bed leveling hogs the CPU",
+     "people_say": "No outside discussion found; the README admits you need to find your own threshold by testing.",
+     "links": {
+      "repo": "https://github.com/CookiezRGood/klipper-print-failure-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ha-bambu-lab-p1-spaghetti-detection",
+     "org": "nberktumer",
+     "kind": "tool-app",
+     "params": "uses Obico model",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2024-01",
+     "status": "maintained",
+     "does": "Home Assistant integration that sends Bambu P1 camera frames to a local Obico ML server (add-on or Docker) and pauses the print on spaghetti.",
+     "good_at": "The most-starred way to get local spaghetti detection on Bambu printers",
+     "weak_at": "Needs a separate Obico ML server; last pushed in April 2025; a user reported the predict action timing out",
+     "people_say": "Popular in the Bambu and Home Assistant crowd; one open issue reports no response from the predict action.",
+     "links": {
+      "repo": "https://github.com/nberktumer/ha-bambu-lab-p1-spaghetti-detection"
+     },
+     "community_links": [
+      "https://github.com/nberktumer/ha-bambu-lab-p1-spaghetti-detection/issues/31"
+     ]
+    },
+    {
+     "name": "ha-elegoo-spaghetti-detection",
+     "org": "hepter",
+     "kind": "tool-app",
+     "params": "uses Obico model",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2026-05",
+     "status": "maintained",
+     "does": "Home Assistant integration for Elegoo FDM printers that uses a local Obico ML server on camera snapshots. It reports results and does not directly control the printer.",
+     "good_at": "Fills the Elegoo (Centauri) gap with a local-only option",
+     "weak_at": "Depends on an Obico server; entity names depend on how you name the printer",
+     "people_say": "Small project (19 stars); no outside threads found.",
+     "links": {
+      "repo": "https://github.com/hepter/ha-elegoo-spaghetti-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "obico-bambu",
+     "org": "Fexiven",
+     "kind": "tool-app",
+     "params": "Obico model in a tiny container",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-04",
+     "status": "maintained",
+     "does": "Runs the Obico model in a small container and publishes failure alerts to MQTT with Home Assistant auto-discovery for Bambu printers, with no cloud and no Obico account.",
+     "good_at": "Cloud-free Bambu path that avoids the full Obico stack",
+     "weak_at": "One-star project; inherits the Obico model's blind spots",
+     "people_say": "No outside discussion found.",
+     "links": {
+      "repo": "https://github.com/Fexiven/obico-bambu"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Scythe-Spaghetti-detection",
+     "org": "DarkEden-coding",
+     "kind": "neural-model",
+     "params": "small bundled local model",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unspecified",
+     "released": "2023-09",
+     "status": "active",
+     "does": "Python watcher for any Moonraker printer with a web dashboard, Discord alerts and Tailscale remote access. Offers a bundled local model (spaghetti only) or an LLM decision model through OpenRouter or self-hosted Ollama.",
+     "good_at": "Lightweight and Pi-friendly; the optional LLM mode catches layer shifts, warping and stringing too",
+     "weak_at": "The recommended LLM mode can go through a cloud API; the fully local model catches only spaghetti; author says it is early-stage",
+     "people_say": "The README warns not to trust it with a long print yet. No outside threads found.",
+     "links": {
+      "repo": "https://github.com/DarkEden-coding/Scythe-Spaghetti-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "3D-Print-Sentinel",
+     "org": "oliverbravery",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-09",
+     "status": "superseded",
+     "does": "Earlier Docker-based monitor from the PrintGuard author, combining Home Assistant, OctoPrint and on-device machine learning with secure remote access.",
+     "good_at": "Historical reference for the PrintGuard design",
+     "weak_at": "Last pushed in September 2024; PrintGuard replaced it",
+     "people_say": "No community discussion found.",
+     "links": {
+      "repo": "https://github.com/oliverbravery/3D-Print-Sentinel"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Print-monitor (YOLOv8 + SSIM)",
+     "org": "Jusatoker",
+     "kind": "neural-model",
+     "params": "YOLOv8 (size not stated)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unspecified",
+     "released": "2026-04",
+     "status": "maintained",
+     "does": "Docker monitor for the Elegoo Centauri Carbon that combines YOLOv8 detection of spaghetti, warping, stringing and layer shifts with SSIM comparison of the live camera against a layer render from the G-code, plus a Telegram bot for control.",
+     "good_at": "Mixes a neural detector with a classical structural-similarity check against the expected layer",
+     "weak_at": "Tied to one printer model; no licence; tiny community",
+     "people_say": "Two stars; no outside feedback found.",
+     "links": {
+      "repo": "https://github.com/Jusatoker/print-monitor"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Frame-difference and SSIM stall checks",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "n/a (OpenCV / scikit-image, Apache-2.0 or BSD)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Compares each camera frame to the previous one, to an empty-bed reference, or to a G-code layer render; large unexplained changes or no change for too long raise an alert. Used as a cheap second opinion beside neural detectors, for example in the Print-monitor repo and an MQTT stall watchdog.",
+     "good_at": "Needs no training data, runs on a microcontroller-class camera board, catches a part knocked off the bed or a stalled print",
+     "weak_at": "Cannot tell spaghetti from normal infill motion without a model; sensitive to lighting changes",
+     "people_say": "Appears as the non-AI layer in several small repos; no standalone threads found.",
+     "links": {
+      "repo": "https://github.com/Jusatoker/print-monitor"
+     },
+     "community_links": []
+    },
+    {
+     "name": "3d-print-failure-mobilevit-xxs",
+     "org": "Masamsa",
+     "kind": "neural-model",
+     "params": "0.96M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "maintained",
+     "does": "Image classifier fine-tuned from Apple's MobileViT-XX-Small to label a print frame as failed or fine.",
+     "good_at": "Tiny enough for a phone, a browser or an MCU-class board",
+     "weak_at": "No model card detail on training data or error cases; classification only, no localisation",
+     "people_say": "About 67 downloads; no discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/Masamsa/3d-print-failure-mobilevit-xxs"
+     },
+     "community_links": []
+    },
+    {
+     "name": "3dprintfails-yolo5vs",
+     "org": "Javiai",
+     "kind": "neural-model",
+     "params": "YOLOv5s (about 7M)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-10",
+     "status": "stale",
+     "does": "Hugging Face YOLOv5-small object detector for 3D-print failure types.",
+     "good_at": "Small and easy to drop into a custom pipeline",
+     "weak_at": "Not updated since 2023; classes and data are undocumented in the card summary I could read",
+     "people_say": "Seven likes; no threads found.",
+     "links": {
+      "hf": "https://huggingface.co/Javiai/3dprintfails-yolo5vs"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/oliverbravery/PrintGuard (releases and issues)",
+    "github.com/TheSpaghettiDetective/obico-server",
+    "Home Assistant community forum 3D printer threads",
+    "r/3Dprinting and r/klippers (not searched this run)",
+    "r/BambuLab and r/ElegooCentauri (not searched this run)"
+   ],
+   "gap": "No shared public benchmark or common test frames; no open small model that reliably covers layer shifts, stringing and first-layer problems; no robust fix for printer-specific false alarms apart from per-user review loops."
+  },
+  {
+   "name": "Text-to-CAD",
+   "does": "Turns a text description (or images or a point cloud) into an editable parametric CAD model, usually as runnable CadQuery, build123d or OpenSCAD code.",
+   "uses": [
+    "Generate a printable bracket or enclosure from a sentence",
+    "Turn multi-view renders into editable CadQuery",
+    "Let a local coder model plus a render-and-retry loop design simple parts"
+   ],
+   "maturity": "early",
+   "state_of_play": "The working approach is no longer a bespoke CAD-sequence network but a small code model that writes CadQuery or OpenSCAD, with an execution step that renders the part and feeds errors back. Dataset-driven fine-tunes exist from 0.5B to 7B (Text-to-CadQuery, CADEvolve, Zero-To-CAD from Autodesk AI Lab), and a long tail of hobbyist OpenSCAD fine-tunes of Qwen3.5-9B appeared in 2026. A new text-to-CAD benchmark paper says models cope with simple shapes and degrade badly with complex topology and advanced features. Weights from the research groups (CAD-Recode, cadrille) are non-commercial. Most polished products (CADAM, Zoo) rely on cloud LLM APIs, so for this catalog the useful pieces are the small fine-tunes plus the CadQuery, build123d and OpenSCAD libraries and agent loops that run locally.",
+   "entries": [
+    {
+     "name": "Text-to-CadQuery (0.5B, 1.5B, 3B, 7B)",
+     "org": "Text-to-CadQuery (Xie and Ju)",
+     "kind": "neural-model",
+     "params": "0.5B / 1.5B / 3B / 7B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "no licence stated on cards; base Qwen2.5 (3B base uses the Qwen research licence)",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Full-parameter fine-tunes of Qwen2.5-Instruct that write CadQuery from text, trained on about 176k text-to-CadQuery pairs converted from Text2CAD data without an LLM annotator. Repo includes training and batch inference scripts.",
+     "good_at": "Smallest sizes are cheap to run and to fine-tune; paper says the smallest model trains quickly",
+     "weak_at": "Training data is DeepCAD-style parts, so unusual shapes fall outside; greedy decoding with a 2048-token cap truncates long programs; licence unclear",
+     "people_say": "The author of a fully local C3D editor reports a small task-specific fine-tune beat prompting a big cloud model with docs, and that the run-and-retry loop mattered as much as the model.",
+     "links": {
+      "hf": "https://huggingface.co/ricemonster/Text-to-CadQuery-Qwen2.5-1.5B",
+      "repo": "https://github.com/Text-to-CadQuery/Text-to-CadQuery",
+      "paper": "https://arxiv.org/abs/2505.06507"
+     },
+     "community_links": [
+      "https://joshuaokolo.com/c3d"
+     ]
+    },
+    {
+     "name": "Zero-To-CAD-Qwen3-VL-2B",
+     "org": "Autodesk AI Lab (ADSKAILab)",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Reads eight rendered views (four front, four rear, 256 by 256) of a shape and writes executable CadQuery that rebuilds it. Trained on one million synthetic samples with no real CAD files.",
+     "good_at": "Clean multi-view-to-CadQuery reconstruction; GGUF builds exist; one of the most-liked CAD models on the Hub",
+     "weak_at": "Only tested on clean 8-view renders; photoreal or noisy images and multi-part assemblies are out of range; 4,096-token output limit",
+     "people_say": "Highly liked (about 100 likes) and quantised by community uploaders, but I found no practitioner threads.",
+     "links": {
+      "hf": "https://huggingface.co/ADSKAILab/Zero-To-CAD-Qwen3-VL-2B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CADEvolve-RL1",
+     "org": "kulibinai",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "maintained",
+     "does": "Qwen2-VL-2B fine-tune that converts multi-view CAD renders into runnable CadQuery, trained on the CADEvolve dataset.",
+     "good_at": "Image-to-CadQuery with a permissive licence",
+     "weak_at": "Card lists no limitations or evaluation details",
+     "people_say": "Small following (about 110 downloads); no threads.",
+     "links": {
+      "hf": "https://huggingface.co/kulibinai/cadevolve-rl1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CAD-Recode v1.5",
+     "org": "filaPro (ICCV 2025)",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (weights, non-commercial)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Reverse-engineers CAD code (CadQuery) from point clouds using a Qwen2-1.5B decoder with a point-cloud projector.",
+     "good_at": "Strong reference for point-cloud-to-parametric-code reconstruction",
+     "weak_at": "Non-commercial weights; takes point clouds not text; code licence is unclear on GitHub",
+     "people_say": "Users find the released demo gives unstable output on their own machines, and ask for the synthetic CadQuery dataset and data pipeline to be published. Requests include support for point clouds with more than 256 samples.",
+     "links": {
+      "hf": "https://huggingface.co/filapro/cad-recode-v1.5",
+      "repo": "https://github.com/filaPro/cad-recode"
+     },
+     "community_links": [
+      "https://github.com/filaPro/cad-recode/issues/5",
+      "https://github.com/filaPro/cad-recode/issues/2",
+      "https://github.com/filaPro/cad-recode/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "cadrille",
+     "org": "maksimko123 / col14m",
+     "kind": "neural-model",
+     "params": "2.2B",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 weights; Apache-2.0 code",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Multimodal CAD reconstruction from images, point clouds or text with online reinforcement learning on top of a Qwen VL backbone; an RL variant is also published.",
+     "good_at": "Handles several input types in one model",
+     "weak_at": "Non-commercial weights; needs a GPU for comfortable speed",
+     "people_say": "One user finds point-cloud input works well but image input performs noticeably worse in their tests. Others question whether the fixed four-view camera setup generalizes, and the DeepCAD preprocessing code was not released.",
+     "links": {
+      "hf": "https://huggingface.co/maksimko123/cadrille",
+      "repo": "https://github.com/col14m/cadrille"
+     },
+     "community_links": [
+      "https://github.com/col14m/cadrille/issues/18",
+      "https://github.com/col14m/cadrille/issues/12",
+      "https://github.com/col14m/cadrille/issues/17"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Text2CAD",
+     "org": "SadilKhan (NeurIPS 2024 Spotlight)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "unclear (GitHub detects none; check LICENSE file)",
+     "released": "2024-09",
+     "status": "stale",
+     "does": "Transformer that generates sequential sketch-and-extrude CAD designs from beginner-to-expert text prompts; checkpoint v1.0 is hosted with the dataset.",
+     "good_at": "Original dataset and baseline that later CadQuery work builds on",
+     "weak_at": "DeepCAD-style sequences, not generic code; training and inference code was only partly released; last push May 2025",
+     "people_say": "Still the standard data source (Text-to-CadQuery converts it), but the model itself is rarely used directly.",
+     "links": {
+      "repo": "https://github.com/SadilKhan/Text2CAD"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenSCAD-Code-Qwen3.5-Preview",
+     "org": "prithivMLmods",
+     "kind": "neural-model",
+     "params": "9B",
+     "footprint_gb": 6.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Qwen3.5-9B fine-tune that writes OpenSCAD for brackets, enclosures and similar parts from text. GGUF and NVFP4 builds are published.",
+     "good_at": "Fresh, popular GGUF (over 2,500 downloads) for local OpenSCAD experiments",
+     "weak_at": "Card calls it an under-training preview using only about 11k samples; geometric artifacts and syntax errors are expected, so always render and check",
+     "people_say": "No outside discussion found yet.",
+     "links": {
+      "hf": "https://huggingface.co/prithivMLmods/OpenSCAD-Code-Qwen3.5-Preview"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3.5-9B-OpenSCAD-Instruct",
+     "org": "Max2475",
+     "kind": "neural-model",
+     "params": "9B (Q4_K_M ~5.6 GB)",
+     "footprint_gb": 6.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "maintained",
+     "does": "Merged-LoRA fine-tune tuned for edits: given an instruction and existing OpenSCAD code it returns the full updated program.",
+     "good_at": "Edit-style tasks on code similar to its training set",
+     "weak_at": "Trained on about 139 samples, so it is narrow",
+     "people_say": "A few likes only; no threads.",
+     "links": {
+      "hf": "https://huggingface.co/Max2475/Qwen3.5-9B-OpenSCAD-Instruct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "scadcoder-qwen3.5-9b",
+     "org": "ATinyGreenCell",
+     "kind": "neural-model",
+     "params": "9B (Q4_K_M 5.9 GB)",
+     "footprint_gb": 6.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "maintained",
+     "does": "Qwen3.5-9B fine-tune for OpenSCAD code, quantised by mradermacher (Q2_K about 4 GB up to Q8_0 9.9 GB).",
+     "good_at": "Many quant choices for 8 GB cards",
+     "weak_at": "Card gives no training details or limits",
+     "people_say": "About 1,000 downloads of the GGUF; no discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/ATinyGreenCell/scadcoder-qwen3.5-9b",
+      "home": "https://huggingface.co/mradermacher/scadcoder-qwen3.5-9b-v11-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "qwen2.5-coder-7b-cadquery",
+     "org": "yuvit-batra",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2026-07",
+     "status": "maintained",
+     "does": "Qwen2.5-Coder-7B fine-tuned for CadQuery, with GGUF and MLX 4-bit builds.",
+     "good_at": "Ready-made GGUF/MLX for Mac and CPU users",
+     "weak_at": "Non-commercial licence; no published limits",
+     "people_say": "Most-downloaded CadQuery GGUF I found (about 1,500), but no threads.",
+     "links": {
+      "hf": "https://huggingface.co/yuvit-batra/qwen2.5-coder-7b-cadquery-gguf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SmolVLM-256M cadquery fine-tune",
+     "org": "ThomasTheMaker",
+     "kind": "neural-model",
+     "params": "0.26B",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "unspecified",
+     "released": "2025-09",
+     "status": "stale",
+     "does": "Experimental image-to-CadQuery fine-tune of the 256M SmolVLM base.",
+     "good_at": "Shows that even a 256M vision-language model can be pointed at CadQuery",
+     "weak_at": "Experimental, 5,000-step run, no evaluation",
+     "people_say": "No threads; a proof of concept.",
+     "links": {
+      "hf": "https://huggingface.co/ThomasTheMaker/SmolVLM-256M-Base-cadquery-5000-merged"
+     },
+     "community_links": []
+    },
+    {
+     "name": "C3D / C3Dv0 (Gemma 3n CadQuery fine-tune)",
+     "org": "Cxmpute (Joshua Okolo)",
+     "kind": "neural-model",
+     "params": "Gemma 3n",
+     "footprint_gb": 10,
+     "runs_on": [
+      "apple",
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "unknown",
+     "released": "2025",
+     "status": "maintained",
+     "does": "Gemma 3n fine-tuned on about 48,000 text-to-CadQuery examples and published as GGUF and on Ollama, inside a fully local editor with a render server and viewer.",
+     "good_at": "Documents the end-to-end local loop: generate, execute, render, feed back errors",
+     "weak_at": "Semantic mismatches (a clamp that comes out as a bracket) only fixed by user iteration; around 10 GB RAM with a large context on Apple silicon",
+     "people_say": "The author found Replicad (JavaScript) failed with cloud models while Python CadQuery worked far better, and that dumping docs into big models was unreliable.",
+     "links": {
+      "home": "https://joshuaokolo.com/c3d"
+     },
+     "community_links": [
+      "https://joshuaokolo.com/c3d"
+     ]
+    },
+    {
+     "name": "CadQuery",
+     "org": "CadQuery community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (GitHub detection is ambiguous)",
+     "released": "2018-10",
+     "status": "active",
+     "does": "Python parametric CAD framework on OpenCascade; the most common output language for text-to-CAD models because it executes and exports STEP and STL.",
+     "good_at": "Models handle it far better than JavaScript CAD; true B-rep output",
+     "weak_at": "API names are easy for small models to get wrong",
+     "people_say": "Builders consistently report Python/CadQuery beats Replicad for LLM output.",
+     "links": {
+      "repo": "https://github.com/CadQuery/cadquery"
+     },
+     "community_links": [
+      "https://joshuaokolo.com/c3d"
+     ]
+    },
+    {
+     "name": "build123d",
+     "org": "gumyr",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-07",
+     "status": "active",
+     "does": "Python CAD library on OpenCascade with a cleaner modern API than CadQuery; used by the text-to-cad agent plugin.",
+     "good_at": "Readable code, good for agents; builder mode and algebra mode",
+     "weak_at": "Smaller fine-tuned model ecosystem than CadQuery; one 32B build123d model exists but is too big for 16 GB",
+     "people_say": "Practitioners praise build123d's Pythonic math mode and say it is easy to plan a part with. Some pair it with an AI assistant, building the model step by step rather than in one shot, or use it alongside Fusion 360 or Onshape, noting that code-based CAD needs a different way of thinking.",
+     "links": {
+      "repo": "https://github.com/gumyr/build123d"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50570075",
+      "https://news.ycombinator.com/item?id=50357153",
+      "https://news.ycombinator.com/item?id=50356781",
+      "https://news.ycombinator.com/item?id=50415199"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenSCAD",
+     "org": "OpenSCAD developers",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "GPL-2.0-or-later (GitHub detection is ambiguous)",
+     "released": "2010-11",
+     "status": "active",
+     "does": "Script-based solid modeller whose text language is what several local LLM fine-tunes target; compiles to WebAssembly for in-browser builds.",
+     "good_at": "Tiny simple language that small models can emit; fast CSG for printable parts",
+     "weak_at": "Mesh-oriented CSG, not B-rep; weaker for filleted or complex geometry",
+     "people_say": "Some long-time users design real parts in OpenSCAD, one reporting that two years of work produced a robot base and a 3-axis CNC machine. Others find the language clumsy and painful and prefer GUI CAD for their habits.",
+     "links": {
+      "repo": "https://github.com/openscad/openscad"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9624432",
+      "https://news.ycombinator.com/item?id=9623974",
+      "https://news.ycombinator.com/item?id=9626505"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "text-to-cad agent plugin",
+     "org": "earthtojake",
+     "kind": "tool-app",
+     "params": "n/a (uses whichever agent/model you run)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "Skills and a cad tool that let coding agents write build123d, render and check parts, then export STEP, STL, 3MF, DXF, drawings, KiCad and URDF. Works with any agent that supports plugins or skills.",
+     "good_at": "Broad export and checking tooling (manufacturability, stress analysis) around the model",
+     "weak_at": "It is a harness: quality depends entirely on the model you plug in; sends anonymous usage stats by default",
+     "people_say": "Very popular on GitHub (about 28k stars) but I found no discussion of how small local models fare with it.",
+     "links": {
+      "repo": "https://github.com/earthtojake/text-to-cad"
+     },
+     "community_links": []
+    },
+    {
+     "name": "local-ai-cad-agent",
+     "org": "neuronaline",
+     "kind": "tool-app",
+     "params": "n/a (Ollama model of your choice)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "Local-first web app that makes OpenSCAD models from prompts in a sandbox (Bubblewrap), with a Three.js viewer and 3MF/STL export. Can run entirely on Ollama or use cloud providers.",
+     "good_at": "Genuinely offline option with sandboxed builds",
+     "weak_at": "Linux/WSL2 only, no auth on the local server, tiny project",
+     "people_say": "No outside threads; the README example uses a 27B Ollama model, so hardware needs depend on your pick.",
+     "links": {
+      "repo": "https://github.com/neuronaline/local-ai-cad-agent"
+     },
+     "community_links": []
+    },
+    {
+     "name": "cadquery-qwen2.5-7b v5.3 hardened",
+     "org": "community (Axilotal)",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Qwen2.5 7B fine-tune that writes CadQuery scripts from text and has been through several iterations (v5.2, v5.3) aimed at code that actually executes.",
+     "good_at": "Producing runnable CadQuery for simple parts.",
+     "weak_at": "Single-developer release with few likes; complex assemblies still need a run-and-retry loop.",
+     "people_say": "Small but recent iterating series; shows the pattern of tuning for executable output.",
+     "links": {
+      "hf": "https://huggingface.co/Axilotal/cadquery-qwen2.5-7b-v5.3-hardened"
+     },
+     "community_links": []
+    },
+    {
+     "name": "qwen3-vl-cadquery",
+     "org": "community (IFMedTechdemo)",
+     "kind": "neural-model",
+     "params": "8.8B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Qwen3-VL 8B fine-tuned on the ThomasTheMaker/cadquery dataset to turn an image or text into CadQuery code.",
+     "good_at": "Image-conditioned CadQuery generation.",
+     "weak_at": "Little documentation; 8B needs 4-bit to fit small GPUs comfortably.",
+     "people_say": "Hundreds of downloads; an early experiment rather than an established model.",
+     "links": {
+      "hf": "https://huggingface.co/IFMedTechdemo/qwen3-vl-cadquery"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co tags cadquery / openscad",
+    "arxiv Text2CAD-Bench and ProCAD style papers",
+    "github.com/CadQuery/cadquery and gumyr/build123d",
+    "r/LocalLLaMA and r/3Dprinting (not searched this run)"
+   ],
+   "gap": "No open small model that reliably makes complex multi-feature parts from text; no agreed evaluation outside the new Text2CAD-Bench; most research weights are non-commercial; good local-only loop tooling is still hobbyist-grade."
+  },
+  {
+   "name": "Subtitle generation",
+   "does": "Transcribes the speech in a video into timed subtitle files (SRT/VTT) with local speech-recognition models, plus the tools that plug that into a media server.",
+   "uses": [
+    "Auto-generate subtitles for Jellyfin, Plex or Emby titles that have none",
+    "Fill Bazarr gaps with a local Whisper provider",
+    "Create word-aligned captions for clips"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Whisper remains the working engine, now mostly through whisper.cpp, faster-whisper or WhisperX. In November 2026 Subgen switched all its Docker images to whisper.cpp because stable-ts was archived in May 2026, and added a hallucination filter. Whisper still invents text over silence, music and noise, so VAD and loop-collapsing filters are standard. New non-Whisper ASR (Qwen3-ASR, Parakeet) and Qwen3-ForcedAligner give word timing, and media-server plugins are multiplying (Jellyfin WhisperSubs, subarr, crowbarr). Most tooling gives one subtitle language per job and translates only to English with Whisper itself, so translation is a separate step.",
+   "entries": [
+    {
+     "name": "Subgen",
+     "org": "McCloudS",
+     "kind": "tool-app",
+     "params": "runs any Whisper model",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2023-01",
+     "status": "active",
+     "does": "Self-hosted subtitle generator that takes webhooks from Plex, Jellyfin, Emby, Tautulli and Bazarr, writes SRT (or LRC), and since Nov 2026 runs whisper.cpp in every image (CUDA, Vulkan for AMD/Intel, Jetson, CPU).",
+     "good_at": "The default Whisper bridge for the arr stack; OpenAI-compatible endpoints; default hallucination filter",
+     "weak_at": "Each concurrent job loads its own model copy; queue is in memory; VAD filter is ignored under whisper.cpp; filter does not catch every hallucination",
+     "people_say": "When stable-ts was archived, users debated moving to whisper.cpp for Vulkan support and one worried about hallucinations without VAD. Bazarr users have reported repeat jobs when Bazarr restarts.",
+     "links": {
+      "repo": "https://github.com/McCloudS/subgen"
+     },
+     "community_links": [
+      "https://github.com/McCloudS/subgen/issues/352",
+      "https://github.com/morpheus65535/bazarr/issues/3091"
+     ]
+    },
+    {
+     "name": "whisper.cpp",
+     "org": "ggml-org",
+     "kind": "library",
+     "params": "tiny to large-v3 (quantised)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2022-09",
+     "status": "active",
+     "does": "C/C++ Whisper port with CUDA, Vulkan, Metal and OpenVINO backends and quantised models; the engine behind Subgen and many desktop subtitle apps.",
+     "good_at": "Runs almost anywhere, including Intel/AMD GPUs through Vulkan; small memory",
+     "weak_at": "Long recordings can drop or loop sentences; multilingual files can lock onto the first language",
+     "people_say": "Issues describe duplicated sentences on long files and language detection sticking to the opening language.",
+     "links": {
+      "repo": "https://github.com/ggml-org/whisper.cpp"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/whisper.cpp/issues/3729",
+      "https://github.com/ggml-org/whisper.cpp/issues/1800"
+     ]
+    },
+    {
+     "name": "faster-whisper",
+     "org": "SYSTRAN",
+     "kind": "library",
+     "params": "tiny to large-v3 (CTranslate2)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-02",
+     "status": "active",
+     "does": "Whisper reimplemented on CTranslate2 with int8 and fp16, a built-in Silero VAD filter and word timestamps.",
+     "good_at": "Fast on CPU and NVIDIA, easy Python API, the base of WhisperX and many tools",
+     "weak_at": "Whisper's silence hallucinations ('Untertitel im Auftrag des ZDF' and similar) still occur without the VAD filter",
+     "people_say": "Maintainers advise the VAD filter and threshold tuning against hallucinations; a user summed it up as a known glitch of Whisper itself.",
+     "links": {
+      "repo": "https://github.com/SYSTRAN/faster-whisper"
+     },
+     "community_links": [
+      "https://github.com/SYSTRAN/faster-whisper/issues/949"
+     ]
+    },
+    {
+     "name": "WhisperX",
+     "org": "m-bain",
+     "kind": "library",
+     "params": "Whisper plus wav2vec2 aligner and diarisation",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2022-12",
+     "status": "active",
+     "does": "Batched faster-whisper with VAD pre-segmentation, forced word-level alignment and speaker diarisation, writing SRT/VTT.",
+     "good_at": "Accurate word timestamps and speaker labels, much faster than plain Whisper",
+     "weak_at": "Batched path ignores some decoding options; cannot easily switch VAD off, which hurts some files; official CUDA focus",
+     "people_say": "Users want a switch to disable VAD completely and report that large-v2 sometimes catches speech that v3 and turbo miss.",
+     "links": {
+      "repo": "https://github.com/m-bain/whisperX"
+     },
+     "community_links": [
+      "https://github.com/m-bain/whisperX/issues/1395"
+     ]
+    },
+    {
+     "name": "stable-ts",
+     "org": "jianfch",
+     "kind": "library",
+     "params": "wraps Whisper",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-09",
+     "status": "superseded",
+     "does": "Whisper wrapper that stabilises timestamps and does forced alignment; was Subgen's engine until it was archived on 30 May 2026.",
+     "good_at": "Cleaner subtitle timing than stock Whisper",
+     "weak_at": "Archived and unmaintained, so dependencies will age",
+     "people_say": "Its archival triggered Subgen's move to whisper.cpp.",
+     "links": {
+      "repo": "https://github.com/jianfch/stable-ts"
+     },
+     "community_links": [
+      "https://github.com/McCloudS/subgen/issues/352"
+     ]
+    },
+    {
+     "name": "Bazarr (Whisper provider)",
+     "org": "morpheus65535",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2017-04",
+     "status": "active",
+     "does": "Sonarr/Radarr companion that downloads subtitles and can call a local Whisper service (Subgen or whisper-asr-webservice) when nothing is found.",
+     "good_at": "Central place for subtitle rules, scoring and fallbacks",
+     "weak_at": "Whisper calls are slow and the scheduler can queue repeated jobs; a language-code quirk mislabelled Swiss German",
+     "people_say": "Issues cover duplicated Whisper attempts, connection problems and subtitle delay when audio is offset from video.",
+     "links": {
+      "repo": "https://github.com/morpheus65535/bazarr"
+     },
+     "community_links": [
+      "https://github.com/morpheus65535/bazarr/issues/3091",
+      "https://github.com/morpheus65535/bazarr/issues/3154"
+     ]
+    },
+    {
+     "name": "whisper-asr-webservice",
+     "org": "ahmetoner",
+     "kind": "tool-app",
+     "params": "any Whisper engine it wraps",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-09",
+     "status": "maintained",
+     "does": "Simple REST wrapper around Whisper (faster-whisper, OpenAI Whisper) that Bazarr's Whisper provider can use.",
+     "good_at": "Minimal and long established",
+     "weak_at": "Fewer media-server hooks than Subgen",
+     "people_say": "Some users moved from it to Subgen for webhook support.",
+     "links": {
+      "repo": "https://github.com/ahmetoner/whisper-asr-webservice"
+     },
+     "community_links": [
+      "https://github.com/morpheus65535/bazarr/issues/3091"
+     ]
+    },
+    {
+     "name": "WhisperSubs (Jellyfin plugin)",
+     "org": "GeiserX",
+     "kind": "tool-app",
+     "params": "Whisper (optional Qwen3-ASR 1.7B)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "GPL-3.0-or-later",
+     "released": "2026",
+     "status": "active",
+     "does": "Jellyfin plugin that writes subtitles for titles with none using local Whisper, adds forced subtitles for foreign-language lines, can translate to English, and has experimental lyrics (LRC) support.",
+     "good_at": "Per-title button, user requests, daily sweep and resume of interrupted jobs",
+     "weak_at": "Seven binary variants to choose from; some features experimental; targets Jellyfin 10.11 and later",
+     "people_say": "A contributor added Qwen3-ASR as a transcription engine through the CrispASR binary the plugin already manages, because the plugin previously had no way to run that model.",
+     "links": {
+      "repo": "https://github.com/GeiserX/whisper-subs"
+     },
+     "community_links": [
+      "https://github.com/GeiserX/whisper-subs/pull/217"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "subarr",
+     "org": "coaxk",
+     "kind": "tool-app",
+     "params": "drives Subgen",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "Coordination layer for the arr subtitle stack: coverage per language, language-of-audio voting from three Whisper chunks, a review queue, and a tuning lab that sweeps Whisper settings.",
+     "good_at": "Stops wasted Whisper runs on files that cannot produce the wanted language",
+     "weak_at": "Anonymous telemetry on by default; one admin account; Emby not supported; works best with its patched Subgen image",
+     "people_say": "One user reported that after updating, subarr flagged 162 files for audio review, many with undetermined audio language, and said they had left the Whisper settings at their defaults.",
+     "links": {
+      "repo": "https://github.com/coaxk/subarr"
+     },
+     "community_links": [
+      "https://github.com/coaxk/subarr/issues/500"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "crowbarr",
+     "org": "amanofvaly",
+     "kind": "tool-app",
+     "params": "Whisper (size is a setting)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "Checks whether existing subtitles match the audio, retimes drifting ones while keeping human text, and transcribes when none exist; writes sidecar files and refreshes Plex.",
+     "good_at": "Audit-first approach that keeps human-written text",
+     "weak_at": "English only for now; text subtitles only, no PGS/DVD OCR; one job at a time",
+     "people_say": "No outside threads found.",
+     "links": {
+      "repo": "https://github.com/amanofvaly/crowbarr"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Whisper large-v3-turbo",
+     "org": "OpenAI",
+     "kind": "neural-model",
+     "params": "0.81B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-10",
+     "status": "active",
+     "does": "Pruned large-v3 with a much smaller decoder, usually the best speed-for-quality pick for bulk subtitle jobs.",
+     "good_at": "Fast multilingual transcription; the Hub's most-downloaded ASR model",
+     "weak_at": "Hallucinates over silence and music; some users find large-v2 catches speech turbo misses",
+     "people_say": "A WhisperX thread reports large-v2 picking up lines that v3 and turbo skip, but they had not tested distilled models much.",
+     "links": {
+      "hf": "https://huggingface.co/openai/whisper-large-v3-turbo"
+     },
+     "community_links": [
+      "https://github.com/m-bain/whisperX/issues/1395"
+     ]
+    },
+    {
+     "name": "distil-large-v3.5",
+     "org": "Distil-Whisper",
+     "kind": "neural-model",
+     "params": "0.76B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Distilled large-v3 for English that is quicker than the full model at similar quality.",
+     "good_at": "Faster English subtitle runs",
+     "weak_at": "English focus; modest adoption",
+     "people_say": "One user found it the most accurate option for their English audio, ahead of Parakeet 0.6B v3, which had higher error rates for them.",
+     "links": {
+      "hf": "https://huggingface.co/distil-whisper/distil-large-v3.5"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46739411"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Qwen3-ASR (1.7B and 0.6B)",
+     "org": "Qwen",
+     "kind": "neural-model",
+     "params": "1.7B (2.3B on disk) and 0.6B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Recognises 30 languages and 22 Chinese dialects, including singing voice and songs with background music, with streaming and offline modes. The 0.6B version trades accuracy for throughput.",
+     "good_at": "Wide language and dialect coverage; handles music-backed speech",
+     "weak_at": "Newer and less battle-tested than Whisper in media-server tooling; WhisperSubs offers it only as an experimental switch",
+     "people_say": "Subgen contributors floated Qwen-style ASR as a Whisper alternative; WhisperSubs ships it behind an experimental flag.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B"
+     },
+     "community_links": [
+      "https://github.com/McCloudS/subgen/issues/352"
+     ]
+    },
+    {
+     "name": "Parakeet-TDT 0.6B v3",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.63B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Fast multilingual (European languages) transducer ASR with punctuation and timestamps from the NeMo toolkit.",
+     "good_at": "Very fast on GPU; permissive licence",
+     "weak_at": "European languages only; NeMo dependency is heavy; less integrated into subtitle tools",
+     "people_say": "Practitioners praise it as fast and accurate, and one says they would choose it over Whisper in almost all situations. It runs on-device on Macs and older iPhones, and one user reports it is near-instant on a recent Mac and uses it in Handy for English and Spanish.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48895258",
+      "https://news.ycombinator.com/item?id=48587153",
+      "https://news.ycombinator.com/item?id=48586718"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Qwen3-ForcedAligner-0.6B",
+     "org": "Qwen",
+     "kind": "neural-model",
+     "params": "0.92B on disk",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Predicts word or phrase timestamps for given text on up to five minutes of speech in 11 languages.",
+     "good_at": "Retiming existing subtitle text to audio",
+     "weak_at": "Limited to 11 languages and five-minute clips",
+     "people_say": "No practitioner threads found; model card claims it beats end-to-end aligners.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Subtitle Edit",
+     "org": "SubtitleEdit",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2014-02",
+     "status": "active",
+     "does": "Long-running subtitle editor, the standard place to check and fix machine-generated SRT files (fix common errors, sync, OCR for image subtitles).",
+     "good_at": "Manual review and bulk fixing of subtitles",
+     "weak_at": "Desktop GUI, Windows-first",
+     "people_say": "Subtitle Edit is recommended as the go-to tool for creating and editing subtitles. One user reported that its Google translation feature stopped working after Google changed its page format.",
+     "links": {
+      "repo": "https://github.com/SubtitleEdit/subtitleedit"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=8972340",
+      "https://github.com/SubtitleEdit/subtitleedit/issues/3209"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Moonshine (base/tiny)",
+     "org": "Moonshine AI (formerly Useful Sensors)",
+     "kind": "neural-model",
+     "params": "61.5M (base)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2024-10",
+     "status": "active",
+     "does": "Tiny English speech recogniser whose compute scales with audio length rather than a fixed 30 s window, so short clips are cheap.",
+     "good_at": "Fast English transcription on very small hardware, live captions.",
+     "weak_at": "English-focused for the original release; no word-level subtitle tooling like WhisperX built in.",
+     "people_say": "Model card shows heavy adoption (hundreds of thousands of downloads) and many live-captioning demo Spaces; used where Whisper is too heavy.",
+     "links": {
+      "hf": "https://huggingface.co/moonshine-ai/moonshine-base",
+      "paper": "https://arxiv.org/abs/2410.15608"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/McCloudS/subgen releases",
+    "github.com/ggml-org/whisper.cpp",
+    "huggingface.co/Qwen and nvidia ASR models",
+    "github.com/morpheus65535/bazarr",
+    "r/selfhosted, r/jellyfin, r/PleX (not searched this run)"
+   ],
+   "gap": "Whisper hallucination on silence and music is still handled with filters rather than a model fix; no strong open model handles speaker-aware, subtitle-style line breaking and reading-speed limits out of the box."
+  },
+  {
+   "name": "Subtitle translation and matching",
+   "does": "Translates subtitle files with local MT or LLMs, and finds, verifies and retimes subtitles so they match the exact video.",
+   "uses": [
+    "Translate an English SRT into the family language for Jellyfin or Plex",
+    "Resync a subtitle that drifts against the audio",
+    "Turn image subtitles (PGS/VobSub) into text so they can be translated"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Translation has jumped in 2026: TranslateGemma (4B and 12B, Jan) and Tencent's Hy-MT3 family (1.8B, 7B, 30B-A3B, Nov) are small enough for a laptop and cover dozens to about a hundred languages, and community fine-tunes target subtitles directly. Classic MT (Argos, OPUS-MT, NLLB, MADLAD) remains a fast offline fallback. The weak link is plumbing: Lingarr and similar tools batch cues as JSON, and small LLMs still sometimes return broken JSON or lose context across lines. Matching uses audio-based aligners (ffsubsync, alass) and newer Whisper-based checkers, while image subtitles need OCR before they can be translated.",
+   "entries": [
+    {
+     "name": "Lingarr",
+     "org": "lingarr-translate",
+     "kind": "tool-app",
+     "params": "n/a (backends: Ollama, LibreTranslate, cloud)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2023-12",
+     "status": "active",
+     "does": "Web app that translates subtitle files for a media library through local Ollama or OpenAI-compatible models, LibreTranslate, or paid APIs, with Bazarr context hooks and a REST API.",
+     "good_at": "Best-known self-hosted subtitle translator for the arr stack; multi-arch images",
+     "weak_at": "Small local models can break its JSON batching; default job timeout is too short for slow hardware",
+     "people_say": "A user found gemma4:e4b translated well but failed JSON about one request in a hundred and asked for retries; maintainers say smaller models are less reliable and to use bigger ones.",
+     "links": {
+      "repo": "https://github.com/lingarr-translate/lingarr"
+     },
+     "community_links": [
+      "https://github.com/lingarr-translate/lingarr/issues/456",
+      "https://github.com/lingarr-translate/lingarr/issues/506"
+     ]
+    },
+    {
+     "name": "Hy-MT3-1.8B",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "1.8B (Q4_K_M 1.35 GB)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Translation-specialised model covering 102 languages, with prompt-controlled terminology, style and structure preservation, 8,192-token context and GGUF builds.",
+     "good_at": "Tiny and fast, handles delimiters and structured text, good fit for subtitle batches",
+     "weak_at": "Headline gains in the card are for the larger sizes; not subtitle-trained",
+     "people_say": "Fresh release; a GitHub issue in a subtitle tool already asks about context lines being translated by HY-MT.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF"
+     },
+     "community_links": [
+      "https://github.com/amngy/glossa/issues/95"
+     ]
+    },
+    {
+     "name": "Hy-MT3-7B",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Larger Hy-MT3 translation model with the same 102-language coverage; a 30B-A3B member also exists but is too large for 16 GB.",
+     "good_at": "Higher translation quality than the 1.8B for subtitle batches",
+     "weak_at": "Needs a 8 GB class GPU or patient CPU run",
+     "people_say": "Over 69,000 downloads in its first weeks; no deep practitioner threads read.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hy-MT3-7B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hy-MT2 / HY-MT1.5 (earlier Tencent MT)",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "1.8B and 7B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "see model cards (Hy-MT2 line is separately licensed)",
+     "released": "2025-12",
+     "status": "superseded",
+     "does": "Earlier generations of Tencent's translation models, covering 38 languages in Hy-MT2, now superseded by Hy-MT3.",
+     "good_at": "Widely downloaded GGUF builds (over a million downloads for Hy-MT2-7B)",
+     "weak_at": "Fewer languages and more omissions than Hy-MT3 according to Tencent",
+     "people_say": "Tencent's own card says Hy-MT3 cuts mistranslations and omissions versus Hy-MT2.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TranslateGemma 4B / 12B",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "4B / 12B (27B also exists)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Gemma terms (gated, accept on Hugging Face)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Gemma 3-based translation models for 55 languages that can also translate text read from images; needs a special chat template with source and target language codes.",
+     "good_at": "Strong small-model translation with many GGUF quants; the 12B runs on 8 GB cards at 4-bit",
+     "weak_at": "2K-token context; misses nuance, sarcasm and figurative language; gated licence",
+     "people_say": "A community fine-tune already targets subtitles (translategemma-12b-it-subtitles, English and Italian).",
+     "links": {
+      "hf": "https://huggingface.co/google/translategemma-4b-it",
+      "home": "https://huggingface.co/mradermacher/translategemma-12b-it-subtitles-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NLLB-200 distilled 600M",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2022-07",
+     "status": "maintained",
+     "does": "Many-language translation (200 languages) in a small encoder-decoder, runnable through CTranslate2 on CPU.",
+     "good_at": "Rare language pairs on tiny hardware",
+     "weak_at": "Non-commercial licence; no context awareness across subtitle lines; newer LLM-based MT is usually smoother",
+     "people_say": "Users praise it for translating low-resource languages and for running translation locally without a cloud service. One Node.js user found it much slower than a cloud translator on long text.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/nllb-200-distilled-600M"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48903099",
+      "https://news.ycombinator.com/item?id=49286971",
+      "https://news.ycombinator.com/item?id=44384757"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MADLAD-400 3B MT",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "2.9B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "T5-style translation model covering over 400 languages with a permissive licence.",
+     "good_at": "Very broad language coverage under Apache-2.0",
+     "weak_at": "Older; LLM-based MT now wins on fluency in major languages",
+     "people_say": "One commenter notes it is supported by llama.cpp in GGUF format, alongside NLLB-200 and M2M-100.",
+     "links": {
+      "hf": "https://huggingface.co/google/madlad400-3b-mt"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44380230"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OPUS-MT (Marian)",
+     "org": "Helsinki-NLP",
+     "kind": "neural-model",
+     "params": "~75M per language pair",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "Hundreds of tiny per-pair Marian translation models that run on CPU, the basis of Firefox-style offline translation and Argos packs.",
+     "good_at": "Fastest and smallest option; commercial-friendly licence",
+     "weak_at": "One model per language pair; context-free sentences",
+     "people_say": "One developer chose NLLB over these per-pair models for its good quality and single-model simplicity, avoiding per-language download logic. Another notes that a desktop GUI around Marian/Bergamot ships with only a few language pairs bundled.",
+     "links": {
+      "hf": "https://huggingface.co/Helsinki-NLP/opus-mt-en-de"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40725589",
+      "https://news.ycombinator.com/item?id=31106812"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Argos Translate / LibreTranslate",
+     "org": "argosopentech / LibreTranslate",
+     "kind": "library",
+     "params": "OPUS-style models",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (Argos), AGPL-3.0 (LibreTranslate)",
+     "released": "2020",
+     "status": "active",
+     "does": "Offline translation library (Argos) and self-hosted translation API server (LibreTranslate) that Lingarr can call.",
+     "good_at": "Simple, fully offline, no GPU",
+     "weak_at": "Quality below modern LLM-based MT",
+     "people_say": "Users run LibreTranslate in Docker as a self-hosted translation API built on Argos Translate, and one wired it into GoldenDict for desktop lookups. A reported problem is a 404 when downloading polyglot models in the Docker image after switching to German as the source language.",
+     "links": {
+      "repo": "https://github.com/LibreTranslate/LibreTranslate",
+      "home": "https://github.com/argosopentech/argos-translate"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=27488259",
+      "https://news.ycombinator.com/item?id=35086690",
+      "https://github.com/LibreTranslate/LibreTranslate/issues/344",
+      "https://news.ycombinator.com/item?id=37851640"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CTranslate2",
+     "org": "OpenNMT",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019-09",
+     "status": "active",
+     "does": "Fast int8/fp16 inference engine used under faster-whisper and for NLLB/OPUS-style translation models.",
+     "good_at": "CPU-friendly quantised Transformer inference",
+     "weak_at": "Conversion step needed for each model",
+     "people_say": "Practitioners use CTranslate2 as the speed engine under faster-whisper and whisper-ctranslate2. One notes it runs BART and Marian translation models efficiently even without a GPU, and a frequently requested addition is AMD GPU support.",
+     "links": {
+      "repo": "https://github.com/OpenNMT/CTranslate2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43884238",
+      "https://news.ycombinator.com/item?id=43899809",
+      "https://github.com/OpenNMT/CTranslate2/issues/1072"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "chatgpt-subtitle-translator",
+     "org": "Cerlancism",
+     "kind": "tool-app",
+     "params": "n/a (any OpenAI-compatible endpoint, including local)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "maintained",
+     "does": "Token-efficient SRT translator that batches cues for any OpenAI-compatible chat endpoint, including llama.cpp or Ollama servers.",
+     "good_at": "Careful token use and context batching",
+     "weak_at": "Name implies OpenAI but it works with local servers too; no built-in model",
+     "people_say": "About 390 stars; no threads read.",
+     "links": {
+      "repo": "https://github.com/Cerlancism/chatgpt-subtitle-translator"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ollama-subtitle-translator",
+     "org": "Jkaotlic",
+     "kind": "tool-app",
+     "params": "n/a (Gemma 4, Qwen 3.5, Hunyuan-MT, Llama 4 Scout via Ollama)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "maintained",
+     "does": "Offline subtitle translator with a web UI and CLI that runs 2026 local LLMs through Ollama.",
+     "good_at": "Fully local with several model families",
+     "weak_at": "Very small project",
+     "people_say": "Six stars; no discussion found.",
+     "links": {
+      "repo": "https://github.com/Jkaotlic/ollama-subtitle-translator"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ffsubsync",
+     "org": "smacke",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-02",
+     "status": "maintained",
+     "does": "Aligns subtitles to audio by voice-activity detection and an FFT search for offset and framerate, with no neural model.",
+     "good_at": "Fixes constant offsets and framerate mismatches in seconds",
+     "weak_at": "Fails on heavily edited cuts or silent video; known failures with FPS guessing and empty-sequence errors",
+     "people_say": "Issues show it stopping on multiple files after an FPS error and leaving some outputs still out of sync.",
+     "links": {
+      "repo": "https://github.com/smacke/ffsubsync"
+     },
+     "community_links": [
+      "https://github.com/smacke/ffsubsync/issues/176",
+      "https://github.com/smacke/ffsubsync/issues/174"
+     ]
+    },
+    {
+     "name": "alass",
+     "org": "kaegi",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2017-02",
+     "status": "stale",
+     "does": "Language-agnostic subtitle sync that aligns one subtitle to a reference subtitle or the audio, handling splits (commercial breaks, cuts).",
+     "good_at": "Handles split points that break simple offset tools; used by Bazarr",
+     "weak_at": "Last pushed Dec 2023; Rust build",
+     "people_say": "Bazarr users ask for passing alass flags such as disable-fps-guessing.",
+     "links": {
+      "repo": "https://github.com/kaegi/alass"
+     },
+     "community_links": [
+      "https://github.com/LavX/bazarr/issues/827"
+     ]
+    },
+    {
+     "name": "subliminal",
+     "org": "Diaoul",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2011-07",
+     "status": "active",
+     "does": "Python library and CLI that searches many subtitle providers and ranks matches by release name and file hash.",
+     "good_at": "Classic rule-based matching of a subtitle to the right video",
+     "weak_at": "Depends on third-party provider accounts and quality",
+     "people_say": "A contributor reworked the Legendas TV provider so that each release maps to one subtitle, at the cost of downloading archives to read their filenames.",
+     "links": {
+      "repo": "https://github.com/Diaoul/subliminal"
+     },
+     "community_links": [
+      "https://github.com/Diaoul/subliminal/pull/513"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "subtitles-ai-ocr",
+     "org": "hekmon",
+     "kind": "tool-app",
+     "params": "any vision-language model on an OpenAI-compatible endpoint",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-07",
+     "status": "maintained",
+     "does": "Decodes Blu-ray PGS and DVD VobSub subtitles into SRT by sending each bitmap to a vision-language model; point it at a local server to stay offline.",
+     "good_at": "Higher-quality text than classic OCR on stylised subtitles",
+     "weak_at": "Default model is a cloud API; italic detection did not work with any model tried",
+     "people_say": "Author recommends reviewing the output in Subtitle Edit.",
+     "links": {
+      "repo": "https://github.com/hekmon/subtitles-ai-ocr"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pgsrip",
+     "org": "ratoaq2",
+     "kind": "tool-app",
+     "params": "Tesseract OCR",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021-03",
+     "status": "active",
+     "does": "Rips PGS bitmap subtitles from media into text SRT using Tesseract.",
+     "good_at": "Light CPU-only conversion that fits an arr automation",
+     "weak_at": "Classic OCR errors on stylised fonts",
+     "people_say": "Users compare pgsrip unfavorably with SubtitleEdit plus Tesseract: it detects fewer lines, sometimes cuts off or corrupts bitmap images, and one reported zero-byte output from a 3D Blu-ray. A user also found Tesseract 5.2 in SubtitleEdit seemed more accurate with fewer errors. A contributor added an OpenAI-compatible LLM OCR path and found GLM-OCR results fairly satisfactory.",
+     "links": {
+      "repo": "https://github.com/ratoaq2/pgsrip"
+     },
+     "community_links": [
+      "https://github.com/ratoaq2/pgsrip/issues/9",
+      "https://github.com/ratoaq2/pgsrip/issues/14",
+      "https://github.com/ratoaq2/pgsrip/issues/11",
+      "https://github.com/ratoaq2/pgsrip/issues/80",
+      "https://github.com/ratoaq2/pgsrip/pull/148"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "M2M100 418M",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "418M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2020-10",
+     "status": "superseded",
+     "does": "Many-to-many translation across 100 languages without pivoting through English.",
+     "good_at": "Light CPU-friendly multilingual translation under a permissive licence.",
+     "weak_at": "Older and weaker than NLLB, MADLAD or Hy-MT3 on quality; sentence-level so subtitle context is lost.",
+     "people_say": "Still very widely downloaded (tens of millions), mostly as a default in pipelines; newer models preferred for quality.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/m2m100_418M",
+      "paper": "https://arxiv.org/abs/2010.11125"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SeamlessM4T v2 large",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "2.3B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2023-12",
+     "status": "maintained",
+     "does": "One model for speech-to-text, speech-to-speech and text translation across roughly 100 languages.",
+     "good_at": "Translating audio straight to subtitles in another language without a separate ASR step.",
+     "weak_at": "Non-commercial licence; heavier than NLLB; less used for plain text subtitle translation.",
+     "people_say": "A commenter calls it an open audio-to-audio model that is useful for translation, though not general-purpose.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/seamless-m4t-v2-large",
+      "paper": "https://arxiv.org/abs/2312.05187"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40752351"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "huggingface.co/tencent and google translation models",
+    "github.com/lingarr-translate/lingarr",
+    "github.com/morpheus65535/bazarr",
+    "r/selfhosted and r/DataHoarder (not searched this run)"
+   ],
+   "gap": "No open model tuned for subtitle line length, reading speed and speaker context across cues; small LLMs are inconsistent at structured JSON batches; PGS OCR still depends on cloud VLMs or classic OCR."
+  },
+  {
+   "name": "Ingredient parsing",
+   "does": "Splits an ingredient line such as '2 tbsp finely chopped fresh parsley' into quantity, unit, food, preparation and notes.",
+   "uses": [
+    "Import recipes into Mealie or Tandoor with structured ingredients",
+    "Build shopping lists and scale recipes",
+    "Link ingredient names to nutrition databases"
+   ],
+   "maturity": "mature",
+   "state_of_play": "A small CRF-style sequence tagger is still the practical answer: ingredient-parser-nlp is trained on over 88,000 labelled sentences and is what Mealie ships. Small LLM extractors are the other path, such as NuExtract-tiny with a Mealie LoRA, but they are slower and need constrained output. Hosted-API parsers remain the default in many apps, which is why local gateways like mealie-local-ai exist. Edge cases still trip tools: ranges, alternatives, parenthetical metric amounts and non-English lines. The NYT ingredient tagger that started all of this has been archived since 2018.",
+   "entries": [
+    {
+     "name": "ingredient-parser-nlp",
+     "org": "strangetom",
+     "kind": "library",
+     "params": "sequence tagger (CRF-style), tiny",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "Python package that tags each token and returns name, amount (with ranges, unit, unit system), size, preparation, comment and purpose, with confidence scores and foundation-food matching. Includes a web tool for labelling and training your own model.",
+     "good_at": "Fast on CPU, handles ranges and approximate amounts, has per-field confidence",
+     "weak_at": "English focus in the docs; the model is trained on web-recipe style phrases",
+     "people_say": "Mealie bumps it regularly (v2.10.0 in its pyproject) and one issue shows an extra-amounts-only note scoring zero so '1 tbsp oil (15ml)' always needs review.",
+     "links": {
+      "repo": "https://github.com/strangetom/ingredient-parser"
+     },
+     "community_links": [
+      "https://github.com/mealie-recipes/mealie/issues/9205",
+      "https://github.com/mealie-recipes/mealie/pull/9151"
+     ]
+    },
+    {
+     "name": "NuExtract-1.5-tiny Mealie LoRA",
+     "org": "abyrne55",
+     "kind": "neural-model",
+     "params": "0.5B (Q8_0 GGUF 531 MB)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-05",
+     "status": "active",
+     "does": "LoRA fine-tune of NuExtract-1.5-tiny (Qwen2.5-0.5B) that outputs quantity, unit, food and note as JSON; the default extractor in mealie-local-ai.",
+     "good_at": "Small enough for CPU and Mealie-shaped output",
+     "weak_at": "Only four fields; card reports no evaluation; about 1.8 seconds per ingredient on CPU",
+     "people_say": "Author reports a large improvement over the unmodified base on his own test cases, but these are self-run.",
+     "links": {
+      "hf": "https://huggingface.co/abyrne55/nuextract-1.5-tiny-mealie-ingredient-parser",
+      "repo": "https://github.com/abyrne55/mealie-local-ai"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mealie-local-ai",
+     "org": "abyrne55",
+     "kind": "tool-app",
+     "params": "NuExtract-tiny plus a 32M embedding resolver",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "OpenAI-compatible gateway for Mealie that parses ingredients locally and proxies everything else upstream; resolves food names to your Mealie database with the model2vec potion-retrieval-32M embeddings.",
+     "good_at": "Keeps ingredient parsing private and cheap without changing Mealie",
+     "weak_at": "Only ingredient parsing is local; sequential processing; prompt-matching can miss changed Mealie prompts",
+     "people_say": "Three stars; no outside threads.",
+     "links": {
+      "repo": "https://github.com/abyrne55/mealie-local-ai"
+     },
+     "community_links": []
+    },
+    {
+     "name": "potion-retrieval-32M",
+     "org": "minishlab",
+     "kind": "neural-model",
+     "params": "32M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2025-01",
+     "status": "active",
+     "does": "Static model2vec embedding model, used here to match extracted food names to a recipe app's food database.",
+     "good_at": "Embeds in milliseconds on CPU",
+     "weak_at": "Static embeddings miss word order nuance",
+     "people_say": "One user recommends it for retrieval tasks, while preferring potion-base-8M for classification and clustering.",
+     "links": {
+      "hf": "https://huggingface.co/minishlab/potion-retrieval-32M"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44023356"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NYT ingredient-phrase-tagger",
+     "org": "New York Times",
+     "kind": "classical-method",
+     "params": "CRF",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unspecified on GitHub (Apache-style)",
+     "released": "2016-02",
+     "status": "superseded",
+     "does": "The original conditional-random-field ingredient tagger from the NYT Cooking team; archived in 2018.",
+     "good_at": "Historical baseline and training data format still copied by others",
+     "weak_at": "Archived, Python 2 era",
+     "people_say": "Modern parsers (ingredient-parser-nlp, Mealie's older CRF) descend from it.",
+     "links": {
+      "repo": "https://github.com/nytimes/ingredient-phrase-tagger"
+     },
+     "community_links": []
+    },
+    {
+     "name": "nyt-ingredient-tagger (napsternxg)",
+     "org": "napsternxg",
+     "kind": "neural-model",
+     "params": "small encoders (MiniLM, gte-small, gte-base)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-10",
+     "status": "stale",
+     "does": "Token-classification models on NYT ingredient data built from MiniLM, GTE-small and GTE-base encoders, with CRF variants.",
+     "good_at": "Drop-in transformer taggers for the NYT label scheme",
+     "weak_at": "Low adoption (about 100 downloads each) and no recent updates",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/napsternxg/nyt-ingredient-tagger-gte-small"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FoodExtract Gemma-3-270M",
+     "org": "ferozk0333",
+     "kind": "neural-model",
+     "params": "0.27B",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Gemma terms",
+     "released": "2026-10",
+     "status": "maintained",
+     "does": "Fine-tune of Gemma 3 270M on the FoodExtract-1k dataset to list foods and drinks mentioned in free text.",
+     "good_at": "Smallest LLM-style extractor I found",
+     "weak_at": "Finds food mentions, not quantities and units; output formatting is loosely documented",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/ferozk0333/Text-Extraction-NER-FoodExtract-Gemma-3-270M-Fine-Tuned-v1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Bielik-1.5B-Ingredient-Parser",
+     "org": "Micflo",
+     "kind": "neural-model",
+     "params": "1.5B (Q4_K_M 973 MB)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "unspecified",
+     "released": "2026-03",
+     "status": "maintained",
+     "does": "GGUF ingredient parser built on a Polish Bielik base; no model card.",
+     "good_at": "Probably useful for Polish ingredient lines",
+     "weak_at": "No documentation, licence or evaluation",
+     "people_say": "About 10 downloads; nothing to report.",
+     "links": {
+      "hf": "https://huggingface.co/Micflo/Bielik-1.5B-Ingredient-Parser-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "xlm-roberta-base-finetuned-recipe-all",
+     "org": "edwardjross",
+     "kind": "neural-model",
+     "params": "~0.28B (XLM-R base)",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-04",
+     "status": "stale",
+     "does": "Multilingual token-classification model for recipe ingredient and instruction entities.",
+     "good_at": "Multilingual NER baseline",
+     "weak_at": "Not updated since 2022",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/edwardjross/xlm-roberta-base-finetuned-recipe-all"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FoodBaseBERT-NER",
+     "org": "Dizex",
+     "kind": "neural-model",
+     "params": "0.11B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-10",
+     "status": "stale",
+     "does": "BERT NER model that tags food entities in text from the FoodBase corpus.",
+     "good_at": "Finds food mentions in free text",
+     "weak_at": "Does not give quantities or units",
+     "people_say": "21 likes; no threads found.",
+     "links": {
+      "hf": "https://huggingface.co/Dizex/FoodBaseBERT-NER"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mealie brute-force and rule parser",
+     "org": "Mealie",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Mealie's built-in rule-based parser, kept beside the NLP and OpenAI parsers as a no-dependency fallback.",
+     "good_at": "Zero model download",
+     "weak_at": "Less accurate than the NLP parser on complex lines",
+     "people_say": "Mealie users hitting Ollama or vision-model JSON errors point out small models rarely follow Mealie's recipe schema, while the NLP parser just works.",
+     "links": {
+      "repo": "https://github.com/mealie-recipes/mealie"
+     },
+     "community_links": [
+      "https://github.com/mealie-recipes/mealie/issues/5292"
+     ]
+    },
+    {
+     "name": "ingreedy / parse-ingredient / ingredient-slicer",
+     "org": "iancanderson, jakeboone02, anguswg-ucsb",
+     "kind": "library",
+     "params": "grammar and regex rules",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2011",
+     "status": "maintained",
+     "does": "Rule and grammar parsers in Ruby (ingreedy, last pushed 2022), JavaScript (parse-ingredient, actively updated) and Python (ingredient-slicer) that extract quantity, unit and name without a model.",
+     "good_at": "Run anywhere including the browser; deterministic",
+     "weak_at": "Break on unusual phrasing; no learned notion of preparation or comments",
+     "people_say": "Contributors reported and fixed bugs in parse-ingredient, such as exponential backtracking on a long word after a unit and a slashed amount like '2 cups/10 ounces' parsing with no unit. Recent work adds unit conversion, configurable rounding and internationalization.",
+     "links": {
+      "repo": "https://github.com/jakeboone02/parse-ingredient",
+      "home": "https://github.com/iancanderson/ingreedy"
+     },
+     "community_links": [
+      "https://github.com/jakeboone02/parse-ingredient/pull/60",
+      "https://github.com/jakeboone02/parse-ingredient/pull/58",
+      "https://github.com/jakeboone02/parse-ingredient/pull/41"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "bert-fda-nutrition-ner",
+     "org": "community (sgarbi)",
+     "kind": "neural-model",
+     "params": "109M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "BERT token classifier that tags ingredient and nutrient mentions in text.",
+     "good_at": "Pulling food and nutrient entities out of English product text.",
+     "weak_at": "Trained for ingredient-list analysis, not quantity/unit/prep parsing for recipes.",
+     "people_say": "Small following with several demo Spaces built on it; no active maintenance.",
+     "links": {
+      "hf": "https://huggingface.co/sgarbi/bert-fda-nutrition-ner"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ingredient-scanner (German GGUF)",
+     "org": "community (lenamerkli)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unknown",
+     "released": "2024-07",
+     "status": "stale",
+     "does": "Image-to-text GGUF model for reading ingredient labels, tagged German.",
+     "good_at": "German-language label reading.",
+     "weak_at": "Single-language, undocumented licence, no updates since 2024.",
+     "people_say": "Few downloads; a niche example rather than a go-to tool.",
+     "links": {
+      "hf": "https://huggingface.co/lenamerkli/ingredient-scanner"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/strangetom/ingredient-parser releases",
+    "github.com/mealie-recipes/mealie parser issues",
+    "github.com/TandoorRecipes/recipes",
+    "r/selfhosted and r/mealie (not searched this run)"
+   ],
+   "gap": "Non-English and mixed-language ingredient lines remain weak; no open small LLM parser has a published, independent test; nothing small both parses and maps to a nutrition or food-ontology ID in one step."
+  },
+  {
+   "name": "Recipe generation",
+   "does": "Writes a recipe (title, ingredients, steps) from ingredients, a dish name or a photo, or adapts one by scaling or substituting.",
+   "uses": [
+    "Suggest a recipe from the contents of the fridge",
+    "Scale or adapt a recipe for diets",
+    "Chat about a pasted recipe in a local assistant"
+   ],
+   "maturity": "early",
+   "state_of_play": "There is no strong dedicated small recipe-generation model. The 2021-22 era T5 and GPT-2 fine-tunes on RecipeNLG (Chef Transformer and others) still get the most downloads of the dedicated ones, but they invent quantities and steps. Since 2025 hobbyists fine-tune Qwen3, Gemma 4, Falcon and Llama into cooking assistants, and the best of them (the Qwen3-8B Cooking Assistant) are careful rather than creative: they answer about a pasted recipe, scale it and refuse to invent when none is given. In practice people use a general small instruct model with their own recipe database, and reserve dedicated models for structured tasks like image-to-recipe or substitution. Reliability and food safety are the main open problems.",
+   "entries": [
+    {
+     "name": "Chef Transformer (t5-recipe-generation)",
+     "org": "Flax community",
+     "kind": "neural-model",
+     "params": "0.22B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unspecified",
+     "released": "2022-03",
+     "status": "stale",
+     "does": "T5 fine-tuned on RecipeNLG (about 2.2 million recipes) that turns an 'items:' ingredient list into title, ingredients and directions.",
+     "good_at": "Tiny; format is predictable and parseable",
+     "weak_at": "Quantities and steps are generated, not grounded; card evaluates only the best of five samples on a small subset",
+     "people_say": "Popular (about 77 likes) but the only user discussion is a request for help fine-tuning on a custom dataset.",
+     "links": {
+      "hf": "https://huggingface.co/flax-community/t5-recipe-generation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RecipeNLG GPT-2",
+     "org": "mbien (INLG 2020)",
+     "kind": "neural-model",
+     "params": "0.18B",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unspecified",
+     "released": "2022-03",
+     "status": "stale",
+     "does": "GPT-2-class model released with the RecipeNLG dataset paper for semi-structured recipe text generation.",
+     "good_at": "Baseline tied to the standard recipe corpus",
+     "weak_at": "No licence; dated; free-form output",
+     "people_say": "Many community GPT-2 and distilGPT-2 clones exist; none stand out.",
+     "links": {
+      "hf": "https://huggingface.co/mbien/recipenlg"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-8B Cooking Assistant",
+     "org": "HumanjavaEnterprises",
+     "kind": "neural-model",
+     "params": "8B (Q4_K_M 5.0 GB)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Qwen3-8B tuned on openly licensed cooking text in 26 languages; answers questions about a pasted recipe, scales it with checked arithmetic, and asks for the recipe instead of inventing one. Sister builds exist on Olmo-3-7B, GLM-4-9B and EuroLLM-9B.",
+     "good_at": "Scaling and substitutions with a cautious, refuse-to-invent bias",
+     "weak_at": "Still invents details on about one in nine recipe-less questions; weak on food safety and on lower-resource languages; not a recipe database",
+     "people_say": "Fresh release (over 1,200 downloads); evaluation uses model judges and the author admits scores shift between reruns.",
+     "links": {
+      "hf": "https://huggingface.co/HumanjavaEnterprises/Qwen3-8B-Cooking-Assistant-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "recipe-lens-4b",
+     "org": "sanidhya1910",
+     "kind": "neural-model",
+     "params": "4B (Q4_K_M 2.6 GB)",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-08",
+     "status": "maintained",
+     "does": "Qwen3-4B-Instruct-2507 fine-tuned on a recipe dataset for structured recipe output.",
+     "good_at": "Small enough for a laptop or phone-class device",
+     "weak_at": "Card does not explain task or evaluation",
+     "people_say": "Low adoption (hundreds of downloads); no threads.",
+     "links": {
+      "hf": "https://huggingface.co/sanidhya1910/recipe-lens-4b",
+      "home": "https://huggingface.co/mradermacher/recipe-lens-4b-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "gemma4-E2B-recipe-vision",
+     "org": "Cruxial",
+     "kind": "neural-model",
+     "params": "E2B (Q4_K_M 3.4 GB plus mmproj)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "unspecified (base Gemma 4 is Apache-2.0)",
+     "released": "2026-04",
+     "status": "maintained",
+     "does": "Gemma 4 E2B vision model fine-tuned on about 10k image-to-recipe lines to name a dish from a photo and write a recipe.",
+     "good_at": "Photo-to-recipe on small hardware",
+     "weak_at": "Inconsistent formatting; no benchmark; unknown data source",
+     "people_say": "Author says it works fine in his own tests; nothing outside.",
+     "links": {
+      "hf": "https://huggingface.co/Cruxial/gemma4-E2B-recipe-vision-gguf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Inverse Cooking (im2recipe)",
+     "org": "Facebook Research (CVPR 2019)",
+     "kind": "neural-model",
+     "params": "ResNet plus transformer, size not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-02",
+     "status": "superseded",
+     "does": "Predicts ingredients from a food photo then generates a recipe, trained on Recipe1M.",
+     "good_at": "Original open baseline for image-to-recipe",
+     "weak_at": "Archived and read-only; needs very old PyTorch and CUDA; Recipe1M needs registration",
+     "people_say": "Still cloned in student projects (about 630 stars).",
+     "links": {
+      "repo": "https://github.com/facebookresearch/inversecooking"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GISMo ingredient substitution",
+     "org": "Facebook Research",
+     "kind": "neural-model",
+     "params": "graph model, size not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unclear (GitHub detection none)",
+     "released": "2023-08",
+     "status": "stale",
+     "does": "Companion code for 'Learning to Substitute Ingredients in Recipes': suggests replacements for an ingredient given the rest of the recipe.",
+     "good_at": "Research baseline for substitution, a recipe task that needs structure",
+     "weak_at": "Research code, last updated in 2023",
+     "people_say": "No community threads found.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/gismo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "chef-gemma (Gemma 4 26B-A4B culinary)",
+     "org": "hazejulianhaze",
+     "kind": "neural-model",
+     "params": "26B-A4B MoE (Q4_K_S 14.4 GB)",
+     "footprint_gb": 15.5,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Gemma 4 26B-A4B fine-tune built for cookbook processing: segmenting recipes, categorising them and compiling structured recipe cards for the Beebo library app.",
+     "good_at": "Structured cookbook digitisation",
+     "weak_at": "Barely fits 16 GB; narrow app-specific task; data source not stated",
+     "people_say": "Under 800 downloads; no threads.",
+     "links": {
+      "hf": "https://huggingface.co/hazejulianhaze/chef-gemma-v3.2-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co search for cooking, recipe and recipenlg",
+    "recipenlg.cs.put.poznan.pl dataset",
+    "github.com/mealie-recipes/mealie and Tandoor AI features",
+    "r/Cooking and r/LocalLLaMA (not searched this run)"
+   ],
+   "gap": "No open small model that generates safe, grounded recipes with correct quantities and has an independent evaluation; image-to-recipe is limited to a 2019 baseline and a few hobby fine-tunes."
+  },
+  {
+   "name": "Meal photo calorie estimation",
+   "does": "Estimates the foods, portion size and calories or macros of a meal from a photo.",
+   "uses": [
+    "Quick food log from a plate photo",
+    "Rough kcal check in a self-hosted tracker",
+    "Research on portion estimation with depth"
+   ],
+   "maturity": "early",
+   "state_of_play": "Almost all open models train on the Nutrition5k cafeteria dataset (Google, CC-BY, archived April 2026), which is why they work best on single plated dishes shot from above and under-predict big plates over roughly 500 kcal. Compact regressors (CalorieCLIP, CalorieK, calorie-lens) are small enough for a phone or browser; calorie-lens adds per-ingredient grams plus a nutrition lookup. Offline apps (NutriLens PWA, CalBro on iOS) combine a food classifier, a plate or depth cue for portion, and USDA tables. Hidden oils, sauces and mixed dishes cannot be seen, and all authors disclaim medical use. Cloud trackers are excluded here; general small VLMs (Qwen3-VL, Gemma 4) can also be prompted but have no food-specific validation.",
+   "entries": [
+    {
+     "name": "calorie-lens",
+     "org": "shalev396",
+     "kind": "neural-model",
+     "params": "94.6M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (DINOv2 backbone Apache-2.0; data CC BY 4.0 and public domain)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Two-stage model: a DINOv2-B image backbone with 253 ingredient queries predicts presence and grams per ingredient plus plate totals, then a frozen per-gram table and a small NutriText transformer return kcal and macros for each ingredient. An ONNX build exists.",
+     "good_at": "Per-ingredient breakdown that sums to the plate total; works for any food name through the lookup",
+     "weak_at": "Ingredient lists are unreliable on photos unlike Nutrition5k; hidden oils and sauces are guesses; plates over about 600 kcal are underestimated; weight is uncertain unless you pass total grams",
+     "people_say": "Very high download count on the Hub but I found no practitioner discussion; the card is unusually candid about limits.",
+     "links": {
+      "hf": "https://huggingface.co/shalev396/calorie-lens",
+      "home": "https://huggingface.co/addisonbk/calorie-lens-onnx"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CalorieCLIP",
+     "org": "jc-builds",
+     "kind": "neural-model",
+     "params": "~90M (CLIP ViT-B/32 plus regression head)",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-03",
+     "status": "maintained",
+     "does": "CLIP ViT-B/32 with the last two blocks fine-tuned and a four-layer head that outputs one calorie number from a 224 by 224 photo; ONNX conversions exist.",
+     "good_at": "Fast (card says under 50 ms on an M1) single-number estimate",
+     "weak_at": "Trained on cafeteria food plus a Food-101 subset, so home-cooked and restaurant meals are less accurate; single dish only",
+     "people_say": "The card compares itself with cloud VLMs on its own test set and claims a lower error; I found no independent replication.",
+     "links": {
+      "hf": "https://huggingface.co/jc-builds/CalorieCLIP"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "CalorieK",
+     "org": "Dralkh",
+     "kind": "neural-model",
+     "params": "93.7M (SigLIP2-base plus MLP)",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-07",
+     "status": "maintained",
+     "does": "SigLIP2-based regressor outputting kcal, mass, protein, carbs and fat plus a calibrated 90% interval from one side-angle photo.",
+     "good_at": "Gives an uncertainty band, and the card publishes an out-of-distribution test showing error grows a lot",
+     "weak_at": "Trained on side-angle single plates from about 1,250 dishes; under-predicts dishes above roughly 500 kcal; untested on packaged food and drinks",
+     "people_say": "The card itself tells users to rely on the interval, not the point estimate.",
+     "links": {
+      "hf": "https://huggingface.co/Dralkh/CalorieK"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NutriLens (browser PWA)",
+     "org": "thejusdutt",
+     "kind": "tool-app",
+     "params": "Swin-Base Food-101 plus MobileCLIP-S2 plus SlimSAM",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "browser",
+      "cpu",
+      "phone"
+     ],
+     "licence": "MIT code; models Apache-2.0, Apple AML, MIT/Apache-2.0; data ODbL and public domain",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Fully offline progressive web app: classifies the main dish, estimates portion from a plate ellipse and typical serving, and looks up USDA values; adds a barcode table of about 134k products.",
+     "good_at": "Nothing leaves the device; installable on a phone; tests assert no network calls after install",
+     "weak_at": "About 230 MB model download; multi-dish plates need manual adds; invented dishes appear; US barcode coverage is thin",
+     "people_say": "The README publishes an honest small self-benchmark and notes invented dishes and weak multi-item plates.",
+     "links": {
+      "repo": "https://github.com/thejusdutt/nutrilens"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CalBro (DPF-Nutrition on Core ML)",
+     "org": "T0MYYY",
+     "kind": "neural-model",
+     "params": "Depth Anything V2 plus DPF-Nutrition",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2026-05",
+     "status": "active",
+     "does": "iPhone app that estimates calories and macros from one overhead photo fully on-device: monocular depth is predicted, then RGB and depth are fused by the DPF-Nutrition regressor.",
+     "good_at": "Depth-sensor-free portion cue on a phone; reproduces both Nutrition5k and DPF-Nutrition in a companion repo",
+     "weak_at": "Author calls it an uncalibrated research prototype whose numbers have no reference value; iOS 27 only",
+     "people_say": "Three stars; the README itself warns against dietary use.",
+     "links": {
+      "repo": "https://github.com/T0MYYY/calbro",
+      "paper": "https://arxiv.org/abs/2310.11702"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Food-101 classifiers (Swin, SigLIP2, MobileNet)",
+     "org": "various",
+     "kind": "neural-model",
+     "params": "from MobileNetV2 (small) to Swin/SigLIP2 (~93M)",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0 for Food-101-93M (SigLIP2-base)",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Image classifiers over 101 food classes that name the dish; used as the first stage in calorie pipelines. Food-101-93M (SigLIP2) and an ONNX Swin build are available.",
+     "good_at": "Cheap dish naming and non-food rejection",
+     "weak_at": "101 Western-leaning classes; no portion size",
+     "people_say": "Used as the recognition stage in apps such as NutriLens.",
+     "links": {
+      "hf": "https://huggingface.co/prithivMLmods/Food-101-93M",
+      "home": "https://huggingface.co/onnx-community/swin-finetuned-food101-ONNX"
+     },
+     "community_links": []
+    },
+    {
+     "name": "yolo11l-food-segmentation",
+     "org": "arunapb",
+     "kind": "neural-model",
+     "params": "YOLO11-large segmentation",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 on the card (Ultralytics code is AGPL-3.0)",
+     "released": "2026-05",
+     "status": "maintained",
+     "does": "Instance segmentation of food items on a plate, a building block for area or volume based portion estimation.",
+     "good_at": "Gives masks per item instead of one label",
+     "weak_at": "Licence stack is mixed; little documentation",
+     "people_say": "About 450 downloads; no threads.",
+     "links": {
+      "hf": "https://huggingface.co/arunapb/yolo11l-food-segmentation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Nutrition5k fine-tunes (RGB and RGB-D)",
+     "org": "AIJonas and others",
+     "kind": "neural-model",
+     "params": "DeiT-small, EfficientNetV2-B0, small CNNs",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (AIJonas)",
+     "released": "2026-03",
+     "status": "maintained",
+     "does": "Small research re-implementations of the Nutrition5k baselines, predicting carbs or other macros from RGB, or RGB plus depth.",
+     "good_at": "Transparent baselines for experiments",
+     "weak_at": "Low adoption; research quality",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/AIJonas/nutrition5k-deit-small-rgb-carb-stage2",
+      "repo": "https://github.com/google-research-datasets/Nutrition5k"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Small VLMs prompted for meals (Qwen3-VL-4B, Gemma 4 E4B)",
+     "org": "Qwen / Google",
+     "kind": "neural-model",
+     "params": "4B / E4B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "General vision-language models that can describe a plate and guess portions when prompted; one hobby fine-tune of Qwen3-VL-4B on Nutrition5k exists.",
+     "good_at": "Naming mixed dishes and cuisines outside Food-101",
+     "weak_at": "No food-specific validation; numbers are guesses; hidden ingredients invisible",
+     "people_say": "No practitioner threads read; the calorie-lens and CalorieCLIP cards both position task-specific regressors against VLMs.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct",
+      "home": "https://huggingface.co/google/gemma-4-E4B-it"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Portion-from-depth and USDA lookup",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "n/a (data USDA FoodData Central is public domain)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Classic pipeline: segment the plate or item, estimate area or depth-based volume, multiply by a density and a per-100 g nutrition table. Used in several student and app projects.",
+     "good_at": "Transparent and tunable; no end-to-end training needed",
+     "weak_at": "Needs a scale reference or depth cue; breaks on mixed dishes",
+     "people_say": "NutriLens combines it with a plate-ellipse detector; many early GitHub projects (2017-2021) use it.",
+     "links": {
+      "repo": "https://github.com/thejusdutt/nutrilens"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co tag nutrition5k and calorie",
+    "github.com/google-research-datasets/Nutrition5k (archived)",
+    "arxiv DPF-Nutrition and follow-ups",
+    "r/loseit and r/LocalLLaMA (not searched this run)"
+   ],
+   "gap": "No open model validated on home-cooked, restaurant or non-Western meals; no good open treatment of hidden fat and sauces; no independent benchmark outside Nutrition5k."
+  },
+  {
+   "name": "Shelf price-tag and nutrition-label extraction",
+   "does": "Finds price tags and nutrition panels in photos and reads out prices, barcodes, product names and nutrient values as structured data.",
+   "uses": [
+    "Crowd-sourced price tracking for Open Prices",
+    "Pull nutrient values from a nutrition table photo",
+    "Self-hosted price comparison from shelf photos"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Open Food Facts is the center of gravity: its Open Prices project runs a YOLO11x price-tag detector, a YOLOv8n price-tag classifier and, since early 2026, a LoRA of Qwen3-VL-8B that reads price, currency, barcode and product name from a cropped tag. For nutrition tables, OFF's older recipe is a YOLOv8n table detector plus a LayoutLMv3-large token classifier that needs an OCR pass, and the weights are non-commercial. People also experiment with fine-tuning Qwen2-VL on nutrition tables, and with PaddleOCR-based offline scanners. Barcodes are decoded by classic libraries (ZXing, ZBar) that remain more reliable than any detector. Small VLMs can read labels directly but have no shared tests, and the OFF team notes category prediction on tags is still the weakest field.",
+   "entries": [
+    {
+     "name": "OFF price-tag-extractor",
+     "org": "Open Food Facts",
+     "kind": "neural-model",
+     "params": "LoRA on Qwen3-VL-8B (4-bit)",
+     "footprint_gb": 6.5,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Vision-language LoRA that reads a price tag crop and returns tag type (product or category), product name, prices, currency, barcode and category. Training used the price-tag-extraction dataset from Open Prices.",
+     "good_at": "Strong on price and barcode reading in the team's benchmark; trained across many countries",
+     "weak_at": "Category field is the weakest; needs the base Qwen3-VL-8B loaded (about 6 GB at 4-bit); trained in about a day on one 4090 so retraining is accessible",
+     "people_say": "The team says it moved to a self-trained VLM after benchmarking a cloud model for reference; the Open Prices roadmap lists building its own receipt and price-tag models.",
+     "links": {
+      "hf": "https://huggingface.co/openfoodfacts/price-tag-extractor",
+      "home": "https://github.com/openfoodfacts/openfoodfacts-ai/blob/develop/docs/reports/2025-12-price-tag-extraction.md"
+     },
+     "community_links": [
+      "https://github.com/openfoodfacts/open-prices/issues/541"
+     ]
+    },
+    {
+     "name": "OFF price-tag-detection",
+     "org": "Open Food Facts",
+     "kind": "neural-model",
+     "params": "YOLO11x",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2024-12",
+     "status": "active",
+     "does": "Detects individual price tags on shelf photos at 960 px; ONNX and TensorRT exports are provided.",
+     "good_at": "Crops tags so the extractor or volunteers can read them",
+     "weak_at": "Large YOLO model; AGPL; v2 (Feb 2026) retrained on more data",
+     "people_say": "The task began as an OFF issue asking the community to annotate shelf images in Label Studio so a detector could be trained.",
+     "links": {
+      "hf": "https://huggingface.co/openfoodfacts/price-tag-detection"
+     },
+     "community_links": [
+      "https://github.com/openfoodfacts/openfoodfacts-ai/issues/352"
+     ]
+    },
+    {
+     "name": "OFF price-tag-classification",
+     "org": "Open Food Facts",
+     "kind": "neural-model",
+     "params": "YOLOv8n-cls",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Tiny image classifier that decides whether a crop is a usable price tag.",
+     "good_at": "Filters junk crops before extraction",
+     "weak_at": "Only a gate, not an extractor",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/openfoodfacts/price-tag-classification"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OFF nutrition-extractor",
+     "org": "Open Food Facts (Nutrisight)",
+     "kind": "neural-model",
+     "params": "LayoutLMv3-large (~0.37B)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Token classifier that assigns nutrient values to OCR tokens from nutrition-table photos; needs image, tokens and 2D boxes from an OCR step (trained on Google Cloud Vision output). ONNX export included.",
+     "good_at": "Tabular nutrition panels",
+     "weak_at": "Needs a separate OCR stage; non-commercial; only for images where a table exists",
+     "people_say": "A newcomer asked how the model, the Robotoff API and OCR tie together, showing that the pipeline is not obvious to outsiders.",
+     "links": {
+      "hf": "https://huggingface.co/openfoodfacts/nutrition-extractor"
+     },
+     "community_links": [
+      "https://github.com/openfoodfacts/robotoff/issues/1517"
+     ]
+    },
+    {
+     "name": "OFF nutrition-table-yolo",
+     "org": "Open Food Facts",
+     "kind": "neural-model",
+     "params": "YOLOv8n",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "Detects the nutrition table region on packaging at 640 px so it can be cropped for OCR.",
+     "good_at": "Small and fast",
+     "weak_at": "Only finds the box",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/openfoodfacts/nutrition-table-yolo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OFF ingredient-detection",
+     "org": "Open Food Facts",
+     "kind": "neural-model",
+     "params": "NER transformer",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Finds the ingredient list span in OCR text from a product photo; v1.1 treats 'organic' suffixes as part of the list.",
+     "good_at": "Handles multilingual packaging text",
+     "weak_at": "Needs OCR first",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/openfoodfacts/ingredient-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Robotoff and Open Prices",
+     "org": "Open Food Facts",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2018-12",
+     "status": "active",
+     "does": "Robotoff is the prediction service that runs OFF's models; Open Prices is the open price database and web app that collects tag proofs and uses the detectors and extractor.",
+     "good_at": "Full open pipeline with public data dumps and annotation tools",
+     "weak_at": "Heavy stack; designed for OFF's own servers",
+     "people_say": "Active weekly issue traffic; recent work moved extraction to one price tag at a time and dropped batch extraction.",
+     "links": {
+      "repo": "https://github.com/openfoodfacts/open-prices",
+      "home": "https://github.com/openfoodfacts/robotoff"
+     },
+     "community_links": [
+      "https://github.com/openfoodfacts/open-prices/issues/541"
+     ]
+    },
+    {
+     "name": "Qwen2-VL nutrition-table detectors",
+     "org": "DanJZY and others",
+     "kind": "neural-model",
+     "params": "7B (GPTQ-INT4 build available)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "maintained",
+     "does": "LoRA fine-tunes of Qwen2-VL-7B that output bounding boxes of nutrition tables, trained on the OFF nutrition-table-detection dataset; the author compared four fine-tune recipes.",
+     "good_at": "Shows VLMs can be taught box detection on this task",
+     "weak_at": "Full bf16 model is 15.5 GB; a YOLOv8n does the same job in 100 MB",
+     "people_say": "Hobby-scale (single-digit downloads).",
+     "links": {
+      "hf": "https://huggingface.co/DanJZY/qwen2vl-nutrition-table-detector"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PaddleOCR (PP-OCR) and PaddleOCR-VL",
+     "org": "PaddlePaddle",
+     "kind": "library",
+     "params": "PP-OCR a few MB; PaddleOCR-VL 0.96B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-05",
+     "status": "active",
+     "does": "The most-used open OCR toolkit for packaging text; the PP-OCR line runs on CPU and PaddleOCR-VL is a 0.96B vision-language document model. Used in offline food-label scanner projects.",
+     "good_at": "Fast multilingual scene-text reading on CPU",
+     "weak_at": "Needs layout logic or a model on top to map text to nutrient fields",
+     "people_say": "Deployment users report that the prediction library is large and that CPU use rose without a speedup when served through PaddleHub. Community developers have built Claude Code skills on top of it for document parsing and text recognition.",
+     "links": {
+      "repo": "https://github.com/PaddlePaddle/PaddleOCR",
+      "hf": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL"
+     },
+     "community_links": [
+      "https://github.com/PaddlePaddle/PaddleOCR/issues/2123",
+      "https://github.com/PaddlePaddle/PaddleOCR/pull/17690"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Tesseract",
+     "org": "tesseract-ocr",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2014",
+     "status": "active",
+     "does": "Classic OCR engine still used in many price-tag and label hobby pipelines (often with OpenCV and PyZbar).",
+     "good_at": "Light, everywhere, easy to script",
+     "weak_at": "Poor on curved, shiny or low-resolution labels",
+     "people_say": "Practitioners call Tesseract solid for general OCR. Others find it hard to get started with and say it is weaker than commercial engines like ABBYY for mass use. Hobby projects pair it with OpenCV to read letters from detected regions.",
+     "links": {
+      "repo": "https://github.com/tesseract-ocr/tesseract"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9828789",
+      "https://news.ycombinator.com/item?id=9782832",
+      "https://news.ycombinator.com/item?id=9779753",
+      "https://news.ycombinator.com/item?id=9779194"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "docTR and EasyOCR",
+     "org": "Mindee / JaidedAI",
+     "kind": "library",
+     "params": "small detection plus recognition nets",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "active",
+     "does": "Python OCR libraries returning word boxes and text, usable as the OCR stage before LayoutLM-style models.",
+     "good_at": "Easy install; boxes in the format LayoutLM expects",
+     "weak_at": "Slower than PaddleOCR on CPU",
+     "people_say": "EasyOCR is described as a popular choice where Python and PyTorch are available, with docTR as the other common open option. One user who OCRed 1960s typed documents tried several engines including EasyOCR and PaddleOCR. A docTR contributor added whole-page rotation.",
+     "links": {
+      "repo": "https://github.com/mindee/doctr",
+      "home": "https://github.com/JaidedAI/EasyOCR"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=36572654",
+      "https://news.ycombinator.com/item?id=36575222",
+      "https://github.com/mindee/doctr/pull/488"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Barcode decoders (ZXing, ZBar) and YOLOv8 barcode detectors",
+     "org": "zxing, mchehab, Piero2411 and others",
+     "kind": "library",
+     "params": "classic decoders; YOLOv8s ~11M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "Apache-2.0 (ZXing), LGPL-2.1 (ZBar), AGPL-3.0 (YOLO detector)",
+     "released": "2011",
+     "status": "active",
+     "does": "Decode EAN/UPC and QR from images; a YOLOv8s model on the Hub (over 11k downloads) first locates barcodes in busy shelf photos.",
+     "good_at": "Reliable barcode reading without neural nets; detector helps on cluttered photos",
+     "weak_at": "Decoders need a reasonably sharp, upright code; detector licence is AGPL",
+     "people_say": "Users report ZXing failed to scan inverted codes (white on black) in an Android scanner, and a 3.3.1 release broke a Gradle build. Recent work adds experimental QR and Data Matrix compaction.",
+     "links": {
+      "repo": "https://github.com/zxing/zxing",
+      "hf": "https://huggingface.co/Piero2411/YOLOV8s-Barcode-Detection",
+      "home": "https://github.com/mchehab/zbar"
+     },
+     "community_links": [
+      "https://github.com/zxing/zxing/issues/194",
+      "https://github.com/zxing/zxing/issues/904",
+      "https://github.com/zxing/zxing/pull/1445"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Shelf product detectors (YOLOv8 retail)",
+     "org": "foduucom and others",
+     "kind": "neural-model",
+     "params": "YOLOv8 small",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "see card (Ultralytics AGPL-3.0 applies to the code)",
+     "released": "2023-08",
+     "status": "stale",
+     "does": "Find products and empty slots on retail shelf photos; a base for share-of-shelf and stock checks.",
+     "good_at": "Quick detection of empty shelves",
+     "weak_at": "Two generic classes; does not read prices or products",
+     "people_say": "No threads found; the model card is promotional.",
+     "links": {
+      "hf": "https://huggingface.co/foduucom/product-detection-in-shelf-yolov8"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-VL-2B / 4B and similar small VLMs for labels",
+     "org": "Qwen, HuggingFace, Liquid",
+     "kind": "neural-model",
+     "params": "2B to 4B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (Qwen3-VL, SmolVLM2); LFM2-VL uses a custom licence",
+     "released": "2025-10",
+     "status": "active",
+     "does": "General small vision-language models that can read price tags and nutrition panels from a prompt; the OFF extractor shows a fine-tuned 8B VLM beats the base model on this task.",
+     "good_at": "No OCR plus parser stack; handles odd layouts",
+     "weak_at": "Hallucinated digits without fine-tuning; no shared test set",
+     "people_say": "OFF's own work suggests fine-tuning is needed for reliable barcode and price reading.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct",
+      "home": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/openfoodfacts",
+    "github.com/openfoodfacts/open-prices",
+    "github.com/openfoodfacts/openfoodfacts-ai reports folder",
+    "r/selfhosted and r/mealie (not searched this run)"
+   ],
+   "gap": "Nutrition extraction still leans on OCR plus a non-commercial LayoutLM model; no open small VLM is validated end to end on nutrition panels; shelf-edge labels outside Europe are underrepresented in the data."
+  },
+  {
+   "name": "Car damage and vehicle diagnostics",
+   "does": "Finds dents, scratches and broken parts in vehicle photos, and reads or interprets on-board diagnostic data (OBD-II codes, sensor streams, dashboard lights).",
+   "uses": [
+    "Pre-rental or pre-loaner damage check",
+    "Triage of a claim photo set",
+    "Local assistant that explains trouble codes",
+    "Predictive-maintenance experiments on OBD data"
+   ],
+   "maturity": "early",
+   "state_of_play": "Visual damage detection is mostly YOLO11 detectors fine-tuned on a few public datasets (CarDD, about 4,000 images with six damage types; a Roboflow set of about 6,900), plus a few Mask R-CNN and RT-DETR models. Dents, cracks and scratches are the weak classes, and datasets come with unclear licences (the CarDD authors require a licence form even though some mirrors say Apache-2.0). A new twist is detecting AI-edited claim photos. Ultralytics YOLO is AGPL-3.0, which matters for products. On diagnostics the picture is thinner: python-OBD and ELM327 adapters read the data, DBC databases like opendbc decode CAN, and a few Raspberry Pi projects wrap a 3B local LLM with tool calls to read PIDs. Predictive maintenance work is almost all classic gradient boosting and anomaly detection, mostly academic or toy-scale.",
+   "entries": [
+    {
+     "name": "yolov11n-car-damage",
+     "org": "vineetsarpal",
+     "kind": "neural-model",
+     "params": "YOLO11-nano (~6 MB)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Apache-2.0 on the card (Ultralytics code AGPL-3.0)",
+     "released": "2026-01",
+     "status": "maintained",
+     "does": "Detects 14 damage categories (windscreen, lights, mirrors, dents on bonnet, doors, fenders, bumpers, roof and more) at 640 px, trained on about 6,900 images from a Roboflow Universe set.",
+     "good_at": "Fine-grained panel-level classes in a 6 MB model",
+     "weak_at": "Boot dents are rare in the data; degrades on small, dark or low-contrast images",
+     "people_say": "Seven likes and a few hundred downloads; no threads.",
+     "links": {
+      "hf": "https://huggingface.co/vineetsarpal/yolov11n-car-damage"
+     },
+     "community_links": []
+    },
+    {
+     "name": "YOLO11m-Car-Damage-Detector",
+     "org": "ReverendBayes",
+     "kind": "neural-model",
+     "params": "YOLO11m (~20M)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT repo (Ultralytics AGPL-3.0 applies; CarDD data terms apply)",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Detects six classes (dent, scratch, crack, shattered glass, broken lamp, flat tire) on a fine-tuned CarDD set.",
+     "good_at": "Reliable on shattered glass and flat tires",
+     "weak_at": "Dents, cracks and scratches are the weak classes with missed detections and loose boxes",
+     "people_say": "The author frames it as an assistant for human advisors in a BMW pre-loaner workflow.",
+     "links": {
+      "repo": "https://github.com/ReverendBayes/YOLO11m-Car-Damage-Detector"
+     },
+     "community_links": []
+    },
+    {
+     "name": "car-damage-yolo11m-ft",
+     "org": "shanexf",
+     "kind": "neural-model",
+     "params": "YOLO11m (20.1M)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "unspecified; use must respect the CarDD agreement",
+     "released": "2026-10",
+     "status": "maintained",
+     "does": "YOLO11m fine-tuned on CarDD with undamaged negatives from Carparts-Seg to cut false alarms on intact glass and lights.",
+     "good_at": "Reports a large drop in false alarms on undamaged cars compared with the base model",
+     "weak_at": "Weights licence follows the CarDD agreement",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/shanexf/car-damage-yolo11m-ft"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Naiscorp car-damage-detection",
+     "org": "Naiscorp",
+     "kind": "neural-model",
+     "params": "Mask R-CNN R101 (0.19B)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "proprietary-weights (check terms)",
+     "released": "2026-08",
+     "status": "maintained",
+     "does": "Instance segmentation of seven damage types (dent, paint scratch, tear, missing part, puncture, broken lamp, broken glass) with pixel masks, boxes and scores via the cardamage package.",
+     "good_at": "Masks, not just boxes; labels in Vietnamese and English",
+     "weak_at": "Proprietary weights; a visible bonnet dent was missed at the default threshold and found at a lower one",
+     "people_say": "No outside threads.",
+     "links": {
+      "hf": "https://huggingface.co/Naiscorp/car-damage-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "car-damage-photo-integrity",
+     "org": "obuladinnesai",
+     "kind": "neural-model",
+     "params": "29.4M (ConvNeXt-Tiny plus noise-residual stream)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 declared; upstream data terms unresolved",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Does not find damage but localises AI-inpainted edits in car-damage photos, producing a tamper heatmap and suspicion score.",
+     "good_at": "Candid card: small edits and fully generated scenes are weaker; sensitive to JPEG re-encoding",
+     "weak_at": "Not a fraud decision tool; large images can use about 14 GB RAM unless downscaled to the recommended upload mode",
+     "people_say": "The card warns human review is needed and the scores are not calibrated probabilities.",
+     "links": {
+      "hf": "https://huggingface.co/obuladinnesai/car-damage-photo-integrity-v9"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RT-DETR v2 car damage",
+     "org": "tumul31",
+     "kind": "neural-model",
+     "params": "42.9M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "stale",
+     "does": "RT-DETR-v2 R50 detector fine-tuned for 40 epochs on car damage.",
+     "good_at": "Permissive licence, transformer detector without YOLO's AGPL",
+     "weak_at": "Undocumented data and classes in the card summary",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/tumul31/rtdetr-v2-r50-cardamage-40ep"
+     },
+     "community_links": []
+    },
+    {
+     "name": "car_damage_detection (ViT classifier)",
+     "org": "beingamit99",
+     "kind": "neural-model",
+     "params": "85.8M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "Image classifier with six classes: crack, scratch, flat tire, dent, glass shatter, lamp broken.",
+     "good_at": "Simple whole-image labelling; 31 likes make it the most-liked classifier",
+     "weak_at": "No metrics or dataset in the card; the example code prints a raw logit as a probability",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/beingamit99/car_damage_detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Florence-2 car-damage fine-tunes",
+     "org": "Mohit1Kulkarni and others",
+     "kind": "neural-model",
+     "params": "0.27B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "unspecified",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "Florence-2 fine-tunes that caption or locate car damage with a vision-language prompt.",
+     "good_at": "Small VLM that can emit text and boxes",
+     "weak_at": "Old, undocumented",
+     "people_say": "A few dozen downloads; no threads.",
+     "links": {
+      "hf": "https://huggingface.co/Mohit1Kulkarni/Florence-2-FT-CarDamage"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mask R-CNN car-damage-detector",
+     "org": "nicolasmetallo",
+     "kind": "neural-model",
+     "params": "Mask R-CNN (Keras)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018-10",
+     "status": "superseded",
+     "does": "Early dent and scratch detector with instance masks; the best-known classic open repo (about 150 stars).",
+     "good_at": "Historical reference",
+     "weak_at": "Old TensorFlow/Keras stack",
+     "people_say": "Still cloned in tutorials; superseded by YOLO11 detectors.",
+     "links": {
+      "repo": "https://github.com/nicolasmetallo/car-damage-detector"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Dashboard warning-light detectors",
+     "org": "Dyaus2 and others",
+     "kind": "neural-model",
+     "params": "YOLO11s",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "unspecified",
+     "released": "2026-10",
+     "status": "maintained",
+     "does": "Hobby YOLO detectors that name warning icons in a dashboard photo (the Telltale demo, a CNN transfer-learning project and a YOLOv8 plus EasyOCR project).",
+     "good_at": "Quick icon lookup for owners",
+     "weak_at": "Brand-specific icons and no standard dataset; tiny projects",
+     "people_say": "All under ten stars; no threads.",
+     "links": {
+      "repo": "https://github.com/Dyaus2/dashboard-warning-light-detector"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "python-OBD",
+     "org": "brendan-w",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2014-10",
+     "status": "maintained",
+     "does": "Python module that reads live OBD-II data (PIDs, trouble codes) through ELM327 adapters; the data source for most hobby diagnostic assistants.",
+     "good_at": "Simple, widely used with Raspberry Pi projects",
+     "weak_at": "Last pushed April 2025; only standard PIDs",
+     "people_say": "People seem to have success with python-OBD on a Raspberry Pi and a Bluetooth OBD-II adapter for logging car diagnostics. A recent change adds Mode 9 support, so it can read the VIN and calibration IDs across several adapters.",
+     "links": {
+      "repo": "https://github.com/brendan-w/python-OBD"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=20265341",
+      "https://news.ycombinator.com/item?id=17293620",
+      "https://github.com/brendan-w/python-OBD/pull/151"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "car-ai (Pi 5 plus llama3.2:3b)",
+     "org": "iqureshi123",
+     "kind": "tool-app",
+     "params": "llama3.2:3b Q4_K_M (~2 GB)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unspecified",
+     "released": "2026-07",
+     "status": "active",
+     "does": "On-device car assistant on a 16 GB Raspberry Pi 5 that answers questions by calling six tools (speed, RPM, coolant, fuel, load, fault codes) over an ELM327 link instead of guessing values.",
+     "good_at": "Shows tool calls keep a small model grounded in real sensor values",
+     "weak_at": "Live OBD reads are not yet in the repo; no latency or accuracy measurements",
+     "people_say": "Zero stars; a design sketch more than a product.",
+     "links": {
+      "repo": "https://github.com/iqureshi123/car-ai"
+     },
+     "community_links": []
+    },
+    {
+     "name": "opendbc",
+     "org": "commaai",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2017-05",
+     "status": "active",
+     "does": "Python API and database of CAN signal definitions (DBC files) for many car models; the standard way to turn raw CAN frames into named signals.",
+     "good_at": "Large community-maintained signal coverage",
+     "weak_at": "Not a diagnostic or ML tool by itself",
+     "people_say": "Contributors use opendbc as the base for porting car support, adding CAN signal definitions for new models such as a 2025 Subaru Crosstrek with angle-based steering and Toyota SECOC longitudinal control. The steering-limit code is being refactored so other ports can reuse it.",
+     "links": {
+      "repo": "https://github.com/commaai/opendbc"
+     },
+     "community_links": [
+      "https://github.com/commaai/opendbc/pull/2864",
+      "https://github.com/commaai/opendbc/pull/1385",
+      "https://github.com/commaai/opendbc/pull/2503"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OBD trouble-code assistant fine-tunes",
+     "org": "Epitech, neuroX3 and others",
+     "kind": "neural-model",
+     "params": "Gemma 3 4B 4-bit LoRA",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (Epitech)",
+     "released": "2025-05",
+     "status": "stale",
+     "does": "LoRA fine-tunes meant to explain OBD-II fault codes in plain language.",
+     "good_at": "Small enough for a laptop",
+     "weak_at": "No evaluation, no grounding in live data; a generic LLM plus a code lookup table may do as well",
+     "people_say": "Single-digit downloads.",
+     "links": {
+      "hf": "https://huggingface.co/Epitech/obd-code-finetune"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gradient boosting and anomaly detection on OBD data",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "LightGBM, isolation forest, SHAP",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "n/a (scikit-learn BSD, LightGBM MIT)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Classic predictive-maintenance toolkit: gradient-boosted trees, isolation forests and SHAP explanations on logged OBD or telemetry data, as in several 2025-26 repos.",
+     "good_at": "Runs anywhere; explainable; right tool for tabular sensor logs",
+     "weak_at": "Almost all examples are toy datasets or academic; little vehicle-grade validation",
+     "people_say": "GitHub repos for ESP32 edge predictive maintenance and LightGBM-with-SHAP exist but are tiny.",
+     "links": {
+      "repo": "https://github.com/Kushalk0677/AI-Driven-Predictive-Maintenance-with-Real-Time-Contextual-Data-Fusion-for-Connected-Vehicles"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Engine-sound fault classification",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "MFCC features plus small classifiers",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "n/a",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Student-style projects that extract MFCC features from engine audio and classify faults with classic ML or small CNNs.",
+     "good_at": "Cheap, microphone-only",
+     "weak_at": "No standard dataset or validation; only two tiny repos found",
+     "people_say": "No threads; academic style.",
+     "links": {
+      "repo": "https://github.com/Kazim71/Intelligent_Motorcycle_Fault_Detection-"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "cardd-ustc.github.io (CarDD dataset terms)",
+    "huggingface.co search car-damage",
+    "github.com/commaai/opendbc",
+    "r/MechanicAdvice and r/Cartalk (not searched this run)"
+   ],
+   "gap": "No open, well-licensed dataset and model pair for car damage that a business can ship; no open small model for OBD-II or CAN anomaly detection with real-vehicle validation; AI-edited claim photos are only beginning to be addressed."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Subtitle OCR (image subtitles to SRT)",
+   "family": "Long-tail domains",
+   "why": "PGS and VobSub bitmap subtitles block translation and syncing; Crowbarr notes it cannot handle them without OCR, and new tools (subtitles-ai-ocr, pgsrip, Jellyfin subtitle-OCR plugins) use classic OCR or VLMs.",
+   "examples": [
+    "pgsrip",
+    "hekmon/subtitles-ai-ocr",
+    "IDisposable/jellyfin-plugin-subtitleocr",
+    "Subtitle Edit OCR"
+   ]
+  },
+  {
+   "name": "Barcode and QR detection and decoding",
+   "family": "Vision",
+   "why": "Barcodes are the reliable key for price, nutrition and product lookup; classic decoders plus small YOLO locators deserve their own category.",
+   "examples": [
+    "ZXing",
+    "ZBar",
+    "Piero2411/YOLOV8s-Barcode-Detection",
+    "OpenCV BarcodeDetector"
+   ]
+  },
+  {
+   "name": "Recipe import and web-recipe scraping (schema.org)",
+   "family": "Long-tail domains",
+   "why": "Mealie and Tandoor depend on rule-based recipe scrapers before any model parses ingredients; this is a classic, non-neural method that belongs in the catalog.",
+   "examples": [
+    "hhursev/recipe-scrapers",
+    "Mealie scraper pipeline"
+   ]
+  },
+  {
+   "name": "Ingredient substitution and food pairing",
+   "family": "Long-tail domains",
+   "why": "Substitution is a distinct task from generation, with its own research models and datasets (GISMo, food embeddings, knowledge graphs).",
+   "examples": [
+    "facebookresearch/gismo",
+    "ChantalMP/Exploiting-Food-Embeddings-for-Ingredient-Substitution",
+    "kanak8278/MISKG"
+   ]
+  },
+  {
+   "name": "Food segmentation and portion/volume estimation",
+   "family": "Vision",
+   "why": "Calorie tools hinge on portion size; segmentation plus monocular depth (Depth Anything V2, DPF-Nutrition, SAM variants) is a separate, reusable stage.",
+   "examples": [
+    "DPF-Nutrition",
+    "arunapb/yolo11l-food-segmentation",
+    "food-analytic/food-depth-dpt"
+   ]
+  },
+  {
+   "name": "Vehicle CAN-bus and OBD-II telemetry (decoding and anomaly detection)",
+   "family": "Time series and tabular classic ML",
+   "why": "The diagnostics half of the car category has its own tooling (python-OBD, opendbc, ELM327 assistants, LightGBM maintenance models) distinct from damage vision.",
+   "examples": [
+    "brendan-w/python-OBD",
+    "commaai/opendbc",
+    "iqureshi123/car-ai"
+   ]
+  },
+  {
+   "name": "AI-edit and tamper detection for claim photos",
+   "family": "Vision",
+   "why": "Insurance-style photo workflows need a check that damage was not added with inpainting; a first open model exists (car-damage-photo-integrity) and the task generalises to receipts and ID photos.",
+   "examples": [
+    "obuladinnesai/car-damage-photo-integrity-v9"
+   ]
+  },
+  {
+   "name": "Execution-verified CAD agent loops (CadQuery, OpenSCAD)",
+   "family": "Agents",
+   "why": "The practical text-to-CAD stack is a small coder model plus run, render, retry harnesses; those harnesses (text-to-cad plugin, local-ai-cad-agent, SOMA, openscad MCP servers) are a separate tool class.",
+   "examples": [
+    "earthtojake/text-to-cad",
+    "neuronaline/local-ai-cad-agent",
+    "Kai-Jungsthoefel/SOMA",
+    "format37/openscad-mcp"
+   ]
+  },
+  {
+   "name": "Subtitle timing and audio-sync repair",
+   "family": "Speech and audio",
+   "why": "Offset, framerate and cut-point fixing (ffsubsync, alass, Whisper-based checkers like Crowbarr) is separate from forced alignment research and from generation.",
+   "examples": [
+    "smacke/ffsubsync",
+    "kaegi/alass",
+    "amanofvaly/crowbarr"
+   ]
+  },
+  {
+   "name": "Hardcoded subtitle removal (video inpainting)",
+   "family": "Vision",
+   "why": "Erasing burned-in subtitles is a separate task from subtitle generation; open models such as CLEAR (mask-free subtitle removal) now exist on the Hub.",
+   "examples": [
+    "charlesw09/CLEAR-mask-free-video-subtitle-removal",
+    "paulpang/video-subtitle-remover"
+   ]
+  },
+  {
+   "name": "Voice activity detection and speech segmentation",
+   "family": "Speech and audio",
+   "why": "Subtitle pipelines depend on VAD to avoid hallucinated text over silence; classic and small neural VADs (Silero, WebRTC VAD) deserve a category.",
+   "examples": [
+    "Silero VAD",
+    "WebRTC VAD"
+   ]
+  }
+ ]
+}

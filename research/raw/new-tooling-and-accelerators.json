@@ -1,0 +1,1731 @@
+{
+ "chunk": "new-tooling-and-accelerators",
+ "family": "Runtimes, tooling & serving",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)",
+   "does": "Run a vision-language model on your own machine, which needs a projector file (mmproj) plus runtime settings that decide how many tokens each image costs.",
+   "uses": [
+    "Screenshot and photo Q&A on a home GPU or Mac",
+    "OCR and document reading with a local VLM behind an OpenAI-style API",
+    "Phone or Raspberry Pi image description",
+    "Tuning image cost against context length and VRAM"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "In the llama.cpp family a vision model is two GGUF files, the language model and an mmproj projector, handled by the libmtmd sub-project, which the maintainers describe as under very heavy development. The per-image token cost is set with --image-min-tokens and --image-max-tokens, and for encoders with non-causal attention (Gemma 4) every image token has to fit in one physical micro-batch, so --ubatch-size and --batch-size must be raised to match or the server aborts. Other engines (mistral.rs, MLX-VLM, vLLM, KoboldCpp, Ollama, MNN, LiteRT-LM) expose the same trade-off through their own knobs, usually a pixel or token cap. People mostly report trial and error: a cap that works for Qwen does not carry over to Gemma, and OCR needs a high cap while captioning does not. Open problems are VRAM peaks when the vision tower and the LLM are both resident, a 2 GB tensor-copy limit on very large images in the CUDA path, and weak documentation of the flags.",
+   "entries": [
+    {
+     "name": "llama.cpp multimodal (libmtmd, llama-server, llama-mtmd-cli)",
+     "org": "ggml-org / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "Loads a GGUF language model plus an mmproj projector and accepts image, audio and some video input through llama-server's OpenAI-style API or the mtmd CLI. -hf downloads the projector automatically; --mmproj supplies a custom one and --no-mmproj-offload keeps it off the GPU.",
+     "good_at": "Widest range of supported vision models (Gemma, Qwen-VL, SmolVLM, Pixtral, InternVL, MiniCPM-V and more), runs on almost any hardware, and gives direct control over per-image token budgets.",
+     "weak_at": "Flags are poorly documented; non-causal vision encoders crash if the image token count exceeds ubatch; very large images can hit a 2 GB tensor-copy limit on CUDA; audio input is described as highly experimental; breaking changes are expected.",
+     "people_say": "A Gemma 4 user got a GGML_ASSERT abort when raising the image cap until the ubatch was raised to match, and the same flag crash was reported as a bug that was closed as not planned. Another user who hit the 2 GB copy limit on a 4K image proposed streaming vision weights, but the maintainer declined because libmtmd must stay backend-agnostic (phones, ARM).",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.cpp",
+      "home": "https://github.com/ggml-org/llama.cpp/blob/master/docs/multimodal.md"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/llama.cpp/issues/21461",
+      "https://github.com/ggml-org/llama.cpp/issues/17801",
+      "https://github.com/ggml-org/llama.cpp/discussions/13759",
+      "https://dev.to/someoddcodeguy/a-quick-note-on-gemma-4-image-settings-in-llamacpp-39ng"
+     ]
+    },
+    {
+     "name": "Gemma 4 vision (E2B, E4B, 12B, 26B-A4B) with token budgets",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "E2B / E4B / 12B / 26B-A4B / 31B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "see model card (not verified in this pass)",
+     "released": "2026",
+     "status": "active",
+     "does": "A family of multimodal models whose visual token budget per image is selectable (70, 140, 280, 560 or 1120); E2B, E4B and 12B also take audio. Run in llama.cpp with a separate mmproj file.",
+     "good_at": "Low budgets suit captioning and video; 560 or 1120 suit OCR and document parsing. E4B at 4-bit is quoted at roughly 5.5 to 6 GB of total memory.",
+     "weak_at": "Budgets above 1120 are not supported; the large budgets need a matching ubatch and batch size in llama.cpp (2048 reported to work), or the runtime aborts.",
+     "people_say": "A community write-up says the Qwen 3.5 image settings did not transfer to Gemma 4 and the missing ubatch setting was the cause of the crash. Unsloth's guide recommends putting image content before text and using a high visual budget for OCR.",
+     "links": {
+      "home": "https://unsloth.ai/docs/models/gemma-4"
+     },
+     "community_links": [
+      "https://dev.to/someoddcodeguy/a-quick-note-on-gemma-4-image-settings-in-llamacpp-39ng",
+      "https://github.com/ggml-org/llama.cpp/issues/21461"
+     ]
+    },
+    {
+     "name": "llama-cpp-python",
+     "org": "community (abetlen)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "Python bindings and an OpenAI-compatible server for llama.cpp. Vision works through chat handlers (LLaVA, Moondream, MiniCPM-V 2.6, Qwen2.5-VL, Gemma 4) and a generic mtmd handler for projector GGUFs.",
+     "good_at": "Embedding a local VLM in Python code with JSON mode and function calling.",
+     "weak_at": "Each vision model needs its own handler or the generic mtmd one; it follows llama.cpp rather than leading it.",
+     "people_say": "No thread read in this pass; the README now lists Gemma 4, CUDA 13 and ROCm 7.2 wheels, which suggests it still tracks llama.cpp releases.",
+     "links": {
+      "repo": "https://github.com/abetlen/llama-cpp-python"
+     },
+     "community_links": []
+    },
+    {
+     "name": "KoboldCpp",
+     "org": "community (LostRuins)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2023",
+     "status": "active",
+     "does": "A single-executable llama.cpp fork with a bundled web UI; vision works by loading an MMProj file in the launcher or passing --mmproj.",
+     "good_at": "Zero-install use on Windows, Linux and Apple Silicon, with Termux and Raspberry Pi source builds.",
+     "weak_at": "Image token settings are not documented on the README page; you need the matching projector for the model.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/LostRuins/koboldcpp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Ollama",
+     "org": "Ollama",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "A local model runner with a CLI and REST API and a model library; vision models such as MiniCPM-V are pulled from its library and bundle their projector.",
+     "good_at": "Easiest one-command start; hides the mmproj file entirely.",
+     "weak_at": "Hides the image-token knobs, so budgeting is harder than in llama-server; the repo page did not describe its own vision engine.",
+     "people_say": "No thread read in this pass; MiniCPM-V's README lists Ollama as a supported deployment path.",
+     "links": {
+      "repo": "https://github.com/ollama/ollama"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mistral.rs",
+     "org": "community (EricLBuehler)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "A Rust inference engine with CLI, Python SDK and OpenAI-compatible server handling text, image, video and audio input, with in-situ quantization of Hugging Face weights and GGUF, GPTQ, AWQ, HQQ and FP8 support.",
+     "good_at": "Loading vision models straight from Hugging Face weights without a separate projector file, and Metal PagedAttention.",
+     "weak_at": "Large open-issue and open-PR backlog; smaller community than llama.cpp.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/EricLBuehler/mistral.rs"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MLX-VLM",
+     "org": "Neywa Labs / community (Blaizzy)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "Runs and fine-tunes vision-language, OCR and audio models on Apple Silicon with MLX, with an OpenAI-compatible server, continuous batching, prefix caching, KV-cache quantization and speculative decoding.",
+     "good_at": "Mac-native VLM and OCR models (Qwen, Gemma 4, PaliGemma, Molmo, DeepSeek-OCR, PaddleOCR-VL and others) with 4-bit conversion built in.",
+     "weak_at": "Mac-first; an optional CUDA backend exists but is newer. Memory budgeting is up to you.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/Blaizzy/mlx-vlm"
+     },
+     "community_links": []
+    },
+    {
+     "name": "vLLM multimodal inputs",
+     "org": "vLLM project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "A GPU serving engine that bounds image cost with --limit-mm-per-prompt (for example 2 images, or 0 to switch vision off) and prunes video tokens with --video-pruning-rate.",
+     "good_at": "Batched serving of VLMs to many clients on a single GPU.",
+     "weak_at": "The docs page read does not document a direct per-image token cap; max_model_len often has to be lowered to fit smaller GPUs.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "home": "https://docs.vllm.ai/en/latest/features/multimodal_inputs.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MNN and MNN Chat",
+     "org": "Alibaba",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "nvidia",
+      "apple",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "A lightweight inference engine behind the MNN Chat Android and iOS apps, which run local LLMs with text, image and audio input (Qwen3-VL listed), with backends for OpenCL, Vulkan, Metal, CUDA and several phone NPUs.",
+     "good_at": "Phone-first VLM and LLM use with a tiny runtime footprint.",
+     "weak_at": "Smaller English-language community; the repo page gives no token-budget guidance.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/alibaba/MNN"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MLC LLM",
+     "org": "MLC AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "A compiler-based deployment engine (MLCEngine) with an OpenAI-compatible API for iOS, Android, WebGPU, Vulkan, CUDA, ROCm and Metal.",
+     "good_at": "Running the same model in a browser tab, on a phone GPU and on a desktop.",
+     "weak_at": "The repo page does not mention vision-language support, so check per model; the compile step adds friction.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/mlc-ai/mlc-llm"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LiteRT-LM",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "npu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Google's on-device LLM framework with Python, Kotlin and C++ APIs, vision and audio input, tool calling, GPU and NPU acceleration and MTP speculative drafters; examples use Gemma 4 E4B and Gemma 3n E2B.",
+     "good_at": "Phones and Raspberry Pi-class devices with Gemma-family models.",
+     "weak_at": "Swift and JavaScript APIs are early preview; Python 3.10 support ends after 0.20.0.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/google-ai-edge/LiteRT-LM"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MiniCPM-V",
+     "org": "OpenBMB / ModelBest",
+     "kind": "neural-model",
+     "params": "1B and 35B-A3B (V 4.7); 9B (o 4.5)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A vision-language family designed for phones and edge chips, using 4x and 16x visual token compression so an image costs few tokens. Ships GGUF, int4, AWQ and GPTQ builds and llama.cpp and Ollama guides.",
+     "good_at": "Cheap per-image token cost, OCR variants (MiniCPM-OCR), and broad chip support including Rockchip.",
+     "weak_at": "The 35B-A3B variant will not fit 16 GB at usable quantization on most machines; the 1B variant is the practical small one.",
+     "people_say": "No thread read in this pass; the README states a phone decoding claim for the MoE variant that I could not verify.",
+     "links": {
+      "repo": "https://github.com/OpenBMB/MiniCPM-V"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PrismML Bonsai-demo vision setup",
+     "org": "PrismML",
+     "kind": "tool-app",
+     "params": "27B (per its guide)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "2026",
+     "status": "active",
+     "does": "A demo repo whose VISION.md documents a concrete budgeting policy: roughly one token per 32x32 patch up to about 4096, a default cap of 1024 on Metal, Vulkan and CPU, uncapped on CUDA and ROCm, and an option to keep the projector in system RAM.",
+     "good_at": "A worked example of capping image tokens per platform and of freeing about 0.9 GiB of VRAM by running the mmproj on the CPU.",
+     "weak_at": "A single vendor demo, not a general runtime; the 27B model it targets is outside the 16 GB scope unless quantized hard.",
+     "people_say": "The guide itself says OCR of small print and serial numbers degrades as the cap shrinks, and advises raising the cap or cropping to the region of interest.",
+     "links": {
+      "repo": "https://github.com/PrismML-Eng/Bonsai-demo"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "ggml-org/llama.cpp (tools/mtmd, issues tagged multimodal)",
+    "r/LocalLLaMA",
+    "Unsloth docs model pages",
+    "mistral.rs and MLX-VLM releases",
+    "OpenBMB and Google Gemma release notes"
+   ],
+   "gap": "No single, maintained reference that maps each model to its safe image-token range and the ubatch it needs; the knowledge lives in issues and blog posts. Projector memory (vision tower residency) is rarely reported in numbers."
+  },
+  {
+   "name": "Speculative-decoding drafter training toolkits (vLLM speculators, SpecForge, AngelSlim)",
+   "does": "Train a small draft model or extra heads for a target LLM so the serving engine can guess several tokens ahead and verify them, making generation faster without changing the output.",
+   "uses": [
+    "Training an EAGLE-3 or similar drafter for a fine-tuned or private model",
+    "Adding MTP or Medusa-style heads to a model",
+    "Producing drafters that load into vLLM, SGLang or llama.cpp"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Three toolkits dominate: vLLM Speculators (Apache-2.0, trains EAGLE-3, DFlash, DSpark, P-EAGLE and native MTP fine-tuning for vLLM), SGLang's SpecForge (MIT, EAGLE3 plus a fast-growing list of newer methods) and Tencent's AngelSlim with its AngelSpec trainer. The original research repos, EAGLE and Medusa, are still referenced but the maintainers of EAGLE point users to SpecForge. On the consuming side llama.cpp now loads draft-eagle3, DFlash-family and MTP drafters alongside plain draft models and n-gram drafting. Training usually assumes several data-center GPUs and targets large models; tiny-GPU recipes are thin. Issue trackers show recurring problems with data pipelines, chat templates on new models and a gap between acceptance rates seen in training and in serving.",
+   "entries": [
+    {
+     "name": "vLLM Speculators",
+     "org": "vLLM project",
+     "kind": "library",
+     "params": "n/a (drafters are small)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Library for training speculative-decoding draft models and exporting them to vLLM. Supports EAGLE-3, DFlash, DSpark, P-EAGLE and fine-tuning native MTP heads, for dense, MoE and vision-language targets.",
+     "good_at": "Clean path from training to vllm serve; covers many drafter designs in one library.",
+     "weak_at": "Hardware needs are not stated and benchmarks cited are on Hopper GPUs; no tagged release shown on the repo page; fast churn.",
+     "people_say": "The tracker shows a DFlash drafter with full-attention layers being served with causal attention in vLLM (lowering acceptance), a default draft config that builds a full-MHA draft for MLA models, and a data command that exits 0 when every request fails. Titles only; bodies not read.",
+     "links": {
+      "repo": "https://github.com/vllm-project/speculators",
+      "home": "https://docs.vllm.ai/projects/speculators"
+     },
+     "community_links": [
+      "https://github.com/vllm-project/speculators/issues/1232",
+      "https://github.com/vllm-project/speculators/issues/1175",
+      "https://github.com/vllm-project/speculators/issues/1372"
+     ]
+    },
+    {
+     "name": "SpecForge",
+     "org": "SGLang project",
+     "kind": "library",
+     "params": "n/a (drafters are small)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "Framework to train speculative-decoding drafters and port them to SGLang. Lists EAGLE3, P-EAGLE, DFlash, DFlash2, DSpark and others, with data, tensor and sequence parallel topologies and published drafter bundles (SpecBundle).",
+     "good_at": "Out-of-the-box EAGLE-3 training with pre-built example configs for Qwen3 4B to 30B-A3B, and a steady stream of newer methods.",
+     "weak_at": "Hardware needs are not stated; the repo asks for MoE drafter support and better docs; chat templates and loss masks on newest model families have been reported wrong.",
+     "people_say": "Open issues describe a gap between acceptance rates measured in training and at inference, difficulty reproducing a Qwen 3.6 DFlash run, and a chat template not applied correctly to recent models. Titles only; bodies not read.",
+     "links": {
+      "repo": "https://github.com/sgl-project/SpecForge"
+     },
+     "community_links": [
+      "https://github.com/sgl-project/SpecForge/issues/560",
+      "https://github.com/sgl-project/SpecForge/issues/533",
+      "https://github.com/sgl-project/SpecForge/issues/551"
+     ]
+    },
+    {
+     "name": "AngelSlim / AngelSpec",
+     "org": "Tencent",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "custom 'License for AngelSlim' (not a standard licence; read the LICENSE file)",
+     "released": "2025",
+     "status": "active",
+     "does": "A model-compression toolkit that bundles quantization (FP8, INT4 GPTQ/AWQ, NVFP4, ternary methods) with AngelSpec, a torch-native trainer for draft models covering EAGLE3, MTP plus TTT and the DFly variants, for LLMs, VLMs and audio models.",
+     "good_at": "One toolkit for both quantizing a model and training its drafter; supports Hunyuan, Qwen3, DeepSeek and Kimi targets.",
+     "weak_at": "The quickstart assumes 8 GPUs (4 inference, 4 training) with the vLLM backend and mooncake-transfer-engine; the licence is non-standard.",
+     "people_say": "No thread read in this pass; the project reports very frequent releases through late November 2026.",
+     "links": {
+      "repo": "https://github.com/Tencent/AngelSlim"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EAGLE (EAGLE-1, 2 and 3 reference code)",
+     "org": "SafeAILab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "maintained",
+     "does": "Official research implementation of EAGLE speculative decoding; EAGLE-3 fuses low, mid and high level features and training is run with DeepSpeed.",
+     "good_at": "The reference for what EAGLE checkpoints should look like; merged into vLLM, SGLang and TensorRT-LLM.",
+     "weak_at": "Training instructions in the README are thin, and the maintainers themselves recommend SpecForge for EAGLE-3 training.",
+     "people_say": "The README itself says its code recognizes only official EAGLE-3 checkpoints and points to SpecForge for out-of-the-box training.",
+     "links": {
+      "repo": "https://github.com/SafeAILab/EAGLE"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Medusa",
+     "org": "FasterDecoding (Princeton, Together and others)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "stale",
+     "does": "Adds extra decoding heads to a model to predict several future tokens, verified with tree attention; Medusa-1 freezes the base model, Medusa-2 trains the whole model.",
+     "good_at": "Simple idea, trains only small heads, self-distillation works without the original data.",
+     "weak_at": "Inference supports single GPU, batch size 1 only; the latest news item on the page is from January 2024.",
+     "people_say": "No thread read in this pass; EAGLE-style drafters have largely replaced it in new work.",
+     "links": {
+      "repo": "https://github.com/FasterDecoding/Medusa"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NVIDIA Model Optimizer (ModelOpt)",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Library for quantization, pruning, distillation and speculative decoding (draft modules trained with Hugging Face or Megatron-LM), exporting to TensorRT-LLM, vLLM and SGLang.",
+     "good_at": "Production NVIDIA path; recent blogs cover training standalone drafters for Qwen models.",
+     "weak_at": "Tied to NVIDIA tooling; the repo page does not list specific draft methods.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/NVIDIA/Model-Optimizer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "llama.cpp speculative decoding (drafter consumer)",
+     "org": "ggml-org / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "Loads drafters with --spec-type: a plain small draft model, draft-eagle3, DFlash-family heads, MTP heads, or draftless n-gram methods. EAGLE-3 and DFlash checkpoints must be converted against the target model directory.",
+     "good_at": "Lets drafters trained with the toolkits above run on consumer hardware; n-gram modes need no extra model.",
+     "weak_at": "A mismatched spec type silently disables drafting; draft-dspark currently supports only Qwen3 backbones.",
+     "people_say": "No thread read in this pass; the docs page is the source for flags.",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.cpp",
+      "home": "https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "vllm-project/speculators",
+    "sgl-project/SpecForge (SpecBundle)",
+    "Tencent/AngelSlim",
+    "SafeAILab/EAGLE",
+    "llama.cpp docs/speculative.md",
+    "NVIDIA Model Optimizer blog"
+   ],
+   "gap": "Almost no worked recipe for training a drafter on one 16 GB GPU; the toolkits assume multi-GPU nodes and the quantized small-model case is undocumented."
+  },
+  {
+   "name": "Generative-model LoRA trainers for image, video and music (ai-toolkit, musubi-tuner, diffusion-pipe, stable-audio-tools)",
+   "does": "Fine-tune a small adapter (LoRA) on a few images, clips or songs so an open image, video or music model learns a style, character or voice.",
+   "uses": [
+    "Style or character LoRAs for FLUX, Qwen-Image, Z-Image and SDXL",
+    "Video LoRAs for Wan, HunyuanVideo, LTX and FramePack",
+    "Music LoRAs for ACE-Step",
+    "Fine-tuning Stable Audio Open on a private sound library"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "A handful of community trainers carry the field: ostris ai-toolkit (web UI, widest model list), kohya's musubi-tuner (video and newer image models, stated 12 GB for images and 24 GB for video) and sd-scripts (SD, SDXL, FLUX, Lumina), tdrussell's diffusion-pipe (pipeline-parallel for models too big for one card), OneTrainer, SimpleTuner and Hugging Face finetrainers. Block swapping, FP8 or int8 quantization and cached latents are what make 12 to 24 GB cards workable. Audio is thinner: stable-audio-tools is the Stability reference but shows signs of age, while ACE-Step 1.5 and DiffSynth-Studio ship their own LoRA paths for music. Common complaints are RAM spikes while caching text embeddings, installs breaking on new Python versions, and new model support arriving before it is stable.",
+   "entries": [
+    {
+     "name": "ai-toolkit",
+     "org": "Ostris",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "LoRA and fine-tune trainer for a very wide model list (FLUX, Qwen-Image, SDXL, Z-Image, Chroma, Wan, LTX, ACE-Step, YuE2) with a web UI at port 8675 and CLI configs.",
+     "good_at": "One tool for image, edit, video and audio models with a job-monitoring UI; adds new models quickly.",
+     "weak_at": "No VRAM figures in the README (the example config is named for 24 GB); pinned requirements have failed on Python 3.13; some model and optimizer paths are rough.",
+     "people_say": "Open issues include an out-of-memory and RAM spike while caching text embeddings for Wan 2.1 14B on a 16 GB GPU, a clean install failing on newer Python, and the web UI rejecting SD 1.5.",
+     "links": {
+      "repo": "https://github.com/ostris/ai-toolkit"
+     },
+     "community_links": [
+      "https://github.com/ostris/ai-toolkit/issues/1106",
+      "https://github.com/ostris/ai-toolkit/issues/1087",
+      "https://github.com/ostris/ai-toolkit/issues/1092"
+     ]
+    },
+    {
+     "name": "musubi-tuner",
+     "org": "community (kohya-ss)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (code under hunyuan_model follows upstream licences)",
+     "released": "2025",
+     "status": "active",
+     "does": "LoRA training for HunyuanVideo, Wan 2.1/2.2, FramePack, FLUX.1 Kontext and FLUX.2, Qwen-Image, Z-Image and more, with block swapping and FP8 options.",
+     "good_at": "Low-VRAM video LoRA training: 12 GB+ suggested for images (960x544 or lower with --blocks_to_swap) and 24 GB+ for video, with 64 GB of main memory recommended.",
+     "weak_at": "Described as experimental and not for production; APIs may change; cached text-encoder outputs sometimes need re-caching after dependency bumps; multi-GPU docs are still to come.",
+     "people_say": "Discussions cover learning-rate and flow-shift settings, validation loss and a block-swap guide for 20 GB and 48 GB cards; users also report errors caching text-encoder outputs in the new GUI (titles only, bodies not read).",
+     "links": {
+      "repo": "https://github.com/kohya-ss/musubi-tuner"
+     },
+     "community_links": [
+      "https://github.com/kohya-ss/musubi-tuner/discussions/1061",
+      "https://github.com/kohya-ss/musubi-tuner/discussions/282",
+      "https://github.com/kohya-ss/musubi-tuner/discussions/819"
+     ]
+    },
+    {
+     "name": "diffusion-pipe",
+     "org": "community (tdrussell)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2024",
+     "status": "active",
+     "does": "DeepSpeed-based trainer with pipeline parallelism so models too big for one GPU can be split across several; supports SDXL, Flux, LTX, HunyuanVideo, Wan 2.1/2.2, Cosmos, Qwen-Image, Z-Image and others.",
+     "good_at": "Multi-GPU and mixed data plus pipeline parallel runs; a wan_14b_min_vram example turns on block swapping, 8-bit AdamW and unsloth activation checkpointing.",
+     "weak_at": "Native Windows is poorly supported (WSL 2 recommended); text-encoder LoRA is not supported; RTX 4000-series needs NCCL P2P disabled.",
+     "people_say": "No thread read in this pass; the README itself warns that native Windows training is difficult or impossible.",
+     "links": {
+      "repo": "https://github.com/tdrussell/diffusion-pipe"
+     },
+     "community_links": []
+    },
+    {
+     "name": "stable-audio-tools",
+     "org": "Stability AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Training and inference code for conditional audio generation: autoencoders, diffusion models, inpainting and language-model types, with JSON configs, a Gradio demo and fine-tuning from unwrapped checkpoints such as stable-audio-open-1.0.",
+     "good_at": "The reference path for fine-tuning Stable Audio Open on your own audio folders or WebDataset archives.",
+     "weak_at": "No minimum VRAM stated; logging expects a Weights and Biases account; install trouble on newer GPUs and Apple Silicon.",
+     "people_say": "Issues include a fine-tuned model producing odd noises, a Python packaging error on install, and questions about installing for Nvidia 50-series GPUs (titles only).",
+     "links": {
+      "repo": "https://github.com/Stability-AI/stable-audio-tools"
+     },
+     "community_links": [
+      "https://github.com/Stability-AI/stable-audio-tools/issues/247",
+      "https://github.com/Stability-AI/stable-audio-tools/issues/185",
+      "https://github.com/Stability-AI/stable-audio-tools/issues/208"
+     ]
+    },
+    {
+     "name": "sd-scripts",
+     "org": "community (kohya-ss)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 6.5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "active",
+     "does": "The long-running kohya trainer for LoRA, fine-tuning and textual inversion on SD 1.x/2.x, SDXL, SD3.5, FLUX.1, Lumina, HunyuanImage-2.1, Anima and MOSS-Image, plus LoRA merging and tagging utilities.",
+     "good_at": "Detailed low-VRAM knobs; the changelog quotes about 6.5 GB to 19.9 GB for Anima LoRA depending on gradient-checkpointing skips.",
+     "weak_at": "Large open-issue backlog; command-line heavy; no video models (those live in musubi-tuner).",
+     "people_say": "No thread read in this pass; many GUIs (kohya_ss and others) wrap it.",
+     "links": {
+      "repo": "https://github.com/kohya-ss/sd-scripts"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OneTrainer",
+     "org": "community (Nerogar)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "GUI and CLI trainer for full fine-tune, LoRA and embeddings on Flux, Qwen Image, Z-Image, Chroma, SD 1.5 to 3.5, SDXL, PixArt, Sana and HunyuanVideo.",
+     "good_at": "A single desktop app covering many image models.",
+     "weak_at": "The README gives no VRAM figures; AGPL licence matters if you build services on it.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/Nerogar/OneTrainer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SimpleTuner",
+     "org": "community (bghira)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "AGPL-3.0 (model licences vary; some non-commercial)",
+     "released": "2023",
+     "status": "active",
+     "does": "Fine-tuning kit for image, video and audio diffusion models (LTX Video, Wan, Hunyuan Video, Sana Video, ACE-Step, Flux, Qwen Image and about 40 more) with a web UI, LoRA, LyCORIS and DeepSpeed or FSDP2.",
+     "good_at": "States VRAM tiers: under 2B models need 12 GB+, 2B to 8B LoRA 16 GB+, 12B+ LoRA 24 GB+; also verified on AMD 7900 XTX and Apple M3 Max.",
+     "weak_at": "Several supported models carry non-commercial or conditional licences.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/bghira/SimpleTuner"
+     },
+     "community_links": []
+    },
+    {
+     "name": "finetrainers",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "maintained",
+     "does": "Memory-optimized diffusion trainer built on diffusers; supports LTX-Video, HunyuanVideo, CogVideoX, Wan, CogView4 and Flux.",
+     "good_at": "Published minimum figures: LTX-Video LoRA at about 5 GB and CogVideoX-5b at about 18 GB (v0.0.1 branch, FP8 weights, 49x512x768, rank 128).",
+     "weak_at": "Described as work in progress; main is unstable, so use release tags; Wan figures were still TODO.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/huggingface/finetrainers"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DiffSynth-Studio",
+     "org": "ModelScope",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "A diffusion engine with inference and training for FLUX, Qwen-Image, Z-Image, Wan, LTX-2, ACE-Step and YuE2, with disk, CPU and VRAM offload scheduling plus NF4 and INT8 quantization.",
+     "good_at": "Running and training big models on consumer cards through layer-level offload; covers music models as well as image and video.",
+     "weak_at": "Very large issue backlog; documentation is spread over many model pages.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/modelscope/DiffSynth-Studio"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ACE-Step 1.5 (music model with LoRA training)",
+     "org": "ACE-Step",
+     "kind": "neural-model",
+     "params": "2B turbo DiT to 4B XL DiT",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-04",
+     "status": "active",
+     "does": "A local text-to-music model with covers, repainting and stem separation, and a Gradio one-click annotate-and-train LoRA flow; the README cites 8 songs in about an hour on a 3090 with 12 GB of VRAM.",
+     "good_at": "Runs under 4 GB with offload and quantization; trainable by hobbyists on a single card.",
+     "weak_at": "XL (4B) models want at least 12 GB with offload and quantization, or 20 GB without.",
+     "people_say": "Praised as easy to run locally because it has only about 1.5B parameters. One user found the repaint feature hard to control, while another recommends separating tags from lyrics in the prompt. A pull request reports the 5Hz language-model stage was too heavy for an older Quadro P1000 and was offloaded to an external model.",
+     "links": {
+      "repo": "https://github.com/ace-step/ACE-Step-1.5"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50641138",
+      "https://news.ycombinator.com/item?id=47051106",
+      "https://news.ycombinator.com/item?id=46948484",
+      "https://github.com/ACE-Music/ACE-Step-1.5/pull/808"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LTX-Video-Trainer",
+     "org": "Lightricks / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "superseded",
+     "does": "Community trainer for LoRA, full fine-tune and IC-LoRA control adapters (depth, pose, canny) on LTX-Video; the README now directs users to a separate LTX-2 trainer.",
+     "good_at": "Control-adapter LoRAs for LTX video.",
+     "weak_at": "VRAM not stated on the page; superseded by the LTX-2 trainer for new work.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/Lightricks/LTX-Video-Trainer"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "ostris/ai-toolkit",
+    "kohya-ss/musubi-tuner discussions",
+    "tdrussell/diffusion-pipe",
+    "ModelScope DiffSynth-Studio",
+    "r/StableDiffusion",
+    "r/comfyui"
+   ],
+   "gap": "Honest per-model VRAM tables are rare; most trainers say 'enough VRAM' or give figures only in changelogs. Open music and sound LoRA tooling is thin compared with image and video."
+  },
+  {
+   "name": "Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)",
+   "does": "Hardware and toolchains that run a quantized neural network on a small chip (Edge TPU, Hailo, Rockchip NPU, Arm Ethos-U, camera-sensor AI, Intel and AMD laptop NPUs) and decide which models and operators actually work.",
+   "uses": [
+    "Camera object detection in Frigate or Home Assistant",
+    "Raspberry Pi 5 AI HAT and AI Camera projects",
+    "Small LLMs and VLMs on Rockchip boards",
+    "Microcontroller-class inference with Ethos-U",
+    "Choosing an accelerator before buying"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The Google Coral Edge TPU, once the default, now has archived repositories (pycoral July 2025, libedgetpu October 2025, the legacy edgetpu repo April 2026), install pain on new Python versions, and Frigate no longer recommends it for new installs; Google's Coral page now pitches a RISC-V based open platform instead. Hailo is the current default for Raspberry Pi 5 (Hailo-8L and Hailo-8 on AI HAT+, Hailo-10H on AI HAT+ 2 for LLM and VLM), with an open runtime but a Dataflow Compiler you must request. Rockchip RK3588 boards have two paths: the vendor RKNN toolkits (with a busy issue tracker of converter crashes and op gaps) and the new open Mesa Teflon plus kernel Rocket driver, which today supports only a few INT8 vision models. Intel and AMD laptop NPUs have in-kernel drivers (ivpu, amdxdna) and Frigate integrations, and Google's LiteRT is replacing TensorFlow Lite as the common runtime. The recurring pain is operator coverage and quantization accuracy, not raw speed.",
+   "entries": [
+    {
+     "name": "Google Coral Edge TPU (USB, M.2, PCIe) with pycoral and libedgetpu",
+     "org": "Google",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu",
+      "mcu"
+     ],
+     "licence": "Apache-2.0 for the software repos (hardware is a product)",
+     "released": "2019",
+     "status": "stale",
+     "does": "Edge TPU accelerators that run int8 TensorFlow Lite models compiled for the Edge TPU, driven through pycoral and libedgetpu.",
+     "good_at": "Low-power, cheap object detection with small MobileNet-class models; one device can serve many cameras with a default model.",
+     "weak_at": "Repos are archived and read-only; the Python and TensorFlow versions are old and installs fail on new systems; only operators supported by the compiler run on the chip.",
+     "people_say": "Frigate states the Coral is no longer recommended for new installations but will be supported as long as practicable. The pycoral tracker's most discussed issue (91 comments) asks for updated Python and TensorFlow support, and recent issues are install failures.",
+     "links": {
+      "repo": "https://github.com/google-coral/pycoral",
+      "home": "https://developers.google.com/coral"
+     },
+     "community_links": [
+      "https://github.com/google-coral/pycoral/issues/137",
+      "https://github.com/google-coral/pycoral/issues/155",
+      "https://github.com/google-coral/pycoral/issues/156",
+      "https://docs.frigate.video/frigate/hardware"
+     ]
+    },
+    {
+     "name": "Coral platform (RISC-V NPU, LiteRT/PyTorch/JAX via MLIR)",
+     "org": "Google",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "unknown (page names an open-source RISC-V based architecture)",
+     "released": "2026",
+     "status": "active",
+     "does": "Google's re-launched Coral as a full-stack edge AI platform with MLIR-based compiler toolchains and simulators for PyTorch, JAX and LiteRT models, reference designs and a 'Coralboard'.",
+     "good_at": "Positioned as an open hardware and compiler stack for custom low-power silicon.",
+     "weak_at": "The landing page gives no availability, supported operators or support timeline.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "home": "https://developers.google.com/coral"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hailo-8 and Hailo-8L (Raspberry Pi AI HAT+, M.2)",
+     "org": "Hailo",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "hardware product; software split (see HailoRT, Model Zoo entries)",
+     "released": "2023",
+     "status": "active",
+     "does": "Int8 vision accelerators (13 TOPS Hailo-8L, 26 TOPS Hailo-8) sold as Raspberry Pi 5 AI HAT+ boards and M.2 cards, using the host's RAM on the Pi.",
+     "good_at": "Detection, pose and segmentation on a Pi 5 or x86 box; Frigate defaults to YOLOv6n and quotes about 7 ms (8) and 11 ms (8L) for it.",
+     "weak_at": "No LLM or VLM support (that needs the Hailo-10H); you need supported models or Hailo's compiler for custom ones; needs cooling for sustained load.",
+     "people_say": "Raspberry Pi's docs and Frigate present it as the current recommended accelerator for Pi-class and small servers; no independent forum thread read in this pass.",
+     "links": {
+      "home": "https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html"
+     },
+     "community_links": [
+      "https://docs.frigate.video/frigate/hardware",
+      "https://docs.frigate.video/configuration/object_detectors"
+     ]
+    },
+    {
+     "name": "Hailo-10H (Raspberry Pi AI HAT+ 2)",
+     "org": "Hailo",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "hardware product; Hailo-apps GenAI examples are MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "A 40 TOPS accelerator with 8 GB of onboard memory that supports LLM, VLM and speech workloads, with example apps in hailo-apps.",
+     "good_at": "The Hailo option for small generative models on a Pi 5.",
+     "weak_at": "Smaller model and example set than GPU runtimes; compile-side tooling is vendor-gated.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/hailo-ai/hailo-apps",
+      "home": "https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HailoRT and PCIe driver",
+     "org": "Hailo",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu",
+      "cpu"
+     ],
+     "licence": "MIT (libhailort, pyhailort, CLI); LGPL-2.1-or-later (GStreamer plugin); GPL-2.0 (PCIe driver)",
+     "released": "2022",
+     "status": "active",
+     "does": "Open runtime with C++, Python, CLI and GStreamer element for running compiled HEF models on Hailo devices, plus the kernel PCIe driver.",
+     "good_at": "Open runtime and driver on Linux and Windows, x86 and ARM.",
+     "weak_at": "Master supports only Hailo-10 and Hailo-15; Hailo-8 families need the hailo8 branch.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/hailo-ai/hailort",
+      "home": "https://github.com/hailo-ai/hailort-drivers"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hailo Model Zoo",
+     "org": "Hailo",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "active",
+     "does": "Pre-trained models and pre-compiled HEF binaries for Hailo chips, with tools to evaluate, quantize and retrain; latest additions cover tracking, audio classification, sentence embeddings, OCR, depth, super-resolution, YOLOv11-seg, YOLO26 and YOLO-World.",
+     "good_at": "Ready HEFs for common vision tasks, so no compile step is needed.",
+     "weak_at": "Compiling your own model needs the Dataflow Compiler, whose terms are not stated on the repo and which non-customers are told to request from Hailo; issue reporting on the repo is disabled in favour of the Hailo forum.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/hailo-ai/hailo_model_zoo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "hailo-apps and hailo-rpi5-examples",
+     "org": "Hailo",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "hailo-apps provides 30+ ready apps (GenAI on Hailo-10H, GStreamer pipelines, standalone HailoRT examples); the older hailo-rpi5-examples repo is marked outdated in favour of it.",
+     "good_at": "Copy-paste detection, pose, segmentation and depth pipelines for Pi 5 and Ubuntu.",
+     "weak_at": "Older repo is outdated; AI-assisted app building is labelled beta.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/hailo-ai/hailo-apps"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Rockchip RKNN-Toolkit2 (RK3588, RK3576, RK3566 and others)",
+     "org": "Rockchip (airockchip)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "not named on the repo page; check the LICENSE file",
+     "released": "2022",
+     "status": "active",
+     "does": "PC-side converter and board runtime for deploying ONNX and other models to Rockchip NPUs, current release v2.5.0.",
+     "good_at": "Broad Rockchip chip range (RK3588 down to RV1103) and a large model zoo.",
+     "weak_at": "Converter crashes and unsupported operators are common; 2.5.0 regressions reported; Ubuntu 26.04 shipped a libfmt that breaks librknnrt.so.",
+     "people_say": "The tracker (476 open issues) shows segfaults in rknn.build(), wrong FP16 results from Resize on RV1126B, a 25 percent slowdown after upgrading from 2.3.2 and an RKLLM 1.3.0 incompatibility with the mainline rocket DRM driver (titles only).",
+     "links": {
+      "repo": "https://github.com/airockchip/rknn-toolkit2"
+     },
+     "community_links": [
+      "https://github.com/airockchip/rknn-toolkit2/issues/567",
+      "https://github.com/airockchip/rknn-toolkit2/issues/588",
+      "https://github.com/airockchip/rknn-toolkit2/issues/570"
+     ]
+    },
+    {
+     "name": "RKLLM (rknn-llm) and ezrknn-llm",
+     "org": "Rockchip; community fork by Pelochus",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "not named on the repo page; check the LICENSE file",
+     "released": "2024",
+     "status": "active",
+     "does": "Convert and run LLMs and VLMs on RK3588, RK3576, RK3562 and RV1126B NPUs: Qwen 2 to 3.5, Llama, Phi, Gemma 2 to 4, MiniCPM, InternVL, Qwen-VL, DeepSeekOCR, mostly as w8a8 files. The fork adds an install script and Docker converter image for Orange Pi 5 and Rock 5 users.",
+     "good_at": "The only route to LLM inference on the Rockchip NPU today.",
+     "weak_at": "Conversion happens on a PC; the fork links a Reddit post for models that output garbage; open issue count is high (279).",
+     "people_say": "The community fork exists because the vendor docs were hard to follow on SBCs, and it links a troubleshooting post for garbage output.",
+     "links": {
+      "repo": "https://github.com/airockchip/rknn-llm"
+     },
+     "community_links": [
+      "https://github.com/Pelochus/ezrknn-llm"
+     ]
+    },
+    {
+     "name": "RKNN Model Zoo",
+     "org": "Rockchip",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "active",
+     "does": "Deployment examples for YOLO v5 to v11 and v26, YOLO-World, MobileSAM, CLIP, PP-OCR, RetinaFace, Whisper, wav2vec2, Zipformer, YAMNet and MMS-TTS on supported Rockchip chips.",
+     "good_at": "Tested example code, FP16 or INT8 per model.",
+     "weak_at": "Not every model runs on every chip.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/airockchip/rknn_model_zoo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mesa Teflon with Rocket and Etnaviv NPU drivers",
+     "org": "Mesa / Linux kernel community (Collabora and others)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "MIT (Mesa userspace); GPL-2.0 (kernel drivers)",
+     "released": "2024",
+     "status": "active",
+     "does": "An open TensorFlow Lite delegate (Teflon) driving the Vivante NPUs in A311D and i.MX8M Plus and the RK3588 NPU through the upstream kernel Rocket accel driver, with no vendor binaries.",
+     "good_at": "Fully open stack on mainline kernels (6.7+ for Etnaviv, 6.8+ for i.MX8M Plus).",
+     "weak_at": "Only three UINT8 vision models (MobileNet V1, V2, SSDLite MobileDet) are listed as fully supported; no LLM support; the Rocket driver supports RK3588 only.",
+     "people_say": "A Rockchip issue reports vendor RKLLM 1.3.0 not working with the mainline rocket DRM driver, so the vendor and open stacks are not yet interchangeable.",
+     "links": {
+      "home": "https://docs.mesa3d.org/teflon.html"
+     },
+     "community_links": [
+      "https://github.com/airockchip/rknn-toolkit2/issues/570",
+      "https://docs.kernel.org/accel/rocket/index.html"
+     ]
+    },
+    {
+     "name": "Arm Ethos-U Vela compiler",
+     "org": "Arm",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "mcu",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "active",
+     "does": "Compiles TOSA or TensorFlow Lite/LiteRT networks into command streams for Ethos-U55, U65 and U85 microcontroller-class NPUs; version 5.3.0 appeared on 2026-11-30.",
+     "good_at": "The standard open path to Ethos-U microNPUs.",
+     "weak_at": "Only quantized networks in supported formats; microcontroller-sized models only.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "home": "https://pypi.org/project/ethos-u-vela/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Raspberry Pi AI Camera (Sony IMX500) and imx500-models",
+     "org": "Raspberry Pi and Sony",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu",
+      "phone"
+     ],
+     "licence": "per-model: Apache-2.0, BSD-3-Clause, MIT, AGPL-3.0 (YOLO), Apple Sample Code (MobileViT)",
+     "released": "2024",
+     "status": "active",
+     "does": "A 12.3 MP camera whose sensor runs a neural network on-chip. A model zoo ships ready .rpk files (EfficientNet, MobileNetV2, YOLO11n, YOLOv8n, NanoDet, DeepLabv3Plus, HigherHRNet) used through picamera2 and rpicam-apps.",
+     "good_at": "Inference at the sensor with no host accelerator; some models run post-processing on the camera.",
+     "weak_at": "Models must be quantized and packaged through Sony's converter; the docs do not state memory or operator limits; some models need host post-processing; first firmware load can take minutes.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/raspberrypi/imx500-models",
+      "home": "https://www.raspberrypi.com/documentation/accessories/ai-camera.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sony Model Compression Toolkit (MCT) and Edge-MDT",
+     "org": "Sony",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "active",
+     "does": "Quantization and compression for PyTorch and Keras models (post-training, gradient-based, QAT, pruning), tested against the IMX500 converter versions and used as the first step of the IMX500 flow.",
+     "good_at": "The open front end for getting a model onto the IMX500.",
+     "weak_at": "Some converter and target-profile version combinations are not supported; the repo page does not explain IMX500 targeting beyond a test matrix.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/sony/model_optimization"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AMD XDNA (amdxdna) Ryzen AI NPU driver",
+     "org": "AMD",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "kernel GPL; firmware under LICENSE.amdnpu (terms not shown)",
+     "released": "2024",
+     "status": "active",
+     "does": "Linux driver and XRT shim for AMD Ryzen AI NPUs; the driver is in-tree from kernel 6.14 and the repo packages it for DKMS on kernel 6.10+.",
+     "good_at": "Mainline presence on Ubuntu, Arch and Fedora; Frigate has a community XDNA2 sidecar.",
+     "weak_at": "Distro in-tree versions may lack ioctls the current shim needs; Frigate qualifies only Ryzen AI Max 300 (XDNA2), not XDNA1.",
+     "people_say": "Frigate's detector docs list AMD XDNA2 as community supported and run it as a separate sidecar over ZMQ.",
+     "links": {
+      "repo": "https://github.com/amd/xdna-driver"
+     },
+     "community_links": [
+      "https://docs.frigate.video/configuration/object_detectors"
+     ]
+    },
+    {
+     "name": "Intel NPU driver for Linux",
+     "org": "Intel",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "Driver stack for the NPU in Core Ultra processors (kernel driver still named VPU), used with OpenVINO.",
+     "good_at": "NPU access on laptops and mini PCs through OpenVINO; Frigate supports it.",
+     "weak_at": "Frigate notes NPUs do not work under Home Assistant OS and firmware comes from the host.",
+     "people_say": "Frigate documents OpenVINO on Intel iGPU, Arc and NPU as a supported detector path.",
+     "links": {
+      "repo": "https://github.com/intel/linux-npu-driver"
+     },
+     "community_links": [
+      "https://docs.frigate.video/configuration/object_detectors"
+     ]
+    },
+    {
+     "name": "ANEMLL (Apple Neural Engine LLM)",
+     "org": "community",
+     "kind": "library",
+     "params": "0.27B to 8B models",
+     "footprint_gb": 16,
+     "runs_on": [
+      "apple",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "Converts Hugging Face models to Core ML for the Apple Neural Engine, with Python and Swift inference and sample iOS and macOS apps; stable models include Llama 3.1/3.2, Qwen 2.5/3, DeepSeek-R1 8B distill and Gemma 3 up to 4B QAT.",
+     "good_at": "Running small LLMs on the ANE rather than the GPU.",
+     "weak_at": "README asks 16 GB or more RAM (32 GB for 8B), macOS Sequoia, Python 3.9 to 3.11; beta.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/Anemll/Anemll"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LiteRT (TensorFlow Lite successor)",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "npu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "On-device runtime that continues TensorFlow Lite (now in maintenance mode) with GPU acceleration through ML Drift and NPU delegates on Qualcomm, MediaTek, Google Tensor and, on desktop, Broadcom and Intel.",
+     "good_at": "A common runtime target across phone and edge vendors; Raspberry Pi and Intel NPU (via OpenVINO) guides were published in 2026.",
+     "weak_at": "Apple Neural Engine support is listed as coming soon; Linux and Windows NPU support is limited.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/google-ai-edge/LiteRT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qualcomm AI Hub Models",
+     "org": "Qualcomm",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2023",
+     "status": "active",
+     "does": "About 300 models optimized for Snapdragon devices (vision, audio, generative and multimodal) with export through Qualcomm AI Engine Direct, LiteRT and ONNX.",
+     "good_at": "Ready-made phone and Snapdragon X deployments.",
+     "weak_at": "Tied to Qualcomm hardware and its toolchain.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/quic/ai-hub-models"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Axelera Metis and Voyager SDK",
+     "org": "Axelera AI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "Axelera End User Licence Agreement (proprietary, must be accepted)",
+     "released": "2024",
+     "status": "active",
+     "does": "SDK for Axelera Metis accelerators with a model zoo, pipeline builder and compiler; v1.9 is called production-ready while the compiler API and LLM inference are experimental.",
+     "good_at": "An alternative edge accelerator with a public SDK repo.",
+     "weak_at": "Proprietary licence; smaller community than Hailo or Coral.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/axelera-ai-hub/voyager-sdk"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Frigate hardware and detector docs",
+    "airockchip/rknn-toolkit2 and rknn-llm issues",
+    "Hailo community forum",
+    "Mesa teflon and Rocket driver (docs.kernel.org/accel)",
+    "Raspberry Pi AI HAT+ and AI Camera docs",
+    "google-ai-edge/LiteRT",
+    "r/RockchipNPU and r/selfhosted"
+   ],
+   "gap": "No open, vendor-neutral compatibility table of which models and operators run on which NPU. The open Mesa path covers only a few small vision models; there is no open compiler for Hailo-8 or Edge TPU."
+  },
+  {
+   "name": "Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)",
+   "does": "Web or desktop tools for humans to label images, video, audio, text and time series, often with a model proposing labels first (pre-labelling) and active-learning code picking what to label next.",
+   "uses": [
+    "Bounding boxes and masks for a custom detector",
+    "Speech and sound-event labelling for audio models",
+    "Text entity labelling and preference data",
+    "Finding mislabeled examples",
+    "Choosing the next samples to label with an uncertainty model"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Label Studio (Apache-2.0, all data types, ML backend SDK with SAM, GroundingDINO, YOLO and other examples) and CVAT (MIT core, strong video and image tooling, serverless auto-annotation via Nuclio) are the self-hosted workhorses. Desktop tools such as X-AnyLabeling and labelme bundle SAM-family and YOLO models for point-and-click masks. For audio, Whombat targets bioacoustics and Audino targets speech, but both show thin maintenance. Text work uses doccano and Argilla, though Argilla says no new features are planned. Active learning and label-error finding live in libraries such as modAL, small-text, Baal and cleanlab rather than inside the annotation tools. Paid features matter: newer SAM versions and agents in CVAT are in its paid editions, and Prodigy is paid local software.",
+   "entries": [
+    {
+     "name": "Label Studio",
+     "org": "HumanSignal",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0 (paid editions exist)",
+     "released": "2020",
+     "status": "active",
+     "does": "Multi-type labelling tool for audio, text, images, video, time series and HTML with configurable label layouts, a REST API and an ML backend interface for pre-labelling and active learning.",
+     "good_at": "Flexible config for almost any data type; easy Docker, pip or cloud install; pre-labelling with local models.",
+     "weak_at": "Performance on large media and exports; many open issues about import and export parsing.",
+     "people_say": "Open issues describe slow video seeking and out-of-memory on large local videos, exports that load full prediction rows into memory, and URL imports rejecting files with query strings (titles only).",
+     "links": {
+      "repo": "https://github.com/HumanSignal/label-studio"
+     },
+     "community_links": [
+      "https://github.com/HumanSignal/label-studio/issues/10084",
+      "https://github.com/HumanSignal/label-studio/issues/9996",
+      "https://github.com/HumanSignal/label-studio/issues/10052"
+     ]
+    },
+    {
+     "name": "Label Studio ML Backend (examples)",
+     "org": "HumanSignal",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "active",
+     "does": "An SDK that wraps model code in a web server for Label Studio, with examples for SAM, SAM 2, GroundingDINO, GroundingDINO plus SAM, Ultralytics YOLO, Hugging Face, spaCy, PaddleOCR, EasyOCR, Tesseract and NeMo ASR.",
+     "good_at": "Interactive segmentation and pre-annotation using local models.",
+     "weak_at": "SAM and GroundingDINO examples are interactive only, not bulk pre-annotation; Whisper is not among the examples.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/HumanSignal/label-studio-ml-backend"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CVAT Community",
+     "org": "CVAT.ai",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "MIT (some bundled serverless assets carry other licences, including non-commercial)",
+     "released": "2018",
+     "status": "active",
+     "does": "Self-hosted annotation for image, video, audio and 3D data with serverless auto-annotation models run through Nuclio (SAM, IOG, RetinaNet R101, YOLO v7, HRNet32).",
+     "good_at": "Video and image tasks, team workflows, Docker Compose install.",
+     "weak_at": "SAM 2, SAM 3 and AI agents are in paid plans, not Community; serverless setup needs nuctl; Safari is unsupported.",
+     "people_say": "Recent tracker items include a blank white canvas on HiDPI displays with large images, memory retained during mask extraction and users reporting no images displayed (titles only).",
+     "links": {
+      "repo": "https://github.com/cvat-ai/cvat"
+     },
+     "community_links": [
+      "https://github.com/cvat-ai/cvat/issues/11508",
+      "https://github.com/cvat-ai/cvat/issues/11485",
+      "https://github.com/cvat-ai/cvat/issues/11110"
+     ]
+    },
+    {
+     "name": "Whombat",
+     "org": "community (mbsantiago)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Web-based audio annotation tool aimed at bioacoustics and machine learning datasets, installable with pip or bundled executables.",
+     "good_at": "Spectrogram-based sound event annotation with datasets and annotation projects.",
+     "weak_at": "Bugs from 2024 and 2025 remain open: data-consistency problems, path changes and tag management.",
+     "people_say": "Issues are still being opened in 2026 (NumPy import error, accounts management), but the page does not show maintainer responses; a data-consistency bug and a long-running dataset-creation bug are open.",
+     "links": {
+      "repo": "https://github.com/mbsantiago/whombat"
+     },
+     "community_links": [
+      "https://github.com/mbsantiago/whombat/issues/100",
+      "https://github.com/mbsantiago/whombat/issues/78",
+      "https://github.com/mbsantiago/whombat/issues/48"
+     ]
+    },
+    {
+     "name": "Audino",
+     "org": "MIDAS, IIIT Delhi",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "CC BY-NC 4.0 per the LICENSE (README badge says MIT; verify)",
+     "released": "2019",
+     "status": "stale",
+     "does": "Open-source audio annotation and transcription tool for voice activity detection, diarization, speaker identification, speech recognition and emotion labelling, with multi-user projects and export.",
+     "good_at": "Speech-oriented labelling with user, project and job management.",
+     "weak_at": "Non-commercial licence conflict; most open issues are older than two years; MySQL and Docker setup problems.",
+     "people_say": "Open issues are mostly 2023 to 2024 setup and deployment failures (MySQL connection under Docker) with sparse maintainer replies; the newest is a January 2026 deprecation error.",
+     "links": {
+      "repo": "https://github.com/midas-research/audino"
+     },
+     "community_links": [
+      "https://github.com/midas-research/audino/issues/150",
+      "https://github.com/midas-research/audino/issues/113",
+      "https://github.com/midas-research/audino/issues/125"
+     ]
+    },
+    {
+     "name": "X-AnyLabeling",
+     "org": "community (CVHub520)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023",
+     "status": "active",
+     "does": "Desktop labelling app that bundles AI assistance: YOLO and RT-DETR detectors, SAM 1/2/3, MobileSAM and EdgeSAM, Grounding DINO, PP-OCR and VLMs, with COCO, VOC, YOLO and other export formats.",
+     "good_at": "Offline, cross-platform labelling with many local auto-label models and fresh model additions (SAM 3.1 video added in November 2026).",
+     "weak_at": "GPL licence; desktop-only, so less suited to large teams.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/CVHub520/X-AnyLabeling"
+     },
+     "community_links": []
+    },
+    {
+     "name": "labelme",
+     "org": "community (wkentaro)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2016",
+     "status": "maintained",
+     "does": "Qt desktop annotator for polygons, rectangles, circles, lines and points with VOC and COCO export and AI-assisted masks through SAM and EfficientSAM, plus YOLO-World and SAM3 text prompts.",
+     "good_at": "Simple local polygon labelling.",
+     "weak_at": "Version 7 moved to PySide6 and dropped Python 3.10 and 3.11 and the public import surface; the v6.3 line gets only critical fixes.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/wkentaro/labelme"
+     },
+     "community_links": []
+    },
+    {
+     "name": "doccano",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "maintained",
+     "does": "Text annotation for classification, sequence labelling and sequence-to-sequence tasks with collaboration and a REST API.",
+     "good_at": "Quick NER and text-classification labelling; pip or Docker.",
+     "weak_at": "Text only; the page shows no recent dated releases.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/doccano/doccano"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Argilla",
+     "org": "Argilla (Hugging Face Spaces compatible)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Collaboration tool for building datasets and collecting human feedback for NLP, LLM and multimodal projects, with a Python SDK, filters, AI feedback suggestions and semantic search.",
+     "good_at": "Preference and feedback data for LLM work.",
+     "weak_at": "The README says the original authors have moved on, no new features will be added, and the maintainers are looking for contributors.",
+     "people_say": "The maintainers' own notice is the main signal: bug fixes and patches only.",
+     "links": {
+      "repo": "https://github.com/argilla-io/argilla"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FiftyOne",
+     "org": "Voxel51",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "active",
+     "does": "Open-source dataset curation and model-analysis tool for computer vision, with an app to browse labels and embeddings, find annotation errors and edge cases, create labels natively or integrate external annotators.",
+     "good_at": "Looking at a dataset and model failures together; pip install.",
+     "weak_at": "Not primarily an annotation tool; the page did not describe specific active-learning features.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/voxel51/fiftyone"
+     },
+     "community_links": []
+    },
+    {
+     "name": "cleanlab",
+     "org": "Cleanlab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "active",
+     "does": "Finds likely label errors in any text, image, tabular or audio dataset using a model's predicted probabilities (confident learning), and trains noise-robust models.",
+     "good_at": "A one-call label-issue check that works with any classifier, including scikit-learn and XGBoost.",
+     "weak_at": "Needs out-of-sample predicted probabilities; flags candidates rather than fixing them.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/cleanlab/cleanlab"
+     },
+     "community_links": []
+    },
+    {
+     "name": "modAL",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2017",
+     "status": "maintained",
+     "does": "Active-learning framework on scikit-learn (also Keras) with pool-based and stream-based sampling, uncertainty measures, query by committee and active regression.",
+     "good_at": "Plug in any scikit-learn model and a custom query strategy to pick what to label next.",
+     "weak_at": "The page shows no recent commit date; many open issues.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/modAL-python/modAL"
+     },
+     "community_links": []
+    },
+    {
+     "name": "small-text",
+     "org": "community (webis-de)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "active",
+     "does": "Active learning for text classification with 19 query strategies and 5 stopping criteria, mixing scikit-learn, PyTorch and transformers classifiers.",
+     "good_at": "Text-focused active learning with stopping criteria.",
+     "weak_at": "Version 2.0.0.dev4 (2026-05-23) is described as alpha.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/webis-de/small-text"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Baal (Bayesian active learning)",
+     "org": "community (originated at ElementAI)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "maintained",
+     "does": "PyTorch library using Monte-Carlo dropout, DropConnect and deep ensembles to estimate uncertainty and choose which unlabeled items to label.",
+     "good_at": "Bayesian uncertainty for deep models on image and text.",
+     "weak_at": "The page shows no release listings or recent commit dates.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/baal-org/baal"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lightly (LightlyTrain library)",
+     "org": "Lightly AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (company platform is freemium)",
+     "released": "2020",
+     "status": "active",
+     "does": "PyTorch self-supervised learning library (MoCo, SimCLR, BYOL, DINO, MAE, LeJEPA); the active-learning and curation features live in the separate paid platform.",
+     "good_at": "Pretraining on unlabeled images to reduce labelling needs.",
+     "weak_at": "Active learning is not in the open package; Python 3.13 not yet supported.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/lightly-ai/lightly"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Prodigy",
+     "org": "Explosion",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "paid commercial licence (free interim licence for academics); runs fully on your own machines",
+     "released": "2017",
+     "status": "active",
+     "does": "A downloadable annotation tool and Python library from the makers of spaCy that runs air-gapped and uses models to assist labelling.",
+     "good_at": "Fast single-annotator, model-in-the-loop labelling that keeps data local.",
+     "weak_at": "Paid; the page read does not state pricing or active-learning details.",
+     "people_say": "No thread read in this pass.",
+     "links": {
+      "home": "https://prodi.gy"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "HumanSignal/label-studio and label-studio-ml-backend",
+    "cvat-ai/cvat releases",
+    "CVHub520/X-AnyLabeling what's new",
+    "r/computervision",
+    "r/MachineLearning",
+    "r/selfhosted"
+   ],
+   "gap": "No maintained open audio annotation tool matches Label Studio or CVAT for polish: Whombat and Audino both look thinly maintained. Open active-learning is library-only, with no annotation app that closes the loop out of the box."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Quantization and model-compression toolkits",
+   "family": "Runtimes, tooling & serving",
+   "why": "AngelSlim, NVIDIA Model Optimizer and Sony MCT all bundle quantization, pruning and distillation as a separate toolchain step from serving, and the catalog has no category for it.",
+   "examples": [
+    "AngelSlim",
+    "NVIDIA Model Optimizer",
+    "Sony Model Compression Toolkit",
+    "llama.cpp quantize tools"
+   ]
+  },
+  {
+   "name": "On-device LLM and VLM runtimes for phones and edge boards",
+   "family": "Runtimes, tooling & serving",
+   "why": "MNN Chat, LiteRT-LM, MLC LLM, ANEMLL and RKLLM form a distinct group of mobile and NPU-targeted engines separate from desktop runtimes.",
+   "examples": [
+    "MNN Chat",
+    "LiteRT-LM",
+    "MLC LLM",
+    "ANEMLL",
+    "RKLLM"
+   ]
+  },
+  {
+   "name": "Dataset curation and label-error detection",
+   "family": "Runtimes, tooling & serving",
+   "why": "cleanlab, FiftyOne and Lightly find bad labels and pick data to label, which is different from the annotation UIs themselves.",
+   "examples": [
+    "cleanlab",
+    "FiftyOne",
+    "Lightly"
+   ]
+  },
+  {
+   "name": "Open NPU driver stacks",
+   "family": "Runtimes, tooling & serving",
+   "why": "Mesa Teflon, the Rocket accel driver, Etnaviv, ivpu and amdxdna form an emerging open alternative to vendor NPU SDKs and could deserve their own page.",
+   "examples": [
+    "Mesa Teflon",
+    "Rocket accel driver",
+    "amdxdna",
+    "Intel linux-npu-driver"
+   ]
+  }
+ ]
+}

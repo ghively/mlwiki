@@ -1,0 +1,4472 @@
+{
+ "chunk": "speech-audio-1",
+ "family": "Speech & audio",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Speech-to-text (offline transcription)",
+   "does": "Turns recorded speech into text with punctuation and timestamps, running fully on local hardware.",
+   "uses": [
+    "meeting and podcast transcripts",
+    "push-to-talk dictation into any app",
+    "subtitles for video",
+    "batch transcription of call recordings",
+    "voice notes into a notes app"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Whisper is still the default for broad language coverage and has the biggest ecosystem (whisper.cpp, faster-whisper, WhisperX, WhisperKit), but for English and the 25 European languages most practitioners now say NVIDIA Parakeet TDT 0.6B v3 is faster and just as good or better, and it rarely invents text during silence the way Whisper does. A second wave of small multilingual models arrived in 2026: Qwen3-ASR (0.6B and 1.7B, Apache-2.0), Cohere Transcribe (2B, Apache-2.0 but behind an accept-terms gate), Canary-Qwen and Voxtral Mini that bolt an LLM onto the transcriber, and post-trained Parakeet variants (Parakeet Ultra, a ternary 149M Parakeet Redux for CPUs, Fluid Speech Pro). GGUF and llama.cpp-style runtimes (audio.cpp, the handy-computer GGUF conversions) now let CPU-only users run Parakeet and Qwen3-ASR without NeMo or PyTorch. Open problems are accents and dialects (one roundup notes a large error jump on a dialect test set), very long audio, and silence or music hallucination in Whisper-family models. The giant models (Nemotron 3.5 Transcribe 30B-A4B, about 20 GB even at 4 bits) are left out because they do not fit in 16 GB. Late-2026 additions are tiny on-device models (Whistle at 16.9 MB, Phonon-2 at about 164 MB), IBM Granite speech models with a fast multilingual CTC variant, and very broad-language models (Omnilingual ASR, MMS). The largest new open ASR, NVIDIA Nemotron 3.5 Transcribe (about 34B total, 4B active), is left out because even quantized it exceeds 16 GB.",
+   "entries": [
+    {
+     "name": "Parakeet TDT 0.6B v3",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.6B (627M)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "A FastConformer transducer (TDT) that transcribes 25 European languages with automatic language detection, punctuation and word timestamps.",
+     "good_at": "Fast batch and long-form transcription of English and major European languages on modest hardware; commercial-friendly licence; few phantom phrases on silence.",
+     "weak_at": "No Chinese, Japanese, Korean or Arabic; heavier accents and dialects degrade; the reference route is NVIDIA NeMo, which is a big install (GGUF and MLX ports exist).",
+     "people_say": "Dictation-app builders (Handy, MacWhisper, MacParakeet users) say it feels better than Whisper for English and is about twice as fast on an M1; others keep returning to Whisper large for noisy or accented audio and for languages outside its 25. A deaf accessibility tester reported good results with it for live captions.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+      "paper": "https://arxiv.org/abs/2509.14128"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47258801",
+      "https://news.ycombinator.com/item?id=47680309",
+      "https://news.ycombinator.com/item?id=45923352",
+      "https://news.ycombinator.com/item?id=48703848",
+      "https://www.onresonant.com/resources/local-stt-models-2026"
+     ]
+    },
+    {
+     "name": "Parakeet TDT 0.6B v2",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "The English-only predecessor of v3 with punctuation, capitalisation and word timestamps.",
+     "good_at": "English transcription speed; widely packaged (MLX, ONNX, GGUF) so it runs almost everywhere.",
+     "weak_at": "English only; v3 now covers more languages with the same architecture.",
+     "people_say": "One commenter found Parakeet better than Whisper large-v3 for English but noted the English-only limit as the drawback.",
+     "links": {
+      "hf": "https://huggingface.co/mlx-community/parakeet-tdt-0.6b-v2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44379688"
+     ]
+    },
+    {
+     "name": "Parakeet Ultra",
+     "org": "Moondream",
+     "kind": "neural-model",
+     "params": "0.6B (627M)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A post-trained version of Parakeet TDT 0.6B v3 with the same architecture and tokenizer, tuned for noise, long-form audio and the 25 languages; runs fastest in Moondream's Photon runtime, with community GGUF builds for CPU.",
+     "good_at": "Drop-in upgrade of Parakeet v3 for noisy and long audio; the base for other fine-tunes (Fluid Speech Pro).",
+     "weak_at": "Best speed needs the Photon runtime; the accuracy claims come from the maker's own tests.",
+     "people_say": "Very new; appears in Russian ASR comparison tables and in community ASR leaderboards but there is little hands-on discussion yet.",
+     "links": {
+      "hf": "https://huggingface.co/moondream/parakeet-ultra",
+      "home": "https://moondream.ai/blog/introducing-parakeet-redux-and-ultra"
+     },
+     "community_links": [
+      "https://huggingface.co/ai-sage/GigaAM-v4"
+     ]
+    },
+    {
+     "name": "Parakeet Redux",
+     "org": "Moondream",
+     "kind": "neural-model",
+     "params": "149M (ternary)",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "browser"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A ternary-weight compression of Parakeet v3 into a 178 MB model aimed at CPUs and Apple silicon; community WebGPU demos run it in the browser.",
+     "good_at": "Multilingual transcription on laptops, phones and in the browser with a tiny download.",
+     "weak_at": "Less accurate than the full-precision model by the maker's own framing; very new runtime.",
+     "people_say": "Several independent WebGPU and WASM Spaces appeared within weeks, which suggests the browser-demo crowd likes it; no long-term reports yet.",
+     "links": {
+      "hf": "https://huggingface.co/moondream/parakeet-redux"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Fluid Speech Pro",
+     "org": "FluidVoice Labs",
+     "kind": "neural-model",
+     "params": "0.63B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A fine-tune of Parakeet Ultra for 25 European languages from the FluidVoice dictation app team.",
+     "good_at": "Fast multilingual dictation and batch transcription with language auto-detect.",
+     "weak_at": "Stacked fine-tune of a fine-tune; claims are the maker's own; no non-European languages.",
+     "people_say": "No independent discussion found yet; it is mostly mentioned by the maker.",
+     "links": {
+      "hf": "https://huggingface.co/FluidVoice-Labs/fluid-speech-pro"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-ASR 1.7B",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "1.7B (2.35B incl. encoder)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "An audio-LLM transcriber built on Qwen3-Omni that identifies the language and transcribes about 30 languages plus 22 Chinese dialects, with one model for streaming and offline use and an optional forced-aligner for timestamps.",
+     "good_at": "Chinese dialects and accents, noisy audio and mixed content; permissive licence; strong vLLM serving; GGUF and MLX ports.",
+     "weak_at": "Heavier than Parakeet; no whisper.cpp path at launch; one commenter saw it trail Parakeet on Russian crowd speech.",
+     "people_say": "HN users run it for local STT on Apple Silicon via MLX and in live Zoom transcription pipelines with Silero VAD and pyannote; a startup claims the lowest latency endpoint for it.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B",
+      "paper": "https://arxiv.org/abs/2601.21337"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49699267",
+      "https://news.ycombinator.com/item?id=47224295"
+     ]
+    },
+    {
+     "name": "Qwen3-ASR 0.6B",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "0.6B (938M incl. encoder)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "The small sibling of Qwen3-ASR with the same language identification and dialect coverage, tuned for throughput.",
+     "good_at": "Cheap many-stream serving and CPU or laptop use; base for community fine-tunes such as Rumble-2-Flash.",
+     "weak_at": "Less accurate than the 1.7B on hard audio.",
+     "people_say": "Over 10 million downloads on the Hub; the GGUF conversion by handy-computer is among the most downloaded speech files, so dictation apps clearly use it.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-ASR-0.6B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Rumble-2-Flash",
+     "org": "Reson8",
+     "kind": "neural-model",
+     "params": "0.5B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A fine-tune of Qwen3-ASR-0.6B covering about 45 languages with native Transformers and vLLM support.",
+     "good_at": "Small multilingual transcriber with a clean HF and vLLM interface.",
+     "weak_at": "Very new; independent comparisons are scarce.",
+     "people_say": "Mostly seen on the Open ASR leaderboard Spaces; no forum discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/Reson8/Rumble-2-Flash"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Whisper large-v3",
+     "org": "OpenAI",
+     "kind": "neural-model",
+     "params": "1.55B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT for the OpenAI release; the Hugging Face card for large-v3 lists Apache-2.0",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "The multilingual encoder-decoder transcriber and translator covering about 99 languages.",
+     "good_at": "Widest language coverage, speech translation to English, and by far the largest ecosystem of wrappers, quantizations and fine-tunes.",
+     "weak_at": "Invents text during silence or music, is batch-oriented rather than streaming, and is slower and larger than newer models.",
+     "people_say": "Reviewers repeatedly call the silence hallucination a production blocker for live dictation, but many daily users still keep Whisper large for noisy or accented audio and for languages Parakeet does not cover.",
+     "links": {
+      "hf": "https://huggingface.co/openai/whisper-large-v3",
+      "repo": "https://github.com/openai/whisper",
+      "paper": "https://arxiv.org/abs/2212.04356"
+     },
+     "community_links": [
+      "https://www.onresonant.com/resources/local-stt-models-2026",
+      "https://localaimaster.com/blog/best-local-speech-to-text-models",
+      "https://news.ycombinator.com/item?id=47680309",
+      "https://news.ycombinator.com/item?id=45923352"
+     ]
+    },
+    {
+     "name": "Whisper large-v3-turbo",
+     "org": "OpenAI",
+     "kind": "neural-model",
+     "params": "0.8B (809M)",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "Large-v3 with the decoder cut from 32 layers to 4, giving several times the speed for a small accuracy cost; it does not translate.",
+     "good_at": "The practical default Whisper: quick, around 6 GB in fp16 and far less quantized, 99 languages.",
+     "weak_at": "No translation task; same silence hallucination habit as other Whisper models.",
+     "people_say": "One benchmark-minded commenter measured Parakeet v3 only slightly better and about twice as fast on an M1; many guides still name large-v3-turbo as the safest all-round local choice.",
+     "links": {
+      "hf": "https://huggingface.co/openai/whisper-large-v3-turbo"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47258801",
+      "https://localaimaster.com/blog/best-local-speech-to-text-models"
+     ]
+    },
+    {
+     "name": "Whisper tiny / base / small / medium",
+     "org": "OpenAI",
+     "kind": "neural-model",
+     "params": "39M-769M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2022-09",
+     "status": "maintained",
+     "does": "The small Whisper sizes, from 75 MB on disk (tiny) to about 1.5 GB (medium), including English-only variants.",
+     "good_at": "Raspberry Pi, phone and in-browser transcription; commonly used as the first stage of cheap pipelines.",
+     "weak_at": "Short commands and noisy audio are shaky at tiny and base; hallucinates on silence.",
+     "people_say": "A hobbyist building a chess-voice app found Whisper Tiny underperformed on short moves and put Silero VAD in front of the recognizer.",
+     "links": {
+      "hf": "https://huggingface.co/openai/whisper-small",
+      "repo": "https://github.com/openai/whisper"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47995037"
+     ]
+    },
+    {
+     "name": "distil-whisper large-v3.5",
+     "org": "Hugging Face (distil-whisper)",
+     "kind": "neural-model",
+     "params": "0.76B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "maintained",
+     "does": "An English-only distilled Whisper with a much smaller decoder, trained on a larger, more varied dataset than earlier distil-whisper releases.",
+     "good_at": "English transcription at several times Whisper large speed.",
+     "weak_at": "English only; Whisper-style hallucination remains.",
+     "people_say": "Appears in many community leaderboard Spaces and podcast-transcriber demos but there is little head-to-head discussion.",
+     "links": {
+      "hf": "https://huggingface.co/distil-whisper/distil-large-v3.5"
+     },
+     "community_links": []
+    },
+    {
+     "name": "faster-whisper",
+     "org": "SYSTRAN",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "A CTranslate2 reimplementation of Whisper that runs several times faster with int8 quantization and lower memory.",
+     "good_at": "The default Python path for Whisper on CPU or NVIDIA; ships pre-converted checkpoints; underlies Home Assistant's Whisper add-on.",
+     "weak_at": "Slow-moving compared with newer model families; one review noted the release cadence slowed.",
+     "people_say": "Home Assistant users say faster-whisper medium is accurate but slow on small servers and run smaller models as a compromise.",
+     "links": {
+      "repo": "https://github.com/SYSTRAN/faster-whisper",
+      "hf": "https://huggingface.co/Systran/faster-whisper-small"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/speech-to-phrase-fallback-to-faster-whisper-no-cloud/997205",
+      "https://localaimaster.com/blog/best-local-speech-to-text-models"
+     ]
+    },
+    {
+     "name": "whisper.cpp",
+     "org": "ggml-org (Georgi Gerganov)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2022-10",
+     "status": "active",
+     "does": "A dependency-free C/C++ port of Whisper with quantization, Core ML, Metal, CUDA, Vulkan, ROCm and OpenVINO backends, a built-in Silero VAD option and a live-mic stream example.",
+     "good_at": "Running Whisper almost anywhere (Pi, phones, WebAssembly) with tiny memory: roughly 0.3 GB for tiny up to 3.9 GB for large.",
+     "weak_at": "Whisper-family weaknesses remain; the stream example is a chunked approximation, not true streaming.",
+     "people_say": "It is the backbone of most local dictation apps and is where newer models get ported first; one blog notes Qwen3-ASR initially had no whisper.cpp route.",
+     "links": {
+      "repo": "https://github.com/ggml-org/whisper.cpp",
+      "hf": "https://huggingface.co/ggerganov/whisper.cpp"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45923352",
+      "https://www.onresonant.com/resources/local-stt-models-2026"
+     ]
+    },
+    {
+     "name": "WhisperX",
+     "org": "m-bain (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Wraps faster-whisper with forced alignment for accurate word timestamps and pyannote speaker diarization.",
+     "good_at": "Meeting and interview transcripts with who-said-what and tight word timing.",
+     "weak_at": "Diarization needs pyannote models that are gated on Hugging Face; Whisper hallucination still applies.",
+     "people_say": "Frequently named as the standard way to get diarized transcripts from Whisper; no new threads were read in this pass.",
+     "links": {
+      "repo": "https://github.com/m-bain/whisperX"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Canary 1B v2",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "1B (979M)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "A Conformer encoder-decoder that does transcription and speech translation across 25 European languages.",
+     "good_at": "European-language transcription plus translation between English and the other 24 in one model; GGUF ports exist.",
+     "weak_at": "Slower than Parakeet; narrower language set than Whisper.",
+     "people_say": "Little forum chatter; it appears mainly as the translation-capable sibling of Parakeet v3 in GGUF and ONNX ports.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/canary-1b-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Canary-Qwen 2.5B",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "2.5B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "A speech-augmented language model pairing a Canary encoder with Qwen3-1.7B so it can transcribe and then summarise or answer questions about the audio.",
+     "good_at": "English transcription with LLM post-processing in a single model.",
+     "weak_at": "English only; needs a GPU in practice.",
+     "people_say": "No forum discussion found in this pass; heavily downloaded (about a million).",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/canary-qwen-2.5b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Cohere Transcribe 03-2026",
+     "org": "Cohere Labs",
+     "kind": "neural-model",
+     "params": "2.07B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (gated: accept terms on Hugging Face)",
+     "released": "2026-03",
+     "status": "active",
+     "does": "A 14-language transcriber with weights under Apache-2.0 that you can download once you accept the access terms; Arabic-specific and WebGPU builds exist.",
+     "good_at": "General multilingual transcription; popular (millions of downloads) and supported in dictation apps.",
+     "weak_at": "Gated download; custom code on the card; smaller language list than Whisper.",
+     "people_say": "Dictation-app makers list it alongside Parakeet and Whisper as a supported engine; no detailed field reports were read.",
+     "links": {
+      "hf": "https://huggingface.co/CohereLabs/cohere-transcribe-03-2026"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49712720"
+     ]
+    },
+    {
+     "name": "Voxtral Mini 3B",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 9.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "An audio-in language model that transcribes in eight languages and can also answer questions about or summarise the audio within a 32k context (about 30 minutes of audio).",
+     "good_at": "Transcription plus summarisation or Q&A in one step.",
+     "weak_at": "About 9.5 GB in bf16 (less when quantized); weaker on multi-speaker meetings than much smaller dedicated models.",
+     "people_say": "One roundup picks it only when you want transcription and understanding together, and found it behind smaller specialists on meetings.",
+     "links": {
+      "home": "https://mistral.ai/news/voxtral-transcribe-2"
+     },
+     "community_links": [
+      "https://localaimaster.com/blog/best-local-speech-to-text-models"
+     ]
+    },
+    {
+     "name": "Moonshine (v1 tiny and base)",
+     "org": "Moonshine AI (formerly Useful Sensors)",
+     "kind": "neural-model",
+     "params": "27M / 61.5M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "MIT (English); non-English v1 models under a non-commercial community licence",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "Tiny encoder-decoder models whose compute scales with audio length instead of padding to 30 seconds, built for live captioning on low-power devices.",
+     "good_at": "Raspberry Pi and on-device transcription of short utterances at very low latency.",
+     "weak_at": "Highest error rates of the models in a recent roundup for meeting audio; non-English v1 models are not free for commercial use above a revenue threshold.",
+     "people_say": "A developer fine-tuned moonshine-tiny to decode morse code at about 2 percent character error on one GPU; roundups call base a practical CPU pick for live dictation but warn to read the licence file, not the README.",
+     "links": {
+      "hf": "https://huggingface.co/moonshine-ai/moonshine-base",
+      "repo": "https://github.com/moonshine-ai/moonshine",
+      "paper": "https://arxiv.org/abs/2410.15608"
+     },
+     "community_links": [
+      "https://localaimaster.com/blog/best-local-speech-to-text-models",
+      "https://www.onresonant.com/resources/local-stt-models-2026"
+     ]
+    },
+    {
+     "name": "SenseVoice-Small",
+     "org": "Alibaba Tongyi (FunAudioLLM)",
+     "kind": "neural-model",
+     "params": "234M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "mcu",
+      "phone"
+     ],
+     "licence": "FunASR model licence (other; check MODEL_LICENSE)",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "A non-autoregressive model that does recognition, language ID, speech emotion tags and audio-event tags for Chinese, Cantonese, English, Japanese and Korean in one pass.",
+     "good_at": "Very fast on CPU, particularly Chinese and Cantonese; ships as a single GGUF binary with built-in VAD; embedded builds via sherpa-onnx.",
+     "weak_at": "Only five languages; event tagging is coarse and limited to one event per utterance.",
+     "people_say": "A long sherpa-onnx issue shows people cross-compiling it onto RK3568 embedded boards, so it is a favourite for edge devices.",
+     "links": {
+      "hf": "https://huggingface.co/FunAudioLLM/SenseVoiceSmall",
+      "repo": "https://github.com/FunAudioLLM/SenseVoice",
+      "paper": "https://arxiv.org/abs/2407.04051"
+     },
+     "community_links": [
+      "https://github.com/k2-fsa/sherpa-onnx/issues/1430"
+     ]
+    },
+    {
+     "name": "Fun-ASR-Nano",
+     "org": "Alibaba Tongyi (FunAudioLLM)",
+     "kind": "neural-model",
+     "params": "about 0.6B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "An LLM-decoder recognizer for Chinese, English, Japanese and a dozen Asian languages with dialect support, hotwords, timestamps and diarization; a separate MLT variant covers 31 languages.",
+     "good_at": "Mandarin and dialect accuracy, hotword biasing and streaming from one model.",
+     "weak_at": "Language coverage statements differ between the base and MLT variants; speed figures are setup-dependent.",
+     "people_say": "Users ask how to get real-time streaming input and output, and one reports that the sample real-time script re-decodes from the start of the audio on every pass, so latency grows over time. Reported problems include an error when adding VAD to the demo script, repeated or garbled output, and weaker results than Whisper on non-Chinese languages for the MLT Nano variant.",
+     "links": {
+      "hf": "https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512",
+      "repo": "https://github.com/QwenAudio/Fun-ASR",
+      "paper": "https://arxiv.org/abs/2509.12508"
+     },
+     "community_links": [
+      "https://github.com/QwenAudio/Fun-ASR/issues/12",
+      "https://github.com/QwenAudio/Fun-ASR/issues/73",
+      "https://github.com/QwenAudio/Fun-ASR/issues/72",
+      "https://github.com/QwenAudio/Fun-ASR/issues/29",
+      "https://github.com/QwenAudio/Fun-ASR/issues/26"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GigaAM v3 / v4",
+     "org": "Sber (ai-sage)",
+     "kind": "neural-model",
+     "params": "220M-239M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Russian-first (with English) Conformer and Zapformer models pretrained on millions of hours; v4 offers full-context and streaming (160-640 ms) and gives raw and normalised transcripts.",
+     "good_at": "Russian call-center, far-field and disordered speech where Whisper-size models stumble; also tiny for what it does.",
+     "weak_at": "Russian and English only; v4 needs custom code from the repo.",
+     "people_say": "The model card's own comparison says it beats much larger multilingual models on Russian; independent confirmation is still thin.",
+     "links": {
+      "hf": "https://huggingface.co/ai-sage/GigaAM-v4"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VibeVoice-ASR",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "8.7B",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A single-pass long-form transcriber that handles up to 60 minutes of audio and outputs speaker, timestamp and text with customizable hotwords in 50+ languages.",
+     "good_at": "Hour-long meetings and podcasts without chunking, with built-in who-spoke-when.",
+     "weak_at": "Bf16 weights are about 17 GB, so it only fits 16 GB when quantized to 8 bits or below; heavy.",
+     "people_say": "Hugely downloaded (7 million) with many Spaces; no detailed field reports were read.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/VibeVoice-ASR",
+      "repo": "https://github.com/microsoft/VibeVoice",
+      "paper": "https://arxiv.org/abs/2601.18184"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CrisperWhisper 2.0",
+     "org": "nyralabs",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "other (check card; the original CrisperWhisper was non-commercial)",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A Whisper-large derivative that writes verbatim transcripts including fillers, stutters and false starts, with accurate word timestamps, for English and German.",
+     "good_at": "Disfluency research, speech therapy and legal verbatim transcripts where clean-up would lose information.",
+     "weak_at": "English and German only; licence terms need checking.",
+     "people_say": "No community threads read; the 100k+ downloads suggest steady use in verbatim-transcription niches.",
+     "links": {
+      "hf": "https://huggingface.co/nyralabs/CrisperWhisper2.0_large"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Google MedASR",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "105M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "custom Health AI terms (gated)",
+     "released": "2026-05",
+     "status": "active",
+     "does": "A small CTC speech recognizer specialised for medical and radiology dictation.",
+     "good_at": "Medical vocabulary that general models misspell, at a size that runs on a CPU.",
+     "weak_at": "English only; gated access with custom terms.",
+     "people_say": "Used in several clinic-oriented Spaces; no practitioner threads read.",
+     "links": {
+      "hf": "https://huggingface.co/google/medasr"
+     },
+     "community_links": []
+    },
+    {
+     "name": "IndicConformer 600M multilingual",
+     "org": "AI4Bharat",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "gated (accept terms; check card)",
+     "released": "2025",
+     "status": "maintained",
+     "does": "A hybrid CTC/RNN-T Conformer recognizing the 22 scheduled Indian languages.",
+     "good_at": "Indian-language transcription where Western-built models are weak.",
+     "weak_at": "Gated access; Indian languages only.",
+     "people_say": "Heavily downloaded (over 200k) and used by Indic-language fine-tunes; no forum threads read.",
+     "links": {
+      "hf": "https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual"
+     },
+     "community_links": []
+    },
+    {
+     "name": "audio.cpp",
+     "org": "0xShug0 (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "not stated (each GGUF keeps the licence of its source model)",
+     "released": "2026",
+     "status": "active",
+     "does": "A llama.cpp-style runtime and GGUF zoo that runs 100+ speech packages (Qwen3-ASR, Parakeet-TDT, Moonshine-Streaming, Kokoro, Qwen3-TTS, FireRedVAD, Sortformer diarization) without PyTorch.",
+     "good_at": "One C++ tool for many speech models; very high download counts for its GGUF repository.",
+     "weak_at": "Software licence is not stated; each model keeps its own licence, some non-commercial.",
+     "people_say": "Its GGUF repository has about 10 million downloads, so it is clearly in use; no discussion threads were read.",
+     "links": {
+      "hf": "https://huggingface.co/audio-cpp/audio.cpp-gguf",
+      "repo": "https://github.com/0xShug0/audio.cpp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Handy",
+     "org": "cjpais (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (free)",
+     "released": "2025",
+     "status": "active",
+     "does": "A free open-source push-to-talk dictation app for Windows, macOS and Linux that runs Whisper, Parakeet v3 and other local models and pastes text into the focused window.",
+     "good_at": "Easiest way to try Parakeet or Whisper as system-wide dictation.",
+     "weak_at": "Default hotkey can insert stray spaces on macOS according to one user.",
+     "people_say": "Recommended repeatedly on Hacker News as the better, open alternative to Whisper-wrapper dictation apps because it can use Parakeet v3.",
+     "links": {
+      "repo": "https://github.com/cjpais/Handy"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48703848",
+      "https://news.ycombinator.com/item?id=47143755"
+     ]
+    },
+    {
+     "name": "Granite Speech 5.0 TurboCTC 470M",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "0.47B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A conformer encoder with a CTC output layer that transcribes English, French, German, Spanish, Portuguese, Italian and Japanese in one non-autoregressive pass, with punctuation and capitalisation built in.",
+     "good_at": "Very fast decoding for its quality because there is no autoregressive decoder; small enough for laptops and phones; no phantom text from a language-model decoder.",
+     "weak_at": "Seven languages only; no translation or instruction-following (use the 4.0/4.1 Granite speech-language models for that); newer community ports (ONNX, GGUF) are still young.",
+     "people_say": "Community ONNX and GGUF ports appeared within weeks of the October 2026 multilingual update, which suggests tinkerers see it as a fast CPU option; I did not find a long practitioner thread to quote.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Granite 4.0 1B Speech",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "1B LM (2.3B with encoder)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A compact speech-language model for multilingual ASR and two-way speech translation in English, French, German, Spanish, Portuguese and Japanese, with keyword-list biasing for names and acronyms.",
+     "good_at": "Keyword biasing for jargon and proper names; Apache licence; half the size of the older Granite speech 3.3 2B; runs on modest GPUs or CPU quantized.",
+     "weak_at": "Six languages; autoregressive so slower than the CTC sibling; long audio needs chunking.",
+     "people_say": "Frequently downloaded (over 100k recent downloads) with several GGUF conversions by third parties; no deep practitioner review read.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-4.0-1b-speech"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Whistle",
+     "org": "Cactus Compute",
+     "kind": "neural-model",
+     "params": "tiny (16.9 MB file)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A 16.9 MB speech model for transcription, word timestamps and speech embeddings in seven languages (en, de, fr, es, it, nl, pl), run through the Cactus engine on plain CPU or in the browser via WebAssembly.",
+     "good_at": "Smallest usable STT model in the catalogue; near-instant first token on CPU; fine for short voice commands and dictation of up to 30 seconds.",
+     "weak_at": "Clips are limited to about 30 seconds; seven languages; accuracy claims come from the vendor and independent comparisons against Whisper base are mixed.",
+     "people_say": "Launch coverage and the Hacker News mirror (244 points, 67 comments) were enthusiastic about the size; commentators asked for independent verification of the accuracy and speed claims and noted the licence wording in write-ups was not always consistent.",
+     "links": {
+      "hf": "https://huggingface.co/Cactus-Compute/whistle",
+      "repo": "https://github.com/cactus-compute/cactus"
+     },
+     "community_links": [
+      "https://notes.nicolasdeville.com/ai/cactus-whistle",
+      "https://runtimewire.com/article/cactus-whistle-16-9mb-local-speech-model",
+      "https://andrew.ooo/answers/cactus-whistle-vs-whisper-base-vs-moonshine-tiny-on-device-speech-to-text-2026/"
+     ]
+    },
+    {
+     "name": "Phonon-2",
+     "org": "Fermion Research",
+     "kind": "neural-model",
+     "params": "0.6B distilled and quantized (164 MB download)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "apple",
+      "cpu"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "An English-only compression of Parakeet TDT 0.6B v3 shipped as a roughly 164 MB MLX model, aimed at on-device dictation on Apple Silicon and fast CPU batch work.",
+     "good_at": "Keeps most of Parakeet v3 English accuracy at a fraction of the download; very fast on M-series Macs; permissive licence inherited from Parakeet.",
+     "weak_at": "English only; MLX-first so the Linux and Windows path is thinner; speed and accuracy figures on the card are the author own.",
+     "people_say": "Appears as the headline small model in the card comparisons against Parakeet Redux and Canary 180M Flash; no independent practitioner thread read.",
+     "links": {
+      "hf": "https://huggingface.co/FermionResearch/Phonon-2"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Omnilingual ASR (300M-1B CTC and LLM variants)",
+     "org": "Meta (FAIR)",
+     "kind": "neural-model",
+     "params": "0.3B / 1B / 3B / 7B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (repo licence; check each checkpoint card)",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Open speech recognition covering more than 1,600 languages, including hundreds with no earlier ASR, in CTC and LLM-decoder families from 300M to 7B; the 300M and 1B models fit anywhere, the 7B only quantized.",
+     "good_at": "By far the widest language coverage of any open ASR; few-shot adding of new languages; sherpa-onnx int8 export of the 300M CTC model runs on CPU.",
+     "weak_at": "Quality is uneven across the long tail; the biggest variants exceed the 16 GB limit unless quantized; punctuation and casing are weak in the CTC models.",
+     "people_say": "Users ask for word-level timestamps, which a pull request later adds for CTC models, and for a Hugging Face transformers integration and mirrored checkpoints. One Windows user hit fairseq2 dependency conflicts during install, and another asked how to load a downloaded model locally.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/omnilingual-asr",
+      "hf": "https://huggingface.co/csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/omnilingual-asr/issues/3",
+      "https://github.com/facebookresearch/omnilingual-asr/pull/22",
+      "https://github.com/facebookresearch/omnilingual-asr/issues/5",
+      "https://github.com/facebookresearch/omnilingual-asr/issues/12",
+      "https://github.com/facebookresearch/omnilingual-asr/issues/6",
+      "https://github.com/facebookresearch/omnilingual-asr/issues/10"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Meta MMS ASR (mms-1b-all)",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "1B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2023-05",
+     "status": "maintained",
+     "does": "A wav2vec2 model with swappable per-language adapters covering about 1,100 languages for speech recognition.",
+     "good_at": "Long-tail languages where Whisper has nothing; small per-language adapters.",
+     "weak_at": "Non-commercial licence; output has no punctuation; superseded in breadth by Omnilingual ASR.",
+     "people_say": "Still widely downloaded (hundreds of thousands) as the default low-resource baseline.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/mms-1b-all"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FireRedASR2 (AED and LLM)",
+     "org": "FireRedTeam (Xiaohongshu)",
+     "kind": "neural-model",
+     "params": "1B AED; 8B LLM variant",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Open Mandarin, Chinese-dialect and English speech recognition in two forms: a compact attention encoder-decoder and a larger LLM-based variant (the latter needs 4-bit quantization for 16 GB).",
+     "good_at": "Strong on Mandarin and dialect speech and singing-style audio; Apache licence; pairs with FireRedVAD and FireRedChat from the same team.",
+     "weak_at": "Chinese-centric; the LLM variant is too big without quantization; fewer ports than Whisper or Parakeet.",
+     "people_say": "Popular in Chinese open-source circles as an alternative to Paraformer and Whisper; I did not read an English-language thread.",
+     "links": {
+      "hf": "https://huggingface.co/FireRedTeam/FireRedASR2-AED"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Paraformer (FunASR)",
+     "org": "Alibaba DAMO / FunASR",
+     "kind": "neural-model",
+     "params": "0.22B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 on the HF card (FunASR model licence file also applies; check)",
+     "released": "2023-04",
+     "status": "maintained",
+     "does": "A non-autoregressive Mandarin and English recognizer from the FunASR toolkit, usually paired with FSMN-VAD and a punctuation model for long recordings.",
+     "good_at": "Fast CPU inference for Mandarin; complete pipeline with VAD, punctuation and timestamps; ONNX export.",
+     "weak_at": "Older than SenseVoice and Fun-ASR-Nano; weak outside Chinese and English.",
+     "people_say": "Still the reference in many Chinese self-hosted setups; sherpa-onnx ships ONNX builds of it.",
+     "links": {
+      "hf": "https://huggingface.co/funasr/paraformer-zh"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Dolphin (DataoceanAI)",
+     "org": "Dataocean AI",
+     "kind": "neural-model",
+     "params": "base / small variants",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0 (per the ONNX community card)",
+     "released": "2025",
+     "status": "active",
+     "does": "An open ASR model for about 40 Eastern languages and many Chinese dialects, with small and base variants and an ONNX build for transformers.js.",
+     "good_at": "Covers Asian languages and dialects that Whisper handles poorly; small variants fine-tuned for languages like Burmese show up on the Hub.",
+     "weak_at": "Less documented in English; fewer comparisons.",
+     "people_say": "Mostly seen as a base for community fine-tunes (Burmese variants) rather than a headline model.",
+     "links": {
+      "hf": "https://huggingface.co/onnx-community/dataocean-dolphin-asr"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Canary 180M Flash",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.18B",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-03",
+     "status": "active",
+     "does": "A very small NeMo encoder-decoder for English, German, French and Spanish transcription and translation.",
+     "good_at": "Tiny and fast; commercial-friendly licence; multi-task.",
+     "weak_at": "Four languages; NeMo install is heavy; accuracy below the 1B Canary.",
+     "people_say": "Used as the small-model comparison point on other cards (for example Phonon-2); little standalone discussion read.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/canary-180m-flash"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GLM-ASR-Nano-2512",
+     "org": "Z.ai (Zhipu)",
+     "kind": "neural-model",
+     "params": "1.5B (2.3B with audio encoder)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A compact speech recognizer from the GLM family aimed at Mandarin, Cantonese and English including low-volume speech.",
+     "good_at": "MIT licence; handles quiet or whispered speech better than most small models according to the card.",
+     "weak_at": "Few languages; no streaming; modest ecosystem of ports.",
+     "people_say": "Well liked on the Hub (hundreds of likes) but I found no practitioner thread comparing it to Qwen3-ASR.",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/GLM-ASR-Nano-2512"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Phi-4-multimodal-instruct (speech mode)",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "5.6B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "A 5.6B multimodal model that accepts audio and does transcription, speech translation and spoken-question answering alongside vision and text; usable at 4-bit in about 4-6 GB.",
+     "good_at": "One model for transcribe, translate and summarise audio; MIT licence.",
+     "weak_at": "Slower and less accurate at pure transcription than dedicated ASR models; the audio path is awkward in some runtimes.",
+     "people_say": "Practitioners typically pick a dedicated ASR model for transcripts and use this only when they also want reasoning over audio.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Language-specific Whisper fine-tunes (kotoba-whisper, ivrit-ai, antony66 Russian, primeline German)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "0.6B-1.5B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "mostly Apache-2.0 or MIT (check each card)",
+     "released": "2024-05",
+     "status": "active",
+     "does": "Community and company fine-tunes of Whisper for a single language such as Japanese, Hebrew, Russian, German and Swiss German, often published as faster-whisper CT2 builds.",
+     "good_at": "Large error reductions in the target language over stock Whisper, and CT2 builds drop straight into faster-whisper.",
+     "weak_at": "Single-language; some drop punctuation or code-switching; quality varies by uploader.",
+     "people_say": "Users in non-English communities usually start here before trying Parakeet or Qwen3-ASR; the ivrit-ai Hebrew and kotoba Japanese models are cited as the standard picks.",
+     "links": {
+      "hf": "https://huggingface.co/kotoba-tech/kotoba-whisper-v2.0"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lite-Whisper",
+     "org": "efficient-speech",
+     "kind": "neural-model",
+     "params": "0.6B-0.8B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "stale",
+     "does": "Whisper large-v3 and v3-turbo with low-rank compressed encoders to cut size and latency.",
+     "good_at": "Drop-in smaller encoder for Whisper pipelines.",
+     "weak_at": "Little uptake and few updates; faster-whisper quantization usually gets similar savings.",
+     "people_say": "Low download counts suggest most users skipped it for CT2 builds.",
+     "links": {
+      "hf": "https://huggingface.co/efficient-speech/lite-whisper-large-v3-turbo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kaldi",
+     "org": "community (Johns Hopkins origin)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2011",
+     "status": "stale",
+     "does": "The classic HMM-GMM and chain-model speech recognition toolkit that most modern open recipes (Vosk, k2, icefall) descend from.",
+     "good_at": "Fully offline, tiny CPU footprint, huge recipe library for custom lexicons and domain-specific recognizers.",
+     "weak_at": "Hard to build and tune; development has moved to k2/icefall and neural toolkits.",
+     "people_say": "Common advice in forums is to use Vosk or sherpa-onnx rather than raw Kaldi unless you need the recipes.",
+     "links": {
+      "home": "https://kaldi-asr.org/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Hugging Face Open ASR Leaderboard and community ASR leaderboard Spaces",
+    "huggingface.co/nvidia, /Qwen, /moondream, /CohereLabs, /mistralai, /FunAudioLLM",
+    "github.com/ggml-org/whisper.cpp and github.com/0xShug0/audio.cpp",
+    "r/LocalLLaMA and Hacker News Show HN dictation-app threads",
+    "github.com/cjpais/Handy discussions",
+    "Open ASR Leaderboard on Hugging Face (follow, do not copy scores)",
+    "csukuangfj sherpa-onnx model conversions on the Hub",
+    "facebookresearch/omnilingual-asr"
+   ],
+   "gap": "No open model both matches Whisper's 99-language breadth and avoids its silence hallucination; robust accent and dialect handling and very long recordings under 16 GB are still unsolved; most accuracy comparisons are vendor-run."
+  },
+  {
+   "name": "Streaming speech-to-text",
+   "does": "Produces words while the person is still speaking, with latency under a second, for live captions and voice agents.",
+   "uses": [
+    "voice agents and assistants",
+    "live captions and subtitles",
+    "real-time dictation",
+    "call-center assist",
+    "browser and phone voice input"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "True streaming used to mean Kaldi-style engines such as Vosk and sherpa-onnx zipformers. In 2026 there are LLM-era options that stream natively: NVIDIA's cache-aware Nemotron 3.5 ASR Streaming (0.6B, 35 languages), Mistral's Voxtral Mini 4B Realtime (configurable delay from 240 ms to 2.4 s), Kyutai's delayed-streams STT, and Moonshine's streaming tiny/small/medium family. Qwen3-ASR and GigaAM v4 also advertise a streaming mode. Whisper is not designed for real-time use, so wrappers that chunk it (whisper-stream, WhisperLiveKit) trade accuracy and battery for liveness. The open problem is stable partial results (words that do not flip as more audio arrives), which Confucius4-R2T2 targets explicitly.",
+   "entries": [
+    {
+     "name": "Nemotron 3.5 ASR Streaming 0.6B",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.6B (638M)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "OpenMDW-1.1 (permissive open-model licence)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A cache-aware FastConformer RNN-T that streams transcription in 35 languages with selectable chunk sizes and language ID.",
+     "good_at": "Multilingual live transcription in one small model; widely downloaded and ported to GGUF.",
+     "weak_at": "Chunk size trades latency for accuracy; NeMo-centric tooling.",
+     "people_say": "Several community Spaces (Farsi fine-tune, live-call demos) built on it appeared quickly; no long-form field reports were read.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b"
+     },
+     "community_links": [
+      "https://openwhispr.com/blog/parakeet-vs-whisper-vs-nemotron"
+     ]
+    },
+    {
+     "name": "Voxtral Mini 4B Realtime",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "4.4B (3.4B LM + 0.97B encoder)",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia",
+      "browser",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A natively streaming speech-to-text model with a causal audio encoder and sliding-window attention for 13 languages, with a user-chosen delay between 240 ms and 2.4 s.",
+     "good_at": "Near-offline accuracy at around 480 ms delay; WebGPU demo exists; an Arabic-specific variant was released.",
+     "weak_at": "Large for edge use (about 9 GB in bf16); vLLM is the main serving path.",
+     "people_say": "Dictation-app makers cite Voxtral transcription as a fast default; it is also the most downloaded realtime open ASR model (about 15 million Hub downloads).",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "paper": "https://arxiv.org/abs/2602.11298",
+      "home": "https://mistral.ai/news/voxtral-transcribe-2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46886735"
+     ]
+    },
+    {
+     "name": "Moonshine streaming (tiny / small / medium)",
+     "org": "Moonshine AI",
+     "kind": "neural-model",
+     "params": "44M-266M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Streaming encoder-decoder models that emit text as you speak, with English plus German, Vietnamese and other language variants.",
+     "good_at": "Low-latency on-device captions and voice commands; medium is reported to beat Whisper large-v3 on meeting audio at about a sixth of the size.",
+     "weak_at": "English-centric; smaller variants make more errors on hard audio.",
+     "people_say": "Roundups describe it as built for streaming with low hallucination risk; a Show HN built a Whisper-flow style dictation app on it.",
+     "links": {
+      "hf": "https://huggingface.co/moonshine-ai/moonshine-streaming-medium",
+      "repo": "https://github.com/moonshine-ai/moonshine"
+     },
+     "community_links": [
+      "https://www.onresonant.com/resources/local-stt-models-2026",
+      "https://localaimaster.com/blog/best-local-speech-to-text-models"
+     ]
+    },
+    {
+     "name": "Moonshine Voice toolkit (incl. Micro)",
+     "org": "Moonshine AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu",
+      "apple"
+     ],
+     "licence": "MIT for code and models by default; legacy non-English non-streaming models non-commercial",
+     "released": "2025",
+     "status": "active",
+     "does": "An on-device voice toolkit with streaming STT in about ten languages, text-to-speech in about sixteen, intent recognition, and a Micro build that targets a sub-500 KB footprint on RP2350-class microcontrollers.",
+     "good_at": "Python, iOS, Android, Raspberry Pi, WebAssembly and microcontroller targets from one project.",
+     "weak_at": "Micro accuracy is much lower than the full models; model variants are documented outside the GitHub README.",
+     "people_say": "The 570-point Hacker News thread loved the tiny size but asked for accuracy numbers, noted voice-pack sizes above the headline figure, and one commenter with a 20-command sub-500 KB recognizer saw confusions between similar sounds.",
+     "links": {
+      "repo": "https://github.com/moonshine-ai/moonshine"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48911793"
+     ]
+    },
+    {
+     "name": "Kyutai STT 1B (en/fr)",
+     "org": "Kyutai",
+     "kind": "neural-model",
+     "params": "1B (989M)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "A delayed-streams-modeling transcriber for English and French with about 0.5 second delay and a semantic voice-activity head (in the Rust server), with PyTorch, MLX and WASM builds.",
+     "good_at": "Low-latency voice agents on a laptop or phone; the delayed-streams approach also powers Kyutai's TTS.",
+     "weak_at": "Only English and French; the semantic VAD is not in all implementations.",
+     "people_say": "Commenters call Kyutai's delayed-streams work promising for low-latency speech.",
+     "links": {
+      "hf": "https://huggingface.co/kyutai/stt-1b-en_fr",
+      "repo": "https://github.com/kyutai-labs/delayed-streams-modeling",
+      "paper": "https://arxiv.org/abs/2509.08753",
+      "home": "https://kyutai.org/stt"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46731068"
+     ]
+    },
+    {
+     "name": "Kyutai STT 2.6B (en)",
+     "org": "Kyutai",
+     "kind": "neural-model",
+     "params": "2.6B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "The larger English-only Kyutai streaming recognizer with about 2.5 second delay for higher accuracy.",
+     "good_at": "More accurate streaming English when a 2.5 s delay is acceptable.",
+     "weak_at": "English only; slower to react than the 1B.",
+     "people_say": "Users ask how to fine-tune the streaming recognizer for other languages, one reports that the MLX build seems to lack the VAD head its demo expects, and another wants to run the moshi-server from a Python virtual environment.",
+     "links": {
+      "hf": "https://huggingface.co/kyutai/stt-2.6b-en-trfs",
+      "repo": "https://github.com/kyutai-labs/delayed-streams-modeling"
+     },
+     "community_links": [
+      "https://github.com/kyutai-labs/delayed-streams-modeling/issues/4",
+      "https://github.com/kyutai-labs/delayed-streams-modeling/issues/90",
+      "https://github.com/kyutai-labs/delayed-streams-modeling/issues/53"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Confucius4-R2T2",
+     "org": "NetEase Youdao",
+     "kind": "neural-model",
+     "params": "1.7B (Qwen3-ASR-1.7B base)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NetEase Model Use License Agreement (custom; code Apache-2.0)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A stable-prefix streaming model built on Qwen3-ASR-1.7B so that text already shown does not change as more audio arrives.",
+     "good_at": "Live captions where flickering revisions are the main annoyance.",
+     "weak_at": "Custom model licence; very new; vLLM-oriented.",
+     "people_say": "Users ask how the quality-first and latency-first modes differ and whether chunk size and lookahead are the controls, and ask how to train it for languages such as Persian. One user got different evaluation results from the released script on WenetSpeech, and another notes that real-time output lacks inverse text normalization for numbers and ID digits.",
+     "links": {
+      "hf": "https://huggingface.co/netease-youdao/Confucius4-R2T2",
+      "repo": "https://github.com/netease-youdao/Confucius4-R2T2"
+     },
+     "community_links": [
+      "https://github.com/netease-youdao/Confucius4-R2T2/issues/9",
+      "https://github.com/netease-youdao/Confucius4-R2T2/issues/1",
+      "https://github.com/netease-youdao/Confucius4-R2T2/issues/2",
+      "https://github.com/netease-youdao/Confucius4-R2T2/issues/7"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Vosk",
+     "org": "Alpha Cephei",
+     "kind": "library",
+     "params": "31M-82M (small); up to 4.4 GB (big)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "Apache-2.0 (most models Apache-2.0; some AGPL, GPL or CC-BY-NC-SA)",
+     "released": "2019",
+     "status": "active",
+     "does": "A Kaldi-based offline recognizer with 34 language sections, small 50 MB models needing about 300 MB RAM, a streaming API, speaker ID and runtime vocabulary changes in small models.",
+     "good_at": "Raspberry Pi, Android and embedded use; closed-vocabulary command recognition; instant streaming results.",
+     "weak_at": "Plainly less accurate on open dictation than Whisper or Parakeet; big models are fixed-vocabulary and need up to 16 GB.",
+     "people_say": "Mentioned alongside openWakeWord as a mature small-footprint option in the Moonshine Micro thread; still pushed daily on GitHub.",
+     "links": {
+      "repo": "https://github.com/alphacep/vosk-api",
+      "home": "https://alphacephei.com/vosk/models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48911793"
+     ]
+    },
+    {
+     "name": "sherpa-onnx",
+     "org": "k2-fsa (Next-gen Kaldi)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "browser",
+      "mcu",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "active",
+     "does": "An ONNX Runtime toolkit that runs streaming and offline ASR, TTS, VAD, diarization, keyword spotting and denoising from many model families (zipformer, Paraformer, Whisper, Parakeet, SenseVoice) on Raspberry Pi, RK-series NPUs, Android, iOS and the browser, from C++, Python, Go, Swift and more.",
+     "good_at": "The best single bridge from a trained speech model to an embedded or mobile deployment; tiny streaming zipformers for Cortex-A7-class CPUs.",
+     "weak_at": "Documentation is a long list of pretrained packages rather than a guide; model quality varies by package.",
+     "people_say": "Its issue tracker shows steady community ports (Supertonic TTS, DPDFNet denoiser, SenseVoice on RK3568).",
+     "links": {
+      "repo": "https://github.com/k2-fsa/sherpa-onnx"
+     },
+     "community_links": [
+      "https://github.com/k2-fsa/sherpa-onnx/issues/1430"
+     ]
+    },
+    {
+     "name": "FunASR toolkit",
+     "org": "Alibaba ModelScope",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (code); models carry the FunASR model licence",
+     "released": "2022",
+     "status": "active",
+     "does": "A production toolkit for training and serving Paraformer, SenseVoice and Fun-ASR with streaming ASR, VAD, punctuation, diarization and emotion/event models plus runtime packages.",
+     "good_at": "Chinese-language streaming pipelines with VAD and punctuation included.",
+     "weak_at": "Chinese-centric documentation; model licence needs reading.",
+     "people_say": "No fresh community threads read; frequently referenced from SenseVoice and Fun-ASR cards.",
+     "links": {
+      "repo": "https://github.com/modelscope/FunASR"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Parakeet realtime EOU 120M",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.12B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "NVIDIA Open Model License (other; check card)",
+     "released": "2025-10",
+     "status": "active",
+     "does": "A small cache-aware streaming FastConformer transducer that emits an end-of-utterance token along with the transcript, so it does transcription and turn endpointing in one pass.",
+     "good_at": "Very low latency and tiny; useful for voice agents on modest hardware; ONNX and CoreML ports exist.",
+     "weak_at": "English only; shorter context than the 0.6B streaming models.",
+     "people_say": "Voice-agent builders pair it with Parakeet-sized batch models; community ONNX and CoreML conversions exist.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/parakeet_realtime_eou_120m-v1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Audio8 ASR Infinite",
+     "org": "Edge0",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "early",
+     "does": "A native streaming Chinese and English recognizer with selectable latency (240-560 ms) and a rolling KV cache so memory stays constant on endless audio.",
+     "good_at": "Designed for 24/7 captioning without drift; semantic VAD that tells thinking pauses from end of turn.",
+     "weak_at": "Needs an adapted vLLM build; 4B means about 9 GB; very new with only a few hundred downloads.",
+     "people_say": "Too new for much community commentary.",
+     "links": {
+      "hf": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
+      "repo": "https://github.com/Edge0-AI/Audio8-ASR-Infinite"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/nvidia (Nemotron streaming), /mistralai, /kyutai, /moonshine-ai",
+    "github.com/k2-fsa/sherpa-onnx releases",
+    "github.com/QuentinFuxa/WhisperLiveKit",
+    "vLLM streaming-input blog and Pipecat/LiveKit voice-agent communities"
+   ],
+   "gap": "Few open streaming models support more than about 35 languages with stable partial results; Whisper-based live pipelines remain approximations; low-latency streaming for Chinese dialects and code-switching in under 2 GB is thin."
+  },
+  {
+   "name": "Rich transcription (emotion, events, dialects)",
+   "does": "Goes beyond words to tag who is speaking, how they sound (emotion, arousal, sarcasm) and what else is in the audio (laughter, applause, music, coughs).",
+   "uses": [
+    "call-center sentiment",
+    "voice-agent perception",
+    "meeting speaker labels",
+    "accessibility captions with sound cues",
+    "research on prosody"
+   ],
+   "maturity": "early",
+   "state_of_play": "Open options are still scattered. SenseVoice-Small is the one small model that returns text, language, emotion and event tags together, though its event tags are coarse. emotion2vec and speechbrain or audEERING wav2vec2 classifiers handle emotion alone, mostly on acted-speech training sets that generalise poorly to real conversations. Pipecat's new Voice Reader (experimental) targets live agents by reporting tone, sarcasm, laughter and arousal for an LLM to weigh, and a classical openSMILE plus classifier pipeline is still the cheap baseline. For who-spoke-when, pyannote and NVIDIA's streaming Sortformer-based Nemotron diarization are the main open choices. Dialect handling mostly lives inside multilingual ASR such as Qwen3-ASR and Fun-ASR-Nano, not in separate models.",
+   "entries": [
+    {
+     "name": "SenseVoice-Small (emotion and event tags)",
+     "org": "Alibaba Tongyi (FunAudioLLM)",
+     "kind": "neural-model",
+     "params": "234M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "mcu"
+     ],
+     "licence": "FunASR model licence (other)",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "Outputs the transcript together with language ID, an emotion label and audio-event tags such as music, applause, laughter, crying, coughing and sneezing.",
+     "good_at": "One cheap pass for ASR plus sentiment and event markers on Chinese, Cantonese, English, Japanese and Korean.",
+     "weak_at": "At most one event per utterance and weaker event classification than dedicated audio-event models; the repo itself admits the gap.",
+     "people_say": "A Hugging Face discussion on emotion2vec calls it an all-in-one alternative that does ASR and emotion in one model.",
+     "links": {
+      "hf": "https://huggingface.co/FunAudioLLM/SenseVoiceSmall",
+      "repo": "https://github.com/FunAudioLLM/SenseVoice"
+     },
+     "community_links": [
+      "https://huggingface.co/emotion2vec/emotion2vec_plus_large/discussions/1"
+     ]
+    },
+    {
+     "name": "emotion2vec+ (seed / base / large)",
+     "org": "emotion2vec team (Alibaba and collaborators)",
+     "kind": "neural-model",
+     "params": "about 90M-300M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "see model card (FunASR-style licence)",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "A self-supervised speech representation model and emotion classifier that labels utterances with categories such as angry, happy, neutral and sad.",
+     "good_at": "General-purpose emotion embeddings across languages; ONNX conversions exist.",
+     "weak_at": "Labels come from acted or scripted corpora and transfer unevenly to real calls.",
+     "people_say": "Used as the emotion backbone in many community demos; independent accuracy discussion is sparse.",
+     "links": {
+      "hf": "https://huggingface.co/emotion2vec/emotion2vec_plus_large",
+      "repo": "https://github.com/ddlBoJack/emotion2vec"
+     },
+     "community_links": [
+      "https://huggingface.co/emotion2vec/emotion2vec_plus_large/discussions/1"
+     ]
+    },
+    {
+     "name": "Pipecat Voice Reader (rc6)",
+     "org": "Pipecat (Daily)",
+     "kind": "neural-model",
+     "params": "small Whisper-tiny-based model (tiny variant available)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Listens to the last 8 seconds of a user turn and returns tone (positive, neutral, sad, frustrated), sarcasm, laughter, arousal and speech rate for an LLM to read as context.",
+     "good_at": "Giving voice agents a cheap on-CPU sense of how the user sounds.",
+     "weak_at": "Labelled experimental; sarcasm rarely exceeds 0.5; readings are cues, not verdicts.",
+     "people_say": "Too new for community reports; the card itself warns calibration may change between releases.",
+     "links": {
+      "hf": "https://huggingface.co/pipecat-ai/voice-reader"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pipecat Tone Reader and Tagger",
+     "org": "Pipecat (Daily)",
+     "kind": "neural-model",
+     "params": "17M-32M encoders",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2026",
+     "status": "active",
+     "does": "Two tiny text models: the reader infers emotion and sarcasm from the words of a user turn, and the tagger writes delivery and breath tags into an LLM reply for expressive TTS.",
+     "good_at": "Millisecond CPU emotion reading from transcripts; pairs with Voice Reader for audio-based tone.",
+     "weak_at": "English only; text-only so it misses voice cues.",
+     "people_say": "No community threads yet; documented as part of Pipecat's Real-time Context Standard.",
+     "links": {
+      "hf": "https://huggingface.co/pipecat-ai/tone-models"
+     },
+     "community_links": []
+    },
+    {
+     "name": "audEERING wav2vec2 emotion (dimensional)",
+     "org": "audEERING",
+     "kind": "neural-model",
+     "params": "about 165M",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "non-commercial (CC BY-NC-SA per upstream; check card)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "A wav2vec2 model that predicts arousal, dominance and valence as continuous values rather than fixed emotion labels.",
+     "good_at": "Research and prototyping of dimensional emotion; 190k downloads show wide reuse.",
+     "weak_at": "Non-commercial licence; trained on a limited corpus.",
+     "people_say": "No community threads read in this pass.",
+     "links": {
+      "hf": "https://huggingface.co/audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim"
+     },
+     "community_links": []
+    },
+    {
+     "name": "speechbrain emotion-recognition-wav2vec2-IEMOCAP",
+     "org": "SpeechBrain",
+     "kind": "neural-model",
+     "params": "about 95M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "stale",
+     "does": "A wav2vec2 classifier fine-tuned on the IEMOCAP acted-speech corpus for four emotions.",
+     "good_at": "A well-documented, permissively licensed starting point for emotion fine-tuning.",
+     "weak_at": "Four classes from acted data; generalises poorly to natural speech; older checkpoint.",
+     "people_say": "Common in tutorials; no fresh discussion.",
+     "links": {
+      "hf": "https://huggingface.co/speechbrain/emotion-recognition-wav2vec2-IEMOCAP",
+      "repo": "https://github.com/speechbrain/speechbrain"
+     },
+     "community_links": []
+    },
+    {
+     "name": "openSMILE",
+     "org": "audEERING",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "source-available; free for research and personal use, commercial use needs a licence (check repo)",
+     "released": "2010",
+     "status": "maintained",
+     "does": "Extracts hand-designed acoustic and prosodic features (eGeMAPS, ComParE) that are fed to simple classifiers such as SVMs for emotion, stress or paralinguistics.",
+     "good_at": "Tiny, explainable, CPU-only baseline that needs little training data.",
+     "weak_at": "Lower accuracy than self-supervised models; licence is not fully open.",
+     "people_say": "No fresh threads read; still the standard feature extractor in academic paralinguistics.",
+     "links": {
+      "repo": "https://github.com/audeering/opensmile"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Nemotron-3-Diarization (streaming Sortformer)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "99M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "OpenMDW-1.1",
+     "released": "2026-11",
+     "status": "active",
+     "does": "An end-to-end streaming speaker tagger that labels frames with who is speaking (overlap included), which can be combined with ASR for multi-speaker transcripts.",
+     "good_at": "Low-latency who-spoke-when with overlap in a 99M model; GGUF, ONNX and CoreML ports exist.",
+     "weak_at": "Limited number of simultaneous speakers per model; very new.",
+     "people_say": "440k downloads and many community ports in weeks suggest a hit; no forum reports read.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
+      "paper": "https://arxiv.org/abs/2611.12246"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pyannote speaker-diarization community-1",
+     "org": "pyannote",
+     "kind": "neural-model",
+     "params": "small (segmentation plus embedding pipeline)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "gated pipeline under the pyannote org (ungated community mirror exists; check card); toolkit MIT",
+     "released": "2025-09",
+     "status": "active",
+     "does": "The most widely used open diarization pipeline: finds speech, splits speakers and assigns turns.",
+     "good_at": "Plug-and-play who-spoke-when; basis of WhisperX and many meeting tools.",
+     "weak_at": "Gated downloads need a Hugging Face token; one commenter built a CPU-only alternative that was about seven times faster.",
+     "people_say": "Used in live Zoom transcription pipelines together with Silero VAD and Qwen3-ASR; others build lighter VAD-based diarizers when speed matters.",
+     "links": {
+      "hf": "https://huggingface.co/pyannote/speaker-diarization-community-1",
+      "repo": "https://github.com/pyannote/pyannote-audio"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47233487",
+      "https://news.ycombinator.com/item?id=50366117"
+     ]
+    },
+    {
+     "name": "Audio Spectrogram Transformer (AudioSet)",
+     "org": "MIT",
+     "kind": "neural-model",
+     "params": "about 87M",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause (check card)",
+     "released": "2021",
+     "status": "maintained",
+     "does": "A vision-transformer-style classifier over spectrograms that tags 527 AudioSet sound classes (speech, laughter, music, sirens and more).",
+     "good_at": "General sound-event tagging; 1.6M downloads.",
+     "weak_at": "Clip-level labels, not exact timestamps; fixed 10-second windows.",
+     "people_say": "Standard baseline in tutorials; no new threads read.",
+     "links": {
+      "hf": "https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/pipecat-ai (voice-reader, tone-models)",
+    "huggingface.co/emotion2vec and FunAudioLLM",
+    "audeering/opensmile and speechbrain/speechbrain",
+    "huggingface.co/nvidia diarization releases",
+    "Interspeech and ICASSP paralinguistics challenges"
+   ],
+   "gap": "No small open model reliably gives emotion, laughter, sarcasm and dialect labels on real conversational audio; emotion corpora are mostly acted; event tags are coarse; combined emotion plus ASR plus diarization in under 16 GB is stitched together by users."
+  },
+  {
+   "name": "Constrained-phrase speech recognition",
+   "does": "Recognises only a known set of phrases, commands or keywords, trading flexibility for speed, accuracy and tiny size.",
+   "uses": [
+    "smart-home voice commands",
+    "kiosk and appliance control",
+    "game and hands-free controls",
+    "microcontroller keyword spotting",
+    "intent slots (set a timer for N minutes)"
+   ],
+   "maturity": "mature",
+   "state_of_play": "For fixed commands the old tricks still win: build a language model or grammar from the exact phrases and decode with a small Kaldi-style engine. Home Assistant's Speech-to-Phrase (successor to Rhasspy-speech) generates a closed-set model from the user's own devices, areas and sentence triggers and answers in under a second on a Raspberry Pi 4 or HA Green, while Whisper handles free-form speech. Vosk lets small models change vocabulary at runtime, PocketSphinx still offers grammar and keyword decoding, and sherpa-onnx has open-vocabulary keyword spotting. Picovoice Rhino does speech-to-intent but needs a licence key. Fully neural tiny keyword classifiers (DS-CNN, AST, wav2vec2 fine-tunes on Speech Commands) cover microcontroller command sets. The practical pain is exact-phrase brittleness: users report misses when they say anything not in the generated list, and run Whisper or Parakeet as a fallback.",
+   "entries": [
+    {
+     "name": "Speech-to-Phrase",
+     "org": "Open Home Foundation",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "active",
+     "does": "A fast, closed-set local recogniser for Home Assistant that builds a custom model from your entities, areas and sentence triggers and serves it over the Wyoming protocol.",
+     "good_at": "Sub-second command recognition on a Raspberry Pi 4 or Home Assistant Green with no GPU.",
+     "weak_at": "Only knows phrases it generated: timers with arbitrary names, shopping lists and broadcasts do not work out of the box; numbers can be mangled.",
+     "people_say": "One user found it failed whenever phrases were not exact and wired in a Whisper fallback; GitHub issues show repeated number-handling glitches in French and other languages (units repeated in words) and crash loops after HA updates, while Parakeet v3 did not show those artefacts.",
+     "links": {
+      "repo": "https://github.com/OHF-Voice/speech-to-phrase",
+      "home": "https://home-assistant.io/blog/2025/02/13/voice-chapter-9-speech-to-phrase"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/speech-to-phrase-fallback-to-faster-whisper-no-cloud/997205",
+      "https://github.com/OHF-Voice/speech-to-phrase/issues/123"
+     ]
+    },
+    {
+     "name": "Rhasspy-speech",
+     "org": "Rhasspy (Michael Hansen)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "superseded",
+     "does": "The Kaldi-based closed-grammar recogniser that preceded Speech-to-Phrase; the repository is archived.",
+     "good_at": "Template-based sentence grammars compiled into fast decoders.",
+     "weak_at": "Archived; replaced by Speech-to-Phrase.",
+     "people_say": "Superseded in Home Assistant by Speech-to-Phrase; forum threads about it are older.",
+     "links": {
+      "repo": "https://github.com/rhasspy/rhasspy-speech"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/assist-rhasspy-speech-for-speech-to-text/815404"
+     ]
+    },
+    {
+     "name": "Vosk with grammar and dynamic vocabulary",
+     "org": "Alpha Cephei",
+     "kind": "library",
+     "params": "31M-82M small models",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "Small Vosk models accept a runtime phrase list or grammar so the recogniser only returns words from that set.",
+     "good_at": "Offline command control on a Pi or phone in dozens of languages, with instant streaming results.",
+     "weak_at": "Big models cannot change vocabulary at runtime except specific lgraph builds.",
+     "people_say": "Used as a staple small recogniser in embedded-voice discussions alongside openWakeWord.",
+     "links": {
+      "repo": "https://github.com/alphacep/vosk-api",
+      "home": "https://alphacephei.com/vosk/models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48911793"
+     ]
+    },
+    {
+     "name": "PocketSphinx",
+     "org": "CMU Sphinx",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "BSD-style (see repo)",
+     "released": "2006",
+     "status": "maintained",
+     "does": "A small C speech recogniser with JSGF grammar and keyword-spotting modes.",
+     "good_at": "Fixed command sets on tiny hardware; runs with almost no memory.",
+     "weak_at": "Dated acoustic models; poor on open dictation and accents.",
+     "people_say": "Still occasionally pushed on GitHub but rarely recommended over Vosk for new work.",
+     "links": {
+      "repo": "https://github.com/cmusphinx/pocketsphinx"
+     },
+     "community_links": []
+    },
+    {
+     "name": "sherpa-onnx keyword spotting",
+     "org": "k2-fsa",
+     "kind": "library",
+     "params": "3M (zh-en zipformer KWS)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "npu",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "A streaming open-vocabulary keyword spotter you give a list of phrases at run time, packaged for Raspberry Pi, Android, RK NPUs and more.",
+     "good_at": "Arbitrary keywords without retraining on a 3M-parameter model.",
+     "weak_at": "Pretrained spotters are mainly Chinese and English; documentation is package-list style.",
+     "people_say": "No community discussion read; an Ascend-targeted packaging of the 2025-12 3M model is on the Hub.",
+     "links": {
+      "repo": "https://github.com/k2-fsa/sherpa-onnx",
+      "hf": "https://huggingface.co/openEuler/sherpa-kws"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Speech Commands keyword classifiers (DS-CNN, AST, wav2vec2)",
+     "org": "community / MIT / NXP",
+     "kind": "neural-model",
+     "params": "about 0.02M (DS-CNN) to 87M (AST)",
+     "footprint_gb": 0.001,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "phone"
+     ],
+     "licence": "varies; check each card",
+     "released": "2018",
+     "status": "maintained",
+     "does": "Classifiers over the Google Speech Commands set (about 35 short words) from tiny depthwise-separable CNNs on microcontrollers to Audio Spectrogram Transformers.",
+     "good_at": "Yes/no/stop/go-style controls on microcontrollers with kilobytes of memory.",
+     "weak_at": "Fixed small vocabulary; mostly English; poor in noise unless retrained.",
+     "people_say": "Many tutorial-grade fine-tunes on the Hub with tiny download counts; used as teaching baselines more than products.",
+     "links": {
+      "hf": "https://huggingface.co/MIT/ast-finetuned-speech-commands-v2",
+      "repo": "https://huggingface.co/nxp/keyword-spotting-dscnn-imx"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Moonshine intent recognition",
+     "org": "Moonshine AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "Maps transcribed speech to command intents inside the Moonshine Voice toolkit, aimed at low-power voice control.",
+     "good_at": "Command and intent handling bundled with a fast streaming recogniser.",
+     "weak_at": "Little documentation beyond the toolkit README; scope of the intent engine is not spelled out there.",
+     "people_say": "The related Micro thread praised the size and questioned accuracy for real use.",
+     "links": {
+      "repo": "https://github.com/moonshine-ai/moonshine"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48911793"
+     ]
+    },
+    {
+     "name": "Picovoice Rhino (speech-to-intent)",
+     "org": "Picovoice",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "Apache-2.0 code but a Picovoice AccessKey is required (see Porcupine entry)",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Infers intents and slots (set a timer for five minutes) directly from speech using context grammars built in the Picovoice Console.",
+     "good_at": "Accurate small-vocabulary commands on microcontrollers and phones.",
+     "weak_at": "Keyed SDK; the Porcupine free tier shut on 2026-06-30 and Picovoice said no non-commercial tier is planned; the same key policy is assumed for Rhino but should be checked.",
+     "people_say": "The Home Assistant community reaction to the Picovoice free-tier shutdown was to look for open alternatives.",
+     "links": {
+      "repo": "https://github.com/Picovoice/rhino"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/porcupine-free-tier-shutdown-alternatives-for-home-assistant-voice-users/1012382"
+     ]
+    },
+    {
+     "name": "ESP-SR MultiNet (Espressif)",
+     "org": "Espressif",
+     "kind": "neural-model",
+     "params": "tiny",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "MIT (Espressif)",
+     "released": "2022",
+     "status": "active",
+     "does": "Offline command-word recogniser for a few hundred phrases on ESP32-S3 class chips.",
+     "good_at": "Command recognition with no cloud, on a microcontroller.",
+     "weak_at": "Fixed phrase list; limited languages.",
+     "people_say": "Users on ESP32-S3 boards ask how to switch command recognition to Chinese, and one reports that command words stop being recognized after the wake-up flow moves to a different audio channel. Others ask about residual echo after cancellation and how to feed digital I2S microphone data into the recogniser.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-sr"
+     },
+     "community_links": [
+      "https://github.com/espressif/esp-sr/issues/100",
+      "https://github.com/espressif/esp-sr/issues/102",
+      "https://github.com/espressif/esp-sr/issues/206",
+      "https://github.com/espressif/esp-sr/issues/30"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/OHF-Voice/speech-to-phrase issues",
+    "Home Assistant Voice chapter blog posts",
+    "alphacephei.com/vosk",
+    "github.com/k2-fsa/sherpa-onnx",
+    "TinyML Foundation keyword-spotting benchmarks"
+   ],
+   "gap": "No open, modern neural closed-set recogniser with easy grammar support; users still stack Kaldi graphs or run full ASR as fallback; constrained decoding in Whisper or Parakeet is not an easy supported feature."
+  },
+  {
+   "name": "Text-to-speech",
+   "does": "Turns written text into spoken audio on local hardware.",
+   "uses": [
+    "audiobooks and article narration",
+    "voice assistants and smart-home replies",
+    "accessibility readers",
+    "game and app voices",
+    "ESP32 and Raspberry Pi talkers"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Small TTS has exploded in 2026. Kokoro-82M remains the most downloaded open TTS model and the default recommendation for CPU narration, but the frontier of tiny models has moved: Kyutai's Pocket TTS (100M, CPU real-time, with cloning), Gradium's Phonon (31M English, Apache-2.0), KittenTTS (7M-82M, under 25 MB for the smallest), Supertonic 3, NVIDIA Magpie 357M, and microcontroller-scale models like sanoTTS (about 200k parameters on an ESP32-S3) and tiny-voca (4.5M). Piper lives on as piper1-gpl under the Open Home Foundation (GPL-3.0) after the original repo was archived, and remains the Home Assistant default. People still complain about numbers, abbreviations and acronyms, skipped phrases on long text, and cartoonish voices at the smallest sizes. Many strong models are non-commercial, so licence checking is part of choosing. The small end is crowded: Kokoro, Soprano 1.1, Pocket TTS, KittenTTS and Piper cover CPU use, while local-TTS roundups in 2026 say the common pattern is to stack a fast model for pipelines and a larger one for premium output. Several well-known roundups are SEO blogs and disagree; treat their rankings as leads. Big recent releases such as Fish Audio drama-3 (about 36B) do not fit 16 GB and are left out.",
+   "entries": [
+    {
+     "name": "Kokoro-82M",
+     "org": "hexgrad",
+     "kind": "neural-model",
+     "params": "82M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "A StyleTTS2-derived small TTS with 54 preset voices across about eight languages and no voice cloning.",
+     "good_at": "Fast, clear narration on a laptop CPU; huge ecosystem (ONNX, ExecuTorch, MLX, Jetson, browsers); the safe default.",
+     "weak_at": "Preset voices only; numbers, addresses and hedged phrases can sound off; non-English prosody sometimes poor; reference repo frozen since August 2025.",
+     "people_say": "Praised as phenomenal for audiobooks and as the TTS stage in local Home Assistant pipelines; critics say it and Piper sound off on numbers and conversational replies because they learned read speech, and one user found its Norwegian rhythm badly off.",
+     "links": {
+      "hf": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "repo": "https://github.com/hexgrad/kokoro"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49817615",
+      "https://news.ycombinator.com/item?id=47398534",
+      "https://news.ycombinator.com/item?id=47441546",
+      "https://news.ycombinator.com/item?id=46628329"
+     ]
+    },
+    {
+     "name": "Piper (piper1-gpl)",
+     "org": "Open Home Foundation (community)",
+     "kind": "library",
+     "params": "about 5M-80M per voice",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "GPL-3.0 (voice licences vary)",
+     "released": "2023",
+     "status": "active",
+     "does": "A fast local neural TTS engine with a large catalogue of voices and languages, installable with pip, and the standard Home Assistant voice via the Wyoming protocol.",
+     "good_at": "Quick on a Raspberry Pi or N100-class box; many languages; reliable daemon-style use.",
+     "weak_at": "Read-speech style that stumbles on numbers and addresses; the original rhasspy/piper repo is archived and the new one is GPL, and the foundation is seeking maintainers.",
+     "people_say": "Described as decent quality in seconds on Pi-class hardware and as the Home Assistant default, but users who want more natural, cloning voices move to XTTS-v2 or newer models.",
+     "links": {
+      "repo": "https://github.com/OHF-Voice/piper1-gpl"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47398534",
+      "https://news.ycombinator.com/item?id=44942731"
+     ]
+    },
+    {
+     "name": "Pocket TTS",
+     "org": "Kyutai",
+     "kind": "neural-model",
+     "params": "100M (variants down to 1.9M)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT code; CC-BY-4.0 weights (gated on Hugging Face) with a prohibited-uses list",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A CPU-first TTS in English, French, German, Portuguese, Italian, Spanish and Dutch that clones a voice from a short WAV and starts audio in about 200 ms.",
+     "good_at": "Roughly 6x real-time on two cores of a MacBook Air M4 and 2x on a cloud 4-vCPU box, with cloning from a 9-second clip; Rust and WASM ports exist.",
+     "weak_at": "Skips or repeats phrases on long text (Kyutai suggests chunking); language switching glitches; no silence markup; default pip install pulls roughly 3 GB of CUDA wheels.",
+     "people_say": "The 635-point HN thread called the voices natural and the code high quality, but many found skipped sentences and said Kokoro is better for plain TTS while Pocket is stronger at cloning; the GitHub language-roadmap thread has users switching from Kokoro.",
+     "links": {
+      "repo": "https://github.com/kyutai-labs/pocket-tts",
+      "hf": "https://huggingface.co/kyutai/pocket-tts",
+      "paper": "https://arxiv.org/abs/2509.06926",
+      "home": "https://kyutai.org/blog/2026-01-13-pocket-tts"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46628329",
+      "https://github.com/kyutai-labs/pocket-tts/issues/118"
+     ]
+    },
+    {
+     "name": "Phonon 31M English",
+     "org": "Gradium",
+     "kind": "neural-model",
+     "params": "31M-41M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A streaming on-device English TTS whose quantised file is about 64 MB and which runs in Ollama and in the browser.",
+     "good_at": "Smallest good-sounding permissively licensed English streaming voice.",
+     "weak_at": "English only; no cloning in the open weights.",
+     "people_say": "Over 500k downloads and multiple WASM and speech-to-speech Spaces; quality comparisons come from the maker's blind tests.",
+     "links": {
+      "hf": "https://huggingface.co/gradium/phonon-31m-en"
+     },
+     "community_links": [
+      "https://vdf.ai/blog/best-local-tts-models/"
+     ]
+    },
+    {
+     "name": "Phonon 40M multilingual",
+     "org": "Gradium",
+     "kind": "neural-model",
+     "params": "50M",
+     "footprint_gb": 0.15,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial, gated)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "The multilingual Phonon (English, French, German, Spanish, Portuguese) for on-device streaming.",
+     "good_at": "European languages in a tiny model.",
+     "weak_at": "Non-commercial and gated.",
+     "people_say": "Roundups flag the non-commercial licence as the catch.",
+     "links": {
+      "hf": "https://huggingface.co/gradium/phonon-40m-multilingual"
+     },
+     "community_links": [
+      "https://vdf.ai/blog/best-local-tts-models/"
+     ]
+    },
+    {
+     "name": "KittenTTS",
+     "org": "KittenML",
+     "kind": "neural-model",
+     "params": "7M-82M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0 for the small models",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Ultra-small ONNX TTS models (the March 2026 set is 80M, 40M and 14M; Kitten TTS 2 adds Mini 82M in 16 languages plus Nano 17M and Pico 7M), with the smallest under 25 MB.",
+     "good_at": "Local TTS on a Raspberry Pi or in a browser with a tiny download.",
+     "weak_at": "Cartoonish voices; numbers and abbreviations garbled; no expressive tags in the first release; heavy Python dependencies for the package.",
+     "people_say": "The 561-point HN thread called the quality amazing for 25 MB but many said all but one voice was unusable in business, numbers had to be written out as words, and one user got about 1.5x real-time on an i9-9700 CPU.",
+     "links": {
+      "hf": "https://huggingface.co/KittenML/kitten-tts-mini-0.8",
+      "repo": "https://github.com/KittenML/KittenTTS"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47441546",
+      "https://vdf.ai/blog/best-local-tts-models/"
+     ]
+    },
+    {
+     "name": "Supertonic 3",
+     "org": "Supertone",
+     "kind": "neural-model",
+     "params": "99M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "OpenRAIL-M",
+     "released": "2026-05",
+     "status": "stale",
+     "does": "A fast ONNX on-device TTS covering 31 languages.",
+     "good_at": "CPU speed across many languages; sherpa-onnx added support.",
+     "weak_at": "One roundup says the repository is archived and support ended; OpenRAIL-M use restrictions apply.",
+     "people_say": "Community Spaces built custom styles and CPU demos; the end-of-support note comes from a November roundup.",
+     "links": {
+      "hf": "https://huggingface.co/Supertone/supertonic-3"
+     },
+     "community_links": [
+      "https://vdf.ai/blog/best-local-tts-models/",
+      "https://github.com/k2-fsa/sherpa-onnx/pull/3094"
+     ]
+    },
+    {
+     "name": "Magpie TTS Multilingual 357M",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "357M",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "NVIDIA Open Model License (commercial use allowed)",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "A small multilingual TTS with a handful of fixed speakers across about nine to twelve languages and GGUF builds.",
+     "good_at": "Commercially usable small multilingual voices.",
+     "weak_at": "No zero-shot cloning in this release; emotional speech is limited to NVIDIA's enterprise service; about 20-second cap per inference.",
+     "people_say": "A roundup rates it as small, multilingual and commercially usable but limited to fixed speakers.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/magpie_tts_multilingual_357m"
+     },
+     "community_links": [
+      "https://pinggy.io/blog/best_open_source_self_hosted_text_to_speech_models/"
+     ]
+    },
+    {
+     "name": "tiny-voca",
+     "org": "n4ze3m (community)",
+     "kind": "neural-model",
+     "params": "4.5M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A from-scratch 4.5M-parameter English TTS with two voices, about 70x real-time on four CPU threads, trained on about 18 hours of synthetic speech; Arabic and Urdu variants exist.",
+     "good_at": "Tiny, fast English narration in the browser or on a phone; 21 MB ONNX.",
+     "weak_at": "Two voices; limited expressiveness.",
+     "people_say": "311 likes in weeks and community Arabic and Urdu forks, which suggests a hobbyist following.",
+     "links": {
+      "hf": "https://huggingface.co/n4ze3m/tiny-voca"
+     },
+     "community_links": []
+    },
+    {
+     "name": "sanoTTS",
+     "org": "Ampixa",
+     "kind": "neural-model",
+     "params": "0.1M-2.3M",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "browser"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A family of microscopic Piper-distilled voices, including a roughly 200k-parameter English voice that runs real-time on an ESP32-S3 and covers 17 languages.",
+     "good_at": "Speech on a $3 microcontroller or in WASM with no cloud.",
+     "weak_at": "Robotic compared with larger models; GPL-3.0.",
+     "people_say": "1.6 million downloads suggest heavy use in embedded demos; no forum discussion read.",
+     "links": {
+      "hf": "https://huggingface.co/ampixa/sanoTTS"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VibeVoice-Realtime-0.5B",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "about 1B (0.5B LM)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "A streaming-text-input English TTS built on Qwen2.5-0.5B for long-form speech with low first-audio latency.",
+     "good_at": "Speaking text as an LLM produces it; long-form narration.",
+     "weak_at": "English only; the larger VibeVoice models were withdrawn by Microsoft.",
+     "people_say": "6 million downloads; mentioned on HN when released but no deep threads.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B",
+      "paper": "https://arxiv.org/abs/2508.19205"
+     },
+     "community_links": [
+      "https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B"
+     ]
+    },
+    {
+     "name": "Orpheus TTS 3B",
+     "org": "Canopy Labs",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "stale",
+     "does": "A Llama-based TTS with emotion tags (laugh, sigh) and low-latency streaming, popular with llama.cpp and MLX users.",
+     "good_at": "Expressive English speech with tag control.",
+     "weak_at": "3B is heavy for pure TTS; repo quiet since December 2025.",
+     "people_say": "Still downloaded in MLX form (250k) but newer small models have taken the buzz.",
+     "links": {
+      "repo": "https://github.com/canopyai/Orpheus-TTS",
+      "hf": "https://huggingface.co/mlx-community/orpheus-3b-0.1-ft-bf16"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Dia 1.6B",
+     "org": "Nari Labs",
+     "kind": "neural-model",
+     "params": "1.6B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "stale",
+     "does": "A dialogue TTS that generates two-speaker conversations with laughs and coughs in one pass; Dia2 followed in late 2025.",
+     "good_at": "Natural multi-speaker dialogue with nonverbal sounds.",
+     "weak_at": "English only; voice varies run to run without a prompt; needs a GPU.",
+     "people_say": "No new threads read; both repos show low activity since late 2025.",
+     "links": {
+      "repo": "https://github.com/nari-labs/dia"
+     },
+     "community_links": []
+    },
+    {
+     "name": "StyleTTS 2",
+     "org": "Li et al.",
+     "kind": "neural-model",
+     "params": "about 100M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT with conditions",
+     "released": "2023",
+     "status": "stale",
+     "does": "A style-diffusion TTS that is the foundation for Kokoro.",
+     "good_at": "High-quality English speech from a small model; fine-tuning on custom voices.",
+     "weak_at": "Repo last pushed in August 2024; licence conditions murkier than the label.",
+     "people_say": "A roundup notes the licence is murkier than MIT suggests; it is mostly discussed as Kokoro's parent.",
+     "links": {
+      "repo": "https://github.com/yl4579/StyleTTS2"
+     },
+     "community_links": [
+      "https://pinggy.io/blog/best_open_source_self_hosted_text_to_speech_models/"
+     ]
+    },
+    {
+     "name": "eSpeak NG",
+     "org": "espeak-ng community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2015",
+     "status": "active",
+     "does": "A formant speech synthesizer for 100+ languages whose phonemizer is also reused by neural TTS systems such as Kokoro and Piper.",
+     "good_at": "Instant, tiny, many-language robotic speech and pronunciation (phoneme) conversion.",
+     "weak_at": "Clearly synthetic voice.",
+     "people_say": "Moonshine Micro's voice reuses espeak's pronunciation component and commenters compared its sound to DECtalk and SAM.",
+     "links": {
+      "repo": "https://github.com/espeak-ng/espeak-ng"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48911793"
+     ]
+    },
+    {
+     "name": "Indic Parler-TTS",
+     "org": "AI4Bharat",
+     "kind": "neural-model",
+     "params": "about 0.9B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "gated; check card",
+     "released": "2024",
+     "status": "maintained",
+     "does": "A prompt-controlled TTS for 21 Indian languages where a text description sets voice and style.",
+     "good_at": "Indian-language TTS with voice description control.",
+     "weak_at": "Gated; heavier than Kokoro-class models.",
+     "people_say": "208k downloads; no forum threads read.",
+     "links": {
+      "hf": "https://huggingface.co/ai4bharat/indic-parler-tts"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VieNeu-TTS",
+     "org": "pnnbao-ump (community)",
+     "kind": "neural-model",
+     "params": "0.3B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "see card",
+     "released": "2026",
+     "status": "active",
+     "does": "A Vietnamese TTS available as a 0.3B Q4 GGUF and a v3 Turbo variant.",
+     "good_at": "Vietnamese speech on CPU; v3 Turbo has 2.4 million downloads.",
+     "weak_at": "One language; licence needs checking.",
+     "people_say": "No forum threads read.",
+     "links": {
+      "hf": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Meta MMS-TTS",
+     "org": "Meta AI",
+     "kind": "neural-model",
+     "params": "about 36M per language",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2023-05",
+     "status": "stale",
+     "does": "VITS-based single-voice models for about 1100 languages.",
+     "good_at": "Rare-language coverage that nothing else offers.",
+     "weak_at": "Non-commercial; robotic single voices; fairseq repo archived.",
+     "people_say": "Still downloaded hundreds of thousands of times for obscure languages; no recent discussion.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/mms-tts-hat",
+      "repo": "https://github.com/facebookresearch/fairseq"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SpeechT5 TTS",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "about 144M",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "superseded",
+     "does": "An early unified speech encoder-decoder with a TTS head that takes speaker embeddings.",
+     "good_at": "Teaching, simple Transformers pipelines.",
+     "weak_at": "Outclassed by newer small models.",
+     "people_say": "Still half a million downloads mostly from tutorials.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/speecht5_tts"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Soprano 1.1 80M",
+     "org": "ekwek (community)",
+     "kind": "neural-model",
+     "params": "80M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "An 80M English TTS built for instant on-device output with an ultra-light decoder; version 1.1 cut hallucinated or skipped words sharply and Soprano-Factory lets you fine-tune.",
+     "good_at": "Very fast on CPU and GPU; small; Apache licence; trainable.",
+     "weak_at": "English only; single voice by default; less expressive than the 0.5B-1.7B models.",
+     "people_say": "A CPU benchmark roundup lists it at roughly seven times real time on CPU; no practitioner thread read.",
+     "links": {
+      "hf": "https://huggingface.co/ekwek/Soprano-1.1-80M",
+      "repo": "https://github.com/ekwek1/soprano"
+     },
+     "community_links": [
+      "https://github.com/ekwek1/soprano"
+     ]
+    },
+    {
+     "name": "KaniTTS 2",
+     "org": "nineninesix",
+     "kind": "neural-model",
+     "params": "0.4B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "LFM 1.0 licence (other)",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A 400M LLM-plus-FSQ-codec English TTS with frame-level position encodings tuned for realtime conversation; Portuguese and other language variants exist.",
+     "good_at": "Low latency for voice agents; small enough for a laptop GPU.",
+     "weak_at": "Custom licence needs reading for commercial use; English-first.",
+     "people_say": "Appears in 2026 local-TTS roundups as an emerging small option, with no long thread read.",
+     "links": {
+      "hf": "https://huggingface.co/nineninesix/kani-tts-2-en"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MeloTTS",
+     "org": "MyShell",
+     "kind": "neural-model",
+     "params": "~0.1B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "A VITS-style multilingual TTS (English accents, Spanish, French, Chinese, Japanese, Korean) fast enough for real-time CPU use.",
+     "good_at": "Real-time on CPU; MIT; easy API; multiple English accents.",
+     "weak_at": "No cloning; flatter prosody than the 2025-26 models; development slowed.",
+     "people_say": "Used as a lightweight alternative to Piper; downloads remain over 100k a month.",
+     "links": {
+      "hf": "https://huggingface.co/myshell-ai/MeloTTS-English"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Matcha-TTS",
+     "org": "Shivam Mehta et al.",
+     "kind": "neural-model",
+     "params": "~18M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "A fast flow-matching acoustic model with few synthesis steps; ONNX and LiteRT builds make it a common choice for phones and sherpa-onnx.",
+     "good_at": "Tiny and quick; good quality for its size; many community language voices (Persian, Polish, Uzbek).",
+     "weak_at": "Needs a separate vocoder; single-speaker voices; no cloning.",
+     "people_say": "Shows up in per-language community releases and in the Google LiteRT community hub.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/Matcha-TTS"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Voxtral 4B TTS",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2026-03",
+     "status": "active",
+     "does": "An open-weight 4B TTS built on Ministral 3B with 20 preset voices and fast adaptation to new voices in nine languages, with streaming output.",
+     "good_at": "Expressive multilingual speech with low time-to-first-audio.",
+     "weak_at": "Non-commercial licence; 4B is heavy next to Kokoro-class models; vLLM-oriented serving.",
+     "people_say": "Discussed as the open sibling of Voxtral realtime ASR; no practitioner thread read.",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Voxtral-4B-TTS-2603",
+      "paper": "https://arxiv.org/abs/2603.25551"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Bark",
+     "org": "Suno",
+     "kind": "neural-model",
+     "params": "~1B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-04",
+     "status": "stale",
+     "does": "A GPT-style text-to-audio model that can add laughter, sighs and music cues to speech.",
+     "good_at": "Non-verbal sounds and rough multilingual speech.",
+     "weak_at": "Slow, unpredictable, hallucinates; superseded by Orpheus, Dia and Chatterbox for expressiveness.",
+     "people_say": "Still liked at 1,500+ likes as an early expressive TTS, but recent users usually move on.",
+     "links": {
+      "hf": "https://huggingface.co/suno/bark"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/spaces/hf-audio/open_tts_leaderboard",
+    "huggingface.co/kyutai, /gradium, /KittenML, /hexgrad, /nvidia",
+    "github.com/OHF-Voice/piper1-gpl",
+    "r/LocalLLaMA TTS threads and Hacker News Show HN voice posts",
+    "TTS-Spaces-Arena on Hugging Face"
+   ],
+   "gap": "No small open TTS combines natural prosody, clean number and acronym reading, multilingual coverage and a permissive licence; microcontroller voices are still robotic; reliable long-text handling in sub-200M models is unsolved."
+  },
+  {
+   "name": "Voice cloning and expressive speech",
+   "does": "Generates speech in a chosen voice from a short reference clip or text description, often with controllable emotion and style.",
+   "uses": [
+    "narration in your own voice",
+    "game and podcast characters",
+    "dubbing and localisation",
+    "accessibility voice banking",
+    "expressive voice agents"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Zero-shot cloning from 3-10 seconds is now common in small open models: Chatterbox (MIT, with an audio watermark), Qwen3-TTS (Apache-2.0, with voice design and an official GGUF), VoxCPM2 (Apache-2.0, 48 kHz, 30 languages), OmniVoice (600+ languages), ZONOS3-Mini and Step-Audio-EditX. Voice design (describe the voice in text) is the new trend and avoids consent problems. The catch is licensing: many top-quality models are non-commercial (Fish Audio S2 Pro, Higgs, Breeze TTS 2, F5-TTS, XTTS-v2 whose maker shut down) and several add watermarks or prohibit cloning without consent. Typical complaints are monotone delivery, voice drifting mid-clip, anime-like timbre, weak Japanese, and heavy GPU or FlashAttention setup on Windows. Models above 16 GB (Fish Drama 3 at 35B, Voxtral TTS at about 4B with a 16 GB+ requirement) are left out.",
+   "entries": [
+    {
+     "name": "Chatterbox (0.5B) and Chatterbox Turbo (350M)",
+     "org": "Resemble AI",
+     "kind": "neural-model",
+     "params": "0.35B-0.5B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Zero-shot cloning TTS with emotion-exaggeration control and a faster Turbo variant; every output carries an inaudible watermark; a 110M Nano exists.",
+     "good_at": "Permissively licensed English cloning; widely ported (MLX 4-bit, Farsi fine-tune).",
+     "weak_at": "Watermark in all outputs; the Multilingual V3 was retired in August 2026 and left as a read-only archive.",
+     "people_say": "Named the best choice for commercial cloning in several guides and called really good (Turbo) in the Pocket TTS thread; noted that cloning was already possible with Chatterbox long before Qwen3-TTS.",
+     "links": {
+      "hf": "https://huggingface.co/ResembleAI/chatterbox",
+      "repo": "https://github.com/resemble-ai/chatterbox"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46628329",
+      "https://news.ycombinator.com/item?id=46719229",
+      "https://vdf.ai/blog/best-local-tts-models/"
+     ]
+    },
+    {
+     "name": "Qwen3-TTS (0.6B and 1.7B)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "0.6B-1.7B (915M-2.3B with codec)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "maintained",
+     "does": "Base (cloning from about 3 seconds), CustomVoice and VoiceDesign variants for 10 languages, with an official GGUF build (1.7B Q4_K_M about 1 GB).",
+     "good_at": "Cloning, voice design and CPU-friendly GGUF running; the 1.7B copes better with noisy reference audio than the 0.6B.",
+     "weak_at": "Monotone delivery for some voices; anime-like English timbre; weak Japanese; CPU-only runs were very slow before GGUF; FlashAttention setup is painful on Windows and Mac.",
+     "people_say": "The 744-point HN thread said it sounded exactly like the user's own voice but flat in delivery, mixed Mandarin into Japanese, and was 0.3x real-time on an RTX 5090 without FlashAttention; a later comparison saw a voice switch half way through a 33-second clip.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+      "repo": "https://github.com/QwenLM/Qwen3-TTS",
+      "paper": "https://arxiv.org/abs/2601.15621",
+      "home": "https://qwen.ai/blog?id=qwen3tts-0115"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46719229",
+      "https://news.ycombinator.com/item?id=47441546",
+      "https://news.ycombinator.com/item?id=49699267"
+     ]
+    },
+    {
+     "name": "VoxCPM2",
+     "org": "OpenBMB",
+     "kind": "neural-model",
+     "params": "2B (2.29B)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "A tokenizer-free diffusion TTS with cloning, voice design and 48 kHz output for 30 languages and nine Chinese dialects, with LoRA fine-tuning.",
+     "good_at": "Quality under a permissive licence; runs without PyTorch through llama.cpp-style GGUF.",
+     "weak_at": "About 8 GB of VRAM; heavier than Pocket or Kokoro.",
+     "people_say": "Called the quality pick under a permissive licence in two 2026 roundups and has about 1.3k likes and 43k GitHub stars.",
+     "links": {
+      "hf": "https://huggingface.co/openbmb/VoxCPM2",
+      "repo": "https://github.com/OpenBMB/VoxCPM",
+      "paper": "https://arxiv.org/abs/2509.24650"
+     },
+     "community_links": [
+      "https://vdf.ai/blog/best-local-tts-models/",
+      "https://pinggy.io/blog/best_open_source_self_hosted_text_to_speech_models/"
+     ]
+    },
+    {
+     "name": "OmniVoice",
+     "org": "k2-fsa",
+     "kind": "neural-model",
+     "params": "0.6B (613M)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0 code; weights licence unclear (one roundup says non-commercial; the card lists none)",
+     "released": "2026-04",
+     "status": "active",
+     "does": "A zero-shot cloning and voice-design TTS built on Qwen3-0.6B that covers over 600 languages.",
+     "good_at": "By far the widest language coverage in a sub-1B TTS; GGUF and WebGPU ports.",
+     "weak_at": "Licence ambiguity for weights; the card forbids unauthorised cloning.",
+     "people_say": "Guides call it more realistic than Chatterbox in many workflows, with the licence being the catch; downloads reach 16 million.",
+     "links": {
+      "hf": "https://huggingface.co/k2-fsa/OmniVoice",
+      "repo": "https://github.com/k2-fsa/OmniVoice",
+      "paper": "https://arxiv.org/abs/2604.00688"
+     },
+     "community_links": [
+      "https://pinggy.io/blog/best_open_source_self_hosted_text_to_speech_models/",
+      "https://vdf.ai/blog/best-local-tts-models/"
+     ]
+    },
+    {
+     "name": "ZONOS3-Mini",
+     "org": "Zyphra",
+     "kind": "neural-model",
+     "params": "about 0.8B (about 100M active)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A 43-language cloning TTS (clip up to 60 seconds, no transcript needed) with 44.1 kHz output and 27 built-in voices; a 663 MB GGUF backbone runs on CPU and in the browser.",
+     "good_at": "Permissive, tiny active-parameter count, multilingual cloning.",
+     "weak_at": "Only weeks old; independent testing is thin.",
+     "people_say": "Hub downloads passed 275k and WebGPU and WASM Spaces appeared immediately, but there are no field reports yet.",
+     "links": {
+      "hf": "https://huggingface.co/Zyphra/ZONOS3-Mini",
+      "paper": "https://arxiv.org/abs/2611.16525"
+     },
+     "community_links": [
+      "https://vdf.ai/blog/best-local-tts-models/"
+     ]
+    },
+    {
+     "name": "Zonos v0.1",
+     "org": "Zyphra",
+     "kind": "neural-model",
+     "params": "1.6B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "superseded",
+     "does": "A transformer or Mamba2-hybrid cloning TTS for five languages that clones from a 10-30 second sample at 44 kHz.",
+     "good_at": "Low-VRAM cloning (6 GB) with emotion and speaking-rate control.",
+     "weak_at": "Labeled beta; other languages unreliable; superseded by ZONOS3.",
+     "people_say": "Roundups credit it as a low-VRAM cloner with no published benchmarks.",
+     "links": {
+      "repo": "https://github.com/Zyphra/Zonos"
+     },
+     "community_links": [
+      "https://pinggy.io/blog/best_open_source_self_hosted_text_to_speech_models/"
+     ]
+    },
+    {
+     "name": "Step-Audio-EditX",
+     "org": "StepFun",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "stale",
+     "does": "Zero-shot cloning plus audio editing: change emotion, style or speaking attributes of existing speech by editing in token space.",
+     "good_at": "Highest-ranked open model you can ship commercially in one roundup; Mandarin, English, Sichuanese, Cantonese, Japanese and Korean.",
+     "weak_at": "Needs 12 GB or more; clips over 30 seconds degrade; upstream quiet since April 2026.",
+     "people_say": "Mentioned in a pinggy roundup as the best commercially usable high-quality open model.",
+     "links": {
+      "repo": "https://github.com/stepfun-ai/Step-Audio-EditX"
+     },
+     "community_links": [
+      "https://pinggy.io/blog/best_open_source_self_hosted_text_to_speech_models/"
+     ]
+    },
+    {
+     "name": "Kitten TTS 2 (1.7B, cloning)",
+     "org": "KittenML / Stellon Labs",
+     "kind": "neural-model",
+     "params": "1.7B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Stellon Labs Community License (revenue and funding ceiling)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "The cloning member of the Kitten family: 5-30 second reference audio, 16 languages, 954 MB packed and runnable on CPU through a llama.cpp fork.",
+     "good_at": "CPU cloning under a size-limited community licence.",
+     "weak_at": "Custom licence; released a day before the roundup that covered it, so untested.",
+     "people_say": "Untested by the roundup author.",
+     "links": {
+      "repo": "https://github.com/KittenML/KittenTTS"
+     },
+     "community_links": [
+      "https://vdf.ai/blog/best-local-tts-models/"
+     ]
+    },
+    {
+     "name": "NeuTTS (Air / Nano)",
+     "org": "Neuphonic",
+     "kind": "neural-model",
+     "params": "229M (Nano)",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "apple"
+     ],
+     "licence": "other (gated, check card)",
+     "released": "2025",
+     "status": "active",
+     "does": "An on-device LLM-based TTS with instant voice cloning from a few seconds of reference, with multilingual Nano variants.",
+     "good_at": "Cloning on a phone or laptop CPU.",
+     "weak_at": "Gated and custom licence terms.",
+     "people_say": "Users ask for the training code and report poor results with Chinese text. One user could not get it to run on a 16 GB laptop or on a remote Debian server, reporting out-of-memory crashes after hours of debugging.",
+     "links": {
+      "repo": "https://github.com/neuphonic/neutts",
+      "hf": "https://huggingface.co/neuphonic/neutts-nano"
+     },
+     "community_links": [
+      "https://github.com/neuphonic/neutts/issues/7",
+      "https://github.com/neuphonic/neutts/issues/8",
+      "https://github.com/neuphonic/neutts/issues/16"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Gepard 1.0",
+     "org": "nineninesix",
+     "kind": "neural-model",
+     "params": "0.56B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "An autoregressive Qwen3.5-based TTS with cloning for English, Spanish, Portuguese and Dutch, trained on the Emolia dataset.",
+     "good_at": "Small Apache-2.0 cloner with vLLM support.",
+     "weak_at": "Four languages; early.",
+     "people_say": "Nearly 300k downloads; no discussion read.",
+     "links": {
+      "hf": "https://huggingface.co/nineninesix/gepard-1.0",
+      "paper": "https://arxiv.org/abs/2609.04222"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Audio8-TTS Realistic Air",
+     "org": "Edge0",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A zero-shot cloning multilingual TTS covering 23 languages with GGUF and llama.cpp support.",
+     "good_at": "Small multilingual cloner.",
+     "weak_at": "Custom code; very new.",
+     "people_say": "425 likes within weeks; no discussion read.",
+     "links": {
+      "hf": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
+      "paper": "https://arxiv.org/abs/2610.14776"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Fun-CosyVoice3 0.5B",
+     "org": "Alibaba Tongyi",
+     "kind": "neural-model",
+     "params": "0.5B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "A multilingual streaming TTS with zero-shot cloning from the CosyVoice line.",
+     "good_at": "Chinese and multilingual cloning with low latency.",
+     "weak_at": "Heavy install; GPU needed.",
+     "people_say": "Users report that zero-shot cloning with the 0.5B model sometimes repeats sentences and feels less stable than CosyVoice2-0.5B. Others report pops or clicks in streamed output, ask for vLLM acceleration of the LLM part, and have proposed CUDA graph and ONNX/TensorRT speedups.",
+     "links": {
+      "hf": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+      "repo": "https://github.com/QwenAudio/CosyVoice"
+     },
+     "community_links": [
+      "https://github.com/QwenAudio/CosyVoice/issues/1703",
+      "https://github.com/QwenAudio/CosyVoice/issues/341",
+      "https://github.com/QwenAudio/CosyVoice/issues/873",
+      "https://github.com/QwenAudio/CosyVoice/pull/305",
+      "https://github.com/QwenAudio/CosyVoice/issues/1892"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "F5-TTS",
+     "org": "SWivid / SJTU",
+     "kind": "neural-model",
+     "params": "about 335M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT code; CC-BY-NC weights (non-commercial)",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "A flow-matching zero-shot cloning TTS with many community fine-tunes (Russian, Vietnamese, Indic).",
+     "good_at": "Clean cloning from short references and a rich fine-tune ecosystem.",
+     "weak_at": "Weights non-commercial.",
+     "people_say": "Labelled legacy and non-commercial in a November 2026 roundup but still has a million downloads.",
+     "links": {
+      "repo": "https://github.com/SWivid/F5-TTS",
+      "hf": "https://huggingface.co/SWivid/F5-TTS"
+     },
+     "community_links": [
+      "https://vdf.ai/blog/best-local-tts-models/"
+     ]
+    },
+    {
+     "name": "XTTS-v2",
+     "org": "Coqui (now Idiap fork)",
+     "kind": "neural-model",
+     "params": "about 470M",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Coqui Public Model License (non-commercial); code MPL-2.0",
+     "released": "2023-11",
+     "status": "stale",
+     "does": "A 17-language cloning TTS from a 3-second reference.",
+     "good_at": "Natural prosody that people still prefer over Piper or Kokoro for conversational lines; maintained code in the Idiap fork.",
+     "weak_at": "Company shut down in 2024; no commercial licence; model not updated.",
+     "people_say": "Still recommended on HN as more natural than Piper and Kokoro for conversational replies, and still draws over 4 million monthly downloads.",
+     "links": {
+      "hf": "https://huggingface.co/coqui/XTTS-v2",
+      "repo": "https://github.com/idiap/coqui-ai-TTS"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47398534",
+      "https://pinggy.io/blog/best_open_source_self_hosted_text_to_speech_models/"
+     ]
+    },
+    {
+     "name": "Higgs Audio V3 TTS",
+     "org": "Boson AI",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 code; weights non-commercial with a creator grant",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A 4B cloning TTS tagged for 100+ languages with emotion and style tags, served via SGLang-Omni.",
+     "good_at": "Broad language coverage and expressive control.",
+     "weak_at": "Non-commercial weights; no VRAM figure published.",
+     "people_say": "Roundups flag non-commercial licensing; cloning requires consent.",
+     "links": {
+      "repo": "https://github.com/boson-ai/higgs-audio",
+      "hf": "https://huggingface.co/bosonai/higgs-tts-3-4b"
+     },
+     "community_links": [
+      "https://pinggy.io/blog/best_open_source_self_hosted_text_to_speech_models/",
+      "https://vdf.ai/blog/best-local-tts-models/"
+     ]
+    },
+    {
+     "name": "Fish Audio S2 Pro",
+     "org": "Fish Audio",
+     "kind": "neural-model",
+     "params": "about 4.4B",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Fish Audio Research License (non-commercial)",
+     "released": "2026-03",
+     "status": "active",
+     "does": "A cloning TTS for 80+ languages with inline free-form emotion and style tags.",
+     "good_at": "Expressive control and strong cloning.",
+     "weak_at": "Non-commercial; needs a large GPU.",
+     "people_say": "Ranked near the top of blind tests in a roundup but restricted to non-commercial use.",
+     "links": {
+      "hf": "https://huggingface.co/fishaudio/s2-pro",
+      "repo": "https://github.com/fishaudio/fish-speech"
+     },
+     "community_links": [
+      "https://pinggy.io/blog/best_open_source_self_hosted_text_to_speech_models/"
+     ]
+    },
+    {
+     "name": "Breeze TTS 2",
+     "org": "BreezeBlue",
+     "kind": "neural-model",
+     "params": "about 3.5B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "non-commercial (research; extended to self-hosted outputs)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A cloning and voice-design TTS with voice direction prompts; about 7.7 GiB on the eager path.",
+     "good_at": "Built-in voices and design from text.",
+     "weak_at": "Non-commercial; 12 GB GPU recommended; cloning only average per one roundup.",
+     "people_say": "Topped a provider-voice board in a roundup but its lead came from built-in voices.",
+     "links": {
+      "hf": "https://huggingface.co/BreezeBlue/Breeze-TTS-2"
+     },
+     "community_links": [
+      "https://pinggy.io/blog/best_open_source_self_hosted_text_to_speech_models/"
+     ]
+    },
+    {
+     "name": "Reverb-TTS",
+     "org": "Software Mansion",
+     "kind": "neural-model",
+     "params": "OmniVoice fine-tune",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "phone",
+      "apple",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "An ExecuTorch-packaged OmniVoice fine-tune for on-device zero-shot cloning on phones in seven European languages.",
+     "good_at": "Mobile on-device cloning through ExecuTorch.",
+     "weak_at": "Non-commercial.",
+     "people_say": "129 likes; no discussion read.",
+     "links": {
+      "hf": "https://huggingface.co/software-mansion/Reverb-TTS"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VibeVoice 1.5B",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "about 2.7B",
+     "footprint_gb": 7,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT on paper, but the card limits use to research",
+     "released": "2025-08",
+     "status": "stale",
+     "does": "A long-form multi-speaker TTS (up to four speakers, English and Chinese) that adds an audible disclaimer and watermark.",
+     "good_at": "Hour-scale multi-speaker podcasts.",
+     "weak_at": "Microsoft withdrew the larger model and TTS code; licence and intended use conflict.",
+     "people_say": "A roundup says mirrors still exist but advises avoiding the withdrawn builds.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/VibeVoice-1.5B",
+      "repo": "https://github.com/microsoft/VibeVoice"
+     },
+     "community_links": [
+      "https://pinggy.io/blog/best_open_source_self_hosted_text_to_speech_models/"
+     ]
+    },
+    {
+     "name": "Sesame CSM-1B",
+     "org": "Sesame",
+     "kind": "neural-model",
+     "params": "1.55B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (gated: accept terms)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "A conversational speech model that generates natural speech with context from earlier turns and optional reference voices, using the Mimi codec.",
+     "good_at": "Natural conversational rhythm and fillers; can use dialogue history.",
+     "weak_at": "English-centric; inconsistent voice without a reference; public release lacks the demo features.",
+     "people_say": "Popular enough to reach 2,500 likes, though users report the open model is less impressive than the original demo; no long thread read.",
+     "links": {
+      "hf": "https://huggingface.co/sesame/csm-1b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Spark-TTS 0.5B",
+     "org": "SparkAudio",
+     "kind": "neural-model",
+     "params": "0.5B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "A Qwen2.5-based single-stream TTS for Chinese and English with zero-shot cloning and controllable pitch, speed and gender.",
+     "good_at": "Small, controllable, good cross-lingual cloning.",
+     "weak_at": "Non-commercial licence; only two languages.",
+     "people_say": "Appears often in 2025 round-ups as a good 0.5B cloning model.",
+     "links": {
+      "hf": "https://huggingface.co/SparkAudio/Spark-TTS-0.5B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "IndexTTS-2",
+     "org": "Bilibili (IndexTeam)",
+     "kind": "neural-model",
+     "params": "~1B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "custom Bilibili model licence (the HF card sets none; read the repo before commercial use)",
+     "released": "2025-06",
+     "status": "active",
+     "does": "A zero-shot TTS that separates speaker identity from emotion and lets you set the exact duration of generated speech, aimed at dubbing.",
+     "good_at": "Precise duration control and emotion transfer from a separate reference clip.",
+     "weak_at": "Needs a recent NVIDIA GPU; licence terms are not a standard SPDX id.",
+     "people_say": "Frequently cited in Chinese dubbing and video workflows; over 20k recent downloads.",
+     "links": {
+      "hf": "https://huggingface.co/IndexTeam/IndexTTS-2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GPT-SoVITS",
+     "org": "RVC-Boss",
+     "kind": "neural-model",
+     "params": "~0.3B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-01",
+     "status": "active",
+     "does": "A few-shot voice-cloning TTS that fine-tunes on a minute or so of audio, supporting Chinese, English, Japanese, Korean and Cantonese.",
+     "good_at": "Strong quality from tiny datasets; large community of voice packs and a web UI.",
+     "weak_at": "Fine-tuning workflow is fiddly; pronunciation errors on long text.",
+     "people_say": "One of the most used cloning tools in hobbyist and gaming-voice communities.",
+     "links": {
+      "hf": "https://huggingface.co/lj1995/GPT-SoVITS"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Maya1",
+     "org": "Maya Research",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 7,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "A 3B text-to-speech model that creates voices from natural-language descriptions and supports inline emotion tags.",
+     "good_at": "Voice design by prompt; many emotion tags.",
+     "weak_at": "English-first; needs a mid-range GPU; no cloning from audio.",
+     "people_say": "Well received for voice design at launch; no deep thread read.",
+     "links": {
+      "hf": "https://huggingface.co/maya-research/maya1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OuteTTS 1.0 1B",
+     "org": "OuteAI",
+     "kind": "neural-model",
+     "params": "1.25B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A Llama-based text-to-speech model that cloned voices through a speaker profile, runnable via llama.cpp GGUF.",
+     "good_at": "Llama.cpp ecosystem; multilingual.",
+     "weak_at": "Non-commercial; superseded by newer small models.",
+     "people_say": "Mostly cited for its llama.cpp compatibility.",
+     "links": {
+      "hf": "https://huggingface.co/OuteAI/Llama-OuteTTS-1.0-1B"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/spaces/HumeAI/voice-replication-leaderboard",
+    "TTS-Spaces-Arena and open_tts_leaderboard",
+    "huggingface.co/Qwen, /openbmb, /k2-fsa, /Zyphra, /ResembleAI",
+    "Hacker News TTS threads",
+    "github.com/jamiepine/voicebox (Qwen3-TTS cloning app)"
+   ],
+   "gap": "No permissively licensed model delivers top-tier cloning, emotion and multilingual prosody under about 2 GB; consent and watermark expectations differ per model; legal terms are inconsistent between card, code and roundups."
+  },
+  {
+   "name": "Voice activity detection",
+   "does": "Decides frame by frame whether speech is present so audio can be trimmed, segmented or used to trigger recognisers.",
+   "uses": [
+    "gate audio before ASR to avoid Whisper hallucinations",
+    "voice-agent barge-in",
+    "call recording segmentation",
+    "meeting pre-processing",
+    "battery-saving always-on listening"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Silero VAD (about 2 MB, MIT, 8 and 16 kHz, under a millisecond per chunk) is the default in practice: whisper.cpp has built-in Silero support and nearly every open voice-agent stack (Pipecat, LiveKit, Parakeet servers, Zoom transcription pipelines) uses it. Challengers claim lower latency and better precision: TEN VAD (a few hundred KB, custom Apache-2.0-with-conditions), FireRedVAD (zh/en with audio-event detection), FSMN-VAD from FunASR, and new streaming heads like NVIDIA's Nemotron-3-Diarization and Alkove Cue. The old WebRTC GMM VAD still shows up as a baseline. Most small ASR and voice-agent projects now pair VAD with a turn-end model rather than relying on silence timers.",
+   "entries": [
+    {
+     "name": "Silero VAD",
+     "org": "Silero (snakers4)",
+     "kind": "neural-model",
+     "params": "about 2 MB model",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "MIT (README badge conflicts)",
+     "released": "2020",
+     "status": "active",
+     "does": "A tiny enterprise-grade neural VAD for 8 and 16 kHz audio trained on a corpus covering over 6000 languages, with PyTorch, ONNX, ExecuTorch and in-browser runtimes.",
+     "good_at": "The default VAD for ASR pre-filtering and voice agents; under 1 ms per 30 ms chunk on one CPU thread.",
+     "weak_at": "Only 8/16 kHz; one rival claims it lags several hundred milliseconds on speech-to-silence transitions and misses short pauses; ONNX-free implementations are hard to find.",
+     "people_say": "HN builders use it as the first stage in Zoom, Parakeet and Qwen3-ASR pipelines and as barge-in detector beside Smart Turn v3; one Rust/Tauri developer wants a version without ONNX, and a CPU-only diarization author used it for roughly 7x pyannote speed.",
+     "links": {
+      "repo": "https://github.com/snakers4/silero-vad",
+      "hf": "https://huggingface.co/handy-computer/silero-vad-v6.2-gguf"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50287286",
+      "https://news.ycombinator.com/item?id=49047201",
+      "https://news.ycombinator.com/item?id=47233487",
+      "https://news.ycombinator.com/item?id=48963879"
+     ]
+    },
+    {
+     "name": "TEN VAD",
+     "org": "TEN Framework",
+     "kind": "neural-model",
+     "params": "library of about 300-700 KB",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0 with additional conditions (read LICENSE)",
+     "released": "2025-06",
+     "status": "active",
+     "does": "A low-latency, low-compute VAD for 16 kHz audio with 10 or 16 ms hops and libraries for Linux, Windows, macOS, WASM, Android and iOS.",
+     "good_at": "Quick speech-to-silence transitions and a smaller footprint than Silero by the maker's own tests.",
+     "weak_at": "Custom licence terms; accuracy claims come from its own test set; threshold needs tuning.",
+     "people_say": "An outside evaluator asked for a reset method and was told to push two or three zero frames; users hit install problems (AttributeError, missing libc++) and asked for macOS, WASM and Linux ARM builds.",
+     "links": {
+      "repo": "https://github.com/TEN-framework/ten-vad",
+      "hf": "https://huggingface.co/TEN-framework/ten-vad"
+     },
+     "community_links": [
+      "https://github.com/TEN-framework/ten-vad/issues/16"
+     ]
+    },
+    {
+     "name": "FireRedVAD",
+     "org": "FireRed Team",
+     "kind": "neural-model",
+     "params": "small (see paper)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "A streaming and non-streaming VAD for Chinese and English that also does audio-event detection, with ONNX, CoreML and GGUF community ports.",
+     "good_at": "Open VAD plus event detection for Mandarin-heavy audio.",
+     "weak_at": "Only Chinese and English; young ecosystem.",
+     "people_say": "Listed in audio.cpp's package table and in VAD comparison Spaces; no forum threads read.",
+     "links": {
+      "hf": "https://huggingface.co/FireRedTeam/FireRedVAD",
+      "paper": "https://arxiv.org/abs/2603.10420"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FSMN-VAD",
+     "org": "Alibaba ModelScope (FunASR)",
+     "kind": "neural-model",
+     "params": "about 0.4M",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "FunASR model licence",
+     "released": "2023",
+     "status": "maintained",
+     "does": "A feed-forward sequential memory network VAD used in the FunASR pipeline in front of SenseVoice and Paraformer; an ExecuTorch port exists.",
+     "good_at": "Tiny Chinese-first VAD that is part of the standard FunASR flow.",
+     "weak_at": "Licence is the FunASR model licence, not a standard open one.",
+     "people_say": "No community discussion read.",
+     "links": {
+      "hf": "https://huggingface.co/funasr/fsmn-vad",
+      "repo": "https://github.com/modelscope/FunASR"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "pyannote segmentation-3.0",
+     "org": "pyannote",
+     "kind": "neural-model",
+     "params": "about 1.5M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "gated (accept terms); toolkit MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "A powerset segmentation model that outputs speech activity and overlap per frame; also used inside diarization.",
+     "good_at": "Overlap-aware speech activity; MLX and CoreML ports exist.",
+     "weak_at": "Gated on Hugging Face; heavier than Silero for plain VAD.",
+     "people_say": "4 million downloads; mentioned only as a diarization component by HN builders.",
+     "links": {
+      "hf": "https://huggingface.co/pyannote/segmentation-3.0",
+      "repo": "https://github.com/pyannote/pyannote-audio"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47233487"
+     ]
+    },
+    {
+     "name": "Nemotron-3-Diarization (as streaming VAD)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "99M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "OpenMDW-1.1",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Frame-level speaker activity with overlap, tagged as voice-activity detection on Hugging Face; streaming Sortformer architecture.",
+     "good_at": "VAD and speaker labelling together.",
+     "weak_at": "Overkill when only speech/no-speech is needed.",
+     "people_say": "Listed in VAD comparison Spaces; see rich-transcription entry for details.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Nemotron-3-Diarization"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Alkove Cue 1 preview",
+     "org": "Alkove",
+     "kind": "neural-model",
+     "params": "1.2 MB int8",
+     "footprint_gb": 0.005,
+     "runs_on": [
+      "browser",
+      "phone",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "superseded",
+     "does": "A 30 ms-frame VAD with a second head for end of turn and hesitation, packaged for the Alkove on-device voice SDK and WebAssembly.",
+     "good_at": "Tiny browser-side VAD plus turn-end in one 1.2 MB file.",
+     "weak_at": "Preview replaced by alkove-cue-1; requires the Alkove engine.",
+     "people_say": "No community threads; the card reports its own VAD and end-of-turn checks.",
+     "links": {
+      "hf": "https://huggingface.co/alkove-ai/alkove-cue-1-preview"
+     },
+     "community_links": []
+    },
+    {
+     "name": "WebRTC VAD",
+     "org": "Google WebRTC (py-webrtcvad wrapper)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.001,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu",
+      "browser"
+     ],
+     "licence": "BSD-style (WebRTC); wrapper MIT",
+     "released": "2011",
+     "status": "stale",
+     "does": "A GMM-based energy and spectral VAD with four aggressiveness modes for 8-48 kHz audio.",
+     "good_at": "Near-zero CPU; included in countless audio stacks; useful baseline.",
+     "weak_at": "Struggles with noise and music; maker of TEN VAD calls it pitch-based and less precise than neural models.",
+     "people_say": "The py-webrtcvad wrapper was last pushed in July 2024; builders mostly switched to Silero.",
+     "links": {
+      "repo": "https://github.com/wiseman/py-webrtcvad"
+     },
+     "community_links": [
+      "https://github.com/TEN-framework/ten-vad"
+     ]
+    },
+    {
+     "name": "Energy and zero-crossing endpointing",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "phone"
+     ],
+     "licence": "n/a (algorithm; librosa is ISC)",
+     "released": "1970s",
+     "status": "maintained",
+     "does": "Thresholds frame energy and zero-crossing rate, with hangover timers, to find speech.",
+     "good_at": "Microcontrollers and quiet rooms where a neural model is overkill.",
+     "weak_at": "Falls over with background noise, music and fans.",
+     "people_say": "No community threads read; treated as the floor baseline.",
+     "links": {
+      "repo": "https://github.com/librosa/librosa"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NVIDIA Frame-VAD MarbleNet v2.0",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "~0.1M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "NVIDIA Open Model License (other)",
+     "released": "2025-05",
+     "status": "active",
+     "does": "A frame-level multilingual voice activity detector from NeMo.",
+     "good_at": "Tiny, multilingual, tied into NeMo pipelines.",
+     "weak_at": "NeMo install is heavy compared with Silero.",
+     "people_say": "Often chosen when already inside the NeMo stack.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Frame_VAD_Multilingual_MarbleNet_v2.0"
+     },
+     "community_links": []
+    },
+    {
+     "name": "whisper.cpp Silero VAD build",
+     "org": "ggml-org",
+     "kind": "neural-model",
+     "params": "~2 MB",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Silero VAD in GGML format for whisper.cpp pre-segmentation.",
+     "good_at": "Cuts hallucination on silence in whisper.cpp pipelines.",
+     "weak_at": "Same limits as Silero.",
+     "people_say": "Standard fix suggested for Whisper phantom text on silence.",
+     "links": {
+      "hf": "https://huggingface.co/ggml-org/whisper-vad"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ESP-SR VADNet and AFE (Espressif)",
+     "org": "Espressif",
+     "kind": "library",
+     "params": "tiny",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "MIT (Espressif)",
+     "released": "2022",
+     "status": "active",
+     "does": "Espressif speech framework with audio front-end, VADNet voice detection, WakeNet and MultiNet command recognition that runs on ESP32-class chips.",
+     "good_at": "Complete microcontroller voice stack with echo cancellation and beamforming; actively updated (WakeNet10 in 2026).",
+     "weak_at": "ESP chips only; some models are Espressif-specific.",
+     "people_say": "Standard choice in ESP32 voice projects; I read the repo README and release news but no forum thread.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-sr"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/snakers4/silero-vad releases",
+    "huggingface.co/spaces/eustlb/vad-models-on-the-hub",
+    "github.com/TEN-framework/ten-vad",
+    "huggingface.co/FireRedTeam"
+   ],
+   "gap": "No independent, apples-to-apples VAD comparison across noise, music and far-field; most claims are self-reported; Silero licence badges conflict; few VADs handle speech versus singing or overlapped speech cleanly."
+  },
+  {
+   "name": "End-of-turn (turn-taking) detection",
+   "does": "Predicts whether a speaker has finished their turn or is just pausing, so a voice agent knows when to reply.",
+   "uses": [
+    "voice-agent response timing",
+    "dictating phone numbers and addresses without interruption",
+    "interviews and call coaching",
+    "full-duplex dialogue systems",
+    "reducing awkward interruptions"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two families exist. Audio-based models (Pipecat Smart Turn v3, p99lab turn-1, Easy-Turn) read the waveform for prosody and hesitation; text-based models (LiveKit turn-detector, Namo, Turnsense, TEN Turn Detection) read the transcript. Smart Turn v3 (about 8M parameters, BSD-2, 23 languages, int8 ONNX) is the open default in Pipecat, with a few milliseconds of CPU claimed; LiveKit ships a Qwen2.5-0.5B-based multilingual model under its own licence. Cloud services such as Deepgram Flux and Soniox are what many practitioners pick for speed but are out of scope here. Open problems are non-native and noisy speech, multi-party calls, very short answers and tuning; one HN user reported Smart Turn v3 only works well on short, clear sentences.",
+   "entries": [
+    {
+     "name": "Smart Turn v3.x",
+     "org": "Pipecat (Daily)",
+     "kind": "neural-model",
+     "params": "about 8M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2025-09",
+     "status": "active",
+     "does": "A Whisper-Tiny-based audio classifier that judges whether the user's turn is complete from the last up to 8 seconds of waveform, for 23 languages, in int8 or fp32 ONNX.",
+     "good_at": "Run-anywhere semantic turn end; the default stop strategy in Pipecat since v0.0.102; CoreML, MLX and GGUF ports exist.",
+     "weak_at": "Needs a VAD first; must be fed the whole turn audio again each time the user continues; one commenter finds it only works on short, clear sentences.",
+     "people_say": "A GitHub maintainer explains the input must be all audio since the turn began, truncated to 8 seconds, unlike chunked Silero; an HN builder uses it with Silero for barge-in while another says it fails on longer speech.",
+     "links": {
+      "repo": "https://github.com/pipecat-ai/smart-turn",
+      "hf": "https://huggingface.co/pipecat-ai/smart-turn-v3",
+      "home": "https://www.daily.co/blog/announcing-smart-turn-v3-with-cpu-inference-in-just-12ms/"
+     },
+     "community_links": [
+      "https://github.com/pipecat-ai/smart-turn/issues/25",
+      "https://news.ycombinator.com/item?id=47224295",
+      "https://news.ycombinator.com/item?id=49047201"
+     ]
+    },
+    {
+     "name": "Smart Turn v2",
+     "org": "Pipecat (Daily)",
+     "kind": "neural-model",
+     "params": "wav2vec2-based",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2025-04",
+     "status": "superseded",
+     "does": "The earlier, larger audio turn-end model replaced by v3.",
+     "good_at": "Historical baseline.",
+     "weak_at": "Larger and slower than v3.",
+     "people_say": "Quantization issues were the focus of its GitHub threads.",
+     "links": {
+      "hf": "https://huggingface.co/pipecat-ai/smart-turn-v2"
+     },
+     "community_links": [
+      "https://github.com/pipecat-ai/smart-turn/issues/26"
+     ]
+    },
+    {
+     "name": "LiveKit turn-detector",
+     "org": "LiveKit",
+     "kind": "neural-model",
+     "params": "0.5B (Qwen2.5-0.5B base; smaller English variant)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LiveKit Model License (other)",
+     "released": "2024-12",
+     "status": "active",
+     "does": "A distilled language model that reads the transcript and predicts end of utterance for 14 languages, designed to complement VAD in LiveKit agents.",
+     "good_at": "Dictation of addresses, phone and card numbers where pauses do not mean done; ONNX and quantized builds.",
+     "weak_at": "Needs a transcript and an LLM-sized runtime; custom licence.",
+     "people_say": "Nearly 900k downloads and many GGUF and ONNX re-uploads; Arabic and other community fine-tunes exist.",
+     "links": {
+      "hf": "https://huggingface.co/livekit/turn-detector",
+      "home": "https://docs.livekit.io/agents/logic/turns/turn-detector/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Namo Turn Detector v1",
+     "org": "VideoSDK",
+     "kind": "neural-model",
+     "params": "about 295M (multilingual); smaller per-language variants",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "An mmBERT-based text classifier for complete versus incomplete utterances in 23 languages with sub-30 ms ONNX inference, plus English and Japanese variants.",
+     "good_at": "Permissive multilingual turn-end classification.",
+     "weak_at": "Text only, so it needs transcripts.",
+     "people_say": "Low download counts so far; the card lists its own accuracy.",
+     "links": {
+      "hf": "https://huggingface.co/videosdk-live/Namo-Turn-Detector-v1-Multilingual"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TEN Turn Detection",
+     "org": "TEN Framework",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "stale",
+     "does": "A Qwen2.5-7B-based text turn detector for full-duplex dialogue that classifies finished, unfinished and wait states; community GGUF builds exist.",
+     "good_at": "Strong semantic understanding of intent for natural dialogue.",
+     "weak_at": "Large (about 5 GB quantized) compared with 8M audio models; last model update May 2025.",
+     "people_say": "80k downloads and several GGUF uploads; no field reports read.",
+     "links": {
+      "hf": "https://huggingface.co/TEN-framework/TEN_Turn_Detection",
+      "repo": "https://github.com/TEN-framework/ten-turn-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Turnsense",
+     "org": "latishab (community)",
+     "kind": "neural-model",
+     "params": "135M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "maintained",
+     "does": "A SmolLM2-135M fine-tune for end-of-utterance detection tuned to Raspberry Pi-class hardware and trained on the TURNS-2K dataset of STT-style text.",
+     "good_at": "Small text turn detector for edge boxes.",
+     "weak_at": "English only; text-based.",
+     "people_say": "Small following (10 likes).",
+     "links": {
+      "hf": "https://huggingface.co/latishab/turnsense"
+     },
+     "community_links": []
+    },
+    {
+     "name": "turn-1-mini (v2)",
+     "org": "p99lab",
+     "kind": "neural-model",
+     "params": "5.4M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A streaming audio-only model that detects end of turn and interruption (taking the floor versus backchannel or laugh), optionally across multiple speaker channels.",
+     "good_at": "Multi-party meetings and barge-in logic from audio alone in 5M parameters.",
+     "weak_at": "English; PyTorch runtime for v2; very new.",
+     "people_say": "No community threads; the card reports results on public turn benchmarks.",
+     "links": {
+      "hf": "https://huggingface.co/p99lab/turn-1-mini"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Easy Turn",
+     "org": "ASLP Lab (NWPU) and Huawei",
+     "kind": "neural-model",
+     "params": "see card",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "A turn-taking module that combines acoustic and linguistic signals for Chinese and English full-duplex spoken dialogue, with open training and test sets.",
+     "good_at": "Combining audio and text cues; open datasets.",
+     "weak_at": "Research-grade packaging; size and exact control states are in the paper.",
+     "people_say": "No discussion threads read.",
+     "links": {
+      "hf": "https://huggingface.co/ASLP-lab/Easy-Turn"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Silence-timer endpointing",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "phone"
+     ],
+     "licence": "n/a",
+     "released": "1990s",
+     "status": "maintained",
+     "does": "Ends the turn after N hundred milliseconds of VAD silence.",
+     "good_at": "Zero-cost baseline that every framework supports.",
+     "weak_at": "Cuts users off mid-thought and waits too long on short answers.",
+     "people_say": "The motivation behind every model in this category; LiveKit's card gives the example of a user pausing to think.",
+     "links": {
+      "repo": "https://github.com/snakers4/silero-vad"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FireRedChat turn detector",
+     "org": "FireRedTeam",
+     "kind": "neural-model",
+     "params": "small",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "A turn-taking detector from the FireRedChat voice-agent stack.",
+     "good_at": "Chinese and English dialogue endpointing in an Apache package.",
+     "weak_at": "Sparse docs in English.",
+     "people_say": "Little community discussion.",
+     "links": {
+      "hf": "https://huggingface.co/FireRedTeam/FireRedChat-turn-detector"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/pipecat-ai/smart-turn and the pipecat-ai Hub org",
+    "docs.livekit.io turn detector",
+    "huggingface.co/datasets/livekit/eot-bench-data",
+    "Full-Duplex-Bench and open-yap-1k datasets",
+    "r/LocalLLaMA voice-agent threads"
+   ],
+   "gap": "No open model robustly handles noisy phone audio, non-native speakers and multi-party overlap; evaluation sets are small and mostly English; most good models still need a transcript or a short VAD window."
+  },
+  {
+   "name": "Backchannel and tone detection",
+   "does": "Tells a voice agent whether the user's short sounds are listening cues (mm-hmm) or a real interruption, and how the user sounds (frustrated, sarcastic, amused).",
+   "uses": [
+    "not stopping the bot when the user says yeah",
+    "natural listener sounds from the assistant",
+    "escalating frustrated callers",
+    "expressive TTS delivery",
+    "full-duplex dialogue"
+   ],
+   "maturity": "early",
+   "state_of_play": "This is a brand-new niche: late 2026 released the first small open models. Pipecat's backchannel-detector (734k parameters, 40 ms chunks, English only, BSD-2) decides while the bot talks whether the user is backchannelling or taking the floor; KoljaB's Backchannel Cue (32M, MIT) goes the other way and decides when an assistant should itself say mhm or oh no; Pipecat's Voice Reader and Tone models estimate tone and sarcasm; p99lab's turn-1-mini outputs an interruption score. Full-duplex speech models (Kyutai's Moshi, NVIDIA's PersonaPlex which is a fine-tuned Moshi) learn backchanneling implicitly but are 7B-class. Everything is English, trained on human-human conversation rather than people talking to a bot, and untested on real phone codecs.",
+   "entries": [
+    {
+     "name": "Pipecat backchannel-detector",
+     "org": "Pipecat (Daily)",
+     "kind": "neural-model",
+     "params": "734k",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A streaming conv-plus-GRU audio model that outputs continuer, assessment, negative, floor-take and non-speech probabilities every 40 ms while the bot is speaking.",
+     "good_at": "About 0.3 ms CPU per chunk; catches most interruptions within 700 ms without waiting for a transcript.",
+     "weak_at": "English only; trained on human-human dialogue; echo is simulated, real phone codecs untested.",
+     "people_say": "Too new for community discussion; the card's own limitations section is candid.",
+     "links": {
+      "hf": "https://huggingface.co/pipecat-ai/backchannel-detector",
+      "repo": "https://github.com/pipecat-ai/pipecat-vap",
+      "paper": "https://arxiv.org/abs/2205.09812"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Backchannel Cue 32M",
+     "org": "KoljaB",
+     "kind": "neural-model",
+     "params": "32M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A text classifier on an Ettin-32M encoder that, from the words so far plus timing counters, says whether a listener would respond now and with what (mhm, oh no, about what?).",
+     "good_at": "Adds listener behaviour in 5-12 ms on one CPU thread without an LLM.",
+     "weak_at": "English only; text-only so it ignores prosody; 129 MB float32.",
+     "people_say": "No community reports yet; the author suggests pre-rendering the audio for timing.",
+     "links": {
+      "hf": "https://huggingface.co/KoljaB/backchannel-cue-32m"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pipecat Voice Reader (rc6)",
+     "org": "Pipecat (Daily)",
+     "kind": "neural-model",
+     "params": "small Whisper-tiny-based",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Reads tone, sarcasm, laughter, arousal and speech rate from the last 8 seconds of user audio.",
+     "good_at": "Cheap tone perception for LLM context.",
+     "weak_at": "Experimental; sarcasm rarely above 0.5.",
+     "people_say": "See rich-transcription entry; no independent reports yet.",
+     "links": {
+      "hf": "https://huggingface.co/pipecat-ai/voice-reader"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Moshi",
+     "org": "Kyutai",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 code; CC-BY-4.0 weights",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "A full-duplex speech-to-speech model that listens and talks simultaneously, producing backchannels and handling interruptions implicitly; q8 builds for Candle, PyTorch and MLX exist.",
+     "good_at": "Natural overlap and backchannels in one model.",
+     "weak_at": "7B size even at q8; voice quality criticised by some.",
+     "people_say": "On HN one commenter said Moshi does not sound good at all, and another noted that NVIDIA's PersonaPlex is just a fine-tuned Moshi.",
+     "links": {
+      "hf": "https://huggingface.co/kyutai/moshiko-pytorch-q8",
+      "repo": "https://github.com/kyutai-labs/moshi"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47224295"
+     ]
+    },
+    {
+     "name": "PersonaPlex",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT code; check weights card",
+     "released": "2026",
+     "status": "active",
+     "does": "A full-duplex voice-and-role model fine-tuned from Moshi that handles persona and conversational timing.",
+     "good_at": "Single-model voice agent with built-in turn-taking.",
+     "weak_at": "Cannot comprehend an outgoing call, according to one user; large.",
+     "people_say": "HN: single model that does everything, just about works for one builder but fails the concept of outgoing calls; a commenter judged it far from frontier LLM intelligence.",
+     "links": {
+      "repo": "https://github.com/NVIDIA/personaplex"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47224295",
+      "https://news.ycombinator.com/item?id=49699267"
+     ]
+    },
+    {
+     "name": "turn-1-mini interruption output",
+     "org": "p99lab",
+     "kind": "neural-model",
+     "params": "5.4M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Its INT output estimates the chance the speaker is taking the floor rather than backchannelling or laughing.",
+     "good_at": "Barge-in versus backchannel decisions from audio alone.",
+     "weak_at": "English; very new.",
+     "people_say": "See end-of-turn entry.",
+     "links": {
+      "hf": "https://huggingface.co/p99lab/turn-1-mini"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Easy Turn (backchannel state)",
+     "org": "ASLP Lab (NWPU) and Huawei",
+     "kind": "neural-model",
+     "params": "see card",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "Outputs a turn-state signal for full-duplex dialogue (complete, incomplete, backchannel, wait) from acoustic plus linguistic features (state names come from the paper; verify on the card).",
+     "good_at": "Unified signal combining audio and text.",
+     "weak_at": "Chinese and English; research packaging.",
+     "people_say": "No discussion read.",
+     "links": {
+      "hf": "https://huggingface.co/ASLP-lab/Easy-Turn"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SenseVoice emotion tags",
+     "org": "Alibaba Tongyi",
+     "kind": "neural-model",
+     "params": "234M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "FunASR model licence",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "Emotion and laughter tags attached to transcribed utterances.",
+     "good_at": "Coarse tone labels for free during transcription.",
+     "weak_at": "Not streaming at turn level; five languages.",
+     "people_say": "See rich-transcription entry.",
+     "links": {
+      "hf": "https://huggingface.co/FunAudioLLM/SenseVoiceSmall"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/pipecat-ai/pipecat-vap and huggingface.co/pipecat-ai",
+    "huggingface.co/datasets/TheAgenticDataCompany/open-yap-1k",
+    "Full-Duplex-Bench",
+    "huggingface.co/KoljaB",
+    "kyutai-labs/moshi and NVIDIA/personaplex"
+   ],
+   "gap": "Only English backchannel models exist, trained on human-human audio; no open models for real phone codecs, multilingual backchannels, or tone detection validated on talk-to-bot speech; sarcasm detection is weak."
+  },
+  {
+   "name": "Wake word detection",
+   "does": "Listens continuously for a trigger phrase such as Okay Nabu using very little CPU, then wakes the rest of the voice pipeline.",
+   "uses": [
+    "smart-home satellites (ESP32-S3, Raspberry Pi)",
+    "hands-free agents on a desktop",
+    "phone and wearable triggers",
+    "custom brand wake words",
+    "robot assistants"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Open wake word is dominated by Home Assistant's two engines: microWakeWord (TFLite, runs on ESP32-S3 and in the Android app, with Okay Nabu, Hey Jarvis and Alexa) and openWakeWord (runs on the server, English only, trained on synthetic Piper speech). Picovoice Porcupine, long the easy option, ended its free tier on 2026-06-30 and Picovoice said no non-commercial tier is planned, pushing hobbyists to open engines. New entrants include NanoWakeWord (training for any device), local-wake (custom phrases without training) and onnx-wakeword (100 KB models for non-English words, runtime Apache-2.0 but custom models paid). Non-English custom wake words and false-activation rates remain the main pain; training notebooks for openWakeWord often break with dependency drift.",
+   "entries": [
+    {
+     "name": "microWakeWord",
+     "org": "Kevin Ahrendt (Open Home Foundation ecosystem)",
+     "kind": "neural-model",
+     "params": "tiny (INT8 TFLite, Inception-based)",
+     "footprint_gb": 0.001,
+     "runs_on": [
+      "mcu",
+      "phone",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "A training framework and runtime for small TFLite wake-word models that run on ESP32-S3 and Android, trained from synthetic speech.",
+     "good_at": "On-device detection on a $10 board with low false activations; the default in ESPHome and Voice PE.",
+     "weak_at": "Only a few shipped models; custom training is fiddly and one user said a custom model works much worse than the built-in ones.",
+     "people_say": "A forum reply says microWakeWord is the newer default and should be more accurate than openWakeWord, but a user said their custom model performed poorly next to the built-ins.",
+     "links": {
+      "repo": "https://github.com/kahrendt/microWakeWord",
+      "home": "https://www.home-assistant.io/voice_control/about_wake_word"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/how-can-i-use-a-custom-openwakeword-model-with-home-assistant-voice-preview-edition/1019895",
+      "https://community.home-assistant.io/t/voice-assistant-wake-word-customer-is-crap-built-in-fair-can-i-train-on-windows-no-gpu/1018018"
+     ]
+    },
+    {
+     "name": "openWakeWord",
+     "org": "David Scripka",
+     "kind": "neural-model",
+     "params": "small (Google audio embedding plus small head)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0 code; pre-trained models CC BY-NC-SA 4.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "A wake-word framework with pre-trained alexa, hey mycroft, hey jarvis, weather and timer models, trained entirely on synthetic speech; one Raspberry Pi 3 core runs 15-20 models.",
+     "good_at": "Server-side detection for many satellites; easy custom English words via a Colab notebook.",
+     "weak_at": "English only; pre-trained models are non-commercial; last tagged release February 2024 and training notebooks break on new Python versions; false activations for some users; too heavy for ESP32.",
+     "people_say": "Recognised as reliable, but a Japanese user found recognition too low for custom words, and the most-commented issues are Colab training notebooks failing with dependency drift.",
+     "links": {
+      "repo": "https://github.com/dscripka/openWakeWord"
+     },
+     "community_links": [
+      "https://github.com/dscripka/openWakeWord/issues/296",
+      "https://community.home-assistant.io/t/porcupine-free-tier-shutdown-alternatives-for-home-assistant-voice-users/1012382"
+     ]
+    },
+    {
+     "name": "wyoming-openwakeword",
+     "org": "Open Home Foundation (Rhasspy)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "The Docker and add-on wrapper that serves openWakeWord to Home Assistant over the Wyoming protocol.",
+     "good_at": "Plugs wake words into Home Assistant satellites; a Raspberry Pi 4 handles about five streaming satellites.",
+     "weak_at": "Each added assistant adds CPU and network load on the server.",
+     "people_say": "Forum posts ask how to use a custom server-side model with Voice Preview Edition.",
+     "links": {
+      "repo": "https://github.com/rhasspy/wyoming-openwakeword"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/how-can-i-use-a-custom-openwakeword-model-with-home-assistant-voice-preview-edition/1019895"
+     ]
+    },
+    {
+     "name": "NanoWakeWord",
+     "org": "arcosoph (community)",
+     "kind": "library",
+     "params": "tiny",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "A lightweight engine for training custom high-accuracy wake-word models for any device; Pollen Robotics published a Reachy wake model with it.",
+     "good_at": "Open training pipeline outside the Home Assistant ecosystem.",
+     "weak_at": "Young project (about 140 stars); little validation.",
+     "people_say": "A Show HN drew two points and no comments.",
+     "links": {
+      "repo": "https://github.com/arcosoph/nanowakeword",
+      "hf": "https://huggingface.co/pollen-robotics/nanowakeword-wake-up"
+     },
+     "community_links": []
+    },
+    {
+     "name": "local-wake",
+     "org": "st-matskevich (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Detects custom wake phrases from a few recordings without training a model.",
+     "good_at": "Any language or phrase quickly.",
+     "weak_at": "Little evidence of accuracy; tiny project.",
+     "people_say": "Suggested by a Home Assistant forum member as interesting for non-English keywords, with no one reporting results.",
+     "links": {
+      "repo": "https://github.com/st-matskevich/local-wake"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/porcupine-free-tier-shutdown-alternatives-for-home-assistant-voice-users/1012382"
+     ]
+    },
+    {
+     "name": "onnx-wakeword",
+     "org": "Voicute",
+     "kind": "library",
+     "params": "about 100 KB models",
+     "footprint_gb": 0.001,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0 runtime; custom models are sold ($4.9 each)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "An ONNX wake-word runtime for Chinese, English, Japanese, French and German with an automated paid training pipeline; the author cites about 93 percent recall.",
+     "good_at": "Non-English custom wake words that openWakeWord and microWakeWord handle poorly according to its author.",
+     "weak_at": "Training pipeline is a paid service; claim comes from the author.",
+     "people_say": "The author says both open engines are solid for English but their Chinese results were not there; no outside replies read.",
+     "links": {
+      "repo": "https://github.com/voicute/onnx-wakeword"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/custom-non-english-wake-words-for-home-assistant-93-recall-fully-offline-onnx-100-kb/1021320"
+     ]
+    },
+    {
+     "name": "Porcupine",
+     "org": "Picovoice",
+     "kind": "library",
+     "params": "tiny",
+     "footprint_gb": 0.001,
+     "runs_on": [
+      "mcu",
+      "phone",
+      "browser",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 repository, but the SDK will not run without a Picovoice AccessKey; free tier ended 2026-06-30",
+     "released": "2018",
+     "status": "maintained",
+     "does": "A long-established on-device wake-word engine for nine languages across microcontrollers, mobile, browser and desktop, v4.0 released December 2025.",
+     "good_at": "Out-of-box accuracy and platform coverage.",
+     "weak_at": "Needs a key; Picovoice said no non-commercial tier is planned after the free tier shutdown.",
+     "people_say": "A benchmarker said the older no-subscription version is still comparatively good but does not support custom wake words; users want alternatives.",
+     "links": {
+      "repo": "https://github.com/Picovoice/porcupine"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/porcupine-free-tier-shutdown-alternatives-for-home-assistant-voice-users/1012382",
+      "https://community.home-assistant.io/t/fyi-picovoice-confirmed-free-tier-accesskeys-will-stop-working-after-june-30-2026/1012744"
+     ]
+    },
+    {
+     "name": "Mycroft Precise",
+     "org": "Mycroft AI (community)",
+     "kind": "neural-model",
+     "params": "small GRU",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "stale",
+     "does": "A GRU-based wake-word listener trained from recordings; last pushed in November 2023.",
+     "good_at": "Historic Linux and Raspberry Pi wake-word option.",
+     "weak_at": "Unmaintained; needs hundreds of recordings to train.",
+     "people_say": "No fresh threads; listed in guides as legacy.",
+     "links": {
+      "repo": "https://github.com/MycroftAI/mycroft-precise"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hugging Face wake-word fine-tunes (WakeHuBERT, Reachy wake)",
+     "org": "community (TigreGotico, Pollen Robotics and others)",
+     "kind": "neural-model",
+     "params": "tiny to small",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "varies; check cards",
+     "released": "2026",
+     "status": "active",
+     "does": "Hub wake-word classifiers built from HuBERT, AST or Whisper-tiny backbones for specific phrases (Hey Orbis, Alexa, Alo Bong in Vietnamese).",
+     "good_at": "Quick custom phrase demos using Transformers.",
+     "weak_at": "Very low download counts; heavier than microWakeWord.",
+     "people_say": "All have under 1.3k downloads; no discussion.",
+     "links": {
+      "hf": "https://huggingface.co/TigreGotico/wakehubert-tiny",
+      "repo": "https://huggingface.co/pollen-robotics/wake-word-detector"
+     },
+     "community_links": []
+    },
+    {
+     "name": "sherpa-onnx keyword spotting (as wake word)",
+     "org": "k2-fsa",
+     "kind": "library",
+     "params": "3M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "npu",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "Runtime-defined keywords on a 3M streaming zipformer; usable as a wake-word engine on Raspberry Pi and phones.",
+     "good_at": "Change the wake word without retraining.",
+     "weak_at": "Chinese and English pretrained models only.",
+     "people_say": "See constrained-phrase entry.",
+     "links": {
+      "repo": "https://github.com/k2-fsa/sherpa-onnx"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ESP-SR WakeNet (Espressif)",
+     "org": "Espressif",
+     "kind": "neural-model",
+     "params": "tiny",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "MIT (Espressif)",
+     "released": "2022",
+     "status": "active",
+     "does": "Espressif wake word engine; WakeNet10 supports eight languages and WakeNet10s runs on chips without SIMD such as ESP32 and ESP32-C3.",
+     "good_at": "Wake word on cheap microcontrollers with a vendor-supported audio front-end.",
+     "weak_at": "Custom wake words need Espressif training; tied to Espressif hardware.",
+     "people_say": "Users ask which wake words and languages are supported and want custom wake words, and one wants both button and voice triggering with cloud speech-to-text after the wake. Reported issues include wake-up failing depending on the audio channel and residual echo after cancellation.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-sr"
+     },
+     "community_links": [
+      "https://github.com/espressif/esp-sr/issues/88",
+      "https://github.com/espressif/esp-sr/issues/176",
+      "https://github.com/espressif/esp-sr/issues/102",
+      "https://github.com/espressif/esp-sr/issues/206"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "community.home-assistant.io wake-word threads and Voice chapter blogs",
+    "github.com/kahrendt/microWakeWord and github.com/dscripka/openWakeWord",
+    "Jaco-Assistant keyword-spotting benchmark",
+    "huggingface.co/pollen-robotics wake models",
+    "Hark Wake Word for Home Assistant",
+    "espressif/esp-sr (WakeNet) for microcontrollers",
+    "Qualcomm AI Hub and OpenVINO model zoos for ported audio models"
+   ],
+   "gap": "No open engine matches Porcupine's out-of-box quality for non-English custom words; pre-trained openWakeWord models are non-commercial; custom microWakeWord training is fiddly; no recent independent head-to-head benchmark."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Speaker diarization and speaker verification",
+   "family": "Speech & audio",
+   "why": "Who-spoke-when and who-is-this underpin meeting tools; Nemotron-3-Diarization, pyannote community-1, Sortformer, WeSpeaker and CAM++ (funasr/campplus) are all active and small.",
+   "examples": [
+    "pyannote community-1",
+    "Nemotron-3-Diarization",
+    "WeSpeaker",
+    "CAM++",
+    "Silero-based CPU diarizers"
+   ]
+  },
+  {
+   "name": "Speech enhancement and denoising",
+   "family": "Speech & audio",
+   "why": "Noise and echo ruin ASR and turn detection; sherpa-onnx recently added DPDFNet denoising and ai-coustics and DeepFilterNet-style models are widely used.",
+   "examples": [
+    "DeepFilterNet",
+    "DPDFNet",
+    "RNNoise",
+    "ai-coustics focus models"
+   ]
+  },
+  {
+   "name": "Sound event detection and audio tagging",
+   "family": "Speech & audio",
+   "why": "AST, CLAP and YAMNet classify sounds (coughs, alarms, music) and complement rich transcription.",
+   "examples": [
+    "AST AudioSet",
+    "CLAP",
+    "YAMNet",
+    "PANNs"
+   ]
+  },
+  {
+   "name": "Forced alignment and word timestamps",
+   "family": "Speech & audio",
+   "why": "Qwen3-ForcedAligner, MMS forced aligner and WhisperX alignment are used for subtitles and karaoke.",
+   "examples": [
+    "Qwen3-ForcedAligner-0.6B",
+    "MMS forced aligner",
+    "Montreal Forced Aligner"
+   ]
+  },
+  {
+   "name": "Spoken language identification",
+   "family": "Speech & audio",
+   "why": "Routing to the right ASR model needs a tiny LID model; SenseVoice, Whisper and MMS-LID cover it.",
+   "examples": [
+    "facebook/mms-lid-4017",
+    "Whisper language detection",
+    "Silero LID"
+   ]
+  },
+  {
+   "name": "Voice conversion and singing voice",
+   "family": "Speech & audio",
+   "why": "Changing one voice into another (RVC, Seed-VC, OpenVoice tone-colour conversion) is distinct from TTS cloning.",
+   "examples": [
+    "OpenVoice v2",
+    "RVC",
+    "Seed-VC"
+   ]
+  },
+  {
+   "name": "Speech translation (speech-to-text and speech-to-speech)",
+   "family": "Speech & audio",
+   "why": "Canary translation, SeamlessM4T and Hibiki-zero translate speech directly and fit small footprints.",
+   "examples": [
+    "Canary-1B-v2",
+    "Hibiki-zero 3B",
+    "SeamlessM4T"
+   ]
+  },
+  {
+   "name": "Full-duplex and speech-to-speech dialogue models",
+   "family": "Speech & audio",
+   "why": "Moshi, PersonaPlex and LFM3-Audio replace the ASR+LLM+TTS chain with one model.",
+   "examples": [
+    "Moshi",
+    "PersonaPlex",
+    "LFM3-Audio-2B"
+   ]
+  },
+  {
+   "name": "ASR post-processing (punctuation, ITN, casing)",
+   "family": "Speech & audio",
+   "why": "Vosk punctuation models and Gemma clean-up stages are common; no catalogue entry covers them.",
+   "examples": [
+    "recasepunc",
+    "Gemma cleanup pipeline",
+    "NeMo text normalization"
+   ]
+  },
+  {
+   "name": "Audio codecs and speech tokenizers",
+   "family": "Speech & audio",
+   "why": "Mimi, SNAC and similar codecs power modern small TTS and ASR.",
+   "examples": [
+    "Mimi",
+    "SNAC",
+    "X-Codec"
+   ]
+  },
+  {
+   "name": "Speech quality (MOS) prediction and AI-speech detection",
+   "family": "Speech & audio",
+   "why": "UTMOST, Audiobox Aesthetics and laion speech-artifact detectors evaluate TTS and detect synthetic voices; Chatterbox watermarking raises related questions.",
+   "examples": [
+    "UTMOST",
+    "Audiobox Aesthetics",
+    "laion speech-artifact-detectors"
+   ]
+  },
+  {
+   "name": "Phonemization and grapheme-to-phoneme",
+   "family": "Speech & audio",
+   "why": "eSpeak NG and dizione phonemizers are the hidden dependency behind Kokoro, Piper and tiny TTS models.",
+   "examples": [
+    "espeak-ng",
+    "dizione",
+    "DeepPhonemizer"
+   ]
+  },
+  {
+   "name": "Pronunciation assessment and speech therapy aids",
+   "family": "Speech & audio",
+   "why": "Alkove ships on-device pronunciation models and CrisperWhisper targets disfluency analysis.",
+   "examples": [
+    "Alkove pronunciation",
+    "CrisperWhisper"
+   ]
+  },
+  {
+   "name": "Speech language-model assistants on device",
+   "family": "Speech & audio",
+   "why": "Granite speech, Phi-4-multimodal and Voxtral blur ASR, translation and Q&A in one small model.",
+   "examples": [
+    "Granite 4.0 1B Speech",
+    "Phi-4-multimodal-instruct",
+    "Voxtral Mini"
+   ]
+  },
+  {
+   "name": "Microcontroller voice stacks",
+   "family": "Tiny / on-device",
+   "why": "ESP-SR, Edge Impulse keyword spotting and TFLite Micro bundle wake word, VAD and commands for chips with under 1 MB.",
+   "examples": [
+    "ESP-SR",
+    "TFLite Micro micro_speech",
+    "Edge Impulse KWS"
+   ]
+  },
+  {
+   "name": "Low-resource and dialect speech models",
+   "family": "Speech & audio",
+   "why": "Omnilingual ASR, MMS, Dolphin and per-language Whisper fine-tunes serve languages the main models skip.",
+   "examples": [
+    "Omnilingual ASR",
+    "MMS",
+    "Dolphin",
+    "ivrit-ai Whisper"
+   ]
+  },
+  {
+   "name": "Classic speech toolkits",
+   "family": "Speech & audio",
+   "why": "Kaldi, k2/icefall, HTK, Festival and MBROLA are the non-neural or pre-LLM foundations still used for custom lexicons.",
+   "examples": [
+    "Kaldi",
+    "k2/icefall",
+    "Festival",
+    "MBROLA"
+   ]
+  },
+  {
+   "name": "Room acoustics, beamforming and direction of arrival",
+   "family": "Classic signal processing",
+   "why": "Microphone-array DSP (GSC beamforming, DOA) is a standard front end for voice devices and appears in ESP-SR updates.",
+   "examples": [
+    "pyroomacoustics",
+    "ESP-SR AFE",
+    "ODAS"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+# Every change has to get through these jobs. What each one protects: docs/ci.md
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - run: pipx run ruff==0.14.0 check agent lookup tools tests
+
+  test:
+    name: Tests and coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - run: pip install coverage==7.10.7
+      - run: coverage run --source=agent,lookup,tools -m unittest discover -s tests -v
+      - name: Coverage summary
+        run: coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    name: Generated pages match the data
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - run: python3 tools/build_pages.py
+      - run: git diff --exit-code -- encyclopedia data README.md
+
+  search-quality:
+    name: Search quality gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - name: Score the graph search against the test questions
+        shell: bash
+        run: python3 lookup/evaluate.py --gate | tee -a "$GITHUB_STEP_SUMMARY"
+
+  content:
+    name: Content gate
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false, fetch-depth: 0}
+      - run: python3 tools/validate.py --base "origin/$GITHUB_BASE_REF"
+
+  dependencies:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - run: pipx run pip-audit==2.9.0 --require-hashes --disable-pip -r agent/requirements.txt

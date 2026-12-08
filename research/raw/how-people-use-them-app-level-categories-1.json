@@ -1,0 +1,4094 @@
+{
+ "chunk": "how-people-use-them-app-level-categories-1",
+ "family": "How people use them (app-level categories)",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Desktop dictation apps",
+   "does": "Lets you hold a hotkey, speak, and have a local speech-to-text model paste the text into whatever app has focus.",
+   "uses": [
+    "Hands-free writing in any text field",
+    "Accessibility and RSI relief",
+    "Dictating prompts to coding agents and chat apps",
+    "Private dictation with no audio leaving the machine",
+    "Optional LLM clean-up of the raw transcript"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "A crowded open-source field now sits on top of a few engines: Whisper (via whisper.cpp or faster-whisper), NVIDIA Parakeet (v3 for 25 European languages, plus a newer English Unified model), Moonshine, Qwen3-ASR and Cohere Transcribe. Handy, Hex, OpenWhispr, VoiceInk and TypeWhisper cover macOS and often Windows; hyprwhspr and Voxtype are the Wayland/Hyprland-native Linux options. Practitioners increasingly pick Parakeet over Whisper for English because it feels faster and rarely invents text on silence, while Whisper large-v3-turbo stays the pick for noisy audio and languages outside Parakeet's 25. The recurring pain is not the model but the plumbing: pasting into terminals and Wayland, global hotkeys, clipped first words from microphone start-up delay, and prebuilt binaries crashing on older CPUs. Several apps now add optional LLM post-processing (spoken punctuation, rewrite modes), and a few small clean-up models are shipping alongside the ASR. Paid closed apps (Superwhisper, MacWhisper, Spokenly's paid tiers) still exist but all have offline local-model modes.",
+   "entries": [
+    {
+     "name": "Handy",
+     "org": "community (cjpais)",
+     "kind": "tool-app",
+     "params": "n/a (runs Whisper or Parakeet models)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "Free open-source cross-platform push-to-talk dictation app that transcribes offline and pastes into the focused app; picks from Whisper sizes, Parakeet V3 and a Parakeet Unified English GGUF, with Silero VAD to trim silence.",
+     "good_at": "Easy install, polished UI, runs well on CPU with Parakeet, not tied to Whisper, works on Windows, macOS and Linux.",
+     "weak_at": "Most-commented issues are Linux/Wayland paste and hotkeys, direct-paste dropping the first character, clipboard-instead-of-text bugs, crashes on CPUs without AVX2/FMA3, AMD GPU Whisper garbage output, and about half a second of microphone start-up delay.",
+     "people_say": "On Hacker News people call it surprisingly polished for a free app and say it works great locally with Parakeet; some Mac users then moved to Hex or VoiceInk for lower latency, and one found Moonshine in Handy slower and less accurate than Parakeet on an old Intel PC.",
+     "links": {
+      "repo": "https://github.com/cjpais/Handy"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47143755",
+      "https://news.ycombinator.com/item?id=47258801",
+      "https://github.com/cjpais/Handy/issues?q=is%3Aissue+sort%3Acomments-desc"
+     ]
+    },
+    {
+     "name": "Hex (anomalyco)",
+     "org": "community (anomalyco; started as Kit Langton's Swift Hex)",
+     "kind": "tool-app",
+     "params": "n/a (Parakeet Unified EN default; many engines)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "Local hold-a-shortcut dictation for macOS (Apple silicon), Windows and Linux; downloads one model on first run (Parakeet Unified English by default) and lets you pick Parakeet v3, Cohere Transcribe, Whisper large-v3-turbo, Qwen3-ASR 0.6B, SenseVoice Small, Nemotron 3.5 ASR, Granite Speech 5.0 or your own GGUF.",
+     "good_at": "Very fast on Apple silicon with Parakeet; broad model picker including single-language models for Hebrew, Russian, Norwegian, Swedish and Egyptian Arabic.",
+     "weak_at": "The original Swift app (kitlangton/Hex, MIT, Apple Silicon only) is archived and read-only; some users reported the older app's development had stalled. I did not confirm the link between the old repo and this one beyond the old README pointing to anomalyco/hex.",
+     "people_say": "Several Hacker News commenters name Hex their favourite Mac dictation app because of Parakeet V3 speed and accuracy; one user said it was faster than Handy with no stuttering, another said development of the old Swift version had stalled.",
+     "links": {
+      "repo": "https://github.com/anomalyco/hex"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48703848",
+      "https://news.ycombinator.com/item?id=47143755"
+     ]
+    },
+    {
+     "name": "VoiceInk",
+     "org": "community (Beingpax)",
+     "kind": "tool-app",
+     "params": "n/a (Whisper, Parakeet, SenseVoice Small, GGUF)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "GPL-3.0 source; the compiled app is a paid download with a free trial (source can be built free)",
+     "released": "2025",
+     "status": "active",
+     "does": "Native macOS (15+) dictation app with per-app Power Modes, personal dictionary and word replacements, screen-context awareness, and AI rewrite modes; runs Whisper via whisper.cpp, Parakeet via FluidAudio, SenseVoice and local GGUF models.",
+     "good_at": "Near-instant feel on Apple silicon (Neural Engine path), per-app settings, push-to-talk, built-in assistant mode.",
+     "weak_at": "Mac only; the maintainer is not accepting pull requests; issues include global shortcut failing on macOS 26, stalls at the transcribing stage, and a process pinning one CPU core.",
+     "people_say": "Praised on Hacker News as even better than Handy with an almost imperceptible delay thanks to the Neural Engine; the issue tracker shows steady requests for new models (Parakeet v3, Apple's newer transcription API) and multi-language switching.",
+     "links": {
+      "repo": "https://github.com/Beingpax/VoiceInk",
+      "home": "https://tryvoiceink.com"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47143755",
+      "https://github.com/Beingpax/VoiceInk/issues?q=is%3Aissue+sort%3Acomments-desc"
+     ]
+    },
+    {
+     "name": "TypeWhisper",
+     "org": "community (TypeWhisper)",
+     "kind": "tool-app",
+     "params": "n/a (WhisperKit, Parakeet, Apple SpeechAnalyzer, Granite Speech, Qwen3 ASR, Voxtral, Cohere Transcribe, GigaAM)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "GPL-3.0 (commercial licensing also offered)",
+     "released": "2025",
+     "status": "active",
+     "does": "macOS app combining on-device dictation with a plugin system for LLM providers, transcription engines, post-processors and action plugins; optional local MLX LLM plugin for prompt processing.",
+     "good_at": "Many engines in one app including Russian-specific GigaAM and Apple's own SpeechAnalyzer; extensible with plugins; Homebrew, DMG and Mac App Store builds.",
+     "weak_at": "macOS first (14+; some features need 15 or 26); I only confirmed the macOS app, not the other platforms its marketing mentions.",
+     "people_say": "One Hacker News user who went Hex then Handy then TypeWhisper said it works well with more features without feeling bloated.",
+     "links": {
+      "repo": "https://github.com/TypeWhisper/typewhisper-mac",
+      "home": "https://www.typewhisper.com/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48703848"
+     ]
+    },
+    {
+     "name": "OpenWhispr",
+     "org": "community (OpenWhispr)",
+     "kind": "tool-app",
+     "params": "n/a (Whisper, Parakeet, Cohere Transcribe)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "Open-source dictation app for macOS, Windows and Linux with a global hotkey, translation, an optional voice-assistant hotkey, meeting transcription with diarization, notes with semantic search, and an API with MCP support.",
+     "good_at": "Local Whisper on Metal, CUDA or Vulkan plus Parakeet; broader than plain dictation (notes, meetings).",
+     "weak_at": "Issues show local Whisper errors on Linux, failure to type into some forms and terminal coding CLIs, GPU selection in multi-GPU boxes, and Whisper inventing text like 'Thank you for watching' during silence.",
+     "people_say": "Users mostly ask for GPU selection, keeping the model loaded in VRAM, live streaming transcription and a clipboard-only mode; the silence-hallucination issue is a common Whisper complaint that Parakeet users say they avoid.",
+     "links": {
+      "repo": "https://github.com/OpenWhispr/openwhispr"
+     },
+     "community_links": [
+      "https://github.com/OpenWhispr/openwhispr/issues?q=is%3Aissue+sort%3Acomments-desc"
+     ]
+    },
+    {
+     "name": "Epicenter Whispering",
+     "org": "community (Epicenter)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "browser"
+     ],
+     "licence": "AGPL-3.0-or-later (Epicenter repo)",
+     "released": "2025",
+     "status": "active",
+     "does": "Press-a-shortcut dictation that runs as a desktop app on macOS, Windows and Linux or as a browser tab; recordings, transcripts and settings are plain files.",
+     "good_at": "Works on Linux and in a browser; plain-file storage.",
+     "weak_at": "I could not confirm which local models it ships from the repo page; check the app's model picker.",
+     "people_say": "One Hacker News user on Linux described it as working incredibly well for set-and-forget dictation.",
+     "links": {
+      "repo": "https://github.com/epicenter-so/epicenter"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47143755"
+     ]
+    },
+    {
+     "name": "hyprwhspr",
+     "org": "community (goodroot)",
+     "kind": "tool-app",
+     "params": "n/a (Cohere Transcribe, Parakeet TDT V3, Whisper, Qwen3-ASR)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "Native speech-to-text for Linux with systemd that works on Hyprland, Niri, Sway, GNOME, KDE and X11; Parakeet runs on CPU through onnx-asr, with CUDA (NVIDIA) and Vulkan (AMD/Intel) paths, and a REST/WebSocket option for self-hosted servers.",
+     "good_at": "Tailored to Arch/Omarchy-style Wayland setups; local-first with optional remote backends.",
+     "weak_at": "Issues show audio-device changes needing a service restart, odd behaviour at record start, trailing spaces on every transcription, terminal paste fragments, and Bluetooth mic detection problems.",
+     "people_say": "Most-commented issues are audio devices, paste behaviour and start-up timing rather than model quality; users ask for a faster-whisper backend.",
+     "links": {
+      "repo": "https://github.com/goodroot/hyprwhspr"
+     },
+     "community_links": [
+      "https://github.com/goodroot/hyprwhspr/issues?q=is%3Aissue+sort%3Acomments-desc"
+     ]
+    },
+    {
+     "name": "Voxtype",
+     "org": "community (peteonrails)",
+     "kind": "tool-app",
+     "params": "n/a (nine engines: Whisper, Parakeet, Moonshine, SenseVoice, Paraformer, Dolphin, Omnilingual, Cohere Transcribe, OpenVINO Whisper)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "Push-to-talk voice-to-text for Wayland compositors (Hyprland, Niri, Sway, River, GNOME, KDE) with an X11 evdev fallback, spoken punctuation, word replacements, optional LLM post-processing, MPRIS media auto-pause and a meeting mode.",
+     "good_at": "Widest engine choice of any Linux dictation tool; Vulkan, CUDA, ROCm and Intel NPU paths; a configure TUI.",
+     "weak_at": "Prebuilt binaries crashing with illegal-instruction errors on older CPUs, OSD overlay problems under some Wayland outputs, and iGPU picked instead of the NVIDIA GPU.",
+     "people_say": "The top issue is installing on Hyprland/Omarchy; users request parakeet.cpp, more Parakeet languages and an LLM post-processing hook.",
+     "links": {
+      "repo": "https://github.com/peteonrails/voxtype"
+     },
+     "community_links": [
+      "https://github.com/peteonrails/voxtype/issues?q=is%3Aissue+sort%3Acomments-desc"
+     ]
+    },
+    {
+     "name": "FluidVoice",
+     "org": "community (altic-dev)",
+     "kind": "tool-app",
+     "params": "n/a (Fluid Speech Pro/Mini/Pico, Parakeet, Nemotron, Qwen3 ASR 1.7B, Cohere Transcribe, Whisper, Apple Speech; clean-up models about 600-750 MB)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "GPL-3.0 for the Mac app since 2026-02 (earlier releases Apache-2.0); Fluid Speech Pro weights CC-BY-4.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Free local dictation app for macOS 15+ with its own Parakeet-derived speech models and two small text clean-up models (Ripple and Splash, research previews); iPhone, Windows and Linux builds are betas.",
+     "good_at": "Ships purpose-built small clean-up models for filler words and punctuation next to the ASR.",
+     "weak_at": "Mac is the only stable platform; one Hacker News user found it buggy.",
+     "people_say": "One commenter said it comes close to Hex and Superwhisper; another found it buggy.",
+     "links": {
+      "repo": "https://github.com/altic-dev/FluidVoice"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48703848"
+     ]
+    },
+    {
+     "name": "nerd-dictation",
+     "org": "community (ideasman42)",
+     "kind": "tool-app",
+     "params": "n/a (Vosk models, small English model about 50 MB)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Single-file Python script for offline Linux dictation built on Vosk, started and stopped with begin and end commands and typing via xdotool, ydotool, dotool or wtype.",
+     "good_at": "Tiny, hackable, runs on almost anything, works on X11 and Wayland, no GPU.",
+     "weak_at": "Vosk accuracy is clearly below Whisper/Parakeet class models; Linux only; manual start/stop.",
+     "people_say": "Praised as a decent offline dictation tool for Linux that is surprisingly accurate with the large Vosk model on a fast machine, and one user says it works well enough to be faster than typing. It is seen as more DIY than a finished product, and one reported issue is that the first output ignored a French keyboard layout because of xdotool.",
+     "links": {
+      "repo": "https://github.com/ideasman42/nerd-dictation"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=32378504",
+      "https://news.ycombinator.com/item?id=30118224",
+      "https://news.ycombinator.com/item?id=41555360",
+      "https://github.com/ideasman42/nerd-dictation/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Speech Note (dsnote)",
+     "org": "community (mkiol)",
+     "kind": "tool-app",
+     "params": "n/a (Coqui STT, Vosk, whisper.cpp, Parakeet, Faster Whisper, april-asr, Qwen3-ASR)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MPL-2.0",
+     "released": "2021",
+     "status": "active",
+     "does": "Linux desktop and Sailfish OS app for offline speech-to-text, text-to-speech and machine translation with a global shortcut that inserts text into the active window.",
+     "good_at": "Many STT, TTS and translation engines in one Flatpak; custom models; SRT export.",
+     "weak_at": "Linux and Sailfish only; some models are x86-64 only; heavier UI than a pure dictation tool.",
+     "people_say": "A pull request added a Wayland clipboard fallback chain (wl-clipboard, then Klipper, then QClipboard) so that simulated Ctrl+V pasting works.",
+     "links": {
+      "repo": "https://github.com/mkiol/dsnote"
+     },
+     "community_links": [
+      "https://github.com/mkiol/dsnote/pull/341"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "WhisperWriter",
+     "org": "community (savbell)",
+     "kind": "tool-app",
+     "params": "n/a (faster-whisper)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023",
+     "status": "stale",
+     "does": "Small Python/PyQt5 app that records from the mic and types the faster-whisper transcript into the active window with continuous, VAD, toggle or hold-to-record modes.",
+     "good_at": "Simple, hackable, local; can point at a local OpenAI-compatible endpoint.",
+     "weak_at": "The last notable update I saw was a May 2024 rewrite and the author asked for patience on bugs; 62 open issues and 23 open PRs and no clear current activity.",
+     "people_say": "An early reference project for local Whisper dictation; newer apps (Handy, Hex, Voxtype) have mostly replaced it.",
+     "links": {
+      "repo": "https://github.com/savbell/whisper-writer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Buzz",
+     "org": "community (chidiwilliams)",
+     "kind": "tool-app",
+     "params": "n/a (Whisper via whisper.cpp, faster-whisper, Hugging Face Whisper)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "active",
+     "does": "Desktop app that transcribes and translates audio and video files offline with Whisper; CUDA, Apple silicon and Vulkan builds.",
+     "good_at": "File and meeting-recording transcription with a GUI, Flatpak, Snap and Windows installers.",
+     "weak_at": "Built for files rather than system-wide hotkey dictation; Intel Mac support ended after 1.4.5; Windows installer is unsigned.",
+     "people_say": "One user reported that Buzz 1.2.0 would not run on an Intel MacBook Air under macOS 12.7 Monterey, after installing it over an earlier version.",
+     "links": {
+      "repo": "https://github.com/chidiwilliams/buzz"
+     },
+     "community_links": [
+      "https://github.com/chidiwilliams/buzz/issues/826"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Vibe",
+     "org": "community (thewh1teagle)",
+     "kind": "tool-app",
+     "params": "n/a (Whisper, Nemotron 3.5, Parakeet TDT v3)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "Open-source desktop app that transcribes audio and video on-device for macOS, Windows and Linux.",
+     "good_at": "Clean file-transcription app with Parakeet support.",
+     "weak_at": "Transcription of files more than live typing into other apps.",
+     "people_say": "A Windows user reported the desktop app crashing right after pressing Transcribe, with no crash log written. Most other mentions of the name refer to unrelated projects such as vibe.d.",
+     "links": {
+      "repo": "https://github.com/thewh1teagle/vibe"
+     },
+     "community_links": [
+      "https://github.com/thewh1teagle/vibe/issues/79"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FUTO Voice Input",
+     "org": "FUTO",
+     "kind": "tool-app",
+     "params": "n/a (Whisper, Parakeet, asr4all)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "FUTO Source First License 1.0 (source-available, not OSI open source)",
+     "released": "2024",
+     "status": "active",
+     "does": "Offline Android speech-to-text that plugs into third-party keyboards such as FUTO Keyboard, HeliBoard, FlorisBoard and AnySoftKeyboard.",
+     "good_at": "Fully offline voice typing on Android with open keyboards.",
+     "weak_at": "Android only; the small models users complain about: top issues are a request for the newer turbo model, odd sentence structure, a stray 'Thank you' appended to dictation, repeated filler words on low volume, and a request for Parakeet v3 and multi-language defaults.",
+     "people_say": "Issues show users want better accuracy than the small default models and a lighter engine (Vosk or Kaldi) for old phones.",
+     "links": {
+      "repo": "https://github.com/futo-org/voice-input"
+     },
+     "community_links": [
+      "https://github.com/futo-org/voice-input/issues?q=is%3Aissue+sort%3Acomments-desc"
+     ]
+    },
+    {
+     "name": "Spokenly",
+     "org": "Spokenly",
+     "kind": "tool-app",
+     "params": "n/a (Whisper, Parakeet Ultra, Cohere Transcribe Q4)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "apple",
+      "cpu",
+      "phone"
+     ],
+     "licence": "proprietary freeware: local tier free with no account; Local+ $39 one-time; Pro $12/month billed yearly",
+     "released": "2025",
+     "status": "active",
+     "does": "Dictation app for Mac, iPhone, Windows, Linux, Android and Chrome with free unlimited offline Whisper or Parakeet dictation; paid tiers add sync, mobile dictation and managed cloud models.",
+     "good_at": "Free offline tier across the widest platform list in this category.",
+     "weak_at": "Closed source; the biggest Whisper models are Mac/iPhone only; one Hacker News user using it with Parakeet wanted a streaming model instead of chunked transcription.",
+     "people_say": "A Parakeet user on Hacker News runs it through Spokenly and asked for streaming transcription.",
+     "links": {
+      "home": "https://spokenly.app/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47143755"
+     ]
+    },
+    {
+     "name": "Superwhisper",
+     "org": "Superwhisper",
+     "kind": "tool-app",
+     "params": "n/a (Whisper models locally)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "apple",
+      "cpu",
+      "phone"
+     ],
+     "licence": "proprietary, paid app with a free tier (unlimited Whisper) and Pro as monthly, yearly or lifetime; exact prices not legible on the page",
+     "released": "2023",
+     "status": "active",
+     "does": "Closed-source dictation app for Mac, Windows, iOS and Android with offline Whisper models and mode-based rewriting using cloud or local language models.",
+     "good_at": "Mature, mode-based rewriting, the commercial reference people compare open tools against.",
+     "weak_at": "Closed source and paid for Pro; Intel Macs work best with cloud models; offline models run well only on Apple silicon.",
+     "people_say": "Appears in Hacker News alternatives lists as the paid benchmark; users compare Hex and FluidVoice against it.",
+     "links": {
+      "home": "https://superwhisper.com/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48703848"
+     ]
+    },
+    {
+     "name": "MacWhisper",
+     "org": "Good Snooze (Jordi Bruin)",
+     "kind": "tool-app",
+     "params": "n/a (Whisper and Parakeet models locally)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "proprietary, free tier plus a one-time Pro licence (about 64 EUR per the product page)",
+     "released": "2022",
+     "status": "active",
+     "does": "Paid macOS app that transcribes files, meetings and system audio locally and also offers system-wide dictation, with optional cloud AI services.",
+     "good_at": "File, meeting and system-audio transcription on Mac with local Whisper or Parakeet.",
+     "weak_at": "Mac only and closed source; the page does not make clear whether dictation is free or Pro-only.",
+     "people_say": "One Hacker News user dictates with MacWhisper using Whisper Large v3 Turbo and finds it fine but notes latency adds up with online LLM post-processing.",
+     "links": {
+      "home": "https://macwhisper.com/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47258801"
+     ]
+    },
+    {
+     "name": "Talon Voice",
+     "org": "Talon (Ryan Hileman)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "proprietary closed-source (EULA); a free version exists and a Patreon 'Talon+' tier adds features. I could not confirm exact terms from the page.",
+     "released": "unknown",
+     "status": "active",
+     "does": "Hands-free computing tool for writing, coding, browsing and gaming by voice, plus mouse control by eye tracking and noises; behaviour is scripted with .talon files on macOS, Windows and Linux (X11).",
+     "good_at": "Command-driven voice coding and accessibility rather than free-form dictation.",
+     "weak_at": "Closed source; Linux is X11 only; the page does not name its speech engine.",
+     "people_say": "I did not read a thread on it this pass.",
+     "links": {
+      "home": "https://talonvoice.com/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Parakeet TDT 0.6B v3 (as dictation engine)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.6B (627M)",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "FastConformer transducer covering 25 European languages with automatic language detection, which Handy, Hex, VoiceInk, Vibe, OpenWhispr, hyprwhspr and Voxtype all offer as their fast default.",
+     "good_at": "Fast on CPU and Apple Neural Engine (CoreML builds from FluidInference), few invented phrases on silence, commercially friendly licence.",
+     "weak_at": "No Chinese, Japanese, Korean or Arabic; noisy or accented audio is where Whisper still wins for some users.",
+     "people_say": "One Hacker News user found it slightly better than Whisper Turbo on clean speech and nearly twice as fast on an M1 but more fragile on noisy or accented audio; another switched back to Whisper Turbo because it felt subtly worse.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47258801",
+      "https://news.ycombinator.com/item?id=48703848"
+     ]
+    },
+    {
+     "name": "Parakeet Unified EN 0.6B",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "NVIDIA Open Model License (not a plain OSI licence; read before commercial use)",
+     "released": "2026-06",
+     "status": "active",
+     "does": "English-only FastConformer RNNT that handles both offline and streaming transcription in one model; Handy recommends a Q8_0 GGUF (about 731 MB) and Hex uses it as the default on English systems.",
+     "good_at": "One model for batch and live dictation in English; small GGUF.",
+     "weak_at": "English only; non-OSI licence.",
+     "people_say": "Users run it as the engine behind the Handy dictation app and call it excellent, with one saying they would never go back to typing. Others praise its streaming output and say its error rate is about as low as a non-transformer model gets.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/parakeet-unified-en-0.6b"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50011280",
+      "https://news.ycombinator.com/item?id=49747951",
+      "https://news.ycombinator.com/item?id=48969699",
+      "https://news.ycombinator.com/item?id=48897176"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Whisper large-v3-turbo (as dictation engine)",
+     "org": "OpenAI",
+     "kind": "neural-model",
+     "params": "0.8B (809M)",
+     "footprint_gb": 1.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "Pruned large-v3 with a 4-layer decoder; the usual high-accuracy multilingual choice in every Whisper-based dictation app; quantized GGML builds are roughly 1.6 GB.",
+     "good_at": "Roughly 100 languages and robustness to noise and accents.",
+     "weak_at": "Invents text such as 'Thank you for watching' on silence; slower than Parakeet on CPU; the unquantized model wants about 6 GB of VRAM.",
+     "people_say": "One long-time dictation user prefers it over Parakeet v3 because trust in the transcript matters more than speed; OpenWhispr and FUTO users keep reporting silence hallucinations.",
+     "links": {
+      "hf": "https://huggingface.co/openai/whisper-large-v3-turbo",
+      "repo": "https://github.com/openai/whisper"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47258801",
+      "https://github.com/OpenWhispr/openwhispr/issues?q=is%3Aissue+sort%3Acomments-desc"
+     ]
+    },
+    {
+     "name": "Moonshine",
+     "org": "Moonshine AI (Useful Sensors)",
+     "kind": "neural-model",
+     "params": "tiny to roughly 245M depending on model",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT code and models by default; legacy non-streaming non-English models use the non-commercial Moonshine Community License",
+     "released": "2024",
+     "status": "active",
+     "does": "Streaming-first on-device speech-to-text with its own toolkit and models for English, Spanish, German, Mandarin, Japanese, Korean, Vietnamese, Tagalog, Ukrainian and Arabic; offered as an engine in Voxtype and Handy.",
+     "good_at": "Low latency and a small footprint on phones, Raspberry Pi and browsers.",
+     "weak_at": "One Handy user found it slower and less accurate than Parakeet V3 on an old Intel PC.",
+     "people_say": "Recommended in a local-STT roundup for low-latency streaming with less hallucination risk; practitioners say it is not the default in dictation apps that prefer Parakeet.",
+     "links": {
+      "repo": "https://github.com/moonshine-ai/moonshine"
+     },
+     "community_links": [
+      "https://www.onresonant.com/resources/local-stt-models-2026",
+      "https://news.ycombinator.com/item?id=47143755"
+     ]
+    },
+    {
+     "name": "Qwen3-ASR 0.6B and 1.7B",
+     "org": "Alibaba (Qwen)",
+     "kind": "neural-model",
+     "params": "0.6B and 1.7B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Speech recognition and language identification for 30 languages and 22 Chinese dialects, with streaming and offline modes in one model and a separate 0.6B forced aligner; now an option in Hex, hyprwhspr, Speech Note, TypeWhisper and FluidVoice.",
+     "good_at": "Chinese dialects and English accents, Apache licence, streaming and offline in one model.",
+     "weak_at": "Larger and newer than the Parakeet defaults; less field reporting from dictation users.",
+     "people_say": "Appears in the model picker of most new dictation apps; no practitioner comparison thread read this pass.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-ASR-0.6B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Amical",
+     "org": "community (amicalhq)",
+     "kind": "tool-app",
+     "params": "n/a (runs Whisper Tiny to Large v3 or Parakeet v3 via whisper.cpp)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "Open-source voice typing for macOS and Windows that transcribes locally with Whisper or Parakeet v3 and can optionally clean up text through Ollama, LM Studio or a hosted provider.",
+     "good_at": "Local transcription after one model download, optional local-LLM formatting, Intel Mac and Windows-on-ARM builds.",
+     "weak_at": "No Linux build (needs a native helper); local models need macOS 15 or later; building from source is heavy.",
+     "people_say": "Appears in GitHub's dictation topic with about 1.7k stars. No forum thread read this pass; listing and model card only.",
+     "links": {
+      "repo": "https://github.com/amicalhq/amical"
+     },
+     "community_links": [
+      "https://github.com/topics/dictation?o=desc&s=stars"
+     ]
+    },
+    {
+     "name": "Vocalinux",
+     "org": "community (VocaHQ)",
+     "kind": "tool-app",
+     "params": "n/a (whisper.cpp, Whisper, Faster Whisper, Vosk or Parakeet)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2025",
+     "status": "active",
+     "does": "100% offline voice dictation for Linux on X11 and Wayland with a choice of whisper.cpp, Faster Whisper, Vosk or Parakeet engines and packages for AppImage, deb, rpm, Flatpak, Snap, Nix and AUR.",
+     "good_at": "Wide distro packaging, several engines including a light Vosk path, optional Vulkan GPU.",
+     "weak_at": "Needs Python 3.11 and PyGObject so older distros are out; AppImage still needs xdotool, wtype or ydotool; deb and rpm builds are CPU-only; not on Flathub.",
+     "people_say": "About 1.1k stars on GitHub's dictation topic; the README itself lists the Wayland text-injection and KDE letter-case workarounds. No forum thread read this pass; listing and model card only.",
+     "links": {
+      "repo": "https://github.com/VocaHQ/vocalinux"
+     },
+     "community_links": [
+      "https://github.com/topics/dictation?o=desc&s=stars"
+     ]
+    },
+    {
+     "name": "OpenSuperWhisper",
+     "org": "community (Starmel)",
+     "kind": "tool-app",
+     "params": "n/a (whisper.cpp Whisper models or Parakeet via FluidAudio)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "Menu-bar macOS dictation app on whisper.cpp with an optional Parakeet engine through FluidAudio.",
+     "good_at": "Apple-silicon native, two engines, Homebrew install.",
+     "weak_at": "Apple silicon only; streaming, custom dictionary and agent mode are still TODOs in the README.",
+     "people_say": "No forum thread read this pass; listing and model card only.",
+     "links": {
+      "repo": "https://github.com/Starmel/OpenSuperWhisper"
+     },
+     "community_links": [
+      "https://github.com/topics/dictation?o=desc&s=stars"
+     ]
+    },
+    {
+     "name": "Voquill",
+     "org": "community (voquill)",
+     "kind": "tool-app",
+     "params": "n/a (local Whisper or a cloud provider with your own key)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Open-source voice dictation for macOS, Windows and Linux with an overlay and global hotkeys that can run Whisper locally with optional GPU acceleration or call a cloud API.",
+     "good_at": "Cross-platform, runs offline with local Whisper, has mobile apps in the repo.",
+     "weak_at": "README is light on requirements and does not say which clean-up models work offline.",
+     "people_say": "No forum thread read this pass; listing and model card only.",
+     "links": {
+      "repo": "https://github.com/voquill/voquill"
+     },
+     "community_links": [
+      "https://github.com/topics/dictation?o=desc&s=stars"
+     ]
+    },
+    {
+     "name": "Muesli",
+     "org": "community (Muesli-HQ)",
+     "kind": "tool-app",
+     "params": "n/a (bundles Parakeet, Nemotron, Cohere Transcribe, SenseVoice, Qwen3-ASR, Whisper, Gemma 4 E2B/E4B and its own clean-up models)",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "MIT (bundled models carry their own terms, several CC-BY-4.0)",
+     "released": "2026",
+     "status": "active",
+     "does": "Mac-only local dictation and meeting transcription app that lets you switch between a dozen speech engines and local clean-up models, with a CLI and plugins for Claude Code and Codex.",
+     "good_at": "Very wide engine choice on Apple silicon, local clean-up and summaries through Gemma, Ollama or LM Studio.",
+     "weak_at": "Apple silicon, macOS 14.2 or later; Gemma cannot do transcription and clean-up at the same time and first use is slow; live transcription off by default.",
+     "people_say": "No forum thread read this pass; listing and model card only.",
+     "links": {
+      "repo": "https://github.com/Muesli-HQ/muesli"
+     },
+     "community_links": [
+      "https://github.com/topics/dictation?o=desc&s=stars"
+     ]
+    },
+    {
+     "name": "WhisperLive",
+     "org": "org (Collabora)",
+     "kind": "tool-app",
+     "params": "n/a (faster-whisper, TensorRT or OpenVINO backends)",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Near-real-time Whisper server that streams microphone or file audio over a WebSocket and returns partial and committed transcripts; backends for CPU/GPU, TensorRT and Intel OpenVINO.",
+     "good_at": "Self-hosted streaming transcription server for your own clients, optional diarization.",
+     "weak_at": "Each client can load its own model unless one is fixed, raising memory use; TensorRT C++ session can crash; default 4 clients.",
+     "people_say": "About 4.4k stars on GitHub's dictation topic. No forum thread read this pass; listing and model card only.",
+     "links": {
+      "repo": "https://github.com/collabora/WhisperLive"
+     },
+     "community_links": [
+      "https://github.com/topics/dictation?o=desc&s=stars"
+     ]
+    },
+    {
+     "name": "Nemotron 3.5 ASR Streaming 0.6B",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.64B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "OpenMDW-1.1 (NVIDIA; HF tag \"other\")",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Cache-aware streaming FastConformer-RNNT speech model covering 35 languages with language identification; a GGUF q8_0 build is also published.",
+     "good_at": "True streaming with low latency, 35 languages, small enough for a laptop.",
+     "weak_at": "Native runtime is NeMo; licence is not a plain SPDX id; English-only sibling nemotron-speech-streaming-en-0.6b (2025-12) exists for English dictation.",
+     "people_say": "One developer used it to power a local closed-caption overlay on Linux.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50532784"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Voxtral Mini 4B Realtime",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "4.4B",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Open-weight streaming speech recognition model from Mistral for 13 languages, served through vLLM; about 4.4B parameters so a 4-bit build is needed for small GPUs.",
+     "good_at": "Realtime transcription in 13 languages under a permissive licence.",
+     "weak_at": "Much larger than Parakeet or Moonshine; card does not state hardware needs; I did not read quantized-build reports.",
+     "people_say": "Users report it running offline on modest hardware: one built a commercial Windows app on it that runs faster than realtime on a Ryzen laptop iGPU, and a Rust port runs a 4-bit build in a browser tab. It is served through vLLM, and one user found it has no real-time diarization.",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50170351",
+      "https://news.ycombinator.com/item?id=46959788",
+      "https://news.ycombinator.com/item?id=46891463",
+      "https://news.ycombinator.com/item?id=46887359"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Cohere Transcribe 03-2026",
+     "org": "Cohere Labs",
+     "kind": "neural-model",
+     "params": "2.07B",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (gated, automatic approval)",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Open speech recognition model for 14 languages that needs custom Transformers code and is offered as an engine in Hex, FluidVoice and Muesli.",
+     "good_at": "Strong multilingual accuracy by community account and an open licence.",
+     "weak_at": "Gated repo; 2B so slower than Parakeet on CPU.",
+     "people_say": "Testers call it competitive on a private accented-speech dataset, and a community ONNX conversion lets it run on CPU instead of GPU.",
+     "links": {
+      "hf": "https://huggingface.co/CohereLabs/cohere-transcribe-03-2026"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47593226",
+      "https://news.ycombinator.com/item?id=47591143"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GigaAM v3 / v4",
+     "org": "AI-Sage (Sber)",
+     "kind": "neural-model",
+     "params": "v4 0.24B",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Russian and English speech recognition family with a bundled VAD; v4 is a 239M Conformer-style model published 2026-11.",
+     "good_at": "Best-in-class small open option for Russian; tiny.",
+     "weak_at": "Russian and English only; custom code.",
+     "people_say": "ONNX conversions of GigaAM Multilingual v2 already appear on the Hub for sherpa-style runtimes. No forum thread read this pass; listing and model card only.",
+     "links": {
+      "hf": "https://huggingface.co/ai-sage/GigaAM-v4"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SenseVoice Small",
+     "org": "FunAudioLLM (Alibaba)",
+     "kind": "neural-model",
+     "params": "about 0.23B",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "FunASR MODEL_LICENSE (custom; read before commercial use)",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "Non-autoregressive speech recognition for Chinese, English, Japanese, Korean and Cantonese that also tags emotion and audio events; positioned as a fast Whisper alternative.",
+     "good_at": "Very fast on CPU, good for CJK, adds emotion and event tags.",
+     "weak_at": "Few languages; custom licence.",
+     "people_say": "A user found it clearly weaker than Whisper large v3 but still usable, and liked its extra emotion and audio-event tags. Another felt the project's claims about its strengths were overstated.",
+     "links": {
+      "hf": "https://huggingface.co/FunAudioLLM/SenseVoiceSmall"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41828467",
+      "https://news.ycombinator.com/item?id=41826943"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Canary-Qwen 2.5B",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "2.56B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "check card (CC-BY-4.0 reported for sibling NVIDIA ASR models; not re-verified)",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Speech-augmented language model that transcribes English and can also answer questions about the transcript.",
+     "good_at": "Combines ASR with summarisation in one model.",
+     "weak_at": "English only; larger than Parakeet.",
+     "people_say": "One user who had heard it is about twice as fast as Whisper with lower error rates was looking for a local-first build of it.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/canary-qwen-2.5b"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44945684"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/cjpais/Handy",
+    "github.com/anomalyco/hex",
+    "github.com/Beingpax/VoiceInk",
+    "github.com/FluidInference/FluidAudio (Apple Neural Engine models used by most Mac dictation apps)",
+    "github.com/goodroot/hyprwhspr and github.com/peteonrails/voxtype (Linux/Wayland)",
+    "huggingface.co/nvidia (Parakeet family)",
+    "r/LocalLLaMA and r/macapps dictation threads",
+    "Hacker News Show HN dictation posts"
+   ],
+   "gap": "Truly streaming dictation (words appearing as you speak) is still mostly chunked in the apps users run; Linux/Wayland text insertion remains fragile; there is no good open model for heavy-accent or noisy-room English that is as small as Parakeet; I could not confirm Reddit sentiment because Reddit was not reachable from this session."
+  },
+  {
+   "name": "OS built-in and SDK speech recognition",
+   "does": "Speech-to-text that ships with the operating system or an app SDK so developers get on-device transcription without bundling a model.",
+   "uses": [
+    "iOS and Mac app dictation and transcription",
+    "Android voice typing and captions",
+    "Cross-platform apps embedding an offline recogniser",
+    "Embedded and Raspberry Pi voice control",
+    "Live captions"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Apple's SpeechAnalyzer and SpeechTranscriber (iOS 26 and macOS 26) put a system-managed on-device model outside the app's memory and download size, aimed at long-form and distant audio; Argmax says it covers about ten languages and lacks custom vocabulary and diarization. Android has an on-device SpeechRecognizer since API 31 and an ML Kit GenAI Speech Recognition API (alpha) whose Advanced mode runs Gemini Nano on selected 2025-26 devices. Windows voice typing still uses online Azure speech, while Live Captions is on-device. In the browser, the Web Speech API may send audio to a server unless on-device processing is required. For anything cross-platform, developers reach for open SDKs: WhisperKit and FluidAudio on Apple, sherpa-onnx (Android, iOS, WASM, NPUs, Raspberry Pi), Moonshine Voice, whisper.cpp and the older Vosk. Legacy projects (DeepSpeech, Coqui STT) are discontinued.",
+   "entries": [
+    {
+     "name": "Apple SpeechAnalyzer / SpeechTranscriber",
+     "org": "Apple",
+     "kind": "library",
+     "params": "n/a (Apple system model)",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "Apple SDK (proprietary, free with the OS; closed source)",
+     "released": "2025-09",
+     "status": "active",
+     "does": "On-device Speech framework API for iOS 26, macOS 26 and later with SpeechTranscriber for long-form speech and DictationTranscriber for the older dictation model; the system manages the model so it adds nothing to app size or memory.",
+     "good_at": "Zero model management, volatile (partial) plus final results, long meetings and distant speakers, free.",
+     "weak_at": "Limited language list, no custom vocabulary, no diarization or language detection, only Apple's model, fixes arrive with OS updates, and it requires the very latest OS.",
+     "people_say": "Argmax, which sells an alternative, says it matches mid-tier Whisper models on long conversational speech but you cannot swap or fine-tune it; TypeWhisper and FluidVoice expose it as one engine among many.",
+     "links": {
+      "home": "https://developer.apple.com/documentation/speech/speechanalyzer"
+     },
+     "community_links": [
+      "https://www.argmaxinc.com/blog/apple-and-argmax",
+      "https://developer.apple.com/videos/play/wwdc2025/277/"
+     ]
+    },
+    {
+     "name": "macOS Dictation and SFSpeechRecognizer",
+     "org": "Apple",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "Apple SDK (proprietary, free with the OS)",
+     "released": "2016",
+     "status": "maintained",
+     "does": "The built-in system Dictation feature and the older SFSpeechRecognizer API; Apple's page says you can check whether dictation inputs are processed on device, and macOS 27 adds an English-only on-device clean-up model for spelling, punctuation and capitalization on M3 or later Macs with at least 12 GB of memory.",
+     "good_at": "Always present, no install, tightly integrated with every text field.",
+     "weak_at": "Not available in all languages; a Handy user complained third-party local apps have a noticeable delay yet asked whether they beat the built-in dictation, which was described as much faster; SFSpeechRecognizer is superseded by SpeechAnalyzer.",
+     "people_say": "Mac users weigh third-party dictation apps against the built-in one mainly on accuracy and punctuation rather than privacy.",
+     "links": {
+      "home": "https://support.apple.com/guide/mac-help/use-dictation-mh40584/mac"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47143755"
+     ]
+    },
+    {
+     "name": "Android SpeechRecognizer (on-device)",
+     "org": "Google / Android",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "Android platform API (Apache-2.0 AOSP API; recogniser service is a Google component)",
+     "released": "2022",
+     "status": "maintained",
+     "does": "createOnDeviceSpeechRecognizer (API 31+) with isOnDeviceRecognitionAvailable, checkRecognitionSupport and triggerModelDownload; the default createSpeechRecognizer is documented as likely to stream audio to remote servers.",
+     "good_at": "No bundled model, offline when the language pack is downloaded.",
+     "weak_at": "Behaviour depends on which recognition service the device ships; the docs say it is not meant for continuous recognition.",
+     "people_say": "Developers who need guaranteed offline behaviour tend to bundle sherpa-onnx, Vosk or Whisper-based engines instead.",
+     "links": {
+      "home": "https://developer.android.com/reference/android/speech/SpeechRecognizer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ML Kit GenAI Speech Recognition",
+     "org": "Google",
+     "kind": "library",
+     "params": "Gemini Nano in Advanced mode; classic on-device model in Basic mode",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "proprietary Google SDK, free; alpha with no SLA or deprecation policy",
+     "released": "2026",
+     "status": "active",
+     "does": "Android API with Basic mode (like the platform SpeechRecognizer, API 31+, 15 languages) and Advanced mode (Gemini Nano via AICore, 22 languages) for microphone, file or stream input, with word timing for streaming sources.",
+     "good_at": "Broader language coverage in Advanced mode without separate language packs; decodes MP3, WAV, FLAC, M4A and OGG on device.",
+     "weak_at": "Advanced mode only on Pixel 10 and 11 and selected Qualcomm, MediaTek and Exynos 2600 devices, not on unlocked bootloaders; most languages are beta; alpha API may break.",
+     "people_say": "Too new for practitioner threads this pass.",
+     "links": {
+      "home": "https://developers.google.com/ml-kit/genai/speech-recognition/android"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Web Speech API (SpeechRecognition) with on-device mode",
+     "org": "W3C community / browser vendors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "web standard; implementations are browser-vendor components",
+     "released": "unknown",
+     "status": "active",
+     "does": "Browser speech recognition whose processLocally, available() and install() let a page require on-device recognition and install language packs; MDN marks it limited availability.",
+     "good_at": "No extra library; can run offline when local processing is required.",
+     "weak_at": "Per MDN, on some browsers audio goes to a web service by default and only works offline if on-device recognition is required.",
+     "people_say": "Not covered in a practitioner thread this pass.",
+     "links": {
+      "home": "https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Windows Live Captions and voice typing",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "npu"
+     ],
+     "licence": "Windows feature (proprietary, free with the OS)",
+     "released": "2022",
+     "status": "active",
+     "does": "Live Captions generates captions on device in 22 languages on Windows 11 22H2 or later; translation needs Copilot+ PCs. By contrast Microsoft says voice typing (Win+H) uses online recognition powered by Azure Speech and needs internet, with only Copilot+ Fluid dictation clean-up running locally.",
+     "good_at": "Private on-device captions for any audio; nothing to install.",
+     "weak_at": "Captions are for reading, not for inserting text; voice typing is cloud, so it does not belong in local-only workflows.",
+     "people_say": "Third-party local dictation apps exist largely because built-in Windows voice typing is online-only.",
+     "links": {
+      "home": "https://support.microsoft.com/en-us/topic/use-live-captions-to-better-understand-audio-b52da59c-14b8-4031-aeeb-f6a47e6055df"
+     },
+     "community_links": [
+      "https://support.microsoft.com/en-us/windows/use-voice-typing-to-talk-instead-of-type-on-your-pc-fec94565-c4bd-329d-e59a-af033fa5689f"
+     ]
+    },
+    {
+     "name": "WhisperKit",
+     "org": "Argmax",
+     "kind": "library",
+     "params": "Whisper tiny to large-v3 (large-v3 build about 626 MB)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "Swift package that runs Whisper on the Apple Neural Engine via Core ML, with sibling SpeakerKit (Pyannote diarization) and TTSKit (Qwen3-TTS), a local OpenAI-style audio server, and a CLI.",
+     "good_at": "Open-source, swappable and fine-tunable Whisper on iOS 17 and macOS 14; custom vocabulary; long-file chunking at silence.",
+     "weak_at": "Issues center on model-load errors, an iPhone 11 Pro sample failing, memory kills and leaks with some compute options, timestamps off with VAD, and non-English quality; some paths require an internet connection.",
+     "people_say": "On Hacker News one developer is a big fan of it for local dictation-style use, citing diarization, custom dictionaries and TTS support.",
+     "links": {
+      "repo": "https://github.com/argmaxinc/WhisperKit"
+     },
+     "community_links": [
+      "https://github.com/argmaxinc/WhisperKit/issues?q=is%3Aissue+sort%3Acomments-desc",
+      "https://news.ycombinator.com/item?id=47258801"
+     ]
+    },
+    {
+     "name": "FluidAudio",
+     "org": "FluidInference",
+     "kind": "library",
+     "params": "Parakeet TDT v3, Parakeet EOU, SenseVoice, Paraformer, Silero VAD, Pyannote and Sortformer diarization",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "Apache-2.0 (Sortformer diarization under the NVIDIA Open Model License)",
+     "released": "2025",
+     "status": "active",
+     "does": "Swift SDK of Core ML audio models running on the Neural Engine, used by more than 40 apps including VoiceInk, Spokenly and Hex.",
+     "good_at": "Fastest local path on Apple silicon according to practitioners; ASR, VAD and diarization in one SDK.",
+     "weak_at": "Apple platforms only; recent issues are Xcode 26.4 concurrency errors, ANE compile failures on some chips, chunk-boundary dropouts and language drift, and requests for more models.",
+     "people_say": "A Hacker News commenter called Parakeet via FluidAudio hands down the fastest local models they had tried because of Neural Engine offload.",
+     "links": {
+      "repo": "https://github.com/FluidInference/FluidAudio"
+     },
+     "community_links": [
+      "https://github.com/FluidInference/FluidAudio/issues?q=is%3Aissue+sort%3Acomments-desc",
+      "https://news.ycombinator.com/item?id=47258801"
+     ]
+    },
+    {
+     "name": "sherpa-onnx",
+     "org": "k2-fsa (Next-gen Kaldi)",
+     "kind": "library",
+     "params": "supports Zipformer, Paraformer, SenseVoice, Whisper, Moonshine, Parakeet TDT, TeleSpeech",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu",
+      "npu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "active",
+     "does": "Offline and streaming ASR, TTS, VAD, diarization, keyword spotting, speaker ID, enhancement and more on ONNX Runtime, with bindings for C++, Python, JavaScript, Java, C#, Kotlin, Swift, Go, Dart, Rust and WebAssembly and support for Android, iOS, Raspberry Pi, Jetson, and Rockchip, Qualcomm, Ascend, Axera and Intel NPUs.",
+     "good_at": "The widest platform and language-binding coverage of any open speech runtime; a de facto SDK for apps that need offline speech on phones and embedded boards.",
+     "weak_at": "Large issue backlog; frequent questions about streaming examples, NeMo exports, CUDA and onnxruntime setup, and Android crashes.",
+     "people_say": "The issue tracker is dominated by streaming usage questions, model-choice questions and embedded-board ports (RK3568), showing it is the go-to for embedded speech.",
+     "links": {
+      "repo": "https://github.com/k2-fsa/sherpa-onnx"
+     },
+     "community_links": [
+      "https://github.com/k2-fsa/sherpa-onnx/issues?q=is%3Aissue+sort%3Acomments-desc"
+     ]
+    },
+    {
+     "name": "Vosk",
+     "org": "Alpha Cephei",
+     "kind": "library",
+     "params": "small models about 50 MB; larger server models",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0 (individual models carry their own licences, a few are non-commercial)",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Kaldi-based offline speech recognition API for Android, iOS, Raspberry Pi and servers with 20+ languages and bindings for Python, Java, Node, C#, C++, Rust and Go.",
+     "good_at": "Tiny models, true low-latency streaming on weak hardware, custom vocabulary and grammars.",
+     "weak_at": "Accuracy trails Whisper-class models; Indian English model reported weak by a user.",
+     "people_say": "A maintainer reply on a user's Asterisk IVR issue tells people to run a persistent Vosk server instead of loading the model per request; users keep it for phone and embedded cases.",
+     "links": {
+      "repo": "https://github.com/alphacep/vosk-api"
+     },
+     "community_links": [
+      "https://github.com/alphacep/vosk-api/issues/1297"
+     ]
+    },
+    {
+     "name": "whisper.cpp",
+     "org": "ggml-org (Georgi Gerganov)",
+     "kind": "library",
+     "params": "Whisper tiny to large (tiny about 273 MB RAM, large about 3.9 GB)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2022-10",
+     "status": "active",
+     "does": "C/C++ Whisper runtime with integer quantization and backends for Metal, Core ML, CUDA, Vulkan, ROCm, OpenVINO, AMD Ryzen AI NPU and Ascend, plus WebAssembly, iOS, Android and Raspberry Pi builds.",
+     "good_at": "Runs almost anywhere; the engine behind most local Whisper apps.",
+     "weak_at": "Whisper's own weaknesses (silence hallucinations); it is a runtime, not an app.",
+     "people_say": "The ecosystem default; discussions include a native macOS dictation app built on it.",
+     "links": {
+      "repo": "https://github.com/ggml-org/whisper.cpp"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/whisper.cpp/discussions"
+     ]
+    },
+    {
+     "name": "Moonshine Voice",
+     "org": "Moonshine AI",
+     "kind": "library",
+     "params": "tiny (about 1 MB class) to base models",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT (legacy non-English non-streaming models under a non-commercial community licence)",
+     "released": "2025",
+     "status": "active",
+     "does": "Open toolkit for real-time voice agents with speech-to-text, intent recognition and text-to-speech for Python, JavaScript/WASM, iOS, Android, macOS, Linux, Windows and Raspberry Pi.",
+     "good_at": "Streaming transcription with small models across mobile and edge.",
+     "weak_at": "Fewer languages than Whisper; newer with less field reporting.",
+     "people_say": "Recommended for low-latency streaming; Handy and Voxtype both integrate it.",
+     "links": {
+      "repo": "https://github.com/moonshine-ai/moonshine"
+     },
+     "community_links": [
+      "https://www.onresonant.com/resources/local-stt-models-2026"
+     ]
+    },
+    {
+     "name": "Picovoice Leopard",
+     "org": "Picovoice",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "repo listed as Apache-2.0 but every user needs a Picovoice AccessKey checked online and usage limits apply after a trial; effectively proprietary freemium",
+     "released": "unknown",
+     "status": "active",
+     "does": "On-device speech-to-text SDK for Linux, macOS, Windows, Android, iOS, browsers and Raspberry Pi in English, French, German, Italian, Japanese, Korean, Portuguese and Spanish.",
+     "good_at": "Small commercial-grade SDK with broad platform coverage.",
+     "weak_at": "Needs an AccessKey validated against Picovoice servers and has trial limits, so it is not freely redistributable.",
+     "people_say": "Not covered in a practitioner thread this pass.",
+     "links": {
+      "repo": "https://github.com/Picovoice/leopard"
+     },
+     "community_links": []
+    },
+    {
+     "name": "april-asr",
+     "org": "community (abb128)",
+     "kind": "library",
+     "params": "small English models",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Minimal C library for offline streaming speech-to-text with Python and C# bindings; used by Speech Note and Live Captions style apps.",
+     "good_at": "Very small streaming recogniser.",
+     "weak_at": "The README says major rewrites are underway and the model format will change; small star count.",
+     "people_say": "A commenter pointed others to the april-asr package as the starting point for offline streaming speech-to-text. A pull request adds a Nix flake so downstream LiveCaptions builds can skip the submodule flag.",
+     "links": {
+      "repo": "https://github.com/abb128/april-asr"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43373942",
+      "https://github.com/abb128/april-asr/pull/9"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PocketSphinx",
+     "org": "Carnegie Mellon University (maintained by David Huggins-Daines)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "phone"
+     ],
+     "licence": "BSD-like (repo says see LICENSE; I did not confirm the exact text)",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Large-vocabulary speaker-independent continuous speech recognition engine in C with Python bindings; compact and old.",
+     "good_at": "Tiny footprint, keyword spotting and fixed-grammar commands.",
+     "weak_at": "Accuracy far behind neural recognisers for free dictation.",
+     "people_say": "Kept alive for compactness; most newcomers use Vosk or sherpa-onnx instead.",
+     "links": {
+      "repo": "https://github.com/cmusphinx/pocketsphinx"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Coqui STT",
+     "org": "Coqui",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "MPL-2.0",
+     "released": "2021",
+     "status": "superseded",
+     "does": "Toolkit for training and running streaming speech-to-text, the continuation of Mozilla DeepSpeech; the README says it is no longer actively maintained and points users to Whisper.",
+     "good_at": "Historical; still used inside Speech Note as an engine.",
+     "weak_at": "Unmaintained; model zoo no longer hosted.",
+     "people_say": "Superseded by Whisper-class and Kaldi-class models.",
+     "links": {
+      "repo": "https://github.com/coqui-ai/STT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mozilla DeepSpeech",
+     "org": "Mozilla",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "MPL-2.0",
+     "released": "2017",
+     "status": "superseded",
+     "does": "Offline on-device speech-to-text engine built on Baidu's Deep Speech research and TensorFlow; the repository was archived on 2025-06-19 and the project is discontinued.",
+     "good_at": "Historical reference.",
+     "weak_at": "Discontinued and archived.",
+     "people_say": "Old tutorials still recommend it; people should use Vosk, sherpa-onnx or Whisper instead.",
+     "links": {
+      "repo": "https://github.com/mozilla/DeepSpeech"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "developer.apple.com Speech framework release notes",
+    "developer.android.com ML Kit GenAI",
+    "github.com/k2-fsa/sherpa-onnx",
+    "github.com/argmaxinc/WhisperKit",
+    "github.com/FluidInference/FluidAudio",
+    "github.com/moonshine-ai/moonshine"
+   ],
+   "gap": "No OS-level offline speech recogniser ships on desktop Linux; Windows built-in dictation is cloud; the OS recognisers (Apple, Google) are closed models you cannot fine-tune; I did not find Windows or Android practitioner comparisons in the sources I could reach."
+  },
+  {
+   "name": "Background task models for chat apps",
+   "does": "A small fast model that silently writes chat titles, tags, follow-up suggestions, autocomplete and search queries so the main chat model is not interrupted.",
+   "uses": [
+    "Open WebUI title, tag and follow-up generation",
+    "LibreChat conversation titles",
+    "Coding-agent session titles via a small_model setting",
+    "Search and retrieval query rewriting"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Chat front ends route housekeeping calls to a separate task model: Open WebUI has TASK_MODEL and TASK_MODEL_EXTERNAL, LibreChat has titleModel, and some coding agents have a small_model setting. Documentation and maintainers consistently advise a small, fast, non-reasoning model; reasoning models burn their token budget on thinking, return cut-off titles, or break JSON extraction with think tags. Common picks are Qwen3 0.6B to 1.7B, Gemma 3 1B or 270M, Granite 4 micro, Llama 3.2 1B and SmolLM3. Purpose-built title models are tiny (a few MB) but English only. The main user pain is single-model setups where the title call evicts or recomputes the main model's cache.",
+   "entries": [
+    {
+     "name": "Open WebUI task model",
+     "org": "Open WebUI",
+     "kind": "tool-app",
+     "params": "n/a (any small model)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Open WebUI License (BSD-3-Clause based with a branding-preservation clause since 2025)",
+     "released": "2024",
+     "status": "active",
+     "does": "TASK_MODEL (Ollama) and TASK_MODEL_EXTERNAL (OpenAI-compatible) pick the model for titles, tags, follow-ups, autocomplete and search or retrieval query generation; built-in prompts see only the last few messages, truncated to 1,000 characters.",
+     "good_at": "Clean separation of chat model and background model; each task can be switched off.",
+     "weak_at": "Reasoning models as task models return cut-off titles or break RAG query JSON; title calls miss the chat KV cache; a disabled model silently drops out as task model.",
+     "people_say": "Maintainers say reasoning models are generally not recommended as task models; a commenter said the docs recommend a small fast non-reasoning model such as gemma3 1B; one user runs a small static model on a separate server with caching off and reasoning disabled for titles and tags.",
+     "links": {
+      "repo": "https://github.com/open-webui/open-webui",
+      "home": "https://docs.openwebui.com/reference/env-configuration"
+     },
+     "community_links": [
+      "https://github.com/open-webui/open-webui/issues/24159",
+      "https://github.com/open-webui/open-webui/issues/21888",
+      "https://github.com/open-webui/open-webui/discussions/25017",
+      "https://github.com/open-webui/open-webui/issues/16236"
+     ]
+    },
+    {
+     "name": "LibreChat titleModel",
+     "org": "LibreChat (danny-avila)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (per project; not re-checked this pass)",
+     "released": "2023",
+     "status": "active",
+     "does": "Per-endpoint titleConvo, titleModel, titleMethod (completion or structured) and titlePrompt settings so a cheap model writes conversation titles.",
+     "good_at": "Explicit per-endpoint control with a custom prompt.",
+     "weak_at": "Docs give no model recommendation; examples use small cloud models; titles only, not tags or follow-ups.",
+     "people_say": "Few local-model threads in the discussion list; the visible title bug thread was about OpenRouter.",
+     "links": {
+      "home": "https://www.librechat.ai/docs/configuration/librechat_yaml/object_structure/custom_endpoint"
+     },
+     "community_links": [
+      "https://github.com/danny-avila/LibreChat/discussions?discussions_q=titleModel"
+     ]
+    },
+    {
+     "name": "OpenCode small_model",
+     "org": "OpenCode (sst/anomalyco)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "open source (check repo)",
+     "released": "2025",
+     "status": "active",
+     "does": "A separate small-model setting that a Hacker News user said routes session-title generation to their own local model instead of a default external one.",
+     "good_at": "Keeps background calls on a local model.",
+     "weak_at": "The config page I read did not document the option, so verify in the schema; without it titles may go to an external model.",
+     "people_say": "One commenter found chat titles still worked with their llama.cpp server off and traced it to an external default; setting small_model fixed it.",
+     "links": {
+      "home": "https://opencode.ai/docs/config/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47467464"
+     ]
+    },
+    {
+     "name": "Qwen3 0.6B and 1.7B",
+     "org": "Alibaba (Qwen)",
+     "kind": "neural-model",
+     "params": "0.6B (0.75B counted) and 1.7B (2.0B counted)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Tiny dense models with an optional thinking mode that serve as default task models for titles and tags.",
+     "good_at": "Cheap, fast, Apache-2.0, widely packaged in Ollama and llama.cpp.",
+     "weak_at": "Thinking mode must be off for task use; the 0.5B Qwen2.5 was called too weak for large system prompts in an Open WebUI thread.",
+     "people_say": "Common recommendation for task models; reasoning-enabled Qwen variants cause think-tag problems in query generation.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-0.6B"
+     },
+     "community_links": [
+      "https://github.com/open-webui/open-webui/issues/16236",
+      "https://github.com/open-webui/open-webui/issues/21888"
+     ]
+    },
+    {
+     "name": "Qwen3.5 0.8B",
+     "org": "Alibaba (Qwen)",
+     "kind": "neural-model",
+     "params": "0.8B",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Newest small Qwen with image input that can double as a vision-capable task model.",
+     "good_at": "Small multimodal model under Apache-2.0.",
+     "weak_at": "Thinking behaviour must be controlled for task use.",
+     "people_say": "Users find it very usable for small-model experiments, but one reports it hallucinated confidently on a simple factual question even with a verify prompt. Another ran it on the integrated GPU of an old thin-client PC at a slow speed and found no agentic task for it.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.5-0.8B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50681419",
+      "https://news.ycombinator.com/item?id=50471963"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Gemma 3 270M and 1B",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "270M and 1B",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Gemma terms of use (gated on Hugging Face)",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Very small Gemma instruct models with QAT GGUF builds, suited to fine-tuning narrow tasks like titles.",
+     "good_at": "Fast on CPU; the 270M is among the smallest usable general instruct models.",
+     "weak_at": "Gated licence terms; 270M is weak outside narrow, fine-tuned tasks.",
+     "people_say": "A commenter in an Open WebUI thread cited gemma3 1B as the kind of small fast non-reasoning model the docs recommend for task work.",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-3-270m-it"
+     },
+     "community_links": [
+      "https://github.com/open-webui/open-webui/issues/24159"
+     ]
+    },
+    {
+     "name": "Granite 4.0 Micro and H-Tiny",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "3.4B dense (Micro) and about 6.9B hybrid MoE (H-Tiny)",
+     "footprint_gb": 2.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Enterprise-tuned small models with strong instruction following and tool calling used for background tasks.",
+     "good_at": "Apache-2.0, structured output, long context in the hybrid versions.",
+     "weak_at": "Larger than 0.6B-class task models so slower for per-message calls.",
+     "people_say": "No practitioner thread has been read yet.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-4.0-micro"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LFM2.5 350M",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "0.35B",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "phone",
+      "nvidia"
+     ],
+     "licence": "LFM Open License v1.0 (not a plain OSI licence)",
+     "released": "2026",
+     "status": "active",
+     "does": "Edge-oriented hybrid small model with multilingual support (English, Arabic, Chinese, French, German, Japanese, Korean, Spanish, Portuguese) and GGUF builds.",
+     "good_at": "Very small footprint with broad languages.",
+     "weak_at": "Custom licence; fine-tunes of the earlier LFM2 350M are used for chat titles.",
+     "people_say": "One user found it works far better than FunctionGemma for them, though their praise centred on the 230M sibling.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM2.5-350M"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49568989"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SmolLM3 3B",
+     "org": "Hugging Face",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Open small multilingual model with dual-mode reasoning, one of the options for local background tasks.",
+     "good_at": "Fully open, Apache-2.0, six or more languages.",
+     "weak_at": "Larger than titling needs; reasoning mode needs to be off.",
+     "people_say": "Users like its dual reasoning and non-reasoning modes, and one ran it on an iPhone with speech input and output. Its chat template needed fixes for llama.cpp, and one fine-tuner reports that training it takes a lot of GPU memory.",
+     "links": {
+      "hf": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45201174",
+      "https://news.ycombinator.com/item?id=44504715",
+      "https://news.ycombinator.com/item?id=44501814",
+      "https://news.ycombinator.com/item?id=46351354"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Llama 3.2 1B Instruct",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "1.2B",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Llama 3.2 community licence (gated)",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Older small instruct model still used by many as a default task model because it is in every runtime.",
+     "good_at": "Universal support and tiny footprint.",
+     "weak_at": "Gated custom licence and weaker than newer Qwen3 and Gemma 3 at the same size.",
+     "people_say": "Used as a draft model for speculative decoding with a large Llama, with no visible quality loss. Others fine-tune it with LoRA for function calling, and one found a browser build with a q4f16 quantization gave less coherent answers than a hosted run.",
+     "links": {
+      "hf": "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46460724",
+      "https://news.ycombinator.com/item?id=44116419",
+      "https://news.ycombinator.com/item?id=44770815"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Titler (v2 and v1.5)",
+     "org": "community (Cyronius)",
+     "kind": "neural-model",
+     "params": "5.84M (v2, Llama-style) and 7.61M (v1.5, T5)",
+     "footprint_gb": 0.03,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "dual MIT or Apache-2.0 (code and models)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A 4 MB distilled model that turns the first prompt into a 3 to 8 word title; v2 is a Llama GGUF run through a small engine with beam search and clean-up, English only.",
+     "good_at": "Milliseconds on CPU with about 25 MB of memory; runs in WebAssembly; deterministic output.",
+     "weak_at": "English only, reads about the first 1,000 characters, titles only; LM Studio and Ollama do not run the v1.5 T5 model correctly.",
+     "people_say": "Too new for practitioner threads; the author says v2 title wins about two-thirds of pairs against v1.5.",
+     "links": {
+      "hf": "https://huggingface.co/Cyronius/titler",
+      "repo": "https://github.com/Cyronius/model-experiments/tree/main/titler"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Gemma 4 E2B / E4B",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "E2B ~2B effective, E4B ~4B effective",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Edge-sized Gemma 4 models, both with multimodal input; LiteRT-LM and GGUF builds are widely downloaded (E4B and E2B each several million downloads) and make good title and tag models.",
+     "good_at": "Strong instruction following for its size; Apache licence.",
+     "weak_at": "Thinking mode must be handled for short utility prompts.",
+     "people_say": "Users recommend the Gemma 4 E2B and E4B models as small local options for simple tasks with clear instructions, and one reports they are stronger than Gemini Nano-based options. The E2B and E4B also accept audio, with an MLX transcription recipe limited to about 30 seconds per clip.",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-4-E4B-it"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50610756",
+      "https://news.ycombinator.com/item?id=48275240",
+      "https://news.ycombinator.com/item?id=47919278",
+      "https://news.ycombinator.com/item?id=49329901"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LFM3 1.7B",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "1.7B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "apple"
+     ],
+     "licence": "LFM Open License (HF tag \"other\")",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Liquid AI third-generation edge model with MLX, ONNX and GGUF builds, plus VL, Audio and Omni 2B siblings.",
+     "good_at": "Fast on CPU and phones.",
+     "weak_at": "Custom licence with revenue limits to check.",
+     "people_say": "Users point to it as a strong small text model and pair it with the LFM3 audio model for meeting transcripts and action items. One user got a simple factual answer wrong, attributed it to quantization, and found the VL-2B sibling better on that test.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM3-1.7B-MLX-4bit"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50440552",
+      "https://news.ycombinator.com/item?id=50266953",
+      "https://news.ycombinator.com/item?id=50265767"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "docs.openwebui.com env-configuration changelog",
+    "github.com/open-webui/open-webui issues labelled task model",
+    "huggingface.co/LiquidAI and huggingface.co/Qwen small models",
+    "r/OpenWebUI and r/LocalLLaMA"
+   ],
+   "gap": "There is no widely adopted open model trained specifically for chat titles, tags and follow-ups with a documented licence and multilingual coverage; most users repurpose general 0.3-1B instruct models, and thinking-mode leakage is the persistent failure."
+  },
+  {
+   "name": "Bookmark and note auto-tagging",
+   "does": "Reads a saved link, note or file and proposes tags, summaries or categories automatically using a small LLM, an embedding model or a keyword algorithm.",
+   "uses": [
+    "Karakeep and Linkwarden bookmark tagging",
+    "Obsidian note tagging",
+    "File renaming and sorting",
+    "Topic discovery across a pile of saved pages"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Self-hosted bookmark managers moved to local-LLM tagging via Ollama or any OpenAI-compatible endpoint: Karakeep (AGPL) and Linkwarden (AGPL) both document it, while linkding has no AI tagging. In practice the failure modes are prompt-and-parser issues rather than model quality: runaway lists of 90 tags, prompt text echoed as tags, truncated prompts, thinking-model output leaking into tags, and tag starvation on short pages. Docs lean on mid-size instruct models (Karakeep's example is gemma3, Linkwarden's recommended phi3:mini). Classic methods remain useful beside or instead of LLMs: KeyBERT (embedding-based keyphrases), YAKE (statistics only), BERTopic (cluster plus c-TF-IDF) and NLI zero-shot classifiers. Obsidian has several small community plugins, many experimental with local servers. Karakeep docs currently show gemma3 for text tagging, llava for images and embeddinggemma (768-dim) for embeddings through Ollama; they warn changing the embedding model requires re-embedding all bookmarks, that localhost is unreachable from inside the container, and that models like gpt-oss may need the OpenAI-compatible endpoint or INFERENCE_OUTPUT_SCHEMA=plain.",
+   "entries": [
+    {
+     "name": "Karakeep (formerly Hoarder)",
+     "org": "Localhost Labs",
+     "kind": "tool-app",
+     "params": "n/a (uses an Ollama or OpenAI-compatible model)",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Self-hostable bookmark, note, image and PDF hoarder that uses an LLM for automatic tagging and summaries and OCR for images; INFERENCE_TEXT_MODEL and INFERENCE_IMAGE_MODEL select models, with docs examples gemma3 for text, llava for images and embeddinggemma for embeddings.",
+     "good_at": "Most popular self-hosted AI-tagging bookmark manager; works with a 2-4B local model.",
+     "weak_at": "Issues show prompt text leaking into tags, 90-plus runaway tag lists, thinking-model tags and think blocks in summaries, truncated Ollama prompts, and timeouts on slow hardware.",
+     "people_say": "A reporter running Gemma 4 26B and DeepSeek R1 8B saw the same bad tags from both and blamed the prompt and parsing rather than the model; maintainers had not yet replied. Users ask for Ollama think-off controls.",
+     "links": {
+      "repo": "https://github.com/karakeep-app/karakeep",
+      "home": "https://docs.karakeep.com/configuration/different-ai-providers"
+     },
+     "community_links": [
+      "https://github.com/karakeep-app/karakeep/issues/3107",
+      "https://github.com/karakeep-app/karakeep/issues?q=is%3Aissue+tagging+ollama"
+     ]
+    },
+    {
+     "name": "Linkwarden local AI tagging",
+     "org": "Linkwarden",
+     "kind": "tool-app",
+     "params": "n/a (phi3:mini-4k suggested)",
+     "footprint_gb": 2.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Optional AI worker that tags links from their content using Ollama (OLLAMA_MODEL, suggested phi3:mini-4k) or an OpenAI-compatible endpoint, with custom prompts that must request a JSON array of tags.",
+     "good_at": "Lightweight model is enough; predefined and existing-tag prompts keep vocabulary consistent.",
+     "weak_at": "Replies that are not a JSON array are discarded; docs do not say which non-Ollama local servers work.",
+     "people_say": "One commenter objected that the AI tagging worker only speaks the Ollama API rather than an OpenAI-compatible endpoint, calling that a poor choice. The maintainer lists optional local AI tagging among the self-hosted features.",
+     "links": {
+      "repo": "https://github.com/linkwarden/linkwarden",
+      "home": "https://docs.linkwarden.app/self-hosting/ai-worker"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43867643",
+      "https://news.ycombinator.com/item?id=43857926"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "linkding",
+     "org": "community (Sascha Ißbrücker)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "Minimal self-hosted bookmark manager with manual tags; the repo page lists no built-in AI tagging.",
+     "good_at": "Fast, minimal, easy to run.",
+     "weak_at": "No auto-tagging in core; people bolt on external scripts.",
+     "people_say": "People run it as a lightweight self-hosted bookmark manager and pair it with the SingleFile extension for page archiving, often in place of heavier tools like ArchiveBox. One user reported a Docker install stuck in a boot loop after an update.",
+     "links": {
+      "repo": "https://github.com/sissbruecker/linkding"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50344459",
+      "https://news.ycombinator.com/item?id=50340121",
+      "https://github.com/sissbruecker/linkding/issues/1193"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Obsidian Auto Classifier",
+     "org": "community (HyeonseoNam)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Obsidian plugin that suggests tags by analysing a note's title, frontmatter, content or selection against the vault's tags using OpenAI-compatible APIs or the Jina Classifier; local Ollama and LocalAI endpoints are supported but marked experimental.",
+     "good_at": "Reuses existing vault tags.",
+     "weak_at": "Local servers are experimental.",
+     "people_say": "Small community plugin (about 136 stars).",
+     "links": {
+      "repo": "https://github.com/HyeonseoNam/auto-classifier"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Obsidian Smart Connections",
+     "org": "community (Brian Petro)",
+     "kind": "tool-app",
+     "params": "ships a small local embedding model",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Smart Plugins License (source available, restricts general-purpose competing Obsidian offerings)",
+     "released": "2023",
+     "status": "active",
+     "does": "Obsidian plugin that surfaces related notes and semantic lookup using local embeddings by default, which is the building block people use to suggest links and tags.",
+     "good_at": "Local embeddings that just work; the plugin has about 5.6k stars.",
+     "weak_at": "Not a tagger by itself; custom licence.",
+     "people_say": "Users praise Smart Connections for indexing notes with local embeddings and enabling RAG chat over a vault. Complaints include weak results on multilingual vaults and embeddings being rebuilt repeatedly when the vault syncs through Dropbox.",
+     "links": {
+      "repo": "https://github.com/brianpetro/obsidian-smart-connections"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42990343",
+      "https://news.ycombinator.com/item?id=39373501",
+      "https://github.com/brianpetro/obsidian-smart-connections/issues/496"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AI File Sorter",
+     "org": "community (hyperfield)",
+     "kind": "tool-app",
+     "params": "n/a (local vision and text models or your API key)",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "open source (licence not read this pass)",
+     "released": "2024",
+     "status": "active",
+     "does": "Desktop app for Windows, macOS and Linux that uses local models to categorise files into folders and suggest clearer names for images, documents and audio or video, with preview, dry-run and undo.",
+     "good_at": "Safe review table and undo; works fully on-device.",
+     "weak_at": "Photo place names send rounded GPS coordinates to OpenStreetMap's Nominatim if enabled.",
+     "people_say": "Users value that it sorts files with local LLMs and runs fully offline. One bug report says the app closed unexpectedly partway through sorting a large folder.",
+     "links": {
+      "repo": "https://github.com/hyperfield/ai-file-sorter"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47338458",
+      "https://news.ycombinator.com/item?id=46023138",
+      "https://github.com/hyperfield/ai-file-sorter/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Gemma 3 (4B) as Karakeep text model",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Gemma terms of use (gated on Hugging Face)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Instruction-tuned multimodal small model used as the documented example text model for Karakeep via Ollama.",
+     "good_at": "Reasonable tags and summaries at 3 GB.",
+     "weak_at": "Gated Gemma licence; newer Gemma 4 and Qwen3.5 models are replacing it.",
+     "people_say": "A Karakeep user hit bad tags with Gemma 4 26B A4B and DeepSeek R1 8B alike, pointing at the prompt, not the model.",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-3-4b-it"
+     },
+     "community_links": [
+      "https://github.com/karakeep-app/karakeep/issues/3107"
+     ]
+    },
+    {
+     "name": "Phi-3 mini 4k (as Linkwarden model)",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "3.8B",
+     "footprint_gb": 2.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (model card licence not re-read this pass)",
+     "released": "2024-04",
+     "status": "superseded",
+     "does": "Lightweight model Linkwarden's docs suggest for its Ollama tagging worker.",
+     "good_at": "Small and sufficient for tag lists.",
+     "weak_at": "Older; superseded by Phi-4-mini, Qwen3 and Gemma 3/4 class models.",
+     "people_say": "No thread read.",
+     "links": {
+      "home": "https://docs.linkwarden.app/self-hosting/ai-worker"
+     },
+     "community_links": []
+    },
+    {
+     "name": "KeyBERT",
+     "org": "community (Maarten Grootendorst)",
+     "kind": "library",
+     "params": "uses any sentence-transformers model, such as all-MiniLM-L6-v2 (22.7M)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Keyphrase extraction by embedding the document and candidate n-grams and ranking by cosine similarity, with MMR and Max-Sum diversification; KeyLLM variant adds LLM-based extraction.",
+     "good_at": "Fast, no LLM, produces tag candidates deterministically.",
+     "weak_at": "Returns extracted phrases, not a controlled vocabulary.",
+     "people_say": "One commenter suggested KeyBERT as a zero-shot way to categorise unlabeled text, before reaching for a hosted LLM API.",
+     "links": {
+      "repo": "https://github.com/MaartenGr/KeyBERT"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=35281972"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "YAKE",
+     "org": "INESC TEC (LIAAD)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.0,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "not stated on the repo page I read (check LICENSE)",
+     "released": "2018",
+     "status": "maintained",
+     "does": "Unsupervised keyword extraction from statistical features of a single document, with no training data or dictionaries; ECIR 2018 best short paper.",
+     "good_at": "Zero model, zero GPU, language-independent.",
+     "weak_at": "Surface statistics only, no meaning; quality varies by domain.",
+     "people_say": "A GitHub user asked whether YAKE handles Chinese words, which is the only practitioner question about it in these comments.",
+     "links": {
+      "repo": "https://github.com/LIAAD/yake"
+     },
+     "community_links": [
+      "https://github.com/INESCTEC/yake/issues/40"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BERTopic",
+     "org": "community (Maarten Grootendorst)",
+     "kind": "library",
+     "params": "n/a (sentence embeddings, UMAP, HDBSCAN, c-TF-IDF)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Topic modelling that embeds documents, clusters them and labels clusters with c-TF-IDF keywords; modular so each step can be swapped, including LLM labelling.",
+     "good_at": "Discovering a tag vocabulary across hundreds of saved pages.",
+     "weak_at": "Needs enough documents; topics, not per-item tags.",
+     "people_say": "Practitioners like BERTopic as a clustering step inside a larger NLP pipeline, for example clustering documents and then running an LLM on representative ones. One commenter called it a great library to use.",
+     "links": {
+      "repo": "https://github.com/MaartenGr/BERTopic"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46571881",
+      "https://news.ycombinator.com/item?id=42755351"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "bart-large-mnli and DeBERTa-v3 zero-shot classifiers",
+     "org": "Meta (BART) and MoritzLaurer (DeBERTa)",
+     "kind": "neural-model",
+     "params": "407M (BART-large-MNLI) and 435M (DeBERTa-v3-large zeroshot v2.0)",
+     "footprint_gb": 0.9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2019 (BART MNLI) and 2024-04 (DeBERTa zeroshot v2.0)",
+     "status": "maintained",
+     "does": "Natural-language-inference models used for zero-shot classification: you give candidate tag labels and get a score per label with no fine-tuning.",
+     "good_at": "Assign items to a fixed tag list without training; far smaller than an LLM.",
+     "weak_at": "One forward pass per candidate label, so large tag lists are slow; English-centric.",
+     "people_say": "Very widely downloaded on the Hub; no forum thread read this pass.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/bart-large-mnli"
+     },
+     "community_links": []
+    },
+    {
+     "name": "KBIR keyphrase extraction (ml6team)",
+     "org": "ml6team",
+     "kind": "neural-model",
+     "params": "RoBERTa-base size (about 125M)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "Token-classification model fine-tuned on the Inspec dataset to pull keyphrases from English abstracts.",
+     "good_at": "Small supervised extractor.",
+     "weak_at": "Trained on scientific abstracts; last updated 2023.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/ml6team/keyphrase-extraction-kbir-inspec"
+     },
+     "community_links": []
+    },
+    {
+     "name": "t5-base-tag-generation",
+     "org": "community (fabiochiu)",
+     "kind": "neural-model",
+     "params": "223M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-08",
+     "status": "stale",
+     "does": "T5 fine-tune that generates comma-separated tags from article text; five million Hub downloads.",
+     "good_at": "Tiny generator for article tags on CPU.",
+     "weak_at": "English article text; no update since 2023.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/fabiochiu/t5-base-tag-generation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "all-MiniLM-L6-v2",
+     "org": "sentence-transformers",
+     "kind": "neural-model",
+     "params": "22.7M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "The default small sentence embedding model for nearest-neighbour tagging, clustering and keyword ranking in KeyBERT and BERTopic.",
+     "good_at": "Tiny, fast, runs anywhere.",
+     "weak_at": "English; 384-dimension embeddings with a short context window.",
+     "people_say": "Used as a small, edge-friendly embedding model: one developer swapped it in for a larger encoder in a banking-intent test and it still held up well. Its 512-token window is a known limit that users plan chunking around.",
+     "links": {
+      "hf": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49886037",
+      "https://news.ycombinator.com/item?id=49739903"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GLiClass (knowledgator)",
+     "org": "Knowledgator",
+     "kind": "neural-model",
+     "params": "edge to large (tens of M to ~0.4B)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-07",
+     "status": "active",
+     "does": "Zero-shot text classification family (edge, small, base, large, multilingual mini, v4-edge 2026-10) that scores arbitrary label sets in one pass, much faster than NLI zero-shot models.",
+     "good_at": "Tagging against your own label list on CPU.",
+     "weak_at": "Needs your own labels; open-ended tag generation still needs an LLM.",
+     "people_say": "Users call it performant and a useful foundation for zero-shot classification, though one notes its results are not in the same range as the Terra-level model it is compared against.",
+     "links": {
+      "hf": "https://huggingface.co/knowledgator/gliclass-v4-edge"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49721925",
+      "https://news.ycombinator.com/item?id=49725988"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GLiNER",
+     "org": "Urchade Zaratiana",
+     "kind": "neural-model",
+     "params": "small to large (~0.1-0.45B)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Zero-shot named-entity recognition: give it label names and it extracts matching spans; includes a multilingual PII variant.",
+     "good_at": "Extracting people, places or custom entities as tags with a tiny CPU model.",
+     "weak_at": "Spans only, not summaries.",
+     "people_say": "Users run GLiNER 2.5 for tagging news articles after a short fine-tune on labeled articles, and deploy it on CPU. Others say the 2-series covers much of what a commercial classifier does, though it lacks the flashy demos.",
+     "links": {
+      "hf": "https://huggingface.co/urchade/gliner_multi-v2.1"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50264803",
+      "https://news.ycombinator.com/item?id=49796048",
+      "https://news.ycombinator.com/item?id=50025059"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DeBERTa-v3 zero-shot (MoritzLaurer)",
+     "org": "community (Moritz Laurer)",
+     "kind": "neural-model",
+     "params": "xsmall to large",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "NLI-trained zero-shot classifiers (xsmall, base, large; mDeBERTa for many languages; bge-m3-zeroshot for 8k context) that are the usual drop-in replacement for bart-large-mnli.",
+     "good_at": "Smaller and better than bart-large-mnli by most accounts.",
+     "weak_at": "One forward pass per label so slow with many labels.",
+     "people_say": "No forum thread read this pass; listing and model card only.",
+     "links": {
+      "hf": "https://huggingface.co/MoritzLaurer/deberta-v3-large-zeroshot-v2.0"
+     },
+     "community_links": []
+    },
+    {
+     "name": "WD14 taggers (wd-swinv2, wd-eva02-large, wd-vit v3)",
+     "org": "SmilingWolf",
+     "kind": "neural-model",
+     "params": "~0.1-0.3B",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "Image taggers that output booru-style tags (characters, attributes, rating) and are the standard auto-tagger for anime and illustration collections and dataset captioning.",
+     "good_at": "Fast per-image tags with no LLM.",
+     "weak_at": "Booru vocabulary only; weak on photos.",
+     "people_say": "Cited as a standard way to tag images with these models, via a ComfyUI node that wraps them.",
+     "links": {
+      "hf": "https://huggingface.co/SmilingWolf/wd-swinv2-tagger-v3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42711693"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/karakeep-app/karakeep",
+    "github.com/linkwarden/linkwarden",
+    "Obsidian community plugin list (tagging category)",
+    "github.com/MaartenGr (KeyBERT, BERTopic)"
+   ],
+   "gap": "No open, tiny, controlled-vocabulary tagger exists that reliably respects a user's existing tag set; every app solves it with prompt engineering. I did not find a maintained open tag-generation model newer than 2023."
+  },
+  {
+   "name": "Document-management AI (paperless pipelines)",
+   "does": "Adds OCR, titles, tags, correspondents, custom fields and search or chat to a scanned-document archive such as paperless-ngx using local vision-language models and small LLMs.",
+   "uses": [
+    "Home and small-office paperwork",
+    "Replacing Tesseract with a vision model for hard scans",
+    "Auto-titling and tagging inbox documents",
+    "Asking questions of an archive with retrieval"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Paperless-ngx 3.x now has native AI suggestions and a retrieval index (open threads mention a native RAG feature, an openai-like backend and an LLM index queue), and a pluggable OCR direction since maintainers prefer offloading OCR to other tools. Companion apps do the heavy lifting: paperless-gpt (titles, tags, correspondents, LLM or Docling OCR, searchable-PDF layers) and paperless-ai (metadata, RAG chat, local PaddleOCR, can run standalone). The OCR step is where small vision models now compete with Tesseract: GLM-OCR, Nanonets-OCR2 3B, LightOnOCR-2 1B, MiniCPM-OCR, PaddleOCR-VL and Granite-Docling 258M, usually served through Ollama or llama.cpp. Practitioners hit the same snags: small default context (Ollama's 2048) producing looping or fenced output, repetition loops on receipts, tables returned as HTML, and DPI tuning.",
+   "entries": [
+    {
+     "name": "paperless-ngx (with built-in AI features)",
+     "org": "community (paperless-ngx)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022",
+     "status": "active",
+     "does": "The main open-source document management system, with a database-backed archive, OCR, workflows and, in 3.x, AI suggestions and an LLM retrieval index configured through PAPERLESS_AI_LLM_BACKEND and endpoint settings; an openai-like backend connects any local OpenAI-compatible server.",
+     "good_at": "Large community (about 49k stars); a stable archive that AI add-ons plug into.",
+     "weak_at": "Maintainers do not want core to take on LLM OCR and prefer a plugin approach; AI endpoints have had bugs (HTTP 500 on suggestions in v3.0.5); users ask for lower RAM.",
+     "people_say": "A user asking for models for an 8 GB Quadro P4000 was told to take Qwen3.5-9B at a Q4_K_XL quant and avoid a 1-bit 27B because structured output needs accuracy; another asked for LLM OCR because Tesseract is only ok on handwriting and complex layouts.",
+     "links": {
+      "repo": "https://github.com/paperless-ngx/paperless-ngx",
+      "home": "https://docs.paperless-ngx.com/"
+     },
+     "community_links": [
+      "https://github.com/paperless-ngx/paperless-ngx/discussions/13870",
+      "https://github.com/paperless-ngx/paperless-ngx/discussions/12023",
+      "https://github.com/paperless-ngx/paperless-ngx/discussions?discussions_q=AI+LLM"
+     ]
+    },
+    {
+     "name": "paperless-gpt",
+     "org": "community (icereed)",
+     "kind": "tool-app",
+     "params": "n/a (Ollama or any OpenAI-compatible server)",
+     "footprint_gb": 4.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "Companion that generates titles, tags, correspondents, document types and dates and extracts custom fields with an LLM, adds LLM-based OCR through a vision model (minicpm-v is the README example), Docling Server or cloud OCR, and can rebuild a searchable PDF text layer.",
+     "good_at": "Manual-review or automatic modes; customisable prompts; document linking.",
+     "weak_at": "OCR loops or hangs on some documents; GLM-OCR produced runaway code fences until context was raised; HTML tables; breaking changes from upstream APIs.",
+     "people_say": "Users solved GLM-OCR garbage by raising Ollama num_ctx to about 10k and capping DPI near 150; Nanonets OCR users needed repeat penalty 1.2 to stop loops; Qwen3-VL and Qwen3.5 reportedly handle layout and handwriting better but loop or run slower.",
+     "links": {
+      "repo": "https://github.com/icereed/paperless-gpt"
+     },
+     "community_links": [
+      "https://github.com/icereed/paperless-gpt/issues/880",
+      "https://github.com/icereed/paperless-gpt/issues/464",
+      "https://github.com/icereed/paperless-gpt/discussions/965",
+      "https://github.com/icereed/paperless-gpt/issues?q=is%3Aissue+sort%3Acomments-desc"
+     ]
+    },
+    {
+     "name": "paperless-ai",
+     "org": "community (clusterzx)",
+     "kind": "tool-app",
+     "params": "n/a (Ollama, vLLM, LM Studio, LiteLLM, or cloud)",
+     "footprint_gb": 4.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "Fills metadata automatically on a schedule or via a Paperless-ngx workflow, offers hybrid keyword plus vector RAG chat with sources, runs PaddleOCR locally, and in v4 can run as a standalone archive with an MCP server.",
+     "good_at": "Ask-your-archive chat; per-document-type prompt rules; standalone mode.",
+     "weak_at": "The author calls it a hobby project, much of v4 was written with AI coding tools and it carries no warranty; it should stay off the open internet.",
+     "people_say": "Users report unexpected OpenAI API usage with no new documents, and metadata defaulting to German for English documents. Requests include SSO integration with Authentik and a fix for errors talking to Paperless-ngx.",
+     "links": {
+      "repo": "https://github.com/clusterzx/paperless-ai"
+     },
+     "community_links": [
+      "https://github.com/clusterzx/paperless-ai/issues/31",
+      "https://github.com/clusterzx/paperless-ai/issues/2",
+      "https://github.com/clusterzx/paperless-ai/issues/562",
+      "https://github.com/clusterzx/paperless-ai/issues/29"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Docspell",
+     "org": "community (eikek)",
+     "kind": "tool-app",
+     "params": "n/a (Stanford CoreNLP based classification)",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0-or-later",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Personal document manager that learns from existing documents with classical ML and NLP to suggest correspondents, tags and dates, runs OCR via tesseract and ocrmypdf when needed, and ships as Docker, deb, zip, nix and Helm.",
+     "good_at": "Learned suggestions with no LLM at all; low resource use.",
+     "weak_at": "Uses the GPL Stanford CoreNLP library; no LLM features in the README.",
+     "people_say": "Self-hosters run it on a spare x86 box or a Raspberry Pi with Postgres and back it up with pg_dump. One user reported OCR failing through ocrmypdf with a Tesseract language-list error.",
+     "links": {
+      "repo": "https://github.com/eikek/docspell"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=33634886",
+      "https://news.ycombinator.com/item?id=32324773",
+      "https://github.com/eikek/docspell/issues/2504"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Papra",
+     "org": "community (papra-hq)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Minimal document archive with OCR, full-text search, tags and rule-based Tagging Rules; the README lists AI tagging as coming maybe one day.",
+     "good_at": "Light, clean, email ingestion.",
+     "weak_at": "No AI yet.",
+     "people_say": "A pull request adds in-browser preview for Word, Excel and PowerPoint files, including OpenDocument formats. Nothing in these comments is about AI tagging.",
+     "links": {
+      "repo": "https://github.com/papra-hq/papra"
+     },
+     "community_links": [
+      "https://github.com/papra-hq/papra/pull/787"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Docling",
+     "org": "IBM Research and the Docling project",
+     "kind": "library",
+     "params": "n/a (pipelines plus Granite-Docling VLM)",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (individual models carry their own licences)",
+     "released": "2024-07",
+     "status": "active",
+     "does": "Parses PDFs, Office files, HTML and images into Markdown or JSON with layout, tables and OCR, and can run the Granite-Docling vision model; paperless-gpt can use a Docling Server as an OCR provider.",
+     "good_at": "Structured document conversion with a large community (about 71k stars).",
+     "weak_at": "Heavier install than Tesseract; a docling v1 API change broke paperless-gpt OCR requests.",
+     "people_say": "Used by paperless-gpt as a self-hosted OCR provider; a user filed a break after Docling API changes.",
+     "links": {
+      "repo": "https://github.com/docling-project/docling"
+     },
+     "community_links": [
+      "https://github.com/icereed/paperless-gpt/issues?q=is%3Aissue+sort%3Acomments-desc"
+     ]
+    },
+    {
+     "name": "Granite-Docling 258M",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "258M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "superseded",
+     "does": "Tiny vision-language model that converts a page image into structured Docling markup covering layout, tables, equations, code and charts; MLX and WebGPU demos exist and v2 in 500M and 2B sizes now supersedes it.",
+     "good_at": "Smallest end-to-end document converter, runs on CPU or in a browser.",
+     "weak_at": "English-focused; lower quality than 3B+ OCR VLMs on hard scans.",
+     "people_say": "Hub downloads are high; I did not read a paperless thread using it.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-docling-258M"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GLM-OCR",
+     "org": "Z.ai (Zhipu)",
+     "kind": "neural-model",
+     "params": "1.3B",
+     "footprint_gb": 3.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Small OCR vision-language model for Chinese, English, French, Spanish, Russian, German, Japanese and Korean used by paperless-gpt through Ollama or llama.cpp.",
+     "good_at": "Fast on plain text; runs on a 16 GB Mac Mini and even CPU-only ARM servers.",
+     "weak_at": "Tables come out as HTML and little other Markdown; broke in paperless-gpt with Ollama's default 2048 context.",
+     "people_say": "Reported working after setting num_ctx near 10k and capping scan DPI near 150; one user preferred LightOnOCR-2 1B for speed but it also emits HTML tables.",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/GLM-OCR"
+     },
+     "community_links": [
+      "https://github.com/icereed/paperless-gpt/issues/880"
+     ]
+    },
+    {
+     "name": "Nanonets-OCR2 3B",
+     "org": "Nanonets",
+     "kind": "neural-model",
+     "params": "3.8B (Qwen2.5-VL-3B base)",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "not declared in the card tags I saw; the Qwen2.5-VL-3B base is under a research licence, so check before commercial use",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Vision-language model fine-tuned to turn document pages into Markdown including tables, equations, checkboxes and signatures; a community Ollama build exists.",
+     "good_at": "Clean Markdown on German and mixed office documents; users found it far better than Qwen2.5-VL 7B.",
+     "weak_at": "Repetition loops on receipts and some letters; HTML tables; an early build produced rubbish when Ollama flash attention was on.",
+     "people_say": "Maintainer called it a perfect fit; users reported mixed results, fixed loops with repeat penalty 1.2 and low temperature, and said it beat Mistral OCR and ChatGPT in their tests.",
+     "links": {
+      "hf": "https://huggingface.co/nanonets/Nanonets-OCR2-3B"
+     },
+     "community_links": [
+      "https://github.com/icereed/paperless-gpt/issues/464"
+     ]
+    },
+    {
+     "name": "LightOnOCR-2 1B",
+     "org": "LightOn",
+     "kind": "neural-model",
+     "params": "1B",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "End-to-end OCR vision model for PDFs, tables and forms in English, French, German, Spanish, Italian, Dutch, Portuguese, Swedish, Danish, Chinese and Japanese.",
+     "good_at": "Fast on CPU and small; Apache-2.0.",
+     "weak_at": "Tables as HTML.",
+     "people_say": "A paperless-gpt user on a CPU-only Ampere server runs it as their OCR model for speed.",
+     "links": {
+      "hf": "https://huggingface.co/lightonai/LightOnOCR-2-1B"
+     },
+     "community_links": [
+      "https://github.com/icereed/paperless-gpt/issues/880"
+     ]
+    },
+    {
+     "name": "MiniCPM-OCR 1.0 and MiniCPM-V",
+     "org": "OpenBMB",
+     "kind": "neural-model",
+     "params": "1.3B (MiniCPM-OCR 1.0)",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "OCR and document parsing suite built on MiniCPM-V 4.6 with table and formula recognition, plus a verifier model; the earlier minicpm-v is the README example model in paperless-gpt and a model paperless-ngx users report as working well.",
+     "good_at": "Small enough for a laptop; document parsing with verification.",
+     "weak_at": "Newer, little field data in paperless threads.",
+     "people_say": "A paperless-ngx thread said minicpm-v 4.5 is a small local model that reportedly works well for OCR.",
+     "links": {
+      "hf": "https://huggingface.co/openbmb/MiniCPM-OCR-1.0"
+     },
+     "community_links": [
+      "https://github.com/paperless-ngx/paperless-ngx/discussions/12023"
+     ]
+    },
+    {
+     "name": "PaddleOCR-VL",
+     "org": "Baidu (PaddlePaddle)",
+     "kind": "neural-model",
+     "params": "0.9B",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Document-parsing vision-language model on an ERNIE-4.5 0.3B base covering text, tables, formulas and charts across about 109 languages; paperless-ai uses PaddleOCR locally.",
+     "good_at": "Compact multilingual parser.",
+     "weak_at": "Custom code and PaddlePaddle stack; setup harder than an Ollama model.",
+     "people_say": "Paperless-gpt users asked for PP-OCRv6 with hOCR output as a local OCR provider.",
+     "links": {
+      "hf": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL",
+      "repo": "https://github.com/PaddlePaddle/PaddleOCR"
+     },
+     "community_links": [
+      "https://github.com/icereed/paperless-gpt/discussions"
+     ]
+    },
+    {
+     "name": "olmOCR",
+     "org": "Allen Institute for AI",
+     "kind": "tool-app",
+     "params": "7B VLM pipeline",
+     "footprint_gb": 12.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Toolkit that converts PDFs and images into clean Markdown with a 7B vision-language model; local inference needs a recent NVIDIA GPU with at least 12 GB.",
+     "good_at": "Good Markdown for long documents and tables.",
+     "weak_at": "Needs 12 GB VRAM and 30 GB disk; served with vLLM, not Ollama, so awkward for paperless setups.",
+     "people_say": "A paperless-gpt thread noted it is served via vLLM and suggested waiting for an Ollama port of related models.",
+     "links": {
+      "repo": "https://github.com/allenai/olmocr"
+     },
+     "community_links": [
+      "https://github.com/icereed/paperless-gpt/issues/464"
+     ]
+    },
+    {
+     "name": "Qwen3.5 9B",
+     "org": "Alibaba (Qwen)",
+     "kind": "neural-model",
+     "params": "9B",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Multimodal 9B model recommended by a community member as the metadata model for paperless-ngx AI on an 8 GB GPU at Q4_K_XL, and used for OCR and layout work on CPU in paperless-gpt.",
+     "good_at": "Handles layout, tables and handwriting better than the small OCR-only models according to users.",
+     "weak_at": "Slower; repetition loops reported in OCR.",
+     "people_say": "Recommended over a 1-bit 27B; a CPU user ran the 9B successfully.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.5-9B"
+     },
+     "community_links": [
+      "https://github.com/paperless-ngx/paperless-ngx/discussions/13870",
+      "https://github.com/icereed/paperless-gpt/issues/880"
+     ]
+    },
+    {
+     "name": "DeepSeek-OCR",
+     "org": "DeepSeek",
+     "kind": "neural-model",
+     "params": "3.34B",
+     "footprint_gb": 7.0,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Vision-language OCR model that compresses page images into few vision tokens and outputs text or Markdown; about 3.3B parameters in BF16, quantized builds fit in 4-6 GB.",
+     "good_at": "Long documents, multilingual, widely adopted (about 1.9M downloads).",
+     "weak_at": "3B; DeepSeek-OCR-2 (Apache-2.0, 2026-01) follows it.",
+     "people_say": "Suggested as a cheaper option for long documents, since its page compression keeps the token count low. Users also list it among open-weight OCR models they switch between.",
+     "links": {
+      "hf": "https://huggingface.co/deepseek-ai/DeepSeek-OCR"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50233587",
+      "https://news.ycombinator.com/item?id=49373639"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "dots.ocr",
+     "org": "dots-studio (rednote-hilab)",
+     "kind": "neural-model",
+     "params": "3.04B",
+     "footprint_gb": 6.5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Single VLM that does OCR, layout detection, reading order, tables and formulas in many languages.",
+     "good_at": "One model for the whole parsing stage.",
+     "weak_at": "3B; I did not read user bug reports.",
+     "people_say": "No forum thread read this pass; listing and model card only.",
+     "links": {
+      "hf": "https://huggingface.co/dots-studio/dots.ocr"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Unlimited-OCR / Unlimited-OCR-2",
+     "org": "Baidu",
+     "kind": "neural-model",
+     "params": "3.34B",
+     "footprint_gb": 7.0,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Baidu multilingual OCR vision-language model; the first has about 5M downloads and a GGUF build exists; version 2 followed 2026-10.",
+     "good_at": "Very high adoption; GGUF available.",
+     "weak_at": "Card has no written description; I could not read capability claims.",
+     "people_say": "No forum thread read this pass; listing and model card only.",
+     "links": {
+      "hf": "https://huggingface.co/baidu/Unlimited-OCR"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Chandra OCR 2",
+     "org": "Datalab",
+     "kind": "neural-model",
+     "params": "5.3B",
+     "footprint_gb": 11.0,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "OpenRAIL (non-commercial limits possible; read the licence)",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Converts documents and PDFs to layout-aware Markdown; built on a Qwen3.5 base.",
+     "good_at": "Layout-aware Markdown, from the maker of Surya and Marker.",
+     "weak_at": "5.3B needs ~11 GB in BF16 or about 4 GB at 4-bit; OpenRAIL terms.",
+     "people_say": "Users run it self-hosted behind an inference server, where long or complex pages can hit client timeouts unless retries or higher limits are set. One user pairs it with GLM-OCR and Apple's LiveText for document processing, and others name it alongside PaddleOCR-VL and olmOCR-2 as open OCR models worth comparing.",
+     "links": {
+      "hf": "https://huggingface.co/datalab-to/chandra-ocr-2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47627353",
+      "https://news.ycombinator.com/item?id=47370066",
+      "https://news.ycombinator.com/item?id=46330558"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Granite-Docling v2 (500M and 2B)",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "0.54B / 2B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Successor to Granite-Docling 258M: outputs DocLang with element type, box, reading order and full table cells; better multilingual and handwriting, picture captioning and task prompts; 500M is a 2026-07 release and 2B followed 2026-11.",
+     "good_at": "Structure-preserving conversion at under 1 GB.",
+     "weak_at": "Printed text still more accurate than handwriting.",
+     "people_say": "No forum thread read this pass; listing and model card only.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-docling-v2-500m"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/icereed/paperless-gpt",
+    "github.com/clusterzx/paperless-ai",
+    "github.com/paperless-ngx/paperless-ngx discussions (AI and OCR plugin threads)",
+    "r/selfhosted and r/paperless",
+    "huggingface.co models tagged ocr and document-parse"
+   ],
+   "gap": "There is no small open model that outputs paperless metadata (title, tags, correspondent, date) with a controlled vocabulary in a single pass without a general LLM; a benchmark of local OCR VLMs on real scans (receipts, German letters) does not exist in the sources I could read."
+  },
+  {
+   "name": "Classic OCR engines",
+   "does": "Turns images and scans of printed (and sometimes handwritten) text into machine-readable text, using LSTM or CNN recognisers rather than large vision-language models.",
+   "uses": [
+    "Searchable PDFs",
+    "Scanning books and invoices",
+    "Screenshots and photo text",
+    "In-browser and on-device OCR",
+    "Historical-document recognition"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Tesseract with OCRmyPDF remains the default CPU baseline, but practitioners describe it as weak on photos, non-white backgrounds, handwriting, vertical Japanese and small numerals, and heavily dependent on 300 DPI input and preprocessing. PaddleOCR (PP-OCRv5 and the new PP-OCRv6 with 1.5M to 34.5M parameter models) and its ONNX port RapidOCR are the main neural challengers on CPU; EasyOCR, docTR, ocrs and Surya fill other niches; Kraken and Calamari serve historical scripts. OCRopus is archived. OS engines (Apple Vision, Windows.Media.Ocr, Google ML Kit) are praised for quality on their own platforms. Vision-language OCR models are eating the hard cases but need far more memory.",
+   "entries": [
+    {
+     "name": "Tesseract",
+     "org": "Tesseract OCR project (originally HP, then Google)",
+     "kind": "library",
+     "params": "LSTM line recogniser plus legacy engine",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (Leptonica is BSD 2-clause)",
+     "released": "2021-11 (5.0)",
+     "status": "active",
+     "does": "The standard open OCR engine with an LSTM line recogniser (and an optional legacy mode) and more than 100 languages.",
+     "good_at": "Fast on CPU, reliable on clean 300 DPI scans, huge ecosystem and language data.",
+     "weak_at": "Photos, coloured backgrounds, handwriting, vertical Japanese, rotated labels; misreads small characters like a leading plus sign; needs preprocessing.",
+     "people_say": "Hacker News users call it fast on CPU but low accuracy with no better free CPU alternative, one saw a plus read as a 4 half the time, another said most problems are low DPI; some say it is the middle component of an OCR solution, not the whole thing.",
+     "links": {
+      "repo": "https://github.com/tesseract-ocr/tesseract"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41203306",
+      "https://news.ycombinator.com/item?id=27876383"
+     ]
+    },
+    {
+     "name": "OCRmyPDF",
+     "org": "community (James Barlow)",
+     "kind": "tool-app",
+     "params": "n/a (wraps Tesseract; plugins for EasyOCR, PaddleOCR and Apple Vision)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MPL-2.0 (core), MIT for some non-core, CC-BY-SA-4.0 docs",
+     "released": "2014",
+     "status": "active",
+     "does": "Command-line tool that adds an invisible OCR text layer to scanned PDFs, producing searchable PDF/A with deskew, rotate and parallel processing.",
+     "good_at": "Battle-tested for archives; the OCR engine behind paperless-ngx and Docspell.",
+     "weak_at": "Needs Ghostscript and Tesseract installed; accuracy bounded by the engine.",
+     "people_say": "Recommended for adding text layers; a Hacker News commenter noted paperless-ngx can do the OCR integration itself.",
+     "links": {
+      "repo": "https://github.com/ocrmypdf/OCRmyPDF"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=30868355",
+      "https://news.ycombinator.com/item?id=27876383"
+     ]
+    },
+    {
+     "name": "tesseract.js",
+     "org": "community (Naptha)",
+     "kind": "library",
+     "params": "WebAssembly port of Tesseract",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015",
+     "status": "active",
+     "does": "Pure JavaScript OCR for browsers and Node.js wrapping a WebAssembly Tesseract with more than 100 languages; v7 needs Node 16 or newer; no PDF input.",
+     "good_at": "OCR in a web page with no server.",
+     "weak_at": "Slower than native Tesseract; a commenter saw it read the same image differently than the original; no PDF support.",
+     "people_say": "About 39k stars; used when OCR has to run client-side.",
+     "links": {
+      "repo": "https://github.com/naptha/tesseract.js"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41203306"
+     ]
+    },
+    {
+     "name": "PaddleOCR (PP-OCRv5 and PP-OCRv6)",
+     "org": "Baidu (PaddlePaddle)",
+     "kind": "neural-model",
+     "params": "PP-OCRv6 tiny 1.5M, small 7.7M, medium 34.5M; PP-OCRv5 multilingual about 2M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-06 (PP-OCRv6)",
+     "status": "active",
+     "does": "Detection plus recognition OCR pipeline with a single unified model covering 50 languages (Chinese, English, Japanese and 46 Latin-script languages) in PP-OCRv6 and 109 languages in PP-OCRv5 multilingual; runs via OpenVINO, ONNX Runtime or TensorRT.",
+     "good_at": "Strong on receipts, menus, photos and Chinese; tiny models; good on CPU with ONNX.",
+     "weak_at": "Hard to set up in some environments; designed more for receipts than books according to a commenter; PP-OCRv4 detection troubled one user.",
+     "people_say": "Hacker News users reported better results than Tesseract after custom segmentation and pairing PaddleOCR with an LLM; one found it hard to set up and slow on CPU.",
+     "links": {
+      "repo": "https://github.com/PaddlePaddle/PaddleOCR"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41203306",
+      "https://news.ycombinator.com/item?id=27876383"
+     ]
+    },
+    {
+     "name": "RapidOCR",
+     "org": "community (RapidAI)",
+     "kind": "library",
+     "params": "PaddleOCR models converted to ONNX and other formats",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (converted models redistributed under the same terms)",
+     "released": "2021",
+     "status": "active",
+     "does": "Fast offline OCR toolkit that runs PaddleOCR models through ONNX Runtime, OpenVINO, MNN, PaddlePaddle, TensorRT or PyTorch, with Android and iOS folders and ports in C++, Java and C#.",
+     "good_at": "Easiest way to get PaddleOCR quality without installing PaddlePaddle.",
+     "weak_at": "Default recognition is Chinese plus English; other languages come from a model list.",
+     "people_say": "One benchmark found Tesseract more accurate and faster than RapidOCR on clean rendered text, with RapidOCR much weaker on blurred input. Another commenter said RapidOCR was the one Paddle-based setup that worked on their machine. A Docker deployment of its API hit dependency and memory problems.",
+     "links": {
+      "repo": "https://github.com/RapidAI/RapidOCR"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49429823",
+      "https://news.ycombinator.com/item?id=46333378",
+      "https://github.com/RapidAI/RapidOCR/issues/223"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "EasyOCR",
+     "org": "Jaided AI",
+     "kind": "library",
+     "params": "CRAFT detector plus CRNN recogniser",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "stale",
+     "does": "PyTorch OCR library for 80+ languages and scripts using a CRAFT text detector and a CRNN recogniser; GPU by default, CPU with gpu=False.",
+     "good_at": "Easy Python API; recommended for photos where Tesseract fails.",
+     "weak_at": "Last release 1.7.2 in September 2024; handwriting still listed as upcoming; one user found it took far too long on CPU and another found output worse than Tesseract on punctuation and paragraphs.",
+     "people_say": "Mixed on Hacker News: one user found it more accurate than Tesseract on photos, others reported slow CPU runs and poor paragraph detection.",
+     "links": {
+      "repo": "https://github.com/JaidedAI/EasyOCR"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41203306",
+      "https://news.ycombinator.com/item?id=27876383"
+     ]
+    },
+    {
+     "name": "docTR",
+     "org": "Mindee, now t2k GmbH",
+     "kind": "library",
+     "params": "detection (DBNet, LinkNet, FAST), recognition (CRNN, SAR, MASTER, ViTSTR, PARSeq, VIPTR), plus layout, table and formula models",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "active",
+     "does": "PyTorch OCR library with swappable detection and recognition models and newer layout analysis, table structure and formula recognition.",
+     "good_at": "Modular, trainable, documented.",
+     "weak_at": "Needs Python 3.11 or newer; language coverage not stated on the README.",
+     "people_say": "A pull request adds a rotate_page function for page-level orientation, disabled by default in the predictor.",
+     "links": {
+      "repo": "https://github.com/mindee/doctr"
+     },
+     "community_links": [
+      "https://github.com/mindee/doctr/pull/488"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ocrs",
+     "org": "community (Robert Knight)",
+     "kind": "library",
+     "params": "small ONNX models run by the RTen engine",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0 or MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "Rust library and CLI for OCR with neural nets trained in PyTorch and exported to ONNX; WebAssembly is a stated goal.",
+     "good_at": "Single static Rust binary, no Python.",
+     "weak_at": "Early preview that the README says makes more errors than commercial engines.",
+     "people_say": "A user running ocrs on alphabet-only images got many digit-for-letter errors such as 0 for O, 1 for l and 5 for s, and asked for a character whitelist.",
+     "links": {
+      "repo": "https://github.com/robertknight/ocrs"
+     },
+     "community_links": [
+      "https://github.com/robertknight/ocrs/issues/114"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Surya OCR",
+     "org": "Datalab (Vik Paruchuri)",
+     "kind": "neural-model",
+     "params": "689M",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "code Apache-2.0; model weights under a modified AI Pubs Open RAIL-M licence, free for research, personal use and startups under $5M funding or revenue",
+     "released": "2023",
+     "status": "active",
+     "does": "Document OCR with layout analysis and reading order, table recognition to HTML and inline LaTeX math across 90+ languages; a GGUF build exists and peak memory on an M4 Max was around 4.3 to 4.8 GB.",
+     "good_at": "Layout, reading order and tables with a Python package; works on Apple silicon.",
+     "weak_at": "Weights licence restricts larger commercial use; some languages (Arabic, Bengali) are weaker.",
+     "people_say": "Its author told a Hacker News thread it benchmarks close to Google Cloud on modern documents with older documents still improving.",
+     "links": {
+      "repo": "https://github.com/VikParuchuri/surya"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41203306"
+     ]
+    },
+    {
+     "name": "Kraken",
+     "org": "community (mittagessen)",
+     "kind": "library",
+     "params": "trainable layout and line recognisers",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015",
+     "status": "active",
+     "does": "Turn-key OCR for historical and non-Latin scripts with trainable layout analysis, right-to-left and top-to-bottom support and ALTO, PageXML and hOCR output.",
+     "good_at": "Manuscripts and minority scripts where Tesseract has no model.",
+     "weak_at": "Linux and macOS with Python 3.10 to 3.13; research-oriented.",
+     "people_say": "A user reported that dev-set training scores dropped after moving between Kraken versions, which they traced to dependency changes.",
+     "links": {
+      "repo": "https://github.com/mittagessen/kraken"
+     },
+     "community_links": [
+      "https://github.com/mittagessen/kraken/issues/421"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Calamari",
+     "org": "community (Calamari-OCR)",
+     "kind": "library",
+     "params": "line-based recogniser built on OCRopy and Kraken ideas",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2017",
+     "status": "maintained",
+     "does": "Line-based automatic text recognition engine with a command-line interface and pretrained models in separate repositories.",
+     "good_at": "Trainable for historical prints.",
+     "weak_at": "GPL; small community.",
+     "people_say": "A user who finished training found it unclear how to turn the saved checkpoints into a usable model and asked for more detailed documentation.",
+     "links": {
+      "repo": "https://github.com/Calamari-OCR/calamari"
+     },
+     "community_links": [
+      "https://github.com/Calamari-OCR/calamari/issues/215"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OCRopus / OCRopy",
+     "org": "community (tmbdev)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2007",
+     "status": "superseded",
+     "does": "Collection of document analysis programs, not a turn-key OCR system; the repo was archived read-only on 2026-04-27 and points to CLSTM as the replacement.",
+     "good_at": "Historical importance; ancestor of Calamari and Kraken.",
+     "weak_at": "Archived and deprecated.",
+     "people_say": "A Hacker News commenter noted it appears less actively maintained than Tesseract.",
+     "links": {
+      "repo": "https://github.com/ocropus/ocropy"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=27876383"
+     ]
+    },
+    {
+     "name": "Apple Vision text recognition (VNRecognizeTextRequest)",
+     "org": "Apple",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "Apple SDK (proprietary, free with the OS)",
+     "released": "2019",
+     "status": "active",
+     "does": "On-device OCR in the Vision framework with accurate and fast recognition levels and language correction; powers Live Text and tools like TextSniper; OCRmyPDF has an AppleOCR plugin.",
+     "good_at": "Described by Hacker News users as the best-quality OCR they had seen on Apple devices.",
+     "weak_at": "Struggles with vertical Japanese and does not readily expose bounding rectangles; Apple platforms only. I read the Hacker News thread, not Apple's page body.",
+     "people_say": "Hacker News users praised Apple Live Text and said newer Apple OS releases handle photos automatically.",
+     "links": {
+      "home": "https://developer.apple.com/documentation/vision/recognizing-text-in-images"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41203306",
+      "https://news.ycombinator.com/item?id=27876383"
+     ]
+    },
+    {
+     "name": "Windows.Media.Ocr (OcrEngine)",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Windows API (proprietary, free with the OS)",
+     "released": "2015",
+     "status": "maintained",
+     "does": "Built-in Windows 10 and later OCR API returning lines, words and positions using the OCR languages installed on the device.",
+     "good_at": "No install, on-device.",
+     "weak_at": "Only languages with an installed OCR pack; no layout or table understanding.",
+     "people_say": "Not covered in the threads I read.",
+     "links": {
+      "home": "https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr.ocrengine"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Google ML Kit Text Recognition v2",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "proprietary Google SDK; terms not stated on the page I read",
+     "released": "2021",
+     "status": "active",
+     "does": "On-device Android and iOS text recognition for Chinese, Devanagari, Japanese, Korean and Latin scripts in real time.",
+     "good_at": "Real-time camera OCR on phones.",
+     "weak_at": "Closed SDK; I could not confirm bundled versus downloaded model from the page.",
+     "people_say": "A Hacker News commenter noted Firefox ScreenshotGo on Android used Google ML Kit.",
+     "links": {
+      "home": "https://developers.google.com/ml-kit/vision/text-recognition/v2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=27876383"
+     ]
+    },
+    {
+     "name": "manga-ocr",
+     "org": "community (kha-white)",
+     "kind": "neural-model",
+     "params": "n/a (vision-encoder-decoder)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "Japanese text recognition trained on manga109s that copes with vertical text, furigana and stylised comic fonts; widely used in manga-reading and language-learning clipboard tools.",
+     "good_at": "Manga and comic Japanese, which general OCR handles badly.",
+     "weak_at": "Japanese only; not for plain documents.",
+     "people_say": "One user reports using it for Japanese OCR alongside the Cutlet library for romaji conversion in a study workflow.",
+     "links": {
+      "hf": "https://huggingface.co/kha-white/manga-ocr-base"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45182532"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GOT-OCR 2.0",
+     "org": "StepFun",
+     "kind": "neural-model",
+     "params": "0.72B",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Unified end-to-end OCR 2.0 model that reads documents, sheet music, formulas and charts into text or formatted output.",
+     "good_at": "One small model for plain text, formulas and tables.",
+     "weak_at": "Older; newer 0.2-3B document VLMs have overtaken it for layout work.",
+     "people_say": "No forum thread read this pass; listing and model card only.",
+     "links": {
+      "hf": "https://huggingface.co/stepfun-ai/GOT-OCR2_0"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Falcon-OCR",
+     "org": "TII (tiiuae)",
+     "kind": "neural-model",
+     "params": "0.27B",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Very small vision-language OCR and document-understanding model that loads through Transformers with custom code.",
+     "good_at": "Small enough for CPU or edge GPUs.",
+     "weak_at": "New and thinly documented; I read only the Hub card.",
+     "people_say": "No forum thread read this pass; listing and model card only.",
+     "links": {
+      "hf": "https://huggingface.co/tiiuae/Falcon-OCR"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/tesseract-ocr/tesseract releases",
+    "github.com/PaddlePaddle/PaddleOCR releases",
+    "github.com/ocrmypdf/OCRmyPDF",
+    "huggingface.co models tagged ocr",
+    "Hacker News OCR threads",
+    "r/OCR"
+   ],
+   "gap": "No classic (non-VLM) engine reads handwriting well; Tesseract has no real photo or scene-text mode; EasyOCR is stale; and there is no neutral CPU speed-and-quality comparison I could cite without benchmark numbers."
+  },
+  {
+   "name": "NVR / camera AI descriptions",
+   "does": "Uses a local vision-language model (and an embedding model) to describe what a security camera saw, write review summaries and make footage searchable by text.",
+   "uses": [
+    "Frigate object and review descriptions",
+    "Home Assistant camera notifications",
+    "Searching past events by description",
+    "False-alarm verification of detections"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Frigate 0.18 has a GenAI layer with roles for descriptions, chat and embeddings, working with Ollama, llama.cpp or any OpenAI-compatible server, and produces object descriptions, structured review descriptions with a threat score, and review summaries. Its docs recommend qwen3-vl for small objects, Qwen 3.6/3.8 and Gemma 4 for situational understanding, and say CPU inference is not recommended. Frigate's separate Semantic Search uses Jina CLIP embeddings locally. LLM Vision brings the same idea to Home Assistant from Frigate events or camera snapshots. Practitioners discover that tiny models can invent people in empty frames, that review requests can overflow the configured Ollama context, and that a separate yes/no verification step on cropped detections works better than free description. Frigate docs currently recommend qwen3-vl, qwen3.6/3.8 and gemma4 for descriptions, warn that CPU inference is impractical, and note that smaller models may fail the structured output review descriptions need; qwen3-vl is better at small objects while gemma4 can be vague about actions.",
+   "entries": [
+    {
+     "name": "Frigate GenAI (object and review descriptions)",
+     "org": "Frigate / Blake Blackshear",
+     "kind": "tool-app",
+     "params": "n/a (choose a model)",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "MIT (Frigate code; the Frigate name and logo are trademarks)",
+     "released": "2025",
+     "status": "active",
+     "does": "Optional feature that sends tracked-object thumbnails or review frames to a vision model for captions, JSON review descriptions with a threat-level score, and summary reports, using Ollama, llama.cpp or an OpenAI-compatible server.",
+     "good_at": "Local-first, role-split providers, custom prompts using label, sub-label and camera.",
+     "weak_at": "Docs say CPU inference is too slow; Ollama needs OLLAMA_NUM_PARALLEL=1 and the model pulled in advance; open issues include review frame budget exceeding num_ctx, descriptions silently stopping after long uptime, too many images to Review GenAI, and timeouts.",
+     "people_say": "A maintainer told a user asking for a local model that Qwen3.5 9B or Qwen3-VL are the best options and that Gemma is not quite as good at actions over time; the llama.cpp provider is preferred when context limits bite.",
+     "links": {
+      "repo": "https://github.com/blakeblackshear/frigate",
+      "home": "https://docs.frigate.video/configuration/genai/genai_config"
+     },
+     "community_links": [
+      "https://github.com/blakeblackshear/frigate/discussions/23779",
+      "https://github.com/blakeblackshear/frigate/discussions/23432",
+      "https://github.com/blakeblackshear/frigate/discussions?discussions_q=genai+ollama+model"
+     ]
+    },
+    {
+     "name": "Frigate Semantic Search (Jina CLIP)",
+     "org": "Frigate with Jina AI models",
+     "kind": "neural-model",
+     "params": "Jina CLIP v1 small (quantized) and large; v2 supports 89 languages",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Frigate MIT; Jina model terms per upstream (not checked)",
+     "released": "2024",
+     "status": "active",
+     "does": "Local image and text embeddings so you can search events by text or by image; v1 is English only and recommended for most users, v2 is multilingual but needs a lot more RAM and a discrete GPU; a GenAI provider can supply embeddings instead.",
+     "good_at": "Search past events by free text, descriptions embedded with the v1 text model.",
+     "weak_at": "Needs 8 GB RAM and AVX/AVX2 minimum, 16 GB plus a GPU recommended; switching models requires reindexing.",
+     "people_say": "The docs say v2 is only about 3 percent better than v1, so v1 stays the default for English speakers.",
+     "links": {
+      "home": "https://docs.frigate.video/configuration/semantic_search"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LLM Vision (Home Assistant)",
+     "org": "community (valentinfrlch)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Home Assistant integration that analyses images, videos, live camera feeds and Frigate events with Ollama, Open WebUI or LocalAI (or cloud APIs), keeps a timeline and memory of people, pets and objects, and ships notification blueprints.",
+     "good_at": "Easy hook for AI summaries in HA notifications.",
+     "weak_at": "Issue counts are dominated by cloud (Gemini) quota errors and blueprint template problems; local-model issues are mostly connection, HTTPS and keep_alive settings.",
+     "people_say": "Top local issues are keep_alive for Ollama, Open WebUI connection and HTTPS for LocalAI rather than description quality.",
+     "links": {
+      "repo": "https://github.com/valentinfrlch/ha-llmvision"
+     },
+     "community_links": [
+      "https://github.com/valentinfrlch/ha-llmvision/issues?q=is%3Aissue+sort%3Acomments-desc"
+     ]
+    },
+    {
+     "name": "Qwen3-VL 4B Instruct",
+     "org": "Alibaba (Qwen)",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Vision-language model that Frigate's docs call strongest for spotting small objects and interactions; GGUF and FP8 builds exist.",
+     "good_at": "Small objects and actions in frames.",
+     "weak_at": "Very large qwen3-vl cloud variants get retired by hosts; a user running 4B on an AMD iGPU hit context overflow from Frigate's frame budgeting.",
+     "people_say": "Frigate maintainers recommend it; one user ran qwen3-vl 4b on an HX370 iGPU via Ollama and hit exceed_context_size errors on review requests.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct"
+     },
+     "community_links": [
+      "https://github.com/blakeblackshear/frigate/discussions/23432",
+      "https://github.com/blakeblackshear/frigate/discussions/23779"
+     ]
+    },
+    {
+     "name": "Qwen3.5 9B (for Frigate GenAI)",
+     "org": "Alibaba (Qwen)",
+     "kind": "neural-model",
+     "params": "9B",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Multimodal 9B model that a Frigate maintainer named among the best options for GenAI descriptions on 8 to 16 GB VRAM.",
+     "good_at": "Situational understanding in the 9B class.",
+     "weak_at": "Weaker on small details such as objects in hands, per Frigate's docs for the Qwen 3.6/3.8 line.",
+     "people_say": "Recommended alongside Qwen3-VL in the 'what local model for best GenAI descriptions' thread.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.5-9B"
+     },
+     "community_links": [
+      "https://github.com/blakeblackshear/frigate/discussions/23779"
+     ]
+    },
+    {
+     "name": "Gemma 4 E4B and 12B",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "E4B (about 4B effective) and 12B; QAT q4_0 GGUF builds",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Multimodal Gemma 4 models recommended in Frigate's docs for situational understanding, with QAT 4-bit builds that fit small GPUs.",
+     "good_at": "General scene understanding at small sizes.",
+     "weak_at": "Frigate docs say wording can be vague and a maintainer said Gemma is not as good at analysing actions over time in video.",
+     "people_say": "Suggested as the 12B QAT option for similar VRAM, with the caveat about actions over time.",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-4-E4B-it"
+     },
+     "community_links": [
+      "https://github.com/blakeblackshear/frigate/discussions/23779"
+     ]
+    },
+    {
+     "name": "MiniCPM-V 4.7 1B",
+     "org": "OpenBMB",
+     "kind": "neural-model",
+     "params": "1B",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "On-device multimodal model with image, multi-image and video understanding; one user ran it on an Intel UHD 630 iGPU through OpenVINO GenAI for Frigate GenAI.",
+     "good_at": "Runs on a 2020 mini PC iGPU with 16 GB RAM, leaving the CPU free; a separate yes/no check on person alerts caught all false alarms in the user's small test.",
+     "weak_at": "Free-form descriptions often invented a person in empty frames; needs nightly OpenVINO, a legacy Intel driver and a patched chat template to disable thinking.",
+     "people_say": "The author's key finding was that 9 of 15 person alerts had no person and descriptions still invented one, so they use a yes/no verification on cropped detections and send 'no' as a quiet probably-false-alarm notification.",
+     "links": {
+      "hf": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B"
+     },
+     "community_links": [
+      "https://github.com/blakeblackshear/frigate/discussions/24651"
+     ]
+    },
+    {
+     "name": "SmolVLM2 (256M, 500M, 2.2B)",
+     "org": "Hugging Face",
+     "kind": "neural-model",
+     "params": "256M, 500M and 2.2B",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "active",
+     "does": "Small image and video vision-language models that run in a browser or on a phone and are candidates for cheap frame captions.",
+     "good_at": "Tiny, runs almost anywhere.",
+     "weak_at": "Frigate's docs do not recommend them; descriptions are generic compared with 4B+ models.",
+     "people_say": "Commenters describe it as very fast thanks to its small size and point to llama.cpp GGUF builds for running it locally. One project used it for number recognition in a sports-video notebook.",
+     "links": {
+      "hf": "https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43943706",
+      "https://news.ycombinator.com/item?id=46294477"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Moondream 2",
+     "org": "Moondream (vikhyatk)",
+     "kind": "neural-model",
+     "params": "about 1.9B",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "superseded",
+     "does": "Small vision-language model for captions, queries and pointing; the card says the newer Moondream 3 Preview is the latest generation.",
+     "good_at": "Captioning and simple visual questions at small size.",
+     "weak_at": "Previous generation; not in Frigate's recommended list.",
+     "people_say": "Not mentioned in the camera threads I read.",
+     "links": {
+      "hf": "https://huggingface.co/vikhyatk/moondream2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Viseron",
+     "org": "community (roflcoopter)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "Self-hosted local-only NVR with object detection, motion detection and face recognition configured in a web UI; the README lists no LLM description feature.",
+     "good_at": "Alternative to Frigate with a built-in web config.",
+     "weak_at": "No visible vision-language description support.",
+     "people_say": "One commenter who already runs Frigate found Viseron new and interesting. Another asked for a version that runs on a Jetson Nano.",
+     "links": {
+      "repo": "https://github.com/roflcoopter/viseron"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41778259",
+      "https://github.com/roflcoopter/viseron/issues/108"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Scrypted",
+     "org": "community (Koushik Dutta)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "see repository LICENSE (not named on the page I read)",
+     "released": "2019",
+     "status": "active",
+     "does": "Home video integration platform and NVR that streams to HomeKit, Google Home and Alexa with smart detections and a plugin SDK; I found no local LLM description feature on the README.",
+     "good_at": "Camera-ecosystem bridge.",
+     "weak_at": "Licence and AI plugin details not confirmed.",
+     "people_say": "Users run it on a home computer to bridge ONVIF or cheap cameras into HomeKit and Apple TV, and to proxy camera streams. One user reported that a Hikvision doorbell's button and call state did not show up in HomeKit.",
+     "links": {
+      "repo": "https://github.com/koush/scrypted"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49053289",
+      "https://news.ycombinator.com/item?id=49519961",
+      "https://github.com/koush/scrypted/issues/533"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Frigate object detectors (YOLOv9, YOLO-NAS, YOLOv6n, SSD MobileNet)",
+     "org": "community (Frigate)",
+     "kind": "tool-app",
+     "params": "2-60M depending on size",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "npu"
+     ],
+     "licence": "Frigate MIT; model licences vary per upstream (YOLOv9 is GPL-3.0 upstream, YOLO-NAS has restricted weights; check each)",
+     "released": "2024",
+     "status": "active",
+     "does": "Frigate runs one detector at a time: YOLOv9 (sizes t to e, s at 320 suggested) on OpenVINO, ONNX, ROCm, Apple silicon, XDNA2 and Rockchip; YOLOv6n on Hailo; YOLO-NAS on MemryX; SSD MobileNet on Synaptics; MobileNet v2 or Mobiledet on CPU and Coral.",
+     "good_at": "Real-time person, car and animal detection on cheap accelerators; the GenAI layer only describes what these find.",
+     "weak_at": "Detector choice is tied to hardware; CPU detection is flagged for testing only.",
+     "people_say": "Users praise the lightweight detectors combined with Home Assistant automations and notifications. Running detection on plain CPU was reported as heavy, and one user moved from Docker on a Mac Mini to get Apple Silicon acceleration.",
+     "links": {
+      "home": "https://docs.frigate.video/configuration/object_detectors"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49063337",
+      "https://news.ycombinator.com/item?id=49984624",
+      "https://news.ycombinator.com/item?id=48357319"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Frigate license plate recognition (YOLOv9 plate detector + PaddleOCR)",
+     "org": "community (Frigate)",
+     "kind": "tool-app",
+     "params": "small",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Frigate MIT; PaddleOCR Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Optional Frigate feature that detects plates with a light YOLOv9 model and reads them with PaddleOCR small or large; needs 4 GB RAM and AVX2; no LLM involved.",
+     "good_at": "Runs fully local on CPU; dedicated LPR camera mode.",
+     "weak_at": "Plates must be human-readable; overlays can be misread; dedicated mode bypasses zones and masks.",
+     "people_say": "Frigate is praised as a local NVR that can run license plate recognition on ordinary hardware without cloud services. One user found Frigate's built-in person detection on a TPU more than adequate and got little from extra face-recognition add-ons.",
+     "links": {
+      "home": "https://docs.frigate.video/configuration/license_plate_recognition"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48589756",
+      "https://news.ycombinator.com/item?id=44799308"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "embeddinggemma and Qwen3-VL-Embedding (Frigate semantic search)",
+     "org": "Google / Alibaba",
+     "kind": "neural-model",
+     "params": "0.3B (embeddinggemma)",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Gemma terms (gated) for embeddinggemma; Apache-2.0 expected for Qwen embeddings (not verified)",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Frigate docs name embeddinggemma-2 and qwen3-vl-embedding for the embeddings role; using a chat model there returns vectors but poor matches with no error.",
+     "good_at": "Small multilingual embeddings for text search over event descriptions.",
+     "weak_at": "Wrong model type silently degrades search.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/google/embeddinggemma-300m",
+      "home": "https://docs.frigate.video/configuration/genai/genai_config"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/blakeblackshear/frigate discussions",
+    "docs.frigate.video genai and semantic_search pages",
+    "github.com/valentinfrlch/ha-llmvision",
+    "r/frigate_nvr and r/homeassistant",
+    "huggingface.co/openbmb and huggingface.co/Qwen vision models"
+   ],
+   "gap": "No open tiny model is trained for security-camera scenes with a false-alarm yes/no output; current VLMs hallucinate people in empty frames, so users stack a detector plus a separate verification prompt."
+  },
+  {
+   "name": "Model-free speculative decoding (n-gram drafting)",
+   "does": "Speeds up an LLM by guessing the next few tokens from text already seen (the prompt, earlier output, a cache or suffix tree) and letting the main model verify them in one pass, with no separate draft model.",
+   "uses": [
+    "Faster code rewriting and edits",
+    "Summarisation and document QA that quote the input",
+    "Agent loops that repeat tool output",
+    "Small-GPU and iGPU inference where memory bandwidth is the limit"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The original idea is Prompt Lookup Decoding, which matches recent tokens against the prompt. llama.cpp now ships several draftless modes behind --spec-type: ngram-simple, ngram-map-k, an experimental ngram-map-k4v, ngram-mod (about 16 MB rolling hash shared across slots) and ngram-cache, and they can be stacked with a comma list, including with draft-mtp. vLLM and SGLang each have an n-gram mode (SGLang is CUDA only), and Arctic Inference adds Suffix Decoding for agent workloads. Research variants include Lookahead Decoding, REST and Token Recycling. Gains only appear when output repeats earlier context, so JSON-escaped tool calls, novel prose and heavy reasoning give little; tuning draft length per workload matters. MTP heads and DFlash-type drafters are not model-free but are the competing options in the same flag.",
+   "entries": [
+    {
+     "name": "llama.cpp ngram-simple",
+     "org": "ggml-org (llama.cpp)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "Finds the most recent earlier match of the current n-gram and drafts the tokens that followed it; flags --spec-ngram-simple-size-n, -size-m and -min-hits.",
+     "good_at": "Least overhead; suited to rewriting source code.",
+     "weak_at": "Only helps when output repeats earlier context.",
+     "people_say": "Documented as the simplest option; users tune draft length per workload.",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.cpp",
+      "home": "https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/llama.cpp/discussions/12072"
+     ]
+    },
+    {
+     "name": "llama.cpp ngram-mod",
+     "org": "ggml-org (llama.cpp)",
+     "kind": "classical-method",
+     "params": "n/a (about 16 MB hash)",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "Hashes rolling n-token windows to the next token in about 16 MB of constant memory with variable-length drafts; one pool is shared across server slots; --spec-default enables it.",
+     "good_at": "Repeated text or code, reasoning models that restate their thinking, summarisation; a user called it the winner on iGPUs because drafts come from the prompt and add no memory bandwidth.",
+     "weak_at": "Small n is discouraged and MoE models need long drafts; acceptance collapsed inside JSON-wrapped agent tool calls because escaping breaks literal n-gram matches; acceptance drops toward half under heavy reasoning.",
+     "people_say": "On a Ryzen AI Max+ 395 a user combined draft-mtp with ngram-mod for the best throughput and found draft depth above 12 hurt code; another on a Strix Halo found acceptance often under half on reasoning workloads; a Mac Studio user reported ngram-mod failing inside JSON agent calls while draft-mtp predicted straight through.",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.cpp",
+      "home": "https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/llama.cpp/discussions/27154",
+      "https://github.com/ggml-org/llama.cpp/discussions/33209"
+     ]
+    },
+    {
+     "name": "llama.cpp ngram-map-k and ngram-map-k4v",
+     "org": "ggml-org (llama.cpp)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "ngram-map-k drafts the tokens that follow a key n-gram once it has repeated enough times; ngram-map-k4v (experimental) keeps up to four continuations per key and drafts only the clearly most frequent one, meant for long repetitions.",
+     "good_at": "Inputs with long repeated structure.",
+     "weak_at": "k4v is experimental; benefits depend on repetition.",
+     "people_say": "No practitioner reports read beyond the docs.",
+     "links": {
+      "home": "https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md"
+     },
+     "community_links": []
+    },
+    {
+     "name": "llama.cpp ngram-cache and llama-lookup (static ngram cache)",
+     "org": "ggml-org (llama.cpp)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Keeps statistics on short n-grams and drafts from their probabilities, can load external statistics from files, and the lookup examples demonstrate Prompt Lookup Decoding with ngram_min, ngram_max and n_draft.",
+     "good_at": "Static caches built from a corpus can help repetitive domains.",
+     "weak_at": "Cache misses from tokenization differences were reported and a normalisation fix was proposed.",
+     "people_say": "The original discussion proposing the cache API was a design thread with no measured results in it.",
+     "links": {
+      "home": "https://github.com/ggml-org/llama.cpp/tree/master/examples/lookup"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/llama.cpp/discussions/4235"
+     ]
+    },
+    {
+     "name": "Prompt Lookup Decoding (PLD)",
+     "org": "community (Apoorv Saxena)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "not stated on the repo page I read (check LICENSE)",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "Original string-matching variant: find the last few generated tokens earlier in the prompt and propose the tokens that followed them, which the target model verifies so output is unchanged; integrated into vLLM and Hugging Face transformers.",
+     "good_at": "Input-grounded tasks such as summarisation, document QA, multi-turn chat and code editing.",
+     "weak_at": "Little gain on roleplay or first-turn chat with short prompts; the author tested greedy decoding only.",
+     "people_say": "A llama.cpp thread notes Hugging Face's built-in prompt-lookup support was later dropped from the latest Transformers release in favour of custom_generate methods.",
+     "links": {
+      "repo": "https://github.com/apoorvumang/prompt-lookup-decoding"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/llama.cpp/discussions/4235"
+     ]
+    },
+    {
+     "name": "vLLM n-gram speculation",
+     "org": "vLLM project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "n-gram speculative decoding mode in vLLM alongside suffix, EAGLE and DFlash methods.",
+     "good_at": "Free speed-up for server workloads that repeat context.",
+     "weak_at": "I could not open the vLLM n-gram docs page (rate limited), so configuration details are unverified here.",
+     "people_say": "Not covered in a practitioner thread read this pass.",
+     "links": {
+      "repo": "https://github.com/vllm-project/vllm"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SGLang NGRAM speculative decoding",
+     "org": "SGLang project",
+     "kind": "library",
+     "params": "n/a (trie cache up to 10M entries by default)",
+     "footprint_gb": 0.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (per project; not re-read this pass)",
+     "released": "2025",
+     "status": "active",
+     "does": "Builds an ngram cache from previously generated tokens, proposes drafts from it and verifies them with the target model; BFS (recency) or PROB (frequency) match types.",
+     "good_at": "No draft model to load.",
+     "weak_at": "CUDA only; no data-parallel attention; disables the overlap scheduler and mixed chunked prefill.",
+     "people_say": "No thread read.",
+     "links": {
+      "home": "https://docs.sglang.io/advanced_features/speculative_decoding.html"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Suffix Decoding (Arctic Inference)",
+     "org": "Snowflake AI Research",
+     "kind": "classical-method",
+     "params": "n/a (suffix trees over prompts and prior outputs)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "active",
+     "does": "Caches token sequences from prompts and earlier outputs in suffix trees and adaptively speculates more or fewer tokens by acceptance likelihood; targets agentic workloads like SWE tasks and text-to-SQL; ships as a vLLM plugin.",
+     "good_at": "Repetitive multi-agent and self-refinement loops.",
+     "weak_at": "Server-side vLLM plugin, not for llama.cpp desktops.",
+     "people_say": "Arctic Inference, the plugin behind this method, drew a report of worker processes being killed when used with vLLM tensor parallelism across four GPUs.",
+     "links": {
+      "repo": "https://github.com/snowflakedb/ArcticInference",
+      "paper": "https://arxiv.org/abs/2411.04975"
+     },
+     "community_links": [
+      "https://github.com/snowflakedb/ArcticInference/issues/37"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Lookahead Decoding",
+     "org": "UCSD Hao AI Lab",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "Uses Jacobi iteration to collect n-grams from the model's own parallel guesses into a pool and verifies candidates in the same forward pass, needing no draft model or datastore.",
+     "good_at": "Reduces latency with no extra model on a single GPU.",
+     "weak_at": "Only LLaMA is supported per the README; 30 commits and 32 open issues.",
+     "people_say": "Seen as research code; the mainstream engines moved to simpler n-gram and suffix variants.",
+     "links": {
+      "repo": "https://github.com/hao-ai-lab/LookaheadDecoding"
+     },
+     "community_links": []
+    },
+    {
+     "name": "REST (retrieval-based speculative decoding)",
+     "org": "Princeton and collaborators",
+     "kind": "classical-method",
+     "params": "n/a (datastore about 465 MB for ShareGPT, about 924 MB for The Stack Python, up to 27 GB)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-11",
+     "status": "stale",
+     "does": "Retrieves draft tokens from a prebuilt text datastore by matching the current context, with no extra training.",
+     "good_at": "Domain datastores for repeated language such as code.",
+     "weak_at": "Needs a datastore on disk or RAM; small repo with 15 issues.",
+     "people_say": "NAACL 2024 paper; listed in Spec-Bench next to PLD and Lookahead.",
+     "links": {
+      "repo": "https://github.com/FasterDecoding/REST"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Token Recycling",
+     "org": "academic (Luowaterbi)",
+     "kind": "classical-method",
+     "params": "n/a (adjacency matrix under 2 MB)",
+     "footprint_gb": 0.002,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not stated on the repo page I read",
+     "released": "2024",
+     "status": "stale",
+     "does": "Stores candidate tokens from earlier decoding steps in an adjacency matrix and builds a draft tree by breadth-first search, training-free and with no draft model or datastore.",
+     "good_at": "Tiny memory footprint.",
+     "weak_at": "Research code with 5 commits adapted to Vicuna 1.3; integration with vLLM and SGLang still on the to-do list.",
+     "people_say": "ACL 2025 oral; no practitioner thread.",
+     "links": {
+      "repo": "https://github.com/Luowaterbi/TokenRecycling"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Small draft models (llama.cpp --model-draft style)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "0.5B-1.5B",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "mostly Apache-2.0 (alamios 0.5B drafts)",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Classic speculative decoding: a tiny same-tokenizer model drafts tokens that the big model verifies; community-trained 0.5B drafts exist for Mistral-Small-3.1, QwQ and DeepSeek-R1 distills.",
+     "good_at": "Real speedup when drafts and target share a tokenizer and domain.",
+     "weak_at": "Costs extra VRAM and a mismatched draft slows things; model-free n-gram needs none.",
+     "people_say": "One desktop-GPU user reports that larger models with speculative decoding run far slower than small models on their own. Others expect a small draft model to add a meaningful speedup, but give no measured results.",
+     "links": {
+      "hf": "https://huggingface.co/alamios/Mistral-Small-3.1-DRAFT-0.5B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43385747",
+      "https://news.ycombinator.com/item?id=44655383"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "EAGLE-3 speculators (RedHatAI)",
+     "org": "Red Hat",
+     "kind": "neural-model",
+     "params": "~1B head",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Trained EAGLE-3 draft heads (Qwen3-8B, gpt-oss-20b, Gemma 4 26B-A4B and 31B) served through vLLM or SGLang with method eagle3.",
+     "good_at": "Higher accept rate than n-gram on chat workloads.",
+     "weak_at": "vLLM/SGLang only; heads are trained with thinking off on chat data.",
+     "people_say": "No forum thread read this pass; listing and model card only.",
+     "links": {
+      "hf": "https://huggingface.co/RedHatAI/Qwen3-8B-speculator.eagle3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NVIDIA Qwen3.5 small draft models (0.8B, 4B)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.8B / 4.2B",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA Open Model Agreement (base models Apache-2.0)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Full small language models trained as external drafts for Qwen3.8-27B (also a Llama-3.2-1B one); GGUF builds exist; the 27B target itself is at the edge of 16 GB quantized.",
+     "good_at": "Card says it beats the built-in MTP head on its own benchmark.",
+     "weak_at": "Tested on Blackwell with vLLM; target is too large for many 16 GB cards.",
+     "people_say": "No forum thread read this pass; listing and model card only.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Qwen3.5-4B-Qwen3.8-27B-Draft"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/ggml-org/llama.cpp docs/speculative.md and the open ngram PRs",
+    "github.com/snowflakedb/ArcticInference",
+    "github.com/hemingkx/Spec-Bench (lists PLD, Lookahead, REST, SAM-Decoding)",
+    "r/LocalLLaMA speculative decoding threads",
+    "vLLM and SGLang release notes"
+   ],
+   "gap": "No simple model-free method that handles JSON-escaped or tokenizer-shifted repeats (the case where ngram-mod collapses); MLX-LM and Ollama expose no n-gram mode that I could confirm; Hugging Face transformers' built-in prompt lookup has moved to custom_generate. SAM-Decoding appears in Spec-Bench but I did not open it."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Dictation transcript clean-up and rewrite models",
+   "family": "How people use them (app-level categories)",
+   "why": "Dictation apps now bundle small post-processing models (FluidVoice Ripple about 600 MB and Splash about 750 MB, local MLX LLM plugins in TypeWhisper, Voxtype LLM hooks, Apple's on-device clean-up model on M3+ Macs, Windows Fluid dictation) to fix punctuation, filler words and style, distinct from ASR.",
+   "examples": [
+    "FluidVoice Ripple and Splash",
+    "Apple on-device dictation clean-up model",
+    "Windows Fluid dictation on Copilot+ PCs",
+    "gpt-oss or small Qwen via a post-processing hook"
+   ]
+  },
+  {
+   "name": "OS built-in and SDK OCR / text recognition",
+   "family": "How people use them (app-level categories)",
+   "why": "Platform OCR (Apple Vision and Live Text, Windows.Media.Ocr, Google ML Kit) is praised by practitioners as better than Tesseract on photos and is a different decision from picking an open engine.",
+   "examples": [
+    "Apple Vision VNRecognizeTextRequest",
+    "Windows.Media.Ocr OcrEngine",
+    "Google ML Kit Text Recognition v2",
+    "OCRmyPDF AppleOCR plugin"
+   ]
+  },
+  {
+   "name": "Detection verification and false-alarm filtering with small vision-language models",
+   "family": "Vision",
+   "why": "A Frigate user found free-form VLM descriptions invented people in empty frames while a yes/no check on cropped detections worked better; decision-model and verifier patterns are an emerging use of tiny VLMs for NVRs.",
+   "examples": [
+    "MiniCPM-V 4.7 1B yes/no checks",
+    "MiniCPM-OCR Jev verifier",
+    "Frigate decision-model threads",
+    "YOLOv9-s second-stage crop check"
+   ]
+  },
+  {
+   "name": "OCR post-correction with small LLMs",
+   "family": "Documents and text",
+   "why": "Hacker News describes pipelines where Tesseract output is cleaned up by a cheap or local LLM (with llama.cpp support) for e-readers and Markdown, a distinct, cheaper option than full VLM OCR.",
+   "examples": [
+    "Tesseract plus LLM chunk correction",
+    "voting across preprocessed variants scored by a language model",
+    "paperless hybrid ocrmypdf plus LLM alignment"
+   ]
+  },
+  {
+   "name": "Self-hosted archive RAG (ask your documents)",
+   "family": "Retrieval and embeddings",
+   "why": "Paperless-ngx 3.x native RAG, paperless-ai hybrid keyword plus vector chat and an LLM index queue make archive chat a standalone category with its own embedding and chunk-size choices.",
+   "examples": [
+    "paperless-ngx LLM index",
+    "paperless-ai RAG chat",
+    "embeddinggemma",
+    "Karakeep embeddings"
+   ]
+  },
+  {
+   "name": "Voice control and hands-free input",
+   "family": "How people use them (app-level categories)",
+   "why": "Command-driven tools such as Talon (voice coding, eye mouse, noise clicks) serve accessibility and RSI needs that free-form dictation apps do not.",
+   "examples": [
+    "Talon Voice",
+    "Vosk grammar mode",
+    "Speech-to-Phrase",
+    "OS voice access"
+   ]
+  },
+  {
+   "name": "Task-model routing for agents and chat gateways",
+   "family": "Agents and safety",
+   "why": "Background-model settings (Open WebUI TASK_MODEL, LibreChat titleModel, OpenCode small_model) show a pattern of routing cheap housekeeping calls to a small model while the main model keeps its KV cache; users hit cache-miss, reasoning-leak and silent-external-fallback problems worth tracking.",
+   "examples": [
+    "Open WebUI TASK_MODEL_EXTERNAL",
+    "LibreChat titleModel",
+    "OpenCode small_model",
+    "LiteLLM model aliases"
+   ]
+  },
+  {
+   "name": "Meeting transcription and notes apps",
+   "family": "How people use them (app-level categories)",
+   "why": "Muesli, Yogurt (4.1k stars) and similar local apps combine diarization, ASR and LLM summaries and differ from dictation.",
+   "examples": [
+    "Muesli",
+    "Yogurt",
+    "pyannote speaker-diarization-community-1"
+   ]
+  },
+  {
+   "name": "Anime and booru image taggers",
+   "family": "Vision",
+   "why": "WD14 taggers are the standard for tagging illustration collections and captioning training data.",
+   "examples": [
+    "SmilingWolf wd-eva02-large-tagger-v3",
+    "wd-swinv2-tagger-v3"
+   ]
+  },
+  {
+   "name": "Zero-shot classification and extraction (GLiClass, GLiNER, NLI)",
+   "family": "Documents and text",
+   "why": "Tiny CPU models that classify or extract against label lists you supply are the non-LLM option for tagging and routing.",
+   "examples": [
+    "GLiClass v4 edge",
+    "GLiNER multi",
+    "mDeBERTa zero-shot"
+   ]
+  },
+  {
+   "name": "Speaker diarization",
+   "family": "Speech and audio",
+   "why": "pyannote diarization models have 5M downloads and underpin meeting apps.",
+   "examples": [
+    "pyannote speaker-diarization-3.1",
+    "pyannote community-1"
+   ]
+  },
+  {
+   "name": "Speculative-decoding draft models and heads (EAGLE-3, MTP, small drafts)",
+   "family": "Inference engines",
+   "why": "Trained drafts for Qwen3, Gemma 4 and Mistral appear weekly and are distinct from model-free n-gram drafting.",
+   "examples": [
+    "RedHatAI speculators",
+    "alamios DRAFT 0.5B",
+    "nvidia Qwen3.5 Draft"
+   ]
+  }
+ ]
+}

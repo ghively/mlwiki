@@ -1,0 +1,2668 @@
+{
+ "chunk": "robotics-games-simulation-1",
+ "family": "Robotics, games & simulation",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Robot vision-language-action policies",
+   "does": "Takes camera images, robot state and a text instruction and outputs motor or gripper commands, usually as short chunks of future actions.",
+   "uses": [
+    "Teaching a hobby arm (SO-100/SO-101) to pick and place from a few dozen demonstrations",
+    "Research on generalist manipulation across robot bodies",
+    "Edge deployment on Jetson boards for lab or warehouse arms",
+    "Humanoid and bimanual manipulation research"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The Hugging Face LeRobot library has become the common home: SmolVLA, pi0 and pi0.5, GR00T, X-VLA, WALL-OSS, LingBot-VLA and Cosmos policies are all packaged there, with per-benchmark checkpoints. Models in the 0.2B-4B range are now the ones people actually fine-tune at home; the 7B generation (OpenVLA, RDT2, MolmoAct) needs 4-bit quantization to fit 16 GB. A newer class called world-action models (FLUX.3 Action, Cosmos3 policies, DreamZero, Bagel-Robotics-1) bolts a video-prediction backbone onto the policy; most of those are 7B or larger. Practitioner reports in GitHub issues are mostly about plumbing rather than ideas: mismatched normalizers and camera slots in LeRobot checkpoints, LoRA fine-tunes that look good on loss but fail closed-loop, library-version breakages that silently ignore the image (OpenVLA on newer transformers), and a PyTorch-vs-JAX gap for pi0.5. An independent real-robot benchmark run on a Franka arm (PhAIL, posted to Hacker News) found all open models far slower than a human teleoperator on warehouse bin picking, so treat demo videos with caution. Classical ACT and Diffusion Policy remain the sturdy baselines for narrow single-task setups.",
+   "entries": [
+    {
+     "name": "SmolVLA",
+     "org": "Hugging Face (LeRobot)",
+     "kind": "neural-model",
+     "params": "0.45B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "A compact VLA built on SmolVLM2-500M with a flow-matching action expert, trained on community-contributed LeRobot datasets. It is the default first model for SO-100/SO-101 arms because it is small enough to fine-tune on one consumer GPU.",
+     "good_at": "Cheap fine-tuning on a single GPU, a well-documented LeRobot path from data collection to deployment, and running on laptops including Apple Silicon (an MLX runtime has been proposed in the model's discussions).",
+     "weak_at": "Capacity limits on multi-task datasets, and checkpoint/config mismatches in the LeRobot ports (see issues); inference rate can be limited by unoptimized KV-cache handling.",
+     "people_say": "Guides call it the shortest documented path to a first SO-101 experiment. One project's model card reports its best SmolVLA still lagged pi0.5 on the same four-task dataset and blames the 450M capacity. GitHub issues show fine-tunes on ~100 episodes collapsing toward near-constant actions, LIBERO checkpoints shipped with n_action_steps and image-size defaults that cost success, and wrong camera slots when a camera is missing.",
+     "links": {
+      "hf": "https://huggingface.co/lerobot/smolvla_base",
+      "repo": "https://github.com/huggingface/lerobot",
+      "paper": "https://arxiv.org/html/2506.01844v1"
+     },
+     "community_links": [
+      "https://github.com/huggingface/lerobot/issues?q=smolvla+is%3Aissue&type=issues",
+      "https://huggingface.co/lerobot/smolvla_base/discussions",
+      "https://huggingface.co/Project-IRA/TPSoSe2026_SmolVLA_LeRobot_SO101_Finetuning_V6_Full",
+      "https://openelab.io/blogs/learn/vla-models-for-robot-arms"
+     ]
+    },
+    {
+     "name": "pi0 / pi0.5 (openpi)",
+     "org": "Physical Intelligence",
+     "kind": "neural-model",
+     "params": "3.5B (pi0), 3.6B (pi0.5)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (openpi code and base weights); LeRobot ports (lerobot/pi0_base, pi05_base) are tagged 'gemma' on Hugging Face because they derive from PaliGemma",
+     "released": "2025-02",
+     "status": "active",
+     "does": "PaliGemma-based VLA with a flow-matching action expert; pi0.5 adds open-world generalization training. openpi ships JAX and PyTorch code and base plus DROID/LIBERO fine-tuned checkpoints.",
+     "good_at": "The strongest widely available open generalist base for fine-tuning on a new robot; handles long tasks and varied scenes better than the small VLAs according to community comparisons.",
+     "weak_at": "Needs more than 8 GB for inference and far more for fine-tuning (openpi documents 22 GB+ for LoRA); LoRA runs can diverge from full fine-tunes in closed-loop behaviour.",
+     "people_say": "openpi issues are dominated by fine-tuning questions: LoRA and full fine-tune with near-identical loss but very different real success, PyTorch vs JAX results differing on LIBERO, NCCL crashes on multi-GPU training, Jetson Orin deployment trouble, and a few security notes about the unauthenticated policy server. The PhAIL real-robot benchmark post tested pi0.5 against GR00T, ACT and SmolVLA on one Franka arm.",
+     "links": {
+      "hf": "https://huggingface.co/lerobot/pi05_base",
+      "repo": "https://github.com/Physical-Intelligence/openpi"
+     },
+     "community_links": [
+      "https://github.com/Physical-Intelligence/openpi/issues",
+      "https://news.ycombinator.com/item?id=47589797",
+      "https://huggingface.co/lerobot/pi05_base/discussions"
+     ]
+    },
+    {
+     "name": "pi0-FAST and the FAST action tokenizer",
+     "org": "Physical Intelligence",
+     "kind": "neural-model",
+     "params": "3.5B (pi0-FAST); tokenizer is tiny",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "FAST compresses continuous action chunks into discrete tokens (a DCT-based scheme) so an autoregressive VLM can predict them like text; pi0-FAST is the policy built on it. The tokenizer is also reused by other VLAs.",
+     "good_at": "Faster training than diffusion-style action heads and a clean way to give any language model an action vocabulary.",
+     "weak_at": "Autoregressive decoding is slower at inference than flow matching for long chunks.",
+     "people_say": "An openpi issue reports a config-only change lifting pi0-FAST results on LIBERO-10 well above the baseline, which suggests the shipped defaults leave performance on the table.",
+     "links": {
+      "hf": "https://huggingface.co/physical-intelligence/fast",
+      "repo": "https://github.com/Physical-Intelligence/openpi"
+     },
+     "community_links": [
+      "https://github.com/Physical-Intelligence/openpi/issues"
+     ]
+    },
+    {
+     "name": "GR00T N1.7 (and N1.5 / N1.6)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "3.1B (N1.7), 3.3B (N1.6), 2.7B (N1.5)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "N1.7: NVIDIA Open Model License; N1.5 is under the NVIDIA one-way non-commercial licence (trap); N1.6 card states no licence in its metadata",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Humanoid-oriented VLA that pairs a SigLIP2 vision-language backbone with a diffusion-transformer action head. Isaac-GR00T includes fine-tuning recipes for SO-100/SO-101, Unitree G1 and benchmark suites, plus ONNX/TensorRT deployment aimed at Jetson.",
+     "good_at": "NVIDIA toolchain integration (Isaac Sim, synthetic data, Jetson deployment) and a steady release cadence.",
+     "weak_at": "Licence differences between versions; fine-tuning guidance is thin on memory use; some training bugs (history frames, gradient checkpointing on the action head) show up in issues.",
+     "people_say": "Guides describe GR00T as the natural choice when a project already depends on Isaac and sim-to-real, and as needing more compute than SmolVLA. The Isaac-GR00T issue tracker is mostly about dataset conversion and delta-index bugs, benchmark reproducibility, G1 joint ordering and a request to clarify the N1.7 weights licence.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/GR00T-N1.7-3B",
+      "repo": "https://github.com/NVIDIA/Isaac-GR00T"
+     },
+     "community_links": [
+      "https://github.com/NVIDIA/Isaac-GR00T/issues",
+      "https://news.ycombinator.com/item?id=47589797"
+     ]
+    },
+    {
+     "name": "OpenVLA and OpenVLA-OFT",
+     "org": "Stanford / Berkeley / TRI (OpenVLA team)",
+     "kind": "neural-model",
+     "params": "7.5B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-06",
+     "status": "superseded",
+     "does": "Prismatic (Llama-2 + DINOv2/SigLIP) VLA that emits tokenized actions; OFT is an optimized fine-tuning recipe with parallel decoding and per-benchmark checkpoints.",
+     "good_at": "Large community of reproductions and the LIBERO fine-tuned checkpoints; 4-bit quantization brings it into 16 GB.",
+     "weak_at": "Heavy for its age, slow autoregressive decoding, and older code that breaks on current library versions.",
+     "people_say": "A model-card discussion and a GitHub issue both report that on transformers 4.50 and later OpenVLA silently ignores the image and outputs the same action every time. Other issues cover failing on multi-GPU rigs with cards of 11 GB or less, LoRA fine-tunes collapsing to 0% on LIBERO, and weak SIMPLER transfer.",
+     "links": {
+      "hf": "https://huggingface.co/openvla/openvla-7b",
+      "repo": "https://github.com/openvla/openvla"
+     },
+     "community_links": [
+      "https://github.com/openvla/openvla/issues",
+      "https://huggingface.co/openvla/openvla-7b/discussions"
+     ]
+    },
+    {
+     "name": "X-VLA",
+     "org": "2toINF / Tsinghua AIR group",
+     "kind": "neural-model",
+     "params": "0.9B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Florence-2-large based flow-matching VLA with soft prompts per embodiment so one model covers many robot bodies; LeRobot packages base, LIBERO, WidowX and folding checkpoints.",
+     "good_at": "Small size with cross-embodiment pre-training; cloth folding and WidowX checkpoints are provided.",
+     "weak_at": "Uses custom code on Hugging Face and the pre-training recipe is demanding to reproduce.",
+     "people_say": "One commenter describes X-VLA as predicting gripper poses and relative movement deltas rather than joint angles. A GitHub user asked for hardware setup instructions to run one of the pretrained checkpoints.",
+     "links": {
+      "hf": "https://huggingface.co/2toINF/X-VLA-Pt",
+      "repo": "https://github.com/2toINF/X-VLA"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49709828",
+      "https://github.com/2toinf/X-VLA/issues/41"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RDT-1B and RDT2",
+     "org": "Tsinghua (Robotics Diffusion Transformer team)",
+     "kind": "neural-model",
+     "params": "1.2B (RDT-1B); 8.3B (RDT2-VQ)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (RDT-1B); Apache-2.0 (RDT2)",
+     "released": "2024-08",
+     "status": "maintained",
+     "does": "A diffusion transformer for bimanual manipulation. RDT2 moves to a Qwen2.5-VL backbone with a discrete (VQ) variant and a flow-matching (FM) variant, trained on large handheld-gripper data.",
+     "good_at": "Bimanual tasks and zero-shot generalization on the maker's own hardware.",
+     "weak_at": "The 8.3B RDT2-VQ needs quantization for 16 GB cards; limited third-party reproduction.",
+     "people_say": "Users report fine-tuning is hard: one got a low success rate after fine-tuning the 170M and 1B models on a single arm, and another asked how to fine-tune in a relative action space. Others hit a corrupt demo zip, a robot wandering during MuJoCo inference, and questions about fitting the T5-XXL text encoder on a 24GB GPU.",
+     "links": {
+      "hf": "https://huggingface.co/robotics-diffusion-transformer/RDT2-VQ",
+      "repo": "https://github.com/thu-ml/RoboticsDiffusionTransformer"
+     },
+     "community_links": [
+      "https://github.com/thu-ml/RoboticsDiffusionTransformer/issues/20",
+      "https://github.com/thu-ml/RoboticsDiffusionTransformer/issues/14",
+      "https://github.com/thu-ml/RoboticsDiffusionTransformer/issues/62",
+      "https://github.com/thu-ml/RoboticsDiffusionTransformer/issues/24",
+      "https://github.com/thu-ml/RoboticsDiffusionTransformer/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MolmoAct / MolmoAct2",
+     "org": "Allen Institute for AI",
+     "kind": "neural-model",
+     "params": "8.1B (MolmoAct-7B-D); 5.4B (MolmoAct2)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 on MolmoAct-7B-D; the MolmoAct2 metadata states no licence, check the card",
+     "released": "2025-08",
+     "status": "active",
+     "does": "An 'action reasoning' VLA that first predicts depth and a visual trace in image space, then actions. MolmoAct2 adds LIBERO and SO-100/101 fine-tuned checkpoints.",
+     "good_at": "Interpretable intermediate plan (you can see where it intends to move) and open data and training code from AI2.",
+     "weak_at": "Larger than the sub-4B models and needs 4-bit or 8-bit loading for a 16 GB card.",
+     "people_say": "Low-volume discussion; it shows up mainly as one of the models in LeRobot-adjacent evaluation lists.",
+     "links": {
+      "hf": "https://huggingface.co/allenai/MolmoAct2",
+      "paper": "https://arxiv.org/abs/2509.11480v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Magma-8B",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "8.9B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "stale",
+     "does": "A multimodal agent foundation model trained for both UI navigation and robot manipulation using set-of-mark and trace-of-mark supervision.",
+     "good_at": "One model that covers screen agents and robot arms.",
+     "weak_at": "Surpassed by newer dedicated VLAs; custom code.",
+     "people_say": "Accumulated many likes on release but very little deployment discussion since.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/Magma-8B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Octo",
+     "org": "Berkeley RAIL",
+     "kind": "neural-model",
+     "params": "27M (small), 93M (base)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-12",
+     "status": "superseded",
+     "does": "A small transformer policy with a diffusion action head, pre-trained on Open X-Embodiment and meant to be fine-tuned to new robots cheaply.",
+     "good_at": "Tiny footprint and fast fine-tuning; still used as a lightweight baseline.",
+     "weak_at": "Language grounding is weak compared with VLM-backbone VLAs; JAX-based code is aging.",
+     "people_say": "Still appears as a baseline in recent papers; some community GGUF/ONNX conversions exist for SO-101 experiments.",
+     "links": {
+      "hf": "https://huggingface.co/rail-berkeley/octo-small-1.5"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ACT (Action Chunking Transformer)",
+     "org": "Stanford (ALOHA) / LeRobot",
+     "kind": "neural-model",
+     "params": "~0.05B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (LeRobot port)",
+     "released": "2023-04",
+     "status": "maintained",
+     "does": "A small CVAE-transformer imitation policy that predicts chunks of future joint actions from camera images; trains from scratch per task in an hour or two.",
+     "good_at": "Narrow single-task manipulation with 50 or so demonstrations; light enough to run on a laptop and the standard SO-101 tutorial policy.",
+     "weak_at": "No language conditioning and little generalization beyond the demonstrated task.",
+     "people_say": "Cloud vendors' LeRobot tutorials validate ACT alongside pi0.5 and GR00T on SO-101, and the PhAIL benchmark included it as the non-VLA baseline. It is the one most people say works out of the box.",
+     "links": {
+      "hf": "https://huggingface.co/lerobot/act_aloha_sim_transfer_cube_human",
+      "repo": "https://github.com/huggingface/lerobot"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47589797",
+      "https://aws.amazon.com/blogs/physical-ai/train-vla-models-with-hugging-face-lerobot-on-amazon-sagemaker-ai/"
+     ]
+    },
+    {
+     "name": "Diffusion Policy and VQ-BeT (LeRobot ports)",
+     "org": "Columbia / Stanford; ported by LeRobot",
+     "kind": "neural-model",
+     "params": "0.26B (Diffusion Policy PushT); 0.04B (VQ-BeT PushT)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (LeRobot checkpoints); original Diffusion Policy repo is MIT-style",
+     "released": "2023-03",
+     "status": "maintained",
+     "does": "Policies that generate action sequences by denoising (Diffusion Policy) or by predicting discrete action tokens with behaviour transformers (VQ-BeT); trained per task from demonstrations.",
+     "good_at": "Multimodal action distributions in contact-rich tasks like pushing; robust single-task baselines.",
+     "weak_at": "Slow multi-step denoising at inference for the diffusion variant; no language input.",
+     "people_say": "Mostly encountered as the PushT reference checkpoints and in LeRobot tutorials; no recent head-to-head threads found.",
+     "links": {
+      "hf": "https://huggingface.co/lerobot/diffusion_pusht"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VLA-Adapter",
+     "org": "OpenHelix team",
+     "kind": "neural-model",
+     "params": "~1.2B (Qwen2.5-0.5B backbone)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "A light bridge from a small Qwen2.5-0.5B vision-language model to an action head; per-suite LIBERO checkpoints (Spatial, Object, Goal, Long) are published.",
+     "good_at": "Training at very small scale on a single consumer GPU.",
+     "weak_at": "Checkpoints are benchmark-specific and real-robot reports are scarce.",
+     "people_say": "Little forum chatter; mainly seen as a reference point for how small a VLA backbone can go.",
+     "links": {
+      "hf": "https://huggingface.co/VLA-Adapter/LIBERO-Spatial-Pro"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TurboVLA",
+     "org": "HUST (H-EmbodVis)",
+     "kind": "neural-model",
+     "params": "0.2B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "unknown (paper states none; check the GitHub repository)",
+     "released": "2026-07",
+     "status": "active",
+     "does": "A very small VLA with a DINOv3 vision encoder that the authors run at about 30 action chunks per second on a single consumer GPU with under 1 GB of memory, tested on an AgileX Piper arm.",
+     "good_at": "Real-time control rates and a tiny memory footprint.",
+     "weak_at": "Very new; weights availability is not confirmed in the paper and results come from the authors only.",
+     "people_say": "A dev.to write-up has amplified the sub-1 GB claim; no independent reproduction was found yet.",
+     "links": {
+      "repo": "https://github.com/H-EmbodVis/TurboVLA",
+      "paper": "https://huggingface.co/papers/2607.27205"
+     },
+     "community_links": [
+      "https://dev.to/breachprotocol/a-robot-control-model-now-runs-32-times-a-second-on-a-gaming-gpu-in-under-a-gigabyte-lfa"
+     ]
+    },
+    {
+     "name": "MiniCPM-RobotManip / MiniCPM-RobotTrack",
+     "org": "OpenBMB",
+     "kind": "neural-model",
+     "params": "1.5B (RobotManip); 0.45B (RobotTrack)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "MiniCPM-based edge VLAs: RobotManip for manipulation and RobotTrack for visual target tracking and following.",
+     "good_at": "Small sizes with permissive licence from a lab known for on-device models.",
+     "weak_at": "New, with few third-party fine-tuning reports.",
+     "people_say": "RobotManip gathered over a hundred likes on the Hub within weeks but no deep threads were found.",
+     "links": {
+      "hf": "https://huggingface.co/openbmb/MiniCPM-RobotManip"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GigaBrain-0.7 and Giga-World-Policy",
+     "org": "GigaAI",
+     "kind": "neural-model",
+     "params": "4.1B (GigaBrain-0.7 base); 6.0B (Giga-World-Policy-0.5)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Open embodied-AI models from GigaAI: a VLA base and a world-model-based policy that predicts future video alongside actions.",
+     "good_at": "Permissive licence and a diffusers-compatible release.",
+     "weak_at": "Giga-World-Policy at 6B needs 8-bit loading for 16 GB.",
+     "people_say": "Moderate download counts on the Hub; no substantive practitioner threads found.",
+     "links": {
+      "hf": "https://huggingface.co/open-gigaai/GigaBrain-0.7-3.5B-Base"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LingBot-VLA v2",
+     "org": "Robbyant (Ant Group)",
+     "kind": "neural-model",
+     "params": "6.4B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (LeRobot base checkpoint)",
+     "released": "2026-07",
+     "status": "active",
+     "does": "A VLA with a sparse mixture-of-experts action expert and future-prediction training using DINO-Video and depth cues, aimed at cross-embodiment real-world use. Packaged in LeRobot.",
+     "good_at": "Cross-embodiment scaling in the maker's description and an LeRobot-native release.",
+     "weak_at": "6.4B total parameters means quantization for 16 GB.",
+     "people_say": "Interest is visible on the Hub but no forum threads were found.",
+     "links": {
+      "hf": "https://huggingface.co/lerobot/lingbot_vla_v2_base"
+     },
+     "community_links": []
+    },
+    {
+     "name": "WALL-OSS",
+     "org": "X Square Robot",
+     "kind": "neural-model",
+     "params": "4.2B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not stated in Hub metadata; check the repo",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Qwen2.5-VL-based embodied foundation model with flow and FAST action variants, now with a 0.5 release in LeRobot.",
+     "good_at": "Keeps language and embodied reasoning in one model.",
+     "weak_at": "Licence is unclear from the metadata and the model is larger than SmolVLA.",
+     "people_say": "No substantive practitioner discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/lerobot/wall-oss-0.5"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "VLA-JEPA",
+     "org": "community (LeRobot)",
+     "kind": "neural-model",
+     "params": "3.1B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "A VLA that uses a JEPA-style latent prediction objective, with pre-trained and LIBERO checkpoints in LeRobot.",
+     "good_at": "Open weights with a latent-prediction recipe that is cheap to train.",
+     "weak_at": "Little real-robot evidence.",
+     "people_say": "Moderate likes on the Hub; no substantive threads.",
+     "links": {
+      "hf": "https://huggingface.co/lerobot/VLA-JEPA-Pretrain"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SpatialVLA, UniVLA, NORA, FLOWER, MiniVLA, TinyVLA",
+     "org": "various academic labs",
+     "kind": "neural-model",
+     "params": "0.5B-7.5B (SpatialVLA 4B, UniVLA 7.5B, NORA 3.8B, MiniVLA about 1B)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "SpatialVLA MIT; UniVLA Apache-2.0; MiniVLA and FLOWER MIT; NORA card says 'More Information Needed'",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "A tail of research VLAs on the Hub: SpatialVLA adds 3D position encodings, UniVLA learns latent actions, NORA is a Qwen2.5-VL-3B policy, FLOWER is a flow-matching VLA, and MiniVLA and TinyVLA test how small a backbone can be.",
+     "good_at": "Good references for specific ideas and for sub-2B experiments.",
+     "weak_at": "Mostly benchmark-specific checkpoints with few real-robot reports.",
+     "people_say": "Low download counts and almost no practitioner threads, which suggests these are read for ideas rather than deployed.",
+     "links": {
+      "hf": "https://huggingface.co/IPEC-COMMUNITY/spatialvla-4b-224-pt"
+     },
+     "community_links": []
+    },
+    {
+     "name": "InternVLA-A1-3B",
+     "org": "InternRobotics (Shanghai AI Lab)",
+     "kind": "neural-model",
+     "params": "3.2B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Qwen3-VL-2B based VLA that unifies scene understanding, future-frame generation and action prediction.",
+     "good_at": "Joint prediction of video and actions in a 3B package.",
+     "weak_at": "Non-commercial licence.",
+     "people_say": "No substantive practitioner discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/InternRobotics/InternVLA-A1-3B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Cosmos3 policies (Edge / Nano)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "3.9B (Edge), 15.8B (Nano)",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "OpenMDW-1.1",
+     "released": "2026-07",
+     "status": "active",
+     "does": "World-action models built on NVIDIA's Cosmos video backbone, with DROID and LIBERO policy checkpoints. The Edge variant is the one sized for local hardware; Nano is too large unless heavily quantized. Note: the 15.8B Nano variant is only feasible at 8-bit or lower and is borderline for 16 GB; only Edge is comfortable.",
+     "good_at": "Video-prediction-backed policies from the Cosmos ecosystem.",
+     "weak_at": "Heavy compared with SmolVLA; Nano (15.8B) does not fit 16 GB without aggressive quantization.",
+     "people_say": "LeRobot has added LIBERO checkpoints; community GGUF conversions have appeared; no discussion threads read.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Cosmos3-Edge-Policy-DROID"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FLUX.3 Action",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "7.0B",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "FLUX Kommunity licence (gated, check the commercial terms)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A world-action model from an image-generation lab: base, SO-101 and DROID variants packaged for LeRobot.",
+     "good_at": "Strong visual priors from video-model pre-training; SO-101 variant targets hobby arms.",
+     "weak_at": "7B parameters in bf16 is about 14 GB, so use 8-bit for a 16 GB card; gated licence.",
+     "people_say": "A lot of likes for a robotics release; no practitioner threads found yet.",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/flux-3-action-so101"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Bagel-Robotics-1",
+     "org": "Bagel Labs",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Bagel Labs Research License 1.0 (free for non-commercial research; commercial needs a deal)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A world-action model tagged for bimanual manipulation and model compression, with inference adapter and re-evaluation scripts.",
+     "good_at": "Reproducible evaluation tooling is part of the release.",
+     "weak_at": "Research-only licence and a brand new release with no community yet.",
+     "people_say": "Too new for community feedback; its sibling worlddit repository already has large download counts.",
+     "links": {
+      "hf": "https://huggingface.co/bageldotcom/Bagel-Robotics-1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RynnBrain 1.1 (2B)",
+     "org": "Alibaba DAMO Academy",
+     "kind": "neural-model",
+     "params": "2.2B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "An embodied vision-language model for egocentric understanding, grounding and planning. It is a planner/perception brain rather than a low-level action policy.",
+     "good_at": "Spatial and temporal reasoning from a robot's point of view, in a small Apache package.",
+     "weak_at": "Does not output motor commands by itself.",
+     "people_say": "Unusually high download count for the robotics tag, mostly as a drop-in embodied VLM.",
+     "links": {
+      "hf": "https://huggingface.co/Alibaba-DAMO-Academy/RynnBrain1.1-2B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LeRobot",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "active",
+     "does": "The PyTorch library and dataset format for low-cost robots: teleoperation, data recording, training and evaluation of ACT, Diffusion Policy, SmolVLA, pi0, GR00T, X-VLA and more.",
+     "good_at": "A single CLI and Hub-hosted datasets so most open policies can be tried with the same code.",
+     "weak_at": "Rapid change means checkpoints, normalizers and camera-name conventions drift between releases.",
+     "people_say": "The issue tracker is large and active; many reports are about normalization, evaluation seeds and camera mapping rather than the models themselves.",
+     "links": {
+      "repo": "https://github.com/huggingface/lerobot"
+     },
+     "community_links": [
+      "https://github.com/huggingface/lerobot/issues?q=smolvla+is%3Aissue&type=issues"
+     ]
+    },
+    {
+     "name": "MoveIt 2 with OMPL and Pinocchio",
+     "org": "community (PickNik, INRIA/CNRS and others)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-style (OMPL 3-clause BSD; Pinocchio BSD-2-Clause; MoveIt 2 is open source for commercial use)",
+     "released": "2011",
+     "status": "active",
+     "does": "Classic sampling-based motion planning (OMPL), kinematics and dynamics (Pinocchio) and the MoveIt manipulation stack: collision-free trajectories with no learned model.",
+     "good_at": "Guaranteed collision checks, repeatable trajectories and no training data; the standard in industry arms.",
+     "weak_at": "Needs an accurate model of the robot and scene; cannot interpret an instruction or cope with unseen objects the way VLAs try to.",
+     "people_say": "Not discussed in the VLA threads read this session; the claim that classical planning stays the safer choice for fixed workcells comes from the maintainers' own framing of commercial use.",
+     "links": {
+      "repo": "https://github.com/moveit/moveit2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VITRA-VLA-3B",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 7,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "A VLA pretrained on human egocentric hand videos converted to action labels, then fine-tuned on robot data. A way to get manipulation priors from cheap human video rather than robot teleoperation.",
+     "good_at": "Learning from human hand video; a small 3B size.",
+     "weak_at": "Little third-party evidence outside the authors' own demos.",
+     "people_say": "No forum thread read in this pass. Hub page shows about 1.4K downloads and 16 likes.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/VITRA-VLA-3B",
+      "paper": "https://arxiv.org/abs/2510.21571"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Dream-VLA-7B",
+     "org": "Dream-org",
+     "kind": "neural-model",
+     "params": "8.3B (diffusion language model backbone)",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A VLA built on a diffusion language model (Dream-VL-7B) instead of an autoregressive one, predicting action chunks by iterative denoising. Needs custom code to load.",
+     "good_at": "A different backbone family from the usual PaliGemma/Qwen VLAs; a LoRA derivative (Jocasta-diff-VLA) exists for robosuite.",
+     "weak_at": "Needs trust_remote_code; roughly 17 GB in bf16 so a quantized or 8-bit load is needed for 16 GB.",
+     "people_say": "No forum thread read in this pass. Hub page shows about 2.2K downloads and 24 likes.",
+     "links": {
+      "hf": "https://huggingface.co/Dream-org/Dream-VLA-7B",
+      "paper": "https://arxiv.org/abs/2512.22615"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VLA-0-Smol",
+     "org": "Robot-Learning-Collective",
+     "kind": "neural-model",
+     "params": "0.5B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A LeRobot-integrated small VLA that outputs actions as plain text tokens instead of a dedicated action head, built as a lighter take on the VLA-0 idea.",
+     "good_at": "Very small and simple architecture; LIBERO-trained checkpoint available in LeRobot format.",
+     "weak_at": "Only a LIBERO checkpoint; no broad real-robot evidence.",
+     "people_say": "Its project page notes that most recent VLAs sit at 3-7B and are slow and costly to run, which is the gap it targets (from a search snippet; the page itself was not opened).",
+     "links": {
+      "hf": "https://huggingface.co/Robot-Learning-Collective/VLA-0-Smol",
+      "home": "https://robot-learning-collective.github.io/vla-0-smol"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hy-Embodied-0.5-VLA (UMI / RoboTwin)",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "4.5B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-06",
+     "status": "active",
+     "does": "VLA checkpoints fine-tuned from Tencent's HY-Embodied-0.5 embodied model, one for bimanual UMI-style data and one for the RoboTwin sim benchmark.",
+     "good_at": "Bimanual manipulation; Apache licence.",
+     "weak_at": "Task-specific checkpoints rather than a general base policy.",
+     "people_say": "No forum thread read in this pass. Hub page shows about 1.3K downloads and 15 likes on the UMI checkpoint.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hy-Embodied-0.5-VLA-UMI",
+      "paper": "https://arxiv.org/abs/2606.14409"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LabVLA-5B-Base",
+     "org": "ZJU NLP (zjunlp)",
+     "kind": "neural-model",
+     "params": "4.7B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-06",
+     "status": "early",
+     "does": "A VLA base model aimed at laboratory automation (pipetting, bench tasks), with a public demo Space.",
+     "good_at": "A niche domain, wet-lab robotics, with an MIT licence.",
+     "weak_at": "Very new; no independent reports found.",
+     "people_say": "No forum thread read in this pass. Hub page shows 527 downloads and 36 likes.",
+     "links": {
+      "hf": "https://huggingface.co/zjunlp/LabVLA-5B-Base",
+      "paper": "https://arxiv.org/abs/2606.13578"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LightNav-0",
+     "org": "LightOriginsHQ",
+     "kind": "neural-model",
+     "params": "4.8B (Qwen3-VL-4B base)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A Qwen3-VL-4B fine-tune for embodied navigation: vision-language navigation and visual tracking, outputting navigation actions.",
+     "good_at": "Navigation and target-following, not arm manipulation; loads with standard transformers.",
+     "weak_at": "Not a manipulation policy; real-robot reports not found.",
+     "people_say": "No forum thread read in this pass. Hub page shows about 6.2K downloads and 37 likes.",
+     "links": {
+      "hf": "https://huggingface.co/LightOriginsHQ/LightNav-0"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "openpie-0.6",
+     "org": "exla-ai",
+     "kind": "neural-model",
+     "params": "unknown (pi0-style)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "early",
+     "does": "A community pi0-style policy with RL-from-experience (RECAP) training, shown on the ALOHA sim transfer-cube task.",
+     "good_at": "An example of applying reinforcement learning on top of a VLA.",
+     "weak_at": "Sim-only evidence from the model card tags; size not stated in Hub metadata.",
+     "people_say": "No forum thread read in this pass. Hub page shows 1.0K downloads and 40 likes.",
+     "links": {
+      "hf": "https://huggingface.co/exla-ai/openpie-0.6"
+     },
+     "community_links": []
+    },
+    {
+     "name": "UnifoLM-VLA-Base and UnifoLM-WMA-0",
+     "org": "Unitree Robotics",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "UnifoLM-WMA-0 is tagged Apache-2.0 (gated); UnifoLM-VLA-Base shows no licence tag",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Unitree's open VLA and world-model-action checkpoints for its own humanoid and arm hardware.",
+     "good_at": "Tied to Unitree robots, the most common low-cost humanoid platform.",
+     "weak_at": "Licence and size are not stated on the VLA page; WMA is gated.",
+     "people_say": "No forum thread read in this pass. Hub page shows about 1.2K downloads and 20 likes for VLA-Base, 68 likes for WMA-0.",
+     "links": {
+      "hf": "https://huggingface.co/unitreerobotics/UnifoLM-VLA-Base"
+     },
+     "community_links": []
+    },
+    {
+     "name": "dobb-e (Home Pretrained Representations)",
+     "org": "NYU (Lerrel Pinto lab)",
+     "kind": "neural-model",
+     "params": "21M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "A small visual representation (ResNet-class, trained on home videos) used as a frozen backbone for imitation learning in household robots; part of the Dobb-E open home-robot stack.",
+     "good_at": "Tiny, fast, runs anywhere; used as a drop-in visual encoder.",
+     "weak_at": "A vision encoder only; not a language-conditioned policy.",
+     "people_say": "It still gets about 42K downloads on the Hub, mostly as a pretrained backbone dependency (Hub stat, not a thread).",
+     "links": {
+      "hf": "https://huggingface.co/notmahi/dobb-e",
+      "paper": "https://arxiv.org/abs/2311.16098"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "huggingface/lerobot and the Hugging Face robotics models page",
+    "Physical-Intelligence/openpi",
+    "NVIDIA/Isaac-GR00T",
+    "PhAIL real-robot benchmark (phail.ai)",
+    "r/LeRobot and r/robotics",
+    "arXiv cs.RO new VLA papers",
+    "InternRobotics, open-gigaai, robbyant, x-square-robot and openbmb orgs on Hugging Face"
+   ],
+   "gap": "No small VLA has independent real-robot evidence of broad generalization; GR00T 2 (a world-action model) was announced in November 2026 but weights were not confirmed. Safety stops, calibrated uncertainty and 16 GB-class world-action models are still missing."
+  },
+  {
+   "name": "Game-playing and NPC agents",
+   "does": "Software that plays games or drives non-player characters, from search-based engines to reinforcement-learning policies and models trained on gameplay video.",
+   "uses": [
+    "Chess and Go analysis and practice partners at chosen strengths",
+    "Automated game testing and balance checking",
+    "Training RL agents inside Godot or Unity games",
+    "Human-like or handicapped opponents",
+    "Research on generalist game-playing agents"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Search-plus-network engines for board games are the oldest and most reliable corner: Stockfish, Lc0 and KataGo run on a laptop and are far past human strength; a Hacker News thread in 2026 reports a top Go professional beating KataGo only with a two-stone handicap. Human-like play is its own niche (Maia, Maia-2). Reinforcement-learning tooling is mature and mostly permissive: Stable-Baselines3, CleanRL, PufferLib, Gymnasium, OpenSpiel, Pgx, Godot RL Agents and Unity ML-Agents. The newest direction is generalist agents learned from gameplay video, led by NVIDIA's NitroGen (gamepad actions from raw frames, non-commercial) and the Minecraft line (VPT, STEVE-1, MineStudio). Tiny language models that play chess (LFM2.5-230M-Chess) are mostly curiosities beside real engines. Open problems are long-horizon planning in 3D games and agents that work in a game you did not train on.",
+   "entries": [
+    {
+     "name": "Stockfish",
+     "org": "Stockfish developers",
+     "kind": "classical-method",
+     "params": "NNUE nets of tens of MB",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2008",
+     "status": "active",
+     "does": "Alpha-beta chess search with an efficiently updatable neural network (NNUE) evaluation, running on CPU only.",
+     "good_at": "Top chess strength on a phone or laptop with almost no memory; the default analysis engine behind Lichess and most apps.",
+     "weak_at": "Plays inhuman moves, which is unhelpful for human-like practice; GPL-3.0 obligations apply to products that embed it.",
+     "people_say": "Hacker News chess threads treat it as the baseline everything else is measured against; the Lc0 author community notes Stockfish training data uses Lc0 data under ODbL.",
+     "links": {
+      "repo": "https://github.com/official-stockfish/Stockfish"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=25978337"
+     ]
+    },
+    {
+     "name": "Lc0 (Leela Chess Zero)",
+     "org": "Lc0 community",
+     "kind": "neural-model",
+     "params": "networks from a few MB to hundreds of MB",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2018",
+     "status": "active",
+     "does": "An AlphaZero-style engine: a neural network evaluates positions and Monte-Carlo tree search picks moves. Backends cover CUDA, ROCm, Metal, OpenCL and CPU BLAS.",
+     "good_at": "Positional, human-style strategic play and a huge library of networks including small ones for CPUs.",
+     "weak_at": "Needs a GPU for top strength; tactics at low node counts are less sharp than Stockfish.",
+     "people_say": "A Hacker News thread in January 2026 credits Claude Code with porting the CUDA backend to ROCm in a short time, and another thread highlights master-level play without a queen. Maia networks plug into Lc0.",
+     "links": {
+      "repo": "https://github.com/LeelaChessZero/lc0",
+      "home": "https://lczero.org/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46774637",
+      "https://news.ycombinator.com/item?id=43359318"
+     ]
+    },
+    {
+     "name": "Maia and Maia-2",
+     "org": "University of Toronto CSSLab",
+     "kind": "neural-model",
+     "params": "~0.02B (Maia-2 Rapid)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0 (Maia-1 weights and code); MIT (Maia-2)",
+     "released": "2020-11",
+     "status": "maintained",
+     "does": "Chess networks trained on Lichess games to predict the move a human at a chosen rating would play, rather than the best move. Maia-2 conditions on both players' ratings with one model.",
+     "good_at": "Believable opponents at 1100-1900 levels, predicting human mistakes and building personalised training.",
+     "weak_at": "Not strong at the top end; Maia-1 filters out bullet and time-pressure moves so it does not model hurried play.",
+     "people_say": "In the original Hacker News thread, readers highlighted the personalised-blunder training use case and asked about time controls; the authors replied they dropped bullet and low-clock moves on purpose.",
+     "links": {
+      "repo": "https://github.com/CSSLab/maia-chess",
+      "hf": "https://huggingface.co/shermansiu/maia2-rapid",
+      "home": "https://www.maiachess.com/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=25810034",
+      "https://news.ycombinator.com/item?id=44726092"
+     ]
+    },
+    {
+     "name": "searchless_chess (270M transformer)",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "9M-270M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 code; check the data and checkpoint terms",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "Transformers trained on 10 million games annotated by Stockfish 16 to output move values directly, playing strong chess without any search at inference.",
+     "good_at": "Showing that a single forward pass can play high-level chess; ships the ChessBench dataset and Lc0 hooks.",
+     "weak_at": "Weaker than search engines in practice; JAX stack to set up.",
+     "people_say": "Known for playing strong chess with no search at inference, using only a neural network. Some discussion notes it can still draw or lose in some positions. People loading the released checkpoints have hit problems: a notebook import error, a shape mismatch loading the 270M checkpoint, no config for the 9M state-value model, and a UnicodeDecodeError when reading the .bag dataset files.",
+     "links": {
+      "repo": "https://github.com/google-deepmind/searchless_chess"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42149451",
+      "https://news.ycombinator.com/item?id=39318248",
+      "https://github.com/google-deepmind/searchless_chess/issues/9",
+      "https://github.com/google-deepmind/searchless_chess/issues/6",
+      "https://github.com/google-deepmind/searchless_chess/issues/5",
+      "https://github.com/google-deepmind/searchless_chess/issues/7"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LFM2.5-230M-Chess",
+     "org": "Maxime Labonne (Liquid LFM2.5 base)",
+     "kind": "neural-model",
+     "params": "0.23B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "LFM1.0 licence (custom Liquid AI licence; read the terms)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A 230M-parameter language model fine-tuned to play chess directly as text, with GGUF and ONNX builds that run in a browser or on a phone.",
+     "good_at": "Showing small LLMs can play club-level chess in a few hundred MB.",
+     "weak_at": "Not a replacement for a real engine; custom licence limits some commercial use.",
+     "people_say": "Gathered a few dozen likes on the Hub; the author's write-up promotes it as a 2000-Elo-class tiny model.",
+     "links": {
+      "hf": "https://huggingface.co/mlabonne/LFM2.5-230M-Chess"
+     },
+     "community_links": []
+    },
+    {
+     "name": "KataGo",
+     "org": "David J. Wu (lightvector)",
+     "kind": "neural-model",
+     "params": "networks from 6 to 60 blocks",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT-style custom licence (bundled libraries have their own terms)",
+     "released": "2019-02",
+     "status": "active",
+     "does": "A strong open-source Go engine trained AlphaZero-style with many enhancements, with territory estimates, handicap play and analysis APIs; backends for CUDA, OpenCL, TensorRT, Metal and CPU Eigen.",
+     "good_at": "Go analysis and teaching tools on any GPU; the README says it remained one of the strongest open Go bots as of 2026.",
+     "weak_at": "Large networks want a decent GPU; known adversarial-pattern weaknesses are a research topic.",
+     "people_say": "A 2026 Hacker News thread debates a headline that a top professional beat KataGo with a two-stone advantage; readers note the handicap direction and that a two-stone edge against KataGo is extraordinary.",
+     "links": {
+      "repo": "https://github.com/lightvector/KataGo"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49544762"
+     ]
+    },
+    {
+     "name": "NitroGen",
+     "org": "NVIDIA (MineDojo / NVIDIA GEAR)",
+     "kind": "neural-model",
+     "params": "0.5B (0.49B)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA one-way non-commercial licence (trap); SigLIP2 backbone is Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A diffusion-transformer agent trained by behaviour cloning on 40,000 hours of gameplay across more than 1,000 games; it maps 256x256 RGB frames to gamepad actions. The repo drives Windows games and the model can be served from Linux.",
+     "good_at": "Gamepad-friendly genres such as action, platformer and racing; one model across many games.",
+     "weak_at": "Worse on mouse-and-keyboard games like RTS and MOBA; you supply your own game copies.",
+     "people_say": "A Hacker News commenter under the Waypoint-1 thread points to NitroGen as the 'opposite and complementary' project to world models: one plays games while the other generates them. The Hub repo drew several hundred likes.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/NitroGen",
+      "repo": "https://github.com/MineDojo/NitroGen",
+      "paper": "https://arxiv.org/abs/2601.02427"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46733301"
+     ]
+    },
+    {
+     "name": "VPT and MineStudio (STEVE-1)",
+     "org": "OpenAI (VPT); CraftJarvis (MineStudio)",
+     "kind": "neural-model",
+     "params": "up to ~0.5B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-06",
+     "status": "maintained",
+     "does": "Minecraft agents trained on video: VPT learns from unlabeled gameplay with an inverse-dynamics model; MineStudio packages STEVE-1 and other policies with a simulator and training pipeline.",
+     "good_at": "The main open Minecraft agent stack; behaviour cloning checkpoints you can run locally.",
+     "weak_at": "VPT code pins old PyTorch; Minecraft simulation setup is fiddly.",
+     "people_say": "Praised as an important open research dataset for training Minecraft agents and world models. Running the released VPT agent on Windows has produced launch errors, and some dataset chunks return 404s. A reported bug in the camera action post-processing rounds fractional camera values to integers (5.625 becomes 5), which affects anyone reusing the dataloader.",
+     "links": {
+      "repo": "https://github.com/openai/Video-Pre-Training",
+      "hf": "https://huggingface.co/CraftJarvis/MineStudio_STEVE-1.official"
+     },
+     "community_links": [
+      "https://github.com/openai/Video-Pre-Training/issues/16",
+      "https://github.com/openai/Video-Pre-Training/issues/21",
+      "https://github.com/openai/Video-Pre-Training/issues/13",
+      "https://github.com/openai/Video-Pre-Training/issues/54"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Metamon",
+     "org": "UT Austin RPL",
+     "kind": "neural-model",
+     "params": "15M-200M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Reinforcement-learning and imitation agents for competitive Pokemon battles on Pokemon Showdown, with datasets of 5M+ human battles, 20M+ self-play trajectories and 40+ released checkpoints.",
+     "good_at": "Competitive singles play in generations 1-4 and new rulesets; checkpoints from a 15M beginner net up to 200M.",
+     "weak_at": "Needs a local Showdown server and the AMAGO RL codebase; Showdown changes break things.",
+     "people_say": "Used for reinforcement learning and imitation on competitive Pokemon battles, described as a fun, educational way to try reward-free models on a partially observable problem. Recent updates added Gen 9 OU datasets and an option to mask illegal actions, since invalid choices previously led to a random valid move being selected.",
+     "links": {
+      "repo": "https://github.com/UT-Austin-RPL/metamon",
+      "hf": "https://huggingface.co/jakegrigsby/metamon",
+      "paper": "https://arxiv.org/abs/2504.04395"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48532466",
+      "https://github.com/UT-Austin-RPL/metamon/pull/26"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PokemonRedExperiments",
+     "org": "Peter Whidden (community)",
+     "kind": "neural-model",
+     "params": "small PPO policy",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-10",
+     "status": "stale",
+     "does": "PPO reinforcement learning that plays Pokemon Red in an emulator using screen pixels and exploration rewards.",
+     "good_at": "An approachable showcase of RL on a real game with no custom environment API.",
+     "weak_at": "Hand-crafted rewards and a single game.",
+     "people_say": "Popularised by a YouTube video that was reshared on Hacker News in 2023-2025 (the threads read had few comments).",
+     "links": {
+      "repo": "https://github.com/PWhiddy/PokemonRedExperiments"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37860747"
+     ]
+    },
+    {
+     "name": "DreamerV3",
+     "org": "Danijar Hafner (Google DeepMind)",
+     "kind": "neural-model",
+     "params": "12M-400M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-01",
+     "status": "maintained",
+     "does": "Model-based RL: learns a latent world model from experience and trains an actor-critic inside imagined rollouts; one set of hyperparameters across Atari, DMLab, Minecraft and control tasks.",
+     "good_at": "Sample-efficient learning in games and control tasks without per-task tuning.",
+     "weak_at": "JAX stack and long training runs for big settings.",
+     "people_say": "The Crafter example is reported to run out of the box on the first try. A recurring limitation is that DreamerV3 explores by stochastic actions rather than intrinsic novelty rewards, so sparse-reward tasks that need many repeated actions are hard for it. It is reported to reach diamonds in its Minecraft demo videos.",
+     "links": {
+      "repo": "https://github.com/danijar/dreamerv3"
+     },
+     "community_links": [
+      "https://github.com/danijar/dreamerv3/issues/17",
+      "https://news.ycombinator.com/item?id=43613216",
+      "https://news.ycombinator.com/item?id=43616978"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Godot RL Agents",
+     "org": "Edward Beeching (Hugging Face) and community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021-12",
+     "status": "maintained",
+     "does": "A bridge that lets Godot games act as Gymnasium-style RL environments and trains PPO or other policies with Stable-Baselines3, CleanRL or Ray; trained policies export to ONNX and run inside Godot.",
+     "good_at": "Small NPC policies that run in the game itself with no server.",
+     "weak_at": "Limited to Godot; documentation is lighter than for Unity ML-Agents.",
+     "people_say": "In a Hacker News thread about why AI isn't producing profitable indie games, the main complaint is audience attitude to AI use, not the tools.",
+     "links": {
+      "repo": "https://github.com/edbeeching/godot_rl_agents"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46548947"
+     ]
+    },
+    {
+     "name": "Unity ML-Agents",
+     "org": "Unity Technologies",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017",
+     "status": "maintained",
+     "does": "A Unity package plus a PyTorch trainer (PPO, SAC, self-play and imitation) for training agents in Unity scenes and exporting ONNX brains.",
+     "good_at": "The mainstream choice for game-dev RL with tutorials and curricula.",
+     "weak_at": "Tied to Unity versions; slow environment stepping compared with vectorised JAX or C simulators.",
+     "people_say": "Lots of older tutorials and threads on Hacker News; the tooling is widely taught but rarely shipped in final games.",
+     "links": {
+      "repo": "https://github.com/Unity-Technologies/ml-agents"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=28965503"
+     ]
+    },
+    {
+     "name": "PufferLib",
+     "org": "PufferAI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "active",
+     "does": "A fast reinforcement-learning library with its own training algorithm, vectorised C environments and tuning, described by its authors as able to train tiny superhuman models in seconds.",
+     "good_at": "Throughput; games and environments from Ocean simulate at millions of steps per second.",
+     "weak_at": "Smaller docs and community than Stable-Baselines3.",
+     "people_say": "Hacker News shows a 4.0 release post with little discussion; the project asks for support on Discord before filing issues.",
+     "links": {
+      "repo": "https://github.com/PufferAI/PufferLib",
+      "home": "https://puffer.ai"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47672664"
+     ]
+    },
+    {
+     "name": "Stable-Baselines3 and CleanRL",
+     "org": "DLR-RM; CleanRL developers",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "Reference reinforcement-learning algorithm implementations (PPO, SAC, DQN and more): SB3 as a polished library, CleanRL as single-file readable scripts.",
+     "good_at": "Reproducible baselines and the standard back-end for game-engine RL bridges.",
+     "weak_at": "Not the fastest; Gymnasium version drift.",
+     "people_say": "No new threads read; Godot RL Agents and many tutorials use them as the training back-end.",
+     "links": {
+      "repo": "https://github.com/DLR-RM/stable-baselines3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenSpiel and Pgx",
+     "org": "Google DeepMind; Sotetsu Koyamada and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (both)",
+     "released": "2019",
+     "status": "active",
+     "does": "Game libraries with search and learning algorithms: OpenSpiel provides 70+ games and MCTS, CFR and RL; Pgx runs vectorised board-game simulators on GPUs in JAX.",
+     "good_at": "Imperfect-information games such as poker via CFR solvers, and fast self-play loops.",
+     "weak_at": "Research-oriented APIs.",
+     "people_say": "No threads read this session; these are standard dependencies in game-AI papers.",
+     "links": {
+      "repo": "https://github.com/google-deepmind/open_spiel"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Behavior trees, utility AI and GOAP",
+     "org": "community (BehaviorTree.CPP, Beehave and others)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT (BehaviorTree.CPP and Beehave)",
+     "released": "2015",
+     "status": "active",
+     "does": "The non-learned NPC decision stack used in most shipped games: behaviour trees, utility scoring and goal-oriented action planning, with libraries for C++/ROS and for Godot.",
+     "good_at": "Predictable, debuggable NPC behaviour with no training data and near-zero cost.",
+     "weak_at": "Hand-authored; adapting to new situations needs a designer.",
+     "people_say": "The Hacker News MarioGPT thread repeats the common developer view that classic heuristics already solve most NPC and level-design jobs without any neural model.",
+     "links": {
+      "repo": "https://github.com/BehaviorTree/BehaviorTree.CPP"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=34802287"
+     ]
+    },
+    {
+     "name": "NetHack Learning Environment (NLE)",
+     "org": "Meta AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "NetHack General Public License",
+     "released": "2020",
+     "status": "maintained",
+     "does": "A Gymnasium environment around NetHack for long-horizon, procedurally generated RL research.",
+     "good_at": "A hard benchmark where scripted bots still beat most learned agents.",
+     "weak_at": "Research-only; no strong open learned agent.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/nle"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GameScaling and GameDojo (THUSI-Lab)",
+     "org": "THUSI-Lab (Tsinghua)",
+     "kind": "neural-model",
+     "params": "0.8B, 2B, 4B (GameDojo), 9B; 27B sibling does not fit",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (GameScaling checkpoints)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Qwen3.5-based vision-language game agents that read screenshots and emit keyboard-and-mouse actions across many games; GameDojo-4B has community GGUF quantizations for llama.cpp.",
+     "good_at": "The closest open thing to a small generalist screen-reading game agent; sizes from 0.8B up to 9B.",
+     "weak_at": "Very new; community reports on unseen games not found. The 27B variant is out of scope.",
+     "people_say": "Hub activity is small but active: the 2B and 9B S3 checkpoints have about 3K downloads each and bartowski's GameDojo-4B GGUF about 4.4K (Hub stats, not a thread).",
+     "links": {
+      "hf": "https://huggingface.co/THUSI-Lab/GameScaling-2B-S3",
+      "paper": "https://arxiv.org/abs/2610.28698"
+     },
+     "community_links": []
+    },
+    {
+     "name": "JAT (Jack of All Trades)",
+     "org": "Hugging Face / community",
+     "kind": "neural-model",
+     "params": "0.19B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "not stated on the Hub card",
+     "released": "2024-01",
+     "status": "stale",
+     "does": "A multi-task transformer agent trained on Atari, BabyAI, Meta-World and MuJoCo tasks with one set of weights.",
+     "good_at": "A reference for single-model multi-environment RL.",
+     "weak_at": "Not updated since 2024; superseded by newer approaches.",
+     "people_say": "About 9.8K downloads and 99 likes on the Hub; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/jat-project/jat",
+      "paper": "https://arxiv.org/abs/2402.09844"
+     },
+     "community_links": []
+    },
+    {
+     "name": "chessformer (232M GPT-2)",
+     "org": "nsarrazin",
+     "kind": "neural-model",
+     "params": "0.23B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "A GPT-2-size transformer trained on Lichess games that plays chess from move text, with an ONNX export for in-browser play.",
+     "good_at": "Plays legal, human-like moves with no search; runs in a browser.",
+     "weak_at": "Plays well below a real engine.",
+     "people_say": "About 12K downloads; shown in a Hub chess-arena space (Hub stats).",
+     "links": {
+      "hf": "https://huggingface.co/nsarrazin/chessformer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ChessGPT (Waterhorse)",
+     "org": "Waterhorse",
+     "kind": "neural-model",
+     "params": "3B base and chat (RedPajama-based)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-06",
+     "status": "stale",
+     "does": "A language model fine-tuned on chess text and game data to chat about chess and suggest moves.",
+     "good_at": "Natural-language explanation of chess ideas.",
+     "weak_at": "Not a strong player; dated base model.",
+     "people_say": "Still a few hundred downloads per month on the Hub.",
+     "links": {
+      "hf": "https://huggingface.co/Waterhorse/chessgpt-chat-v1"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Lichess and Lc0 community blogs",
+    "r/chess and r/baduk for engine news",
+    "MineDojo and CraftJarvis (Minecraft agents)",
+    "NVIDIA GEAR lab (NitroGen follow-ups)",
+    "edbeeching/godot_rl_agents",
+    "r/reinforcementlearning and r/gamedev",
+    "PufferAI Discord"
+   ],
+   "gap": "No open generalist agent runs a game you did not train it on with mouse and keyboard; NitroGen is non-commercial and gamepad-only. Open 3D-game agents that fit in 16 GB and are commercially usable are missing."
+  },
+  {
+   "name": "NPC dialogue fine-tunes",
+   "does": "Small language models tuned to speak as a game character and, in the newer cases, to pick game actions in the same turn.",
+   "uses": [
+    "Talkable NPCs in indie games running offline",
+    "Skyrim and Fallout 4 voice-chat mods",
+    "Text-adventure and roleplay narration",
+    "Structured NPC decisions (speak, trade, attack) from a character sheet"
+   ],
+   "maturity": "early",
+   "state_of_play": "There is no single winning NPC model. Most deployments take a generic 3-8B instruct model in GGUF form and run it through a game-engine plugin (NobodyWho for Godot, Unity, Flutter and others; LLMUnity for Unity; godot-llm for Godot). A few purpose-built fine-tunes exist: Gigax NPC-LLM (2024, steps NPCs with a single pass and custom actions), Mantella's Llama 3 8B for Skyrim, NVIDIA's Nemotron-Mini-4B (distilled for NVIDIA ACE roleplay and function calling) and the new Rein-NPC-4B (Qwen3.5-4B tuned for typed decisions). Latitude's Wayfarer and Muse are narrative and text-adventure tunes that fit in 16 GB. Community sentiment in Hacker News threads is positive about the idea (and negative about AI use in indie games from some audiences), while testing finds NPCs easy to trick into revealing secrets. Open problems are keeping characters consistent over long sessions, enforcing game rules, and the memory cost of running a model next to the game.",
+   "entries": [
+    {
+     "name": "Rein-NPC-4B",
+     "org": "jmc0 (community)",
+     "kind": "neural-model",
+     "params": "4B text (5.3B with vision tower)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A Qwen3.5-4B fine-tune that, given a character and a list of allowed actions, replies in character and chooses a typed action in one pass. GGUF builds in bf16, Q8_0 and Q4_K_M are provided with a browser playground.",
+     "good_at": "NPCs that act as well as talk: the maker reports the right action was chosen on nearly every turn in a ten-character test; it is small enough for a laptop GPU.",
+     "weak_at": "Brand new; the evaluation is the author's own and covers short interactions.",
+     "people_say": "Quant makers such as Bartowski quickly published GGUFs and the repo already has thousands of downloads; no forum thread was found yet.",
+     "links": {
+      "hf": "https://huggingface.co/jmc0/Rein-NPC-4B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gigax NPC-LLM (3.8B / 7B)",
+     "org": "Gigax Games",
+     "kind": "neural-model",
+     "params": "3.8B (Phi-3 based); 7.2B (Mistral based)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT (3.8B), Apache-2.0 (7B)",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "Fine-tuned small models that read a text description of a 3D scene and reply with whitespace-separated function calls like greet, grab or say, so an NPC steps in a single LLM pass; GGUF versions run on CPU.",
+     "good_at": "A compact action grammar designed to be cheaper than JSON.",
+     "weak_at": "Older base models; development appears paused.",
+     "people_say": "In the Show HN thread, readers asked for more tutorials and suggested multimodal agents as the real goal; the authors said they were working with the Cubzh engine on demos.",
+     "links": {
+      "hf": "https://huggingface.co/Gigax/NPC-LLM-3_8B",
+      "repo": "https://github.com/GigaxGames/gigax"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40212925",
+      "https://news.ycombinator.com/item?id=40586495"
+     ]
+    },
+    {
+     "name": "Mantella-Skyrim-Llama-3-8B",
+     "org": "art-from-the-machine",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (Hub tag; the base Llama 3 licence terms may also apply)",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "A Llama 3 8B fine-tune for Skyrim-style NPC conversation that pairs with the Mantella mod.",
+     "good_at": "Staying in a medieval-fantasy voice at 8B.",
+     "weak_at": "Older Llama 3 base; users often prefer newer general models.",
+     "people_say": "Mod users generally swap in their own preferred model; the Hub shows modest downloads and several community abliterated variants.",
+     "links": {
+      "hf": "https://huggingface.co/art-from-the-machine/Mantella-Skyrim-Llama-3-8B",
+      "repo": "https://github.com/art-from-the-machine/Mantella"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37370815"
+     ]
+    },
+    {
+     "name": "Mantella (Skyrim and Fallout 4 mod)",
+     "org": "art-from-the-machine",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 source; the mod is a free download on Nexus Mods",
+     "released": "2023-09",
+     "status": "active",
+     "does": "Talk to Skyrim and Fallout 4 NPCs by voice: speech-to-text (Moonshine or Whisper), any LLM (local or API) and text-to-speech.",
+     "good_at": "The most polished consumer example of local LLM NPCs, with local or cloud model choice.",
+     "weak_at": "Game-specific; needs voice-pipeline setup.",
+     "people_say": "In the Show HN thread the author said they were downvoted heavily elsewhere for suggesting AI is the future of RPGs; the project nonetheless became the reference for this niche.",
+     "links": {
+      "repo": "https://github.com/art-from-the-machine/Mantella",
+      "home": "https://art-from-the-machine.github.io/Mantella/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37370815"
+     ]
+    },
+    {
+     "name": "Nemotron-Mini-4B-Instruct",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "NVIDIA Open Model License (a NVIDIA community licence PDF is also linked on the card)",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "A distilled, pruned 4B model optimised for roleplay, retrieval and function calling; the foundation of the on-device model in NVIDIA ACE for game characters.",
+     "good_at": "Fast on RTX GPUs and designed for NPC use with function calling.",
+     "weak_at": "Weaker than 2025-26 4B models; licence is not Apache/MIT.",
+     "people_say": "Over 240,000 downloads on the Hub, mostly via quantizations; no hands-on NPC discussion was read.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Nemotron-Mini-4B-Instruct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Wayfarer and Muse (Latitude / AI Dungeon)",
+     "org": "Latitude Games",
+     "kind": "neural-model",
+     "params": "12B (24B and 70B siblings exist but do not fit 16 GB comfortably)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Mistral-Nemo-based narrative models trained for text adventure and roleplay, with Wayfarer 2 adding harder stakes and failure states.",
+     "good_at": "Second-person adventure narration and gritty pacing from AI Dungeon's maker.",
+     "weak_at": "Narrator rather than a structured-action NPC; 12B at Q4 uses about 8 GB.",
+     "people_say": "The GGUF repository has far more downloads than the safetensors repo, so most people run quantizations; a large merge ecosystem builds on it.",
+     "links": {
+      "hf": "https://huggingface.co/LatitudeGames/Wayfarer-12B"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NobodyWho",
+     "org": "nobodywho-ooo",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "EUPL-1.2",
+     "released": "2024-12",
+     "status": "active",
+     "does": "A llama.cpp-based inference library with bindings for Godot, Unity, Flutter, React Native, Swift and Python that loads any GGUF model for chat, tool calls, embeddings, reranking and structured decisions.",
+     "good_at": "A single local-LLM plugin across engines; Godot users get it from the Asset Library.",
+     "weak_at": "EUPL-1.2 is copyleft and Godot has no iOS export.",
+     "people_say": "Introduced on Hacker News as 'running local LLMs inside Godot'; recently the Hub hosts a NobodyWho organisation with small GGUF models such as Qwen3 0.6B and Gemma 4 E2B for game use.",
+     "links": {
+      "repo": "https://github.com/nobodywho-ooo/nobodywho",
+      "hf": "https://huggingface.co/NobodyWho/Qwen_Qwen3-0.6B-GGUF"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42387961"
+     ]
+    },
+    {
+     "name": "LLM for Unity (LLMUnity)",
+     "org": "UndreamAI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "A Unity package built on LlamaLib (llama.cpp) for creating characters that talk through local LLMs.",
+     "good_at": "Plug-and-play characters inside Unity with the Asset Store listing.",
+     "weak_at": "Unity only.",
+     "people_say": "No forum thread was read this session; the README lists games using it.",
+     "links": {
+      "repo": "https://github.com/undreamai/LLMUnity"
+     },
+     "community_links": []
+    },
+    {
+     "name": "godot-llm",
+     "org": "Adriankhl (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "A Godot GDExtension adding GdLlama, GdEmbedding, GDLlava and an LlmDB node for local text generation, embeddings and vision with GGUF models.",
+     "good_at": "Direct control of llama.cpp inside Godot scenes.",
+     "weak_at": "Less maintained than NobodyWho and lacks tool-calling helpers.",
+     "people_say": "No forum thread read.",
+     "links": {
+      "repo": "https://github.com/Adriankhl/godot-llm"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Distil-NPC (Gemma 3 270M and 1B)",
+     "org": "Distil Labs",
+     "kind": "neural-model",
+     "params": "0.27B and 1.0B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Gemma terms (gated, check commercial use)",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "Tiny Gemma 3 fine-tunes distilled from a larger teacher to answer in NPC voice for game dialogue, small enough for phones and CPUs.",
+     "good_at": "Fast in-engine inference at near-zero memory cost.",
+     "weak_at": "Short context and shallow memory; Gemma licence restricts some uses.",
+     "people_say": "Low Hub traffic (tens to a few hundred downloads); no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/distil-labs/Distil-NPC-gemma-3-1b-it"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GameSoul-AI-NPC-4B",
+     "org": "NewOrigin",
+     "kind": "neural-model",
+     "params": "4B LoRA adapter on Qwen3-4B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "stale",
+     "does": "A LoRA fine-tune of Qwen3-4B for game NPCs with RAG and MCP tool-use hooks, bilingual English and Chinese, aimed at Unity, Unreal and Cocos.",
+     "good_at": "Chinese plus English NPC dialogue; tool-call style.",
+     "weak_at": "Tiny user base; adapter must be merged onto a 4-bit Qwen3-4B.",
+     "people_say": "Only about 74 downloads on the Hub; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/NewOrigin/GameSoul-AI-NPC-4B-v0.1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FunctionGemma 270M game fine-tune",
+     "org": "Xenova (Hugging Face)",
+     "kind": "neural-model",
+     "params": "0.27B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "browser",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Gemma terms",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "A FunctionGemma-270M model fine-tuned to turn text into physics-playground function calls, shipped as ONNX for in-browser WebGPU demos.",
+     "good_at": "Shows that a 270M model can drive game actions through function calls entirely in the browser.",
+     "weak_at": "A demo-grade fine-tune for one scenario.",
+     "people_say": "About 10.9K downloads and several community Spaces on the Hub.",
+     "links": {
+      "hf": "https://huggingface.co/Xenova/functiongemma-270m-game"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Hugging Face search for 'npc' and 'roleplay game' models",
+    "Nexus Mods AI-NPC mods and the Mantella Discord",
+    "nobodywho-ooo and undreamai GitHub orgs",
+    "r/LocalLLaMA and r/gamedev",
+    "NVIDIA ACE developer blog",
+    "arXiv work on prompt-injection of LLM NPCs"
+   ],
+   "gap": "No permissively licensed model enforces game rules and long-term character memory well; small 1-2B NPC tunes with structured actions are scarce, and no standard NPC evaluation exists."
+  },
+  {
+   "name": "Level and content generation",
+   "does": "Creates game levels, maps, sprites or other content procedurally, either with classical algorithms or small generative models.",
+   "uses": [
+    "Endless platformer or dungeon levels",
+    "Tile maps and city layouts",
+    "Terrain and noise-based worlds",
+    "Pixel-art sprites and game assets"
+   ],
+   "maturity": "mature",
+   "state_of_play": "For shipping games the proven tools are still classical: wave function collapse, Markov-rule systems such as MarkovJunior, noise libraries and BSP or cellular-automata dungeons. Hacker News threads show a recurring view that simple heuristics (Spelunky is the usual example) beat neural generators for 2D levels because they run inside the game and need no model. Neural options exist but are small and research-flavoured: MarioGPT (a fine-tuned distilgpt2 that writes Mario levels from text prompts), reinforcement-learning generators from the PCGRL project, and small seq2seq models for puzzle levels. Image LoRAs on FLUX produce sprite sheets and game-asset art but belong with image generation. Real-time generative worlds (see the world-models category) are the newer cousin of this field. Open problems are playability guarantees and style control from neural generators.",
+   "entries": [
+    {
+     "name": "WaveFunctionCollapse (WFC)",
+     "org": "Maxim Gumin and community ports",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2016-09",
+     "status": "active",
+     "does": "A constraint-propagation algorithm that fills a grid with tiles or pixels that are locally consistent with an example or a tile adjacency set; ports exist for Unity, Python, Rust and the browser.",
+     "good_at": "Cities, dungeons, textures and hex maps that obey adjacency rules; trivial hardware needs.",
+     "weak_at": "Global structure (goals, pacing) is not controlled and contradictions need backtracking.",
+     "people_say": "Hacker News threads repeatedly praise WFC; a 2026 hex-map write-up drew 580 points, with a commenter reporting bitfield superposition states made recomputing a chunk faster than backtracking.",
+     "links": {
+      "repo": "https://github.com/mxgmn/WaveFunctionCollapse"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47311815",
+      "https://news.ycombinator.com/item?id=12612246"
+     ]
+    },
+    {
+     "name": "MarkovJunior",
+     "org": "Maxim Gumin",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022-06",
+     "status": "maintained",
+     "does": "A probabilistic programming language of ordered rewrite rules with constraint-propagation inference, used for mazes, caves, buildings and 3D tile models.",
+     "good_at": "Expressing procedural generators in a few XML lines and adding inference between a start and goal state.",
+     "weak_at": "A niche DSL with an unusual mental model.",
+     "people_say": "Show HN commenters called the README 'in a class of its own' and said they had been toying with similar ideas.",
+     "links": {
+      "repo": "https://github.com/mxgmn/MarkovJunior"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=31581158"
+     ]
+    },
+    {
+     "name": "MarioGPT",
+     "org": "Shyam Sudhakaran et al.",
+     "kind": "neural-model",
+     "params": "~0.1B (distilgpt2)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-02",
+     "status": "stale",
+     "does": "A fine-tuned distilgpt2 that generates Super Mario Bros levels as text from natural-language prompts (for example, many pipes, few enemies), with a novelty-search sampler.",
+     "good_at": "Text-controlled level snippets in a tiny model.",
+     "weak_at": "Only Mario-style levels; no recent updates.",
+     "people_say": "Hacker News commenters in the main thread argued classical heuristics like Spelunky's already do procedural levels more cheaply and offline, and noted the output looked unhuman.",
+     "links": {
+      "hf": "https://huggingface.co/shyamsn97/Mario-GPT2-700-context-length",
+      "repo": "https://github.com/shyamsn97/mario-gpt",
+      "paper": "https://arxiv.org/abs/2302.05981"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=34802287"
+     ]
+    },
+    {
+     "name": "PCGRL (gym-pcgrl)",
+     "org": "Ahmed Khalifa et al.",
+     "kind": "library",
+     "params": "small RL policies",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020-01",
+     "status": "stale",
+     "does": "A Gym environment where an RL agent learns to edit a level step by step (add, remove or change tiles) to satisfy a design objective.",
+     "good_at": "Training generators with controllable constraints and playability checks.",
+     "weak_at": "Old Gym dependency and research prototype quality.",
+     "people_say": "No forum thread read; the repo is cited as the standard PCG-via-RL benchmark.",
+     "links": {
+      "repo": "https://github.com/amidos2006/gym-pcgrl",
+      "paper": "https://arxiv.org/abs/2001.09212"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FastNoiseLite and FastNoise2",
+     "org": "Auburn (Jordan Peck)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "active",
+     "does": "Fast noise-generation libraries (Perlin, simplex, cellular, domain warp) with ports for C#, Godot, JavaScript and many languages; the backbone of terrain and cave generation.",
+     "good_at": "Real-time terrain and texture noise at near-zero cost.",
+     "weak_at": "Noise alone does not give structure; combine with WFC or rules.",
+     "people_say": "No forum thread read this session; it is widely bundled in engines and mods.",
+     "links": {
+      "repo": "https://github.com/Auburn/FastNoiseLite"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FLUX sprite and game-asset LoRAs",
+     "org": "community (svntax-dev, gokaygokay and others)",
+     "kind": "neural-model",
+     "params": "LoRA adapters on FLUX.2 klein and FLUX.1 dev",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 on these LoRAs; the FLUX base model licences still apply",
+     "released": "2024-11",
+     "status": "active",
+     "does": "Image LoRAs that generate pixel-art walk-cycle sprite sheets or 2D game assets in a fixed style.",
+     "good_at": "Sprite sheets with consistent frames from a text prompt.",
+     "weak_at": "Needs a 12B-class base model (8-10 GB quantized), manual cleanup and base-licence checks.",
+     "people_say": "The 4-direction walk sprite LoRA has dozens of likes on the Hub; no forum thread read.",
+     "links": {
+      "hf": "https://huggingface.co/svntax-dev/pixel_spritesheet_4walk_small_lora_v1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Flan-T5 level-generation fine-tunes",
+     "org": "Wasserstern (community)",
+     "kind": "neural-model",
+     "params": "small to base (about 0.08B-0.25B)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not stated on the card",
+     "released": "2024-07",
+     "status": "stale",
+     "does": "Small Flan-T5 models trained to generate levels as text for puzzle-style games.",
+     "good_at": "A reminder that a very small seq2seq model can emit a level grid.",
+     "weak_at": "Little documentation and no clear licence.",
+     "people_say": "Near-zero downloads and no discussion.",
+     "links": {
+      "hf": "https://huggingface.co/Wasserstern/flant5-finetune-levelgeneration"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "r/proceduralgeneration and r/gamedev",
+    "mxgmn GitHub repos",
+    "ProcGen and PCG workshops on arXiv",
+    "Hugging Face search for 'level generation' and 'sprite'",
+    "Godot and Unity asset libraries"
+   ],
+   "gap": "No open model generates playable levels for arbitrary games with guaranteed solvability; neural level generators are mostly Mario-specific research prototypes. Small text-to-tilemap models are missing."
+  },
+  {
+   "name": "World models and interactive video",
+   "does": "Neural simulators that generate the next frames of a world conditioned on your keyboard, mouse or controller inputs, so you can move through something that is rendered by a network instead of a game engine.",
+   "uses": [
+    "Prototyping game ideas and walkable scenes",
+    "Training or evaluating robot and driving policies in imagination",
+    "Latent world models that let RL agents plan",
+    "Playable AI demos"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Interactive video diffusion went from research demos to downloadable local models in about a year. Etched and Decart's Oasis (500M, Minecraft) and Microsoft's WHAM were early open releases; in 2026 Overworld's Waypoint-1.5 (1.2B, Apache) added a desktop client for consumer GPUs, Skywork's Matrix-Game 4.0 (5B, Apache) has presets for 16 GB RTX 50-series cards, and Robbyant's LingBot-World V2 ships a 1.3B causal-fast variant under a non-commercial licence. Hacker News reactions describe Waypoint as an open-weights Genie with short memory: the world drifts and blends within seconds. Google's Genie 3 is closed and a lot of newer models (Hunyuan-GameCraft needs at least 24 GB, Matrix-Game 2.0 states 24 GB, Hy-Nomas targets a 24 GB RTX 4090) fall outside 16 GB. Beyond games, world models for planning are a separate line: DreamerV3 and TD-MPC2 for RL, V-JEPA 2 as a latent predictor, and NVIDIA Cosmos for robot and driving video. Open problems are long-term memory and object permanence, resolution at 16 GB, and honest controllability.",
+   "entries": [
+    {
+     "name": "Waypoint-1.5 (1B and 1B-360P)",
+     "org": "Overworld",
+     "kind": "neural-model",
+     "params": "1.2B (card) / 1.9B (Hub tensors)",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (weights); the Biome desktop client is GPL-3.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "A real-time interactive video world model driven by keyboard and mouse with up to 512 frames of context. The 720p model targets RTX 30 series and up, the 360p variant targets weaker gaming PCs and Apple Silicon; w8a8 and NVFP4 quantization are supported.",
+     "good_at": "The most practical locally runnable interactive world model with a one-click desktop client (Biome).",
+     "weak_at": "The client README asks for 16 GB or more of VRAM and a 5090 for best results; the world drifts and morphs over a few seconds of play.",
+     "people_say": "On the Waypoint-1 Hacker News thread, people called it an open-weights version of Genie and noted that a 5090 for 20-30 fps is not as bad as feared; one tester said the weapon dissolved into the scenery and the whole scene blended into an abstract space within seconds, but that unlike GPT-3 it is Apache licensed.",
+     "links": {
+      "hf": "https://huggingface.co/Overworld/Waypoint-1.5-1B",
+      "repo": "https://github.com/Wayfarer-Labs/world_engine"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46733301",
+      "https://news.ycombinator.com/item?id=46827710"
+     ]
+    },
+    {
+     "name": "Matrix-Game 4.0",
+     "org": "Skywork AI",
+     "kind": "neural-model",
+     "params": "5B (one checkpoint per scene)",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A causal few-step video model that renders successive chunks conditioned on a low-poly RGB stream and text, so a game-like scene gets neural rendering; scene checkpoints for a castle, ancient Egypt and a racing scene. The repo ships single-GPU presets for A100, RTX 5090, 5080 and 5070 Ti.",
+     "good_at": "Runs on a 16 GB RTX 5070 Ti or 5080 per the README with FP8 and SageAttention, and is the most permissively licensed of the Matrix-Game line.",
+     "weak_at": "Fixed prompts on the smaller cards; needs Linux and a 50-series GPU for the optimised presets.",
+     "people_say": "Hacker News posts about Matrix-Game 2.0 and 3.0 drew almost no comments, so practitioner feedback on 4.0 is still thin.",
+     "links": {
+      "hf": "https://huggingface.co/Skywork/Matrix-Game-4.0",
+      "repo": "https://github.com/SkyworkAI/Matrix-Game"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44881740",
+      "https://news.ycombinator.com/item?id=47760372"
+     ]
+    },
+    {
+     "name": "Matrix-Game 2.0 and 3.0",
+     "org": "Skywork AI",
+     "kind": "neural-model",
+     "params": "about 1.3B (2.0, SkyReels base); 5B (3.0, Wan2.2-TI2V base)",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (2.0); Apache-2.0 (3.0)",
+     "released": "2025-08",
+     "status": "superseded",
+     "does": "Autoregressive diffusion world models that generate minutes of video at about 25 fps (2.0) and aim at 720p 40 fps with INT8 and distillation (3.0). The 2.0 README lists a GPU with at least 24 GB as the tested requirement.",
+     "good_at": "Open weights with real-time distillation; community MLX and Diffusers conversions exist.",
+     "weak_at": "Official hardware guidance is above 16 GB; glitchy frames were reported by early testers; 4.0 supersedes both.",
+     "people_say": "A blog tester called 2.0 pretty good for an open model with some glitched frames; the Hacker News launch posts had little discussion.",
+     "links": {
+      "hf": "https://huggingface.co/Skywork/Matrix-Game-3.0",
+      "repo": "https://github.com/SkyworkAI/Matrix-Game"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44881740",
+      "https://news.ycombinator.com/item?id=47760372"
+     ]
+    },
+    {
+     "name": "LingBot-World V2 (1.3B causal-fast)",
+     "org": "Robbyant (Ant Group)",
+     "kind": "neural-model",
+     "params": "1.3B (also 14B variants)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial); the first LingBot-World release was Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "An interactive world model from image, text and actions with a distilled causal-fast variant. The 1.3B version is the small one; a community NVFP4 build of the 14B model exists for Blackwell cards.",
+     "good_at": "Long-horizon consistency and action-conditioned world generation from the maker's description.",
+     "weak_at": "Non-commercial licence for V2; the 14B variants do not fit 16 GB comfortably.",
+     "people_say": "A Show HN post reports a community-optimised 1.3B build at 16 fps on one RTX 5090 at 832x464 using FP16 decoding and SageAttention; a commenter asked what the advantage is over a simple Unreal scene.",
+     "links": {
+      "hf": "https://huggingface.co/robbyant/lingbot-world-v2-14b-causal-fast-diffusers",
+      "repo": "https://github.com/Robbyant/lingbot-world-v2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49758853"
+     ]
+    },
+    {
+     "name": "lucidml GTA world model (Summaryformer)",
+     "org": "lucidml (individual developer)",
+     "kind": "neural-model",
+     "params": "0.63B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A from-scratch autoregressive world model trained on an 800-hour GTA V dataset that keeps recent frames whole and older frames as summary tokens; weights and a streaming server are included, no training code.",
+     "good_at": "Small enough for consumer GPUs with a novel memory design.",
+     "weak_at": "One game and no training code; very new.",
+     "people_say": "No forum thread found; the author describes testing ideas on consumer hardware.",
+     "links": {
+      "hf": "https://huggingface.co/lucidml/gta"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DIAMOND",
+     "org": "Eloi Alonso et al. (University of Geneva, Edinburgh)",
+     "kind": "neural-model",
+     "params": "small diffusion U-Net (hundreds of millions for CS:GO)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "A diffusion world model for RL: agents train inside it on Atari, and a CS:GO branch lets you play the generated Counter-Strike map with a keyboard; the code notes the fast config runs best on CUDA and also works on CPU at lower fps.",
+     "good_at": "A readable open codebase for diffusion world models plus Atari agent training in imagination.",
+     "weak_at": "Short consistency windows, low resolution, game-specific.",
+     "people_say": "Hacker News discussion of the Doom GameNGen paper (the model DIAMOND's CS:GO branch descends from in spirit) debated whether the model memorises 1B frames of footage versus truly generalises.",
+     "links": {
+      "repo": "https://github.com/eloialonso/diamond",
+      "hf": "https://huggingface.co/eloialonso/diamond",
+      "paper": "https://arxiv.org/pdf/2405.12399"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41375548"
+     ]
+    },
+    {
+     "name": "Oasis 500M (Open-Oasis)",
+     "org": "Etched and Decart",
+     "kind": "neural-model",
+     "params": "0.5B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (gated on Hugging Face: request access)",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "A Minecraft-playing transformer-diffusion world model released as 500M weights; the first widely noticed interactive playable world model.",
+     "good_at": "Historical reference and small enough for a gaming GPU.",
+     "weak_at": "Poor object permanence and drift; superseded by 2026 models.",
+     "people_say": "Hacker News users playing the demo said grass near the camera spawned walls, they could never reach anything they walked toward, and turning around 360 degrees showed no memory.",
+     "links": {
+      "hf": "https://huggingface.co/Etched/oasis-500m"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42041611"
+     ]
+    },
+    {
+     "name": "Self-Forcing",
+     "org": "Xun Huang et al. (gdhe17 on Hugging Face)",
+     "kind": "neural-model",
+     "params": "1.3B (Wan2.1-T2V-1.3B)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "A training method and checkpoints for autoregressive streaming video diffusion at real-time rates on one GPU. It is a video generator, not action-conditioned, but is a base for several world models; FP8, NVFP4 and GGUF community builds exist.",
+     "good_at": "Streaming video at interactive latency on consumer GPUs.",
+     "weak_at": "No built-in keyboard control.",
+     "people_say": "Reported to degrade video quality noticeably. Suited only to very simple scenes, such as a character smiling and then turning around.",
+     "links": {
+      "hf": "https://huggingface.co/gdhe17/Self-Forcing"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44384024"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Yume 1.5 (5B)",
+     "org": "Yume team (stdstu123 on Hugging Face)",
+     "kind": "neural-model",
+     "params": "5.2B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "An image-to-world and text-to-world model with camera-keyboard control at 720p based on a 5B Wan-style transformer; MLX 4-bit builds for Apple Silicon exist.",
+     "good_at": "Keyboard-controlled exploration from a single image.",
+     "weak_at": "Not real-time on small GPUs; no long memory.",
+     "people_say": "A few hundred downloads for the MLX conversions suggest early Mac tinkering; no forum threads read.",
+     "links": {
+      "hf": "https://huggingface.co/stdstu123/Yume-5B-720P"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "WHAM (Muse) 200M and 1.6B",
+     "org": "Microsoft Research",
+     "kind": "neural-model",
+     "params": "0.2B and 1.6B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Microsoft Research licence (non-commercial research only)",
+     "released": "2025-02",
+     "status": "stale",
+     "does": "A world and human action model trained on Ninja Theory's game Bleeding Edge that predicts visuals and controller actions; weights for 200M and 1.6B are released with sample data.",
+     "good_at": "Small weights from a named academic effort with a published paper.",
+     "weak_at": "Research-only licence and tied to a single game.",
+     "people_say": "No forum thread was read; the Hub card is the reference.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/wham",
+      "paper": "https://www.nature.com/articles/s41586-025-08600-3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Cosmos Predict 2.5 (2B)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA Open Model License (gated: request access)",
+     "released": "2025-07",
+     "status": "active",
+     "does": "A world foundation model that produces text-to-video, image-to-video and video-to-video for physical-AI uses, with post-trained derivatives for driving and robot manipulation (for example omni-dreams and the seoul-world-model).",
+     "good_at": "The base for many robotics and driving world models.",
+     "weak_at": "Video memory needs depend on resolution and length; gated access.",
+     "people_say": "Heavily downloaded as a base model; derivatives (naver-ai/seoul-world-model is CC-BY-NC-4.0) carry their own licences.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Cosmos-Predict2.5-2B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "V-JEPA 2",
+     "org": "Meta FAIR",
+     "kind": "neural-model",
+     "params": "0.33B (ViT-L) to 1.0B (ViT-g)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT (ViT-L); Apache-2.0 (ViT-g)",
+     "released": "2025-04",
+     "status": "active",
+     "does": "A self-supervised video encoder that predicts latent future states; an action-conditioned variant is used for planning with robot arms rather than pixels.",
+     "good_at": "Understanding and predicting video in latent space cheaply; useful as a frozen vision backbone.",
+     "weak_at": "Does not generate pixels; planning demos are limited.",
+     "people_say": "Discussion centers on its planning results: the action-conditioned V-JEPA 2-AC, post-trained on robot data, is cited for planning and robot manipulation in new environments. It is also described as likely having some basic spatial modelling, unlike text-only LLMs.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/vjepa2-vitl-fpc64-256"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46954162",
+      "https://news.ycombinator.com/item?id=49768425"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TD-MPC2",
+     "org": "Nicklas Hansen et al.",
+     "kind": "neural-model",
+     "params": "1M-317M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-10",
+     "status": "maintained",
+     "does": "A model-based RL method: it learns a latent world model and plans with model-predictive control; released with 104 continuous-control tasks and checkpoints up to 317M.",
+     "good_at": "Continuous control with a single hyperparameter set; 8 GB GPUs are enough for single-task online RL.",
+     "weak_at": "Control tasks rather than pixel-rich games; old MuJoCo dependencies.",
+     "people_say": "Recommended over JEPA-style models for better task performance, since it learns to predict task reward, though one view is that it trades general representations for task specificity. Users have hit a log-prob mismatch against torchrl and SAC, and a TensorDict error when running evaluate.py on a downloaded checkpoint.",
+     "links": {
+      "repo": "https://github.com/nicklashansen/tdmpc2",
+      "hf": "https://huggingface.co/nicklashansen/tdmpc2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50492210",
+      "https://news.ycombinator.com/item?id=50495939",
+      "https://github.com/nicklashansen/tdmpc2/issues/44",
+      "https://github.com/nicklashansen/tdmpc2/issues/52"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Hunyuan-GameCraft-1.0",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "unknown (video diffusion; large)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Tencent community licence (check; Hub shows no tag)",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "An action-conditioned game-video generator built on HunyuanVideo that makes high-dynamic interactive clips. Probably too heavy for 16 GB without heavy offloading.",
+     "good_at": "Strong visual quality in demos.",
+     "weak_at": "Heavy video backbone; likely over 16 GB unless aggressively offloaded.",
+     "people_say": "292 likes and several community Spaces; many users report it is demo-oriented (Hub stats only).",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hunyuan-GameCraft-1.0",
+      "paper": "https://arxiv.org/abs/2506.17201"
+     },
+     "community_links": []
+    },
+    {
+     "name": "comma worldmodel-4B",
+     "org": "comma.ai",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A driving world model trained on comma5k, from the open-source driver-assist company, for simulating driving scenes.",
+     "good_at": "MIT licence and open data from real driving.",
+     "weak_at": "Driving only.",
+     "people_say": "About 5 Hub likes; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/commaai/worldmodel-4B"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Overworld Waypoint and Biome releases",
+    "Skywork Matrix-Game repository",
+    "Robbyant LingBot-World",
+    "NVIDIA Cosmos",
+    "Hugging Face models tagged world-model",
+    "r/LocalLLaMA and r/StableDiffusion for interactive video quantizations",
+    "arXiv cs.CV 'interactive video generation'"
+   ],
+   "gap": "Only a few interactive world models run at usable frame rates in 16 GB (Waypoint 360p, Matrix-Game 4.0 on 50-series cards, tiny game-specific ones); none keeps long-term object permanence, and Genie 3 remains closed. Quantized 16 GB builds of the larger 5B-14B models would close the gap."
+  },
+  {
+   "name": "Board photo to position (FEN)",
+   "does": "Looks at a photograph or screenshot of a chessboard and outputs the position as FEN notation that an engine can analyse.",
+   "uses": [
+    "Analysing an over-the-board game with Stockfish",
+    "Digitising chess book diagrams and puzzles",
+    "Camera-based play against a bot",
+    "Recording games from video to PGN"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The problem has moved from hand-built pipelines (find the board corners with OpenCV, cut the image into 64 squares, classify each) to single small networks that read the whole board, with open weights now small enough for a phone. ChessQueries (ChessQ) has models from 12M to 304M parameters, claims integration into Lichess and downstream apps such as ChessCam and CameraChess, and publishes a new real-photo dataset; ChessCam is a MobileNetV4 model that runs in about 100 ms on a phone CPU. Both are under a PolyForm Noncommercial licence, so commercial use needs permission. Older MIT projects remain useful for screenshots and synthetic rendered boards: chesscog (CNN pipeline, trained on synthetic renders), Chess_diagram_to_FEN (chess, xiangqi and shogi diagrams) and tensorflow_chessbot. Community YOLO piece detectors on the Hub vary in licence, with several under AGPL-3.0 through Ultralytics. A 2019 Hacker News thread on chessvision.ai shows the long-standing view that electronic boards are more reliable than vision for tournaments, and a student reported chess piece recognition is hard because of generalisation across sets and lighting.",
+   "entries": [
+    {
+     "name": "ChessQueries (ChessQ V6 Nano / Lite / ViT-L)",
+     "org": "Joel Seytre",
+     "kind": "neural-model",
+     "params": "12M (Nano), 32M (Lite), 304M (ViT-L)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser",
+      "apple"
+     ],
+     "licence": "PolyForm Noncommercial 1.0.0 (non-commercial)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A ViT encoder with 64 learned per-square queries that decode each square's class in one pass. The Nano model takes a tight board crop and is a 23.6 MB checkpoint with an ONNX route for browsers; Lite adds viewing-direction prediction.",
+     "good_at": "The best open general-purpose photo-to-FEN option: cropped real photos, screenshots, and it comes with the SLCC dataset and a portable inference guide.",
+     "weak_at": "Non-commercial licence; the Nano model expects cropped board frames; the hosted site uses a model further trained on proprietary data.",
+     "people_say": "Praised as a board recognizer capable enough to run locally, which made a camera-based continuous-play project much easier; one builder added a small CRF postprocessor on top of the Lite model. Suggested next steps include a larger training dataset and a board-editor integration on Lichess.",
+     "links": {
+      "hf": "https://huggingface.co/joelseytre/chessq-lite",
+      "repo": "https://github.com/JSeytre/chessqueries",
+      "paper": "https://arxiv.org/abs/2608.30762",
+      "home": "https://chessq.org"
+     },
+     "community_links": [
+      "https://github.com/JSeytre/chessqueries/issues/2",
+      "https://github.com/JSeytre/chessqueries/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ChessCam",
+     "org": "Pbatch",
+     "kind": "neural-model",
+     "params": "MobileNetV4 Conv-M (about 12M)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone",
+      "cpu",
+      "browser"
+     ],
+     "licence": "PolyForm Noncommercial 1.0.0 (non-commercial)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A MobileNetV4-M model at 320x320 distributed as 24 MB LiteRT FP16 and 47 MB safetensors, used by the ChessCam site to turn chess video into PGN; the card says inference takes about 100 ms on a phone CPU.",
+     "good_at": "Mobile and video tracking with tiny weights.",
+     "weak_at": "Non-commercial licence; model works best with the app's board detection.",
+     "people_say": "A pull request fixing a TypeError in the piece-to-square mapping code of the ChessCam site says the change was AI-generated and needs careful review.",
+     "links": {
+      "hf": "https://huggingface.co/PBatch23888/chessq-chesscam",
+      "repo": "https://github.com/Pbatch/ChessCam",
+      "home": "https://www.chesscam.net/"
+     },
+     "community_links": [
+      "https://github.com/Pbatch/ChessCam/pull/144"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "chesscog",
+     "org": "Georg Wolflein",
+     "kind": "neural-model",
+     "params": "small CNNs",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "stale",
+     "does": "A three-stage pipeline: locate the board corners, classify each square as occupied or not, then classify pieces; trained on about 5,000 synthetic 3D-rendered positions.",
+     "good_at": "A clear reference pipeline you can retrain with the published dataset.",
+     "weak_at": "Struggles on piece sets and lighting unlike the synthetic training renders; superseded by single-model approaches.",
+     "people_say": "The ChessQ paper and README still evaluate against ChessCog; the HN thread on a similar tool shows a student finding generalisation across sets the main obstacle.",
+     "links": {
+      "repo": "https://github.com/georg-wolflein/chesscog"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=19563768"
+     ]
+    },
+    {
+     "name": "Chess_diagram_to_FEN",
+     "org": "Jost Triller (tsoj)",
+     "kind": "neural-model",
+     "params": "small CNN",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Extracts FEN from images of chess, xiangqi or shogi diagrams (screenshots, book scans) by detecting the board and classifying each square tile; installable with a CPU-only extra and importable as a Python function.",
+     "good_at": "2D diagrams and several board games with an MIT licence.",
+     "weak_at": "Aimed at diagrams rather than angled photos of 3D boards.",
+     "people_say": "A contributed pull request adds batch and sharded batch runners plus a dense 512x512 model path, aimed at speeding up diagram-to-FEN conversion for non-interactive processing.",
+     "links": {
+      "repo": "https://github.com/tsoj/Chess_diagram_to_FEN"
+     },
+     "community_links": [
+      "https://github.com/tsoj/Chess_diagram_to_FEN/pull/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LiveChess2FEN",
+     "org": "David Mallasen",
+     "kind": "neural-model",
+     "params": "small CNN (several variants)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2020",
+     "status": "stale",
+     "does": "A framework that digitises a live game from camera frames: LAPS board detection, then CNN piece classification, with a documented runtime-versus-accuracy trade-off for embedded boards.",
+     "good_at": "Fast piece classifiers chosen for small embedded computers.",
+     "weak_at": "Dated and AGPL-3.0 copyleft.",
+     "people_say": "No forum threads read.",
+     "links": {
+      "repo": "https://github.com/davidmallasen/LiveChess2FEN"
+     },
+     "community_links": []
+    },
+    {
+     "name": "tensorflow_chessbot",
+     "org": "Sameer Ansari (Elucidation)",
+     "kind": "neural-model",
+     "params": "tiny TensorFlow CNN",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2016",
+     "status": "superseded",
+     "does": "An early Reddit chess bot that predicted FEN from screenshots of 2D digital boards.",
+     "good_at": "Historical reference for screenshot-only recognition.",
+     "weak_at": "Cannot read real photos and uses old TensorFlow.",
+     "people_say": "No recent discussion.",
+     "links": {
+      "repo": "https://github.com/Elucidation/tensorflow_chessbot"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Community YOLO chess-piece detectors",
+     "org": "community (yamero999, NAKSTStudio, dopaul and others)",
+     "kind": "neural-model",
+     "params": "YOLO11n to YOLOv8m (about 3M-26M)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "mixed: Apache-2.0 (yamero999 YOLO11n), AGPL-3.0 (NAKSTStudio YOLOv8m, surawut YOLO11), unstated on dopaul models",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Object-detection models that find and label pieces on a board, with ONNX or TFLite exports; you convert boxes to squares and then to FEN yourself.",
+     "good_at": "Fast to fine-tune on your own pieces; weights run on phones and edge devices.",
+     "weak_at": "They only output boxes, so a separate board-localisation step is needed; AGPL licences on Ultralytics-based repos can be a trap.",
+     "people_say": "Download counts are in the hundreds to low thousands; no forum threads read.",
+     "links": {
+      "hf": "https://huggingface.co/yamero999/chess-piece-detection-yolo11n"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Classic computer-vision board localisation (OpenCV homography, Hough lines and LAPS)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "Apache-2.0 (OpenCV)",
+     "released": "2010",
+     "status": "maintained",
+     "does": "Non-neural board detection: find the grid with Hough lines or a corner-detection algorithm (LAPS in LiveChess2FEN), apply a perspective transform, then cut 64 squares for a classifier.",
+     "good_at": "Fast, explainable board rectification with no training data.",
+     "weak_at": "Breaks on clutter, glare or partially hidden boards, which is why neural board localisation has overtaken it.",
+     "people_say": "A student in the chessvision.ai Hacker News thread said generalising across piece sets and lighting was the hard part, and others suggested tracking board state between moves to cut errors.",
+     "links": {
+      "repo": "https://github.com/davidmallasen/LiveChess2FEN"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=19563768"
+     ]
+    }
+   ],
+   "watch": [
+    "lichess.org blog and open-source repositories",
+    "JSeytre/chessqueries and Pbatch/ChessCam",
+    "ChessReD and SLCC datasets named in the ChessQ README",
+    "r/chess and r/ComputerVision",
+    "Hugging Face search for 'chess' with the image-to-fen tag"
+   ],
+   "gap": "No permissively licensed (MIT or Apache) single-model photo-to-FEN checkpoint matches ChessQ and ChessCam, which are non-commercial; reading handwritten scoresheets and non-standard piece sets remains weak."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Robot locomotion and whole-body control policies",
+   "family": "Robotics, games & simulation",
+   "why": "RL-trained ONNX policies for legged and humanoid robots are a distinct small-model class that runs on microcontrollers or Jetson and has real downloads, separate from manipulation VLAs.",
+   "examples": [
+    "pollen-robotics/microduck-policies (Apache-2.0, ONNX)",
+    "nvidia/GEAR-SONIC (humanoid controller for Unitree G1, ONNX)",
+    "nvidia/MotionBricks"
+   ]
+  },
+  {
+   "name": "Embodied reasoning and robot-planning VLMs",
+   "family": "Robotics, games & simulation",
+   "why": "Models that plan, ground objects and reason spatially for robots without outputting motor actions are a different slot from action policies.",
+   "examples": [
+    "Alibaba-DAMO-Academy/RynnBrain1.1-2B",
+    "BAAI/RoboBrain2.0-7B",
+    "InternRobotics/VLAC (reward model)"
+   ]
+  },
+  {
+   "name": "Autonomous-driving VLA and driving world models",
+   "family": "Robotics, games & simulation",
+   "why": "A large cluster of open driving models appeared (NVIDIA Alpamayo, Kandinsky-WM-1.5-AV, Cosmos derivatives) that does not fit any current category.",
+   "examples": [
+    "nvidia/Alpamayo2-Edge (2.7B, OpenMDW-1.1)",
+    "nvidia/Alpamayo-R1-10B",
+    "kandinskylab/Kandinsky-WM-1.5-AV",
+    "nvidia/omni-dreams-models"
+   ]
+  },
+  {
+   "name": "Robot simulators and sim-to-real tooling",
+   "family": "Robotics, games & simulation",
+   "why": "MuJoCo, Isaac Lab, Genesis, ManiSkill and LeRobot sim environments are the free training grounds for the policies catalogued here and run on laptops.",
+   "examples": [
+    "MuJoCo",
+    "Isaac Lab",
+    "ManiSkill",
+    "LeRobot sim environments"
+   ]
+  },
+  {
+   "name": "Classical robot motion planning and control",
+   "family": "Robotics, games & simulation",
+   "why": "Non-learned planners and solvers (OMPL, MoveIt 2, Pinocchio, model-predictive control) are the dominant production tools and fit the catalogue's traditional-methods rule.",
+   "examples": [
+    "MoveIt 2",
+    "OMPL",
+    "Pinocchio"
+   ]
+  },
+  {
+   "name": "Chess and board-game engines",
+   "family": "Robotics, games & simulation",
+   "why": "Stockfish, Lc0, KataGo, Maia and tiny chess LMs are a mature small-model class that deserves its own category beside learned game agents.",
+   "examples": [
+    "Stockfish",
+    "Lc0",
+    "KataGo",
+    "Maia-2",
+    "LFM2.5-230M-Chess"
+   ]
+  },
+  {
+   "name": "Reinforcement-learning libraries and environments",
+   "family": "Robotics, games & simulation",
+   "why": "Stable-Baselines3, CleanRL, PufferLib, Gymnasium, OpenSpiel and Pgx are the standard tools for training small agents and are libraries rather than models.",
+   "examples": [
+    "Stable-Baselines3",
+    "CleanRL",
+    "PufferLib",
+    "OpenSpiel",
+    "Pgx"
+   ]
+  },
+  {
+   "name": "Game-engine LLM plugins",
+   "family": "Robotics, games & simulation",
+   "why": "NobodyWho, LLMUnity and godot-llm run GGUF models inside engines and are the practical delivery path for NPC fine-tunes.",
+   "examples": [
+    "NobodyWho",
+    "LLMUnity",
+    "godot-llm"
+   ]
+  },
+  {
+   "name": "Game audio and voice for NPCs",
+   "family": "Robotics, games & simulation",
+   "why": "NPC pipelines like Mantella chain speech-to-text, an LLM and text-to-speech; the voice side (Moonshine, Whisper, Piper-style TTS) matters for games.",
+   "examples": [
+    "Moonshine",
+    "Whisper",
+    "xVASynth"
+   ]
+  },
+  {
+   "name": "Drone and aerial vision-language models",
+   "family": "Robotics, games & simulation",
+   "why": "Edge VLMs for UAV scene understanding are a distinct niche.",
+   "examples": [
+    "MirilAI/Miril-Drone-2B-1 (Apache-2.0, Gemma-4-E2B base)"
+   ]
+  },
+  {
+   "name": "Visual representation encoders for robotics",
+   "family": "Robotics, games & simulation",
+   "why": "Frozen small encoders (R3M, VC-1, dobb-e, DINOv2) are the standard backbone of imitation learning.",
+   "examples": [
+    "notmahi/dobb-e",
+    "R3M",
+    "VC-1"
+   ]
+  },
+  {
+   "name": "Chess language models",
+   "family": "Robotics, games & simulation",
+   "why": "A cluster of tiny chess transformers and Mamba models on the Hub (chessformer, chess-llama, chessmamba, chess-bot-3000-250m) forms its own subculture.",
+   "examples": [
+    "nsarrazin/chessformer",
+    "lazy-guy12/chess-llama",
+    "TobiasLogic/chessmamba",
+    "daavidhauser/chess-bot-3000-250m"
+   ]
+  }
+ ]
+}

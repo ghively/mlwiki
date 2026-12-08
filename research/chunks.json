@@ -1,0 +1,572 @@
+[
+ {
+  "slug": "speech-audio-1",
+  "family": "Speech & audio",
+  "categories": [
+   "Speech-to-text (offline transcription)",
+   "Streaming speech-to-text",
+   "Rich transcription (emotion, events, dialects)",
+   "Constrained-phrase speech recognition",
+   "Text-to-speech",
+   "Voice cloning and expressive speech",
+   "Voice activity detection",
+   "End-of-turn (turn-taking) detection",
+   "Backchannel and tone detection",
+   "Wake word detection"
+  ]
+ },
+ {
+  "slug": "speech-audio-2",
+  "family": "Speech & audio",
+  "categories": [
+   "Speaker verification (voiceprint)",
+   "Speaker diarization (who spoke when)",
+   "Joint transcription + diarization",
+   "Speech enhancement, isolation and echo cancellation",
+   "Audio super-resolution (bandwidth extension)",
+   "Sound-event tagging",
+   "Bioacoustics (birds, bats, wildlife)",
+   "Music stem separation",
+   "Audio-to-MIDI transcription",
+   "Forced alignment"
+  ]
+ },
+ {
+  "slug": "speech-audio-3",
+  "family": "Speech & audio",
+  "categories": [
+   "Small audio LLMs and speech-to-speech",
+   "Audio question (\"decision\") models",
+   "Speaker traits (age, gender, emotion from voice)",
+   "Audio quality / aesthetics scoring",
+   "Voice and singing conversion",
+   "Singing voice synthesis",
+   "Audio deepfake and AI-music detection",
+   "Audio watermarking"
+  ]
+ },
+ {
+  "slug": "vision-1",
+  "family": "Vision",
+  "categories": [
+   "Small vision-language models (image chat)",
+   "Image captioning",
+   "Visual question answering (classic)",
+   "Image classification",
+   "Zero-shot image classification and image search (CLIP)",
+   "Object detection",
+   "Open-vocabulary detection",
+   "Promptable segmentation (cut out by click or text)"
+  ]
+ },
+ {
+  "slug": "vision-2",
+  "family": "Vision",
+  "categories": [
+   "Semantic and panoptic segmentation",
+   "Background removal and matting",
+   "Video matting",
+   "Relative depth estimation",
+   "Metric depth estimation",
+   "Single-image camera calibration",
+   "Multi-view 3D reconstruction",
+   "Room layout estimation"
+  ]
+ },
+ {
+  "slug": "vision-3",
+  "family": "Vision",
+  "categories": [
+   "Keypoint and pose estimation",
+   "Feature matching",
+   "Image feature backbones",
+   "Face recognition and clustering",
+   "Licence plate recognition",
+   "Person re-identification and tracking",
+   "Image tagging (multi-label)",
+   "Aesthetic scoring and photo culling"
+  ]
+ },
+ {
+  "slug": "vision-4",
+  "family": "Vision",
+  "categories": [
+   "NSFW image detection",
+   "Image upscaling (super-resolution)",
+   "Face restoration",
+   "Video understanding (action recognition)",
+   "Video question answering (small video LLMs)",
+   "Screen and GUI parsing",
+   "Image-to-3D (single object)"
+  ]
+ },
+ {
+  "slug": "documents-text-1",
+  "family": "Documents & text",
+  "categories": [
+   "Document OCR and parsing (small VLMs)",
+   "CPU-only OCR",
+   "Layout and table structure detection",
+   "Handwriting recognition",
+   "Math formula OCR",
+   "Document question answering (legacy)",
+   "Receipt and invoice extraction to JSON",
+   "Named-entity and relation extraction"
+  ]
+ },
+ {
+  "slug": "documents-text-2",
+  "family": "Documents & text",
+  "categories": [
+   "PII detection and scrubbing",
+   "Zero-shot and few-shot text classification",
+   "Sentiment and emotion classification",
+   "Phishing and spam email classification",
+   "Machine translation",
+   "Language identification",
+   "Spelling and grammar checking",
+   "Punctuation restoration"
+  ]
+ },
+ {
+  "slug": "documents-text-3",
+  "family": "Documents & text",
+  "categories": [
+   "Summarization",
+   "Text simplification and generation-from-tables",
+   "Table question answering (legacy)",
+   "Extractive question answering (legacy)",
+   "Multiple-choice and fill-mask (BERT-era tasks)",
+   "HTML to Markdown conversion",
+   "Semantic chunking for search",
+   "Prompt compression and context pruning"
+  ]
+ },
+ {
+  "slug": "documents-text-4",
+  "family": "Documents & text",
+  "categories": [
+   "Keyword and keyphrase extraction",
+   "Claim extraction",
+   "Text-to-SQL",
+   "Query rewriting",
+   "AI-text (\"slop\") detection",
+   "Toxicity and profanity detection",
+   "Swipe-keyboard decoding",
+   "Tiny title generation"
+  ]
+ },
+ {
+  "slug": "retrieval-embeddings-1",
+  "family": "Retrieval & embeddings",
+  "categories": [
+   "Text embeddings",
+   "Multimodal embeddings (text + image + audio)",
+   "Static (lookup-table) embeddings",
+   "Code embeddings and code search",
+   "Rerankers",
+   "Late-interaction retrieval (ColBERT)"
+  ]
+ },
+ {
+  "slug": "retrieval-embeddings-2",
+  "family": "Retrieval & embeddings",
+  "categories": [
+   "Sparse retrieval encoders",
+   "Visual document retrieval",
+   "Music and audio embeddings / similarity",
+   "Command-line embeddings",
+   "Graph ML and graph foundation models",
+   "3D point-cloud encoders"
+  ]
+ },
+ {
+  "slug": "agents-safety-1",
+  "family": "Agents & safety",
+  "categories": [
+   "Prompt-injection detection",
+   "Safety and content-moderation guards",
+   "Hallucination and grounding checks",
+   "Model routers",
+   "Decision / pick-one-of-N encoders",
+   "Tool / function calling small LLMs"
+  ]
+ },
+ {
+  "slug": "agents-safety-2",
+  "family": "Agents & safety",
+  "categories": [
+   "Judges and reward models",
+   "Speculative-decoding drafters",
+   "Memory extraction and query expansion",
+   "Shell-command risk classification",
+   "Agent defence frameworks"
+  ]
+ },
+ {
+  "slug": "generation-image-3d-animation-1",
+  "family": "Generation: image, 3D & animation",
+  "categories": [
+   "Text-to-image (general)",
+   "Tiny / trainable text-to-image",
+   "Unconditional / class-conditional image generation",
+   "Image editing and inpainting",
+   "Fast preview decoders",
+   "PBR texture and material generation",
+   "Seamless texture tiling",
+   "Scene texturing / projection"
+  ]
+ },
+ {
+  "slug": "generation-image-3d-animation-2",
+  "family": "Generation: image, 3D & animation",
+  "categories": [
+   "Pixel art and sprites",
+   "Sprite animation",
+   "Text-to-3D",
+   "Image-to-Gaussian splat",
+   "Part-aware and artist-style meshes",
+   "Voxel and brick models",
+   "Printable (watertight) 3D generation",
+   "Automatic rigging"
+  ]
+ },
+ {
+  "slug": "generation-image-3d-animation-3",
+  "family": "Generation: image, 3D & animation",
+  "categories": [
+   "Text-to-motion (3D character animation)",
+   "2D puppet rigging (Live2D-style)",
+   "2D in-betweening (cartoon frame interpolation)",
+   "Image to vector (SVG)",
+   "Font generation",
+   "Identity-preserving portraits",
+   "Portrait animation"
+  ]
+ },
+ {
+  "slug": "generation-video-music-sound-1",
+  "family": "Generation: video, music & sound",
+  "categories": [
+   "Text-to-video",
+   "Image-to-video",
+   "Stylised / distilled fast animation",
+   "Real-time / streaming video generation",
+   "Joint video + audio generation",
+   "Video-to-video and video upscaling",
+   "Frame interpolation",
+   "Lip-sync",
+   "Talking-head video",
+   "2D-to-stereo 3D video"
+  ]
+ },
+ {
+  "slug": "generation-video-music-sound-2",
+  "family": "Generation: video, music & sound",
+  "categories": [
+   "Song generation (with vocals)",
+   "Instrumental music generation",
+   "Loops and samples",
+   "Live music jamming",
+   "Sound effects generation",
+   "Video-to-audio (foley)",
+   "Text-to-MIDI and symbolic music",
+   "Drum pattern generation",
+   "Neural audio codecs and vocoders"
+  ]
+ },
+ {
+  "slug": "security-ops-1",
+  "family": "Security & ops",
+  "categories": [
+   "Log template mining",
+   "Log anomaly detection",
+   "Metric anomaly detection",
+   "Network intrusion detection (signatures and ML)",
+   "IoT device fingerprinting",
+   "DGA and malicious-domain detection",
+   "Phishing URL detection",
+   "File type identification",
+   "Malware classification"
+  ]
+ },
+ {
+  "slug": "security-ops-2",
+  "family": "Security & ops",
+  "categories": [
+   "Secret detection in code and logs",
+   "Chat spam detection",
+   "Mail spam filtering (in-server)",
+   "Bot and scraper defence",
+   "CVE severity and exploit prediction",
+   "SOC alert triage",
+   "Image and video deepfake detection",
+   "Face liveness / anti-spoofing",
+   "Config drift detection"
+  ]
+ },
+ {
+  "slug": "time-series-tabular-classic-ml-1",
+  "family": "Time series, tabular & classic ML",
+  "categories": [
+   "Classic statistical forecasting (ARIMA, ETS, Theta)",
+   "Time-series foundation models (zero-shot forecasting)",
+   "Time-series anomaly, imputation and classification",
+   "Financial candlestick models",
+   "Gradient-boosted trees for tables",
+   "Tabular foundation models",
+   "AutoML",
+   "Classic anomaly detection (isolation forest, LOF)",
+   "Clustering and dimensionality reduction",
+   "Home statistical sensors (Bayesian, filters)"
+  ]
+ },
+ {
+  "slug": "time-series-tabular-classic-ml-2",
+  "family": "Time series, tabular & classic ML",
+  "categories": [
+   "Kalman filters and state estimation",
+   "Recommender systems",
+   "Classic keyword search ranking (BM25)",
+   "Classic NLP pipelines",
+   "Topic modelling",
+   "Reinforcement learning (agents that learn by trial and error)",
+   "Evolutionary and black-box optimisation",
+   "Constraint, SAT and optimisation solvers",
+   "Rule engines and expert systems"
+  ]
+ },
+ {
+  "slug": "classic-cv-audio-signal-search-engines-p-1",
+  "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+  "categories": [
+   "Classic feature detection and image processing (OpenCV)",
+   "Photogrammetry (photos to 3D)",
+   "SLAM (live mapping and localisation)",
+   "Motion and background-subtraction detection",
+   "Audio fingerprinting",
+   "Media segment markers (intros, credits, ads)"
+  ]
+ },
+ {
+  "slug": "classic-cv-audio-signal-search-engines-p-2",
+  "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+  "categories": [
+   "Classic speech recognition (Kaldi-era)",
+   "Game-tree search engines (chess, Go)",
+   "Human-like game engines",
+   "Puzzle solvers",
+   "Pathfinding and classic game AI"
+  ]
+ },
+ {
+  "slug": "geospatial-earth-observation-1",
+  "family": "Geospatial & earth observation",
+  "categories": [
+   "Earth-observation foundation models",
+   "Aerial building and feature segmentation",
+   "Tree crowns and aerial wildlife counting",
+   "ML weather prediction",
+   "Solar PV and home-energy forecasting",
+   "Appliance disaggregation (NILM)",
+   "Geocoding and routing (non-ML infrastructure)"
+  ]
+ },
+ {
+  "slug": "science-bio-medical-1",
+  "family": "Science, bio & medical",
+  "categories": [
+   "Protein language models",
+   "Molecular property prediction",
+   "Medical imaging zero-shot",
+   "Biosignals: sleep, ECG, PPG",
+   "Species identification (photos, all taxa)",
+   "Fungi identification",
+   "Camera-trap wildlife detection",
+   "Bird photo classification",
+   "Galaxy morphology",
+   "Mineral and rock identification"
+  ]
+ },
+ {
+  "slug": "robotics-games-simulation-1",
+  "family": "Robotics, games & simulation",
+  "categories": [
+   "Robot vision-language-action policies",
+   "Game-playing and NPC agents",
+   "NPC dialogue fine-tunes",
+   "Level and content generation",
+   "World models and interactive video",
+   "Board photo to position (FEN)"
+  ]
+ },
+ {
+  "slug": "tiny-tinyml-on-device-1",
+  "family": "Tiny, TinyML & on-device",
+  "categories": [
+   "Tiny language models (100–600M)",
+   "Pico story models (<10M)",
+   "1-bit / ternary LLMs",
+   "Tiny tool callers",
+   "Intent classification (voice assistants)",
+   "Hash embeddings",
+   "Tiny rerankers",
+   "Tiny jailbreak / guard classifiers",
+   "Keyword spotting on microcontrollers"
+  ]
+ },
+ {
+  "slug": "tiny-tinyml-on-device-2",
+  "family": "Tiny, TinyML & on-device",
+  "categories": [
+   "Open-vocabulary speech recognition on microcontrollers",
+   "Tiny speech recognition (CPU/phone)",
+   "Tiny text-to-speech",
+   "Tiny audio event tagging and denoise",
+   "Person detection / visual wake word",
+   "Tiny object detection (CPU/NPU)",
+   "Face detection on microcontrollers",
+   "Hand gesture recognition",
+   "Tiny image backbones and zero-shot"
+  ]
+ },
+ {
+  "slug": "tiny-tinyml-on-device-3",
+  "family": "Tiny, TinyML & on-device",
+  "categories": [
+   "Human activity recognition (IMU)",
+   "Fall detection",
+   "Radar gesture and presence sensing",
+   "Machine sound anomaly on microcontrollers",
+   "Tiny super-resolution",
+   "On-device translation",
+   "Microcontroller model compilers and quantisers"
+  ]
+ },
+ {
+  "slug": "mid-size-single-job-llms-1",
+  "family": "Mid-size single-job LLMs",
+  "categories": [
+   "Fill-in-the-middle code completion",
+   "Next-edit prediction",
+   "Small coding agents",
+   "Engine-verified language coders",
+   "Blender / bpy and 3D scripting coders",
+   "Commit message and PR review models",
+   "Small math reasoners",
+   "Tiny recursive puzzle solvers",
+   "Theorem proving (Lean 4)"
+  ]
+ },
+ {
+  "slug": "mid-size-single-job-llms-2",
+  "family": "Mid-size single-job LLMs",
+  "categories": [
+   "Creative writing and roleplay",
+   "Long-context specialists",
+   "Medical LLMs",
+   "Finance LLMs",
+   "Chemistry LLMs",
+   "Legal LLMs",
+   "Multilingual small chat",
+   "Diffusion language models",
+   "Abliterated / uncensored builds"
+  ]
+ },
+ {
+  "slug": "long-tail-domains-1",
+  "family": "Long-tail domains",
+  "categories": [
+   "3D-print failure detection",
+   "Text-to-CAD",
+   "Subtitle generation",
+   "Subtitle translation and matching",
+   "Ingredient parsing",
+   "Recipe generation",
+   "Meal photo calorie estimation",
+   "Shelf price-tag and nutrition-label extraction",
+   "Car damage and vehicle diagnostics"
+  ]
+ },
+ {
+  "slug": "long-tail-domains-2",
+  "family": "Long-tail domains",
+  "categories": [
+   "Braille OCR",
+   "Gaze tracking",
+   "Sign language recognition and translation",
+   "Optical music recognition (sheet music to MusicXML)",
+   "Chord recognition",
+   "Guitar tab conversion and transcription",
+   "Ebook to audiobook",
+   "Book and long-document summarisation",
+   "Photo culling (bursts, blinks, best shot)"
+  ]
+ },
+ {
+  "slug": "long-tail-domains-3",
+  "family": "Long-tail domains",
+  "categories": [
+   "Photo quality metrics",
+   "Image denoise and low-light enhancement",
+   "Exercise pose and rep counting",
+   "Pet breed and animal pose",
+   "Kids-safe text filtering",
+   "Legal text models",
+   "Tutoring and question generation"
+  ]
+ },
+ {
+  "slug": "how-people-use-them-app-level-categories-1",
+  "family": "How people use them (app-level categories)",
+  "categories": [
+   "Desktop dictation apps",
+   "OS built-in and SDK speech recognition",
+   "Background task models for chat apps",
+   "Bookmark and note auto-tagging",
+   "Document-management AI (paperless pipelines)",
+   "Classic OCR engines",
+   "NVR / camera AI descriptions",
+   "Model-free speculative decoding (n-gram drafting)"
+  ]
+ },
+ {
+  "slug": "ecosystems-hubs-catalogs-1",
+  "family": "Ecosystems, hubs & catalogs",
+  "categories": [
+   "Hugging Face Hub",
+   "ModelScope",
+   "Kaggle Models",
+   "Civitai",
+   "Ollama library",
+   "LM Studio catalog",
+   "Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)"
+  ]
+ },
+ {
+  "slug": "ecosystems-hubs-catalogs-2",
+  "family": "Ecosystems, hubs & catalogs",
+  "categories": [
+   "MediaPipe task bundles",
+   "Qualcomm AI Hub",
+   "Apple Core ML models and Foundation Models adapters",
+   "NVIDIA NGC (Riva, TAO)",
+   "Intel Geti and OpenVINO Open Model Zoo",
+   "AMD Ryzen AI / Vitis AI",
+   "Espressif ESP-SR / ESP-DL / ESP-WHO"
+  ]
+ },
+ {
+  "slug": "ecosystems-hubs-catalogs-3",
+  "family": "Ecosystems, hubs & catalogs",
+  "categories": [
+   "Edge Impulse",
+   "Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)",
+   "Home Assistant add-ons and HACS",
+   "Few-shot camera-state sensors (Local vision)",
+   "Frigate+ and Roboflow Universe",
+   "Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)",
+   "Picovoice (proprietary voice stack)"
+  ]
+ }
+]

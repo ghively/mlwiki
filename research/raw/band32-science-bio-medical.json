@@ -1,0 +1,222 @@
+{
+ "chunk": "band32-science-bio-medical",
+ "family": "Science, bio & medical",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Clinical and biomedical text NLP, including de-identification",
+   "state_of_play": "The 32 GB class is dominated by 27-32B medical-tuned LLMs: MedGemma 27B and Qwen2.5-32B-based reasoning models. Q4_K_M GGUFs are 16.5-20 GB, so they fit a 32 GB Mac or a 24 GB GPU with moderate context.",
+   "entries": [
+    {
+     "name": "MedGemma 27B text-it (Q4_K_M)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 18,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Health AI Developer Foundations terms (Gemma-derived, gated)",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Medical-tuned Gemma 3 text model for clinical question answering, summarisation and reasoning.",
+     "good_at": "Medical QA and clinical text reasoning; Q4_K_M GGUF is 16.5 GB (unsloth), Q5_K_M 19.3 GB.",
+     "weak_at": "Not a clinical device; gated licence; hallucination risk on dosing and diagnosis.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/google/medgemma-27b-text-it"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Baichuan-M2-32B (Q4_K_M)",
+     "org": "Baichuan",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (check card)",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Qwen2.5-32B-based medical reasoning LLM with patient-simulation RL training.",
+     "good_at": "Medical reasoning and consultation-style dialogue; Q4_K_M 19.9 GB (bartowski).",
+     "weak_at": "Large for 24 GB GPUs with long context; weaker outside medicine.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/baichuan-inc/Baichuan-M2-32B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "II-Medical-32B-Preview (Q4_K_M)",
+     "org": "Intelligent Internet",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (check card)",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Qwen3-32B-based medical reasoning model with long chain of thought.",
+     "good_at": "Medical QA with explicit reasoning traces; Q4_K_M 19.8 GB (mradermacher).",
+     "weak_at": "Preview release; long thinking output inflates context memory.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Intelligent-Internet/II-Medical-32B-Preview"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Baichuan-M3 is 235B, out of the band"
+   ],
+   "gap": "No purpose-built de-identification model exists at 20-30B; small NER models do that job.",
+   "does": "",
+   "uses": [],
+   "maturity": ""
+  },
+  {
+   "name": "Medical imaging zero-shot",
+   "state_of_play": "Medical vision-language models at 27-32B: MedGemma 27B multimodal and Lingshu-32B fit at Q4 with an mmproj file.",
+   "entries": [
+    {
+     "name": "MedGemma 27B multimodal (Q4_K_M + mmproj)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 19,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Health AI Developer Foundations terms (Gemma-derived, gated)",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Gemma 3 27B tuned for medical images (X-ray, derm, ophthalmology, histopathology patches) plus text.",
+     "good_at": "Image-grounded medical Q&A and report drafting; Q4_K_M 16.5 GB plus 0.9 GB mmproj (unsloth).",
+     "weak_at": "Not validated for clinical use; 2D images only; gated licence.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/google/medgemma-27b-it"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lingshu-32B (Q4_K_M + mmproj)",
+     "org": "Alibaba DAMO (lingshu-medical-mllm)",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (check card)",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Qwen2.5-VL-32B-based generalist medical multimodal model.",
+     "good_at": "Medical VQA and report generation across radiology, pathology and more; Q4_K_M 19.9 GB plus 0.7-1.4 GB mmproj.",
+     "weak_at": "Q8 is 34.8 GB so only Q4-Q5 fit; general vision tasks are secondary.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/lingshu-medical-mllm/Lingshu-32B"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": "",
+   "does": "",
+   "uses": [],
+   "maturity": ""
+  },
+  {
+   "name": "Molecular property prediction",
+   "state_of_play": "TxGemma 27B (predict and chat) is the in-band option for therapeutic-property prediction via text prompts.",
+   "entries": [
+    {
+     "name": "TxGemma 27B predict/chat (Q4_K_M)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 18,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Health AI Developer Foundations terms (Gemma-derived, gated)",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Gemma 2 27B fine-tuned on Therapeutics Data Commons tasks: toxicity, ADME, binding, clinical-trial outcomes from SMILES and sequences in text.",
+     "good_at": "Single-model alternative to many property predictors; chat variant explains reasoning; Q4_K_M 16.6 GB (bartowski).",
+     "weak_at": "Slow versus small dedicated GNNs; accuracy varies per task; gated licence.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/google/txgemma-27b-chat"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": "",
+   "does": "",
+   "uses": [],
+   "maturity": ""
+  },
+  {
+   "name": "Single-cell and transcriptomics foundation models",
+   "state_of_play": "C2S-Scale 27B treats cells as ranked gene-name sentences and runs as an ordinary Gemma-2 LLM.",
+   "entries": [
+    {
+     "name": "C2S-Scale Gemma-2 27B (Q4_K_M)",
+     "org": "Yale vanDijk lab and Google",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 18,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "CC-BY-4.0 (check card)",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Gemma-2 27B trained on single-cell data as text for cell-type annotation, perturbation reasoning and cluster captioning.",
+     "good_at": "Natural-language queries over cell sentences; Q4_K_M 16.7 GB (Mungert GGUF).",
+     "weak_at": "Needs cells converted to gene-rank sentences; GGUF repos are community conversions.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/vandijklab/C2S-Scale-Gemma-2-27B"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": "",
+   "does": "",
+   "uses": [],
+   "maturity": ""
+  }
+ ],
+ "new_categories": []
+}

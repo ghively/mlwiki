@@ -1,0 +1,2004 @@
+{
+ "chunk": "new-security-network-and-host",
+ "family": "Security & ops",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Encrypted traffic classification (ET-BERT, NetMamba, FlowPic)",
+   "does": "Identifies the application, service or traffic type inside encrypted flows (VPN, Tor, QUIC, TLS) from packet sizes, timings and a few header bytes, without decrypting anything.",
+   "uses": [
+    "Labelling apps on an encrypted home or campus network for QoS",
+    "Spotting VPN or Tor use",
+    "Triage of unknown encrypted flows before deeper inspection",
+    "Research baselines for traffic foundation models"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The research line runs from hand-built flow statistics with random forests, through image-style inputs (FlowPic) and CNNs (Deep Packet), to self-supervised transformers and state-space models pre-trained on raw packet bytes (ET-BERT, YaTC, netFound, NetMamba and its January 2026 follow-up NetMamba+). Pre-trained checkpoints are small enough for one consumer GPU, but most repos ship only research scripts, pin old PyTorch versions and host weights on Google Drive. Several 2026 papers argue that published accuracy is inflated by shortcuts such as shared source IPs across train and test splits, mismatched preprocessing and sensitivity to model size, so practitioners treat headline numbers with suspicion. For production, rule-based DPI (nDPI) and plain gradient boosting on flow statistics remain the practical baselines, and large labelled datasets are mostly gated behind academic tooling such as CESNET DataZoo and tcbench. There is no drop-in, maintained, packaged classifier for a home network.",
+   "entries": [
+    {
+     "name": "ET-BERT",
+     "org": "linwhitehat (academic, WWW 2022)",
+     "kind": "neural-model",
+     "params": "BERT-base class (count not stated in README)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "BERT-style transformer pre-trained on large unlabelled corpora of encrypted datagram bytes, then fine-tuned per task (app ID, VPN, Tor, TLS service). It is the model most newer papers compare against.",
+     "good_at": "Packet-level fine-tuning for app and service identification once you have labelled pcaps; a well-known, citable baseline.",
+     "weak_at": "Setup is dated (CUDA 11.4, torch 1.1+, apex, SplitCap, tshark); weights are on Google Drive and the README filenames do not match; heavier than flow-statistics methods; generalises poorly if your capture differs from the training data.",
+     "people_say": "The repo is widely forked and cited, with 687 stars. A 2026 paper on encrypted traffic evaluation argues that shared source IPs across splits and mismatched preprocessing inflate reported accuracy, which affects results from this whole model family.",
+     "links": {
+      "repo": "https://github.com/linwhitehat/ET-BERT",
+      "paper": "https://arxiv.org/abs/2202.06335"
+     },
+     "community_links": [
+      "https://arxiv.org/abs/2610.17961"
+     ]
+    },
+    {
+     "name": "NetMamba and NetMamba+",
+     "org": "Tsinghua University (wangtz19)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not stated on the repo or model card",
+     "released": "2024-05",
+     "status": "active",
+     "does": "Masked-autoencoder pre-trained unidirectional Mamba (state-space) model that reads a stride sequence of hierarchical flow information. NetMamba+ (January 2026) adds Flash-Attention blocks, a multimodal representation and a label-distribution-aware fine-tuning scheme.",
+     "good_at": "Linear-time sequence handling, so it is cheaper than transformer baselines on long flows; pre-trained checkpoint is on Hugging Face.",
+     "weak_at": "Repo has no stated licence; needs NVIDIA CUDA 12.1 and PyTorch 2.1.1 as tested; other checkpoints are by email only; Mamba kernels are awkward on non-NVIDIA hardware.",
+     "people_say": "Users reproducing NetMamba report dead links to the Cross-Platform pcap dataset, a TypeError from the init_layer_scale argument in models_mamba.py, and a processed CICIoT2022 set smaller than the uploaded one. Others asked why NetMamba+ reports different numbers than the original NetMamba paper.",
+     "links": {
+      "hf": "https://huggingface.co/wangtz/NetMamba",
+      "repo": "https://github.com/wangtz19/NetMamba",
+      "paper": "https://arxiv.org/abs/2601.21792"
+     },
+     "community_links": [
+      "https://github.com/wangtz19/NetMamba/issues/21",
+      "https://github.com/wangtz19/NetMamba/issues/8",
+      "https://github.com/wangtz19/NetMamba/issues/14",
+      "https://github.com/wangtz19/NetMamba/issues/27"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "YaTC (Yet Another Traffic Classifier)",
+     "org": "NSSL-SJTU (AAAI 2023)",
+     "kind": "neural-model",
+     "params": "ViT-style masked autoencoder (count not stated)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "not stated on the repo",
+     "released": "2023",
+     "status": "stale",
+     "does": "Masked-autoencoder traffic transformer working on a multi-level flow representation (MFR) matrix, with scripts to turn pcaps into MFR and datasets for ISCX VPN, Tor, USTC-TFC and CICIoT.",
+     "good_at": "Compact pipeline from pcap to image-like matrices; good for few-label fine-tuning experiments.",
+     "weak_at": "Pinned to torch 1.9 and timm 0.3.2; weights and data on Google Drive; no licence; only 13 commits.",
+     "people_say": "Used mainly as a baseline in later traffic-foundation-model papers; the repo has 160 stars and no visible deployment stories.",
+     "links": {
+      "repo": "https://github.com/NSSL-SJTU/YaTC"
+     },
+     "community_links": []
+    },
+    {
+     "name": "netFound",
+     "org": "UC Santa Barbara Systems & Networking Lab",
+     "kind": "neural-model",
+     "params": "small, base and large checkpoints (counts not stated)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "Hierarchical transformer foundation model for raw PCAP data, pre-trained on about 10 billion tokens from campus traffic; handles classification, anomaly detection and traffic prediction after fine-tuning.",
+     "good_at": "Three published checkpoint sizes on Hugging Face (snlucsb/netFound-small, -base, -large) and an open pre-training corpus with a 16 GB Zenodo sample.",
+     "weak_at": "Docker-based setup with no stated hardware needs; pre-trained on one campus network, so transfer to other environments is unproven; small community (43 stars).",
+     "people_say": "A user asked for clarification on class categories and configuration for the ISCXVPN2016 dataset when trying to reproduce the results.",
+     "links": {
+      "repo": "https://github.com/SNL-UCSB/netFound",
+      "paper": "https://arxiv.org/abs/2310.17025"
+     },
+     "community_links": [
+      "https://github.com/SNL-UCSB/netFound/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FlowPic and tcbench",
+     "org": "community and academic (tcbench: IMC 2023 replication)",
+     "kind": "library",
+     "params": "small CNNs",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (tcbench)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "FlowPic turns a flow's packet sizes and arrival times into a 2D histogram image that a small CNN classifies. tcbench is a replicable framework with FlowPic input, XGBoost, supervised deep learning and SimCLR or SupCon contrastive learning, and integrated datasets (ucdavis-icdm19, mirage19, mirage22, utmobilenet21).",
+     "good_at": "Reproducible experiments and dataset handling; the replication paper found most contrastive-learning results hold.",
+     "weak_at": "The replication also found some scenarios lose about 20 percent accuracy under data shift; the project says it is still under development; tiny community (33 stars).",
+     "people_say": "The replication paper is the most useful reality check on FlowPic-style results; it reports most claims reproduce but data shift hurts in some cases.",
+     "links": {
+      "repo": "https://github.com/tcbenchstack/tcbench",
+      "paper": "https://arxiv.org/abs/2309.09733"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Deep Packet",
+     "org": "Lotfollahi et al. (Sharif University)",
+     "kind": "neural-model",
+     "params": "small CNN or stacked autoencoder",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "no official code released by the authors",
+     "released": "2017-09",
+     "status": "superseded",
+     "does": "Early CNN and stacked-autoencoder classifier of raw packet bytes for traffic characterisation (FTP, P2P) and application identification on the ISCX VPN-nonVPN data.",
+     "good_at": "Historical reference for byte-level deep classification; trivial to retrain.",
+     "weak_at": "Dataset is old; no official implementation; superseded by pre-trained transformers and by newer evaluation protocols.",
+     "people_say": "Cited as the starting point of deep encrypted-traffic classification; third-party re-implementations circulate.",
+     "links": {
+      "paper": "https://arxiv.org/abs/1709.02656"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CESNET DataZoo",
+     "org": "CESNET",
+     "kind": "library",
+     "params": "n/a (datasets and toolset)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2023",
+     "status": "active",
+     "does": "Python API to download and configure large public encrypted-traffic datasets (CESNET-TLS22, CESNET-QUIC22, CESNET-TLS-Year22, CESNET-QUICEXT-25) with train, validation and test periods and known-versus-unknown class splits; related CESNET Models provides pretrained networks.",
+     "good_at": "Long-period backbone captures that make drift and open-set evaluation possible; reproducible splits.",
+     "weak_at": "Data is large (default S size is 25 million samples) and carries flow metadata rather than payload; fits research more than a home lab.",
+     "people_say": "Seen as one of the few datasets that lets you test how a classifier ages over weeks or a year.",
+     "links": {
+      "repo": "https://github.com/CESNET/cesnet-datazoo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Random forest or gradient boosting on flow statistics",
+     "org": "community (scikit-learn, XGBoost; NFStream examples)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "BSD or Apache-2.0 depending on library",
+     "released": "ongoing",
+     "status": "active",
+     "does": "Trains a tree ensemble on per-flow packet and byte counts, size and inter-arrival statistics produced by tools such as NFStream. tcbench lists XGBoost as a baseline alongside deep models.",
+     "good_at": "Fast, small, easy to retrain, strong baseline that new deep models are measured against.",
+     "weak_at": "Depends on consistent feature extraction; accuracy drops when network conditions or protocol versions change.",
+     "people_say": "NFStream's own README demonstrates a random forest on flow packet and byte counts as the default workflow, and its stated aim is reproducible features so models can be compared fairly.",
+     "links": {
+      "repo": "https://github.com/nfstream/nfstream"
+     },
+     "community_links": []
+    },
+    {
+     "name": "nDPI (rule-based encrypted application identification)",
+     "org": "ntop",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "LGPL-3.0 historically; release 6.0 notes mention updated terms separating for-profit and not-for-profit use, so check the repo licence before commercial use",
+     "released": "2011",
+     "status": "active",
+     "does": "C library that classifies flows by protocol and application using handshake metadata, SNI, certificates and heuristics rather than learned models; the usual practical answer when someone needs encrypted-app labels today.",
+     "good_at": "Fast, tiny, no training; embedded in ntopng, NFStream, Suricata integrations and others.",
+     "weak_at": "Rules lag new apps and can misclassify after app updates.",
+     "people_say": "GitHub issues show recurring misclassification regressions between versions, for example an Instagram flow labelled as a Facebook sub-service in nDPI 5.0, and Suricata integration trouble with nDPI 5.",
+     "links": {
+      "repo": "https://github.com/ntop/nDPI"
+     },
+     "community_links": [
+      "https://github.com/ntop/nDPI/issues/3089",
+      "https://github.com/ntop/nDPI/issues/3148"
+     ]
+    }
+   ],
+   "watch": [
+    "arXiv cs.NI and cs.CR for traffic foundation models",
+    "github.com/linwhitehat, wangtz19, SNL-UCSB, CESNET",
+    "tcbench documentation",
+    "r/networking and r/netsec"
+   ],
+   "gap": "No maintained, packaged, licence-clear pre-trained classifier that a home user can drop in; no standard cross-network evaluation that the community trusts; web search was exhausted during this sweep so FlowPic's original repository, TrafficFormer and FS-Net were not verified."
+  },
+  {
+   "name": "Network protocol and TLS fingerprinting (JA3/JA4+, p0f, DHCP fingerprints)",
+   "does": "Reduces the visible handshake or packet quirks of a client or server (TLS hello, TCP options, DHCP options) to a short signature that identifies the software, OS or device behind a connection.",
+   "uses": [
+    "Bot and scraper detection at a reverse proxy",
+    "Flagging malware C2 with known client fingerprints",
+    "Identifying device types on a LAN via DHCP",
+    "Passive OS detection without scanning"
+   ],
+   "maturity": "mature",
+   "state_of_play": "JA3 (an MD5 over the TLS ClientHello) became the default but was weakened in 2023 when Chromium began randomising extension order; Salesforce archived the repo in May 2025. JA4 from FoxIO fixes that by sorting extensions and ciphers, and the base JA4 is BSD-3 licensed while the wider JA4+ family (JA4S, JA4H, JA4T, JA4X and others) is under the FoxIO License 1.1, which permits internal and academic use but needs an OEM licence to monetise. Cisco's Mercury carries the maintained lineage of the older Joy project. Passive OS fingerprinting still leans on p0f, which is old and in beta, and DHCP fingerprint knowledge is held mostly in Akamai's Fingerbank database. The adversary side is active, with Chrome-impersonating HTTP clients that copy JA3, JA4 and JA4_R.",
+   "entries": [
+    {
+     "name": "JA3 and JA3S",
+     "org": "Salesforce",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2017",
+     "status": "superseded",
+     "does": "Hashes decimal values of the TLS ClientHello version, ciphers, extensions, curves and point formats into a 32-character MD5; JA3S does the same for the server reply. Repo includes Zeek and Python scripts.",
+     "good_at": "Ubiquitous in threat-intel feeds and tooling; trivial to compute.",
+     "weak_at": "Broken by Chromium extension-order randomisation; TLS ClientHello only; repo archived read-only on 2025-05-01.",
+     "people_say": "FoxIO's README and Cloudflare's JA4 post both describe JA3 hashes varying per connection after 2023 and customers blocking new fingerprints that turned out to be browser releases.",
+     "links": {
+      "repo": "https://github.com/salesforce/ja3"
+     },
+     "community_links": [
+      "https://blog.cloudflare.com/ja4-signals"
+     ]
+    },
+    {
+     "name": "JA4 and JA4+",
+     "org": "FoxIO",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "JA4 (TLS client): BSD-3-Clause; other JA4+ fingerprints: FoxIO License 1.1, patent-pending, monetisation needs an OEM licence",
+     "released": "2023-09",
+     "status": "active",
+     "does": "Readable fingerprint family: JA4 (TLS client, QUIC-aware), JA4S, JA4H (HTTP), JA4L (latency), JA4X (certificate), JA4SSH, JA4T and JA4TS (TCP), JA4D (DHCP) and others, with a Wireshark plugin and Zeek package. Third-party support includes Arkime, NGINX, F5 and Cloudflare (JA4 only).",
+     "good_at": "Resistant to extension randomisation because it sorts values; a broad set of protocol layers; wide vendor support.",
+     "weak_at": "Mixed licence confuses adopters; fingerprints still shift roughly yearly with TLS library updates; collisions exist.",
+     "people_say": "Open issues show Zeek integration is the main pain (no JA4 fields in logs, empty ALPN bug), a request for licence clarification is the most active thread, someone reported SoftEther VPN overlapping a default nginx JA4S, and the downloadable database contained invalid entries.",
+     "links": {
+      "repo": "https://github.com/FoxIO-LLC/ja4"
+     },
+     "community_links": [
+      "https://github.com/FoxIO-LLC/ja4/issues/311",
+      "https://github.com/FoxIO-LLC/ja4/issues/272",
+      "https://github.com/FoxIO-LLC/ja4/issues/93",
+      "https://github.com/FoxIO-LLC/ja4/issues/286"
+     ]
+    },
+    {
+     "name": "Cisco Mercury",
+     "org": "Cisco",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "see COPYING and LICENSE in the repo (not stated on the README page)",
+     "released": "2019",
+     "status": "active",
+     "does": "Network metadata capture that outputs JSON or PCAP with fingerprints for TLS, DTLS, SSH, HTTP, TCP and QUIC; ships as a standalone binary and as a Python package (pmercury).",
+     "good_at": "Throughput (README says it scales to 40 Gbps on server hardware); fingerprints for many protocols; Joy points to it as the maintained successor.",
+     "weak_at": "README calls it beta; macOS and Apple Silicon support is experimental and single-threaded.",
+     "people_say": "Referenced in the archived Joy repo as the place new fingerprinting work happens; I found no forum threads.",
+     "links": {
+      "repo": "https://github.com/cisco/mercury"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Joy",
+     "org": "Cisco",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD",
+     "released": "2016",
+     "status": "superseded",
+     "does": "libpcap package that exports flow and intra-flow data as JSON (packet length and time sequences, byte entropy, TLS, DNS, HTTP metadata) and ships a TLS fingerprint database.",
+     "good_at": "Rich per-flow features for ML research; was the data source for many encrypted-traffic papers.",
+     "weak_at": "Repo is archived and read-only; the README calls it alpha or beta and not suitable for production.",
+     "people_say": "The archive notice itself directs users to Mercury.",
+     "links": {
+      "repo": "https://github.com/cisco/joy"
+     },
+     "community_links": []
+    },
+    {
+     "name": "p0f v3",
+     "org": "Michal Zalewski",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not stated on the unofficial git mirror",
+     "released": "2012",
+     "status": "stale",
+     "does": "Passive TCP/IP fingerprinting that identifies OS and software from a single SYN or SYN+ACK by looking at option order, window size, timestamps and header quirks, and also estimates uptime and NAT.",
+     "good_at": "Works with zero probing and almost no resources.",
+     "weak_at": "Still labelled beta; signature database is old; cannot fingerprint RST or ACK-only packets; output is advisory and can be spoofed.",
+     "people_say": "The mirror has 524 stars and shows long gaps between commits; newer fingerprinting work has moved to JA4T and JA4TS.",
+     "links": {
+      "repo": "https://github.com/p0f/p0f"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Fingerbank",
+     "org": "Akamai",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "service with API; a free-access tier exists under a fair-usage policy (details not confirmed here); not clearly open source",
+     "released": "2013",
+     "status": "active",
+     "does": "Device profiling database and API (DHCP fingerprints plus other network and web signals) that returns device types; Akamai says it holds over 6 million fingerprints covering 110 thousand devices.",
+     "good_at": "The largest shared DHCP and device fingerprint corpus; integrated by NAC products.",
+     "weak_at": "Cloud API model, so a pure local install is unclear; the public GitHub organisation shows only an old JavaScript client.",
+     "people_say": "I found no forum threads; treat it as a lookup service rather than a model you run.",
+     "links": {
+      "home": "https://fingerbank.org/",
+      "repo": "https://github.com/fingerbank"
+     },
+     "community_links": []
+    },
+    {
+     "name": "httpmorph",
+     "org": "arman-bd (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "see repo",
+     "released": "2025-11",
+     "status": "active",
+     "does": "HTTP client that mimics Chrome 142 so its JA3N, JA4 and JA4_R fingerprints match a real browser; the adversary view of what fingerprint defences must handle.",
+     "good_at": "Passing Cloudflare-protected sites in its author's tests.",
+     "weak_at": "Needs updating with every Chrome major; author calls it a learning project and says much of it was LLM-assisted.",
+     "people_say": "On Hacker News a commenter noted that similar tools like curl-impersonate are rarely updated, and the author said they will track Chrome majors because their own work depends on it.",
+     "links": {
+      "repo": "https://github.com/arman-bd/httpmorph"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45857312"
+     ]
+    },
+    {
+     "name": "nDPI TLS and fingerprint risks",
+     "org": "ntop",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0 historically; release 6.0 notes mention updated terms for for-profit versus not-for-profit use",
+     "released": "2011",
+     "status": "active",
+     "does": "Flags TLS oddities as flow risks (self-signed, expired or mismatched certificate, obsolete version, weak cipher, missing SNI, suspicious extension, ALPN and SNI mismatch) and a MALICIOUS_FINGERPRINT risk, with configurable nDPI fingerprints.",
+     "good_at": "Fingerprint-adjacent hygiene checks bundled with DPI.",
+     "weak_at": "Not a general fingerprint database; the malicious-fingerprint lists need feeding.",
+     "people_say": "Users file mainly misclassification and integration issues, not fingerprint complaints.",
+     "links": {
+      "repo": "https://github.com/ntop/nDPI"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/FoxIO-LLC/ja4",
+    "Cloudflare and bunny.net blogs on JA4",
+    "github.com/cisco/mercury",
+    "r/netsec",
+    "tlsinfo.me for checking your own fingerprint"
+   ],
+   "gap": "No fully open, community-curated JA4+ and DHCP fingerprint database under a permissive licence; JA4+ licence split blocks some open-source use. Web search was exhausted, so Wireshark, Suricata and ja4db details were not verified."
+  },
+  {
+   "name": "Flow feature extraction and deep packet inspection (NFStream, nDPI, Zeek, CICFlowMeter)",
+   "does": "Turns raw packets into flow records, protocol labels and statistical features that analysts or ML models can use.",
+   "uses": [
+    "Building ML datasets from pcaps",
+    "Application visibility on a home or campus network",
+    "Feeding detectors with consistent features",
+    "Passive logging for threat hunting"
+   ],
+   "maturity": "mature",
+   "state_of_play": "This layer is almost all classical software. Zeek gives rich protocol logs, nDPI gives rule-based protocol and risk labels, NFStream wraps nDPI in a Python flow-feature framework, and CICFlowMeter is the Java extractor behind the CIC datasets. Mercury and Joy cover fingerprinting-oriented extraction, nfdump handles NetFlow and sFlow collection, ntopng and Arkime provide UIs and full-packet search. Many ML papers rely on CICFlowMeter-derived CSVs, and results depend heavily on which extractor made the features. Silent loss of flows on unusual link layers is a recurring complaint.",
+   "entries": [
+    {
+     "name": "nDPI",
+     "org": "ntop",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "LGPL-3.0 historically; release 6.0 notes mention updated terms for for-profit versus not-for-profit use",
+     "released": "2011",
+     "status": "active",
+     "does": "C library for protocol and application detection with a catalogue of flow risks (TLS issues, suspicious HTTP content, DNS oddities, periodic flows, obfuscated traffic, probing). Release 6.0 added Slowloris detection, USDT tracing probes and runtime-loadable dissectors.",
+     "good_at": "Speed, small footprint and broad protocol coverage; embedded in many products.",
+     "weak_at": "Misclassification regressions between versions; high memory and slow start with very large category lists; licence terms changed in 6.0.",
+     "people_say": "Open issues include an Instagram misclassification regression in 5.0, Suricata 8 integration trouble with nDPI 5, high memory use with large category lists, and a performance question. The 4.7k-star repo is active.",
+     "links": {
+      "repo": "https://github.com/ntop/nDPI",
+      "home": "http://www.ntop.org/products/ndpi/"
+     },
+     "community_links": [
+      "https://github.com/ntop/nDPI/issues/3089",
+      "https://github.com/ntop/nDPI/issues/3151",
+      "https://github.com/ntop/nDPI/issues/3072"
+     ]
+    },
+    {
+     "name": "nDPId",
+     "org": "utoni (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2020",
+     "status": "active",
+     "does": "Daemon that classifies traffic with libnDPI and emits JSON events (new flow, detected, end and others) to a UNIX socket, UDP or TCP, with a separate distributor (nDPIsrvd) for consumers.",
+     "good_at": "Event stream design with formal JSON schemas; good for feeding SIEM or ML pipelines.",
+     "weak_at": "Small community (97 stars); depends on libnDPI 5.0 or dev branch.",
+     "people_say": "Posted on Hacker News as a tiny DPI daemon and toolkit with no discussion.",
+     "links": {
+      "repo": "https://github.com/utoni/nDPId"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NFStream",
+     "org": "NFStream project (Aouini et al.)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Python framework that reads live interfaces or pcaps, builds flows, computes 48 post-mortem statistical features (packet size and inter-arrival stats per direction, TCP flag counts), adds nDPI labels and metadata, and exposes an NFPlugin hook for custom features in a few lines of Python.",
+     "good_at": "Easiest route from pcap to a pandas frame with DPI labels; reproducible features for ML comparisons.",
+     "weak_at": "Silent zero-flow output for 802.1ad QinQ and Linux cooked v2 captures; late export of idle flows; install problems on Windows, FreeBSD and some Debian setups.",
+     "people_say": "Open issues describe packet drops during live capture, a CPU affinity bug (18 comments), idle-timeout and timer problems, and silent zero-flow output on QinQ and SLL2 captures.",
+     "links": {
+      "repo": "https://github.com/nfstream/nfstream"
+     },
+     "community_links": [
+      "https://github.com/nfstream/nfstream/issues/265",
+      "https://github.com/nfstream/nfstream/issues/266",
+      "https://github.com/nfstream/nfstream/issues/159"
+     ]
+    },
+    {
+     "name": "Zeek",
+     "org": "Zeek project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD",
+     "released": "1990s (as Bro)",
+     "status": "active",
+     "does": "Network analysis framework that parses application protocols and writes structured logs (conn, dns, http, ssl and others) with a scripting language for site policy and a package manager for add-ons.",
+     "good_at": "High-quality protocol logs that RITA, Slips and many research pipelines consume.",
+     "weak_at": "Learning curve for scripting; third-party packages such as the JA4 Zeek package have had integration bugs; heavy on busy links without tuning.",
+     "people_say": "Open issues on the JA4 repo show Zeek script errors and missing JA4 fields as the single largest group of reports.",
+     "links": {
+      "repo": "https://github.com/zeek/zeek"
+     },
+     "community_links": [
+      "https://github.com/FoxIO-LLC/ja4/issues/175"
+     ]
+    },
+    {
+     "name": "CICFlowMeter",
+     "org": "Canadian Institute for Cybersecurity (UNB)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "licence file in repo (type not named on the page I read)",
+     "released": "2017",
+     "status": "stale",
+     "does": "Java bi-flow generator and analyser (formerly ISCXFlowMeter) that produced the feature CSVs behind CIC-IDS2017 and related datasets.",
+     "good_at": "Reproduces the features of many published IDS datasets.",
+     "weak_at": "Java, jnetpcap and Gradle build; 12 open pull requests; feature definitions are not stable across forks, so results are hard to compare.",
+     "people_say": "Has 719 stars and 305 forks, showing many people keep their own variants. I did not read forum threads about it.",
+     "links": {
+      "repo": "https://github.com/ahlashkari/CICFlowMeter"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ntopng",
+     "org": "ntop",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2013",
+     "status": "active",
+     "does": "Web-based traffic and security monitoring (NetFlow, sFlow, IPFIX, eBPF) with packages for Debian, RHEL, Windows, Raspberry Pi and OPNsense or pfSense.",
+     "good_at": "Quick visibility on a small network; runs on Pi-class boards.",
+     "weak_at": "364 open issues; some features sit behind paid editions (not detailed on the page I read).",
+     "people_say": "Large community (8.4k stars); no threads read for this sweep.",
+     "links": {
+      "repo": "https://github.com/ntop/ntopng"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Arkime",
+     "org": "Arkime project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2012",
+     "status": "active",
+     "does": "Full-packet capture, indexing and search over standard PCAP with an OpenSearch or Elasticsearch backend and a web UI.",
+     "good_at": "Packet-level forensics at scale; JA4 is listed as supported by FoxIO.",
+     "weak_at": "Needs a search cluster; storage heavy.",
+     "people_say": "7.6k stars; no threads read here.",
+     "links": {
+      "repo": "https://github.com/arkime/arkime"
+     },
+     "community_links": []
+    },
+    {
+     "name": "nfdump",
+     "org": "phaag (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD",
+     "released": "2004",
+     "status": "active",
+     "does": "Command-line collectors and processing tools for NetFlow v1, v5, v7, v9, IPFIX and sFlow, with filtering, aggregation, JSON or CSV output and optional geolocation and Tor enrichment.",
+     "good_at": "Handles router-exported flow data cheaply; long-lived and stable.",
+     "weak_at": "Flow records only, no payload; legacy tools like nfprofile may be deprecated.",
+     "people_say": "Described by its own README as actively maintained and compatible with NfSen; 929 stars.",
+     "links": {
+      "repo": "https://github.com/phaag/nfdump"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Cisco Mercury and Joy (extraction side)",
+     "org": "Cisco",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Joy: BSD; Mercury: see repo licence files",
+     "released": "2016",
+     "status": "maintained",
+     "does": "Joy (archived) and its successor Mercury extract per-flow JSON with packet-length and time sequences, byte entropy and TLS, DNS and HTTP metadata, which suits ML research feature sets.",
+     "good_at": "Fingerprint and sequence features not offered by simpler flow exporters.",
+     "weak_at": "Joy is read-only; Mercury is beta.",
+     "people_say": "See the fingerprinting category for detail.",
+     "links": {
+      "repo": "https://github.com/cisco/mercury"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/ntop",
+    "github.com/nfstream",
+    "zeek.org community",
+    "r/networking",
+    "r/netsec"
+   ],
+   "gap": "No single agreed feature definition across CICFlowMeter forks, NFStream and others, so ML results are not directly comparable. Web search was exhausted; Tranalyzer, Argus and YAF were not examined."
+  },
+  {
+   "name": "Host intrusion detection and file integrity monitoring (Wazuh, OSSEC, fail2ban, OpenSnitch)",
+   "does": "Watches a machine's logs, files, processes and outbound connections for tampering or abuse and raises alerts or blocks offenders, mostly with rules rather than learned models.",
+   "uses": [
+    "Detecting changed system files",
+    "Banning IPs after repeated failed logins",
+    "Seeing which app is making an unexpected outbound connection",
+    "Hardening audits and compliance checks"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The tools are rule engines, log regexes and hash databases, not neural models, and they run in well under a gigabyte on the host. Wazuh (a fork of OSSEC) is the dominant open platform with FIM, rootcheck, configuration assessment, vulnerability detection and active response, and has a large manager and indexer stack; OSSEC itself is still maintained at v4.5. fail2ban remains the standard log-driven blocker, with CrowdSec as a Go competitor that shares a community blocklist. OpenSnitch brings Little-Snitch-style outbound prompts to Linux with eBPF process tracking. Small local LLMs for alert triage are beginning to appear on top of Wazuh but are experimental.",
+   "entries": [
+    {
+     "name": "Wazuh",
+     "org": "Wazuh Inc.",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0 for most code; engine under AGPL-3.0 or later; some libraries dual-licensed",
+     "released": "2015",
+     "status": "active",
+     "does": "Agent plus manager plus indexer platform covering FIM, malware and rootkit checks, configuration assessment, vulnerability detection, log analysis and active response. Latest stable release seen is v4.14.11 (25 Nov) with a v4.14.12 release candidate on 2 Dec.",
+     "good_at": "A free SIEM and HIDS with FIM and active response in one package; frequent releases; huge rule and decoder set.",
+     "weak_at": "Heavy server stack; upgrades and index problems frustrate some admins; mandatory agent is a deal-breaker for others; needs rule tuning.",
+     "people_say": "In a 59-comment HN thread some said things constantly break and they rebuild rather than upgrade, others reported about two hours a month on the Docker setup; praise went to FIM, active response and its value as a free SIEM, and critics called the EDR half-baked and the Docker image stale.",
+     "links": {
+      "repo": "https://github.com/wazuh/wazuh",
+      "home": "https://wazuh.com/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41967127"
+     ]
+    },
+    {
+     "name": "OSSEC",
+     "org": "OSSEC project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2004",
+     "status": "maintained",
+     "does": "Original open HIDS with log analysis, FIM, policy monitoring, rootkit detection, real-time alerting and active response; current version listed as 4.5.0.",
+     "good_at": "Lightweight and simple compared with Wazuh; good fit for a handful of servers.",
+     "weak_at": "No built-in dashboard comparable to Wazuh; a Wazuh fork has most of the development momentum.",
+     "people_say": "In the Wazuh thread commenters described OSSEC as largely abandoned, though the repo still shows commits and CI.",
+     "links": {
+      "repo": "https://github.com/ossec/ossec-hids"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41967127"
+     ]
+    },
+    {
+     "name": "fail2ban",
+     "org": "fail2ban project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "GPL-2.0 or later",
+     "released": "2004",
+     "status": "active",
+     "does": "Python daemon that scans log files for repeated failures and bans the source IP by updating firewall rules for a set time.",
+     "good_at": "Reduces SSH and web brute-force noise on small servers; configurable jails for almost any log.",
+     "weak_at": "Python log parsing costs CPU on busy hosts; misconfiguration can lock you out; weak on IPv6 according to a commenter; no shared intelligence.",
+     "people_say": "HN commenters call it a godsend on small servers, but several say key-only SSH makes it unnecessary and one needed an emergency shell after banning their own IP.",
+     "links": {
+      "repo": "https://github.com/fail2ban/fail2ban"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37795100"
+     ]
+    },
+    {
+     "name": "OpenSnitch",
+     "org": "evilsocket and community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2017",
+     "status": "active",
+     "does": "Linux interactive application firewall: a daemon with optional eBPF process tracking, a GUI that asks you to allow or deny each outbound connection, nftables system rules and domain blocklists.",
+     "good_at": "Makes unexpected outbound connections visible; rules can use wildcards and expire.",
+     "weak_at": "Prompt fatigue in the first days; eBPF module compatibility on custom kernels; GUI crashes and tray problems on Plasma 6 Wayland; allowing generic tools such as curl can be abused.",
+     "people_say": "HN users say rules are mostly pre-configured and prompts settle down, but one wrote that they want to work, not manage their workstation. Open issues cover eBPF on hardened kernels, a large memory leak and GUI crashes.",
+     "links": {
+      "repo": "https://github.com/evilsocket/opensnitch",
+      "home": "https://www.opensnitch.io"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41209688",
+      "https://github.com/evilsocket/opensnitch/issues/774",
+      "https://github.com/evilsocket/opensnitch/issues/1690"
+     ]
+    },
+    {
+     "name": "AIDE",
+     "org": "AIDE project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "1999",
+     "status": "maintained",
+     "does": "File integrity checker that stores hashes and attributes (permissions, ownership, size, timestamps) and reports differences; README calls it a simple free Tripwire alternative.",
+     "good_at": "Small and predictable; runs from cron.",
+     "weak_at": "No real-time alerts or UI; database management is manual.",
+     "people_say": "Long-standing default FIM on Linux distributions; 774 stars; no threads read here.",
+     "links": {
+      "repo": "https://github.com/aide/aide"
+     },
+     "community_links": []
+    },
+    {
+     "name": "osquery",
+     "org": "osquery project (Linux Foundation)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0 or GPL-2.0",
+     "released": "2014",
+     "status": "active",
+     "does": "Exposes the operating system as SQL tables for scheduled queries and monitoring on Linux, macOS and Windows.",
+     "good_at": "Flexible endpoint visibility with a common query language.",
+     "weak_at": "FIM and rules need fleet tooling around it (the project does not endorse specific managers).",
+     "people_say": "23.8k stars; no threads read here.",
+     "links": {
+      "repo": "https://github.com/osquery/osquery"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CrowdSec Security Engine",
+     "org": "CrowdSec",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "active",
+     "does": "Go engine that parses logs with scenarios, issues decisions through bouncers (firewall, reverse proxy, CDN) and offers a shared community blocklist; v1.8.2 added WAF rate limiting.",
+     "good_at": "Single binary, Windows and macOS support, faster log processing than a Python parser according to the vendor, shared reputation list.",
+     "weak_at": "Third-party sharing worries some users; a 2026 source-code exposure incident was reported on HN.",
+     "people_say": "On HN some wanted to avoid communication with a third party and feared blocklist poisoning; others liked the single Go binary. A later HN thread covered a source-code leak statement.",
+     "links": {
+      "repo": "https://github.com/crowdsecurity/crowdsec"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=24826792"
+     ]
+    },
+    {
+     "name": "Elkeid",
+     "org": "ByteDance",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "driver GPL-2.0; agent, RASP and server Apache-2.0; console and HUB under a custom Elkeid licence",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Cloud workload protection platform with a Linux kernel-level agent and driver, runtime application self-protection probes for Python, Go, JVM, Node and PHP, and Kubernetes audit analysis.",
+     "good_at": "Kernel-level host telemetry and RASP in one open stack.",
+     "weak_at": "Community edition has fewer detections than the enterprise edition (several features are limited or enterprise-only); mixed licences.",
+     "people_say": "2.7k stars; no threads read here.",
+     "links": {
+      "repo": "https://github.com/bytedance/Elkeid"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lynis",
+     "org": "CISOfy",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2007",
+     "status": "active",
+     "does": "Agentless local security auditor that checks defences, configuration issues and vulnerable packages and compares against standards such as ISO 27001, PCI DSS and HIPAA; commercial enterprise edition also exists.",
+     "good_at": "One shell script, no install needed; useful hardening hints.",
+     "weak_at": "Point-in-time audit rather than monitoring.",
+     "people_say": "16.9k stars; no threads read here.",
+     "links": {
+      "repo": "https://github.com/CISOfy/lynis"
+     },
+     "community_links": []
+    },
+    {
+     "name": "kezekshi-l1 (local Wazuh alert triage)",
+     "org": "oleg-vdv (community)",
+     "kind": "neural-model",
+     "params": "Gemma 4 E2B fine-tune (count not stated)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Deterministic noise filter plus a LoRA-fine-tuned Gemma 4 E2B (GGUF Q8_0, about 4.9 GB) that writes verdict cards for Wazuh alerts, run through Ollama on a laptop with 8 GB VRAM.",
+     "good_at": "Keeps alert data local and cuts noise (about 98 percent of a lab alert stream closed deterministically).",
+     "weak_at": "Author says recall on real attacks is unmeasured, sample sizes are small, training data is unpublished, and it is not validated as an autonomous escalation decider.",
+     "people_say": "Posted as a Show HN with 2 points and no comments; the author is candid about its limits.",
+     "links": {
+      "repo": "https://github.com/oleg-vdv/kezekshi-l1"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50391894"
+     ]
+    }
+   ],
+   "watch": [
+    "github.com/wazuh",
+    "r/Wazuh, r/homelab, r/selfhosted",
+    "github.com/evilsocket/opensnitch",
+    "crowdsec hub"
+   ],
+   "gap": "Almost no learned, open host-intrusion models exist; the useful tools are rules and hashes. Local-LLM triage on top of Wazuh is only experimental. Web search was exhausted, so Samhain, auditd and rkhunter were not verified."
+  },
+  {
+   "name": "DNS tunnelling and exfiltration detection (RITA, nDPI DNS risk)",
+   "does": "Flags DNS traffic that smuggles data or command-and-control, using query volume, label length, entropy, record types and timing.",
+   "uses": [
+    "Finding C2 and exfiltration over DNS",
+    "Hunting from Zeek dns.log",
+    "Router or resolver-level protection",
+    "Red-team test traffic generation"
+   ],
+   "maturity": "mature",
+   "state_of_play": "In practice detection is statistical or heuristic: count distinct subdomains per parent domain, look for long or high-entropy labels, odd record types, large or fragmented UDP replies and regular polling. RITA v5 (now built around a new codebase, with the older MongoDB-based version archived) is the best known open analytic, and nDPI raises flow risks for suspicious DNS traffic. Academic papers add small CNNs, xLSTM and sequence models, but few come with packaged code. Most GitHub projects tagged for DNS tunnelling detection are small student or thesis repos.",
+   "entries": [
+    {
+     "name": "RITA",
+     "org": "Active Countermeasures (sponsored by BHIS)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2017",
+     "status": "active",
+     "does": "Analyses Zeek logs for command-and-control signs: beaconing, long connections, DNS tunnelling and threat-intel matches, with a terminal UI and CSV output. Stable release seen is v5.1.2 (v5.1.3 pre-release).",
+     "good_at": "Free hunting over existing Zeek logs; rolling imports for ongoing data.",
+     "weak_at": "Needs Docker plus Zeek installed separately and Rocky, RHEL 9 or Ubuntu 22.04 or 24.04 on amd64; the release notes I read do not describe the DNS tunnelling method.",
+     "people_say": "684 stars on the rewritten repo and 2.5k on the archived legacy one, suggesting wide use of the original tool; I found no threads read on v5.",
+     "links": {
+      "repo": "https://github.com/activecm/rita"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RITA legacy",
+     "org": "Active Countermeasures",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2017",
+     "status": "superseded",
+     "does": "Original Go and MongoDB version of RITA; the show-exploded-dns command surfaces DNS-based covert channels.",
+     "good_at": "Mature, widely documented workflows.",
+     "weak_at": "Archived and unmaintained; MongoDB dependency.",
+     "people_say": "The repo has 2.5k stars and a notice that it was rewritten and moved to the new repository.",
+     "links": {
+      "repo": "https://github.com/activecm/rita-legacy"
+     },
+     "community_links": []
+    },
+    {
+     "name": "nDPI DNS flow risks",
+     "org": "ntop",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "LGPL-3.0 historically; release 6.0 notes mention updated terms for for-profit versus not-for-profit use",
+     "released": "2011",
+     "status": "active",
+     "does": "Raises DNS flow risks for suspicious traffic (obsolete record types, very long host names), DGA-looking names, malformed packets, UDP packets over 512 bytes, fragmented DNS, invalid characters, punycode and hostnames never resolved through DNS. There is no risk literally named tunnelling or exfiltration.",
+     "good_at": "Cheap inline checks next to protocol detection.",
+     "weak_at": "Hints rather than verdicts (the docs say DGA is a possibility from the name only); no volume-per-domain analysis.",
+     "people_say": "Open nDPI issues include a DNS dissector bug on CNAME and an mDNS metadata request.",
+     "links": {
+      "repo": "https://github.com/ntop/nDPI"
+     },
+     "community_links": [
+      "https://github.com/ntop/nDPI/issues/2575"
+     ]
+    },
+    {
+     "name": "panoptes",
+     "org": "njuj (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "Zero-dependency Python tool that shows each DNS lookup, TLS handshake and outbound connection with the process behind it, and flags DNS exfiltration (long hex, base32 or base64 labels, high entropy, many encoded subdomains), DGA, beacons and default RAT certificates. It can also sinkhole names and analyse pcap or Zeek logs.",
+     "good_at": "Easy to read heuristics; works on pcaps anywhere Python runs.",
+     "weak_at": "Live watch mode is Windows only; dictionary-word DGAs are not caught; author says results are leads, not verdicts.",
+     "people_say": "Small project (42 stars) with no threads yet.",
+     "links": {
+      "repo": "https://github.com/njuj/panoptes"
+     },
+     "community_links": []
+    },
+    {
+     "name": "deep-lookup",
+     "org": "ybubnov (community)",
+     "kind": "neural-model",
+     "params": "small TensorFlow models (HDF5)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "stale",
+     "does": "A DNS resolver wrapper that checks each name with a trained network and answers NXDOMAIN for names that look generated or tunnelled, with models trained through a TFX pipeline and a DGTA-BENCH dataset.",
+     "good_at": "Shows a working inline resolver pattern.",
+     "weak_at": "Last tagged update shown is January 2022; TensorFlow stack.",
+     "people_say": "20 stars; used mostly as an example.",
+     "links": {
+      "repo": "https://github.com/ybubnov/deep-lookup"
+     },
+     "community_links": []
+    },
+    {
+     "name": "dnstun",
+     "org": "netrack (community)",
+     "kind": "library",
+     "params": "small model",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not shown",
+     "released": "2020",
+     "status": "stale",
+     "does": "CoreDNS plugin for detecting DNS tunnelling inline.",
+     "good_at": "Runs inside an existing resolver.",
+     "weak_at": "Last updated March 2020; 5 stars.",
+     "people_say": "Barely discussed.",
+     "links": {
+      "repo": "https://github.com/netrack/dnstun"
+     },
+     "community_links": []
+    },
+    {
+     "name": "netrack dnscnn",
+     "org": "netrack (community)",
+     "kind": "neural-model",
+     "params": "small CNN",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not shown",
+     "released": "2021",
+     "status": "stale",
+     "does": "Convolutional network for detecting DNS tunnelling from query names.",
+     "good_at": "Lexical detection with a small model.",
+     "weak_at": "Little documentation; last updated March 2021.",
+     "people_say": "Zero stars on the topic listing.",
+     "links": {
+      "repo": "https://github.com/netrack/dnscnn"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DNS-HyXNet (paper)",
+     "org": "academic",
+     "kind": "neural-model",
+     "params": "small xLSTM",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Lightweight xLSTM sequence model that detects DNS tunnels from packet sequences without building graphs.",
+     "good_at": "Paper claims low latency and deployability.",
+     "weak_at": "I did not find a repository link; research only.",
+     "people_say": "No discussion found.",
+     "links": {
+      "paper": "https://arxiv.org/abs/2512.09565"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DTW-based DNS exfiltration detection",
+     "org": "EMCL research ITSec lab",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not shown",
+     "released": "2024",
+     "status": "stale",
+     "does": "Uses dynamic time warping on DNS timing sequences to find tunnelling and exfiltration, accompanying a CSNet 2024 paper.",
+     "good_at": "No training data needed.",
+     "weak_at": "2 stars; academic code.",
+     "people_say": "No discussion found.",
+     "links": {
+      "repo": "https://github.com/EMCL-Research-ITSecLab/csnet24-dtw-dns-exfiltration"
+     },
+     "community_links": []
+    },
+    {
+     "name": "dnscat2",
+     "org": "iagox86 (Ron Bowes)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2015",
+     "status": "stale",
+     "does": "Open DNS tunnelling C2 tool (C client, Ruby server); useful as a test-traffic generator for detectors, since it uses TXT, CNAME and MX queries with long hex labels.",
+     "good_at": "Realistic test traffic for tuning detection.",
+     "weak_at": "It is an attack tool, not a detector; unclear maintenance.",
+     "people_say": "4k stars; 87 open issues.",
+     "links": {
+      "repo": "https://github.com/iagox86/dnscat2"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/activecm",
+    "Zeek dns.log packages",
+    "arXiv cs.CR DNS tunnelling",
+    "r/netsec"
+   ],
+   "gap": "No maintained, pre-trained open DNS tunnelling classifier; the Hugging Face Hub search for dns and tunnel returned nothing relevant. Web search was exhausted, so Zeek DNS packages and Suricata DNS rules were not verified."
+  },
+  {
+   "name": "Web attack and WAF request classification (Coraza plus OWASP CRS, CrowdSec AppSec)",
+   "does": "Inspects HTTP requests and decides whether they are attacks (SQL injection, XSS, path traversal, bots), using rule sets with anomaly scoring or, increasingly, small learned classifiers.",
+   "uses": [
+    "Self-hosted reverse-proxy protection",
+    "API gateway filtering",
+    "Blocking scrapers and exploit scanners",
+    "Testing WAF coverage"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The workhorse is rules: ModSecurity-compatible engines (libmodsecurity, Coraza) running the OWASP Core Rule Set with paranoia levels and anomaly scoring. Coraza, a Go library with Caddy, Envoy and other connectors, is the main living engine since Trustwave ended ModSecurity sponsorship in July 2024, and CrowdSec's AppSec component runs on Coraza with the CRS unchanged plus its own rules. ML-flavoured open options include open-appsec (supervised plus unsupervised models, advanced model under a separate licence) and a wave of small Hugging Face classifiers from individuals that are mostly untested. Tuning false positives is the main labour cost; CRS docs say higher paranoia levels can take weeks of exclusions.",
+   "entries": [
+    {
+     "name": "Coraza",
+     "org": "OWASP Coraza",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "active",
+     "does": "Go WAF library compatible with ModSecurity SecLang and, per its README, fully compatible with CRS v4. Connectors include Caddy, Proxy-WASM (Envoy), Traefik WASM, HAProxy SPOE and libcoraza for nginx, with the latter three experimental.",
+     "good_at": "Embeddable, single static Go build; the engine behind CrowdSec AppSec.",
+     "weak_at": "Memory heavy with CRS in reported cases (a 1 MiB random-body POST allocating about 1,300 times its size, issue open as high priority); several SecLang parsing gaps.",
+     "people_say": "GitHub issues show high memory use (four concurrent 1 MiB POSTs reportedly OOM a 1 GiB container), per-request cost from ctl:ruleRemove, and several SecLang compatibility bugs.",
+     "links": {
+      "repo": "https://github.com/corazawaf/coraza"
+     },
+     "community_links": [
+      "https://github.com/corazawaf/coraza/issues/1856",
+      "https://github.com/corazawaf/coraza/issues/1848"
+     ]
+    },
+    {
+     "name": "OWASP Core Rule Set (CRS)",
+     "org": "OWASP / CRS project",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2006",
+     "status": "active",
+     "does": "Generic attack-detection rules for ModSecurity, Coraza and compatible WAFs with anomaly scoring and four paranoia levels.",
+     "good_at": "Broad baseline coverage of the OWASP Top Ten; paranoia level 1 rarely causes false alarms.",
+     "weak_at": "Higher paranoia levels bring many false positives that need exclusions, which the docs say can take weeks; a poorly tuned deployment may get switched off.",
+     "people_say": "The project asks users to open GitHub issues for false positives and evasions, and its docs suggest running a higher executing paranoia level than blocking level to tune in log-only mode.",
+     "links": {
+      "repo": "https://github.com/coreruleset/coreruleset",
+      "home": "https://coreruleset.org/docs/2-how-crs-works/2-2-paranoia_levels/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CrowdSec AppSec",
+     "org": "CrowdSec",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "WAF component of CrowdSec built on Coraza that loads SecLang and CRS unchanged, adds a YAML rule format, rate limiting (v1.8.2), request body decompression (v1.8.3 RC) and a JavaScript proof-of-work or fingerprinting challenge for bots.",
+     "good_at": "Combines WAF with IP reputation decisions in one agent; rules distributed through the hub.",
+     "weak_at": "Inherits Coraza memory and compatibility limits; ties into the CrowdSec ecosystem.",
+     "people_say": "See Coraza issues; HN commenters on CrowdSec in general raised third-party sharing concerns.",
+     "links": {
+      "repo": "https://github.com/crowdsecurity/crowdsec"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=24826792"
+     ]
+    },
+    {
+     "name": "ModSecurity (libmodsecurity v3)",
+     "org": "OWASP ModSecurity",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2002",
+     "status": "maintained",
+     "does": "Original open WAF engine; v3 is a C++17 rewrite independent of Apache with separate connectors (for example ModSecurity-nginx); v2 remains available.",
+     "good_at": "Most widely deployed rule engine and reference for SecLang.",
+     "weak_at": "Trustwave sponsorship ended 2024-07-01; momentum has shifted to Coraza.",
+     "people_say": "The README itself notes the end of Trustwave sponsorship.",
+     "links": {
+      "repo": "https://github.com/owasp-modsecurity/ModSecurity"
+     },
+     "community_links": []
+    },
+    {
+     "name": "open-appsec",
+     "org": "Check Point open-appsec project",
+     "kind": "tool-app",
+     "params": "ML engine, count not stated",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 for code and basic model; advanced model under a separate Machine Learning Model licence",
+     "released": "2022",
+     "status": "active",
+     "does": "Preemptive ML WAF: a supervised model screens each request and suspicious ones go to an unsupervised model trained on the protected environment's own traffic to give a confidence score. Works with NGINX, Kong, APISIX, Envoy, Kubernetes via Helm.",
+     "good_at": "Reduces rule maintenance because the model adapts to your traffic; open basic model.",
+     "weak_at": "Advanced production model comes from the vendor portal under a different licence; resource needs not documented in the repo page I read.",
+     "people_say": "1.8k stars; no threads read here.",
+     "links": {
+      "repo": "https://github.com/openappsec/openappsec"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SafeLine",
+     "org": "Chaitin",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0 (a paid PRO edition is also advertised)",
+     "released": "2023",
+     "status": "active",
+     "does": "Self-hosted WAF and reverse proxy blocking SQL injection, XSS and SSRF with rate limiting, anti-bot challenges and dynamic HTML and JS encryption.",
+     "good_at": "Large community (23.5k stars) and easy install.",
+     "weak_at": "Detection method not described on the repo page; the README's comparison with ModSecurity and Cloudflare is the project's own and not independently verified; users in mainland China are told international builds may fail to reach cloud services.",
+     "people_say": "Popular in self-hosting circles, but I did not read threads for this sweep.",
+     "links": {
+      "repo": "https://github.com/chaitin/SafeLine"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GoTestWAF",
+     "org": "Wallarm",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "active",
+     "does": "Go tool that fires encoded attack payloads and benign requests at a WAF or API gateway across REST, GraphQL, gRPC and other protocols and reports blocked versus passed, with false-positive checks.",
+     "good_at": "Repeatable WAF coverage tests; OpenAPI mode.",
+     "weak_at": "Score depends on the test sets you choose.",
+     "people_say": "1.8k stars; used as an external suite in at least one Hugging Face WAF model card.",
+     "links": {
+      "repo": "https://github.com/wallarm/gotestwaf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ModSec-Learn",
+     "org": "PRALab (University of Cagliari) and collaborators",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "maintained",
+     "does": "Research code for combining ModSecurity CRS rule hits with machine learning classifiers, using pymodsecurity and CRS v4.0.0, with adversarial-ML experiments.",
+     "good_at": "Documents how to layer learning on top of CRS without replacing it.",
+     "weak_at": "Research repository (10 stars); needs a pymodsecurity fork built from source.",
+     "people_say": "No community discussion found.",
+     "links": {
+      "repo": "https://github.com/pralab/modsec-learn"
+     },
+     "community_links": []
+    },
+    {
+     "name": "IronJean ModernBERT WAF (v1 and v2)",
+     "org": "Metabaron6 (community)",
+     "kind": "neural-model",
+     "params": "about 0.1B (ModernBERT-base)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "ModernBERT-base classifier that labels a normalised full HTTP request (method, URI, headers, body) as SAFE or ATTACK; card claims 22 attack families and ships FP32, FP16 and INT8 ONNX builds (about 254 MB INT8).",
+     "good_at": "Covers bodies and many protocols (REST, GraphQL, SOAP, SAML) with an 8,192-token context; ONNX for CPU serving.",
+     "weak_at": "All benchmarks are self-reported on synthetic data; needs the bundled normaliser and trust_remote_code; author itself advises shadow-mode testing and calibration.",
+     "people_say": "Hub downloads are modest (about 400 to 480). The card's own caveats say internal test data comes from the same generator as training, so treat its near-perfect numbers cautiously.",
+     "links": {
+      "hf": "https://huggingface.co/Metabaron6/IronJean-v2-ModernBERT-WAF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Decision-WAF (0.1B and 0.8B)",
+     "org": "0xBrandon (community)",
+     "kind": "neural-model",
+     "params": "149M (V1 0.1B); 0.8B for V1.1",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Small causal-LM-based classifier that scores method, path, query and headers (no bodies) against eight categories (benign, auth abuse, file access, injection, SSRF, XSS and others); attack score is 1 minus benign probability.",
+     "good_at": "Tunable threshold and a small family; GGUF builds exist for the 0.8B model.",
+     "weak_at": "The 0.1B card says it misses header-borne Log4Shell and Shellshock, has weak generalisation, and recommends a larger variant for production; bodies are out of scope; about 2.5 seconds per request on Apple MPS.",
+     "people_say": "The card itself warns it is defence in depth, not sole protection.",
+     "links": {
+      "hf": "https://huggingface.co/0xBrandon/Decision-WAF-V1-0.1B"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "mobilebert-sql-injection-detect",
+     "org": "cssupport (community)",
+     "kind": "neural-model",
+     "params": "MobileBERT (about 100 MB per card)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-08",
+     "status": "stale",
+     "does": "MobileBERT classifier for whether a string contains SQL injection, trained on a Kaggle dataset.",
+     "good_at": "Tiny and the most downloaded SQLi model found on the Hub (341 downloads).",
+     "weak_at": "Card has unfilled risk sections and example code that compares a class index to 0.7, so its detection logic is wrong as written.",
+     "people_say": "Included mainly as an example of how thin the Hub coverage is.",
+     "links": {
+      "hf": "https://huggingface.co/cssupport/mobilebert-sql-injection-detect"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/corazawaf",
+    "github.com/coreruleset",
+    "CrowdSec hub",
+    "Hugging Face search 'waf'",
+    "r/selfhosted, r/netsec"
+   ],
+   "gap": "No well-validated open learned WAF model; the Hub classifiers are individual projects with self-reported results. Web search was exhausted, so WAF-A-MoLE (the URL I tried returned 404) and Naxsi were not verified."
+  },
+  {
+   "name": "Fraud, account-abuse and user-behaviour (UEBA) scoring (tirreno and similar)",
+   "does": "Scores accounts, sessions or events for fraud, takeover, abuse or insider risk using rules, anomaly detectors and sometimes graph models.",
+   "uses": [
+    "Detecting account takeover and signup abuse in your own product",
+    "Insider-risk review queues",
+    "Credit-card fraud model experiments",
+    "Anomalous user activity on HTTP logs"
+   ],
+   "maturity": "early",
+   "state_of_play": "Open self-hosted options are few. tirreno is the clearest in-house fraud and abuse tool and is rule-based with review queues, not machine learning. OpenUBA is an open UEBA framework that is still labelled beta, and Kassandra is an early research system using Extended Isolation Forests on HTTP logs. Most real work uses general libraries: PyOD for tabular anomaly detection, PyGOD for graph outliers, River for streaming detectors, gradient boosting for supervised fraud models, and the free Fraud Detection Handbook for method guidance. Most Hub 'fraud' models are text classifiers or LLM fine-tunes on case texts, not behaviour scorers. Labelled real data is scarce, so progress is hard to verify.",
+   "entries": [
+    {
+     "name": "tirreno",
+     "org": "Tirreno Technologies",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 (name is a registered trademark; the data-enrichment API is proprietary and paid)",
+     "released": "2024",
+     "status": "active",
+     "does": "Self-hosted security framework that ingests events through SDKs (PHP, Python, Node.js, WordPress) or an API, scores users with a rule engine, and routes them to automatic suspension or manual review with timelines and field audit trails.",
+     "good_at": "Lightweight stack (PHP, PostgreSQL; about 3 GB storage per million events); readable rules; runs on a small VPS.",
+     "weak_at": "Rules only, no learned model; enrichment API is paid and sends data to the company; self-hosting upkeep.",
+     "people_say": "On Hacker News commenters liked the light dependencies; the author confirmed the enrichment API is proprietary and the main objections were its paid status and upkeep, with no direct quality criticism.",
+     "links": {
+      "repo": "https://github.com/tirrenotechnologies/tirreno"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42562421"
+     ]
+    },
+    {
+     "name": "OpenUBA",
+     "org": "GACWR",
+     "kind": "tool-app",
+     "params": "models vary (sklearn Isolation Forest, PyTorch, TensorFlow)",
+     "footprint_gb": 16,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "active",
+     "does": "Kubernetes-native open UEBA framework with Next.js frontend, FastAPI backend, PostgreSQL, Elasticsearch and Spark, plus a community model hub; labelled beta at v0.0.2.",
+     "good_at": "Open models you can inspect and swap; model marketplace concept.",
+     "weak_at": "Heavy stack (Docker, kind, kubectl, Spark); beta; small catalogue (seven models).",
+     "people_say": "529 stars and 281 forks; no threads read here.",
+     "links": {
+      "repo": "https://github.com/GACWR/OpenUBA"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kassandra",
+     "org": "Egida-Kassandra",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "stale",
+     "does": "Unsupervised UEBA on HTTP logs with Extended Isolation Forests; trains on about 40,000 requests and scores new ones through a UDP server, with adjustable per-feature danger weights in YAML.",
+     "good_at": "Finds odd-but-allowed requests that signature tools miss.",
+     "weak_at": "Early research project (25 stars); last visible activity 2023.",
+     "people_say": "No discussion found.",
+     "links": {
+      "repo": "https://github.com/Egida-Kassandra/kassandra"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PyOD",
+     "org": "Yue Zhao and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2017",
+     "status": "active",
+     "does": "Python library with 61 anomaly detectors for tabular, time-series, graph, text, image and audio data; version 3 is current.",
+     "good_at": "Standard way to try many outlier detectors on user-activity features.",
+     "weak_at": "Detectors need good features; unsupervised scores need calibration.",
+     "people_say": "10.1k stars and a large user base; it is tagged under fraud detection on GitHub's topic page.",
+     "links": {
+      "repo": "https://github.com/yzhao062/pyod"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PyGOD",
+     "org": "PyGOD team",
+     "kind": "library",
+     "params": "small GNNs",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2022",
+     "status": "maintained",
+     "does": "PyTorch Geometric library for node-, edge- and graph-level outlier detection with 17 listed detectors (SCAN to CARD), PyOD-style API and mini-batch support for large graphs.",
+     "good_at": "Account-network and ring-fraud style anomaly detection.",
+     "weak_at": "Needs graph construction; topic listing shows last update in November 2024.",
+     "people_say": "1.5k stars; a 2024 JMLR software paper.",
+     "links": {
+      "repo": "https://github.com/pygod-team/pygod"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DGFraud",
+     "org": "safe-graph",
+     "kind": "library",
+     "params": "small GNNs",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "Toolbox of nine graph neural network fraud detectors (SemiGNN, Player2Vec, GAS, FdGars, GeniePath, GEM, GraphSAGE, GraphConsis, HACUD).",
+     "good_at": "Reference implementations of classic fraud GNNs.",
+     "weak_at": "Original code targets TensorFlow 1.x and Python 3.6 or 3.7; a TF2 port is separate.",
+     "people_say": "766 stars; dated stack.",
+     "links": {
+      "repo": "https://github.com/safe-graph/DGFraud"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Fraud Detection Handbook",
+     "org": "ULB Machine Learning Group and Worldline",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "code GPL-3.0; text and images CC BY-SA 4.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Free reproducible-ML book with notebooks for credit-card fraud: metrics, model selection, imbalanced learning and deep learning (chapters 1 to 7 out).",
+     "good_at": "Practical guidance on evaluation and class imbalance.",
+     "weak_at": "Card-fraud focus; interpretability chapter not yet published.",
+     "people_say": "761 stars; the authors point to the lack of shared benchmarks in the field as the reason for the book.",
+     "links": {
+      "repo": "https://github.com/Fraud-Detection-Handbook/fraud-detection-handbook"
+     },
+     "community_links": []
+    },
+    {
+     "name": "River (online anomaly detection)",
+     "org": "online-ml",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019",
+     "status": "active",
+     "does": "Streaming machine learning library whose algorithm families include anomaly detection, useful for scoring events one at a time as they arrive.",
+     "good_at": "Learns incrementally with small memory.",
+     "weak_at": "The page I read names no specific detectors.",
+     "people_say": "6.2k stars; no threads read here.",
+     "links": {
+      "repo": "https://github.com/online-ml/river"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FingerprintJS (open-source library)",
+     "org": "Fingerprint",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "MIT (the commercial Fingerprint Identification platform is closed-source)",
+     "released": "2014",
+     "status": "active",
+     "does": "Browser library that computes a hashed visitor ID from browser attributes for abuse detection and device recognition.",
+     "good_at": "Free client-side signal for multi-account detection.",
+     "weak_at": "README says accuracy is significantly lower than the commercial version and client-side IDs can be spoofed.",
+     "people_say": "Top-starred repo on GitHub's fraud-detection topic (28.9k stars).",
+     "links": {
+      "repo": "https://github.com/fingerprintjs/fingerprintjs"
+     },
+     "community_links": []
+    },
+    {
+     "name": "adaptive-classifier/fraud-detection",
+     "org": "adaptive-classifier (community)",
+     "kind": "neural-model",
+     "params": "small text encoder (not stated)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Multilingual text classifier for fraud with continuous learning; typical of Hub fraud models that classify messages rather than score behaviour.",
+     "good_at": "Small and updateable.",
+     "weak_at": "Text only; does not look at account behaviour.",
+     "people_say": "384 downloads; I did not read the card in full.",
+     "links": {
+      "hf": "https://huggingface.co/adaptive-classifier/fraud-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Nebula (threathunterX)",
+     "org": "ThreatHunter",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown",
+     "released": "2018",
+     "status": "stale",
+     "does": "Real-time rule engine for risk and fraud events (Nebula 1.x), archived and unmaintained since 2019.",
+     "good_at": "Historical reference for rule-based realtime risk engines.",
+     "weak_at": "Archived and not for production.",
+     "people_say": "1.1k stars with an unmaintained warning on the topic page.",
+     "links": {
+      "repo": "https://github.com/threathunterX/nebula"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/topics/fraud-detection and /ueba",
+    "safe-graph graph-fraud-detection-papers",
+    "tirreno blog",
+    "r/MachineLearning"
+   ],
+   "gap": "No open, pre-trained behavioural fraud or UEBA model that transfers across products; the best open tool (tirreno) is rule-based. Web search was exhausted, so Elastic ML, Apache Metron and XGBoost/LightGBM pages were not verified."
+  },
+  {
+   "name": "Radio-frequency signal classification for SDR (modulation recognition)",
+   "does": "Classifies what modulation or signal type a stretch of I/Q radio samples contains, from classic higher-order-statistics rules to small neural networks.",
+   "uses": [
+    "Automatic modulation classification for spectrum monitoring",
+    "SDR receivers that adapt to unknown signals",
+    "Wireless research benchmarks",
+    "RF device fingerprinting (specific emitter identification)"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "A large academic literature trains small CNN, LSTM and transformer models on the RadioML datasets (2016.10a and 10b, 2018.01a, RML22, HisarMod). Most repos are paper code with MIT licences, old PyTorch pins and no pre-trained weights beyond Google Drive links. The datasets themselves are CC BY-NC-SA 4.0 and DeepSig says it does not support them and recommends building your own. TorchSig (MIT) generates synthetic wideband signals with 60-plus types and impairments. Research has moved into very small models running on microcontrollers (a 6,699-parameter network on a Cortex-M7) and into the sim-to-real gap, which remains the main open problem.",
+   "entries": [
+    {
+     "name": "TorchSig",
+     "org": "TorchDSP",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 16,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "active",
+     "does": "PyTorch toolkit for signal processing ML that generates synthetic datasets of more than 60 signal types (FSK, QAM, PSK, ASK, OFDM, analog) with channel impairments for classification and detection, with docs on Read the Docs and a 2.0 release in 2025.",
+     "good_at": "Large, configurable synthetic data; both classification and wideband detection.",
+     "weak_at": "Dataset generation is storage hungry (page recommends 1 TB, a 4-core CPU and a 16 GB GPU); no pretrained models mentioned.",
+     "people_say": "392 stars, a handful of open issues; no threads read.",
+     "links": {
+      "repo": "https://github.com/TorchDSP/torchsig"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RadioML datasets (2016.10A, 2018.01A)",
+     "org": "DeepSig",
+     "kind": "library",
+     "params": "dataset",
+     "footprint_gb": 20,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "CC BY-NC-SA 4.0 (non-commercial); contact DeepSig for alternatives",
+     "released": "2016",
+     "status": "stale",
+     "does": "Synthetic GNU Radio datasets: 2016.10A has 11 modulations at varying SNR; 2018.01A has 24 modulations with channel effects, about 2 million examples of 1024 samples.",
+     "good_at": "The common benchmark everyone compares to.",
+     "weak_at": "Synthetic; DeepSig says it does not support them and recommends making your own from real data.",
+     "people_say": "The vendor itself steers new work toward fresh, real data; a 2025 review replicated models on 2016A to build a consistent benchmark.",
+     "links": {
+      "home": "https://www.deepsig.ai/datasets/",
+      "paper": "https://arxiv.org/abs/2502.05315"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AMCLab",
+     "org": "IvanDai (community)",
+     "kind": "library",
+     "params": "16 baseline families",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "PyTorch toolkit with 16 baseline model families (CNN, recurrent, residual, hybrid), loaders for RadioML 2016, 2018, RML22 and HisarMod 2019, plus synthetic I/Q data.",
+     "good_at": "Compare models under identical settings; auto-selects CUDA, MPS or CPU.",
+     "weak_at": "Small project (35 stars); needs PyTorch 2.0 or later.",
+     "people_say": "No discussion found.",
+     "links": {
+      "repo": "https://github.com/IvanDai/AMCLab"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MCLDNN",
+     "org": "wzjialang (academic, IEEE WCL)",
+     "kind": "neural-model",
+     "params": "small (count not stated)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not stated",
+     "released": "2020",
+     "status": "stale",
+     "does": "Three-stream network of 1D conv, 2D conv and LSTM layers over I/Q samples; the model many AMR benchmarks start from.",
+     "good_at": "Well-known baseline with training scripts for RadioML 2016.10a and 10b.",
+     "weak_at": "No licence stated; last updated June 2024.",
+     "people_say": "144 stars; the most-starred repo on the automatic-modulation-classification topic.",
+     "links": {
+      "repo": "https://github.com/wzjialang/MCLDNN"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AWN (adaptive wavelet network) and AMC-Net",
+     "org": "zjwfufu (Xidian University)",
+     "kind": "neural-model",
+     "params": "small (not stated)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (AWN)",
+     "released": "2023",
+     "status": "stale",
+     "does": "Wavelet-based adaptive lifting classifier (IEEE TCCN 2023) evaluated on RML2016.10a, 10b and 2018.01a; sibling repo AMC-Net (ICASSP 2023).",
+     "good_at": "Pretrained checkpoints (Google Drive and Baidu) and training, evaluation and feature-map visualisation scripts.",
+     "weak_at": "Python 3.6 era requirements; last updated May 2024.",
+     "people_say": "87 stars for AWN and 77 for AMC-Net.",
+     "links": {
+      "repo": "https://github.com/zjwfufu/AWN"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pythagore (mod-reco)",
+     "org": "Thales Group",
+     "kind": "library",
+     "params": "Mod-LCNN and Mod-LRCNN (light)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "stale",
+     "does": "Python package to train and run modulation recognition on raw I/Q with the authors' light networks plus RML-ConvNet, VGG and ResNet variants, using AugMod and RadioML data (ISNCC 2021 paper).",
+     "good_at": "Emphasis on a light network under impairments; benchmark notebook.",
+     "weak_at": "Tested on CUDA 10.2 and Python 3.7; no release published.",
+     "people_say": "30 stars.",
+     "links": {
+      "repo": "https://github.com/ThalesGroup/pythagore-mod-reco"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DSC-AMCNet (Cortex-M7 deployment)",
+     "org": "suryachiku (research code)",
+     "kind": "neural-model",
+     "params": "6,699 (4,643 for the S variant)",
+     "footprint_gb": 0.001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "MIT code; ST X-CUBE-AI parts under ST SLA0044; RadioML data CC BY-NC-SA 4.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Depthwise-separable CNN for modulation classification quantised to INT8 and run bare-metal on an STM32H723ZG at 544 MHz in about 2.16 ms and 0.155 mJ per inference on RadioML 2016.10a.",
+     "good_at": "Shows a full-signal-chain classifier fitting a microcontroller; matches PC INT8 predictions on 44,000 test windows.",
+     "weak_at": "Paper under submission; earlier version numbers are superseded; needs ST's proprietary runtime and RadioML download; tiny repo (1 star).",
+     "people_say": "No third-party discussion yet.",
+     "links": {
+      "repo": "https://github.com/suryachiku/dsc-amcnet-cortex-m7-amc"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SignalIQ radio-modulation-classifier",
+     "org": "alirezaaminzadeh (community)",
+     "kind": "neural-model",
+     "params": "CLDNN (count not stated)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-02",
+     "status": "maintained",
+     "does": "CLDNN classifier of 11 modulations (AM-DSB, AM-SSB, WBFM, QPSK, QAM16, QAM64, 8PSK, BPSK, CPFSK, GFSK, PAM4) from 2 by 1024 I/Q input, on the RadioML 2018.01A taxonomy.",
+     "good_at": "One of the few RF classifiers on the Hugging Face Hub (49 downloads).",
+     "weak_at": "Weak below -10 dB SNR, hardest on QPSK and QAM classes; card says it was trained on synthetic channel models and recommends retraining on the real dataset; fixed input length; card flags dual-use risk.",
+     "people_say": "The card itself warns real-world performance may differ.",
+     "links": {
+      "hf": "https://huggingface.co/alirezaaminzadeh/radio-modulation-classifier"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Radio-Modulation-Recognition-Networks",
+     "org": "KristynaPijackova",
+     "kind": "neural-model",
+     "params": "small CNN, CLDNN, CGDNN and a transformer",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not shown",
+     "released": "2021",
+     "status": "stale",
+     "does": "Notebook implementations of CNN, CLDNN, CGDNN and MCTransformer models for radio modulation recognition.",
+     "good_at": "Readable comparison of architectures.",
+     "weak_at": "Last updated August 2021.",
+     "people_say": "113 stars.",
+     "links": {
+      "repo": "https://github.com/KristynaPijackova/Radio-Modulation-Recognition-Networks"
+     },
+     "community_links": []
+    },
+    {
+     "name": "IQFormer",
+     "org": "WestdoorSad",
+     "kind": "neural-model",
+     "params": "transformer (not stated)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not shown",
+     "released": "2025",
+     "status": "maintained",
+     "does": "Transformer with multi-modality fusion for automatic modulation recognition, updated June 2025.",
+     "good_at": "More recent transformer-style baseline.",
+     "weak_at": "Research code; licence not shown.",
+     "people_say": "One GitHub issue, written in Chinese, asks whether the code that builds the HISARMOD2019 .h5 dataset files can be released.",
+     "links": {
+      "repo": "https://github.com/WestdoorSad/IQFormer"
+     },
+     "community_links": [
+      "https://github.com/WestdoorSad/IQFormer/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SpectrumAlert",
+     "org": "Slayingripper",
+     "kind": "tool-app",
+     "params": "small",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not shown",
+     "released": "2024",
+     "status": "stale",
+     "does": "Real-time ham radio monitoring that detects signal anomalies and identifies modulation types (listed as paused).",
+     "good_at": "A practical SDR-facing attempt rather than a benchmark repo.",
+     "weak_at": "Project is paused; 22 stars.",
+     "people_say": "No discussion found.",
+     "links": {
+      "repo": "https://github.com/Slayingripper/SpectrumAlert"
+     },
+     "community_links": []
+    },
+    {
+     "name": "rfmap (RF fingerprinting)",
+     "org": "thesunRider",
+     "kind": "neural-model",
+     "params": "varies",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not shown",
+     "released": "2022",
+     "status": "stale",
+     "does": "RF signal fingerprinting with several research-paper implementations (identifying individual emitters rather than modulation).",
+     "good_at": "Gathers emitter-identification methods in one notebook repo.",
+     "weak_at": "Last updated December 2022; 20 stars.",
+     "people_say": "No discussion found.",
+     "links": {
+      "repo": "https://github.com/thesunRider/rfmap"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "arXiv eess.SP and cs.LG",
+    "github.com/TorchDSP",
+    "github.com/topics/automatic-modulation-classification",
+    "r/RTLSDR and r/amateurradio",
+    "GNU Radio community"
+   ],
+   "gap": "No pretrained, widely adopted open modulation classifier that works on real over-the-air captures; most use the synthetic RadioML data and cannot be shipped commercially because of the dataset licence. Web search was exhausted, so GNU Radio out-of-tree modules, SigMF tooling and classical cumulant-based methods were not verified."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "RF fingerprinting and specific emitter identification",
+   "family": "Security & ops",
+   "why": "Identifying individual transmitters from hardware imperfections is a distinct task from modulation recognition, with its own datasets (for example WiSig) and many small research repos.",
+   "examples": [
+    "rfmap",
+    "DPR-RFFI",
+    "SpectraSentinel"
+   ]
+  },
+  {
+   "name": "Traffic-ML benchmarks and datasets",
+   "family": "Security & ops",
+   "why": "Reproducibility frameworks and large flow datasets decide which encrypted-traffic claims hold up, and they deserve their own entries.",
+   "examples": [
+    "CESNET DataZoo",
+    "tcbench",
+    "netFound pre-training corpus"
+   ]
+  },
+  {
+   "name": "Application-level egress firewalls",
+   "family": "Security & ops",
+   "why": "Per-process outbound connection control is a host-defence niche distinct from log-based HIDS.",
+   "examples": [
+    "OpenSnitch",
+    "Portmaster",
+    "Little Snitch for Linux"
+   ]
+  },
+  {
+   "name": "Graph anomaly and fraud-ring detection",
+   "family": "Security & ops",
+   "why": "Graph neural network outlier detectors are a separate toolset from tabular anomaly detection.",
+   "examples": [
+    "PyGOD",
+    "DGFraud",
+    "graph-fraud-detection-papers"
+   ]
+  }
+ ]
+}

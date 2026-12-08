@@ -1,0 +1,84 @@
+# J
+
+80 entries. [All letters](../INDEX.md) · [families](../README.md)
+
+- [ja-address-ner-v1 and chinese-address-ner](../documents-text/address-parsing-and-toponym-normalisation.md#ja-address-ner-v1-and-chinese-address-ner) — Address parsing and toponym normalisation
+- [JA3](../security-ops/iot-device-fingerprinting.md#ja3) — IoT device fingerprinting
+- [JA3 and JA3S](../security-ops/network-protocol-and-tls-fingerprinting-ja3-ja4-p0f-dhcp-fingerprints.md#ja3-and-ja3s) — Network protocol and TLS fingerprinting (JA3/JA4+, p0f, DHCP fingerprints)
+- [JA4 and JA4+](../security-ops/network-protocol-and-tls-fingerprinting-ja3-ja4-p0f-dhcp-fingerprints.md#ja4-and-ja4) — Network protocol and TLS fingerprinting (JA3/JA4+, p0f, DHCP fingerprints)
+- [JA4+ (JA4, JA4S, JA4H, JA4T, JA4D and others)](../security-ops/iot-device-fingerprinting.md#ja4-ja4-ja4s-ja4h-ja4t-ja4d-and-others) — IoT device fingerprinting
+- [jadx](../security-ops/android-app-malware-analysis.md#jadx) — Android app malware analysis
+- [jailbreak-classifier and Jailbreak-Detector (older community models)](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#jailbreak-classifier-and-jailbreak-detector-older-community-models) — Tiny jailbreak / guard classifiers
+- [JailbreakBench](../agents-safety/llm-red-teaming-scanners-and-guard-evaluation-harnesses-garak-pyrit-pr.md#jailbreakbench) — LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)
+- [JAM-0.5](../generation-video-music-sound/song-generation-with-vocals.md#jam-05) — Song generation (with vocals)
+- [JamSpell](../documents-text/spelling-and-grammar-checking.md#jamspell) — Spelling and grammar checking
+- [JamSpell](../documents-text/keyboard-next-word-prediction-and-autocorrect-language-models.md#jamspell) — Keyboard next-word prediction and autocorrect language models
+- [Jan](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#jan) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
+- [Jan-Code-4B](../mid-size-single-job-llms/small-coding-agents.md#jan-code-4b) — Small coding agents
+- [Jan-nano and Osmosis-MCP-4B](../agents-safety/tool-function-calling-small-llms.md#jan-nano-and-osmosis-mcp-4b) — Tool / function calling small LLMs
+- [Jan-v1-edge](../tiny-tinyml-on-device/tiny-tool-callers.md#jan-v1-edge) — Tiny tool callers
+- [Janome](../documents-text/morphological-analysers-and-language-specific-tokenisers.md#janome) — Morphological analysers and language-specific tokenisers
+- [Janus-Pro-7B](../generation-image-3d-animation/text-to-image-general.md#janus-pro-7b) — Text-to-image (general)
+- [Japanese toxicity classifiers (tsubu-ai ModernBERT-ja 70m and 130m, japan-opendata ja-toxicity-guard)](../documents-text/toxicity-and-profanity-detection.md#japanese-toxicity-classifiers-tsubu-ai-modernbert-ja-70m-and-130m-japan-opendata-ja-toxicity-guard) — Toxicity and profanity detection
+- [japanese-reranker v2 (tiny / xsmall / small / base)](../retrieval-embeddings/language-specific-retrieval-models.md#japanese-reranker-v2-tiny--xsmall--small--base) — Language-specific retrieval models
+- [japanese-reranker-tiny-v2](../tiny-tinyml-on-device/tiny-rerankers.md#japanese-reranker-tiny-v2) — Tiny rerankers
+- [japanese-splade-v2 and sae-splade-ja-30m](../retrieval-embeddings/sparse-retrieval-encoders.md#japanese-splade-v2-and-sae-splade-ja-30m) — Sparse retrieval encoders
+- [JASCO (chords, drums, melody conditioned)](../generation-video-music-sound/instrumental-music-generation.md#jasco-chords-drums-melody-conditioned) — Instrumental music generation
+- [JAT (Jack of All Trades)](../robotics-games-simulation/game-playing-and-npc-agents.md#jat-jack-of-all-trades) — Game-playing and NPC agents
+- [JavisDiT++](../generation-video-music-sound/joint-video-audio-generation.md#javisdit) — Joint video + audio generation
+- [JAX](../neural-networks-and-graph-learning/deep-learning-frameworks-pytorch-tensorflow-jax-keras-mlx.md#jax) — Deep learning frameworks (PyTorch, TensorFlow, JAX, Keras, MLX)
+- [JaxMARL](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#jaxmarl) — Reinforcement learning (agents that learn by trial and error)
+- [JaxMARL](../robotics-games-simulation/physics-simulators-and-rl-environments-mujoco-brax-isaac-lab-maniskill.md#jaxmarl) — Physics simulators and RL environments (MuJoCo, Brax, Isaac Lab, ManiSkill, Gymnasium, Pgx, JaxMARL)
+- [jdeskew (Adaptive Radial Projection)](../documents-text/document-image-pre-processing-orientation-deskew-dewarp-binarisation.md#jdeskew-adaptive-radial-projection) — Document image pre-processing (orientation, deskew, dewarp, binarisation)
+- [Jeff decision functions (0.8B, 2B)](../agents-safety/decision-pick-one-of-n-encoders.md#jeff-decision-functions-08b-2b) — Decision / pick-one-of-N encoders
+- [Jeff safety guard decision function](../agents-safety/prompt-injection-detection.md#jeff-safety-guard-decision-function) — Prompt-injection detection
+- [Jellyfin MediaSegments API](../classic-cv-audio-signal-search-engines-pre-deep-learning/media-segment-markers-intros-credits-ads.md#jellyfin-mediasegments-api) — Media segment markers (intros, credits, ads)
+- [jellyfin-plugin-media-analyzer](../classic-cv-audio-signal-search-engines-pre-deep-learning/media-segment-markers-intros-credits-ads.md#jellyfin-plugin-media-analyzer) — Media segment markers (intros, credits, ads)
+- [jellyfish](../documents-text/fuzzy-string-matching-and-text-clean-up-utilities.md#jellyfish) — Fuzzy string matching and text clean-up utilities
+- [Jenetics](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#jenetics) — Evolutionary and black-box optimisation
+- [JetBrains bundled local completion models](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#jetbrains-bundled-local-completion-models) — Fill-in-the-middle code completion
+- [JetBrains CMG CodeReviewer models](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#jetbrains-cmg-codereviewer-models) — Commit message and PR review models
+- [Jetson AI Lab and DeepStream TAO apps](../ecosystems-hubs-catalogs/nvidia-ngc-riva-tao.md#jetson-ai-lab-and-deepstream-tao-apps) — NVIDIA NGC (Riva, TAO)
+- [Jeveration](../generation-image-3d-animation/text-to-image-general.md#jeveration) — Text-to-image (general)
+- [JevK5 (Lite 437M, 4B, 9B)](../agents-safety/decision-pick-one-of-n-encoders.md#jevk5-lite-437m-4b-9b) — Decision / pick-one-of-N encoders
+- [JGAAP](../documents-text/authorship-attribution-and-stylometry.md#jgaap) — Authorship attribution and stylometry
+- [jieba](../documents-text/morphological-analysers-and-language-specific-tokenisers.md#jieba) — Morphological analysers and language-specific tokenisers
+- [jieba](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#jieba) — Classic NLP pipelines
+- [Jina CLIP v2](../vision/image-feature-backbones.md#jina-clip-v2) — Image feature backbones
+- [Jina CLIP v2 (and v1)](../vision/zero-shot-image-classification-and-image-search-clip.md#jina-clip-v2-and-v1) — Zero-shot image classification and image search (CLIP)
+- [Jina Embeddings v4](../retrieval-embeddings/visual-document-retrieval.md#jina-embeddings-v4) — Visual document retrieval
+- [Jina Embeddings v4 (multimodal and visual documents)](../vision/zero-shot-image-classification-and-image-search-clip.md#jina-embeddings-v4-multimodal-and-visual-documents) — Zero-shot image classification and image search (CLIP)
+- [Jina Reader (open-source branch)](../documents-text/web-main-content-extraction-and-boilerplate-removal.md#jina-reader-open-source-branch) — Web main-content extraction and boilerplate removal
+- [Jina reranker v2 / v3 / v3.5](../tiny-tinyml-on-device/tiny-rerankers.md#jina-reranker-v2--v3--v35) — Tiny rerankers
+- [jina-clip-v2](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#jina-clip-v2) — Multimodal embeddings (text + image + audio)
+- [jina-code-embeddings (0.5B / 1.5B)](../retrieval-embeddings/code-embeddings-and-code-search.md#jina-code-embeddings-05b--15b) — Code embeddings and code search
+- [jina-colbert-v2](../retrieval-embeddings/late-interaction-retrieval-colbert.md#jina-colbert-v2) — Late-interaction retrieval (ColBERT)
+- [jina-embeddings-v2-base-code](../retrieval-embeddings/code-embeddings-and-code-search.md#jina-embeddings-v2-base-code) — Code embeddings and code search
+- [jina-embeddings-v3](../retrieval-embeddings/text-embeddings.md#jina-embeddings-v3) — Text embeddings
+- [jina-embeddings-v5-omni (nano / small)](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#jina-embeddings-v5-omni-nano--small) — Multimodal embeddings (text + image + audio)
+- [jina-embeddings-v5-omni-small](../vision/image-feature-backbones.md#jina-embeddings-v5-omni-small) — Image feature backbones
+- [jina-embeddings-v5-text-nano / small](../retrieval-embeddings/text-embeddings.md#jina-embeddings-v5-text-nano--small) — Text embeddings
+- [Jina-OCR-v1](../documents-text/document-ocr-and-parsing-small-vlms.md#jina-ocr-v1) — Document OCR and parsing (small VLMs)
+- [jina-reranker (v2 multilingual / v3 / v3.5)](../retrieval-embeddings/rerankers.md#jina-reranker-v2-multilingual--v3--v35) — Rerankers
+- [jina-reranker-v1-tiny-en / turbo-en](../tiny-tinyml-on-device/tiny-rerankers.md#jina-reranker-v1-tiny-en--turbo-en) — Tiny rerankers
+- [jizai (fast RBF)](../geospatial-earth-observation/geostatistics-and-spatial-interpolation-kriging-pykrige-gstools.md#jizai-fast-rbf) — Geostatistics and spatial interpolation (kriging: PyKrige, gstools)
+- [Joern](../security-ops/source-code-vulnerability-detection.md#joern) — Source-code vulnerability detection
+- [Joint-angle thresholds with peak detection (scipy.signal.find_peaks)](../long-tail-domains/exercise-pose-and-rep-counting.md#joint-angle-thresholds-with-peak-detection-scipysignalfind_peaks) — Exercise pose and rep counting
+- [Joy](../security-ops/network-protocol-and-tls-fingerprinting-ja3-ja4-p0f-dhcp-fingerprints.md#joy) — Network protocol and TLS fingerprinting (JA3/JA4+, p0f, DHCP fingerprints)
+- [JoyAI-Image-Edit](../generation-image-3d-animation/image-editing-and-inpainting.md#joyai-image-edit) — Image editing and inpainting
+- [JoyCaption Beta One](../vision/image-captioning.md#joycaption-beta-one) — Image captioning
+- [JoyTag](../vision/image-captioning.md#joytag) — Image captioning
+- [JoyTag](../vision/image-tagging-multi-label.md#joytag) — Image tagging (multi-label)
+- [JoyVASA](../generation-image-3d-animation/portrait-animation.md#joyvasa) — Portrait animation
+- [jpg-to-live2d workflow (See-through + psd2live)](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#jpg-to-live2d-workflow-see-through--psd2live) — 2D puppet rigging (Live2D-style)
+- [Jraph](../neural-networks-and-graph-learning/graph-neural-network-libraries-and-toolkits.md#jraph) — Graph neural network libraries and toolkits
+- [jsfxr / sfxr](../generation-video-music-sound/sound-effects-generation.md#jsfxr--sfxr) — Sound effects generation
+- [json-rules-engine](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#json-rules-engine) — Rule engines and expert systems
+- [jsonformer](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#jsonformer) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
+- [jsprit](../time-series-tabular-classic-ml/scheduling-and-vehicle-routing-solvers-or-tools-routing-timefold-pyvrp.md#jsprit) — Scheduling and vehicle routing solvers (OR-Tools routing, Timefold, PyVRP, VROOM)
+- [jTrans](../security-ops/binary-code-similarity-and-function-matching.md#jtrans) — Binary code similarity and function matching
+- [Julius](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#julius) — Classic speech recognition (Kaldi-era)
+- [Jura Trace](../security-ops/image-and-video-deepfake-detection.md#jura-trace) — Image and video deepfake detection
+- [jusText](../documents-text/html-to-markdown-conversion.md#justext) — HTML to Markdown conversion
+- [jusText](../documents-text/web-main-content-extraction-and-boilerplate-removal.md#justext) — Web main-content extraction and boilerplate removal
+- [JustRL-DeepSeek-1.5B](../mid-size-single-job-llms/small-math-reasoners.md#justrl-deepseek-15b) — Small math reasoners

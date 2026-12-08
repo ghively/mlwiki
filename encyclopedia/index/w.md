@@ -1,0 +1,198 @@
+# W
+
+194 entries. [All letters](../INDEX.md) · [families](../README.md)
+
+- [W1-4B-dLLM-Base](../mid-size-single-job-llms/diffusion-language-models.md#w1-4b-dllm-base) — Diffusion language models
+- [W2V2-AASIST (SSL anti-spoofing)](../speech-audio/audio-deepfake-and-ai-music-detection.md#w2v2-aasist-ssl-anti-spoofing) — Audio deepfake and AI-music detection
+- [waifu2x (ncnn Vulkan and nunif)](../tiny-tinyml-on-device/tiny-super-resolution.md#waifu2x-ncnn-vulkan-and-nunif) — Tiny super-resolution
+- [waifu2x / nunif](../vision/image-upscaling-super-resolution.md#waifu2x--nunif) — Image upscaling (super-resolution)
+- [Waifu2x-Extension-GUI](../generation-video-music-sound/video-to-video-and-video-upscaling.md#waifu2x-extension-gui) — Video-to-video and video upscaling
+- [Waifu2x-Extension-GUI](../generation-video-music-sound/frame-interpolation.md#waifu2x-extension-gui) — Frame interpolation
+- [Wake Word Studio](../ecosystems-hubs-catalogs/home-assistant-add-ons-and-hacs.md#wake-word-studio) — Home Assistant add-ons and HACS
+- [WakeNet (WakeNet9, 9s, 9l, 10, 10s wake word models)](../ecosystems-hubs-catalogs/espressif-esp-sr-esp-dl-esp-who.md#wakenet-wakenet9-9s-9l-10-10s-wake-word-models) — Espressif ESP-SR / ESP-DL / ESP-WHO
+- [walk-these-ways](../robotics-games-simulation/robot-locomotion-and-whole-body-control-policies-rl-trained-onnx-polic.md#walk-these-ways) — Robot locomotion and whole-body control policies (RL-trained ONNX policies, GEAR-SONIC)
+- [WALL-OSS](../robotics-games-simulation/robot-vision-language-action-policies.md#wall-oss) — Robot vision-language-action policies
+- [Wan 2.1 I2V 14B 480P/720P (fp8)](../generation-video-music-sound/image-to-video.md#wan-21-i2v-14b-480p720p-fp8) — Image-to-video
+- [Wan 2.1 T2V-1.3B](../generation-video-music-sound/text-and-image-to-video-generation.md#wan-21-t2v-13b) — Text and image to video generation
+- [Wan 2.2 Animate 14B (int8/fp8)](../generation-video-music-sound/character-and-pose-driven-animation.md#wan-22-animate-14b-int8fp8) — Character and pose-driven animation
+- [Wan 2.2 Fun Control/Camera 14B (fp8)](../generation-video-music-sound/character-and-pose-driven-animation.md#wan-22-fun-controlcamera-14b-fp8) — Character and pose-driven animation
+- [Wan 2.2 I2V A14B (GGUF Q4_K_M-Q8)](../generation-video-music-sound/image-to-video.md#wan-22-i2v-a14b-gguf-q4_k_m-q8) — Image-to-video
+- [Wan 2.2 S2V 14B (GGUF Q4)](../generation-video-music-sound/speech-to-video-full-body-avatars.md#wan-22-s2v-14b-gguf-q4) — Speech-to-video full-body avatars
+- [Wan 2.2 T2V A14B (GGUF Q4_K_M-Q8, two experts)](../generation-video-music-sound/text-to-video.md#wan-22-t2v-a14b-gguf-q4_k_m-q8-two-experts) — Text-to-video
+- [Wan 2.2 T2V-A14B / I2V-A14B (quantized GGUF or fp8)](../generation-video-music-sound/text-and-image-to-video-generation.md#wan-22-t2v-a14b--i2v-a14b-quantized-gguf-or-fp8) — Text and image to video generation
+- [Wan 2.2 TI2V-5B](../generation-video-music-sound/text-and-image-to-video-generation.md#wan-22-ti2v-5b) — Text and image to video generation
+- [Wan 2.2 VACE Fun A14B (fp8/GGUF)](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#wan-22-vace-fun-a14b-fp8gguf) — Video editing, inpainting and camera re-direction
+- [Wan Video Attack Sprite Animation LoRA](../generation-image-3d-animation/sprite-animation.md#wan-video-attack-sprite-animation-lora) — Sprite animation
+- [Wan-Animate-2](../generation-video-music-sound/character-and-pose-driven-animation.md#wan-animate-2) — Character and pose-driven animation
+- [Wan2.1 T2V-1.3B](../generation-video-music-sound/text-to-video.md#wan21-t2v-13b) — Text-to-video
+- [Wan2.1 VACE (1.3B and 14B)](../generation-video-music-sound/video-to-video-and-video-upscaling.md#wan21-vace-13b-and-14b) — Video-to-video and video upscaling
+- [Wan2.1 VACE 1.3B](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#wan21-vace-13b) — Video editing, inpainting and camera re-direction
+- [Wan2.1 VACE 14B (GGUF builds)](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#wan21-vace-14b-gguf-builds) — Video editing, inpainting and camera re-direction
+- [Wan2.2 A14B (T2V and I2V)](../generation-video-music-sound/text-to-video.md#wan22-a14b-t2v-and-i2v) — Text-to-video
+- [Wan2.2 A14B (T2V and I2V)](../generation-video-music-sound/image-to-video.md#wan22-a14b-t2v-and-i2v) — Image-to-video
+- [Wan2.2 Pixel Animate adapter](../generation-image-3d-animation/sprite-animation.md#wan22-pixel-animate-adapter) — Sprite animation
+- [Wan2.2 T2V/I2V A14B (Q8_0 GGUF, two experts)](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#wan22-t2vi2v-a14b-q8_0-gguf-two-experts) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
+- [Wan2.2 TI2V-5B](../generation-video-music-sound/text-to-video.md#wan22-ti2v-5b) — Text-to-video
+- [Wan2.2 TI2V-5B](../generation-video-music-sound/image-to-video.md#wan22-ti2v-5b) — Image-to-video
+- [Wan2.2 VACE-Fun A14B](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#wan22-vace-fun-a14b) — Video editing, inpainting and camera re-direction
+- [Wan2.2-Animate 14B](../generation-video-music-sound/image-to-video.md#wan22-animate-14b) — Image-to-video
+- [Wan2.2-Animate-14B](../generation-video-music-sound/character-and-pose-driven-animation.md#wan22-animate-14b) — Character and pose-driven animation
+- [Wan2.2-Fun Control (5B and A14B)](../generation-video-music-sound/character-and-pose-driven-animation.md#wan22-fun-control-5b-and-a14b) — Character and pose-driven animation
+- [Wan2.2-S2V-14B](../generation-video-music-sound/talking-head-video.md#wan22-s2v-14b) — Talking-head video
+- [Wan2.2-S2V-14B](../generation-video-music-sound/speech-to-video-full-body-avatars.md#wan22-s2v-14b) — Speech-to-video full-body avatars
+- [Wan2GP (WanGP)](../generation-video-music-sound/text-to-video.md#wan2gp-wangp) — Text-to-video
+- [Wan2GP (WanGP)](../generation-video-music-sound/speech-to-video-full-body-avatars.md#wan2gp-wangp) — Speech-to-video full-body avatars
+- [WanGP (Wan2GP)](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#wangp-wan2gp) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
+- [Warraq Arabic HTR 7B](../documents-text/handwriting-recognition.md#warraq-arabic-htr-7b) — Handwriting recognition
+- [WASM Postflop](../classic-cv-audio-signal-search-engines-pre-deep-learning/imperfect-information-game-solvers-cfr-postflop-solver-openspiel-cfr.md#wasm-postflop) — Imperfect-information game solvers (CFR, postflop-solver, OpenSpiel CFR)
+- [water-meter-segmentation (Unet EfficientNet)](../long-tail-domains/meter-and-gauge-reading-ai-on-the-edge-device-analogue-dials.md#water-meter-segmentation-unet-efficientnet) — Meter and gauge reading (AI-on-the-edge-device, analogue dials)
+- [Watermark Anything (WAM)](../security-ops/invisible-image-and-video-watermark-detection-trustmark-video-seal-sta.md#watermark-anything-wam) — Invisible image and video watermark detection (TrustMark, Video Seal, Stable Signature)
+- [Watershed, random walker and SLIC superpixels (scikit-image)](../vision/promptable-segmentation-cut-out-by-click-or-text.md#watershed-random-walker-and-slic-superpixels-scikit-image) — Promptable segmentation (cut out by click or text)
+- [wav2letter / Flashlight ASR recipes](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#wav2letter--flashlight-asr-recipes) — Classic speech recognition (Kaldi-era)
+- [Wav2Lip](../generation-image-3d-animation/portrait-animation.md#wav2lip) — Portrait animation
+- [Wav2Lip (and Wav2Lip-HD)](../generation-video-music-sound/lip-sync.md#wav2lip-and-wav2lip-hd) — Lip-sync
+- [Wav2Small](../speech-audio/speaker-traits-age-gender-emotion-from-voice.md#wav2small) — Speaker traits (age, gender, emotion from voice)
+- [wav2vec 2.0 base 960h](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#wav2vec-20-base-960h) — Tiny speech recognition (CPU/phone)
+- [wav2vec2 phoneme recognisers (xlsr-53 and lv-60 espeak-cv-ft)](../speech-audio/phoneme-recognition-pronunciation-assessment-and-phonetic-analysis.md#wav2vec2-phoneme-recognisers-xlsr-53-and-lv-60-espeak-cv-ft) — Phoneme recognition, pronunciation assessment and phonetic analysis
+- [wav2vec2-large-xlsr English emotion (ehcalabres)](../speech-audio/speaker-traits-age-gender-emotion-from-voice.md#wav2vec2-large-xlsr-english-emotion-ehcalabres) — Speaker traits (age, gender, emotion from voice)
+- [wav2vec2-xls-r-300m TIMIT phoneme and L2 phoneme recognisers](../speech-audio/phoneme-recognition-pronunciation-assessment-and-phonetic-analysis.md#wav2vec2-xls-r-300m-timit-phoneme-and-l2-phoneme-recognisers) — Phoneme recognition, pronunciation assessment and phonetic analysis
+- [Wave Function Collapse](../generation-image-3d-animation/seamless-texture-tiling.md#wave-function-collapse) — Seamless texture tiling
+- [WaveFunctionCollapse (WFC)](../robotics-games-simulation/level-and-content-generation.md#wavefunctioncollapse-wfc) — Level and content generation
+- [Wavelet or MFCC features with an SVM or gradient boosting](../speech-audio/medical-audio-cough-heart-and-lung-sound-classification.md#wavelet-or-mfcc-features-with-an-svm-or-gradient-boosting) — Medical audio: cough, heart and lung sound classification
+- [wavespectra](../geospatial-earth-observation/air-quality-wildfire-and-ocean-wave-forecasting.md#wavespectra) — Air quality, wildfire and ocean-wave forecasting
+- [WAVEWATCH III](../geospatial-earth-observation/air-quality-wildfire-and-ocean-wave-forecasting.md#wavewatch-iii) — Air quality, wildfire and ocean-wave forecasting
+- [WavMark](../speech-audio/audio-watermarking.md#wavmark) — Audio watermarking
+- [WavTokenizer](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#wavtokenizer) — Neural audio codecs and vocoders
+- [Wayfarer and Muse (Latitude / AI Dungeon)](../robotics-games-simulation/npc-dialogue-fine-tunes.md#wayfarer-and-muse-latitude--ai-dungeon) — NPC dialogue fine-tunes
+- [Wayfarer-2-12B](../mid-size-single-job-llms/creative-writing-and-roleplay.md#wayfarer-2-12b) — Creative writing and roleplay
+- [Waypoint-1.5 (1B and 1B-360P)](../robotics-games-simulation/world-models-and-interactive-video.md#waypoint-15-1b-and-1b-360p) — World models and interactive video
+- [Waypoint-1.5 (1B)](../generation-video-music-sound/real-time-streaming-video-generation.md#waypoint-15-1b) — Real-time / streaming video generation
+- [Wazuh](../security-ops/host-intrusion-detection-and-file-integrity-monitoring-wazuh-ossec-fai.md#wazuh) — Host intrusion detection and file integrity monitoring (Wazuh, OSSEC, fail2ban, OpenSnitch)
+- [Wazuh](../security-ops/soc-alert-triage.md#wazuh) — SOC alert triage
+- [Wazuh FIM and SCA](../security-ops/config-drift-detection.md#wazuh-fim-and-sca) — Config drift detection
+- [WD EVA02 Tagger 2026 Canary](../vision/image-tagging-multi-label.md#wd-eva02-tagger-2026-canary) — Image tagging (multi-label)
+- [WD taggers v3 (SwinV2 / ViT / ConvNeXt / EVA02-Large)](../vision/image-tagging-multi-label.md#wd-taggers-v3-swinv2--vit--convnext--eva02-large) — Image tagging (multi-label)
+- [WD v3 taggers (EVA02-Large, ViT, SwinV2, ConvNext)](../vision/image-captioning.md#wd-v3-taggers-eva02-large-vit-swinv2-convnext) — Image captioning
+- [WD14 taggers (wd-swinv2, wd-eva02-large, wd-vit v3)](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#wd14-taggers-wd-swinv2-wd-eva02-large-wd-vit-v3) — Bookmark and note auto-tagging
+- [WeatherNext 2 and WeatherNext Cyclones (incl. Mini)](../geospatial-earth-observation/ml-weather-prediction.md#weathernext-2-and-weathernext-cyclones-incl-mini) — ML weather prediction
+- [Weaviate hybrid search](../retrieval-embeddings/hybrid-search-fusion.md#weaviate-hybrid-search) — Hybrid search fusion
+- [Web Speech API (SpeechRecognition) with on-device mode](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#web-speech-api-speechrecognition-with-on-device-mode) — OS built-in and SDK speech recognition
+- [Web-SSL DINO](../vision/image-feature-backbones.md#web-ssl-dino) — Image feature backbones
+- [WebGazer.js](../how-people-use-them-app-level-categories/accessibility-input-voice-control-and-eye-gaze-aac-talon-optikey.md#webgazerjs) — Accessibility input: voice control and eye-gaze AAC (Talon, OptiKey)
+- [WebGazer.js](../long-tail-domains/gaze-tracking.md#webgazerjs) — Gaze tracking
+- [WebLLM (MLC)](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#webllm-mlc) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
+- [WebNN (W3C Web Neural Network API)](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#webnn-w3c-web-neural-network-api) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
+- [WebPlotDigitizer](../documents-text/chart-and-figure-to-data-table.md#webplotdigitizer) — Chart and figure to data table
+- [WebRTC audio processing (AEC3, noise suppression, AGC)](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#webrtc-audio-processing-aec3-noise-suppression-agc) — Speech enhancement, isolation and echo cancellation
+- [WebRTC audio processing and SpeexDSP](../tiny-tinyml-on-device/tiny-audio-event-tagging-and-denoise.md#webrtc-audio-processing-and-speexdsp) — Tiny audio event tagging and denoise
+- [WebRTC VAD](../speech-audio/voice-activity-detection.md#webrtc-vad) — Voice activity detection
+- [WeDetect and WeDetect-Ref](../vision/open-vocabulary-detection.md#wedetect-and-wedetect-ref) — Open-vocabulary detection
+- [WeDLM-8B-Instruct](../mid-size-single-job-llms/diffusion-language-models.md#wedlm-8b-instruct) — Diffusion language models
+- [weedblaster-vision-yolov8s](../long-tail-domains/precision-agriculture-vision-weeds-crop-disease-fruit-counting-livesto.md#weedblaster-vision-yolov8s) — Precision agriculture vision (weeds, crop disease, fruit counting, livestock monitoring)
+- [Weibull and Cox survival models (methods)](../time-series-tabular-classic-ml/predictive-maintenance-and-remaining-useful-life-estimation.md#weibull-and-cox-survival-models-methods) — Predictive maintenance and remaining-useful-life estimation
+- [Weka](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#weka) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
+- [Weka Apriori and FP-Growth](../time-series-tabular-classic-ml/association-rule-mining-and-frequent-patterns-apriori-fp-growth-mlxten.md#weka-apriori-and-fp-growth) — Association rule mining and frequent patterns (Apriori, FP-Growth, mlxtend)
+- [WeKws (WeNet keyword spotting)](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#wekws-wenet-keyword-spotting) — Keyword spotting on microcontrollers
+- [WeMM-Video (2B / 4B / 9B, GGUF)](../vision/video-question-answering-small-video-llms.md#wemm-video-2b--4b--9b-gguf) — Video question answering (small video LLMs)
+- [WeNet](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#wenet) — Classic speech recognition (Kaldi-era)
+- [WeSep](../speech-audio/target-speaker-extraction-and-multi-speaker-speech-separation.md#wesep) — Target-speaker extraction and multi-speaker speech separation
+- [WeSep (target speaker extraction)](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#wesep-target-speaker-extraction) — Speech enhancement, isolation and echo cancellation
+- [WeSpeaker (ResNet34/293, ECAPA, CAM++, ReDimNet checkpoints)](../speech-audio/speaker-verification-voiceprint.md#wespeaker-resnet34293-ecapa-cam-redimnet-checkpoints) — Speaker verification (voiceprint)
+- [WeTextProcessing](../speech-audio/text-normalisation-inverse-text-normalisation-and-truecasing.md#wetextprocessing) — Text normalisation, inverse text normalisation and truecasing
+- [WeVisOne-VL (2B, 4B)](../vision/open-vocabulary-detection.md#wevisone-vl-2b-4b) — Open-vocabulary detection
+- [WeVisOne-VL (2B, 4B) for referring segmentation and matting](../vision/promptable-segmentation-cut-out-by-click-or-text.md#wevisone-vl-2b-4b-for-referring-segmentation-and-matting) — Promptable segmentation (cut out by click or text)
+- [wfdb-python](../science-bio-medical/biosignals-sleep-ecg-ppg.md#wfdb-python) — Biosignals: sleep, ECG, PPG
+- [WHAM](../vision/3d-human-pose-mesh-recovery-and-markerless-motion-capture.md#wham) — 3D human pose, mesh recovery and markerless motion capture
+- [WHAM (Muse) 200M and 1.6B](../robotics-games-simulation/world-models-and-interactive-video.md#wham-muse-200m-and-16b) — World models and interactive video
+- [Whisper and Parakeet on the Ryzen AI NPU (amd/whisper-*-onnx-npu, NPU-Whisper-Base-Small)](../ecosystems-hubs-catalogs/amd-ryzen-ai-vitis-ai.md#whisper-and-parakeet-on-the-ryzen-ai-npu-amdwhisper--onnx-npu-npu-whisper-base-small) — AMD Ryzen AI / Vitis AI
+- [Whisper app (faster-whisper, Parakeet, GigaAM backends)](../ecosystems-hubs-catalogs/home-assistant-add-ons-and-hacs.md#whisper-app-faster-whisper-parakeet-gigaam-backends) — Home Assistant add-ons and HACS
+- [Whisper Audio Captioning (MU-NLPC tiny, small, large-v2)](../speech-audio/audio-captioning.md#whisper-audio-captioning-mu-nlpc-tiny-small-large-v2) — Audio captioning
+- [Whisper built-in language detection](../speech-audio/spoken-language-identification.md#whisper-built-in-language-detection) — Spoken language identification
+- [Whisper family on AI Hub (Tiny to Large-V3-Turbo, quantized and Distil)](../ecosystems-hubs-catalogs/qualcomm-ai-hub.md#whisper-family-on-ai-hub-tiny-to-large-v3-turbo-quantized-and-distil) — Qualcomm AI Hub
+- [Whisper large-v3](../speech-audio/speech-to-text-offline-transcription.md#whisper-large-v3) — Speech-to-text (offline transcription)
+- [Whisper large-v3-turbo](../long-tail-domains/subtitle-generation.md#whisper-large-v3-turbo) — Subtitle generation
+- [Whisper large-v3-turbo](../speech-audio/speech-to-text-offline-transcription.md#whisper-large-v3-turbo) — Speech-to-text (offline transcription)
+- [Whisper large-v3-turbo](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#whisper-large-v3-turbo) — Tiny speech recognition (CPU/phone)
+- [Whisper large-v3-turbo (as dictation engine)](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#whisper-large-v3-turbo-as-dictation-engine) — Desktop dictation apps
+- [Whisper tiny / base / small](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#whisper-tiny--base--small) — Tiny speech recognition (CPU/phone)
+- [Whisper tiny / base / small / medium](../speech-audio/speech-to-text-offline-transcription.md#whisper-tiny--base--small--medium) — Speech-to-text (offline transcription)
+- [Whisper tiny.en (Transformers.js)](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#whisper-tinyen-transformersjs) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
+- [Whisper translate-to-English task](../speech-audio/speech-translation-speech-to-text-and-speech-to-speech.md#whisper-translate-to-english-task) — Speech translation, speech-to-text and speech-to-speech
+- [whisper-asr-webservice](../long-tail-domains/subtitle-generation.md#whisper-asr-webservice) — Subtitle generation
+- [Whisper-AT](../speech-audio/sound-event-tagging.md#whisper-at) — Sound-event tagging
+- [Whisper-class ASR with built-in punctuation](../documents-text/punctuation-restoration.md#whisper-class-asr-with-built-in-punctuation) — Punctuation restoration
+- [whisper-diarization](../speech-audio/joint-transcription-diarization.md#whisper-diarization) — Joint transcription + diarization
+- [Whisper-Flamingo and mWhisper-Flamingo](../speech-audio/lip-reading.md#whisper-flamingo-and-mwhisper-flamingo) — Lip reading
+- [Whisper-large-v3 speech emotion classifier (firdhokk)](../speech-audio/speaker-traits-age-gender-emotion-from-voice.md#whisper-large-v3-speech-emotion-classifier-firdhokk) — Speaker traits (age, gender, emotion from voice)
+- [Whisper-medium FLEURS language-ID fine-tune](../speech-audio/spoken-language-identification.md#whisper-medium-fleurs-language-id-fine-tune) — Spoken language identification
+- [whisper-timestamped and stable-ts (Whisper-based word times)](../speech-audio/forced-alignment.md#whisper-timestamped-and-stable-ts-whisper-based-word-times) — Forced alignment
+- [whisper.cpp](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#whispercpp) — OS built-in and SDK speech recognition
+- [whisper.cpp](../long-tail-domains/subtitle-generation.md#whispercpp) — Subtitle generation
+- [whisper.cpp](../speech-audio/speech-to-text-offline-transcription.md#whispercpp) — Speech-to-text (offline transcription)
+- [whisper.cpp](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#whispercpp) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
+- [whisper.cpp](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#whispercpp) — Tiny speech recognition (CPU/phone)
+- [whisper.cpp Silero VAD build](../speech-audio/voice-activity-detection.md#whispercpp-silero-vad-build) — Voice activity detection
+- [whisper.unity](../robotics-games-simulation/game-engine-llm-plugins-nobodywho-llmunity-godot-llm.md#whisperunity) — Game-engine LLM plugins (NobodyWho, LLMUnity, godot-llm)
+- [Whispering (Epicenter)](../how-people-use-them-app-level-categories/dictation-transcript-clean-up-and-rewrite-models.md#whispering-epicenter) — Dictation transcript clean-up and rewrite models
+- [WhisperKit](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#whisperkit) — OS built-in and SDK speech recognition
+- [WhisperKit and Argmax open-source Swift speech kits](../ecosystems-hubs-catalogs/apple-core-ml-models-and-foundation-models-adapters.md#whisperkit-and-argmax-open-source-swift-speech-kits) — Apple Core ML models and Foundation Models adapters
+- [WhisperKit CoreML models](../ecosystems-hubs-catalogs/hugging-face-hub.md#whisperkit-coreml-models) — Hugging Face Hub
+- [WhisperLive](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#whisperlive) — Desktop dictation apps
+- [WhisperSubs (Jellyfin plugin)](../long-tail-domains/subtitle-generation.md#whispersubs-jellyfin-plugin) — Subtitle generation
+- [WhisperSubs (Jellyfin)](../ecosystems-hubs-catalogs/self-hosted-suite-model-stores-immich-nextcloud-recognize-jellyfin-plu.md#whispersubs-jellyfin) — Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)
+- [WhisperWriter](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#whisperwriter) — Desktop dictation apps
+- [WhisperX](../how-people-use-them-app-level-categories/meeting-transcription-and-notes-apps-diarization-plus-asr-plus-summary.md#whisperx) — Meeting transcription and notes apps (diarization plus ASR plus summary, including LFM2-Transcript-style models)
+- [WhisperX](../long-tail-domains/subtitle-generation.md#whisperx) — Subtitle generation
+- [WhisperX](../speech-audio/speech-to-text-offline-transcription.md#whisperx) — Speech-to-text (offline transcription)
+- [WhisperX](../speech-audio/joint-transcription-diarization.md#whisperx) — Joint transcription + diarization
+- [WhisperX alignment (wav2vec2 CTC)](../speech-audio/forced-alignment.md#whisperx-alignment-wav2vec2-ctc) — Forced alignment
+- [Whistle](../speech-audio/speech-to-text-offline-transcription.md#whistle) — Speech-to-text (offline transcription)
+- [WhiteRabbitNeo V3-7B (now DeepHat-V1-7B)](../security-ops/security-domain-and-offensive-security-llms.md#whiterabbitneo-v3-7b-now-deephat-v1-7b) — Security-domain and offensive-security LLMs
+- [WhiteRabbitNeo-33B v1.5 (Q4_K_M)](../security-ops/security-domain-and-offensive-security-llms.md#whiterabbitneo-33b-v15-q4_k_m) — Security-domain and offensive-security LLMs
+- [Whombat](../speech-audio/bioacoustics-birds-bats-wildlife.md#whombat) — Bioacoustics (birds, bats, wildlife)
+- [Whombat](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#whombat) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
+- [Whoosh](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#whoosh) — Classic keyword search ranking (BM25)
+- [whospeaks (WhoSpeaksLive)](../speech-audio/joint-transcription-diarization.md#whospeaks-whospeakslive) — Joint transcription + diarization
+- [WHU UNet++ EfficientNet-B4 building model](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#whu-unet-efficientnet-b4-building-model) — Aerial building and feature segmentation
+- [whylogs](../time-series-tabular-classic-ml/data-and-model-drift-monitoring-evidently-nannyml-alibi-detect-frouros.md#whylogs) — Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)
+- [Wildbook (WBIA) platform](../vision/animal-individual-re-identification.md#wildbook-wbia-platform) — Animal individual re-identification
+- [WildCamera](../vision/single-image-camera-calibration.md#wildcamera) — Single-image camera calibration
+- [WildGuard (7B)](../agents-safety/safety-and-content-moderation-guards.md#wildguard-7b) — Safety and content-moderation guards
+- [WildGuard 7B](../long-tail-domains/kids-safe-text-filtering.md#wildguard-7b) — Kids-safe text filtering
+- [wildlife-datasets](../vision/animal-individual-re-identification.md#wildlife-datasets) — Animal individual re-identification
+- [wildlife-tools](../vision/animal-individual-re-identification.md#wildlife-tools) — Animal individual re-identification
+- [Willow (ESP32-S3-BOX voice assistant)](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#willow-esp32-s3-box-voice-assistant) — Keyword spotting on microcontrollers
+- [WinCLIP](../vision/visual-anomaly-detection-for-industrial-inspection-anomalib-patchcore-.md#winclip) — Visual anomaly detection for industrial inspection (Anomalib: PatchCore, PaDiM, EfficientAD, WinCLIP)
+- [Windows App SDK Text Recognition (TextRecognizer)](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#windows-app-sdk-text-recognition-textrecognizer) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)
+- [Windows Live Captions and voice typing](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#windows-live-captions-and-voice-typing) — OS built-in and SDK speech recognition
+- [Windows ML (execution-provider catalog)](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#windows-ml-execution-provider-catalog) — Other hardware-vendor edge model zoos
+- [Windows.Media.Ocr (OcrEngine)](../how-people-use-them-app-level-categories/classic-ocr-engines.md#windowsmediaocr-ocrengine) — Classic OCR engines
+- [Windows.Media.Ocr (OcrEngine)](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#windowsmediaocr-ocrengine) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)
+- [WindowSeat reflection removal](../generation-image-3d-animation/image-editing-and-inpainting.md#windowseat-reflection-removal) — Image editing and inpainting
+- [winocr](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#winocr) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)
+- [WiroAI-Finance-Qwen-1.5B](../mid-size-single-job-llms/finance-llms.md#wiroai-finance-qwen-15b) — Finance LLMs
+- [WiSense (Wi-Fi CSI presence, falls, breathing)](../tiny-tinyml-on-device/fall-detection.md#wisense-wi-fi-csi-presence-falls-breathing) — Fall detection
+- [withoutBG open weights](../vision/background-removal-and-matting.md#withoutbg-open-weights) — Background removal and matting
+- [wllama](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#wllama) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
+- [WmForger](../security-ops/invisible-image-and-video-watermark-detection-trustmark-video-seal-sta.md#wmforger) — Invisible image and video watermark detection (TrustMark, Video Seal, Stable Signature)
+- [Wolf Defender (edge / small / base)](../agents-safety/prompt-injection-detection.md#wolf-defender-edge--small--base) — Prompt-injection detection
+- [Wolf Defender prompt-injection (small / base)](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#wolf-defender-prompt-injection-small--base) — Tiny jailbreak / guard classifiers
+- [Wolfram Neural Net Repository](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#wolfram-neural-net-repository) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
+- [Wonder3D / Wonder3D++](../generation-image-3d-animation/multi-view-and-turnaround-image-generation-for-3d-pipelines.md#wonder3d--wonder3d) — Multi-view and turnaround image generation for 3D pipelines
+- [Woosh (Woosh-Flow, Woosh-DFlow)](../generation-video-music-sound/sound-effects-generation.md#woosh-woosh-flow-woosh-dflow) — Sound effects generation
+- [Woosh-VFlow and Woosh-DVFlow](../generation-video-music-sound/video-to-audio-foley.md#woosh-vflow-and-woosh-dvflow) — Video-to-audio (foley)
+- [WordLlama](../tiny-tinyml-on-device/hash-embeddings.md#wordllama) — Hash embeddings
+- [WORLD (Harvest and DIO) and pyworld](../speech-audio/pitch-f0-and-vocal-melody-tracking.md#world-harvest-and-dio-and-pyworld) — Pitch (F0) and vocal melody tracking
+- [WORLD vocoder (pyworld) and Praat PSOLA](../speech-audio/voice-and-singing-conversion.md#world-vocoder-pyworld-and-praat-psola) — Voice and singing conversion
+- [WORLD vocoder and PyWorld](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#world-vocoder-and-pyworld) — Neural audio codecs and vocoders
+- [wradlib](../geospatial-earth-observation/ml-weather-prediction.md#wradlib) — ML weather prediction
+- [Wren-Translate-270M-6L](../documents-text/machine-translation.md#wren-translate-270m-6l) — Machine translation
+- [WRF-SFIRE](../geospatial-earth-observation/air-quality-wildfire-and-ocean-wave-forecasting.md#wrf-sfire) — Air quality, wildfire and ocean-wave forecasting
+- [write-good](../documents-text/prose-linting-and-style-checking-vale-proselint-write-good.md#write-good) — Prose linting and style checking (Vale, proselint, write-good)
+- [WTiVo (Watertight Voxel) ComfyUI node](../generation-image-3d-animation/printable-watertight-3d-generation.md#wtivo-watertight-voxel-comfyui-node) — Printable (watertight) 3D generation
+- [WtP (Where's the Point)](../documents-text/sentence-boundary-detection-and-text-segmentation.md#wtp-wheres-the-point) — Sentence boundary detection and text segmentation
+- [wtpsplit (SaT and WtP)](../documents-text/semantic-chunking-for-search.md#wtpsplit-sat-and-wtp) — Semantic chunking for search
+- [WVY-Blender-5m](../mid-size-single-job-llms/blender-bpy-and-3d-scripting-coders.md#wvy-blender-5m) — Blender / bpy and 3D scripting coders
+- [Wyoming protocol](../speech-audio/voice-agent-frameworks-and-pipeline-orchestration.md#wyoming-protocol) — Voice agent frameworks and pipeline orchestration
+- [Wyoming protocol (OHF-Voice/wyoming)](../ecosystems-hubs-catalogs/home-assistant-add-ons-and-hacs.md#wyoming-protocol-ohf-voicewyoming) — Home Assistant add-ons and HACS
+- [wyoming-openwakeword](../speech-audio/wake-word-detection.md#wyoming-openwakeword) — Wake word detection

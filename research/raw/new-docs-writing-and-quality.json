@@ -1,0 +1,2107 @@
+{
+ "chunk": "new-docs-writing-and-quality",
+ "family": "Documents & text",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Machine-translation quality estimation (COMET-Kiwi style, reference-free)",
+   "does": "Scores how good a machine translation is from the source sentence and the translation alone, with no human reference, and sometimes marks the error spans.",
+   "uses": [
+    "Filter or rank candidate translations before showing them to a user",
+    "Flag low-quality segments for human post-editing",
+    "Clean noisy parallel corpora and back-translated data",
+    "Pick the best of several local MT systems or sampling outputs (QE reranking, MBR)"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The working open tools are the Unbabel COMET family (CometKiwi, xCOMET) and Google's MetricX. Almost every strong open QE checkpoint carries a non-commercial licence, and the CometKiwi and xCOMET weights are gated behind a Hugging Face click-through; MetricX-24 under Apache-2.0 is the main permissive option. The small encoder models (about 0.3-0.6B) run on CPU or any small GPU, while the XL and XXL sizes (3.5B and 10.7B for CometKiwi/xCOMET) need a real GPU or heavy quantization. Older research stacks (OpenKiwi, TransQuest) still work but are no longer updated. A common lighter trick is to compare multilingual sentence embeddings of source and translation, which catches omissions and wrong-language output but not fluency. LLM-prompt judges such as GEMBA exist, but the reference repo needs a hosted GPT API, so it is not a local option.",
+   "entries": [
+    {
+     "name": "CometKiwi (wmt22-cometkiwi-da)",
+     "org": "Unbabel",
+     "kind": "neural-model",
+     "params": "about 0.6B (InfoXLM-large encoder)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0, non-commercial, gated (accept terms on Hugging Face)",
+     "released": "2023-02",
+     "status": "maintained",
+     "does": "Regression model that reads a source sentence and its translation and returns a 0-1 quality score without any reference. It is the de facto reference-free baseline and runs through the unbabel-comet package.",
+     "good_at": "Cheap sentence-level ranking and filtering of translations across roughly 94 languages; easy CLI (comet-score) and Python API.",
+     "weak_at": "Unreliable for language pairs outside InfoXLM coverage; gives one score with no explanation of the error; non-commercial and gated weights; truncates long inputs.",
+     "people_say": "The HF discussion tab is mostly installation trouble: version mismatches with the COMET package, gated-access problems with read-only tokens, and dict-versus-object output errors. The COMET issue tracker shows the same pattern plus loading errors on larger variants and an Apple Silicon runtime error.",
+     "links": {
+      "hf": "https://huggingface.co/Unbabel/wmt22-cometkiwi-da",
+      "repo": "https://github.com/Unbabel/COMET",
+      "paper": "https://aclanthology.org/2022.wmt-1.60/"
+     },
+     "community_links": [
+      "https://huggingface.co/Unbabel/wmt22-cometkiwi-da/discussions",
+      "https://huggingface.co/Unbabel/wmt22-cometkiwi-da/discussions/3",
+      "https://github.com/Unbabel/COMET/issues?q=cometkiwi"
+     ]
+    },
+    {
+     "name": "CometKiwi XL / XXL (wmt23-cometkiwi-da)",
+     "org": "Unbabel",
+     "kind": "neural-model",
+     "params": "3.5B (XL) and 10.7B (XXL)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0, non-commercial, gated",
+     "released": "2023-07",
+     "status": "maintained",
+     "does": "Scaled-up CometKiwi from the 2023 WMT quality-estimation submission. The XL size fits a 16 GB GPU in half precision; XXL only fits with aggressive quantization.",
+     "good_at": "Closer agreement with human judgement than the base model, per the authors, on more language pairs.",
+     "weak_at": "Heavy for batch scoring on small GPUs; same licence and gating limits as the base model.",
+     "people_say": "COMET issues include a runtime error when loading the XL checkpoint and questions about its training data. XXL users hit out-of-memory errors even on a 40 GB card.",
+     "links": {
+      "hf": "https://huggingface.co/Unbabel/wmt23-cometkiwi-da-xl",
+      "repo": "https://github.com/Unbabel/COMET",
+      "paper": "https://arxiv.org/pdf/2309.11925.pdf"
+     },
+     "community_links": [
+      "https://github.com/Unbabel/COMET/issues/202",
+      "https://github.com/Unbabel/COMET/issues/213"
+     ]
+    },
+    {
+     "name": "xCOMET (XL / XXL)",
+     "org": "Unbabel",
+     "kind": "neural-model",
+     "params": "3.5B (XL) and 10.7B (XXL)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0, non-commercial, gated",
+     "released": "2023-08",
+     "status": "maintained",
+     "does": "Explainable COMET: outputs a quality score and also marks error spans as minor, major or critical following the MQM scheme. It works with or without a reference translation.",
+     "good_at": "Telling you where a translation went wrong, not just how bad it is; can be paired with an LLM to write explanations.",
+     "weak_at": "Large; XXL needs a big GPU; non-commercial and gated; a COMET issue reports inconsistent scores between two package versions.",
+     "people_say": "Practitioners ask about memory (an XXL out-of-memory report on a 40 GB A100) and about score drift between COMET releases; both are tracked as open threads.",
+     "links": {
+      "hf": "https://huggingface.co/Unbabel/XCOMET-XL",
+      "repo": "https://github.com/Unbabel/COMET",
+      "paper": "https://arxiv.org/pdf/2310.10482.pdf"
+     },
+     "community_links": [
+      "https://github.com/Unbabel/COMET/issues/213",
+      "https://github.com/Unbabel/COMET/issues/244"
+     ]
+    },
+    {
+     "name": "xCOMET-lite",
+     "org": "NL2G research group (academic)",
+     "kind": "neural-model",
+     "params": "278M (mDeBERTa-v3-base)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not stated on the model card",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "A distilled student of xCOMET-XXL that gives an overall 0-1 quality score at a fraction of the size, from an EMNLP 2024 paper on compressing MT metrics.",
+     "good_at": "Fits comfortably on CPU or a small GPU for large-scale scoring.",
+     "weak_at": "Card is thin: no licence, no language list, no limitations section; the example passes a reference, so reference-free use is not clearly documented; usage needs a repo clone and a conda environment.",
+     "people_say": "One user reports that the xCOMET-lite quick-start example fails with a traceback in the encoder setup.",
+     "links": {
+      "hf": "https://huggingface.co/myyycroft/XCOMET-lite",
+      "repo": "https://github.com/NL2G/xCOMET-lite",
+      "paper": "https://arxiv.org/abs/2406.14553"
+     },
+     "community_links": [
+      "https://github.com/NL2G/xCOMET-lite/issues/7"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MetricX-24 Hybrid (Large / XL / XXL)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "about 1.2B (Large), 3.7B (XL), 13B (XXL), mT5-based",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "One model that scores a translation with or without a reference, so the same checkpoint serves as a reference-free QE metric. Scores are clipped to a 0-25 range where lower is better; bfloat16 variants use half the memory.",
+     "good_at": "Permissive licence and ungated weights, which is rare for QE; the Large size is the speed pick, XL is the middle.",
+     "weak_at": "XXL does not fit in 16 GB without quantization; the card gives few usage details and sends you to the GitHub repo; score direction (lower is better) surprises people used to COMET.",
+     "people_say": "Very little public discussion: the Hugging Face discussion tab only holds automated safetensors-conversion pull requests. Downloads are high for the XL size, suggesting real use.",
+     "links": {
+      "hf": "https://huggingface.co/google/metricx-24-hybrid-large-v2p6",
+      "repo": "https://github.com/google-research/metricx",
+      "paper": "https://aclanthology.org/2024.wmt-1.35/"
+     },
+     "community_links": [
+      "https://huggingface.co/google/metricx-24-hybrid-large-v2p6/discussions"
+     ]
+    },
+    {
+     "name": "MetricX-23-QE (Large / XL / XXL)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "about 1.2B / 3.7B / 13B, mT5-based",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "superseded",
+     "does": "Reference-free-only variants of the 2023 MetricX family. MetricX-24 Hybrid replaced them with a single model that handles both modes.",
+     "good_at": "Still usable as a permissive QE scorer if you already depend on it.",
+     "weak_at": "Superseded by MetricX-24; separate checkpoints for reference and QE use.",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/google/metricx-23-qe-large-v2p0",
+      "repo": "https://github.com/google-research/metricx",
+      "paper": "https://aclanthology.org/2023.wmt-1.63/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "COMET-QE legacy (wmt20-comet-qe-da)",
+     "org": "Unbabel",
+     "kind": "neural-model",
+     "params": "about 0.56B (XLM-R large)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-02",
+     "status": "superseded",
+     "does": "The 2020 reference-free COMET model, uploaded to Hugging Face in 2023. It is ungated and Apache-2.0, unlike the newer CometKiwi weights.",
+     "good_at": "A permissively licensed reference-free scorer when the non-commercial terms of CometKiwi are a problem.",
+     "weak_at": "Older training data and weaker than the 2022-23 models according to the COMET maintainers' own positioning; superseded.",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/Unbabel/wmt20-comet-qe-da",
+      "repo": "https://github.com/Unbabel/COMET"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BLASER 2.0 QE",
+     "org": "Meta (FAIR)",
+     "kind": "neural-model",
+     "params": "small scorer on top of SONAR embeddings (size not stated on card)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0, non-commercial",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Takes SONAR sentence embeddings of the source and the translation and predicts a similarity score on the XSTS 1-5 scale. Text and speech embeddings are interchangeable, so it also scores speech translation.",
+     "good_at": "The one open QE option that works for speech translation as well as text; fast once embeddings are computed.",
+     "weak_at": "Needs the SONAR toolkit and its encoders; card does not list languages or size; non-commercial; embedding-based, so subtle fluency errors are easy to miss.",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/blaser-2.0-qe"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TransQuest",
+     "org": "community (Tharindu Ranasinghe, academic)",
+     "kind": "neural-model",
+     "params": "XLM-R base/large encoders",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-03",
+     "status": "stale",
+     "does": "Transformer QE framework from the 2020 WMT winner: MonoTransQuest and SiameseTransQuest for sentence-level scores, MicroTransQuest for word-level error tags. Pretrained models exist for about fifteen language pairs.",
+     "good_at": "Permissive licence and word-level QE output in an open package.",
+     "weak_at": "Last commit in 2023; per-language-pair models rather than one multilingual model; behind current COMET and MetricX models.",
+     "people_say": "No threads found; the repo has almost no open issues.",
+     "links": {
+      "hf": "https://huggingface.co/TransQuest/monotransquest-da-multilingual",
+      "repo": "https://github.com/TharinduDR/TransQuest"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenKiwi",
+     "org": "Unbabel",
+     "kind": "neural-model",
+     "params": "varies (NuQE, predictor-estimator, BERT/XLM-R estimators)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2019-02",
+     "status": "stale",
+     "does": "The older open-source QE framework in PyTorch, covering word-level and sentence-level estimation and training your own models. Version 2 moved to Lightning and added Hugging Face encoders.",
+     "good_at": "Training a QE model on your own data with word-level labels.",
+     "weak_at": "No commits since mid-2022; strong copyleft (AGPL) licence; superseded in practice by COMET-based Kiwi models.",
+     "people_say": "No threads found.",
+     "links": {
+      "repo": "https://github.com/Unbabel/OpenKiwi"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LaBSE source-translation similarity",
+     "org": "Google (sentence-transformers port)",
+     "kind": "neural-model",
+     "params": "about 0.5B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "A language-agnostic sentence encoder for 109 languages. Cosine similarity between source and translation embeddings is a cheap adequacy proxy used for filtering parallel data.",
+     "good_at": "Fast, permissive, runs on CPU and in the browser; catches omissions, hallucinated content and wrong-language output.",
+     "weak_at": "Not a trained quality metric: blind to fluency and fine grammatical errors, and max input is 256 tokens.",
+     "people_say": "No thread about this specific use was read; the model is widely downloaded as a general embedder.",
+     "links": {
+      "hf": "https://huggingface.co/sentence-transformers/LaBSE"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Unbabel on Hugging Face and GitHub (COMET releases)",
+    "google-research/metricx",
+    "WMT shared tasks on metrics and quality estimation (aclanthology.org WMT proceedings)",
+    "github.com/Unbabel/COMET/issues"
+   ],
+   "gap": "No small (under 1B) reference-free QE model that is both permissively licensed and ungated and also returns error spans. CometKiwi, xCOMET and BLASER are non-commercial; MetricX-24 is Apache-2.0 but score-only. Local LLM-as-judge setups (GEMBA-style) have no maintained open reference implementation, since the GEMBA repo requires a hosted GPT API."
+  },
+  {
+   "name": "Image text translation (translate text inside images: TranslateGemma, Hy-MT3)",
+   "does": "Finds text in a picture, screenshot, scan or comic page and returns it translated, either by a vision-language model that does it directly or by chaining OCR and a translation model.",
+   "uses": [
+    "Translate signs, menus and screenshots on a laptop or phone without sending images to the cloud",
+    "Scanlation: manga and comic page translation with text removal and re-typesetting",
+    "Translate scanned documents and receipts",
+    "Game and video subtitle translation from the screen"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two routes exist. Direct: TranslateGemma (Gemma 3 based, January 2026) accepts an image plus language codes in a fixed chat template and returns the translation. Cascade: a small OCR model (HunyuanOCR, PaddleOCR-VL, manga-ocr) feeds a text translator such as Hy-MT3, which Tencent says is tuned to tolerate OCR mistakes in this cascade. The comic ecosystem (manga-image-translator, BallonsTranslator) glues text detection, OCR, translation, inpainting and typesetting into full applications. Practical pain points are image resolution limits (TranslateGemma squashes images to 896 by 896), a 2K-token window, quantization slowness with bitsandbytes, and licences: Gemma terms are gated and Hunyuan has its own community licence. Several popular apps (comic-translate, Translumo) translate only through cloud APIs, so they are left out of the entries.",
+   "entries": [
+    {
+     "name": "TranslateGemma 4B",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "4.3B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Gemma terms of use, gated (manual approval)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Gemma 3 fine-tuned for translation across 55 languages. It takes either text or an image in a strict chat template with source and target language codes, extracts the text from the picture and translates it.",
+     "good_at": "True single-model image text translation that runs on a laptop; GGUF builds are widely downloaded and the 4B fits in a few GB.",
+     "weak_at": "Only 2K tokens of input; images are normalized to 896 by 896 so small print is lost; unofficial prompts need hand-fed control tokens; language-code table disagrees with the docs in places.",
+     "people_say": "Hugging Face threads report 80-130 second generations on an RTX 3080 until the end-of-turn token is set as the stop condition, an 8-bit bitsandbytes build that saved memory but ran several times slower (Google staff suggested AWQ or GGUF instead), and a llama.cpp template-parsing change that broke loading.",
+     "links": {
+      "hf": "https://huggingface.co/google/translategemma-4b-it",
+      "paper": "https://arxiv.org/abs/2601.09012"
+     },
+     "community_links": [
+      "https://huggingface.co/google/translategemma-4b-it/discussions",
+      "https://huggingface.co/google/translategemma-4b-it/discussions/3",
+      "https://huggingface.co/google/translategemma-4b-it/discussions/13",
+      "https://huggingface.co/google/translategemma-4b-it/discussions/15"
+     ]
+    },
+    {
+     "name": "TranslateGemma 12B",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "12.2B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Gemma terms of use, gated (manual approval)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "The mid-size TranslateGemma with the same image-plus-text template and language list. A 4-bit build is about 8 GB; the 27B size in the family does not fit in 16 GB and is left out.",
+     "good_at": "More headroom for difficult language pairs and long screenshots than the 4B while still fitting a 12-16 GB card when quantized.",
+     "weak_at": "Same 2K context and 896 pixel image limit; slower on CPU.",
+     "people_say": "Shares the discussion board with the 4B size; the same loading, template and quantization threads apply.",
+     "links": {
+      "hf": "https://huggingface.co/google/translategemma-12b-it",
+      "paper": "https://arxiv.org/abs/2601.09012"
+     },
+     "community_links": [
+      "https://huggingface.co/google/translategemma-4b-it/discussions"
+     ]
+    },
+    {
+     "name": "Hy-MT3 1.8B",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "1.8B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Text translation model for about 100 languages with 8K context. The card says the Hy-MT3 family is tuned to be robust to OCR errors, so it is meant as the translation stage after a separate OCR model, not as an image model itself. Q4_K_M GGUF is about 1.35 GB.",
+     "good_at": "Tiny, permissive and runs on CPU with llama.cpp, Ollama, LM Studio or Jan; a sensible back end for OCR cascades.",
+     "weak_at": "No image input at all; you must supply your own OCR; the card gives two different language counts (99 and 102).",
+     "people_say": "Only one thread so far (a request for a Spaces demo). GGUF downloads are high within weeks of release.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hy-MT3-1.8B",
+      "repo": "https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/tencent/Hy-MT3-7B/discussions"
+     ]
+    },
+    {
+     "name": "Hy-MT3 7B",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "7.5B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "The middle size of Hy-MT3 with FP8 and GGUF builds. Same OCR-error tolerance as the 1.8B size and a better translator for hard pairs. The 30B-A3B mixture-of-experts sibling does not fit in 16 GB and is left out.",
+     "good_at": "Higher-quality back end for OCR cascades while a 4-bit build stays near 5 GB.",
+     "weak_at": "No direct image input; Hugging Face metadata shows 8B parameters while the card says 7B.",
+     "people_say": "No usage threads yet beyond a Spaces demo request.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hy-MT3-7B"
+     },
+     "community_links": [
+      "https://huggingface.co/tencent/Hy-MT3-7B/discussions"
+     ]
+    },
+    {
+     "name": "HunyuanOCR 1.5",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "about 1B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Tencent Hunyuan Community License (custom terms, read before commercial use)",
+     "released": "2025-11",
+     "status": "active",
+     "does": "End-to-end OCR vision-language model that handles document parsing, text spotting, information extraction and text-image translation (for example English to Chinese, or other languages to English or Chinese) in one small model. The card lists llama.cpp, vLLM and SGLang paths and many quantized builds.",
+     "good_at": "One small model for both reading and translating a page image; fits laptop GPUs.",
+     "weak_at": "Needs very recent transformers or vLLM with CUDA 13 for the full path; custom licence; translation direction set is limited to the shipped task types.",
+     "people_say": "Hugging Face threads include vLLM setup failures, a user complaining that output quality is poor, a request for a bigger version, and a request for an FP8 build.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/HunyuanOCR"
+     },
+     "community_links": [
+      "https://huggingface.co/tencent/HunyuanOCR/discussions"
+     ]
+    },
+    {
+     "name": "PaddleOCR-VL 1.6",
+     "org": "Baidu PaddlePaddle",
+     "kind": "neural-model",
+     "params": "about 0.9-1B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Compact document parsing model for OCR, tables, formulas, charts, seals and text spotting. It does not translate; it is the reading half of an OCR-plus-translator pipeline. GGUF builds exist.",
+     "good_at": "Strong, permissive OCR front end for a cascade with Hy-MT3 or another small translator.",
+     "weak_at": "Recognition only; full-page parsing needs the PaddleOCR toolchain and a Paddle install; the transformers path supports element-level recognition only.",
+     "people_say": "No threads read.",
+     "links": {
+      "hf": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6"
+     },
+     "community_links": []
+    },
+    {
+     "name": "manga-ocr",
+     "org": "community (kha-white)",
+     "kind": "neural-model",
+     "params": "about 0.1B (about 400 MB download)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-01",
+     "status": "maintained",
+     "does": "Japanese OCR specialised for manga: vertical and horizontal text, furigana, text on busy backgrounds, whole multi-line bubbles in one pass.",
+     "good_at": "The default Japanese comic OCR inside BallonsTranslator, manga-image-translator and comic-translate.",
+     "weak_at": "Japanese only; not for handwriting; it always outputs text, so it can invent plausible sentences when the crop has none; longer text means more errors.",
+     "people_say": "One user reports using manga_ocr for OCR in a pipeline alongside the Cutlet library for romaji conversion. A contributor got the training scripts running only after several fixes for newer Transformers and albumentations versions.",
+     "links": {
+      "repo": "https://github.com/kha-white/manga-ocr"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45182532",
+      "https://github.com/kha-white/manga-ocr/pull/84"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "manga-image-translator",
+     "org": "community (zyddnys)",
+     "kind": "tool-app",
+     "params": "n/a (pipeline of detector, OCR, inpainting and translator models)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2021-02",
+     "status": "maintained",
+     "does": "Full pipeline for translating text in manga and other images: detect text, OCR, translate, erase the original text and typeset the result. Offline translators include NLLB, Sugoi, JParaCrawl, M2M100, mBART50 and Qwen2; many online services are also supported.",
+     "good_at": "Fully local operation is possible; CUDA, ROCm and Apple MPS paths; the best-known open end-to-end comic translator.",
+     "weak_at": "Docker image is about 15 GB; the README calls the project early-stage; open issues show OCR dropping valid lines, overlapping rendered text and install friction.",
+     "people_say": "The open issue list shows requests for pip installation, LM Studio support and AMD GPU support, and complaints about OCR confidence and overlapping text.",
+     "links": {
+      "repo": "https://github.com/zyddnys/manga-image-translator"
+     },
+     "community_links": [
+      "https://github.com/zyddnys/manga-image-translator/issues"
+     ]
+    },
+    {
+     "name": "BallonsTranslator",
+     "org": "community (dmMaze)",
+     "kind": "tool-app",
+     "params": "n/a (pipeline)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022-04",
+     "status": "active",
+     "does": "Desktop comic translation editor: automatic detection, OCR, inpainting and translation plus manual editing tools. It can use offline M2M100 or the local Sakura-13B model, and any OpenAI-compatible service, with page summaries, a glossary and history as context.",
+     "good_at": "Human-in-the-loop editing on top of automatic results; broad choice of detectors and OCR engines; a low-VRAM mode for the local LLM.",
+     "weak_at": "Local-LLM history can use a lot of memory; many engines are cloud-based; the docs do not spell out local endpoint setup.",
+     "people_say": "No threads read; the repo has about 5k stars and 220 open issues.",
+     "links": {
+      "repo": "https://github.com/dmMaze/BallonsTranslator"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Manga-Translator-9B (GGUF quants)",
+     "org": "community (Oxygavz, quants by mradermacher)",
+     "kind": "neural-model",
+     "params": "9B (Qwen 3.5 architecture, vision projector separate)",
+     "footprint_gb": 7,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "not stated",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Community vision-language model aimed at translating manga pages, shipped as GGUF; Q4_K_M is about 5.7 GB plus a 0.7 GB image projector.",
+     "good_at": "One local model that looks at the page instead of a multi-stage pipeline.",
+     "weak_at": "No licence, language pairs or training details on the card; very few downloads.",
+     "people_say": "No discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/mradermacher/Manga-Translator-9B-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/google (TranslateGemma updates)",
+    "huggingface.co/tencent (Hy-MT and HunyuanOCR)",
+    "github.com/zyddnys/manga-image-translator",
+    "github.com/dmMaze/BallonsTranslator",
+    "r/LocalLLaMA and r/manga translation threads"
+   ],
+   "gap": "No open model that reads an image, translates it and re-renders the translated text in place in a single step; every working setup chains detection, OCR, translation and inpainting. Small VLMs such as Qwen3-VL-4B (Apache-2.0, 32-language OCR) read text but their cards do not claim translation. Two popular apps (comic-translate, Translumo) require cloud APIs for translation and are excluded."
+  },
+  {
+   "name": "Prose linting and style checking (Vale, proselint, write-good)",
+   "does": "Scans written text against rules for style, clarity, banned terms and common errors and reports the offending spans, like a code linter for prose.",
+   "uses": [
+    "Enforce a documentation style guide in CI",
+    "Catch weasel words, passive voice, cliches and inconsiderate wording while drafting",
+    "Offline grammar checking in editors without sending text to a service",
+    "Terminology consistency across many authors"
+   ],
+   "maturity": "mature",
+   "state_of_play": "This is overwhelmingly rule-based, not neural. Vale is the standard for documentation teams: it parses Markdown, AsciiDoc, reStructuredText and HTML, skips code, and loads style packages such as Microsoft, Google and Red Hat. proselint and write-good are older fixed-rule English linters (write-good is largely dormant), alex targets insensitive wording, and textlint is the JavaScript plugin framework. For grammar rather than style, LanguageTool (self-hosted Java, 25+ languages) and the newer Rust tool Harper (English only, very fast, runs in the browser via WebAssembly) are the offline options. Self-hosted LanguageTool has no AI rules; those are cloud-only. Practitioners value determinism and privacy, and complain about noisy CI comments, rigid rules and setup effort.",
+   "entries": [
+    {
+     "name": "Vale",
+     "org": "community (Joseph Kato)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2017-02",
+     "status": "active",
+     "does": "Markup-aware prose linter written in Go. You choose or write YAML rule styles; it ships no opinions itself. Works offline from a single binary and plugs into editors, CI and pre-commit.",
+     "good_at": "Documentation-as-code teams: terminology rules, custom vocabularies, per-element rules (headings, tables) and ignoring code spans.",
+     "weak_at": "Built-in rules cover little beyond spelling, so you must pick a style package; initial setup is heavy; mostly a one-maintainer project.",
+     "people_say": "A large Hacker News thread praises easy custom rules, CI use for multi-author docs and LSP support, but also calls setup a big lift, finds the docs hard to navigate, and warns that hundreds of automated style comments on a PR are demoralising.",
+     "links": {
+      "repo": "https://github.com/vale-cli/vale",
+      "home": "https://vale.sh"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37371426",
+      "https://github.com/vale-cli/vale/issues"
+     ]
+    },
+    {
+     "name": "Vale style packages (Microsoft, Google, Red Hat and others)",
+     "org": "community and vendors",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (Microsoft and Google style repos)",
+     "released": "2019",
+     "status": "active",
+     "does": "Ready-made rule sets that encode published style guides, installed with vale sync. They are the usual way to get a useful Vale setup.",
+     "good_at": "A working style check in one config line.",
+     "weak_at": "Rules reflect corporate documentation voice and can force awkward phrasing; readability rules are abstract.",
+     "people_say": "Hacker News commenters say many styles have too corporate rules and that readability-index suggestions are hard to act on; write-good also exists as a Vale style.",
+     "links": {
+      "repo": "https://github.com/vale-cli/packages"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37371426"
+     ]
+    },
+    {
+     "name": "proselint",
+     "org": "community (Amperser)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2015-01",
+     "status": "maintained",
+     "does": "Python linter for English prose with about 70 checks (cliches, hedging, weasel words, typography, spelling) drawn from writers such as Strunk and White, Orwell and Garner. JSON output carries spans and suggested replacements.",
+     "good_at": "Quick drop-in check with per-file configuration; packaged in distros and pre-commit.",
+     "weak_at": "English only; many editor plugins are archived; the issue tracker shows rework of config and check evaluation rather than new checks.",
+     "people_say": "A Hacker News commenter on the Vale thread noted proselint does not ignore code blocks, which Vale handles out of the box.",
+     "links": {
+      "repo": "https://github.com/amperser/proselint"
+     },
+     "community_links": [
+      "https://github.com/amperser/proselint/issues",
+      "https://news.ycombinator.com/item?id=37371426"
+     ]
+    },
+    {
+     "name": "write-good",
+     "org": "community (Brian Ford)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2014-04",
+     "status": "stale",
+     "does": "Naive npm linter for English prose that flags passive voice, weasel words, weakening adverbs, wordy phrases, cliches and repeated words. It does not check grammar.",
+     "good_at": "The simplest possible start; custom check lists allow other languages.",
+     "weak_at": "Heuristic and sometimes wrong by design; last real activity was early 2025.",
+     "people_say": "One Hacker News commenter names it a favourite; another points out Vale ships a write-good style, which is how many people now use it.",
+     "links": {
+      "repo": "https://github.com/btford/write-good"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37371426"
+     ]
+    },
+    {
+     "name": "alex",
+     "org": "community (Titus Wormer / unified collective)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2015-08",
+     "status": "maintained",
+     "does": "Flags insensitive, inconsiderate or unequal wording: gendered job titles, ableist language, condescending words, intolerant terms and profanity, using the retext-equality and retext-profanities rule sets.",
+     "good_at": "Inclusive-language checks in Markdown, MDX and HTML with simple config.",
+     "weak_at": "Assumes good intent so it can flag harmless uses; the FAQ says it is not very smart and human editing is still needed.",
+     "people_say": "A GitHub issue asks for internationalisation, since Alex currently supports only English and its retext-profanities and retext-equality rule sets could be extended to other Latin-script languages.",
+     "links": {
+      "repo": "https://github.com/get-alex/alex"
+     },
+     "community_links": [
+      "https://github.com/get-alex/alex/issues/202"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "textlint",
+     "org": "community (azu)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2014-12",
+     "status": "active",
+     "does": "Pluggable linter for natural language, modelled on ESLint. It ships no rules; you install npm rule packages (over 100 exist) and format plugins for Markdown, HTML, AsciiDoc, Org and more, with some auto-fix.",
+     "good_at": "Large rule ecosystem, strong Japanese and other non-English communities, fixable rules.",
+     "weak_at": "Needs Node 22.12 or newer and manual assembly of rules; the README does not list supported human languages.",
+     "people_say": "Called an invaluable natural-language linter alongside Vale and LanguageTool, and one user found it works really well for offline writing in emacs or vim with a LaTeX and Makefile workflow.",
+     "links": {
+      "repo": "https://github.com/textlint/textlint"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=33807080",
+      "https://news.ycombinator.com/item?id=11823492"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Harper",
+     "org": "Automattic and community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-10",
+     "status": "active",
+     "does": "Offline English grammar and spell checker in Rust with a language server (harper-ls), editor plugins for VS Code, Neovim, Helix, Emacs, Zed and Obsidian, and a WebAssembly build (harper.js). It is rule-based, not an LLM.",
+     "good_at": "Millisecond checks, easy embedding, private by design; popular with developers for comments and Markdown.",
+     "weak_at": "English only; commenters report it missing obvious errors and Neovim LSP memory over 1 GB; the maintainers have been trimming a duplicated dictionary copy; no desktop app.",
+     "people_say": "Hacker News readers like that it is local and LLM-free and call it the closest Grammarly alternative they found, but several testers say it does not flag basic errors and a user reported a large Neovim memory footprint.",
+     "links": {
+      "repo": "https://github.com/Automattic/harper",
+      "home": "https://writewithharper.com"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44331362",
+      "https://github.com/Automattic/harper/discussions/2155",
+      "https://github.com/Automattic/harper/discussions"
+     ]
+    },
+    {
+     "name": "LanguageTool (self-hosted)",
+     "org": "LanguageTool community and company",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-2.1",
+     "released": "2013-08",
+     "status": "active",
+     "does": "Java grammar and style checker with rules for 25+ languages and an HTTP server you can run yourself. Optional n-gram data and a fastText language-ID model improve checks.",
+     "good_at": "Multilingual grammar checking that stays local; large community rule base.",
+     "weak_at": "Heavy compared to Harper (Harper's author cites gigabytes of RAM and a very large n-gram dataset); the AI-based rules exist only in the paid cloud service; false-positive reports are common per language.",
+     "people_say": "On Hacker News one commenter runs it in Docker as a Grammarly replacement while another says it really is not one; the issue tracker is dominated by per-language false positives.",
+     "links": {
+      "repo": "https://github.com/languagetool-org/languagetool",
+      "home": "https://dev.languagetool.org/http-server"
+     },
+     "community_links": [
+      "https://github.com/languagetool-org/languagetool/issues",
+      "https://news.ycombinator.com/item?id=44331362"
+     ]
+    },
+    {
+     "name": "LTeX+",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MPL-2.0",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Language server that checks LaTeX, Markdown, BibTeX, Typst and Org documents with an embedded LanguageTool, offline, with user dictionaries and quick fixes. Fork of the now-archived ltex-ls.",
+     "good_at": "Grammar checking inside LaTeX and Markdown editors with no Java install.",
+     "weak_at": "Inherits LanguageTool limits; checks only what LanguageTool rules cover.",
+     "people_say": "Recommended as part of the likely default local LaTeX setup in VS Code, alongside LaTeX Workshop, and one user calls it a real game changer and asks for Typst support.",
+     "links": {
+      "repo": "https://github.com/ltex-plus/ltex-ls-plus"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43894989",
+      "https://github.com/ltex-plus/ltex-ls-plus/issues/39"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RedPen",
+     "org": "community (redpen-cc)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2013-10",
+     "status": "stale",
+     "does": "Java proofreading tool for technical documents with configurable validators, used for style rules such as ASD-STE100 checks.",
+     "good_at": "Technical-writing validators outside the Vale ecosystem.",
+     "weak_at": "No commits since mid-2022.",
+     "people_say": "One Hacker News commenter prefers LanguageTool and RedPen for ASD-STE100 checking.",
+     "links": {
+      "repo": "https://github.com/redpen-cc/redpen"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37371426"
+     ]
+    }
+   ],
+   "watch": [
+    "vale.sh and github.com/vale-cli",
+    "github.com/Automattic/harper",
+    "github.com/languagetool-org/languagetool",
+    "github.com/textlint/textlint",
+    "Hacker News threads on prose linters"
+   ],
+   "gap": "No maintained open LLM-based style or grammar checker with rules you control; Hacker News commenters explicitly ask for one, especially for multilingual use. Harper covers English only, and LanguageTool's AI rules are cloud-only."
+  },
+  {
+   "name": "Controllable text rewriting and detoxification (CoEdIT, ParaDetox style)",
+   "does": "Rewrites a sentence under an instruction or constraint (fix grammar, simplify, make formal, paraphrase, remove toxicity) while preserving meaning.",
+   "uses": [
+    "Grammar and fluency fixing inside editors",
+    "Simplifying text for readers at a lower reading level",
+    "Rewriting toxic comments into neutral ones",
+    "Formal or informal tone conversion and paraphrasing"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The specialist models date from 2021-2023: CoEdIT (Grammarly, Flan-T5 fine-tunes at 0.8B, 3B and 11B), ParaDetox BART and T5 detoxifiers, GECToR (tag-not-rewrite grammar correction), and MUSS for simplification. Several are non-commercial, and CoEdIT's own licence is CC-BY-NC. The multilingual detoxification line continued through the CLEF TextDetox shared tasks (mT5-XL and mBART baselines), and tiny community models like Minibase Detoxify-Small appeared in 2025. In day-to-day use most people now prompt a general small instruct LLM for rewriting, so the specialists matter mainly where size, speed or determinism is the point. Toxicity classifiers such as Detoxify and the TextDetox XLM-R model usually act as the judge for detox outputs.",
+   "entries": [
+    {
+     "name": "CoEdIT (large / xl / xxl)",
+     "org": "Grammarly",
+     "kind": "neural-model",
+     "params": "0.8B (large), 3B (xl), 11B (xxl)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0, non-commercial",
+     "released": "2023-05",
+     "status": "stale",
+     "does": "Flan-T5 fine-tuned on instructions such as fix grammar, make it simpler, make it formal, paraphrase and coherence edits. You prefix the text with an instruction and it returns the edited text.",
+     "good_at": "Small enough for a laptop (the large size) and trained directly for the edit tasks writers want.",
+     "weak_at": "Non-commercial; English; no model updates since 2024; the card has no limitations section.",
+     "people_say": "Only two threads on the large model, one asking for ONNX files and one a README edit. Third parties re-exported it to ONNX and candle, which shows interest in local use.",
+     "links": {
+      "hf": "https://huggingface.co/grammarly/coedit-large",
+      "repo": "https://github.com/vipulraheja/coedit",
+      "paper": "https://arxiv.org/abs/2305.09857"
+     },
+     "community_links": [
+      "https://huggingface.co/grammarly/coedit-large/discussions"
+     ]
+    },
+    {
+     "name": "CoEdIT-small (community port)",
+     "org": "community (jbochi)",
+     "kind": "neural-model",
+     "params": "77M (Flan-T5-small)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 per card (training dataset licence not stated)",
+     "released": "2023-11",
+     "status": "stale",
+     "does": "Flan-T5-small fine-tuned on the CoEdIT dataset, with base-size and candle-quantized versions, for the smallest possible edit model.",
+     "good_at": "Runs almost anywhere including the browser and phones.",
+     "weak_at": "Card is empty beyond hyperparameters; smaller models make weaker edits; dataset licence is unclear.",
+     "people_say": "No threads read.",
+     "links": {
+      "hf": "https://huggingface.co/jbochi/coedit-small"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GECToR",
+     "org": "Grammarly",
+     "kind": "neural-model",
+     "params": "encoder-sized (BERT, RoBERTa or XLNet base/large)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-05",
+     "status": "stale",
+     "does": "Grammatical error correction as sequence tagging: it predicts edit tags per token rather than rewriting the sentence, which the authors say is up to ten times faster than seq2seq. The repo also covers simplification by tagging.",
+     "good_at": "Fast, predictable, surgical corrections that do not rewrite your sentence.",
+     "weak_at": "Python 3.7-era AllenNLP stack; English; repo notes scores shift with newer transformers; ports exist (gotutiyan and proofbird on Hugging Face, including several languages).",
+     "people_say": "No threads read; the repo has about 20 open issues and community re-ports on Hugging Face cover other languages.",
+     "links": {
+      "repo": "https://github.com/grammarly/gector"
+     },
+     "community_links": []
+    },
+    {
+     "name": "T5 grammar-correction fine-tunes (vennify, pszemraj)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "T5-base (about 0.22B) and Flan-T5-large (0.78B)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (vennify t5-base); CC-BY-NC-SA-4.0 or Apache-2.0 (pszemraj flan-t5-large-grammar-synthesis)",
+     "released": "2022",
+     "status": "stale",
+     "does": "Community T5 models that take a sentence and return a corrected one. vennify/t5-base-grammar-correction is among the most downloaded grammar models on Hugging Face.",
+     "good_at": "Easy drop-in grammar fixing with transformers or in-browser runtimes.",
+     "weak_at": "Licence tags vary and several are non-commercial; short-sentence training; may over-rewrite.",
+     "people_say": "No threads read.",
+     "links": {
+      "hf": "https://huggingface.co/vennify/t5-base-grammar-correction"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ParaDetox detoxifiers (bart-base-detox, t5-paranmt-detox)",
+     "org": "SkolTech NLP (s-nlp)",
+     "kind": "neural-model",
+     "params": "0.14B (BART-base), 0.22B (T5)",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "OpenRAIL++",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "English text detoxification models trained on the ParaDetox parallel corpus of toxic sentences with non-toxic rewrites (ACL 2022). They rewrite a toxic sentence while keeping the content.",
+     "good_at": "Small, fast, and the standard English baseline for detox research.",
+     "weak_at": "English only; the card has no limitations section; very short rewrites can sound stilted.",
+     "people_say": "Users have hit a TypeError in the CoLA acceptability evaluation step and have asked for the 671-pair test split of the ParaDetox dataset, which was not released.",
+     "links": {
+      "hf": "https://huggingface.co/s-nlp/bart-base-detox",
+      "repo": "https://github.com/s-nlp/paradetox"
+     },
+     "community_links": [
+      "https://github.com/s-nlp/paradetox/issues/3",
+      "https://github.com/s-nlp/paradetox/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TextDetox multilingual detox baselines (mT5-XL, mBART)",
+     "org": "TextDetox / PAN CLEF shared task organisers",
+     "kind": "neural-model",
+     "params": "4B (mT5-XL); mBART baseline smaller",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Baseline detoxification models from the CLEF 2024 TextDetox task, trained on the multilingual ParaDetox corpus covering nine languages.",
+     "good_at": "The only open multilingual detox rewriters with a shared-task evaluation behind them.",
+     "weak_at": "Baselines trained on the dev split only; the mT5-XL is stored in float32 so it needs about 8 GB in half precision; no limitations section.",
+     "people_say": "No threads read.",
+     "links": {
+      "hf": "https://huggingface.co/textdetox/mt5-xl-detox-baseline"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Minibase Detoxify-Language-Small",
+     "org": "Minibase",
+     "kind": "neural-model",
+     "params": "tiny (card figures inconsistent; about 100-145 MB file)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "Very small Llama-architecture model fine-tuned on toxic-neutral pairs; runs in llama.cpp and rewrites toxic text into milder text.",
+     "good_at": "Fits anywhere including phones and CPU-only servers.",
+     "weak_at": "1,024-token context; the card itself says it compares unfavourably with the BART-base baseline; misses sarcasm and slang.",
+     "people_say": "No threads read.",
+     "links": {
+      "hf": "https://huggingface.co/Minibase/Detoxify-Language-Small"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Detoxify (toxicity classifier)",
+     "org": "Unitary",
+     "kind": "neural-model",
+     "params": "BERT-base, RoBERTa-base, XLM-R-base, plus ALBERT small variants",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-09",
+     "status": "active",
+     "does": "Toxic-comment classifiers (original, unbiased, multilingual for seven languages). Used as the judge to check whether a rewrite is still toxic and to filter content before or after rewriting.",
+     "good_at": "Easy pip install and active maintenance; the update of 2026-10 added modern Python and a ModernBERT training config.",
+     "weak_at": "The authors warn that swearing or insults are likely flagged as toxic regardless of intent, and that it can disadvantage vulnerable groups.",
+     "people_say": "Users have hit import errors when loading the models through torch hub. Contributors have added offline loading from a local path, a package refactor and install extras for training.",
+     "links": {
+      "hf": "https://huggingface.co/unitary/toxic-bert",
+      "repo": "https://github.com/unitaryai/detoxify"
+     },
+     "community_links": [
+      "https://github.com/unitaryai/detoxify/pull/20",
+      "https://github.com/unitaryai/detoxify/pull/39",
+      "https://github.com/unitaryai/detoxify/pull/38"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TextDetox XLM-R toxicity classifier v2",
+     "org": "TextDetox",
+     "kind": "neural-model",
+     "params": "0.56B (XLM-R large)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "OpenRAIL++",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Multilingual toxicity classifier used as the evaluation judge in the multilingual detox shared tasks.",
+     "good_at": "Covers many languages with one checkpoint.",
+     "weak_at": "Large for a classifier; OpenRAIL++ use restrictions apply.",
+     "people_say": "No threads read.",
+     "links": {
+      "hf": "https://huggingface.co/textdetox/xlmr-large-toxicity-classifier-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MUSS",
+     "org": "Meta (FAIR)",
+     "kind": "neural-model",
+     "params": "BART-large based (English, French, Spanish, Portuguese)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC, non-commercial",
+     "released": "2021-04",
+     "status": "superseded",
+     "does": "Unsupervised multilingual sentence simplification trained on mined paraphrases, with controllable simplification parameters.",
+     "good_at": "Simplification in four languages without parallel data.",
+     "weak_at": "Repository archived in October 2023; non-commercial; pre-LLM approach.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/muss"
+     },
+     "community_links": []
+    },
+    {
+     "name": "chatgpt_paraphraser_on_T5_base",
+     "org": "community (humarin)",
+     "kind": "neural-model",
+     "params": "0.22B",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "OpenRAIL",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "T5-base paraphraser, one of the most downloaded paraphrase models, with an ONNX port for browsers.",
+     "good_at": "Quick local paraphrase with diverse outputs.",
+     "weak_at": "Not meaning-controlled; no formal or tone control.",
+     "people_say": "No threads read.",
+     "links": {
+      "hf": "https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/grammarly",
+    "huggingface.co/s-nlp and huggingface.co/textdetox",
+    "CLEF PAN TextDetox shared task pages",
+    "BEA workshop (grammatical error correction and text editing)"
+   ],
+   "gap": "Nothing recent: the specialist rewriting models are 2020-2023 and often non-commercial. There is no open instruction-following edit model with a permissive licence and published edit-task coverage newer than CoEdIT, and no multilingual CoEdIT equivalent."
+  },
+  {
+   "name": "Text-generation evaluation metrics (ROUGE, BERTScore, SARI, EASSE, textstat)",
+   "does": "Compute automatic scores comparing generated text to references or to the source (n-gram overlap, embedding similarity, simplification edits, consistency) so systems can be compared without human raters.",
+   "uses": [
+    "Score summaries, translations and simplifications in a test harness",
+    "Regression-test a prompt or fine-tune change",
+    "Check factual consistency of a summary against its source",
+    "Use a small open judge model for rubric grading"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The reference-overlap metrics (BLEU, chrF, ROUGE) and BERTScore are old, small and run on CPU, so they stay everywhere despite known weaknesses. Reproducibility is the persistent problem: SacreBLEU exists because BLEU scores swung with tokenization, and BERTScore asks you to report a hash of model, layer and library version. Packaging has aged: the Google rouge-score package last released in 2022, EASSE needs Python 3.6 or 3.7, and BERTScore issues ask for newer backbones. Learned metrics (BLEURT, BARTScore, MoverScore, UniEval, AlignScore) exist but are slowly maintained. Hugging Face Evaluate wraps many of them but now points LLM users to LightEval. For readability and simplification scoring see textstat in the readability category; EASSE bundles FKGL and SARI.",
+   "entries": [
+    {
+     "name": "rouge-score",
+     "org": "Google Research",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "Pure-Python ROUGE-1, ROUGE-2 and ROUGE-L (sentence and summary level) designed to match the original Perl package, with optional Porter stemming.",
+     "good_at": "The de facto ROUGE implementation used by Hugging Face Evaluate and most papers.",
+     "weak_at": "Latest release 0.1.2 is from July 2022; no stopword removal; summary-level ROUGE-L depends on newline sentence splits; English stemming only; stemmed scores differ from the Perl tool.",
+     "people_say": "The tracker shows install failures, a report that the LCS scorer and rougeL disagree, a note that stemmed results differ from Perl ROUGE, and a recent report that file-based scoring can pair target and prediction files wrongly after sorting.",
+     "links": {
+      "home": "https://pypi.org/project/rouge-score/"
+     },
+     "community_links": [
+      "https://github.com/google-research/google-research/issues?q=rouge_score",
+      "https://github.com/google-research/google-research/issues/239",
+      "https://github.com/google-research/google-research/issues/3436"
+     ]
+    },
+    {
+     "name": "SacreBLEU",
+     "org": "community (Matt Post and contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-09",
+     "status": "active",
+     "does": "Standardised BLEU, chrF/chrF++ and TER with a printed signature that records tokenization and settings, bootstrap confidence intervals, and automatic download of WMT test sets.",
+     "good_at": "Reproducible reporting; language-specific tokenizers for Chinese, Japanese and Korean.",
+     "weak_at": "You must choose the right tokenizer for zh/ja/ko output yourself; surface n-gram overlap misses meaning.",
+     "people_say": "Open issues concern CJK tokenization ranges, a 100 BLEU score on a mismatched corpus, inconsistent results between loop and batch scoring, and missing confidence intervals when the mean is zero.",
+     "links": {
+      "repo": "https://github.com/mjpost/sacrebleu"
+     },
+     "community_links": [
+      "https://github.com/mjpost/sacrebleu/issues"
+     ]
+    },
+    {
+     "name": "BERTScore",
+     "org": "community (Cornell and ASAPP authors)",
+     "kind": "neural-model",
+     "params": "depends on backbone (RoBERTa-large default, about 0.36B)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2019-04",
+     "status": "maintained",
+     "does": "Matches tokens of candidate and reference by cosine similarity of contextual embeddings and reports precision, recall and F1. Optional baseline rescaling makes numbers easier to read.",
+     "good_at": "Paraphrase-tolerant overlap measure; works for more than 100 languages with multilingual BERT.",
+     "weak_at": "Truncates inputs over about 510 tokens; scores change with transformers version, tokenizer and layer; a GPU is usually needed for speed.",
+     "people_say": "Open issues ask for newer backbones (DeBERTa-v3, modern embedding models), report high scores for unrelated text, CLI-versus-API mismatches, and special-token matching; one reports that the Apple MPS backend works.",
+     "links": {
+      "repo": "https://github.com/Tiiiger/bert_score"
+     },
+     "community_links": [
+      "https://github.com/Tiiiger/bert_score/issues",
+      "https://github.com/Tiiiger/bert_score/issues/198",
+      "https://github.com/Tiiiger/bert_score/issues/187"
+     ]
+    },
+    {
+     "name": "EASSE",
+     "org": "community (Fernando Alva-Manchego et al.)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2019-03",
+     "status": "stale",
+     "does": "Sentence-simplification evaluation toolkit: SARI, BLEU, SAMSA and FKGL, standard test sets (TurkCorpus, PWKP, HSplit), word-level edit analysis and an HTML report.",
+     "good_at": "Standardised simplification evaluation with SARI implemented consistently.",
+     "weak_at": "Requires Python 3.6 or 3.7 and a git-clone install; copyleft licence; its SARI differs from the original implementation (normalises the source, fixes an overflow); SAMSA is off by default for speed.",
+     "people_say": "No thread read; the README itself documents the SARI differences.",
+     "links": {
+      "repo": "https://github.com/feralvam/easse"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hugging Face Evaluate",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "Loader and registry for dozens of metrics (the usual route to ROUGE, BLEU, BERTScore, SARI and METEOR in Python) plus shareable evaluation modules on the Hub.",
+     "good_at": "One API for many metrics; works offline once modules are cached.",
+     "weak_at": "Wrapper layer: you inherit each metric's quirks; the README recommends LightEval as the newer, better-maintained option for LLM evaluation.",
+     "people_say": "Named in a comment listing publicly shared evaluation resources, alongside OpenAI Evals and Anthropic's evals.",
+     "links": {
+      "repo": "https://github.com/huggingface/evaluate"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37165024"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TorchMetrics text metrics",
+     "org": "Lightning AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-12",
+     "status": "active",
+     "does": "GPU-friendly implementations of text metrics (BLEU, chrF, ROUGE, TER, perplexity, BERTScore and others) that can be computed batch by batch inside a training loop.",
+     "good_at": "Fits PyTorch and Lightning training loops; actively released.",
+     "weak_at": "Some metrics wrap other packages or differ slightly from the reference tools.",
+     "people_say": "Contributors have added text metrics such as Extended Edit Distance (EED) to the library through pull requests.",
+     "links": {
+      "repo": "https://github.com/Lightning-AI/torchmetrics"
+     },
+     "community_links": [
+      "https://github.com/Lightning-AI/torchmetrics/pull/668"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BLEURT",
+     "org": "Google Research",
+     "kind": "neural-model",
+     "params": "tiny to about 0.6B (BLEURT-20)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (code); Hugging Face ports by third parties",
+     "released": "2020-04",
+     "status": "stale",
+     "does": "BERT-based learned regression metric for NLG that compares a candidate to a reference. Tiny and base checkpoints and PyTorch ports (lucadiliello, Elron) exist.",
+     "good_at": "A learned metric that captures meaning better than n-gram overlap.",
+     "weak_at": "Original TensorFlow code last updated in 2023; needs a reference; superseded by COMET and MetricX for translation.",
+     "people_say": "No thread read; the tiny Elron port is downloaded far more than the original.",
+     "links": {
+      "hf": "https://huggingface.co/lucadiliello/BLEURT-20",
+      "repo": "https://github.com/google-research/bleurt"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MoverScore",
+     "org": "community (AIPHES)",
+     "kind": "neural-model",
+     "params": "BERT-base size",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019-08",
+     "status": "stale",
+     "does": "Word Mover's Distance over contextual embeddings as a soft overlap metric for summaries and translations.",
+     "good_at": "Embedding-based similarity without a trained regressor.",
+     "weak_at": "Last commit in 2023; slower than BERTScore; little tooling.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/AIPHES/emnlp19-moverscore"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BARTScore",
+     "org": "community (NeuLab, Carnegie Mellon)",
+     "kind": "neural-model",
+     "params": "BART-large (0.4B)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-06",
+     "status": "stale",
+     "does": "Scores generated text as the likelihood of producing it with a BART model, usable with or without a reference.",
+     "good_at": "Reference-free scoring with a small model.",
+     "weak_at": "Repository untouched since 2022.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/neulab/BARTScore"
+     },
+     "community_links": []
+    },
+    {
+     "name": "UniEval",
+     "org": "community (Ming Zhong et al.)",
+     "kind": "neural-model",
+     "params": "T5-large (0.77B)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-10",
+     "status": "stale",
+     "does": "Evaluator that casts NLG scoring as yes/no question answering to rate several dimensions (coherence, consistency, fluency, relevance) for summaries and dialogue.",
+     "good_at": "Multi-dimension scoring from a single small model.",
+     "weak_at": "Training formulation tied to specific tasks; repo not updated since early 2024.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/maszhongming/UniEval"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AlignScore",
+     "org": "community (Yuheng Zha et al.)",
+     "kind": "neural-model",
+     "params": "RoBERTa-base and large",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-05",
+     "status": "stale",
+     "does": "Factual-consistency metric that checks whether a claim or summary is supported by its source, using a model trained on a unified alignment task.",
+     "good_at": "Small model for hallucination and faithfulness checks in summarisation and RAG tests.",
+     "weak_at": "Repo last updated in early 2024; chunking is needed for long sources.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/yuh-zha/AlignScore"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Prometheus-Eval (open judge models)",
+     "org": "KAIST and community",
+     "kind": "neural-model",
+     "params": "7B and 8x7B judge models",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (code)",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "Open language-model judges and a library for rubric-based grading of responses with custom criteria; the 7B size is the one that fits a small GPU when quantized.",
+     "good_at": "Local LLM-as-judge with user-written rubrics and no API.",
+     "weak_at": "Not read in depth for this catalog; the larger mixture model does not fit in 16 GB; last repo activity in 2025.",
+     "people_say": "Users report that the example code needed fixes for the reference-answers argument name and the rubric prompt templates. Others ask about slow scoring on large pairwise sets, about reproducibility at different temperatures, and about how robust the model is to custom rubrics.",
+     "links": {
+      "repo": "https://github.com/prometheus-eval/prometheus-eval"
+     },
+     "community_links": [
+      "https://github.com/prometheus-eval/prometheus-eval/issues/11",
+      "https://github.com/prometheus-eval/prometheus-eval/issues/25",
+      "https://github.com/prometheus-eval/prometheus-eval/issues/76",
+      "https://github.com/prometheus-eval/prometheus-eval/pull/18"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/mjpost/sacrebleu",
+    "github.com/huggingface/evaluate and LightEval",
+    "WMT metrics shared task pages",
+    "github.com/Tiiiger/bert_score/issues"
+   ],
+   "gap": "No maintained, signature-based reproducibility story for embedding metrics (BERTScore and its successors), and no small modern replacement for BERTScore that supports current embedding models. Many learned metrics are unmaintained research code. Entries on AlignScore, UniEval, BARTScore and Prometheus were drawn from repo metadata and my own knowledge, with no model card or thread read in this pass."
+  },
+  {
+   "name": "Readability and text-quality scoring (readability formulas, FineWeb-Edu-style quality classifiers)",
+   "does": "Rate how hard a text is to read or how good or educational it is, with classic formulas, small regressors, or classifiers used to filter training data.",
+   "uses": [
+    "Check that user-facing text meets a reading-level target",
+    "Filter web crawls for LLM pretraining data",
+    "Rank or sample documents by educational value",
+    "Spot boilerplate, spam and low-quality lines before training"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two separate worlds. For human readability, the classic formulas (Flesch, SMOG, Gunning Fog, Dale-Chall) live in small libraries such as textstat and TextDescriptives, with known caveats: they depend on syllable counting and sentence splitting, and some are statistically invalid on short text. A few small ML regressors now predict a grade level directly, but only for English. For data curation, the FineWeb-Edu approach (a small embedding model plus regression head trained on LLM labels) spawned many copies: NVIDIA's Nemotron-labelled version, QuRater, DeBERTa line-level and multilingual XLM-R variants, and very fast fastText filters from DCLM, Ultra-FineWeb and Dolma 3. Their limits are inherited taste: they favour text that resembles whatever the annotator LLM or seed set liked, and cap at 512-1024 tokens.",
+   "entries": [
+    {
+     "name": "textstat",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2014-06",
+     "status": "maintained",
+     "does": "Python package computing Flesch Reading Ease, Flesch-Kincaid Grade, Gunning Fog, SMOG, ARI, Coleman-Liau, Linsear Write, Dale-Chall, Spache and a consensus grade, plus language variants (Spanish, Italian, Arabic, German) and counts of syllables, words and sentences.",
+     "good_at": "The default quick readability check; works offline with Pyphen and CMU dictionary syllables.",
+     "weak_at": "Syllable counting and sentence splitting are approximate; SMOG needs at least 30 sentences to be valid; some formulas are unreliable on complex text; non-English coverage is partial.",
+     "people_say": "The open issues are mostly requests for more languages (Japanese, Dutch, Spanish word lists), for more formulas, better sentence segmentation, a sentence-count accuracy complaint and a crash on empty strings.",
+     "links": {
+      "repo": "https://github.com/textstat/textstat"
+     },
+     "community_links": [
+      "https://github.com/textstat/textstat/issues"
+     ]
+    },
+    {
+     "name": "TextDescriptives",
+     "org": "community (HLasse, Aarhus University)",
+     "kind": "library",
+     "params": "n/a (spaCy pipeline components)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-01",
+     "status": "maintained",
+     "does": "spaCy components that compute readability scores (Flesch, SMOG, Fog, ARI, Coleman-Liau, LIX, RIX), dependency distance, POS proportions, sentence coherence, information-theory metrics and Gopher-style quality heuristics such as duplicate fractions and symbol-to-word ratio.",
+     "good_at": "Many descriptive features in one pipeline pass, and a pass/fail quality check for corpus filtering.",
+     "weak_at": "Language coverage depends on available spaCy models; heavier than textstat.",
+     "people_say": "A GitHub issue asks for a browser-based demo, arguing that the popularity of Coh-Metrix came partly from being usable without programming. A pull request adds an out-of-vocabulary ratio to the quality component.",
+     "links": {
+      "repo": "https://github.com/HLasse/TextDescriptives"
+     },
+     "community_links": [
+      "https://github.com/HLasse/TextDescriptives/issues/212",
+      "https://github.com/HLasse/TextDescriptives/pull/164"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "py-readability-metrics",
+     "org": "community (cdimascio)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-01",
+     "status": "stale",
+     "does": "Python readability formulas (Flesch, Flesch-Kincaid, Gunning Fog, Coleman-Liau, Dale-Chall, ARI, SMOG, Spache, Linsear Write) behind a simple object API. Based on the repo description; README not read in this pass.",
+     "good_at": "Small and simple.",
+     "weak_at": "Last commit in 2024; English only.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/cdimascio/py-readability-metrics"
+     },
+     "community_links": []
+    },
+    {
+     "name": "agentlans deberta-v3-base-readability-v2",
+     "org": "community (agentlans)",
+     "kind": "neural-model",
+     "params": "0.18B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "DeBERTa-v3 regressor that predicts the US grade level needed to understand an English paragraph, trained on paragraphs from FineWeb-Edu, TinyStories, Wikipedia and arXiv abstracts. An XSmall version exists.",
+     "good_at": "A learned grade-level estimate that is less syllable-dependent than formulas.",
+     "weak_at": "English only; trained on 50-2,000 character paragraphs; the card warns it ignores subject familiarity and should not be the only basis for audience judgements.",
+     "people_say": "No thread read; downloads are modest.",
+     "links": {
+      "hf": "https://huggingface.co/agentlans/deberta-v3-base-readability-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FineWeb-Edu classifier",
+     "org": "Hugging Face (FineWeb team)",
+     "kind": "neural-model",
+     "params": "0.11B (Snowflake Arctic-Embed-m with regression head)",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "Rates how educational a web page is on a 0-5 scale; trained on about 450,000 FineWeb samples labelled by Llama 3 70B. A score of 3 or more was used to build the FineWeb-Edu dataset.",
+     "good_at": "The reference recipe for educational-value filtering; cheap enough to score billions of pages on CPU/GPU.",
+     "weak_at": "Card warns of drops outside FineWeb, bias toward academic-sounding text and primary- and grade-school-level focus; scores each page in isolation; context window is limited.",
+     "people_say": "Hugging Face threads ask about handling documents longer than the context limit, choosing classification versus regression, and requests to add a licence file.",
+     "links": {
+      "hf": "https://huggingface.co/HuggingFaceFW/fineweb-edu-classifier"
+     },
+     "community_links": [
+      "https://huggingface.co/HuggingFaceFW/fineweb-edu-classifier/discussions",
+      "https://huggingface.co/HuggingFaceFW/fineweb-edu-classifier/discussions/6"
+     ]
+    },
+    {
+     "name": "NeMo Curator FineWeb-Nemotron-4 edu classifier",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.11B (Arctic-Embed-m based)",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "NVIDIA Open Model License (listed as other)",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "The same recipe as FineWeb-Edu but with labels from Nemotron-4-340B-Instruct on a similar FineWeb subset; used as one member of the ensemble that built Nemotron-CC.",
+     "good_at": "A differently-labelled second opinion for ensembles inside NeMo Curator.",
+     "weak_at": "Custom NVIDIA licence; the card is inconsistent about the annotator model version.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/nemocurator-fineweb-nemotron-4-edu-classifier",
+      "repo": "https://github.com/NVIDIA-NeMo/Curator"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NVIDIA quality-classifier-deberta",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.18B (DeBERTa-v3-base, 1024-token context)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "maintained",
+     "does": "Labels documents High, Medium or Low quality, trained on about 23,000 human-annotated Common Crawl samples judged on accuracy, clarity, coherence, grammar, depth and usefulness.",
+     "good_at": "Human-labelled (not LLM-labelled) quality annotations with a permissive licence.",
+     "weak_at": "The card admits it is poor at recognising the High class, and that annotators disagree; no language list.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/quality-classifier-deberta"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DCLM fastText classifier (OH-2.5 + ELI5)",
+     "org": "ML Foundations (DataComp-LM)",
+     "kind": "neural-model",
+     "params": "fastText (tiny)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "fastText classifier separating instruction and ELI5-style high-quality text from raw Common Crawl; a percentile threshold on its score built the DCLM-Baseline dataset.",
+     "good_at": "Extremely cheap CPU filtering at web scale.",
+     "weak_at": "High quality here means looks like the seed data; the card gives no validation; threshold is your choice.",
+     "people_say": "Users ask how to pretrain on the DCLM data and want the pools from before the fastText filter so they can ablate the classifier. Reported problems include an ArrowConversionError during tokenization and failures running the eval script.",
+     "links": {
+      "hf": "https://huggingface.co/mlfoundations/fasttext-oh-eli5",
+      "repo": "https://github.com/mlfoundations/dclm"
+     },
+     "community_links": [
+      "https://github.com/mlfoundations/dclm/issues/68",
+      "https://github.com/mlfoundations/dclm/issues/20",
+      "https://github.com/mlfoundations/dclm/issues/22",
+      "https://github.com/mlfoundations/dclm/issues/59"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Ultra-FineWeb classifier",
+     "org": "OpenBMB",
+     "kind": "neural-model",
+     "params": "fastText (tiny)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Bilingual (English and Chinese) fastText quality classifier whose seed samples were chosen by a low-cost verification pipeline measuring effect on LLM training; produced the Ultra-FineWeb dataset.",
+     "good_at": "CPU-fast filtering with separate English and Chinese weights.",
+     "weak_at": "Only two languages; the dataset licences it was built from still apply.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/openbmb/Ultra-FineWeb-classifier"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FineWeb2-HQ-Plus classifier",
+     "org": "EPFL (epfml)",
+     "kind": "neural-model",
+     "params": "XLM-R base embeddings with small MLP head",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "One multilingual quality classifier for 101 languages used to filter FineWeb2-HQ-Plus; successor to per-language FineWeb2-HQ classifiers with instruction data and lower-resource upsampling.",
+     "good_at": "Single model for many languages.",
+     "weak_at": "Size and thresholds are not stated on the card.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/epfml/FineWeb2-HQ-Plus-Classifier"
+     },
+     "community_links": []
+    },
+    {
+     "name": "QuRater-1.3B (QuRating)",
+     "org": "Princeton NLP",
+     "kind": "neural-model",
+     "params": "1.3B (Sheared-LLaMA)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "not stated on the model card",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "Outputs four logits for writing style, required expertise, facts and trivia, and educational value, from pairwise GPT-3.5 judgments; for long documents you average 512-token windows.",
+     "good_at": "Rates several quality criteria separately, so you can mix them.",
+     "weak_at": "512-token training length; no licence stated; heavier than 0.1B classifiers.",
+     "people_say": "One user wanted to use the trained QuRater model to select and sample a fraction of a dataset, a use case the repo did not cover.",
+     "links": {
+      "hf": "https://huggingface.co/princeton-nlp/QuRater-1.3B",
+      "repo": "https://github.com/princeton-nlp/QuRating",
+      "paper": "https://arxiv.org/abs/2402.09739"
+     },
+     "community_links": [
+      "https://github.com/princeton-nlp/QuRating/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Textbook-quality fastText classifier v2",
+     "org": "community (kenhktsui)",
+     "kind": "neural-model",
+     "params": "fastText (tiny)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "Scores English text as High, Mid or Low textbook-like quality (0-2 score), inspired by the Textbooks Are All You Need idea; the card says it processes over 2,000 examples a second on CPU.",
+     "good_at": "Fast on-the-fly filtering.",
+     "weak_at": "Downstream validation is thin on the card and the author flags it as not tested on instruction data.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/kenhktsui/llm-data-textbook-quality-fasttext-classifier-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Dolma 3 fastText quality classifier",
+     "org": "Allen Institute for AI (Ai2)",
+     "kind": "neural-model",
+     "params": "fastText (tiny)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "High-versus-low quality fastText classifier from the Dolma 3 pipeline, trained with DCLM baseline, UltraChat and WildChat data.",
+     "good_at": "Another cheap, permissive CPU filter with a documented data pipeline.",
+     "weak_at": "Sparse card, no limitations stated.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/allenai/dolma3-fasttext-quality-classifier"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FinerWeb quality classifier (line level)",
+     "org": "University of Turku (TurkuNLP)",
+     "kind": "neural-model",
+     "params": "0.18B (DeBERTa-v3-base)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Scores each line of text from 0 to 1 and labels it clean or a type of low-quality line, built for the FinerWeb-10BT dataset.",
+     "good_at": "Line-level removal of boilerplate and junk inside otherwise good pages.",
+     "weak_at": "English-centric; card warns about other languages and specialised domains.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/TurkuNLP/finerweb-quality-classifier"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DataTrove",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-06",
+     "status": "active",
+     "does": "Pipeline library for filtering, deduplicating and processing text at scale on a local machine or a slurm cluster; includes a reproduction of the FineWeb pipeline and fastText-based statistics.",
+     "good_at": "The glue for running heuristic and classifier filters across big corpora; local multiprocessing works.",
+     "weak_at": "Infrastructure, not a scorer; the page does not itself list the individual filter names.",
+     "people_say": "A pull request switched all IO to fsspec so paths can be plain strings, tuples or DataFolder objects, with a note that memmap-dependent tokenization still needs a better solution for sources like S3.",
+     "links": {
+      "repo": "https://github.com/huggingface/datatrove"
+     },
+     "community_links": [
+      "https://github.com/huggingface/datatrove/pull/49"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "KenLM perplexity filtering",
+     "org": "community (Kenneth Heafield)",
+     "kind": "classical-method",
+     "params": "n-gram language model",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL (GitHub shows no SPDX id)",
+     "released": "2011-11",
+     "status": "maintained",
+     "does": "Fast n-gram language models; scoring documents by perplexity under a Wikipedia-trained model is the classic CCNet-style quality filter, and MUSS also used KenLM to filter mined paraphrases.",
+     "good_at": "No GPU, very fast, interpretable.",
+     "weak_at": "Rewards text that looks like the training corpus; blind to meaning and facts. This entry is based on repo metadata and the MUSS README, with no dedicated KenLM source read.",
+     "people_say": "Users report trouble installing KenLM, including build failures on macOS and with Python wheels, an ImportError after setup.py install, and a memory error when a C++ example exits.",
+     "links": {
+      "repo": "https://github.com/kpu/kenlm"
+     },
+     "community_links": [
+      "https://github.com/kpu/kenlm/issues/35",
+      "https://github.com/kpu/kenlm/issues/421",
+      "https://github.com/kpu/kenlm/issues/107",
+      "https://github.com/kpu/kenlm/issues/430",
+      "https://github.com/kpu/kenlm/issues/186",
+      "https://github.com/kpu/kenlm/issues/177"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "huggingface.co/HuggingFaceFW and huggingface.co/HuggingFaceTB",
+    "NVIDIA NeMo Curator releases",
+    "huggingface.co/epfml (multilingual quality filters)",
+    "github.com/textstat/textstat/issues"
+   ],
+   "gap": "No permissive, multilingual readability or CEFR-level scorer with published validation across many languages: the ML regressors are English-only and the formulas lack word lists for most languages. Quality classifiers have no agreed meaning of quality; each inherits its annotator's taste."
+  },
+  {
+   "name": "Text watermarking for LLM output (SynthID-Text and open schemes)",
+   "does": "Biases or seeds an LLM's token sampling so the generated text carries a statistical signal that a key holder can later detect, without visibly changing the text.",
+   "uses": [
+    "Mark text produced by a model you serve so you can later test whether a passage came from it",
+    "Research on robustness to paraphrase, translation and editing",
+    "Provenance experiments for local generation pipelines",
+    "Benchmarking new watermark schemes against attacks"
+   ],
+   "maturity": "early",
+   "state_of_play": "Google DeepMind open-sourced SynthID-Text in October 2024 (code under Apache-2.0, a Nature paper, and an integration in Hugging Face Transformers). The repo calls itself a reference, not for production, and its random number generator is not a vetted cryptographic primitive. Older academic schemes are still the reference points: Kirchenbauer et al.'s green-list (KGW) watermark with a z-score detector, Unigram-Watermark, and the robust distortion-free schemes. MarkLLM bundles about two dozen algorithms with attacks and quality tests, and MarkMyWords provides a benchmark. Detection needs the generator's settings and key, SynthID's Bayesian detector must be trained per key, and all schemes weaken when text is heavily paraphrased or translated or when the output is low-entropy (for example factual answers or code).",
+   "entries": [
+    {
+     "name": "SynthID Text (google-deepmind/synthid-text)",
+     "org": "Google DeepMind",
+     "kind": "library",
+     "params": "n/a (works with a model; tested with Gemma 3 270M IT and GPT-2)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (code); CC-BY-4.0 (other materials)",
+     "released": "2024-10",
+     "status": "active",
+     "does": "Reference implementation of tournament sampling watermarking, dual-key speculative decoding, a training-free frequentist detector (exact p-value) and a Bayesian detector trained per key. Generation needs sampling enabled with top-k of at least 2.",
+     "good_at": "The most heavily studied and production-tested scheme; robust to cropping and light edits; mixins for Gemma and GPT-2 through transformers.",
+     "weak_at": "Marked not for production use; Bayesian detector needs your own training data per key; the first n-gram tokens are not watermarked; weak on factual text and drops sharply under heavy rewriting or translation; limited to supported model classes.",
+     "people_say": "The issue tracker asks for Qwen support, for a reproducible detector calibration and robustness benchmark, for publicly verifiable detection, and reports dependency failures in the free Colab notebook. A Hugging Face blog commenter asked how to turn the detector's probability into a yes-or-no decision.",
+     "links": {
+      "repo": "https://github.com/google-deepmind/synthid-text",
+      "hf": "https://huggingface.co/blog/synthid-text"
+     },
+     "community_links": [
+      "https://github.com/google-deepmind/synthid-text/issues",
+      "https://github.com/google-deepmind/synthid-text/issues/25",
+      "https://github.com/google-deepmind/synthid-text/issues/48",
+      "https://huggingface.co/blog/synthid-text"
+     ]
+    },
+    {
+     "name": "SynthID Text in Hugging Face Transformers",
+     "org": "Hugging Face and Google DeepMind",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (Transformers library)",
+     "released": "2024-10",
+     "status": "active",
+     "does": "SynthIDTextWatermarkingConfig passed to generate() as a watermarking config with 20-30 secret integer keys and an n-gram length; works as a logits processor with any causal LLM. A Bayesian detector class and training example ship in the research projects.",
+     "good_at": "Turns on watermarking in one argument for any supported LLM.",
+     "weak_at": "Each configuration needs its own trained detector; the blog warns of weaker effect on factual responses and reduced detection under rewriting or translation; keep the config private.",
+     "people_say": "A blog comment asks how to threshold the detector, which the post does not answer.",
+     "links": {
+      "home": "https://huggingface.co/blog/synthid-text"
+     },
+     "community_links": [
+      "https://huggingface.co/blog/synthid-text"
+     ]
+    },
+    {
+     "name": "KGW green-list watermark (lm-watermarking)",
+     "org": "University of Maryland (Kirchenbauer, Geiping et al.)",
+     "kind": "library",
+     "params": "n/a (logits processor for any HF causal or seq2seq model)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-01",
+     "status": "maintained",
+     "does": "A LogitsProcessor that seeds a green/red vocabulary split from the previous tokens and boosts green tokens; detection is a z-score test on the green-token count. Includes the reliability-paper variants and a Gradio demo.",
+     "good_at": "Simple, well-understood baseline; model-agnostic; extended processor with recommended self-hash seeding.",
+     "weak_at": "Large bias hurts text quality; repeated n-grams distort p-values; detection must match gamma, seeding scheme and RNG device; the default key is public; legacy experiments code is stale.",
+     "people_say": "The README documents these caveats itself; the issue tracker is empty and the hosted Space was down for lack of hardware when checked.",
+     "links": {
+      "repo": "https://github.com/jwkirchenbauer/lm-watermarking",
+      "hf": "https://huggingface.co/spaces/tomg-group-umd/lm-watermarking"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MarkLLM",
+     "org": "Tsinghua University (THU-BPM)",
+     "kind": "library",
+     "params": "n/a (toolkit; examples use OPT-1.3B)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "active",
+     "does": "Open toolkit with a unified interface to many watermark algorithms (KGW, Unigram, SWEET, SIR, DiPmark, SynthID-Text, EXP, SemStamp and others), visualisation, attacks such as paraphrasers and synonym substitution, and detection and text-quality evaluation pipelines.",
+     "good_at": "Comparing schemes side by side on the same model and data; installable with pip.",
+     "weak_at": "Some schemes need pre-trained helper models and a Cython build; the README gives inconsistent algorithm counts; larger models need more memory than a small laptop GPU.",
+     "people_say": "A GitHub issue reports that the visualizer uses Pillow's getsize() and textsize() methods, which were removed in Pillow 9.0, and needs switching to getbbox().",
+     "links": {
+      "repo": "https://github.com/THU-BPM/MarkLLM"
+     },
+     "community_links": [
+      "https://github.com/THU-BPM/MarkLLM/issues/46"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Unigram-Watermark",
+     "org": "UCSB and collaborators (Xuandong Zhao et al.)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-06",
+     "status": "stale",
+     "does": "Official code for a fixed green-list watermark with provable robustness (ICLR 2024), with generate and detect scripts and a Hugging Face demo.",
+     "good_at": "Stronger robustness to edits than context-dependent green lists, per the paper.",
+     "weak_at": "Small repo, last activity in 2023, easier to learn the fixed list.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/XuandongZhao/Unigram-Watermark"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Robust distortion-free watermark (Kuditipudi et al.)",
+     "org": "Stanford (Kuditipudi, Thickstun, Hashimoto, Liang)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "not stated in the repo",
+     "released": "2023-07",
+     "status": "stale",
+     "does": "Code for watermarks that do not change the output distribution and detect with a key and tokenizer but no model access, with a JavaScript in-browser detector.",
+     "good_at": "Distortion-free text, so output quality is unchanged on average; detection works without the generator.",
+     "weak_at": "Needs transformers 4.30.1 or older; no licence file; a research prototype.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/jthickstun/watermark",
+      "paper": "https://arxiv.org/abs/2307.15593"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MarkMyWords",
+     "org": "UC Berkeley (Wagner group)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-11",
+     "status": "stale",
+     "does": "Benchmark for LLM watermark schemes: JSON-configured schemes, vLLM or Hugging Face backends, token-level detection with p-values, and paraphrase and misspelling attacks.",
+     "good_at": "A reproducible way to test your own scheme.",
+     "weak_at": "Small repo, last activity mid-2024.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/wagner-group/MarkMyWords",
+      "paper": "https://arxiv.org/abs/2312.00273"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/google-deepmind/synthid-text",
+    "github.com/THU-BPM/MarkLLM",
+    "Hugging Face Transformers release notes (watermarking)",
+    "arXiv cs.CL and cs.CR watermarking papers"
+   ],
+   "gap": "No vetted, production-grade open watermark: SynthID's own repo says it is not for production, and every open scheme loses signal under heavy paraphrase or translation. Public verifiability (anyone can detect without the key) is an open request and unsolved."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Grammatical error correction (GEC)",
+   "family": "Documents & text",
+   "why": "GECToR, CoEdIT and the T5 grammar fine-tunes form their own task with its own shared tasks (BEA, CoNLL, JFLEG) and many small local models; it sits between prose linting and rewriting.",
+   "examples": [
+    "GECToR",
+    "CoEdIT",
+    "vennify/t5-base-grammar-correction",
+    "LanguageTool",
+    "Harper"
+   ]
+  },
+  {
+   "name": "Text simplification",
+   "family": "Documents & text",
+   "why": "Controllable and plain-language rewriting has its own models, metrics (SARI, EASSE, LENS) and datasets.",
+   "examples": [
+    "MUSS",
+    "GECToR simplification mode",
+    "EASSE",
+    "haining/scientific_abstract_simplification"
+   ]
+  },
+  {
+   "name": "Toxicity and hate-speech classification",
+   "family": "Documents & text",
+   "why": "Small open toxicity classifiers (Detoxify, TextDetox XLM-R, s-nlp RoBERTa) are widely used for moderation and as judges for detox rewriting, but are a separate task from rewriting.",
+   "examples": [
+    "Detoxify",
+    "textdetox/xlmr-large-toxicity-classifier-v2",
+    "s-nlp/roberta_toxicity_classifier"
+   ]
+  },
+  {
+   "name": "Pretraining data quality filtering and curation",
+   "family": "Documents & text",
+   "why": "FineWeb-Edu, DCLM, Ultra-FineWeb, Dolma and NeMo Curator classifiers and heuristic filters are a distinct, fast-moving toolbox used for dataset building rather than reading-level scoring.",
+   "examples": [
+    "FineWeb-Edu classifier",
+    "DCLM fastText",
+    "Ultra-FineWeb classifier",
+    "DataTrove",
+    "NeMo Curator",
+    "KenLM perplexity filters"
+   ]
+  },
+  {
+   "name": "Factual consistency and hallucination checking for generated text",
+   "family": "Documents & text",
+   "why": "AlignScore, SummaC and related models check whether a summary or answer is supported by its source; used in RAG and summarisation tests.",
+   "examples": [
+    "AlignScore",
+    "SummaC",
+    "UniEval"
+   ]
+  },
+  {
+   "name": "AI-generated text detection (non-watermark)",
+   "family": "Documents & text",
+   "why": "Classifier and statistical detectors for machine-written text are the counterpart to watermarking, with their own open models (small ONNX detectors appear on Hugging Face) and failure modes.",
+   "examples": [
+    "Binoculars",
+    "RoBERTa-based detectors",
+    "musssss/ai-detector-en-onnx"
+   ]
+  },
+  {
+   "name": "Small LLM-as-judge evaluators",
+   "family": "Documents & text",
+   "why": "Open rubric-following judge models (Prometheus and similar) are a new small-model category for local evaluation that does not fit n-gram or embedding metrics.",
+   "examples": [
+    "Prometheus-Eval",
+    "surrey-nlp IFT-GEMBA multilingual models"
+   ]
+  }
+ ]
+}

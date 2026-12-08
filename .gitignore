@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+run.log
+.venv/
+lookup/.cache/
+agent/.cache/
+research/held/
+router-report.*

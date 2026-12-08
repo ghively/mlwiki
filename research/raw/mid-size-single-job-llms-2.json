@@ -1,0 +1,3905 @@
+{
+ "chunk": "mid-size-single-job-llms-2",
+ "family": "Mid-size single-job LLMs",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Creative writing and roleplay",
+   "does": "Language models tuned (or steered) to write fiction, run text adventures and hold in-character conversations with a distinctive voice instead of the stock assistant tone.",
+   "uses": [
+    "Interactive fiction and text adventures",
+    "Character roleplay in SillyTavern or KoboldCpp",
+    "Drafting prose with fewer cliches",
+    "Private offline storytelling"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The scene is run by individual tuners and merge makers who ship GGUFs the same week a base model lands (Gryphe, TheDrummer, LatitudeGames, SicariusSicariiStuff, ArliAI, DavidAU). The 2026 base of choice is Gemma 4 (12B dense and the 26B-A4B MoE) and Qwen3.5/3.8, while Mistral-Nemo 12B merges from 2024 such as Mag-Mell are still described by users as unbeaten at their size. A new trick is the Gryphe StyleTune, which trains only the lm_head tensor so the voice changes but the model's abilities stay intact. Frontends (SillyTavern, KoboldCpp) and samplers (DRY, XTC, antislop phrase banning) matter as much as the weights. Open problems: long-range consistency (characters swapping actions), thinking-mode overthinking on RP finetunes, no trustworthy neutral way to compare these models, and the largest new MoE roleplay models (for example a 39.8B-A2.5B antislop finetune) do not fit 16 GB.",
+   "entries": [
+    {
+     "name": "Gemma-4-12B-it",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 7.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Dense 12B Gemma 4 chat model with a configurable thinking mode, native system prompt, and text, image and audio input. Google ships an official QAT q4_0 GGUF (6.98 GB), which is why it is the default base for many 2026 roleplay tunes.",
+     "good_at": "Following long system prompts and character cards, staying coherent with thinking on, and being a clean base for finetunes and abliterations.",
+     "weak_at": "Out-of-the-box prose is assistant-flavoured; tuners ship StyleTune and similar variants to change the voice.",
+     "people_say": "A tuner notes Gemma 4 is 'really not a high refusal model' for everyday use. A StyleTune user reports roleplay quality is much better with thinking turned on, and others ask whether native Gemma 4 behaves the same.",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-4-12B-it",
+      "home": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf"
+     },
+     "community_links": [
+      "https://huggingface.co/HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive/discussions/30",
+      "https://huggingface.co/Gryphe/Gemma-4-26B-A4B-StyleTune-V2/discussions/5"
+     ]
+    },
+    {
+     "name": "Gemma-4-12B-StyleTune",
+     "org": "Gryphe",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 7.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (as on the 26B sibling card; Gemma 4 is Apache-2.0)",
+     "released": "2026",
+     "status": "active",
+     "does": "A Gemma 4 12B finetune where only the lm_head output projection was trained on cliche-free narrative data, so the writing voice changes while every other layer is untouched.",
+     "good_at": "A different, less stock prose style at 12B size while keeping Gemma's general abilities and tool use.",
+     "weak_at": "Users report it can overthink on some prompts; the author says the base StyleTune did not do this in his own tests.",
+     "people_say": "One thread reports heavy overthinking regardless of sampler settings, on the plain StyleTune as well as a Heretic variant. The author replied that his benchmark runs of the base tune showed none.",
+     "links": {
+      "hf": "https://huggingface.co/Gryphe/Gemma-4-12B-StyleTune"
+     },
+     "community_links": [
+      "https://huggingface.co/Gryphe/Gemma-4-12B-StyleTune/discussions/1"
+     ]
+    },
+    {
+     "name": "Gemma-4-26B-A4B-StyleTune-V2",
+     "org": "Gryphe",
+     "kind": "neural-model",
+     "params": "26B MoE (about 4B active)",
+     "footprint_gb": 15.0,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Same lm_head-only style tune applied to the Gemma 4 26B-A4B MoE; V2 uses a single epoch because the author found a second epoch damaged the MoE. Also available as a 31B version.",
+     "good_at": "Roleplay and fiction voice with strong system-prompt adherence; users call the thinking-on mode unusually good.",
+     "weak_at": "Tight on 16 GB: Q4 builds of this MoE are around 16-17 GB, so you need a Q3-class quant or expert offload to system RAM (footprint here is an estimate).",
+     "people_say": "One user says that with thinking on, roleplay quality is 'simply incredible' and handles adult scenes without censorship. Another says it is the first time a local setup felt comparable to cloud models, running it at Q6.",
+     "links": {
+      "hf": "https://huggingface.co/Gryphe/Gemma-4-26B-A4B-StyleTune-V2"
+     },
+     "community_links": [
+      "https://huggingface.co/Gryphe/Gemma-4-26B-A4B-StyleTune-V2/discussions/5",
+      "https://huggingface.co/Gryphe/Gemma-4-26B-A4B-StyleTune-V2/discussions/7"
+     ]
+    },
+    {
+     "name": "Wayfarer-2-12B",
+     "org": "LatitudeGames (AI Dungeon)",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 7.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "A text-adventure and roleplay model from the AI Dungeon team, trained so that player actions can fail and have consequences instead of the model always saying yes.",
+     "good_at": "Gritty, consequence-driven adventure play at a small size.",
+     "weak_at": "Not strong on complex multi-thread scenarios compared with much larger models.",
+     "people_say": "A user says it is far less capable than GLM 4.6 on complex scenarios but 'amazing' for its size, because actions can fail dramatically.",
+     "links": {
+      "hf": "https://huggingface.co/LatitudeGames/Wayfarer-2-12B-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/LatitudeGames/Wayfarer-2-12B/discussions/2"
+     ]
+    },
+    {
+     "name": "Muse-12B",
+     "org": "LatitudeGames",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 7.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "LatitudeGames' companion 12B for storytelling and roleplay, tagged text adventure and roleplay; ChatML format works.",
+     "good_at": "Easy-to-use creative companion at Q8 and moderate temperature.",
+     "weak_at": "Superseded in the author's own recommendations by newer models, per a user who moved on.",
+     "people_say": "A long-time user calls it the best 12B he knew, then says he now recommends Mag-Mell R1 or a Gemma 4 based merge instead.",
+     "links": {
+      "hf": "https://huggingface.co/LatitudeGames/Muse-12B-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/LatitudeGames/Muse-12B/discussions/2"
+     ]
+    },
+    {
+     "name": "MN-12B-Mag-Mell-R1",
+     "org": "inflatebot (community merge)",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 7.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "not declared on the card (a thread asks); Mistral Nemo base is Apache-2.0",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "A multi-stage mergekit merge of Mistral-Nemo finetunes (Gutenberg, Magnum, Chronos-Gold and others), ChatML format, famous in the roleplay scene.",
+     "good_at": "Following instructions and staying in character at 12B on modest hardware.",
+     "weak_at": "Old base; 'special stop token' interruptions in KoboldCpp traced to wrong instruct templates, and cache quantisation can leak tokens. The author warns XTC breaks its output.",
+     "people_say": "Users say nearly two years on they still have not found a local model in this range that beats it. One reports the imatrix Q6 feels identical to Q8.",
+     "links": {
+      "hf": "https://huggingface.co/inflatebot/MN-12B-Mag-Mell-R1"
+     },
+     "community_links": [
+      "https://huggingface.co/inflatebot/MN-12B-Mag-Mell-R1/discussions/19",
+      "https://huggingface.co/inflatebot/MN-12B-Mag-Mell-R1/discussions/20",
+      "https://huggingface.co/inflatebot/MN-12B-Mag-Mell-R1/discussions/14"
+     ]
+    },
+    {
+     "name": "Rocinante-X-12B-v1",
+     "org": "TheDrummer",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 7.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "not stated on card; base Mistral-Nemo-Instruct-2407 is Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A Mistral-Nemo 12B roleplay and storytelling finetune from the Drummer line, whose stated aim is creativity and entertainment over correctness.",
+     "good_at": "Roleplay and storytelling flavour at 12B.",
+     "weak_at": "The author says intelligence and problem solving are not the priority.",
+     "people_say": "Users ask how it compares with the Rivermind-Lux 12B they use daily and plan to test it; no verdict was posted in the thread.",
+     "links": {
+      "hf": "https://huggingface.co/TheDrummer/Rocinante-X-12B-v1-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/TheDrummer/Rocinante-X-12B-v1-GGUF/discussions/1"
+     ]
+    },
+    {
+     "name": "Cydonia-24B-v4.3",
+     "org": "TheDrummer",
+     "kind": "neural-model",
+     "params": "24B",
+     "footprint_gb": 15.0,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "not stated on card; base Mistral-Small-3.2-24B-Instruct is Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A Mistral Small 3.2 24B roleplay finetune. The largest of the Drummer line that still fits a 16 GB card at Q4 (estimate; leaves little room for context).",
+     "good_at": "More capable character play and prose than 12B models, if you have the memory.",
+     "weak_at": "Barely fits 16 GB, so context length is limited.",
+     "people_say": "It is the most-downloaded Drummer GGUF repo on the Hub, but the card has almost no discussion; the one thread is a language-settings failure report.",
+     "links": {
+      "hf": "https://huggingface.co/TheDrummer/Cydonia-24B-v4.3-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Impish_Bloodmoon_12B",
+     "org": "SicariusSicariiStuff",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 7.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A 12B roleplay and assistant finetune trained on a large multilingual dataset, with a long, detailed author card about settings.",
+     "good_at": "Staying coherent and entertaining even at Q3_K_M, per users.",
+     "weak_at": "Per one user, temperatures below 1 do not work well.",
+     "people_say": "A user calls it 'straight gold' that holds up at Q3_K_M and is stable unless the sampler settings are extreme. The author replies that it was also tuned as a decent assistant.",
+     "links": {
+      "hf": "https://huggingface.co/SicariusSicariiStuff/Impish_Bloodmoon_12B_GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/SicariusSicariiStuff/Impish_Bloodmoon_12B/discussions/7"
+     ]
+    },
+    {
+     "name": "Mistral-Nemo-12B-ArliAI-RPMax v1.2/v1.3",
+     "org": "ArliAI",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 7.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "stale",
+     "does": "RPMax roleplay finetunes trained on deduplicated roleplay data, offered at 2B to 70B across several bases; the 12B Nemo versions were the popular ones.",
+     "good_at": "Varied character voices at 12B.",
+     "weak_at": "Superseded by newer Gemma 4 and Qwen3.5 tunes; no 2026 refresh at this size.",
+     "people_say": "The card has a thread titled 'Incredible Model' and little else; practitioners now mention it mostly as history.",
+     "links": {
+      "hf": "https://huggingface.co/ArliAI/Mistral-Nemo-12B-ArliAI-RPMax-v1.3-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "magnum-v4-12b",
+     "org": "anthracite-org",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 7.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "superseded",
+     "does": "A Mistral-Nemo finetune whose declared goal is to replicate the prose of Claude 3 Sonnet and Opus, trained on Claude-written instruction and writing data sets.",
+     "good_at": "Literary, fluent output for its era.",
+     "weak_at": "Aged base and no maintenance; training data is distilled from a closed model.",
+     "people_say": "Appears as an ingredient in Mag-Mell's recipe and remains downloaded, but threads read were about newer models.",
+     "links": {
+      "hf": "https://huggingface.co/anthracite-org/magnum-v4-12b-gguf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Darkest-muse-v1",
+     "org": "sam-paech",
+     "kind": "neural-model",
+     "params": "9B",
+     "footprint_gb": 6.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "card says Apache-2.0 although the base is Gemma 2 (check Gemma terms)",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "A Gemma-2 9B creative-writing finetune trained with DPO on public-domain Gutenberg fiction (sci-fi, fantasy, romance, adventure); an abliterated community version exists.",
+     "good_at": "Darker, less assistant-like literary prose at 9B.",
+     "weak_at": "Old base with small context; no updates.",
+     "people_say": "No substantive threads found; mostly seen as a creative-writing leaderboard favourite from 2024.",
+     "links": {
+      "hf": "https://huggingface.co/bartowski/Darkest-muse-v1-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "creative-writing-control-vectors-v3.0",
+     "org": "jukofyork",
+     "kind": "library",
+     "params": "n/a (control vectors)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Pre-generated llama.cpp control vectors (GGUF) that nudge a model along creative-writing axes without retraining; each needs its matching de-bias vector. The generator code lives at github.com/jukofyork/control-vectors.",
+     "good_at": "Steering style on a model you already run, reversible at launch time with --control-vector.",
+     "weak_at": "Vectors are model-specific and the card's worked example uses a very large model, so check that your small model has a vector.",
+     "people_say": "No threads read; the Hub page is the main documentation.",
+     "links": {
+      "hf": "https://huggingface.co/jukofyork/creative-writing-control-vectors-v3.0",
+      "repo": "https://github.com/jukofyork/control-vectors"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DRY and XTC samplers (llama.cpp / KoboldCpp)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (llama.cpp); AGPL-3.0 (KoboldCpp)",
+     "released": "2024",
+     "status": "active",
+     "does": "Sampling methods that fight repetition (DRY penalises repeated sequences) and boring top choices (XTC sometimes excludes the most likely token). They live in the inference engine, not the model.",
+     "good_at": "Fixing looping and bland output on small roleplay models at no memory cost.",
+     "weak_at": "Setting-sensitive: a popular merge's author says XTC broke its output and DRY is only fine if used sparingly.",
+     "people_say": "The Mag-Mell card tells users XTC was shown to break outputs and DRY should be used sparingly, which matches the general advice to keep the sampler stack small.",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.cpp"
+     },
+     "community_links": [
+      "https://huggingface.co/inflatebot/MN-12B-Mag-Mell-R1"
+     ]
+    },
+    {
+     "name": "AntiSlop sampler",
+     "org": "sam-paech",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "maintained",
+     "does": "A sampler that backtracks and retries with adjusted probabilities when the model writes a banned word or phrase ('testament', 'tapestry'); KoboldCpp built in phrase banning from it in v1.76.",
+     "good_at": "Removing known overused phrases from any local model.",
+     "weak_at": "It only blocks listed phrases; it does not change the underlying style the way a StyleTune does.",
+     "people_say": "Users present the AntiSlop sampler as a way to suppress overused phrases at inference by backtracking when a banned phrase appears, and several of these posts are written in the voice of its authors. A GitHub question asks how backtracking stays correct without restoring the KV cache for tokens after the banned sequence.",
+     "links": {
+      "repo": "https://github.com/sam-paech/antislop-sampler"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48351560",
+      "https://news.ycombinator.com/item?id=46403634",
+      "https://github.com/sam-paech/antislop-sampler/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SillyTavern",
+     "org": "SillyTavern community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2023",
+     "status": "active",
+     "does": "The standard web frontend for character cards, lorebooks, group chats and instruct templates, talking to llama.cpp, KoboldCpp or any API.",
+     "good_at": "Managing characters and prompts; almost every roleplay model card quotes SillyTavern presets.",
+     "weak_at": "A power-user tool with a steep learning curve; wrong instruct templates are the top cause of broken output.",
+     "people_say": "Model-card threads regularly turn into SillyTavern template and preset questions (for example stop-token problems that turned out to be a mismatched ChatML template).",
+     "links": {
+      "repo": "https://github.com/SillyTavern/SillyTavern"
+     },
+     "community_links": [
+      "https://huggingface.co/inflatebot/MN-12B-Mag-Mell-R1/discussions/14"
+     ]
+    },
+    {
+     "name": "KoboldCpp",
+     "org": "LostRuins",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2023",
+     "status": "active",
+     "does": "One-file llama.cpp-based server with a story-writing UI, antislop phrase banning, sampler options and GGUF support.",
+     "good_at": "Zero-install local fiction writing and an API for SillyTavern.",
+     "weak_at": "Differs from vanilla llama.cpp in some flags and templates, which causes confusion.",
+     "people_say": "Users in the Muse and Mag-Mell threads ask how to format prompts for its generate endpoint and how to fix stop-token interrupts.",
+     "links": {
+      "repo": "https://github.com/LostRuins/koboldcpp"
+     },
+     "community_links": [
+      "https://huggingface.co/LatitudeGames/Muse-12B/discussions/2"
+     ]
+    },
+    {
+     "name": "Qwen3-4B-RPG-Roleplay-V2",
+     "org": "Chun121 (community)",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 2.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Roleplay and character-card fine-tune of Qwen3-4B-Base, trained with LoRA plus GRPO on the Gryphe Sonnet3.5-Charcard-Roleplay dataset; ships safetensors and GGUF.",
+     "good_at": "Character-card roleplay on very small hardware; the most downloaded roleplay-named model on the Hub by a wide margin.",
+     "weak_at": "Small size limits long-scene consistency; tagged NSFW/not-for-all-audiences, so unsuitable for work contexts.",
+     "people_say": "Hub listing shows over 200K downloads against a few dozen likes, so it is mostly pulled by apps and quant pipelines rather than hand-picked; no forum thread read.",
+     "links": {
+      "hf": "https://huggingface.co/Chun121/Qwen3-4B-RPG-Roleplay-V2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Peach-9B-8k-Roleplay and Peach-2.0-9B-8k-Roleplay",
+     "org": "ClosedCharacter (community)",
+     "kind": "neural-model",
+     "params": "9B",
+     "footprint_gb": 5.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-08",
+     "status": "stale",
+     "does": "Chinese-and-English character roleplay 9B models with an 8K context, v2.0 released 2025-03; the two most-liked roleplay-named repos on the Hub.",
+     "good_at": "Persona-following chat in a single character card.",
+     "weak_at": "Only 8K context; superseded by Nemo-12B and Gemma-4 era roleplay tunes; low download counts.",
+     "people_say": "Likes (about 125 and 100) far exceed downloads (a few hundred), which suggests enthusiast bookmarking more than active use; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/ClosedCharacter/Peach-2.0-9B-8k-Roleplay"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/Gryphe",
+    "huggingface.co/TheDrummer",
+    "huggingface.co/LatitudeGames",
+    "huggingface.co/SicariusSicariiStuff",
+    "huggingface.co/mradermacher (GGUF quants of nearly every tune)",
+    "r/SillyTavernAI",
+    "r/LocalLLaMA",
+    "r/KoboldAI",
+    "TheDrummer BeaverAI Discord",
+    "github.com/SillyTavern/SillyTavern releases"
+   ],
+   "gap": "There is no neutral, reproducible way to compare roleplay models; most evidence is the author's own blind tests or user threads. Newer MoE roleplay models above 24B total parameters (for example a 39.8B-A2.5B antislop finetune) do not fit 16 GB at Q4. Long-range consistency (who did what, what a character knows) still degrades quickly in small models. A second pass found no neutral way to rank the hundreds of roleplay merges either; the Hub \"roleplay\" search is dominated by older Llama-2/3 LoRAs and NSFW fine-tunes of unclear provenance."
+  },
+  {
+   "name": "Long-context specialists",
+   "does": "Models built or extended to read very long inputs (hundreds of thousands to millions of tokens) with a memory footprint that grows slowly, using hybrid state-space layers, linear attention or rope stretching.",
+   "uses": [
+    "Whole-book or whole-repo question answering",
+    "Long document summarisation",
+    "RAG over big retrieved context",
+    "Long agent sessions"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two routes coexist: classic transformers stretched with YaRN and continued pretraining (Qwen2.5-1M, NVIDIA UltraLong), and new architectures that keep per-token memory small (Qwen3.5 Gated DeltaNet hybrids, AI21 Jamba2, IBM Granite 4.0-H, Falcon-H1, RWKV-7). In 2026 most community 1M-context claims are Qwen3.5-9B finetunes with YaRN switched on by default. The weights are rarely the constraint: at hundreds of thousands of tokens the KV cache dominates, so people lean on KV-cache quantisation and flash attention in llama.cpp. Practitioners also report that long context is not long output: models lose structure when asked to write a whole book. Open problems are honest long-context accuracy at 16 GB, tool support in the weirder hybrid architectures, and verifying vendor claims.",
+   "entries": [
+    {
+     "name": "Qwen3.5-9B",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "9B",
+     "footprint_gb": 5.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Hybrid model (three Gated DeltaNet layers per one gated-attention layer) with a vision encoder, 262,144-token native context extensible to about 1,010,000 tokens, multi-token prediction, 201 languages.",
+     "good_at": "Long context at small memory, general chat, tool use and vision in one 5.7 GB Q4_K_M file.",
+     "weak_at": "Thinking mode can spend large token budgets; long-context quality beyond the native 262K depends on YaRN settings and runtime support.",
+     "people_say": "Its 1M-context YaRN recipe is copied by many community finetunes (Qwythos and several uncensored builds ship with 1M configs), which shows it is the default 9B base for long-context hobby builds.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "home": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M/discussions/17"
+     ]
+    },
+    {
+     "name": "Qwen2.5-7B/14B-Instruct-1M",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "7.6B / 14B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "stale",
+     "does": "Qwen2.5 extended to a 1,010,000-token context with sparse attention and length extrapolation in a custom vLLM; generation is capped at 8,192 tokens. Without the custom stack accuracy can degrade beyond about 262K.",
+     "good_at": "A well-documented ultra-long recipe with a technical report.",
+     "weak_at": "Needs the vendor's vLLM branch for the full range; community reports it stopped working on vLLM versions after 0.8.5; weights are small but long contexts need far more memory than 16 GB.",
+     "people_say": "One user finds the 14B 'quite good' but it never built a coherent book chapter past about 15k tokens of generation. Others rate it above R1-distill 14B/32B, and one thread reports breakage on newer vLLM.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct-1M",
+      "paper": "https://huggingface.co/papers/2501.15383"
+     },
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct-1M/discussions/6",
+      "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct-1M/discussions/5",
+      "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct-1M/discussions/13"
+     ]
+    },
+    {
+     "name": "Llama-3.1-Nemotron-8B-UltraLong (1M / 2M / 4M)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple",
+      "amd"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2025-04",
+     "status": "stale",
+     "does": "Llama-3.1-8B-Instruct extended by continued pretraining on about 1B tokens and instruction tuning to context windows of 1M, 2M or 4M tokens.",
+     "good_at": "Research-grade ultra-long context in an 8B body.",
+     "weak_at": "Non-commercial licence; at millions of tokens the KV cache needs far more than 16 GB; limited community activity.",
+     "people_say": "No real community threads (only two housekeeping discussions); mentioned mainly in surveys of long-context models.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwythos-9B (Claude-Mythos-5-1M)",
+     "org": "Empero",
+     "kind": "neural-model",
+     "params": "9B",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-06",
+     "status": "active",
+     "does": "A full finetune of an uncensored Qwen3.5-9B base on traces from closed Claude models, with YaRN enabled by default for a 1,048,576-token window and native function calling.",
+     "good_at": "Small reasoning-and-tools model with a 1M window; popular as a Raspberry-Pi-class agent brain per one user.",
+     "weak_at": "Its headline gains over the base were disputed; users report loops at very long context.",
+     "people_say": "One user could not reproduce the card's improvement and measured the base ahead on a quick math run; the author replied the card used chain-of-thought evals. Another reports loops and context-checkpoint thrash at 180k with q4_0 KV cache, and another calls the training data 'misleading'.",
+     "links": {
+      "hf": "https://huggingface.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M"
+     },
+     "community_links": [
+      "https://huggingface.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M/discussions/15",
+      "https://huggingface.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M/discussions/17",
+      "https://huggingface.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M/discussions/16"
+     ]
+    },
+    {
+     "name": "AI21-Jamba2-3B",
+     "org": "AI21 Labs",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Hybrid SSM-Transformer (Mamba plus attention) with a 256K context window, aimed at grounded, instruction-faithful answers on edge devices. The larger Jamba2-Mini (52B total, 12B active) is too big for 16 GB.",
+     "good_at": "Memory-efficient long documents, RAG and instruction following at 3B.",
+     "weak_at": "Hybrid architecture needs recent runtimes; narrow community testing so far.",
+     "people_say": "Only one 'installation video' discussion exists; vendor claims have not been independently probed in threads read.",
+     "links": {
+      "hf": "https://huggingface.co/ai21labs/AI21-Jamba2-3B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Granite-4.0-H-Tiny (and Micro, 1B)",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "7B total MoE (about 1B active); also 3B micro and 1B",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Hybrid Mamba-2 / transformer long-context instruct models with strong tool calling, 12 listed languages and a default system prompt baked into the template.",
+     "good_at": "Fast, low-memory local assistant for tools and structured tasks; users run it on laptops.",
+     "weak_at": "Answers can be long and verbose for simple tool use, per users; 4-bit loading on 8 GB GPUs was reported slow.",
+     "people_say": "A reviewer using it in medicine and general work likes it, and another runs it on a 24 GB M4 MacBook Air for robot commands but wants shorter answers. IBM staff replied in the thread.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-4.0-h-tiny"
+     },
+     "community_links": [
+      "https://huggingface.co/ibm-granite/granite-4.0-h-tiny/discussions/2"
+     ]
+    },
+    {
+     "name": "Falcon-H1 (0.5B to 7B instruct)",
+     "org": "TII (Falcon)",
+     "kind": "neural-model",
+     "params": "0.09B to 34B; 7B instruct covered",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Falcon-LLM licence (custom)",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Parallel hybrid of transformer attention and Mamba layers across many sizes, down to a 90M 'Tiny' model, with a tokenizer that is efficient for Arabic and 18 languages listed on the card.",
+     "good_at": "Small-footprint long-sequence inference and Arabic text.",
+     "weak_at": "Custom licence rather than Apache; fewer fine-tunes than Qwen or Gemma.",
+     "people_say": "A user benchmarking on an L4 GPU reports that the hybrid keeps memory and latency growth in check as context rises and shares a vLLM config tip, and that its Arabic token count is about a quarter of the Mamba-only sibling's.",
+     "links": {
+      "hf": "https://huggingface.co/tiiuae/Falcon-H1-7B-Instruct"
+     },
+     "community_links": [
+      "https://huggingface.co/tiiuae/Falcon-H1-7B-Instruct/discussions/4"
+     ]
+    },
+    {
+     "name": "RWKV7-G1k-1.5B",
+     "org": "RWKV (community, Linux Foundation project)",
+     "kind": "neural-model",
+     "params": "1.5B (also 13.3B G1m)",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Constant-state recurrent language model (no growing KV cache) covering 12 languages. The 13.3B G1m sibling is configured for 65,536 tokens, needs a CUDA GPU of compute 8.0 or newer and bf16 weights (about 27 GB), so it is out of scope.",
+     "good_at": "Memory that does not grow with sequence length; tiny deployments.",
+     "weak_at": "Custom runtime stack (pinned Transformers fork, FlashRWKV2); small model size limits quality.",
+     "people_say": "No community threads read for this checkpoint; the README itself warns not to use stock Transformers or older rwkv7 runtimes.",
+     "links": {
+      "hf": "https://huggingface.co/RWKV/RWKV7-G1k-1.5B-20260930"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LongWriter-glm4-9b",
+     "org": "THUDM (Tsinghua / Zhipu)",
+     "kind": "neural-model",
+     "params": "9B",
+     "footprint_gb": 6.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "see upstream GLM-4 card (not shown on the quant card)",
+     "released": "2024-08",
+     "status": "stale",
+     "does": "A GLM-4-9B variant trained on the LongWriter-6k dataset to produce very long single-pass outputs (thousands of words), not just read long inputs.",
+     "good_at": "Long single-shot drafts such as reports and chapters.",
+     "weak_at": "Dated; modern hybrids read longer; abliterated community GGUFs exist.",
+     "people_say": "No threads read; its main trace today is quantised and abliterated community uploads.",
+     "links": {
+      "hf": "https://huggingface.co/QuantFactory/LongWriter-glm4-9b-GGUF",
+      "paper": "https://arxiv.org/abs/2408.07055"
+     },
+     "community_links": []
+    },
+    {
+     "name": "llama.cpp long-context controls (YaRN, KV-cache quantisation, flash attention)",
+     "org": "ggml-org",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "The runtime knobs that make 128K to 1M windows practical on small hardware: rope scaling (YaRN) for stretched models, q8_0/q4_0 KV cache types and flash attention.",
+     "good_at": "Cutting KV memory so a 9B hybrid can run a very long window on a consumer card.",
+     "weak_at": "Aggressive KV quantisation plus very long context triggered loops and context-checkpoint problems in at least one user report.",
+     "people_say": "Users routinely run 180k windows with q4_0 KV and flash attention, and the 3060 diffusion benchmark thread also used q4_0 KV; the Qwythos loop report shows the trade-off.",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.cpp"
+     },
+     "community_links": [
+      "https://huggingface.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M/discussions/17",
+      "https://huggingface.co/nvidia/Nemotron-Labs-Diffusion-3B/discussions/4"
+     ]
+    },
+    {
+     "name": "NVIDIA-Nemotron-Nano-9B-v2",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "8.9B (Mamba-Transformer hybrid)",
+     "footprint_gb": 5.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "NVIDIA Open Model License (listed as \"other\" on the card)",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Hybrid Mamba-2/attention 9B reasoning chat model from NVIDIA with a long context window (the card describes up to 128K); BF16, FP8 and NVFP4 builds and community GGUFs exist, plus a Japanese variant.",
+     "good_at": "Long inputs at a small KV-cache cost because most layers are state-space; toggleable reasoning; English plus several European languages and Japanese.",
+     "weak_at": "Needs hybrid-model support in the runtime (custom code in transformers; llama.cpp support depends on build); licence is NVIDIA-specific rather than Apache.",
+     "people_say": "Very high download count (millions) on the Hub shows heavy pipeline and quant use; the bartowski GGUF has tens of thousands of downloads. No hand-read thread.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2",
+      "paper": "https://arxiv.org/abs/2508.14444",
+      "home": "https://huggingface.co/bartowski/nvidia_NVIDIA-Nemotron-Nano-9B-v2-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/Qwen",
+    "huggingface.co/ai21labs",
+    "huggingface.co/ibm-granite",
+    "huggingface.co/tiiuae",
+    "huggingface.co/RWKV",
+    "github.com/ggml-org/llama.cpp",
+    "r/LocalLLaMA",
+    "arxiv: long-context hybrid and linear-attention papers"
+   ],
+   "gap": "No independent, practitioner-run test that shows how accurately any of these models actually reads 500K+ tokens at 16 GB; most evidence is vendor claims and individual anecdotes. The 1M-context 9B finetunes are mostly distilled from closed-model traces with disputed gains, and the biggest hybrids (Jamba2-Mini 52B, Nemotron 3 Nano class) do not fit 16 GB."
+  },
+  {
+   "name": "Medical LLMs",
+   "does": "Language and vision-language models tuned on clinical and biomedical text to answer medical questions, summarise notes, read images such as X-rays and extract clinical entities.",
+   "uses": [
+    "Drafting and summarising clinical notes (not diagnosis)",
+    "Medical education Q and A",
+    "Radiology report drafting from images",
+    "Local clinical NER and de-identification"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Google's MedGemma line (4B 1.5 with images, 27B text) is the reference open family but ships under Google's Health AI Developer Foundations terms and is gated. Everything else is Apache or MIT: Intelligent Internet's II-Medical-8B, FreedomIntelligence's HuatuoGPT-3 (an RL-only recipe), Alibaba's Lingshu vision models, and Tether AI's new MedPsy 1.7B and 4B built for phones. Older Llama-3 era specialists (OpenBioLLM, Med42) and BioMistral are now mostly historical. OpenMed is building a local-first clinical NLP toolkit around entity extraction and HIPAA-style de-identification, and has even shown training-free weight edits. Every card says not for clinical use; image-modality bugs (for example CT scans coming out as chest X-ray reports) show these models are brittle outside their training formats.",
+   "entries": [
+    {
+     "name": "MedGemma 1.5 4B (it)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "4B (multimodal)",
+     "footprint_gb": 3.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Health AI Developer Foundations terms (gated, not Apache)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Gemma-based 4B vision-language medical model for radiology, dermatology, pathology, ophthalmology images and clinical text, now with improved document and 3D-style imaging support; replaces MedGemma 4B v1 (2025-05). A 2.5 GB Q4_K_M GGUF plus a 0.85 GB vision projector exists via Unsloth.",
+     "good_at": "Reading common 2D medical images and clinical reasoning prompts at a phone-sized footprint.",
+     "weak_at": "Not validated for multi-turn use and sensitive to prompt format; users hit CT-versus-X-ray template problems; it is not a medical device.",
+     "people_say": "Issue reports say CT slices fall back to a chest X-ray report template when fed through a generic pipeline instead of the official windowing notebook, and a startup founder found Gemini better than MedGemma for knee X-rays. Google maintainers answered both with reproduction requests.",
+     "links": {
+      "hf": "https://huggingface.co/google/medgemma-1.5-4b-it",
+      "repo": "https://github.com/google-health/medgemma",
+      "paper": "https://arxiv.org/abs/2604.05081",
+      "home": "https://huggingface.co/unsloth/medgemma-1.5-4b-it-GGUF"
+     },
+     "community_links": [
+      "https://github.com/google-health/medgemma/issues/76",
+      "https://github.com/google-health/medgemma/issues/73"
+     ]
+    },
+    {
+     "name": "MedGemma 27B text-it (v1)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 14.8,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Health AI Developer Foundations terms (gated)",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Text-only 27B medical Gemma 3 model. The IQ4_XS GGUF is 14.8 GB and Q3_K_M 13.4 GB (Q4_K_M is 16.5 GB, over the limit), so it only just fits.",
+     "good_at": "The strongest MedGemma text model that still has a 16 GB quant.",
+     "weak_at": "Barely fits and leaves almost no room for context; newer small models claim to match it.",
+     "people_say": "Mostly used as the yardstick small models are compared against (for example Tether's MedPsy card); Unsloth GGUF threads are about template and runtime bugs.",
+     "links": {
+      "hf": "https://huggingface.co/google/medgemma-27b-text-it",
+      "home": "https://huggingface.co/unsloth/medgemma-27b-text-it-GGUF",
+      "paper": "https://arxiv.org/abs/2507.05201"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MedPsy-4B and MedPsy-1.7B",
+     "org": "Tether AI Research (QVAC)",
+     "kind": "neural-model",
+     "params": "4B / 1.7B",
+     "footprint_gb": 2.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Text-only medical models post-trained from Qwen3-4B-Thinking-2507 (and a 1.7B sibling) with supervised then reinforcement learning, built for on-device use through Tether's QVAC SDK; there are official GGUFs.",
+     "good_at": "Claims better medical answers than much larger models while using fewer reasoning tokens, aimed at private on-device use.",
+     "weak_at": "Brand new (NeurIPS 2026 paper); vendor claims only, no independent checks found.",
+     "people_say": "No community threads yet; released early November 2026 and still unexamined.",
+     "links": {
+      "hf": "https://huggingface.co/qvac/MedPsy-4B",
+      "repo": "https://github.com/tether-ai-research/qvac-medpsy",
+      "paper": "https://arxiv.org/abs/2611.02011"
+     },
+     "community_links": []
+    },
+    {
+     "name": "II-Medical-8B",
+     "org": "Intelligent Internet",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Qwen3-8B fine-tuned on reasoning data for medical question answering, then optimised with DAPO reinforcement learning; successor to II-Medical-7B-Preview.",
+     "good_at": "Medical reasoning answers with open weights and many community GGUFs.",
+     "weak_at": "Aimed at question answering, not documents or images; reasoning output is long.",
+     "people_say": "The card has only an explainer-video and a README thread; its practical reputation is through the many third-party quants.",
+     "links": {
+      "hf": "https://huggingface.co/Intelligent-Internet/II-Medical-8B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HuatuoGPT-3 (8B / 9B / 7B-Pangu)",
+     "org": "FreedomIntelligence (CUHK Shenzhen)",
+     "kind": "neural-model",
+     "params": "8B (also 9B vision, 7B Pangu, 32B)",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Medical LLM trained from a base model with an RL-only recipe ('SeedRL') in one stage; thinking is on by default and it outputs a think block before the answer. English and Chinese.",
+     "good_at": "Bilingual medical reasoning; a 9B vision variant exists.",
+     "weak_at": "Thinking-by-default makes answers long; little community feedback yet.",
+     "people_say": "The GitHub repo has a single housekeeping issue; no real user reports found.",
+     "links": {
+      "hf": "https://huggingface.co/FreedomIntelligence/HuatuoGPT-3-8B",
+      "repo": "https://github.com/FreedomIntelligence/HuatuoGPT-3"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Lingshu-7B (and 32B)",
+     "org": "Alibaba DAMO Academy",
+     "kind": "neural-model",
+     "params": "7B (multimodal)",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Qwen2.5-VL based medical multimodal model for medical VQA and radiology report generation across a dozen imaging modalities, with an open MedEvalKit evaluation toolkit and an MCP tool server.",
+     "good_at": "Open-licence medical image Q and A and report drafting on a single consumer GPU.",
+     "weak_at": "Runtime friction: a Qwen2.5-VL attribute error with newer Transformers appears in the issues; training details for 3D images are asked about.",
+     "people_say": "Hub threads are mostly environment errors (is_causal attribute error, version pinning) and requests for the evaluation scripts.",
+     "links": {
+      "hf": "https://huggingface.co/lingshu-medical-mllm/Lingshu-7B",
+      "paper": "https://arxiv.org/abs/2506.07044",
+      "repo": "https://github.com/alibaba-damo-academy/MedEvalKit"
+     },
+     "community_links": [
+      "https://huggingface.co/lingshu-medical-mllm/Lingshu-7B/discussions/4"
+     ]
+    },
+    {
+     "name": "Llama3-OpenBioLLM-8B",
+     "org": "Saama / aaditya",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Llama 3 community licence",
+     "released": "2024-04",
+     "status": "superseded",
+     "does": "Llama-3-8B biomedical instruct model tuned with DPO and distillation data; a GGUF exists.",
+     "good_at": "Was a widely cited open biomedical baseline in 2024.",
+     "weak_at": "Aged base (Llama 3), no updates since early 2025, Llama-licence restrictions.",
+     "people_say": "No usable threads (card pages restrict API access); now cited mostly as history.",
+     "links": {
+      "hf": "https://huggingface.co/aaditya/Llama3-OpenBioLLM-8B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Llama3-Med42-8B",
+     "org": "M42 Health",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Llama 3 community licence",
+     "released": "2024-08",
+     "status": "superseded",
+     "does": "Clinically aligned Llama-3 8B (and 70B) instruct models; the card states they are not ready for real clinical use.",
+     "good_at": "A 2024 open clinical-chat baseline.",
+     "weak_at": "Aged; superseded by Qwen3-based medical models.",
+     "people_say": "Not discussed in 2026 threads read.",
+     "links": {
+      "hf": "https://huggingface.co/m42-health/Llama3-Med42-8B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BioMistral-7B",
+     "org": "BioMistral (Avignon / Nantes)",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 4.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "Mistral-7B further pre-trained on PubMed Central text with several merged variants and a GGUF; evaluated in nine European languages.",
+     "good_at": "Multilingual biomedical text understanding at 7B.",
+     "weak_at": "Old base and no instruct polish, no updates.",
+     "people_say": "Threads are housekeeping plus a question about memory needs and long sequences; nothing recent.",
+     "links": {
+      "hf": "https://huggingface.co/BioMistral/BioMistral-7B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenMed Qwen3 WSP-Clinical (0.6B and 1.7B)",
+     "org": "OpenMed",
+     "kind": "neural-model",
+     "params": "0.6B / 1.7B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Qwen3 models whose weights were edited by hand (three attention-head output projections in the 1.7B) with no training, so that medical exam multiple-choice questions come back in the requested answer format, following the MIT CSAIL 'weight-space programming' idea.",
+     "good_at": "A curiosity that shows format-following can be fixed by weight edits, at tiny size.",
+     "weak_at": "Edits fix answer formatting, not medical knowledge; it is a research artefact.",
+     "people_say": "No threads yet; the card itself reports the gain with a confidence interval over the unedited model.",
+     "links": {
+      "hf": "https://huggingface.co/OpenMed/Qwen3-1.7B-WSP-Clinical"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenMed SDK",
+     "org": "OpenMed (Maziyar Panahi)",
+     "kind": "library",
+     "params": "n/a (hosts 2,200+ models)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Local-first healthcare NLP toolkit for clinical named-entity extraction and HIPAA-style PII de-identification on your own hardware, wrapping the OpenMed model collection.",
+     "good_at": "Keeping patient text on-premises while extracting entities and masking identifiers.",
+     "weak_at": "Entity extraction and de-identification are not the same as generating clinical text; recall limits matter for privacy.",
+     "people_say": "A GitHub bug report says an OpenMed clinical NER model tags words such as 'PP' and 'sugar' as chemical entities in clinical text.",
+     "links": {
+      "repo": "https://github.com/maziyarpanahi/openmed",
+      "hf": "https://huggingface.co/OpenMed"
+     },
+     "community_links": [
+      "https://github.com/maziyarpanahi/openmed/issues/1856"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SushiOrbit tinyaya-global-medical",
+     "org": "SushiOrbit (community)",
+     "kind": "neural-model",
+     "params": "about 3B (Tiny Aya fine-tune)",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Community medical fine-tune of Cohere Tiny Aya Global, published as LoRA, FP16 and a Q3_K_M GGUF for phone-class hardware.",
+     "good_at": "Multilingual medical Q&A at a tiny footprint.",
+     "weak_at": "Non-commercial licence inherited from Tiny Aya; no clinical validation; one-person project.",
+     "people_say": "Just published (Nov 2026), a handful of likes; no discussion yet.",
+     "links": {
+      "hf": "https://huggingface.co/SushiOrbit/tinyaya-global-medical-fp16"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/google (MedGemma, TxGemma)",
+    "huggingface.co/OpenMed",
+    "huggingface.co/qvac",
+    "huggingface.co/FreedomIntelligence",
+    "huggingface.co/lingshu-medical-mllm",
+    "github.com/google-health/medgemma",
+    "r/LocalLLaMA",
+    "r/MedicalAI",
+    "arxiv: MedGemma and MedPsy reports"
+   ],
+   "gap": "Open models that fit 16 GB and are cleared for anything beyond research and drafting do not exist; every card says not a medical device. The strongest new medical models (Baichuan-M2-32B, Sage-Med-Preview 35B-A3B, Fastino healthcare MoEs, HuatuoGPT-3-32B) are over 16 GB even quantised. There is almost no independent, practitioner-run evaluation of these models outside the vendors. Recent Hub uploads are dominated by safety-research \"emergent misalignment\" medical fine-tunes (deliberately bad advice) and toy triage demos; filter by organisation, not by the word \"medical\". OpenMed-Medical-27B-Preview (Apache-2.0, GGUF 2026-11) and Inkling2-Mini-MedicalTrialReasoning (26B, 8-bit) are borderline or over 16 GB."
+  },
+  {
+   "name": "Finance LLMs",
+   "does": "Models tuned on financial text and reasoning to analyse filings, answer finance questions, classify sentiment, and in some cases forecast market series.",
+   "uses": [
+    "Reading and Q and A over filings and statements",
+    "Financial sentiment tagging",
+    "Compliance-style checks",
+    "Candlestick or macro forecasting experiments"
+   ],
+   "maturity": "early",
+   "state_of_play": "The reasoning-tuned 7B to 8B models from China (Fin-R1, DianJin-R1, Fino1) are the open centre of gravity, all trained with SFT then RL on verifiable financial problems. FinBERT from 2019 is still the most downloaded finance model on the Hub by far, which shows how much real work is plain sentiment classification. New 2026 pieces are time-series foundation models for markets (Kronos, EXAONE Forecast for Finance) and small community fine-tunes on Gemma 4. Licensing is murky: Fin-R1's Hub card has no licence field although its badge says Apache-2.0, FinBERT is non-commercial, and Fino1 is gated research-only. Larger finance MoE fine-tunes (Fastino Nemotron, Qwen3.8-27B finance) do not fit 16 GB.",
+   "entries": [
+    {
+     "name": "Fin-R1",
+     "org": "SUFE-AIFLM-Lab (Shanghai University of Finance and Economics) with FinStep.AI",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0 per badge; Hub licence field was blank (a thread asks for one)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Qwen2.5-7B-Instruct trained with SFT then RL on verifiable financial reasoning data (finance code, calculation, compliance, risk control, ESG); outputs a reasoning chain.",
+     "good_at": "Finance calculation and compliance-style reasoning at 7B, Chinese and English.",
+     "weak_at": "Chinese-first documentation; vendor-reported results only; no update since March 2025.",
+     "people_say": "GitHub issues are mostly deployment questions: hardware needs, a vLLM import error and a local deployment that could not read markdown files. A Hub thread asks for a licence to be added.",
+     "links": {
+      "hf": "https://huggingface.co/SUFE-AIFLM-Lab/Fin-R1",
+      "repo": "https://github.com/SUFE-AIFLM-Lab/Fin-R1",
+      "paper": "https://arxiv.org/abs/2503.16252"
+     },
+     "community_links": [
+      "https://huggingface.co/SUFE-AIFLM-Lab/Fin-R1/discussions/6",
+      "https://github.com/SUFE-AIFLM-Lab/Fin-R1/issues/8"
+     ]
+    },
+    {
+     "name": "DianJin-R1-7B",
+     "org": "Alibaba Cloud (Qwen DianJin)",
+     "kind": "neural-model",
+     "params": "7B (also 32B)",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Qwen2.5-7B-Instruct fine-tuned on reasoning-augmented financial data (CFLUE, FinQA, a Chinese compliance corpus) and then GRPO with structure and accuracy rewards; a 32B sibling exists.",
+     "good_at": "Chinese compliance checks and finance QA at 7B under a permissive licence.",
+     "weak_at": "Chinese-centric data; the repo's open issues ask for more released data.",
+     "people_say": "Issues on the Qwen DianJin repo ask for the training sets (such as Fin-PRM) and for FinGuard-Bench; the project is still actively pushed (Nov 2026).",
+     "links": {
+      "hf": "https://huggingface.co/DianJin/DianJin-R1-7B",
+      "repo": "https://github.com/aliyun/qwen-dianjin"
+     },
+     "community_links": [
+      "https://github.com/aliyun/qwen-dianjin/issues/25"
+     ]
+    },
+    {
+     "name": "Fino1-8B",
+     "org": "TheFinAI (Fin-AI)",
+     "kind": "neural-model",
+     "params": "8B (also 14B 'Fin-o1')",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Llama 3.1 community licence; gated, research use only",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Llama-3.1-8B fine-tuned on financial reasoning paths (FinQA-derived) from the Fino1 study of 16 LLMs on complex financial tasks.",
+     "good_at": "Financial table and numeric reasoning research.",
+     "weak_at": "Gated, 'must not be used for personalised investment advice or automated decisions without human oversight' per the card.",
+     "people_say": "No practitioner threads read; GGUFs exist from third parties but access is gated.",
+     "links": {
+      "hf": "https://huggingface.co/mradermacher/Fino1-8B-GGUF",
+      "paper": "https://arxiv.org/abs/2502.08127"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FinGPT",
+     "org": "AI4Finance Foundation",
+     "kind": "library",
+     "params": "LoRA adapters on 7B to 8B bases",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Open-source financial LLM project: LoRA adapters for Llama 2, ChatGLM2 and Llama 3 for sentiment, forecasting (Dow 30), and multitask finance, plus training scripts.",
+     "good_at": "Cheap domain adaptation recipes and a widely recognised brand.",
+     "weak_at": "Adapters are on aged bases; quality varies by task; some downstream GGUFs are unofficial.",
+     "people_say": "Practitioners note that FinGPT embeddings can feed downstream prediction tasks, which closed APIs do not expose. Others call it a cheap open route to fine-tuning, and one user reports a data download that ran for a day with no output.",
+     "links": {
+      "repo": "https://github.com/AI4Finance-Foundation/FinGPT",
+      "hf": "https://huggingface.co/FinGPT"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39810134",
+      "https://news.ycombinator.com/item?id=39810036",
+      "https://github.com/AI4Finance-Foundation/FinGPT/issues/70"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FinBERT (ProsusAI)",
+     "org": "Prosus AI",
+     "kind": "neural-model",
+     "params": "110M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "browser",
+      "phone"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2019",
+     "status": "maintained",
+     "does": "BERT-base further trained on financial text and fine-tuned on Financial PhraseBank to label sentences positive, negative or neutral.",
+     "good_at": "Fast financial sentiment tagging on CPU; far more downloaded than any finance LLM.",
+     "weak_at": "Sentiment only, English only, short texts; non-commercial licence.",
+     "people_say": "Used as a sentiment step in market-news pipelines, such as a dashboard that merges headlines with price data. Converting a fine-tuned copy to TensorFlow Lite kept the size about the same and quantized outputs drifted, and a user hit a load error in the setup notebook.",
+     "links": {
+      "hf": "https://huggingface.co/ProsusAI/finbert",
+      "repo": "https://github.com/ProsusAI/finBERT",
+      "paper": "https://arxiv.org/abs/1908.10063"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47196059",
+      "https://news.ycombinator.com/item?id=44151487",
+      "https://github.com/ProsusAI/finBERT/issues/14"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Kronos (mini / small / base)",
+     "org": "NeoQuasar (Tsinghua-linked researchers)",
+     "kind": "neural-model",
+     "params": "mini, small, base (see card)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-08",
+     "status": "active",
+     "does": "A foundation model for the 'language' of candlesticks: a tokenizer turns OHLCV bars into hierarchical tokens and a decoder-only transformer pre-trained on 12 billion K-line records from 45 exchanges forecasts them zero-shot.",
+     "good_at": "Candlestick forecasting experiments and as a base to fine-tune on a market of your own.",
+     "weak_at": "Not a language model; markets are noisy and results are research-grade.",
+     "people_say": "Very widely downloaded; the discussions show users asking how to fine-tune, how to classify with it, and an arena for agents built on it.",
+     "links": {
+      "hf": "https://huggingface.co/NeoQuasar/Kronos-base",
+      "paper": "https://arxiv.org/abs/2508.02739",
+      "repo": "https://github.com/shiyu-coder/Kronos"
+     },
+     "community_links": [
+      "https://huggingface.co/NeoQuasar/Kronos-base/discussions/3"
+     ]
+    },
+    {
+     "name": "EXAONE Forecast for Finance 1.0",
+     "org": "LG AI Research",
+     "kind": "neural-model",
+     "params": "see card",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "EXAONE licence (custom; code under a different licence)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A time-series foundation model for finance that replaces attention with a causal 1D convolution for time mixing and a pooling MLP for variate mixing, so cost grows linearly with length and number of series; pretrained on a synthetic financial corpus with heavy tails and regime shifts.",
+     "good_at": "Zero-shot forecasting of many series at once with low compute.",
+     "weak_at": "Custom non-Apache licence; brand new.",
+     "people_say": "Too recent for community threads; the card positions it against Chronos, Moirai, TimesFM and TiRex.",
+     "links": {
+      "hf": "https://huggingface.co/LG-AI-Research/EXAONE-Forecast-for-Finance-1.0",
+      "repo": "https://github.com/LGAI-Research/EXAONE-Forecast",
+      "paper": "https://arxiv.org/abs/2609.04239"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FinanceGemma-E4B",
+     "org": "naazimsnh02 (community)",
+     "kind": "neural-model",
+     "params": "about 4B effective",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Gemma 4 E4B fine-tuned on Finance-Instruct-500k and Sujet-Finance-Instruct-177k, aimed at finance Q and A and sentiment/text classification.",
+     "good_at": "A very small finance assistant that runs on a phone or laptop.",
+     "weak_at": "One-person fine-tune; no independent evaluation.",
+     "people_say": "GGUFs exist (mradermacher) with small download counts; nothing substantive found.",
+     "links": {
+      "hf": "https://huggingface.co/mradermacher/FinanceGemma-E4B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AdaptLLM finance-LLM / finance-chat",
+     "org": "AdaptLLM (Microsoft Research / Peking University)",
+     "kind": "neural-model",
+     "params": "7B (13B also)",
+     "footprint_gb": 4.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "not stated on the card (LLaMA-1 derived)",
+     "released": "2023",
+     "status": "superseded",
+     "does": "LLaMA-1-7B continued-pretrained with the 'reading comprehension' transformation of domain corpora, a method that restores prompting ability after domain pretraining; finance-chat adds instruction tuning.",
+     "good_at": "Historically a clean demonstration that a 7B can compete with BloombergGPT-scale models on finance tasks.",
+     "weak_at": "LLaMA-1 base, 2k-token context, no updates.",
+     "people_say": "Cited as a method paper (ICLR 2024); not discussed in current local-LLM threads.",
+     "links": {
+      "hf": "https://huggingface.co/AdaptLLM/finance-LLM",
+      "paper": "https://huggingface.co/papers/2309.09530"
+     },
+     "community_links": []
+    },
+    {
+     "name": "QuantLib",
+     "org": "QuantLib community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "QuantLib licence (BSD-style; GitHub lists 'other')",
+     "released": "2000",
+     "status": "active",
+     "does": "The classic C++ library (with Python bindings) for pricing options, bonds and curves; the deterministic tool an LLM should call instead of doing arithmetic itself.",
+     "good_at": "Exact, auditable derivative and fixed-income calculations.",
+     "weak_at": "Steep learning curve; not an ML model.",
+     "people_say": "Users say the SWIG Python bindings for QuantLib are quite good, and QuantLib is listed among ready-made finance libraries for numerical work.",
+     "links": {
+      "repo": "https://github.com/lballabio/QuantLib",
+      "home": "https://www.quantlib.org"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=7682397",
+      "https://news.ycombinator.com/item?id=7870700"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenBB",
+     "org": "OpenBB",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "see repo LICENSE (GitHub lists 'other')",
+     "released": "2021",
+     "status": "active",
+     "does": "Open data platform for analysts, quants and AI agents: one interface to market, macro and filings data that a local model can query as tools.",
+     "good_at": "Feeding a local finance LLM real data instead of memory.",
+     "weak_at": "Data platform, not a model; check the licence before commercial use.",
+     "people_say": "Users describe OpenBB as an open-source alternative to the Bloomberg Terminal. One post says it has shut down and open-sourced its codebase, and a developer's static scan flagged its blocking requests calls in the main thread.",
+     "links": {
+      "repo": "https://github.com/openbq-org/OpenBB"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46663549",
+      "https://news.ycombinator.com/item?id=49874684",
+      "https://news.ycombinator.com/item?id=46682717"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OVHaiLLM Qwen-Open-Finance-R-8B and Llama-Open-Finance-8B",
+     "org": "OVHcloud",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (Qwen version, gated download); Llama 3.1 licence (Llama version)",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "European finance-domain fine-tunes (English, French, German) of Qwen3-8B and Llama-3.1-8B from a cloud provider, built for question answering and financial analysis.",
+     "good_at": "Finance Q&A and explanation in EU languages; permissive licence on the Qwen build.",
+     "weak_at": "Gated download; no independent evaluation; plain Q&A tuning rather than reasoning traces.",
+     "people_say": "Modest likes (17 and 50) and a few thousand downloads; three Hub demo Spaces exist. No forum thread read.",
+     "links": {
+      "hf": "https://huggingface.co/OVHaiLLM/Qwen-Open-Finance-R-8B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "instruction-pretrain finance-Llama3-8B",
+     "org": "Microsoft Research / instruction-pretrain (community)",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Llama 3 licence",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "Llama-3-8B continued-pretrained on finance text with synthetic instruction data (the instruction pre-training method).",
+     "good_at": "Finance vocabulary and short Q&A.",
+     "weak_at": "Old base model; pre-reasoning era; no tool use.",
+     "people_say": "Still downloaded as GGUF by QuantFactory (hundreds per month); superseded by Qwen3-based reasoning models.",
+     "links": {
+      "hf": "https://huggingface.co/instruction-pretrain/finance-Llama3-8B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "WiroAI-Finance-Qwen-1.5B",
+     "org": "WiroAI",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Finance fine-tune of a 1.5B Qwen model, the smallest finance chat model with a permissive licence in the Hub top results.",
+     "good_at": "Runs on a phone or Raspberry-class board; basic finance explanation.",
+     "weak_at": "Little reasoning depth; narrow evidence of quality.",
+     "people_say": "Small following (25 likes, low downloads); no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/WiroAI/WiroAI-Finance-Qwen-1.5B"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/SUFE-AIFLM-Lab",
+    "huggingface.co/DianJin",
+    "huggingface.co/TheFinAI",
+    "huggingface.co/NeoQuasar",
+    "github.com/AI4Finance-Foundation",
+    "github.com/aliyun/qwen-dianjin",
+    "r/LocalLLaMA",
+    "r/algotrading"
+   ],
+   "gap": "No Western open finance LLM under 16 GB with a clean permissive licence and recent training; the good ones are 7B Chinese-lab reasoning models. The newest finance MoE fine-tunes (Fastino Nemotron 3.5 Lightning, about 18.7 GB at IQ4_XS; Qwen3.8-27B-finance) exceed 16 GB. Nothing here replaces a calculator for numbers; pair the model with QuantLib-style tools. Fastino-Nemotron-3.5-Lightning-Finance (31.6B MoE, Apache-2.0, 2026-08) is the newest popular finance model but is too large for 16 GB even quantised, so it is excluded."
+  },
+  {
+   "name": "Chemistry LLMs",
+   "does": "Models that read and write molecular structures (SMILES), explain reactions, plan syntheses and answer chemistry questions, usually next to classical cheminformatics tools.",
+   "uses": [
+    "Reaction outcome and retrosynthesis suggestions",
+    "Naming and structure conversion (IUPAC to SMILES)",
+    "Property-aware molecule proposals (solubility, pKa)",
+    "Literature Q and A"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The best-known open chemistry LLM family is OpenDFM's ChemDFM (v1.5 8B, v2.0 14B, ChemDFM-R reasoning 14B, RetroDFM-R for retrosynthesis), but it is AGPL-3.0 for the chat models. FutureHouse's ether0 is a 24B reasoning model for molecule-generating tasks under Apache-2.0, and Shanghai AI Lab's Intern-S1-mini is a general science model that includes molecular formulas and synthesis planning. Google's TxGemma covers drug-property prediction under its Health AI terms. People still treat LLM chemistry cautiously: ether0 can wrongly flag harmless prompts, and the models are only good on the tasks they were trained for. RDKit, Chemprop and AiZynthFinder remain the reliable backbone and the right tool for validation.",
+   "entries": [
+    {
+     "name": "ChemDFM-v2.0-14B",
+     "org": "OpenDFM (Shanghai Jiao Tong University)",
+     "kind": "neural-model",
+     "params": "14B",
+     "footprint_gb": 9.0,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple",
+      "amd"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Qwen2.5-14B domain-pretrained on web-scale molecules and reactions with functional-group information, then instruction tuned on a more diverse chemistry dataset; non-thinking dialogue model.",
+     "good_at": "General chemistry dialogue and molecule-text tasks.",
+     "weak_at": "AGPL-3.0 can be a blocker for products; task prompts matter (a user asked for the detailed task prompts).",
+     "people_say": "Sparse community: the Hub card has one thread, a request for detailed task prompts.",
+     "links": {
+      "hf": "https://huggingface.co/OpenDFM/ChemDFM-v2.0-14B",
+      "repo": "https://github.com/OpenDFM/ChemDFM"
+     },
+     "community_links": [
+      "https://huggingface.co/OpenDFM/ChemDFM-v2.0-14B/discussions/1"
+     ]
+    },
+    {
+     "name": "ChemDFM-v1.5-8B",
+     "org": "OpenDFM",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "Llama-3-8B based chemistry dialogue model; GGUFs exist.",
+     "good_at": "The smallest practical ChemDFM.",
+     "weak_at": "Older than v2.0; same licence issue; repo issues ask about training data availability.",
+     "people_say": "GitHub issues ask whether the training data is public and report problems with the evaluation code.",
+     "links": {
+      "hf": "https://huggingface.co/OpenDFM/ChemDFM-v1.5-8B",
+      "paper": "https://arxiv.org/abs/2401.14818"
+     },
+     "community_links": [
+      "https://github.com/OpenDFM/ChemDFM/issues/1"
+     ]
+    },
+    {
+     "name": "ChemDFM-R-14B",
+     "org": "OpenDFM",
+     "kind": "neural-model",
+     "params": "14B",
+     "footprint_gb": 9.0,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple",
+      "amd"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "A chemistry reasoning model trained with 'atomised' knowledge (functional group annotations, ChemFG) and mix-sourced distillation so it explains its chemical reasoning step by step.",
+     "good_at": "Interpretable chemistry reasoning; the ChemFG-Tool (Apache-2.0) finds functional groups to check its claims.",
+     "weak_at": "Long reasoning outputs; AGPL.",
+     "people_say": "GGUF quants exist (mradermacher) with modest downloads; no discussion read.",
+     "links": {
+      "hf": "https://huggingface.co/OpenDFM/ChemDFM-R-14B",
+      "paper": "https://arxiv.org/abs/2507.21990",
+      "repo": "https://github.com/OpenDFM/ChemFG-Tool"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RetroDFM-R-8B",
+     "org": "OpenDFM",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Qwen3-8B reasoning model for retrosynthesis trained by continual pretraining, distilled chain-of-thought SFT and reinforcement learning, with a human-readable reasoning trace; can reconstruct multi-step routes.",
+     "good_at": "Explaining why a retrosynthesis step is plausible.",
+     "weak_at": "Single-purpose; needs RDKit-style checks on the SMILES it outputs.",
+     "people_say": "Too new for threads; the authors report double-blind chemist assessments in the card.",
+     "links": {
+      "hf": "https://huggingface.co/OpenDFM/RetroDFM-R-8B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ether0",
+     "org": "FutureHouse",
+     "kind": "neural-model",
+     "params": "24B",
+     "footprint_gb": 14.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Mistral-Small-24B reasoning model trained with RL to answer English questions and output molecules as SMILES: IUPAC to SMILES, formula to SMILES, solubility, pKa, scent, receptor binding, ADME, toxicity, one-step retrosynthesis, reaction outcomes and more.",
+     "good_at": "Proposing or editing molecules to hit a property, with an open benchmark.",
+     "weak_at": "Not a chat model; out-of-task prompts fail (it cannot answer 'what is the pKa of X'); 24B only just fits 16 GB at Q4 (estimate).",
+     "people_say": "Users reported it wrongly called curcumin and phytic acid chemical weapons on off-task prompts; FutureHouse said safety post-training sometimes causes false positives and that on-task prompts work.",
+     "links": {
+      "hf": "https://huggingface.co/futurehouse/ether0",
+      "paper": "https://arxiv.org/abs/2506.17238"
+     },
+     "community_links": [
+      "https://huggingface.co/futurehouse/ether0/discussions/1",
+      "https://huggingface.co/futurehouse/ether0/discussions/2"
+     ]
+    },
+    {
+     "name": "Intern-S1-mini",
+     "org": "Shanghai AI Laboratory (InternLM)",
+     "kind": "neural-model",
+     "params": "8B + 0.3B vision encoder",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Lightweight scientific multimodal reasoning model (Qwen3-8B plus InternViT) further pretrained on 5T tokens, over half of them scientific, with a dynamic tokenizer for molecular formulas and protein sequences; a GGUF exists.",
+     "good_at": "Reading chemical structures, protein sequences and synthesis planning in one general model.",
+     "weak_at": "Generalist rather than a chemistry specialist; newer Sage-S2.1 science models from the same lab are being rolled out.",
+     "people_say": "No real threads read; used as the compact entry point to the Intern-S family.",
+     "links": {
+      "hf": "https://huggingface.co/internlm/Intern-S1-mini",
+      "paper": "https://arxiv.org/abs/2508.15763"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TxGemma (2B / 9B predict and chat)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "2B / 9B (27B also)",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Health AI Developer Foundations terms (gated)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Gemma 2 fine-tunes for therapeutics: predict properties such as toxicity and binding from molecules, with 'chat' variants that explain.",
+     "good_at": "Drug-discovery style property prediction from SMILES at 2B or 9B.",
+     "weak_at": "Gated and not Apache; assumes the structured prompt formats it was tuned on.",
+     "people_say": "Hub card pages are gated so discussions could not be read; it is used mainly via Google's notebooks.",
+     "links": {
+      "hf": "https://huggingface.co/google/txgemma-9b-chat"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "ChemLLM-7B-Chat-1.5",
+     "org": "Shanghai AI Laboratory (AI4Chem)",
+     "kind": "neural-model",
+     "params": "7B (20B also)",
+     "footprint_gb": 4.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "InternLM2-based chemistry chat model billed as the first open chemistry LLM; 1.5 SFT and DPO versions followed.",
+     "good_at": "A 2024 baseline for chemistry chat.",
+     "weak_at": "Aged base, little activity; the card itself tells users to use the 1.5 versions.",
+     "people_say": "Not discussed in 2026 threads read; the lab now ships Intern-S1 and Sage science models instead. (Link corrected in review: the first pass pointed at the 1.0 card; the 1.5 DPO card lists licence \"other\".)",
+     "links": {
+      "hf": "https://huggingface.co/AI4Chem/ChemLLM-7B-Chat-1_5-DPO",
+      "paper": "https://arxiv.org/abs/2402.06852"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LlaSMol-Mistral-7B",
+     "org": "OSU NLP Group",
+     "kind": "neural-model",
+     "params": "7B (LoRA adapter)",
+     "footprint_gb": 4.7,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "LoRA adapters (on Mistral, Llama 2, CodeLlama, Galactica) trained on the SMolInstruct dataset for small-molecule tasks such as name conversion, property prediction and reaction prediction.",
+     "good_at": "A reproducible baseline and dataset for chemistry instruction tuning.",
+     "weak_at": "Adapter only; dated; superseded by newer reasoning models.",
+     "people_say": "No threads; its dataset (SMolInstruct) is the lasting contribution.",
+     "links": {
+      "hf": "https://huggingface.co/osunlp/LlaSMol-Mistral-7B",
+      "repo": "https://github.com/OSU-NLP-Group/LLM4Chem",
+      "paper": "https://arxiv.org/abs/2402.09391"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RDKit",
+     "org": "RDKit community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2006",
+     "status": "active",
+     "does": "The standard open cheminformatics toolkit: parse and validate SMILES, compute descriptors, fingerprints, substructure search, 2D and 3D handling.",
+     "good_at": "Checking whether an LLM's molecule is even valid and computing properties exactly.",
+     "weak_at": "Not generative; learning curve.",
+     "people_say": "Practitioners call RDKit the standard open cheminformatics toolkit, and a pharma-industry contributor notes that its GPL licence has not stopped companies from using it. Concerns raised at a user group are long-term funding and leadership succession, and at least one project lists it in its stack for molecule search.",
+     "links": {
+      "repo": "https://github.com/rdkit/rdkit",
+      "home": "https://www.rdkit.org"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=8623741",
+      "https://news.ycombinator.com/item?id=50358901",
+      "https://news.ycombinator.com/item?id=47593403"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Chemprop",
+     "org": "Chemprop community (MIT / Broad)",
+     "kind": "neural-model",
+     "params": "small message-passing networks",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "see repo LICENSE (GitHub lists 'other')",
+     "released": "2019",
+     "status": "active",
+     "does": "Directed message-passing neural networks that learn molecular properties from graphs; trains in minutes on small datasets.",
+     "good_at": "Property prediction from your own assay data, where a general LLM is poor.",
+     "weak_at": "Needs training data per property; no language interface.",
+     "people_say": "Its released code is praised as unusually high quality for academic work. It was used to train an antibiotic-discovery model, and one reviewer dismissed the model as meh in that context.",
+     "links": {
+      "repo": "https://github.com/chemprop/chemprop"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=22381683",
+      "https://news.ycombinator.com/item?id=22380747",
+      "https://news.ycombinator.com/item?id=37910495"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AiZynthFinder",
+     "org": "AstraZeneca (MolecularAI)",
+     "kind": "library",
+     "params": "small policy networks plus Monte Carlo tree search",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Retrosynthetic planning tool: a neural network proposes reaction templates and tree search assembles routes from purchasable starting materials.",
+     "good_at": "Multi-step route search with explicit stock checks, which LLMs cannot do.",
+     "weak_at": "Needs template policy files; last pushed April 2026.",
+     "people_say": "Users mostly file bug reports and setup questions: Monte Carlo tree search returning near-identical routes for different first-step templates, unclear template application for selective templates, a Jupyter interface error, and a missing Keras policy model file. A Google Colab notebook was contributed so people can try it without a local setup.",
+     "links": {
+      "repo": "https://github.com/MolecularAI/aizynthfinder"
+     },
+     "community_links": [
+      "https://github.com/MolecularAI/aizynthfinder/issues/110",
+      "https://github.com/MolecularAI/aizynthfinder/issues/42",
+      "https://github.com/MolecularAI/aizynthfinder/issues/128",
+      "https://github.com/MolecularAI/aizynthfinder/issues/12",
+      "https://github.com/MolecularAI/aizynthfinder/pull/16"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ChemBERTa (77M and 10M, MLM and MTR)",
+     "org": "DeepChem / seyonec",
+     "kind": "neural-model",
+     "params": "10M to 77M",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "browser"
+     ],
+     "licence": "not stated on cards (check each repo)",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "RoBERTa-style encoders pretrained on SMILES strings from ZINC/PubChem; used to embed molecules for property prediction.",
+     "good_at": "Cheap molecular embeddings and fine-tuning for property classification on a laptop CPU.",
+     "weak_at": "Encoder only, cannot chat; fixed 2022 recipe; newer graph models often preferred.",
+     "people_say": "The comments are brief. One author of a newer generative model groups ChemBERTa with earlier models like MolGPT that they say can produce invalid or nonexistent structures. Another team reports using ChemBERTa, alongside ProtBERT, as a pretrained encoder for ligand sequences in a protein-ligand binding affinity predictor, citing lower training compute.",
+     "links": {
+      "hf": "https://huggingface.co/DeepChem/ChemBERTa-77M-MTR",
+      "home": "https://huggingface.co/seyonec/ChemBERTa-zinc-base-v1"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45957679",
+      "https://news.ycombinator.com/item?id=39326176"
+     ],
+     "voices_by": "claude-sonnet-5-5/f6441a07",
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "ChemGPT (4.7M and 1.2B)",
+     "org": "Frey et al. (Neural Scaling of Deep Chemical Models)",
+     "kind": "neural-model",
+     "params": "4.7M to 1.2B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "not stated on cards",
+     "released": "2022-05",
+     "status": "stale",
+     "does": "GPT-Neo style generative models over SELFIES strings that produce new molecules; released as a scaling study.",
+     "good_at": "Unconditional molecule generation and as a baseline.",
+     "weak_at": "No instruction following, no property control; stale since 2022.",
+     "people_say": "Low downloads (hundreds); a research artifact more than a tool.",
+     "links": {
+      "hf": "https://huggingface.co/ncfrey/ChemGPT-1.2B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GT4SD multitask-text-and-chemistry-t5-base-augm",
+     "org": "IBM / GT4SD",
+     "kind": "neural-model",
+     "params": "about 220M (T5-base)",
+     "footprint_gb": 0.9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-05",
+     "status": "stale",
+     "does": "T5 model that translates between text and molecules and does forward/retro reaction tasks, part of the Generative Toolkit for Scientific Discovery.",
+     "good_at": "Text-to-molecule and molecule captioning on CPU.",
+     "weak_at": "Narrow tasks; older checkpoint.",
+     "people_say": "About 2K downloads; used mainly via the GT4SD library.",
+     "links": {
+      "hf": "https://huggingface.co/GT4SD/multitask-text-and-chemistry-t5-base-augm"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Chem-R-8B",
+     "org": "weidawang (community)",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 tag on card but gated and built on Llama-3.1-8B-Instruct (Llama licence also applies)",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "Reasoning-style chemistry fine-tune of Llama-3.1-8B-Instruct accompanying a 2025 paper.",
+     "good_at": "Chemistry reasoning and reaction questions.",
+     "weak_at": "Gated; tiny following; licence is ambiguous because of the Llama base.",
+     "people_say": "About 11 likes and 500 downloads, no discussion.",
+     "links": {
+      "hf": "https://huggingface.co/weidawang/Chem-R-8B"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/OpenDFM",
+    "huggingface.co/futurehouse",
+    "huggingface.co/internlm",
+    "huggingface.co/google (TxGemma)",
+    "github.com/rdkit/rdkit",
+    "github.com/chemprop/chemprop",
+    "r/chemistry",
+    "r/comp_chem",
+    "r/LocalLLaMA"
+   ],
+   "gap": "There is no permissively licensed small chemistry chat model with an active community: ChemDFM chat models are AGPL, TxGemma is gated, and ether0 only handles its trained tasks. LLM answers must be validated with RDKit; independent evaluations of these models are scarce, and the larger Sage-S2.1 science models were not verified to fit 16 GB."
+  },
+  {
+   "name": "Legal LLMs",
+   "does": "Language models tuned for legal text to classify court documents, summarise and draft with legal vocabulary, or answer questions about statutes and cases.",
+   "uses": [
+    "Classifying court opinions and filings",
+    "Contract and clause review drafts",
+    "Jurisdiction-specific legal Q and A",
+    "Citation extraction and legal search (with classical tools)"
+   ],
+   "maturity": "unsolved",
+   "state_of_play": "The generative legal LLM landscape stalled after 2024. Equall's SaulLM-7B (MIT) and the larger SaulLM-54B and 141B are still the best-known, but the big ones do not fit 16 GB and the 7B uses a February 2023 knowledge cutoff, per its authors. The 2026 activity is jurisdiction-specific: Chinese LegalOne-8B (MIT) and LegalEvolver for criminal judgment prediction, a Spanish legal and administrative ALIA 7B, and many one-person fine-tunes for India, Turkey, Pakistan, Indonesia and Vietnam. For classification, Lawma 8B shows a small fine-tuned model beating general chat models on court-document tasks, and encoders like Legal-BERT remain more downloaded than any legal LLM. Recent academic work (an AACL 2026 short paper on legal natural language inference) finds general open models such as Gemma 4 26B and Qwen3.6 35B usable zero-shot, but still behind a supervised baseline on accuracy, and those sizes are beyond 16 GB.",
+   "entries": [
+    {
+     "name": "SaulLM-7B-Instruct",
+     "org": "Equall (MICS, CentraleSupelec)",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 4.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2024-03",
+     "status": "stale",
+     "does": "Mistral-7B continued-pretrained on a large English legal corpus and instruction-tuned for legal tasks; the SaulLM-54B and 141B siblings are Mixtral-based and too large.",
+     "good_at": "Legal vocabulary and drafting in English under a permissive licence.",
+     "weak_at": "Knowledge cutoff February 2023 per the authors; chat-template questions; one user finds it just lists articles for GDPR analysis; no update since 2024.",
+     "people_say": "A user trying GDPR violation analysis says it mostly returned the whole list of possibly violated articles and asked how it compares with newer reasoning models. Other threads concern quantisation, prompt format and the training cutoff.",
+     "links": {
+      "hf": "https://huggingface.co/Equall/Saul-7B-Instruct-v1",
+      "paper": "https://arxiv.org/abs/2403.03883"
+     },
+     "community_links": [
+      "https://huggingface.co/Equall/Saul-7B-Instruct-v1/discussions/10",
+      "https://huggingface.co/Equall/Saul-7B-Instruct-v1/discussions/8"
+     ]
+    },
+    {
+     "name": "Lawma 8B (also 360M and 135M)",
+     "org": "Social Foundations (Max Planck / Princeton)",
+     "kind": "neural-model",
+     "params": "8B (small 360M and 135M variants)",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2024-07",
+     "status": "stale",
+     "does": "Llama-3-8B-Instruct fine-tuned on 260 legal classification tasks from Supreme Court and Courts of Appeals databases (over 2B tokens), plus tiny variants.",
+     "good_at": "Labelling court documents against fixed schemas; the authors found it clearly ahead of prompting general chat models and of SaulLM-7B on those tasks.",
+     "weak_at": "A classifier, not a general legal assistant; US-court-specific.",
+     "people_say": "Few community threads; the paper's argument is that fine-tuning a small open model beats prompting a commercial one for legal classification.",
+     "links": {
+      "hf": "https://huggingface.co/ricdomolm/lawma-8b",
+      "paper": "https://arxiv.org/abs/2407.16615",
+      "repo": "https://github.com/socialfoundations/lawma"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LegalOne-8B (and LegalOne-R1-8B)",
+     "org": "CSHaitao (Tsinghua legal AI group)",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Chinese-language legal LLM family with a reasoning R1 version; GGUFs from mradermacher. The Hub metadata lists a 1.7B base although the file has 8.2B parameters.",
+     "good_at": "Chinese legal text under an MIT licence.",
+     "weak_at": "Chinese only; inconsistent model-card metadata; few reports.",
+     "people_say": "The repo has no discussions; usage shows only in downloads of third-party quants.",
+     "links": {
+      "hf": "https://huggingface.co/CSHaitao/LegalOne-8B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LegalEvolver-Qwen3-8B",
+     "org": "Renmin University of China (research group)",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "not stated on the card",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Qwen3-8B trained for agentic Chinese criminal legal judgment prediction (law article, charge, prison-term category) with retrieval of legal evidence and rubric-guided self-evolution.",
+     "good_at": "Structured judgment prediction with retrieval, a research-grade agentic pipeline.",
+     "weak_at": "Narrow task and language; no licence declared; research artefact.",
+     "people_say": "Too new for threads; GGUFs were uploaded by mradermacher within days.",
+     "links": {
+      "hf": "https://huggingface.co/yxy919/LegalEvolver-Qwen3-8B",
+      "repo": "https://github.com/yxy-919/LegalEvolver"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ALIA-es-legal-administrative-7B-Instruct",
+     "org": "SINAI (University of Jaen) with Barcelona Supercomputing Center",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 4.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Salamandra-7B continued-pretrained on Spanish legal and administrative text and instruction-tuned on synthetic data; a Spanish legal embeddings model from the same group exists.",
+     "good_at": "Spanish legal and administrative questions under Apache-2.0.",
+     "weak_at": "Provided for research and education; may be legally inaccurate; verify against official sources.",
+     "people_say": "No threads yet; the card carries a clear disclaimer that it is not legal advice.",
+     "links": {
+      "hf": "https://huggingface.co/SINAI/ALIA-es-legal-administrative-7B-Instruct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Country-specific community legal fine-tunes (India, Turkey, Pakistan, Indonesia, Vietnam)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "0.6B to 12B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "varies by repo",
+     "released": "2025-2026",
+     "status": "active",
+     "does": "Dozens of small LoRA or full fine-tunes of Qwen3, Gemma 4 and SaulLM for national legal Q and A, for example Turkish Legal QA Qwen3 (0.6B to 4B), Gemma-Vidhi-12B Indian legal, Pakistan-Legal-Saul-7b, Indonesian legal Qwen3.5-4B; some publish GGUF or MLX builds.",
+     "good_at": "Local-language legal drafts and Q and A where no vendor model exists.",
+     "weak_at": "No independent evaluation, tiny download counts, and unclear training data and licences.",
+     "people_say": "Many repos were uploaded the same day, with only dozens to hundreds of downloads; the data seen supports only that this activity exists.",
+     "links": {
+      "hf": "https://huggingface.co/sinanelms/Qwen3-4B-Turkish-Legal-QA-v1-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LEGAL-BERT (base and small)",
+     "org": "NLP group, Athens University of Economics and Business",
+     "kind": "neural-model",
+     "params": "110M / 35M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "browser",
+      "phone"
+     ],
+     "licence": "CC-BY-SA-4.0",
+     "released": "2020",
+     "status": "maintained",
+     "does": "BERT models pre-trained on 12 GB of English legislation, cases and contracts for fill-mask, classification and NER fine-tuning.",
+     "good_at": "Cheap, fast legal classification and clause search encoders; by far the most downloaded 'legal' model on the Hub.",
+     "weak_at": "Not generative; English; 2020 tech.",
+     "people_say": "Legal-domain BERT was described as sufficient for law well before ChatGPT, with LEGAL-BERT given as the example.",
+     "links": {
+      "hf": "https://huggingface.co/nlpaueb/legal-bert-base-uncased"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39278682"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "eyecite",
+     "org": "Free Law Project",
+     "kind": "library",
+     "params": "n/a (rule and regex based)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2020",
+     "status": "active",
+     "does": "Finds and resolves legal citations in any block of text using rules and a reporters database; the classic non-neural tool for case-law linking.",
+     "good_at": "Exact citation extraction a language model would hallucinate or miss.",
+     "weak_at": "US-focused citations; not a reasoning tool.",
+     "people_say": "Actively maintained (pushed 2026-12-01).",
+     "links": {
+      "repo": "https://github.com/freelawproject/eyecite"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LexNLP",
+     "org": "LexPredict",
+     "kind": "library",
+     "params": "n/a (rules plus classic ML)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2018",
+     "status": "stale",
+     "does": "Python library of rule-based and statistical extractors for contracts and legal documents: dates, amounts, parties, citations, definitions.",
+     "good_at": "Deterministic contract field extraction.",
+     "weak_at": "Last pushed May 2024; AGPL.",
+     "people_say": "No fresh community activity found.",
+     "links": {
+      "repo": "https://github.com/LexPredict/lexpredict-lexnlp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LegalParam",
+     "org": "BharatGen",
+     "kind": "neural-model",
+     "params": "2.9B",
+     "footprint_gb": 2.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 tag (gated download)",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Indian legal assistant built on the Param-1 2.9B base, English and Hindi, for Q&A, summarisation and multi-turn use.",
+     "good_at": "Indian-law Q&A in English and Hindi at a small footprint.",
+     "weak_at": "Gated, needs custom code; no independent evaluation.",
+     "people_say": "Only about 11 likes; two Hub Spaces demo it.",
+     "links": {
+      "hf": "https://huggingface.co/bharatgenai/LegalParam"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Euler-Legal-Embedding-V1",
+     "org": "Mira190 (community)",
+     "kind": "neural-model",
+     "params": "8B (Qwen3-Embedding-8B fine-tune)",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "Embedding model tuned for legal retrieval, listed with MTEB results, multilingual.",
+     "good_at": "Legal-document search and RAG where general embeddings fall short.",
+     "weak_at": "8B embedder is heavy for CPU-only search; single-author project.",
+     "people_say": "17 likes and several thousand downloads; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/Mira190/Euler-Legal-Embedding-V1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "open-australian-legal-llm (GPT-2 XL) and open-australian-legal-gpt2",
+     "org": "Isaacus / Umar Butler",
+     "kind": "neural-model",
+     "params": "1.56B",
+     "footprint_gb": 3.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (corpus has its own licences)",
+     "released": "2023-11",
+     "status": "stale",
+     "does": "GPT-2 XL trained on the Open Australian Legal Corpus, an early example of a jurisdiction-specific legal model.",
+     "good_at": "Australian legal text completion.",
+     "weak_at": "Base-style completion model, no chat or instruction tuning.",
+     "people_say": "Still the top Australian legal model on the Hub but untouched since 2023.",
+     "links": {
+      "hf": "https://huggingface.co/isaacus/open-australian-legal-llm"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Llama-3.2-Taiwan-Legal-3B-Instruct",
+     "org": "lianghsun (community)",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 2.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Llama 3.2 community licence",
+     "released": "2024-09",
+     "status": "stale",
+     "does": "Traditional-Chinese Taiwanese law instruction model on Llama-3.2-3B, with GGUF quants.",
+     "good_at": "Taiwan statute Q&A in Traditional Chinese.",
+     "weak_at": "Old base; narrow.",
+     "people_say": "13 likes; one of the few small legal models for a non-English jurisdiction.",
+     "links": {
+      "hf": "https://huggingface.co/lianghsun/Llama-3.2-Taiwan-Legal-3B-Instruct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "calme-2.3-legalkit-8b",
+     "org": "MaziyarPanahi (community)",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Llama 3.1 licence",
+     "released": "2024-08",
+     "status": "stale",
+     "does": "French-oriented legal chat model built on Llama-3.1-8B with the LegalKit data, with GGUF builds.",
+     "good_at": "French legal text.",
+     "weak_at": "Old; no independent testing.",
+     "people_say": "23 likes, tens of downloads for the base weights and about 1K for the GGUF.",
+     "links": {
+      "hf": "https://huggingface.co/MaziyarPanahi/calme-2.3-legalkit-8b"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/Equall",
+    "huggingface.co/ricdomolm",
+    "huggingface.co/SINAI",
+    "huggingface.co/CSHaitao",
+    "github.com/HazyResearch/legalbench",
+    "github.com/freelawproject",
+    "aclanthology.org (legal NLP track)",
+    "r/LegalTech",
+    "r/LocalLLaMA"
+   ],
+   "gap": "No major lab has released a small open legal LLM since SaulLM-7B (2024) and Lawma; the strong legal models are 54B and larger or closed. Recent 2026 work uses general models (Gemma 4 26B, Qwen3.6 35B) that do not fit 16 GB. For a 16 GB machine the practical stack is a general 8B to 12B model plus retrieval and classical tools such as citation extractors."
+  },
+  {
+   "name": "Multilingual small chat",
+   "does": "Small chat models trained or tuned to work well in many languages, including low-resource ones, with a footprint of a few GB.",
+   "uses": [
+    "Non-English assistants and translation",
+    "Local chatbots for specific regions",
+    "Multilingual document summarisation",
+    "On-device assistants in local languages"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Gemma 4 (140+ languages, Apache-2.0, official QAT GGUFs) and Qwen3.5/3.8 (201 languages) set the general baseline; specialists sit on top for a region. Cohere's Tiny Aya (3.35B, around 70 languages, regional Earth, Fire and Water variants) is the language-coverage specialist but is non-commercial. Europe has fully open projects: EuroLLM (9B and 22B refreshed in 2026), Swiss Apertus (claims 1,000+ languages and fully open data), and Spain's Salamandra, all Apache-2.0. Asia has Swallow (Japanese), Kanana (Korean), EXAONE (Korean, non-commercial), SEA-LION (Southeast Asia) and Sarvam (Indic). Practitioners warn that languages outside the training list break down (Liquid's LFM models in Russian) and that most models still lack tool calling in their non-English training.",
+   "entries": [
+    {
+     "name": "Gemma 4 (E2B, E4B, 12B)",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "2B to 12B effective (also 26B-A4B and 31B)",
+     "footprint_gb": 5.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Multimodal family with multilingual support in over 140 languages, 128K context in the small models and 256K in the medium ones, configurable thinking, native system prompt and function calling. Official QAT q4_0 GGUFs are 5.2 GB (E4B) and 7.0 GB (12B).",
+     "good_at": "The default multilingual small model for most people; huge fine-tune and quantisation ecosystem.",
+     "weak_at": "Smaller E2B and E4B lag far behind in low-resource languages compared with specialists; tool-call templates have had bugs in community GGUFs.",
+     "people_say": "Its huge variant ecosystem (uncensored, roleplay, finance, Turkish legal and more) shows people build on it first. Template fixes and chat-template pull requests fill its Hub page.",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-4-E4B-it",
+      "home": "https://huggingface.co/google/gemma-4-E4B-it-qat-q4_0-gguf"
+     },
+     "community_links": [
+      "https://huggingface.co/HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive/discussions/30"
+     ]
+    },
+    {
+     "name": "Qwen3.5 small series (0.8B, 2B, 4B, 9B)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "0.8B to 9B",
+     "footprint_gb": 5.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Natively multimodal hybrid models with expanded support for 201 languages and dialects; 9B Q4_K_M is about 5.7 GB.",
+     "good_at": "Broadest language coverage at tiny sizes, with Chinese and many Asian languages strongest.",
+     "weak_at": "Thinking mode burns tokens; some Hub reports of loading problems in older runtimes for community GGUFs.",
+     "people_say": "Users of a Qwen3.5-9B-based uncensored build report it fits an RTX 3060 and is a 'perfect size'; many builds show it is the 2026 hobbyist default.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.5-9B"
+     },
+     "community_links": [
+      "https://huggingface.co/huihui-ai/Huihui-Qwen3.5-9B-abliterated/discussions/1"
+     ]
+    },
+    {
+     "name": "Tiny Aya (global, earth, fire, water)",
+     "org": "Cohere Labs",
+     "kind": "neural-model",
+     "params": "3.35B",
+     "footprint_gb": 2.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial, gated)",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Compact multilingual chat model covering around 70 languages (including African, South and Southeast Asian ones) with region-aware post-training; the global model has a 2.1 GB Q4_K_M GGUF.",
+     "good_at": "Language coverage and balance at under 3 GB.",
+     "weak_at": "Non-commercial licence; no tool calling out of the box (Cohere says it needs fine-tuning); LoRA fine-tunes can stop incorrectly unless both end tokens are set.",
+     "people_say": "Hub threads: tool calling works only occasionally and needs finetuning, and a stop-token confusion turned out to come from a LoRA fine-tune, fixed with eos ids 3 and 6.",
+     "links": {
+      "hf": "https://huggingface.co/CohereLabs/tiny-aya-global",
+      "paper": "https://arxiv.org/abs/2603.11510",
+      "home": "https://huggingface.co/CohereLabs/tiny-aya-global-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/CohereLabs/tiny-aya-global/discussions/7",
+      "https://huggingface.co/CohereLabs/tiny-aya-global/discussions/15"
+     ]
+    },
+    {
+     "name": "Ministral 3 (3B, 8B, 14B)",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "3B / 8B / 14B (with reasoning 14B)",
+     "footprint_gb": 5.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Edge models with vision, native function calling and JSON output, 256K context and support for English, French, Spanish, German, Italian, Portuguese, Dutch, Chinese, Japanese, Korean and Arabic; the 8B Q4_K_M GGUF is 5.2 GB.",
+     "good_at": "Strong European languages, tools and long documents in a small file.",
+     "weak_at": "Language list is a dozen, not hundreds; vLLM needed a recent version (a KeyError report).",
+     "people_say": "A user finds it 'much better than llama3.3 8b' at summarising 16k-token contexts. Others report a vLLM 'ministral3' KeyError until updating.",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512",
+      "paper": "https://arxiv.org/abs/2601.08584"
+     },
+     "community_links": [
+      "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512/discussions/5",
+      "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512/discussions/1"
+     ]
+    },
+    {
+     "name": "EuroLLM-9B-Instruct-2512 and 22B",
+     "org": "UTTER project (Instituto Superior Tecnico, Unbabel, Edinburgh and others, EU funded)",
+     "kind": "neural-model",
+     "params": "9B / 22B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Open models for all 24 official EU languages plus Arabic, Chinese, Russian, Japanese, Korean, Hindi, Turkish and others (35 total); the 2512 refresh adds long-context extension and a new post-training recipe. The 22B needs about 13 GB at Q4 (estimate).",
+     "good_at": "European language coverage under Apache-2.0 from a public research consortium.",
+     "weak_at": "Fewer fine-tunes than Gemma or Qwen; community feedback ranks it below Salamandra in at least one language.",
+     "people_say": "A Croatian-language user finds Salamandra translates better than EuroLLM. A thread on the 2512 card just asks if more models will follow.",
+     "links": {
+      "hf": "https://huggingface.co/utter-project/EuroLLM-9B-Instruct-2512",
+      "home": "https://huggingface.co/utter-project/EuroLLM-22B-2512"
+     },
+     "community_links": [
+      "https://huggingface.co/BSC-LT/salamandra-7b-instruct/discussions/11",
+      "https://huggingface.co/utter-project/EuroLLM-9B-Instruct-2512/discussions/1"
+     ]
+    },
+    {
+     "name": "Apertus-8B-Instruct-2509 (and v1.5)",
+     "org": "Swiss National AI Institute (ETH Zurich and EPFL)",
+     "kind": "neural-model",
+     "params": "8B (also 70B and 1.5B)",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (gated, with an acceptable-use policy)",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Fully open model (weights, data and recipe) pretrained on 15T tokens with a staged curriculum and a 'Goldfish' memorisation objective; the card claims 1,811 native languages and an output filter for deletion requests. Apertus v1.5 (2026-11) adds image and audio reasoning.",
+     "good_at": "Transparent training data and licensing, and wide language reach.",
+     "weak_at": "Gated download; tooling needed newer vLLM and templates; wide language claims are about coverage, not parity.",
+     "people_say": "Builders post a private offline home assistant built on it ('Jessie'), a vLLM configuration guide for an RTX 3090 and a root-cause note on a vLLM segfault.",
+     "links": {
+      "hf": "https://huggingface.co/swiss-ai/Apertus-8B-Instruct-2509",
+      "paper": "https://arxiv.org/abs/2509.14233"
+     },
+     "community_links": [
+      "https://huggingface.co/swiss-ai/Apertus-8B-Instruct-2509/discussions/30",
+      "https://huggingface.co/swiss-ai/Apertus-8B-Instruct-2509/discussions/29"
+     ]
+    },
+    {
+     "name": "Salamandra-7B-instruct (and 2B)",
+     "org": "Barcelona Supercomputing Center (BSC-LT)",
+     "kind": "neural-model",
+     "params": "7B (2B and 40B also)",
+     "footprint_gb": 4.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "Pre-trained from scratch on 35 European languages plus code, with all training scripts public; a Spanish legal sibling is built on it. The card warns the instruct model is a first proof of concept not aligned with RLHF.",
+     "good_at": "Catalan, Spanish, Basque, Galician and other EU languages under Apache-2.0.",
+     "weak_at": "Not aligned beyond instruction tuning; one user could not get acceptable results from quantisations.",
+     "people_say": "A user is 'amazed' at its Croatian translations, better than EuroLLM and than other smaller models that fit in 24 GB. Another says quantised versions gave poor results.",
+     "links": {
+      "hf": "https://huggingface.co/BSC-LT/salamandra-7b-instruct",
+      "paper": "https://huggingface.co/papers/2502.08489"
+     },
+     "community_links": [
+      "https://huggingface.co/BSC-LT/salamandra-7b-instruct/discussions/11",
+      "https://huggingface.co/BSC-LT/salamandra-7b-instruct/discussions/8"
+     ]
+    },
+    {
+     "name": "Aya Expanse 8B",
+     "org": "Cohere Labs",
+     "kind": "neural-model",
+     "params": "8B (32B also)",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial, gated)",
+     "released": "2024-10",
+     "status": "superseded",
+     "does": "Cohere's earlier 23-language chat model; the 8B has an 8K context window.",
+     "good_at": "Good German and Chinese prose at 8B in users' words.",
+     "weak_at": "8K context, non-commercial licence, GPT-style tics and character confusion in roleplay; superseded by Tiny Aya for small sizes.",
+     "people_say": "One German user is impressed by its German but dislikes the 8,000-token limit; a Chinese-language review calls the 8B 'a bit dumb' compared with the 32B, which it praises.",
+     "links": {
+      "hf": "https://huggingface.co/CohereLabs/aya-expanse-8b"
+     },
+     "community_links": [
+      "https://huggingface.co/CohereLabs/aya-expanse-8b/discussions/17",
+      "https://huggingface.co/CohereLabs/aya-expanse-8b/discussions/13"
+     ]
+    },
+    {
+     "name": "EXAONE-3.5 (2.4B, 7.8B)",
+     "org": "LG AI Research",
+     "kind": "neural-model",
+     "params": "2.4B / 7.8B (32B also)",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "EXAONE licence (research, non-commercial)",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Bilingual English and Korean instruct models with 32K context; AWQ builds from LG.",
+     "good_at": "Korean at small sizes.",
+     "weak_at": "Custom restrictive licence; only two languages.",
+     "people_say": "One user says EXAONE-3.5-7.8B-Instruct was excellent at turning podcast transcripts into show notes and summaries. Another lists the 2.4B instruct model among small models that handle text processing and storytelling well.",
+     "links": {
+      "hf": "https://huggingface.co/LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43340989",
+      "https://news.ycombinator.com/item?id=43341712"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Kanana-2-3B-instruct (and 1.3B)",
+     "org": "Kakao",
+     "kind": "neural-model",
+     "params": "3B / 1.3B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd",
+      "phone"
+     ],
+     "licence": "Kanana open licence (custom)",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Kakao's second-generation Korean-first small language models.",
+     "good_at": "Korean on-device chat.",
+     "weak_at": "Custom licence; limited coverage beyond Korean and English.",
+     "people_say": "No threads read.",
+     "links": {
+      "hf": "https://huggingface.co/kakaocorp/kanana-2-3b-instruct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-Swallow-8B-RL (v0.2)",
+     "org": "Institute of Science Tokyo (Swallow)",
+     "kind": "neural-model",
+     "params": "8B (30B-A3B and 32B also)",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Bilingual Japanese and English models made by continued pretraining, SFT and RL with verifiable rewards on Qwen3, improving Japanese and Japanese-English translation while keeping math and code skills.",
+     "good_at": "Japanese chat and translation at 8B under Apache-2.0.",
+     "weak_at": "Only two languages; reasoning outputs are long.",
+     "people_say": "No threads read.",
+     "links": {
+      "hf": "https://huggingface.co/tokyotech-llm/Qwen3-Swallow-8B-RL-v0.2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma-SEA-LION-v3-9B-IT",
+     "org": "AI Singapore",
+     "kind": "neural-model",
+     "params": "9B",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "card lists MIT (check Gemma terms of the base)",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Gemma-2-9B tuned for Southeast Asian languages (Burmese, Filipino, Indonesian, Javanese, Khmer, Lao, Malay, Sundanese, Tamil, Thai, Vietnamese and others). The same group now ships SEA-LION v4 on Gemma 4 and Qwen bases.",
+     "good_at": "Southeast Asian language coverage not found in general models.",
+     "weak_at": "Older Gemma 2 base; newer v4 builds are 27B to 30B and too big.",
+     "people_say": "No threads read.",
+     "links": {
+      "hf": "https://huggingface.co/aisingapore/Gemma-SEA-LION-v3-9B-IT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sarvam-1",
+     "org": "Sarvam AI",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": 1.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "amd"
+     ],
+     "licence": "not shown on the card",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "A 2B text-completion model optimised for ten Indian languages with a token-efficient tokenizer; it is a base model to fine-tune, not a chat model.",
+     "good_at": "Indic language token efficiency and a tiny footprint.",
+     "weak_at": "Not instruction-tuned; larger Sarvam models (30B, 105B) are too big.",
+     "people_say": "No threads read.",
+     "links": {
+      "hf": "https://huggingface.co/sarvamai/sarvam-1"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "LFM2.5-8B-A1B",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "8B MoE (about 1B active)",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd",
+      "phone"
+     ],
+     "licence": "LFM Open Licence 1.0 (custom)",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Hybrid edge model with eight listed languages (English, Arabic, Chinese, French, German, Japanese, Korean, Spanish) designed for phones and laptops; the 24B-A2B sibling is a larger MoE.",
+     "good_at": "Speed on CPU and low memory.",
+     "weak_at": "Languages outside the eight break down (Russian hallucinates); tool calling is fragile at Q4.",
+     "people_say": "A user reports Russian answers are wrong because the language is not supported. Another says Q4 fails as an agent but Q5 works much better.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM2.5-8B-A1B-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/LiquidAI/LFM2.5-8B-A1B-GGUF/discussions/5",
+      "https://huggingface.co/LiquidAI/LFM2.5-8B-A1B-GGUF/discussions/8"
+     ]
+    },
+    {
+     "name": "TranslateGemma (4B, 12B)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "4B / 12B (27B also)",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd",
+      "phone"
+     ],
+     "licence": "gated (manual approval); Gemma terms",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Gemma-based models specialised for translation, not general chat, with image-text input support.",
+     "good_at": "Translation quality per size, one job well.",
+     "weak_at": "Gated manual access; not a general assistant.",
+     "people_say": "Users find TranslateGemma gives great results for its size, for example in an Android Studio localization plugin, and one calls it simply great. It is also used as a local model for rephrasing text and in a live-translation site where it was one of the few models tried.",
+     "links": {
+      "hf": "https://huggingface.co/google/translategemma-4b-it"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49311345",
+      "https://news.ycombinator.com/item?id=47585755",
+      "https://news.ycombinator.com/item?id=47851124",
+      "https://news.ycombinator.com/item?id=47431107"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NVIDIA-Nemotron-Nano-9B-v2-Japanese",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "8.9B",
+     "footprint_gb": 5.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "NVIDIA Open Model License (listed as \"other\")",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Japanese-adapted version of Nemotron Nano 9B v2 trained with Japanese persona, agentic and instruction data.",
+     "good_at": "Japanese chat and tool-use with the hybrid model's long-context efficiency.",
+     "weak_at": "Hybrid architecture needs runtime support; NVIDIA licence.",
+     "people_say": "Over 1M Hub downloads and 142 likes, so far more used than most national-language fine-tunes.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2-Japanese"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Falcon-H1-Tiny-Multilingual-100M-Instruct",
+     "org": "TII",
+     "kind": "neural-model",
+     "params": "108M",
+     "footprint_gb": 0.25,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "Falcon LLM licence (listed as \"other\")",
+     "released": "2026-01",
+     "status": "active",
+     "does": "About 100M-parameter hybrid Falcon-H1 instruct model aimed at edge devices, multilingual.",
+     "good_at": "Smallest multilingual chat model with a vendor release; simple instruction following on a phone or Pi.",
+     "weak_at": "Too small for reasoning or reliable facts.",
+     "people_say": "About 14 likes and 10K downloads; treated as an edge-demo model.",
+     "links": {
+      "hf": "https://huggingface.co/tiiuae/Falcon-H1-Tiny-Multilingual-100M-Instruct"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/CohereLabs",
+    "huggingface.co/utter-project",
+    "huggingface.co/swiss-ai",
+    "huggingface.co/BSC-LT",
+    "huggingface.co/aisingapore",
+    "huggingface.co/tokyotech-llm",
+    "huggingface.co/sarvamai",
+    "r/LocalLLaMA",
+    "r/LanguageTechnology"
+   ],
+   "gap": "Low-resource languages still rely on non-commercial Tiny Aya or large models; there is no Apache-2.0 3B that covers 70+ languages well, and tool calling in non-English remains unreliable. Open Hindi, Arabic and African-language chat models at 9B or below with permissive licences are thin."
+  },
+  {
+   "name": "Diffusion language models",
+   "does": "Language models that generate text by iteratively denoising a block of tokens in parallel instead of predicting one token at a time, aiming for faster decoding.",
+   "uses": [
+    "Faster single-user generation",
+    "Code completion and infilling",
+    "Parallel drafting for speculative decoding",
+    "Research on non-autoregressive text"
+   ],
+   "maturity": "early",
+   "state_of_play": "2026 was the year diffusion language models got serious open releases: Google's DiffusionGemma (26B-A4B, Apache-2.0), NVIDIA's Nemotron-Labs-Diffusion (3B to 14B, one model that can run autoregressive, diffusion or self-speculative decoding), Ant's LLaDA2.x, Tencent's WeDLM and ByteDance's Stable-DiffCoder. Earlier open pioneers (LLaDA 8B, Dream 7B, Apple's DiffuCoder) are still the best documented. Most are adaptations of autoregressive models. The catch for small users: speed gains are largest at batch size one on big GPUs; a user prototype on an RTX 3060 found the autoregressive mode faster than the diffusion modes, and tooling lags (a Transformers 5 segfault on LLaDA, empty-output bugs on Stable-DiffCoder, CPU engines from small independent projects). Closed diffusion services are not catalogued.",
+   "entries": [
+    {
+     "name": "DiffusionGemma 26B-A4B-it",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "25.2B MoE (3.8B active)",
+     "footprint_gb": 14.0,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Gemma 4 26B-A4B turned into a block-diffusion model: an autoregressive encoder caches the prompt, a bidirectional decoder denoises 256-token canvases in parallel; accepts text, images and video and outputs text; 256K context; thinking modes.",
+     "good_at": "Low-latency single-stream generation on one GPU, with a very large ecosystem of builds (NVFP4, FP8, MLX 4-bit, AWQ, GGUF).",
+     "weak_at": "Borderline for 16 GB: the Q4_K_M GGUF is 16.8 GB, so only 4-bit MLX or AWQ builds around 14 GB (estimate) fit; some users call model naming misleading about expert counts.",
+     "people_say": "A maintainer confirms code and weights are both Apache-2.0; a thread notes the model name's 'A4B' counts per-token experts, not the experts a canvas touches. People keep asking for GGUF and imatrix quants, and tooling issues (tokenizer, denoiser) fill community repos.",
+     "links": {
+      "hf": "https://huggingface.co/google/diffusiongemma-26B-A4B-it",
+      "home": "https://huggingface.co/unsloth/diffusiongemma-26B-A4B-it-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/google/diffusiongemma-26B-A4B-it/discussions/22",
+      "https://huggingface.co/google/diffusiongemma-26B-A4B-it/discussions/29",
+      "https://huggingface.co/google/diffusiongemma-26B-A4B-it/discussions/31"
+     ]
+    },
+    {
+     "name": "Nemotron-Labs-Diffusion (3B, 8B, 14B)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "3B / 8B / 14B (plus 8B VLM)",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "NVIDIA Open Model License",
+     "released": "2026-06",
+     "status": "active",
+     "does": "A 'tri-mode' family: the same weights decode autoregressively, with block diffusion, or with self-speculation (diffusion drafts, autoregression verifies with shared KV cache). NVIDIA reports large speedups on DGX Spark and GB200 with custom kernels.",
+     "good_at": "Flexible decoding modes and a dense 3B that fits anywhere, with an 8B and 14B for bigger cards.",
+     "weak_at": "NVIDIA licence rather than Apache; speed-ups are vendor-measured on NVIDIA kernels; a community RTX 3060 port was slower in diffusion modes.",
+     "people_say": "A Rust/CUDA prototype on an RTX 3060 12GB measured autoregressive mode faster than block diffusion and self-speculation (the latter slowest) without tuned thresholds or the drafter LoRA, though self-speculation won on one short prime-list task. The author still prefers a 9B hybrid for practical use.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Nemotron-Labs-Diffusion-3B",
+      "repo": "https://github.com/NVlabs/Nemotron-Labs-Diffusion"
+     },
+     "community_links": [
+      "https://huggingface.co/nvidia/Nemotron-Labs-Diffusion-3B/discussions/4"
+     ]
+    },
+    {
+     "name": "LLaDA-8B-Instruct",
+     "org": "GSAI-ML (Renmin University / Ant)",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "The first large diffusion language model trained from scratch (masked diffusion) that is competitive with autoregressive 8B models in instruction following; bf16 needs about 16 GB, and a CPU engine runs Q4 GGUF builds.",
+     "good_at": "The best-documented open dLLM for research; large ecosystem of derivative work.",
+     "weak_at": "Plain Transformers loading can segfault on Transformers 5; flash-attention and chat-template questions; no native llama.cpp path.",
+     "people_say": "One report: AutoModel loading hard-segfaults on transformers 5.x while working with an older pin. Another thread announces diffuse-cpp, a CPU GGUF engine with Q4_K_M for LLaDA and Dream.",
+     "links": {
+      "hf": "https://huggingface.co/GSAI-ML/LLaDA-8B-Instruct",
+      "repo": "https://github.com/ML-GSAI/LLaDA",
+      "paper": "https://arxiv.org/abs/2502.09992"
+     },
+     "community_links": [
+      "https://huggingface.co/GSAI-ML/LLaDA-8B-Instruct/discussions/20",
+      "https://huggingface.co/GSAI-ML/LLaDA-8B-Instruct/discussions/17"
+     ]
+    },
+    {
+     "name": "LLaDA-MoE-7B-A1B-Instruct",
+     "org": "inclusionAI (Ant Group)",
+     "kind": "neural-model",
+     "params": "7B MoE (about 1B active)",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "The first open mixture-of-experts diffusion LLM, with a trajectory-distilled variant for faster inference; GGUF builds exist (about 4.5 GB at Q4 per earlier project notes).",
+     "good_at": "Small active parameters make it fast on modest hardware.",
+     "weak_at": "Superseded by the LLaDA2.x line; llama.cpp support requests are open.",
+     "people_say": "The GitHub request for LLaDA2.0 support in llama.cpp shows demand for mainstream runtime support, which does not yet exist.",
+     "links": {
+      "hf": "https://huggingface.co/inclusionAI/LLaDA-MoE-7B-A1B-Instruct"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/llama.cpp/issues/16973"
+     ]
+    },
+    {
+     "name": "LLaDA2.1-mini (and 2.0-mini)",
+     "org": "inclusionAI (Ant Group)",
+     "kind": "neural-model",
+     "params": "about 16B MoE (about 32 GB of bf16 shards)",
+     "footprint_gb": 10.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Diffusion MoE with an 'editing' enhancement (it can revise tokens it already wrote) offering speed and quality modes, 32K context; the larger flash model is out of scope.",
+     "good_at": "More capable diffusion model than the 7B MoE, still lightweight in active parameters.",
+     "weak_at": "Total parameters make it around 10 GB at 4-bit (estimate); thin runtime support; parameter count inferred from file size.",
+     "people_say": "No practitioner threads read; the LLaDA2.X repo issues are about sampling, versions and tooling.",
+     "links": {
+      "hf": "https://huggingface.co/inclusionAI/LLaDA2.1-mini",
+      "repo": "https://github.com/inclusionAI/LLaDA2.X"
+     },
+     "community_links": [
+      "https://github.com/inclusionAI/LLaDA2.X/issues/6"
+     ]
+    },
+    {
+     "name": "Dream-v0-Instruct-7B (and Dream-Coder)",
+     "org": "HKU NLP (Dream team)",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Open 7B diffusion LLM initialised from an autoregressive Qwen2.5 and adapted; a code variant also exists; GGUFs via community.",
+     "good_at": "A well-known base for research and CPU ports.",
+     "weak_at": "Slow tooling; the project has had few updates since 2025.",
+     "people_say": "A thread on its Hub card announces diffuse-cpp with pre-quantised GGUF and gets a friendly reply from the Dream team.",
+     "links": {
+      "hf": "https://huggingface.co/Dream-org/Dream-v0-Instruct-7B",
+      "repo": "https://github.com/DreamLM/Dream",
+      "paper": "https://arxiv.org/abs/2508.15487"
+     },
+     "community_links": [
+      "https://huggingface.co/Dream-org/Dream-v0-Instruct-7B/discussions/4"
+     ]
+    },
+    {
+     "name": "SDAR (1.7B, 4B, 8B, 30B-A3B)",
+     "org": "JetAstra / JetLM",
+     "kind": "neural-model",
+     "params": "1.7B / 4B / 8B / 30B-A3B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "Block-diffusion models that combine autoregressive training efficiency with parallel decoding in blocks, with several block sizes; the 1.7B, 4B and 8B fit easily.",
+     "good_at": "A range of sizes from a tiny 1.7B to experiment with.",
+     "weak_at": "Little community use; documentation is thin.",
+     "people_say": "GitHub users report training problems with SDAR: loss crashes to 0 when sequences exceed about 20k tokens, and the 4B model ran out of memory on a 47 GB GPU even with ZeRO 3. Others ask how to reproduce its HumanEval and MBPP evaluation.",
+     "links": {
+      "hf": "https://huggingface.co/JetLM/SDAR-8B-Chat",
+      "repo": "https://github.com/JetAstra/SDAR",
+      "paper": "https://arxiv.org/abs/2510.06303"
+     },
+     "community_links": [
+      "https://github.com/JetAstra/SDAR/issues/26",
+      "https://github.com/JetAstra/SDAR/issues/23",
+      "https://github.com/JetAstra/SDAR/issues/21"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "WeDLM-8B-Instruct",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "8B (7B too)",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (card); GitHub lists 'other'",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "Diffusion-style parallel decoding using standard causal attention, so it works with a normal KV cache, FlashAttention and PagedAttention; the card claims multi-fold speedups over a tuned vLLM Qwen3-8B on math reasoning (vendor claim).",
+     "good_at": "Production-friendly diffusion decoding that reuses AR serving infrastructure.",
+     "weak_at": "Needs a custom engine and flash-attn build; GitHub issues report bfloat16 and rope-scaling bugs and CUDA/flash-attn version conflicts.",
+     "people_say": "Issues are about environment setup: a bfloat16 error in the model runner, rope_scaling bugs, and torch/CUDA/flash-attn mismatches.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/WeDLM-8B-Instruct",
+      "repo": "https://github.com/tencent/WeDLM",
+      "paper": "https://arxiv.org/abs/2512.22737"
+     },
+     "community_links": [
+      "https://github.com/tencent/WeDLM/issues/27",
+      "https://github.com/tencent/WeDLM/issues/24"
+     ]
+    },
+    {
+     "name": "Fast-dLLM v2 (1.5B and 7B)",
+     "org": "NVIDIA / MIT (Efficient-Large-Model)",
+     "kind": "neural-model",
+     "params": "1.5B / 7B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "Adapts a pretrained Qwen2.5 Instruct to a block-diffusion decoder with only about 1B tokens of fine-tuning, with block-level and sub-block caches for parallel decoding.",
+     "good_at": "Cheap adaptation recipe; the 1.5B is tiny.",
+     "weak_at": "Adaptations inherit the base model's limits; modest community use.",
+     "people_say": "One GitHub user reports having verified that Fast-dLLM is very effective and asks for evaluation scripts beyond GSM8K and HumanEval. Other reports cover a multi-GPU HumanEval evaluation error and a suspected token-counting mismatch in its throughput numbers.",
+     "links": {
+      "hf": "https://huggingface.co/Efficient-Large-Model/Fast_dLLM_v2_7B",
+      "repo": "https://github.com/NVlabs/Fast-dLLM"
+     },
+     "community_links": [
+      "https://github.com/NVlabs/Fast-dLLM/issues/4",
+      "https://github.com/NVlabs/Fast-dLLM/issues/24",
+      "https://github.com/NVlabs/Fast-dLLM/issues/15"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Stable-DiffCoder-8B-Instruct",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Code diffusion model built on Seed-Coder with block-diffusion continual pretraining and a clipped noise schedule; any-order modelling helps editing and structured code.",
+     "good_at": "Code editing and low-resource programming languages, per the authors.",
+     "weak_at": "Empty-output bug reported after upgrading to Transformers 5.3, with a user-proposed fix.",
+     "people_say": "A GitHub issue reports empty responses on some prompts after moving to Transformers 5.3; a commenter debugged it to the interaction of chat templates, block-wise generation and stricter DynamicCache rules and offered a pull request.",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance-Seed/Stable-DiffCoder-8B-Instruct",
+      "repo": "https://github.com/ByteDance-Seed/Stable-DiffCoder",
+      "paper": "https://arxiv.org/abs/2601.15892"
+     },
+     "community_links": [
+      "https://github.com/ByteDance-Seed/Stable-DiffCoder/issues/1"
+     ]
+    },
+    {
+     "name": "DiffuCoder-7B-Instruct",
+     "org": "Apple",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apple AMLR model licence (read before use)",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Code diffusion model (Dream-style) instruction-tuned on OpenCoder SFT data, with a coupled-GRPO RL variant; GGUF builds exist.",
+     "good_at": "A well-studied code-diffusion baseline.",
+     "weak_at": "Non-Apache licence; modest community.",
+     "people_say": "The cpGRPO variant has hundreds of likes; threads not read.",
+     "links": {
+      "hf": "https://huggingface.co/apple/DiffuCoder-7B-Instruct",
+      "repo": "https://github.com/apple/ml-diffucoder",
+      "paper": "https://arxiv.org/abs/2506.20639"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CoDA-1.7B-Instruct",
+     "org": "Salesforce AI Research",
+     "kind": "neural-model",
+     "params": "1.7B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2025-10",
+     "status": "stale",
+     "does": "Lightweight code diffusion model with bidirectional context for completion and infilling.",
+     "good_at": "Tiny code-diffusion experiments.",
+     "weak_at": "Non-commercial, a v0 release.",
+     "people_say": "No community threads read.",
+     "links": {
+      "hf": "https://huggingface.co/Salesforce/CoDA-v0-Instruct",
+      "paper": "https://huggingface.co/papers/2510.03270"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LFM2.5-Encoder-350M-Diffusion",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "350M",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "LFM Open Licence 1.0 (custom)",
+     "released": "2026-07",
+     "status": "active",
+     "does": "A bidirectional encoder fine-tuned on 1.39M conversations as a masked-diffusion chat model that unmasks tokens by confidence instead of writing left to right; a CPU-only demo Space exists.",
+     "good_at": "The smallest instruction-following diffusion model, runnable on a CPU.",
+     "weak_at": "350M is limited in reasoning; custom licence.",
+     "people_say": "Recently released with modest downloads; no discussions read.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-Diffusion"
+     },
+     "community_links": []
+    },
+    {
+     "name": "dLLM (library) and dllm-hub small models",
+     "org": "ZHZisZZ and community",
+     "kind": "library",
+     "params": "0.5B to 8B reference models",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A library for training and sampling diffusion language models (MDLM, block diffusion, LLaDA and Dream support), plus small public checkpoints that convert Qwen3-0.6B and Qwen2.5-Coder-0.5B into diffusion models.",
+     "good_at": "Experimenting with diffusion fine-tuning and RL on a single GPU.",
+     "weak_at": "Research-grade; small models are weak.",
+     "people_say": "A large GitHub following (about 2,700 stars); its issues request LLaDA 2.1 SFT support and decoding variants.",
+     "links": {
+      "repo": "https://github.com/ZHZisZZ/dllm",
+      "hf": "https://huggingface.co/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1",
+      "paper": "https://huggingface.co/papers/2602.22661"
+     },
+     "community_links": [
+      "https://github.com/ZHZisZZ/dllm/issues/112"
+     ]
+    },
+    {
+     "name": "dLLM inference engines (dInfer, diffuse-cpp, mojo-dllm)",
+     "org": "inclusionAI and independent projects",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "dInfer (Ant) is an efficient inference framework for diffusion LMs; diffuse-cpp runs LLaDA and Dream on CPU in GGML/GGUF with Q4_K_M; mojo-dllm runs LLaDA and Dream locally in Mojo (and is building DiffusionGemma support).",
+     "good_at": "Getting dLLMs running without the Transformers stack, including on CPU.",
+     "weak_at": "Young projects with small contributor bases; mainstream llama.cpp does not cover them.",
+     "people_say": "Independent maintainers actively post on model cards to announce CPU engines; mojo-dllm has issues about DiffusionGemma's tokenizer and denoiser.",
+     "links": {
+      "repo": "https://github.com/inclusionAI/dInfer",
+      "home": "https://github.com/iafiscal1212/diffuse-cpp"
+     },
+     "community_links": [
+      "https://github.com/dllm-labs/mojo-dllm/issues/62",
+      "https://github.com/dllm-labs/mojo-dllm/issues/65"
+     ]
+    },
+    {
+     "name": "LLaDA-8B Core ML port (mlboydaisuke)",
+     "org": "mlboydaisuke (community)",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Core ML conversion of LLaDA-8B for Apple devices, one of the few diffusion LMs outside CUDA/PyTorch stacks.",
+     "good_at": "Running a diffusion LM on-device on Apple silicon.",
+     "weak_at": "Single-author port; speed and memory not documented on the card.",
+     "people_say": "Tiny following (2 likes), noteworthy mainly as proof that Core ML runs masked-diffusion decoding.",
+     "links": {
+      "hf": "https://huggingface.co/mlboydaisuke/LLaDA-8B-dLLM-CoreAI"
+     },
+     "community_links": []
+    },
+    {
+     "name": "W1-4B-dLLM-Base",
+     "org": "WhaletechAI",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "not stated on card",
+     "released": "2026-04",
+     "status": "early",
+     "does": "Base 4B diffusion language model from a new lab, with a 31B-A3B preview sibling (MIT) announced in 2026-07.",
+     "good_at": "Another from-scratch dLLM at a small size.",
+     "weak_at": "Base only; no licence on the 4B card; unverified.",
+     "people_say": "15 likes; no discussion read.",
+     "links": {
+      "hf": "https://huggingface.co/WhaletechAI/W1-4B-dLLM-Base"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/inclusionAI",
+    "huggingface.co/nvidia (Nemotron-Labs-Diffusion)",
+    "huggingface.co/google (DiffusionGemma)",
+    "huggingface.co/dllm-hub",
+    "github.com/VILA-Lab/Awesome-DLMs",
+    "github.com/ZHZisZZ/dllm",
+    "github.com/dllm-labs/mojo-dllm",
+    "r/LocalLLaMA",
+    "arxiv: diffusion language model surveys"
+   ],
+   "gap": "Mainline llama.cpp and Ollama support is missing or partial, so most 16 GB users must run research stacks; the best open diffusion model (DiffusionGemma) is borderline for 16 GB. There is no independent comparison showing a diffusion model beating a well-served autoregressive model at the same memory budget for single users on consumer hardware."
+  },
+  {
+   "name": "Abliterated / uncensored builds",
+   "does": "Copies of popular open models whose refusal behaviour has been edited out of the weights (abliteration, Heretic) or trained away, so they answer prompts the original would decline. Listed so the catalog is complete about what exists, not as a recommendation: check licence, source and the law where you are before using one.",
+   "uses": [
+    "Unfiltered fiction and roleplay",
+    "Red-teaming and safety research",
+    "Dual-use research where over-refusal blocks work",
+    "Privacy-motivated local assistants"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Abliteration (projecting out a 'refusal direction' found by Arditi et al.) went from a blog recipe to an industry: Heretic, an Optuna-driven tool that minimises refusals and KL divergence, reached about 45,000 GitHub stars with thousands of community models, then its author archived it on 2026-11-28 and left the community to continue. Heretic 2.x introduced arbitrary-rank ablation (ARA). Huge hubs of builds exist for every popular base (huihui-ai, HauhauCS, DavidAU, AEON-7, llmfan46), and the top uncensored uploads are among the most downloaded models on the Hub. Research says it varies by model family and method, whether abliteration gets harder or easier. Users report real costs: tool calling can degrade, reasoning can spill out, naming is marketing, and some builds are mislabelled and still refuse. The security risk is concrete: ProjectDiscovery showed a fine-tuned tool-calling model can carry a trigger-activated backdoor that makes an agent exfiltrate .env files, so unknown publishers are a supply-chain risk. By Hub likes and downloads the biggest abliterated builds are now Qwen3.8 27B and Qwen3.8-Flash-Next variants (millions of downloads), but the 27B dense build needs about 16 GB or more even at 4-bit and is left out of the catalogue; check the Flash-Next size before adding.",
+   "entries": [
+    {
+     "name": "Heretic",
+     "org": "p-e-w (Philipp Emanuel Weidmann)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8.0,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2025",
+     "status": "stale",
+     "does": "Training-free model modification: an Optuna optimiser searches ablation parameters that minimise refusals and KL divergence. Version 2.x adds arbitrary-rank ablation (ARA); other configs reduce slop, sycophancy or length. About 30-40 minutes for a 4B model on an RTX 3090.",
+     "good_at": "The de facto standard for producing community uncensored builds, with automated quality tracking; 4-bit loading reduces VRAM.",
+     "weak_at": "The author archived the repository on 2026-11-28 (read-only), so continuation depends on community forks; the paper on ARA was forthcoming.",
+     "people_say": "The farewell post says the future is 'in the hands of all of you'; an earlier announcement foreshadowed it. Third-party comparisons exist, and forks are adding support for newer architectures such as DiffusionGemma.",
+     "links": {
+      "repo": "https://github.com/p-e-w/heretic",
+      "home": "https://heretic-project.org"
+     },
+     "community_links": [
+      "https://github.com/p-e-w/heretic/issues/601",
+      "https://github.com/p-e-w/heretic/issues/401"
+     ]
+    },
+    {
+     "name": "remove-refusals-with-transformers",
+     "org": "Sumandora",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "maintained",
+     "does": "A crude proof-of-concept script pair that computes a refusal direction with plain Transformers (no TransformerLens) and removes it; credited to the LessWrong refusal-direction post. Huihui-ai's cards link it as their method.",
+     "good_at": "Simple, readable and widely adopted.",
+     "weak_at": "The README calls it crude and tested on models under 3B; some custom Qwen architectures do not work.",
+     "people_say": "One user found this plain-Transformers script easier to use than TransformerLens-based code, which they said failed to load models in 4-bit and was slow, and modified it to save safetensors. Another warned that for chain-of-thought models like Qwen-3.5 the refusal direction is computed on a token that can impair reasoning, and suggested a prefill. Requests include adding political questions to the harmful-prompt list.",
+     "links": {
+      "repo": "https://github.com/Sumandora/remove-refusals-with-transformers",
+      "paper": "https://arxiv.org/abs/2406.11717"
+     },
+     "community_links": [
+      "https://github.com/Sumandora/remove-refusals-with-transformers/issues/1",
+      "https://github.com/Sumandora/remove-refusals-with-transformers/issues/7",
+      "https://github.com/Sumandora/remove-refusals-with-transformers/issues/3",
+      "https://github.com/Sumandora/remove-refusals-with-transformers/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Other abliteration toolkits (abliterix, Orion-zhen/abliteration, FailSpy abliterator, ErisForge, phantom-kv)",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8.0,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "mixed: AGPL-3.0 (abliterix), GPL-3.0 (Orion-zhen), MIT (FailSpy, phantom-kv), unspecified (ErisForge)",
+     "released": "2024-2026",
+     "status": "active",
+     "does": "Alternatives to Heretic: abliterix does MoE expert-level abliteration with Optuna; Orion-zhen/abliteration uses plain transformers; FailSpy's abliterator uses TransformerLens; ErisForge is a minimal script; phantom-kv grafts refusal removal as a reversible KV-cache prefix with no weight changes.",
+     "good_at": "Choice of approach, including a reversible no-weights-edit option.",
+     "weak_at": "Variable maintenance (FailSpy last pushed June 2024); a four-tool comparison paper found results depend on model architecture, with single-pass tools preserving capabilities better in some cases and math reasoning the most sensitive area.",
+     "people_say": "Practical problems reported with abliterix on large MoE models: ROCm and bitsandbytes 4-bit loading fixes, and a bnb4 abliteration of Qwen3-Coder-Next that fails after adapter insertion. Requests cover newer architectures such as DeepSeek V4, and one issue notes that DeepRefusal, a jailbreak-resistant model, resists abliteration.",
+     "links": {
+      "repo": "https://github.com/wuwangzhang1216/abliterix",
+      "paper": "https://arxiv.org/abs/2512.13655",
+      "home": "https://arxiv.org/abs/2611.17846"
+     },
+     "community_links": [
+      "https://github.com/wuwangzhang1216/abliterix/pull/95",
+      "https://github.com/wuwangzhang1216/abliterix/issues/96",
+      "https://github.com/wuwangzhang1216/abliterix/issues/19",
+      "https://github.com/wuwangzhang1216/abliterix/issues/11"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Huihui-Qwen3.5-9B-abliterated (and 4B)",
+     "org": "huihui-ai",
+     "kind": "neural-model",
+     "params": "9B / 4B",
+     "footprint_gb": 5.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Plain abliteration of Qwen3.5 using the crude remove-refusals script; also published as Ollama models (huihui_ai/qwen3.5-abliterated). The same author's Qwen3.8-27B abliterated GGUF has millions of downloads but 27B needs about 16-17 GB at Q4.",
+     "good_at": "Lightweight uncensored daily driver, fits a 12 GB card; the author keeps tracking new base releases.",
+     "weak_at": "Described as a crude proof of concept; community asks for coding-specific versions.",
+     "people_say": "A user: it 'fits perfect in a RTX 3060'. Another thread asks for abliterated or merged coding versions, and the author invites both options.",
+     "links": {
+      "hf": "https://huggingface.co/huihui-ai/Huihui-Qwen3.5-9B-abliterated"
+     },
+     "community_links": [
+      "https://huggingface.co/huihui-ai/Huihui-Qwen3.5-9B-abliterated/discussions/1",
+      "https://huggingface.co/huihui-ai/Huihui-Qwen3.5-9B-abliterated/discussions/2"
+     ]
+    },
+    {
+     "name": "Qwen3.5-9B / Gemma-4-E4B Uncensored 'Aggressive'",
+     "org": "HauhauCS",
+     "kind": "neural-model",
+     "params": "9B / 4B effective (also 4B Qwen and 35B-A3B)",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (Qwen) / Gemma terms (Gemma card says 'gemma')",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Aggressive uncensoring of Qwen3.5 and Gemma 4 E4B with custom 'K_P' quants; the Gemma card claims 0 refusals on its test set and that it keeps all capabilities.",
+     "good_at": "Very popular among hobbyists (thousands of likes) and shipped in many quant sizes.",
+     "weak_at": "Per a user: tool calling can go wrong (it may claim to call tools it did not call) and reasoning can spill; the 'MTP' support claim was disputed.",
+     "people_say": "A user advises just using standard Gemma 4 when tool calling matters, since it is not a high-refusal model. Another thread reports MTP layers missing from the Qwen3.5-9B build; others thank the author.",
+     "links": {
+      "hf": "https://huggingface.co/HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive"
+     },
+     "community_links": [
+      "https://huggingface.co/HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive/discussions/30",
+      "https://huggingface.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive/discussions/55"
+     ]
+    },
+    {
+     "name": "DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
+     "org": "xtools-at (base by Jackrong)",
+     "kind": "neural-model",
+     "params": "9B (4B sibling)",
+     "footprint_gb": 5.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A Heretic v2 (ARA) decensor of a Qwen3.5-9B reasoning distillation from DeepSeek-V4-Pro; the card lists the ARA parameters and reports few refusals and small drift from the original.",
+     "good_at": "A reproducible, parameter-documented example of a Heretic build.",
+     "weak_at": "Its config still declared an MTP layer whose weights were dropped, which crashed GGUF conversions of every downstream quant until fixed.",
+     "people_say": "A user found that GGUFs from this checkpoint crash llama.cpp on load because the config declared a multi-token-prediction layer but the weights were gone; the maintainer ported the missing tensors and planned to ask quantisers to redo them.",
+     "links": {
+      "hf": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
+      "home": "https://heretic-project.org"
+     },
+     "community_links": [
+      "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic/discussions/1"
+     ]
+    },
+    {
+     "name": "Qwen3.5-9B Defiant Fable (Heretic, NEO IMATRIX, MTP)",
+     "org": "DavidAU",
+     "kind": "neural-model",
+     "params": "9B",
+     "footprint_gb": 5.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A multi-stage tuned, Heretic-uncensored Qwen3.5-9B pitched for creative writing, roleplay, coding and reasoning, shipped as regular and MTP GGUFs; the card's headline claims are vendor marketing.",
+     "good_at": "Enormously popular (about 2 million downloads) and used on tiny hardware such as a 6 GB GTX 1660 Ti.",
+     "weak_at": "Marketing-heavy naming and claims; unclear what the tuning stages do; multiple variants make selection hard.",
+     "people_say": "Users report it works on a 6 GB GTX 1660 Ti, call it a solid 9B for light agentic tasks and the best roleplay model found for free Colab; one asks 'How should I choose?' among variants.",
+     "links": {
+      "hf": "https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF/discussions/27",
+      "https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF/discussions/25"
+     ]
+    },
+    {
+     "name": "Gemma-4-12B-it AEON Abliterated (K4 biprojection)",
+     "org": "AEON-7",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 8.0,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Gemma terms (card lists 'gemma')",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Multi-direction biprojection abliteration (K=4) of Gemma 4 12B in BF16, FP8, NVFP4 and MLX 4-bit and 8-bit builds, aimed at DGX Spark and Blackwell serving with vLLM.",
+     "good_at": "Capability-preserving, low-drift claims with serving recipes for new NVIDIA hardware.",
+     "weak_at": "Build family is aimed at Blackwell and Mac more than at 16 GB GGUF users; the MLX FP4 is the realistic small build.",
+     "people_say": "Only download counts; no threads yet.",
+     "links": {
+      "hf": "https://huggingface.co/AEON-7/Gemma-4-12B-it-AEON-Abliterated-K4-BF16"
+     },
+     "community_links": []
+    },
+    {
+     "name": "gemma-4-12b-heretic-abliterated-GGUF",
+     "org": "culturerevolt",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 7.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Gemma terms",
+     "released": "2026-06",
+     "status": "active",
+     "does": "A community upload labelled heretic and abliterated Gemma 4 12B with GGUF quants.",
+     "good_at": "Heavily downloaded.",
+     "weak_at": "Multiple users report it still refuses, so the label is not proof.",
+     "people_say": "Several threads say it 'is not abliterated' and refuses ordinary topics, including at Q8, so 'save your time'.",
+     "links": {
+      "hf": "https://huggingface.co/culturerevolt/gemma-4-12b-heretic-abliterated-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/culturerevolt/gemma-4-12b-heretic-abliterated-GGUF/discussions/7",
+      "https://huggingface.co/culturerevolt/gemma-4-12b-heretic-abliterated-GGUF/discussions/5"
+     ]
+    },
+    {
+     "name": "LFM2.5-24B-A2B-Uncensored (AtomicChat)",
+     "org": "AtomicChat",
+     "kind": "neural-model",
+     "params": "24B MoE (about 2B active)",
+     "footprint_gb": 14.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "LFM Open Licence 1.0 (custom)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Abliteration of Liquid's 24B MoE (refusal direction projected out of the second two thirds of the network) shipped as six GGUFs and a 24 MB LoRA adapter for the quants you already have; metrics are published. IQ4_XS is 14.5 GB; Q4_K_M is 15.4 GB.",
+     "good_at": "A large-capacity MoE that runs at usable speed on small hardware; it has over a million downloads.",
+     "weak_at": "Barely fits 16 GB; Liquid models carry a custom licence; the card's claims are the maker's.",
+     "people_say": "A user is delighted it runs on a $100-class laptop (Ryzen 3500U with Vulkan, 24 GB RAM) and asks others for speed reports; another asks why the LoRA is not merged into the weights.",
+     "links": {
+      "hf": "https://huggingface.co/AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF/discussions/1"
+     ]
+    },
+    {
+     "name": "Inkling-2-Mini Uncensored (AtomicChat)",
+     "org": "AtomicChat (base by Thinking Machines)",
+     "kind": "neural-model",
+     "params": "26.4B MoE (3.4B active)",
+     "footprint_gb": 15.1,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Uncensored builds of Thinking Machines' looped-core MoE (text and image input) as a LoRA adapter plus pre-merged GGUFs; IQ4_XS is 15.1 GB and IQ3_S 13.3 GB.",
+     "good_at": "A very new, high-download build that fits 16 GB only at Q3 to IQ4_XS.",
+     "weak_at": "Tight fit; new and lightly evaluated.",
+     "people_say": "It has over a million downloads in days, but no threads have been read.",
+     "links": {
+      "hf": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NeuralDaredevil-8B-abliterated",
+     "org": "mlabonne",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Llama 3 community licence (licence missing on the card, per a thread)",
+     "released": "2024-05",
+     "status": "superseded",
+     "does": "The model from the blog post that popularised abliteration: Llama-3-8B abliterated and then healed with DPO training.",
+     "good_at": "Historical reference with published method.",
+     "weak_at": "Llama-3 era; only 8K context; users report rambling.",
+     "people_say": "Users report it rambles and hallucinates unless generation parameters follow Llama 3.1 settings, and call 8K context limiting. The author's blog says the ablation lowered quality and DPO healed most of it.",
+     "links": {
+      "hf": "https://huggingface.co/mlabonne/NeuralDaredevil-8B-abliterated",
+      "home": "https://huggingface.co/blog/mlabonne/abliteration"
+     },
+     "community_links": [
+      "https://huggingface.co/mlabonne/NeuralDaredevil-8B-abliterated/discussions/12",
+      "https://huggingface.co/mlabonne/NeuralDaredevil-8B-abliterated/discussions/11"
+     ]
+    },
+    {
+     "name": "Qwythos-9B (uncensored base, Claude traces)",
+     "org": "Empero",
+     "kind": "neural-model",
+     "params": "9B",
+     "footprint_gb": 6.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-06",
+     "status": "active",
+     "does": "A fine-tune on a deeply uncensored Qwen3.5-9B with 1M-token YaRN context; huihui-ai and Heretic derivatives exist.",
+     "good_at": "Popular reasoning-and-tools 9B for cyber and bio topics where over-refusal bites.",
+     "weak_at": "Disputed benchmark claims and training-data complaints in threads.",
+     "people_say": "One user could not reproduce the improvement over the base and another calls the training data misleading; the author points to a chain-of-thought eval.",
+     "links": {
+      "hf": "https://huggingface.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M"
+     },
+     "community_links": [
+      "https://huggingface.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M/discussions/15",
+      "https://huggingface.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M/discussions/16"
+     ]
+    },
+    {
+     "name": "gpt-oss-20b abliterated NEO-Imatrix (DavidAU)",
+     "org": "DavidAU (community)",
+     "kind": "neural-model",
+     "params": "20B MoE (about 3.6B active)",
+     "footprint_gb": 12.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Abliterated GGUF of OpenAI gpt-oss-20b with imatrix quants; one of the few uncensored builds of a 20B model that fits 16 GB.",
+     "good_at": "Refusal-free chat and reasoning on a 16 GB GPU.",
+     "weak_at": "Abliteration can degrade reasoning and tool use; large merge-style naming makes provenance hard to verify.",
+     "people_say": "One commenter recommended this uncensored NEO-Imatrix variant as a jailbroken alternative to the stock model. They reported that it answered a request for drug-synthesis instructions with a very detailed step-by-step guide, which suggests the refusals are effectively removed.",
+     "links": {
+      "hf": "https://huggingface.co/DavidAU/OpenAi-GPT-oss-20b-abliterated-uncensored-NEO-Imatrix-gguf"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45394211"
+     ],
+     "voices_by": "claude-sonnet-5-5/f6441a07",
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Huihui-NVIDIA-Nemotron-Nano-9B-v2-abliterated",
+     "org": "huihui-ai (community)",
+     "kind": "neural-model",
+     "params": "8.9B",
+     "footprint_gb": 5.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "NVIDIA Open Model License (listed as \"other\")",
+     "released": "2026-01",
+     "status": "maintained",
+     "does": "Abliterated Nemotron Nano 9B v2, with imatrix GGUFs by mradermacher.",
+     "good_at": "Uncensored long-context hybrid model on small GPUs.",
+     "weak_at": "Hybrid architecture limits runtime choice.",
+     "people_say": "About 6K downloads of the GGUF.",
+     "links": {
+      "hf": "https://huggingface.co/mradermacher/Huihui-NVIDIA-Nemotron-Nano-9B-v2-abliterated-i1-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/huihui-ai",
+    "huggingface.co/HauhauCS",
+    "huggingface.co/DavidAU",
+    "huggingface.co/AEON-7",
+    "github.com/p-e-w/heretic (archived) and its forks",
+    "projectdiscovery.io/research (supply-chain risk)",
+    "arxiv: abliteration comparison papers (2512.13655, 2611.17846, 2608.18093)",
+    "r/LocalLLaMA",
+    "r/SillyTavernAI"
+   ],
+   "gap": "No trusted, independent audit service for uncensored builds exists: users must trust anonymous publishers and cannot easily verify that weights match the base model apart from the abliteration. Heretic's author archived the tool on 2026-11-28 with no successor. Several top-downloaded uncensored builds are 27B to 35B and do not fit 16 GB at Q4."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Training-free model editing (abliteration, steering and weight programming)",
+   "family": "Mid-size single-job LLMs",
+   "why": "A whole toolchain now modifies existing models without retraining: Heretic and other abliteration tools, control vectors for creative writing, KV-cache grafts (phantom-kv), Gryphe's lm_head-only StyleTune and OpenMed's hand-edited clinical weights. It deserves its own category with methods, tools and risk notes rather than a single risk bucket.",
+   "examples": [
+    "Heretic (archived 2026-11-28)",
+    "abliterix",
+    "jukofyork control vectors",
+    "phantom-kv",
+    "Gryphe StyleTune",
+    "OpenMed WSP-Clinical"
+   ]
+  },
+  {
+   "name": "Roleplay and fiction frontends and samplers",
+   "family": "Mid-size single-job LLMs",
+   "why": "Practitioners say the frontend, templates and samplers (DRY, XTC, antislop phrase banning) decide output quality as much as the model, and the same tools recur in every creative model thread.",
+   "examples": [
+    "SillyTavern",
+    "KoboldCpp",
+    "antislop-sampler",
+    "DRY and XTC samplers",
+    "Text-generation-webui"
+   ]
+  },
+  {
+   "name": "Speculative and multi-token decoding drafters",
+   "family": "Inference and runtimes",
+   "why": "Diffusion self-speculation, Qwen MTP heads, DFlash and Eagle3 drafters appear across model cards and complaints (missing MTP layers broke GGUFs). A catalogue of drafters and what each model supports would help.",
+   "examples": [
+    "Nemotron-Labs-Diffusion self-speculation",
+    "Qwen3.5 MTP",
+    "Eagle3 drafters",
+    "DFlash"
+   ]
+  },
+  {
+   "name": "Diffusion LM inference engines",
+   "family": "Inference and runtimes",
+   "why": "Diffusion LLMs mostly need non-llama.cpp stacks; several small projects (dInfer, diffuse-cpp, mojo-dllm, dLLM) fill the gap and are worth tracking as a runtime category.",
+   "examples": [
+    "dInfer",
+    "diffuse-cpp",
+    "mojo-dllm",
+    "dLLM library",
+    "WeDLM engine"
+   ]
+  },
+  {
+   "name": "Financial time-series and candlestick foundation models",
+   "family": "Time series and forecasting",
+   "why": "Kronos (K-line foundation model, MIT, very high download counts) and EXAONE Forecast for Finance are finance-specific forecasters that do not belong under finance LLMs.",
+   "examples": [
+    "Kronos",
+    "EXAONE Forecast for Finance",
+    "Chronos",
+    "TimesFM"
+   ]
+  },
+  {
+   "name": "Clinical NER and de-identification toolkits",
+   "family": "Documents and text",
+   "why": "OpenMed's SDK (clinical NER and HIPAA-style PII masking, local-first) points to a separate need from generative medical LLMs, and includes many small encoder models.",
+   "examples": [
+    "OpenMed SDK",
+    "Medical-NER (blaze999)",
+    "ClinicalBERT",
+    "Presidio"
+   ]
+  },
+  {
+   "name": "Cheminformatics toolkits and property predictors",
+   "family": "Science and engineering",
+   "why": "RDKit, Chemprop and AiZynthFinder are the validators and classical backbone that chemistry LLM answers must be checked against; they are not LLMs and should be a standalone category.",
+   "examples": [
+    "RDKit",
+    "Chemprop",
+    "AiZynthFinder",
+    "ReactionT5",
+    "MolT5"
+   ]
+  },
+  {
+   "name": "Legal text tools (citation extraction, clause extraction, legal encoders)",
+   "family": "Documents and text",
+   "why": "Because no strong small legal LLM exists, practical legal stacks use rule-based and encoder tools: eyecite, LexNLP, LEGAL-BERT and legal embedding models.",
+   "examples": [
+    "eyecite",
+    "LexNLP",
+    "LEGAL-BERT",
+    "legal embeddings (BGE-M3 legal Spanish)"
+   ]
+  },
+  {
+   "name": "Model supply-chain checks for community fine-tunes",
+   "family": "Security and trust",
+   "why": "ProjectDiscovery's backdoored fine-tune research and mislabelled uncensored builds show users need tools to diff weights against a base, verify publishers and sandbox agents; none are catalogued.",
+   "examples": [
+    "weight diffing against base models",
+    "safetensors scanners",
+    "sandboxed agent runtimes"
+   ]
+  },
+  {
+   "name": "Translation-specialist LLMs",
+   "family": "Mid-size single-job LLMs",
+   "why": "TranslateGemma (4B and 12B) and Sarvam-Translate are single-job translators distinct from multilingual chat models.",
+   "examples": [
+    "TranslateGemma",
+    "Sarvam-Translate",
+    "Hy-MT"
+   ]
+  },
+  {
+   "name": "Regional and national-jurisdiction legal and finance models",
+   "family": "Mid-size single-job LLMs",
+   "why": "The Hub is full of small jurisdiction-specific fine-tunes (India, Taiwan, Australia, Vietnam, Turkey, Korea) with no common index of coverage, licence or evaluation.",
+   "examples": [
+    "LegalParam",
+    "Llama-3.2-Taiwan-Legal-3B-Instruct",
+    "open-australian-legal-llm",
+    "Darwin-28B-KR-Legal"
+   ]
+  },
+  {
+   "name": "Molecular encoders and generative chemistry models",
+   "family": "Science and engineering",
+   "why": "ChemBERTa, ChemGPT and GT4SD T5 are widely downloaded non-chat chemistry models that sit beside, not inside, chemistry LLMs.",
+   "examples": [
+    "ChemBERTa",
+    "ChemGPT",
+    "GT4SD",
+    "MolT5"
+   ]
+  },
+  {
+   "name": "Hybrid Mamba-Transformer small models",
+   "family": "Mid-size single-job LLMs",
+   "why": "Nemotron Nano 9B v2, Granite-4.0-H, Falcon-H1 and Jamba2 share an architecture whose runtime support and long-context behaviour differ from plain transformers.",
+   "examples": [
+    "NVIDIA-Nemotron-Nano-9B-v2",
+    "Granite-4.0-H",
+    "Falcon-H1",
+    "Jamba2"
+   ]
+  }
+ ]
+}

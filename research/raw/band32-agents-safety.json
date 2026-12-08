@@ -1,0 +1,472 @@
+{
+ "chunk": "band32-agents-safety",
+ "family": "Agents & safety",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "The 27-35B tier of GUI agents fits a 32 GB machine at Q4: Holo4, Fara1.5-27B, UI-Venus-1.5-30B-A3B and EvoCUA-32B all have GGUFs in the 17-23 GB range. MoE (A3B) variants run much faster than dense 27-32B on Apple Silicon.",
+   "entries": [
+    {
+     "name": "Holo4-35B-A3B (Q4_K_M)",
+     "org": "H Company",
+     "kind": "neural-model",
+     "params": "35B MoE (3B active)",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Screen-grounded computer-use model: reads screenshots and emits click/type actions.",
+     "good_at": "Local GUI grounding and navigation with fast MoE decoding; permissive licence.",
+     "weak_at": "Q4_K_M file is 22.3 GB so little room for long screenshot context on 32 GB.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Holo4-27B (Q4_K_M)",
+     "org": "H Company",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 18.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Dense 27B sibling of Holo4 for GUI actions; q4_k_m GGUF is 16.9 GB plus 0.9 GB vision projector.",
+     "good_at": "Smaller footprint than the 35B-A3B; fits 24 GB GPU.",
+     "weak_at": "Non-commercial licence; dense so slower than the A3B on unified memory.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Hcompany/Holo4-27B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Fara1.5-27B (Q4_K_M)",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 19,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Computer-use web agent that acts from screenshots.",
+     "good_at": "MIT licence, 17.5 GB Q4_K_M, Q5/Q6 also fit (20.5/23.2 GB).",
+     "weak_at": "Q8_0 is 28.7 GB, over the band.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/bartowski/Fara1.5-27B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "UI-Venus-1.5-30B-A3B (Q4_K_M)",
+     "org": "inclusionAI",
+     "kind": "neural-model",
+     "params": "30B MoE (3B active)",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "GUI grounding and navigation MoE model.",
+     "good_at": "Q4_K_M 18.6 GB, fast MoE decoding.",
+     "weak_at": "Community GGUF (mradermacher), not first party.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/mradermacher/UI-Venus-1.5-30B-A3B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EvoCUA-32B-20260105 (UD-Q4_K_XL)",
+     "org": "Meituan",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Computer-use agent trained for desktop tasks.",
+     "good_at": "Open computer-use agent at 32B; UD-Q4_K_XL is 20.1 GB.",
+     "weak_at": "Community GGUF only; dense 32B is slow on Macs.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/spicyneuron/meituan-EvoCUA-32B-20260105-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GUI-Owl-1.5-32B-Instruct (Q4, approx)",
+     "org": "Alibaba mPLUG",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 21,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-02",
+     "status": "active",
+     "does": "GUI agent model; Q4 size is an estimate for a 32B (no GGUF listing checked; bf16 weights are 66.7 GB).",
+     "good_at": "Open weights, MIT.",
+     "weak_at": "Needs quantizing yourself unless a community GGUF is found.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/mPLUG/GUI-Owl-1.5-32B-Instruct"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "OpenCUA-32B (xlangai) as another 32B GUI agent"
+   ],
+   "gap": ""
+  },
+  {
+   "name": "Tool / function calling small LLMs",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "The 24-35B general and agentic models give far stronger tool use than small LLMs and fit 32 GB at Q4: Qwen3.6 27B and 35B-A3B, Qwen3-Coder-30B-A3B, GLM-4.7-Flash and Gemma 4 31B / 26B-A4B.",
+   "entries": [
+    {
+     "name": "Qwen3.6-27B (Q4_K_M)",
+     "org": "Qwen",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 18.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "see model card",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Dense general model with native tool calling.",
+     "good_at": "Agentic tool use at 27B; Q5_K_M 19.5 GB and Q6_K 22.5 GB also fit.",
+     "weak_at": "Dense, slower on unified memory than MoE.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3.6-27B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3.6-35B-A3B (UD-Q4_K_M)",
+     "org": "Qwen",
+     "kind": "neural-model",
+     "params": "35B MoE (3B active)",
+     "footprint_gb": 23.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "see model card",
+     "released": "2026-04",
+     "status": "active",
+     "does": "MoE general model with tool calling; 22.1 GB at UD-Q4_K_M.",
+     "good_at": "Fast decoding for its size; widely downloaded.",
+     "weak_at": "Tight on 32 GB with long context.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-Coder-30B-A3B-Instruct (Q4_K_M)",
+     "org": "Qwen",
+     "kind": "neural-model",
+     "params": "30B MoE (3B active)",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Coding model with function-calling support for agent harnesses.",
+     "good_at": "Popular local coding-agent backbone; fast MoE.",
+     "weak_at": "Older than Qwen3.6 line.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GLM-4.7-Flash (Q4_K_M)",
+     "org": "Z.ai",
+     "kind": "neural-model",
+     "params": "30B MoE",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Agentic MoE model with tool calling; MXFP4 17.0 GB, Q4_K_M 18.3 GB.",
+     "good_at": "MIT, popular quant base.",
+     "weak_at": "Large community fine-tune spread, quality varies.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/GLM-4.7-Flash-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 4 31B-it (Q4_K_M)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "31B",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "see model card",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Dense Gemma 4 with function calling and vision; Q4_K_M 18.3 GB.",
+     "good_at": "Strong all-rounder; Q5_K_M 21.7 GB also fits.",
+     "weak_at": "Dense; long context KV adds up.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 4 26B-A4B-it (UD-Q4_K_M)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "26B MoE (4B active)",
+     "footprint_gb": 18.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "see model card",
+     "released": "2026-03",
+     "status": "active",
+     "does": "MoE Gemma 4 with tool calling and vision; 16.9 GB at Q4.",
+     "good_at": "Fast decoding; Q6_K 23 GB fits.",
+     "weak_at": "MoE routing is sensitive to an 8-bit KV cache.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Safety and content-moderation guards",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Most guards are 8B or less; the 32 GB tier is Llama Guard 4 12B at bf16 and the old ShieldGemma 27B.",
+   "entries": [
+    {
+     "name": "Llama-Guard-4-12B (bf16)",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 25,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Llama 4 community licence",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Multimodal safety classifier for prompts and responses.",
+     "good_at": "Image + text moderation in one model; 24 GB bf16 (a w4a16 quant exists, ~8 GB, under band).",
+     "weak_at": "Large for a classifier; licence restrictions.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/meta-llama/Llama-Guard-4-12B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ShieldGemma-27B (Q4, approx)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 18,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Gemma terms",
+     "released": "2024-07",
+     "status": "stale",
+     "does": "Policy-conditioned text safety classifier; community GGUFs exist (Q4 size estimated, bf16 about 54 GB).",
+     "good_at": "Largest of the ShieldGemma line.",
+     "weak_at": "Old (2024), based on Gemma 2.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/google/shieldgemma-27b"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": "No newer guard model sits in this band; gpt-oss-safeguard-20b is only 11.6 GB at Q4_K_M."
+  },
+  {
+   "name": "Judges and reward models",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Reward models are mostly 8B or less. The one in-band option is Skywork-Reward-Gemma-2-27B at Q4.",
+   "entries": [
+    {
+     "name": "Skywork-Reward-Gemma-2-27B-v0.2 (Q4, approx)",
+     "org": "Skywork",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 18,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "see model card",
+     "released": "2024-10",
+     "status": "superseded",
+     "does": "Scalar reward model for ranking responses (bf16 is 54.5 GB; Q4 footprint estimated).",
+     "good_at": "Preference scoring.",
+     "weak_at": "Superseded by Skywork-Reward-V2 line (smaller).",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Skywork/Skywork-Reward-Gemma-2-27B-v0.2"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": "General 27-32B instruct models used as LLM judges are covered under tool-calling entries."
+  },
+  {
+   "name": "Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Models to drive these harnesses at 32 GB: Devstral-Small-2 24B at Q6/Q8, Qwen3-Coder-30B-A3B and SWE-agent-LM-32B.",
+   "entries": [
+    {
+     "name": "Devstral-Small-2-24B-Instruct-2512 (Q8_0)",
+     "org": "Mistral",
+     "kind": "neural-model",
+     "params": "24B",
+     "footprint_gb": 26.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "see model card (listed as other)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Coding-agent model for OpenHands-style harnesses; Q8_0 is 25.1 GB, Q6_K 19.3 GB (Q4_K_M 14.3 GB is under band).",
+     "good_at": "Strong agent behaviour at Q6/Q8 for 24B.",
+     "weak_at": "Q8 leaves little room for context on 32 GB.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SWE-agent-LM-32B (Q4, approx)",
+     "org": "SWE-bench / Princeton",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 21,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "see model card",
+     "released": "2025-04",
+     "status": "superseded",
+     "does": "Model trained on SWE-agent trajectories for repository issue fixing; Mungert GGUFs exist (size estimated).",
+     "good_at": "Purpose-built for SWE-agent.",
+     "weak_at": "Older Qwen2.5-based; superseded by newer coder models.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/SWE-bench/SWE-agent-LM-32B"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  }
+ ],
+ "new_categories": []
+}

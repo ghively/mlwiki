@@ -1,0 +1,3965 @@
+{
+ "chunk": "tiny-tinyml-on-device-2",
+ "family": "Tiny, TinyML & on-device",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Open-vocabulary speech recognition on microcontrollers",
+   "does": "Transcribes free-form speech (any words, not a fixed command list) on a microcontroller-class chip with no cloud, no GPU and usually no neural accelerator.",
+   "uses": [
+    "offline voice notes on a handheld gadget",
+    "hands-free control where commands are not known in advance",
+    "captions on a battery device",
+    "privacy-first voice input for embedded products"
+   ],
+   "maturity": "early",
+   "state_of_play": "This category barely existed a few months ago: until autumn 2026 microcontrollers could only do closed command lists (Espressif MultiNet, keyword spotters, Moonshine's tiny SpellingCNN command recognizer). Two October 2026 projects changed that by running real open-vocabulary English recognisers on ESP32 chips: Oido on the $5 ESP32-S3 (a few-megabyte int4 Conformer-CTC with a small language model) and esp32-pie-asr on the ESP32-P4 (Banafo's 66M-parameter Kroko transducer squeezed to 2 and 4 bits, read from an SD card). Both are single-author research-grade releases with narrow board requirements, English-first coverage, and licences that limit commercial use (Oido's model files are non-commercial; Kroko weights are share-alike). Anything below roughly 8 MB of RAM on a Cortex-M part still has no open-vocabulary option; Cortex-M plus Ethos-U NPU boards are served only by command-style models.",
+   "entries": [
+    {
+     "name": "esp32-pie-asr (Kroko English, 2/4-bit)",
+     "org": "BoumedineBillal (community)",
+     "kind": "neural-model",
+     "params": "65.7M",
+     "footprint_gb": 0.032,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Code Apache-2.0; weights CC-BY-SA-4.0 (inherited from Kroko)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A streaming transducer speech recogniser (Banafo's Kroko English model, compressed from 71 MB to about 27 MB with 2- and 4-bit weights) that runs live on the two RISC-V cores of an ESP32-P4 using its SIMD extension. Weights are read from a microSD card; an optional phrase list boosts chosen words and sentences without retraining.",
+     "good_at": "Real open-vocabulary English transcription on a microcontroller with no accelerator; streaming output; hotword/phrase lists that make voice-control demos reliable; bit-exact PC build so you can test without the board.",
+     "weak_at": "Needs the newer ESP32-P4 chip revision with 32 MB of PSRAM, a screen and an SD card; English only; words settle about two seconds after being spoken and the chip runs a little slower than real time; very little internal RAM is left over; board testing tooling is Windows-centric.",
+     "people_say": "Very new (about 60 stars when read), so there is little community reaction yet; the only open issue is a request to add French via Kroko. The author notes phrase lists are tuned on the same clips used to test them and that the 16 MB flash version of the weights did not fit.",
+     "links": {
+      "hf": "https://huggingface.co/BoumedineBillal/esp32-pie-asr-kroko-en",
+      "repo": "https://github.com/BoumedineBillal/esp32-pie-asr",
+      "paper": "https://arxiv.org/abs/2610.38739"
+     },
+     "community_links": [
+      "https://github.com/BoumedineBillal/esp32-pie-asr/issues"
+     ]
+    },
+    {
+     "name": "Oido",
+     "org": "Lokutor",
+     "kind": "neural-model",
+     "params": "13M (v1); v2 int4 files of 5.9-7.7 MB",
+     "footprint_gb": 0.008,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Code GPL-3.0 (commercial licence on request); model files CC BY-NC-SA 4.0 plus Lokutor terms, i.e. non-commercial",
+     "released": "2026-10",
+     "status": "active",
+     "does": "An inference engine plus a family of tiny int4/int8 Conformer-CTC English and Spanish recognisers with a small n-gram language model, designed to run on a stock ESP32-S3 (16 MB flash, 8 MB PSRAM) on a single core.",
+     "good_at": "The cheapest hardware that can do open-vocabulary recognition at all (a roughly $5 ESP32-S3 dev board); version 2 streaming models run faster than real time; English and Spanish.",
+     "weak_at": "Dual-core mode is disabled because it gave wrong results on the tested boards (suspected power supply); a one-shot transcribe call inside a live capture loop hangs, so streaming must be used; the transducer weights are not bundled and must be fetched from NVIDIA; model licence blocks commercial use without a written deal; copyleft code licence.",
+     "people_say": "About 150 stars and two open issues when read; the maintainers openly document the dual-core failure and a dated status note instead of hiding it. No independent field reports found yet.",
+     "links": {
+      "repo": "https://github.com/lokutor-ai/oido",
+      "paper": "https://arxiv.org/abs/2610.13447"
+     },
+     "community_links": [
+      "https://github.com/lokutor-ai/oido"
+     ]
+    },
+    {
+     "name": "ESP-SR MultiNet",
+     "org": "Espressif",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "see repository LICENSE (not stated on the README page)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Espressif's speech-command recogniser for ESP32-S3, ESP32-P4 and ESP32-S31: it listens after a wake word and matches a configured list of up to about 300 Chinese or English commands. It ships beside WakeNet wake words, the AFE (echo cancellation, beamforming, noise suppression) and VADNet voice activity detection.",
+     "good_at": "The mature, supported way to do offline voice control on ESP32 with a complete audio front end; commands can be edited at build time.",
+     "weak_at": "Closed vocabulary only: it cannot transcribe free speech. Chinese and English only. Custom wake words need Espressif's service, and the issue tracker is full of wake-word requests.",
+     "people_say": "The tracker is dominated by custom wake-word requests; users also report intermittent WakeNet9 detection dropouts, a MultiNet6 crash while idle, a MultiNet7 memory leak in the CTC decoder, repeated detections, and a WakeNet10 loader that expects the wrong file name.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-sr"
+     },
+     "community_links": [
+      "https://github.com/espressif/esp-sr/issues"
+     ]
+    },
+    {
+     "name": "Moonshine Voice micro (RP2350 command STT)",
+     "org": "Moonshine AI (Useful Sensors)",
+     "kind": "neural-model",
+     "params": "n/a (tiny CNNs)",
+     "footprint_gb": 0.0005,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "A microcontroller reference build of the Moonshine voice toolkit: a roughly 90 KiB voice activity detector, a 1.3 MiB SpellingCNN speech-to-text model and a 1.8 MiB neural diphone text-to-speech voice, all on a Raspberry Pi RP2350 using TensorFlow Lite Micro in about 470 KB of RAM.",
+     "good_at": "Fits real speech in/out into well under 1 MB of RAM; MIT licence; includes a training path for custom words.",
+     "weak_at": "It is command and custom-word recognition, not open-vocabulary dictation (the page does not claim otherwise); only the RP2350 is documented.",
+     "people_say": "The wider Moonshine tracker shows packaging, Android and WASM bugs rather than MCU complaints; no MCU-specific community reports were found.",
+     "links": {
+      "repo": "https://github.com/moonshine-ai/moonshine/tree/main/micro",
+      "home": "https://github.com/moonshine-ai/moonshine"
+     },
+     "community_links": [
+      "https://github.com/moonshine-ai/moonshine/issues"
+     ]
+    }
+   ],
+   "watch": [
+    "github.com/BoumedineBillal/esp32-pie-asr",
+    "github.com/lokutor-ai/oido",
+    "github.com/espressif/esp-sr",
+    "github.com/moonshine-ai/moonshine (micro/)",
+    "Banafo Kroko on Hugging Face",
+    "r/esp32 and r/embedded",
+    "arXiv cs.SD / eess.AS for 'microcontroller' ASR papers"
+   ],
+   "gap": "No open-vocabulary recogniser for Cortex-M class parts with under 1 MB of RAM (STM32, nRF, RP2350) and no multilingual or commercially licensed option on any MCU; everything open is English-first and research-grade."
+  },
+  {
+   "name": "Tiny speech recognition (CPU/phone)",
+   "does": "Turns speech into text with models small enough to run on an ordinary CPU, a Raspberry Pi, a browser tab or a phone, without a GPU or the cloud.",
+   "uses": [
+    "push-to-talk dictation apps",
+    "live captions on a laptop or phone",
+    "voice assistants on a Raspberry Pi or Home Assistant box",
+    "offline meeting and voice-note transcription",
+    "voice front end for small local LLM agents"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Whisper tiny/base/small (usually via whisper.cpp or faster-whisper) is still the default tiny recogniser because it is multilingual and runs everywhere, but it hallucinates on silence and needs chunking. The newer English-first and streaming families are eating into it: Moonshine (tiny 27M, streaming tiny 34M, small 123M) was built for live captioning on edge hardware, and the k2/icefall Zipformer family (Kroko, many community models) powers streaming ASR through sherpa-onnx. At the 0.6B end, NVIDIA Parakeet TDT v3, Nemotron 3.5 streaming and Qwen3-ASR 0.6B all run on a CPU or laptop GPU and are what dictation-app users now compare against Whisper large turbo; practitioners say Parakeet is faster but Whisper still wins on noisy, accented or unusual-language audio. Old Kaldi-era tools (Vosk, PocketSphinx) remain for tiny footprints and fixed-vocabulary work but have slowed down. Open problems: punctuation and casing in streaming mode, accented speech, low-resource languages at tiny sizes, and licences (several good models are non-commercial or share-alike). Second-pass additions: faster-whisper is the usual engine for Whisper on CPU and CUDA, Whisper large-v3-turbo remains the accuracy reference that people drop back to, and 2026 brought open streaming speech-LLMs (Voxtral Mini 4B Realtime, with C, Rust and MLX community runtimes) that are accurate but still too heavy for Pi-class boards. NVIDIA also publishes English-only (Parakeet v2, a 110M TDT-CTC), translation (Canary-1B-Flash) and speech-LLM (Canary-Qwen 2.5B) checkpoints under CC-BY. Meta MMS stays the only open option for a thousand-plus languages but is non-commercial.",
+   "entries": [
+    {
+     "name": "Moonshine (tiny/base and streaming tiny/small/medium)",
+     "org": "Moonshine AI (Useful Sensors)",
+     "kind": "neural-model",
+     "params": "27M tiny, 61M base; streaming 34M tiny (model card; the Hub counts about 44M for the tiny streaming checkpoint), 123M small, 245M medium",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "phone",
+      "browser",
+      "mcu",
+      "nvidia"
+     ],
+     "licence": "MIT for English and the streaming models; legacy non-English non-streaming models use the non-commercial Moonshine Community Licence",
+     "released": "2024-10",
+     "status": "active",
+     "does": "Encoder-decoder transformer recognisers built for live, low-latency speech on edge hardware. The newer streaming line uses a sliding-window encoder so work happens while you are still speaking, and monolingual models exist for Spanish, German, Mandarin, Japanese, Korean, Vietnamese, Ukrainian, Arabic and Tagalog.",
+     "good_at": "Low-latency live captions and voice commands on small CPUs, Raspberry Pi and phones; compute scales with audio length rather than a fixed 30-second window; many languages as separate small models; Python, Android, iOS, WASM and C++ runtimes.",
+     "weak_at": "Quality on heavy accents or noisy audio is below the big Whisper models; the model card warns of repetition loops and tells you to cap output length; non-English legacy models carry a non-commercial licence; the English-first streaming code still has rough edges.",
+     "people_say": "Recent tracker traffic is mostly integration bugs: wrong wheel tags on Intel Macs, an Android SIGILL on very new Snapdragon chips, a hard-coded token-rate cap that truncates fast speech with speculative decoding, wrong word timestamps in streaming, WASM cache failures, and a question about the licence basis of the Llama-derived tokenizer. People are actively using it, not abandoning it.",
+     "links": {
+      "hf": "https://huggingface.co/moonshine-ai/moonshine-streaming-tiny",
+      "repo": "https://github.com/moonshine-ai/moonshine",
+      "paper": "https://arxiv.org/abs/2410.15608"
+     },
+     "community_links": [
+      "https://github.com/moonshine-ai/moonshine/issues"
+     ]
+    },
+    {
+     "name": "Whisper tiny / base / small",
+     "org": "OpenAI",
+     "kind": "neural-model",
+     "params": "39M tiny, 74M base, 244M small",
+     "footprint_gb": 0.15,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT (code and weights in the OpenAI repository; some Hugging Face model cards tag individual checkpoints Apache-2.0, e.g. whisper-small)",
+     "released": "2022-09",
+     "status": "maintained",
+     "does": "The original multilingual encoder-decoder speech recogniser; the small checkpoints trade accuracy for size and run through whisper.cpp, faster-whisper, transformers.js and many apps.",
+     "good_at": "Ninety-odd languages, translation to English, enormous tooling and ready-made quantised builds; the safe default when you do not know the language or audio.",
+     "weak_at": "The tiny and base checkpoints are noticeably worse than larger Whisper on noisy or accented audio; fixed 30-second windows mean chunking for long audio; hallucinated text on silence; not truly streaming.",
+     "people_say": "A dictation-app user on Hacker News says the smaller distilled Whisper models 'tend to suck' and recommends running voice activity detection first to drop junk audio; others say Whisper large turbo is still more robust on accents and noise than faster newer models.",
+     "links": {
+      "hf": "https://huggingface.co/openai/whisper-tiny.en"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47680309",
+      "https://news.ycombinator.com/item?id=47258801"
+     ]
+    },
+    {
+     "name": "whisper.cpp",
+     "org": "ggml-org (Georgi Gerganov)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2022-10",
+     "status": "active",
+     "does": "A dependency-light C/C++ runtime for Whisper models with quantised GGML builds, Core ML, Vulkan, CUDA and WebAssembly paths; the engine behind a large share of local dictation and captioning apps.",
+     "good_at": "Running Whisper tiny to large on almost any machine, including old GPUs and phones, from one small binary.",
+     "weak_at": "Inherits Whisper's hallucination and chunking behaviour; streaming accuracy is a recurring question; it is a Whisper runtime, not a place to find newer architectures.",
+     "people_say": "The discussion board is a showcase of apps built on it (Windows GUIs, macOS system-audio transcribers, Vulkan interview copilots), plus requests for official Windows CPU builds, benchmarks on legacy GPUs and an open question about streaming accuracy.",
+     "links": {
+      "hf": "https://huggingface.co/ggerganov/whisper.cpp",
+      "repo": "https://github.com/ggml-org/whisper.cpp"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/whisper.cpp/discussions"
+     ]
+    },
+    {
+     "name": "Distil-Whisper (distil-small.en)",
+     "org": "Hugging Face",
+     "kind": "neural-model",
+     "params": "166M small.en",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "A distilled English-only Whisper with a much shallower decoder, used as a faster drop-in for transformers.js, faster-whisper and speculative decoding.",
+     "good_at": "English transcription in the browser or on CPU with lower latency than the matching Whisper checkpoint.",
+     "weak_at": "English only; inherits Whisper's silence hallucinations; superseded in many apps by Moonshine and Parakeet.",
+     "people_say": "Referred to by dictation-app builders as one of the 'small distilled Whisper' options that are fast but give up quality.",
+     "links": {
+      "hf": "https://huggingface.co/distil-whisper/distil-small.en"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47680309"
+     ]
+    },
+    {
+     "name": "Kroko ASR (community English/Spanish/French/German/Portuguese models)",
+     "org": "Banafo",
+     "kind": "neural-model",
+     "params": "65.7M (English)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "Community models CC-BY-SA; separate paid commercial/OEM models",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Streaming Zipformer transducer models released through sherpa-onnx with Android and WebAssembly demos; the English model is also the base of the ESP32-P4 microcontroller port.",
+     "good_at": "Low-latency streaming with small CPU cost, in the browser or on a phone, in five languages, with a clear free-vs-commercial split.",
+     "weak_at": "Share-alike weights complicate closed-source products; best models are the paid ones; the community has asked for more languages (French requests on the ESP32 port).",
+     "people_say": "A third party was able to squeeze it onto a microcontroller, which is the strongest recent sign of its practicality; otherwise community talk lives in the maker's own Discord and subreddit.",
+     "links": {
+      "hf": "https://huggingface.co/Banafo/Kroko-ASR",
+      "home": "https://kroko.ai/"
+     },
+     "community_links": [
+      "https://github.com/BoumedineBillal/esp32-pie-asr/issues"
+     ]
+    },
+    {
+     "name": "sherpa-onnx",
+     "org": "k2-fsa (Next-gen Kaldi)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "npu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "active",
+     "does": "An offline speech toolkit on ONNX Runtime covering streaming and offline ASR, TTS, keyword spotting, VAD, diarization, speaker ID, language ID, audio tagging, denoising and source separation, with bindings for a dozen languages.",
+     "good_at": "The one runtime that runs Zipformer, Paraformer, SenseVoice, Whisper, Moonshine and Parakeet models and also TTS (Piper, Matcha, Kokoro, Supertonic) on Android, iOS, WearOS, Raspberry Pi, RISC-V, Rockchip and Qualcomm NPUs and the browser.",
+     "weak_at": "Large surface area means issues pile up (feature-extractor options ignored by offline streams, a reported websocket-server buffer overflow, diarization merging speakers on some CPUs); no microcontroller target.",
+     "people_say": "The tracker is very active with model-addition requests (small multilingual phone recogniser, Libra-TTS, NPU boards like the RK3572) and a few bug and security reports; maintainers add new models quickly.",
+     "links": {
+      "repo": "https://github.com/k2-fsa/sherpa-onnx"
+     },
+     "community_links": [
+      "https://github.com/k2-fsa/sherpa-onnx/issues"
+     ]
+    },
+    {
+     "name": "Parakeet TDT 0.6B v3",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "A FastConformer transducer that transcribes 25 European languages with automatic language detection, punctuation and word timestamps; GGUF, CoreML and MLX ports exist.",
+     "good_at": "Fast batch and long-form transcription on laptops and Apple Silicon; commercially usable licence; widely adopted in dictation apps.",
+     "weak_at": "No Chinese, Japanese, Korean or Arabic; users report it a little behind Whisper large turbo on noisy or accented audio; cannot be fine-tuned easily on Apple Silicon; reference route is the large NeMo install.",
+     "people_say": "Hacker News users report it as much faster than Whisper turbo on an M1 and 'hands down the fastest local models' via CoreML, with accuracy roughly comparable on clean audio; one dictation user switched back to Whisper large turbo because Parakeet felt 'subtly worse'.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47258801",
+      "https://news.ycombinator.com/item?id=47680309"
+     ]
+    },
+    {
+     "name": "Nemotron 3.5 ASR Streaming 0.6B",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "OpenMDW-1.1 per the first-pass read of the card; the Hub licence tag just says \"other\", so read the card before commercial use",
+     "released": "2026-05",
+     "status": "active",
+     "does": "A cache-aware streaming FastConformer-RNNT in the Parakeet family covering around 35 languages with configurable latency; community GGUF, ONNX int4, CoreML int8 and LiteRT builds exist.",
+     "good_at": "Streaming multilingual recognition with a latency knob; lots of community conversions for CPU, Apple and phone use.",
+     "weak_at": "At 0.6B it is on the heavy side for phones and Pi-class boards; the reference path is NeMo.",
+     "people_say": "One commenter used this model for a local closed-caption overlay on Linux and said that was easy to build on top of it.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50532784"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Qwen3-ASR 0.6B",
+     "org": "Qwen (Alibaba)",
+     "kind": "neural-model",
+     "params": "0.6B backbone (about 0.94B counted by the Hub)",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A speech-LLM style recogniser in the Qwen3 family with a 0.6B and a 1.7B version; downstream apps already pair INT8 builds with sherpa-onnx.",
+     "good_at": "Multilingual recognition including Chinese with a permissive licence and heavy adoption.",
+     "weak_at": "Heavier than Moonshine or Zipformer; LLM-style decoder can loop on bad audio; fewer CPU-optimised runtimes than Whisper.",
+     "people_say": "The Hub shows about 240k downloads for the 0.6B and 1.9M for the 1.7B sibling. A Hacker News post titled \"Model Arena: Qwen3-ASR vs. faster-whisper in real time (the WER is not enough)\" suggests builders are comparing it directly with Whisper in live use; that post was not opened.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-ASR-0.6B",
+      "paper": "https://arxiv.org/abs/2601.21337"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SenseVoice-Small",
+     "org": "Alibaba FunAudioLLM / FunASR",
+     "kind": "neural-model",
+     "params": "about 234M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "FunASR MODEL_LICENSE (custom, 'other' on the Hub)",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "A non-autoregressive recogniser for Mandarin, Cantonese, English, Japanese and Korean that also outputs emotion and audio-event tags; GGUF builds run as a single llama.cpp-based binary.",
+     "good_at": "Very fast CPU decoding for Chinese-language speech with extra emotion/event labels.",
+     "weak_at": "Five languages only; custom licence needs reading; fewer English-quality claims than Parakeet or Whisper.",
+     "people_say": "Commenters found SenseVoice-Small usable but clearly weaker than Whisper large v3, though its extra annotation output was interesting. One thought the claims of an advantage on Chinese and Cantonese were overstated.",
+     "links": {
+      "hf": "https://huggingface.co/FunAudioLLM/SenseVoiceSmall"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41828467",
+      "https://news.ycombinator.com/item?id=41826943"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GigaAM-v3",
+     "org": "Sber / ai-sage",
+     "kind": "neural-model",
+     "params": "220-240M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-11",
+     "status": "active",
+     "does": "A Conformer foundation model pretrained on Russian speech with CTC and RNN-T heads, including variants that add punctuation and text normalisation.",
+     "good_at": "The strongest open Russian option, including call-centre and disordered-speech domains; permissive licence.",
+     "weak_at": "Russian-first; model-card comparisons are the authors' own.",
+     "people_say": "Appears in the Hub's trending ASR lists with a v4 and a multilingual v2 following; no independent thread read.",
+     "links": {
+      "hf": "https://huggingface.co/ai-sage/GigaAM-v3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Vosk",
+     "org": "Alpha Cephei",
+     "kind": "library",
+     "params": "about 50 MB small models",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "maintained",
+     "does": "A Kaldi-based offline recogniser with small models for 20+ languages and bindings for Python, Java, Node, C#, Rust and Go.",
+     "good_at": "Truly tiny footprints, runtime-adjustable vocabularies, many languages, works on Raspberry Pi and Android.",
+     "weak_at": "Accuracy and robustness are well behind modern neural models; build and packaging issues are frequent.",
+     "people_say": "The tracker carries 550+ open issues and a user asking whether the project is still in development; recent threads are about missing Windows ARM64 wheels, an unresolved Google Play rejection and licence notices for the Android build.",
+     "links": {
+      "repo": "https://github.com/alphacep/vosk-api"
+     },
+     "community_links": [
+      "https://github.com/alphacep/vosk-api/issues"
+     ]
+    },
+    {
+     "name": "PocketSphinx",
+     "org": "Carnegie Mellon University (maintained by David Huggins-Daines)",
+     "kind": "classical-method",
+     "params": "n/a (HMM/GMM acoustic model plus n-gram language model)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "BSD-like (see repository LICENSE)",
+     "released": "2000s",
+     "status": "maintained",
+     "does": "A small C speech recogniser using classical hidden-Markov acoustic models and statistical language models, with Python bindings.",
+     "good_at": "Tiny footprint, keyword spotting and fixed grammars, runs on nearly anything with no neural runtime.",
+     "weak_at": "Poor on free dictation, noise and accents compared with any modern neural model.",
+     "people_say": "Still maintained with thousands of commits and about 4k stars, kept alive mostly for grammar-constrained and embedded uses.",
+     "links": {
+      "repo": "https://github.com/cmusphinx/pocketsphinx"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mozilla DeepSpeech / Coqui STT",
+     "org": "Mozilla / Coqui",
+     "kind": "neural-model",
+     "params": "about 50M class",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "MPL-2.0",
+     "released": "2017",
+     "status": "superseded",
+     "does": "Early end-to-end CTC recognisers that ran on Raspberry Pi and Android; both projects were wound down and are listed so people recognise the name.",
+     "good_at": "Historic reference; small TFLite builds.",
+     "weak_at": "Unmaintained and well behind current models.",
+     "people_say": "Typically cited today as the thing Moonshine, Vosk and Whisper replaced; no recent thread read.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "faster-whisper",
+     "org": "SYSTRAN",
+     "kind": "library",
+     "params": "n/a (runs Whisper checkpoints)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-02",
+     "status": "active",
+     "does": "A reimplementation of Whisper inference on CTranslate2 with int8 and float16 quantisation, voice-activity filtering and word timestamps; the backend of many transcription tools and diarisation projects.",
+     "good_at": "Much faster and lighter than the reference Whisper code on both CPU and GPU, with the same accuracy; Python-first and easy to embed; ready-made converted checkpoints for every Whisper size including large-v3-turbo and distil models.",
+     "weak_at": "Still Whisper underneath (silence hallucinations, 30-second windows); no Apple Metal path (people use whisper.cpp or MLX there); CUDA library version mismatches are a common install snag.",
+     "people_say": "On the original Hacker News launch thread people asked how it compares with whisper.cpp with cuBLAS and wanted a C/C++ port, and several named it as the engine inside diarisation and web-app projects; it is still pushed to weekly and has about 27k stars.",
+     "links": {
+      "repo": "https://github.com/SYSTRAN/faster-whisper",
+      "hf": "https://huggingface.co/Systran/faster-whisper-small"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=36808698"
+     ]
+    },
+    {
+     "name": "Whisper large-v3-turbo",
+     "org": "OpenAI",
+     "kind": "neural-model",
+     "params": "0.81B",
+     "footprint_gb": 1.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2024-10",
+     "status": "active",
+     "does": "Large-v3 with the decoder cut from 32 layers to 4, giving near-large accuracy at a fraction of the compute; runs through whisper.cpp, faster-whisper, MLX and transformers.js.",
+     "good_at": "The robust multilingual default on a laptop or 8 GB GPU; copes with accents and noise better than the tiny/small checkpoints and than most newer fast models.",
+     "weak_at": "Not tiny (about 1.6 GB at 16-bit, about 0.8 GB quantised); same hallucination and chunking behaviour as all Whisper; not streaming.",
+     "people_say": "Dictation-app builders in the Hacker News threads already cited for this chunk keep returning to large-v3-turbo as the accuracy reference and go back to it when faster models feel subtly worse on accents; the Hub shows over 4M downloads.",
+     "links": {
+      "hf": "https://huggingface.co/openai/whisper-large-v3-turbo"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47680309"
+     ]
+    },
+    {
+     "name": "Distil-Whisper large-v3.5",
+     "org": "Hugging Face (distil-whisper)",
+     "kind": "neural-model",
+     "params": "0.76B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "The large English-leaning distilled Whisper trained on far more data than earlier distil releases, intended for speculative decoding and fast long-form transcription.",
+     "good_at": "Close to large-v3 behaviour with a much shallower decoder; permissive licence.",
+     "weak_at": "Overlaps heavily with large-v3-turbo, which most people already have; downloads are small relative to turbo.",
+     "people_say": "One user alternates between Distil-Whisper large-v3.5 and Parakeet v3 in a local dictation app. They describe Parakeet v3 as very fast but making more errors, while Distil-Whisper large-v3.5 is a bit slower.",
+     "links": {
+      "hf": "https://huggingface.co/distil-whisper/distil-large-v3.5"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46741885"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Parakeet TDT 0.6B v2 (English)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "The English-only predecessor of Parakeet v3: a FastConformer-TDT transducer with punctuation, capitalisation and word timestamps, with CoreML, MLX and GGUF ports.",
+     "good_at": "Very fast English batch transcription; commercial-friendly licence; strong in dictation apps.",
+     "weak_at": "English only (v3 covers 25 European languages); NeMo is the reference install.",
+     "people_say": "Commenters praise Parakeet TDT 0.6B v2 as fast and accurate for on-device English transcription, and say it runs well on older laptops and an iPhone. One said they would pick Parakeet over Whisper in almost all situations, and a browser WebGPU port has been built for it.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50287289",
+      "https://news.ycombinator.com/item?id=48895258",
+      "https://news.ycombinator.com/item?id=48587153",
+      "https://news.ycombinator.com/item?id=49213472",
+      "https://news.ycombinator.com/item?id=47260168"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Parakeet TDT-CTC 110M",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.11B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "A 110M-parameter English FastConformer with both TDT and CTC heads, the smallest NVIDIA ASR checkpoint.",
+     "good_at": "Small enough for CPU and Jetson-class devices; commercial-friendly licence.",
+     "weak_at": "English only; lower accuracy than the 0.6B models; older and not updated.",
+     "people_say": "One developer building an Android voice assistant said Parakeet is much, much better than Whisper for their pipeline. They made a 4-bit quant of the 110M model for weaker test devices.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/parakeet-tdt_ctc-110m"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50568405"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Canary-1B-Flash",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.81B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "A fast multitask FastConformer-Transformer that does English, German, French and Spanish transcription and speech translation between them.",
+     "good_at": "Translation plus transcription in one small model; commercial licence.",
+     "weak_at": "Four languages only; heavier than Parakeet for pure transcription.",
+     "people_say": "Commenters point out that it supports only four languages: English, German, Spanish and French.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/canary-1b-flash"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43428043"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Canary-Qwen-2.5B",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "2.56B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "A speech-augmented language model (FastConformer encoder plus Qwen3 decoder with LoRA) that transcribes English and can also summarise or answer questions about the audio.",
+     "good_at": "One model for transcription plus text tasks over the transcript, still 16 GB-friendly at 16-bit.",
+     "weak_at": "English only; heavier than dedicated ASR models; NeMo toolchain.",
+     "people_say": "One commenter wanted a local, Whisper-alternative version of this model, citing its speed and lower word error rate compared with Whisper.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/canary-qwen-2.5b"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44945684"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Voxtral Mini 4B Realtime",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "4.4B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A streaming speech-to-text model with a configurable delay that Mistral released with open weights; community ports include a pure-C CPU runner, a Rust build that runs in a browser and an MLX version.",
+     "good_at": "Real-time multilingual transcription with an Apache licence and an unusually wide set of community runtimes.",
+     "weak_at": "At 4.4B parameters it needs about 3 GB even quantised, so it is not a Pi-class model; the pure-C port is reported too slow on a desktop CPU for dictation.",
+     "people_say": "The pure-C port thread reports an easy Linux build but no live microphone mode outside macOS, and one user found it too slow on an AMD 7800X3D and preferred voxtype or whisper.cpp for daily use; the Rust browser port drew over 400 points.",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46954049",
+      "https://news.ycombinator.com/item?id=46954136"
+     ]
+    },
+    {
+     "name": "Voxtral Mini 3B (2507)",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "4.7B counted by the Hub",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "An earlier Voxtral that transcribes and also answers questions about audio, built on a small Mistral language model.",
+     "good_at": "Transcription plus audio understanding with open weights.",
+     "weak_at": "Not streaming; heavier than dedicated ASR models.",
+     "people_say": "One commenter who tested many STT models on German, Italian and English meeting audio said Voxtral Mini 3B was the only local model that satisfied them. Others use it in the Handy app and in a fully local browser demo.",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Voxtral-Mini-3B-2507"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49471856",
+      "https://news.ycombinator.com/item?id=44672133",
+      "https://news.ycombinator.com/item?id=50169020"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Granite Speech 3.3 2B",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "about 3B counted by the Hub",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A speech-LLM from IBM that transcribes and translates speech and is meant to be paired with a Granite language model.",
+     "good_at": "Enterprise-friendly licence; English plus several European and Asian languages.",
+     "weak_at": "Heavier than most listed recognisers; small community.",
+     "people_say": "Hub shows about 19k downloads; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-speech-3.3-2b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Fun-ASR-Nano",
+     "org": "Alibaba (FunAudioLLM)",
+     "kind": "neural-model",
+     "params": "nano-class (size not stated on the page read)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A small multilingual speech-LLM recogniser from the FunASR team that follows SenseVoice and Paraformer.",
+     "good_at": "Chinese and English speech with an Apache licence.",
+     "weak_at": "Little independent testing; parameter count not confirmed.",
+     "people_say": "Hub shows 242 likes and a few thousand downloads; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512"
+     },
+     "community_links": []
+    },
+    {
+     "name": "wav2vec 2.0 base 960h",
+     "org": "Meta (FAIR)",
+     "kind": "neural-model",
+     "params": "94M",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "A self-supervised speech encoder fine-tuned with a CTC head for English letters; the classic starting point for fine-tuning custom or low-resource recognisers.",
+     "good_at": "Simple, small, easy to fine-tune; many language-specific community forks.",
+     "weak_at": "Letters only (no punctuation or casing), clearly behind Whisper-era models on zero-shot audio.",
+     "people_say": "Still has about 1.5M monthly downloads on the Hub, mostly pipelines and fine-tune bases.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/wav2vec2-base-960h"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MMS (mms-1b-all)",
+     "org": "Meta (FAIR)",
+     "kind": "neural-model",
+     "params": "0.96B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2023-05",
+     "status": "maintained",
+     "does": "A wav2vec 2.0 model with per-language adapters covering over a thousand languages.",
+     "good_at": "The widest language coverage in an open recogniser; small adapter per language.",
+     "weak_at": "Non-commercial licence; accuracy uneven for rare languages.",
+     "people_say": "About 280k downloads; commonly named as the starting point for low-resource languages.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/mms-1b-all"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Nemotron Speech Streaming EN 0.6B",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.62B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "\"other\" on the Hub (NVIDIA model licence; read the card)",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "The English-only cache-aware streaming FastConformer-RNNT that preceded the multilingual Nemotron 3.5 model.",
+     "good_at": "Low-latency English streaming with a latency setting.",
+     "weak_at": "English only; superseded by the 3.5 multilingual model for new work.",
+     "people_say": "One commenter uses it with their own ported inference and is happy with the results. Another says Parakeet is much faster on CPU and recommends it instead, though not more accurate than Whisper.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46889613",
+      "https://news.ycombinator.com/item?id=47367464",
+      "https://news.ycombinator.com/item?id=46641361"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/moonshine-ai/moonshine",
+    "github.com/k2-fsa/sherpa-onnx and icefall",
+    "NVIDIA NeMo ASR model collection",
+    "Banafo Kroko",
+    "handy-computer and other dictation-app GGUF packagers on Hugging Face",
+    "r/LocalLLaMA and r/speechrecognition",
+    "Hacker News threads on local dictation",
+    "Mistral Voxtral community ports (voxtral.c, Rust browser runtime, voxmlx)",
+    "Meta MMS and wav2vec 2.0 fine-tunes for low-resource languages",
+    "FunAudioLLM / FunASR releases"
+   ],
+   "gap": "A small, streaming, multilingual recogniser under 100M parameters with good punctuation and accent robustness; most tiny models are English-only or need separate per-language downloads."
+  },
+  {
+   "name": "Tiny text-to-speech",
+   "does": "Reads text aloud with synthetic voices small enough to run in real time on a CPU, a phone, a browser tab or even a microcontroller.",
+   "uses": [
+    "Home Assistant and offline voice assistants",
+    "screen readers and accessibility",
+    "audiobook and article reading",
+    "game and app narration",
+    "voice output for small local LLM agents"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The small-TTS field churned in 2026. The long-time defaults are Piper (fast VITS voices, many languages, GPL, now seeking maintainers) and Kokoro-82M (Apache, the quality benchmark for small English voices). Newcomers push the floor down: Kitten TTS (15M nano, then 7M-per-language pico in v2), tiny-voca (4.5M parameters, trained from scratch), Supertonic 3 (31 languages via ONNX), Kyutai's Pocket TTS (100M, CPU streaming, voice cloning) and Gradium's Phonon (31M, built on Pocket TTS, runs in a browser tab). Voice-cloning models around 100-600M (NeuTTS, Qwen3-TTS 0.6B, OmniVoice, Reverb) now fit phones when quantised. At the other extreme, eSpeak NG formant synthesis and Moonshine's 1.8 MiB neural diphone voice show what fits in a few megabytes. Recurring complaints are licences (voice-pack terms, non-commercial multilingual variants, a revenue-capped licence on Kitten TTS 2), number/date normalisation in non-English text, repeated or skipped words in long passages and English-only coverage in the tiniest models. Second-pass additions: the 0.5-4B expressive group (Orpheus, Dia, Sesame CSM, VibeVoice-Realtime, VoxCPM, Soprano-80M) fits a 16 GB GPU or a quantised GGUF and is where most new cloning and conversational voices appear, while F5-TTS and Fish Audio S1-mini remain popular despite non-commercial weights.",
+   "entries": [
+    {
+     "name": "Kokoro-82M",
+     "org": "hexgrad",
+     "kind": "neural-model",
+     "params": "82M",
+     "footprint_gb": 0.35,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "active",
+     "does": "A StyleTTS2-based open-weight TTS with 54 preset voices across 8 languages in v1.0; very widely repackaged (ONNX, MLX, GGUF, WebGPU, sherpa-onnx).",
+     "good_at": "Natural-sounding English at a size that runs faster than real time on a laptop CPU; the default recommendation for small local voices; permissive licence.",
+     "weak_at": "No voice cloning; fixed preset voices; long pauses between unpunctuated words and some pronunciation quirks; non-English voices are fewer and thinner.",
+     "people_say": "Hacker News commenters name it the closest peer to tiny newcomers and say Kitten sounds worse. Its tracker is dominated by licence questions about specific voices (commercial use of a Mandarin voice, Japanese voice attribution, redistributing narration), requests for new languages, Apple-Silicon and NPU ports, and a report that the duration predictor overshoots word ends.",
+     "links": {
+      "hf": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "repo": "https://github.com/hexgrad/kokoro"
+     },
+     "community_links": [
+      "https://github.com/hexgrad/kokoro/issues",
+      "https://hn.svelte.dev/item/44807868"
+     ]
+    },
+    {
+     "name": "Piper",
+     "org": "Open Home Foundation (originally Rhasspy)",
+     "kind": "neural-model",
+     "params": "about 5-30M per voice",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "GPL-3.0 (engine); individual voices carry their own licences",
+     "released": "2023",
+     "status": "maintained",
+     "does": "A fast local VITS-based neural TTS that bundles espeak-ng for phonemisation; voices are small ONNX files in dozens of languages and it is what Home Assistant, NVDA, LocalAI and Open Voice OS use.",
+     "good_at": "Speed, tiny footprint, hundreds of voices and languages, simple install, runs on a Raspberry Pi.",
+     "weak_at": "Voices sound flatter than Kokoro-class models; no cloning; the engine is GPL; the Open Home Foundation is publicly looking for new maintainers.",
+     "people_say": "Recommended on Hacker News as easier to install and having far more voices than newer tiny models; the repo shows 38 open issues and the foundation's call for maintainers.",
+     "links": {
+      "repo": "https://github.com/OHF-Voice/piper1-gpl",
+      "hf": "https://huggingface.co/rhasspy/piper-voices",
+      "hf_gguf": "https://huggingface.co/LocalAI-Community/piper-voices-GGUF"
+     },
+     "community_links": [
+      "https://hn.svelte.dev/item/44807868"
+     ]
+    },
+    {
+     "name": "Kitten TTS 0.8 (nano 15M, mini 80M)",
+     "org": "KittenML",
+     "kind": "neural-model",
+     "params": "15M nano to 80M mini",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "maintained",
+     "does": "ONNX StyleTTS2-lineage English TTS models of about 25-80 MB with eight voices, positioned as a CPU-only, no-GPU alternative to Kokoro.",
+     "good_at": "Very small download, installs with pip, works in WebGPU demos and on weak CPUs.",
+     "weak_at": "English only; voices judged more robotic than Kokoro; number handling and long input had early rough edges.",
+     "people_say": "In the original Show HN, some found it clear for its size while others called the voices artificial and grating; one user measured about 5x real-time on an i9 laptop and about 1x on a Celeron; the developers said it was an early preview trained on a fraction of their data.",
+     "links": {
+      "hf": "https://huggingface.co/KittenML/kitten-tts-mini-0.8",
+      "repo": "https://github.com/KittenML/KittenTTS"
+     },
+     "community_links": [
+      "https://hn.svelte.dev/item/44807868"
+     ]
+    },
+    {
+     "name": "Kitten TTS 2 pico / nano / mini",
+     "org": "KittenML",
+     "kind": "neural-model",
+     "params": "7.2M per language (pico); nano and mini larger",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (pico card); check each variant",
+     "released": "2026-11",
+     "status": "active",
+     "does": "The second Kitten generation split into pico (8 languages, 30 voices, int8 about 8 MB or int4 about 4 MB per language), nano and mini ONNX models; the pico card shows no PyTorch needed.",
+     "good_at": "Multilingual speech in single-digit megabytes per language on CPU.",
+     "weak_at": "Early multilingual defects: a noisy lead-in on German, spurious leading phonemes on French and Spanish voices; text normaliser is English-tuned.",
+     "people_say": "Open issues ask for more languages (Indonesian, Estonian, Danish voice), fine-tuning guidance and report the leading-noise bugs.",
+     "links": {
+      "hf": "https://huggingface.co/KittenML/kitten-tts-2-pico",
+      "repo": "https://github.com/KittenML/KittenTTS"
+     },
+     "community_links": [
+      "https://github.com/KittenML/KittenTTS/issues"
+     ]
+    },
+    {
+     "name": "KittenTTS 2 (1.7B voice-cloning model)",
+     "org": "KittenML (Stellon Labs)",
+     "kind": "neural-model",
+     "params": "1.7B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Stellon Labs Community License (free commercial use ends at a revenue cap per one review; read it first)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A speech language model that writes codec tokens, clones a voice from 5-30 seconds of audio, ships 115 voices in 16 languages and supports emotion tags and vocal events.",
+     "good_at": "Expressive multilingual output with cloning from the same family as the tiny models.",
+     "weak_at": "Not tiny: reviews note the CPU path can be slower than real time and needs several GB; the licence is not open-source in the usual sense.",
+     "people_say": "A review headline is that 'KittenTTS 2 got bigger and more complicated'; commentators flag the licence terms and that real-time CPU claims depend on the separate C++ port.",
+     "links": {
+      "hf": "https://huggingface.co/KittenML/kitten-tts-2"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Supertonic 3",
+     "org": "Supertone",
+     "kind": "neural-model",
+     "params": "about 66M-99M (sources differ)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "browser",
+      "phone"
+     ],
+     "licence": "OpenRAIL-family licence (use restrictions); check LICENSE",
+     "released": "2026-04",
+     "status": "maintained",
+     "does": "An ONNX Runtime TTS with 31 languages, fixed preset voices, simple tags such as laugh, breath and sigh and Python, C++ and mobile SDKs; custom voice styles are sold separately.",
+     "good_at": "Broad language coverage at tiny size, fast CPU synthesis, stable reading with fewer repeat/skip failures than version 2.",
+     "weak_at": "No voice cloning in the open weights; the main GitHub repository is read-only/archived with the HF org moved to an archive namespace; licence is not permissive-OSS.",
+     "people_say": "Issues list requests for Malay and accents, voice lists, streaming on Android, IPA input, and a C++/GGML port that claims large speedups on a desktop GPU.",
+     "links": {
+      "hf": "https://huggingface.co/Supertone/supertonic-3",
+      "repo": "https://github.com/supertone-inc/supertonic"
+     },
+     "community_links": [
+      "https://github.com/supertone-inc/supertonic/issues"
+     ]
+    },
+    {
+     "name": "Pocket TTS",
+     "org": "Kyutai",
+     "kind": "neural-model",
+     "params": "100M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "browser"
+     ],
+     "licence": "CC-BY-4.0 (gated model; prohibited-use terms)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A CPU-first streaming TTS using the Mimi codec with voice cloning, six languages, about 200 ms to first audio and two CPU cores; training code was released in August 2026.",
+     "good_at": "Low-latency streaming and voice cloning on CPU with no GPU or API; in-browser ports; arbitrarily long input.",
+     "weak_at": "Gated download with acceptable-use terms; a review says it trails larger GPU models and Kokoro on speed and language count; the Rust server drops sounds around numbers and smart quotes.",
+     "people_say": "Open issues ask for a GUI, an Android build, commercial-use clarity for the bundled voices and a Unix-socket server; an independent review calls it impressive for a 100M CPU model but not versus larger GPU models.",
+     "links": {
+      "hf": "https://huggingface.co/kyutai/pocket-tts-without-voice-cloning",
+      "repo": "https://github.com/kyutai-labs/pocket-tts"
+     },
+     "community_links": [
+      "https://github.com/kyutai-labs/pocket-tts/issues"
+     ]
+    },
+    {
+     "name": "Phonon (31M English, 40M multilingual)",
+     "org": "Gradium",
+     "kind": "neural-model",
+     "params": "31M (English; the Hub counts about 41M parameters including extras); 40M (fr, de, es, pt and multilingual)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone",
+      "apple"
+     ],
+     "licence": "Apache-2.0 for 31M English; CC BY-NC 4.0 for the 40M models",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Streaming flow-matching TTS built on Pocket TTS and the Mimi codec, shipped as 64-75 MB 8-bit GGUF files with runtimes for Python, browser and a standalone binary.",
+     "good_at": "Smallest streaming codec-based TTS with a browser runtime; English model is permissively licensed.",
+     "weak_at": "The better-covered 40M models are non-commercial; very new.",
+     "people_say": "Hub downloads for the English 31M card are already in the hundreds of thousands, but no practitioner thread was read.",
+     "links": {
+      "hf": "https://huggingface.co/gradium/phonon-31m-en",
+      "repo": "https://github.com/gradium-ai/xn-ptts"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NeuTTS Air / Nano / 2E",
+     "org": "Neuphonic",
+     "kind": "neural-model",
+     "params": "about 360M Air language model plus codec (the Hub counts about 750M for the Air repo), about 120M Nano and 2E",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "apple"
+     ],
+     "licence": "Air Apache-2.0; Nano and 2E NeuTTS Open License 1.0 (gated)",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Small language-model TTS with a 50 Hz NeuCodec that clones a voice from as little as 3 seconds of audio; Q4/Q8 GGUF builds are aimed at phones, with Nano variants in French, German and Spanish and 2E adding six emotions.",
+     "good_at": "On-device voice cloning at phone-class cost; outputs are watermarked by default.",
+     "weak_at": "Streaming is GGUF-only; Nano licence is custom; weights are gated on the Hub; English is the only language for Air.",
+     "people_say": "One user could not get it running on a 16 GB Arch laptop or a Debian server, reporting out-of-memory crashes after hours of debugging. Others asked for training code and whether it supports Chinese, which gave issues in their testing.",
+     "links": {
+      "hf": "https://huggingface.co/neuphonic/neutts-air",
+      "repo": "https://github.com/neuphonic/neutts"
+     },
+     "community_links": [
+      "https://github.com/neuphonic/neutts/issues/16",
+      "https://github.com/neuphonic/neutts/issues/7",
+      "https://github.com/neuphonic/neutts/issues/8"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "tiny-voca",
+     "org": "n4ze3m (community)",
+     "kind": "neural-model",
+     "params": "4.5M",
+     "footprint_gb": 0.03,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A 4.5M-parameter English TTS (two American voices, 24 kHz) trained from scratch on about 18 hours of synthetic speech; ONNX file about 21 MB, runs in a browser or phone.",
+     "good_at": "Extreme size with a source-filter generator that runs much faster than real time on four CPU threads; fully open training code and data.",
+     "weak_at": "Only two voices, English, trained on synthetic data so quality has a ceiling; needs its own phonemiser.",
+     "people_say": "One developer made CopySpeech with it as the default voice and said it starts speaking very quickly after a warm start. A contributor added an Arabic speech pipeline to the project.",
+     "links": {
+      "hf": "https://huggingface.co/n4ze3m/tiny-voca",
+      "repo": "https://github.com/n4ze3m/tiny-voca"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50554233",
+      "https://github.com/n4ze3m/tiny-voca/pull/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "tiny-ava",
+     "org": "mehdi-hf (community)",
+     "kind": "neural-model",
+     "params": "8.2M (v2)",
+     "footprint_gb": 0.04,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "CC BY 4.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A Persian (Farsi) plus English code-switching TTS built on the tiny-voca architecture with three voices and a 34 MB ONNX; an Android offline TalkBack app uses it.",
+     "good_at": "One of the few offline Persian voices that runs on a phone CPU.",
+     "weak_at": "Small voice set; Persian phoneme frontend is a separate model.",
+     "people_say": "Shipped alongside an Android screen-reader app; very new, no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/mehdi-hf/tiny-ava",
+      "repo": "https://github.com/mallahyari/tiny-ava"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Moonshine Voice TTS (including RP2350 neural diphone)",
+     "org": "Moonshine AI",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.002,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "TTS in the Moonshine voice toolkit covering 16 languages, plus a neural diphone voice of about 1.8 MiB flash and 340 KiB SRAM that runs on a Raspberry Pi RP2350 microcontroller.",
+     "good_at": "The smallest neural-flavoured TTS with an MIT licence, on the same runtime as the recogniser.",
+     "weak_at": "Diphone voice is intelligible rather than natural; a recent bug report says TTS.say() does not work.",
+     "people_say": "Tracker shows a TTS.say() bug report next to the STT issues; no field reports on the MCU voice.",
+     "links": {
+      "repo": "https://github.com/moonshine-ai/moonshine",
+      "hf": "https://huggingface.co/moonshine-ai/moonshine-voice-assets"
+     },
+     "community_links": [
+      "https://github.com/moonshine-ai/moonshine/issues"
+     ]
+    },
+    {
+     "name": "eSpeak NG",
+     "org": "espeak-ng community",
+     "kind": "classical-method",
+     "params": "n/a (formant synthesis, no neural net)",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "GPL-3.0-or-later (some components Apache-2.0 or BSD-2-Clause)",
+     "released": "2015",
+     "status": "active",
+     "does": "A formant-synthesis speech engine supporting 100+ languages and accents in a few megabytes, also used inside Piper and others as the phonemiser.",
+     "good_at": "Smallest footprint, fastest speed, huge language coverage, intelligible at very high speaking rates (screen readers).",
+     "weak_at": "Robotic sound compared with any neural voice.",
+     "people_say": "Actively maintained with about 7k stars and 560+ open issues; essential plumbing beneath many neural TTS projects.",
+     "links": {
+      "repo": "https://github.com/espeak-ng/espeak-ng"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Matcha-TTS",
+     "org": "Shivam Mehta (KTH)",
+     "kind": "neural-model",
+     "params": "about 18M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2023-09",
+     "status": "maintained",
+     "does": "A non-autoregressive TTS using conditional flow matching that can synthesise in very few ODE steps and exports to ONNX; supported in sherpa-onnx.",
+     "good_at": "Fast, small, open, with a clean research codebase and ONNX export.",
+     "weak_at": "Older now; fewer maintained voices than Piper or Kokoro.",
+     "people_say": "One user asked whether it handles mixed-language text without spelling words out, and reported the Hugging Face demo as broken. Another asked whether phoneme durations could be controlled for singing.",
+     "links": {
+      "repo": "https://github.com/shivammehta25/Matcha-TTS"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48363624",
+      "https://github.com/shivammehta25/Matcha-TTS/issues/39"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MeloTTS",
+     "org": "MIT and MyShell.ai",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "Multilingual TTS (English accents, Spanish, French, Chinese with English mixing, Japanese, Korean) that the repo says is fast enough for CPU real-time inference.",
+     "good_at": "Chinese-English mixing and several English accents with a permissive licence.",
+     "weak_at": "Large backlog (200+ open issues); newer small models have overtaken it on naturalness.",
+     "people_say": "Users have built Docker stacks around it for Whisper plus Llama voice assistants, and one says it works fine for their use case. Another commenter moved to a newer TTS tool they found faster and higher quality than MeloTTS.",
+     "links": {
+      "repo": "https://github.com/myshell-ai/MeloTTS"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40870160",
+      "https://news.ycombinator.com/item?id=40749183",
+      "https://news.ycombinator.com/item?id=45408904"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Reverb-TTS",
+     "org": "Software Mansion AI Labs",
+     "kind": "neural-model",
+     "params": "297M",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "npu"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A pruned and re-trained OmniVoice derivative (28 layers cut to 24) for zero-shot voice cloning in seven languages, with int8/int4 weights and ExecuTorch programs for Apple GPUs, Android Vulkan and Qualcomm NPUs.",
+     "good_at": "A phone-targeted cloning model with ready on-device export paths.",
+     "weak_at": "Non-commercial licence; masked-diffusion decoding is heavier than the tiny models.",
+     "people_say": "Brand new; the card is vendor-written and no community thread was read.",
+     "links": {
+      "hf": "https://huggingface.co/software-mansion/Reverb-TTS",
+      "repo": "https://github.com/software-mansion-labs/Reverb-TTS"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-TTS 12Hz 0.6B",
+     "org": "Qwen (Alibaba)",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Streaming multilingual TTS with 3-second voice cloning and description-based voice control in ten languages; 0.6B Base and CustomVoice checkpoints plus 1.7B siblings; community GGUF conversions exist.",
+     "good_at": "Permissive licence, cloning and voice design at a size a laptop can run.",
+     "weak_at": "Not tiny; GGUF/CPU speed depends on the community port.",
+     "people_say": "Commenters show voice cloning with the 0.6B Base checkpoint through mlx-audio, using a short reference clip and its transcript. Others point to the Hugging Face model card for code examples.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+      "paper": "https://huggingface.co/papers/2601.15621"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46737659",
+      "https://news.ycombinator.com/item?id=46737462",
+      "https://news.ycombinator.com/item?id=46721761"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Chatterbox",
+     "org": "Resemble AI",
+     "kind": "neural-model",
+     "params": "about 0.5B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "maintained",
+     "does": "Open zero-shot voice cloning TTS with multilingual support across 23 languages and an MLX 4-bit Turbo variant.",
+     "good_at": "Cloning quality and MIT licence.",
+     "weak_at": "Heavier than the tiny group; slow on CPU.",
+     "people_say": "Over 3M downloads; many fine-tunes (e.g. Farsi). No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/ResembleAI/chatterbox"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "XTTS-v2",
+     "org": "Coqui",
+     "kind": "neural-model",
+     "params": "about 470M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Coqui Public Model License (non-commercial)",
+     "released": "2023-11",
+     "status": "superseded",
+     "does": "A multilingual voice-cloning TTS from the now-defunct Coqui; still one of the most downloaded TTS models on the Hub.",
+     "good_at": "Cloning with 17 languages.",
+     "weak_at": "Non-commercial licence, company wound down, replaced by newer open models.",
+     "people_say": "Millions of downloads but legacy; people now point to Kokoro, Chatterbox and Qwen3-TTS instead.",
+     "links": {
+      "hf": "https://huggingface.co/coqui/XTTS-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Orpheus TTS 3B",
+     "org": "Canopy Labs",
+     "kind": "neural-model",
+     "params": "3.8B (Hub count)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (gated download on the Hub)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "A Llama-3-based speech language model that produces SNAC codec tokens, with emotion and laughter tags and zero-shot voice cloning; community Q4 GGUF builds run under llama.cpp and LM Studio.",
+     "good_at": "Very expressive, conversational-sounding output; runs on a consumer GPU or in a quantised GGUF.",
+     "weak_at": "Not tiny and slow on CPU; mostly English; needs a codec decoder alongside the language model.",
+     "people_say": "The launch thread was enthusiastic (people want a self-hosted voice-mode stack and asked whether it can run on a Raspberry Pi or phone); one commenter shared a Q4_K_M GGUF with llama-server flags, and another found the British voice unconvincing.",
+     "links": {
+      "hf": "https://huggingface.co/canopylabs/orpheus-3b-0.1-ft"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43417894"
+     ]
+    },
+    {
+     "name": "Dia 1.6B",
+     "org": "Nari Labs",
+     "kind": "neural-model",
+     "params": "1.6B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A dialogue TTS that generates a whole multi-speaker conversation from a script with speaker tags, nonverbal sounds and optional voice prompts.",
+     "good_at": "Natural-sounding two-speaker dialogue and laughs/coughs.",
+     "weak_at": "English only; GPU recommended; long outputs can drift in voice.",
+     "people_say": "Commenters call Dia a good open-source TTS and say its dialogue quality is fantastic. Users run it locally through a community FastAPI wrapper (Dia-TTS-Server) that pulls the model from Hugging Face, and the authors point people to a hosted Hugging Face Space demo.",
+     "links": {
+      "hf": "https://huggingface.co/nari-labs/Dia-1.6B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44336423",
+      "https://news.ycombinator.com/item?id=43766084",
+      "https://news.ycombinator.com/item?id=43758250"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Sesame CSM-1B",
+     "org": "Sesame",
+     "kind": "neural-model",
+     "params": "1.55B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (gated download)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "A conversational speech model that generates Mimi codec audio from text plus conversation context, with a Llama backbone.",
+     "good_at": "Context-aware, natural prosody; permissive licence.",
+     "weak_at": "The public weights are the base model without the demo's fine-tuning; mainly English; heavier than the tiny TTS group.",
+     "people_say": "Both comments on CSM-1B criticise the voice as flat and tired-sounding, with one saying it sounds trained on stoned people when compared with other TTS output.",
+     "links": {
+      "hf": "https://huggingface.co/sesame/csm-1b"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43758257",
+      "https://news.ycombinator.com/item?id=43754670"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "VibeVoice-Realtime 0.5B",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "about 0.5B (Hub counts 1.0B)",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A streaming TTS from Microsoft built for long-form speech with low first-audio latency.",
+     "good_at": "Permissive MIT licence; real-time streaming from a roughly 0.5B model.",
+     "weak_at": "English-leaning; fixed preset voices rather than cloning in the public release.",
+     "people_say": "About 81k downloads and 1,300 likes; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Soprano-80M",
+     "org": "ekwek (community)",
+     "kind": "neural-model",
+     "params": "80M",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "An 80M-parameter English TTS aimed at very fast generation on consumer GPUs and CPUs.",
+     "good_at": "Small and permissively licensed, with high speed claims from the author.",
+     "weak_at": "English only; very small community; speed claims are the author's own.",
+     "people_say": "Over 300 likes but only a few hundred downloads when read; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/ekwek/Soprano-80M"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VoxCPM 0.5B",
+     "org": "OpenBMB",
+     "kind": "neural-model",
+     "params": "about 0.5B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "A tokenizer-free TTS that models continuous speech directly, with context-aware prosody and zero-shot voice cloning, for English and Chinese.",
+     "good_at": "Strong cloning and natural prosody; Apache licence; very active repository.",
+     "weak_at": "GPU recommended; two languages.",
+     "people_say": "GitHub issues describe rough edges: Polish speech sometimes cuts off the last syllable of a word, CUDA inference failed with a 'operation not permitted' error on an NVIDIA L20, and the CLI rejected a --device flag from the tutorial. One user says a torchcodec problem disappears on a newer version, and others ask how to fine-tune a new language.",
+     "links": {
+      "hf": "https://huggingface.co/openbmb/VoxCPM-0.5B",
+      "repo": "https://github.com/OpenBMB/VoxCPM"
+     },
+     "community_links": [
+      "https://github.com/OpenBMB/VoxCPM/issues/213",
+      "https://github.com/OpenBMB/VoxCPM/issues/125",
+      "https://github.com/OpenBMB/VoxCPM/issues/256",
+      "https://github.com/OpenBMB/VoxCPM/issues/123",
+      "https://github.com/OpenBMB/VoxCPM/issues/15"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "F5-TTS",
+     "org": "SWivid (SJTU)",
+     "kind": "neural-model",
+     "params": "about 0.3B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Code MIT; released weights CC-BY-NC-4.0 (non-commercial)",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "A flow-matching TTS with a diffusion transformer that clones a voice from a short reference clip.",
+     "good_at": "Good cloning quality; many language fine-tunes and MLX ports.",
+     "weak_at": "Non-commercial weights; slower than small VITS-type voices.",
+     "people_say": "Users like F5-TTS for voice cloning from a short clean reference clip; one builds a daily news podcast this way. Others list it among the strong open-source TTS models alongside FishTTS and in 'best TTS' lists.",
+     "links": {
+      "hf": "https://huggingface.co/SWivid/F5-TTS"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50069868",
+      "https://news.ycombinator.com/item?id=48663553",
+      "https://news.ycombinator.com/item?id=45116346"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenAudio S1-mini (Fish Speech)",
+     "org": "Fish Audio",
+     "kind": "neural-model",
+     "params": "about 0.5B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial; gated download)",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "The open mini version of Fish Audio's expressive multilingual TTS with emotion tags and cloning.",
+     "good_at": "Expressive, multilingual, with strong Chinese and English.",
+     "weak_at": "Non-commercial share-alike licence; the larger S1 is not open.",
+     "people_say": "About 830 likes; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/fishaudio/openaudio-s1-mini"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Parler-TTS Mini v1",
+     "org": "Hugging Face",
+     "kind": "neural-model",
+     "params": "0.88B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "A TTS you steer with a plain-language description of the voice (\"slow female voice, close microphone\") instead of a reference clip.",
+     "good_at": "Fully open data and code; controllable style by text.",
+     "weak_at": "Slower and less natural than newer small models; less maintained.",
+     "people_say": "About 29k downloads; used mostly as a reference design.",
+     "links": {
+      "hf": "https://huggingface.co/parler-tts/parler-tts-mini-v1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OuteTTS 0.3 500M",
+     "org": "OuteAI",
+     "kind": "neural-model",
+     "params": "0.5B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-SA-4.0 (share-alike)",
+     "released": "2025-01",
+     "status": "stale",
+     "does": "A small language-model TTS that writes audio tokens and runs under llama.cpp, with voice cloning.",
+     "good_at": "Runs through llama.cpp GGUF on CPU.",
+     "weak_at": "Share-alike licence; quality below Kokoro-class models; little activity.",
+     "people_say": "Very few downloads (about 1k); no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/OuteAI/OuteTTS-0.3-500M"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Bark (small)",
+     "org": "Suno",
+     "kind": "neural-model",
+     "params": "about 0.4B (small)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-07",
+     "status": "stale",
+     "does": "A transformer text-to-audio model that can add laughs, music and non-speech sounds to speech.",
+     "good_at": "Expressive non-speech sounds; permissive licence.",
+     "weak_at": "Slow, unpredictable output, no active maintenance.",
+     "people_say": "Still downloaded (about 20k for the small checkpoint) but mostly as a legacy reference.",
+     "links": {
+      "hf": "https://huggingface.co/suno/bark-small"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "KittenML and gradium on Hugging Face",
+    "github.com/kyutai-labs/pocket-tts",
+    "github.com/OHF-Voice/piper1-gpl",
+    "hexgrad/kokoro",
+    "sherpa-onnx TTS model list",
+    "Open TTS leaderboard on Hugging Face",
+    "r/LocalLLaMA and r/selfhosted TTS threads"
+   ],
+   "gap": "A permissively licensed multilingual voice-cloning model under 100M parameters and a naturalness-first microcontroller voice (everything neural on an MCU today is robotic)."
+  },
+  {
+   "name": "Tiny audio event tagging and denoise",
+   "does": "Labels what sounds are present in audio (speech, dog bark, siren, bird species) and removes background noise from speech, using models and filters small enough for a phone, Raspberry Pi or microcontroller.",
+   "uses": [
+    "smart-home sound alerts (glass break, smoke alarm, baby cry)",
+    "bird and wildlife monitoring in the field",
+    "cleaning microphone audio before speech recognition",
+    "voice-call noise suppression on a Linux or phone mic",
+    "embedded audio front ends"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Event tagging still revolves around AudioSet-trained classifiers: Google's YAMNet (MobileNetV1, 521 classes) is the long-standing tiny default and is shipped in MediaPipe and Qualcomm packages; EfficientAT offers distilled MobileNet audio taggers from about 1M parameters; transformer taggers (AST) and zero-shot audio-text models (CLAP) are heavier but still fit well under 16 GB. Bioacoustics has its own strong line: BirdNET (about 11.7k species, MIT code but older models non-commercial) and Google's Perch 2.0 (Apache-2.0, int8 LiteRT builds from Arm). For denoising, RNNoise (a hybrid DSP plus small RNN) and the WebRTC/Speex classical filters remain the embedded standards, DeepFilterNet gives full-band quality on a laptop CPU via a PipeWire plugin, and GTCRN (about 48K parameters) is the new ultra-low-compute research model already wired into sherpa-onnx. Voice activity detectors (Silero VAD at about 2 MB) are the cheap gate most pipelines use before recognition. Open issues: licence ambiguity on released checkpoints (DeepFilterNet, Silero ONNX files, BirdNET), robustness to narrowband and non-speech audio, and sensitivity of taggers to tiny input shifts. Second-pass additions: TEN VAD (2025) is the newest open VAD challenger to Silero; DTLN (about 1M parameters) is a long-running tiny denoiser baseline; MossFormer2 and SpeechBrain SepFormer offer heavier, higher-quality enhancement when a GPU is available.",
+   "entries": [
+    {
+     "name": "YAMNet",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "about 3.7M (MobileNetV1)",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "A depthwise-separable CNN that predicts 521 AudioSet sound classes from 16 kHz audio and also returns embeddings; shipped as a TF Hub model, in MediaPipe's audio classifier and in Qualcomm's AI Hub.",
+     "good_at": "The easiest tiny general sound tagger: tiny, quick, many ports (TFLite, MediaPipe, Qualcomm).",
+     "weak_at": "Dated accuracy; AudioSet labels are noisy and coarse; fixed 521-class label set.",
+     "people_say": "Used as the default 'sound recognition' tutorial model and as a feature extractor for custom classifiers; newer EfficientAT and transformer taggers beat it where compute allows.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/MediaPipe-AudioClassifier-YAMNet",
+      "home": "https://www.tensorflow.org/hub/tutorials/yamnet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EfficientAT",
+     "org": "Florian Schmid (JKU Linz)",
+     "kind": "neural-model",
+     "params": "1.0M (mn04) to 68M (mn40); dymn 2M to 40M",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "MobileNetV3-style AudioSet taggers distilled from transformer teachers, with a ladder of sizes, an audio-embedding extractor and training code.",
+     "good_at": "Picks a model size to fit your compute budget while staying a proper multi-label tagger.",
+     "weak_at": "Research repository: no packaged library yet and a planned fine-tuning pipeline not landed.",
+     "people_say": "A GitHub user found the AudioSet taggers degrade badly on windows shorter than about 5 seconds, failing almost completely at 1 second, and asked for higher-resolution tagging.",
+     "links": {
+      "repo": "https://github.com/fschmid56/EfficientAT"
+     },
+     "community_links": [
+      "https://github.com/fschmid56/EfficientAT/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Audio Spectrogram Transformer (AST, AudioSet)",
+     "org": "MIT (Yuan Gong)",
+     "kind": "neural-model",
+     "params": "about 87M",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2021",
+     "status": "maintained",
+     "does": "A ViT-style audio tagger fine-tuned on AudioSet (527 labels) that treats spectrogram patches as image patches.",
+     "good_at": "The common accuracy reference for general sound tagging with Transformers support and over a million downloads.",
+     "weak_at": "Far heavier than YAMNet or EfficientAT; not for MCUs.",
+     "people_say": "Heavily used as a fine-tuning base for custom sound classes; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593",
+      "paper": "https://arxiv.org/abs/2104.01778"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LAION-CLAP (clap-htsat-fused)",
+     "org": "LAION",
+     "kind": "neural-model",
+     "params": "about 150M",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "A contrastive audio-text model that does zero-shot sound tagging by comparing audio with any text label and supports audio-text retrieval.",
+     "good_at": "Naming sounds you did not train for; the most downloaded audio-classification model on the Hub.",
+     "weak_at": "Heavier than the tiny taggers; sensitive to prompt wording; weak on fine event timing.",
+     "people_say": "Millions of downloads suggest broad use in audio search and filtering pipelines; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/laion/clap-htsat-fused"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BirdNET (Analyzer and models)",
+     "org": "Cornell Lab of Ornithology, K. Lisa Yang Center for Conservation Bioacoustics",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "nvidia"
+     ],
+     "licence": "Code MIT; BirdNET 3.0 models Apache-2.0 with an acceptable-use policy; v2.4 and older models CC BY-NC-SA 4.0 (non-commercial)",
+     "released": "2021",
+     "status": "active",
+     "does": "A bird-sound identifier covering about 11.7k species with a desktop GUI, command-line analyser and ONNX/TFLite ports; GUI also supports training custom classifiers.",
+     "good_at": "The go-to open tool for passive bird monitoring on a laptop or a Raspberry Pi.",
+     "weak_at": "Old models are non-commercial (corporate biodiversity use is an open question); a report says scores shift when audio is moved by one sample; macOS GUI training deadlocks; Docker images were unavailable.",
+     "people_say": "The tracker mixes feature requests (eBird codes, per-species thresholds, review-tab export) with install failures and a licence question about corporate monitoring.",
+     "links": {
+      "repo": "https://github.com/birdnet-team/BirdNET-Analyzer",
+      "hf": "https://huggingface.co/justinchuby/BirdNET-onnx"
+     },
+     "community_links": [
+      "https://github.com/birdnet-team/BirdNET-Analyzer/issues"
+     ]
+    },
+    {
+     "name": "Perch 2.0",
+     "org": "Google Research",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "maintained",
+     "does": "A bioacoustics foundation model that classifies over 10k bird and other species and gives embeddings for agile few-shot search; int8 LiteRT and ONNX conversions exist, including one from Arm.",
+     "good_at": "Embeddings for building your own wildlife-sound detectors from a few examples; permissive licence.",
+     "weak_at": "The main repo warns parts are out of date and pip install may fail (practical tooling moved to Perch-Hoplite); macOS install difficult.",
+     "people_say": "Users running Perch over large audio sets report that the classifier's CSV output grew very large, and switching to partitioned Parquet shrank it substantially. Another reports register spills to local memory when computing embeddings on a few hundred GB of audio.",
+     "links": {
+      "repo": "https://github.com/google-research/perch",
+      "hf": "https://huggingface.co/Arm/perch-v2-int8-litert"
+     },
+     "community_links": [
+      "https://github.com/google-research/perch/pull/679",
+      "https://github.com/google-research/perch/issues/666"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RNNoise",
+     "org": "Xiph.Org (Jean-Marc Valin)",
+     "kind": "neural-model",
+     "params": "tiny GRU network (well under 1M)",
+     "footprint_gb": 0.005,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2017",
+     "status": "maintained",
+     "does": "A C noise suppressor that combines classic DSP band features with a small recurrent network trained to predict per-band gains for 48 kHz mono speech.",
+     "good_at": "Negligible CPU cost, no dependencies, drops into voice chat, OBS and embedded audio chains.",
+     "weak_at": "Dated quality versus newer models; mono 16-bit 48 kHz input; music and non-stationary noise sometimes damaged.",
+     "people_say": "A voice-chat developer uses RNNoise and says it keeps non-speech sounds such as birdsong that voice-only filters remove. One commenter says its built-in voice activity detection beats Silero's, and another notes the model was retrained on crowdsourced data. One user reports trouble getting the dump_rnn.py weight-export script to work.",
+     "links": {
+      "repo": "https://github.com/xiph/rnnoise"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49727042",
+      "https://news.ycombinator.com/item?id=48003927",
+      "https://news.ycombinator.com/item?id=43800371",
+      "https://github.com/xiph/rnnoise/issues/8"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DeepFilterNet (v1-v3)",
+     "org": "Hendrik Schroeter (Rikorose)",
+     "kind": "neural-model",
+     "params": "about 2M (v3)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "phone"
+     ],
+     "licence": "MIT or Apache-2.0 (code and weights); users have asked for confirmation about the released checkpoints",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Full-band 48 kHz speech enhancement with deep filtering; ships a pre-compiled real-time binary, a LADSPA plugin for PipeWire noise cancellation and community ONNX, CoreML and MLX ports.",
+     "good_at": "Strong, low-latency live microphone denoising on Linux CPUs with easy PipeWire integration.",
+     "weak_at": "Poor on narrowband telephone speech; NaN output after long digital silence with flush-to-zero; fails with recent NumPy; LADSPA worker thread leak; slow maintainer response.",
+     "people_say": "Recent open issues cover weights licensing (two separate questions), NaN after silence, NumPy breakage, thread leak, comb-filter concerns in the dereverb training targets and poor narrowband results; most have no maintainer reply.",
+     "links": {
+      "repo": "https://github.com/Rikorose/DeepFilterNet",
+      "hf": "https://huggingface.co/soniqo/DeepFilterNet3-ONNX"
+     },
+     "community_links": [
+      "https://github.com/Rikorose/DeepFilterNet/issues"
+     ]
+    },
+    {
+     "name": "GTCRN",
+     "org": "Xiaobin Rong",
+     "kind": "neural-model",
+     "params": "48.2K",
+     "footprint_gb": 0.001,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "A grouped temporal convolutional recurrent network for speech enhancement with about 48 thousand parameters and a streaming version; ONNX export, sherpa-onnx support since March 2025 and a LADSPA plugin.",
+     "good_at": "The smallest serious neural speech enhancer: usable where RNNoise-class budgets apply but with a modern model; checkpoints for DNS3 and VCTK-DEMAND.",
+     "weak_at": "Research model trained on public sets; follow-up UL-UNAS from the same author suggests it is not the end point.",
+     "people_say": "A GitHub user deploying the ONNX model on a dual-core Cortex-A7 device found per-frame inference too slow for real-time streaming on that chip and asked about further pruning or other speedups.",
+     "links": {
+      "repo": "https://github.com/Xiaobin-Rong/gtcrn"
+     },
+     "community_links": [
+      "https://github.com/Xiaobin-Rong/gtcrn/issues/37"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Silero VAD",
+     "org": "Silero",
+     "kind": "neural-model",
+     "params": "about 2 MB file",
+     "footprint_gb": 0.005,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT (one badge on the README says CC BY-NC 4.0, and users have asked about the ONNX file)",
+     "released": "2020",
+     "status": "active",
+     "does": "A tiny voice activity detector for 8 and 16 kHz audio with PyTorch and ONNX builds that processes a 30 ms chunk in under a millisecond on one CPU thread.",
+     "good_at": "The default speech/non-speech gate in front of Whisper and other recognisers; many language ports.",
+     "weak_at": "Licence wording is inconsistent; first call is slow; behaves poorly on music or unusual sound.",
+     "people_say": "A discussion thread asks whether the v6.2.3 ONNX file is MIT or non-commercial; others ask about scaling, first-inference latency, subtitle timing and a Cloudflare Workers WASM build. A Hacker News thread on TEN VAD has commenters comparing it with Silero VAD and asking how it differs from WebRTC VAD, which shows Silero is the baseline people measure newcomers against.",
+     "links": {
+      "repo": "https://github.com/snakers4/silero-vad"
+     },
+     "community_links": [
+      "https://github.com/snakers4/silero-vad/discussions",
+      "https://news.ycombinator.com/item?id=44518350"
+     ]
+    },
+    {
+     "name": "noisereduce",
+     "org": "Tim Sainburg",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "maintained",
+     "does": "A Python library for spectral-gating noise reduction (stationary and non-stationary), now with a PyTorch implementation; used for speech, bioacoustics and physiological signals.",
+     "good_at": "No training, one pip install, works for field recordings and bird calls.",
+     "weak_at": "Can create artefacts on speech compared with a neural enhancer; stationary mode needs a noise sample.",
+     "people_say": "About 1.9k stars; commonly used as a quick pre-processing step.",
+     "links": {
+      "repo": "https://github.com/timsainb/noisereduce"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ESP-SR AFE and NSNet (Espressif)",
+     "org": "Espressif",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "see repository LICENSE",
+     "released": "unknown",
+     "status": "active",
+     "does": "A microcontroller audio front end combining echo cancellation, voice activity detection, beamforming (BSS), noise suppression and a deep-learning NSNet noise suppressor, for ESP32, ESP32-S3, ESP32-P4 and S31.",
+     "good_at": "A complete tuned mic front end for voice products on Espressif chips.",
+     "weak_at": "Espressif-only; users report that the output channel falls back to the first microphone after wake word disable.",
+     "people_say": "Issue tracker shows channel-selection and wake-word handling questions rather than denoise quality complaints.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-sr"
+     },
+     "community_links": [
+      "https://github.com/espressif/esp-sr/issues"
+     ]
+    },
+    {
+     "name": "WebRTC audio processing and SpeexDSP",
+     "org": "Google / Xiph.Org",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.005,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "BSD-style",
+     "released": "2011",
+     "status": "maintained",
+     "does": "Classical DSP modules for acoustic echo cancellation, noise suppression and automatic gain control, used in every browser and in PipeWire and Linux voice-call stacks.",
+     "good_at": "Near-zero CPU, deterministic, battle-tested for calls.",
+     "weak_at": "Less effective than neural suppressors on non-stationary noise.",
+     "people_say": "Considered the baseline all neural suppressors are compared against; not sourced from a specific thread.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "TEN VAD",
+     "org": "TEN Framework (Agora)",
+     "kind": "neural-model",
+     "params": "tiny (sub-megabyte class, size not on the page read)",
+     "footprint_gb": 0.005,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0 with additional conditions (read the repository LICENSE; GitHub does not classify it)",
+     "released": "2025-04",
+     "status": "active",
+     "does": "A low-latency, tiny voice activity detector with C, Python, WASM and Android/iOS builds aimed at voice agents and turn-taking.",
+     "good_at": "Very small and fast; frame-level decisions with quick speech-to-silence transitions; browser build.",
+     "weak_at": "Custom licence conditions; much less field history than Silero VAD or WebRTC VAD.",
+     "people_say": "The Show HN thread drew mostly positive first reactions and a question about how it differs from WebRTC VAD; commenters repeated the project's claim that it is smaller and faster than Silero, which was not independently confirmed there.",
+     "links": {
+      "repo": "https://github.com/TEN-framework/ten-vad",
+      "hf": "https://huggingface.co/TEN-framework/ten-vad"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44518350"
+     ]
+    },
+    {
+     "name": "DTLN (Dual-signal Transformation LSTM Network)",
+     "org": "Nils Westhausen",
+     "kind": "neural-model",
+     "params": "about 1M",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2020-05",
+     "status": "stale",
+     "does": "A real-time speech-enhancement model of roughly one million parameters that runs on a Raspberry Pi and has TFLite and ONNX exports.",
+     "good_at": "Very small noise suppressor that is simple to deploy; quantised TFLite versions run on embedded boards.",
+     "weak_at": "Last code push in 2023; weaker than DeepFilterNet on hard noise.",
+     "people_say": "About 750 stars and 44 open issues, mostly deployment questions; still a common baseline for embedded denoise.",
+     "links": {
+      "repo": "https://github.com/breizhn/DTLN"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ClearerVoice-Studio (MossFormer2_SE_48K)",
+     "org": "Alibaba (SpeechLab)",
+     "kind": "neural-model",
+     "params": "tens of millions (size not on the page read)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "A speech toolkit whose MossFormer2 models denoise and separate speech, including a 48 kHz speech-enhancement checkpoint.",
+     "good_at": "Full-band enhancement and separation in one toolkit with an Apache licence.",
+     "weak_at": "Heavier than RNNoise or GTCRN; best on GPU.",
+     "people_say": "About 30 Hub likes; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/alibabasglab/MossFormer2_SE_48K"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SpeechBrain SepFormer (DNS4 16 kHz)",
+     "org": "SpeechBrain",
+     "kind": "neural-model",
+     "params": "tens of millions",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-08",
+     "status": "maintained",
+     "does": "A transformer speech-enhancement model trained on the DNS Challenge 4 data and distributed through SpeechBrain.",
+     "good_at": "Ready-to-use enhancement with a simple Python API.",
+     "weak_at": "Too heavy for real-time on small CPUs; 16 kHz only.",
+     "people_say": "The one related comment points to SpeechBrain's SepFormer checkpoints as a speaker-separation option, which is a different task from this DNS4 enhancement model.",
+     "links": {
+      "hf": "https://huggingface.co/speechbrain/sepformer-dns4-16k-enhancement"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=32366391"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/Rikorose/DeepFilterNet",
+    "k2-fsa/sherpa-onnx speech enhancement and audio-tagging models",
+    "birdnet-team and google-research/perch",
+    "Hugging Face audio-classification and audio-to-audio tasks",
+    "DNS Challenge community results (Microsoft)",
+    "r/audioengineering and r/selfhosted for PipeWire noise-suppression setups"
+   ],
+   "gap": "A tiny open model that separates and labels overlapping sounds with timing for smart-home use (the open taggers return clip-level labels with noisy AudioSet classes), and clear licences on denoiser and VAD checkpoints."
+  },
+  {
+   "name": "Person detection / visual wake word",
+   "does": "Decides whether a person is in a camera frame (a yes/no visual wake word) or where people are, on hardware from a coin-cell microcontroller up to a home-server NVR.",
+   "uses": [
+    "wake a battery camera or doorbell only when a person appears",
+    "occupancy counting and presence sensing",
+    "smart-home and security cameras (Home Assistant, Frigate)",
+    "retail and transit people counting",
+    "low-power always-on vision on MCUs"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The MCU reference remains the MLPerf Tiny / TensorFlow Lite Micro person-detection model (a MobileNetV1 0.25 class network of about 250 KB, around 0.22M parameters), which chip vendors now ship as their own builds: NXP packages it unchanged for i.MX NPUs, MCUNet offers three even smaller NAS-found variants, and Edge Impulse's FOMO gives centroid detection in about 256 KB of RAM. A newer step up is box-level person detectors compiled for MCU-class chips with NPUs (Synaptics Astra SR100). On the home and server side, practical person detection means a YOLO or similar detector filtered to the person class, inside tools like Frigate that pair it with Coral, OpenVINO, TensorRT or CPU detectors; Intel now publishes a YOLO26-based OpenVINO person-detection model for CPU, GPU and NPU. Practitioners mostly fight hardware and driver issues (Coral USB resets, Intel Arc GPU kernel bugs) rather than model quality. Classical HOG plus SVM and background subtraction still exist in OpenCV for fixed cameras with no ML runtime. Open problems: training data licences (COCO-derived VWW), robustness across camera angles and night/IR, and a lack of a genuinely MCU-sized box detector with an open licence.",
+   "entries": [
+    {
+     "name": "TensorFlow Lite Micro person detection (MLPerf Tiny VWW reference)",
+     "org": "Google / MLCommons",
+     "kind": "neural-model",
+     "params": "about 0.22M (MobileNetV1 0.25 class, 96x96 input)",
+     "footprint_gb": 0.0003,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (TensorFlow Lite Micro / MLPerf Tiny)",
+     "released": "2019",
+     "status": "maintained",
+     "does": "The standard 250 KB int8 network that says person or no person from a small camera image, shipped as the TFLite Micro person-detection example and the MLPerf Tiny visual-wake-words task; ONNX conversions of it also exist on Hugging Face.",
+     "good_at": "Fits any Cortex-M4/M7 or ESP32 with a camera; countless tutorials and ports; the baseline every vendor compares against.",
+     "weak_at": "Binary only (no box); trained on a COCO-derived dataset at tiny resolution so it is weak with unusual camera angles, distance, occlusion and night images.",
+     "people_say": "A commenter was surprised that an ESP32 can run TensorFlow Lite person detection at all, which is the main reaction to this int8 person-detection example.",
+     "links": {
+      "repo": "https://github.com/tensorflow/tflite-micro/tree/main/tensorflow/lite/micro/examples/person_detection",
+      "hf": "https://huggingface.co/ketiswp/mlcommons-MobileNetV1-0.25-VisualWakeWords-int8-onnx"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40786293"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NXP visual-wake-word (i.MX)",
+     "org": "NXP",
+     "kind": "neural-model",
+     "params": "221.8K",
+     "footprint_gb": 0.0005,
+     "runs_on": [
+      "npu",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "The MLCommons MobileNet-based VWW model, not retrained by NXP, compiled with Vela and the Neutron SDK for i.MX 8M Plus, i.MX 93 (Ethos-U65) and i.MX 95/952 NPUs; 96x96 RGB int8 input, two-class output.",
+     "good_at": "Ready-to-flash person gate for NXP NPUs with a clear licence.",
+     "weak_at": "Same limits as the reference model; only NXP targets are provided and the card does not list i.MX RT parts.",
+     "people_say": "Tiny download count so far (about 150); an adoption-by-vendor signal rather than a community favourite.",
+     "links": {
+      "hf": "https://huggingface.co/nxp/visual-wake-word-imx"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MCUNet VWW models (mcunet-vww0/1/2)",
+     "org": "MIT HAN Lab",
+     "kind": "neural-model",
+     "params": "under 1M (146-311 kB SRAM, 617-897 kB flash int8)",
+     "footprint_gb": 0.0003,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Visual wake word networks found by TinyNAS and run by the TinyEngine inference library, at 64, 80 and 144 pixel inputs, plus a person-detection model; designed around real MCU SRAM budgets (profiled on an STM32F746).",
+     "good_at": "Best-in-class fit for tight SRAM budgets with an engine that cuts peak memory versus generic runtimes.",
+     "weak_at": "Research code; the toolchain is not as turnkey as vendor SDKs; the repo's latest news dates from early 2024.",
+     "people_say": "Users mostly ask how to retrain or adapt MCUNet: several want to train on custom data, and one asks where the TinyNAS search code is. One user could not reproduce ImageNet accuracy with eval_torch.py, and another asked for the person-detection model to be released.",
+     "links": {
+      "repo": "https://github.com/mit-han-lab/mcunet"
+     },
+     "community_links": [
+      "https://github.com/mit-han-lab/mcunet/issues/4",
+      "https://github.com/mit-han-lab/mcunet/issues/17",
+      "https://github.com/mit-han-lab/mcunet/issues/30",
+      "https://github.com/mit-han-lab/mcunet/issues/26",
+      "https://github.com/mit-han-lab/mcunet/issues/11"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Edge Impulse FOMO",
+     "org": "Edge Impulse",
+     "kind": "tool-app",
+     "params": "n/a (MobileNet-cut backbone; tiny)",
+     "footprint_gb": 0.0003,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Edge Impulse Studio terms (free developer tier; the docs page states no model licence)",
+     "released": "2022",
+     "status": "active",
+     "does": "A detection method that outputs object centroids and counts from a per-region heat map instead of boxes; the docs say the smallest version fits in under 100 KB of RAM and about 256 KB recommended for 64x64 grayscale, on Cortex-M4F class parts, and it exports to C++ libraries.",
+     "good_at": "Counting and locating many small objects (including people) in a few hundred KB of RAM; very easy to train in the hosted Studio.",
+     "weak_at": "No bounding boxes; overlapping centroids cannot be separated; the object-weight setting trades misses for false alarms; training and export run through a proprietary platform.",
+     "people_say": "Widely taught on hobbyist and university TinyML courses; the main criticism is dependence on the hosted Studio.",
+     "links": {
+      "home": "https://docs.edgeimpulse.com/docs/edge-impulse-studio/learning-blocks/object-detection/fomo-object-detection-for-constrained-devices"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Synaptics Astra SR100 person detection (256x480, 480x640) and person pose",
+     "org": "Synaptics",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "mcu",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Quantised int8 TFLite person detectors that output a box and confidence for each person, plus matching pose-estimation models, compiled for the Astra SR100 MCU with a hosted model-compiler Space.",
+     "good_at": "A box-level (not just yes/no) person detector designed to fit in on-chip SRAM, under a permissive licence.",
+     "weak_at": "Only runs through Synaptics' compiler on Astra SR100 hardware; tiny community footprint (tens of downloads).",
+     "people_say": "No practitioner commentary found; listed as an example of vendors publishing per-chip person models on the Hub.",
+     "links": {
+      "hf": "https://huggingface.co/Synaptics/sr100_person_detection_256x480"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Intel person-detection (YOLO26 int8, OpenVINO)",
+     "org": "Intel",
+     "kind": "neural-model",
+     "params": "YOLO26 nano class",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "MIT (model card)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A Metro Analytics pipeline model: Ultralytics YOLO26 (or DETR) quantised to int8 for OpenVINO and filtered at runtime to the person class, for CPU, integrated GPU and NPU.",
+     "good_at": "Occupancy counting and flow analysis on ordinary Intel boxes without a discrete GPU.",
+     "weak_at": "Built on YOLO26, which is AGPL-3.0 upstream despite the MIT label on this card; check the base-model licence before shipping.",
+     "people_say": "Very new (about 170 downloads); no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/Intel/person-detection"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Frigate",
+     "org": "Frigate Inc. / community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "npu"
+     ],
+     "licence": "MIT (name and logo are trademarks)",
+     "released": "2019",
+     "status": "active",
+     "does": "A local network video recorder with real-time object detection (people, cars, animals) that plugs into Home Assistant; it runs detector models such as YOLOv9, MobileDet or SSDLite on Coral, OpenVINO and other accelerators.",
+     "good_at": "The de-facto self-hosted person-detection system for IP cameras, with a large community and model plus-service.",
+     "weak_at": "Hardware and driver edge cases: Coral USB resets every few hours inside Frigate, YOLOv9-m returning no detections on an Intel Arc GPU, an iGPU hard-lock traced to SSDLite, and OpenVINO errors on YOLOv9.",
+     "people_say": "The discussion board is dominated by detector-hardware threads: Coral resets, YOLOv9 variants on OpenVINO and iGPUs, how many CPU resources five cameras need, and a long 0.19 feedback thread.",
+     "links": {
+      "repo": "https://github.com/blakeblackshear/frigate"
+     },
+     "community_links": [
+      "https://github.com/blakeblackshear/frigate/discussions"
+     ]
+    },
+    {
+     "name": "HOG + SVM people detector and background subtraction (OpenCV)",
+     "org": "OpenCV community (Dalal and Triggs method)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0 (OpenCV)",
+     "released": "2005",
+     "status": "maintained",
+     "does": "Classical computer vision: a histogram-of-oriented-gradients people detector with a linear SVM, and motion detectors such as MOG2 background subtraction, both built into OpenCV with no neural runtime.",
+     "good_at": "Zero training, runs on very weak CPUs, fine for fixed cameras where motion is a good proxy.",
+     "weak_at": "Many false alarms (shadows, pets, trees) and poor with partial or seated people versus any CNN.",
+     "people_say": "Used as a cheap pre-filter in front of a neural detector in many NVR setups; not sourced from a specific thread.",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/blakeblackshear/frigate (discussions)",
+    "MLCommons Tiny benchmark repo",
+    "huggingface.co/nxp, huggingface.co/Synaptics, huggingface.co/qualcomm vendor model pages",
+    "mit-han-lab (MCUNet) and Edge Impulse docs",
+    "r/homeassistant, r/frigate_nvr and r/embedded",
+    "ST Edge AI Model Explorer (person detection models for STM32)"
+   ],
+   "gap": "An openly licensed, box-level person detector that fits a Cortex-M-class MCU without a vendor NPU, trained on a clearly licensed dataset (most VWW weights come from COCO-derived data and the best box detectors are AGPL)."
+  },
+  {
+   "name": "Tiny object detection (CPU/NPU)",
+   "does": "Finds and labels objects with boxes in images or video using small detectors that run on CPUs, phone NPUs, Raspberry Pi, microcontrollers with NPUs or a laptop without a GPU.",
+   "uses": [
+    "smart cameras and NVRs",
+    "robots and drones with a small compute budget",
+    "phone and browser apps",
+    "industrial inspection and counting on edge boxes",
+    "microcontroller vision with a vendor NPU"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Ultralytics YOLO dominates mindshare: YOLO26 (2.4M-parameter nano, NMS-free, exports to LiteRT, ONNX, OpenVINO, TensorRT, CoreML) follows YOLO11 and YOLOv8, but all are AGPL-3.0 unless you buy an enterprise licence, which pushes cautious builders to Apache-licensed alternatives. RF-DETR (Roboflow) brought real-time DETR-style detectors to nano size, with Nano to Large under Apache-2.0 and the tiniest and biggest sizes under a platform licence. The older permissive lightweight line (YOLOX-Nano at about 0.9M parameters, NanoDet-Plus at 1-5 MB, PP-PicoDet, SSD-MobileNet and EfficientDet-Lite) is stable but largely unmaintained: YOLOX and NanoDet last updated in early 2023. For microcontrollers, Espressif's ESPDet-Pico (about 0.36M parameters) and NXP's int8 NanoDet-m for i.MX RT parts show the pattern of single-vendor ports. Open-vocabulary tiny detection (YOLOE-26) is new. Open problems: AGPL friction, NPU operator gaps (users report LiteRT models falling back to GPU on MediaTek NPUs and accuracy drops on IMX500 export) and the lack of an Apache nano detector with modern training. Second-pass additions: permissively licensed DETR-family nano and small models (D-FINE, DEIMv2, RT-DETRv2) are now the main Apache-licensed alternative to AGPL YOLO; Florence-2 and OWLv2 cover prompt-driven and open-vocabulary detection when a fixed class list is not enough.",
+   "entries": [
+    {
+     "name": "Ultralytics YOLO26 (n/s)",
+     "org": "Ultralytics",
+     "kind": "neural-model",
+     "params": "2.4M (n), 9.5M (s)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "browser",
+      "npu"
+     ],
+     "licence": "AGPL-3.0 (commercial Enterprise licence available)",
+     "released": "2026",
+     "status": "active",
+     "does": "The current YOLO generation: NMS-free one-to-one head, no distribution focal loss, and one family for detection, segmentation, pose, oriented boxes, classification and depth; includes an open-vocabulary YOLOE-26 variant. Exports to TensorRT, ONNX, CoreML, LiteRT and OpenVINO.",
+     "good_at": "Best tooling, export paths and fine-tuning workflow for custom small detectors; edge-focused design.",
+     "weak_at": "Copyleft licence is a real obstacle for closed products; export quirks on specific NPUs (MediaTek fallback to GPU for some ops, Safari WebGPU shader errors, noticeable accuracy loss on an IMX500 pose export).",
+     "people_say": "The tracker is full of export and runtime reports: LiteRT depth/OBB models falling back to GPU on MediaTek NPUs, Safari WebGPU rejecting LiteRT shaders, experimental IMX500 pose export working but with a clear accuracy drop.",
+     "links": {
+      "hf": "https://huggingface.co/Ultralytics/YOLO26",
+      "home": "https://docs.ultralytics.com/models/yolo26/"
+     },
+     "community_links": [
+      "https://github.com/ultralytics/ultralytics/issues"
+     ]
+    },
+    {
+     "name": "Ultralytics YOLO11 / YOLOv8 nano",
+     "org": "Ultralytics",
+     "kind": "neural-model",
+     "params": "about 3M (n)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "browser",
+      "npu",
+      "mcu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2023-01",
+     "status": "superseded",
+     "does": "The previous two YOLO generations whose nano models are still the most deployed small detectors (Frigate+, Raspberry Pi AI kits, ESP-Detection base, Hailo and RKNN toolchains).",
+     "good_at": "Vendors' NPU compilers (Hailo, Rockchip, Sony IMX500, Espressif) were validated on them, so they often work where YOLO26 does not yet.",
+     "weak_at": "Superseded by YOLO26; same AGPL-3.0 friction; NMS needed in post-processing.",
+     "people_say": "Hub downloads for YOLOv8 still exceed YOLO11 and YOLO26 combined, showing inertia in the ecosystem.",
+     "links": {
+      "hf": "https://huggingface.co/Ultralytics/YOLOv8"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RF-DETR (Atto to Large)",
+     "org": "Roboflow",
+     "kind": "neural-model",
+     "params": "Nano-class and up (sizes Atto, Femto, Pico, Nano, Small, Medium, Large)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0 for Nano, Small, Medium, Large and the segmentation/keypoint models; PML 1.0 (platform licence) for Atto, Femto, Pico, XLarge and 2XLarge",
+     "released": "2025",
+     "status": "active",
+     "does": "A real-time detection transformer built on a DINOv2-style windowed ViT backbone with a deformable-attention decoder, found by neural architecture search; accepted at ICLR 2026, with Transformers integration, ONNX community builds and an ExecuTorch nano port.",
+     "good_at": "NMS-free transformer detection at tiny sizes with a permissive licence for the mainstream sizes; strong fine-tuning on small custom datasets.",
+     "weak_at": "The smallest and largest sizes carry a licence that charges for self-hosted commercial use; heavier than YOLO nano at equal size; less NPU compiler support than YOLO.",
+     "people_say": "Commenters call RF-DETR faster and more accurate than YOLO26 and still state-of-the-art, and some praise its Apache 2.0 licence. Others say the larger-resolution models (about 700 px and up) and the 2XL variant fall under Roboflow's PML 1.0 licence instead, and they question the paper's latency comparison.",
+     "links": {
+      "hf": "https://huggingface.co/Roboflow/rf-detr-nano",
+      "repo": "https://github.com/roboflow/rf-detr",
+      "paper": "https://huggingface.co/papers/2511.09554"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48644088",
+      "https://news.ycombinator.com/item?id=48645898",
+      "https://news.ycombinator.com/item?id=48643402",
+      "https://news.ycombinator.com/item?id=48641995",
+      "https://news.ycombinator.com/item?id=48643825"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "YOLOX-Nano / Tiny",
+     "org": "Megvii",
+     "kind": "neural-model",
+     "params": "0.91M (Nano), 5.06M (Tiny)",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-07",
+     "status": "stale",
+     "does": "Anchor-free YOLO detectors at 416 px, with ONNX, NCNN and OpenVINO deployment; LiteRT conversions and Qualcomm packaging exist.",
+     "good_at": "Truly permissive licence at under 1M parameters; widely ported to mobile runtimes.",
+     "weak_at": "No update since early 2023; no NMS-free option.",
+     "people_say": "OpenCV Zoo hosts it and LiteRT/OpenVINO/Qualcomm repackages keep appearing, so it remains the default Apache-2.0 tiny YOLO.",
+     "links": {
+      "repo": "https://github.com/Megvii-BaseDetection/YOLOX",
+      "hf": "https://huggingface.co/litert-community/yolox-nano-litert"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NanoDet / NanoDet-Plus",
+     "org": "RangiLyu",
+     "kind": "neural-model",
+     "params": "about 1M class (1.8 MB fp16 for NanoDet-m)",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "npu",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-11",
+     "status": "stale",
+     "does": "An anchor-free mobile detector (NanoDet-m 1.8 MB fp16 / 980 KB int8; Plus-m 2.3 MB / 1.2 MB) with ncnn, MNN, OpenVINO and ONNX deployment and an Android demo.",
+     "good_at": "Extremely small files and fast ARM CPU inference; used as the source for several vendor MCU ports.",
+     "weak_at": "Last news entry from January 2023 and 224 open issues; accuracy ceiling below modern YOLO/DETR nanos.",
+     "people_say": "The big open-issue backlog and age mean most users now treat it as a reference design rather than a living project.",
+     "links": {
+      "repo": "https://github.com/RangiLyu/nanodet",
+      "hf": "https://huggingface.co/opencv/object_detection_nanodet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NanoDet-m (NXP int8 for i.MX RT / NPU)",
+     "org": "NXP",
+     "kind": "neural-model",
+     "params": "about 0.4M (364 KB int8)",
+     "footprint_gb": 0.0005,
+     "runs_on": [
+      "mcu",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "NanoDet-m-0.5x quantised to int8 and compiled for i.MX 8M Plus, i.MX 93, i.MX 95/952 and shipped as C byte arrays for i.MX RT1170 and RT700 on TensorFlow Lite Micro; 320x320 input and 80 COCO classes, modified to use only the coarsest output stride.",
+     "good_at": "A real COCO object detector that runs in a few hundred KB on a vendor MCU or NPU, with box decoding left to NumPy example code.",
+     "weak_at": "Medium-to-large objects only because of the single coarse stride; NMS and decode are not in the graph; NXP hardware only.",
+     "people_say": "Very new on the Hub (about 180 downloads); no community thread found.",
+     "links": {
+      "hf": "https://huggingface.co/nxp/nanodet-m-imx"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ESPDet-Pico (ESP-Detection)",
+     "org": "Espressif",
+     "kind": "neural-model",
+     "params": "about 0.36M",
+     "footprint_gb": 0.002,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "AGPL-3.0 (ESP-Detection); ESP-DL runtime MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A tiny YOLOv11-derived detector family for ESP32-S3 and ESP32-P4 with a one-script train, quantise and deploy flow through ESP-DL; ships cat and face models at several input sizes.",
+     "good_at": "The most turnkey way to train your own single-class detector and run it on a $10 ESP32 board.",
+     "weak_at": "AGPL training code; frame rates are single digits on ESP32-S3; the ESP-DL quantiser has open bugs (INT8 depthwise crashes on ESP32-S3, resize and calibration issues).",
+     "people_say": "ESP-DL's tracker shows intermittent illegal-instruction crashes in INT8 depthwise convolution on ESP32-S3, a half-pixel resize mismatch against Ultralytics letterboxing, and stale output from the int16 resize path.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-detection",
+      "home": "https://github.com/espressif/esp-dl"
+     },
+     "community_links": [
+      "https://github.com/espressif/esp-dl/issues"
+     ]
+    },
+    {
+     "name": "PP-PicoDet",
+     "org": "Baidu PaddlePaddle",
+     "kind": "neural-model",
+     "params": "about 1M-4M class",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-11",
+     "status": "maintained",
+     "does": "A lightweight anchor-free detector series in PaddleDetection, tuned for mobile and embedded CPUs with Paddle Lite and ONNX deployment (benchmarked on Snapdragon-class phones); newer work has moved into PaddleX.",
+     "good_at": "Strong accuracy for very small models and a complete mobile deployment path, especially in the Chinese ecosystem.",
+     "weak_at": "Paddle toolchain friction outside Asia; project attention has moved to PaddleX.",
+     "people_say": "The release post pitches PP-PicoDet as an accurate, fast mobile detector with deployment paths for Paddle Inference, Paddle Lite, MNN, NCNN and OpenVINO. A Chinese-language issue reports that the C++ deployment guide no longer matches the current PaddleDetection version.",
+     "links": {
+      "repo": "https://github.com/PaddlePaddle/PaddleDetection"
+     },
+     "community_links": [
+      "https://github.com/PaddlePaddle/PaddleDetection/issues/4420",
+      "https://github.com/PaddlePaddle/PaddleDetection/issues/569"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenCV Zoo (YuNet, NanoDet, YOLOX, palm and hand-pose)",
+     "org": "OpenCV",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "npu"
+     ],
+     "licence": "Apache-2.0 repository; each model keeps its own licence",
+     "released": "2021",
+     "status": "maintained",
+     "does": "A curated set of small ONNX vision models (face detection YuNet, NanoDet and YOLOX object detection, MediaPipe palm and hand pose) that run in plain OpenCV DNN; the project now hosts weights on the Hugging Face opencv organisation.",
+     "good_at": "Zero-dependency inference with known-good ONNX files and benchmark harnesses across ARM boards.",
+     "weak_at": "Per-model licences must be checked individually; limited model variety.",
+     "people_say": "A frequently suggested starting point for 'no PyTorch' deployment on Raspberry Pi and similar boards.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv_zoo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EfficientDet-Lite / SSD-MobileNet (TensorFlow Lite)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "about 3-5M",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "npu",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "superseded",
+     "does": "The classic TFLite detection models (SSD-MobileNetV2, EfficientDet-Lite0-4) used by Coral Edge TPU, Raspberry Pi tutorials and early Frigate setups.",
+     "good_at": "Mature Edge TPU, NNAPI and MCU conversion paths; permissive licence.",
+     "weak_at": "Clearly dated next to YOLO and DETR nanos; Frigate users report an iGPU hard-lock traced to SSDLite.",
+     "people_say": "Still shipped as the default 'works on a Coral' model, with Frigate users moving to YOLOv9 variants for accuracy.",
+     "links": {},
+     "community_links": [
+      "https://github.com/blakeblackshear/frigate/discussions"
+     ]
+    },
+    {
+     "name": "D-FINE (nano / small)",
+     "org": "Peking University / USTC",
+     "kind": "neural-model",
+     "params": "3.8M nano, 10.4M small (Hub counts)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "active",
+     "does": "A DETR-style real-time detector that refines box edges as probability distributions; nano and small sizes are supported in Hugging Face transformers and export to ONNX.",
+     "good_at": "NMS-free detection with a permissive licence, a real alternative to AGPL YOLO for small models.",
+     "weak_at": "Fewer deployment recipes than YOLO for NPUs and microcontrollers; 160+ open issues.",
+     "people_say": "Users ask about D-FINE's training setup: one GitHub issue asks why images are resized to a square instead of keeping aspect ratio with letterbox padding. One commenter suggests running the ONNX export in the browser with an npm ONNX runtime, and the author's D-FINE-seg extension adds segmentation over five sizes.",
+     "links": {
+      "repo": "https://github.com/Peterande/D-FINE",
+      "hf": "https://huggingface.co/ustc-community/dfine-nano-coco"
+     },
+     "community_links": [
+      "https://github.com/Peterande/D-FINE/issues/139",
+      "https://news.ycombinator.com/item?id=49086256",
+      "https://news.ycombinator.com/item?id=48984985"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DEIMv2 (nano and up)",
+     "org": "Intellindust AI Lab",
+     "kind": "neural-model",
+     "params": "3.6M (HGNetv2 N)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Licence not detected by GitHub; check the repository before commercial use",
+     "released": "2025-09",
+     "status": "active",
+     "does": "A real-time DETR family that pairs the DEIM training recipe with DINOv3-based backbones, with HGNetv2 nano variants down to about 3.6M parameters.",
+     "good_at": "Tiny NMS-free detectors from the same line as D-FINE with recent training improvements.",
+     "weak_at": "Licence is not clearly stated; young project with few deployment guides.",
+     "people_say": "Users training DEIMv2 on custom datasets report class-ID remapping questions, an NCCL timeout after changing the input size to 480, and a box-coordinate assertion. Export and deployment problems also come up: an ONNX export error, and a TensorRT build of the X model that detected nothing while the nano model worked.",
+     "links": {
+      "repo": "https://github.com/Intellindust-AI-Lab/DEIMv2",
+      "hf": "https://huggingface.co/Intellindust/DEIMv2_HGNetv2_N_COCO"
+     },
+     "community_links": [
+      "https://github.com/Intellindust-AI-Lab/DEIMv2/issues/64",
+      "https://github.com/Intellindust-AI-Lab/DEIMv2/issues/17",
+      "https://github.com/Intellindust-AI-Lab/DEIMv2/issues/53",
+      "https://github.com/Intellindust-AI-Lab/DEIMv2/issues/84",
+      "https://github.com/Intellindust-AI-Lab/DEIMv2/issues/47"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RT-DETRv2 (R18)",
+     "org": "PekingU / Baidu lineage",
+     "kind": "neural-model",
+     "params": "20M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "A real-time DETR with an 18-layer ResNet backbone and a hybrid encoder, in transformers with ONNX export.",
+     "good_at": "End-to-end detection without NMS and a permissive licence; strong transformers support.",
+     "weak_at": "Larger than YOLO-nano class models; needs a GPU for real-time.",
+     "people_say": "About 180k Hub downloads, the most-used permissive DETR checkpoint of the group.",
+     "links": {
+      "hf": "https://huggingface.co/PekingU/rtdetr_v2_r18vd"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Florence-2 base",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "0.23B",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "A prompt-driven vision model that does detection, captioning, OCR, grounding and segmentation with task tokens from one small checkpoint.",
+     "good_at": "One 230M model for many vision tasks, runs in the browser through transformers.js; MIT licence.",
+     "weak_at": "Boxes are less precise than a trained detector; large images need resizing; custom code needed in some versions.",
+     "people_say": "One commenter notes it is small enough to run in a browser, but says that size makes it not very capable.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/Florence-2-base"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47659383"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OWLv2 base",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "0.15B",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-10",
+     "status": "maintained",
+     "does": "An open-vocabulary detector: you give it text queries or an example image and it finds matching objects.",
+     "good_at": "Find arbitrary objects without training a detector; used to auto-label data.",
+     "weak_at": "Slow compared to YOLO-nano; boxes and scores need tuning.",
+     "people_say": "About 18k monthly downloads; widely used in labelling pipelines.",
+     "links": {
+      "hf": "https://huggingface.co/google/owlv2-base-patch16"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Qualcomm AI Hub model zoo",
+     "org": "Qualcomm",
+     "kind": "library",
+     "params": "varies per model",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "phone",
+      "npu",
+      "cpu"
+     ],
+     "licence": "Varies per model (e.g. BSD-3-Clause for MobileNet builds, AGPL-3.0 for YOLO builds, other for Whisper); check each card",
+     "released": "2024-02",
+     "status": "active",
+     "does": "A catalogue of pre-compiled and quantised detectors, classifiers, hand and pose models and speech models for Snapdragon NPUs, hosted as cards on Hugging Face with export scripts.",
+     "good_at": "The quickest way to a working on-NPU model for Snapdragon phones and boards.",
+     "weak_at": "Licences vary and some inherit AGPL; runs best on Qualcomm silicon only.",
+     "people_say": "Cards show tens to a few hundred downloads each, so it is a vendor channel more than a community one.",
+     "links": {
+      "home": "https://huggingface.co/qualcomm",
+      "hf": "https://huggingface.co/qualcomm/YOLOv11-Detection"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/ultralytics/ultralytics and roboflow/rf-detr",
+    "Hugging Face opencv, litert-community, nxp, qualcomm and software-mansion orgs",
+    "Frigate+ model release threads",
+    "r/computervision, r/raspberry_pi, r/esp32",
+    "github.com/espressif/esp-dl and esp-detection",
+    "MLCommons Tiny",
+    "github.com/Peterande/D-FINE and Intellindust-AI-Lab/DEIMv2",
+    "huggingface.co/qualcomm"
+   ],
+   "gap": "An Apache-2.0 nano detector with 2025-class training and NMS-free output that also compiles cleanly for MCU NPUs; the strongest nanos are AGPL and the permissive ones (YOLOX, NanoDet) have not been updated since 2023."
+  },
+  {
+   "name": "Face detection on microcontrollers",
+   "does": "Locates faces (and often five landmarks) in a camera image using detectors small enough for a microcontroller or very weak CPU.",
+   "uses": [
+    "wake a device when someone looks at it",
+    "face-triggered doorbells and kiosks",
+    "autofocus and framing on tiny cameras",
+    "front-end for on-device face recognition",
+    "people-aware smart displays"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Face detection is the oldest solved vision task and has a long ladder of open tiny models. On microcontrollers the practical open option is Espressif's ESP-DL: a two-stage MSR+MNP detector (about 32 ms for the first stage on an ESP32-S3) and, newer, a one-stage ESPDet-Pico face model for ESP32-S3, S31 and P4. For anything above MCU class, YuNet (libfacedetection, in OpenCV Zoo) is the usual CPU pick, MediaPipe's BlazeFace is the phone and browser pick, and the 1 MB Ultra-Light face detector remains the permissively licensed classic. SCRFD is stronger but its weights come with research-style terms. Classical Haar cascades and dlib's HOG detector still ship in every OpenCV and Python install. The MCU gap is breadth: Espressif is effectively the only open, maintained full pipeline, and its INT8 kernels have open crash reports. Open problems are licence clarity on pretrained weights, small-face and profile robustness at 100-ish pixel inputs, and privacy-preserving defaults.",
+   "entries": [
+    {
+     "name": "ESP-DL HumanFaceDetect (MSR+MNP and ESPDet-Pico face)",
+     "org": "Espressif",
+     "kind": "neural-model",
+     "params": "tiny (two-stage MSR/MNP; ESPDet-Pico about 0.36M)",
+     "footprint_gb": 0.002,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "MIT (ESP-DL repository); model folder has its own LICENSE file",
+     "released": "2021",
+     "status": "active",
+     "does": "An int8 face detector with landmarks for ESP32-S3, ESP32-S31 and ESP32-P4: the first stage MSR proposes candidates from a 120x160 image and MNP refines on 48x48 crops, with a one-stage ESPDet-Pico face alternative at 224 or 416 pixels; models can live in flash, a partition or on an SD card.",
+     "good_at": "The only maintained open full face-detection pipeline for a mass-market MCU, with first-stage latency in tens of milliseconds on an ESP32-S3 and faster on the P4.",
+     "weak_at": "The 416-pixel one-stage model takes hundreds of milliseconds on ESP32-S3; open reports of random INT8 depthwise-convolution crashes on ESP32-S3 in the face-detection sample, plus resize and calibration bugs.",
+     "people_say": "The tracker lists an October 2026 report of random crashes in an INT8 depthwise kernel during the human-face-detection sample and an illegal-instruction crash on ESP32-S3 with ESP-DL 3.3.13.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-dl",
+      "home": "https://github.com/espressif/esp-dl/tree/master/models/human_face_detect"
+     },
+     "community_links": [
+      "https://github.com/espressif/esp-dl/issues"
+     ]
+    },
+    {
+     "name": "YuNet (libfacedetection)",
+     "org": "Shiqi Yu (SUSTech)",
+     "kind": "neural-model",
+     "params": "tens of thousands of parameters (very small CNN)",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "see repository LICENSE (the README page does not name it)",
+     "released": "2019",
+     "status": "active",
+     "does": "A very small CNN face detector with five landmarks, delivered as C/C++ code with SIMD, an OpenCV DNN ONNX model and a Rust crate; the model that OpenCV Zoo ships as the default face detector.",
+     "good_at": "Fast on ordinary CPUs including Raspberry Pi 4; trivial to call from OpenCV.",
+     "weak_at": "Not documented for microcontrollers; the README page does not name the licence; the latest ONNX file needs exact input shapes in OpenCV DNN.",
+     "people_say": "Users run YuNet to pull faces out of images before a second-stage model, though one said the results may reflect too little training data or a poor model choice. On a Raspberry Pi 3 B+, one user found multi-core speed well below the figures in the libfacedetection README.",
+     "links": {
+      "repo": "https://github.com/ShiqiYu/libfacedetection"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45946601",
+      "https://github.com/ShiqiYu/libfacedetection/issues/238"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BlazeFace (MediaPipe Face Detector)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "under 1M",
+     "footprint_gb": 0.005,
+     "runs_on": [
+      "phone",
+      "browser",
+      "cpu",
+      "npu"
+     ],
+     "licence": "Apache-2.0 (MediaPipe; per-model cards link their own terms)",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Short-range (128x128 input), full-range (192x192) and sparse full-range BlazeFace models, in float16, with six keypoints; offered through MediaPipe Tasks for web, Android, iOS, Python and Flutter and repackaged by Qualcomm AI Hub for Snapdragon NPUs.",
+     "good_at": "Sub-millisecond phone-GPU/NPU detection and the best-integrated browser and mobile API.",
+     "weak_at": "The short-range model suits selfie distance only; a macOS GPU regression made FaceDetector and hand tasks miss faces in MediaPipe 1.1.1; licence of some companion models is being asked about.",
+     "people_say": "The MediaPipe tracker has a November 2026 report that the macOS GPU path regressed so FaceDetector, HandLandmarker and GestureRecognizer miss faces and hands, plus requests for commercial-use clarity on bundled models.",
+     "links": {
+      "home": "https://developers.google.com/edge/mediapipe/solutions/vision/face_detector",
+      "hf": "https://huggingface.co/qualcomm/MediaPipe-Face-Detection"
+     },
+     "community_links": [
+      "https://github.com/google-ai-edge/mediapipe/issues"
+     ]
+    },
+    {
+     "name": "Ultra-Light-Fast-Generic-Face-Detector-1MB",
+     "org": "Linzaer",
+     "kind": "neural-model",
+     "params": "about 0.3M",
+     "footprint_gb": 0.002,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2019-10",
+     "status": "stale",
+     "does": "Slim (1.04 MB) and RFB (1.11 MB) face detectors, with an int8 build of about 300 KB, with MNN, ncnn, ONNX and TFLite ports for edge devices.",
+     "good_at": "Permissive licence and very small files; the standard reference for people porting a face detector to a new board.",
+     "weak_at": "No release or visible update for years and 126 open issues; accuracy trails YuNet-class models.",
+     "people_say": "About 7.6k stars: widely forked and ported to other runtimes, rarely updated itself.",
+     "links": {
+      "repo": "https://github.com/Linzaer/Ultra-Light-Fast-Generic-Face-Detector-1MB"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SCRFD",
+     "org": "InsightFace",
+     "kind": "neural-model",
+     "params": "from about 0.5 GFLOPs to 34 GFLOPs variants",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "code and weights governed by the InsightFace folder LICENSE; weights are research-style; verify before commercial use",
+     "released": "2021-10",
+     "status": "maintained",
+     "does": "A face detector family (0.5G, 1G, 2.5G, 10G, 34G FLOPs, optional five keypoints) from an ICLR 2022 paper, with training configs, WIDERFace evaluation and ONNX export.",
+     "good_at": "Strong small-face detection at tiny compute with ONNX exports used inside many face stacks.",
+     "weak_at": "Licence and download terms of pretrained weights are unclear on the repo page (weights hosted on OneDrive); not MCU-targeted.",
+     "people_say": "Referenced widely in face-recognition toolkits; the repository page says nothing about maintenance.",
+     "links": {
+      "repo": "https://github.com/deepinsight/insightface/tree/master/detection/scrfd"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "dlib HOG and CNN face detectors",
+     "org": "Davis King (dlib)",
+     "kind": "classical-method",
+     "params": "n/a (HOG+SVM; separate small CNN detector)",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "BSL-1.0 (permissive, closed-source commercial use allowed)",
+     "released": "2009",
+     "status": "maintained",
+     "does": "A C++/Python library with a classic histogram-of-oriented-gradients face detector and landmark predictor, plus a heavier max-margin CNN detector.",
+     "good_at": "No GPU or neural runtime, extremely permissive licence, still a common baseline in tutorials.",
+     "weak_at": "Struggles with non-frontal faces, small faces and low light compared with CNN detectors; the HOG detector is unforgiving on rotation.",
+     "people_say": "A maintained project with about 14.5k stars; Python builds are the usual pain point.",
+     "links": {
+      "repo": "https://github.com/davisking/dlib"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Haar cascades (Viola-Jones, OpenCV)",
+     "org": "OpenCV (method by Viola and Jones)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.005,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "OpenCV licence (Apache-2.0 for current releases); legacy cascade files keep Intel/BSD headers",
+     "released": "2001",
+     "status": "maintained",
+     "does": "A cascade of simple rectangle-feature classifiers shipped as XML in every OpenCV install for frontal face and eye detection.",
+     "good_at": "Runs on almost any CPU including tiny Linux boards; no neural runtime; easy to understand.",
+     "weak_at": "Many false positives and misses on tilted, side-on or poorly lit faces compared with any CNN.",
+     "people_say": "Still the first tutorial result for 'face detection in Python'; beginners are routinely steered to YuNet or MediaPipe instead.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "RetinaFace (retina-face package)",
+     "org": "Sefik Ilkin Serengil (community)",
+     "kind": "library",
+     "params": "about 27M (ResNet50) / small backbones",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021-04",
+     "status": "active",
+     "does": "A pip-installable face detector and aligner with five facial landmarks, wrapping the RetinaFace model; the detector behind the DeepFace library.",
+     "good_at": "Accurate on small and rotated faces; very easy Python use.",
+     "weak_at": "Not a microcontroller model; heavier than YuNet or BlazeFace.",
+     "people_say": "About 2k stars and still updated in 2026-10; used as the accuracy option in DeepFace.",
+     "links": {
+      "repo": "https://github.com/serengil/retinaface"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MTCNN (ipazc/mtcnn)",
+     "org": "ipazc (community)",
+     "kind": "library",
+     "params": "about 0.5M across three stages",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "maintained",
+     "does": "A cascade of three tiny networks that detects faces and five landmarks, packaged for TensorFlow.",
+     "good_at": "Small and CPU-friendly; the classic pre-DNN-era detector with landmarks.",
+     "weak_at": "Slower and less accurate than YuNet or SCRFD; last pushed 2024-10.",
+     "people_say": "About 2.5k stars; still widely used in tutorials and older pipelines.",
+     "links": {
+      "repo": "https://github.com/ipazc/mtcnn"
+     },
+     "community_links": []
+    },
+    {
+     "name": "InsightFace (detection and recognition packs)",
+     "org": "InsightFace project",
+     "kind": "library",
+     "params": "small packs (SCRFD-500M to larger)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Code MIT-style; pretrained model packs are for non-commercial research use per the project README (GitHub shows no licence file); check before any product use",
+     "released": "2017-09",
+     "status": "active",
+     "does": "The most-used open face analysis toolkit: detection, landmarks, recognition embeddings and age/gender with ready-made ONNX packs.",
+     "good_at": "Complete face pipeline with excellent accuracy; the standard way to get face embeddings.",
+     "weak_at": "Weights are not licensed for commercial use without a deal; 1,200+ open issues.",
+     "people_say": "About 30k stars; frequent threads about commercial licensing of the packs.",
+     "links": {
+      "repo": "https://github.com/deepinsight/insightface"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/espressif/esp-dl",
+    "github.com/opencv/opencv_zoo and the Hugging Face opencv org",
+    "github.com/ShiqiYu/libfacedetection",
+    "MediaPipe Tasks release notes",
+    "r/computervision and r/esp32",
+    "STMicroelectronics Edge AI Model Explorer (STM32 face-detection models)"
+   ],
+   "gap": "Open, permissively licensed face detectors designed for Cortex-M (non-Espressif) targets: ST and NXP offer face models but through vendor model zoos with their own terms; the one-megabyte face detector is the only widely ported permissive option and it has not been updated in years."
+  },
+  {
+   "name": "Hand gesture recognition",
+   "does": "Detects hands in camera images, locates finger joints and classifies the gesture (thumbs up, open palm, swipe) with models small enough for a phone, browser, Raspberry Pi or NPU.",
+   "uses": [
+    "touchless control of kiosks, TVs and apps",
+    "sign and gesture interfaces in AR and robotics",
+    "presentation and media control",
+    "accessibility input",
+    "game and creative interaction"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Almost everything on the open side is built on MediaPipe: a palm detector, a 21-keypoint hand landmark model and a small gesture classifier packaged as the Gesture Recognizer task for web, Android, iOS, Python and Flutter, with eight built-in gestures and a custom-classifier hook. Hobbyists commonly stack a tiny MLP or LSTM on MediaPipe keypoints to define their own gestures, and Qualcomm and OpenCV Zoo repackage the palm and hand models for NPUs and plain ONNX. For direct gesture detection without a landmark stage, the HaGRID dataset (33 gesture classes, over a million images) ships YOLOv10-based gesture detectors and MobileNetV3 classifiers, though under a share-alike dataset licence and AGPL-derived detector code. RTMPose offers a more accurate hand pose option for edge boxes. On microcontrollers camera-based hand recognition is effectively missing: embedded gesture sensing is done with IMUs, time-of-flight and radar instead (see the radar and activity-recognition categories). Open problems: robustness to skin tone, lighting and gloves, dynamic (motion) gestures, and licence clarity on bundled models.",
+   "entries": [
+    {
+     "name": "MediaPipe Gesture Recognizer / Hand Landmarker",
+     "org": "Google (MediaPipe)",
+     "kind": "neural-model",
+     "params": "small CNNs (palm detector plus 21-point landmark model plus classifier)",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "phone",
+      "browser",
+      "cpu",
+      "npu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "A bundle (gesture_recognizer.task) combining a palm detector, a 21-keypoint hand landmark model and a classifier for eight built-in gestures (closed fist, open palm, pointing up, thumb down, thumb up, victory, ILoveYou, none), with tracking between frames and an option to add a custom classifier.",
+     "good_at": "The default, best-documented hand tracker with APIs for web, Android, iOS, Python and Flutter; works in real time on phones and in browsers.",
+     "weak_at": "Platform regressions (a macOS GPU path missing hands in 1.1.1, a packet ownership error with multiple hands, an unsigned Windows DLL blocked by Smart App Control); Python task garbage-collection deadlocks; fixed vocabulary of eight gestures.",
+     "people_say": "The tracker in late 2026 lists a macOS GPU regression where HandLandmarker and GestureRecognizer miss hands, a multi-hand tensor error in GestureRecognizer, Python deadlocks and segfaults, and licence questions about bundled models.",
+     "links": {
+      "home": "https://developers.google.com/edge/mediapipe/solutions/vision/gesture_recognizer",
+      "repo": "https://github.com/google-ai-edge/mediapipe"
+     },
+     "community_links": [
+      "https://github.com/google-ai-edge/mediapipe/issues"
+     ]
+    },
+    {
+     "name": "MediaPipe Hand detection and gesture (Qualcomm AI Hub builds)",
+     "org": "Qualcomm",
+     "kind": "neural-model",
+     "params": "small CNNs",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "Apache-2.0 (Hand Detection card)",
+     "released": "2024",
+     "status": "active",
+     "does": "Pre-exported MediaPipe hand detection and a hand-gesture-recognition model optimised for Snapdragon devices through Qualcomm AI Hub.",
+     "good_at": "Ready-made Snapdragon NPU deployment of the MediaPipe pipeline.",
+     "weak_at": "Qualcomm-targeted; requires AI Hub tooling for custom configurations.",
+     "people_say": "A developer built a browser demo that runs MediaPipe Hands on-device to trigger visual effects from a palm gesture, with the camera feed never leaving the device.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/MediaPipe-Hand-Detection"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46339780"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenCV Zoo MP-PalmDet and MP-HandPose",
+     "org": "OpenCV",
+     "kind": "neural-model",
+     "params": "small CNNs",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0 repository; model files keep their upstream (MediaPipe) terms",
+     "released": "2022",
+     "status": "maintained",
+     "does": "MediaPipe's palm detector and 21-keypoint hand pose in ONNX form, runnable from plain OpenCV DNN with no MediaPipe or TensorFlow install.",
+     "good_at": "Lightest dependency route to MediaPipe-quality hand keypoints on a Raspberry Pi.",
+     "weak_at": "Only detection and pose, no built-in gesture classifier; the zoo does not state per-model licences on its front page.",
+     "people_say": "Suggested for 'no MediaPipe on this board' deployments; no thread read.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv_zoo"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "hand-gesture-recognition-using-mediapipe (keypoint MLP/LSTM)",
+     "org": "Kazuhito Takahashi and community forks",
+     "kind": "neural-model",
+     "params": "tiny MLP (a few thousand weights)",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "A sample project that feeds MediaPipe hand keypoints into a small MLP for hand signs (palm, fist, pointing) and index-fingertip trajectories into a classifier for motion gestures, with TFLite models and training notebooks.",
+     "good_at": "The simplest recipe to define your own gestures: collect keypoints, train a classifier in minutes, deploy as TFLite.",
+     "weak_at": "Depends on MediaPipe for detection; default classes are only three signs and four finger motions; the LSTM option needs tf-nightly.",
+     "people_say": "Used as the template in many hobby gesture-control projects; the page does not describe the fork differences.",
+     "links": {
+      "repo": "https://github.com/PINTO0309/hand-gesture-recognition-using-mediapipe"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HaGRID baselines (YOLOv10n gesture detector, MobileNetV3 classifier)",
+     "org": "SberDevices / HaGRID authors",
+     "kind": "neural-model",
+     "params": "YOLOv10n about 2-3M; MobileNetV3 small/large",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Dataset and models CC BY-SA 4.0 (share-alike); YOLOv10-derived code carries the upstream licence",
+     "released": "2024-09",
+     "status": "active",
+     "does": "A dataset of over a million FullHD images of 33 hand-gesture classes plus no_gesture, with pretrained hand detectors, gesture detectors (YOLOv10n to x) and MobileNetV3 full-frame classifiers; a dynamic-gesture recogniser was added in February 2025.",
+     "good_at": "Direct detection of many gestures without a landmark stage; the largest open static-gesture dataset.",
+     "weak_at": "Indoor, adult-participant data; share-alike licence complicates commercial use; classifier models are single-gesture only.",
+     "people_say": "Users hit setup and demo errors, such as a UnicodeDecodeError when loading the config and warnings when running the MobileNetV3 demo on Windows. One reported that the pretrained classifier failed on simple gestures in new images outside the test set, and another found the subsample download link broken.",
+     "links": {
+      "repo": "https://github.com/hukenovs/hagrid"
+     },
+     "community_links": [
+      "https://github.com/hukenovs/hagrid/issues/30",
+      "https://github.com/hukenovs/hagrid/issues/17",
+      "https://github.com/hukenovs/hagrid/issues/22",
+      "https://github.com/hukenovs/hagrid/issues/21"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RTMPose hand and whole-body (MMPose)",
+     "org": "OpenMMLab",
+     "kind": "neural-model",
+     "params": "RTMPose-m hand (alpha); RTMPose-t/s/m whole-body; RTMDet-nano hand detector",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "npu"
+     ],
+     "licence": "Apache-2.0 (MMPose)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Real-time 21-keypoint hand pose (RTMPose-m with an RTMDet-nano 320x320 hand detector) and 133-point whole-body models, deployable with MMDeploy to ONNX Runtime, TensorRT, OpenVINO, ncnn, CoreML and RKNN, and with rtmlib without PyTorch.",
+     "good_at": "More accurate hand keypoints than MediaPipe on challenging poses with many export paths.",
+     "weak_at": "Hand model is labelled alpha; heavier setup than MediaPipe; no gesture classifier.",
+     "people_say": "Used by robotics and motion-capture hobbyists as the open alternative to MediaPipe; no thread read.",
+     "links": {
+      "repo": "https://github.com/open-mmlab/mmpose/tree/main/projects/rtmpose"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Community YOLO-nano hand-gesture fine-tunes",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "about 2-3M (nano)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "AGPL-3.0 (Ultralytics base); check each card",
+     "released": "2025",
+     "status": "active",
+     "does": "Hub repositories such as hand-gesture-yolo26n and several YOLOv8-tuned gesture detectors that classify gestures directly as detection classes.",
+     "good_at": "A one-model gesture detector that is quick to fine-tune.",
+     "weak_at": "Tiny download counts, mixed documentation, AGPL licence and fixed class lists.",
+     "people_say": "A handful of low-activity repos; not a settled standard.",
+     "links": {
+      "hf": "https://huggingface.co/SuperSura/hand-gesture-yolo26n"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Skin-colour segmentation and convexity-defect finger counting (OpenCV)",
+     "org": "OpenCV community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "Apache-2.0 (OpenCV)",
+     "released": "2008",
+     "status": "maintained",
+     "does": "Classic computer vision for hand gestures: segment skin in HSV or YCrCb, find the largest contour and count fingers via convex hull defects.",
+     "good_at": "No model, no training, runs on any CPU for a quick demo with a plain background.",
+     "weak_at": "Breaks with lighting changes, skin tone variety and clutter; only coarse gestures.",
+     "people_say": "A perennial student-project technique; practitioners move to MediaPipe for anything real.",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/google-ai-edge/mediapipe",
+    "github.com/hukenovs/hagrid",
+    "Hugging Face qualcomm and opencv orgs",
+    "OpenMMLab MMPose",
+    "r/computervision and r/MachineLearning gesture threads",
+    "radar and ToF gesture projects for MCU-class sensing"
+   ],
+   "gap": "No open camera-based hand-gesture model for microcontrollers; embedded gesture products use IMU, time-of-flight or radar sensors, and the open MediaPipe stack needs a phone-class processor. Second pass found no additional open microcontroller-class camera gesture model; ToF and thermal-array gesture sensing is the realistic MCU route (see new categories)."
+  },
+  {
+   "name": "Tiny image backbones and zero-shot",
+   "does": "Small image encoders that classify images or turn them into feature vectors, and small CLIP-style models that name or search images from free text with no task-specific training.",
+   "uses": [
+    "image classification and fine-tuning backbones for mobile and MCU",
+    "zero-shot labelling and image search on a laptop or phone",
+    "feature extraction for retrieval, deduplication and few-shot classifiers",
+    "backbone for detectors and segmenters",
+    "browser and on-device image understanding"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The classification side is settled engineering: MobileNetV4 (timm weights, Apache-2.0, a 3.8M-parameter small variant) and EfficientViT are the current efficient CNN/hybrid defaults, MobileNetV5 appeared as the 300M vision encoder inside Gemma 3n, and DINOv2/DINOv3 small models (about 22M parameters) are the go-to frozen feature extractors. For zero-shot work the shrinking line is CLIP distillation: TinyCLIP (8M image tower, MIT), Apple's MobileCLIP and MobileCLIP2 (S0 to S4 and B, research-style Apple licence) and Google's SigLIP 2 base (Apache-2.0), with the original OpenAI CLIP ViT-B/32 still the most downloaded zero-shot model on the Hub. Microcontroller classification is served by NAS-found networks such as MCUNet. Practical caveats: licences vary (Apple research licence, DINOv3 licence, Gemma terms), official MobileNetV4 weights were never released by Google so timm re-trains are the only ones, and small CLIP models are weaker on fine-grained and non-English labels. Open problems: small multilingual zero-shot models and clear commercial licensing for the best efficient CLIPs. Second-pass additions: tiny vision-language models (SmolVLM-256M, Moondream 2, Apple FastVLM) now sit alongside CLIP-style encoders for zero-shot image understanding in under 2 GB; TinyViT, RepViT, FastViT/MobileOne, GhostNet and EfficientNet-Lite round out the mobile backbone families, and timm is the one library that serves them all.",
+   "entries": [
+    {
+     "name": "MobileNetV4 (timm weights)",
+     "org": "Google (architecture); Ross Wightman / timm (weights)",
+     "kind": "neural-model",
+     "params": "3.8M (conv_small) and larger variants",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "npu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-04",
+     "status": "active",
+     "does": "A universal mobile architecture family designed to run well on CPUs, GPUs and NPUs; the timm release trains conv_small, medium and hybrid variants on ImageNet-1k (some with 12k pretraining).",
+     "good_at": "The default efficient ImageNet backbone with strong hardware-friendliness and a permissive licence.",
+     "weak_at": "Only re-trained community weights exist (the card notes Google's official TensorFlow weights were unreleased); a user reported the small variant failing to converge when training from scratch.",
+     "people_say": "Hugging Face timm discussions include a 'Where is MobileNetV4?' question and an unanswered report that mobilenetv4_conv_small fails to converge, showing active but sometimes confusing adoption.",
+     "links": {
+      "hf": "https://huggingface.co/timm/mobilenetv4_conv_small.e2400_r224_in1k"
+     },
+     "community_links": [
+      "https://github.com/huggingface/pytorch-image-models/discussions"
+     ]
+    },
+    {
+     "name": "MobileNetV5 (Gemma 3n vision encoder)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "300M",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "phone",
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Gemma terms (licence 'gemma')",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "The image encoder from the Gemma 3n multimodal models, released through timm as a feature extractor.",
+     "good_at": "A strong on-device image feature encoder proven inside a shipping mobile LLM.",
+     "weak_at": "Not tiny (300M); the licence is Gemma's, not Apache; weights are encoder-only.",
+     "people_say": "One commenter noted that the 300M-parameter MobileNet-V5 encoder should be far cheaper than a transformer, but read the marketing copy as claiming very high frame rates. Another pointed to distilling a large teacher into a small model as the practical route to running such encoders on low-end hardware.",
+     "links": {
+      "hf": "https://huggingface.co/timm/mobilenetv5_300m.gemma3n"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44390239",
+      "https://news.ycombinator.com/item?id=47692972"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "EfficientViT (B0-B3, L series)",
+     "org": "MIT HAN Lab",
+     "kind": "neural-model",
+     "params": "3.4M (b0) up to tens of millions",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (timm cards)",
+     "released": "2022-05",
+     "status": "maintained",
+     "does": "Hybrid CNN-transformer backbones with multi-scale linear attention for efficient dense prediction, available in timm for classification and as encoders for segmentation (SAM-style) models.",
+     "good_at": "High-resolution dense-prediction backbones at low latency; popular as a SAM and segmentation encoder.",
+     "weak_at": "Edge-compiler support is thinner than for MobileNet.",
+     "people_say": "One user praised EfficientViT as the only modern small ViT-style model they could find with raw PyTorch code and no dependency on heavy frameworks.",
+     "links": {
+      "hf": "https://huggingface.co/timm/efficientvit_b0.r224_in1k",
+      "paper": "https://arxiv.org/abs/2205.14756"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41862602"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MobileCLIP and MobileCLIP2 (S0-S4, B)",
+     "org": "Apple",
+     "kind": "neural-model",
+     "params": "S0 (smallest) to S4 and B; image towers from about 11M up",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "apple",
+      "phone",
+      "cpu",
+      "browser"
+     ],
+     "licence": "apple-amlr (Apple Machine Learning Research Model License: research-oriented; read before commercial use)",
+     "released": "2024-06",
+     "status": "active",
+     "does": "Fast image-text models trained with multi-modal reinforced training; MobileCLIP2 improves the recipe and ships OpenCLIP-format weights, Core ML builds and ONNX conversions for Transformers.js.",
+     "good_at": "Zero-shot classification and image search at phone speeds; the S0 model is meant as a much smaller and faster replacement for OpenAI ViT-B/16-class CLIP.",
+     "weak_at": "Licence is not OSI-open; Apple-centred tooling; weaker on fine-grained categories than much larger CLIP/SigLIP models.",
+     "people_say": "The apple/ml-mobileclip tracker showed zero open issues when read, so feedback goes through forks and conversion repos (timm OpenCLIP, Xenova ONNX); no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/timm/MobileCLIP2-S0-OpenCLIP",
+      "paper": "http://arxiv.org/abs/2508.20691"
+     },
+     "community_links": [
+      "https://github.com/apple/ml-mobileclip/issues"
+     ]
+    },
+    {
+     "name": "TinyCLIP",
+     "org": "Microsoft / community (Wu et al.)",
+     "kind": "neural-model",
+     "params": "ViT-8M image tower with 3M text tower, up to ViT-63M with 31M text",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2023-09",
+     "status": "stale",
+     "does": "CLIP distilled with affinity mimicking and weight inheritance into very small image and text towers; ONNX builds exist for Transformers.js.",
+     "good_at": "The smallest permissively licensed CLIP for zero-shot in a browser or on a weak CPU.",
+     "weak_at": "Latest news from December 2023 and only a few commits; modest zero-shot ability; English-only.",
+     "people_say": "The 8M model has over 100k Hub downloads, so it is used in practice despite the quiet repository.",
+     "links": {
+      "hf": "https://huggingface.co/wkcn/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M",
+      "repo": "https://github.com/wkcn/TinyCLIP"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SigLIP 2 (base)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "base size (ViT-B/16 plus text tower)",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "active",
+     "does": "A multilingual image-text model family extending SigLIP with improved semantic understanding, localisation and dense features; base checkpoints at several patch sizes and resolutions are popular zero-shot and embedding encoders.",
+     "good_at": "Best permissive zero-shot encoder that still fits on a laptop; strong embeddings for retrieval and as the vision tower in VLMs.",
+     "weak_at": "Not tiny next to MobileCLIP or TinyCLIP; needs a few hundred MB even quantised.",
+     "people_say": "People use SigLIP 2 as a frozen encoder for on-device work, such as training small heads on top of it to read board-game state and naming cat coat colours in a phone app. An Immich user found the SO400M SigLIP 2 variant clearly better than Google Photos on a 5,000-asset library, while llama.cpp needed a hand-built implementation to support it.",
+     "links": {
+      "hf": "https://huggingface.co/google/siglip2-base-patch16-224",
+      "paper": "https://huggingface.co/papers/2502.14786"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49792665",
+      "https://news.ycombinator.com/item?id=49696157",
+      "https://news.ycombinator.com/item?id=45691290",
+      "https://news.ycombinator.com/item?id=43349962"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DINOv2 / DINOv3 small (ViT-S)",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "22.1M (DINOv2 ViT-S/14); ViT-S/16 for DINOv3",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "DINOv2 weights Apache-2.0; DINOv3 under the DINOv3 licence (custom, gated on the Meta repo)",
+     "released": "2023-04",
+     "status": "active",
+     "does": "Self-supervised image encoders; the small variants (DINOv3 ViT-S is distilled from a 7B teacher on LVD-1689M) give strong frozen features for classification, retrieval, depth and segmentation heads.",
+     "good_at": "General-purpose frozen features: train a tiny linear head and get a decent classifier from a handful of images.",
+     "weak_at": "No text tower so no zero-shot labels; DINOv3 licence is not Apache; high-resolution inputs are costly (46.8 GMACs at 518 px for DINOv2 small).",
+     "people_say": "Practitioners have used DINOv2 as a distillation teacher and as a starting point for segmentation and depth-estimation models, and one commenter argued it is a better teacher than SAM for those tasks.",
+     "links": {
+      "hf": "https://huggingface.co/timm/vit_small_patch14_dinov2.lvd142m",
+      "paper": "https://arxiv.org/abs/2304.07193"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45986456"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenAI CLIP ViT-B/32",
+     "org": "OpenAI",
+     "kind": "neural-model",
+     "params": "about 150M (both towers)",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2021-01",
+     "status": "superseded",
+     "does": "The original contrastive image-text model that defined zero-shot classification; still the most downloaded zero-shot image model on the Hub, with ONNX/Transformers.js builds.",
+     "good_at": "Ubiquitous tooling and baselines; fine for search and rough labelling.",
+     "weak_at": "Outperformed by SigLIP 2 and MobileCLIP at similar or smaller cost; English-centred; known social-bias issues.",
+     "people_say": "Over 16 million Hub downloads: the default whenever a pipeline just needs 'a CLIP'.",
+     "links": {
+      "hf": "https://huggingface.co/openai/clip-vit-base-patch32"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MCUNet classification networks (TinyNAS)",
+     "org": "MIT HAN Lab",
+     "kind": "neural-model",
+     "params": "sub-megabyte (146-311 kB SRAM class)",
+     "footprint_gb": 0.0003,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Image classifiers found by neural architecture search jointly with the TinyEngine inference library so that peak SRAM fits microcontroller budgets; the repo also carries on-device training demos.",
+     "good_at": "Fitting real ImageNet-style classification into a few hundred kB of SRAM.",
+     "weak_at": "Research code; low-resolution inputs; thin documentation compared with vendor SDKs.",
+     "people_say": "Users report that the repo lacks the TinyNAS search code and gives no clear guide for retraining on custom data or for detection tasks. One could not reproduce ImageNet accuracy with the provided eval script.",
+     "links": {
+      "repo": "https://github.com/mit-han-lab/mcunet"
+     },
+     "community_links": [
+      "https://github.com/mit-han-lab/mcunet/issues/26",
+      "https://github.com/mit-han-lab/mcunet/issues/30",
+      "https://github.com/mit-han-lab/mcunet/issues/11"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ResNet-18 and classic CNNs (timm / torchvision)",
+     "org": "Microsoft Research and community",
+     "kind": "neural-model",
+     "params": "11M (ResNet-18)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (timm and Hugging Face ports)",
+     "released": "2015",
+     "status": "maintained",
+     "does": "The workhorse small ImageNet CNNs used as simple baselines and fine-tuning backbones; resnet-18 has tens of thousands of monthly Hub downloads.",
+     "good_at": "Rock-solid fine-tuning behaviour and support in every runtime and converter.",
+     "weak_at": "Less efficient per parameter than MobileNetV4 or EfficientViT.",
+     "people_say": "Still what most tutorials start with; no specific thread read.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/resnet-18"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TinyViT (5M-21M)",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "5.4M for the smallest",
+     "footprint_gb": 0.03,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (timm weights)",
+     "released": "2023-09",
+     "status": "maintained",
+     "does": "A small vision transformer distilled from large pretrained models, available in timm.",
+     "good_at": "Good accuracy for 5M parameters; also the image encoder in MobileSAM.",
+     "weak_at": "Transformer ops are less friendly to microcontroller NPUs than CNNs.",
+     "people_say": "One commenter recommended TinyViT-style small models over general LLMs for plain image recognition.",
+     "links": {
+      "hf": "https://huggingface.co/timm/tiny_vit_5m_224.dist_in22k_ft_in1k"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42746928"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RepViT",
+     "org": "Tsinghua THU-MIG",
+     "kind": "neural-model",
+     "params": "about 5-10M",
+     "footprint_gb": 0.03,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-07",
+     "status": "maintained",
+     "does": "A pure-CNN mobile network that borrows transformer design choices and re-parameterises for fast phone inference.",
+     "good_at": "Phone-latency-friendly with a permissive licence.",
+     "weak_at": "Repo has not been pushed since mid-2024.",
+     "people_say": "One user training RepViT reported slow epochs on a single GPU and accuracy lower than expected with the default training settings.",
+     "links": {
+      "repo": "https://github.com/THU-MIG/RepViT"
+     },
+     "community_links": [
+      "https://github.com/THU-MIG/RepViT/issues/43"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FastViT and MobileOne",
+     "org": "Apple",
+     "kind": "neural-model",
+     "params": "4.1M (FastViT-T8), 5.4M (MobileOne-S0)",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "apple"
+     ],
+     "licence": "Apple Sample Code licence (Hub tag \"other\"); check the repository LICENSE",
+     "released": "2022-07",
+     "status": "maintained",
+     "does": "Re-parameterisable backbones tuned for iPhone and CPU latency, with timm checkpoints.",
+     "good_at": "Very fast on Apple hardware and CPUs with a clear accuracy-latency trade-off.",
+     "weak_at": "Apple licence is not OSI-open; ONNX export needs the re-parameterise step first.",
+     "people_say": "Commenters point to MobileOne and FastViT from Apple as low-latency vision backbones with code and weights, measured on iPhone hardware.",
+     "links": {
+      "repo": "https://github.com/apple/ml-fastvit",
+      "hf": "https://huggingface.co/timm/fastvit_t8.apple_in1k"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39292583",
+      "https://news.ycombinator.com/item?id=35506307"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GhostNet and EfficientNet-Lite",
+     "org": "Huawei / Google",
+     "kind": "neural-model",
+     "params": "5.2M GhostNet-100, 4.7M EfficientNet-Lite0",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "Apache-2.0 (timm weights)",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Two mobile CNN families: Ghost modules produce cheap feature maps, and EfficientNet-Lite removes the operators that break quantisation so int8 TFLite works.",
+     "good_at": "Widely supported by mobile runtimes and quantisation tools.",
+     "weak_at": "Behind MobileNetV4 and EfficientViT on accuracy per millisecond.",
+     "people_say": "Still pulled from timm as stable baselines; little recent discussion.",
+     "links": {
+      "hf": "https://huggingface.co/timm/efficientnet_lite0.ra_in1k"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MobileNetV3 (small / large)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "2.6M small",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu",
+      "npu"
+     ],
+     "licence": "Apache-2.0 (timm); BSD-3-Clause on Qualcomm builds",
+     "released": "2019",
+     "status": "superseded",
+     "does": "The reference mobile classification backbone, replaced by MobileNetV4 but still the most commonly exported and quantised network in vendor zoos.",
+     "good_at": "Universal runtime and NPU support; tiny.",
+     "weak_at": "Older accuracy; hard-swish and squeeze-excite can be awkward on some NPUs.",
+     "people_say": "About 600k monthly Hub downloads for the small timm card, evidence it remains a default.",
+     "links": {
+      "hf": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k"
+     },
+     "community_links": []
+    },
+    {
+     "name": "timm (PyTorch Image Models)",
+     "org": "Hugging Face / Ross Wightman",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-02",
+     "status": "active",
+     "does": "The standard library of pretrained image backbones, including nearly all the small mobile networks here, with one API for training and feature extraction.",
+     "good_at": "One place to get any tiny backbone with consistent weights and transforms.",
+     "weak_at": "Not a deployment runtime; weight licences vary per model card.",
+     "people_say": "About 37k stars with only 19 open issues, pushed to daily.",
+     "links": {
+      "repo": "https://github.com/huggingface/pytorch-image-models"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SmolVLM-256M",
+     "org": "Hugging Face",
+     "kind": "neural-model",
+     "params": "0.26B",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "A 256M-parameter vision-language model that captions images and answers questions about them, with ONNX and WebGPU builds.",
+     "good_at": "The smallest useful open VLM; runs on a CPU or in a browser tab.",
+     "weak_at": "Short, shallow answers; weak on fine text and counting.",
+     "people_say": "A developer found SmolVLM 256M loads quickly and can be bundled into app assets, though smaller models perform worse on accuracy. Others have fine-tuned it into vision and screenshot-focused variants.",
+     "links": {
+      "hf": "https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44502868",
+      "https://news.ycombinator.com/item?id=49767472",
+      "https://news.ycombinator.com/item?id=49768096"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Moondream 2",
+     "org": "Vikhyat Korrapati (moondream)",
+     "kind": "neural-model",
+     "params": "1.9B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "A compact vision-language model that captions, answers questions, points at objects and detects them from text prompts.",
+     "good_at": "Capable image Q&A and grounding in 2 GB quantised; runs on a Pi 5 or phone.",
+     "weak_at": "Not a classifier; slower than CLIP-style models for large-scale tagging.",
+     "people_say": "One developer described moondream2 as incredibly fast and accurate for auto-labelling user-uploaded images. Another used it to auto-label object-detection datasets but found that later releases raised recall while lowering precision, and a commenter questioned the licence change from Apache 2 in moondream 2 to the BSL-licensed 3 preview.",
+     "links": {
+      "hf": "https://huggingface.co/vikhyatk/moondream2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45392782",
+      "https://news.ycombinator.com/item?id=45392508",
+      "https://news.ycombinator.com/item?id=45395014"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FastVLM 0.5B",
+     "org": "Apple",
+     "kind": "neural-model",
+     "params": "0.63B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "apple",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apple Machine Learning Research Model License (research-oriented; read it)",
+     "released": "2025-08",
+     "status": "active",
+     "does": "A small VLM built around the FastViTHD encoder that cuts image-encoding time for high-resolution images.",
+     "good_at": "Very short time to first token on high-resolution input; Apple device builds.",
+     "weak_at": "Restricted Apple licence; few downloads.",
+     "people_say": "One commenter objected that the roughly 2 GB download for the 0.5B model is too large for every app to ship separately, and hoped Apple would preload it at the OS level.",
+     "links": {
+      "hf": "https://huggingface.co/apple/FastVLM-0.5B-fp16"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43969602"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/huggingface/pytorch-image-models (timm) releases and discussions",
+    "apple/ml-mobileclip",
+    "Hugging Face google, apple, facebook and timm orgs",
+    "MLCommons Tiny image-classification task",
+    "r/computervision and r/MachineLearning",
+    "arXiv cs.CV efficient-CLIP and distillation papers"
+   ],
+   "gap": "A small (under 50M parameter) multilingual zero-shot image-text model with a permissive licence; the best efficient CLIPs (MobileCLIP) carry a research licence and the permissive one (TinyCLIP) is English-only and no longer updated."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Grapheme-to-phoneme and TTS text normalisation",
+   "family": "Speech & audio",
+   "why": "Every small TTS depends on a phonemiser (espeak-ng, dizione, Misaki, small G2P models such as persian-g2p-tiny) and users report that number, date and non-English normalisation is the commonest defect in Kitten TTS and Pocket TTS; no category covers it.",
+   "examples": [
+    "espeak-ng",
+    "dizione (tiny-voca phonemiser)",
+    "mehdi-hf/persian-g2p-tiny",
+    "Misaki (Kokoro)"
+   ]
+  },
+  {
+   "name": "Conversation turn and end-of-utterance detection",
+   "family": "Speech & audio",
+   "why": "Voice agents on local STT, LLM and TTS stacks need small models that decide when a speaker has finished, distinct from VAD; this is the missing piece between Silero VAD and the recogniser.",
+   "examples": [
+    "Silero VAD (adjacent)",
+    "Moonshine Voice streaming endpointing",
+    "sherpa-onnx endpoint rules"
+   ]
+  },
+  {
+   "name": "Edge AI accelerators and NPU support matrices",
+   "family": "Tiny, TinyML & on-device",
+   "why": "Person detection, object detection and ASR threads (Frigate, sherpa-onnx, Ultralytics) are dominated by which model runs on which accelerator (Coral Edge TPU, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, MediaTek and Qualcomm NPUs); the catalog covers MCU compilers but not accelerator compatibility.",
+   "examples": [
+    "Google Coral Edge TPU",
+    "Hailo-8/10",
+    "Rockchip RKNN",
+    "Arm Ethos-U / Vela",
+    "Sony IMX500",
+    "Qualcomm AI Hub"
+   ]
+  },
+  {
+   "name": "Time-of-flight and thermal-array gesture and presence sensing",
+   "family": "Tiny, TinyML & on-device",
+   "why": "Because camera-based hand-gesture recognition does not exist on MCUs, embedded gesture products use multi-zone ToF and low-resolution thermal sensors; the catalog has radar but not these sensors.",
+   "examples": [
+    "ST VL53L8 hand-posture models",
+    "MLX90640/AMG8833 thermal presence",
+    "Infineon/TI sensor ML examples"
+   ]
+  },
+  {
+   "name": "Camera-trap animal, person and vehicle detection",
+   "family": "Vision",
+   "why": "Person detection overlaps with wildlife camera-trap detectors (MegaDetector-style) that run on small hardware and filter empty frames; not covered by bird-photo or generic detection categories.",
+   "examples": [
+    "MegaDetector",
+    "SpeciesNet",
+    "BirdNET camera-trap pairings"
+   ]
+  },
+  {
+   "name": "Tiny custom-detector training and deployment workflows",
+   "family": "Tiny, TinyML & on-device",
+   "why": "People pick between Edge Impulse FOMO, ESP-Detection, Ultralytics, RF-DETR and vendor compilers mainly on workflow and licence (AGPL vs Apache vs platform terms), not on the model; a workflow-level category would capture that.",
+   "examples": [
+    "Edge Impulse",
+    "ESP-Detection and ESP-PPQ",
+    "Roboflow RF-DETR",
+    "Ultralytics"
+   ]
+  },
+  {
+   "name": "Wake word and keyword spotting",
+   "family": "Speech & audio",
+   "why": "Always-on trigger words are a separate problem from transcription and have their own open tools; none of the six categories here covers them.",
+   "examples": [
+    "openWakeWord",
+    "microWakeWord (ESPHome)",
+    "Espressif WakeNet",
+    "Edge Impulse keyword spotting"
+   ]
+  },
+  {
+   "name": "Tiny vision-language models",
+   "family": "Vision",
+   "why": "SmolVLM, Moondream and FastVLM answer questions about images in under 2 GB and are what many camera and robotics builders reach for instead of a fixed-class detector.",
+   "examples": [
+    "SmolVLM-256M/500M",
+    "Moondream 2",
+    "Apple FastVLM",
+    "Florence-2"
+   ]
+  },
+  {
+   "name": "Edge inference runtimes and compilers",
+   "family": "Tiny, TinyML & on-device",
+   "why": "Which runtime (LiteRT, ExecuTorch, ONNX Runtime, ncnn, XNNPACK, llama.cpp, TFLite Micro, TVM) a model ships for decides whether it runs at all on a given phone or board.",
+   "examples": [
+    "LiteRT",
+    "ExecuTorch",
+    "ncnn",
+    "XNNPACK",
+    "ONNX Runtime",
+    "TFLite Micro"
+   ]
+  },
+  {
+   "name": "Model compression and quantisation tooling",
+   "family": "Tiny, TinyML & on-device",
+   "why": "Pruning, int4/int2 quantisation and distillation tools turn a research model into a 16 GB-or-less one; practitioners ask which tool to use per hardware target.",
+   "examples": [
+    "llama.cpp quantisers",
+    "NNCF",
+    "AIMET",
+    "ESP-PPQ",
+    "Intel Neural Compressor"
+   ]
+  },
+  {
+   "name": "On-device OCR and document text recognition",
+   "family": "Vision",
+   "why": "Small OCR engines (detector plus recogniser) run on CPUs and phones and are heavily used in self-hosted pipelines; no category covers them.",
+   "examples": [
+    "PaddleOCR mobile models",
+    "RapidOCR",
+    "Tesseract",
+    "EasyOCR"
+   ]
+  },
+  {
+   "name": "Speaker diarisation, identification and language ID",
+   "family": "Speech & audio",
+   "why": "Who spoke when and which language is spoken are separate small-model tasks that every local transcription pipeline needs.",
+   "examples": [
+    "pyannote",
+    "sherpa-onnx diarisation",
+    "NeMo Sortformer",
+    "SpeechBrain ECAPA"
+   ]
+  },
+  {
+   "name": "Streaming speech-to-speech and voice conversion",
+   "family": "Speech & audio",
+   "why": "Small voice-conversion and realtime speech-to-speech models run locally for assistants and accessibility; distinct from plain TTS.",
+   "examples": [
+    "RVC",
+    "Kyutai Moshi (check size)",
+    "seed-vc"
+   ]
+  },
+  {
+   "name": "Neural audio codecs",
+   "family": "Speech & audio",
+   "why": "Codecs such as Mimi and SNAC underpin Pocket TTS, Phonon, Orpheus and Sesame; users compare their bitrate, latency and licence.",
+   "examples": [
+    "Mimi",
+    "SNAC",
+    "EnCodec",
+    "DAC"
+   ]
+  },
+  {
+   "name": "Tiny time-series and sensor anomaly detection",
+   "family": "Tiny, TinyML & on-device",
+   "why": "Vibration, current and accelerometer anomaly detection on microcontrollers is a large TinyML use case separate from audio and vision.",
+   "examples": [
+    "Edge Impulse anomaly blocks",
+    "scikit-learn IsolationForest on MCU",
+    "NanoEdge AI Studio (check licence)"
+   ]
+  },
+  {
+   "name": "Lightweight pose and keypoint estimation",
+   "family": "Vision",
+   "why": "Body pose models for phones and small boards (RTMPose, MoveNet, BlazePose) are used for fitness and gesture control and span more than hand gestures.",
+   "examples": [
+    "RTMPose",
+    "MoveNet",
+    "BlazePose",
+    "YOLO-pose"
+   ]
+  },
+  {
+   "name": "Tiny depth estimation and segmentation",
+   "family": "Vision",
+   "why": "Depth Anything small variants and MobileSAM-class segmenters run in 1-2 GB and feed robotics and AR; not covered by detection or backbones.",
+   "examples": [
+    "Depth Anything V2 small",
+    "MobileSAM",
+    "EdgeSAM"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,433 @@
+{
+ "chunk": "new-dataset-sources-and-augmentation",
+ "researched": "2026-12-05",
+ "categories": [
+  {
+   "name": "Dataset discovery and open-data repositories (Kaggle Datasets, OpenML, Zenodo, Google Dataset Search)",
+   "family": "Ecosystems, hubs & catalogs",
+   "does": "Websites, catalogues and client libraries for finding and downloading datasets to train or evaluate local models, beyond the Hugging Face Hub and Roboflow Universe.",
+   "uses": [
+    "finding a labelled dataset for a new task",
+    "pulling benchmark tables straight into Python for quick experiments",
+    "citing and archiving a dataset with a DOI",
+    "getting web-scale raw text for pretraining or filtering",
+    "describing your own dataset so search engines and loaders can find it"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Dataset finding is split between community hubs, research archives and search engines. Kaggle Datasets is the biggest community hub and its kagglehub client (Apache-2.0, release in October 2026) downloads straight into pandas or Hugging Face Datasets. OpenML is the open-source option for tabular ML: uniform datasets plus tasks, splits and benchmark suites, with an actively developed Python API that is mid-way through a move to a new V2 server API. Zenodo is the default general research archive with DOIs and versioned records, but in September 2026 it reported slowdowns from heavy crawler and AI-bot traffic and asked automated users to respect rate limits. Google Dataset Search, the Registry of Open Data on AWS and data.gov are catalogues that point to data hosted elsewhere, and Common Crawl is the main free web-scale crawl. MLCommons Croissant has become the shared metadata format: Kaggle, Hugging Face and OpenML all export it and mlcroissant can load any of them the same way. Papers with Code, once a common place to browse datasets by task, was shut down in July 2025 and its domain now redirects to Hugging Face's trending papers page, so it is not listed. Licensing is the recurring catch: almost every service hosts data under many different per-dataset licences.",
+   "gap": "There is still no single search that covers all of these with reliable licence, size and freshness filters, and per-dataset licences must be checked one by one. Bulk downloads from research archives are increasingly rate-limited.",
+   "watch": [
+    "Kaggle/kagglehub releases",
+    "openml/openml-python (V2 API migration)",
+    "mlcommons/croissant spec and mlcroissant releases",
+    "blog.zenodo.org for service and rate-limit changes",
+    "awslabs/open-data-registry new dataset pull requests"
+   ],
+   "entries": [
+    {
+     "name": "Kaggle Datasets (with kagglehub client)",
+     "org": "Kaggle (Google)",
+     "kind": "tool-app",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "Free service; an account is needed for API downloads and some datasets; each dataset carries its own licence. kagglehub client is Apache-2.0.",
+     "released": "2016",
+     "status": "active",
+     "does": "Large community hub of user-uploaded public datasets with previews, notebooks and versioning; kagglehub downloads datasets, models and competition files into a local cache and can load files straight into a pandas DataFrame or a Hugging Face Dataset.",
+     "good_at": "Breadth of ready-to-use tabular, image and text datasets; quick preview and example notebooks; simple Python download with caching; Croissant metadata export.",
+     "weak_at": "Quality and licences vary widely between uploads; many datasets are re-uploads of other sources; login and token needed for some downloads.",
+     "people_say": "On Hacker News, one long-time user said the data is normally high quality and well documented but advised checking each dataset's licence; others objected to calling datasets public when an account is needed to download them.",
+     "links": {
+      "home": "https://www.kaggle.com/datasets",
+      "repo": "https://github.com/Kaggle/kagglehub"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=16676908"
+     ],
+     "params": "n/a"
+    },
+    {
+     "name": "OpenML (platform and openml-python)",
+     "org": "OpenML community",
+     "kind": "library",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "openml-python is BSD-3-Clause; the platform is open source; dataset licences vary per dataset.",
+     "released": "2014",
+     "status": "active",
+     "does": "Open-source platform of thousands of uniformly formatted datasets plus tasks (with fixed cross-validation splits), flows and runs; the Python API fetches datasets and tasks by name or ID and loads curated benchmark suites.",
+     "good_at": "Reproducible tabular ML experiments; benchmark suites used for AutoML comparisons; consistent metadata and splits; APIs for Python, R, Java and REST.",
+     "weak_at": "Mostly small and medium tabular data, little for vision or language; last PyPI release (0.15.1) is from January 2025 while newer work sits on GitHub; mid-way through a server API change.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.openml.org/",
+      "repo": "https://github.com/openml/openml-python"
+     },
+     "params": "n/a"
+    },
+    {
+     "name": "Zenodo",
+     "org": "CERN and OpenAIRE",
+     "kind": "tool-app",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "Free research repository; uploaders choose the licence per record and closed or embargoed records exist; metadata is CC0; the zenodo/zenodo code repository is GPL-2.0.",
+     "released": "2013",
+     "status": "active",
+     "does": "General-purpose research archive where datasets, model weights and code are published as versioned records, each with its own DataCite DOI, and reachable by open APIs and OAI-PMH.",
+     "good_at": "Citable, permanent copies of research datasets and weights; versioning so a cited version never changes; accepts any format and discipline.",
+     "weak_at": "Discovery and search are basic; no previews or loaders for ML; in 2026 slowdowns and failed downloads from heavy bot traffic led to tighter rate limits for automated use.",
+     "people_say": "",
+     "links": {
+      "home": "https://about.zenodo.org/",
+      "repo": "https://github.com/zenodo/zenodo"
+     },
+     "params": "n/a"
+    },
+    {
+     "name": "Google Dataset Search",
+     "org": "Google",
+     "kind": "tool-app",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "Free search service; it only indexes, and each dataset carries the licence of its source site.",
+     "released": "2018",
+     "status": "active",
+     "does": "Search engine over dataset pages across the web that publish schema.org Dataset (or DCAT) metadata, with a site: operator to narrow to one host.",
+     "good_at": "Finding datasets across government portals, university repositories, Kaggle and Hugging Face in one query; any publisher can get indexed by adding structured metadata.",
+     "weak_at": "Only as good as publishers' metadata; weak filtering by format, size or freshness; results can be cluttered with copies of the same data.",
+     "people_say": "Hacker News commenters liked that it covers more sources than portal-only search but wanted filters for format, rows and freshness, said stale data is the biggest blocker, and some worried Google might shut it down.",
+     "links": {
+      "home": "https://datasetsearch.research.google.com/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=17919297",
+      "https://news.ycombinator.com/item?id=40657937"
+     ],
+     "params": "n/a"
+    },
+    {
+     "name": "Registry of Open Data on AWS",
+     "org": "Amazon Web Services",
+     "kind": "tool-app",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "Free catalogue; datasets are owned by third parties under their own licences; the registry metadata repository is Apache-2.0.",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Catalogue of large public datasets hosted on AWS (often in S3 buckets), each described by a YAML file with licence, update frequency and usage examples.",
+     "good_at": "Very large scientific, geospatial, genomics and imagery datasets that can be pulled directly over HTTP or S3; contributions by pull request.",
+     "weak_at": "Datasets are huge and assume cloud-style access tools; quality and upkeep depend on each provider; not curated for ML tasks.",
+     "people_say": "",
+     "links": {
+      "home": "https://registry.opendata.aws/",
+      "repo": "https://github.com/awslabs/open-data-registry"
+     },
+     "params": "n/a"
+    },
+    {
+     "name": "Common Crawl",
+     "org": "Common Crawl Foundation (non-profit)",
+     "kind": "tool-app",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "Free; Common Crawl terms of use grant a limited licence, and the crawled pages keep their third-party rights.",
+     "released": "2007",
+     "status": "active",
+     "does": "Free, open archive of monthly web crawls (hundreds of billions of pages since 2007) with URL and CDX indexes and web graphs.",
+     "good_at": "The usual raw source for building or filtering web-text corpora; can be sampled by URL or domain through the indexes rather than downloaded whole.",
+     "weak_at": "Raw and noisy; needs heavy filtering and deduplication; copyright and personal data in pages remain the user's problem; full crawls are far beyond a single machine's disk.",
+     "people_say": "",
+     "links": {
+      "home": "https://commoncrawl.org/"
+     },
+     "params": "n/a"
+    },
+    {
+     "name": "MLCommons Croissant (mlcroissant)",
+     "org": "MLCommons",
+     "kind": "library",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Code Apache-2.0; specification CC BY-ND 4.0.",
+     "released": "2024",
+     "status": "active",
+     "does": "JSON-LD metadata format for ML datasets built on schema.org Dataset, covering metadata, files, record structure and ML semantics; mlcroissant reads a Croissant file and iterates over its records.",
+     "good_at": "One loader for datasets from Kaggle, Hugging Face and OpenML, which all export Croissant; makes datasets visible to Google Dataset Search; TFDS integration.",
+     "weak_at": "Only a description layer, not a host; coverage depends on publishers filling the fields well; spec licence limits redistributing modified versions.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/mlcommons/croissant"
+     },
+     "params": "n/a"
+    },
+    {
+     "name": "Data.gov",
+     "org": "U.S. General Services Administration (TTS)",
+     "kind": "tool-app",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "Free government catalogue; each dataset lists its own terms.",
+     "released": "unknown",
+     "status": "active",
+     "does": "Catalogue of more than half a million U.S. government datasets from federal and other agencies, linking to the publishing agency's files.",
+     "good_at": "Official public-sector tabular and geospatial data for forecasting, tabular ML and evaluation sets.",
+     "weak_at": "A catalogue of links, so formats and quality vary and many entries are not machine-learning ready; U.S. only.",
+     "people_say": "",
+     "links": {
+      "home": "https://data.gov/"
+     },
+     "params": "n/a"
+    }
+   ]
+  },
+  {
+   "name": "Training-data augmentation for audio, text and time series (audiomentations, nlpaug, tsaug)",
+   "family": "Runtimes, tooling & serving",
+   "does": "Libraries that make extra training examples by applying random but label-preserving changes to audio, text or time-series data, so small local models generalise better.",
+   "uses": [
+    "adding noise, reverb and pitch changes to keyword-spotting or speech training audio",
+    "synonym, back-translation and typo augmentation for small text classifiers",
+    "robustness tests that perturb text or media",
+    "warping, cropping and adding noise to sensor time series",
+    "augmenting audio on the GPU inside a PyTorch training loop"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Audio is the best served: audiomentations (MIT, CPU, around 40 transforms) is the common choice and torch-audiomentations does batched GPU augmentation for PyTorch, though its API is still marked early-stage. Text augmentation centres on nlpaug, which was revived on GitHub with a 2.0 line in 2026 (the PyPI package is still the 2022 1.1.11 release), and TextAttack, whose Augmenter and CLI offer EDA, WordNet, embedding, CheckList and back-translation recipes and which saw new releases in 2026. Time series is the weakest: tsaug, the best-known small library, was archived in October 2026. Meta's AugLy covers audio, image, text and video with more than 100 augmentations but has had no release since 2022 and its recent commits are only automated code-hygiene changes. Everything here runs on a CPU and installs from pip; the model-based text augmenters (contextual embeddings, back-translation) are the only parts that want a GPU.",
+   "gap": "No maintained, general time-series augmentation library remains now that tsaug is archived, and multimodal augmentation (AugLy) has no active successor. Text augmentation that uses small local LLMs for paraphrasing is mostly ad-hoc scripts rather than libraries.",
+   "watch": [
+    "iver56/audiomentations changelog",
+    "asteroid-team/torch-audiomentations",
+    "makcedward/nlpaug CHANGE.md (2.0 line)",
+    "QData/TextAttack releases",
+    "facebookresearch/AugLy for any revival"
+   ],
+   "entries": [
+    {
+     "name": "audiomentations",
+     "org": "Iver Jordal and community",
+     "kind": "library",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Python library of about 40 waveform and spectrogram transforms (noise, filters, pitch shift, time stretch, room simulation, MP3 compression and more) with an Albumentations-style API, for mono or multichannel audio.",
+     "good_at": "Easy drop-in augmentation for speech, keyword-spotting and sound-event training in PyTorch or TensorFlow pipelines; broad set of realistic degradations.",
+     "weak_at": "CPU only (the project points to torch-audiomentations for GPU); last release 0.43.1 was in September 2025.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/iver56/audiomentations"
+     },
+     "params": "n/a"
+    },
+    {
+     "name": "torch-audiomentations",
+     "org": "Asteroid team",
+     "kind": "library",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "maintained",
+     "does": "PyTorch audio augmentation inspired by audiomentations; transforms are nn.Modules that work on batches on CPU or CUDA, mostly differentiable, with per-batch, per-example or per-channel modes.",
+     "good_at": "Fast batched augmentation on the GPU inside the training loop.",
+     "weak_at": "README says the API is early-stage and may change; known issues include memory leaks with multiprocessing, no official multi-GPU support and weak small pitch shifts; last release January 2025.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/asteroid-team/torch-audiomentations"
+     },
+     "params": "n/a"
+    },
+    {
+     "name": "nlpaug",
+     "org": "Edward Ma and community",
+     "kind": "library",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "Text, audio and spectrogram augmentation: character-level typo and OCR noise, word-level synonym, embedding and BERT-style contextual substitution, back-translation and sentence generation, chained with Flow pipelines.",
+     "good_at": "Many text augmentation styles in one API; cheap rule-based augmenters run on a CPU, model-based ones use Hugging Face models.",
+     "weak_at": "The revived 2.0 line (October 2026, Python 3.12+) is on GitHub while PyPI still serves 1.1.11 from 2022; contextual and back-translation augmenters need large downloads and a GPU to be fast.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/makcedward/nlpaug"
+     },
+     "params": "n/a"
+    },
+    {
+     "name": "TextAttack (augmentation)",
+     "org": "QData lab, University of Virginia",
+     "kind": "library",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "active",
+     "does": "NLP framework for adversarial attacks, data augmentation and training; its Augmenter combines a transformation with constraints, and the textattack augment CLI rewrites a CSV column with recipes such as EDA, WordNet, embedding, CharSwap, CheckList, CLARE and back-translation.",
+     "good_at": "Constraint-checked augmentation (keeps changes small and grammatical); simple CSV-in, CSV-out command line; also useful for robustness testing of small classifiers.",
+     "weak_at": "Heavy dependency stack; model-based recipes are slow without a GPU; aimed at English.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/QData/TextAttack"
+     },
+     "params": "n/a"
+    },
+    {
+     "name": "tsaug",
+     "org": "Arundo Analytics",
+     "kind": "library",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "Small Python package of time-series augmenters (such as warping, cropping, drift and noise) that chain into a pipeline; also works on multichannel audio-like sequences.",
+     "good_at": "Simple API for augmenting sensor and signal data for deep learning.",
+     "weak_at": "Repository archived (read-only) in October 2026; last release 0.2.1 in 2020; no fixes for newer Python or NumPy.",
+     "people_say": "In the Show HN thread, a team member said they built it because they were training many deep learning models on time series and needed more examples, borrowing ideas from image augmentation libraries.",
+     "links": {
+      "repo": "https://github.com/arundo/tsaug"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=21623860"
+     ],
+     "params": "n/a"
+    },
+    {
+     "name": "AugLy",
+     "org": "Meta (facebookresearch)",
+     "kind": "library",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (some dependencies use other licences)",
+     "released": "2021",
+     "status": "stale",
+     "does": "Multimodal augmentation library with more than 100 audio, image, text and video transforms modelled on how people alter content online (overlays, crops, emoji, re-encoding).",
+     "good_at": "Robustness and copy-detection training where inputs are edited social-media style; one API across four modalities.",
+     "weak_at": "No release since 1.0.0 in March 2022; recent commits are only automated type-checking changes; install of python-magic can fail.",
+     "people_say": "In the Hacker News thread one commenter pointed out that it overlaps with Albumentations for images.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/AugLy"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=27548874"
+     ],
+     "params": "n/a"
+    }
+   ]
+  },
+  {
+   "name": "Predictive maintenance and remaining-useful-life estimation",
+   "family": "Time series, tabular & classic ML",
+   "gap": "No open pretrained remaining-useful-life model or maintained foundation model for machine degradation exists; open material is limited to simulated benchmark datasets, small tutorial models and general survival or anomaly libraries. For disk drives, open local tools exist only as SMART dashboards with failure-rate thresholds (Scrutiny) and aging pre-trained models frozen around 2021 (Ceph diskprediction_local and its standalone wrapper); no maintained, regularly retrained SMART failure model exists despite Backblaze's quarterly open dataset.",
+   "watch": [
+    "Backblaze Drive Stats open dataset (quarterly SMART snapshots, latest Q2 2026)",
+    "AnalogJ/scrutiny and the Starosdev/scrutiny fork",
+    "Ceph diskprediction_local module"
+   ],
+   "entries": [
+    {
+     "name": "Scrutiny",
+     "org": "AnalogJ and community",
+     "kind": "tool-app",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "active",
+     "does": "Self-hosted hard-drive health dashboard built on smartd/smartctl data; it stores SMART history and grades each ATA attribute against buckets of observed annual failure rates (with confidence intervals) rather than only the vendor thresholds, and sends alerts.",
+     "good_at": "Practical home-lab and small-server drive monitoring with history, temperature tracking and webhook alerts; Docker all-in-one image; per-device attribute overrides added in December 2026.",
+     "weak_at": "A rule and lookup-table scorer, not a trained predictor of time to failure; README still calls it a work in progress; the code does not name the source of its failure-rate tables. A community fork (Starosdev/scrutiny) adds Backblaze-informed drive profiles and a remaining-life estimate.",
+     "people_say": "In a Hacker News thread, commenters were split: some replace drives when a short list of Backblaze-highlighted SMART values go abnormal and report no surprise failures, while others said SMART software never warned them before a drive died and that SSD firmware failures give no SMART warning.",
+     "links": {
+      "repo": "https://github.com/AnalogJ/scrutiny"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=33587988"
+     ],
+     "params": "n/a"
+    },
+    {
+     "name": "Ceph diskprediction_local module",
+     "org": "Ceph project (models by Red Hat AICoE and ProphetStor)",
+     "kind": "library",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-2.1 or LGPL-3 (Ceph)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Ceph Manager module that runs bundled pre-trained models on six or more days of each disk's SMART data and labels the disk Good, Warning, Bad or Unknown with a predicted life expectancy; the Red Hat models were trained on the Backblaze SMART dataset.",
+     "good_at": "Fully local, built-in failure prediction for storage clusters; runs daily with no external service.",
+     "weak_at": "Tied to a Ceph cluster; bundled models cover a fixed list of HDD vendors and have not been retrained in years (recent commits only touch type checking); Ceph docs describe its accuracy as modest.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.ceph.com/en/latest/mgr/diskprediction/",
+      "repo": "https://github.com/ceph/ceph/tree/main/src/pybind/mgr/diskprediction_local"
+     },
+     "params": "n/a"
+    },
+    {
+     "name": "disk-health-predictor",
+     "org": "Red Hat AICoE (aicoe-aiops)",
+     "kind": "library",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "Python package that wraps the same public ProphetStor and Red Hat pre-trained disk-failure models as standalone classes, taking a drive's SMART data and returning health and time-to-failure estimates outside Ceph.",
+     "good_at": "The only packaged, ready-to-use open SMART failure model usable without Ceph.",
+     "weak_at": "No commits since January 2022; pinned to old scikit-learn; installed from GitHub; models are the same aging ones shipped in Ceph.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/aicoe-aiops/disk-health-predictor"
+     },
+     "params": "n/a"
+    }
+   ]
+  }
+ ],
+ "family": "Ecosystems, hubs & catalogs"
+}

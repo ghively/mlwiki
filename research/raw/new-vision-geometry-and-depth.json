@@ -1,0 +1,2299 @@
+{
+ "chunk": "new-vision-geometry-and-depth",
+ "family": "Vision",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Stereo matching and disparity",
+   "does": "Turns a rectified left/right camera pair into a per-pixel disparity (and so metric depth) map by matching points between the two views.",
+   "uses": [
+    "Robot and drone depth from a stereo rig",
+    "Depth for RealSense/ZED-style IR or RGB stereo pairs",
+    "Dense depth for 3D scanning and mapping",
+    "Driver-assist and AMR obstacle sensing on Jetson-class boards"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Classical semi-global matching (OpenCV StereoSGBM, libSGM on CUDA) is still the default on cheap hardware because it is fast, predictable and needs no weights. Learned iterative matchers (RAFT-Stereo, IGEV, CREStereo) took over accuracy a few years ago, and NVIDIA's FoundationStereo (2025) is the current open zero-shot reference, with a smaller ViT-small checkpoint and a TensorRT path. NVIDIA ESS ships inside Isaac ROS as the production-oriented learned option for Jetson and desktop GPUs. Deployment, not accuracy, is the pain point: ONNX/TensorRT export, flash-attention dependencies and memory at high resolution come up constantly in issue trackers. Licences are mixed, with several of the strongest checkpoints non-commercial or under NVIDIA custom terms.",
+   "entries": [
+    {
+     "name": "FoundationStereo",
+     "org": "NVIDIA (NVlabs)",
+     "kind": "neural-model",
+     "params": "ViT-large and ViT-small checkpoints (counts not stated in README)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA custom source-code licence (GitHub shows NOASSERTION; read LICENSE) - research use; a separate NVIDIA-TAO checkpoint is offered for commercial use",
+     "released": "2025",
+     "status": "active",
+     "does": "Zero-shot stereo matching foundation model trained on a large synthetic set; outputs dense disparity from a rectified pair and works on monochrome and IR pairs such as RealSense D4xx.",
+     "good_at": "Generalising to scenes it was not trained on, thin structures and textureless regions where older matchers break, IR/mono pairs.",
+     "weak_at": "Needs properly rectified input; memory-hungry at high resolution (users hit CUDA OOM, README suggests scaling down or hierarchical mode); flash-attn must be installed separately; ONNX/TensorRT export is fiddly.",
+     "people_say": "Issue titles show most friction is deployment: TensorRT output turning to NaN, ONNX export being very slow or failing on flash_attn, GPUs without flash attention, and people asking for smaller models. Camera-intrinsics questions are the most-discussed thread.",
+     "links": {
+      "repo": "https://github.com/NVlabs/FoundationStereo",
+      "hf": "https://huggingface.co/nvidia/c-foundationstereo-s"
+     },
+     "community_links": [
+      "https://github.com/NVlabs/FoundationStereo/issues/49",
+      "https://github.com/NVlabs/FoundationStereo/issues/58",
+      "https://github.com/NVlabs/FoundationStereo/issues/69",
+      "https://github.com/NVlabs/FoundationStereo/issues/26"
+     ]
+    },
+    {
+     "name": "C-FoundationStereo (small, commercial-use checkpoint)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "small (derived from the ViT-small model)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "other (NVIDIA model licence; HF tag 'other') - published as the commercial-use option",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A TensorRT-packaged FoundationStereo variant NVIDIA positions for commercial deployment, adapted from the ViT-small model.",
+     "good_at": "A lighter, deployable FoundationStereo path with TensorRT packaging.",
+     "weak_at": "Smaller capacity than the ViT-large checkpoint; custom licence needs reading before shipping.",
+     "people_say": "Little community discussion yet; third-party ONNX/Axera ports of C-Fast-FoundationStereo exist on the Hub, which suggests interest in edge deployment.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/c-foundationstereo-s",
+      "repo": "https://github.com/NVlabs/FoundationStereo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NVIDIA ESS (isaac_ros_dnn_stereo_depth)",
+     "org": "NVIDIA (Isaac ROS)",
+     "kind": "neural-model",
+     "params": "not stated (Full 576p graph and Light 288p graph)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 for the ROS packages; ESS model weights come under NVIDIA's own model terms (not stated on the README)",
+     "released": "2022",
+     "status": "active",
+     "does": "ESS (Efficient Semi-supervised Stereo) is a learned stereo model packaged as a ROS 2 / TensorRT graph that outputs dense disparity in real time, alongside an isaac_ros_foundationstereo package for the heavier model.",
+     "good_at": "Real-time learned disparity on Jetson (benchmarked down to an 8 GB Orin Nano Super) and desktop RTX cards; smoother than SGM.",
+     "weak_at": "Tied to the NVIDIA/ROS 2/TensorRT stack; lower input resolution (576p full, 288p light); weights licence not spelled out.",
+     "people_say": "A build report shows rosdep failing to resolve keys for isaac_ros_ess and its gxf dependencies when building the stereo depth packages.",
+     "links": {
+      "repo": "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_dnn_stereo_depth"
+     },
+     "community_links": [
+      "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_dnn_stereo_depth/issues/25"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RAFT-Stereo",
+     "org": "Princeton Vision & Learning Lab",
+     "kind": "neural-model",
+     "params": "small (single-digit millions, from memory; not on README)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Applies RAFT's recurrent all-pairs-correlation idea to stereo; refines disparity iteratively. Ships Middlebury, ETH3D, Realtime and Robust Vision Challenge checkpoints.",
+     "good_at": "Strong cross-dataset generalisation for its size, a genuinely fast 'realtime' preset, simple codebase many other stereo papers build on.",
+     "weak_at": "Surpassed by newer matchers on hard scenes; high-resolution inference needs the slower 'alt' correlation mode to fit memory.",
+     "people_say": "Users ask how the EPE and Bad 1.0 metrics are defined, why point clouds made from the disparity show trails at object edges, how to train on a custom dataset, and which training schedule and learning rate were used.",
+     "links": {
+      "repo": "https://github.com/princeton-vl/RAFT-Stereo",
+      "hf": "https://huggingface.co/AXERA-TECH/RAFT-stereo"
+     },
+     "community_links": [
+      "https://github.com/princeton-vl/RAFT-Stereo/issues/39",
+      "https://github.com/princeton-vl/RAFT-Stereo/issues/26",
+      "https://github.com/princeton-vl/RAFT-Stereo/issues/14",
+      "https://github.com/princeton-vl/RAFT-Stereo/issues/62",
+      "https://github.com/princeton-vl/RAFT-Stereo/issues/35",
+      "https://github.com/princeton-vl/RAFT-Stereo/issues/7"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "IGEV-Stereo / IGEV++",
+     "org": "Gangwei Xu et al. (HUST)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Iterative Geometry Encoding Volume: combines a cost volume with GRU refinement. README reports lower memory and faster runtime than RAFT-Stereo on the same GPU; IGEV++ (TPAMI 2025) is the extended version.",
+     "good_at": "Accuracy per unit of memory and time among open learned stereo models.",
+     "weak_at": "Training can hit NaNs with fp16; checkpoints are on Google Drive; dataset paths must be edited by hand.",
+     "people_say": "Users report NaN loss around 8K iterations when training on their own data, and ask how long training takes on a 3090 and how to export to ONNX. Others hit a timm model-loading error and a KITTI training error, and one found the released checkpoint's Middlebury and ETH3D results differ from the paper.",
+     "links": {
+      "repo": "https://github.com/gangweiX/IGEV"
+     },
+     "community_links": [
+      "https://github.com/gangweix/IGEV/issues/36",
+      "https://github.com/gangweix/IGEV/issues/80",
+      "https://github.com/gangweix/IGEV/issues/65",
+      "https://github.com/gangweix/IGEV/issues/43",
+      "https://github.com/gangweix/IGEV/issues/11",
+      "https://github.com/gangweix/IGEV/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CREStereo",
+     "org": "Megvii Research",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "stale",
+     "does": "Cascaded recurrent network with adaptive group correlation, designed for high-resolution stereo with practical speed.",
+     "good_at": "Was a favourite for hobby ONNX/OpenVINO/TensorRT ports because it exports cleanly.",
+     "weak_at": "Official implementation is MegEngine (not PyTorch) and has not been updated since early 2023; outclassed by newer models.",
+     "people_say": "Mostly encountered through community PyTorch/ONNX ports rather than the official MegEngine code.",
+     "links": {
+      "repo": "https://github.com/megvii-research/CREStereo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "UniMatch (flow + stereo + depth)",
+     "org": "Haofei Xu et al. (autonomousvision)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "One transformer-based architecture that does optical flow, stereo disparity and multi-view depth by cross-attention matching, with a refinement step.",
+     "good_at": "A single codebase and weights family for three matching tasks; efficient without a full cost volume.",
+     "weak_at": "Not the accuracy leader on any single task any more.",
+     "people_say": "Used as a flexible baseline and as a building block in later flow and stereo work.",
+     "links": {
+      "repo": "https://github.com/autonomousvision/unimatch"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Stereo Anywhere",
+     "org": "Bartolomei et al. (University of Bologna)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "other (see repo LICENSE)",
+     "released": "2025",
+     "status": "active",
+     "does": "Combines a stereo cost volume with monocular depth priors so it still works where either stereo or mono alone fails (reflective, transparent, textureless surfaces).",
+     "good_at": "Robustness on tricky materials such as glass and mirrors where classical matching has no signal.",
+     "weak_at": "Heavier pipeline since it runs a monocular model alongside stereo.",
+     "people_say": "Small but growing; CVPR 2025 paper with released code.",
+     "links": {
+      "repo": "https://github.com/bartn8/stereoanywhere"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenCV StereoBM / StereoSGBM",
+     "org": "OpenCV",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2012",
+     "status": "active",
+     "does": "Block matching and a modified Hirschmuller semi-global matching running on CPU; the standard first thing to try on a calibrated pair. Pair with cv2.stereoRectify for calibration.",
+     "good_at": "No GPU, no weights, runs on phones and Raspberry Pi class boards, easy to tune and explain.",
+     "weak_at": "Noisy on textureless, reflective or repetitive areas; many parameters to tune; CPU speed limits resolution.",
+     "people_say": "Still what most tutorials and robotics teams reach for first; learned models are used when SGBM output is not good enough.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     },
+     "community_links": []
+    },
+    {
+     "name": "libSGM",
+     "org": "Fixstars / adaskit team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2016",
+     "status": "maintained",
+     "does": "CUDA implementation of semi-global matching with an OpenCV wrapper; README benchmarks show hundreds of frames per second at 1024x440 on desktop GPUs and roughly 35-110 fps on Jetson TX2/Xavier.",
+     "good_at": "Very high frame rates with no learned weights; easy to drop into CUDA pipelines.",
+     "weak_at": "Same weaknesses as any SGM on hard surfaces; NVIDIA-only; last commits mid-2024.",
+     "people_say": "The usual pick when a robot needs hundreds of fps SGM on an NVIDIA board.",
+     "links": {
+      "repo": "https://github.com/fixstars/libSGM"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "NVlabs and NVIDIA-ISAAC-ROS on GitHub",
+    "princeton-vl (RAFT family)",
+    "Middlebury and ETH3D stereo leaderboards (for new model names only)",
+    "r/computervision and r/robotics",
+    "OpenCV releases"
+   ],
+   "gap": "No small, permissively licensed, fully open learned stereo model matches FoundationStereo; the best checkpoints are non-commercial or under NVIDIA custom terms. Good ONNX/CoreML/browser builds of modern stereo models are mostly community ports. StereoCrafter-type tools generate stereo video from mono and are a different task."
+  },
+  {
+   "name": "Surface normals and intrinsic image decomposition",
+   "does": "Predicts per-pixel surface orientation, and separates an image into albedo, shading, roughness or metallic layers, from a single photo.",
+   "uses": [
+    "Relighting and material extraction for 3D artists",
+    "Geometry cues for reconstruction and splat regularisation",
+    "Normal maps for games from reference photos",
+    "Robot and AR scene understanding"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Diffusion models fine-tuned from Stable Diffusion dominate: Marigold (normals and two IID checkpoints), StableNormal, Lotus and GeoWizard all give crisp output, mostly at 1-50 diffusion steps. Discriminative alternatives such as DSINE are far faster and small. For intrinsic decomposition, Marigold IID (appearance and lighting) and RGB-X are the open options, and both focus on interior-style scenes. Licences are mixed (Apache code but OpenRAIL++ or non-commercial weights), and diffusion variance, orientation conventions and VRAM are the practical gotchas.",
+   "entries": [
+    {
+     "name": "Marigold Normals v1.1",
+     "org": "ETH Zurich PRS (prs-eth)",
+     "kind": "neural-model",
+     "params": "~0.87B (Stable Diffusion-based; HF safetensors count 866M)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Code Apache-2.0; weights OpenRAIL++ (RAIL++-M)",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "Latent-diffusion model repurposed to predict surface normals from one RGB image; available as a diffusers pipeline; paper settings use 4 steps for normals.",
+     "good_at": "Sharp, detailed normals on arbitrary photos; easy to run through diffusers.",
+     "weak_at": "Slower than discriminative models; stochastic unless ensembled; fp16 can reduce quality slightly.",
+     "people_say": "The most-used repository thread themes are training code release and out-of-memory on training, plus requests for ONNX; inference is generally described as straightforward through diffusers.",
+     "links": {
+      "repo": "https://github.com/prs-eth/Marigold",
+      "hf": "https://huggingface.co/prs-eth/marigold-normals-v1-1"
+     },
+     "community_links": [
+      "https://github.com/prs-eth/Marigold/issues/26",
+      "https://github.com/prs-eth/Marigold/issues/38"
+     ]
+    },
+    {
+     "name": "Marigold IID (appearance and lighting)",
+     "org": "ETH Zurich PRS (prs-eth)",
+     "kind": "neural-model",
+     "params": "~0.87B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Code Apache-2.0; weights OpenRAIL++",
+     "released": "2025",
+     "status": "maintained",
+     "does": "Two intrinsic-decomposition checkpoints: 'appearance' predicts albedo, roughness and metallicity; 'lighting' predicts albedo, diffuse shading and a non-diffuse residual.",
+     "good_at": "Open, diffusers-compatible albedo/shading separation on general scenes; relatively few steps needed.",
+     "weak_at": "Trained on synthetic data; material predictions are approximate on real photos.",
+     "people_say": "The appearance checkpoint is by far the more downloaded one on the Hub; a Marigold-based albedo model for 3D asset pipelines also appears in HF listings.",
+     "links": {
+      "repo": "https://github.com/prs-eth/Marigold",
+      "hf": "https://huggingface.co/prs-eth/marigold-iid-appearance-v1-1"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "StableNormal (and StableNormal-turbo)",
+     "org": "Stable-X / Hugging Face community authors (SIGGRAPH Asia 2024)",
+     "kind": "neural-model",
+     "params": "diffusion-scale (~1B class)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Reduces the randomness of diffusion-based normal estimation to give stable, sharp normals; the turbo variant is advertised as about 10x faster.",
+     "good_at": "Stable and sharp output without needing big ensembles; permissive licence.",
+     "weak_at": "Resource needs not documented; repo quiet since 2025-08.",
+     "people_say": "A user asked how to download the weights locally, since the tool reaches Hugging Face on every run and starts slowly.",
+     "links": {
+      "repo": "https://github.com/Stable-X/StableNormal",
+      "hf": "https://huggingface.co/Stable-X/stable-normal-v0-1"
+     },
+     "community_links": [
+      "https://github.com/Stable-X/StableNormal/issues/14"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Lotus (depth and normal)",
+     "org": "EnVision Research (HKUST)",
+     "kind": "neural-model",
+     "params": "SD-based (~1B class)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Diffusion-based dense predictor with generative and direct-regression ('g' and 'd') variants for both depth and normals; a successor Lotus-2 is announced. A community ComfyUI node exists.",
+     "good_at": "Single-step 'd' variants are fast; permissive licence; works in ComfyUI via community nodes.",
+     "weak_at": "README gives no VRAM numbers; tested on a very large GPU only.",
+     "people_say": "A Hugging Face team member asked the authors to publish the model on Hugging Face so the paper page can link to it.",
+     "links": {
+      "repo": "https://github.com/EnVision-Research/Lotus",
+      "hf": "https://huggingface.co/Comfy-Org/lotus"
+     },
+     "community_links": [
+      "https://github.com/EnVision-Research/Lotus/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DSINE",
+     "org": "Gwangbin Bae and Andrew Davison (Imperial)",
+     "kind": "neural-model",
+     "params": "small CNN/transformer hybrid (count not stated)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "custom (GitHub shows NOASSERTION; read LICENSE)",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "Discriminative normal estimator that uses per-pixel ray directions and the relative rotation between neighbouring normals as inductive bias; produces crisp, piecewise-smooth normals in one pass.",
+     "good_at": "Fast, lightweight, handles arbitrary resolution and aspect ratio; can use known camera intrinsics.",
+     "weak_at": "Public training split is only 795 NYUv2 images (full 400 GB set not released); assumes a 60 degree FoV when intrinsics are missing; last repo activity mid-2024.",
+     "people_say": "Frequently picked when diffusion normals are too slow, e.g. in per-frame pipelines.",
+     "links": {
+      "repo": "https://github.com/baegwangbin/DSINE",
+      "hf": "https://huggingface.co/dylanebert/DSINE"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GeoWizard",
+     "org": "Fu et al. (HKUST / collaborators), ECCV 2024",
+     "kind": "neural-model",
+     "params": "SD-based (~1B class)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "no licence file on GitHub (check before use)",
+     "released": "2024-03",
+     "status": "stale",
+     "does": "Joint depth and normal estimation from one diffusion model, with a scene-type switch (indoor, outdoor, object).",
+     "good_at": "Depth and normals that agree with each other; a fine-tuned e2e variant exists on the Hub.",
+     "weak_at": "No stated licence; repo quiet since late 2024.",
+     "people_say": "Mentioned mainly as an earlier diffusion baseline now overtaken by Marigold, Lotus and StableNormal.",
+     "links": {
+      "repo": "https://github.com/fuxiao0719/GeoWizard",
+      "hf": "https://huggingface.co/lemonaddie/Geowizard"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RGB-X (RGB to X, X to RGB)",
+     "org": "Zheng Zeng et al. (Adobe / UCSB etc.)",
+     "kind": "neural-model",
+     "params": "SD-based (~1B class)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "custom (GitHub shows NOASSERTION; read LICENSE)",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "RGB-to-X decomposes an indoor image into albedo, roughness, metallicity and lighting; X-to-RGB re-synthesises realistic images from full or partial intrinsic channels, so you can change materials or lighting.",
+     "good_at": "Material and lighting decomposition plus controllable re-rendering of interior scenes.",
+     "weak_at": "NVIDIA only; README recommends at least 12 GB; focus on interiors; authors say the paper checkpoint was lost so the demo's metallicity differs.",
+     "people_say": "A user asked when the training code will be released.",
+     "links": {
+      "repo": "https://github.com/zheng95z/rgbx",
+      "hf": "https://huggingface.co/zheng95z/rgb-to-x"
+     },
+     "community_links": [
+      "https://github.com/zheng95z/rgbx/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "prs-eth",
+    "EnVision-Research",
+    "Stable-X",
+    "Comfy-Org and kijai ComfyUI nodes",
+    "r/StableDiffusion and r/comfyui",
+    "diffusers release notes"
+   ],
+   "gap": "No small (under ~100M) permissively licensed intrinsic-decomposition model for real-world scenes; most decomposition models target interiors and are trained on synthetic data. Real-time normals on phones and in the browser are mostly missing."
+  },
+  {
+   "name": "Depth completion and LiDAR-prompted depth",
+   "does": "Fills in or upsamples a sparse or low-resolution depth measurement (LiDAR, ToF, SfM points) into a dense, sharp depth map guided by the RGB image.",
+   "uses": [
+    "Upsampling iPhone/iPad LiDAR to 4K depth",
+    "Turning sparse SLAM or SfM points into dense depth",
+    "Depth supervision for splat/NeRF training",
+    "Dense depth from automotive LiDAR scans"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The field moved from dataset-specific networks trained on KITTI/NYU to foundation-model-based methods that generalise to unseen sensors. Prompt Depth Anything feeds a low-res depth map as a prompt into a Depth Anything backbone and gives sharp metric depth; Marigold-DC does it with no training by guiding a diffusion model at test time; OMNI-DC trains one model for many sparsity patterns. Small and permissive options exist (PromptDA ViT-S, 25M, Apache-2.0). Open problems are vehicle-LiDAR checkpoints, long range, and speed for real-time use.",
+   "entries": [
+    {
+     "name": "Prompt Depth Anything (ViT-L)",
+     "org": "Depth Anything team (ByteDance / HKU et al.)",
+     "kind": "neural-model",
+     "params": "340M",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Uses a low-resolution depth map (e.g. 192x256 ARKit LiDAR) as a prompt next to the RGB image and outputs a sharp metric depth map at image resolution (project claims up to 4K).",
+     "good_at": "Sharp edges and metric accuracy from phone LiDAR; also useful for transparent objects with the dedicated checkpoint.",
+     "weak_at": "Only the Large model was benchmarked; no checkpoint for vehicle LiDAR yet; training code and datasets were still being requested in the issue tracker; the HF demo has been reported down several times.",
+     "people_say": "Issue titles show demand for vehicle-LiDAR and Waymo checkpoints, for running it on an iPhone, and for real-time resolutions; ARKit LiDAR beyond about 5 m is a recurring question.",
+     "links": {
+      "repo": "https://github.com/DepthAnything/PromptDA",
+      "hf": "https://huggingface.co/depth-anything/prompt-depth-anything-vitl-hf"
+     },
+     "community_links": [
+      "https://github.com/DepthAnything/PromptDA/issues/42",
+      "https://github.com/DepthAnything/PromptDA/issues/31",
+      "https://github.com/DepthAnything/PromptDA/issues/38"
+     ]
+    },
+    {
+     "name": "Prompt Depth Anything (ViT-S and Transparent)",
+     "org": "Depth Anything team",
+     "kind": "neural-model",
+     "params": "25.1M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Small version of Prompt Depth Anything; a 'Transparent' checkpoint was fine-tuned on the HAMMER dataset for glass and other transparent objects.",
+     "good_at": "Tiny, permissive and fast enough to try on modest hardware.",
+     "weak_at": "Not benchmarked in the paper; lower capacity than ViT-L.",
+     "people_say": "A user reported suboptimal scene reconstruction results when applying the method to Waymo street scenes.",
+     "links": {
+      "repo": "https://github.com/DepthAnything/PromptDA",
+      "hf": "https://huggingface.co/depth-anything/prompt-depth-anything-vits-hf"
+     },
+     "community_links": [
+      "https://github.com/DepthAnything/PromptDA/issues/8"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Marigold-DC",
+     "org": "ETH Zurich PRS (prs-eth)",
+     "kind": "neural-model",
+     "params": "~0.87B (Marigold depth backbone, no extra training)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Code Apache-2.0 (Marigold depth weights are OpenRAIL++)",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Zero-shot depth completion: guides Marigold's diffusion denoising with sparse measurements through test-time optimisation, so nothing is trained.",
+     "good_at": "Works with very sparse and odd input patterns on unseen data; fine edge detail from the diffusion prior.",
+     "weak_at": "Slow: README reports about 3.7-18 seconds per image on an A100 depending on bf16, tiny VAE and compile options.",
+     "people_say": "Users ask how the baselines were adapted for depth completion and report unexpected point clouds and strange artifacts on KITTI-DC, even though quantitative results match the paper. One asks for the ScanNet evaluation splits.",
+     "links": {
+      "repo": "https://github.com/prs-eth/Marigold-DC"
+     },
+     "community_links": [
+      "https://github.com/prs-eth/Marigold-DC/issues/11",
+      "https://github.com/prs-eth/Marigold-DC/issues/2",
+      "https://github.com/prs-eth/Marigold-DC/issues/3",
+      "https://github.com/prs-eth/Marigold-DC/issues/15"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OMNI-DC",
+     "org": "Princeton Vision & Learning Lab",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "Depth completion trained to handle many LiDAR scan patterns, keypoint sparsity levels and noise; v1.1 adds a Depth Anything V2 prior.",
+     "good_at": "Robust across sensors and sparsity patterns; can regularise Gaussian splatting or densify LiDAR maps.",
+     "weak_at": "Old environment pins (Python 3.8, PyTorch 1.10, CUDA 11.3, Apex); v1.1 is not uniformly better than v1.0; training needs very large GPUs.",
+     "people_say": "Little forum discussion; README is candid that v1.1 needs a separate Depth Anything V2 checkpoint and has patchy regressions.",
+     "links": {
+      "repo": "https://github.com/princeton-vl/OMNI-DC"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Classical guided depth densification (bilateral/guided filters, IP-Basic style)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "varies by implementation (OpenCV Apache-2.0)",
+     "released": "2018",
+     "status": "maintained",
+     "does": "Morphological dilation, hole filling and RGB-guided or joint-bilateral filtering turn sparse LiDAR returns into a dense map with no weights.",
+     "good_at": "Runs anywhere in milliseconds; a fair baseline that is still competitive on dense 64-beam LiDAR.",
+     "weak_at": "Cannot recover fine structure or large gaps; no metric scene understanding.",
+     "people_say": "Typically used as a baseline or pre-processing step before learned models.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "DepthAnything/PromptDA",
+    "prs-eth",
+    "princeton-vl",
+    "KITTI depth completion and NYU sparse-to-dense follow-up papers",
+    "r/computervision"
+   ],
+   "gap": "Few open checkpoints for outdoor vehicle LiDAR beyond research code; no ready-made real-time small model for mobile ToF depth; PromptDA++ is announced but not released."
+  },
+  {
+   "name": "Panoramic (360) depth and geometry",
+   "does": "Estimates depth, normals and sometimes 3D layout from a single equirectangular 360 image, dealing with the distortion and wrap-around seams of that projection.",
+   "uses": [
+    "Indoor 360 capture to 3D rooms and tours",
+    "Robot or drone omnidirectional perception",
+    "VR scene reconstruction from one panorama",
+    "Real estate floor-plan and layout estimation"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Models either adapt a perspective foundation model to panoramas (DA360 on Depth Anything V2, PaGeR on a Depth Anything 3-derived ViT-Giant, Depth Any Panoramas) or use a universal-camera model that treats the pano as a spherical camera (UniK3D). Older dedicated methods such as HoHoNet (2021) are small and fast but indoor only. Many new models appeared in 2025-2026 and licences vary from MIT to non-commercial. Seams at the panorama edge and distortion near the poles are the known weak spots.",
+   "entries": [
+    {
+     "name": "UniK3D",
+     "org": "ETH Zurich (Luigi Piccinelli et al.)",
+     "kind": "neural-model",
+     "params": "ViT-S, ViT-B, ViT-L (35M-359M per HF safetensors counts for S and L)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC BY-NC 4.0 (non-commercial)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Predicts metric 3D point maps and camera rays from one image for any camera model including spherical/panoramic, fisheye and pinhole.",
+     "good_at": "Handles wide-FoV and panoramic inputs that perspective-only models cannot; three sizes; can take known intrinsics.",
+     "weak_at": "Non-commercial licence; users report distortion near the image centre and missing depth at panorama edges on equirectangular input; fisheye is not benchmarked; no ONNX yet.",
+     "people_say": "Issue titles show the most-discussed pain points: equirectangular distortion near the camera centre, missing depth at panorama edges, scale errors ('Scale went less than 1'), CPU inference, and requests for ONNX export.",
+     "links": {
+      "repo": "https://github.com/lpiccinelli-eth/UniK3D",
+      "hf": "https://huggingface.co/lpiccinelli/unik3d-vitl"
+     },
+     "community_links": [
+      "https://github.com/lpiccinelli-eth/UniK3D/issues/15",
+      "https://github.com/lpiccinelli-eth/UniK3D/issues/10",
+      "https://github.com/lpiccinelli-eth/UniK3D/issues/16",
+      "https://github.com/lpiccinelli-eth/UniK3D/issues/12"
+     ]
+    },
+    {
+     "name": "PaGeR",
+     "org": "ETH Zurich PRS (prs-eth)",
+     "kind": "neural-model",
+     "params": "ViT-Giant class (derived from Depth Anything 3)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Code Apache-2.0; weights CC BY-NC 4.0 (non-commercial)",
+     "released": "2026",
+     "status": "active",
+     "does": "From one equirectangular panorama returns scale-invariant depth, metric depth (indoor/outdoor scale heads chosen by a CLIP router), world-frame surface normals and a sky mask. Input is projected to a fixed 6x504x504 cubemap so cost does not grow with panorama size.",
+     "good_at": "One model gives depth, metric scale, normals and sky; fixed memory regardless of input size.",
+     "weak_at": "About 11.5 GiB at fp16 (9.8 GiB for single-task checkpoints), so needs a 12 GB-class GPU; weights non-commercial.",
+     "people_say": "Too new for much forum discussion; ships a Hugging Face demo Space and three checkpoints.",
+     "links": {
+      "repo": "https://github.com/prs-eth/PaGeR",
+      "hf": "https://huggingface.co/prs-eth/PaGeR",
+      "home": "https://pager360.github.io/"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DA360 (Depth Anything in 360)",
+     "org": "Insta360 Research Team",
+     "kind": "neural-model",
+     "params": "small, base, large checkpoints (Depth Anything V2 sized: roughly 25M / 97M / 335M)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Adapts Depth Anything V2 to panoramas: predicts a shift that makes disparity scale-invariant for direct 3D reconstruction, and uses circular padding in the decoder to avoid seams.",
+     "good_at": "Permissive MIT licence, three sizes, seam-free output, Gradio demo and EXR/point-cloud export.",
+     "weak_at": "Expects 2:1 equirectangular input; VRAM numbers not published; full training-data prep is heavy.",
+     "people_say": "A GitHub question asks whether the depth output is in meters or millimeters, since indoor panoramas produced values above 100 and the unit was unclear.",
+     "links": {
+      "repo": "https://github.com/Insta360-Research-Team/DA360",
+      "hf": "https://huggingface.co/hljiang/DA360"
+     },
+     "community_links": [
+      "https://github.com/antigravity-tech/DA360/issues/7"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Depth Any Panoramas (DAP)",
+     "org": "Insta360 Research Team",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "see repo LICENSE (type not confirmed)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Foundation model for panoramic depth (CVPR 2026) with inference scripts plus helpers for depth-to-normal, depth-to-point-cloud and ERP-to-cubemap.",
+     "good_at": "Presented as a general panoramic depth model with weights, demo and partially released training data.",
+     "weak_at": "Architecture and size not documented on the README; training dataset only partly uploaded.",
+     "people_say": "No independent discussion found yet.",
+     "links": {
+      "repo": "https://github.com/Insta360-Research-Team/DAP",
+      "hf": "https://huggingface.co/Insta360-Research/DAP-weights"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HoHoNet",
+     "org": "Cheng Sun et al. (NTHU)",
+     "kind": "neural-model",
+     "params": "small (HarDNet / ResNet34 backbones)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "stale",
+     "does": "Compresses a 360 image into latent horizontal features to predict depth, room layout and semantics for indoor panoramas, with a fast HarDNet variant.",
+     "good_at": "Small, fast, MIT, and gives room layout as well as depth.",
+     "weak_at": "Indoor only; trained on Matterport3D and Stanford2D3D; repo last updated early 2023.",
+     "people_say": "Still cited as the practical lightweight baseline for indoor 360 depth and layout.",
+     "links": {
+      "repo": "https://github.com/sunset1995/HoHoNet"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Insta360-Research-Team and prs-eth GitHub orgs",
+    "Hugging Face Papers search for panorama depth",
+    "r/computervision and r/VR",
+    "CVPR/ICCV 360 workshops"
+   ],
+   "gap": "Few open models for panoramic video depth (PVDepth code announced, not released); permissively licensed metric panoramic models are rare; ONNX and mobile builds are absent."
+  },
+  {
+   "name": "Video depth with temporal consistency",
+   "does": "Predicts depth for every frame of a video so that the depth stays stable over time instead of flickering frame to frame.",
+   "uses": [
+    "2D-to-3D and VR conversion of footage",
+    "Depth maps for compositing, VFX and relighting",
+    "Robot navigation from monocular video",
+    "Depth priors for dynamic-scene reconstruction"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two approaches coexist: video diffusion models (DepthCrafter, built on a video generator) and a lighter feed-forward temporal head on top of Depth Anything (Video Depth Anything, with a 28M Apache-2.0 Small model and an experimental streaming mode). Depth Anything 3 and FlashDepth target long or streaming video. VRAM is the main limit: DepthCrafter needs about 26 GB at full resolution but about 9 GB at 512x256, while Video Depth Anything Small needs about 7 GB. Licences are split, with Base/Large and DepthCrafter restricted. Fine structures such as trees and very long clips remain weak points.",
+   "entries": [
+    {
+     "name": "Video Depth Anything (Small)",
+     "org": "ByteDance / Depth Anything team",
+     "kind": "neural-model",
+     "params": "28.4M",
+     "footprint_gb": 7,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Depth Anything V2 backbone plus a spatio-temporal head, giving consistent depth over super-long videos; relative and metric versions, with an experimental training-free streaming mode.",
+     "good_at": "Small, permissive, and consistent over time; README reports about 7 GB VRAM at 32 frames of 518 px; MLX, LiteRT and ONNX ports exist on the Hub.",
+     "weak_at": "Streaming mode loses accuracy versus offline; fine structures such as trees show artefacts; long clips reported to stop after a few seconds on some setups.",
+     "people_say": "Issue titles: people ask for real-time processing, CPU-offload for 6-8 GB cards like an RTX 2060, metric depth, and stereo 3D output; one open issue says estimation only works for a few seconds.",
+     "links": {
+      "repo": "https://github.com/DepthAnything/Video-Depth-Anything",
+      "hf": "https://huggingface.co/depth-anything/Video-Depth-Anything-Small"
+     },
+     "community_links": [
+      "https://github.com/DepthAnything/Video-Depth-Anything/issues/3",
+      "https://github.com/DepthAnything/Video-Depth-Anything/issues/16",
+      "https://github.com/DepthAnything/Video-Depth-Anything/issues/92"
+     ]
+    },
+    {
+     "name": "Video Depth Anything (Base and Large)",
+     "org": "ByteDance / Depth Anything team",
+     "kind": "neural-model",
+     "params": "113.1M (Base), 381.8M (Large)",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial); commercial use by contacting the authors",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Larger Video Depth Anything checkpoints, with relative and metric variants (metric trained on Virtual KITTI and IRS).",
+     "good_at": "Best temporal consistency and detail in the family.",
+     "weak_at": "Non-commercial; README measures about 23.6 GB at fp16 for Large at a 32-frame window, so Large needs shorter windows or offload to fit 16 GB; Base figure not published.",
+     "people_say": "People raised the Base/Large licence question early; low-VRAM users ask for CPU offload.",
+     "links": {
+      "repo": "https://github.com/DepthAnything/Video-Depth-Anything",
+      "hf": "https://huggingface.co/depth-anything/Video-Depth-Anything-Large"
+     },
+     "community_links": [
+      "https://github.com/DepthAnything/Video-Depth-Anything/issues/19",
+      "https://github.com/DepthAnything/Video-Depth-Anything/issues/37"
+     ]
+    },
+    {
+     "name": "DepthCrafter",
+     "org": "Tencent ARC",
+     "kind": "neural-model",
+     "params": "video-diffusion scale (~1.5B class)",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Tencent custom licence (HF tag 'other'); business use by contacting the authors",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Generates temporally consistent long depth sequences for open-world videos with a video diffusion model, without camera poses or optical flow. ComfyUI nodes, Nuke plugin and EXR output exist.",
+     "good_at": "Fine detail and consistent depth on varied footage; popular in VFX and ComfyUI workflows.",
+     "weak_at": "About 26 GB at 1024x576 (about 2 fps on an A100) but about 9 GB at 512x256; long clips need windowing (issue on over 110 frames); 16 GB laptop GPU out-of-memory reports.",
+     "people_say": "Issue titles show memory management is the open request; a user on a 16 GB RTX 4090 laptop hit out-of-memory, and others ask how to run clips beyond 110 frames.",
+     "links": {
+      "repo": "https://github.com/Tencent/DepthCrafter",
+      "hf": "https://huggingface.co/tencent/DepthCrafter"
+     },
+     "community_links": [
+      "https://github.com/Tencent/DepthCrafter/issues/10",
+      "https://github.com/Tencent/DepthCrafter/issues/18",
+      "https://github.com/Tencent/DepthCrafter/issues/56"
+     ]
+    },
+    {
+     "name": "FlashDepth",
+     "org": "Eyeline Labs",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "maintained",
+     "does": "ICCV 2025 model aimed at real-time streaming video depth at high resolution.",
+     "good_at": "Streaming-oriented design with a permissive licence.",
+     "weak_at": "Not verified in this pass beyond the repo description; resource needs not checked.",
+     "people_say": "No community discussion found yet.",
+     "links": {
+      "repo": "https://github.com/Eyeline-Labs/FlashDepth"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Depth Anything 3 (streaming mode)",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "0.08B (Small) to 1.4B (Nested-Giant-Large)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 for Small, Base, Metric and Mono; CC BY-NC 4.0 for Large, Giant and Nested",
+     "released": "2025",
+     "status": "active",
+     "does": "Spatially consistent depth and camera pose from any number of views; the DA3-Streaming sliding-window mode handles ultra-long video with under 12 GB.",
+     "good_at": "Multi-view-consistent depth plus poses in one model; Apache-2.0 small models.",
+     "weak_at": "Large and Giant weights are non-commercial; older GPUs without XFormers support have problems.",
+     "people_say": "One question asks how the DA3-Streaming mode performs compared with standard Depth Anything 3. A GitHub report describes many artifacts in depth maps and almost empty point clouds from multi-view reconstruction.",
+     "links": {
+      "repo": "https://github.com/ByteDance-Seed/Depth-Anything-3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47931280",
+      "https://github.com/ByteDance-Seed/Depth-Anything-3/issues/22"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "DepthAnything and ByteDance-Seed GitHub orgs",
+    "Tencent ARC",
+    "r/StableDiffusion and r/comfyui for DepthCrafter workflows",
+    "mlx-community on the Hub"
+   ],
+   "gap": "No small, permissively licensed model that is both real-time and fully consistent on long clips; metric video depth at under 8 GB is limited to Video Depth Anything Small."
+  },
+  {
+   "name": "Visual relocalisation and relative camera pose",
+   "does": "Works out where a camera is, or the rotation and translation between two photos, by matching features or regressing pose directly.",
+   "uses": [
+    "AR anchoring from a single reference photo",
+    "Robot and phone relocalisation in a known map",
+    "Initialising SfM or SLAM",
+    "Image-pair geometry for 3D reconstruction pipelines"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two families coexist: the classical pipeline (retrieval, local features and matchers, then RANSAC and PnP), packaged by hloc with SuperPoint, LightGlue, LoFTR and global descriptors; and feed-forward 3D models (DUSt3R, MASt3R, VGGT, Depth Anything 3, Reloc3r) that regress pose and metric geometry directly from image pairs or sets. Map-free relocalisation (one reference photo is the map) is the headline application. Many strong checkpoints are non-commercial (MASt3R, MicKey), with VGGT offering a separate commercial checkpoint. Failure on low-overlap pairs and scale ambiguity remain open problems.",
+   "entries": [
+    {
+     "name": "hloc (Hierarchical-Localization)",
+     "org": "ETH CVG (Paul-Edouard Sarlin et al.)",
+     "kind": "library",
+     "params": "n/a (wraps many models)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (individual wrapped models carry their own licences)",
+     "released": "2020",
+     "status": "active",
+     "does": "Modular toolbox for 6-DoF localisation and SfM: global retrieval (NetVLAD, AP-GeM, OpenIBL, MegaLoc), local features (SuperPoint, DISK, SIFT, R2D2), matchers (SuperGlue, LightGlue, LoFTR), reconstruction via pycolmap.",
+     "good_at": "The standard glue for reproducible visual localisation pipelines; swap components with one config change; no separate COLMAP install since v1.3.",
+     "weak_at": "Plumbing is Python/HDF5 heavy; custom feature extractors and datasets trip people up.",
+     "people_say": "Issue titles show lots of 'how do I prepare my own dataset', Aachen/RobotCar pipeline errors and custom-extractor shape errors; users also ask for newer matchers.",
+     "links": {
+      "repo": "https://github.com/cvg/Hierarchical-Localization"
+     },
+     "community_links": [
+      "https://github.com/cvg/Hierarchical-Localization/issues/7",
+      "https://github.com/cvg/Hierarchical-Localization/issues/80",
+      "https://github.com/cvg/Hierarchical-Localization/issues/17"
+     ]
+    },
+    {
+     "name": "MASt3R",
+     "org": "NAVER Labs Europe",
+     "kind": "neural-model",
+     "params": "ViT-Large encoder with ViT-Base decoder (about 0.69B counted on HF)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC BY-NC-SA 4.0 (non-commercial); training dataset licences also apply",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Predicts dense 3D points and per-pixel descriptors for an image pair so you get matches, metric-scaled geometry and relative pose; sparse global alignment scales to multi-image SfM.",
+     "good_at": "Wide-baseline and low-texture pairs where local features fail; metric scale from a pair.",
+     "weak_at": "Non-commercial; VRAM not documented; repo's mapping scripts are labelled toys that may fail on edge cases; MASt3R-SfM fails when not everything registers.",
+     "people_say": "Issue titles show demand for known-pose reconstruction, feeding results into Gaussian splatting, handling more than 100 images, and absolute pose estimation.",
+     "links": {
+      "repo": "https://github.com/naver/mast3r",
+      "hf": "https://huggingface.co/naver/MASt3R_ViTLarge_BaseDecoder_512_catmlpdpt_metric"
+     },
+     "community_links": [
+      "https://github.com/naver/mast3r/issues/100",
+      "https://github.com/naver/mast3r/issues/21",
+      "https://github.com/naver/mast3r/issues/131"
+     ]
+    },
+    {
+     "name": "MicKey",
+     "org": "Niantic Labs",
+     "kind": "neural-model",
+     "params": "small (not stated)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "non-commercial, patent pending (README)",
+     "released": "2024-03",
+     "status": "stale",
+     "does": "Regresses keypoint positions in camera space and matches descriptors to recover the metric relative pose between two images from known intrinsics; targets map-free AR where one photo is the map.",
+     "good_at": "Metric relative pose from a single reference image without a map or depth sensor.",
+     "weak_at": "Needs intrinsics per image; pinned to old PyTorch 2.0.1/CUDA 11.6/Python 3.8; non-commercial; no updates since late 2024.",
+     "people_say": "Mostly encountered as the Map-free benchmark reference and as inspiration for later models such as Reloc3r and MASt3R-based relocalisation.",
+     "links": {
+      "repo": "https://github.com/nianticlabs/mickey"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Reloc3r",
+     "org": "Dong et al.",
+     "kind": "neural-model",
+     "params": "not verified",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not verified",
+     "released": "2024-12",
+     "status": "active",
+     "does": "Large-scale-trained feed-forward relative camera pose regression for relocalisation (paper arXiv 2412.08376).",
+     "good_at": "Fast direct pose regression without matching or RANSAC.",
+     "weak_at": "Details beyond the paper listing were not verified in this pass.",
+     "people_say": "Appears in Hugging Face Papers results alongside MASt3R-era relocalisation work; no discussion read.",
+     "links": {
+      "repo": "https://github.com/ffrivera0/reloc3r"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VGGT (Visual Geometry Grounded Transformer)",
+     "org": "Meta AI and Oxford VGG",
+     "kind": "neural-model",
+     "params": "1B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "code relicensed for commercial use (no military); only the VGGT-1B-Commercial checkpoint is commercial, the original is non-commercial and gated",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Feed-forward transformer that returns camera parameters, depth maps, point maps and tracks for one to hundreds of views in seconds.",
+     "good_at": "Multi-view pose and geometry in one pass; a May 2026 memory fix allows about 2-3x more frames on the same GPU.",
+     "weak_at": "Single-view use not quantitatively tested; reflections, sky and water need masking; COLMAP demo is less robust in complex scenes.",
+     "people_say": "Practitioners call it impressive and a ground-breaking but brute-force approach that will likely be made more efficient. The Hugging Face demo is recommended for running it on your own data, with GLB output, and one reports good monocular depth results despite not being trained for that task.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/vggt",
+      "hf": "https://huggingface.co/facebook/VGGT-1B-Commercial"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46181949",
+      "https://news.ycombinator.com/item?id=43482966",
+      "https://news.ycombinator.com/item?id=43473069",
+      "https://github.com/facebookresearch/vggt/issues/45"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Depth Anything 3",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "0.08B Small, 0.12B Base, 0.35B Large, 1.15B Giant, 1.40B Nested",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 for Small, Base, Metric, Mono; CC BY-NC 4.0 for Large, Giant, Nested",
+     "released": "2025",
+     "status": "active",
+     "does": "Predicts depth and camera extrinsics and intrinsics from any set of images, with optional ray-based pose refinement and 3D Gaussian output on the bigger models.",
+     "good_at": "Small Apache-2.0 models with pose output; metric variant (needs focal length).",
+     "weak_at": "Best models are non-commercial; ray-based pose is more accurate but slower and off by default.",
+     "people_say": "One question asks how the DA3-Streaming mode performs compared with standard Depth Anything 3. A GitHub report describes many artifacts in depth maps and almost empty point clouds from multi-view reconstruction.",
+     "links": {
+      "repo": "https://github.com/ByteDance-Seed/Depth-Anything-3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47931280",
+      "https://github.com/ByteDance-Seed/Depth-Anything-3/issues/22"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DUSt3R",
+     "org": "NAVER Labs Europe",
+     "kind": "neural-model",
+     "params": "ViT-Large encoder, ViT-Base decoder (about 0.6B)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "non-commercial research licence (GitHub shows NOASSERTION; read LICENSE)",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "Pairwise pointmap regression without known intrinsics or poses; the ancestor of MASt3R, VGGT and MASt3R-SLAM.",
+     "good_at": "Pose-free geometry from uncalibrated photos; simple and influential.",
+     "weak_at": "Superseded by MASt3R for matching and VGGT for speed on many views; non-commercial.",
+     "people_say": "Practitioners say it works from as few as two images and infers approximate intrinsics and poses, where COLMAP needs intrinsics and takes much longer. One reports dense point clouds from arbitrary photos that suit point-cloud tooling better than splats, and a GitHub issue asks whether it can supply per-frame poses for video SLAM.",
+     "links": {
+      "repo": "https://github.com/naver/dust3r",
+      "hf": "https://huggingface.co/naver/DUSt3R_ViTLarge_BaseDecoder_512_dpt"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41600911",
+      "https://news.ycombinator.com/item?id=41601626",
+      "https://github.com/naver/dust3r/issues/8"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LightGlue",
+     "org": "ETH CVG",
+     "kind": "neural-model",
+     "params": "about 12M (matcher)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0 code (check licences of the SuperPoint/DISK features it is paired with)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Adaptive-depth transformer matcher for sparse keypoints (SuperPoint, DISK, ALIKED, SIFT); the default matcher in hloc.",
+     "good_at": "Fast and accurate sparse matching, ONNX-exportable, available in transformers and on the Hub.",
+     "weak_at": "Needs a separate feature detector; sparse so less robust than dense matchers in extreme cases.",
+     "people_say": "A GitHub report praises its inference speed but says the GPU is only fully used with batched input, and asks whether batching is supported.",
+     "links": {
+      "repo": "https://github.com/cvg/LightGlue",
+      "hf": "https://huggingface.co/ETH-CVG/lightglue_superpoint"
+     },
+     "community_links": [
+      "https://github.com/cvg/LightGlue/issues/11"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RoMa (Robust Dense Feature Matching)",
+     "org": "Johan Edstedt et al. (Linkoping)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Dense matcher with DINOv2 coarse features and warps plus confidence, good for wide-baseline pairs when essential-matrix estimation is needed.",
+     "good_at": "Very robust to large viewpoint and lighting change; MIT licence.",
+     "weak_at": "Slower and heavier than sparse matching.",
+     "people_say": "A GitHub issue asks which MegaDepth scenes and which reconstruction folder (dense0 or dense1) to use for training and testing to reproduce the paper's results.",
+     "links": {
+      "repo": "https://github.com/Parskatt/RoMa"
+     },
+     "community_links": [
+      "https://github.com/Parskatt/RoMa/issues/54"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenCV essential matrix + RANSAC (classical relative pose)",
+     "org": "OpenCV",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2012",
+     "status": "active",
+     "does": "ORB/SIFT keypoints, matching, findEssentialMat and recoverPose give relative rotation and up-to-scale translation between two calibrated images.",
+     "good_at": "Runs anywhere with no weights; easy to debug.",
+     "weak_at": "Scale-free; fails on low texture, repeated patterns and wide baselines.",
+     "people_say": "The baseline everything is compared against; still used as the fallback in robotics.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "nianticlabs (Map-free benchmark)",
+    "cvg (hloc, LightGlue, glue-factory)",
+    "naver/mast3r and dust3r issues",
+    "r/computervision and r/photogrammetry",
+    "ECCV/CVPR relocalisation workshops"
+   ],
+   "gap": "No permissively licensed, small, metric relative-pose model with MASt3R-level wide-baseline robustness; most strongest checkpoints are non-commercial."
+  },
+  {
+   "name": "Visual place recognition and loop closure",
+   "does": "Finds the most similar previously seen place for a query image, giving a global location guess or a loop-closure candidate.",
+   "uses": [
+    "SLAM loop closure for robots and drones",
+    "Coarse global localisation before fine pose estimation",
+    "Image geolocation and landmark retrieval",
+    "Candidate retrieval in SfM and relocalisation pipelines"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Classical bag-of-words (DBoW2/DBoW3/FBoW, FAB-MAP) still powers loop closure in ORB-SLAM-style systems because it is tiny and CPU-only. Learned global descriptors replaced it for accuracy: NetVLAD (2016) then CosPlace, EigenPlaces, MixVPR, SALAD, BoQ and DINOv2-based methods such as AnyLoc and SelaVPR. MegaLoc (2025) is the current all-rounder: one MIT model trained across many datasets. Most newer models are DINOv2 ViT-B sized, so they fit easily in 16 GB; the issue is domain shift (caves, underwater, night) and speed on embedded boards.",
+   "entries": [
+    {
+     "name": "MegaLoc",
+     "org": "Gabriele Berton and collaborators",
+     "kind": "neural-model",
+     "params": "about 229M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "active",
+     "does": "DINOv2-based image-retrieval model giving an 8448-dimension L2-normalised descriptor; claims to work across place recognition, localisation and landmark retrieval. Loaded with one torch.hub call.",
+     "good_at": "One model for indoor, outdoor and varied datasets, MIT, simple API; supported as a retrieval option in hloc.",
+     "weak_at": "Training code and data will not be released; 8448-dim descriptor is large for huge databases; authors advise against fine-tuning unless data is very unusual (caves, underwater).",
+     "people_say": "A GitHub request asks for the training code and dataset to be shared.",
+     "links": {
+      "repo": "https://github.com/gmberton/MegaLoc",
+      "hf": "https://huggingface.co/gberton/MegaLoc"
+     },
+     "community_links": [
+      "https://github.com/gmberton/MegaLoc/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AnyLoc",
+     "org": "AnyLoc authors (IIIT Hyderabad / CMU / others)",
+     "kind": "neural-model",
+     "params": "DINOv2 ViT-G14 plus VLAD centres (ViT-S/B/L options)",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2023-08",
+     "status": "stale",
+     "does": "Universal VPR from DINOv2 patch features aggregated with VLAD, tested on underwater, cave, aerial and degraded-corridor datasets.",
+     "good_at": "Unstructured and unusual environments, no VPR-specific training.",
+     "weak_at": "Heavy environment (about 11 GB conda env); ViT-G needs about 16 GB; last repo update early 2024; superseded on standard benchmarks.",
+     "people_say": "Used for robotics outside city streets; the README says one 16 GB GPU should ideally work.",
+     "links": {
+      "repo": "https://github.com/AnyLoc/AnyLoc"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NetVLAD (and Patch-NetVLAD)",
+     "org": "Relja Arandjelovic et al.; Patch-NetVLAD by QUT Robotics (QVPR)",
+     "kind": "neural-model",
+     "params": "VGG16-class backbone (about 15-150M depending on variant)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT (both repositories)",
+     "released": "2016",
+     "status": "superseded",
+     "does": "CNN descriptor with a learned VLAD layer; the original deep VPR method. Patch-NetVLAD adds multi-scale local re-ranking.",
+     "good_at": "Still shipped as a reference retrieval option in hloc and many robotics stacks.",
+     "weak_at": "Original code is MATLAB/TensorFlow era; much lower recall than DINOv2-based methods.",
+     "people_say": "Everyone's baseline; PyTorch ports exist but are small and unofficial.",
+     "links": {
+      "repo": "https://github.com/Relja/netvlad",
+      "home": "https://github.com/QVPR/Patch-NetVLAD"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SALAD",
+     "org": "Sergio Izquierdo and Javier Civera",
+     "kind": "neural-model",
+     "params": "DINOv2 backbone with optimal-transport aggregation",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Aggregates DINOv2 patch features with Sinkhorn optimal transport into a compact descriptor.",
+     "good_at": "Strong accuracy with a DINOv2-B backbone and small descriptor.",
+     "weak_at": "GPL-3.0 licence limits proprietary use; superseded in generality by MegaLoc.",
+     "people_say": "A GitHub report calls the method a new strategy for visual place recognition and asks how to organize multiple datasets and generate the required .npy files.",
+     "links": {
+      "repo": "https://github.com/serizba/salad"
+     },
+     "community_links": [
+      "https://github.com/serizba/salad/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CosPlace",
+     "org": "Gabriele Berton et al.",
+     "kind": "neural-model",
+     "params": "ResNet backbones (about 25M for ResNet50)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Trains VPR as classification over geographic cells, giving a compact, fast global descriptor.",
+     "good_at": "Small and fast; MIT; good for large-scale geolocalisation.",
+     "weak_at": "Surpassed in robustness by DINOv2-based models.",
+     "people_say": "A GitHub question asks how much recall would drop on very small, roughly 64x64 pixel inputs, and whether the model is practical for an edge device.",
+     "links": {
+      "repo": "https://github.com/gmberton/CosPlace"
+     },
+     "community_links": [
+      "https://github.com/gmberton/CosPlace/issues/52"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "EigenPlaces",
+     "org": "Gabriele Berton et al.",
+     "kind": "neural-model",
+     "params": "ResNet/EfficientNet-class backbones",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Improves CosPlace by training for viewpoint robustness with automatic viewpoint clustering.",
+     "good_at": "Viewpoint-robust descriptors at modest size.",
+     "weak_at": "Same limits as CosPlace on strong domain shifts.",
+     "people_say": "A GitHub report says a ResNet-50 retrain did not reproduce the paper's reported recall, and asks for help checking the hyperparameters.",
+     "links": {
+      "repo": "https://github.com/gmberton/EigenPlaces",
+      "home": "https://github.com/gmberton/VPR-methods-evaluation"
+     },
+     "community_links": [
+      "https://github.com/gmberton/EigenPlaces/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MixVPR",
+     "org": "Amar Ali-bey et al.",
+     "kind": "neural-model",
+     "params": "ResNet50 plus MLP-Mixer aggregation",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "no licence file on GitHub (check before use)",
+     "released": "2022",
+     "status": "stale",
+     "does": "Global descriptor built by mixing feature-map positions with an MLP-Mixer head.",
+     "good_at": "Compact and fast.",
+     "weak_at": "No stated licence; last code update 2022.",
+     "people_say": "A common reference method; successor BoQ from the same author is MIT.",
+     "links": {
+      "repo": "https://github.com/amaralibey/MixVPR"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BoQ (Bag of Queries)",
+     "org": "Amar Ali-bey et al.",
+     "kind": "neural-model",
+     "params": "ResNet50 or DINOv2 backbones",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Learned queries cross-attend to backbone features to aggregate a global descriptor; CVPR 2024.",
+     "good_at": "Strong accuracy with either CNN or DINOv2 backbone; MIT.",
+     "weak_at": "Less general than MegaLoc across domains.",
+     "people_say": "A GitHub question asks which feature dimension BoQ uses with the DINOv2 backbone, both in the README experiments and in the paper's table.",
+     "links": {
+      "repo": "https://github.com/amaralibey/Bag-of-Queries"
+     },
+     "community_links": [
+      "https://github.com/amaralibey/Bag-of-Queries/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SelaVPR and CricaVPR",
+     "org": "Feng Lu et al.",
+     "kind": "neural-model",
+     "params": "DINOv2 with adapters",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "stale",
+     "does": "Adapt DINOv2 for place recognition with lightweight adapters (SelaVPR) and cross-image correlation (CricaVPR).",
+     "good_at": "Strong accuracy with parameter-efficient adaptation; local re-ranking in SelaVPR.",
+     "weak_at": "Repos have been quiet since early 2024; re-ranking adds cost.",
+     "people_say": "Appear regularly in VPR comparison tables alongside SALAD and BoQ.",
+     "links": {
+      "repo": "https://github.com/Lu-Feng/SelaVPR",
+      "home": "https://github.com/Lu-Feng/CricaVPR"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DBoW2 / DBoW3 / FBoW",
+     "org": "Dorian Galvez-Lopez; Rafael Munoz-Salinas",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "DBoW2/DBoW3: custom (GitHub shows NOASSERTION; read LICENSE); FBoW: no licence file on GitHub",
+     "released": "2014",
+     "status": "maintained",
+     "does": "Bag-of-visual-words C++ libraries: a vocabulary tree built from binary (ORB/BRIEF) or float descriptors plus an inverted-index database for fast image lookup. FBoW is an optimised rewrite; DBoW3 points users to it.",
+     "good_at": "CPU only, tiny, fast; the loop-closure engine inside ORB-SLAM style SLAM.",
+     "weak_at": "Hand-crafted features, lower recall than learned descriptors; vocabulary is domain-specific; DBoW2 last updated 2021.",
+     "people_say": "Still the default loop-closure method in classic SLAM stacks, though learned retrieval is replacing it in new work.",
+     "links": {
+      "repo": "https://github.com/dorian3d/DBoW2",
+      "home": "https://github.com/rmsalinas/DBow3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenFABMAP",
+     "org": "community (Arren Glover)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "other (see repo)",
+     "released": "2013",
+     "status": "stale",
+     "does": "Open C++ implementation of FAB-MAP, an appearance-only probabilistic place recognition method using a visual vocabulary.",
+     "good_at": "Probabilistic appearance matching on CPU.",
+     "weak_at": "Dated; modest accuracy compared with modern descriptors.",
+     "people_say": "A historical reference; superseded by DBoW and learned methods.",
+     "links": {
+      "repo": "https://github.com/arrenglover/openfabmap"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "gmberton (MegaLoc, CosPlace, EigenPlaces, awesome-Visual-Place-Recognition)",
+    "amaralibey (OpenVPRLab)",
+    "cvg/hloc",
+    "r/computervision and r/robotics",
+    "ORB-SLAM3 and loop-closure threads"
+   ],
+   "gap": "No open, tiny learned descriptor that runs on microcontrollers; no standard learned replacement packaged as a drop-in for DBoW inside SLAM front ends."
+  },
+  {
+   "name": "Optical flow and point tracking",
+   "does": "Estimates per-pixel motion between frames (optical flow) or follows chosen points through a whole video (point tracking).",
+   "uses": [
+    "Video stabilisation and frame interpolation",
+    "Motion cues for robotics and driving",
+    "Video editing and effects",
+    "Tracking points for 3D reconstruction and dynamic-scene analysis"
+   ],
+   "maturity": "mature",
+   "state_of_play": "RAFT (2020) is still the reference and its descendants (SEA-RAFT, MEMFOF, FlowFormer++, UniMatch) trade accuracy and speed; NeuFlow v2 targets edge boards. Classical OpenCV methods (Farneback, DIS, Lucas-Kanade, TV-L1) remain the CPU default. For point tracking, TAPIR/BootsTAPIR and the newer TAPNext (Apache-2.0, JAX/PyTorch) compete with CoTracker3 (CC BY-NC) and its offline/online modes. Online per-frame tracking, long occlusions and permissive licences are the open areas.",
+   "entries": [
+    {
+     "name": "RAFT",
+     "org": "Princeton Vision & Learning Lab",
+     "kind": "neural-model",
+     "params": "about 5M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "phone"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Recurrent all-pairs field transforms: builds a 4D correlation volume then iteratively refines flow with a GRU; torchvision ships it too.",
+     "good_at": "The accuracy/size sweet spot; countless ports; available in torchvision.",
+     "weak_at": "Memory grows quickly with resolution; occluded regions; slower than newer designs.",
+     "people_say": "Issue titles show recurring themes of GPU memory, minimum input size, high-resolution cost volume, flow at occlusions and training on custom data.",
+     "links": {
+      "repo": "https://github.com/princeton-vl/RAFT"
+     },
+     "community_links": [
+      "https://github.com/princeton-vl/RAFT/issues/57",
+      "https://github.com/princeton-vl/RAFT/issues/181"
+     ]
+    },
+    {
+     "name": "SEA-RAFT",
+     "org": "Princeton Vision & Learning Lab",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "Simpler, faster RAFT: mixture-of-Laplace loss, direct initial flow regression, rigid-motion pre-training (ECCV 2024 oral).",
+     "good_at": "Claims at least 2.3x faster than prior methods at competitive accuracy; BSD licence; MLX ports on the Hub.",
+     "weak_at": "Setup pins PyTorch 2.2/CUDA 12.2; weights on Google Drive and HF.",
+     "people_say": "A GitHub question asks how to read the mixture-of-Laplace loss in Eq. 2, specifically the reparameterization of the mixing weight.",
+     "links": {
+      "repo": "https://github.com/princeton-vl/SEA-RAFT",
+      "hf": "https://huggingface.co/mlx-community/SEA-RAFT-Tartan480x640-S-mlx"
+     },
+     "community_links": [
+      "https://github.com/princeton-vl/SEA-RAFT/issues/22"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NeuFlow v2",
+     "org": "Neufield Robotics",
+     "kind": "neural-model",
+     "params": "small (aimed at edge)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "Very efficient optical flow network aimed at edge devices (paper: 'Push high-efficiency optical flow to the limit'); mixed, Sintel and Things checkpoints.",
+     "good_at": "High speed on small GPUs with a permissive licence; ONNX ports on the Hub.",
+     "weak_at": "Repo last updated late 2024; README gives no parameter or speed numbers.",
+     "people_say": "Community ONNX packagings (for example NeuFlowV2-ONNX) exist, showing interest for edge deployment.",
+     "links": {
+      "repo": "https://github.com/neufieldrobotics/NeuFlow_v2",
+      "hf": "https://huggingface.co/bukuroo/NeuFlowV2-ONNX"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MEMFOF",
+     "org": "Egor Chistov et al.",
+     "kind": "neural-model",
+     "params": "about 76M",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Memory-efficient optical flow aimed at high resolution; checkpoints on the Hub including KITTI-fine-tuned.",
+     "good_at": "Full-HD flow within modest VRAM.",
+     "weak_at": "Sparse documentation outside the model card.",
+     "people_say": "Among the most downloaded flow checkpoints on the Hub (about 10k).",
+     "links": {
+      "hf": "https://huggingface.co/egorchistov/optical-flow-MEMFOF-Tartan-T-TSKH"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FlowFormer++",
+     "org": "Xiaoyu Shi et al.",
+     "kind": "neural-model",
+     "params": "transformer-scale",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "no licence file shown on GitHub",
+     "released": "2023",
+     "status": "stale",
+     "does": "Transformer-based flow with masked cost-volume pre-training.",
+     "good_at": "Accuracy leader in its time.",
+     "weak_at": "Heavy; no licence shown; repo quiet.",
+     "people_say": "Used as an accuracy reference when comparing against RAFT-class models.",
+     "links": {
+      "repo": "https://github.com/XiaoyuShi97/FlowFormerPlusPlus"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Perceiver IO optical flow",
+     "org": "DeepMind (via Hugging Face transformers)",
+     "kind": "neural-model",
+     "params": "41M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "stale",
+     "does": "General Perceiver IO model applied to flow with no hand-built cost volume; easy to load via transformers.",
+     "good_at": "Simple Hub-native usage.",
+     "weak_at": "Slow and less accurate than RAFT-family models.",
+     "people_say": "Useful as an API example more than as a production model.",
+     "links": {
+      "hf": "https://huggingface.co/deepmind/optical-flow-perceiver"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CoTracker3",
+     "org": "Meta AI",
+     "kind": "neural-model",
+     "params": "not stated (lightweight transformer)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC for most of the repo (non-commercial); some included parts MIT/Apache",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "Tracks any pixel or a grid of points through a video jointly (so occluded points are helped by visible ones); offline and chunked online modes; trained with pseudo-labelling on real video.",
+     "good_at": "Occlusion-robust tracking of many points at once.",
+     "weak_at": "Non-commercial; the maintainers' online mode is questioned as not truly online; long-video multi-GPU out-of-memory reports.",
+     "people_say": "Issue titles: relicensing requests (compare DINOv2), live webcam/stream use, a user arguing it is 'not really an online tracker', and OOM on long videos.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/co-tracker",
+      "hf": "https://huggingface.co/facebook/cotracker3"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/co-tracker/issues/31",
+      "https://github.com/facebookresearch/co-tracker/issues/37",
+      "https://github.com/facebookresearch/co-tracker/issues/144",
+      "https://github.com/facebookresearch/co-tracker/issues/51"
+     ]
+    },
+    {
+     "name": "TAPIR / BootsTAPIR",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "ResNet18 backbone plus iterative refinement (small)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (code and checkpoints)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Tracks any point with global matching then local refinement; BootsTAPIR is self-trained on unlabelled video; online causal versions exist and one reaches about 17 fps at 480x480 on an old mobile GPU.",
+     "good_at": "Permissive licence, JAX and PyTorch weights, online variants.",
+     "weak_at": "JAX/Haiku version errors and Windows problems; training code not released.",
+     "people_say": "Issue titles show JAX/Haiku version errors, ONNX export failures on GridSample, running on Windows and PyTorch training requests.",
+     "links": {
+      "repo": "https://github.com/google-deepmind/tapnet"
+     },
+     "community_links": [
+      "https://github.com/google-deepmind/tapnet/issues/49",
+      "https://github.com/google-deepmind/tapnet/issues/90",
+      "https://github.com/google-deepmind/tapnet/issues/80"
+     ]
+    },
+    {
+     "name": "TAPNext / TAPNext++",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "TrecViT-B backbone",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Per-frame online point tracker that treats tracking as next-token prediction; TAPNext++ (PyTorch) adds long-term tracking, occlusion handling and re-detection, with 256 and 512 px checkpoints.",
+     "good_at": "Online causal tracking with permissive licence and PyTorch weights for the ++ version.",
+     "weak_at": "Training code not released; users report online tracking problems and a 1024-point limit.",
+     "people_say": "Issue titles: 'TAPNext online tracking problems' (20 comments), a request for training code (18 comments), and the 1024-point limit.",
+     "links": {
+      "repo": "https://github.com/google-deepmind/tapnet"
+     },
+     "community_links": [
+      "https://github.com/google-deepmind/tapnet/issues/143",
+      "https://github.com/google-deepmind/tapnet/issues/141",
+      "https://github.com/google-deepmind/tapnet/issues/147"
+     ]
+    },
+    {
+     "name": "OpenCV classical flow (Farneback, DIS, Lucas-Kanade, TV-L1)",
+     "org": "OpenCV",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2012",
+     "status": "active",
+     "does": "Dense (Farneback, DIS, TV-L1 in contrib) and sparse (pyramidal Lucas-Kanade) flow with no learned weights.",
+     "good_at": "Millisecond CPU flow, trivially deployable, deterministic.",
+     "weak_at": "Large motions, occlusions and textureless regions.",
+     "people_say": "Still the default for tracking on embedded systems and in feature trackers.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "princeton-vl",
+    "google-deepmind/tapnet",
+    "facebookresearch/co-tracker",
+    "r/computervision",
+    "mlx-community conversions on the Hub"
+   ],
+   "gap": "No permissively licensed point tracker with CoTracker3-level occlusion handling that also runs well on CPU/phone; most online trackers are research code with fragile installs."
+  },
+  {
+   "name": "Gaussian-splat and NeRF training from posed photos",
+   "does": "Trains a 3D scene representation (3D Gaussian splats or a NeRF) from photos or video with known camera poses, then renders or exports it for novel views.",
+   "uses": [
+    "Photoreal 3D capture of objects, rooms and landscapes",
+    "Real estate, heritage and product visualisation",
+    "Robot and driving simulation scenes",
+    "Game and VFX asset capture"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Gaussian splatting displaced NeRFs for practical capture. The original 3DGS code is non-commercial and wants about 24 GB for paper quality; open alternatives lowered the bar: gsplat (CUDA library, claims up to 4x less memory), nerfstudio (framework with Splatfacto), Brush (Rust/WebGPU, runs on AMD, NVIDIA, Intel, Mac, Android, browser), OpenSplat (CPU/CUDA/ROCm/Metal) and LichtFeld Studio (NVIDIA-only GPL desktop app). SuperSplat is the free browser editor used after training. Posed input still means running COLMAP/GLOMAP or similar first; pose-free feed-forward methods are emerging. Common pain points are install and CUDA build problems, crashes on COLMAP import and memory limits near 10M splats.",
+   "entries": [
+    {
+     "name": "Brush",
+     "org": "Arthur Brussee and contributors",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-02",
+     "status": "active",
+     "does": "Cross-platform Gaussian splat trainer and viewer written in Rust with the Burn framework and WebGPU; reads COLMAP and Nerfstudio data, supports masks, streams PLY and compressed PLY, and runs on Windows, macOS, Linux, Android and Chrome.",
+     "good_at": "Works on AMD, Intel and Apple GPUs as well as NVIDIA; no CUDA install; README says it is generally faster than gsplat.",
+     "weak_at": "Crashes reported around 11M splats on Windows (BufferTooBig), COLMAP directory parse errors, iOS not yet supported; browser needs Chrome/Edge 134+; VRAM needs not documented.",
+     "people_say": "Issue titles: divide-by-zero panics on Windows, 'training doesn't start', Record3D import requests, 360-image pose questions, and a Windows crash at about 11M splats.",
+     "links": {
+      "repo": "https://github.com/ArthurBrussee/brush"
+     },
+     "community_links": [
+      "https://github.com/ArthurBrussee/brush/issues/60",
+      "https://github.com/ArthurBrussee/brush/issues/270",
+      "https://github.com/ArthurBrussee/brush/issues/500",
+      "https://github.com/ArthurBrussee/brush/issues/185"
+     ]
+    },
+    {
+     "name": "gsplat",
+     "org": "nerfstudio-project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-08",
+     "status": "active",
+     "does": "CUDA rasterisation library with Python bindings and training strategies (default, MCMC, post-processing); project claims up to 4x less GPU memory and about 15% less time than the official 3DGS implementation.",
+     "good_at": "The common engine other trainers build on; memory-efficient; fully open.",
+     "weak_at": "Install and CUDA compile errors are the top recurring complaint; PyTorch 2.7+ now required; some inference paths experimental.",
+     "people_say": "Issue titles: pip install failures, 'Failed building wheel', export-to-PLY questions, MCMC haze on a test scene, scene-scale confusion.",
+     "links": {
+      "repo": "https://github.com/nerfstudio-project/gsplat"
+     },
+     "community_links": [
+      "https://github.com/nerfstudio-project/gsplat/issues/812",
+      "https://github.com/nerfstudio-project/gsplat/issues/225",
+      "https://github.com/nerfstudio-project/gsplat/issues/234",
+      "https://github.com/nerfstudio-project/gsplat/issues/252"
+     ]
+    },
+    {
+     "name": "nerfstudio (nerfacto and Splatfacto)",
+     "org": "nerfstudio-project (Berkeley and community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-05",
+     "status": "maintained",
+     "does": "Modular framework for NeRFs and splats with ns-process-data (COLMAP, Polycam, Record3D, KIRI input), a web viewer and exports; nerfacto is the recommended NeRF, Splatfacto the splat method.",
+     "good_at": "End-to-end pipeline from phone capture to rendering and export; huge ecosystem of methods.",
+     "weak_at": "NVIDIA/CUDA only; installs are fragile; last code push mid-2025 with 800+ open issues; viewer limited to fast methods.",
+     "people_say": "Issue titles: 'ns command not working', blank viewer, scene not rendering, Mac install requests, equirectangular and Metashape input questions.",
+     "links": {
+      "repo": "https://github.com/nerfstudio-project/nerfstudio"
+     },
+     "community_links": [
+      "https://github.com/nerfstudio-project/nerfstudio/issues/765",
+      "https://github.com/nerfstudio-project/nerfstudio/issues/837",
+      "https://github.com/nerfstudio-project/nerfstudio/issues/2438",
+      "https://github.com/nerfstudio-project/nerfstudio/issues/1634"
+     ]
+    },
+    {
+     "name": "LichtFeld Studio",
+     "org": "MrNeRF and contributors",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "GPL-3.0-or-later with an NVIDIA GPU-library exception; prebuilt Windows binaries are sold through the LichtFeld Portal as a pay-what-you-want donation, building from source is free",
+     "released": "2025",
+     "status": "active",
+     "does": "Native desktop app for training, inspecting and editing Gaussian splats: COLMAP input, MCMC optimisation, bilateral-grid appearance, 3DGUT for distorted cameras, sparsification, Python plugins and MCP automation, and exports to PLY, SOG, SPZ, GLB, USD and a standalone HTML viewer.",
+     "good_at": "Fast NVIDIA-native training with an integrated editor and rich export formats; scriptable.",
+     "weak_at": "NVIDIA only (GTX 16/RTX 20 or newer, driver 570+), no AMD, Intel or Mac; crashes on COLMAP import and startup in some releases; VRAM needs undocumented.",
+     "people_say": "Issue titles: app fails to start on 0.5.0, crash importing COLMAP data (works on 0.4.2), GUI choppy during training, CUDA-GL interop failures on Windows, build errors on Ubuntu 24.04.",
+     "links": {
+      "repo": "https://github.com/MrNeRF/LichtFeld-Studio"
+     },
+     "community_links": [
+      "https://github.com/MrNeRF/LichtFeld-Studio/issues/1063",
+      "https://github.com/MrNeRF/LichtFeld-Studio/issues/1072",
+      "https://github.com/MrNeRF/LichtFeld-Studio/issues/293",
+      "https://github.com/MrNeRF/LichtFeld-Studio/issues/275"
+     ]
+    },
+    {
+     "name": "SuperSplat",
+     "org": "PlayCanvas",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "browser",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-10",
+     "status": "active",
+     "does": "Free open-source browser editor for inspecting, cleaning, optimising and publishing Gaussian splats (it does not train them).",
+     "good_at": "Zero-install editing and sharing of splats; widely used after training in other tools.",
+     "weak_at": "Not a trainer; rendering differs from some other viewers; compression can shift splat positions.",
+     "people_say": "Issue titles: rendering of Postshot PLY looks different, compression changes splat positions, slow saving of PLY over 2 GB, requests for measurement tools.",
+     "links": {
+      "repo": "https://github.com/playcanvas/supersplat",
+      "home": "https://superspl.at/editor"
+     },
+     "community_links": [
+      "https://github.com/playcanvas/supersplat/issues/356",
+      "https://github.com/playcanvas/supersplat/issues/396",
+      "https://github.com/playcanvas/supersplat/issues/214"
+     ]
+    },
+    {
+     "name": "3D Gaussian Splatting (original reference code)",
+     "org": "Inria GraphDeco / MPII",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "non-commercial research licence (LICENSE.md in repo)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "The paper's reference trainer and SIBR viewers; takes COLMAP input and trains a splat scene.",
+     "good_at": "The yardstick for quality comparisons; SIBR real-time viewers.",
+     "weak_at": "README asks for 24 GB VRAM for paper quality (authors think about 8 GB is possible but not yet achieved); non-commercial; fragile Windows/CUDA build; authors say maintenance resources are limited.",
+     "people_say": "Most open trainers (gsplat, Brush, LichtFeld) exist because people wanted a commercially usable, lower-memory alternative.",
+     "links": {
+      "repo": "https://github.com/graphdeco-inria/gaussian-splatting"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenSplat",
+     "org": "WebODM / Piero Toffanin",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 (parts derived from splatfacto are Apache-2.0); pre-built Windows build sold to support the project",
+     "released": "2024-01",
+     "status": "active",
+     "does": "C++ Gaussian splat trainer for COLMAP, OpenSfM, OpenMVG, ODX and nerfstudio projects with CPU (about 100x slower), CUDA, ROCm and Metal backends; about 2 GB GPU memory per million Gaussians.",
+     "good_at": "Runs without NVIDIA; fits the WebODM/ODX drone-mapping workflow.",
+     "weak_at": "Needs sparse points (no random init); AMD support flagged as needing more testing; AGPL licence.",
+     "people_say": "The usual answer to 'can I train splats on a Mac or AMD GPU?'.",
+     "links": {
+      "repo": "https://github.com/WebODM/OpenSplat"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Spirula Studio",
+     "org": "community (harry7557558)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Cross-vendor 3D Gaussian Splatting trainer aiming at video to splat to mesh in one tool.",
+     "good_at": "Vendor-neutral GPU training with video input.",
+     "weak_at": "New; only the repo description was reviewed.",
+     "people_say": "Gained thousands of GitHub stars quickly (about 2.7k), signalling demand for non-CUDA trainers.",
+     "links": {
+      "repo": "https://github.com/harry7557558/spirula-studio"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Instant-NGP",
+     "org": "NVIDIA (NVlabs)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA source-code licence, non-commercial (GitHub shows NOASSERTION; read LICENSE)",
+     "released": "2022",
+     "status": "stale",
+     "does": "Hash-grid NeRF trainer that learns a scene in seconds to minutes, with an interactive GUI.",
+     "good_at": "Fast NeRFs and SDFs; a classic that started the fast-training wave.",
+     "weak_at": "Largely replaced by splatting for novel-view quality and real-time rendering; non-commercial.",
+     "people_say": "Still used for quick NeRF previews; most new capture work has moved to splats.",
+     "links": {
+      "repo": "https://github.com/NVlabs/instant-ngp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "COLMAP and GLOMAP (pose front-ends)",
+     "org": "COLMAP developers (Schoenberger et al.)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "COLMAP: BSD-style (GitHub shows NOASSERTION; read LICENSE); GLOMAP: BSD-3-Clause, now archived and deprecated (merged into COLMAP)",
+     "released": "2014",
+     "status": "active",
+     "does": "Structure-from-Motion and multi-view stereo that produces the camera poses and sparse points every splat and NeRF trainer expects.",
+     "good_at": "The reference SfM pipeline, runs on CPU, GPU speeds up features and matching.",
+     "weak_at": "Can be slow on large sets and fails on low-texture captures; pose accuracy decides splat quality.",
+     "people_say": "Almost every trainer issue tracker has COLMAP-import threads, so pose preparation is the common point of failure.",
+     "links": {
+      "repo": "https://github.com/colmap/colmap"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "MrNeRF (LichtFeld, awesome-3DGS lists)",
+    "ArthurBrussee/brush",
+    "nerfstudio-project",
+    "playcanvas blog",
+    "r/GaussianSplatting",
+    "r/photogrammetry"
+   ],
+   "gap": "Pose-free capture (no COLMAP) is mostly research code; no standard, permissively licensed phone-side trainer; Postshot and similar paid apps are widely used but were not reviewed in this pass."
+  },
+  {
+   "name": "3D lidar object detection",
+   "does": "Finds and classifies objects such as cars, pedestrians and cyclists as oriented 3D boxes from a LiDAR point cloud.",
+   "uses": [
+    "Autonomous driving perception",
+    "Robot and AMR obstacle detection",
+    "Roadside and infrastructure monitoring",
+    "Research on point-cloud detectors"
+   ],
+   "maturity": "mature",
+   "state_of_play": "OpenPCDet is the main open toolbox (PointPillars, SECOND, PV-RCNN, CenterPoint, VoxelNeXt, DSVT, TransFusion-L, BEVFusion), with MMDetection3D as the second big framework (largely stalled since mid-2024). PointPillars remains the workhorse for embedded deployment because it needs no 3D sparse convolutions and exports to TensorRT; CenterPoint is the common anchor-free upgrade and runs inside Autoware. The big public pretrained checkpoints are trained on KITTI, nuScenes and Waymo, whose data licences are non-commercial or restricted, so shipping them is hard. Install pain (spconv, CUDA arch mismatch) and custom-dataset training dominate user complaints.",
+   "entries": [
+    {
+     "name": "OpenPCDet",
+     "org": "OpenMMLab / OpenPCDet team",
+     "kind": "library",
+     "params": "n/a (many detectors)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Toolbox of LiDAR 3D detectors (PointRCNN, Part-A2, PV-RCNN, Voxel R-CNN, PointPillar, SECOND, CenterPoint, VoxelNeXt, DSVT, TransFusion-L, BEVFusion) with KITTI, Waymo, nuScenes, ONCE and Argoverse2 recipes and a custom-dataset tutorial.",
+     "good_at": "Largest set of detectors in one consistent codebase; spconv 2.x installs by pip.",
+     "weak_at": "Waymo pretrained models cannot be distributed; custom-data adaptation and CUDA arch errors are common; last changelog mid-2023 with commits into late 2025.",
+     "people_say": "Issue titles: low accuracy when training on Waymo, endless 'own dataset' threads, 'no kernel image is available' CUDA errors, Windows install failures, ONNX export questions.",
+     "links": {
+      "repo": "https://github.com/open-mmlab/OpenPCDet"
+     },
+     "community_links": [
+      "https://github.com/open-mmlab/OpenPCDet/issues/370",
+      "https://github.com/open-mmlab/OpenPCDet/issues/253",
+      "https://github.com/open-mmlab/OpenPCDet/issues/72",
+      "https://github.com/open-mmlab/OpenPCDet/issues/228"
+     ]
+    },
+    {
+     "name": "MMDetection3D",
+     "org": "OpenMMLab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "stale",
+     "does": "OpenMMLab's platform for 3D detection including PointPillars, SECOND, CenterPoint, PV-RCNN and multi-modal models, with config-driven training.",
+     "good_at": "Many models, a plugin ecosystem and the torch-pointcloud checkpoint zoo on the Hub.",
+     "weak_at": "Last push mid-2024; the mmcv/mmengine dependency stack is brittle.",
+     "people_say": "Third-party checkpoints (torch-pointcloud on the Hub) are still downloaded, but new work mostly uses OpenPCDet.",
+     "links": {
+      "repo": "https://github.com/open-mmlab/mmdetection3d",
+      "hf": "https://huggingface.co/torch-pointcloud/pointpillars.kitti.mmdet3d"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PointPillars (PyTorch implementations)",
+     "org": "community (for example zhulf0804); original paper by Lang et al.",
+     "kind": "neural-model",
+     "params": "about 5M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT (zhulf0804 implementation)",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Encodes the point cloud as vertical pillars on a 2D grid and runs a 2D CNN detection head, giving fast bird's-eye-view 3D boxes.",
+     "good_at": "Small and fast; easy to deploy with TensorRT; the usual embedded baseline.",
+     "weak_at": "Lower accuracy than point/voxel two-stage methods, especially for small or far objects.",
+     "people_say": "Practitioners report build and import trouble, including a voxel_op DLL load failure on Windows and a missing ops.voxel_op module after setup. One found it easy to confirm the operation and called it great, but measured only about 1.5 fps with time.time, far below the paper's claimed speed.",
+     "links": {
+      "repo": "https://github.com/zhulf0804/PointPillars",
+      "hf": "https://huggingface.co/torch-pointcloud/pointpillars.kitti.openpcdet"
+     },
+     "community_links": [
+      "https://github.com/zhulf0804/PointPillars/issues/10",
+      "https://github.com/zhulf0804/PointPillars/issues/4",
+      "https://github.com/zhulf0804/PointPillars/issues/19",
+      "https://github.com/zhulf0804/PointPillars/issues/68"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CenterPoint",
+     "org": "Tianwei Yin et al. (UT Austin)",
+     "kind": "neural-model",
+     "params": "about 8-20M depending on backbone",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "stale",
+     "does": "Anchor-free detector that finds object centres in a BEV heatmap and regresses box size and velocity; nuScenes and Waymo tracking friendly.",
+     "good_at": "Strong accuracy and simple tracking by centre-matching; widely used.",
+     "weak_at": "Original repo last updated 2024-05; setup is old.",
+     "people_say": "Mostly used today through OpenPCDet or Autoware rather than the original repository.",
+     "links": {
+      "repo": "https://github.com/tianweiy/CenterPoint"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Autoware lidar_centerpoint",
+     "org": "Autoware Foundation (TIER IV)",
+     "kind": "library",
+     "params": "base and tiny variants (ONNX encoder plus backbone/head)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 for Autoware code; nuScenes training data is CC BY-NC-SA 4.0 (non-commercial)",
+     "released": "2022",
+     "status": "active",
+     "does": "ROS 2 node that runs CenterPoint (PointPillars-based) through TensorRT on a PointCloud2 stream, with base, tiny, sigma and short-range variants downloaded as ONNX models.",
+     "good_at": "Production-style TensorRT inference inside a full open self-driving stack.",
+     "weak_at": "Tied to Autoware/ROS 2; the existence_probability field is a confidence not a probability; model weights trained partly on non-commercial or internal data.",
+     "people_say": "The most visible open example of a deployed LiDAR detector in a real autonomy stack; ONNX bundles are pinned to versioned HF tags.",
+     "links": {
+      "repo": "https://github.com/autowarefoundation/autoware_universe",
+      "hf": "https://huggingface.co/AutowareFoundation/lidar_centerpoint"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NVIDIA Lidar_AI_Solution (CUDA-PointPillars, CUDA-BEVFusion)",
+     "org": "NVIDIA AI-IOT",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA custom (GitHub shows NOASSERTION; read LICENSE)",
+     "released": "2023",
+     "status": "active",
+     "does": "Reference TensorRT/CUDA implementations for LiDAR pipelines including PointPillars and BEVFusion for Jetson and desktop GPUs.",
+     "good_at": "Highly optimised GPU inference code for Orin-class boards.",
+     "weak_at": "NVIDIA only and custom licence; deployment code more than training.",
+     "people_say": "Standard starting point for people who need PointPillars at real-time speed on Jetson.",
+     "links": {
+      "repo": "https://github.com/NVIDIA-AI-IOT/Lidar_AI_Solution"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VoxelNeXt",
+     "org": "JIA-Lab / CUHK",
+     "kind": "neural-model",
+     "params": "sparse backbone (small)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "stale",
+     "does": "Fully sparse detector that predicts boxes directly from voxel features, avoiding dense BEV maps and anchors; good for long range.",
+     "good_at": "Efficient on long-range scans; integrated in OpenPCDet.",
+     "weak_at": "Requires spconv; repo stagnant since 2023.",
+     "people_say": "Usually run via OpenPCDet; the Hub has an OpenPCDet checkpoint for nuScenes.",
+     "links": {
+      "repo": "https://github.com/dvlab-research/VoxelNeXt",
+      "hf": "https://huggingface.co/torch-pointcloud/voxelnext.nuscenes.openpcdet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SECOND (second.pytorch)",
+     "org": "Yan Yan (traveller59)",
+     "kind": "neural-model",
+     "params": "about 5M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "superseded",
+     "does": "Sparse-convolution voxel detector that made 3D convolutions fast enough for real use; the origin of spconv.",
+     "good_at": "Historical baseline, small.",
+     "weak_at": "Repo last updated 2022; OpenPCDet's reimplementation is more maintained.",
+     "people_say": "Cited mostly as history; spconv lives on in newer codebases.",
+     "links": {
+      "repo": "https://github.com/traveller59/second.pytorch"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Open3D-ML",
+     "org": "Intel / Open3D",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT-style (GitHub shows NOASSERTION; read LICENSE)",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Open3D extension with PyTorch and TensorFlow pipelines for 3D semantic segmentation and object detection (including PointPillars).",
+     "good_at": "Convenient Open3D integration with viewers and datasets.",
+     "weak_at": "Fewer detectors and less active than OpenPCDet.",
+     "people_say": "Used when people already work in Open3D rather than as the leading detector toolbox.",
+     "links": {
+      "repo": "https://github.com/isl-org/Open3D-ML"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "open-mmlab/OpenPCDet",
+    "autowarefoundation",
+    "NVIDIA-AI-IOT",
+    "torch-pointcloud on the Hub",
+    "r/robotics and r/SelfDrivingCars",
+    "nuScenes, Waymo and Argoverse2 leaderboards (new model names only)"
+   ],
+   "gap": "Open pretrained checkpoints trained on commercially clean data are scarce (nuScenes, KITTI and Waymo are non-commercial or restricted); modern LiDAR foundation models are mostly research code; mobile/embedded paths beyond TensorRT are thin."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Feed-forward multi-view 3D reconstruction and pose-free geometry",
+   "family": "Vision",
+   "why": "DUSt3R, MASt3R, VGGT, Depth Anything 3 and MASt3R-SLAM form a fast-moving cluster that does pose, depth and point maps in one pass; it overlaps relocalisation, video depth and splat input and deserves its own entry.",
+   "examples": [
+    "VGGT",
+    "DUSt3R",
+    "MASt3R-SLAM",
+    "Depth Anything 3",
+    "MapAnything"
+   ]
+  },
+  {
+   "name": "Local feature detection and image matching",
+   "family": "Vision",
+   "why": "SuperPoint, LightGlue, LoFTR, RoMa, ALIKED and classical SIFT/ORB underlie SfM, SLAM and relocalisation but are not covered in a dedicated category.",
+   "examples": [
+    "LightGlue",
+    "RoMa",
+    "LoFTR",
+    "SuperPoint",
+    "ORB/SIFT in OpenCV"
+   ]
+  },
+  {
+   "name": "Structure-from-Motion and multi-view stereo",
+   "family": "Vision",
+   "why": "COLMAP, GLOMAP, OpenMVG, OpenSfM and Meshroom produce the poses splat and NeRF trainers need and are classical methods with active neural variants.",
+   "examples": [
+    "COLMAP",
+    "GLOMAP",
+    "OpenSfM",
+    "Meshroom",
+    "pycolmap"
+   ]
+  },
+  {
+   "name": "LiDAR odometry, SLAM and registration",
+   "family": "Vision",
+   "why": "FAST-LIO, LeGO-LOAM, KISS-ICP and Open3D registration are the geometry-side companion to LiDAR detection and place recognition.",
+   "examples": [
+    "FAST-LIO",
+    "KISS-ICP",
+    "LeGO-LOAM",
+    "Open3D ICP"
+   ]
+  },
+  {
+   "name": "Monocular metric depth and camera intrinsics estimation",
+   "family": "Vision",
+   "why": "Depth Anything V2/3, Depth Pro, UniDepth, MoGe-2 and Metric3D estimate metric depth and FoV from a single image; it feeds panoramic, completion and splat workflows.",
+   "examples": [
+    "Depth Pro",
+    "UniDepth",
+    "MoGe-2",
+    "Depth Anything V2"
+   ]
+  },
+  {
+   "name": "Stereo and 2D-to-3D video conversion",
+   "family": "Vision",
+   "why": "StereoCrafter and depth-based stereoscopic conversion tools produce stereo video from mono footage; this is a distinct task from stereo matching.",
+   "examples": [
+    "StereoCrafter",
+    "StereoCrafter2",
+    "Depth-based VR180 converters"
+   ]
+  },
+  {
+   "name": "3D scene viewers, editors and splat compression",
+   "family": "Vision",
+   "why": "SuperSplat, SOG/SPZ formats and web viewers form a post-training toolchain that is separate from training itself.",
+   "examples": [
+    "SuperSplat",
+    "SPZ",
+    "SOG",
+    "antimatter15 splat viewer"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+[
+ {
+  "q": "I need to turn recordings of meetings into text without the cloud",
+  "categories": [
+   "Speech-to-text (offline",
+   "Rich transcription",
+   "Joint transcription",
+   "Meeting transcription",
+   "Streaming speech-to-text"
+  ]
+ },
+ {
+  "q": "figure out who is talking at each point in a podcast",
+  "categories": [
+   "Speaker diarization",
+   "Joint transcription"
+  ]
+ },
+ {
+  "q": "read text out loud in a natural voice on a laptop",
+  "categories": [
+   "Text-to-speech",
+   "Tiny text-to-speech",
+   "Voice cloning",
+   "Classic speech synthesis"
+  ]
+ },
+ {
+  "q": "make a gadget wake up when I say a special phrase",
+  "categories": [
+   "Wake word",
+   "Keyword spotting",
+   "Constrained-phrase"
+  ]
+ },
+ {
+  "q": "get the words off a scanned page using only a processor",
+  "categories": [
+   "CPU-only OCR",
+   "Classic OCR",
+   "Document OCR"
+  ]
+ },
+ {
+  "q": "pull totals and vendor names from a photo of a shop receipt",
+  "categories": [
+   "Receipt and invoice",
+   "Schema-driven"
+  ]
+ },
+ {
+  "q": "hide names, emails and phone numbers before sharing logs",
+  "categories": [
+   "PII detection",
+   "Clinical and biomedical",
+   "Secret detection"
+  ]
+ },
+ {
+  "q": "spot when someone tries to trick my chatbot with hidden instructions",
+  "categories": [
+   "Prompt-injection",
+   "jailbreak",
+   "Agent defence",
+   "red-teaming"
+  ]
+ },
+ {
+  "q": "check if an answer is actually supported by the source documents",
+  "categories": [
+   "Hallucination and grounding",
+   "Answer verifiers",
+   "Claim extraction"
+  ]
+ },
+ {
+  "q": "find passages that mean the same thing as a search question",
+  "categories": [
+   "Text embeddings",
+   "Retrieval",
+   "Late-interaction",
+   "Sparse",
+   "Static (lookup"
+  ]
+ },
+ {
+  "q": "reorder search results so the best one comes first",
+  "categories": [
+   "Rerankers",
+   "Tiny rerankers",
+   "Learning-to-rank",
+   "Hybrid search"
+  ]
+ },
+ {
+  "q": "cut a person out of a photo and make the backdrop see-through",
+  "categories": [
+   "Background removal",
+   "Promptable segmentation",
+   "Layer decomposition"
+  ]
+ },
+ {
+  "q": "how far away is each pixel in a single picture",
+  "categories": [
+   "depth"
+  ]
+ },
+ {
+  "q": "count cars in a parking lot camera",
+  "categories": [
+   "Object detection",
+   "object counting",
+   "Tiny object",
+   "Small-object",
+   "tracking"
+  ]
+ },
+ {
+  "q": "notice scratches on parts coming off a factory line when I only have good examples",
+  "categories": [
+   "anomaly inspection",
+   "Visual anomaly",
+   "anomaly detection"
+  ]
+ },
+ {
+  "q": "make a blurry low resolution image bigger and sharper",
+  "categories": [
+   "super-resolution",
+   "upscaling"
+  ]
+ },
+ {
+  "q": "separate the singer from the instruments in a song",
+  "categories": [
+   "Music stem separation",
+   "dialogue / music",
+   "Drum transcription"
+  ]
+ },
+ {
+  "q": "tell which bird is singing in my garden",
+  "categories": [
+   "Bioacoustics"
+  ]
+ },
+ {
+  "q": "predict next month's sales from past numbers",
+  "categories": [
+   "forecast",
+   "Time-series"
+  ]
+ },
+ {
+  "q": "flag unusual transactions in a spreadsheet of payments",
+  "categories": [
+   "anomaly",
+   "Fraud",
+   "Gradient-boosted"
+  ]
+ },
+ {
+  "q": "plan delivery routes for several vans",
+  "categories": [
+   "routing",
+   "Constraint, SAT",
+   "Scheduling"
+  ]
+ },
+ {
+  "q": "merge customer records that refer to the same person but are spelled differently",
+  "categories": [
+   "Record linkage",
+   "Fuzzy string"
+  ]
+ },
+ {
+  "q": "autocomplete code inside my editor",
+  "categories": [
+   "Fill-in-the-middle",
+   "Next-edit",
+   "Small coding"
+  ]
+ },
+ {
+  "q": "let a small model call functions in my app",
+  "categories": [
+   "function calling",
+   "Tiny tool callers",
+   "Tool and skill",
+   "Decision / pick"
+  ]
+ },
+ {
+  "q": "stop an agent from running dangerous terminal commands",
+  "categories": [
+   "Shell-command",
+   "Policy-as-code",
+   "sandboxing",
+   "action monitors",
+   "Agent defence"
+  ]
+ },
+ {
+  "q": "find leaked passwords and API keys in a repository",
+  "categories": [
+   "Secret detection"
+  ]
+ },
+ {
+  "q": "make a 3D model from one photograph",
+  "categories": [
+   "Image-to-3D",
+   "image-to-3D",
+   "Photogrammetry",
+   "Gaussian splat"
+  ]
+ },
+ {
+  "q": "create seamless textures for a game",
+  "categories": [
+   "texture"
+  ]
+ },
+ {
+  "q": "translate a web page into another language offline",
+  "categories": [
+   "translation",
+   "Translation"
+  ]
+ },
+ {
+  "q": "detect if someone has fallen using a wearable sensor",
+  "categories": [
+   "Fall detection",
+   "activity recognition",
+   "Wi-Fi CSI",
+   "Radar"
+  ]
+ }
+]

@@ -1,0 +1,1148 @@
+{
+ "chunk": "new-graphs-and-causal",
+ "family": "Neural networks and graph learning",
+ "researched": "2026-12-03",
+ "categories": [
+  {
+   "name": "Graph neural network architectures (GCN, GraphSAGE, GAT, GIN, message passing)",
+   "family": "Neural networks and graph learning",
+   "does": "Neural networks that learn from things and the connections between them, by passing information along the edges of a graph.",
+   "uses": [
+    "Classifying nodes such as accounts, papers or devices",
+    "Predicting missing or future links",
+    "Predicting properties of whole graphs such as molecules",
+    "Recommendations over user and item graphs"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The core designs are well established and implemented in the main graph libraries. Choosing between them depends on graph size, whether new nodes appear after training, and how much neighbours differ from each other.",
+   "gap": "These are methods, not pretrained models: each is trained on your own graph.",
+   "watch": [
+    "github.com/pyg-team/pytorch_geometric",
+    "r/MachineLearning"
+   ],
+   "entries": [
+    {
+     "name": "Graph convolutional network (GCN)",
+     "org": "Kipf and Welling",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "n/a",
+     "released": "2016-09",
+     "status": "maintained",
+     "does": "A convolutional neural network architecture that operates directly on graph-structured data for semi-supervised learning, such as classifying nodes. It is motivated by a localized first-order approximation of spectral graph convolutions and learns hidden representations that encode both local graph structure and node features.",
+     "good_at": "Scales linearly with the number of graph edges, so it is efficient on large sparse graphs. It combines node features with local structure and performed well on citation network and knowledge graph experiments.",
+     "weak_at": "It typically needs the full graph during training (transductive), which makes it awkward for unseen nodes or very large graphs without sampling. Its fixed neighbor averaging treats all neighbors equally, so GAT or GraphSAGE may suit better when attention weights or inductive learning are needed, and deep stacks tend to over-smooth.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/1609.02907"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "GraphSAGE",
+     "org": "Stanford",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "n/a",
+     "released": "2017-06",
+     "status": "maintained",
+     "does": "GraphSAGE is an inductive framework for graph node embeddings that learns a function which samples and aggregates features from a node's local neighborhood, instead of training a separate embedding per node.",
+     "good_at": "It generates embeddings for previously unseen nodes and even entirely unseen graphs by using node features such as text attributes. It was shown on node classification over citation, Reddit post and protein-protein interaction graphs.",
+     "weak_at": "It depends on informative node features, so it is a poor fit when nodes have no attributes. Neighborhood sampling adds variance and can lose information from the full neighborhood, and models with attention-based or more expressive aggregation may suit some tasks better.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/1706.02216"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "Graph attention network (GAT)",
+     "org": "Velickovic et al.",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "n/a",
+     "released": "2017-10",
+     "status": "maintained",
+     "does": "A graph neural network architecture that uses masked self-attention layers so each node attends over its neighbors' features. This lets it assign different weights to different neighbors when building node representations.",
+     "good_at": "Learns different weights for different neighbors without costly matrix operations such as inversion or needing the graph structure upfront. It works on both transductive and inductive problems, including test graphs unseen during training.",
+     "weak_at": "Attention over every neighbor adds computation and memory cost compared with simple convolution or mean aggregation, which can matter on very large or dense graphs. A simpler GCN or GraphSAGE may be enough when neighbors do not need distinct weights.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/1710.10903"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "Graph attention network v2 (GATv2)",
+     "org": "Brody et al.",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "n/a",
+     "released": "2021-05",
+     "status": "maintained",
+     "does": "GATv2 is a graph attention network variant in which each node attends to its neighbors using dynamic attention, obtained by changing the order of operations in the original GAT scoring function. It is available in PyTorch Geometric, the Deep Graph Library and the TensorFlow GNN library.",
+     "good_at": "It is strictly more expressive than GAT because its attention ranking can depend on the query node, so it can fit problems where GAT's static attention fails. It outperformed GAT across 11 OGB and other benchmarks at matching parametric cost.",
+     "weak_at": "Like other attention-based message-passing GNNs, it must compute scores over every edge, so it costs more than a plain GCN on very large graphs. On simple graphs where plain GCN or GraphSAGE already works, the extra expressiveness may bring little gain.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/2105.14491"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "Graph isomorphism network (GIN)",
+     "org": "Xu et al.",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "n/a",
+     "released": "2018-10",
+     "status": "maintained",
+     "does": "GIN is a graph neural network architecture that updates each node by aggregating and transforming its neighbors' representation vectors. It is designed to be as discriminative as the Weisfeiler-Lehman graph isomorphism test.",
+     "good_at": "It is provably the most expressive among message-passing GNNs, so it can tell apart simple graph structures that GCN and GraphSAGE cannot. It performed strongly on graph classification benchmarks.",
+     "weak_at": "Its expressive power is capped by the Weisfeiler-Lehman test, so it cannot distinguish some non-isomorphic graphs. It has no built-in attention or edge-feature handling, so other architectures may suit tasks that need those.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/1810.00826"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "Message passing neural network (MPNN)",
+     "org": "Google",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "n/a",
+     "released": "2017-04",
+     "status": "maintained",
+     "does": "A common framework that unifies several existing graph neural network models for molecules. They learn a message passing step and an aggregation procedure to compute a function over an entire input graph, and the models are invariant to molecular symmetries.",
+     "good_at": "Supervised prediction of molecular properties for chemistry, drug discovery and materials science. Variants within the framework reached state of the art results on an important molecular property prediction benchmark.",
+     "weak_at": "It is a general framework rather than one fixed model, so results depend on the variant chosen and how it is tuned. Plain message passing can be costly on datasets with larger molecules, and other approaches may suit non-graph data better.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/1704.01212"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "Relational graph convolutional network (R-GCN)",
+     "org": "Schlichtkrull et al.",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "n/a",
+     "released": "2017-03",
+     "status": "maintained",
+     "does": "R-GCN is a graph convolutional network built for multi-relational data such as knowledge graphs. It is applied to link prediction (recovering missing subject-predicate-object triples) and entity classification (recovering missing entity attributes).",
+     "good_at": "Handles highly multi-relational graphs and works well as a stand-alone model for entity classification. As an encoder it can improve factorization decoders such as DistMult for link prediction by accumulating evidence over multiple steps in the relational graph.",
+     "weak_at": "Uses separate weights for each relation type, so parameters grow with the number of relations unless basis or block-diagonal regularization is used. For graphs with a single relation type, a plain GCN, GraphSAGE or GAT is simpler.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/1703.06103"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "ChebNet (spectral graph convolution)",
+     "org": "Defferrard et al.",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "n/a",
+     "released": "2016-06",
+     "status": "maintained",
+     "does": "ChebNet generalizes convolutional neural networks from regular grids to graphs using spectral graph theory, with fast localized convolutional filters. It is designed to work on any graph structure, such as social networks, brain connectomes or word embeddings.",
+     "good_at": "It offers linear computational complexity and constant learning complexity like classical CNNs, while working on arbitrary graph structures. It learns local, stationary and compositional features on graphs.",
+     "weak_at": "Spectral filters are tied to the graph Laplacian, so a model trained on one graph structure does not transfer well to different graphs. Spatial approaches like GraphSAGE or GAT are usually a better fit for inductive settings or when varying neighbor importance matters.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/1606.09375"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "Heterogeneous graph transformer (HGT)",
+     "org": "UCLA and Microsoft",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "n/a",
+     "released": "2020-03",
+     "status": "maintained",
+     "does": "A graph neural network architecture for heterogeneous graphs with multiple node and edge types. It uses node- and edge-type dependent parameters to compute attention over each edge, and keeps dedicated representations per type.",
+     "good_at": "Models graphs with varied node and edge types, handles dynamic graphs through relative temporal encoding, and scales to very large graphs via its HGSampling mini-batch sampler.",
+     "weak_at": "Adds type-specific parameters and attention, so it is heavier than simpler GNNs like GCN or GraphSAGE and is unnecessary on homogeneous graphs.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/2003.01332"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "Temporal graph network (TGN)",
+     "org": "Twitter",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "n/a",
+     "released": "2020-06",
+     "status": "maintained",
+     "does": "A generic framework for deep learning on dynamic graphs represented as sequences of timed events. It combines memory modules with graph-based operators to learn from graphs whose features or connectivity change over time.",
+     "good_at": "Handles evolving graphs in both transductive and inductive prediction tasks, and is described as computationally efficient. It is general enough that several earlier dynamic-graph models can be expressed as special cases of it.",
+     "weak_at": "Built for event-stream dynamic graphs, so it adds needless complexity for static graphs, where GCN, GraphSAGE or GAT are simpler choices. Its per-node memory and event-ordered batching also make it more involved to train and tune.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/2006.10637"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "Simplified graph convolution (SGC)",
+     "org": "Wu et al.",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "n/a",
+     "released": "2019-02",
+     "status": "maintained",
+     "does": "SGC simplifies a Graph Convolutional Network by removing nonlinearities and collapsing the weight matrices between layers. The result is a fixed low-pass graph filter followed by a linear classifier.",
+     "good_at": "It matches the accuracy of fuller GCNs on many downstream tasks while being simpler, more interpretable and able to scale to larger datasets. It is also much faster than FastGCN.",
+     "weak_at": "Being a linear model with a fixed filter, it cannot learn adaptive neighbor weighting or complex nonlinear feature interactions, so attention-based or more expressive GNNs such as GAT or GIN may do better on harder graphs.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/1902.07153"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    }
+   ]
+  },
+  {
+   "name": "Graph neural network libraries and toolkits",
+   "family": "Neural networks and graph learning",
+   "does": "Software for building, training and testing neural networks on graph data.",
+   "uses": [
+    "Training graph models on your own data",
+    "Spatio-temporal forecasting on road or sensor networks",
+    "Detecting unusual nodes or transactions",
+    "Molecule and materials modelling",
+    "Comparing methods on standard datasets"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "PyTorch Geometric and DGL are the two general libraries listed under graph ML; the tools here cover other frameworks and particular jobs. Several older projects are no longer maintained.",
+   "gap": "Maintenance varies widely; check the last commit before depending on one.",
+   "watch": [
+    "github.com/pyg-team/pytorch_geometric",
+    "github.com/snap-stanford/ogb"
+   ],
+   "entries": [
+    {
+     "name": "Spektral",
+     "org": "Daniele Grattarola",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019-01",
+     "status": "maintained",
+     "does": "Spektral is a Python library for building graph neural networks on top of the Keras API and TensorFlow 2. It provides graph convolutional and pooling layers, graph data containers, loaders, transforms and datasets.",
+     "good_at": "Offers many popular GNN layers (GCN, GAT, GraphSAGE, GIN, DiffPool and others) in a simple Keras-style interface, with utilities for batching and transforming graphs. It suits tasks like node classification, molecular property prediction, link prediction and graph generation.",
+     "weak_at": "It is tied to TensorFlow and Keras, so PyTorch users are better served elsewhere. The last release was in January 2024.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/danielegrattarola/spektral",
+      "home": "https://graphneural.network"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "Jraph",
+     "org": "Google DeepMind",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-11",
+     "status": "stale",
+     "does": "Jraph is a lightweight library for building graph neural networks in JAX. It provides a GraphsTuple data structure for graphs, utilities for batching and padding, and a zoo of forkable message-passing models.",
+     "good_at": "Handles variable-shaped graphs under jit via padding and masking, and batches many graphs into one GraphsTuple. It stays flexible by not prescribing how models are written, and it includes examples for pmap, OGB datasets and distributed training of very large graphs.",
+     "weak_at": "It does not manage parameters, so you must pair it with Haiku or Flax to build and train models. Its model zoo is meant as reference code to fork, not a large catalog of ready-made layers, and it is tied to the JAX ecosystem.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/google-deepmind/jraph",
+      "home": "https://jraph.readthedocs.io/en/latest/"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "TensorFlow GNN",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-08",
+     "status": "active",
+     "does": "A library for building Graph Neural Networks on TensorFlow. It provides a GraphTensor type for graphs with multiple node and edge types, data preparation tools including a graph sampler, ready-to-use Keras models and layers, and a training orchestration API.",
+     "good_at": "Handles heterogeneous graphs natively and can sample subgraphs from very large graph databases into streams for training and inference using Apache Beam. It ships with ready-made models and Keras layers, and has Colab demos for molecular classification, OGBN-MAG and shortest paths.",
+     "weak_at": "It requires legacy Keras v2 and does not work with multi-backend Keras v3, so TF 2.16+ users need extra setup. It is developed and tested mainly on Linux and is tied to the TensorFlow ecosystem, so PyTorch users are better served elsewhere.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/tensorflow/gnn"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "StellarGraph",
+     "org": "CSIRO Data61",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-04",
+     "status": "stale",
+     "does": "StellarGraph is a Python library for machine learning on graphs and networks, built on TensorFlow 2, Keras, Pandas and NumPy. It provides graph algorithms such as GCN, GAT, GraphSAGE and HinSAGE for node and edge representation learning, node classification, link prediction and whole-graph classification.",
+     "good_at": "It handles many graph types, including homogeneous, heterogeneous, knowledge graphs and weighted graphs, and its models are ordinary Keras models that work with Pandas and scikit-learn. It ships many narrated example notebooks that make it easy to get started.",
+     "weak_at": "It is tied to TensorFlow 2 and Keras and recommends an old Python version (3.6), so it may not suit PyTorch-based workflows or current Python environments. The project is no longer actively maintained, so newer libraries such as PyTorch Geometric or DGL are usually better for current work.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/stellargraph/stellargraph",
+      "home": "https://stellargraph.readthedocs.io/"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "PyTorch Geometric Temporal",
+     "org": "Benedek Rozemberczki",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020-06",
+     "status": "maintained",
+     "does": "A temporal extension library for PyTorch Geometric that collects dynamic and temporal graph neural network layers and spatio-temporal regression methods from published papers. It also provides dataset loaders, a train-test splitter and a temporal snapshot iterator for dynamic graphs.",
+     "good_at": "Offers many ready-made recurrent and attention-based temporal GNN models (e.g. DCRNN, GConvGRU, STGCN, MTGNN) with GPU support, benchmark datasets for epidemiology, web traffic, energy and sharing economy, and PyTorch Lightning integration. Index-batching and Dask-DDP distributed training help it scale to larger spatiotemporal datasets.",
+     "weak_at": "Requires PyTorch and PyTorch Geometric and is tied to their versions. It is oriented toward discrete-time snapshot graphs and spatiotemporal forecasting, so it is a weaker fit for continuous-time event-stream graphs.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/benedekrozemberczki/pytorch_geometric_temporal"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "Open Graph Benchmark (OGB)",
+     "org": "Stanford SNAP",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019-11",
+     "status": "maintained",
+     "does": "A Python package of benchmark graph datasets, data loaders and evaluators for graph machine learning, covering node-, link- and graph-level prediction. Loaders work with PyTorch Geometric and DGL and handle automatic downloading and standardized splits.",
+     "good_at": "Gives a standardized way to load datasets and evaluate results, so different methods can be compared reliably. Covers diverse scales and domains, from small graphs that fit on one GPU to larger ones, including heterogeneous knowledge graphs.",
+     "weak_at": "It is a benchmark suite and data loader, not a model library. Medium and large datasets may need multiple GPUs or sampling and partitioning.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/snap-stanford/ogb",
+      "home": "https://ogb.stanford.edu"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "TorchDrug",
+     "org": "DeepGraphLearning",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-08",
+     "status": "stale",
+     "does": "TorchDrug is a PyTorch-based machine learning toolbox for drug discovery, built around graph-structured data and molecules. It provides graph operations, common datasets, standard models such as GIN, and task and training components.",
+     "good_at": "Makes it easy to build graph and molecule pipelines, such as property prediction on Tox21, with little code and without domain knowledge. The same Engine runs on single or multiple CPUs and GPUs, and experiments can be tracked with Weights & Biases.",
+     "weak_at": "It does not support Apple's mps devices, and the Apple Silicon install requires compiling torch-scatter and torch-cluster from source. It also depends on those extension packages and targets Python 3.7 to 3.10, so setup on newer environments can be difficult.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/DeepGraphLearning/torchdrug",
+      "home": "https://torchdrug.ai/"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "CogDL",
+     "org": "THUDM",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019-03",
+     "status": "stale",
+     "does": "CogDL is a PyTorch-based graph deep learning toolkit for training and comparing baseline or custom GNN models on tasks such as node classification and graph classification. It offers an experiment API, a command-line script, and many built-in models and datasets.",
+     "good_at": "It makes it easy to run and compare models on standard datasets with a single call, including multiple seeds, multi-GPU runs and hyper-parameter search. It also provides optimized operators such as a fast SpMM to speed up GNN training and save GPU memory, and it can reuse PyTorch Geometric layers.",
+     "weak_at": "The fast GPU operators are described as still in testing and may not work under some CUDA versions. For the largest or most actively maintained ecosystem of GNN models, a library such as PyTorch Geometric or DGL may be the better choice.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/THUDM/CogDL",
+      "home": "https://cogdl.ai"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "city2graph",
+     "org": "c2g-dev",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2025-01",
+     "status": "active",
+     "does": "A Python library that turns geospatial data such as buildings, streets, public transport feeds, origin-destination matrices, zones and points of interest into spatial and heterogeneous graphs. It bridges GeoPandas, NetworkX and PyTorch Geometric so the same data can be used for network analysis and Graph Neural Networks.",
+     "good_at": "Builds many kinds of urban graphs (morphology, transport, mobility flows, proximity and contiguity graphs, metapaths) and converts them back and forth between GeoDataFrames, NetworkX and PyTorch Geometric Data/HeteroData. The core install works without PyTorch, which is only needed for GNN features.",
+     "weak_at": "It prepares graphs and tensors rather than providing GNN models or training itself, so you still need PyTorch Geometric for that. Its GNN features need a matching PyTorch install, and it is aimed at geospatial and urban data rather than general graph work.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/c2g-dev/city2graph",
+      "home": "https://city2graph.net"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "GraphScope",
+     "org": "Alibaba",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-10",
+     "status": "active",
+     "does": "GraphScope is a unified distributed graph computing platform from Alibaba that offers a Python interface for interactive graph queries, graph analytics and graph neural network training. It combines GRAPE, MaxGraph, Graph-Learn and the Vineyard in-memory store, and runs in standalone mode or on Kubernetes clusters.",
+     "good_at": "Covers several graph workloads in one environment: Gremlin traversal queries, built-in analytics algorithms such as k-core and triangle counting, and GNN training, with results passed between stages as graph columns. It installs with pip and models data as property graphs, with loaders for OGB and SNAP datasets.",
+     "weak_at": "It is built for large-scale distributed graph processing, so it is heavier than needed for small graphs on a single machine, where a lighter GNN library is simpler. The GNN examples shown use a TensorFlow backend, and Windows needs WSL2.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/alibaba/GraphScope",
+      "home": "https://graphscope.io"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "e3nn",
+     "org": "e3nn developers",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020-01",
+     "status": "maintained",
+     "does": "e3nn is a PyTorch library for building E(3)-equivariant neural networks, meaning networks with Euclidean symmetry. It provides core mathematical operations such as tensor products, spherical harmonics and equivariant linear layers.",
+     "good_at": "Gives modular building blocks for equivariant models, including irreps-based linear layers and tensor products that can optionally be compiled with torch.compile. It is documented, with a Colab notebook and citations to the foundational papers.",
+     "weak_at": "It is a low-level toolkit rather than a ready-made model, so you must design the architecture yourself. The API is still evolving, with breaking changes between minor versions, and compiled tensor products can be slow on the first calls.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/e3nn/e3nn"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    }
+   ]
+  },
+  {
+   "name": "Causal discovery: learning cause-and-effect graphs from data",
+   "family": "Time series, tabular & classic ML",
+   "does": "Methods and tools that propose which variables influence which, from observational or time-series data.",
+   "uses": [
+    "Proposing a causal graph to review with domain experts",
+    "Root-cause analysis across metrics",
+    "Finding lagged influences between time series",
+    "Comparing discovery algorithms"
+   ],
+   "maturity": "early",
+   "state_of_play": "Several maintained Python, Java and R packages exist, alongside research code. Results depend heavily on assumptions such as no hidden common causes, so a discovered graph is a hypothesis to check, not a finding.",
+   "gap": "No tool removes the need to check assumptions; results can change with sample size and preprocessing.",
+   "watch": [
+    "github.com/py-why/causal-learn",
+    "github.com/cmu-phil/tetrad",
+    "r/statistics"
+   ],
+   "entries": [
+    {
+     "name": "Tetrad",
+     "org": "CMU",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2015-10",
+     "status": "active",
+     "does": "Tetrad is a Java project from Carnegie Mellon for causal discovery, offering a desktop GUI application and a library of search algorithms that learn cause-and-effect graphs from data. It can also be used from Python (py-tetrad), R (rpy-tetrad) and the command line (Causal Command).",
+     "good_at": "Offers several ways to work: a point-and-click GUI app, a Java library, Python and R wrappers, and a command-line tool for running arbitrary searches. It is a long-running academic project with documentation, Javadocs and an actively read issue tracker.",
+     "weak_at": "The Python and R bridges need a Java JDK and a nonstandard installation, which adds setup friction compared with pure Python causal libraries. The R support covers only some of the functionality.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/cmu-phil/tetrad"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "py-tetrad",
+     "org": "CMU",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-02",
+     "status": "active",
+     "does": "py-tetrad lets Python code call the Java-based Tetrad causal discovery library through JPype, with tools to translate graphs and datasets between Python and Java. It also offers a TetradSearch class usable from both Python and R that hides the JPype details.",
+     "good_at": "Gives Python and R workflows access to Tetrad's algorithms, tests and scores, with example modules and documentation for exploring the full Tetrad codebase.",
+     "weak_at": "Requires a Java JDK 21+ and a recent Python (3.12+) alongside JPype, so setup is heavier than a pure-Python package. Some Tetrad classes may not be obvious to call from Python, and R access depends on the wrapper rather than direct JPype use.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/cmu-phil/py-tetrad"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "gCastle (trustworthyAI)",
+     "org": "Huawei Noah's Ark Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-03",
+     "status": "active",
+     "does": "gCastle is a causal structure learning toolchain from Huawei Noah's Ark Lab that offers causal discovery algorithms along with functionality for causal learning and evaluation. Most of its algorithms are gradient-based.",
+     "good_at": "It bundles many causal discovery algorithms, mostly gradient-based, in one toolbox together with evaluation functionality. The wider repository also supplies synthetic data generators and real-world datasets for testing.",
+     "weak_at": "",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/huawei-noah/trustworthyAI"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "Causal Discovery Toolbox",
+     "org": "FenTech Solutions",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2017-05",
+     "status": "maintained",
+     "does": "A Python package for causal inference on graphs and on pairs of variables, covering graph structure recovery and dependency measures. It is built on Numpy, Scikit-learn, PyTorch and R, and represents graphs with networkx classes.",
+     "good_at": "It bundles many algorithms in one place, including PC, GES, LiNGAM, CGNN and pairwise methods like ANM and IGCI, and wraps R packages such as bnlearn and pcalg. It also offers skeleton recovery, synthetic data generators, benchmark loaders and graph metrics like SHD and SID, and it detects hardware settings such as GPUs automatically.",
+     "weak_at": "Many algorithms depend on an R installation with a long list of R packages, which makes full setup laborious. The neural methods need PyTorch and are best run on a GPU, and the project targets older Python versions, so it may not be well suited to newer environments.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/FenTechSolutions/CausalDiscoveryToolbox",
+      "home": "https://fentechsolutions.github.io/CausalDiscoveryToolbox/html/index.html"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "DAGMA",
+     "org": "Bello et al.",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-10",
+     "status": "stale",
+     "does": "A Python package that learns DAGs (Bayesian networks) from observational data by optimizing a score under a differentiable log-determinant acyclicity constraint, solved with a path-following scheme and accelerated gradient descent.",
+     "good_at": "Handles continuous data with linear models (L2 or logistic loss, l1 regularization) and nonlinear MLP models, plus binary data via a logistic score. It is described as faster than NOTEARS and GOLEM, and its acyclicity function detects large cycles better and has better-behaved gradients.",
+     "weak_at": "The optimization is non-convex, so it finds a local solution and is not guaranteed to recover the true causal graph. Observational data alone can only identify a graph up to equivalence unless extra assumptions hold, and the nonlinear models require torch.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/kevinsbello/dagma",
+      "home": "https://dagma.readthedocs.io/en/latest/"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "NOTEARS",
+     "org": "Zheng et al.",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-10",
+     "status": "maintained",
+     "does": "NOTEARS learns a directed acyclic graph (Bayesian network structure) from data by turning the acyclicity requirement into a smooth continuous constraint and solving it with standard numerical optimization. The repo includes a short linear version with L1 penalty (L2, logistic, Poisson losses) and a nonlinear version using MLPs or basis expansion.",
+     "good_at": "Runs on a single machine in a few seconds on small examples, with a very compact linear implementation. L1 regularization keeps estimates accurate with few samples, and the method works on both Erdos-Renyi and scale-free graph structures.",
+     "weak_at": "The acyclicity penalty is nonconvex, so results can depend on optimization and data scaling, and it scales poorly to graphs with many nodes. Recovered edges are not guaranteed to be truly causal, since that relies on identifiability assumptions; the authors point to their newer dagrad library for faster, more accurate methods.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/xunzheng/notears",
+      "home": "https://arxiv.org/abs/1803.01422"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "causality-lab",
+     "org": "Intel Labs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-11",
+     "status": "active",
+     "does": "A Python research library from Intel Labs with causal discovery algorithms (PC, RAI, B-RAI, FCI, ICD, OrdICD, TS-ICD) and the CLEANN causal-explanation method for attention. It also offers building blocks for developing new algorithms: graph classes, conditional independence tests, synthetic data simulation and accuracy metrics.",
+     "good_at": "Covers both causal sufficiency and settings with latent confounders and selection bias, and supports time-series data. Its framework makes it easy to build and evaluate new structure-learning algorithms, with graph classes (DAG, CPDAG, PAG), a perfect d-separation oracle, CI-test counters and structural accuracy measures.",
+     "weak_at": "It is research code and baselines rather than a polished production package, and it is installed from GitHub rather than a package index. The learners reach the data only through the provided CI tests (conditional mutual information, partial correlation), so users needing other test types must implement them themselves.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/IntelLabs/causality-lab"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "causal-ts",
+     "org": "Bloomberg",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2026-06",
+     "status": "active",
+     "does": "A Python library that learns lagged and contemporaneous cause-and-effect graphs from stationary and nonstationary multivariate time series. It offers constraint-based, score-based and hybrid algorithms, a range of conditional-independence tests on CPU and GPU, and a command-line interface.",
+     "good_at": "Covers a wide set of methods (CDNOTS, CEDAR, GRACE/REAP, GES variants, Granger, VARLiNGAM) and many CI tests from linear to nonparametric. It also handles nonstationarity, latent-confounder correction, regime discovery, and missing or mixed data, and an inspect command recommends settings from the data.",
+     "weak_at": "The slower kernel and k-NN CI tests (kci, cmiknn) are costly on larger data, and the default parcorr-gpu test assumes linear relations. The GPL-3.0-or-later license may restrict use in proprietary software.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/bloomberg/causal-ts",
+      "home": "https://causal-ts.readthedocs.io/en/latest/"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "AVICI",
+     "org": "Lorch et al.",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-10",
+     "status": "maintained",
+     "does": "AVICI is a Python/JAX package that trains a neural network on simulated data to predict the causal graph of a dataset, outputting a matrix of edge probabilities. It ships pretrained checkpoints and also lets you train new models on custom data-generating processes.",
+     "good_at": "Gives out-of-the-box predictions with a pretrained model (scm-v0) on real-valued data, covering linear and nonlinear mechanisms and several noise types, and optionally uses interventional data. It can encode domain prior knowledge through a simulator, which is hard to express as score functions or independence tests.",
+     "weak_at": "Predictions are only as good as the match between the simulator's training distribution and your data. The narrower neurips-* checkpoints are less suited as general tools, and the pretrained models were trained on graphs of up to 100 nodes, so larger problems or very different data may be unreliable.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/larslorch/avici",
+      "home": "https://arxiv.org/abs/2205.12934"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "YLearn",
+     "org": "DataCanvas",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "YLearn is a Python package for causal inference that covers causal discovery, causal graph representation, effect identification, effect estimation with machine learning models, policy selection and interpretation. Its components can be chained into one pipeline, which is also wrapped in a single `Why` API.",
+     "good_at": "It supports the whole causal workflow in one package: building causal graphs, identifying effects (backdoor, front-door, instrumental variables, and a general identification method), and estimating them from observational data. Its causal graphs can include latent confounding arcs.",
+     "weak_at": "Causal discovery is only the first stage of a broader pipeline, so a dedicated discovery library may offer more algorithm choices if graph learning is the only goal. Plotting graphs in notebooks also requires a separate Graphviz install.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/DataCanvasIO/YLearn",
+      "home": "https://ylearn.readthedocs.io"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    }
+   ]
+  },
+  {
+   "name": "Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)",
+   "family": "Time series, tabular & classic ML",
+   "does": "Tools that estimate how much a change caused, from experiments or from observational data with a suitable design.",
+   "uses": [
+    "Measuring the effect of a launch or campaign without a randomised test",
+    "Matching treated and untreated cases",
+    "Effects that differ between groups",
+    "Checking how sensitive a result is to hidden confounders"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Many of the standard methods have long-standing implementations, particularly in R. Python options are listed here and under causal inference and uplift modelling.",
+   "gap": "Every estimate rests on assumptions about the design that software cannot verify.",
+   "watch": [
+    "github.com/grf-labs/grf",
+    "r/statistics",
+    "r/AskStatistics"
+   ],
+   "entries": [
+    {
+     "name": "grf (generalized random forests)",
+     "org": "GRF Labs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2016-08",
+     "status": "active",
+     "does": "An R package for forest-based statistical estimation and inference. It estimates heterogeneous treatment effects (with optional censored outcomes, multiple arms or outcomes, or instrumental variables) and also fits least-squares, quantile and survival regression forests.",
+     "good_at": "Handles many causal and regression tasks in one framework, supports missing covariates, and offers honest estimation with confidence intervals for regression and treatment effects. It also includes tools to check whether heterogeneity was captured, and lets you build custom forests for new statistical tasks.",
+     "weak_at": "Forests may struggle when trained on very few variables (about 1 to 3 columns), so aggressive variable selection is discouraged. Confidence intervals need many trees, and it is R-only with a C++17 compiler needed to build from source.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/grf-labs/grf",
+      "home": "https://grf-labs.github.io/grf/"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "causallib",
+     "org": "IBM Research",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-04",
+     "status": "maintained",
+     "does": "A Python package for estimating causal effects from observational data using a scikit-learn-style fit/predict API. It provides weighting models such as IPW and direct outcome (standardization) models that wrap any sklearn-like ML model, plus an evaluation suite.",
+     "good_at": "Modular meta-algorithms let you plug in arbitrary ML models, and out-of-bag estimation allows more honest effect estimates and user-chosen target populations (ATE, ATT). It separates potential-outcome prediction from effect estimation, which suits multi-treatment problems, and includes diagnostics that reinterpret ML evaluations causally.",
+     "weak_at": "It assumes you have already chosen the right rows and confounders, so it does not automate that domain-driven step.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/BiomedSciAI/causallib"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "CausalImpact",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2014-08",
+     "status": "maintained",
+     "does": "An R package that estimates the causal effect of a designed intervention on a time series using a Bayesian structural time-series model. It predicts how the response metric would have evolved after the intervention had it not occurred, using control series as predictors.",
+     "good_at": "Useful when a randomized experiment is not available, such as measuring extra daily clicks from an advertising campaign. It builds the counterfactual from control time series that were not affected by the intervention.",
+     "weak_at": "Valid results depend on strong assumptions: the control series must be unaffected by the intervention, and their relation to the treated series must stay stable after it. It is built for a single treated time series with a pre/post intervention, so it fits poorly for many treated units or settings with no good control series.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/google/CausalImpact"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "tfcausalimpact",
+     "org": "William Fuks",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-08",
+     "status": "active",
+     "does": "A Python implementation of Google's CausalImpact built on TensorFlow Probability. It fits a Bayesian structural time-series model on pre-intervention data, predicts the counterfactual for the post-period, and compares it with what was observed to estimate the intervention's effect.",
+     "good_at": "Gives a summary, a written report and a plot of absolute and relative effects with credible intervals from a simple call using the series, covariates and pre/post periods. Defaults to faster variational inference, with Hamiltonian Monte Carlo available when precision matters, and it produces results the authors describe as equivalent to the R package.",
+     "weak_at": "Fitting can be slow: complex series can take minutes with variational inference, and HMC on long or seasonal series can take an hour or more even on a GPU. It also needs TensorFlow and TensorFlow Probability, which is heavy for a single analysis, and like any CausalImpact method it relies on covariates unaffected by the intervention and on stable pre-period relationships.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/WillianFuks/tfcausalimpact"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "MatchIt",
+     "org": "Kosuke Imai and colleagues",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL (>=2)",
+     "released": "2017-02",
+     "status": "active",
+     "does": "An R package that matches treated and control units in observational studies so covariates are balanced before estimating treatment effects. It offers many matching methods, including nearest neighbor, optimal, full, genetic, exact, coarsened exact and cardinality matching, plus subclassification.",
+     "good_at": "Gives one simple interface to many matching methods and several propensity score estimators. It includes balance summaries and Love plots to check covariate balance before and after matching.",
+     "weak_at": "It only preprocesses data to reduce confounding, so a separate outcome analysis is still needed, and it cannot adjust for unmeasured confounders. It is limited to R and is not built for time-series or panel designs, where tools like CausalImpact or synthetic control fit better.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/kosukeimai/MatchIt"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "sensemakr",
+     "org": "Carlos Cinelli and colleagues",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3",
+     "released": "2017-07",
+     "status": "active",
+     "does": "An R package (with Stata and Python versions) that runs sensitivity analysis for OLS regression estimates, extending the omitted variable bias framework to show how much unobserved confounders could change a result.",
+     "good_at": "Reports robustness values, partial R2 and bounds benchmarked against observed covariates, plus bias contour plots and ready-made LaTeX or HTML tables for reporting.",
+     "weak_at": "It only covers linear regression (OLS) and does not estimate treatment effects or build comparison groups itself, so for matching, synthetic control or flexible effect estimation use MatchIt, grf or CausalImpact.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/carloscinelli/sensemakr",
+      "home": "https://carloscinelli.com/sensemakr/"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "synthdid",
+     "org": "synth-inference",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019-02",
+     "status": "stale",
+     "does": "An R package that estimates the average treatment effect in panel data with the synthetic difference in differences estimator. It takes an outcome matrix plus counts of control units and pre-treatment periods, and returns a point estimate, standard errors and plots.",
+     "good_at": "Handles settings with a single treated unit or period, or a block of units treated at the same time, such as the California Proposition 99 example. It includes placebo-based variance estimates and plotting tools.",
+     "weak_at": "Requires all treated units to start treatment simultaneously, so staggered adoption is not supported. The package is in beta and its interface may change; for other designs, other tools such as CausalImpact or grf may fit better.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/synth-inference/synthdid",
+      "home": "https://synth-inference.github.io/synthdid"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "did (difference-in-differences)",
+     "org": "Callaway and Sant'Anna",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3",
+     "released": "2018-02",
+     "status": "active",
+     "does": "An R package that estimates group-time average treatment effects in difference-in-differences designs with multiple time periods and staggered treatment timing. It can aggregate them into event-study, group-level, or overall ATT summaries and plot them.",
+     "good_at": "Handles staggered adoption, treatment effect heterogeneity, and parallel trends that hold only after conditioning on covariates. It provides simultaneous confidence bands, a Wald pre-test of parallel trends, and aggregation into event-study and overall effects.",
+     "weak_at": "It relies on the parallel trends assumption, and the pre-test only checks pre-treatment periods, so it cannot confirm the assumption holds afterward. For a single treated unit or few units, synthetic control or CausalImpact is a better fit.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/bcallaway11/did"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "rdrobust",
+     "org": "rdpackages",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3",
+     "released": "2020-08",
+     "status": "active",
+     "does": "rdrobust is a package for Python, R and Stata that estimates and runs inference for regression discontinuity designs using local polynomial methods. It also includes data-driven bandwidth selection and RD plots based on binned means and local polynomial fits.",
+     "good_at": "It offers robust bias-corrected inference and data-driven bandwidth selection, and it supports covariates in RD designs. It is available in three languages and comes with replication examples and sample data.",
+     "weak_at": "It only covers regression discontinuity designs, so it does not suit other quasi-experimental settings such as synthetic control or matching. Its results depend on the RD assumptions holding, and it works best with enough observations near the cutoff.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/rdpackages/rdrobust",
+      "home": "https://rdpackages.github.io"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "zEpid",
+     "org": "Paul Zivich",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2017-10",
+     "status": "stale",
+     "does": "A Python epidemiology analysis package that works on pandas data frames. It computes basic epidemiologic measures, draws plots, and implements causal inference estimators such as IPTW, AIPTW, g-formula, TMLE and generalizability/transportability methods.",
+     "good_at": "Covers a wide range of epidemiology and causal estimators in one package, including g-formula variants, doubly robust AIPTW and TMLE with optional sklearn learners, plus handy measures, forest plots and Table 1 tools. It has tutorials for epidemiologists.",
+     "weak_at": "It is not built for quasi-experimental designs such as synthetic control, matching or causal forests, so grf, MatchIt or CausalImpact fit those better. Its scope is aimed at classic epidemiology workflows rather than general-purpose machine learning.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/pzivich/zEpid",
+      "home": "http://zepid.readthedocs.org"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "StatsPAI",
+     "org": "Bryce Wang",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "active",
+     "does": "StatsPAI is a Python library for causal inference and applied econometrics with one unified API covering regression, IV, high-dimensional fixed effects, difference-in-differences, regression discontinuity, synthetic control, matching and double machine learning. It returns structured result objects, exports tables, and exposes machine-readable function schemas and an MCP server for agents.",
+     "good_at": "It brings many Stata and R-style workflows (reghdfe, csdid, rdrobust, synth, MatchIt-style matching) into a single Python API, with Stata-style standard-error conventions and tools to translate or run Stata commands. Its outputs are built for notebooks and agents, with summaries, tidy tables, plots, and LaTeX/Word export.",
+     "weak_at": "Numerical parity with R and Stata is uneven: only some estimators are checked against them, and many are only API-stable. For a publication-critical number, a focused and longer-established package such as pyfixest, or the original R/Stata implementation, may be the safer choice.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/brycewang-stanford/StatsPAI",
+      "home": "https://brycewang-stanford.github.io/StatsPAI/"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "CausalPFN",
+     "org": "CausalPFN authors",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "A Python library that uses a pretrained transformer with in-context learning to estimate causal effects, giving both conditional (CATE) and average (ATE) treatment effects from observational or experimental data. A new dataset is fit without retraining the model.",
+     "good_at": "Fast inference with no per-dataset training, built-in uncertainty and calibration estimates, and support for uplift modelling such as marketing treatment-effect use cases.",
+     "weak_at": "It assumes the usual causal conditions, such as no unmeasured confounding, and does not cover panel or time-series designs like synthetic control or CausalImpact. As a transformer model it is best run on a GPU, and tools like grf or MatchIt are easier to inspect and interpret.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/vdblm/CausalPFN"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "SyntheticControlMethods",
+     "org": "Oscar Engelbrektson",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-06",
+     "status": "stale",
+     "does": "A Python package that estimates the causal effect of an intervention on panel or time-series data using synthetic controls. It builds a weighted average of untreated control units that mimics the treated unit before the intervention, then treats it as the counterfactual afterward.",
+     "good_at": "Gives a systematic way to choose comparison units when a randomized experiment is unavailable, as in the German reunification example. It plots the observed vs. synthetic outcome, the pointwise effect and the cumulative effect, and uses a convex optimizer (cvxpy) for the weights.",
+     "weak_at": "Valid results depend on strong assumptions: the control units must be unaffected by the intervention and their relationship to the treated unit must stay stable afterward. The search for the covariate-importance matrix is non-convex, so the global optimum is not guaranteed, and the setup centers on a single treated unit.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/OscarEngelbrektson/SyntheticControlMethods"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    },
+    {
+     "name": "linearmodels",
+     "org": "Kevin Sheppard",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "NCSA",
+     "released": "2017-02",
+     "status": "active",
+     "does": "A Python library that extends statsmodels with panel data regression, instrumental variable estimators, system regression and linear factor asset pricing models. It works with NumPy, pandas or xarray data and supports formula-based model specification.",
+     "good_at": "Covers a wide set of econometric estimators in one package: fixed and random effects panels, 2SLS, LIML, GMM and JIVE, and SUR/3SLS. It also includes specification tests such as Hausman and Cragg-Donald, and clustered covariance options.",
+     "weak_at": "It only fits linear models, so it is not suited to flexible nonparametric or machine-learning estimation of heterogeneous treatment effects (grf-style). It also does not cover IV panel models or dynamic panel models, which are listed as not started.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/bashtage/linearmodels",
+      "home": "https://bashtage.github.io/linearmodels/"
+     },
+     "community_links": [],
+     "by": "claude-sonnet-5-5/d06be521"
+    }
+   ]
+  }
+ ]
+}

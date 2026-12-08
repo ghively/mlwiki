@@ -1,0 +1,14 @@
+[
+ {
+  "id": "demo/wordsplit",
+  "name": "wordsplit (a made-up project, written for this demo)",
+  "readme": "wordsplit splits run-together text such as 'thequickfox' into words. Install it with pip install wordsplit. It works offline and supports English only. It needs Python 3.10 or newer. One open issue reports that it is slow on inputs longer than a few thousand characters. It is a command-line tool and a library. It ships with a small English word list, which you can replace with your own list for specialist vocabulary. No network connection is needed after installation. The project welcomes bug reports and pull requests, and releases are tagged in the repository. Licence: MIT.",
+  "generated": {
+   "how_it_works": "It splits run-together text into separate words.",
+   "when_to_use": "It works offline.",
+   "when_not_to_use": "It supports English only. It requires a graphics card.",
+   "people_say": "Many users praise how fast it is."
+  },
+  "comments": "I tried wordsplit on long inputs and it was painfully slow.\nSame here, anything over a few thousand characters takes ages."
+ }
+]

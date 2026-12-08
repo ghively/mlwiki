@@ -1,0 +1,456 @@
+{
+ "chunk": "new-ecosystem-vendor-zoos",
+ "family": "Ecosystems, hubs & catalogs",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Other hardware-vendor edge model zoos",
+   "does": "Each silicon vendor ships a curated collection of pretrained models already converted (and often precompiled) for its own NPU/DSP toolchain, plus the compiler/runtime that turns a stock PyTorch/TFLite/ONNX model into a chip-specific binary.",
+   "uses": [
+    "picking a detector/classifier that is already known to compile and run on a specific camera, router, or microcontroller NPU",
+    "bringing up a new accelerator board without training anything from scratch",
+    "benchmarking a chip's real NPU throughput with a reference model instead of a vendor's marketing number",
+    "running small local LLMs/VLMs/ASR on dedicated edge NPUs (Hailo-10H, RK3588, AX650N) via an Ollama-like server",
+    "cross-compiling the same open architecture (YOLO, MobileNet, Whisper) across several vendors' toolchains for a product line that ships multiple SoCs"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Every edge-NPU vendor now runs the same playbook pioneered by OpenVINO's Open Model Zoo: a public GitHub repo of reference models (mostly YOLO variants, MobileNet/ResNet classifiers, face/pose/segmentation nets, and now small ASR/TTS/LLM demos), paired with a vendor compiler (Hailo Dataflow Compiler, RKNN-Toolkit2, ST Edge AI Core, TI TIDL, NXP eIQ, Qualcomm AI Hub tooling) that is itself usually closed-source or NDA-gated even though the model zoo and runtime wrapper are open. 2025-2026 saw a clear shift toward GenAI on these chips: Rockchip's RKLLM runtime now runs Qwen3.5, Gemma 4, DeepSeek-R1-Distill and several VLMs on RK3588/RK3576; Hailo shipped Hailo-Ollama (an Ollama-compatible server) for the Hailo-10H; AXERA-TECH republishes small LLMs and VLMs compiled for its AX650N/AX8860 line on Hugging Face. Several older zoos were formally deprecated in favor of a browser-based model catalog: Luxonis retired depthai-model-zoo for the HubAI zoo at models.luxonis.com, and ST retired the GitHub stm32ai-modelzoo for the web-based ST Edge AI Model Explorer (edgeai.st.com) built on the same model set as stm32ai-modelzoo-services. Community sentiment is consistent across vendors: the model lists are useful starting points but thin on choice at each resolution/precision, config and compilation is finicky (SDK version pinning, NDA-gated compilers, Python-version landmines), and people mostly consume these zoos indirectly through an app that already did the compiling (Frigate's Hailo/RKNN detectors, Home Assistant add-ons) rather than running the compiler themselves. Arm's own ML-Zoo (Cortex-M/Ethos-U reference models) and Google Coral's pycoral/test_data were both archived in 2025, with Coral's open-source successor CoralNPU (a RISC-V NPU core, not a product yet) signaling Google's exit from dedicated TPU silicon. Windows ML and MediaTek's NeuroPilot both now lean on ONNX Runtime execution providers as the \"open\" path, keeping the actual NPU compiler closed or NDA-only behind it.",
+   "entries": [
+    {
+     "name": "Hailo Model Zoo (hailo_model_zoo)",
+     "org": "Hailo",
+     "kind": "library",
+     "params": "n/a (per-model)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "MIT (repo); Dataflow Compiler is closed/NDA",
+     "released": "2021",
+     "status": "active",
+     "does": "A GitHub repo of public and Hailo-trained vision models (classification, detection, segmentation, pose, OCR, depth, embeddings) with recipes for the full Dataflow Compiler flow: parse, optimize, compile, evaluate for Hailo-8/8L (v2.x branch) and Hailo-10H/15H/15L (master branch).",
+     "good_at": "known-good YOLO/MobileNet/ResNet/CLIP/SigLIP variants that are already verified to compile for a given Hailo chip; retraining recipes for Hailo's own detectors",
+     "weak_at": "the Dataflow Compiler itself is not public (non-customers must contact Hailo); pre-compiled HEFs only ship at fixed resolutions (e.g. YOLOv11s only at 640x640), so anything else needs a local recompile",
+     "people_say": "Frigate/Home Assistant users on the Hailo community forum say you can swap in any zoo model by changing the name in the config as long as it exists in the GitHub repo, and that Frigate defaults to YOLOv6n on both Hailo-8 and Hailo-8L; one Pi5+Hailo-8L user reported successfully swapping to yolov8s from the zoo for better accuracy at the cost of speed.",
+     "links": {
+      "repo": "https://github.com/hailo-ai/hailo_model_zoo"
+     },
+     "community_links": [
+      "https://community.hailo.ai/t/hailo-official-integration-with-frigate/13679",
+      "https://community.hailo.ai/t/yolov11-models-compiled-at-320x320-resolution/19163",
+      "https://github.com/blakeblackshear/frigate/discussions/21137"
+     ]
+    },
+    {
+     "name": "Hailo-Ollama / Hailo Model Zoo GenAI",
+     "org": "Hailo",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "An Ollama-compatible C++ server built on HailoRT that serves small LLMs and VLMs on a Hailo-10H module, with an OpenAI-compatible /v1/chat/completions endpoint and tool-calling support; models are listed separately and pulled like Ollama models.",
+     "good_at": "drop-in local chat API on a dedicated Hailo-10H NPU instead of a GPU; can share the device with other HailoRT apps (e.g. Whisper) via a vdevice group ID",
+     "weak_at": "stateless API (clients must resend full message/tool history each call); requires the Hailo-10H specifically, not usable on Hailo-8/8L",
+     "people_say": "A pull request fixed failures (HAILO_INTERNAL_FAILURE from HailoRT) when prompts were serialized, by replacing manual JSON string building with nlohmann/json.",
+     "links": {
+      "repo": "https://github.com/hailo-ai/hailo_model_zoo_genai"
+     },
+     "community_links": [
+      "https://github.com/hailo-ai/hailo_model_zoo_genai/pull/12"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Raspberry Pi AI HAT+ / AI HAT+ 2 (Hailo-8L / 8 / 10H)",
+     "org": "Raspberry Pi / Hailo",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "MIT (hailo-rpi5-examples / hailo-apps)",
+     "released": "2024",
+     "status": "active",
+     "does": "An add-on NPU board for Raspberry Pi 5 (13 or 26 TOPS Hailo-8L/8, newer 10H variant) with example pipelines (detection, pose, segmentation, depth) built on the Hailo Model Zoo and HailoRT.",
+     "good_at": "cheap, well-documented local object detection for a Pi5 camera rig; first-class Frigate 0.16+ integration",
+     "weak_at": "the older hailo-rpi5-examples repo is now marked outdated in favor of hailo-apps; still needs the closed Dataflow Compiler for anything beyond the shipped examples",
+     "people_say": "Jeff Geerling's and multiple Frigate/Home Assistant forum writeups treat the AI HAT+Frigate combo as the default cheap local-NVR AI setup for Pi5; HA forum threads discuss sharing one Hailo device across Frigate and other add-ons.",
+     "links": {
+      "repo": "https://github.com/hailo-ai/hailo-rpi5-examples"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/hailo8l-hat-pi5-integration-frigate-home-assistant-os/966185",
+      "https://www.jeffgeerling.com/blog/2026/frigate-with-hailo-for-object-detection-on-a-raspberry-pi/"
+     ]
+    },
+    {
+     "name": "RKNN Model Zoo (rknn_model_zoo)",
+     "org": "Rockchip (airockchip)",
+     "kind": "library",
+     "params": "n/a (per-model)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "active",
+     "does": "Deployment examples for vision, speech and translation models (YOLO v5-v8/v10/v11/26, ResNet/MobileNet, RetinaFace, PP-OCR, CLIP, Whisper, YAMNet) exported to RKNN format for Rockchip NPUs, with Python and C runtime APIs.",
+     "good_at": "wide chip coverage (RK3562/66/68/76/88, RV1103/1106, older RK3399Pro/RK1808/RV1109/1126) with per-chip FPS numbers; active YOLO26/YOLO-World support on RK3588",
+     "weak_at": "older RV1103/1106 and legacy RKNPU1 chips only get a small subset of models; toolchain requires pinned gcc-linaro/Android NDK versions or demo builds fail",
+     "people_say": "Users report output problems with the YOLO examples, including fragmented segmentation masks on RK3588, wrong pose post-processing and a C++ model that fails to load, plus garbled PP-OCRv5 results. One request asks for RF-DETR support, citing its Apache 2.0 licence against Ultralytics' AGPL.",
+     "links": {
+      "repo": "https://github.com/airockchip/rknn_model_zoo"
+     },
+     "community_links": [
+      "https://github.com/airockchip/rknn_model_zoo/issues/303",
+      "https://github.com/airockchip/rknn_model_zoo/issues/302",
+      "https://github.com/airockchip/rknn_model_zoo/issues/193",
+      "https://github.com/airockchip/rknn_model_zoo/issues/366",
+      "https://github.com/airockchip/rknn_model_zoo/issues/333",
+      "https://github.com/airockchip/rknn_model_zoo/issues/199"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RKLLM (rknn-llm toolkit and runtime)",
+     "org": "Rockchip (airockchip)",
+     "kind": "library",
+     "params": "0.5B-8B class",
+     "footprint_gb": 4,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "unknown (LICENSE file present, type not stated on repo page)",
+     "released": "2023",
+     "status": "active",
+     "does": "A PC-side toolkit (RKLLM-Toolkit) that converts and quantizes LLMs/VLMs, plus a C/C++ runtime that runs them on RK3588/RK3576/RK3562/RV1126B NPUs; supports Qwen2/2.5/3/3.5, Llama, Phi, Gemma2/3/3n/4 (including audio input), MiniCPM3/4, DeepSeek-R1-Distill and VLMs like Qwen2.5/3-VL, InternVL2/3, MiniCPM-V and SmolVLM.",
+     "good_at": "running real chat-capable LLMs and small VLMs entirely on an RK3588 NPU instead of the CPU; broad and fast-growing model coverage (LFM2.5-VL and Spark-X2.5 added in the latest release)",
+     "weak_at": "w8a8-only quantization for most demo builds; Python 3.12 and RWKV conversion need special flags/requirements files; NPU-side bugs (use-after-free on multi-instance init, EOS token parsing) show up in recent release notes",
+     "people_say": "One RK3588 user with 8 GB of RAM reports an error when running Qwen2.5-VL-3B with the Qwen2-VL-2B demo program.",
+     "links": {
+      "repo": "https://github.com/airockchip/rknn-llm"
+     },
+     "community_links": [
+      "https://github.com/airockchip/rknn-llm/issues/304"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ST Edge AI Model Explorer (successor to STM32 AI Model Zoo)",
+     "org": "STMicroelectronics",
+     "kind": "library",
+     "params": "n/a (per-model)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "mcu",
+      "npu",
+      "cpu"
+     ],
+     "licence": "mixed (per-model; repo services under stm32ai-modelzoo-services licence)",
+     "released": "2026",
+     "status": "active",
+     "does": "A web catalog (edgeai.st.com/model-explorer) of pretrained models for STM32 microcontrollers and the STM32N6's Neural-ART NPU, replacing the GitHub-only STM32 AI Model Zoo; covers image classification, object detection, pose/hand/face, segmentation, audio event detection, time-series classification/regression, speech enhancement, re-identification, gaze estimation and neural style transfer.",
+     "good_at": "a single browsable place to find a model that is known to fit an STM32F4/F7/H7/L4/U5/MP1/N6 target, with YAML-driven training/quantization/benchmark workflows in the companion stm32ai-modelzoo-services repo",
+     "weak_at": "the GitHub STM32 AI Model Zoo repo itself is deprecated/thin (model list moved off-repo), so the browsable catalog is now the only up-to-date source; STM32N6-specific guidance (e.g. YAMNet-1024 recommended for audio event detection) is scattered across ST community forum posts rather than the docs",
+     "people_say": "ST community forum threads (e.g. on running model-zoo models on STM32N6, and on which model to use for audio event detection) show developers actively cross-referencing the zoo against the STM32N6-AI dev board rather than finding complete guidance in one place.",
+     "links": {
+      "home": "https://edgeai.st.com/model-explorer/models",
+      "repo": "https://github.com/STMicroelectronics/stm32ai-modelzoo-services"
+     },
+     "community_links": [
+      "https://community.st.com/stm32-mcus-60/how-to-run-ai-models-from-model-zoo-on-stm32n6-153170",
+      "https://community.st.com/edge-ai-134/recommended-platforms-for-audio-event-detection-model-zoo-156321"
+     ]
+    },
+    {
+     "name": "TI edgeai-tensorlab (edgeai-modelzoo, TIDL)",
+     "org": "Texas Instruments",
+     "kind": "library",
+     "params": "n/a (per-model)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "npu",
+      "cpu"
+     ],
+     "licence": "unknown (LICENSE file present, type not confirmed)",
+     "released": "2020",
+     "status": "active",
+     "does": "An umbrella repo bundling TI's edge-AI model training, quantization, compilation and benchmarking stack: edgeai-modelzoo (example pretrained models), edgeai-tidl-tools / edgeai-tidlrunner (TIDL compiler/benchmark), edgeai-modelmaker (bring-your-own-data CLI training) and edgeai-modeloptimization, built on mmdetection/mmpose/torchvision training repos, for TI's AM6x/TDA4-class MPUs.",
+     "good_at": "an end-to-end path from training to a TIDL-compiled binary without leaving TI's tooling; actively released (r11.2, March 2026) alongside matching edgeai-tidl-tools versions",
+     "weak_at": "documentation is spread across many sub-repos rather than one place; edgeai-yolox is already deprecated in favor of mmdetection/mmpose, and edgeai-benchmark is being phased out for edgeai-tidlrunner, so tooling churns under users",
+     "people_say": "Users report several breakages, including the modelmaker artifact step failing, the benchmark tutorial notebook not producing compiled artifacts, and an ImportError in run_detection_export.sh. One issue describes using edgeai-modeloptimization model surgery to make faster lite versions of mmyolo models.",
+     "links": {
+      "repo": "https://github.com/TexasInstruments/edgeai-tensorlab"
+     },
+     "community_links": [
+      "https://github.com/TexasInstruments/edgeai-tensorlab/issues/10",
+      "https://github.com/TexasInstruments/edgeai-tensorlab/issues/3",
+      "https://github.com/TexasInstruments/edgeai-tensorlab/issues/16",
+      "https://github.com/TexasInstruments/edgeai-tensorlab/issues/7",
+      "https://github.com/TexasInstruments/edgeai-tensorlab/issues/20",
+      "https://github.com/TexasInstruments/edgeai-tensorlab/issues/14"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Renesas RZ/V DRP-AI TVM (RUHMI)",
+     "org": "Renesas / EdgeCortix",
+     "kind": "library",
+     "params": "n/a (per-model)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "npu",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "maintained",
+     "does": "A TVM-backend compiler stack (RUHMI, built on EdgeCortix MERA 2.0) that extends Renesas's DRP-AI Translator so CPU and the DRP-AI accelerator can jointly run inference on RZ/V2H, V2L, V2M, V2MA and V2N MPUs; ships a tested model list, a ResNet18 tutorial, and a pruning/QAT path via the DRP-AI Extension Package.",
+     "good_at": "open (Apache-2.0) compiler stack rather than a closed vendor tool, with EdgeCortix's TVM lineage giving reasonably broad model-architecture support",
+     "weak_at": "small community (dozens of stars/forks vs. thousands for Hailo/RKNN zoos); the tested-model list lives in a separate doc file rather than being prominent in the README",
+     "people_say": "Users report compile failures with compile_pytorch_model.py and difficulty deploying LLMs, since the DRP-AI Translator lacks some operators. One reports very slow YOLOv12 inference on RZ/V2H because its dynamic attention MatMul is unsupported, and others ask for a Python runtime.",
+     "links": {
+      "repo": "https://github.com/renesas-rz/rzv_drp-ai_tvm"
+     },
+     "community_links": [
+      "https://github.com/renesas-rz/rzv_drp-ai_tvm/issues/22",
+      "https://github.com/renesas-rz/rzv_drp-ai_tvm/issues/38",
+      "https://github.com/renesas-rz/rzv_drp-ai_tvm/issues/72",
+      "https://github.com/renesas-rz/rzv_drp-ai_tvm/issues/29",
+      "https://github.com/renesas-rz/rzv_drp-ai_tvm/issues/7",
+      "https://github.com/renesas-rz/rzv_drp-ai_tvm/issues/56"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NXP eIQ Model Zoo + GenAI Flow",
+     "org": "NXP",
+     "kind": "library",
+     "params": "varies; GenAI Flow LLMs are small (<4B)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "npu",
+      "cpu"
+     ],
+     "licence": "mixed (some models MIT, e.g. yolov4-tiny-imx on Hugging Face); GenAI Flow models are encrypted/NXP-distributed",
+     "released": "2021",
+     "status": "maintained",
+     "does": "A domain/task/model-organized zoo (github.com/NXP/eiq-model-zoo) of classification, face-recognition and detection models for i.MX NPUs (Ethos-U65 on i.MX93, Neutron on i.MX95/943), plus GenAI Flow, a packaged pipeline that runs small LLM/speech/TTS models on the i.MX95's Neutron NPU with int8/int4 quantization.",
+     "good_at": "pointing at a model already matched to a specific i.MX NPU delegate; GenAI Flow gives a turnkey local voice-assistant pipeline on i.MX95 without hand-building a quantization flow",
+     "weak_at": "NXP community forum users call the zoo's navigation unclear and some reference models old; GenAI Flow's bundled models are encrypted (not inspectable/portable), and a documented bug produces garbled LLM output on i.MX95 with the Neutron NPU pending a BSP fix",
+     "people_say": "An NXP community member reported the eIQ Model Zoo \"wasn't very clear\" to navigate and that some reference models were old; a separate GenAI-Flow thread reports garbled LLM output on i.MX95/Neutron while waiting on a firmware/BSP patch.",
+     "links": {
+      "repo": "https://github.com/NXP/eiq-model-zoo"
+     },
+     "community_links": [
+      "https://community.nxp.com/t5/Generative-AI-LLMs/Output-error-running-eiq-genai-flow-with-Neutron/m-p/2177539"
+     ]
+    },
+    {
+     "name": "Luxonis Model Zoo (HubAI)",
+     "org": "Luxonis",
+     "kind": "library",
+     "params": "n/a (per-model)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "mixed (replaces MIT-licensed depthai-model-zoo)",
+     "released": "2024",
+     "status": "active",
+     "does": "A web catalog (models.luxonis.com, 50+ models and growing) of pretrained models for Luxonis OAK cameras running DepthAI V3, spanning object detection, OCR, instance/semantic segmentation, keypoint and feature detection, classification, regression, line detection, low-light enhancement, denoising, embeddings and depth estimation (e.g. YOLOv6 Nano, YOLOv8 Nano Pose, MediaPipe Hand Landmarker, Depth Anything V2, RF-DETR Nano).",
+     "good_at": "wide and current task coverage for OAK/RVC-based cameras with a browsable, filterable catalog instead of a flat GitHub README",
+     "weak_at": "formally replaced the older depthai-model-zoo (now deprecated with a redirect notice), so older blobconverter-based tutorials/code pointing at the legacy repo are stale",
+     "people_say": "Contributors submit custom-trained models to the zoo, such as a yolov7-tiny variant that detects orange traffic cones and an overhead object detector. Listings are sometimes updated after Luxonis fixes bugs in its tools.",
+     "links": {
+      "home": "https://models.luxonis.com",
+      "repo": "https://github.com/luxonis/depthai-model-zoo"
+     },
+     "community_links": [
+      "https://github.com/luxonis/depthai-model-zoo/issues/26",
+      "https://github.com/luxonis/depthai-model-zoo/pull/31",
+      "https://github.com/luxonis/depthai-model-zoo/pull/1",
+      "https://github.com/luxonis/depthai-model-zoo/pull/32"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "depthai-model-zoo (legacy)",
+     "org": "Luxonis",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "superseded",
+     "does": "The original GitHub-based model zoo for DepthAI/OAK cameras, consumed via the blobconverter Python API (blobconverter.from_zoo(...)); formally deprecated in favor of the Luxonis Model Zoo (HubAI) at models.luxonis.com.",
+     "good_at": "still works for existing blobconverter-based pipelines on DepthAI V2",
+     "weak_at": "explicitly marked deprecated on the repo itself; not where new models are added",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/luxonis/depthai-model-zoo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Google Coral Edge TPU models (test_data) + pycoral",
+     "org": "Google Coral",
+     "kind": "library",
+     "params": "n/a (per-model, mostly MobileNet/EfficientNet/SSD class)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "A fixed set of pre-quantized classification/detection TFLite models and the pycoral Python runtime for the Coral Edge TPU USB/M.2/dev-board accelerators.",
+     "good_at": "still the baseline detector Frigate's built-in Coral support and many existing Home Assistant/NVR setups use, since Coral hardware is already widely deployed",
+     "weak_at": "both pycoral and google-coral/test_data were archived (read-only) by Google in mid-2025, the libraries must be installed from apt rather than pip, and there is no path to new models or newer Python versions; Google's open-source successor CoralNPU is a RISC-V IP core with no shipping consumer hardware yet",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/google-coral/pycoral"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CoralNPU",
+     "org": "Google Research",
+     "kind": "library",
+     "params": "n/a (IP core, not a model set)",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "An open-source RISC-V-based (rv32imf_zve32x) ML accelerator core from Google Research aimed at ultra-low-power wearables (hearables, AR glasses, smartwatches); it is silicon IP and a Verilator/Cocotb/UVM simulation and Bazel build stack, not a shipping chip or a model zoo yet.",
+     "good_at": "signals where Google's edge-NPU effort is heading post-Coral: an open core others can integrate, rather than another closed Coral-branded accelerator",
+     "weak_at": "pre-silicon; no consumer hardware, no model zoo, and no drop-in replacement yet for the archived Coral TPU boards",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/google-coral/coralnpu"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AXERA-TECH model zoo (AXERA-TECH on Hugging Face)",
+     "org": "AXERA-TECH",
+     "kind": "library",
+     "params": "0.5B-7B class LLM/VLM + vision/audio models",
+     "footprint_gb": 2,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "mixed (per-model, mostly permissive upstream licences)",
+     "released": "2023",
+     "status": "active",
+     "does": "318+ models republished and compiled for AXERA's Pulsar2/PPQ-XS toolchains targeting AX650N/AX8860, AX630C/AX620Q, AX615 and AX637/AX520/AX513 NPUs, spanning small LLMs (Qwen2.5/3/3.5, MiniCPM, DeepSeek-R1-Distill, SmolLM), VLMs (Qwen2.5/3-VL, InternVL3.5, FastVLM, Janus-Pro), vision (YOLO, Depth-Anything-V2, Real-ESRGAN, LivePortrait) and audio (Whisper, SenseVoice, CosyVoice2, Kokoro).",
+     "good_at": "one of the most actively updated vendor zoos for running real chat-capable LLMs/VLMs on sub-$50 NPU boards; wide breadth across modalities",
+     "weak_at": "chip-to-model mapping is not documented on the org page itself; naming (AX8860 etc.) tracks very recent silicon that has little independent community documentation yet",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/AXERA-TECH"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Windows ML (execution-provider catalog)",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a (runtime, not a model set)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "npu"
+     ],
+     "licence": "proprietary (Windows component); ONNX Runtime core is MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "A Windows-maintained copy of ONNX Runtime that runs ONNX models locally and dynamically downloads vendor execution providers (AMD GPU, NVIDIA NvTensorRtRtx, Intel OpenVINO, Qualcomm QNN, AMD VitisAI, experimental WebGPU) so apps don't have to bundle IHV SDKs; feeds Microsoft's Foundry Local model catalog.",
+     "good_at": "letting one ONNX model/app target NPU, GPU or CPU across different Windows PCs without separate builds per vendor SDK; EPs stay centrally updated by Windows rather than the app",
+     "weak_at": "NPU and vendor-specific GPU EPs require Windows 11 24H2+ and matching drivers; it is a runtime/EP-management layer, not itself a source of models (models come from Foundry Local, Hugging Face, etc.); each EP carries its own separate licence to accept",
+     "people_say": "",
+     "links": {
+      "home": "https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MediaTek Genio IoT AI Hub Model Zoo (NeuroPilot)",
+     "org": "MediaTek",
+     "kind": "library",
+     "params": "n/a (per-model; GenAI models not independently listed)",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu",
+      "cpu"
+     ],
+     "licence": "not open (reference/benchmark resource; NeuroPilot SDK is NDA-gated)",
+     "released": "2023",
+     "status": "active",
+     "does": "A reference model collection for benchmarking CPU/GPU/NPU performance on MediaTek Genio SoCs (360/420/520/700/720/1200/350 and GenioPro 5100), covering TFLite analytical-AI models (MobileNet/SSD/YOLOv5s pre-converted and Neuron-compiled) and pointers to generative-AI capability data; also documents an ONNX Runtime path that avoids the proprietary NeuroPilot toolchain.",
+     "good_at": "comparing TFLite-delegate vs. ONNX Runtime performance on a given Genio chip without first obtaining the NeuroPilot SDK",
+     "weak_at": "explicitly a benchmarking/capability resource, not a production model source (\"model accuracy is not addressed\"); the Neuron SDK/NP Converter needed for real NPU acceleration is NDA-gated, and GenAI model deployment requires a MediaTek NDA entirely",
+     "people_say": "",
+     "links": {
+      "home": "https://genio.mediatek.com/doc/iot-aihub/ai_hub/model_zoo/overview.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Arm ML-Zoo",
+     "org": "Arm",
+     "kind": "library",
+     "params": "n/a (per-model, mostly <1M-10M params)",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "mcu",
+      "npu",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "superseded",
+     "does": "A reference set of TFLite models (keyword spotting, visual wake words, anomaly detection, noise suppression, MobileNetV2, SSD MobileNet, tiny Wav2Letter ASR, SESR super-resolution) optimized and benchmarked for Cortex-A/M, Mali GPU and Ethos-U.",
+     "good_at": "long-standing, well-documented reference numbers for tiny MCU/Ethos-U inference loads (the baseline many TinyML papers compare against)",
+     "weak_at": "the repo was archived by Arm in mid-2025 (read-only, no more updates); several FP32 variants explicitly don't run on Ethos-U, and object detectors don't run on Cortex-M at all",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/ARM-software/ml-zoo"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/hailo-ai",
+    "github.com/airockchip",
+    "models.luxonis.com",
+    "github.com/NXP/eiq-model-zoo",
+    "edgeai.st.com",
+    "github.com/TexasInstruments/edgeai-tensorlab",
+    "github.com/renesas-rz",
+    "huggingface.co/AXERA-TECH",
+    "github.com/google-coral/coralnpu",
+    "r/homeassistant",
+    "r/frigate_nvr (via Frigate GitHub discussions)",
+    "community.hailo.ai"
+   ],
+   "gap": "No vendor zoo in this set publishes genuinely open-weight LLMs/VLMs trained or fine-tuned for their own NPU from scratch; every GenAI entry (Hailo-Ollama, RKLLM, AXERA, NXP GenAI Flow) is a recompiled/quantized port of an existing open model (Qwen, Gemma, Llama, MiniCPM), and the compiler/toolchain that actually targets the NPU is closed or NDA-gated in nearly every case (Hailo Dataflow Compiler, MediaTek NeuroPilot Neuron SDK, NXP GenAI Flow's encrypted models, TI's unconfirmed-licence TIDL stack). The fully open exception is Renesas's Apache-2.0 TVM-based RUHMI stack, but it has by far the smallest community of the group. There is also no single cross-vendor index of these zoos (unlike Hugging Face for general models); someone has to know a specific vendor's GitHub org to find its zoo at all."
+  }
+ ],
+ "new_categories": []
+}

@@ -1,0 +1,3366 @@
+{
+ "chunk": "security-ops-1",
+ "family": "Security & ops",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Log template mining",
+   "does": "Groups millions of raw log lines into a few hundred or thousand message templates (the constant text with the variable bits masked) so new kinds of message stand out.",
+   "uses": [
+    "Daily 'never seen before' log digests",
+    "Cutting log volume before indexing or before sending logs to an LLM",
+    "Turning free-text logs into structured events for anomaly detection",
+    "Finding the noisiest message types in a service"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The workhorse is still Drain, a no-model fixed-depth prefix tree from 2017, and its maintained streaming port Drain3; Grafana Loki now ships a Drain-based pattern ingester so the idea is built into a mainstream log store. The LogPAI group's Loghub and Loghub-2.0 datasets are the common yardstick, and the logparser toolkit bundles about eighteen older and newer parsers for research and benchmarking, with its own README saying it is far from ready for production. Since 2023 a wave of LLM-assisted parsers (LILAC, LibreLog, DivLog, LogPPT) has appeared; they call an LLM only for templates the cache has not seen, so they are cheap per line but still need an 8B-class model or an API for the first pass. Open problems are over-merging when numbers and IDs are masked badly, templates drifting as software changes, and the fact that the LLM parsers are research code with no licence file. For a home or small-fleet setup nothing beats Drain3 for effort versus result.",
+   "entries": [
+    {
+     "name": "Drain3",
+     "org": "IBM (now in the LogPAI org)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (LICENSE.txt, IBM copyright; GitHub reports NOASSERTION)",
+     "released": "2020-02",
+     "status": "maintained",
+     "does": "A streaming log template miner based on the Drain algorithm: feed it one line at a time and it learns templates on the fly, with persistence to file, Kafka or Redis and built-in masking of IPs, hex and numbers.",
+     "good_at": "Online use on a live stream, tiny memory, no training data, no GPU, easy to embed in a Python pipeline.",
+     "weak_at": "Quality depends on your masking rules; overlapping masks and spaces inside mask values hurt similarity matching; templates can end up all-wildcard when numeric tokens dominate.",
+     "people_say": "A user parsing about 25 million lines found some templates that were all wildcards with no extractable parameters; a maintainer explained the similarity calculation counts already-masked tokens, pointed to a Jaccard variant as a workaround, and the user later found his own overlapping regexes were part of the cause. Other threads ask about the full_search_strategy option and why earlier-trained messages do not always match afterwards.",
+     "links": {
+      "repo": "https://github.com/logpai/Drain3"
+     },
+     "community_links": [
+      "https://github.com/logpai/Drain3/issues/80",
+      "https://github.com/logpai/Drain3/issues/68",
+      "https://github.com/logpai/Drain3/issues/48"
+     ]
+    },
+    {
+     "name": "Drain (original, in logparser)",
+     "org": "LogPAI / CUHK (Pinjia He et al.)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "No clear licence detected by GitHub (research code)",
+     "released": "2017",
+     "status": "maintained",
+     "does": "The 2017 fixed-depth parse tree algorithm that nearly every later template miner copies; the reference implementation lives in the logparser toolkit.",
+     "good_at": "Fast and simple, the common baseline every newer parser is compared against.",
+     "weak_at": "Batch-oriented reference code; the toolkit README says it is far from ready for production use.",
+     "people_say": "Issues on the logparser repo are mostly people unable to reproduce the published benchmark numbers or running times, and questions about how the tree depth works; the Python 3 port to logparser3 only landed recently.",
+     "links": {
+      "repo": "https://github.com/logpai/logparser"
+     },
+     "community_links": [
+      "https://github.com/logpai/logparser/issues/10",
+      "https://github.com/logpai/logparser/issues/46",
+      "https://github.com/logpai/logparser/issues/43"
+     ]
+    },
+    {
+     "name": "logparser toolkit (AEL, IPLoM, LenMa, Spell, LogMine, Logram, Brain and more)",
+     "org": "LogPAI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "No clear licence detected by GitHub (research code)",
+     "released": "2015",
+     "status": "maintained",
+     "does": "A research toolkit and benchmark harness bundling about eighteen log parsers from SLCT (2003) through Drain, Logram, NuLog, Brain and the LLM-based DivLog, installable as logparser3 from PyPI.",
+     "good_at": "Comparing several parsing approaches on the same logs; a quick way to try an older algorithm such as Spell or IPLoM.",
+     "weak_at": "Not meant for production; each parser is a script run against the loghub_2k sample datasets rather than a service.",
+     "people_say": "Maintainers describe it as research and benchmarking code; users report install and escape-character errors on newer Python versions and difficulty reproducing the published results.",
+     "links": {
+      "repo": "https://github.com/logpai/logparser"
+     },
+     "community_links": [
+      "https://github.com/logpai/logparser/issues/50",
+      "https://github.com/logpai/logparser/issues/84"
+     ]
+    },
+    {
+     "name": "Loki pattern ingester",
+     "org": "Grafana Labs",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 (part of Loki)",
+     "released": "2024",
+     "status": "active",
+     "does": "A component inside Grafana Loki (the pkg/pattern code includes a drain package) that clusters log lines into patterns as they arrive; enable it with pattern_ingester.enabled and query GET /loki/api/v1/patterns to get each pattern with counts over time.",
+     "good_at": "Zero extra tooling if you already run Loki; gives pattern counts you can alert on or chart.",
+     "weak_at": "Only works on logs inside Loki and is not a standalone library; the licence is AGPL so embedding it in other software has strings attached.",
+     "people_say": "Users trying it hit setup problems: in Simple Scalable (Helm) mode enabling the pattern ingester produced thousands of 'empty ring' errors a minute and a dead patterns tab in Explore Logs until a newer Helm chart was used, and on Loki 3.2 another user got a flood of 'unknown log level' messages from syslog streams.",
+     "links": {
+      "repo": "https://github.com/grafana/loki",
+      "home": "https://grafana.com/docs/loki/latest/reference/loki-http-api/"
+     },
+     "community_links": [
+      "https://github.com/grafana/loki/issues/13048",
+      "https://github.com/grafana/loki/issues/14213"
+     ]
+    },
+    {
+     "name": "CLP (Compressed Log Processor)",
+     "org": "YScope",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-05",
+     "status": "active",
+     "does": "A log management tool that compresses unstructured and JSON logs and lets you search them without decompressing; its compression separates repeating message structure from variable values, which is the template-mining idea applied to storage.",
+     "good_at": "Keeping very large log archives small while still searchable; has logging-library integrations and web interfaces for searching and viewing.",
+     "weak_at": "It is a storage and search system, not a drop-in template miner you call from a script; setup needs a database and several services.",
+     "people_say": "The most-discussed issues are setup problems: a compression failure on an invalid input path, database credential errors and a general 'CLP setup issue' thread; no complaints about the idea itself.",
+     "links": {
+      "repo": "https://github.com/y-scope/clp"
+     },
+     "community_links": [
+      "https://github.com/y-scope/clp/issues/736",
+      "https://github.com/y-scope/clp/issues/191"
+     ]
+    },
+    {
+     "name": "LILAC",
+     "org": "LogPAI (CUHK)",
+     "kind": "neural-model",
+     "params": "n/a (calls an external LLM)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "No licence detected by GitHub",
+     "released": "2023-10",
+     "status": "stale",
+     "does": "An LLM log parser with in-context examples and an adaptive parsing cache so the model is only called for templates the cache has not seen.",
+     "good_at": "Handles messy formats where Drain over-merges; the cache keeps repeat cost low.",
+     "weak_at": "The replication package expects an OpenAI-style address and key in a text file; last pushed early 2024 and no licence, so a local-LLM setup is your own work.",
+     "people_say": "No community thread read; it is cited as the first practical LLM parser and is the main comparison point for LibreLog.",
+     "links": {
+      "repo": "https://github.com/logpai/LILAC",
+      "paper": "https://arxiv.org/abs/2310.01796"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LibreLog",
+     "org": "academic (zeyang919)",
+     "kind": "neural-model",
+     "params": "8B (Llama 3 8B)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "No licence detected by GitHub (the Llama 3 model has its own licence)",
+     "released": "2024-08",
+     "status": "maintained",
+     "does": "An unsupervised log parser that groups lines first and then uses an open-source LLM (Llama 3 8B) with retrieval of similar examples to write templates, so private logs never leave your machine.",
+     "good_at": "LLM-quality templates without sending logs to a cloud API; keeps the cost down by calling the LLM per group, not per line.",
+     "weak_at": "Research code (ICSE 2025 paper) that needs an 8B model; footprint here is my estimate for a 4-bit build.",
+     "people_say": "One user hit a KeyError in the benchmark settings when running the parsing script, because the 'depth' field was missing. Another asked for the FGA and FTA metrics, which were not reported for the tool.",
+     "links": {
+      "repo": "https://github.com/zeyang919/LibreLog",
+      "paper": "https://arxiv.org/abs/2408.01585"
+     },
+     "community_links": [
+      "https://github.com/zeyang919/LibreLog/issues/4",
+      "https://github.com/zeyang919/LibreLog/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LogPPT",
+     "org": "LogIntelligence",
+     "kind": "neural-model",
+     "params": "125M (RoBERTa-base)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Prompt-tunes a small pre-trained RoBERTa with a handful of labelled logs so it can mark which tokens are variables, plus an online cache so repeated lines are parsed instantly.",
+     "good_at": "Needs only a few dozen labelled examples and a small encoder model, so it runs without any LLM.",
+     "weak_at": "You must hand-label the few-shot samples and fine-tune per system.",
+     "people_say": "Users find the workflow unclear: it was not obvious whether the tool runs on raw logs or how to run it on the example log. Setup steps failed with a missing test.json file and a sample-size error on the Hadoop log.",
+     "links": {
+      "repo": "https://github.com/LogIntelligence/LogPPT"
+     },
+     "community_links": [
+      "https://github.com/LogIntelligence/LogPPT/issues/1",
+      "https://github.com/LogIntelligence/LogPPT/issues/13",
+      "https://github.com/LogIntelligence/LogPPT/issues/4",
+      "https://github.com/LogIntelligence/LogPPT/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Drain ports (Go, Java, Rust)",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT or MPL-2.0 depending on the port",
+     "released": "2022",
+     "status": "active",
+     "does": "Re-implementations of the Drain algorithm in other languages, such as bric3/drain-java (MPL-2.0), faceair/drain (Go, MIT) and Rust ports of Drain3, for embedding in non-Python log pipelines.",
+     "good_at": "Dropping template mining into a Go, JVM or Rust service without Python.",
+     "weak_at": "Small hobby projects with a handful of stars each; feature parity with Drain3 (persistence, masking) varies.",
+     "people_say": "No threads read; they are small single-maintainer projects.",
+     "links": {
+      "repo": "https://github.com/bric3/drain-java"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Grok patterns and dissect (Logstash, vjeantet/grok)",
+     "org": "Elastic / community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (vjeantet/grok); Logstash is dual-licensed",
+     "released": "2010",
+     "status": "active",
+     "does": "Hand-written regex-style patterns that turn known log formats (sshd, postfix, apache) into structured fields; the rule-based opposite of learning templates.",
+     "good_at": "Exact, predictable parsing of formats you control; huge libraries of ready-made patterns exist.",
+     "weak_at": "Needs one pattern per message type and breaks when the software changes wording; cannot discover unknown message types.",
+     "people_say": "General practice rather than a single project; I did not read one specific thread.",
+     "links": {
+      "repo": "https://github.com/vjeantet/grok"
+     },
+     "community_links": []
+    },
+    {
+     "name": "logpare",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A small new library that uses the Drain algorithm to compress logs semantically so they take far fewer tokens when pasted into an LLM context window.",
+     "good_at": "Shrinking noisy logs before an LLM looks at them, which is a fast-growing use of template mining.",
+     "weak_at": "Very new, a handful of stars, no track record.",
+     "people_say": "No community discussion found; it shows that 'Drain before the LLM' is becoming a pattern, as in the hobby repos that pair Drain with isolation forests.",
+     "links": {
+      "repo": "https://github.com/logpare/logpare"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Loghub and Loghub-2.0 (datasets)",
+     "org": "LogPAI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Freely available for research or academic use (see repo; not an open licence)",
+     "released": "2016",
+     "status": "active",
+     "does": "The standard collection of real system logs (HDFS, BGL, Hadoop, Spark, OpenStack and more) with annotated templates; Loghub-2.0 adds large annotated sets for parser evaluation.",
+     "good_at": "Testing or training any parser or anomaly detector on realistic public logs; the repo was still updated this week.",
+     "weak_at": "Mostly older systems and research-only terms; logs are not sanitised.",
+     "people_say": "The repo says more than 450 organisations from industry and academia have downloaded it; it is the common ground of nearly every paper in this category.",
+     "links": {
+      "repo": "https://github.com/logpai/loghub"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/logpai (Drain3, logparser, loghub, LILAC)",
+    "grafana/loki releases (pattern ingester)",
+    "y-scope/clp",
+    "arXiv cs.SE log parsing papers (ICSE, FSE, ISSTA)",
+    "r/devops and r/selfhosted for Loki and Graylog setups"
+   ],
+   "gap": "No small open model that parses unseen log formats well without either hand tuning (Drain masks) or an 8B-class LLM; the LLM parsers are research code without licences, and Loghub covers mostly older systems."
+  },
+  {
+   "name": "Log anomaly detection",
+   "does": "Flags unusual log activity: a message type never seen before, a sequence of events in the wrong order, or a burst of messages that does not match the usual rhythm.",
+   "uses": [
+    "Ops alerting without hand-written rules",
+    "Spotting failures in HDFS/Hadoop-style distributed systems",
+    "Intrusion hints in auth and system logs",
+    "Daily 'what changed' reports from a homelab or small fleet"
+   ],
+   "maturity": "unsolved",
+   "state_of_play": "The academic side is crowded: DeepLog (LSTM next-event prediction), LogBERT, NeuralLog, LogFormer and, since 2024, LLM hybrids such as LogLLM and RAG-based LogRAG, nearly all evaluated on the same Loghub datasets. What practitioners actually run is far simpler: Drain templates plus count or novelty statistics, or an isolation forest over windowed template counts. The research repos are hard to use on your own logs, and the issue trackers for LogBERT and LogLLM are full of people who could not reproduce the published numbers. There is no small, maintained, drop-in model you can point at a new system; OpenSearch's anomaly-detection plugin (random cut forest on aggregated log metrics) is the closest packaged option, and LogLead is a newer, actively maintained benchmark-and-toolkit with an MCP server. Labelled anomalies are scarce, systems change wording on every release, and models trained on one system do not transfer.",
+   "entries": [
+    {
+     "name": "Template novelty and rate on Drain output",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "n/a (method; Drain3 is MIT)",
+     "released": "2017",
+     "status": "active",
+     "does": "Mine templates with Drain, then alert when a never-before-seen template appears or when a template's count per window jumps or drops beyond a robust baseline.",
+     "good_at": "Cheap, explainable, needs no labels or GPU; catches new error messages and silent services.",
+     "weak_at": "Cannot judge whether a new message is actually bad; noisy after deployments; ignores order of events.",
+     "people_say": "This is the pattern most small projects land on: several recent hobby repos pair Drain templates with an isolation forest or robust z-scores, which makes it the practical baseline.",
+     "links": {
+      "repo": "https://github.com/logpai/Drain3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Loglizer",
+     "org": "LogPAI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2016-05",
+     "status": "stale",
+     "does": "A toolkit of classic machine-learning log anomaly detectors (for example PCA, invariant mining, log clustering, isolation forest) that work on event-count vectors built from parsed logs; accompanies the 2016 'Experience Report' paper.",
+     "good_at": "Transparent baselines that run on a laptop; a good starting point to learn the pipeline of parse, window, vectorise, detect.",
+     "weak_at": "Last pushed in 2024; built around the benchmark datasets, so applying it to your own logs means writing your own loaders.",
+     "people_say": "The busiest issues ask how to find where in the log file the anomaly is, how to report the anomalous sequence, and what the benchmark file formats are; some demos break with unpacking errors.",
+     "links": {
+      "repo": "https://github.com/logpai/loglizer"
+     },
+     "community_links": [
+      "https://github.com/logpai/loglizer/issues/32",
+      "https://github.com/logpai/loglizer/issues/55",
+      "https://github.com/logpai/loglizer/issues/72"
+     ]
+    },
+    {
+     "name": "DeepLog (PyTorch implementation)",
+     "org": "Thijs van Ede (original paper: Du et al., CCS 2017)",
+     "kind": "neural-model",
+     "params": "tiny LSTM (well under 10M)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020-01",
+     "status": "maintained",
+     "does": "Learns the normal order of log event types with an LSTM and flags a sequence when the next event is not among the top predictions.",
+     "good_at": "Small enough to train on a CPU; the classic sequence-based approach to log anomalies.",
+     "weak_at": "Needs parsed template IDs and mostly-normal training data; not a service.",
+     "people_say": "Users of this repo mostly ask about input format, how predict() passes its input, and how to set model parameters; no production reports.",
+     "links": {
+      "repo": "https://github.com/Thijsvanede/DeepLog"
+     },
+     "community_links": [
+      "https://github.com/Thijsvanede/DeepLog/issues/2",
+      "https://github.com/Thijsvanede/DeepLog/issues/12"
+     ]
+    },
+    {
+     "name": "deep-loglizer",
+     "org": "LogPAI",
+     "kind": "library",
+     "params": "n/a (several small nets)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-07",
+     "status": "stale",
+     "does": "A deep-learning companion to Loglizer that reimplements several neural log anomaly detectors behind one training and evaluation harness.",
+     "good_at": "Comparing LSTM-style detectors on the same data.",
+     "weak_at": "Not updated since 2023; research harness, not a deployable detector.",
+     "people_say": "No community thread read for this repo.",
+     "links": {
+      "repo": "https://github.com/logpai/deep-loglizer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LogBERT",
+     "org": "Haixuan Guo et al. (community repo)",
+     "kind": "neural-model",
+     "params": "small BERT (tens of millions)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "stale",
+     "does": "Trains a small BERT on normal log-key sequences with masked prediction so abnormal sequences score badly.",
+     "good_at": "A readable example of self-supervised log anomaly detection.",
+     "weak_at": "Results are hard to reproduce; the author told users the public repo is modified code.",
+     "people_say": "The most-discussed issues are users reporting results far from the paper on HDFS and BGL; the author replied that the released repo is a modified version of the original code and promised to check it. Not a safe base for production.",
+     "links": {
+      "repo": "https://github.com/HelenGuohx/logbert"
+     },
+     "community_links": [
+      "https://github.com/HelenGuohx/logbert/issues/24",
+      "https://github.com/HelenGuohx/logbert/issues/9"
+     ]
+    },
+    {
+     "name": "NeuralLog",
+     "org": "LogIntelligence",
+     "kind": "neural-model",
+     "params": "small transformer on BERT embeddings",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "stale",
+     "does": "Log anomaly detection without a parsing step: embeds raw log messages with a BERT-style encoder and classifies sequences with a transformer, avoiding parser errors.",
+     "good_at": "Skips template mining and copes with out-of-vocabulary words.",
+     "weak_at": "Supervised (needs labelled anomalies); last pushed mid-2023.",
+     "people_say": "No community thread read; it is a regular comparison baseline in later papers.",
+     "links": {
+      "repo": "https://github.com/LogIntelligence/NeuralLog"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LogLLM",
+     "org": "Wei Guan et al. (guanwei49)",
+     "kind": "neural-model",
+     "params": "BERT plus Llama-3 8B",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (Llama 3 licence applies to the base model)",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "Uses BERT to embed each log message and a fine-tuned Llama-3 8B to classify the sequence as normal or anomalous.",
+     "good_at": "The newest LLM-based approach with released fine-tuned checkpoints and a repo updated at the end of 2025.",
+     "weak_at": "Training was done on a 48 GB A6000; users with smaller GPUs report running out of memory, and inference footprint on 16 GB is not verified (a 4-bit 8B alone would be roughly 6 GB).",
+     "people_say": "A BGL user could not match the paper with the released checkpoint until the author supplied a test file; others ask which GPU and how long training takes (about three hours for Liberty on a 48 GB card).",
+     "links": {
+      "repo": "https://github.com/guanwei49/LogLLM"
+     },
+     "community_links": [
+      "https://github.com/guanwei49/LogLLM/issues/2",
+      "https://github.com/guanwei49/LogLLM/issues/6"
+     ]
+    },
+    {
+     "name": "LogFormer",
+     "org": "HC-Guo (AAAI 2024)",
+     "kind": "neural-model",
+     "params": "small transformer",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "none declared",
+     "released": "2024-01",
+     "status": "stale",
+     "does": "A pre-train-then-tune pipeline for log anomaly detection meant to transfer from one system's logs to another.",
+     "good_at": "Addresses the transfer problem directly in design.",
+     "weak_at": "Base code only; no licence; last pushed May 2024.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/HC-Guo/LogFormer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LogRAG",
+     "org": "Wanhao Zhang et al.",
+     "kind": "neural-model",
+     "params": "n/a (uses an LLM)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "stale",
+     "does": "Semi-supervised detection that retrieves similar known logs and has an LLM judge whether a new sequence is anomalous.",
+     "good_at": "Needs little labelled data.",
+     "weak_at": "Depends on an LLM; research implementation from the ISSRE 2024 paper.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/WanhaoZhang/LogRAG"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LogLead",
+     "org": "EvoTestOps (Univ. of Oulu)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-09",
+     "status": "active",
+     "does": "A toolkit for loading logs, building features and benchmarking anomaly-detection algorithms and log representations; includes an MCP server so an AI agent can run log analysis with it, and is the backend of LogDelta and VisualLogAnalyzer.",
+     "good_at": "Actively maintained, installable from PyPI with uv or pip, and aimed at practical comparison across detectors.",
+     "weak_at": "Small community and research-flavoured.",
+     "people_say": "No forum thread read; its repo was updated in late November 2026, which sets it apart from the stale research code around it.",
+     "links": {
+      "repo": "https://github.com/EvoTestOps/LogLead"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LightLog",
+     "org": "Aquariuaa",
+     "kind": "neural-model",
+     "params": "tiny TCN",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021-10",
+     "status": "stale",
+     "does": "A lightweight temporal convolutional network for log anomaly detection aimed at low resource use.",
+     "good_at": "Very small model.",
+     "weak_at": "Single-author repo untouched since 2021.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/Aquariuaa/LightLog"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenSearch Anomaly Detection plugin (Random Cut Forest)",
+     "org": "OpenSearch Project / AWS",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-04",
+     "status": "active",
+     "does": "Runs random cut forest detectors on numeric aggregations of data as it is ingested into OpenSearch (error counts, rates), with alerting and a dashboards UI.",
+     "good_at": "Real-time anomaly scores on log-derived metrics inside a stack many teams already run; the RCF library itself is also Apache-2.0.",
+     "weak_at": "Needs an OpenSearch cluster; looks at numeric aggregates, not message text or event order.",
+     "people_say": "No forum thread read; it is the packaged route most often named when people ask for a no-code option inside a log store.",
+     "links": {
+      "repo": "https://github.com/opensearch-project/anomaly-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AICoE log-anomaly-detector",
+     "org": "Red Hat AI Center of Excellence",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2018-09",
+     "status": "superseded",
+     "does": "A service that trains ML models on streamed logs and scores new lines as normal or anomalous, designed for Kubernetes-style deployments.",
+     "good_at": "An early attempt at a complete deployable service.",
+     "weak_at": "Archived and last pushed in 2023; GPL licence.",
+     "people_say": "No thread read; the repo is marked archived.",
+     "links": {
+      "repo": "https://github.com/AICoE/log-anomaly-detector"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hub community log-anomaly classifiers (BERT-family fine-tunes)",
+     "org": "community (e.g. Dumi2025, AungMoonLord)",
+     "kind": "neural-model",
+     "params": "66M-125M (DistilBERT, BERT, RoBERTa, DeBERTa fine-tunes)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not stated on most cards",
+     "released": "2025",
+     "status": "maintained",
+     "does": "Text-classification fine-tunes that label a single log line as anomalous or normal; there are dozens of near-identical uploads.",
+     "good_at": "Easy to load with transformers for a quick experiment.",
+     "weak_at": "Trained on one dataset's wording, no evaluation you can trust on your own logs; downloads are in the tens to hundreds.",
+     "people_say": "Hub search for 'log anomaly' sorted by downloads shows nothing above a few hundred downloads, which says how little real adoption there is.",
+     "links": {
+      "hf": "https://huggingface.co/Dumi2025/log-anomaly-detection-bert-base-uncased"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3.5-4B-Wazuh-Triage-LoRA",
+     "org": "RAGraph.ai",
+     "kind": "neural-model",
+     "params": "4B base + 3 LoRA adapters (about 32.5M trainable each)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (card notes DEDALE data CC-BY-4.0 and Wazuh rule text GPLv2)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Scores each Wazuh alert line in a 10-minute per-host window as likely benign or malicious using a Qwen3.5-4B model with LoRA adapters, in one forward pass with no text generation.",
+     "good_at": "Ranking and filtering Windows alerts for an analyst at a site whose routine admin activity it was tuned on.",
+     "weak_at": "Transferring to a new site without fine-tuning; seeing anything Wazuh rules do not already fire on; the window-level verdict is weaker than the per-line score. Not for autonomous blocking.",
+     "people_say": "The model card itself is candid: most of the gain comes from knowing the site's routine activity, tests are small and synthetic, seed variance is high, and a plain text logistic-regression baseline ranked windows better on one APT test.",
+     "links": {
+      "hf": "https://huggingface.co/ragraph-ai/Qwen3.5-4B-Wazuh-Triage-LoRA"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/logpai",
+    "github.com/EvoTestOps/LogLead",
+    "opensearch-project/anomaly-detection",
+    "arXiv cs.SE and cs.LG 'log anomaly detection' (ISSRE, ICSE, FSE)",
+    "Hugging Face task text-classification with the log-anomaly query"
+   ],
+   "gap": "No maintained, small, pretrained model that works on an unseen system's logs out of the box; the published models are research code with reproduction problems, and the practical answer is still Drain templates plus statistics."
+  },
+  {
+   "name": "Metric anomaly detection",
+   "does": "Notices when a server or application metric (CPU, request rate, latency, queue depth) behaves unlike its usual pattern, without hand-set thresholds.",
+   "uses": [
+    "Ops alerting on Prometheus, Graphite, InfluxDB or VictoriaMetrics data",
+    "Spotting stuck jobs and traffic drops",
+    "Detecting subtle shape changes in sensor or telemetry streams",
+    "Per-metric baselines for thousands of series on one box"
+   ],
+   "maturity": "mature",
+   "state_of_play": "For plain server metrics the working tools are statistical: PromQL recording rules that build mean-and-deviation or median-and-MAD bands (Grafana's promql-anomaly-detection), Netdata's on-agent k-means models (18 per metric, about 18 KB of RAM per metric by its docs), random cut forest in OpenSearch, and older ensembles such as Skyline. Python libraries cover the rest: PyOD (60+ detectors), ADTK, STUMPY matrix profiles, River for streaming, TSB-AD as a benchmark harness. The newer story is small pretrained time-series models: IBM's TSPulse (about 1M parameters, CPU-friendly, specialised for anomaly detection and similarity search), MOMENT (a general model with an anomaly head) and forecasting models such as Datadog's Toto 2.0 (4M to 2.5B parameters, trained for observability data) and Chronos-Bolt, whose forecast error can flag anomalies. Several big names are now stale or archived (Merlion, Twitter's AnomalyDetection, Etsy Skyline, the Prometheus anomaly detector from Red Hat), and VictoriaMetrics' vmanomaly needs an enterprise licence. Open problems are seasonality that shifts, deploy-induced level changes, and sparse or zero-heavy series.",
+   "entries": [
+    {
+     "name": "grafana/promql-anomaly-detection",
+     "org": "Grafana Labs",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "active",
+     "does": "A set of Prometheus recording and alerting rules that build upper and lower bands per tagged series, with an 'adaptive' mean-and-deviation strategy and a 'robust' median-and-MAD strategy, so any Prometheus can do anomaly alerts with no extra service.",
+     "good_at": "Zero new infrastructure and fully explainable; separate modes for request rates, latency, errors and resource gauges.",
+     "weak_at": "Needs about a day of history to settle; zero values are treated as missing so a drop to zero is not flagged; inputs must be non-negative; the repo says the demo is not for production.",
+     "people_say": "Users hit the 26-hour smoothing: after a huge spike on a very stable series the upper band stays inflated for a long time, and the maintainers agreed and discussed exponential decay as a fix. Another thread reports that a metric going to zero is not detected, and the demo did not work at first for some people.",
+     "links": {
+      "repo": "https://github.com/grafana/promql-anomaly-detection"
+     },
+     "community_links": [
+      "https://github.com/grafana/promql-anomaly-detection/issues/7",
+      "https://github.com/grafana/promql-anomaly-detection/issues/66",
+      "https://github.com/grafana/promql-anomaly-detection/issues/2"
+     ]
+    },
+    {
+     "name": "Netdata ML anomaly detection",
+     "org": "Netdata",
+     "kind": "tool-app",
+     "params": "k-means (k=2), 18 models per metric",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0 (Netdata agent)",
+     "released": "2022",
+     "status": "active",
+     "does": "Built into the Netdata agent: each metric gets 18 small unsupervised k-means models trained on a rolling six-hour window, and a point is flagged only when all of them agree; the docs say about 18 KB of RAM per metric and roughly 2-4% of one CPU for 10,000 metrics, with no cloud needed.",
+     "good_at": "Nothing to configure, runs on the monitored machine itself, very small.",
+     "weak_at": "Only works inside Netdata; the model only sees recent hours so slow drifts and weekly seasonality are invisible to it.",
+     "people_say": "Netdata's issue tracker has long threads on measuring the ML overhead on the agent, excluding constant or uninteresting charts from training, and a bug report that anomaly detection was switched on by default for new installs.",
+     "links": {
+      "repo": "https://github.com/netdata/netdata",
+      "home": "https://learn.netdata.cloud/docs/netdata-ai/anomaly-detection/"
+     },
+     "community_links": [
+      "https://github.com/netdata/netdata/issues/12173",
+      "https://github.com/netdata/netdata/issues/13223",
+      "https://github.com/netdata/netdata/issues/12177"
+     ]
+    },
+    {
+     "name": "OpenSearch anomaly detection / Random Cut Forest",
+     "org": "OpenSearch Project / AWS",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-11",
+     "status": "active",
+     "does": "The random cut forest streaming algorithm (library by AWS) and the OpenSearch plugin built on it, which scores numeric aggregates as they are ingested and fires alerts.",
+     "good_at": "True streaming, handles seasonality-ish patterns, multi-feature detectors; library also supports density estimation and imputation.",
+     "weak_at": "The plugin needs an OpenSearch cluster; the standalone library is Java-first.",
+     "people_say": "No community thread read; it is the standard answer when people ask for a built-in option on an OpenSearch stack.",
+     "links": {
+      "repo": "https://github.com/aws/random-cut-forest-by-aws"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PyOD",
+     "org": "Yue Zhao (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2017-10",
+     "status": "active",
+     "does": "The big Python library of outlier and anomaly detectors (isolation forest, LOF, KNN, autoencoders, ECOD, Deep SAD and more, 60+ detectors) with one scikit-learn-style interface for tabular, time-series, graph, text and image data.",
+     "good_at": "Fast to try many detectors on the same data; widely used baselines.",
+     "weak_at": "Treats rows as independent, so time-series structure (seasonality, order) must be put into features by you; has no streaming mode.",
+     "people_say": "Popular threads are about saving trained models, using IForest when the training set has no anomalies, and how to evaluate with precision@n; early issues were pip install failures.",
+     "links": {
+      "repo": "https://github.com/yzhao062/pyod"
+     },
+     "community_links": [
+      "https://github.com/yzhao062/pyod/issues/482",
+      "https://github.com/yzhao062/pyod/issues/88"
+     ]
+    },
+    {
+     "name": "scikit-learn IsolationForest, LocalOutlierFactor and OneClassSVM",
+     "org": "scikit-learn community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2016",
+     "status": "active",
+     "does": "The standard unsupervised outlier detectors, usually applied to windowed features (rolling mean, deviation, rate of change) of a metric.",
+     "good_at": "Tiny, dependable, and the default choice when you build features yourself.",
+     "weak_at": "No notion of time; you must engineer window features.",
+     "people_say": "PyOD users repeatedly ask what to do with IForest when the training window has no true anomalies, a common situation with metrics.",
+     "links": {},
+     "community_links": [
+      "https://github.com/yzhao062/pyod/issues/482"
+     ]
+    },
+    {
+     "name": "Robust statistical bands (rolling median/MAD, EWMA, STL residuals)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "n/a (method)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Compare each point with a rolling median plus a multiple of the median absolute deviation, an exponentially weighted average, or the residual after removing trend and seasonality.",
+     "good_at": "Explainable, runs inside a database or a Prometheus rule, and often matches fancier models in practice.",
+     "weak_at": "Hand-tuned multipliers; struggles with several seasonalities and sparse data.",
+     "people_say": "Grafana's rules offer exactly this pair (adaptive mean-and-deviation versus robust median-and-MAD) because the second copes better with spiky, non-normal metrics.",
+     "links": {
+      "repo": "https://github.com/grafana/promql-anomaly-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ADTK (Anomaly Detection Toolkit)",
+     "org": "Arundo",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MPL-2.0",
+     "released": "2019-09",
+     "status": "stale",
+     "does": "A pandas-friendly toolkit of rule-based and unsupervised detectors (threshold, level shift, persist, seasonal), transformers and pipelines for time series.",
+     "good_at": "Readable detectors you can chain, good for univariate series with clear shapes.",
+     "weak_at": "Last pushed in 2024; multivariate detectors cannot tell you which series caused the alert.",
+     "people_say": "A multivariate question was answered by maintainers: apply a univariate detector per series if you want to know the culprit, as multivariate detectors look at relationships; other users cannot find the maths behind PersistAD.",
+     "links": {
+      "repo": "https://github.com/arundo/adtk"
+     },
+     "community_links": [
+      "https://github.com/arundo/adtk/issues/99"
+     ]
+    },
+    {
+     "name": "STUMPY (matrix profile)",
+     "org": "TD Ameritrade / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019-05",
+     "status": "active",
+     "does": "Computes the matrix profile of a time series, which finds repeating motifs and the most unusual subsequences (discords) without training a model; supports CPU, GPU and distributed use.",
+     "good_at": "Finding an odd shape in a long series with a single window-length parameter and no labels.",
+     "weak_at": "Cost grows quickly with series length; you choose the window size; not a real-time alerting engine.",
+     "people_say": "The longest threads are about speed (an FFT-based sliding dot product with 90 comments), multi-dimensional motif discovery and GPU speed-ups.",
+     "links": {
+      "repo": "https://github.com/stumpy-dev/stumpy"
+     },
+     "community_links": [
+      "https://github.com/stumpy-dev/stumpy/issues/938"
+     ]
+    },
+    {
+     "name": "River (online anomaly detectors)",
+     "org": "online-ml",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019-01",
+     "status": "active",
+     "does": "A streaming machine-learning library that learns one event at a time and includes anomaly detection among its features, alongside drift detection, forecasting and clustering.",
+     "good_at": "Constant memory and updates per sample; fits metric streams without retraining.",
+     "weak_at": "Fewer ready-made time-series detectors than PyOD; you assemble the pipeline.",
+     "people_say": "No thread read for this category.",
+     "links": {
+      "repo": "https://github.com/online-ml/river"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kats",
+     "org": "Meta",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021-02",
+     "status": "maintained",
+     "does": "Meta's time-series toolkit with detectors for outliers, change points and trend shifts, plus forecasting and feature extraction.",
+     "good_at": "Wide menu of detectors in one package.",
+     "weak_at": "Installation pain: the top issues are all failed pip installs and build errors for the Prophet dependency, including on Windows.",
+     "people_say": "The most-commented issue is simply 'pip install kats fails'; users report trying new conda environments with no luck and asking maintainers to improve installation.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/Kats"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/Kats/issues/308",
+      "https://github.com/facebookresearch/Kats/issues/137"
+     ]
+    },
+    {
+     "name": "Merlion",
+     "org": "Salesforce",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2021-07",
+     "status": "superseded",
+     "does": "A library that put forecasting and anomaly detection (including ensembles and post-processing) behind one interface, with a benchmark harness.",
+     "good_at": "A well-designed API for combining detectors and thresholds.",
+     "weak_at": "The GitHub repository is archived (read-only), so no fixes for new Python or NumPy versions.",
+     "people_say": "No thread read; the repository is archived and the last push was in early 2026.",
+     "links": {
+      "repo": "https://github.com/salesforce/Merlion"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Skyline (earthgecko)",
+     "org": "earthgecko (community; original by Etsy)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "licence file present, not identified by GitHub",
+     "released": "2014-06",
+     "status": "active",
+     "does": "A real-time metrics anomaly detection system with multi-algorithm ensembles and pattern recognition, reading from Graphite, InfluxDB, Prometheus or VictoriaMetrics, with no per-metric thresholds.",
+     "good_at": "Long production history ('11 years' per its own repo description) and runs on a small VPS with no GPU.",
+     "weak_at": "Heavy setup; documentation lives separately; Etsy's original repository was archived in 2016.",
+     "people_say": "No forum thread read.",
+     "links": {
+      "repo": "https://github.com/earthgecko/skyline"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Luminol",
+     "org": "LinkedIn",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015-11",
+     "status": "stale",
+     "does": "A small Python library for anomaly detection and correlation of time series, handy for finding what else moved at the same moment.",
+     "good_at": "Simple API, correlation of series around an anomaly.",
+     "weak_at": "Little development in recent years.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/linkedin/luminol"
+     },
+     "community_links": []
+    },
+    {
+     "name": "grafana/augurs",
+     "org": "Grafana Labs (not an official product)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0 or MIT",
+     "released": "2023-05",
+     "status": "active",
+     "does": "A Rust time-series library with Python (pyaugurs) and JavaScript/WASM bindings covering ETS and Prophet forecasting, changepoint detection, outlier detection, MSTL decomposition, clustering and DTW.",
+     "good_at": "Small and fast, runs in a browser via WASM.",
+     "weak_at": "The README calls it early-stage and not an official Grafana project, with rough edges and API changes expected.",
+     "people_say": "No thread read; the maintainers themselves warn about slower-than-usual maintenance.",
+     "links": {
+      "repo": "https://github.com/grafana/augurs"
+     },
+     "community_links": []
+    },
+    {
+     "name": "IBM Granite TSPulse r1",
+     "org": "IBM Research",
+     "kind": "neural-model",
+     "params": "1.1M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "active",
+     "does": "An ultra-compact pretrained time-series model (about 1M parameters, GPU-free inference) that handles anomaly detection, classification, imputation and similarity search; a hybrid variant is the recommended one for anomaly detection.",
+     "good_at": "Tiny model that works zero-shot or lightly tuned for anomaly scoring, runs on CPU.",
+     "weak_at": "Requires the granite-tsfm toolkit; multivariate use needs the channel settings right; the toolkit once failed to import on Python 3.12.",
+     "people_say": "Hub users asked how to get multivariate anomaly detection working (the cause was the input-channel count) and how to read the per-variable scores when they sum above 1; an issue reported the toolkit breaking on Python 3.12.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-timeseries-tspulse-r1",
+      "repo": "https://github.com/ibm-granite/granite-tsfm",
+      "paper": "https://arxiv.org/pdf/2505.13033"
+     },
+     "community_links": [
+      "https://huggingface.co/ibm-granite/granite-timeseries-tspulse-r1/discussions/2",
+      "https://huggingface.co/ibm-granite/granite-timeseries-tspulse-r1/discussions/3",
+      "https://github.com/ibm-granite/granite-tsfm/issues/118"
+     ]
+    },
+    {
+     "name": "Datadog Toto 2.0 (4M-2.5B)",
+     "org": "Datadog",
+     "kind": "neural-model",
+     "params": "4M, 22M, 313M, 1B and 2.5B family",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-06",
+     "status": "active",
+     "does": "A family of open time-series forecasting transformers trained for observability metrics; for anomaly detection you compare actuals against its forecast band (my reading; it is not an anomaly detector by itself).",
+     "good_at": "Built and benchmarked on observability-style data, with tiny sizes that run on CPU.",
+     "weak_at": "No ready anomaly-detection head; users ask for a fine-tuning example.",
+     "people_say": "A GitHub issue asking for a fine-tuning example collected several 'same here' comments; the 22M and 313M checkpoints already have hundreds of thousands of Hub downloads.",
+     "links": {
+      "hf": "https://huggingface.co/Datadog/Toto-2.0-22m",
+      "repo": "https://github.com/DataDog/toto"
+     },
+     "community_links": [
+      "https://github.com/DataDog/toto/issues/37"
+     ]
+    },
+    {
+     "name": "MOMENT",
+     "org": "CMU Auton Lab",
+     "kind": "neural-model",
+     "params": "small, base and large (large is 346M)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "An open general time-series foundation model whose card lists forecasting, classification, anomaly detection and imputation as tasks, with anomaly scores from reconstruction error.",
+     "good_at": "One model for several tasks, runs zero-shot or with light fine-tuning.",
+     "weak_at": "Larger than TSPulse; the issue tracker has an open request about fine-tuning for anomaly detection.",
+     "people_say": "Users say the documentation does not make clear whether forecast generation runs on one GPU, several GPUs or several nodes.",
+     "links": {
+      "hf": "https://huggingface.co/AutonLab/MOMENT-1-large",
+      "repo": "https://github.com/moment-timeseries-foundation-model/moment",
+      "paper": "https://arxiv.org/abs/2402.03885"
+     },
+     "community_links": [
+      "https://github.com/moment-timeseries-foundation-model/moment/issues/24"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Chronos and Chronos-Bolt",
+     "org": "Amazon",
+     "kind": "neural-model",
+     "params": "Bolt tiny to base and T5 tiny to large (Bolt small is 47.7M)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Pretrained probabilistic forecasting models; for metrics you flag points that fall outside the predicted interval, so anomaly detection is a use rather than a built-in feature.",
+     "good_at": "Strong zero-shot forecasts with very small variants; Chronos-2 is the latest generation on the Hub.",
+     "weak_at": "Forecast-based flagging needs your own thresholding; not trained for sparse or zero-heavy infrastructure counters.",
+     "people_say": "Users ask whether fine-tuning instructions will be released, and one called the project really cool and fun to test. Chronos Base gives different forecasts when series are predicted one at a time versus in a batch, a problem seen less with Chronos-Bolt.",
+     "links": {
+      "hf": "https://huggingface.co/amazon/chronos-bolt-small",
+      "repo": "https://github.com/amazon-science/chronos-forecasting",
+      "paper": "https://arxiv.org/abs/2403.07815"
+     },
+     "community_links": [
+      "https://github.com/amazon-science/chronos-forecasting/issues/12",
+      "https://github.com/amazon-science/chronos-forecasting/issues/262"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TSB-AD (benchmark and detector collection)",
+     "org": "TheDatumOrg",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (datasets carry their own licences)",
+     "released": "2024-06",
+     "status": "active",
+     "does": "A pip-installable suite of about 40 detectors (statistical, neural and foundation-model-based such as Chronos, TimesFM, MOMENT) with 1,070 labelled series from 40 source datasets.",
+     "good_at": "Quickly trying many detectors on your own series; a map of the whole field.",
+     "weak_at": "A benchmark harness, not an alerting system.",
+     "people_say": "No thread read; its README lists the classic statistical detectors next to the foundation models, which shows how the field now mixes both.",
+     "links": {
+      "repo": "https://github.com/TheDatumOrg/TSB-AD"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Telemanom",
+     "org": "NASA JPL",
+     "kind": "neural-model",
+     "params": "small LSTM",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "NASA licence file (not an SPDX licence)",
+     "released": "2018-06",
+     "status": "stale",
+     "does": "LSTM forecasting plus dynamic thresholding to find anomalies in spacecraft telemetry, with the Mars Science Laboratory and SMAP datasets.",
+     "good_at": "An influential design for multivariate telemetry.",
+     "weak_at": "Dataset link returned 403 for some users; last pushed in early 2025.",
+     "people_say": "Issues are mostly users trying it on non-telemetry multivariate data, asking about categorical inputs, and one reporting a dead dataset link.",
+     "links": {
+      "repo": "https://github.com/khundman/telemanom"
+     },
+     "community_links": [
+      "https://github.com/khundman/telemanom/issues/86",
+      "https://github.com/khundman/telemanom/issues/39"
+     ]
+    },
+    {
+     "name": "Research deep detectors (Donut, OmniAnomaly, TranAD, Anomaly Transformer, DCdetector)",
+     "org": "academic",
+     "kind": "neural-model",
+     "params": "small (millions)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT or BSD-3 for most; Donut and DCdetector declare none",
+     "released": "2018-2023",
+     "status": "stale",
+     "does": "The well-cited neural designs for KPI and multivariate anomaly detection: VAE for seasonal KPIs, stochastic RNN, transformer with adversarial training, and association discrepancy.",
+     "good_at": "Reference implementations to learn from; most are included in TSB-AD.",
+     "weak_at": "Per-dataset training, mostly untouched since 2023-2024, no packaged service.",
+     "people_say": "No threads read; they appear as baselines in TSB-AD rather than as tools people run in production.",
+     "links": {
+      "repo": "https://github.com/imperial-qore/TranAD"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VictoriaMetrics vmanomaly",
+     "org": "VictoriaMetrics",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Enterprise licence required (works with open-source and enterprise VictoriaMetrics)",
+     "released": "unknown",
+     "status": "active",
+     "does": "A separate anomaly-detection service that reads VictoriaMetrics, VictoriaLogs or VictoriaTraces data and writes anomaly scores back, with univariate, multivariate and peer-group models.",
+     "good_at": "Turnkey if you already run VictoriaMetrics.",
+     "weak_at": "Not free: the docs say it needs an enterprise licence key (trial keys exist).",
+     "people_say": "No thread read.",
+     "links": {
+      "home": "https://docs.victoriametrics.com/anomaly-detection/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Numenta HTM and NAB",
+     "org": "Numenta",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (NAB benchmark)",
+     "released": "2014-05",
+     "status": "stale",
+     "does": "The Numenta Anomaly Benchmark and the hierarchical temporal memory detector that came with it, once a popular streaming anomaly approach.",
+     "good_at": "Historical reference and streaming datasets.",
+     "weak_at": "Largely superseded; last pushed in 2024.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/numenta/NAB"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Twitter AnomalyDetection and Prometheus Anomaly Detector (archived)",
+     "org": "Twitter; Red Hat AICoE",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2014",
+     "status": "superseded",
+     "does": "Older detectors: the seasonal hybrid ESD test in R and a Prometheus-scraping forecaster; both repositories are archived.",
+     "good_at": "Historical interest only.",
+     "weak_at": "Archived, GPL, last pushed 2019 and 2023.",
+     "people_say": "No thread read; both repos are archived.",
+     "links": {
+      "repo": "https://github.com/twitter/AnomalyDetection"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/grafana (promql-anomaly-detection, augurs)",
+    "ibm-granite on Hugging Face (TSPulse, TTM)",
+    "Datadog on Hugging Face (Toto) and the BOOM benchmark",
+    "TheDatumOrg/TSB-AD",
+    "netdata/netdata releases",
+    "r/PrometheusMonitoring and r/devops"
+   ],
+   "gap": "No small model that handles sparse, zero-heavy counters and level shifts after deploys without per-metric tuning; most detectors assume smooth, dense, seasonal series."
+  },
+  {
+   "name": "Network intrusion detection (signatures and ML)",
+   "does": "Spots attacks and malicious behaviour in network traffic, either by matching rule signatures or by learning what normal flows look like.",
+   "uses": [
+    "Home or office gateway on a mirror port",
+    "Small SOC and homelab network monitoring",
+    "Finding beaconing and command-and-control traffic",
+    "Classifying encrypted traffic without decrypting it"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Signature engines dominate real deployments: Suricata (GPL-2.0, forum guidance now says version 8 for new installs and Suricata 7 reaches end of life in July 2026), Snort 3 (still has a long tail of crash reports) and Zeek, which produces rich logs rather than alerts. Security Onion packages these into a distribution, though under the Elastic License 2.0 rather than a fully open one. ML sits on top as research or add-ons: Slips (Zeek-based behavioural IPS, 8 GB in its Docker example), Kitsune (an ensemble of tiny autoencoders, the standard 'learns normal' demo), RITA for beaconing and DNS tunnelling, and Maltrail, which matches public blacklists with simple heuristics and runs on a 256 MB Raspberry Pi. Encrypted-traffic classifiers (ET-BERT, NetMamba, Deep Packet, nPrint) are academic; users repeatedly report they cannot match the papers. Flow feature extractors (NFStream, with nDPI) are the glue that lets you build your own classifier. Open problems are false positives, datasets such as CIC-IDS that are old and artificial, and the fact that nothing replaces keeping rules current.",
+   "entries": [
+    {
+     "name": "Suricata",
+     "org": "OISF",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2009",
+     "status": "active",
+     "does": "Open-source network IDS/IPS and security-monitoring engine that matches traffic against rule signatures and writes alerts and protocol logs as EVE JSON; the update tool suricata-update (GPL-2.0) fetches rulesets such as ET Open.",
+     "good_at": "The default signature engine; multi-threaded, huge rule ecosystem, runs on ARM64 and is tested there according to a maintainer.",
+     "weak_at": "Needs a mirror port or inline placement; tuning for speed and memory is a recurring topic; it is a signature engine, not an ML detector.",
+     "people_say": "A forum user building an ML pipeline on a Raspberry Pi 5 with 16 GB was told by maintainers to use Suricata 8 because 7 reaches end of life in July 2026; other busy threads are about DPDK CPU affinity, AF_XDP and AF_PACKET tuning, memory staying high after rule reloads and getting ET Open rules into air-gapped networks.",
+     "links": {
+      "repo": "https://github.com/OISF/suricata",
+      "home": "https://suricata.io/"
+     },
+     "community_links": [
+      "https://forum.suricata.io/t/choosing-the-best-suricata-version-for-ai-driven-ids-on-rpi-5-16gb-ram/6242",
+      "https://forum.suricata.io/t/suricata-8-dpdk-cpu-affinity-too-blind-to-see/6136",
+      "https://forum.suricata.io/t/update-et-open-rules-in-air-gapped-environment/6273"
+     ]
+    },
+    {
+     "name": "Snort 3",
+     "org": "Cisco Talos",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2014-12",
+     "status": "maintained",
+     "does": "The rewrite of Snort (Snort++) with multiple packet-processing threads, a simpler scriptable configuration, sticky buffers in rules, service autodetection and a tool, snort2lua, to convert old Snort 2 configs and rules.",
+     "good_at": "Mature rule language and large installed base; multi-threaded unlike Snort 2.",
+     "weak_at": "The biggest GitHub issues are crashes (SIGSEGV in the TCP reassembler and elsewhere) reported across several 3.x versions.",
+     "people_say": "The top issues on the repo are long crash reports: a segfault in the TCP reassembler with 69 comments and 'snort3 crashes regularly with SIGSEGV' with 59, across several 3.x releases and FreeBSD; others ask for configuration checks for IPS mode.",
+     "links": {
+      "repo": "https://github.com/snort3/snort3"
+     },
+     "community_links": [
+      "https://github.com/snort3/snort3/issues/263",
+      "https://github.com/snort3/snort3/issues/215",
+      "https://github.com/snort3/snort3/issues/277"
+     ]
+    },
+    {
+     "name": "Zeek",
+     "org": "Zeek Project (ICSI / LBNL origins)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause (UC Regents licence text)",
+     "released": "2012",
+     "status": "active",
+     "does": "A network analysis framework that turns traffic into rich structured logs (connections, DNS, HTTP, TLS) with a scripting language for custom detection; most ML tools in this category, including Slips and RITA, read Zeek logs.",
+     "good_at": "The best source of ML-ready network metadata; strong scripting and package ecosystem.",
+     "weak_at": "Not an alerting engine by itself; large networks need PF_RING or similar and careful memory limits.",
+     "people_say": "The Zeek community forum's busiest threads are about memory limits, packet loss with PF_RING at multi-gigabit rates, systemd deployment, a 'Zeek 9 stumbles and thoughts' post and whether anyone still maintains the Kafka plugin; there is no ML-specific thread among the top ones.",
+     "links": {
+      "repo": "https://github.com/zeek/zeek",
+      "home": "https://zeek.org/"
+     },
+     "community_links": [
+      "https://community.zeek.org/t/zeek-memory-limit/7936",
+      "https://community.zeek.org/t/zeek-9-stumbles-and-thoughts/8072",
+      "https://community.zeek.org/t/is-there-anyone-maintain-the-kafka-plugin/7910"
+     ]
+    },
+    {
+     "name": "Security Onion",
+     "org": "Security Onion Solutions",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Elastic License 2.0 (source-available, not OSI open source)",
+     "released": "2018-02",
+     "status": "active",
+     "does": "A free platform that bundles Suricata, Zeek, full packet capture, Elastic-based search and its own web interface for threat hunting and log management.",
+     "good_at": "One install gives a complete network security monitoring stack with case management and detections.",
+     "weak_at": "Heavy; it is a distribution you dedicate a machine to, not a library; licence is Elastic License 2.0.",
+     "people_say": "Recent discussion titles are about operating a cluster (nodes detaching during state updates, index lifecycle policies, low PCAP retention), upgrading from 2.4 to 3.x and managing detection overrides rather than about ML.",
+     "links": {
+      "repo": "https://github.com/Security-Onion-Solutions/securityonion"
+     },
+     "community_links": [
+      "https://github.com/Security-Onion-Solutions/securityonion/discussions/16363",
+      "https://github.com/Security-Onion-Solutions/securityonion/discussions/16309"
+     ]
+    },
+    {
+     "name": "Slips (Stratosphere Linux IPS)",
+     "org": "Stratosphere Laboratory, CTU Prague",
+     "kind": "tool-app",
+     "params": "n/a (several small ML modules)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2012",
+     "status": "active",
+     "does": "A free behavioural IDS/IPS in Python that reads Zeek, Suricata or Argus flows or live traffic and combines ML modules (a linear flow model, an online model, an RNN command-and-control detector), more than 40 threat-intelligence feeds and heuristics into evidence-based alerts.",
+     "good_at": "Behaviour over time per host rather than single-packet signatures; actively released (v1.1.24 in the README).",
+     "weak_at": "Slow on big captures; its Docker example caps memory at 8 GB; needs Zeek and Redis; Linux for blocking.",
+     "people_say": "A user processing a CIC-IDS-2017 day found even 800 MB of pcap taking over 12 hours and later about an hour for 50 MB; other threads are about evidence latency and DNS manipulation detection.",
+     "links": {
+      "repo": "https://github.com/stratosphereips/StratosphereLinuxIPS",
+      "home": "https://slips.stratosphereips.org/"
+     },
+     "community_links": [
+      "https://github.com/stratosphereips/StratosphereLinuxIPS/issues/986",
+      "https://github.com/stratosphereips/StratosphereLinuxIPS/issues/1848"
+     ]
+    },
+    {
+     "name": "Kitsune (Kitsune-py, KitNET)",
+     "org": "Yisroel Mirsky et al.",
+     "kind": "neural-model",
+     "params": "ensemble of tiny autoencoders",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018-07",
+     "status": "stale",
+     "does": "An online unsupervised NIDS: AfterImage tracks damped statistics per network channel and an ensemble of small autoencoders (KitNET) learns to reconstruct normal traffic, flagging what it cannot.",
+     "good_at": "Designed to be light enough to train and run on a gateway-class device and needs no labels.",
+     "weak_at": "Research prototype; the example was hard to run for some, the dataset link went dead, and the repo is mostly unchanged since 2018-2019.",
+     "people_say": "Issues include 'not able to run example', a report that the Google Drive dataset is empty, and questions about continuous training and the FMgrace parameter.",
+     "links": {
+      "repo": "https://github.com/ymirsky/Kitsune-py"
+     },
+     "community_links": [
+      "https://github.com/ymirsky/Kitsune-py/issues/4",
+      "https://github.com/ymirsky/Kitsune-py/issues/28",
+      "https://github.com/ymirsky/Kitsune-py/issues/24"
+     ]
+    },
+    {
+     "name": "CrowdSec Security Engine",
+     "org": "CrowdSec",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (repo); hub detection rules MIT",
+     "released": "2020-05",
+     "status": "active",
+     "does": "Open-source IDS/IPS, WAF and bot detector that reads logs, applies behavioural scenarios (brute force, scans) and shares attacker IPs with a crowd-sourced blocklist; remediation is done by separate bouncers, and the WAF is built on Coraza and the OWASP Core Rule Set.",
+     "good_at": "Easy to deploy on a server or in Docker; blocks at firewall, proxy or CDN; very active.",
+     "weak_at": "Behaviour is rule-based scenarios plus an IP blocklist, not packet-level ML; the community blocklist depends on the crowd service.",
+     "people_say": "The busiest issues are an update that roughly doubled or tripled CPU use in Docker (v1.7.8), a 403 downloading the GeoLite2 database in the container image and large WAF uploads failing at a size limit.",
+     "links": {
+      "repo": "https://github.com/crowdsecurity/crowdsec"
+     },
+     "community_links": [
+      "https://github.com/crowdsecurity/crowdsec/issues/4464",
+      "https://github.com/crowdsecurity/crowdsec/issues/4160",
+      "https://github.com/crowdsecurity/crowdsec/issues/3837"
+     ]
+    },
+    {
+     "name": "RITA (Real Intelligence Threat Analytics)",
+     "org": "Active Countermeasures",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2024 (v5 repo)",
+     "status": "active",
+     "does": "Reads Zeek logs and finds beaconing, long connections, DNS tunnelling and threat-intel feed hits; runs in Docker Compose.",
+     "good_at": "Purpose-built for command-and-control hunting on Zeek data with statistics rather than a neural net.",
+     "weak_at": "Batch analysis of imported logs; users reported it not picking up new logs after the first import in v5.",
+     "people_say": "Issues are about v5 not detecting new logs after the first import (two reports) and install-experience changes; the project nudges users toward the paid AC-Hunter for automation.",
+     "links": {
+      "repo": "https://github.com/activecm/rita"
+     },
+     "community_links": [
+      "https://github.com/activecm/rita/issues/13",
+      "https://github.com/activecm/rita/issues/34"
+     ]
+    },
+    {
+     "name": "nDPI",
+     "org": "ntop",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0 core; some dissectors dual-licensed (commercial licence needed for for-profit use of those)",
+     "released": "2015-04",
+     "status": "active",
+     "does": "An open-source deep packet inspection library that identifies protocols and applications and scores flow risks such as a suspicious DGA-looking domain, self-signed or expired TLS certificates, large DNS packets and obfuscated traffic.",
+     "good_at": "Embeds in tools such as ntopng and NFStream; the flow-risk list gives cheap, explainable signals.",
+     "weak_at": "Risk flags are suspicions not verdicts; the docs say a DGA flag is not certain; app signatures lag new apps.",
+     "people_say": "Long-running issues ask for VPN-app detection and complain that Facebook traffic from iOS and Android apps is not identified; an ML-based DGA detector pull request (a C4.5 decision tree) was closed unmerged in 2021 after reviewers raised licensing and feature-extraction concerns.",
+     "links": {
+      "repo": "https://github.com/ntop/nDPI"
+     },
+     "community_links": [
+      "https://github.com/ntop/nDPI/issues/1610",
+      "https://github.com/ntop/nDPI/issues/300",
+      "https://github.com/ntop/nDPI/pull/1086"
+     ]
+    },
+    {
+     "name": "NFStream",
+     "org": "NFStream project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "2019-10",
+     "status": "maintained",
+     "does": "A Python framework that turns pcaps or live interfaces into flow records with dozens of statistical features, early-flow packet sequences and nDPI application and TLS/SSH/DHCP/HTTP fingerprints, so you can train and run your own ML flow classifier on the same feature code.",
+     "good_at": "The usual feature-extraction layer for flow-based ML; supports plugins that run a trained model on live traffic.",
+     "weak_at": "Performance questions are common; threads about CPU affinity and slow pcap-to-dataframe conversion.",
+     "people_say": "The most-discussed issues are performance tests, CPU affinity not taking effect, packet bytes being truncated and slow pcap-to-dataframe loading.",
+     "links": {
+      "repo": "https://github.com/nfstream/nfstream"
+     },
+     "community_links": [
+      "https://github.com/nfstream/nfstream/issues/37",
+      "https://github.com/nfstream/nfstream/issues/159",
+      "https://github.com/nfstream/nfstream/issues/9"
+     ]
+    },
+    {
+     "name": "Maltrail",
+     "org": "stamparm (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.25,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (engine); the static trails set has separate terms for commercial use",
+     "released": "2014-12",
+     "status": "active",
+     "does": "A malicious-traffic detection system: a sensor (a multithreaded Rust program using libpcap) matches domains, URLs, IPs and user agents against public blacklists and adds heuristics for scanning, DNS exhaustion, DGA-like lookups and suspicious downloads; a Python server gives a browser interface.",
+     "good_at": "Runs on a Raspberry Pi (docs say the sensor fits in 256 MB) and gives a readable list of what looks bad.",
+     "weak_at": "Mostly blacklist-driven; the docs say it does not replace endpoint telemetry or an IPS; logs are not rotated.",
+     "people_say": "Issues are small: upstream feeds changing or breaking (the 360 DGA feed), regular expressions missing part of a domain and the process occasionally being killed.",
+     "links": {
+      "repo": "https://github.com/stamparm/maltrail"
+     },
+     "community_links": [
+      "https://github.com/stamparm/maltrail/issues/19138",
+      "https://github.com/stamparm/maltrail/issues/121"
+     ]
+    },
+    {
+     "name": "ET-BERT",
+     "org": "linwhitehat (WWW 2022)",
+     "kind": "neural-model",
+     "params": "BERT-base scale (~110M)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022-02",
+     "status": "maintained",
+     "does": "A BERT-style model pre-trained on raw encrypted-traffic payload bytes to classify applications and VPN traffic without decrypting it.",
+     "good_at": "Strong research baseline for encrypted-traffic classification, still receiving commits in 2026.",
+     "weak_at": "Hard to reproduce; checkpoints and datasets are hosted off GitHub; classifies known applications rather than detecting attacks.",
+     "people_say": "The most-commented issues are people whose fine-tuned results differ from the paper by several points, the author's reply being to compare against his published pre-processed data; many threads are in Chinese about data formatting and poor performance.",
+     "links": {
+      "repo": "https://github.com/linwhitehat/ET-BERT"
+     },
+     "community_links": [
+      "https://github.com/linwhitehat/ET-BERT/issues/28",
+      "https://github.com/linwhitehat/ET-BERT/issues/38"
+     ]
+    },
+    {
+     "name": "NetMamba",
+     "org": "wangtz19",
+     "kind": "neural-model",
+     "params": "small unidirectional Mamba",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "none declared",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "Pre-trains a unidirectional Mamba state-space model on network traffic for classification, as a lighter alternative to transformers.",
+     "good_at": "Efficient on long sequences in principle.",
+     "weak_at": "Needs the mamba CUDA kernels; no licence; dataset availability questions.",
+     "people_say": "Issues ask for the raw pcap datasets, report a Mamba init-argument TypeError and question differences between the NetMamba and NetMamba+ results.",
+     "links": {
+      "repo": "https://github.com/wangtz19/NetMamba"
+     },
+     "community_links": [
+      "https://github.com/wangtz19/NetMamba/issues/8",
+      "https://github.com/wangtz19/NetMamba/issues/27"
+     ]
+    },
+    {
+     "name": "Deep Packet",
+     "org": "munhouiani",
+     "kind": "neural-model",
+     "params": "small CNN / stacked autoencoder",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "stale",
+     "does": "A PyTorch implementation of the Deep Packet paper that classifies encrypted traffic with a 1D-CNN or stacked autoencoder on raw packet bytes.",
+     "good_at": "Small, readable reference implementation.",
+     "weak_at": "Last pushed in 2023; the pretrained model errored for some users.",
+     "people_say": "Issues ask about missing dataset categories, errors loading the pretrained model and how to make a prediction.",
+     "links": {
+      "repo": "https://github.com/munhouiani/Deep-Packet"
+     },
+     "community_links": [
+      "https://github.com/munhouiani/Deep-Packet/issues/27",
+      "https://github.com/munhouiani/Deep-Packet/issues/8"
+     ]
+    },
+    {
+     "name": "nPrint and nPrintML",
+     "org": "nprint project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-08",
+     "status": "maintained",
+     "does": "A standard bit-level packet representation that feeds straight into ML, and nPrintML, which builds full AutoML traffic-analysis pipelines on top of it.",
+     "good_at": "Skips hand-made features; reusable for several tasks.",
+     "weak_at": "nPrintML was last pushed in early 2024.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/nprint/nprint"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Suricata forum and OISF releases",
+    "Zeek community and package list",
+    "Stratosphere Lab (Slips, Stratosphere-ML-trained-models)",
+    "stamparm/maltrail and crowdsecurity hub",
+    "r/netsec, r/homelab, r/opnsense for home IDS setups",
+    "arXiv cs.CR encrypted-traffic classification"
+   ],
+   "gap": "No small, maintained, pretrained ML model that detects attacks on a home gateway out of the box; the ML options are research prototypes or add-ons that need Zeek and lots of tuning."
+  },
+  {
+   "name": "IoT device fingerprinting",
+   "does": "Works out what kind of device is on a network (a camera, a smart plug, a printer, an iPhone) from how it behaves on the wire, so you can inventory devices and spot rogue ones.",
+   "uses": [
+    "Network inventory and naming of unknown clients",
+    "Rogue or new-device alerts on a home or small-office network",
+    "Applying VLAN or firewall policy by device type",
+    "Research on IoT traffic and privacy"
+   ],
+   "maturity": "unsolved",
+   "state_of_play": "The field is split between a few strong databases and a lot of research code. The best fingerprint database, Fingerbank (run by Akamai, 'millions of fingerprints' by its own site), is reached through an API with a free key, so it is out of scope as a local model, although tools such as the KYD Zeek package and the Omada-based sdn-identity-engine consume it. Open local building blocks are DHCP option fingerprints, MAC vendor (OUI) lookups, mDNS service names, passive OS fingerprinting (p0f, Satori), active probing (Nmap -O), TLS and TCP fingerprints (JA3, then JA4+), and discovery tools such as NetAlertX and IoT Inspector. ML approaches (IoT Sentinel, IoTDevID and its successor, several CNN and tree classifiers) are academic: they train on a few public captures (Aalto, UNSW, CIC-IoT) and the code is mostly single-author research. Hub search finds almost nothing usable. Open problems are generalising to new firmware and new device models, and devices that all look alike because they share a chip vendor's stack.",
+   "entries": [
+    {
+     "name": "IoT Sentinel (paper plus Python 3 port)",
+     "org": "Miettinen et al. (paper); andypitcher (port)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (the port)",
+     "released": "2016",
+     "status": "maintained",
+     "does": "The 2016 method for identifying IoT device types from the first packets a device sends: 23 packet features (protocols present, sizes, destination counters, port classes) grouped into windows of about a dozen packets, then classified. The port reads pcaps and writes the feature CSVs.",
+     "good_at": "The reference design most later work compares with; tiny compute.",
+     "weak_at": "The port is a feature extractor only, with no classifier documented, and its usage examples do not match the file names.",
+     "people_say": "No forum thread read; the repo was updated as recently as November 2026, but the README itself says the code dates from 2017 and was only moved to Python 3.",
+     "links": {
+      "repo": "https://github.com/andypitcher/IoT_Sentinel",
+      "paper": "https://arxiv.org/abs/1611.04880"
+     },
+     "community_links": []
+    },
+    {
+     "name": "IoTDevIDv2",
+     "org": "kahramankostas (research)",
+     "kind": "classical-method",
+     "params": "decision tree (tuned)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Packet-level IoT device identification: per-packet features including non-IP and low-energy protocols, feature selection by voting and a genetic algorithm, and classifiers such as decision tree, random forest and gradient boosting; the authors picked a decision tree for its balance of speed and quality.",
+     "good_at": "Ships processed feature CSVs for the Aalto, UNSW, CIC-IoT-22 and LSIF datasets, so you can reproduce it; authors say the feature set generalises to unseen data.",
+     "weak_at": "Needs tshark; Python 3.6-era scripts; the README gives no runtime figures beyond an 8 GB test machine.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/kahramankostas/IoTDevIDv2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "KYD (Know Your Device) Zeek package",
+     "org": "fatemabw",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2020",
+     "status": "stale",
+     "does": "A Zeek package that hashes the order of options in a DHCP client's parameter request list and looks it up in a local dhcp-db.txt, returning a device type with a confidence score; a helper script queries the Fingerbank API for fingerprints missing from the local file.",
+     "good_at": "Local, explainable, nearly free; installs with zkg install kyd.",
+     "weak_at": "Local database is small because Fingerbank's full database grew too large for GitHub; DHCP fingerprints appear only when a device asks for a lease.",
+     "people_say": "No community thread read; last pushed in 2020.",
+     "links": {
+      "repo": "https://github.com/fatemabw/kyd"
+     },
+     "community_links": []
+    },
+    {
+     "name": "JA4+ (JA4, JA4S, JA4H, JA4T, JA4D and others)",
+     "org": "FoxIO",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "JA4 (TLS client) BSD-3-Clause; all other JA4+ methods under the FoxIO License 1.1 (free for internal and academic use, OEM licence for products)",
+     "released": "2023-09",
+     "status": "active",
+     "does": "A family of readable network fingerprints: JA4 for TLS clients, plus server TLS, HTTP client, latency, X.509, SSH, TCP client and server, DHCP (JA4D), NTP and active-scan variants, with Wireshark and Zeek support.",
+     "good_at": "Stable under TLS extension randomisation, which broke JA3; JA4T and JA4D help tell device stacks apart without payload.",
+     "weak_at": "Most variants are not under an open licence; Suricata support is described as still in development.",
+     "people_say": "Zeek forum users are already asking about JA4 calculation edge cases such as tunnelled traffic, a sign of real use.",
+     "links": {
+      "repo": "https://github.com/FoxIO-LLC/ja4"
+     },
+     "community_links": [
+      "https://community.zeek.org/t/zeek-8-2-2-ja4-fingerprint-calc-for-tcp-inner-packets-of-geneve-decapsulated/8071"
+     ]
+    },
+    {
+     "name": "JA3",
+     "org": "Salesforce",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2017-06",
+     "status": "superseded",
+     "does": "The original TLS client fingerprint hash, still found in many feeds and logs.",
+     "good_at": "Huge existing blocklists and tooling support.",
+     "weak_at": "The repo is archived; JA4 was designed as its successor because TLS extension randomisation weakens JA3.",
+     "people_say": "No thread read; the repository is archived.",
+     "links": {
+      "repo": "https://github.com/salesforce/ja3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "p0f",
+     "org": "Michal Zalewski (original)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "no licence detected by GitHub (unofficial mirror)",
+     "released": "2012",
+     "status": "stale",
+     "does": "Passive OS fingerprinting from TCP/IP quirks of SYN packets; no probes are sent.",
+     "good_at": "Silent and tiny; still a reference for the technique.",
+     "weak_at": "Mirror last pushed in 2019; fingerprints for newer stacks are thin.",
+     "people_say": "No thread read; Satori's own description is 'Python rewrite of passive OS fingerprinting tool'.",
+     "links": {
+      "repo": "https://github.com/p0f/p0f"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Satori",
+     "org": "xnih",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A Python rewrite of passive OS fingerprinting that identifies devices from captured traffic; updated in September 2026.",
+     "good_at": "Passive, readable, still being updated.",
+     "weak_at": "Small project; coverage depends on its fingerprint files.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/xnih/satori"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Nmap OS and service detection (-O, -sV)",
+     "org": "Nmap project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Nmap Public Source License (custom, free to use)",
+     "released": "1997",
+     "status": "active",
+     "does": "Actively probes a host with TCP/IP probes and matches responses against nmap-os-db to guess OS and device type; version detection probes open ports separately.",
+     "good_at": "The standard active fingerprinting tool; works on any reachable host with open ports.",
+     "weak_at": "Active, so it generates traffic and can upset fragile IoT devices; the docs include a procedure for unidentified hosts.",
+     "people_say": "The Nmap book chapter itself covers misidentified and unidentified hosts and how to submit fingerprints, which tells you it is common for IoT gear.",
+     "links": {
+      "repo": "https://github.com/nmap/nmap",
+      "home": "https://nmap.org/book/osdetect.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Recog (Rapid7)",
+     "org": "Rapid7",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "licence file in repo (GitHub: NOASSERTION)",
+     "released": "2013-12",
+     "status": "active",
+     "does": "A framework and fingerprint database for identifying products, services, operating systems and hardware from network probe responses such as web banners and SNMP system descriptions.",
+     "good_at": "Machine-readable fingerprints for banners; implementations in several languages.",
+     "weak_at": "Needs probe data to match; not passive.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/rapid7/recog"
+     },
+     "community_links": []
+    },
+    {
+     "name": "IoT Inspector",
+     "org": "NYU mLab",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-11",
+     "status": "active",
+     "does": "Shows which smart devices are on your home network, who they talk to and how much data they send, with a local dashboard on port 8080; now shipped as a prebuilt Go program with the older Python version still available.",
+     "good_at": "Free, local, good for seeing what a new smart device phones home to.",
+     "weak_at": "Needs admin rights and an Npcap driver on Windows; a local capture tool rather than a classifier.",
+     "people_say": "No forum thread read; the README points to a wiki user guide and says the main version moved to Go.",
+     "links": {
+      "repo": "https://github.com/nyu-mlab/iot-inspector-client"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NetAlertX",
+     "org": "jokob-sk (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2021-12",
+     "status": "active",
+     "does": "A self-hosted network visibility tool that discovers devices through arp-scan, Pi-hole and DHCP imports, UniFi controller and SNMP routers, alerts on new or changed devices and runs in Docker, as a Home Assistant add-on or an Unraid app.",
+     "good_at": "Practical homelab inventory with new-device alerts; plugin system for custom scanners.",
+     "weak_at": "Inventory and change alerts, not deep fingerprinting; I did not confirm its device-type guessing.",
+     "people_say": "No forum thread read; it is a large community project with a Discord.",
+     "links": {
+      "repo": "https://github.com/netalertx/NetAlertX",
+      "home": "https://docs.netalertx.com"
+     },
+     "community_links": []
+    },
+    {
+     "name": "sdn-identity-engine",
+     "org": "farsonic (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT per repo listing",
+     "released": "2026-05",
+     "status": "active",
+     "does": "A self-hosted dashboard that names and types every client on a TP-Link Omada network by passively capturing DHCP fingerprints (matched to Fingerbank with a free key) and mDNS announcements, with an optional cloud LLM step for naming that sends device metadata to Google.",
+     "good_at": "Shows the practical recipe for homelabs: DHCP plus mDNS plus a fingerprint database.",
+     "weak_at": "Needs a Linux host on the same layer-2 segment; DHCP fingerprints only arrive on lease renewals, often hours to days apart; the AI step is cloud.",
+     "people_say": "The README is candid about the caveats above, in particular the slow DHCP signal and the privacy cost of the optional Gemini call.",
+     "links": {
+      "repo": "https://github.com/farsonic/sdn-identity-engine"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Revisiting IoT Device Identification (TMA 2021 code)",
+     "org": "DADABox research",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2021",
+     "status": "stale",
+     "does": "Code for four IoT device identification approaches from the paper, with links to the datasets used, for re-evaluating how well such classifiers hold up.",
+     "good_at": "A way to test whether a method generalises beyond its own capture.",
+     "weak_at": "Research code from 2022.",
+     "people_say": "No thread read; the README does not summarise results.",
+     "links": {
+      "repo": "https://github.com/DADABox/revisiting-iot-device-identification"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MAC vendor (OUI) lookup",
+     "org": "IEEE registry; many tools",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "public registry",
+     "released": "1990s",
+     "status": "active",
+     "does": "Maps the first three bytes of a MAC address to the manufacturer; the cheapest first guess of what a device is.",
+     "good_at": "Instant, offline, built into every network scanner and router UI.",
+     "weak_at": "Randomised MACs on phones hide it; chip vendors appear on many different products.",
+     "people_say": "The Omada identity tool lists OUI among the signals it combines, because the vendor alone is not enough.",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "FoxIO JA4+ releases",
+    "Zeek packages (kyd, ja4)",
+    "Stratosphere Lab datasets (IoT)",
+    "UNSW IoT and CIC-IoT dataset papers on arXiv",
+    "r/homelab, r/ubiquiti, r/homeassistant for device-ID workflows",
+    "NYU mLab IoT Inspector"
+   ],
+   "gap": "No open, maintained, pretrained model for IoT device type from traffic; the best database (Fingerbank) is API-only, and the research classifiers are single-author code trained on a few old captures."
+  },
+  {
+   "name": "DGA and malicious-domain detection",
+   "does": "Flags domain names that look machine-generated by malware (domain generation algorithms) or are otherwise known-bad, from the name string alone or from DNS behaviour.",
+   "uses": [
+    "DNS firewalls and Pi-hole style blocking",
+    "Spotting malware command-and-control lookups in DNS logs",
+    "Detecting DNS tunnelling",
+    "Finding lookalike (typosquat) domains for a brand"
+   ],
+   "maturity": "unsolved",
+   "state_of_play": "There is no clearly leading open model. The two usable neural detectors are small character-level networks: harpomaxx's 1D-CNN on the Hub (trained on a million popular domains plus about 1.9M DGA domains from 51 malware families) and COSSAS's DGA Detective, a temporal convolutional network installable from PyPI with a CLI and server mode. Older reference code (Endgame's LSTM, GPL, untouched since 2018) is mostly teaching material. In real tools DGA detection is a heuristic bolted onto something else: nDPI has a suspicious-DGA flow risk (an ML decision-tree proposal was rejected in 2021), Maltrail combines DGA-like heuristics with published DGA feeds, and RITA looks for DNS tunnelling in Zeek logs. Practical blocking relies on curated lists (HaGeZi, StevenBlack, Phishing.Database) rather than classifiers. Data is the real bottleneck: baderj's reverse-engineered DGA generators (GPL-2.0, updated this week) and ExtraHop's open training set give ground truth, and the 2026 DRIFT dataset (2017-2025, CC-BY-NC-SA) targets concept drift, the main failure of older models. Dictionary-based DGAs that glue real words together remain the hardest case.",
+   "entries": [
+    {
+     "name": "harpomaxx dga-detector",
+     "org": "harpomaxx",
+     "kind": "neural-model",
+     "params": "small 1D-CNN (not stated)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD (Hub tag)",
+     "released": "2024-07",
+     "status": "stale",
+     "does": "A lexical 1D-CNN DGA detector (after Catania et al., 2018) in tf-keras; trained on Alexa top-million names, a Bambenek benign feed and DGA domains from 51 families.",
+     "good_at": "Tiny, CPU-friendly, one string in and a probability out; a demo Space exists.",
+     "weak_at": "TensorFlow/Keras weights, not safetensors; the card says only 'use it wisely' and gives no evaluation; training data is dated.",
+     "people_say": "Hub activity is thin: about 870 downloads and a single metadata discussion, so there is little shared experience about false positives.",
+     "links": {
+      "hf": "https://huggingface.co/harpomaxx/dga-detector",
+      "repo": "https://github.com/harpomaxx/deepseq"
+     },
+     "community_links": [
+      "https://huggingface.co/harpomaxx/dga-detector/discussions/1"
+     ]
+    },
+    {
+     "name": "DGA Detective (dgad)",
+     "org": "COSSAS project",
+     "kind": "neural-model",
+     "params": "temporal convolutional network (small)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Classifies a domain as DGA or normal with a temporal convolutional network (keras-tcn); pip install dgad, a Docker image, a CLI client for single domains or CSV/JSONL files, and a server mode.",
+     "good_at": "The most packaged open DGA detector: versioned releases (4.1.1 in the README), CLI and server.",
+     "weak_at": "TensorFlow stack is heavy for a tiny task; primary hosting is GitLab with a GitHub push mirror, last mirrored push in 2024.",
+     "people_say": "No community thread read; issues and contributions go to the GitLab project, not GitHub.",
+     "links": {
+      "repo": "https://github.com/COSSAS/dgad",
+      "home": "https://cossas-project.org/portfolio/dgad/"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Endgame dga_predict",
+     "org": "Endgame (now Elastic)",
+     "kind": "neural-model",
+     "params": "small LSTM",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2016",
+     "status": "superseded",
+     "does": "Reference LSTM and baseline classifiers that label domains as DGA or benign, released with an Endgame paper.",
+     "good_at": "Good teaching code for character-level DGA detection.",
+     "weak_at": "Last pushed in 2018, trained on 2016-era families.",
+     "people_say": "No thread read; the repository is untouched since 2018.",
+     "links": {
+      "repo": "https://github.com/endgameinc/dga_predict"
+     },
+     "community_links": []
+    },
+    {
+     "name": "nDPI DGA flow risk",
+     "org": "ntop",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0 core",
+     "released": "2015",
+     "status": "active",
+     "does": "Sets a 'suspicious DGA domain' flow risk when a domain name looks generated; the docs warn it is suspicion not proof; later work extends the check to random-looking URL path segments.",
+     "good_at": "Free, in-line signal inside any tool that embeds nDPI.",
+     "weak_at": "The docs do not say whether it is heuristic or learned; no tunable model.",
+     "people_say": "An ML-based DGA detector (a C4.5 decision tree translated to C) was proposed in a pull request that was closed unmerged in January 2021 after reviewers asked about training-code licensing and feature extraction; a character-level LSTM was suggested but declined as too expensive at millions of packets a second. Recent issues and pull requests ask to detect DGA-like URL paths.",
+     "links": {
+      "repo": "https://github.com/ntop/nDPI"
+     },
+     "community_links": [
+      "https://github.com/ntop/nDPI/pull/1086",
+      "https://github.com/ntop/nDPI/issues/2089"
+     ]
+    },
+    {
+     "name": "Lexical features plus gradient boosting or n-gram models",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "n/a (method)",
+     "released": "2015",
+     "status": "active",
+     "does": "Compute length, character entropy, vowel/consonant ratio, bigram and trigram frequencies against a popular-domain list and feed them to random forest, XGBoost or logistic regression.",
+     "good_at": "Runs in microseconds on a router-class CPU, easy to explain and retrain.",
+     "weak_at": "Fails on dictionary-word DGAs and on unusual but legitimate names; needs a good benign list.",
+     "people_say": "Many small repos implement exactly this, from a 2017 bigram-frequency detector to recent hobby classifiers that stress dictionary-concatenation DGAs, which shows where the simple features run out.",
+     "links": {
+      "repo": "https://github.com/philarkwright/DGA-Detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "dgaNN",
+     "org": "bfilar",
+     "kind": "neural-model",
+     "params": "small CNN/LSTM variants",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2020-10",
+     "status": "stale",
+     "does": "PyTorch implementations of several deep-learning DGA classifiers.",
+     "good_at": "PyTorch alternative to the Keras models.",
+     "weak_at": "Single-author repo from 2020; GPL-3.0.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/bfilar/dgaNN"
+     },
+     "community_links": []
+    },
+    {
+     "name": "hmaccelerate/DGA_Detection",
+     "org": "hmaccelerate",
+     "kind": "neural-model",
+     "params": "small",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2018-11",
+     "status": "stale",
+     "does": "DGA detection with classical ML and deep learning, a typical hobby/research baseline under an MIT licence.",
+     "good_at": "Permissive licence for experiments.",
+     "weak_at": "Last pushed in 2019.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/hmaccelerate/DGA_Detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hub BERT DGA fine-tunes",
+     "org": "community (victoriamgdln, YangYang-Research, vishnun0027)",
+     "kind": "neural-model",
+     "params": "110M (BERT-base)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 on at least one",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "Text-classification fine-tunes of bert-base for DGA labelling; one auto-generated card shows modest accuracy and no data description.",
+     "good_at": "Loadable with transformers in two lines.",
+     "weak_at": "No data card, tiny download counts; a character-level CNN is lighter and no worse by design.",
+     "people_say": "Download counts are in single digits, so there is no community feedback.",
+     "links": {
+      "hf": "https://huggingface.co/victoriamgdln/dga-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "baderj/domain_generation_algorithms",
+     "org": "baderj",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Python re-implementations of the DGAs of real malware families (banjori, bazarbackdoor and many more) with example domains and links to the research.",
+     "good_at": "Ground truth for building or testing a detector; still updated this week.",
+     "weak_at": "Generates domains, it does not detect them; GPL-2.0.",
+     "people_say": "No thread read; it is the standard source for labelled DGA samples among hobbyist detector repos.",
+     "links": {
+      "repo": "https://github.com/baderj/domain_generation_algorithms"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ExtraHop DGA training dataset",
+     "org": "ExtraHop",
+     "kind": "library",
+     "params": "n/a (dataset)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-06",
+     "status": "maintained",
+     "does": "An openly licensed training set for DGA detection released by a network-security vendor so others can reproduce and validate research.",
+     "good_at": "Permissive licence for commercial training.",
+     "weak_at": "Small community, no pretrained model attached.",
+     "people_say": "The README argues that security datasets are valuable and rare, which is the same gap this category shows.",
+     "links": {
+      "repo": "https://github.com/ExtraHop/DGA-Detection-Training-Dataset"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DRIFT longitudinal DGA dataset (2017-2025)",
+     "org": "snsec-net",
+     "kind": "library",
+     "params": "n/a (dataset, 100M-1B rows)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-SA-3.0 (non-commercial)",
+     "released": "2026-07",
+     "status": "active",
+     "does": "A very large benign and DGA domain dataset split by year to study concept drift in DGA detectors, hosted on Hugging Face with yearly train, validation and test configs.",
+     "good_at": "Tests whether a detector trained on old data survives newer DGAs.",
+     "weak_at": "Non-commercial licence; new, little discussion.",
+     "people_say": "Under 700 downloads so far; the dataset is the clearest sign that drift is now the research focus.",
+     "links": {
+      "hf": "https://huggingface.co/datasets/snsec-net/dga-detection-drift26dsn"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Curated blocklists (HaGeZi, StevenBlack hosts, Phishing.Database)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0 (HaGeZi); MIT (StevenBlack, Phishing.Database)",
+     "released": "2012",
+     "status": "active",
+     "does": "Maintained lists of known malicious, tracking and phishing domains that DNS filters such as Pi-hole and AdGuard Home load; the practical way most people block bad domains.",
+     "good_at": "Zero model risk, updated daily, huge adoption.",
+     "weak_at": "Only knows what is already listed; no help against freshly generated DGA names.",
+     "people_say": "No thread read; the repos have tens of thousands of stars between them.",
+     "links": {
+      "repo": "https://github.com/hagezi/dns-blocklists"
+     },
+     "community_links": []
+    },
+    {
+     "name": "dnstwist",
+     "org": "elceef",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015-06",
+     "status": "maintained",
+     "does": "Generates permutations of a domain (typos, homoglyphs, bit flips) and checks which are registered, to find typosquatting, homograph phishing and brand impersonation domains; optional fuzzy hashing compares page content.",
+     "good_at": "The standard tool for lookalike-domain monitoring.",
+     "weak_at": "Generates candidates; last pushed in 2025; ssdeep availability is a recurring install problem.",
+     "people_say": "Its busiest issues are about the ssdeep dependency being missing, TLD and second-level handling, DNS-over-HTTPS support and incomplete copyright information.",
+     "links": {
+      "repo": "https://github.com/elceef/dnstwist"
+     },
+     "community_links": [
+      "https://github.com/elceef/dnstwist/issues/147",
+      "https://github.com/elceef/dnstwist/issues/137",
+      "https://github.com/elceef/dnstwist/issues/134"
+     ]
+    },
+    {
+     "name": "netrack/learn (DNS exfiltration datasets and detection)",
+     "org": "netrack",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "stale",
+     "does": "Labelled DNS exfiltration datasets and algorithms for detecting DNS tunnelling.",
+     "good_at": "Open labelled tunnelling data.",
+     "weak_at": "Last pushed in 2022.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/netrack/learn"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "harpomaxx and COSSAS repositories",
+    "baderj/domain_generation_algorithms (new malware families)",
+    "ntop/nDPI release notes (flow risks)",
+    "arXiv cs.CR DGA concept-drift papers (DSN, RAID)",
+    "r/Pihole and r/netsec for domain-blocking practice",
+    "Hugging Face dataset search 'dga'"
+   ],
+   "gap": "No maintained, evaluated, small pretrained DGA model trained on recent families; existing open models date from 2016-2020 data, and dictionary-based DGAs are not handled."
+  },
+  {
+   "name": "Phishing URL detection",
+   "does": "Flags links and web pages that are trying to steal credentials, from the URL text alone or from how the page looks and behaves.",
+   "uses": [
+    "Chat and email link scanning",
+    "Browser extensions",
+    "Mail-gateway triage of unknown links",
+    "Brand-impersonation monitoring"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The newest small models are URL-only encoders: CrabInHoney's urlbert-tiny family (v4 classifiers at 3.7M parameters, and v6, a 2M-parameter ModernBERT encoder with ten classification heads trained on public datasets) are tiny enough for a browser or a router, though they are one-person projects. The most downloaded Hub models are older fine-tunes of large general models (a BERT-large phishing classifier, a DistilBERT URL classifier, a DistilBERT email classifier with ONNX copies for the browser); Hub discussions show they misfire on genuine bank links and are weak against LLM-written spear phishing. A separate, more robust research line looks at the rendered page: Phishpedia and PhishIntention (both CC0 repos) detect logos and credential forms in a screenshot and compare with a brand list. Everything else in practice is list-based (Phishing.Database, blocklists) and classical lexical features with gradient boosting. Open problems are distribution shift (models trained on one public dataset), lookalike domains, and pages that cloak from scanners.",
+   "entries": [
+    {
+     "name": "urlbert-tiny-v4 phishing classifier",
+     "org": "CrabInHoney (community)",
+     "kind": "neural-model",
+     "params": "3.69M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "maintained",
+     "does": "A very small BERT that labels a URL string as phishing or not; trained on the ealvaradob phishing dataset (URLs only); the card points to newer v5/v6 successors.",
+     "good_at": "Millisecond inference on CPU and fits in a few MB; easy to put into an extension or gateway.",
+     "weak_at": "Looks at the URL text only; self-reported scores on one dataset do not transfer; the author already has newer versions.",
+     "people_say": "No Hub discussions; the repository has tens of thousands of downloads in total.",
+     "links": {
+      "hf": "https://huggingface.co/CrabInHoney/urlbert-tiny-v4-phishing-classifier"
+     },
+     "community_links": []
+    },
+    {
+     "name": "urlbert-tiny-v6 (encoder with 10 classification heads)",
+     "org": "CrabInHoney (community)",
+     "kind": "neural-model",
+     "params": "2.03M",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A ModernBERT-based URL encoder (hidden size 128, 6 layers, 256-token context, about 7.8 MB in FP32) distilled from several teacher models, shipped with ten classification heads trained on public malicious-URL and phishing datasets; also produces URL embeddings.",
+     "good_at": "Smallest of the Hub URL models, usable for clustering and retrieval of similar URLs as well as classification; evaluated with site-aware folds to avoid leakage per its card.",
+     "weak_at": "URL strings only; brand-new; the benchmark on the card was run by the author.",
+     "people_say": "No community discussion yet; a few hundred downloads.",
+     "links": {
+      "hf": "https://huggingface.co/CrabInHoney/urlbert-tiny-v6"
+     },
+     "community_links": []
+    },
+    {
+     "name": "urlbert-tiny-v4 malicious-URL classifier",
+     "org": "CrabInHoney (community)",
+     "kind": "neural-model",
+     "params": "3.7M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "maintained",
+     "does": "The multi-class sibling of the phishing model: labels URLs as phishing, malware or defacement versus benign.",
+     "good_at": "Same tiny footprint, more than a yes/no answer.",
+     "weak_at": "Same single-source training caveats.",
+     "people_say": "No Hub discussions.",
+     "links": {
+      "hf": "https://huggingface.co/CrabInHoney/urlbert-tiny-v4-malicious-url-classifier"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ealvaradob/bert-finetuned-phishing",
+     "org": "ealvaradob (community)",
+     "kind": "neural-model",
+     "params": "BERT-large fine-tune (about 335M)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "A bert-large-uncased fine-tune that classifies URLs, emails and SMS text as phishing or legitimate; widely used through the transformers pipeline and many Spaces.",
+     "good_at": "Convenient and popular (millions of downloads); the training dataset (ealvaradob/phishing-dataset) is public.",
+     "weak_at": "Large for the job; flags genuine banking URLs; extremely weak against LLM-generated spear-phishing in one independent test.",
+     "people_say": "A user reported genuine Indian bank login links flagged as phishing; the author replied that BERT is a language model that works better on emails and SMS than on URLs and advised combining it with threat-intelligence tools. Another researcher tested it against hundreds of LLM-written spear-phishing emails and said it flagged almost none.",
+     "links": {
+      "hf": "https://huggingface.co/ealvaradob/bert-finetuned-phishing"
+     },
+     "community_links": [
+      "https://huggingface.co/ealvaradob/bert-finetuned-phishing/discussions/2",
+      "https://huggingface.co/ealvaradob/bert-finetuned-phishing/discussions/5"
+     ]
+    },
+    {
+     "name": "kmack/malicious-url-detection",
+     "org": "kmack (community)",
+     "kind": "neural-model",
+     "params": "67M (DistilBERT)",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "A DistilBERT URL classifier trained on kmack/Phishing_urls, with a Gradio demo Space.",
+     "good_at": "Small, popular (millions of downloads), simple to deploy.",
+     "weak_at": "Single dataset; no evaluation beyond the card.",
+     "people_say": "The only Hub thread is a question about how to deploy it.",
+     "links": {
+      "hf": "https://huggingface.co/kmack/malicious-url-detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "protectai/codebert-base-Malicious_URLs-onnx",
+     "org": "Protect AI (ONNX conversion of a community model)",
+     "kind": "neural-model",
+     "params": "about 125M (CodeBERT/RoBERTa)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "not stated on the card",
+     "released": "2026-07",
+     "status": "maintained",
+     "does": "A quantized ONNX copy of DunnBC22's CodeBERT classifier for malicious URLs, for fast CPU inference.",
+     "good_at": "ONNX makes it easy to run without PyTorch.",
+     "weak_at": "No licence stated; derived from a community fine-tune on one dataset.",
+     "people_say": "No Hub discussions.",
+     "links": {
+      "hf": "https://huggingface.co/protectai/codebert-base-Malicious_URLs-onnx"
+     },
+     "community_links": []
+    },
+    {
+     "name": "cybersectony phishing-email-detection-distilbert (and ONNX copies)",
+     "org": "cybersectony (community)",
+     "kind": "neural-model",
+     "params": "67M (DistilBERT)",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "A DistilBERT classifier for phishing email text (the card lists email and URL classes); an onnx-community copy runs in the browser with transformers.js.",
+     "good_at": "Heavily used (millions of downloads) and browser-ready.",
+     "weak_at": "The saved config names its four outputs LABEL_0 to LABEL_3, so people have to guess the mapping; email-focused, not a URL scanner.",
+     "people_say": "A Hub discussion asks how others map the four unnamed outputs to classes in a mail-security workflow, and a second asks for help understanding the model.",
+     "links": {
+      "hf": "https://huggingface.co/cybersectony/phishing-email-detection-distilbert_v2.4.1"
+     },
+     "community_links": [
+      "https://huggingface.co/cybersectony/phishing-email-detection-distilbert_v2.4.1/discussions/2"
+     ]
+    },
+    {
+     "name": "Phishpedia",
+     "org": "lindsey98 (research group; USENIX Security 2021)",
+     "kind": "neural-model",
+     "params": "object detector plus Siamese logo matcher",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC0-1.0 (repository)",
+     "released": "2021-05",
+     "status": "maintained",
+     "does": "Looks at a page screenshot, detects logos and matches them against a reference brand list; if a known brand logo appears on a domain that is not that brand's, it says phishing and names the target brand.",
+     "good_at": "Interpretable (it tells you which brand is being imitated) and not tied to the URL string.",
+     "weak_at": "Needs a rendered screenshot and a brand reference list; pages without a logo slip through.",
+     "people_say": "Issues are mostly users asking how domain matching works, training and evaluation problems, how the logo classification task is set up, and a problem after loading the reference list.",
+     "links": {
+      "repo": "https://github.com/lindsey98/Phishpedia"
+     },
+     "community_links": [
+      "https://github.com/lindsey98/Phishpedia/issues/16",
+      "https://github.com/lindsey98/Phishpedia/issues/18",
+      "https://github.com/lindsey98/Phishpedia/issues/31"
+     ]
+    },
+    {
+     "name": "PhishIntention",
+     "org": "lindsey98 (research group; USENIX Security 2022)",
+     "kind": "neural-model",
+     "params": "layout detector, OCR Siamese logo matcher, credential classifier",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC0-1.0 (repository)",
+     "released": "2021-03",
+     "status": "maintained",
+     "does": "Extends Phishpedia: detects page elements, matches logos with OCR help, decides whether the page asks for credentials and can click login links to reach a credential page before ruling, so it reasons about both brand and credential-taking intent.",
+     "good_at": "Fewer false positives than brand-only matching, by design; handles pages where the login form is one click away.",
+     "weak_at": "Heavier pipeline with dynamic clicking; research code.",
+     "people_say": "No community thread read for this repo.",
+     "links": {
+      "repo": "https://github.com/lindsey98/PhishIntention"
+     },
+     "community_links": []
+    },
+    {
+     "name": "URLNet",
+     "org": "Antimalweb",
+     "kind": "neural-model",
+     "params": "small char and word CNN",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-02",
+     "status": "stale",
+     "does": "Learns a URL representation with character-level and word-level CNNs for malicious-URL detection.",
+     "good_at": "Classic and widely cited baseline.",
+     "weak_at": "TensorFlow 1-era code, last pushed in 2021.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/Antimalweb/URLNet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "URLTran",
+     "org": "bfilar",
+     "kind": "neural-model",
+     "params": "BERT-base scale",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "none declared",
+     "released": "2022",
+     "status": "stale",
+     "does": "A PyTorch and Hugging Face implementation of URLTran: transformers for phishing URL detection.",
+     "good_at": "Shows the transformer approach end to end.",
+     "weak_at": "No licence, last pushed in 2022.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/bfilar/URLTran"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lexical URL features plus random forest or gradient boosting",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "n/a (method)",
+     "released": "2010s",
+     "status": "active",
+     "does": "Hand-built features such as URL length, number of dots, digits, special characters, host age and TLD fed to scikit-learn trees; dozens of hobby repos do exactly this, usually in browser-extension demos.",
+     "good_at": "Microseconds, explainable, easy to retrain with your own data.",
+     "weak_at": "Easy to evade; the public datasets are small and unrepresentative.",
+     "people_say": "Most phishing-URL repos on GitHub with a few dozen stars are this approach, which tells you how low the barrier is and how little production use there is.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "Phishing URL feeds (Phishing.Database, JPCERT/CC phishurl-list)",
+     "org": "community; JPCERT/CC",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (Phishing.Database); none stated (JPCERT list)",
+     "released": "2018",
+     "status": "active",
+     "does": "Curated lists of known phishing domains and URLs, with Phishing.Database validating liveness using PyFunceble, usable as blocklists or training data.",
+     "good_at": "Fast, exact lookups for known bad links.",
+     "weak_at": "Lag behind new campaigns.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/Phishing-Database/Phishing.Database"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lookyloo",
+     "org": "Lookyloo project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "licence file in repo (GitHub: NOASSERTION)",
+     "released": "2017-07",
+     "status": "active",
+     "does": "A web interface that captures a website in a headless browser and shows the tree of domains it calls, helping you see what a suspicious link actually loads.",
+     "good_at": "Safe inspection and evidence for analysts, active in 2026.",
+     "weak_at": "An analysis aid, not a classifier.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/Lookyloo/lookyloo"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "CrabInHoney on Hugging Face (urlbert)",
+    "Hub dataset ealvaradob/phishing-dataset and pirocheto/phishing-url",
+    "lindsey98 (Phishpedia, PhishIntention)",
+    "Phishing-Database/Phishing.Database",
+    "r/netsec, r/sysadmin and r/selfhosted for mail and DNS filtering practice"
+   ],
+   "gap": "No open URL classifier whose reported behaviour is independent of its training dataset; the small models are trained and scored on the same public set, and nothing handles cloaked or time-limited phishing pages well."
+  },
+  {
+   "name": "File type identification",
+   "does": "Tells what a file really is from its bytes (not its name), and sometimes what programming language a text file is written in.",
+   "uses": [
+    "Routing uploads to the right scanner or parser",
+    "Sorting huge unlabelled file shares",
+    "Spotting renamed or disguised executables",
+    "Firmware and forensic triage"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Signature-based identification is a solved, boring problem: libmagic (file(1)) with roughly sixteen hundred types, TrID with a community-trained definition database of about 23,000 types, Apache Tika, Siegfried for archival formats and a family of small magic-number libraries in every language. Google's Magika, a few-MB deep-learning model, changed the conversation in 2024: it is better at telling apart text-like formats (CSV, Markdown, source code, JSON) where signatures give up and returns a confidence, but Hacker News readers found confident wrong answers on unfamiliar formats and a coverage gap against libmagic; the 2.0 release candidates move to a pure-Rust runtime, 400+ content types and YARA-rule support. The sensible pattern many commenters suggest is to run Magika as a fallback when file(1) says generic data. For executables, packers and compilers, Detect It Easy is the standard. Open problems are polyglot and adversarial files, rare formats, and models that guess instead of saying unknown.",
+   "entries": [
+    {
+     "name": "Magika",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "a few MB (small ONNX model)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-02",
+     "status": "active",
+     "does": "A tiny deep-learning model that names a file's content type from a few kilobytes of bytes at its start and end; 200+ types in the standard model, 400+ in the 2.0 release candidates, which also add Metal and CUDA acceleration, a pure-Rust tract runtime and YARA rules; Rust CLI, Python API and an experimental JS package.",
+     "good_at": "Text-like formats that signatures cannot separate (code, CSV, JSON, Markdown, config), some zip-based formats such as JAR, and a confidence value with each answer; about 5 ms per file on one CPU after loading, per the project.",
+     "weak_at": "Returns confident wrong labels on unfamiliar formats instead of saying unknown (HTML as VBA or ASP, WOFF fonts as audio, SSH keys as JavaScript), coverage is much smaller than libmagic, and sending only a file header lowers accuracy because the model relies on the end of the file too.",
+     "people_say": "On Hacker News readers called misidentification the main flaw and suggested using it only as a fallback behind file(1); one wrote it could not be relied on for automation, another that its failure modes are not predictable. A later test against the downloads folder saw it do better on zip-wrapped formats but miss Zstandard, tracker music and DjVu and over-guess source code. A maintainer explained that files under four blocks should be sent whole and larger ones as first and last blocks.",
+     "links": {
+      "repo": "https://github.com/google/magika"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39391688",
+      "https://news.ycombinator.com/item?id=45840774",
+      "https://github.com/google/magika/issues/980"
+     ]
+    },
+    {
+     "name": "libmagic / file(1)",
+     "org": "Christos Zoulas (maintainer), Ian Darwin (original)",
+     "kind": "classical-method",
+     "params": "n/a (signature database)",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "phone",
+      "mcu"
+     ],
+     "licence": "BSD-style (Ian Darwin licence; GitHub reports NOASSERTION)",
+     "released": "1986",
+     "status": "active",
+     "does": "The Unix standard: matches byte patterns from a large magic database; python-magic and most language wrappers call it.",
+     "good_at": "Fast, predictable, around sixteen hundred types, and honest: it says plain data when it does not know.",
+     "weak_at": "Weak at plain-text formats and at ZIP-based containers; one-line CSV is just text.",
+     "people_say": "In the Magika thread commenters said for the file types most people see, traditional signature tools are good enough and that file(1) failing safely to 'data' is a feature.",
+     "links": {
+      "repo": "https://github.com/file/file"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39391688"
+     ]
+    },
+    {
+     "name": "TrID",
+     "org": "mark0.net",
+     "kind": "tool-app",
+     "params": "n/a (definitions database)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Freeware for personal, non-commercial use only; closed source",
+     "released": "unknown",
+     "status": "active",
+     "does": "Identifies files by matching against a database of user-trained binary definitions (22,881 types per its site in January 2026), with a Python 3 version and a Windows installer; definitions update separately.",
+     "good_at": "Very wide coverage of obscure formats, with a probability list rather than a single guess.",
+     "weak_at": "Not for commercial use; the definition pack is the value and it is separate from the tool.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "home": "https://mark0.net/soft-trid-e.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Apache Tika",
+     "org": "Apache Software Foundation",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2009-05",
+     "status": "active",
+     "does": "A Java toolkit that detects file types and extracts metadata and text from over a thousand formats; common behind document-search pipelines.",
+     "good_at": "Detection plus extraction in one step; server mode for pipelines.",
+     "weak_at": "Needs a JVM; heavier than a magic library.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/apache/tika"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Siegfried",
+     "org": "Richard Lehane",
+     "kind": "tool-app",
+     "params": "n/a (signature files)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2014-02",
+     "status": "active",
+     "does": "Signature-based file format identification built for digital preservation, a fast single Go binary using the PRONOM registry signatures.",
+     "good_at": "Accurate, auditable identification of archival formats, updated this week.",
+     "weak_at": "Aimed at archives; weak on source code and text formats.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/richardlehane/siegfried"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Detect It Easy (DiE)",
+     "org": "horsicq",
+     "kind": "tool-app",
+     "params": "n/a (signature scripts)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2014-06",
+     "status": "active",
+     "does": "Identifies file formats and detects compilers, linkers, packers and protectors using a signature database and DiE-JS scripts, with an optional PE heuristic engine; GUI (die), CLI (diec) and scanner-only (diel) on Windows, Linux and macOS.",
+     "good_at": "The standard for 'what packed or built this executable'; scriptable.",
+     "weak_at": "Signatures lag new protectors; static only.",
+     "people_say": "No community thread read; the repository has about 12,000 stars and was updated this week.",
+     "links": {
+      "repo": "https://github.com/horsicq/Detect-It-Easy"
+     },
+     "community_links": []
+    },
+    {
+     "name": "binwalk",
+     "org": "ReFirmLabs",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2013-11",
+     "status": "maintained",
+     "does": "A firmware analysis tool that scans binary blobs for embedded files, filesystems and compressed data by signature and can extract them.",
+     "good_at": "Finding what is inside a firmware image.",
+     "weak_at": "Signature scans produce false positives on random data.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/ReFirmLabs/binwalk"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Magic-number libraries (file-type, infer, mimetype, filetype.py, puremagic)",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2013",
+     "status": "active",
+     "does": "Small per-language libraries that check a file's leading bytes: sindresorhus/file-type (JavaScript), bojand/infer (Rust), gabriel-vasile/mimetype (Go), h2non/filetype.py and cdgriffith/puremagic (pure Python).",
+     "good_at": "Dependency-free, microseconds, ideal for upload checks.",
+     "weak_at": "Only formats with distinctive headers; no help for text or container formats.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/sindresorhus/file-type"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ExifTool",
+     "org": "exiftool project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0 per GitHub",
+     "released": "unknown",
+     "status": "active",
+     "does": "Reads and writes metadata and identifies the format of a very wide range of media and document files.",
+     "good_at": "The deepest metadata reader; identifies by content and extension.",
+     "weak_at": "Perl, not a security classifier.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/exiftool/exiftool"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Guesslang and vscode-languagedetection",
+     "org": "yoeo; Microsoft",
+     "kind": "neural-model",
+     "params": "small (a few MB TF.js model)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2017",
+     "status": "maintained",
+     "does": "Detects the programming language of a source snippet with a small neural model; the npm port from Microsoft uses the Guesslang model and ranks language IDs by confidence.",
+     "good_at": "Language ID without file extensions, small enough for browsers and editors.",
+     "weak_at": "Ignores snippets under 20 characters by default and only uses the first 100,000; the top guess can be low-confidence.",
+     "people_say": "Users ask how to use the model in browser or Next.js apps, since the original build targeted Node and pulled in fs and path. Some hit a readFile TypeError, and one asked how it compares with Google's Magika.",
+     "links": {
+      "repo": "https://github.com/microsoft/vscode-languagedetection"
+     },
+     "community_links": [
+      "https://github.com/microsoft/vscode-languagedetection/issues/1",
+      "https://github.com/microsoft/vscode-languagedetection/issues/21",
+      "https://github.com/microsoft/vscode-languagedetection/issues/20",
+      "https://github.com/microsoft/vscode-languagedetection/pull/19"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GitHub Linguist and hyperpolyglot",
+     "org": "GitHub; community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (Linguist); Apache-2.0 (hyperpolyglot)",
+     "released": "2011",
+     "status": "active",
+     "does": "Rule and classifier based programming-language detection used by GitHub; hyperpolyglot is a fast Rust port.",
+     "good_at": "Handles ambiguous extensions with heuristics.",
+     "weak_at": "Hyperpolyglot last pushed in 2024.",
+     "people_say": "In the Magika thread commenters asked how Magika compares with rule-based tools like Linguist.",
+     "links": {
+      "repo": "https://github.com/github-linguist/linguist"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45840774"
+     ]
+    }
+   ],
+   "watch": [
+    "google/magika releases (2.0)",
+    "file/file and TrID definition updates",
+    "horsicq/Detect-It-Easy signatures",
+    "r/netsec and r/ReverseEngineering",
+    "Hacker News threads on Magika"
+   ],
+   "gap": "No model reliably says 'unknown' on formats it has not seen or resists adversarially crafted files; ML identification is best used behind a signature tool."
+  },
+  {
+   "name": "Malware classification",
+   "does": "Predicts whether a program or document is malicious (or which family it belongs to) from static features, raw bytes or behaviour, usually as a triage step before deeper analysis.",
+   "uses": [
+    "Triage of uploads and email attachments",
+    "Research baselines for new feature sets",
+    "Pre-filtering before sandbox analysis",
+    "Rule-based hunting with signatures"
+   ],
+   "maturity": "research-only",
+   "state_of_play": "Real defenders mostly use signatures and rules: ClamAV (GPL-2.0, signature database via freshclam) and YARA, whose maintainers now direct new features to the Rust rewrite YARA-X (BSD-3-Clause, called mature and stable by its FAQ), plus capa, which reports what an executable can do mapped to ATT&CK. ML is a research and triage layer. The open baselines are Elastic's EMBER family (LightGBM on static PE features) and, since 2025, EMBER2024 with 3.2 million files covering Win32, Win64, .NET, APK, PDF and ELF and 14 downloadable LightGBM models; Sophos's SOREL-20M (Apache-2.0 code, separate data terms, disarmed binaries) and the MalConv family of raw-byte CNNs complete the picture. Feature extraction relies on LIEF, FLOSS and capa; Android work builds on Androguard. All these ML models are trained on data from specific years and drift quickly, and EMBER2024 issues show how fragile the Python dependency stack is (signify releases broke Authenticode parsing). A newer track is security-tuned language models (Cisco Foundation AI's Foundation-Sec-8B family, a 1B vulnerability-localisation model), which are covered as a separate suggested category. None of these should be treated as an antivirus replacement.",
+   "entries": [
+    {
+     "name": "EMBER2024 and thrember",
+     "org": "FutureComputing4AI",
+     "kind": "classical-method",
+     "params": "14 LightGBM classifiers",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "A dataset and baseline models: about 3.2 million malicious and benign files first seen between September 2023 and December 2024 across Win32, Win64, .NET, APK, PDF and ELF, raw features and labels (detection, family and behaviour tags) and 14 LightGBM models you can download with thrember; recent updates add capa results.",
+     "good_at": "The most current open static-feature baseline, small models, honest about drift with a time-split design and a hard challenge set.",
+     "weak_at": "Training needs about 48 GB of feature data; Python dependency breakage (signify 0.8+ breaks Authenticode parsing, OpenSSL 3.0.10 import failure); it is a triage model, not a verdict.",
+     "people_say": "The issue tracker is mostly dependency breakage (signify 0.8, OpenSSL import), duplicated Win64 weekly records after a capa update, and one user asking how to build feature vectors for a single PDF; someone wrote a CLI called mlscan around the 14 models.",
+     "links": {
+      "repo": "https://github.com/FutureComputing4AI/EMBER2024"
+     },
+     "community_links": [
+      "https://github.com/FutureComputing4AI/EMBER2024/issues/4",
+      "https://github.com/FutureComputing4AI/EMBER2024/issues/20",
+      "https://github.com/FutureComputing4AI/EMBER2024/issues/17"
+     ]
+    },
+    {
+     "name": "EMBER (2018) and LightGBM baseline",
+     "org": "Elastic (Endgame)",
+     "kind": "classical-method",
+     "params": "LightGBM (one model)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 code; data files MIT",
+     "released": "2018",
+     "status": "superseded",
+     "does": "The original open benchmark: features from one million Windows PE files and a LightGBM model; the repo archived in 2026 and is read-only.",
+     "good_at": "Still the clearest introduction to static malware ML.",
+     "weak_at": "Features are pinned to LIEF 0.9.0 and a model trained on features from another LIEF version can give unpredictable results; 2018 malware.",
+     "people_say": "The README itself warns about the LIEF version dependency and that LIEF 0.9.0 will not install on an M1 Mac, with a conda Docker file as the workaround.",
+     "links": {
+      "repo": "https://github.com/elastic/ember"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SOREL-20M",
+     "org": "Sophos",
+     "kind": "classical-method",
+     "params": "feed-forward nets and LightGBM (5 seeds each)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 code; separate Terms and Conditions for the data",
+     "released": "2020-12",
+     "status": "stale",
+     "does": "A 20-million-sample malware dataset with features, labels and baseline models: feed-forward network checkpoints and LightGBM models; the roughly 8 TB of binaries are disarmed (headers altered to prevent execution) and no benign files are provided.",
+     "good_at": "Large, labelled, with the models published.",
+     "weak_at": "The repo was last pushed in 2021 and has no benign binaries; data terms need reading before use.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/sophos/SOREL-20M"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MalConv and MalConv2",
+     "org": "FutureComputing4AI",
+     "kind": "neural-model",
+     "params": "raw-byte CNN (small)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Convolutional networks that read the raw bytes of an executable (no feature engineering); MalConv2 uses a fixed-memory pooling trick (LowMemConv) so very long files fit, and a pretrained checkpoint (malconvGCT_nocat) is included.",
+     "good_at": "End-to-end on bytes, constant memory regardless of file size.",
+     "weak_at": "The README calls it research-quality code with no warranty and warns that its non-negative training option is faulty; adversarial robustness of raw-byte models is a known concern in the literature.",
+     "people_say": "No community thread read; the maintainers' own README is the main warning.",
+     "links": {
+      "repo": "https://github.com/FutureComputing4AI/MalConv2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ClamAV",
+     "org": "Cisco Talos",
+     "kind": "tool-app",
+     "params": "n/a (signature database)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "GPL-2.0 (UnRAR loaded separately)",
+     "released": "unknown",
+     "status": "active",
+     "does": "The open-source antivirus engine: signature matching with a database updated through freshclam, with clamd as a daemon for mail and file-server scanning; runs on Linux, macOS and Windows and in Docker.",
+     "good_at": "Free, ubiquitous in mail gateways, trivial to integrate, still actively developed.",
+     "weak_at": "Signature-only detection; slow scans after a release for some users; database download blocks (429/403 from the CDN) and FIPS systems.",
+     "people_say": "The most-commented issues are that ClamAV was unusable on FIPS-enabled Linux because of MD5 use (83 comments), that scans became unbearably slow since 0.105, requests for arm64 and non-root Docker images, and freshclam being blocked by the CDN with 429 or 403 errors.",
+     "links": {
+      "repo": "https://github.com/Cisco-Talos/clamav"
+     },
+     "community_links": [
+      "https://github.com/Cisco-Talos/clamav/issues/564",
+      "https://github.com/Cisco-Talos/clamav/issues/590",
+      "https://github.com/Cisco-Talos/clamav/issues/592"
+     ]
+    },
+    {
+     "name": "YARA and YARA-X",
+     "org": "VirusTotal",
+     "kind": "classical-method",
+     "params": "n/a (rules)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2012",
+     "status": "active",
+     "does": "The rule language for describing malware by text and byte patterns; YARA-X is the Rust rewrite said to be faster, safer and more user-friendly, with C, Go, JavaScript/WASM and Python bindings; classic YARA gets bug fixes while new large features go to YARA-X.",
+     "good_at": "The universal way to share malware signatures; Magika's 2.0 release candidates even add YARA support.",
+     "weak_at": "Rules need an analyst to write; detecting nothing you have not described.",
+     "people_say": "YARA-X's issues are engineering threads: thread-safety of the library, alternative Aho-Corasick packages, slow Go ReadFrom on large rule files, and an mmap out-of-memory error on Cloud Run.",
+     "links": {
+      "repo": "https://github.com/VirusTotal/yara-x"
+     },
+     "community_links": [
+      "https://github.com/VirusTotal/yara-x/issues/182",
+      "https://github.com/VirusTotal/yara-x/issues/209",
+      "https://github.com/VirusTotal/yara-x/issues/292"
+     ]
+    },
+    {
+     "name": "capa",
+     "org": "Mandiant FLARE",
+     "kind": "tool-app",
+     "params": "n/a (rules)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-06",
+     "status": "active",
+     "does": "Identifies capabilities in executables (for example install a service, backdoor) using hundreds of rules in the separate capa-rules repo and maps them to ATT&CK; reads PE, ELF, .NET, shellcode and sandbox reports from CAPE, DRAKVUF and VMRay.",
+     "good_at": "Explains what a binary can do in analyst language; the EMBER2024 data now includes capa output.",
+     "weak_at": "Static rules; a Python memory leak and .NET dynamic-analysis caveats have been raised.",
+     "people_say": "The long threads are about warning users when dynamic analysis is run on .NET samples, a memory leak in the Python version, FLIRT signature sets and showing rule prevalence.",
+     "links": {
+      "repo": "https://github.com/mandiant/capa"
+     },
+     "community_links": [
+      "https://github.com/mandiant/capa/issues/1864",
+      "https://github.com/mandiant/capa/issues/736",
+      "https://github.com/mandiant/capa/issues/520"
+     ]
+    },
+    {
+     "name": "FLOSS",
+     "org": "Mandiant FLARE",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2016-03",
+     "status": "active",
+     "does": "Extracts static, stack, tight and decoded strings from malware binaries, including Go and Rust strings, finding what plain strings misses.",
+     "good_at": "Quick wins in triage; feeds features to ML and rules.",
+     "weak_at": "Not a classifier.",
+     "people_say": "No community thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/mandiant/flare-floss"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LIEF",
+     "org": "LIEF project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-03",
+     "status": "active",
+     "does": "Parses, modifies and abstracts ELF, PE, Mach-O, COFF and Android formats (C++, Python, Rust); the feature extractor behind EMBER.",
+     "good_at": "The standard parsing layer for static malware ML.",
+     "weak_at": "Version changes alter extracted features, which breaks older trained models.",
+     "people_say": "EMBER's README warns that models trained on features from one LIEF version give unpredictable results on another.",
+     "links": {
+      "repo": "https://github.com/lief-project/LIEF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Androguard",
+     "org": "Anthony Desnos and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2014-09",
+     "status": "maintained",
+     "does": "A Python toolkit for Android reverse engineering: opens APKs, inspects manifests, permissions and DEX code, does cross-references and vulnerability scans, has a CLI and an MCP server, and is used by MobSF and Quark-Engine.",
+     "good_at": "The base for Android malware feature extraction.",
+     "weak_at": "Version 5 is not on PyPI yet (4.1.4 is), docs are marked outdated, and some old functions were removed in 4.x.",
+     "people_say": "No community thread read; the README itself flags the version and documentation gaps.",
+     "links": {
+      "repo": "https://github.com/androguard/androguard"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BigBird syscall malware classifier",
+     "org": "CyberDataLab",
+     "kind": "neural-model",
+     "params": "128M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-12",
+     "status": "stale",
+     "does": "A BigBird text classifier on sequences of system calls from IoT devices, with five labels (normal, Bashlite, TheTick, Bdvl, ransomware proof of concept), from a MILCOM 2024 paper.",
+     "good_at": "A behaviour-based approach on the Hub with a paper and data link.",
+     "weak_at": "Only five labels from one dataset; a few hundred downloads.",
+     "people_say": "No Hub discussions.",
+     "links": {
+      "hf": "https://huggingface.co/CyberDataLab/BigBird_Syscall_Malware",
+      "paper": "https://arxiv.org/abs/2405.09318"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hub community static-malware classifiers",
+     "org": "community (e.g. sibumi, majorprojectmalware, yuvaliloo)",
+     "kind": "neural-model",
+     "params": "66M (DistilBERT) to 110M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not stated on most cards",
+     "released": "2024-2025",
+     "status": "stale",
+     "does": "Text-classification fine-tunes and a LightGBM triage model uploaded for malware detection, mostly student projects trained on a single dataset; there is also a Hub dataset of real, executable malware samples with CAPE sandbox reports (CC-BY-NC-SA 4.0, handle with care).",
+     "good_at": "Quick demos of the pipeline.",
+     "weak_at": "No trustworthy evaluation, download counts in the tens to hundreds.",
+     "people_say": "Hub search for malware ranks only a handful of these by downloads and none has real discussion.",
+     "links": {
+      "hf": "https://huggingface.co/sibumi/DISTILBERT_static_malware-detection"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "FutureComputing4AI (EMBER2024, MalConv2)",
+    "VirusTotal/yara-x releases",
+    "mandiant/capa and capa-rules",
+    "Cisco-Talos/clamav",
+    "r/Malware and r/ReverseEngineering",
+    "Hugging Face org fdtn-ai (Foundation AI) for security models"
+   ],
+   "gap": "No small open model that stays accurate on new malware without retraining on fresh labelled data; static ML baselines are trained on one year's files, and adversarial byte edits remain a known weakness."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Encrypted traffic classification",
+   "family": "Security & ops",
+   "why": "A whole research line (ET-BERT, NetMamba, Deep Packet, FlowPic, TrafficGPT, TFE-GNN) classifies applications and VPNs in encrypted flows with small models; it is distinct from signature IDS and from IoT fingerprinting.",
+   "examples": [
+    "ET-BERT",
+    "NetMamba",
+    "Deep Packet",
+    "FlowPic",
+    "TrafficGPT"
+   ]
+  },
+  {
+   "name": "Network protocol and TLS fingerprinting",
+   "family": "Security & ops",
+   "why": "JA3, JA4+ (TLS, TCP, DHCP, SSH, HTTP), p0f-style passive OS fingerprints and DHCP fingerprints are cheap hash methods used by IDS, device inventory and threat hunting; JA4 only partly has an open licence.",
+   "examples": [
+    "JA4+ (FoxIO)",
+    "JA3",
+    "p0f",
+    "Satori",
+    "KYD DHCP fingerprints"
+   ]
+  },
+  {
+   "name": "Flow feature extraction and deep packet inspection",
+   "family": "Security & ops",
+   "why": "The glue under every network ML model: flow exporters and DPI libraries that produce the features and application labels.",
+   "examples": [
+    "NFStream",
+    "nDPI",
+    "nPrint",
+    "CICFlowMeter",
+    "Zeek"
+   ]
+  },
+  {
+   "name": "Host intrusion detection and file integrity monitoring",
+   "family": "Security & ops",
+   "why": "Wazuh, OSSEC, fail2ban and OpenSnitch are rule-based host defences that small teams actually run; the catalog only touches Wazuh under config drift.",
+   "examples": [
+    "Wazuh",
+    "OSSEC",
+    "fail2ban",
+    "OpenSnitch"
+   ]
+  },
+  {
+   "name": "DNS tunnelling and exfiltration detection",
+   "family": "Security & ops",
+   "why": "Distinct from DGA detection: looks at query patterns and payload size; RITA and labelled datasets such as netrack/learn exist.",
+   "examples": [
+    "RITA",
+    "netrack/learn",
+    "nDPI DNS risk flags"
+   ]
+  },
+  {
+   "name": "Dynamic malware analysis and sandbox report classification",
+   "family": "Security & ops",
+   "why": "Behaviour-based models (system-call sequences, CAPE sandbox reports) complement static classifiers; example on the Hub is a BigBird syscall model for IoT malware and a CAPE-report dataset.",
+   "examples": [
+    "CyberDataLab BigBird syscall classifier",
+    "CAPE sandbox reports (dataset)",
+    "capa on sandbox output"
+   ]
+  },
+  {
+   "name": "Fuzzy and similarity hashing for files and malware",
+   "family": "Security & ops",
+   "why": "ssdeep and TLSH give a cheap, model-free way to cluster near-duplicate samples and web pages (dnstwist uses ssdeep); not covered by file identification or malware classification.",
+   "examples": [
+    "ssdeep",
+    "TLSH",
+    "dnstwist page comparison"
+   ]
+  },
+  {
+   "name": "Binary code similarity and function matching",
+   "family": "Security & ops",
+   "why": "Small transformer models such as jTrans embed disassembled functions for matching and malware family work; one example (PurCL jTrans malware) is on the Hub.",
+   "examples": [
+    "jTrans (PurCL)",
+    "BinDiff-style matching"
+   ]
+  },
+  {
+   "name": "Security-domain language models",
+   "family": "Security & ops",
+   "why": "Cisco Foundation AI's Foundation-Sec-8B family (base, instruct, reasoning, 1.1, with official Q4_K_M and Q8_0 GGUFs) fits 16 GB quantized; there is overlap with SOC alert triage and source-code vulnerability detection (antares-1b, gated, 1.8B), but the general analyst-assistant models deserve their own category. Many community cybersecurity fine-tunes on the Hub are abliterated or offensive-use variants of large models; quality is unverified.",
+   "examples": [
+    "Foundation-Sec-8B-Instruct",
+    "Foundation-Sec-8B-Reasoning",
+    "antares-1b",
+    "Lily-Cybersecurity-7B (Apache-2.0, segolilylabs)",
+    "Titus-CybersecurityLLM (AlicanKiraz0, Apache-2.0)",
+    "wazuh-llama-3.1-8b-assistant (pyToshka, llama3.1 licence)"
+   ]
+  },
+  {
+   "name": "Web attack and WAF request classification",
+   "family": "Security & ops",
+   "why": "CrowdSec AppSec on Coraza and the OWASP Core Rule Set are the practical self-hosted options, and a few small BERT intrusion models on the Hub classify web requests; the ML angle is untested.",
+   "examples": [
+    "Coraza + OWASP CRS",
+    "CrowdSec AppSec",
+    "Jeevan0405 website intrusion BERT"
+   ]
+  },
+  {
+   "name": "Android app malware analysis",
+   "family": "Security & ops",
+   "why": "Androguard, Quark-Engine and MobSF form an open static-analysis stack for APKs that is separate from PE-based malware ML.",
+   "examples": [
+    "Androguard",
+    "Quark-Engine",
+    "MobSF"
+   ]
+  },
+  {
+   "name": "Vehicle CAN-bus intrusion detection",
+   "family": "Robotics, games & simulation",
+   "why": "Small intrusion-detection models for CAN traffic exist on the Hub (e.g. a knowledge-distilled GAT) and belong with embedded and vehicle security rather than IT networks.",
+   "examples": [
+    "SidraBhatti/kd-gat-can-intrusion-detection"
+   ]
+  },
+  {
+   "name": "SOC alert triage",
+   "family": "Security & ops",
+   "why": "Small LoRA-tuned models that rank or summarise SIEM/EDR alerts (Wazuh Triage LoRA, Wazuh assistant GGUFs, tiny-aya-wazuh-analyst) are an emerging niche distinct from anomaly detection.",
+   "examples": [
+    "ragraph-ai/Qwen3.5-4B-Wazuh-Triage-LoRA",
+    "pyToshka/wazuh-llama-3.1-8b-assistant",
+    "Yusheng88/tiny-aya-wazuh-analyst (CC-BY-NC-4.0)"
+   ]
+  },
+  {
+   "name": "Physical intrusion and zone monitoring (video)",
+   "family": "Security & ops",
+   "why": "Intel/intrusion-detection (OpenVINO, YOLO26 or DETR person detector plus polygon zone check) shows a vendor-zoo model for restricted-area alerts; not network intrusion.",
+   "examples": [
+    "Intel/intrusion-detection"
+   ]
+  }
+ ]
+}

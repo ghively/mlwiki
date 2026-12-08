@@ -1,0 +1,2848 @@
+{
+ "chunk": "new-gen-3d-and-animation-pipeline",
+ "family": "Generation: image, 3D & animation",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Mesh repair, remeshing and retopology",
+   "does": "Turns dirty, non-watertight or very dense triangle meshes into clean, manifold, lower-poly or quad-dominant meshes ready for printing, rigging or game engines.",
+   "uses": [
+    "Making AI-generated meshes watertight for 3D printing",
+    "Quad retopology of Hunyuan3D / TRELLIS output before rigging",
+    "Decimating scans to game-ready triangle budgets",
+    "Boolean and CAD operations that must not leave holes"
+   ],
+   "maturity": "mature",
+   "state_of_play": "This is almost entirely classical geometry processing: field-aligned quad remeshers (Instant Meshes, QuadriFlow, QuadWild), watertight/tetrahedral repair (ManifoldPlus, fTetWild), and general libraries (Trimesh, PyMeshLab, Open3D, libigl, CGAL). Nearly all of it runs on a CPU with a few GB of RAM. The older quad remeshers have not had upstream commits for years, yet remain the default free answer, and the Blender add-on RetopoFlow is the actively maintained manual route. Dense, noisy meshes from image-to-3D models are the new stress test: people report that classical remeshers struggle with them, and the neural retopology models (MeshAnything, BPT) are covered in the part-aware meshes category rather than here. Install friction (Gurobi dependency, Qt/DLL mismatches, macOS file dialogs) is the most common complaint.",
+   "entries": [
+    {
+     "name": "Manifold (manifold3d)",
+     "org": "Emmett Lalish (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "A geometry library for creating and combining manifold triangle meshes with guaranteed topological correctness, in C++, Python (manifold3d) and WASM. It is the Boolean engine behind several CAD tools.",
+     "good_at": "Boolean operations that never leave non-manifold output; fast; runs in the browser.",
+     "weak_at": "It needs input that is already manifold; it does not repair broken meshes.",
+     "people_say": "A pull request adds Minkowski sum and difference, arguing that the naive approach gives nicer output mesh topology without any need for surface simplification.",
+     "links": {
+      "repo": "https://github.com/elalish/manifold",
+      "home": "https://manifoldcad.org"
+     },
+     "community_links": [
+      "https://github.com/elalish/manifold/pull/666"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ManifoldPlus",
+     "org": "Jingwei Huang et al. (Stanford)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not stated on GitHub",
+     "released": "2020",
+     "status": "stale",
+     "does": "Generates a watertight manifold surface from a triangle soup (broken, self-intersecting or open meshes) using an adaptive octree, so it works on meshes other repairers choke on.",
+     "good_at": "Guaranteed-closed output from very dirty inputs such as ShapeNet-style meshes.",
+     "weak_at": "Changes fine geometry and can bloat triangle counts; no commits since 2023; no licence file.",
+     "people_say": "Issue threads ask how to simplify the complex output meshes and how to check the result with Trimesh, which suggests it is used as a pre-step in learning pipelines. Open issues about ShapeNet conversion have sat unanswered.",
+     "links": {
+      "repo": "https://github.com/hjwdzh/ManifoldPlus"
+     },
+     "community_links": [
+      "https://github.com/hjwdzh/ManifoldPlus/issues/7",
+      "https://github.com/hjwdzh/ManifoldPlus/issues/6"
+     ]
+    },
+    {
+     "name": "fTetWild (and TetWild)",
+     "org": "Yixin Hu / NYU geometry lab",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MPL-2.0",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Robust tetrahedral meshing that can turn messy meshes into clean closed surfaces by wrapping them in a tetrahedral volume and extracting the outside.",
+     "good_at": "Turning very dirty input into guaranteed watertight output; the last-resort fixer inside newer repair tools.",
+     "weak_at": "Alters geometry and can be slow on huge meshes; building it (GMP dependency, Windows) is a common stumbling block.",
+     "people_say": "Issues are mostly build trouble: a CMake/GMP error thread has 19 comments and a Windows compile thread is still open. Users still reach for it when nothing else produces a closed mesh.",
+     "links": {
+      "repo": "https://github.com/wildmeshing/fTetWild",
+      "home": "https://yixin-hu.github.io/ftetwild.pdf"
+     },
+     "community_links": [
+      "https://github.com/wildmeshing/fTetWild/issues/12",
+      "https://github.com/wildmeshing/fTetWild/issues/33"
+     ]
+    },
+    {
+     "name": "PyMeshFix",
+     "org": "PyVista (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2016",
+     "status": "maintained",
+     "does": "A Python wrapper around MeshFix that automatically fills holes and removes degenerate triangles in surface meshes.",
+     "good_at": "Fast one-line hole filling and cleanup of triangle soups from scans or AI output.",
+     "weak_at": "GPL licence; may disturb fine detail near repaired areas; does not remesh.",
+     "people_say": "Users welcome a Python mesh repair tool, but several report that the package pulls in pyvista and VTK, which makes the core MeshFix wrapper hard to use alone. Reported problems include an access violation on Windows during repair() and a missing Python 3.10 wheel.",
+     "links": {
+      "repo": "https://github.com/pyvista/pymeshfix"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42793695",
+      "https://github.com/pyvista/pymeshfix/issues/21",
+      "https://github.com/pyvista/pymeshfix/issues/16",
+      "https://github.com/pyvista/pymeshfix/issues/41",
+      "https://github.com/pyvista/pymeshfix/pull/42",
+      "https://github.com/pyvista/pymeshfix/issues/8"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PyMeshLab / MeshLab",
+     "org": "ISTI-CNR VCLab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2005 (MeshLab) / 2020 (PyMeshLab)",
+     "status": "active",
+     "does": "The long-running open mesh-processing system and its Python bindings, with filters for hole closing, remeshing, decimation, normal repair and manifold cleaning.",
+     "good_at": "A deep filter library for mesh cleanup before printing, scriptable from Python.",
+     "weak_at": "GPL; PyMeshLab installs are fragile on Windows DLLs, Apple-silicon and old Qt systems; releases have slowed.",
+     "people_say": "The most-commented PyMeshLab issues are install failures: a Windows DLL import error (34 comments), M1 installation (32) and a missing Qt 5.15 library on Linux.",
+     "links": {
+      "repo": "https://github.com/cnr-isti-vclab/PyMeshLab",
+      "home": "http://www.meshlab.net"
+     },
+     "community_links": [
+      "https://github.com/cnr-isti-vclab/PyMeshLab/issues/47",
+      "https://github.com/cnr-isti-vclab/PyMeshLab/issues/167",
+      "https://github.com/cnr-isti-vclab/PyMeshLab/issues/225"
+     ]
+    },
+    {
+     "name": "Trimesh",
+     "org": "Michael Dawson-Haggerty",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2013",
+     "status": "active",
+     "does": "Python library for loading and analysing triangle meshes, with watertightness checks, hole filling, winding/normal fixing and format conversion.",
+     "good_at": "The glue library of most 3D-generation repos; simple watertight tests and basic repair.",
+     "weak_at": "Repair is basic (small holes, winding); no heavy remeshing.",
+     "people_say": "One user suggests that generating meshes in Python and loading the vertices with trimesh is easier than other routes. A GitHub issue reports inaccurate results from Trimesh.contains, which the reporter suspects comes from PyEmbree.",
+     "links": {
+      "repo": "https://github.com/mikedh/trimesh",
+      "home": "https://trimesh.org"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46802536",
+      "https://github.com/mikedh/trimesh/issues/242"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Open3D (mesh tools)",
+     "org": "Intel Intelligent Systems Lab / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2016",
+     "status": "active",
+     "does": "A broad 3D-data library whose mesh module offers hole detection, non-manifold edge/vertex removal, quadric decimation, Poisson and ball-pivoting reconstruction and smoothing.",
+     "good_at": "One dependency covering point-cloud to mesh reconstruction, cleanup and decimation in Python.",
+     "weak_at": "Repair filters are less thorough than MeshLab; a heavy install for a small task.",
+     "people_say": "Very widely installed (about 14,000 stars) and updated in November 2026; seen as the default for point-cloud work rather than a dedicated repair tool.",
+     "links": {
+      "repo": "https://github.com/isl-org/Open3D",
+      "home": "http://www.open3d.org"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "libigl",
+     "org": "libigl contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MPL-2.0 core (per repo description); some optional modules GPL",
+     "released": "2014",
+     "status": "active",
+     "does": "A header-only C++ geometry-processing library (with Python bindings) covering remeshing, parameterisation, winding numbers, Booleans and mesh repair primitives.",
+     "good_at": "Building blocks for custom repair and remeshing code with solid, research-grade algorithms.",
+     "weak_at": "A library, not an app; needs programming; module licences differ.",
+     "people_say": "Praised for having a very large set of implemented geometry algorithms, with new papers often implemented in it soon after publication, and recommended as a generalist choice next to CGAL. One user uses it for parameterization alongside CGAL for mesh booleans.",
+     "links": {
+      "repo": "https://github.com/libigl/libigl",
+      "home": "http://libigl.github.io/libigl/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=20076774",
+      "https://news.ycombinator.com/item?id=34754756",
+      "https://news.ycombinator.com/item?id=20078514",
+      "https://news.ycombinator.com/item?id=14723645",
+      "https://news.ycombinator.com/item?id=34760599"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CGAL (Polygon Mesh Processing)",
+     "org": "CGAL Project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0 or LGPL by package, commercial licence available",
+     "released": "1996 (repo history from 2014)",
+     "status": "active",
+     "does": "The standard C++ computational-geometry library; its Polygon Mesh Processing package does hole filling, self-intersection repair, isotropic remeshing and corefinement Booleans.",
+     "good_at": "Exact-arithmetic robustness; the reference implementation for many repair operations.",
+     "weak_at": "Heavy C++ templates and slow builds; copyleft licensing for many packages.",
+     "people_say": "Developers point to it as the proper geometric kernel for CAD and geometry work rather than raw floating point. Some ask for a CGAL-like library with a license that fits iOS App Store distribution, and Python bindings exist via SWIG, though one person doubts speed-critical geometry works well from Python.",
+     "links": {
+      "repo": "https://github.com/CGAL/cgal"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9623707",
+      "https://news.ycombinator.com/item?id=8976885",
+      "https://news.ycombinator.com/item?id=8975534",
+      "https://news.ycombinator.com/item?id=9625041",
+      "https://news.ycombinator.com/item?id=9052018"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Instant Meshes",
+     "org": "Wenzel Jakob et al.",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-style (GitHub lists NOASSERTION)",
+     "released": "2015",
+     "status": "stale",
+     "does": "Field-aligned quad remeshing with an interactive GUI; it computes a direction field and extracts clean quad-dominant topology.",
+     "good_at": "Dependable organic retopology with sketched guidance strokes; no GPU needed; very popular (about 6,300 stars).",
+     "weak_at": "No upstream commits since early 2022; open-file dialogs fail on recent macOS; needs reasonably clean input.",
+     "people_say": "A macOS Sequoia thread where the Open Mesh dialog does nothing has 29 comments and many me-too replies. A Hacker News thread on Hunyuan3D said remeshers struggle with dense AI meshes and that the commercial Quad Remesher damaged fidelity on Hunyuan3D v2 output.",
+     "links": {
+      "repo": "https://github.com/wjakob/instant-meshes"
+     },
+     "community_links": [
+      "https://github.com/wjakob/instant-meshes/issues/163",
+      "https://news.ycombinator.com/item?id=43419237"
+     ]
+    },
+    {
+     "name": "QuadriFlow",
+     "org": "Jingwei Huang et al.",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "custom text (GitHub lists NOASSERTION)",
+     "released": "2018",
+     "status": "stale",
+     "does": "A scalable quadrangulation method using minimum-cost network flow that guarantees a manifold, consistent quad mesh; it is the algorithm behind Blender's Quadriflow remesh.",
+     "good_at": "Robust quad meshes with an exact target face count.",
+     "weak_at": "Not updated since 2019; no semantic awareness or edge-flow control beyond curvature.",
+     "people_say": "Mostly used through Blender; the issue tracker is dominated by requests for releases and build help.",
+     "links": {
+      "repo": "https://github.com/hjwdzh/QuadriFlow",
+      "home": "http://stanford.edu/~jingweih/papers/quadriflow/"
+     },
+     "community_links": [
+      "https://github.com/hjwdzh/QuadriFlow/issues/22"
+     ]
+    },
+    {
+     "name": "QuadWild (BiMDF)",
+     "org": "Nico Pietroni et al.",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2021",
+     "status": "stale",
+     "does": "Feature-line driven quad remeshing that respects sharp features and produces patch layouts, aimed at CAD-like and mechanical shapes where Instant Meshes blurs edges.",
+     "good_at": "Quad layouts that follow hard edges.",
+     "weak_at": "Build required a commercial Gurobi solver in the original; no commits since 2022.",
+     "people_say": "The first issue is a user unable to compile because of Gurobi, who then explored HiGHS and Cbc as open replacements; another asks for prebuilt binaries to drive adoption.",
+     "links": {
+      "repo": "https://github.com/nicopietroni/quadwild"
+     },
+     "community_links": [
+      "https://github.com/nicopietroni/quadwild/issues/2",
+      "https://github.com/nicopietroni/quadwild/issues/1"
+     ]
+    },
+    {
+     "name": "RetopoFlow (Blender add-on)",
+     "org": "CG Cookie",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "not stated by GitHub; check repo (distributed as a paid and free Blender add-on)",
+     "released": "2014",
+     "status": "active",
+     "does": "A Blender add-on of interactive retopology tools (polystrips, contours, patches, strokes) for building clean quad topology by hand on top of a dense mesh.",
+     "good_at": "Artist-controlled edge flow for characters; the maintained manual route.",
+     "weak_at": "Manual and time-consuming; older versions were slow on dense meshes.",
+     "people_say": "An old thread titled 'RetopoFlow 2.0 is unusably slow' reached 118 comments before it closed, but the project is still being pushed daily (about 3,400 stars).",
+     "links": {
+      "repo": "https://github.com/CGCookie/retopoflow"
+     },
+     "community_links": [
+      "https://github.com/CGCookie/retopoflow/issues/448"
+     ]
+    },
+    {
+     "name": "fast-simplification / pyfqmr",
+     "org": "PyVista / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Fast quadric-error mesh decimation in Python (fast-simplification, built on the Fast-Quadric-Mesh-Simplification algorithm; pyfqmr is a sibling binding).",
+     "good_at": "Reducing million-triangle AI meshes to game-ready counts in a second or two.",
+     "weak_at": "Triangle output only; no feature-aware or UV-preserving options.",
+     "people_say": "Users describe it as a quick Python mesh decimator, but reports cover holes appearing in flat surfaces during simplification, a return_collapses bug on larger meshes, and a binary incompatibility with NumPy 2.0.",
+     "links": {
+      "repo": "https://github.com/pyvista/fast-simplification",
+      "home": "https://pyvista.github.io/fast-simplification/"
+     },
+     "community_links": [
+      "https://github.com/pyvista/fast-simplification/issues/39",
+      "https://github.com/pyvista/fast-simplification/issues/46",
+      "https://github.com/pyvista/fast-simplification/issues/38"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "meshoptimizer",
+     "org": "Arseny Kapoulkine",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2016",
+     "status": "active",
+     "does": "A C++ library (with a WASM build) for simplifying meshes and optimising indices and vertex data for GPUs, used by glTF tools and game engines.",
+     "good_at": "Fast, attribute-aware simplification and compression.",
+     "weak_at": "Not a repairer and not a quad remesher.",
+     "people_say": "People call it a pillar library behind much of the game asset pipeline world, and Godot uses it to generate automatic level-of-detail meshes. A Bevy author notes that meshoptimizer covers meshlet grouping and simplification, while the cluster DAG is built in their own code.",
+     "links": {
+      "repo": "https://github.com/zeux/meshoptimizer",
+      "home": "https://meshoptimizer.org/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48617177",
+      "https://news.ycombinator.com/item?id=44589430",
+      "https://news.ycombinator.com/item?id=41460580"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Continuous Remeshing for Inverse Rendering",
+     "org": "Profactor (Werner Palfinger)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "A differentiable remeshing step that keeps triangle quality high while a mesh is being optimised by an inverse renderer.",
+     "good_at": "Keeps meshes well-shaped during optimisation-based reconstruction; used inside some mesh-fitting research code.",
+     "weak_at": "A research tool for optimisation loops, not a standalone retopology tool; unmaintained since late 2022.",
+     "people_say": "About 530 stars; mostly reused as a component.",
+     "links": {
+      "repo": "https://github.com/Profactor/continuous-remeshing"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/wildmeshing",
+    "github.com/cnr-isti-vclab",
+    "github.com/CGCookie",
+    "r/blender and r/3Dprinting",
+    "blenderartists.org retopology forum",
+    "Hunyuan3D and TRELLIS issue trackers (dense-mesh repair complaints)"
+   ],
+   "gap": "No open neural retopology model that reliably replaces Instant Meshes or QuadriFlow on dense AI-generated meshes; the neural artist-mesh models are small-face-count only (see the part-aware meshes category)."
+  },
+  {
+   "name": "3D part segmentation",
+   "does": "Splits a 3D mesh or point cloud into meaningful parts (arms, wheels, drawers) so they can be edited, rigged, textured or regenerated separately.",
+   "uses": [
+    "Preparing AI-generated meshes for part-based rigging",
+    "Feeding part-aware generators such as X-Part",
+    "Selecting parts for texturing or material assignment",
+    "Open-vocabulary 'find the handle' queries on point clouds"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The field moved from 2D-lifting (SAMPart3D, PartSLIP-style) to native 3D promptable models (Point-SAM, P3-SAM, PartSAM) and to feature-field methods like PartField that cluster into any number of parts. Most releases are research code with a downloaded checkpoint and a Gradio demo; licences are mixed and sometimes inconsistent, so they need checking before commercial use. The newest wave (GeoSAM2, PartLLM, PartAgent) adds SAM2 priors or language models. Memory use is rarely documented: Tencent's X-Part stage is the notable out-of-memory case, while the segmentation front ends are small.",
+   "entries": [
+    {
+     "name": "P3-SAM (Hunyuan3D-Part)",
+     "org": "Tencent Hunyuan",
+     "kind": "neural-model",
+     "params": "0.45 GB weights (p3sam.safetensors)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "custom Tencent licence in the HF repo (GitHub lists NOASSERTION); check territory limits",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "A native 3D point-promptable segmenter: it takes a mesh, predicts masks at several granularities and an IoU score, and merges them into semantic parts with bounding boxes.",
+     "good_at": "Segments any input mesh (scans, AI-generated, stylised) without rendering views; designed as the front end of the X-Part generator.",
+     "weak_at": "The paired X-Part generator runs out of memory even on 95 GB GPUs until batch size is cut; only a light X-Part was released.",
+     "people_say": "One user hit OOM on a 95 GB GPU and an H100 with X-Part; a maintainer-adjacent reply suggested reducing batch size. Others ask whether the 'full-blood' version will be released and where the xpart checkpoint is.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hunyuan3D-Part",
+      "repo": "https://github.com/Tencent-Hunyuan/Hunyuan3D-Part",
+      "paper": "https://arxiv.org/abs/2509.06784",
+      "home": "https://murcherful.github.io/P3-SAM"
+     },
+     "community_links": [
+      "https://github.com/Tencent-Hunyuan/Hunyuan3D-Part/issues/9",
+      "https://github.com/Tencent-Hunyuan/Hunyuan3D-Part/issues/1"
+     ]
+    },
+    {
+     "name": "PartField",
+     "org": "NVIDIA / University of Toronto",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA licence (GitHub lists NOASSERTION); some HF mirrors label it MIT",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "A feed-forward model that predicts a continuous part-based feature field for any 3D shape; clustering the features yields hierarchical part decompositions of meshes, point clouds or Gaussian splats.",
+     "good_at": "Fast, scalable part decomposition at a chosen granularity; often used as the segmentation front end in part-generation pipelines.",
+     "weak_at": "No training code; the best Objaverse checkpoint has licensing restrictions; segmentation only.",
+     "people_say": "A maintainer said there is no clear plan to release training code because of limited bandwidth and data-access issues. A downstream project (PartSAM) had to clarify that PartField-derived files stay under the NVIDIA licence.",
+     "links": {
+      "repo": "https://github.com/nv-tlabs/PartField",
+      "hf": "https://huggingface.co/cad-weights/PartField",
+      "home": "https://research.nvidia.com/labs/toronto-ai/partfield-release/"
+     },
+     "community_links": [
+      "https://github.com/nv-tlabs/PartField/issues/4",
+      "https://github.com/czvvd/PartSAM/issues/6"
+     ]
+    },
+    {
+     "name": "SAMPart3D",
+     "org": "Pointcept / HKU",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "Segments any object into parts at multiple scales with no preset label set by distilling DINOv2 features from rendered views into a point-cloud backbone.",
+     "good_at": "Open-world, multi-granularity part segmentation with text-prompt labelling.",
+     "weak_at": "Needs a Blender rendering step and per-object fitting; custom point-cloud input is poorly documented; no commits since May 2025.",
+     "people_say": "Issues ask how to run inference on custom point clouds and report floating-point crashes and failures on specific Objaverse files; the maintainers answer by pointing at replacing the sampled coordinates and normals.",
+     "links": {
+      "repo": "https://github.com/Pointcept/SAMPart3D",
+      "hf": "https://huggingface.co/yhyang-myron/SAMPart3D"
+     },
+     "community_links": [
+      "https://github.com/Pointcept/SAMPart3D/issues/10",
+      "https://github.com/Pointcept/SAMPart3D/issues/18"
+     ]
+    },
+    {
+     "name": "PartSAM",
+     "org": "czvvd (community / academic)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT for original code; PartField-derived files remain under the NVIDIA licence",
+     "released": "2025-09",
+     "status": "active",
+     "does": "A promptable part-segmentation model trained on native 3D data (ICLR 2026), built on the PartField encoder, that segments parts from clicks or boxes on a point cloud.",
+     "good_at": "Interactive SAM-style prompting directly in 3D without multi-view rendering.",
+     "weak_at": "Mixed licensing: an audit issue found NVIDIA-proprietary files inside an MIT repo, so it is unclear for commercial use.",
+     "people_say": "A licence-audit issue was filed by a team evaluating it for a commercial product; the author responded by clarifying the split licensing.",
+     "links": {
+      "repo": "https://github.com/czvvd/PartSAM",
+      "hf": "https://huggingface.co/Czvvd/PartSAM",
+      "paper": "https://arxiv.org/abs/2509.21965",
+      "home": "https://czvvd.github.io/PartSAMPage"
+     },
+     "community_links": [
+      "https://github.com/czvvd/PartSAM/issues/6"
+     ]
+    },
+    {
+     "name": "GeoSAM2",
+     "org": "VAST AI Research",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Adapts SAM2 to 3D part segmentation by prompting on rendered geometry views and fusing the results back onto the mesh (CVPR 2026).",
+     "good_at": "Permissively licensed part segmentation that builds on a strong 2D prior.",
+     "weak_at": "Very new; little independent feedback.",
+     "people_say": "Too new for outside discussion; the repo is about a month old with a few dozen stars.",
+     "links": {
+      "repo": "https://github.com/VAST-AI-Research/GeoSAM2",
+      "hf": "https://huggingface.co/VAST-AI/GeoSAM2",
+      "home": "https://detailgen3d.github.io/GeoSAM2/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Point-SAM",
+     "org": "UCSD / Hillbot (Yuchen Zhou et al.)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "A promptable 3D segmentation model for point clouds: click a point and it predicts the part or object mask, like SAM but native 3D.",
+     "good_at": "Interactive part or object picking on raw point clouds with an MIT licence.",
+     "weak_at": "Setup errors (missing module, missing demo function) top the issue list.",
+     "people_say": "About 480 stars; open issues report 'No module named point_sam' and a missing function in the demo app, so first-time setup is rough.",
+     "links": {
+      "repo": "https://github.com/zyc00/Point-SAM"
+     },
+     "community_links": [
+      "https://github.com/zyc00/Point-SAM/issues/12",
+      "https://github.com/zyc00/Point-SAM/issues/27"
+     ]
+    },
+    {
+     "name": "Find3D",
+     "org": "Ziqi Ma et al. (Caltech)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "Open-world part segmentation of point clouds from a text query: ask for 'wheel' or 'handle' and it highlights matching points.",
+     "good_at": "Text-queried part finding on new object categories.",
+     "weak_at": "Language-grounded masks are coarse compared with prompt-point models.",
+     "people_say": "About 130 stars; no recent activity since mid-2025.",
+     "links": {
+      "repo": "https://github.com/ziqi-ma/Find3D"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PartLLM",
+     "org": "czvvd (academic)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A unified multimodal foundation for 3D part segmentation (SIGGRAPH Asia 2026) that combines a language model with 3D encoders for promptable and instruction-driven segmentation.",
+     "good_at": "Instruction-style part queries with an Apache-2.0 licence.",
+     "weak_at": "Size and VRAM not documented in what I read; very new.",
+     "people_say": "Too new for independent threads; about 170 stars within three months.",
+     "links": {
+      "repo": "https://github.com/czvvd/PartLLM"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ComfyUI-PartField and ComfyUI-SegviGen",
+     "org": "3dmindscapper / Aero-Ex (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "follows upstream (PartField: NVIDIA licence); SegviGen wrapper licence not stated",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "ComfyUI node wrappers that run NVIDIA PartField and the SegviGen 3D part-segmentation model inside a graph, so segmentation can feed mesh-generation workflows.",
+     "good_at": "Lets non-programmers chain segmentation with other ComfyUI 3D nodes.",
+     "weak_at": "Dependent on upstream weights and on ComfyUI updates.",
+     "people_say": "Small projects (about 30 and 50 stars); useful mostly as proof that part segmentation is slotting into ComfyUI 3D workflows.",
+     "links": {
+      "repo": "https://github.com/3dmindscapper/ComfyUI-PartField"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SAM3D (Segment Anything in 3D Scenes)",
+     "org": "Pointcept (Yunhan Yang et al.)",
+     "kind": "neural-model",
+     "params": "n/a (uses SAM)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "superseded",
+     "does": "Lifts 2D SAM masks from RGB-D frames into a 3D scene segmentation by merging them across views; an early training-free approach.",
+     "good_at": "Zero-shot instance masks on indoor scans.",
+     "weak_at": "Instance-level, not part-level; superseded by native 3D models; unrelated to Meta's SAM 3D despite the name.",
+     "people_say": "About 1,400 stars, no commits since April 2024.",
+     "links": {
+      "repo": "https://github.com/Pointcept/SegmentAnything3D"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/Tencent-Hunyuan",
+    "github.com/nv-tlabs",
+    "github.com/Pointcept",
+    "github.com/VAST-AI-Research",
+    "arXiv cs.GR and cs.CV (3D part)",
+    "r/StableDiffusion and r/3Dmodeling for ComfyUI 3D nodes"
+   ],
+   "gap": "Few segmenters document VRAM or run quantised; no mature mesh-native segmenter with a clean permissive licence and weights that is trivially pip-installable."
+  },
+  {
+   "name": "Multi-view and turnaround image generation for 3D pipelines",
+   "does": "Generates consistent views of one object or character from several angles (or a turnaround sheet) from a single image or prompt, as the input to 3D reconstruction or texturing.",
+   "uses": [
+    "Feeding multi-view reconstruction models (InstantMesh, CRM, Hunyuan3D multi-view)",
+    "Texturing meshes from generated views",
+    "Character turnaround and model sheets for 3D modelling",
+    "Re-posing a product shot from new camera angles"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The first wave (Zero123++, SyncDreamer, Wonder3D, Era3D, SV3D) used Stable Diffusion-family multi-view diffusion; their licences are a patchwork (Apache, MIT, AGPL, Stability terms). MV-Adapter is the current open Apache-2.0 reference and offers a lower-VRAM SD2.1 variant. A newer practical route skips dedicated 3D models: instruction-edit models with a camera-angle LoRA (Qwen-Image-Edit Multiple-Angles) or turnaround-sheet LoRAs produce views from one picture in ComfyUI. Consistency across views is the persistent weakness, and mesh generators like Hunyuan3D 2mv now accept several views directly.",
+   "entries": [
+    {
+     "name": "MV-Adapter",
+     "org": "VAST AI Research",
+     "kind": "neural-model",
+     "params": "adapter on SDXL or SD2.1",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "A plug-in adapter that makes existing text-to-image models (SDXL, SD2.1) produce multi-view consistent images from text, image or geometry, with a texturing pipeline; it is also the texturer of MIDI-3D scenes.",
+     "good_at": "Apache-licensed multi-view generation; SD2.1 geometry variant runs under 10 GB; ComfyUI support.",
+     "weak_at": "Image-to-multiview needs about 14 GB; SDXL variant needs more memory and time; no commits since mid-2025.",
+     "people_say": "Issues are about combining LoRAs, converting multi-view output to a textured 3D mesh and a UV-atlas call that hangs; the weights are the most downloaded in this category.",
+     "links": {
+      "hf": "https://huggingface.co/huanngzh/mv-adapter",
+      "repo": "https://github.com/huanngzh/MV-Adapter",
+      "paper": "https://arxiv.org/abs/2412.03632",
+      "home": "https://huanngzh.github.io/MV-Adapter-Page/"
+     },
+     "community_links": [
+      "https://github.com/huanngzh/MV-Adapter/issues/33",
+      "https://github.com/huanngzh/MV-Adapter/issues/43",
+      "https://github.com/huanngzh/MV-Adapter/issues/40"
+     ]
+    },
+    {
+     "name": "Zero123++",
+     "org": "SUDO AI",
+     "kind": "neural-model",
+     "params": "SD2.1-based (about 0.87 B)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (repo); HF card lists no licence",
+     "released": "2023-10",
+     "status": "stale",
+     "does": "Generates six fixed-pose consistent views of an object from one image as a tiled sheet; the multi-view front end for InstantMesh and several others.",
+     "good_at": "Stable, well-known six-view layout with a long tail of downstream tools.",
+     "weak_at": "Fixed camera poses; breaks on current diffusers versions; no commits since early 2024.",
+     "people_say": "Issues include incompatibility with newer diffusers, how to complete 3D reconstruction from the views and training hyperparameters.",
+     "links": {
+      "hf": "https://huggingface.co/sudo-ai/zero123plus-v1.2",
+      "repo": "https://github.com/SUDO-AI-3D/zero123plus"
+     },
+     "community_links": [
+      "https://github.com/SUDO-AI-3D/zero123plus/issues/18",
+      "https://github.com/SUDO-AI-3D/zero123plus/issues/11"
+     ]
+    },
+    {
+     "name": "Wonder3D / Wonder3D++",
+     "org": "Xiaoxiao Long et al.",
+     "kind": "neural-model",
+     "params": "SD-based",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (GitHub) but AGPL-3.0 on the HF cards",
+     "released": "2023-10",
+     "status": "stale",
+     "does": "Generates consistent colour images and normal maps from one image with a cross-domain diffusion model and fuses them into a textured mesh.",
+     "good_at": "Normal maps alongside colour views improve geometry detail.",
+     "weak_at": "Licensing is inconsistent between code and weights; last commit March 2025.",
+     "people_say": "Large star count (about 5,500) but largely reference use; check the AGPL weights card before shipping.",
+     "links": {
+      "hf": "https://huggingface.co/flamehaze1115/wonder3d-v1.0",
+      "repo": "https://github.com/xxlong0/Wonder3D",
+      "home": "https://www.xxlong.site/Wonder3D/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Era3D",
+     "org": "Peng Li et al. (HKUST)",
+     "kind": "neural-model",
+     "params": "SD-based, 512 px six views",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0 (GitHub) / Apache-2.0 (HF cards)",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "Efficient high-resolution multi-view diffusion using orthographic cameras and row-wise attention, followed by mesh reconstruction.",
+     "good_at": "Sharper views than 256 px predecessors without perspective distortion.",
+     "weak_at": "AGPL repo licence; last push December 2024; Blender import and training-data questions remain open.",
+     "people_say": "Open issues ask how to get extra viewing angles, how the training data was built and report a vertex-colour problem importing the OBJ into Blender.",
+     "links": {
+      "hf": "https://huggingface.co/pengHTYX/MacLab-Era3D-512-6view",
+      "repo": "https://github.com/pengHTYX/Era3D"
+     },
+     "community_links": [
+      "https://github.com/pengHTYX/Era3D/issues/36",
+      "https://github.com/pengHTYX/Era3D/issues/30"
+     ]
+    },
+    {
+     "name": "SyncDreamer",
+     "org": "Yuan Liu et al.",
+     "kind": "neural-model",
+     "params": "SD-based",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-09",
+     "status": "maintained",
+     "does": "Synchronised multiview diffusion that produces 16 consistent views at fixed elevation from a single image.",
+     "good_at": "Strong geometric consistency across its fixed views.",
+     "weak_at": "Low resolution (256 px) and slow versus newer methods.",
+     "people_say": "ICLR 2024 spotlight with about 1,000 stars; still pushed in late 2025 but rarely recommended over newer adapters.",
+     "links": {
+      "repo": "https://github.com/liuyuan-pal/SyncDreamer",
+      "hf": "https://huggingface.co/camenduru/SyncDreamer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MVDream",
+     "org": "ByteDance",
+     "kind": "neural-model",
+     "params": "SD2.1-based",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-10",
+     "status": "superseded",
+     "does": "A text-to-multiview diffusion model (four views) used as the 3D prior in text-to-3D score distillation.",
+     "good_at": "Text-conditioned multi-view priors that fixed the Janus (two-faced) problem.",
+     "weak_at": "The repository is archived; superseded by adapter-based approaches.",
+     "people_say": "About 1,000 stars; archived October 2023.",
+     "links": {
+      "repo": "https://github.com/bytedance/MVDream"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Stable Video 3D (SV3D) and Stable Zero123",
+     "org": "Stability AI",
+     "kind": "neural-model",
+     "params": "SVD-based (SV3D) / SD-based",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Stability AI custom terms ('other' on HF); check commercial use",
+     "released": "2023-12",
+     "status": "superseded",
+     "does": "SV3D makes orbital video views of an object from one image; Stable Zero123 generates novel views at chosen camera poses.",
+     "good_at": "Orbit-style turntables for reconstruction.",
+     "weak_at": "Custom licence; larger than SD-class models; largely replaced by newer pipelines.",
+     "people_say": "Both Stability repos each have roughly 800 likes on HF, but recent threads favour MV-Adapter or edit-model LoRAs.",
+     "links": {
+      "hf": "https://huggingface.co/stabilityai/sv3d",
+      "repo": "https://github.com/Stability-AI/generative-models"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hunyuan3D-2mv (multi-view shape conditioning)",
+     "org": "Tencent Hunyuan",
+     "kind": "neural-model",
+     "params": "1.1B shape model with multi-view conditioning",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Tencent Hunyuan Community Licence (HF lists 'other'; excludes some regions)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "A Hunyuan3D-2 variant that takes up to four views of an object (front, back, left, right) and generates a mesh, so a generated turnaround can go straight into 3D.",
+     "good_at": "Turns four consistent views into a mesh without a separate reconstruction model; popular weights (about 34,000 downloads).",
+     "weak_at": "Needs views from an external generator; regional licence limits.",
+     "people_say": "On the parent Hunyuan3D-2 repo, users say the mesh output looks strong but the texture is weak compared with other free tools. One asked for multi-image input with more views, and others report install problems and missing AMD or macOS support.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hunyuan3D-2mv",
+      "repo": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2"
+     },
+     "community_links": [
+      "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/issues/42",
+      "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/issues/54",
+      "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/issues/52",
+      "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/issues/151"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Qwen-Image-Edit Multiple-Angles LoRA (2511 / 2509 / Qwen-Image 2.1)",
+     "org": "fal, dx8152 and community",
+     "kind": "neural-model",
+     "params": "LoRA on Qwen-Image-Edit (20B base)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "A camera-control LoRA that makes Qwen-Image-Edit render the same subject from a requested new angle, giving turnaround views without a dedicated 3D model; a GGUF build also exists.",
+     "good_at": "Turning one picture into front, side and back views for 3D pipelines in ComfyUI; the fal LoRA has about 90,000 downloads.",
+     "weak_at": "The 20B base needs a quantised build to fit 12-16 GB; views are not geometrically exact and drift in fine details.",
+     "people_say": "The most downloaded multi-angle adapters on HF (fal about 90,000, dx8152 about 64,000 downloads), with a flurry of re-trained copies.",
+     "links": {
+      "hf": "https://huggingface.co/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Character turnaround-sheet LoRAs (Qwen-Image-Edit and FLUX Kontext)",
+     "org": "tarn59, reverentelusarca, community",
+     "kind": "neural-model",
+     "params": "LoRA",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (Qwen versions); FLUX Kontext one is 'other' (non-commercial base)",
+     "released": "2025-07",
+     "status": "active",
+     "does": "LoRAs that turn one character image into a single-sheet turnaround (front, side, back) for use as a 3D modelling reference.",
+     "good_at": "Quick model sheets for stylised characters.",
+     "weak_at": "Small download counts; consistency of fine costume detail varies.",
+     "people_say": "Used mostly as workflow pieces; the 2511 sheet LoRA has a few hundred downloads and the Kontext one around two hundred.",
+     "links": {
+      "hf": "https://huggingface.co/tarn59/character_turnaround_sheet_qwen_edit_2511"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CharacterGen",
+     "org": "zjp-shadow (Tsinghua / VAST)",
+     "kind": "neural-model",
+     "params": "multi-view diffusion + reconstruction",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (HF card)",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "Generates a posed-canonicalised A-pose character in several views from one image, then reconstructs a 3D character.",
+     "good_at": "Character-specific multi-view generation that normalises the pose.",
+     "weak_at": "Stylised-character focus; no maintained updates visible on the HF page.",
+     "people_say": "About 25 likes on HF; used as a niche character pipeline.",
+     "links": {
+      "hf": "https://huggingface.co/zjpshadow/CharacterGen"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/VAST-AI-Research",
+    "github.com/huanngzh",
+    "HF fal and community Multiple-Angles LoRA listings",
+    "r/StableDiffusion (ComfyUI multi-angle workflows)",
+    "Hugging Face Papers daily (3D/multi-view)"
+   ],
+   "gap": "No small open model that gives truly geometry-consistent turnarounds at 1K resolution; consistency is still the weak point."
+  },
+  {
+   "name": "Scene-level image-to-3D (multi-object)",
+   "does": "Reconstructs a whole scene or several objects (with layout and pose) from one image, rather than a single isolated object.",
+   "uses": [
+    "Turning a room photo into separate placeable 3D assets",
+    "Game-level blockouts from concept art",
+    "Composing multi-object scenes for virtual staging",
+    "Robotics and simulation scene creation"
+   ],
+   "maturity": "early",
+   "state_of_play": "Two families exist: multi-instance diffusion (MIDI-3D, SceneGen) that generates all objects together with attention between them, and Meta's SAM 3D Objects, which reconstructs masked objects with texture and layout and is now being trimmed by the community into GGUF/ggml, MLX and ComfyUI variants. Official requirements are high (SAM 3D Objects says about 32 GB; MIDI-3D's README says about 30 GB), but user reports show both can run in about 15-16 GB with patience or quantisation. Licences differ: MIDI and SceneGen are permissive, SAM 3D is under the custom SAM Licence. The common complaint is scene scale, pose and speed (minutes per scene) rather than quality of single assets.",
+   "entries": [
+    {
+     "name": "MIDI-3D",
+     "org": "VAST AI Research / Beihang / Tsinghua",
+     "kind": "neural-model",
+     "params": "about 1.7B (safetensors total)",
+     "footprint_gb": 15,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Extends a pretrained image-to-3D object model with multi-instance attention to generate several 3D objects of a scene at once from one image plus a segmentation map, optionally textured with MV-Adapter.",
+     "good_at": "Whole scenes with consistent relative placement in about 40 seconds on a big GPU; permissive licence and a Gradio demo.",
+     "weak_at": "README warns about 30 GB VRAM although a user measured a peak of 14.7 GB on a 3090; needs a segmentation step; textures need the extra MV-Adapter stage.",
+     "people_say": "One user reported 14.7 GB peak VRAM and about 140 seconds on an RTX 3090 for a cartoon scene (60 s of that loading the pipeline). Open issues include an unrecognised configuration class error and questions about the quantitative comparisons.",
+     "links": {
+      "hf": "https://huggingface.co/VAST-AI/MIDI-3D",
+      "repo": "https://github.com/VAST-AI-Research/MIDI-3D",
+      "paper": "https://arxiv.org/abs/2412.03558",
+      "home": "https://huanngzh.github.io/MIDI-Page"
+     },
+     "community_links": [
+      "https://github.com/VAST-AI-Research/MIDI-3D/issues/3",
+      "https://github.com/VAST-AI-Research/MIDI-3D/issues/23"
+     ]
+    },
+    {
+     "name": "SAM 3D Objects",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "multi-stage; not stated as one figure",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "SAM Licence (custom; gated on HF)",
+     "released": "2025-11",
+     "status": "active",
+     "does": "A foundation model that reconstructs geometry, texture and layout of masked objects from a single image, producing Gaussian splats and meshes, and handling occlusion and clutter.",
+     "good_at": "Strong real-world, cluttered-scene object reconstruction with scene layout.",
+     "weak_at": "Official minimum is about 32 GB (V100); slow stages; scene transforms sometimes wrong; custom licence.",
+     "people_say": "A maintainer said the smallest GPU they reliably ran was a V100 (32 GB), but one user ran the demo on a 16 GB RTX 4080 (slowly) while another got out-of-memory on the same card; an RTX 5090 user saw 150 seconds per iteration with CFG on. A Windows build is the most-requested feature.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/sam-3d-objects",
+      "repo": "https://github.com/facebookresearch/sam-3d-objects",
+      "paper": "https://arxiv.org/abs/2511.16624",
+      "home": "https://ai.meta.com/blog/sam-3d/"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/sam-3d-objects/issues/6",
+      "https://github.com/facebookresearch/sam-3d-objects/issues/30",
+      "https://github.com/facebookresearch/sam-3d-objects/issues/19"
+     ]
+    },
+    {
+     "name": "SAM 3D Objects GGUF (sam-3d-objects-ggml)",
+     "org": "Asher-1 (community)",
+     "kind": "neural-model",
+     "params": "SAM 3D Objects stages in GGUF f16 / q8_0 / q4_k",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "inherits the SAM Licence for weights",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A ggml/GGUF conversion of SAM 3D Objects with quantised stage files (for example the structure generator shrinks from about 3.0 GB at f16 to about 0.9 GB at q4_k) and Vulkan or CPU inference, with a CUDA PBR step.",
+     "good_at": "Trims memory so SAM 3D can run on smaller or non-CUDA GPUs; exports Gaussian PLY and textured GLB.",
+     "weak_at": "Third-party, young, quality loss at q4_k not independently documented; weights keep the SAM Licence.",
+     "people_say": "The HF repo has a few thousand downloads; I could not find independent reports of quality at the lower quantisations.",
+     "links": {
+      "hf": "https://huggingface.co/Asher-1/SAM_3D_OBJECTS_GGUF",
+      "repo": "https://github.com/Asher-1/sam-3d-objects-ggml"
+     },
+     "community_links": []
+    },
+    {
+     "name": "sam3d.cpp",
+     "org": "LocalAI (community)",
+     "kind": "library",
+     "params": "ggml port of SAM 3D",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "amd",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 for the code; weights not relicensed (SAM Licence)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A C++/ggml conversion of Meta's SAM 3D that runs natively on CPU or Vulkan with no Python, PyTorch or CUDA, aimed at tracking and extracting 3D objects.",
+     "good_at": "Dependency-free local runtime.",
+     "weak_at": "Some CPU geometry checks are still open per the README; conversions are not low-bit quants yet.",
+     "people_say": "About 50 stars; too new for substantive threads.",
+     "links": {
+      "repo": "https://github.com/localai-org/sam3d.cpp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SAM 3D Objects for Apple silicon (MLX bf16)",
+     "org": "mlx-community",
+     "kind": "neural-model",
+     "params": "bf16 MLX conversion",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "SAM Licence",
+     "released": "2026-09",
+     "status": "active",
+     "does": "An MLX bf16 conversion of SAM 3D Objects so it can run on Apple-silicon Macs with unified memory.",
+     "good_at": "Gives Mac users a route without CUDA.",
+     "weak_at": "Small download count; memory requirement not stated on the card.",
+     "people_say": "A couple of hundred downloads; no discussion read.",
+     "links": {
+      "hf": "https://huggingface.co/mlx-community/sam-3d-objects-bf16"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ComfyUI-SAM3DObjects",
+     "org": "PozzettiAndrea (community)",
+     "kind": "tool-app",
+     "params": "wrapper around SAM 3D Objects",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "other (wrapper; weights keep the SAM Licence)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "ComfyUI nodes that split SAM 3D Objects into depth-estimate, per-object and scene-generation stages so models load and unload stage by stage.",
+     "good_at": "Scene generation inside ComfyUI with lower peak VRAM than the original script.",
+     "weak_at": "Install failures and CUDA kernel mismatches on new GPUs; an 8 GB user still hit OOM until a later update.",
+     "people_say": "A user asked for stage-wise load/unload to cut VRAM; the maintainer added it and asked an 8 GB user to retest. Other issues are virtualenv failures and 'no kernel image' errors on new cards.",
+     "links": {
+      "repo": "https://github.com/PozzettiAndrea/ComfyUI-SAM3DObjects"
+     },
+     "community_links": [
+      "https://github.com/PozzettiAndrea/ComfyUI-SAM3DObjects/issues/12",
+      "https://github.com/PozzettiAndrea/ComfyUI-SAM3DObjects/issues/13"
+     ]
+    },
+    {
+     "name": "Fast-SAM3D",
+     "org": "wlfeng0509 (academic)",
+     "kind": "neural-model",
+     "params": "acceleration of SAM 3D Objects",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (code)",
+     "released": "2026-07",
+     "status": "active",
+     "does": "An ICML 2026 speed-up of SAM 3D Objects that takes an image plus one or more masks and reconstructs objects faster.",
+     "good_at": "Reduces the multi-minute SAM 3D latency.",
+     "weak_at": "Needs the SAM 3D weights and licence; memory benefit not documented in what I read.",
+     "people_say": "About 200 stars; no threads read.",
+     "links": {
+      "repo": "https://github.com/wlfeng0509/Fast-SAM3D"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SceneGen",
+     "org": "Mengmouxu (academic)",
+     "kind": "neural-model",
+     "params": "TRELLIS-based",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Single-image multi-object 3D scene generation in one feed-forward pass, building on TRELLIS flow checkpoints and trained on 3D-FUTURE (3DV 2026).",
+     "good_at": "Fast one-pass multi-object scenes with an MIT licence.",
+     "weak_at": "README asks for a 16 GB GPU (tested on A100 and 3090); custom-data preprocessing is poorly explained.",
+     "people_say": "Open issues ask for working requirements, report CFG batch mismatches and ask about condition-image resolution.",
+     "links": {
+      "repo": "https://github.com/Mengmouxu/SceneGen",
+      "home": "https://mengmouxu.github.io/SceneGen"
+     },
+     "community_links": [
+      "https://github.com/Mengmouxu/SceneGen/issues/27",
+      "https://github.com/Mengmouxu/SceneGen/issues/11"
+     ]
+    },
+    {
+     "name": "PartCrafter (multi-part / multi-object generation)",
+     "org": "wgsxm (academic)",
+     "kind": "neural-model",
+     "params": "compositional DiT",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Generates a set of separate part or object meshes from a single image in one pass, a lighter relative of scene generators.",
+     "good_at": "Permissive licence and modest memory for multi-part assets.",
+     "weak_at": "Object-sized assemblies rather than room-scale scenes.",
+     "people_say": "Installs have failed on Windows with a missing src/diso module and a metadata error during dependency setup. A Mac user reported that the MPS port ran without errors but produced empty GLB files, and a training run hit CUDA out-of-memory errors.",
+     "links": {
+      "hf": "https://huggingface.co/wgsxm/PartCrafter",
+      "repo": "https://github.com/wgsxm/PartCrafter",
+      "paper": "https://arxiv.org/abs/2506.05573"
+     },
+     "community_links": [
+      "https://github.com/wgsxm/PartCrafter/issues/19",
+      "https://github.com/wgsxm/PartCrafter/issues/20",
+      "https://github.com/wgsxm/PartCrafter/issues/25",
+      "https://github.com/wgsxm/PartCrafter/issues/40"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/facebookresearch/sam-3d-objects issues",
+    "github.com/VAST-AI-Research",
+    "HF mlx-community and GGUF conversions of SAM 3D",
+    "r/StableDiffusion and r/comfyui for scene nodes"
+   ],
+   "gap": "No scene-level model that is both well under 16 GB at full quality and fast; layout, scale and pose accuracy of placed objects are still weak, and Tencent's HunyuanWorld-style world generators were not verified to fit 16 GB."
+  },
+  {
+   "name": "Motion retargeting and skeleton mapping",
+   "does": "Transfers captured or generated animation from one skeleton to another (Mixamo, Unity humanoid, SMPL-X, BVH, game rigs or humanoid robots), mapping bones and fixing proportions and contacts.",
+   "uses": [
+    "Applying Mixamo or mocap clips to custom Blender/Unreal/Godot characters",
+    "Converting SMPL-X or BVH motion to a game rig",
+    "Retargeting human motion to humanoid robots",
+    "Applying text-to-motion or video-capture output to stylised rigs"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Game-side retargeting is dominated by Blender add-ons (Mixaify, ExpyKit, ReNim, Animation Retargeting, BVH-Motion-Retargeter), engine-built humanoid mapping in Unity and Godot, and the cloud service Mixamo (excluded here as a cloud service). The research side is now strongest in humanoid-robot retargeting (GMR, NVIDIA SOMA retargeter, UMR) because robot learning pipelines need SMPL-X/BVH to robot motion. Neural skeleton-aware retargeters (R2ET) exist but are older. New video-to-Mixamo pipelines (Motion2MixamoRig) combine pose estimation with retargeting and run on CPU or small GPUs. Typical problems are rest-pose offsets, hand/finger mapping and foot sliding.",
+   "entries": [
+    {
+     "name": "GMR (General Motion Retargeting)",
+     "org": "Yanjie Ze et al. (Stanford)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Retargets human motion (SMPL-X, BVH, FBX, AMASS, live Xsens) onto many humanoid robots with real-time inverse-kinematics-based optimisation.",
+     "good_at": "Real-time, CPU-friendly retargeting with many supported robots; forks exist for several robot vendors.",
+     "weak_at": "Robot-oriented; mapping custom BVH skeletons can give odd results.",
+     "people_say": "About 2,900 stars and daily commits. Issues include odd results from an Xsens BVH mapping (17 comments) and an 'abnormal retargeting results' report; a feature proposal wants SOMA BVH sources.",
+     "links": {
+      "repo": "https://github.com/YanjieZe/GMR"
+     },
+     "community_links": [
+      "https://github.com/YanjieZe/GMR/issues/87",
+      "https://github.com/YanjieZe/GMR/issues/23"
+     ]
+    },
+    {
+     "name": "SOMA Retargeter",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (source; bundled BONES-SEED motion samples used with permission)",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Retargets SOMA-rig BVH motion to humanoid robots using Newton and NVIDIA Warp, with a viewer and a foot stabiliser.",
+     "good_at": "GPU-accelerated batch retargeting; documented support for customised humanoids.",
+     "weak_at": "NVIDIA stack; Linux aarch64 USD support is incomplete; its resemblance to GMR was questioned.",
+     "people_say": "An issue asked whether the pipeline is just GMR with a feet stabiliser; another noted usd-core is not available for Linux aarch64.",
+     "links": {
+      "repo": "https://github.com/NVIDIA/soma-retargeter"
+     },
+     "community_links": [
+      "https://github.com/NVIDIA/soma-retargeter/issues/2",
+      "https://github.com/NVIDIA/soma-retargeter/issues/6"
+     ]
+    },
+    {
+     "name": "UMR (Unified Motion Retargeting)",
+     "org": "hanyang9 (academic)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A unified retargeting codebase for humanoid and loco-manipulation motion that sits alongside GMR and OmniRetarget-style methods.",
+     "good_at": "Contact-aware retargeting for manipulation tasks.",
+     "weak_at": "Young; the BVH-to-SMPL-X converter it relies on was not released at one point.",
+     "people_say": "Issues ask about the missing BVH-to-SMPL-X converter, licence clarification and loco-manipulation retargeting.",
+     "links": {
+      "repo": "https://github.com/hanyang9/UMR"
+     },
+     "community_links": [
+      "https://github.com/hanyang9/UMR/issues/2",
+      "https://github.com/hanyang9/UMR/issues/8"
+     ]
+    },
+    {
+     "name": "robot_retargeter (SMPL-X to humanoid)",
+     "org": "ccrpRepo (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not stated on GitHub",
+     "released": "2026-06",
+     "status": "active",
+     "does": "A motion-retargeting pipeline from SMPL-X or source robots to target humanoid robots.",
+     "good_at": "Direct SMPL-X input.",
+     "weak_at": "No licence stated; small community.",
+     "people_say": "About 390 stars; no discussion read.",
+     "links": {
+      "repo": "https://github.com/ccrpRepo/robot_retargeter"
+     },
+     "community_links": []
+    },
+    {
+     "name": "R2ET (Residual Retargeting)",
+     "org": "Kebii (academic)",
+     "kind": "neural-model",
+     "params": "small PyTorch networks",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "A neural skinned-motion retargeting network that corrects a naive retarget by learning residuals for motion semantics and geometry (CVPR 2023).",
+     "good_at": "Reduces mesh interpenetration and preserves meaning across different body shapes.",
+     "weak_at": "Mixamo-style training skeletons only; no commits since early 2025; retargeted output can be jittery.",
+     "people_say": "A user reported jittery retargeted motion; another asked for the evaluation code that was not released.",
+     "links": {
+      "repo": "https://github.com/Kebii/R2ET"
+     },
+     "community_links": [
+      "https://github.com/Kebii/R2ET/issues/9",
+      "https://github.com/Kebii/R2ET/issues/7"
+     ]
+    },
+    {
+     "name": "Animation Retargeting (Blender add-on)",
+     "org": "Mwni (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "not stated by GitHub; free",
+     "released": "2020",
+     "status": "maintained",
+     "does": "A Blender add-on that transfers animations and poses from one armature to another using a bone-mapping list, then bakes the result.",
+     "good_at": "Quick Mixamo-to-custom-rig transfers; large user base (about 750 stars).",
+     "weak_at": "Corrections can reset parts of the rig, and baking has errors in some versions.",
+     "people_say": "A thread about corrections clearing the rest of the rig has 25 comments; others report location values being lost and baking errors. A Unity-integration request is still open.",
+     "links": {
+      "repo": "https://github.com/Mwni/blender-animation-retargeting"
+     },
+     "community_links": [
+      "https://github.com/Mwni/blender-animation-retargeting/issues/9",
+      "https://github.com/Mwni/blender-animation-retargeting/issues/38"
+     ]
+    },
+    {
+     "name": "Mixaify (Mixamo to Rigify)",
+     "org": "netherby (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "GPL-3.0 (free on GitHub; pay-what-you-like on Gumroad)",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A Blender 5+ add-on that retargets Mixamo FBX animations onto a Rigify rig and bakes the result as FK.",
+     "good_at": "Three-step workflow: import, scale the Mixamo rig, pick rigs, retarget, bake.",
+     "weak_at": "Blender 5 or newer only; Mixamo-to-Rigify only.",
+     "people_say": "On Blender Artists a user could not see the add-on in Blender 5.1; the author answered that the panel sits in the sidebar Item tab, which hides when nothing is selected.",
+     "links": {
+      "repo": "https://github.com/netherby/mixaify-retarget"
+     },
+     "community_links": [
+      "https://blenderartists.org/t/addon-mixaify-mixamo-to-rigify/1630129"
+     ]
+    },
+    {
+     "name": "ExpyKit",
+     "org": "Todor Nikolov (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "free Blender add-on; licence not checked",
+     "released": "2022",
+     "status": "stale",
+     "does": "A Blender add-on described as a bridge between Rigify, Mixamo, game engines and DAZ3D for easy Mixamo-to-Rigify retargeting.",
+     "good_at": "Rigify-centred workflows where Mixamo clips are common.",
+     "weak_at": "Compatibility with recent Blender versions was not verified.",
+     "people_say": "Recommended in Blender forum threads as a free Rigify/Mixamo bridge.",
+     "links": {
+      "home": "https://www.blendernation.com/2022/06/04/blender-expy-kit-addon-easy-mixamo-to-rigify-retargeting/"
+     },
+     "community_links": [
+      "https://www.blendernation.com/2022/06/04/blender-expy-kit-addon-easy-mixamo-to-rigify-retargeting/"
+     ]
+    },
+    {
+     "name": "ReNim",
+     "org": "anasrar (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2020-10",
+     "status": "stale",
+     "does": "A node-based Blender add-on for retargeting animation by mapping bones with presets and baking.",
+     "good_at": "Visual bone-mapping with presets.",
+     "weak_at": "Source and target rest rotations must match; Mixamo's rotation offset has to be applied manually; no commits since April 2024.",
+     "people_say": "Its README warns that the Mixamo armature comes with a rotation offset that must be applied with Ctrl+A first.",
+     "links": {
+      "repo": "https://github.com/anasrar/ReNim"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BVH-Motion-Retargeter",
+     "org": "BacteriaJun (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A Blender add-on that retargets BVH motion to Mixamo, Unreal Engine 5 and VRM rigs.",
+     "good_at": "BVH from mocap or AI generators to game rigs, with ready presets.",
+     "weak_at": "Small, young project.",
+     "people_say": "About 80 stars; updated in November 2026.",
+     "links": {
+      "repo": "https://github.com/BacteriaJun/BVH-Motion-Retargeter"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Motion2MixamoRig",
+     "org": "MaxLiu22 (community)",
+     "kind": "tool-app",
+     "params": "GVHMR weights about 5 GB (+2.7 GB for HaMeR hands)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Takes a video, estimates human motion with GVHMR (and optionally hands with HaMeR) and retargets it to an Adobe Mixamo-rigged character, exporting GLB.",
+     "good_at": "Video to Mixamo rig with no mocap suit; runs on CPU in about 8-15 minutes for a 30-second clip.",
+     "weak_at": "Mixamo FBX rigs exported from other 3D software are not supported yet; upper-torso issues reported.",
+     "people_say": "About 2,200 stars in three months. Open issues ask for support for 3D-software-exported Mixamo rigs and report upper-torso problems.",
+     "links": {
+      "repo": "https://github.com/MaxLiu22/Motion2MixamoRig"
+     },
+     "community_links": [
+      "https://github.com/MaxLiu22/Motion2MixamoRig/issues/8",
+      "https://github.com/MaxLiu22/Motion2MixamoRig/issues/2"
+     ]
+    },
+    {
+     "name": "RGB MoCap (toyxyz)",
+     "org": "toyxyz (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "NOASSERTION on GitHub; read the repo licence before commercial use",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A native Windows video-motion-capture app with contact correction, humanoid retargeting and FBX/VMD export; Linux and macOS exist as separate branches.",
+     "good_at": "End-to-end video to FBX with an interactive 3D preview.",
+     "weak_at": "Windows-first; AMD and Linux support were requested and live on branches.",
+     "people_say": "About 4,500 stars within two months; popular issues ask for Linux, AMD and Unreal Engine support.",
+     "links": {
+      "repo": "https://github.com/toyxyz/toyxyz_RGBMocap"
+     },
+     "community_links": [
+      "https://github.com/toyxyz/toyxyz_RGBMocap/issues/56",
+      "https://github.com/toyxyz/toyxyz_RGBMocap/issues/65"
+     ]
+    },
+    {
+     "name": "dex-retargeting (hand retargeting)",
+     "org": "dexsuite / Yuzhe Qin et al.",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-08",
+     "status": "maintained",
+     "does": "Optimisers that map human hand motion to robot-hand joint targets for teleoperation and imitation.",
+     "good_at": "Hand-to-robot-hand mapping for many dexterous hands.",
+     "weak_at": "Hands only; last push August 2025.",
+     "people_say": "Users mostly bring questions and setup problems: tracking that drifts when a hand rotates on a laptop webcam, an ARM board where its sapien dependency fails, and reproducing it in Isaac Sim. One user asks whether VectorOptimizer or DexPilotOptimizer works better.",
+     "links": {
+      "repo": "https://github.com/dexsuite/dex-retargeting",
+      "home": "https://yzqin.github.io/anyteleop/"
+     },
+     "community_links": [
+      "https://github.com/dexsuite/dex-retargeting/issues/31",
+      "https://github.com/dexsuite/dex-retargeting/issues/51",
+      "https://github.com/dexsuite/dex-retargeting/issues/6",
+      "https://github.com/dexsuite/dex-retargeting/issues/28"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/YanjieZe",
+    "github.com/NVIDIA (Newton/Warp, ProtoMotions)",
+    "blenderartists.org and BlenderNation add-on posts",
+    "r/blender and r/gamedev",
+    "Godot and Unity humanoid-avatar documentation"
+   ],
+   "gap": "No single open tool maps arbitrary rigs semantically (bone names, proportions, finger and twist bones) without manual mapping; Unity/Godot humanoid bone mapping is built into the engines, not a separate model, so it has no standalone entry."
+  },
+  {
+   "name": "Audio-driven gesture and dance generation",
+   "does": "Generates full-body gestures and facial motion from speech audio, or dance from music, as SMPL-X/BVH-style motion or video.",
+   "uses": [
+    "Idle and talking gestures for game NPCs and virtual presenters",
+    "Choreography prototyping from a music track",
+    "Driving VTuber or avatar bodies from voice",
+    "Humanoid-robot gestures during speech"
+   ],
+   "maturity": "research-only",
+   "state_of_play": "Most releases are academic repositories with SMPL-X output and a Blender visualisation step; there is no polished consumer tool. EMAGE (with the BEAT2 dataset) is the best-known co-speech option, while EDGE and Bailando are the reference dance models. Diffusion and flow-matching variants (DiffuseStyleGesture, GestureLSM, LODGE, AtomicDance) add speed and long-sequence control. Typical complaints are foot sliding, overfitting to the training speaker, missing preprocessing code and no BVH/FBX export out of the box. Model sizes are small, so VRAM is rarely the constraint.",
+   "entries": [
+    {
+     "name": "EMAGE (PantoMatrix / character-policy)",
+     "org": "Haiyang Liu et al.",
+     "kind": "neural-model",
+     "params": "small transformer / VQ models",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (HF weights); repo licence not stated",
+     "released": "2023-12",
+     "status": "active",
+     "does": "A masked audio-gesture transformer that generates holistic co-speech motion (face, hands, body, global translation) at 30 fps from audio, trained on the BEAT2 (BEAT-SMPLX-FLAME) data.",
+     "good_at": "Whole-body plus facial output from audio alone, with a real-time-stream variant listed in the repo and a Hugging Face demo.",
+     "weak_at": "Fitted to one pre-training speaker so custom voices degrade; npz output needs Blender to turn into BVH/FBX.",
+     "people_say": "A user asked how to get face shapekey values and BVH/FBX out of the npz; the author replied that EMAGE can run in real time without TextGrid and that SMPL-X bones can be exported to BVH from Blender, and that the pretrained speaker causes overfitting on custom audio.",
+     "links": {
+      "hf": "https://huggingface.co/haiyangliu0/emage_audio",
+      "repo": "https://github.com/haiyangliu0/character-policy",
+      "paper": "https://arxiv.org/abs/2401.00374",
+      "home": "https://pantomatrix.github.io/EMAGE/"
+     },
+     "community_links": [
+      "https://github.com/haiyangliu0/character-policy/issues/150",
+      "https://github.com/haiyangliu0/character-policy/issues/151"
+     ]
+    },
+    {
+     "name": "EDGE",
+     "org": "Stanford TML",
+     "kind": "neural-model",
+     "params": "diffusion transformer",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "A diffusion model that generates editable dance (SMPL motion) from a music track, with inpainting for constraints and variable length.",
+     "good_at": "Editable dances with joint-wise constraints; MIT licence.",
+     "weak_at": "Foot sliding in outputs; the README asks for 16 GB GPUs; training data prep takes about 24 hours and 50 GB for Jukebox features; no commits since January 2024.",
+     "people_say": "Users report the dancer's feet 'skating' constantly and an SMPL-to-FBX conversion error; the issue is still open.",
+     "links": {
+      "repo": "https://github.com/Stanford-TML/EDGE",
+      "home": "https://edge-dance.github.io"
+     },
+     "community_links": [
+      "https://github.com/Stanford-TML/EDGE/issues/9",
+      "https://github.com/Stanford-TML/EDGE/issues/1"
+     ]
+    },
+    {
+     "name": "DiffuseStyleGesture",
+     "org": "Sicheng Yang et al.",
+     "kind": "neural-model",
+     "params": "small diffusion transformer",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-05",
+     "status": "maintained",
+     "does": "Stylised audio-driven co-speech gesture generation with a diffusion model conditioned on WavLM audio features and a style label.",
+     "good_at": "Controllable gesture style with an MIT licence.",
+     "weak_at": "Question threads show training your own model is hard to reproduce.",
+     "people_say": "The most-commented issues ask how to train on custom data and about the codebook and SMPL model; pushed as recently as April 2026.",
+     "links": {
+      "repo": "https://github.com/YoungSeng/DiffuseStyleGesture"
+     },
+     "community_links": [
+      "https://github.com/YoungSeng/DiffuseStyleGesture/issues/14",
+      "https://github.com/YoungSeng/DiffuseStyleGesture/issues/33"
+     ]
+    },
+    {
+     "name": "GestureLSM",
+     "org": "Pinxin Liu et al. (Rochester)",
+     "kind": "neural-model",
+     "params": "flow-matching model",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT / Apache-2.0 per repo",
+     "released": "2025-01",
+     "status": "active",
+     "does": "Latent shortcut flow-matching for co-speech gesture generation (ICCV 2025), including a one-step MeanFlow mode for real-time use.",
+     "good_at": "Fast inference with a single-step option.",
+     "weak_at": "Small community (about 80 stars).",
+     "people_say": "No third-party threads read; the repo emphasises real-time applications.",
+     "links": {
+      "repo": "https://github.com/andypinxinliu/GestureLSM"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DiffGesture",
+     "org": "Lingting Zhu et al.",
+     "kind": "neural-model",
+     "params": "diffusion transformer",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023-03",
+     "status": "maintained",
+     "does": "The first diffusion approach to audio-driven co-speech gesture generation (CVPR 2023), taming temporal coherence with cross-attention.",
+     "good_at": "A clear baseline implementation.",
+     "weak_at": "GPL licence; upper body only.",
+     "people_say": "About 260 stars; mainly used as a research baseline.",
+     "links": {
+      "repo": "https://github.com/Advocate99/DiffGesture"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Bailando",
+     "org": "Siyao Li et al.",
+     "kind": "neural-model",
+     "params": "actor-critic GPT with VQ choreographic memory",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NOASSERTION (custom)",
+     "released": "2022-03",
+     "status": "superseded",
+     "does": "Generates 3D dance from music using a VQ-VAE codebook of dance units and an actor-critic GPT (CVPR 2022).",
+     "good_at": "A widely cited early dance-generation baseline.",
+     "weak_at": "Custom licence; last commit December 2023.",
+     "people_say": "About 440 stars; replaced by diffusion-based approaches in most comparisons.",
+     "links": {
+      "repo": "https://github.com/lisiyao21/Bailando"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LODGE",
+     "org": "Ronghui Li et al.",
+     "kind": "neural-model",
+     "params": "coarse-to-fine diffusion",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not stated",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "A coarse-to-fine diffusion network for long dance sequences guided by characteristic dance primitives (CVPR 2024).",
+     "good_at": "Long-form dances that stay coherent over minutes.",
+     "weak_at": "No licence; heavy preprocessing.",
+     "people_say": "About 180 stars; no discussion read.",
+     "links": {
+      "repo": "https://github.com/li-ronghui/LODGE"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AtomicDance",
+     "org": "oceanflowlab (academic)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Music-to-dance generation built from atomic movements (ECCV 2026).",
+     "good_at": "Composable atomic movement units.",
+     "weak_at": "Very new; small audience.",
+     "people_say": "About 27 stars; too new for threads.",
+     "links": {
+      "repo": "https://github.com/oceanflowlab/AtomicDance",
+      "home": "https://cxhcmhhh.github.io/AtomicDanceProject/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "StreamTalk",
+     "org": "Xiangyue Zhang et al.",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Streaming co-speech gesture generation with key-pose anchoring (ECCV 2026), producing gestures online rather than from complete audio.",
+     "good_at": "Low-latency live gesture generation.",
+     "weak_at": "Very new; unverified outside the paper.",
+     "people_say": "About 60 stars; no independent threads yet.",
+     "links": {
+      "repo": "https://github.com/Xiangyue-Zhang/StreamTalk",
+      "home": "https://xiangyuezhang.com/StreamTalk/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RoboGesture",
+     "org": "GalaxyGeneralRobotics (academic)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Real-time, semantically aligned co-speech gesture generation for humanoid robots (ECCV 2026).",
+     "good_at": "Gestures mapped onto a humanoid robot's joints.",
+     "weak_at": "Robot-specific; new.",
+     "people_say": "Under 30 stars; no threads read.",
+     "links": {
+      "repo": "https://github.com/GalaxyGeneralRobotics/RoboGesture"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TANGO",
+     "org": "CyberAgent AI Lab",
+     "kind": "neural-model",
+     "params": "hierarchical audio-motion embedding + diffusion frame interpolation",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NOASSERTION (check repo)",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "Co-speech gesture video reenactment: retrieves matching motion graph nodes for an audio track and renders a talking video of the reference person (ICLR 2025 oral).",
+     "good_at": "Produces finished video of a real person gesturing to new audio.",
+     "weak_at": "Video reenactment, not skeletal motion; custom licence.",
+     "people_say": "Over 1,100 stars; popular as a demo but no issue thread was read.",
+     "links": {
+      "repo": "https://github.com/CyberAgentAILab/TANGO",
+      "home": "https://pantomatrix.github.io/TANGO/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "pantomatrix.github.io",
+    "github.com/Stanford-TML",
+    "HF Papers (co-speech gesture)",
+    "GENEA Challenge",
+    "r/MachineLearning and r/gamedev"
+   ],
+   "gap": "No open model packaged as a drop-in BVH/FBX gesture or dance generator for game engines; most output SMPL-X npz and need Blender conversion."
+  },
+  {
+   "name": "3D Gaussian head and body avatars",
+   "does": "Builds animatable 3D Gaussian-splat avatars of a person's head or full body from video or a single image, rendered in real time and driven by expression or pose parameters.",
+   "uses": [
+    "Telepresence and virtual-assistant faces",
+    "Game and VR character avatars from phone video",
+    "One-shot avatars from a single photo",
+    "Mobile and web-rendered digital humans"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two groups: per-subject trained avatars from monocular or multi-view video (GaussianAvatars, Gaussian Head Avatar, ExAvatar, 3DGS-Avatar, HRAvatar) and feed-forward one-shot models (GAGAvatar, LAM, LHM) that need only a photo. Alibaba's LAM and LHM are the most practical: Apache-2.0, ComfyUI-friendly, with memory-saving variants that fit 16 GB. Many per-subject methods depend on FLAME or SMPL-X licences that are non-commercial, and several repos list no clear licence. Rendering is real-time on a consumer GPU, but fitting FLAME/SMPL-X to custom input is the most common blocker.",
+   "entries": [
+    {
+     "name": "LAM (Large Avatar Model)",
+     "org": "Alibaba (aigc3d / Tongyi Lab)",
+     "kind": "neural-model",
+     "params": "about 0.6B (LAM-20K weights 589M)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "One-shot animatable Gaussian head avatar from a single image in seconds, exportable as a package for real-time web rendering and OpenAvatarChat.",
+     "good_at": "Fast single-photo to rendered avatar with web/mobile export and permissive licence.",
+     "weak_at": "Export needs an FBX SDK wheel; some users report odd failures and shape bias (e.g. facial feature complaints after training).",
+     "people_say": "An export failure for a missing FBX SDK is the most-commented open issue; the maintainer posted a prebuilt wheel. Another user complained that trained avatars shared a hooked nose.",
+     "links": {
+      "hf": "https://huggingface.co/3DAIGC/LAM-20K",
+      "repo": "https://github.com/aigc3d/LAM",
+      "home": "https://aigc3d.github.io/projects/LAM/"
+     },
+     "community_links": [
+      "https://github.com/aigc3d/LAM/issues/34",
+      "https://github.com/aigc3d/LAM/issues/35"
+     ]
+    },
+    {
+     "name": "LHM and LHM++ (Large Animatable Human Model)",
+     "org": "Alibaba (aigc3d)",
+     "kind": "neural-model",
+     "params": "500M / 1B / mini",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Reconstructs an animatable full-body 3D Gaussian human from one image in seconds; LHM-Mini runs on 16 GB, a memory-saving version on 14 GB, and LHM++ takes 8-view input on 8 GB.",
+     "good_at": "Full-body avatar from one photo with explicit small-GPU variants; Apache-2.0.",
+     "weak_at": "Gradio app with motion input wants 24 GB for the pose estimator; pytorch3d install and Windows setup are painful.",
+     "people_say": "The most-commented issues are pytorch3d build errors (22 comments) and Windows installation (16); many Chinese-language threads ask about model matching failures.",
+     "links": {
+      "hf": "https://huggingface.co/3DAIGC/LHM-500M",
+      "repo": "https://github.com/aigc3d/LHM",
+      "home": "https://aigc3d.github.io/projects/LHM/"
+     },
+     "community_links": [
+      "https://github.com/aigc3d/LHM/issues/23",
+      "https://github.com/aigc3d/LHM/issues/13"
+     ]
+    },
+    {
+     "name": "GAGAvatar",
+     "org": "Xuangeng Chu (Univ. of Tokyo)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Generalizable one-shot Gaussian head avatar reconstruction with real-time reenactment from a driving video (NeurIPS 2024).",
+     "good_at": "One-shot reenactment at real-time rates with an MIT licence.",
+     "weak_at": "Retraining questions (black outputs) and missing evaluation code.",
+     "people_say": "About 630 stars, still pushed November 2026; issues cover HDTF retraining failures and missing evaluation code.",
+     "links": {
+      "repo": "https://github.com/xg-chu/GAGAvatar"
+     },
+     "community_links": [
+      "https://github.com/xg-chu/GAGAvatar/issues/29",
+      "https://github.com/xg-chu/GAGAvatar/issues/43"
+     ]
+    },
+    {
+     "name": "GaussianAvatars",
+     "org": "Shenhan Qian et al. (TU Munich)",
+     "kind": "neural-model",
+     "params": "per-subject",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NOASSERTION (custom; check, FLAME is non-commercial)",
+     "released": "2023-12",
+     "status": "maintained",
+     "does": "Photorealistic head avatars as 3D Gaussians rigged to a FLAME mesh, trained per subject from multi-view video.",
+     "good_at": "High-fidelity animatable heads with expression control.",
+     "weak_at": "Needs multi-view capture and FLAME fitting; dataset download needed verification codes.",
+     "people_say": "Issues are about obtaining FLAME parameters for custom input (17 comments), FLAME fitting, and preprocess code.",
+     "links": {
+      "repo": "https://github.com/ShenhanQian/GaussianAvatars",
+      "home": "https://shenhanqian.github.io/gaussian-avatars"
+     },
+     "community_links": [
+      "https://github.com/ShenhanQian/GaussianAvatars/issues/16",
+      "https://github.com/ShenhanQian/GaussianAvatars/issues/54"
+     ]
+    },
+    {
+     "name": "Gaussian Head Avatar",
+     "org": "Yuelang Xu et al. (Tsinghua)",
+     "kind": "neural-model",
+     "params": "per-subject",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NOASSERTION (check)",
+     "released": "2023-11",
+     "status": "stale",
+     "does": "Ultra high-fidelity head avatar via dynamic Gaussians with a coarse-to-fine neural representation (CVPR 2024).",
+     "good_at": "Crisp 2K head renders from multi-view video.",
+     "weak_at": "No code updates since July 2024.",
+     "people_say": "About 875 stars; superseded in practice by one-shot models.",
+     "links": {
+      "repo": "https://github.com/YuelangX/Gaussian-Head-Avatar"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HRAvatar",
+     "org": "Pixel-Talk (academic)",
+     "kind": "neural-model",
+     "params": "per-subject",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "High-quality, relightable Gaussian head avatars from monocular video with learned reflectance.",
+     "good_at": "Relighting a reconstructed head under new lighting; Apache-2.0.",
+     "weak_at": "Per-subject training; last push July 2025.",
+     "people_say": "About 120 stars; no threads read.",
+     "links": {
+      "repo": "https://github.com/Pixel-Talk/HRAvatar"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ExAvatar (Expressive Whole-Body 3D Gaussian Avatar)",
+     "org": "Gyeongsik Moon et al.",
+     "kind": "neural-model",
+     "params": "per-subject",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "A whole-body (body, face and hands) animatable 3D Gaussian avatar from a short monocular video, built on SMPL-X (ECCV 2024).",
+     "good_at": "Expressive faces and hands, not just the body; MIT licence.",
+     "weak_at": "Many setup and camera issues; real-time rate depends on caching triplane features.",
+     "people_say": "A user measured about 14 fps on an RTX 3090 against the paper's 26 fps on a V100; the author said the paper's figure uses cached triplane features. A 52-comment thread covers face-fitting problems.",
+     "links": {
+      "repo": "https://github.com/mks0601/ExAvatar_RELEASE"
+     },
+     "community_links": [
+      "https://github.com/mks0601/ExAvatar_RELEASE/issues/43",
+      "https://github.com/mks0601/ExAvatar_RELEASE/issues/13"
+     ]
+    },
+    {
+     "name": "3DGS-Avatar",
+     "org": "Zhiyin Qian et al. (ETH)",
+     "kind": "neural-model",
+     "params": "per-subject",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "Animatable human avatars from monocular video using deformable 3D Gaussian splatting with a pose-dependent non-rigid model.",
+     "good_at": "Minutes of training; real-time rendering.",
+     "weak_at": "No updates since September 2024.",
+     "people_say": "About 450 stars; used as a baseline in newer work.",
+     "links": {
+      "repo": "https://github.com/mikeqzy/3dgs-avatar-release"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ELITE",
+     "org": "KAIST AMI Lab",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Efficient Gaussian head avatar from a monocular video (CVPR 2026) with faster training than earlier per-subject approaches.",
+     "good_at": "Apache-2.0 code with efficiency as the headline.",
+     "weak_at": "Very new; small audience.",
+     "people_say": "About 64 stars; no threads read.",
+     "links": {
+      "repo": "https://github.com/kaist-ami/ELITE",
+      "home": "https://kim-youwang.github.io/elite"
+     },
+     "community_links": []
+    },
+    {
+     "name": "gaussian-vrm",
+     "org": "naruya (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "browser",
+      "phone",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Instant skinned Gaussian avatars for web, mobile and VR: converts a Gaussian-splat character into a skinned, animatable VRM-style avatar.",
+     "good_at": "Puts splat avatars into browsers and VR without a heavy training step.",
+     "weak_at": "Depends on the splat you feed it; young project.",
+     "people_say": "About 430 stars and pushed November 2026.",
+     "links": {
+      "repo": "https://github.com/naruya/gaussian-vrm",
+      "home": "https://gaussian-vrm.github.io/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/aigc3d (LAM, LHM, AniGS)",
+    "github.com/ShenhanQian",
+    "HF Papers (avatars)",
+    "r/StableDiffusion and r/GaussianSplatting"
+   ],
+   "gap": "Per-subject avatars still mostly depend on non-commercial FLAME/SMPL-X models and multi-view capture; no small permissive body-avatar model with high-quality hands from a phone video."
+  },
+  {
+   "name": "Line-art colourisation and paint-bucket automation",
+   "does": "Fills line art with colour automatically, either by matching regions to a reference character sheet or by propagating colours from keyframes across animation frames.",
+   "uses": [
+    "Automatic paint-bucket for 2D animation frames",
+    "Colouring manga or sketches from a reference image",
+    "Reference-based colouring of line-art video",
+    "Speeding up in-between colouring for indie animators"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "BasicPBC (inclusion matching between line-art regions) is the dedicated paint-bucket model, while diffusion-based reference colourisers (Cobra, AniDoc, ColorizeDiffusion, LVCD) handle sketches and video. Several are non-commercial (BasicPBC's S-Lab licence, ColorizeDiffusion CC-BY-NC-SA). Older GAN-based tools (style2paints, AlacGAN, PaintsTorch) are unmaintained but still referenced. Classical segmentation (trapped-ball flood fill) and Krita's Colorize Mask remain the practical, controllable route. Memory ranges from a 16 GB-friendly lightweight BasicPBC to about 14 GB for AniDoc.",
+   "entries": [
+    {
+     "name": "BasicPBC",
+     "org": "Yuekun Dai et al. (NTU S-Lab)",
+     "kind": "neural-model",
+     "params": "matching network",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "S-Lab License 1.0 (non-commercial)",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "Learning inclusion matching for animation paint-bucket colourisation: it segments line-art frames into regions and matches them to a colour-designed keyframe so colours are propagated automatically.",
+     "good_at": "Region-level colour propagation that preserves clean line art; a lightweight version handles 2K images on a 16 GB GPU; Colab demo available.",
+     "weak_at": "Non-commercial; line-art style or segmentation failures produce jagged output on some user clips.",
+     "people_say": "One user complained that output lines altered the style of his own animation and looked jagged; others ask how to prepare their own line drawings and what to do with the trapped-ball segmentation option.",
+     "links": {
+      "repo": "https://github.com/ykdai/BasicPBC",
+      "hf": "https://huggingface.co/Kijai/BasicPBC_safetensors"
+     },
+     "community_links": [
+      "https://github.com/ykdai/BasicPBC/issues/19",
+      "https://github.com/ykdai/BasicPBC/issues/12"
+     ]
+    },
+    {
+     "name": "AniDoc",
+     "org": "Robbyant Research (Ant Group) / HKUST",
+     "kind": "neural-model",
+     "params": "SVD-based with ControlNet",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Colourises a 14-frame sketch sequence to match a reference character sheet, using CoTracker2 correspondence; the paper also targets sparse-sketch in-betweening.",
+     "good_at": "Keeps identity from a character sheet through large pose changes; Apache-2.0.",
+     "weak_at": "Sparse-sketch interpolation and training code still unreleased; fixed 14-frame clips; about 14 GB inference.",
+     "people_say": "Users asked for HF checkpoints and for the sparse-sketch interpolation code, and about long-video colourisation; the repo has not been pushed since April 2025.",
+     "links": {
+      "repo": "https://github.com/robbyant-research/AniDoc",
+      "paper": "https://arxiv.org/abs/2412.14173",
+      "home": "https://yihao-meng.github.io/AniDoc_demo"
+     },
+     "community_links": [
+      "https://github.com/robbyant-research/AniDoc/issues/14",
+      "https://github.com/robbyant-research/AniDoc/issues/3"
+     ]
+    },
+    {
+     "name": "Cobra",
+     "org": "Zhuang et al.",
+     "kind": "neural-model",
+     "params": "diffusion transformer with causal sparse attention",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Efficient line-art colourisation with broader references (SIGGRAPH 2025): colours a sketch using many reference images with efficient causal sparse attention.",
+     "good_at": "Handles many reference pictures at once; Apache-2.0; Gradio interface.",
+     "weak_at": "VRAM not documented; early issues report import errors and a broken HF demo.",
+     "people_say": "Open issues include a feature request for a ComfyUI node and a note that the HF demo was broken.",
+     "links": {
+      "repo": "https://github.com/zhuang2002/Cobra",
+      "paper": "https://arxiv.org/abs/2504.12240",
+      "home": "https://zhuang2002.github.io/Cobra/"
+     },
+     "community_links": [
+      "https://github.com/zhuang2002/Cobra/issues/3",
+      "https://github.com/zhuang2002/Cobra/issues/2"
+     ]
+    },
+    {
+     "name": "ColorizeDiffusion",
+     "org": "tellurion-kanata",
+     "kind": "neural-model",
+     "params": "SD-based",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA 4.0 (non-commercial)",
+     "released": "2023-01",
+     "status": "maintained",
+     "does": "Reference-based sketch colourisation with a diffusion model conditioned on an image prompt.",
+     "good_at": "Colours a sketch to match a reference picture's palette and style.",
+     "weak_at": "Non-commercial licence.",
+     "people_say": "Small project (about 100 stars) updated March 2026.",
+     "links": {
+      "repo": "https://github.com/tellurion-kanata/colorizeDiffusion"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LVCD",
+     "org": "luckyhzt (academic)",
+     "kind": "neural-model",
+     "params": "video diffusion",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not stated",
+     "released": "2024-09",
+     "status": "stale",
+     "does": "Reference-based line-art video colourisation with a video diffusion model that keeps colours temporally consistent.",
+     "good_at": "Consistent colours across frames from one coloured reference.",
+     "weak_at": "No licence; last push January 2025.",
+     "people_say": "About 200 stars; no discussion read.",
+     "links": {
+      "repo": "https://github.com/luckyhzt/LVCD"
+     },
+     "community_links": []
+    },
+    {
+     "name": "style2paints",
+     "org": "lllyasviel",
+     "kind": "neural-model",
+     "params": "GAN-based",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017",
+     "status": "superseded",
+     "does": "The well-known sketch-plus-style-to-paint GAN tool (V4 added user colour hints and shading).",
+     "good_at": "Historic quality for hinted sketch colouring; huge influence (about 18,000 stars).",
+     "weak_at": "No commits since August 2023; quality surpassed by diffusion methods.",
+     "people_say": "Still the most-starred entry in the category, widely cited as the ancestor of ControlNet-style line-art colourisation.",
+     "links": {
+      "repo": "https://github.com/lllyasviel/style2paints"
+     },
+     "community_links": []
+    },
+    {
+     "name": "manga-colorization-v2",
+     "org": "qweasdd (community)",
+     "kind": "neural-model",
+     "params": "GAN-based, small",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "not stated",
+     "released": "2022-06",
+     "status": "maintained",
+     "does": "Colourises black-and-white manga pages automatically with a GAN, optionally with colour hints.",
+     "good_at": "Runs fast on small GPUs or CPU for page-level colourisation.",
+     "weak_at": "No licence file; colours are muted and sometimes wrong.",
+     "people_say": "Users find it useful for colorizing manga pages but report odd colours when images are not 576 pixels wide, poor text legibility on large files, and a lack of usage docs. A macOS user hit an error from .DS_Store files in the input folder.",
+     "links": {
+      "repo": "https://github.com/qweasdd/manga-colorization-v2"
+     },
+     "community_links": [
+      "https://github.com/qweasdd/manga-colorization-v2/issues/17",
+      "https://github.com/qweasdd/manga-colorization-v2/issues/21",
+      "https://github.com/qweasdd/manga-colorization-v2/issues/4",
+      "https://github.com/qweasdd/manga-colorization-v2/issues/10"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AlacGAN",
+     "org": "orashi",
+     "kind": "neural-model",
+     "params": "GAN-based",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "stale",
+     "does": "User-guided deep anime line-art colourisation with conditional GANs and colour hint strokes.",
+     "good_at": "A compact reference implementation with hint support.",
+     "weak_at": "Unmaintained since 2018; low resolution.",
+     "people_say": "About 90 stars; mainly historical.",
+     "links": {
+      "repo": "https://github.com/orashi/AlacGAN"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Krita Colorize Mask and trapped-ball fill",
+     "org": "Krita team / classical CV",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "GPL-3.0 (Krita); trapped-ball fill implemented in several repos",
+     "released": "2018",
+     "status": "active",
+     "does": "Krita's Colorize Mask uses scribbles and an edge-aware flood-fill to colour line art cleanly, and trapped-ball segmentation (as an option in BasicPBC) closes small gaps so paint-bucket fills do not leak.",
+     "good_at": "Predictable, controllable colouring with no model weights and no GPU.",
+     "weak_at": "Manual hints required; gaps in line art cause leaks.",
+     "people_say": "BasicPBC offers trapped-ball as a segmentation option and users hit errors when selecting it; the Krita tool is the standard no-AI approach.",
+     "links": {},
+     "community_links": [
+      "https://github.com/ykdai/BasicPBC/issues/12"
+     ]
+    }
+   ],
+   "watch": [
+    "github.com/ykdai",
+    "github.com/robbyant-research",
+    "HF Papers (line art colourisation)",
+    "r/animation and r/StableDiffusion",
+    "Krita Artists forum"
+   ],
+   "gap": "No permissively licensed paint-bucket model equivalent to BasicPBC; reference-diffusion colourisers need about 14 GB and fixed clip lengths, and most are research code."
+  },
+  {
+   "name": "Pixel-art clean-up and downscaling",
+   "does": "Detects the true pixel grid in blurry or AI-generated pixel art and snaps it to clean pixels and a limited palette, or converts photos and renders into pixel art.",
+   "uses": [
+    "Fixing diffusion-model pixel art so it is real pixel art",
+    "Downscaling photos or 3D renders to sprites",
+    "Restoring resized pixel art screenshots",
+    "Preparing assets for game engines"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "A wave of free tools appeared once diffusion models started producing 'fake' pixel art with misaligned grids and noisy colours: proper-pixel-art, unfake.js/unfake.py, Pixel Snapper, PixelOE and ComfyUI nodes. They work by detecting the grid, snapping, and quantising a palette, all on CPU in seconds. The recurring complaint is palette quantisation shifting or crushing colours, which every tool exposes as a colour-count option. Older classical tools (pyxelate, pixelit, Astropulse's pixeldetector) are still used for photo-to-pixel-art. A Hacker News commenter summed up the minimum for AI images as palette reduction plus square grid alignment.",
+   "entries": [
+    {
+     "name": "proper-pixel-art",
+     "org": "Kenneth J. Allen (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-09",
+     "status": "active",
+     "does": "A Python tool (CLI and web upload) that detects the real pixel grid in blurry AI pixel art, images or video and snaps it to true pixels.",
+     "good_at": "Fixing fake-pixel output from diffusion models with no GPU; pushed the day of this check.",
+     "weak_at": "Palette quantisation can shift colours; a documented case shows colour drift even with a high colour count.",
+     "people_say": "One user found colours shifted and the author explained the trade-off between quantizer methods (fast octree versus k-means).",
+     "links": {
+      "repo": "https://github.com/KennethJAllen/proper-pixel-art",
+      "home": "https://pypi.org/project/proper-pixel-art/"
+     },
+     "community_links": [
+      "https://github.com/KennethJAllen/proper-pixel-art/issues/12"
+     ]
+    },
+    {
+     "name": "unfake.js / unfake.py",
+     "org": "Eugeniy Smirnov (jenissimo) / Benjamin Paine",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Browser (unfake.js) and Python (unfake.py, partly Rust-accelerated) tools that detect scale, downscale and re-palette fake or blurry AI pixel art and vector images into pixel-perfect art; also wrapped as ComfyUI nodes.",
+     "good_at": "Runs fully in the browser; several downscale methods (dominant, median, mode, mean, content-adaptive); maintainer ships requested options quickly.",
+     "weak_at": "Quality depends on picking the right downscale method per image.",
+     "people_say": "Over 1,000 stars; a GIGAZINE article and several DEV posts describe it as the go-to fixer; the maintainer raised the colour cap to 1024 within a day of a request.",
+     "links": {
+      "repo": "https://github.com/jenissimo/unfake.js",
+      "home": "https://jenissimo.itch.io/unfaker"
+     },
+     "community_links": [
+      "https://github.com/jenissimo/unfake.js/issues/2",
+      "https://dev.to/jenissimo/how-to-tame-your-ai-pixel-art-3pk5"
+     ]
+    },
+    {
+     "name": "Pixel Snapper (Sprite Fusion)",
+     "org": "Hugo Duprez (Sprite Fusion)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-11",
+     "status": "active",
+     "does": "A free web tool and CLI that snaps blurry or inconsistently resized pixel art to a perfect grid with an adjustable number of colours.",
+     "good_at": "One-click grid snapping; MIT code with a CLI; fast growth (about 3,600 stars in a year).",
+     "weak_at": "Default palette reduction to 16 colours can be too aggressive; one report says a GPT-image input came out unrecognisable.",
+     "people_say": "A user found it 'wonderful' but the default colour reduction too aggressive; the author pointed to the colour-count slider and CLI parameter. On Hacker News a commenter recommended Spritefusion for testing AI tiles.",
+     "links": {
+      "repo": "https://github.com/Hugo-Dz/spritefusion-pixel-snapper",
+      "home": "https://www.spritefusion.com/pixel-snapper"
+     },
+     "community_links": [
+      "https://github.com/Hugo-Dz/spritefusion-pixel-snapper/issues/3",
+      "https://news.ycombinator.com/item?id=50488244"
+     ]
+    },
+    {
+     "name": "PixelOE",
+     "org": "KohakuBlueleaf",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "Detail-oriented pixelisation by contrast-aware outline expansion: converts any image to a chosen pixel size while keeping outlines and small features.",
+     "good_at": "Keeps small details visible when shrinking photos or renders to pixel art.",
+     "weak_at": "Install friction on newer Python versions.",
+     "people_say": "About 600 stars; ComfyUI wrappers, a browser port and a GLSL shader exist, suggesting wide reuse.",
+     "links": {
+      "repo": "https://github.com/KohakuBlueleaf/PixelOE"
+     },
+     "community_links": [
+      "https://github.com/KohakuBlueleaf/PixelOE/issues/2"
+     ]
+    },
+    {
+     "name": "pyxelate",
+     "org": "sedthh (community)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "maintained",
+     "does": "A Python class that downsamples a photo to pixel art using histogram-of-gradients patching and Bayesian Gaussian-mixture palette fitting.",
+     "good_at": "No neural net, predictable output, works offline on any CPU; about 1,700 stars.",
+     "weak_at": "Aimed at photos rather than repairing AI output; slower than newer tools; hard to set up for non-Python users.",
+     "people_say": "Beginner issue threads show non-Python users struggling with installation.",
+     "links": {
+      "repo": "https://github.com/sedthh/pyxelate"
+     },
+     "community_links": [
+      "https://github.com/sedthh/pyxelate/issues/23"
+     ]
+    },
+    {
+     "name": "pixeldetector (Astropulse) and ComfyUI-PixelArt-Detector",
+     "org": "Astropulse / dimtoneff (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-05",
+     "status": "maintained",
+     "does": "Downscale and restore resized or corrupted pixel art; the ComfyUI nodes built on it add re-palette and downscale steps to SDXL pipelines.",
+     "good_at": "Drop-in clean-up inside a ComfyUI graph.",
+     "weak_at": "Core repo idle since April 2024; ComfyUI node breaks on upstream changes.",
+     "people_say": "Users report repeated import and dependency failures after ComfyUI updates, and the maintainer points to older ComfyUI commits as a workaround.",
+     "links": {
+      "repo": "https://github.com/Astropulse/pixeldetector"
+     },
+     "community_links": [
+      "https://github.com/dimtoneff/ComfyUI-PixelArt-Detector/issues/8"
+     ]
+    },
+    {
+     "name": "ComfyUI-PixelArt-Unfaker",
+     "org": "CalaKuad1 (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-04",
+     "status": "active",
+     "does": "A ComfyUI custom node based on the unfake.js algorithm that turns blurry AI pixel art into true pixel art.",
+     "good_at": "Puts unfake-style grid detection inside a ComfyUI workflow.",
+     "weak_at": "Small project (about 20 stars).",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/CalaKuad1/ComfyUI-PixelArt-Unfaker"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pixelit",
+     "org": "giventofly (community)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "A JavaScript browser library and web app that converts an image into pixel art with palette and scale controls.",
+     "good_at": "Instant, no-install pixelation in a web page.",
+     "weak_at": "Simple resample and palette mapping; no grid detection for fixing AI art.",
+     "people_say": "One user reported that a custom palette was not applied, so the output kept the source image colors.",
+     "links": {
+      "repo": "https://github.com/giventofly/pixelit",
+      "home": "https://giventofly.github.io/pixelit/"
+     },
+     "community_links": [
+      "https://github.com/giventofly/pixelit/issues/7"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BetterPixelArtDownscale",
+     "org": "MidFord (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not stated",
+     "released": "2023-12",
+     "status": "maintained",
+     "does": "Python scripts for downscaling pixel art while keeping edges and fine detail sharp.",
+     "good_at": "A drop-in script for batch downscaling.",
+     "weak_at": "No licence; small project.",
+     "people_say": "About 20 stars.",
+     "links": {
+      "repo": "https://github.com/MidFord/BetterPixelArtDownscale"
+     },
+     "community_links": []
+    },
+    {
+     "name": "fixelart",
+     "org": "golota60 (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not checked",
+     "released": "2023",
+     "status": "stale",
+     "does": "A small library the author wrote to clean up Midjourney pixel art by splitting the image into blocks and applying one of several block strategies (average, majority, threshold).",
+     "good_at": "User-selectable block strategies per art style.",
+     "weak_at": "I did not find a repo link in what I read.",
+     "people_say": "The author notes that for each style a different algorithm shines and that other pixel-art libraries did not allow customising behaviour.",
+     "links": {
+      "home": "https://dev.to/golota60/fixing-ai-generated-pixelart-32mg"
+     },
+     "community_links": [
+      "https://dev.to/golota60/fixing-ai-generated-pixelart-32mg"
+     ]
+    }
+   ],
+   "watch": [
+    "github.com/jenissimo and KennethJAllen",
+    "r/PixelArt and r/StableDiffusion",
+    "itch.io pixel-art tool tags",
+    "dev.to pixel-art posts"
+   ],
+   "gap": "No tool reliably recovers the intended palette and detail from heavily blurred AI art without losing colours; this is where cleanup quality still depends on manual tuning."
+  },
+  {
+   "name": "Local prompt-to-game-asset studios",
+   "does": "Bundles local image, 3D, rigging and animation models into one desktop or ComfyUI app that turns a sentence or picture into usable game assets (sprites, tilesets, rigged characters).",
+   "uses": [
+    "Generating sprite sheets and tilesets for a 2D game offline",
+    "Turning a prompt into a textured, rigged 3D character",
+    "Making item packs and walk cycles without per-image fees",
+    "Prototyping assets with licence provenance recorded"
+   ],
+   "maturity": "early",
+   "state_of_play": "A small set of free studios appeared in late 2026: AssetFurnace for rigged 3D characters, Dotsmith and SpriteKiln for pixel art, all wrapping other open models (FLUX.2 klein, Qwen-Image, TRELLIS.2, Hunyuan3D, SkinTokens). Hosted competitors (Retro Diffusion, PixelLab, Scenario) are excluded here; several open-source studios such as OhMyGame, Wombo and Texel Studio lean on cloud models or LLM agents and were not counted. Classic non-ML generators (Universal LPC character generator, Kenney Asset Forge) remain useful comparators. These tools are days to months old, so installation friction and platform gaps (Windows-only, Mac untested) are the main reported problems.",
+   "entries": [
+    {
+     "name": "AssetFurnace (image-to-3dlab)",
+     "org": "Bingeljell (community)",
+     "kind": "tool-app",
+     "params": "n/a (wraps Pixal3D, TRELLIS.2, Hunyuan3D, FLUX.2 klein, SkinTokens)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0 (app); records licences of every bundled asset",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A local studio that turns a sentence or picture into a textured, rigged, animated game character: it draws the picture with FLUX.2 klein, picks a 3D engine, rigs with SkinTokens and exports to Unity, Roblox and others.",
+     "good_at": "Prompt-to-rigged-character in one app with licence provenance; a 'klein Light' mode drops the image stage to about 5 GB.",
+     "weak_at": "Windows installer failures and a Trellis.2 freeze on Mac appear among the most-commented issues.",
+     "people_say": "Over 1,300 stars within months; the tracker shows users hitting Windows installer failures and Mac freezes.",
+     "links": {
+      "repo": "https://github.com/Bingeljell/image-to-3dlab",
+      "home": "https://assetfurnace.com"
+     },
+     "community_links": [
+      "https://github.com/Bingeljell/image-to-3dlab/issues/154",
+      "https://github.com/Bingeljell/image-to-3dlab/issues/192"
+     ]
+    },
+    {
+     "name": "Dotsmith",
+     "org": "michyaraque (community)",
+     "kind": "tool-app",
+     "params": "n/a (bundles Qwen-Image 2.1, Krea 2, LiliPixel, RD Flow)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (free Windows desktop app; own Rust + CUDA engine)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A native desktop pixel-art studio that makes sprites (16-192 px, transparent), item packs, wall sets, 8-frame walk cycles in 1 or 4 directions, variants, angle changes and region repaints, all locally.",
+     "good_at": "One app that fronts several local models and exports GIFs; no account or per-image cost.",
+     "weak_at": "Windows and NVIDIA only; days old with a handful of stars.",
+     "people_say": "Too new for outside discussion; only dependency-bump PRs on the tracker.",
+     "links": {
+      "repo": "https://github.com/michyaraque/dotsmith"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SpriteKiln",
+     "org": "brunocpf (community)",
+     "kind": "tool-app",
+     "params": "n/a (ComfyUI pack; Z-Image Turbo, FLUX.2 klein, Qwen-Image-Edit)",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A ComfyUI node pack with 41 nodes and 30 workflows for local text-to-pixel-art, image-to-pixel-art, rotations, spritesheets, tilesets, equipment layers, cutout-rig parts and normal maps, modelled on hosted tools like Retro Diffusion and PixelLab.",
+     "good_at": "The most complete open local equivalent of hosted pixel-art services; Apple Silicon tested.",
+     "weak_at": "About 73 GB of models for the full install; developed on a 48 GB M5 Pro and NVIDIA is untested per the README.",
+     "people_say": "Quick traction (about 40 stars in its first weeks); no issue threads yet.",
+     "links": {
+      "repo": "https://github.com/brunocpf/spritekiln"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ComfyUI-3D-Pack",
+     "org": "MrForExample (community)",
+     "kind": "tool-app",
+     "params": "n/a (node suite wrapping many 3D models)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (nodes; wrapped models keep their own licences)",
+     "released": "2024-01",
+     "status": "maintained",
+     "does": "An extensive ComfyUI node suite for 3D: image-to-3D, multi-view, Gaussian splatting, mesh and UV-texture processing, wiring several open models into graphs.",
+     "good_at": "A visual way to chain 3D generation and mesh handling for game assets.",
+     "weak_at": "Last push December 2025; dependency drift with newer ComfyUI and CUDA.",
+     "people_say": "Users mostly report installation trouble, especially pytorch3d failing to install or import against newer torch versions and DLL load errors on Windows. One user says the meshes it generates are not the cleanest and suggests a cleanup pass in MeshLab.",
+     "links": {
+      "repo": "https://github.com/MrForExample/ComfyUI-3D-Pack"
+     },
+     "community_links": [
+      "https://github.com/MrForExample/ComfyUI-3D-Pack/issues/487",
+      "https://github.com/MrForExample/ComfyUI-3D-Pack/issues/547",
+      "https://github.com/MrForExample/ComfyUI-3D-Pack/issues/151",
+      "https://github.com/MrForExample/ComfyUI-3D-Pack/issues/306",
+      "https://news.ycombinator.com/item?id=41880867"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "photo-to-mesh",
+     "org": "Hasasasaki (community)",
+     "kind": "tool-app",
+     "params": "n/a (Hunyuan3D single and multi-view)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (app; Hunyuan3D weights keep Tencent's licence)",
+     "released": "2026-06",
+     "status": "maintained",
+     "does": "An interactive GUI that turns photos of an object into a clean, scaled 3D mesh on top of Hunyuan3D (single and multi-view).",
+     "good_at": "A small, focused photo-to-scaled-mesh tool.",
+     "weak_at": "Tiny project (about 16 stars) with no reported community.",
+     "people_say": "No discussion read.",
+     "links": {
+      "repo": "https://github.com/Hasasasaki/photo-to-mesh"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Universal LPC Spritesheet Character Generator",
+     "org": "Liberated Pixel Cup community",
+     "kind": "tool-app",
+     "params": "n/a (non-neural layered sprites)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "GPL-3.0 (code); artwork licences per layer (CC-BY-SA and others)",
+     "released": "2013",
+     "status": "active",
+     "does": "A browser character generator that composites hand-drawn LPC layers (bodies, hair, clothing) into 2D spritesheets with standard walk and attack animations.",
+     "good_at": "Reliable, consistent, licence-tracked sprite characters with no AI at all.",
+     "weak_at": "A fixed art style and layer set; attribution rules per layer.",
+     "people_say": "People without drawing skills praise it as an easy route to top-down spritesheets with standard walk and attack animations. Contributors are actively extending it with recolors, skin tone support and asset aliasing.",
+     "links": {
+      "repo": "https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47639894",
+      "https://news.ycombinator.com/item?id=46006056",
+      "https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/pull/313"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Kenney Asset Forge",
+     "org": "Kenney",
+     "kind": "tool-app",
+     "params": "n/a (non-neural kit-bashing)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "free/paid downloadable app (see the Kenney page for terms); assets CC0-style per Kenney",
+     "released": "2020",
+     "status": "maintained",
+     "does": "An offline tool for building 3D models and 2D sprites for games by kit-bashing pre-made blocks, with no internet needed after download.",
+     "good_at": "Fast stylised 3D props and sprites from a consistent asset kit.",
+     "weak_at": "Not generative; limited to the provided kits.",
+     "people_say": "Users describe it as a fun kitbashing tool for combining Kenney's models into bigger models and as a simpler, offline alternative to Blender for kids and prototypers. One user says the author used it to make many of the free assets.",
+     "links": {
+      "home": "https://kenney.nl/tools/asset-forge"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39039425",
+      "https://news.ycombinator.com/item?id=42676947"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Laigter",
+     "org": "azagaya (community)",
+     "kind": "tool-app",
+     "params": "n/a (classical image processing)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2018",
+     "status": "active",
+     "does": "An open-source tool that automatically generates normal, specular, occlusion and parallax maps for 2D sprites so they can be lit in game engines.",
+     "good_at": "Adds dynamic lighting to pixel-art sprites with no GPU.",
+     "weak_at": "Edge-based heuristics; results need hand tuning.",
+     "people_say": "One user recommends it as a free, quick way to generate normal and bump maps for sprites, listed alongside SpriteIlluminator and TextureLab.",
+     "links": {
+      "repo": "https://github.com/azagaya/laigter"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40181674"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/Bingeljell/image-to-3dlab",
+    "github.com/brunocpf/spritekiln",
+    "itch.io asset-generator tool tag",
+    "r/StableDiffusion and r/gamedev (local asset tools)",
+    "ComfyUI custom-node registry"
+   ],
+   "gap": "No local studio yet produces rigged, animated, game-ready 3D characters within 16 GB with every stage on open weights; AssetFurnace needs its reduced 'Light' mode, and the 2D studios are Windows- or Mac-specific."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Mesh decimation, UV unwrapping and LOD generation",
+   "family": "Generation: image, 3D & animation",
+   "why": "Quadric decimation, UV atlasing (xatlas), baking and LOD generation are classical tools every 3D-generation pipeline uses, but they are not represented as a category separate from repair and retopology.",
+   "examples": [
+    "xatlas",
+    "fast-simplification",
+    "meshoptimizer",
+    "Blender Decimate / UV unwrap"
+   ]
+  },
+  {
+   "name": "Video-to-mocap human motion capture (monocular)",
+   "family": "Generation: image, 3D & animation",
+   "why": "GVHMR, WHAM, SAM 3D Body, RGB MoCap and similar models extract SMPL-X motion from ordinary video and are the front end of every retargeting pipeline, yet sit between pose estimation and animation.",
+   "examples": [
+    "GVHMR",
+    "SAM 3D Body",
+    "RGB MoCap (toyxyz)",
+    "Motion2MixamoRig"
+   ]
+  },
+  {
+   "name": "Humanoid robot motion retargeting and whole-body control data",
+   "family": "Robotics, games & simulation",
+   "why": "GMR, SOMA retargeter, UMR and related tools form a distinct robotics sub-field that links animation data to humanoid control policies.",
+   "examples": [
+    "GMR",
+    "SOMA Retargeter",
+    "UMR",
+    "SPIDER"
+   ]
+  },
+  {
+   "name": "Camera-angle control LoRAs for instruction-edit models",
+   "family": "Generation: image, 3D & animation",
+   "why": "Qwen-Image-Edit multiple-angles and turnaround LoRAs are a distinct, fast-growing way to get multi-view images without 3D-specific models.",
+   "examples": [
+    "Qwen-Image-Edit Multiple-Angles LoRA",
+    "Character turnaround sheet LoRAs"
+   ]
+  }
+ ]
+}

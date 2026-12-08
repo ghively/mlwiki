@@ -1,0 +1,1532 @@
+{
+ "chunk": "new-symbolic-and-optimisation",
+ "family": "Time series, tabular & classic ML",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Scheduling and vehicle routing solvers (OR-Tools routing, Timefold, PyVRP, VROOM)",
+   "does": "Search for good plans when many jobs, vehicles, people or machines must be assigned and ordered under rules such as time windows, capacities and skills.",
+   "uses": [
+    "delivery and field-service route planning",
+    "employee rostering and shift scheduling",
+    "job-shop and machine scheduling",
+    "school and exam timetabling",
+    "pickup-and-delivery and ride-sharing dispatch"
+   ],
+   "maturity": "mature",
+   "state_of_play": "This is a classical-solver space: nearly everything runs on a CPU in well under 1 GB of RAM, and the work is in modelling the problem rather than in model weights. Google OR-Tools is the general toolbox (CP-SAT plus a dedicated routing library), PyVRP and HGS-CVRP are modern hybrid genetic search codes aimed at routing, VROOM is a fast C++ engine behind many self-hosted route planners, and Timefold (the OptaPlanner fork) is the main Java/Kotlin constraint-modelling framework. NVIDIA cuOpt (GPU routing and LP) and RL4CO (neural construction heuristics) are the newer entries, but classical metaheuristics are still what people reach for first. The Python-first story for Timefold stalled when its beta Python solver was halted, so Python users mostly pick OR-Tools or PyVRP. Open problems are richer variants (time-dependent, electric, load-dependent routing), which several projects list as waiting for funding or a use case.",
+   "entries": [
+    {
+     "name": "Google OR-Tools",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "A suite of combinatorial optimisation solvers: the CP-SAT constraint solver, a vehicle routing and TSP library, linear programming (Glop, PDLP), plus graph and packing algorithms. Wrappers exist for Python, C++, C# and Java.",
+     "good_at": "General scheduling (shifts, job shops, timetabling) through CP-SAT, and routing with capacities, time windows and pickups. Large community, many worked examples.",
+     "weak_at": "Modelling takes effort and the routing library has its own idioms; tuning for large routing instances is on the user. Python and solver-integration changes between releases have broken users now and then.",
+     "people_say": "The discussion board is mostly users asking for modelling help with CP-SAT and routing constraints (soft same-vehicle rules, multi-vehicle pickup, UNKNOWN results on production scheduling models). Release threads show occasional breakage, such as a Gurobi integration problem in one release.",
+     "links": {
+      "repo": "https://github.com/google/or-tools"
+     },
+     "community_links": [
+      "https://github.com/google/or-tools/discussions"
+     ]
+    },
+    {
+     "name": "PyVRP",
+     "org": "community (Applied Routing / RoutingLab)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "active",
+     "does": "An open-source vehicle routing solver using hybrid genetic search with a C++ core and a Python API. Handles time windows, multiple depots, heterogeneous fleets, multi-trip reloading, pickups and deliveries, and optional clients with prizes.",
+     "good_at": "Modern, readable Python interface over a fast core; earlier versions did very well in public routing competitions. Good tutorials as notebooks.",
+     "weak_at": "Some variants are not free: break planning, fairness and similar features are in a paid Enterprise tier, and several variants (time-dependent, electric, periodic) are open requests waiting for funding.",
+     "people_say": "The open issue list is mostly requests for more variants and for faster solving on both small and large instances. One issue reports that the granular neighbourhood can leave an easy client unserved.",
+     "links": {
+      "repo": "https://github.com/PyVRP/PyVRP",
+      "paper": "https://arxiv.org/html/2403.13795v2",
+      "home": "https://pyvrp.org"
+     },
+     "community_links": [
+      "https://github.com/PyVRP/PyVRP/issues"
+     ]
+    },
+    {
+     "name": "VROOM",
+     "org": "Verso (VROOM-Project)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "unknown",
+     "status": "active",
+     "does": "A C++20 route optimisation engine that solves TSP, capacitated VRP, time-window VRP, multi-depot heterogeneous fleets and pickup-and-delivery. It talks to OSRM, Openrouteservice or Valhalla for travel times, or takes a custom cost matrix.",
+     "good_at": "Fast answers over a JSON API, skills and priorities, driver breaks and open trips. A common building block for self-hosted delivery planning.",
+     "weak_at": "Less flexible than a general constraint solver: users keep asking for new constraint types (minimum utilisation, soft skills, per-vehicle capacity profiles).",
+     "people_say": "The issue tracker shows recurring reports on feasibility corner cases (breaks, forced steps, infeasible-route errors when reusing a response) and requests for new constraints. There is also a reproducibility report about non-deterministic results.",
+     "links": {
+      "repo": "https://github.com/VROOM-Project/vroom"
+     },
+     "community_links": [
+      "https://github.com/VROOM-Project/vroom/issues"
+     ]
+    },
+    {
+     "name": "Timefold Solver",
+     "org": "Timefold",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (Community Edition); a separate Enterprise Edition needs a commercial Timefold licence",
+     "released": "2023-04",
+     "status": "active",
+     "does": "A Java and Kotlin constraint solver for planning problems such as vehicle routing, employee rostering and maintenance scheduling. Forked from OptaPlanner in April 2023 by the original OptaPlanner team.",
+     "good_at": "Expressing rich business rules as constraints with score explanations; good fit for JVM shops.",
+     "weak_at": "Open core: some capabilities are Enterprise-only. Needs a recent JDK. The Python beta was halted, so non-JVM users are poorly served.",
+     "people_say": "Discussion threads are mostly modelling questions (flexible job shop, multi-trip VRP, shadow variables) and solver-behaviour bugs with custom moves. An announcement thread says active development of the Python solver beta was halted.",
+     "links": {
+      "repo": "https://github.com/TimefoldAI/timefold-solver"
+     },
+     "community_links": [
+      "https://github.com/TimefoldAI/timefold-solver/discussions"
+     ]
+    },
+    {
+     "name": "Timefold Solver for Python (beta)",
+     "org": "Timefold",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "stale",
+     "does": "A Python binding to the Timefold solver, descended from OptaPy. Development of the beta was halted according to a project announcement.",
+     "good_at": "Was a way to use constraint-style planning from Python.",
+     "weak_at": "No longer actively developed; not recommended for new work.",
+     "people_say": "The only direct Python signal in the discussion board is the announcement that active development of the beta stopped.",
+     "links": {
+      "repo": "https://github.com/TimefoldAI/timefold-solver"
+     },
+     "community_links": [
+      "https://github.com/TimefoldAI/timefold-solver/discussions/1698"
+     ]
+    },
+    {
+     "name": "HGS-CVRP",
+     "org": "Thibaut Vidal (academic)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "maintained",
+     "does": "A compact implementation of Hybrid Genetic Search for the capacitated vehicle routing problem, with the SWAP* neighbourhood. Python (PyHygese) and Julia wrappers exist.",
+     "good_at": "Strong solution quality on standard capacitated routing for instances up to around a thousand customers.",
+     "weak_at": "Only the canonical CVRP (with distance/duration extras); not built for very large instances or rich side constraints.",
+     "people_say": "The README itself says it is calibrated for medium-scale instances and not meant for very large ones; PyVRP builds on the same family of ideas for richer variants.",
+     "links": {
+      "repo": "https://github.com/vidalt/HGS-CVRP"
+     },
+     "community_links": []
+    },
+    {
+     "name": "jsprit",
+     "org": "GraphHopper",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A Java toolkit for rich vehicle routing problems using a single modular ruin-and-recreate metaheuristic: time windows, multiple depots, backhauls, pickups and deliveries, heterogeneous fleets, dial-a-ride.",
+     "good_at": "Easy to embed in a JVM service; a long-standing, extensible code base (2.0 needs Java 21).",
+     "weak_at": "One metaheuristic only, so less raw power than newer hybrid genetic search codes on hard instances.",
+     "people_say": "Not much recent community chatter was found; the repository shows a changelog and a migration guide for 1.x users and very few open issues.",
+     "links": {
+      "repo": "https://github.com/jsprit/jsprit"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ALNS (Python library)",
+     "org": "community (N. Wouda and contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "A general adaptive large neighbourhood search framework in Python: you write the destroy and repair operators, it supplies the loop, acceptance and operator-selection logic.",
+     "good_at": "Quick prototyping of custom heuristics for routing, flow-shop, cutting-stock and project scheduling, with example notebooks for each.",
+     "weak_at": "You have to write the problem-specific operators; slower than compiled solvers.",
+     "people_say": "Documented in a JOSS paper and used as a teaching and prototyping tool; no community threads were read for this entry.",
+     "links": {
+      "repo": "https://github.com/N-Wouda/ALNS"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NVIDIA cuOpt",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "GPU-accelerated optimisation engine for linear and quadratic programming and for vehicle routing (TSP, VRP, pickup-and-delivery), with mixed-integer support in beta. Needs a Volta-or-newer NVIDIA GPU.",
+     "good_at": "Quickly finding good feasible solutions using GPU heuristics, especially for large routing and LP problems.",
+     "weak_at": "NVIDIA-only; its mixed-integer side is beta and proving optimality is still under development. Memory needs are documented separately and were not confirmed here.",
+     "people_say": "An OR-Tools discussion thread asks about integrating cuOpt as an open-source backend, showing interest from existing OR-Tools users.",
+     "links": {
+      "repo": "https://github.com/NVIDIA/cuopt"
+     },
+     "community_links": [
+      "https://github.com/google/or-tools/discussions/5050"
+     ]
+    },
+    {
+     "name": "RL4CO",
+     "org": "AI4CO community",
+     "kind": "neural-model",
+     "params": "varies (small attention models)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "A PyTorch library and benchmark for training reinforcement-learning solvers for combinatorial problems such as TSP and capacitated VRP, with Attention Model and POMO-style policies.",
+     "good_at": "Research and experimentation with neural construction and improvement heuristics, with a unified training framework.",
+     "weak_at": "Neural solvers are generally trained per problem family and are not a drop-in replacement for tuned classical solvers on production instances; GPU is the intended training setup.",
+     "people_say": "Appears in the KDD 2025 literature as a benchmark; no practitioner threads were read.",
+     "links": {
+      "repo": "https://github.com/ai4co/rl4co"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HiGHS",
+     "org": "ERGO-Code",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "An open linear, quadratic and mixed-integer programming solver with no third-party dependencies. Python bindings via highspy; also plugged into OR-Tools and many modelling tools.",
+     "good_at": "Scheduling and assignment problems formulated as MIP where a free solver with permissive licence is needed.",
+     "weak_at": "A general MIP solver, not a routing specialist; large hard MIPs are slower than commercial solvers.",
+     "people_say": "Mentioned in OR-Tools discussion threads as a supported solver (for example, solution hints).",
+     "links": {
+      "repo": "https://github.com/ERGO-Code/HiGHS"
+     },
+     "community_links": [
+      "https://github.com/google/or-tools/discussions/4921"
+     ]
+    },
+    {
+     "name": "MiniZinc",
+     "org": "Monash University and OPTIMA",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MPL-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "A solver-independent constraint modelling language that compiles to FlatZinc so that many solvers (Gecode, Chuffed, CBC and others) can be tried on the same model.",
+     "good_at": "Trying several solvers on scheduling and rostering models without rewriting; good for teaching and prototyping.",
+     "weak_at": "Not a routing engine; performance depends on the chosen back-end solver.",
+     "people_say": "No community threads were read for this entry.",
+     "links": {
+      "repo": "https://github.com/MiniZinc/libminizinc"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/PyVRP",
+    "github.com/google/or-tools discussions",
+    "github.com/TimefoldAI",
+    "github.com/VROOM-Project",
+    "github.com/ai4co",
+    "r/OperationsResearch"
+   ],
+   "gap": "No open neural model reliably beats tuned classical metaheuristics for production routing; time-dependent, electric and load-dependent routing remain open requests in the open-source solvers."
+  },
+  {
+   "name": "Logic programming and Datalog (SWI-Prolog, Scryer, clingo, Souffle, ProbLog)",
+   "does": "Rule-based engines that derive answers from facts and logical rules, by backtracking search (Prolog), bottom-up evaluation (Datalog), or answer-set solving (clingo).",
+   "uses": [
+    "rule engines and expert systems",
+    "static program analysis",
+    "configuration and puzzle solving",
+    "knowledge-graph reasoning",
+    "pairing with an LLM so a symbolic engine checks the logic"
+   ],
+   "maturity": "mature",
+   "state_of_play": "SWI-Prolog is the default Prolog for most people, with a very large package set and an active Discourse forum (11.1.1 was announced recently). Scryer and Trealla are smaller, standards-focused newer Prologs written in Rust and C. For constraint-style problems solved declaratively, clingo (answer set programming) is the standard free tool, while Souffle compiles Datalog to parallel C++ and is the workhorse for program analysis. ProbLog adds probabilities to logic programs, and Scallop and Nemo are newer Datalog engines (neurosymbolic and Rust in-memory rule engine). Everything here runs on a CPU in well under 1 GB; the recent interest is in pairing small LLMs with these engines as a checker. An open problem is making grounding and optimisation predictable for newcomers.",
+   "entries": [
+    {
+     "name": "SWI-Prolog",
+     "org": "community (Jan Wielemaker and contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "1987",
+     "status": "active",
+     "does": "The most widely used open Prolog, implemented in C and Prolog, with threads, modules, constraint libraries, a native GUI toolkit and a WebAssembly build. Also available online through SWISH.",
+     "good_at": "Breadth of libraries, documentation and community; easy to embed and to call from other languages.",
+     "weak_at": "Not the fastest Prolog, and some behaviours are SWI-specific rather than strictly ISO. Recent forum threads mention a performance regression in clpq/clpfd/freeze and ask how much tabling can be improved.",
+     "people_say": "The forum shows steady day-to-day use (Advent of Code, DCG grammars, web UIs) and active maintenance, with performance questions about constraint libraries and tabling.",
+     "links": {
+      "repo": "https://github.com/swi-prolog/swipl-devel"
+     },
+     "community_links": [
+      "https://swi-prolog.discourse.group/",
+      "https://swi-prolog.discourse.group/t/performance-regression-related-to-clpq-clpfd-freeze/9951",
+      "https://swi-prolog.discourse.group/t/how-much-can-tabling-be-improved/9927"
+     ]
+    },
+    {
+     "name": "Scryer Prolog",
+     "org": "community (Mark Thom and contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019",
+     "status": "active",
+     "does": "An ISO-conformance-focused Prolog written mostly in Rust. Includes attributed variables, dif/2, CLP(B), CLP(Z), tabling, DCGs and an HTTP, JSON and crypto library set; basic WebAssembly build.",
+     "good_at": "Clean standards-based semantics and modern libraries; easy to install as a single binary.",
+     "weak_at": "Younger and smaller ecosystem than SWI-Prolog, and a large open-issue backlog.",
+     "people_say": "The README states the aim of being to ISO Prolog what GHC is to Haskell; project holds yearly community meetups.",
+     "links": {
+      "repo": "https://github.com/mthom/scryer-prolog"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Trealla Prolog",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A compact ISO Prolog interpreter in plain C that runs on Linux, macOS, Windows, BSDs and even some bare-metal boards, with WebAssembly support, SQLite, tabling and CLP(B)/CLP(Z).",
+     "good_at": "Very small footprint and easy embedding, including in browsers and small devices.",
+     "weak_at": "The maintainers describe it as feature-complete as planned, so new features are limited to bug fixes and increments.",
+     "people_say": "Described by its own README as feature-complete; no forum threads read.",
+     "links": {
+      "repo": "https://github.com/trealla-prolog/trealla"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Tau Prolog",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "An ISO-following Prolog interpreter written entirely in JavaScript, running in the browser or in Node.js with asynchronous predicates and DOM access.",
+     "good_at": "Dropping logic rules into a web page without a server.",
+     "weak_at": "Slower than native Prologs and a smaller library set.",
+     "people_say": "No community threads were read; the repository has a few hundred stars and is used for browser-embedded logic.",
+     "links": {
+      "repo": "https://github.com/tau-prolog/tau-prolog"
+     },
+     "community_links": []
+    },
+    {
+     "name": "clingo",
+     "org": "Potassco",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "A grounder and solver for answer set programming: you describe a combinatorial problem declaratively and it enumerates or optimises answer sets. Has Python bindings.",
+     "good_at": "Scheduling, configuration, planning and puzzle problems with a short declarative description.",
+     "weak_at": "Grounding can blow up memory on large instances; modelling style takes practice.",
+     "people_say": "The discussion board is small and focused on the Python API and add-on libraries (a Python-like rule notation, cloning the Control object).",
+     "links": {
+      "repo": "https://github.com/potassco/clingo"
+     },
+     "community_links": [
+      "https://github.com/potassco/clingo/discussions"
+     ]
+    },
+    {
+     "name": "Souffle",
+     "org": "Souffle community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "UPL-1.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "A Datalog variant for building program analyses. It translates Datalog into parallel C++ (or interprets it), with records, ADTs, aggregates, user functors, provenance and profiling tools.",
+     "good_at": "Large static analyses and graph-style recursive queries where speed matters; SQLite and CSV input and output.",
+     "weak_at": "The issue tracker shows rough edges around provenance and algebraic data types, and optimiser surprises such as magic-set transformations hurting some programs.",
+     "people_say": "Open issues cluster around provenance explanations, ADT and record handling, performance of query rewriting, and sporadic ARM crashes.",
+     "links": {
+      "repo": "https://github.com/souffle-lang/souffle"
+     },
+     "community_links": [
+      "https://github.com/souffle-lang/souffle/issues"
+     ]
+    },
+    {
+     "name": "ProbLog",
+     "org": "KU Leuven DTAI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015",
+     "status": "maintained",
+     "does": "A Python probabilistic logic programming system: logic programs where facts carry probabilities, with marginal inference given evidence and learning from interpretations, via weighted model counting.",
+     "good_at": "Mixing rules with uncertainty in small to medium relational models.",
+     "weak_at": "Exact inference scales poorly with program size; the code base shows little recent activity.",
+     "people_say": "Widely cited in academic probabilistic-logic work; no forum threads were read.",
+     "links": {
+      "repo": "https://github.com/ML-KULeuven/problog"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Nemo",
+     "org": "TU Dresden Knowledge-Based Systems group",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0 OR MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "A Rust Datalog-based rule engine for in-memory analytic data processing with stratified negation, aggregates and existential rules, reading CSV and RDF formats and SPARQL endpoints. Also a browser web app.",
+     "good_at": "Rule-based reasoning over RDF and tabular data with existential rules.",
+     "weak_at": "The project says it is in heavy development, so releases may be unstable.",
+     "people_say": "No community threads read; the README warns it is still in heavy development.",
+     "links": {
+      "repo": "https://github.com/knowsys/nemo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Scallop",
+     "org": "Scallop team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "A Datalog-based language for neurosymbolic programming: logical rules combined with probabilistic or differentiable facts, usable standalone or inside PyTorch training through scallopy.",
+     "good_at": "Training neural perception models together with logical rules, for example counting objects by category.",
+     "weak_at": "Building needs Rust nightly and the project is small (a few dozen commits shown on the repo page).",
+     "people_say": "No community threads were read for this entry.",
+     "links": {
+      "repo": "https://github.com/scallop-lang/scallop"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "swi-prolog.discourse.group",
+    "github.com/potassco",
+    "github.com/souffle-lang",
+    "github.com/mthom/scryer-prolog",
+    "r/prolog"
+   ],
+   "gap": "No open, widely used model that reliably translates natural-language problems into correct Prolog or ASP programs was found; the logic engines themselves are mature."
+  },
+  {
+   "name": "Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)",
+   "does": "Software that proves or checks mathematical and logical statements, either fully automatically (first-order provers, SMT solvers) or interactively with a machine-checked proof (proof assistants).",
+   "uses": [
+    "verifying software and hardware",
+    "checking mathematical proofs",
+    "solving first-order and SMT queries from other tools",
+    "hammer tools that let an assistant call automatic provers",
+    "proof search with small neural models in Lean"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The classical stack is stable and runs on ordinary laptops: Vampire and E for first-order logic, Z3 and cvc5 for SMT, and Isabelle, Rocq (the renamed Coq) and Lean 4 as proof assistants with large libraries (Archive of Formal Proofs, Mathlib). Isabelle2026 appeared in October 2026 and the project lists 4 GB of RAM for small experiments up to 16-32 GB for large projects. The new development is small open neural provers for Lean 4, such as Goedel-Prover-V2-8B, DeepSeek-Prover-V2-7B and Kimina-Prover-Distill-1.7B, which sit on top of Lean and Mathlib. Open problems are scaling proof search, making hammers work for dependent type theories, and keeping neural provers aligned with moving Lean and Mathlib versions.",
+   "entries": [
+    {
+     "name": "Vampire",
+     "org": "vprover community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "unknown",
+     "status": "active",
+     "does": "A first-order automated theorem prover taking TPTP input, with portfolio modes of many strategies, optional SMT support through Z3, and quantifier-elimination helpers.",
+     "good_at": "Hard first-order problems with equality; used as a back-end by proof assistants.",
+     "weak_at": "Configuration is complex; options are numerous. The issue tracker has a batch of memory-leak and edge-case crash reports and one soundness bug report about integer conversion.",
+     "people_say": "The open issue list is dominated by memory cleanup, assertion failures on odd SMT-LIB/TPTP input, and a reported soundness bug (#940) in an integer-handling feature.",
+     "links": {
+      "repo": "https://github.com/vprover/vampire"
+     },
+     "community_links": [
+      "https://github.com/vprover/vampire/issues",
+      "https://github.com/vprover/vampire/issues/940"
+     ]
+    },
+    {
+     "name": "E prover",
+     "org": "Stephan Schulz and contributors",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL (GNU General Public License)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "An equational theorem prover for first-order logic with equality, with an optional monomorphic higher-order build. Has automatic modes, strategy scheduling over multiple cores, and proof objects that can be checked.",
+     "good_at": "Equational reasoning and dependable proof output; often combined with other provers.",
+     "weak_at": "Copyleft licence; interface is aimed at specialists.",
+     "people_say": "No community threads were read; the README describes version 3.5 and a single main maintainer.",
+     "links": {
+      "repo": "https://github.com/eprover/eprover",
+      "home": "https://eprover.org"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Isabelle",
+     "org": "University of Cambridge, TU Munich and contributors",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "free; BSD-style main code base with mixed open-source licences for components",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A generic proof assistant (mostly used with higher-order logic) with jEdit and VSCode front-ends, the Sledgehammer tool that calls outside automatic provers, and the Archive of Formal Proofs. Isabelle2026 is the current release.",
+     "good_at": "Large verification projects and readable structured proofs; Sledgehammer saves a lot of manual work.",
+     "weak_at": "Heavy on memory for large developments; the project lists 16-32 GB for large projects.",
+     "people_say": "The project page lists 4 GB and 2 cores for small experiments and notes the 2026 release improved Sledgehammer and the VSCode GUI.",
+     "links": {
+      "home": "https://isabelle.in.tum.de/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Rocq (formerly Coq)",
+     "org": "Rocq Consortium and community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-2.1",
+     "released": "unknown",
+     "status": "active",
+     "does": "An interactive proof assistant based on dependent type theory that lets you write definitions, programs and machine-checked proofs. Now hosted under the rocq-prover organisation after the rename from Coq.",
+     "good_at": "Verified programs and compilers, and a long record of large formalisations.",
+     "weak_at": "Version upgrades bring incompatibilities (the project keeps a Recent changes chapter) and the learning curve is steep.",
+     "people_say": "The Rocq forum has hundreds of Using Rocq topics and an active announcements category. The GitHub repo shows about 1.9k open issues.",
+     "links": {
+      "repo": "https://github.com/rocq-prover/rocq",
+      "home": "https://rocq-prover.org"
+     },
+     "community_links": [
+      "https://discourse.rocq-prover.org/"
+     ]
+    },
+    {
+     "name": "Lean 4 and Mathlib",
+     "org": "Lean FRO and leanprover-community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "active",
+     "does": "Lean 4 is both a programming language and a theorem prover; Mathlib is its large community-maintained mathematics library. Together they are the base that most new neural provers target.",
+     "good_at": "Fast-growing community, a huge math library, and good editor support.",
+     "weak_at": "Mathlib builds and cache downloads are large, and version churn means tools pinned to one Lean version can break.",
+     "people_say": "Mathlib's maintainers coordinate on Zulip and the repo shows thousands of open pull requests, reflecting a very active library.",
+     "links": {
+      "repo": "https://github.com/leanprover/lean4"
+     },
+     "community_links": [
+      "https://github.com/leanprover-community/mathlib4"
+     ]
+    },
+    {
+     "name": "Z3",
+     "org": "Microsoft Research",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2008",
+     "status": "active",
+     "does": "An SMT solver taking SMT-LIB2 with bindings for Python, C/C++, .NET, Java, Go, OCaml and WebAssembly. Widely embedded in verification and testing tools.",
+     "good_at": "Quickly deciding satisfiability of mixed arithmetic, bit-vector and array constraints; easy pip install.",
+     "weak_at": "Quantified problems can be unpredictable; not a proof assistant.",
+     "people_say": "Active repo with many CI badges; no forum threads read.",
+     "links": {
+      "repo": "https://github.com/Z3Prover/z3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "cvc5",
+     "org": "cvc5 team",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2021",
+     "status": "active",
+     "does": "An open SMT solver, fifth in the CVC family, usable as a standalone binary or a library with Python and Java APIs.",
+     "good_at": "Strings, quantifiers and proof production; frequently used inside proof assistants.",
+     "weak_at": "Fewer ready-made integrations than Z3.",
+     "people_say": "No community threads were read for this entry.",
+     "links": {
+      "repo": "https://github.com/cvc5/cvc5"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Goedel-Prover-V2-8B",
+     "org": "Goedel-LM",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "A Qwen3-8B fine-tune that writes Lean 4 proofs, with a self-correction pipeline that feeds Lean compiler errors back to the model.",
+     "good_at": "Proof search in Lean 4 on formal competition-style statements, on a single consumer GPU when quantized.",
+     "weak_at": "Tied to a specific Lean 4 and Mathlib version for the provided pipeline; not a general chat model.",
+     "people_say": "Users ask for the inference settings behind the reported miniF2F pass@32 results, including for the 8B model. One user hit a missing-tensor error when loading the 32B checkpoint with transformers.",
+     "links": {
+      "hf": "https://hf.co/Goedel-LM/Goedel-Prover-V2-8B",
+      "repo": "https://github.com/Goedel-LM/Goedel-Prover-V2",
+      "paper": "https://arxiv.org/abs/2508.03613"
+     },
+     "community_links": [
+      "https://github.com/Goedel-LM/Goedel-Prover-V2/issues/8",
+      "https://github.com/Goedel-LM/Goedel-Prover-V2/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DeepSeek-Prover-V2-7B",
+     "org": "DeepSeek",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "DeepSeek Model License (custom; see LICENSE-MODEL in the repo)",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A 7B model built on DeepSeek-Prover-V1.5-Base for formal theorem proving in Lean 4, with up to 32K context. A 671B sibling exists but is far too large for this catalog.",
+     "good_at": "Completing Lean 4 proofs from a theorem statement that imports Mathlib.",
+     "weak_at": "Custom licence; older than the newer 8B Goedel model and tied to Lean 4 conventions.",
+     "people_say": "A user asked whether the model can be installed through Ollama. Another reported a config file error when running the demo code from the model card. A third reported that the appendix proof of Putnam 2005 A4 does not hold up.",
+     "links": {
+      "hf": "https://hf.co/deepseek-ai/DeepSeek-Prover-V2-7B",
+      "repo": "https://github.com/deepseek-ai/DeepSeek-Prover-V2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43852517",
+      "https://github.com/deepseek-ai/DeepSeek-Prover-V2/issues/10",
+      "https://github.com/deepseek-ai/DeepSeek-Prover-V2/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Kimina-Prover-Distill-1.7B",
+     "org": "Project Numina",
+     "kind": "neural-model",
+     "params": "1.7B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "A small Lean 4 proving model distilled onto Qwen3-1.7B.",
+     "good_at": "The smallest practical open Lean prover; runs on modest hardware.",
+     "weak_at": "Much less capable than the 7-8B provers on hard statements.",
+     "people_say": "Over 100k downloads on Hugging Face and a hosted demo Space.",
+     "links": {
+      "hf": "https://hf.co/project-numina/Kimina-Prover-Distill-1.7B"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "discourse.rocq-prover.org",
+    "leanprover.zulipchat.com",
+    "github.com/leanprover-community/mathlib4",
+    "github.com/vprover/vampire",
+    "Goedel-LM and project-numina on Hugging Face"
+   ],
+   "gap": "Neural provers are tied to specific Lean and Mathlib versions, and there is no open prover for Isabelle or Rocq of comparable popularity."
+  },
+  {
+   "name": "Computer algebra systems (SymPy, Maxima, PARI/GP)",
+   "does": "Software that manipulates mathematical expressions exactly, doing symbolic algebra, calculus, equation solving, number theory and polynomial work instead of floating-point approximation.",
+   "uses": [
+    "symbolic derivatives and integrals",
+    "solving equations and ODEs exactly",
+    "number theory and elliptic curve computation",
+    "polynomial and Groebner-basis work",
+    "code generation from formulas",
+    "a symbolic tool for an LLM agent"
+   ],
+   "maturity": "mature",
+   "state_of_play": "SymPy is the default for Python users (pure Python, BSD), Maxima is the old Macsyma lineage with wxMaxima notebooks, PARI/GP is the fast number-theory specialist (PARI 2.19.1 was announced in November 2026) and SageMath bundles many of them behind one Python interface but needs a large install. SymEngine is a fast C++ core that SymPy and Sage can use. Specialist systems such as GAP (group theory), Singular (polynomials and algebraic geometry) and FriCAS (Axiom lineage) cover narrower areas. Mathics3 offers a Wolfram-language-like kernel with an MCP server for AI agents, and Symbolica is a high-performance Rust/Python library whose licence terms should be checked. All run on CPU in well under 16 GB; the open weakness is speed and capability gaps (for example PDE solving) in SymPy.",
+   "entries": [
+    {
+     "name": "SymPy",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2007",
+     "status": "active",
+     "does": "A computer algebra system written in pure Python: symbolic algebra, series, calculus, equation solving, matrices, code generation and LaTeX output.",
+     "good_at": "Easy installation and integration in Python; the standard tool for LLM and notebook workflows that need exact maths.",
+     "weak_at": "Slower than compiled systems and weaker on some hard integrals, differential equations and PDEs.",
+     "people_say": "Discussions cover profiling and speeding up polynomial routines and requests for PDE support in pdsolve; the repo shows several thousand open issues.",
+     "links": {
+      "repo": "https://github.com/sympy/sympy",
+      "home": "https://docs.sympy.org"
+     },
+     "community_links": [
+      "https://github.com/sympy/sympy/discussions",
+      "https://github.com/sympy/sympy/discussions/30502"
+     ]
+    },
+    {
+     "name": "Maxima",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "GPL",
+     "released": "1998",
+     "status": "active",
+     "does": "A computer algebra system descended from MIT's Macsyma: differentiation, integration, Taylor series, Laplace transforms, ODEs, linear systems, polynomials and 2D/3D plots, with wxMaxima notebook front-ends.",
+     "good_at": "Free general-purpose symbolic work with a long history and an interactive terminal and notebook interface.",
+     "weak_at": "Older Lisp-based design and syntax; less friendly to scripting from modern languages than SymPy.",
+     "people_say": "Its home page notes it is the only public system from the original Macsyma effort that still has an active user community.",
+     "links": {
+      "home": "https://maxima.sourceforge.io/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PARI/GP",
+     "org": "PARI group (University of Bordeaux)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "GPL-2.0-or-later",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A fast system for number theory: factoring, algebraic number fields, elliptic curves, modular forms and L-functions. It is a C library plus the gp shell and a script compiler (gp2c). Version 2.19.1 was announced in November 2026.",
+     "good_at": "Fast number-theoretic computation, including in the browser and on Android.",
+     "weak_at": "Narrow focus; not a general calculus or algebra system.",
+     "people_say": "No forum threads read; the home page offers a browser build and an Android port.",
+     "links": {
+      "home": "https://pari.math.u-bordeaux.fr/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SageMath",
+     "org": "community (SageMath developers)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0-or-later",
+     "released": "2005",
+     "status": "active",
+     "does": "An open alternative to Magma, Maple, Mathematica and MATLAB that bundles many open maths packages (including PARI, GAP and Maxima) behind a Python interface.",
+     "good_at": "Number theory, algebra and combinatorics in one environment with a huge function library.",
+     "weak_at": "Large install; a source build wants at least 10 GB of free disk and compilers.",
+     "people_say": "The README says a source build wants 10 GB of disk and around 5 GB of RAM on WSL.",
+     "links": {
+      "repo": "https://github.com/sagemath/sage"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SymEngine",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "A standalone fast C++ symbolic manipulation library with C wrappers and Python, Ruby, Julia and Haskell bindings; the Python wrapper integrates with SymPy and Sage.",
+     "good_at": "Speeding up expression building, expansion and evaluation as a SymPy back-end.",
+     "weak_at": "Narrower function coverage than SymPy.",
+     "people_say": "Mailing list and Gitter chat are the community channels; no threads read.",
+     "links": {
+      "repo": "https://github.com/symengine/symengine"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GAP",
+     "org": "GAP Group",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0-or-later",
+     "released": "unknown",
+     "status": "active",
+     "does": "A computer algebra system for discrete mathematics with a focus on computational group theory, with a programming language and large data libraries of algebraic objects.",
+     "good_at": "Groups, representations, rings and combinatorial structures.",
+     "weak_at": "Specialised; not a general-purpose calculus system.",
+     "people_say": "No forum threads read for this entry.",
+     "links": {
+      "repo": "https://github.com/gap-system/gap"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FriCAS",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2007",
+     "status": "maintained",
+     "does": "A general-purpose computer algebra system forked from Axiom in 2007, with a typed algebra library in the Spad language and strong symbolic integration (Risch algorithm).",
+     "good_at": "Closed-form symbolic integration and a large, typed algebra library.",
+     "weak_at": "Unusual language and small community.",
+     "people_say": "No forum threads read for this entry.",
+     "links": {
+      "repo": "https://github.com/FriCAS/FriCAS"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Singular",
+     "org": "Singular team",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL (v2/v3)",
+     "released": "unknown",
+     "status": "active",
+     "does": "A computer algebra system for polynomial computations, focused on commutative and non-commutative algebra, algebraic geometry and singularity theory.",
+     "good_at": "Algebraic geometry and polynomial ideal work.",
+     "weak_at": "Specialist syntax; narrow scope.",
+     "people_say": "No forum threads read for this entry.",
+     "links": {
+      "repo": "https://github.com/Singular/Singular"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mathics3",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "An open Mathematica-style kernel in Python that implements many Wolfram Language built-ins, with a command-line REPL and a Model Context Protocol server for AI agents.",
+     "good_at": "Running Wolfram-style notebooks and expressions without a Wolfram licence.",
+     "weak_at": "Compatibility with the full Wolfram Language is partial; completeness is not stated on the repo page.",
+     "people_say": "No forum threads read for this entry.",
+     "links": {
+      "repo": "https://github.com/Mathics3/mathics-core"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Symbolica",
+     "org": "Symbolica",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "source-available with its own licence; the repo page does not state terms, see symbolica.io",
+     "released": "unknown",
+     "status": "active",
+     "does": "A high-performance computer algebra library for Python and Rust for large expressions, exact polynomial arithmetic, pattern matching and optimised numerical code generation.",
+     "good_at": "Very large symbolic expressions in physics-style computations.",
+     "weak_at": "The licence is not a plain open-source one as far as the repo page shows, so commercial use needs checking.",
+     "people_say": "The README says it is used at CERN and several European research groups; no independent threads read.",
+     "links": {
+      "repo": "https://github.com/symbolica-dev/symbolica"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/sympy/sympy discussions",
+    "maxima.sourceforge.io",
+    "pari.math.u-bordeaux.fr",
+    "sagemath.org",
+    "r/math"
+   ],
+   "gap": "No open CAS matches commercial systems on hard symbolic integration and PDEs; SymPy remains the pragmatic choice for agent tool use but is slow on large problems."
+  },
+  {
+   "name": "LLM-driven program and algorithm evolution (OpenEvolve, ShinkaEvolve, LLaMEA)",
+   "does": "Frameworks that ask a language model to mutate code or prompts, score each candidate with a program you supply, and keep the best across generations.",
+   "uses": [
+    "discovering faster algorithms or kernels",
+    "tuning heuristics for routing and packing",
+    "optimisation-heuristic design",
+    "evolving prompts or agent configurations",
+    "math constructions such as circle packing"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "OpenEvolve is the open implementation of the AlphaEvolve idea, with about 7.9k GitHub stars; ShinkaEvolve (Sakana AI, ICLR 2026) adds islands and an archive, and LLaMEA (Leiden University) focuses on optimisation heuristics, with its BLADE benchmarking companion. EoH and ReEvo are research codebases for evolving combinatorial heuristics with LLMs, GEPA evolves text artifacts with reflection, and OpenELM is an older quality-diversity library. The frameworks themselves are light Python; what you run locally is the mutation model, usually served through an OpenAI-compatible endpoint (Ollama, LM Studio, llama.cpp), so 8-14B quantized coder models fit in 16 GB. Many default configs target hosted models, and issues cover evaluator safety, token budgets and crashed candidates scoring as best. Open questions are cost, reproducibility and safe sandboxing of generated code.",
+   "entries": [
+    {
+     "name": "OpenEvolve",
+     "org": "algorithmicsuperintelligence (community)",
+     "kind": "library",
+     "params": "n/a (uses any LLM)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "An open-source evolutionary coding agent based on AlphaEvolve ideas: MAP-Elites quality-diversity, island populations, artifact feedback from the evaluator, and evolve-block markers in your code. Works with any OpenAI-compatible API, so local servers can be pointed at.",
+     "good_at": "Evolving a program against a scoring function, with examples for circle packing, symbolic regression, Metal GPU kernels, Rust sorting and prompt optimisation.",
+     "weak_at": "Quality depends on the model behind it; footprint shown excludes the LLM. Issues report crashed candidates scoring as best and concerns about running evaluator code in-process.",
+     "people_say": "Open issues cover run-level token budgets, a crashed-candidate fitness bug, hardcoded path problems on macOS and Windows, and security concerns about evaluator execution and the visualiser. Few issues concern local models specifically.",
+     "links": {
+      "repo": "https://github.com/algorithmicsuperintelligence/openevolve"
+     },
+     "community_links": [
+      "https://github.com/algorithmicsuperintelligence/openevolve/issues"
+     ]
+    },
+    {
+     "name": "ShinkaEvolve",
+     "org": "Sakana AI",
+     "kind": "library",
+     "params": "n/a (uses any LLM)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "An LLM plus evolutionary search framework for scientific discovery with an ensemble of mutation models, island populations, archive-driven knowledge transfer, parallel evaluation locally or on Slurm, and a web UI for genealogy.",
+     "good_at": "Sample-efficient program evolution with an interactive monitor and agent skills for coding agents.",
+     "weak_at": "Defaults point at hosted models and a hosted embedding model; local OpenAI-compatible embedding servers are supported but local mutation setups need configuration.",
+     "people_say": "The repo shows no open issues at the time of reading. Accepted at ICLR 2026 per the README.",
+     "links": {
+      "repo": "https://github.com/SakanaAI/ShinkaEvolve"
+     },
+     "community_links": [
+      "https://github.com/SakanaAI/ShinkaEvolve/issues"
+     ]
+    },
+    {
+     "name": "LLaMEA",
+     "org": "XAI group, Leiden University (LIACS)",
+     "kind": "library",
+     "params": "n/a (uses any LLM)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "LLM-driven evolution of optimisation algorithms: the model writes candidates, your evaluator scores them, and errors are fed back for repair. Supports hosted providers plus local models through Ollama, LM Studio and MLX; v1.6.0 was listed in November 2026.",
+     "good_at": "Designing metaheuristics and optimisation code, with variants for hyperparameter tuning, Bayesian optimisation and multi-objective search. Companion BLADE benchmarks it against EoH, ReEvo and FunSearch.",
+     "weak_at": "Aimed at optimisation research; needs Python 3.11.5 or newer and a capable code model.",
+     "people_say": "Won a silver Humies award and a GECCO 2025 competition per the README; the issue tracker is small and research-oriented.",
+     "links": {
+      "repo": "https://github.com/XAI-liacs/LLaMEA"
+     },
+     "community_links": [
+      "https://github.com/XAI-liacs/LLaMEA/issues"
+     ]
+    },
+    {
+     "name": "EoH (Evolution of Heuristics)",
+     "org": "FeiLiu36 and collaborators",
+     "kind": "library",
+     "params": "n/a (uses any LLM)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Co-evolves natural-language thoughts and code with an LLM to design heuristics, with 33 example tasks including TSP construction and bin packing. A local mode lets you point at your own inference server.",
+     "good_at": "Automatic heuristic design for classic combinatorial problems.",
+     "weak_at": "Remote OpenAI-compatible APIs are the recommended path; the local server must follow a specific POST format.",
+     "people_say": "News in the README mentions an ICML 2024 oral and a 2026 competition result; no community threads read.",
+     "links": {
+      "repo": "https://github.com/FeiLiu36/EoH"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ReEvo",
+     "org": "AI4CO community",
+     "kind": "library",
+     "params": "n/a (uses any LLM)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Reflective Evolution: an LLM-based hyper-heuristic that evolves heuristics for problems like TSP, CVRP, orienteering, bin packing and decap placement by reflecting on results. Accepted at NeurIPS 2024.",
+     "good_at": "Generating heuristics for guided local search, ant colony optimisation and neural CO; multiple providers through LiteLLM.",
+     "weak_at": "Research codebase; the last news items are from 2024.",
+     "people_say": "No community threads read.",
+     "links": {
+      "repo": "https://github.com/ai4co/reevo",
+      "paper": "https://arxiv.org/abs/2402.01145"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GEPA",
+     "org": "gepa-ai",
+     "kind": "library",
+     "params": "n/a (uses any LLM)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "Genetic-Pareto reflective evolution of any text artifact (prompts, code, agent architectures) using an LLM to read execution traces and propose improvements, with an optimize_anything API.",
+     "good_at": "Prompt and config optimisation with few evaluations; also ships as an agent skill.",
+     "weak_at": "No dedicated local-model guide on the repo page; mostly shown with API models and some open models in case studies.",
+     "people_say": "About 7.7k stars with active Discord and Slack communities; no threads read.",
+     "links": {
+      "repo": "https://github.com/gepa-ai/gepa"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenELM",
+     "org": "CarperAI",
+     "kind": "library",
+     "params": "n/a (uses any LLM)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Evolution Through Large Models: quality-diversity search (MAP-Elites variants) with LLM mutation and crossover for code and text, with local Hugging Face Transformers support.",
+     "good_at": "Reference implementation of LLM-mutation quality-diversity ideas.",
+     "weak_at": "Small, quiet repo (about 124 commits, no releases) compared with newer AlphaEvolve-style frameworks.",
+     "people_say": "No community threads read; superseded in practice by newer frameworks.",
+     "links": {
+      "repo": "https://github.com/CarperAI/OpenELM"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/algorithmicsuperintelligence/openevolve",
+    "github.com/SakanaAI/ShinkaEvolve",
+    "github.com/XAI-liacs",
+    "github.com/ai4co",
+    "r/LocalLLaMA"
+   ],
+   "gap": "No small local model has been shown to be the right mutation engine; frameworks assume strong code models, and safe sandboxing of evaluated code is still an open concern."
+  },
+  {
+   "name": "Classic graph algorithms and community detection (NetworkX, igraph, rustworkx, Leiden)",
+   "does": "Libraries that build graphs and run standard algorithms on them: shortest paths, centrality, matching, flows, and finding clusters (communities) of densely connected nodes.",
+   "uses": [
+    "social and citation network analysis",
+    "clustering single-cell or embedding neighbour graphs",
+    "knowledge-graph analytics",
+    "route and dependency analysis",
+    "circuit and compiler DAG handling"
+   ],
+   "maturity": "mature",
+   "state_of_play": "NetworkX is the pure-Python default, comfortable for teaching and graphs up to modest sizes. igraph (C core with Python and R bindings), graph-tool and NetworKit are the faster options, rustworkx is a Rust-based library created for Qiskit's circuit graphs, and cuGraph targets NVIDIA GPUs. For community detection, Leiden (Traag, Waltman, van Eck) replaced Louvain because it guarantees connected communities; implementations live in leidenalg, igraph, graspologic and cuGraph. Infomap and graph-tool's stochastic block model inference are the main alternatives to modularity methods. Most of this runs on CPU; the practical limit is whether the graph fits in memory. Licence differences matter: igraph and leidenalg are GPL, NetworkX and rustworkx are permissive.",
+   "entries": [
+    {
+     "name": "NetworkX",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2004",
+     "status": "active",
+     "does": "A pure-Python package for creating, manipulating and analysing networks, with a very wide set of algorithms and generators.",
+     "good_at": "Readable API, huge algorithm coverage, and the standard choice for teaching and prototyping.",
+     "weak_at": "Slow on very large graphs because it is pure Python; speed ups come from backends.",
+     "people_say": "Discussions show people proposing pure-Python speed ups (such as faster betweenness centrality), new backends like Arrow and Steiner tree, and extra community-detection variants.",
+     "links": {
+      "repo": "https://github.com/networkx/networkx"
+     },
+     "community_links": [
+      "https://github.com/networkx/networkx/discussions"
+     ]
+    },
+    {
+     "name": "igraph (C library, python-igraph, R igraph)",
+     "org": "igraph core team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "A C library for network analysis with efficiency and portability as stated goals, with Python, R and Mathematica bindings. Includes its own Leiden community detection that is faster but narrower than leidenalg.",
+     "good_at": "Fast analysis of mid-size to large graphs with a broad algorithm set, and community detection used widely in single-cell pipelines.",
+     "weak_at": "GPL licence is a concern for some products. Python binding has open reports on Leiden crashing on a scanpy graph and slow matplotlib import.",
+     "people_say": "Python issues include a Leiden crash on a scanpy graph, a request for Python 3.14 free-threading support, and a note that a pure-Python cycle basis beat the C core on grid graphs. The core repo has a pause on AI-assisted contributions pending a policy.",
+     "links": {
+      "repo": "https://github.com/igraph/igraph"
+     },
+     "community_links": [
+      "https://github.com/igraph/python-igraph/issues"
+     ]
+    },
+    {
+     "name": "rustworkx",
+     "org": "Qiskit community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "A Python graph library implemented in Rust, created as a faster replacement for NetworkX inside Qiskit's circuit compiler, with typed graph classes and many shortest-path algorithms.",
+     "good_at": "Faster graph operations in Python while staying permissively licensed.",
+     "weak_at": "API is not a drop-in NetworkX replacement and algorithm coverage is smaller.",
+     "people_say": "No community threads read.",
+     "links": {
+      "repo": "https://github.com/Qiskit/rustworkx"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Leiden algorithm",
+     "org": "V. Traag, L. Waltman, N. J. van Eck",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "n/a (published algorithm, several implementations)",
+     "released": "2018",
+     "status": "active",
+     "does": "A community-detection method that fixes Louvain's tendency to produce poorly connected or even disconnected communities, guarantees connected communities, and is faster than Louvain.",
+     "good_at": "Clustering large networks into well-connected groups; the default in most modern pipelines.",
+     "weak_at": "Results still depend on the quality function and resolution you choose.",
+     "people_say": "Leiden implementations are widely adopted; leidenalg issues show users asking how to fix the number of clusters and reporting disconnected communities on very large graphs.",
+     "links": {
+      "paper": "https://arxiv.org/abs/1810.08473"
+     },
+     "community_links": [
+      "https://github.com/vtraag/leidenalg/issues"
+     ]
+    },
+    {
+     "name": "leidenalg",
+     "org": "Vincent Traag",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "The reference Python and C++ implementation of Leiden on top of python-igraph, supporting modularity, CPM, Significance, Surprise, multiplex optimisation and partial optimisation.",
+     "good_at": "The most flexible Leiden: many quality functions and multiplex networks.",
+     "weak_at": "GPL-3.0 licence; installation needs igraph C core and libleidenalg, which is harder on Windows. The igraph built-in Leiden is faster but only supports undirected graphs and modularity or CPM.",
+     "people_say": "Issues include a report that wheels were built without optimisation, a memory leak in aggregate_partition, an optimiser hang in multiplex runs, and disconnected communities on very large graphs.",
+     "links": {
+      "repo": "https://github.com/vtraag/leidenalg"
+     },
+     "community_links": [
+      "https://github.com/vtraag/leidenalg/issues",
+      "https://github.com/vtraag/leidenalg/issues/242",
+      "https://github.com/vtraag/leidenalg/issues/175"
+     ]
+    },
+    {
+     "name": "graspologic",
+     "org": "graspologic-org",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A Python package for graph statistics, with embeddings, hypothesis tests and clustering tools.",
+     "good_at": "Statistical analysis of graphs and embeddings with a scikit-learn-style API.",
+     "weak_at": "Supports Python 3.9 to 3.12 per the repo page, so newer Python versions may lag.",
+     "people_say": "No community threads read.",
+     "links": {
+      "repo": "https://github.com/graspologic-org/graspologic"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NVIDIA cuGraph",
+     "org": "NVIDIA RAPIDS",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "GPU-accelerated graph analytics in the RAPIDS suite with a NetworkX-like API that works on cuDF DataFrames.",
+     "good_at": "Large graphs where a GPU is available.",
+     "weak_at": "NVIDIA-only; memory requirement depends on graph size and is not stated on the repo page.",
+     "people_say": "No community threads read.",
+     "links": {
+      "repo": "https://github.com/rapidsai/cugraph"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NetworKit",
+     "org": "NetworKit team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "A toolkit for large-scale network analysis with C++ algorithms, Python via Cython, and OpenMP parallelism for graphs from thousands to billions of edges; includes parallel Louvain-style community detection.",
+     "good_at": "Multicore speed on large graphs with a permissive licence.",
+     "weak_at": "Smaller algorithm coverage than NetworkX; building from source needs OpenMP.",
+     "people_say": "No community threads read.",
+     "links": {
+      "repo": "https://github.com/networkit/networkit"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Infomap",
+     "org": "mapequation",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "GPL-3.0-or-later (dual: contact authors for non-copyleft terms)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Network clustering based on the map equation, with a command-line tool, Python and R packages, a JavaScript build and Docker images.",
+     "good_at": "Flow-based and multilevel community structure, including directed and higher-order networks.",
+     "weak_at": "GPL licence; results differ from modularity methods, which can surprise people.",
+     "people_say": "A leidenalg issue asks whether Infomap from igraph can be integrated, showing users compare the two approaches.",
+     "links": {
+      "repo": "https://github.com/mapequation/infomap"
+     },
+     "community_links": [
+      "https://github.com/vtraag/leidenalg/issues/100"
+     ]
+    },
+    {
+     "name": "scikit-network",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Graph machine learning on SciPy sparse matrices with a scikit-learn-style API.",
+     "good_at": "Light-weight clustering, ranking and embedding on sparse graphs.",
+     "weak_at": "Smaller algorithm set than NetworkX or igraph.",
+     "people_say": "No community threads read.",
+     "links": {
+      "repo": "https://github.com/sknetwork-team/scikit-network"
+     },
+     "community_links": []
+    },
+    {
+     "name": "graph-tool",
+     "org": "Tiago Peixoto",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "A Python module with a C++/Boost core and OpenMP parallelism, with inferential community detection using stochastic block models (rather than modularity), plus the map equation and hierarchical random graphs. Current release is 4.1.",
+     "good_at": "Principled statistical community detection and fast algorithms.",
+     "weak_at": "Harder to install than pip packages (conda, distro packages or Docker).",
+     "people_say": "The project page cautions against off-the-shelf modularity methods and recommends inferential approaches.",
+     "links": {
+      "home": "https://graph-tool.skewed.de/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/networkx/networkx discussions",
+    "github.com/igraph",
+    "github.com/vtraag/leidenalg",
+    "github.com/Qiskit/rustworkx",
+    "r/networkscience"
+   ],
+   "gap": "Large-graph GPU community detection is limited to NVIDIA hardware; there is no widely used permissively licensed Leiden implementation with the flexibility of leidenalg."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "SAT, SMT and constraint/MIP solvers",
+   "family": "Time series, tabular & classic ML",
+   "why": "Z3, cvc5, CP-SAT, HiGHS, MiniZinc and SAT solvers like CaDiCaL are a large classic-solver family that is wider than provers or routing and is used widely as a back-end.",
+   "examples": [
+    "Z3",
+    "cvc5",
+    "CaDiCaL",
+    "OR-Tools CP-SAT",
+    "HiGHS",
+    "MiniZinc"
+   ]
+  },
+  {
+   "name": "Neural combinatorial optimisation",
+   "family": "Time series, tabular & classic ML",
+   "why": "Small RL and attention-based solvers (POMO, Attention Model, RL4CO, GLOP-style) for routing and scheduling are a distinct research line from classical solvers.",
+   "examples": [
+    "RL4CO",
+    "POMO",
+    "Attention Model"
+   ]
+  },
+  {
+   "name": "Formal-math neural provers (Lean 4)",
+   "family": "Science, bio & medical",
+   "why": "Open 1.7B to 8B Lean provers (Goedel-Prover-V2, DeepSeek-Prover-V2, Kimina-Prover) form their own small-model niche tied to Lean and Mathlib.",
+   "examples": [
+    "Goedel-Prover-V2-8B",
+    "DeepSeek-Prover-V2-7B",
+    "Kimina-Prover-Distill-1.7B"
+   ]
+  },
+  {
+   "name": "Neurosymbolic programming",
+   "family": "Time series, tabular & classic ML",
+   "why": "Scallop, DeepProbLog-style systems and ProbLog combine learned perception with rules and deserve a category.",
+   "examples": [
+    "Scallop",
+    "ProbLog"
+   ]
+  }
+ ]
+}

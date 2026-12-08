@@ -1,0 +1,3786 @@
+{
+ "chunk": "classic-cv-audio-signal-search-engines-p-1",
+ "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Classic feature detection and image processing (OpenCV)",
+   "does": "Finds corners, edges, blobs and keypoints in images and transforms pixels with hand-designed maths (filters, morphology, geometry) rather than learned weights.",
+   "uses": [
+    "panorama stitching and image alignment",
+    "aligning scanned documents to templates before OCR",
+    "camera calibration and fiducial-marker tracking",
+    "pre-processing for neural pipelines",
+    "keypoint matching feeding SfM and SLAM",
+    "barcode reading and near-duplicate image hashing"
+   ],
+   "maturity": "mature",
+   "state_of_play": "OpenCV 5.0.0 shipped on 2026-06-06 (5.1.0 followed on 2026-11-06), the first major version since 4.0: it needs C++17, drops the legacy C API, splits calib3d into calib, geometry, stereo and ptcloud, renames features2d to features, and moves SURF, BRIEF, FREAK, Haar cascades, HOG, the ml module and G-API out to opencv_contrib (SIFT, ORB, FAST and MSER stay in the main repo). Its new DNN engine is CPU-only for now, so GPU users are told to keep the classic engine or route through ONNX Runtime. Around it the Python stack (scikit-image, Kornia, Pillow, libvips) covers most day-to-day image processing, and Albumentations has changed licence. The big trend is learned local features (SuperPoint plus LightGlue, XFeat, and the new LoMa matcher, which COLMAP 4.2 now loads) replacing SIFT and ORB inside structure-from-motion, while classic detectors stay the default where there are no weights to ship, no GPU, or a tiny CPU budget. Open problems are mostly licensing (several learned extractors carry non-commercial weights) and API churn between OpenCV 4 and 5.",
+   "entries": [
+    {
+     "name": "OpenCV",
+     "org": "OpenCV.org / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2000",
+     "status": "active",
+     "does": "The default computer-vision library: image and video I/O, filtering, geometry, calibration, feature detection and matching, optical flow, background subtraction and a small DNN runner. Version 5 (2026) restructures modules, removes the C API and adds a new CPU-only DNN engine that can also load vision-language models.",
+     "good_at": "Loading and writing images and video in a few lines, a huge catalogue of tested classic algorithms, runs everywhere from a Raspberry Pi to a phone to a browser (WebAssembly build), stable bindings for Python, C++, Java and JavaScript.",
+     "weak_at": "Version 4 to 5 migration breaks code that used Haar cascades, HOG, the ml module, SURF or the Darknet and Caffe loaders; the DNN module is not the fastest way to run modern networks; GPU inference needs the classic engine or an ONNX Runtime build.",
+     "people_say": "On the OpenCV 5 Hacker News thread one reader calls it hands down the best library for simply loading images and video, others are glad of the speed-up on CPU inference but question why the project builds its own ONNX engine instead of wrapping ONNX Runtime or LiteRT, and note the new engine is CPU-only. The older 'Where is OpenCV 5?' thread shows the project had to crowdfund the release, which readers found striking for a library this widely used.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv",
+      "home": "https://opencv.org/opencv-5/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48421858",
+      "https://news.ycombinator.com/item?id=38430074"
+     ]
+    },
+    {
+     "name": "SIFT (scale-invariant feature transform)",
+     "org": "David Lowe / University of British Columbia",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Patent US6711293 expired March 2020; free implementations in OpenCV (Apache-2.0), VLFeat (BSD-2-Clause) and COLMAP (BSD-3-Clause)",
+     "released": "1999",
+     "status": "maintained",
+     "does": "Detects blobs at many scales and describes them with a 128-number gradient histogram that survives scale, rotation and moderate lighting or viewpoint change. Still the reference sparse feature for matching photos.",
+     "good_at": "Robust matching across scale and rotation, no training or weights, default feature inside COLMAP and many photogrammetry stacks, good for aligning documents to templates.",
+     "weak_at": "Slower than binary descriptors like ORB, struggles with extreme viewpoint or day-night change and textureless scenes where learned features do better.",
+     "people_say": "When the patent lapsed, a Hacker News reader said they use SIFT for aligning input documents onto templates for OCR and that it works really well, while another argued many better detectors have appeared in fifteen years so the expiry changes little for the field. Another asked whether OpenCV could now move it into the free core modules; the 5.0 migration guide lists SIFT as staying in the main repository.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv",
+      "home": "https://patents.google.com/patent/US6711293B1/en"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=22519866"
+     ]
+    },
+    {
+     "name": "ORB (oriented FAST and rotated BRIEF)",
+     "org": "OpenCV Labs",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "mcu"
+     ],
+     "licence": "Free; implementation in OpenCV (Apache-2.0)",
+     "released": "2011",
+     "status": "maintained",
+     "does": "A fast corner detector plus a 256-bit binary descriptor that is rotation-aware and compared with Hamming distance. It is the front end of the ORB-SLAM family and stella_vslam.",
+     "good_at": "Very fast on tiny CPUs, no patent history, compact descriptors that match with cheap bit operations, good enough for real-time tracking in SLAM.",
+     "weak_at": "Less distinctive than SIFT or learned features, weaker under big scale or viewpoint change and in blurry or low-texture frames.",
+     "people_say": "No forum thread read specifically on ORB itself. In the SLAM projects that depend on it (ORB-SLAM3, stella_vslam) issue threads mostly concern building, calibration and IMU setup rather than the feature itself, and users tune the number of extracted ORB features to fit CPU budgets.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AKAZE, KAZE and BRISK",
+     "org": "Various (KAZE: Alcantarilla et al.; BRISK: Leutenegger et al.)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Free; implementations in OpenCV (Apache-2.0)",
+     "released": "2012",
+     "status": "maintained",
+     "does": "Alternative keypoint detectors and descriptors built into OpenCV: KAZE and AKAZE detect in a nonlinear scale space that keeps edges sharp, BRISK uses a sampling pattern for fast binary descriptors.",
+     "good_at": "A middle ground between ORB speed and SIFT robustness, no patent worries, AKAZE binary descriptors are cheap to match.",
+     "weak_at": "Less widely supported by SfM and SLAM toolchains than SIFT or ORB, so fewer pre-built pipelines and tutorials.",
+     "people_say": "No forum thread read for this entry. They are listed in OpenCV 5's features module alongside SIFT and ORB.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FAST, Harris, Shi-Tomasi corners and MSER regions",
+     "org": "Various (Harris and Stephens; Shi and Tomasi; Rosten; Matas et al.)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "Free; implementations in OpenCV (Apache-2.0)",
+     "released": "1988",
+     "status": "mature",
+     "does": "Single-purpose detectors: corner finders (FAST, Harris, goodFeaturesToTrack) for tracking and calibration, and MSER for stable bright or dark regions such as text or markers.",
+     "good_at": "Microsecond-scale corner finding on tiny hardware, building blocks for optical-flow tracking and visual odometry, no weights.",
+     "weak_at": "Detect only, with no descriptor; poor invariance to scale change on their own.",
+     "people_say": "No forum thread read for this entry. OpenCV 5's migration guide confirms FAST, goodFeaturesToTrack and MSER remain in the main repository.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Canny, Sobel and Hough transforms",
+     "org": "Various (Canny; Hough; Duda and Hart)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "mcu"
+     ],
+     "licence": "Free; implementations in OpenCV (Apache-2.0) and scikit-image (BSD-3-Clause)",
+     "released": "1986",
+     "status": "mature",
+     "does": "Edge maps (Canny, Sobel) and shape voting (Hough lines and circles) that turn pixels into geometric primitives for lane finding, document edges, coin counting and gauge reading.",
+     "good_at": "Instant, explainable results on clean images; the textbook starting point for industrial inspection and robot vision.",
+     "weak_at": "Thresholds must be hand-tuned per scene and fail on clutter, shadows and noise where small learned segmenters are more reliable.",
+     "people_say": "On the OpenCV 5 thread one reader says they use Laplacian variance for automatic focusing of a stepper-driven lens and contour and blob finding for crude colour segmentation, the typical hobby and shop-floor uses.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48421858"
+     ]
+    },
+    {
+     "name": "Haar cascades and HOG with SVM",
+     "org": "Viola and Jones; Dalal and Triggs (OpenCV implementations)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Free; implementations in OpenCV (Apache-2.0), classifier XMLs under their own free terms",
+     "released": "2001",
+     "status": "superseded",
+     "does": "The pre-deep-learning face and pedestrian detectors: boosted cascades of simple rectangle features (Haar) and gradient-histogram features with a linear classifier (HOG).",
+     "good_at": "Run in a few milliseconds on a weak CPU with no GPU and no model download; still taught widely.",
+     "weak_at": "Many false positives and misses on non-frontal faces, small objects and poor lighting; OpenCV 5 moved both to opencv_contrib (xobjdetect) and tells new projects to use the YuNet DNN detector instead.",
+     "people_say": "No forum thread read. The OpenCV 4-to-5 migration guide is explicit that CascadeClassifier and HOGDescriptor are now contrib-only and recommends FaceDetectorYN (YuNet) for new work.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv_contrib",
+      "home": "https://github.com/opencv/opencv/wiki/OpenCV-4-to-5-migration"
+     },
+     "community_links": []
+    },
+    {
+     "name": "YuNet (face detector in OpenCV Zoo)",
+     "org": "Shiqi Yu lab, SUSTech",
+     "kind": "neural-model",
+     "params": "tiny (well under 1M)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "npu"
+     ],
+     "licence": "BSD-style (libfacedetection licence); check the OpenCV Zoo model folder",
+     "released": "unknown",
+     "status": "active",
+     "does": "A very small CNN face detector with five landmarks, shipped as an ONNX file and called through cv2.FaceDetectorYN; it is the replacement OpenCV recommends for Haar cascades.",
+     "good_at": "Real-time on a plain CPU or a single-board computer, ONNX distribution, no cloud, works as a drop-in cascade replacement.",
+     "weak_at": "Faces only; the newest YuNet with dynamic input shape is not supported by OpenCV DNN, which needs the exact fixed input shape.",
+     "people_say": "One commenter uses YuNet as a first stage: it finds faces, they crop them out and run a second detection step on the crops. Issues on the related libfacedetection repo report that real-world speed fell well short of the published figures, on a Raspberry Pi 3 B+, on Windows, and on a laptop running at only about 10 Hz in release mode. One user also asked about using it on thermal images.",
+     "links": {
+      "repo": "https://github.com/ShiqiYu/libfacedetection",
+      "hf": "https://huggingface.co/opencv"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45946601",
+      "https://github.com/ShiqiYu/libfacedetection/issues/238",
+      "https://github.com/ShiqiYu/libfacedetection/issues/240",
+      "https://github.com/ShiqiYu/libfacedetection/issues/317",
+      "https://github.com/ShiqiYu/libfacedetection/issues/214"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "OpenCV Zoo (ONNX models for cv.dnn)",
+     "org": "OpenCV",
+     "kind": "neural-model",
+     "params": "varies per model, mostly under 50M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "npu"
+     ],
+     "licence": "Apache-2.0 for the repo; each model keeps its own licence",
+     "released": "2021-07",
+     "status": "maintained",
+     "does": "A curated set of small ONNX models that run through OpenCV's DNN module, including YuNet face detection, SFace recognition, PP-HumanSeg, EfficientSAM, licence-plate detection and RAFT optical flow, now hosted on the OpenCV Hugging Face organisation.",
+     "good_at": "Gives OpenCV users ready-made small networks with demo scripts and per-device timing tables, including RISC-V and NPU boards.",
+     "weak_at": "Small and uneven selection compared with Hugging Face; the GitHub repo now points to Hugging Face for downloads.",
+     "people_say": "No forum thread read for this entry. On the OpenCV 5 thread a reader asked how to get started detecting objects in OpenCV without hunting for a model, which is the gap the zoo fills.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv_zoo",
+      "hf": "https://huggingface.co/opencv"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48421858"
+     ]
+    },
+    {
+     "name": "scikit-image",
+     "org": "scikit-image community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2011",
+     "status": "active",
+     "does": "Pure-Python and Cython image processing on NumPy arrays: filters, segmentation (watershed, random walker), morphology, feature detection (ORB, BRIEF, HOG, Gabor), restoration and transforms.",
+     "good_at": "Readable algorithms with good documentation, natural fit for scientific notebooks and microscopy, easy to install without compiling anything.",
+     "weak_at": "No GPU and no video I/O; slower than OpenCV for large real-time workloads.",
+     "people_say": "No practitioner thread read. A Hacker News item records that the project pulled a patented algorithm out of a pull request shortly before merge, a sign of strict licence hygiene.",
+     "links": {
+      "repo": "https://github.com/scikit-image/scikit-image",
+      "home": "https://scikit-image.org"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=25610244"
+     ]
+    },
+    {
+     "name": "Kornia",
+     "org": "Kornia / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "active",
+     "does": "A differentiable computer-vision library on PyTorch: GPU image filters, geometric transforms, RANSAC, camera models, plus wrappers for learned local features such as DISK, ALIKED, XFeat, DeDoDe, LoFTR and LightGlue.",
+     "good_at": "Runs classic operations on the GPU inside a training loop, a single dependency for augmentation, feature extraction and matching in PyTorch.",
+     "weak_at": "Heavier than OpenCV for plain inference; some model wrappers inherit non-commercial weight licences from their authors.",
+     "people_say": "In an early Hacker News thread a reader said they were interested but struggled to think of use cases beyond feature extraction, augmentation and registration, which is still where it is mostly used.",
+     "links": {
+      "repo": "https://github.com/kornia/kornia",
+      "home": "https://kornia.readthedocs.io"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=31322136"
+     ]
+    },
+    {
+     "name": "Pillow",
+     "org": "Python Pillow contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "HPND (permissive, MIT-style)",
+     "released": "2010",
+     "status": "active",
+     "does": "The standard Python imaging library: open, convert, resize, crop, draw on and save many image formats.",
+     "good_at": "Format coverage, simple API, ubiquitous dependency of ML data loaders.",
+     "weak_at": "Not a computer-vision library (no feature detection or video) and slower than libvips on very large images.",
+     "people_say": "A pull request adds an AVIF plugin to Pillow that handles encoding and decoding, including image sequences, using libavif.",
+     "links": {
+      "repo": "https://github.com/python-pillow/Pillow",
+      "home": "https://python-pillow.org"
+     },
+     "community_links": [
+      "https://github.com/python-pillow/Pillow/pull/5201"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "libvips",
+     "org": "John Cupitt and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "phone"
+     ],
+     "licence": "LGPL-2.1-or-later",
+     "released": "1989",
+     "status": "active",
+     "does": "A demand-driven, streaming image processing library that works on tiles, so it uses little memory even on huge images; bindings for Python (pyvips), Go, Ruby, Node and others.",
+     "good_at": "Large images and image pyramids, low memory, fast thumbnailing and format conversion in web services.",
+     "weak_at": "Smaller algorithm catalogue than OpenCV or scikit-image, no feature detection; native build can be fiddly from Go via cgo.",
+     "people_say": "A Hacker News reader used it from Go to convert full-page PDFs to dithered black and white for thermal printers inside an HTTP request, though getting started was rough; another used it for museum image pyramids at sizes where other tools fall over.",
+     "links": {
+      "repo": "https://github.com/libvips/libvips",
+      "home": "https://www.libvips.org"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=38905517"
+     ]
+    },
+    {
+     "name": "ImageMagick",
+     "org": "ImageMagick Studio LLC",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "phone"
+     ],
+     "licence": "ImageMagick License (permissive, Apache-style)",
+     "released": "1990",
+     "status": "active",
+     "does": "The long-standing command-line suite and library for converting, resizing, compositing and editing images in hundreds of formats.",
+     "good_at": "Batch conversion and scripting, sheer format coverage.",
+     "weak_at": "Higher memory use than libvips on huge images; its coder breadth has made hardened security policies advisable for untrusted uploads.",
+     "people_say": "Commenters say ImageMagick is fine if it meets your needs, but call it slow, leaky and a pain to run in production at scale. A GitHub issue asks for HEIF support because Apple devices adopted the format.",
+     "links": {
+      "repo": "https://github.com/ImageMagick/ImageMagick",
+      "home": "https://imagemagick.org"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9965561",
+      "https://github.com/ImageMagick/ImageMagick/issues/507"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Halide",
+     "org": "MIT CSAIL, Google, Adobe and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2012",
+     "status": "active",
+     "does": "A C++-embedded language that separates what an image pipeline computes from how it is scheduled, compiling to fast code for CPUs, GPUs and DSPs.",
+     "good_at": "Squeezing image pipelines onto phones, DSPs and GPUs with one algorithm description.",
+     "weak_at": "Steep learning curve; it is a compiler toolkit, not a ready-made algorithm library.",
+     "people_say": "Commenters praise Halide as a handy, highly optimised way to write image-processing code that runs on CUDA, Android, iOS and GLSL targets. Others note it is domain-specific and will not help with general-purpose code, and its source is recommended for seeing LLVM in practice.",
+     "links": {
+      "repo": "https://github.com/halide/Halide",
+      "home": "https://halide-lang.org"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9761123",
+      "https://news.ycombinator.com/item?id=9398053",
+      "https://news.ycombinator.com/item?id=9999864"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BoofCV",
+     "org": "Peter Abeles",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2011",
+     "status": "active",
+     "does": "A pure Java computer-vision library covering feature detection, SfM, calibration, fiducials (QR, ArUco-style markers), tracking and image processing.",
+     "good_at": "Gives JVM and Android developers a native option without JNI, with fiducials and calibration included.",
+     "weak_at": "Smaller community than OpenCV; fewer tutorials.",
+     "people_say": "Fans call BoofCV an impressive, pure-Java computer-vision library; one user found it fast enough to build searchable PDFs, and another praises its demo app for tuning algorithm parameters live. The main complaint is that using it for simple image work drags in machine-learning and unrelated dependencies, and Java module support was a pain to add.",
+     "links": {
+      "repo": "https://github.com/lessthanoptimal/BoofCV",
+      "home": "https://boofcv.org"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37548300",
+      "https://news.ycombinator.com/item?id=29164837",
+      "https://news.ycombinator.com/item?id=37546739",
+      "https://news.ycombinator.com/item?id=28593502",
+      "https://github.com/lessthanoptimal/BoofCV/issues/171"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "dlib",
+     "org": "Davis King",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSL-1.0 (Boost)",
+     "released": "2006",
+     "status": "maintained",
+     "does": "A C++ toolkit with Python bindings: HOG face detector, 68-point landmark shape predictor, correlation tracker, SVMs and optimisers, and a small deep-learning core.",
+     "good_at": "Landmark and tracking building blocks that run in real time on CPU, permissive licence, the engine behind the popular face_recognition wrapper.",
+     "weak_at": "Building from source can be painful on Windows; classic detectors are less accurate than modern small CNNs.",
+     "people_say": "A 2015 Hacker News tutorial on face swapping with Python, dlib and OpenCV drew hundreds of points, showing how long dlib's landmark predictor has anchored hobby face projects.",
+     "links": {
+      "repo": "https://github.com/davisking/dlib",
+      "home": "https://dlib.net"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9974498"
+     ]
+    },
+    {
+     "name": "AprilTag and OpenCV ArUco fiducial markers",
+     "org": "University of Michigan APRIL lab; OpenCV",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "BSD-2-Clause (AprilTag C library); ArUco in OpenCV under Apache-2.0",
+     "released": "2011",
+     "status": "maintained",
+     "does": "Printed square markers with a coded pattern that can be found and posed in a camera image, giving exact positions for robots, calibration targets and tracking rigs.",
+     "good_at": "Reliable pose from a single tag with no training, tiny compute, widely used as ground truth in robotics and for ceiling or floor landmarks.",
+     "weak_at": "Needs tags placed in the scene; lighting glare and motion blur break detection.",
+     "people_say": "A Hacker News project used AprilTags on the body for VR full-body tracking, and a commenter noted the Luxonis OAK camera team was adding on-camera AprilTag detection, showing the appeal of cheap markers over depth rigs.",
+     "links": {
+      "repo": "https://github.com/AprilRobotics/apriltag",
+      "home": "https://april.eecs.umich.edu/software/apriltag"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=28252049"
+     ]
+    },
+    {
+     "name": "zxing-cpp and ZBar (barcode and QR readers)",
+     "org": "zxing-cpp contributors; ZBar contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "zxing-cpp Apache-2.0; ZBar LGPL-2.1",
+     "released": "2016",
+     "status": "active",
+     "does": "Find and decode 1D barcodes and 2D codes (QR, Data Matrix, Aztec, PDF417) from camera frames or image files.",
+     "good_at": "Fast single-pass decoding with no training, bindings for Python, WebAssembly and mobile, handles many symbologies.",
+     "weak_at": "Struggles with badly blurred or heavily damaged codes; ZBar is older and has fewer symbologies.",
+     "people_say": "Commenters point to zxing-cpp's code as a readable classical-vision example that is functional if not the most robust. One says ZBar gained a binary-data decoding mode through their patches. The zxing-cpp Python bindings moved to nanobind for better IDE stubs, and a user notes its writer API pulls in the reader code.",
+     "links": {
+      "repo": "https://github.com/zxing-cpp/zxing-cpp"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44655611",
+      "https://news.ycombinator.com/item?id=32852104",
+      "https://github.com/zxing-cpp/zxing-cpp/pull/948",
+      "https://github.com/zxing-cpp/zxing-cpp/issues/883"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "imagehash (perceptual hashes)",
+     "org": "Johannes Buchner",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2013",
+     "status": "active",
+     "does": "Python implementations of average, difference, perceptual (DCT) and wavelet hashes that turn an image into a short code so near-duplicates are close in Hamming distance.",
+     "good_at": "Quick duplicate-photo detection and reverse-image indexing without any model.",
+     "weak_at": "Fooled by crops, rotations and heavy edits; no semantic understanding.",
+     "people_say": "A widely shared Hacker News write-up from OkCupid evaluated perceptual hashes on real photo data, and a commenter asked how to store and search near matches efficiently across terabytes, which is the hard part beyond computing the hash.",
+     "links": {
+      "repo": "https://github.com/JohannesBuchner/imagehash"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=14475858"
+     ]
+    },
+    {
+     "name": "SuperPoint with LightGlue",
+     "org": "Magic Leap (SuperPoint); ETH Zurich CVG (LightGlue)",
+     "kind": "neural-model",
+     "params": "about 1.3M (SuperPoint) plus about 12M (LightGlue)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "LightGlue code and weights Apache-2.0; SuperPoint weights under the Magic Leap licence (not commercial-friendly)",
+     "released": "2023-06",
+     "status": "active",
+     "does": "SuperPoint finds and describes keypoints with a small CNN; LightGlue matches them with an adaptive-depth transformer that stops early on easy pairs. The pair is the most common learned replacement for SIFT plus nearest-neighbour matching.",
+     "good_at": "Matching hard pairs (viewpoint, lighting) that fool SIFT, drop-in for SfM through hloc, available in Hugging Face Transformers and Kornia.",
+     "weak_at": "SuperPoint weight licence blocks some commercial use; needs a GPU for comfortable speed on large image sets.",
+     "people_say": "A GitHub issue asked whether SuperPoint plus LightGlue is safe commercially; the maintainer replied that Apache-2.0 covers only the LightGlue code and weights, not the extractor weights such as superpoint_v1.pth.",
+     "links": {
+      "hf": "https://huggingface.co/ETH-CVG/lightglue_superpoint",
+      "repo": "https://github.com/cvg/LightGlue"
+     },
+     "community_links": [
+      "https://github.com/cvg/LightGlue/issues/38"
+     ]
+    },
+    {
+     "name": "XFeat",
+     "org": "Verlab, UFMG Brazil",
+     "kind": "neural-model",
+     "params": "under 1M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "A deliberately tiny learned keypoint detector and descriptor that runs sparse inference on a laptop CPU and has a matching mode; a smaller LightGlue variant was trained for it.",
+     "good_at": "Learned-feature quality at CPU cost, compact 64-dimension descriptors, permissive licence.",
+     "weak_at": "Less robust than full SuperPoint plus LightGlue on the hardest pairs; the authors say their smaller LightGlue trades accuracy for speed.",
+     "people_say": "In the XFeat plus LightGlue issue the author explained that a user's observation that SuperPoint plus LightGlue still beats it comes from the smaller matcher and the much more compact 64-dimension descriptor versus 256, so expect a speed and size trade.",
+     "links": {
+      "repo": "https://github.com/verlab/accelerated_features"
+     },
+     "community_links": [
+      "https://github.com/verlab/accelerated_features/issues/34"
+     ]
+    },
+    {
+     "name": "LoMa (local feature matching revisited)",
+     "org": "Chalmers, Linkoping, Amsterdam and Lund universities",
+     "kind": "neural-model",
+     "params": "family of sizes (B, L, G, plus rotation-invariant R)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT code; extra weights trained only on commercially licensed data released separately",
+     "released": "2026-04",
+     "status": "active",
+     "does": "A LightGlue-style local feature matcher family, ECCV 2026 oral, that predicts matches between keypoints and optionally affine maps for each match. COLMAP 4.2 added it through ONNX for feature extraction and matching.",
+     "good_at": "Drop-in for SfM and visual localization (hloc and vismatch integrations), a rotation-invariant variant for aerial and satellite images, and a commercially safe weight set.",
+     "weak_at": "Very new, so community experience is thin; larger variants need a GPU.",
+     "people_say": "Users on GitHub praise LoMa's matching quality on tough image pairs, with one saying it works better than ever. The most common request is a lightweight descriptor, since the large DINOv2-L backbone (about 1.1GB of weights) blocks CPU-only, resource-limited and in-browser deployment. Others ask for the training code, details of the training data pipeline, and Hugging Face checkpoints, and a contributor added an ONNX export and C++ inference layer for Jetson-class devices.",
+     "links": {
+      "repo": "https://github.com/davnords/LoMa",
+      "hf": "https://huggingface.co/vismatch/loma",
+      "paper": "https://arxiv.org/abs/2604.04931",
+      "home": "https://www.davnords.com/loma"
+     },
+     "community_links": [
+      "https://github.com/davnords/LoMa/issues/6",
+      "https://github.com/davnords/LoMa/issues/7",
+      "https://github.com/davnords/LoMa/issues/5",
+      "https://github.com/davnords/LoMa/issues/12",
+      "https://github.com/davnords/LoMa/issues/2",
+      "https://github.com/davnords/LoMa/pull/10"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "RoMa and RoMa v2 (dense feature matchers)",
+     "org": "Linkoping University (Edstedt et al.)",
+     "kind": "neural-model",
+     "params": "hundreds of millions (varies)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-05",
+     "status": "active",
+     "does": "Dense matchers that predict a correspondence for every pixel plus a confidence, rather than a sparse keypoint set, aimed at very wide viewpoint and lighting change.",
+     "good_at": "Hard pairs where sparse keypoints fail, useful as an upgrade path for tricky SfM pairs.",
+     "weak_at": "Heavier and slower than sparse matchers; GPU recommended.",
+     "people_say": "No forum thread read for this entry. The LoMa authors position their sparse matcher as a lighter alternative to RoMa and RoMa v2.",
+     "links": {
+      "repo": "https://github.com/Parskatt/RoMa"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SuperGlue",
+     "org": "Magic Leap and ETH Zurich",
+     "kind": "neural-model",
+     "params": "about 12M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Magic Leap research licence (non-commercial)",
+     "released": "2020-03",
+     "status": "superseded",
+     "does": "The graph-neural-network matcher that made learned matching mainstream; superseded by LightGlue, which is faster and has a permissive licence for its own weights.",
+     "good_at": "Strong matches in its day, still in older pipelines such as RTAB-Map's optional matcher.",
+     "weak_at": "Non-commercial licence, slower than LightGlue, no longer developed (last code push 2024).",
+     "people_say": "A long RTAB-Map issue titled 'Loop detection freezing with SuperGlue' shows users hit integration trouble when wiring it into SLAM loop closure.",
+     "links": {
+      "repo": "https://github.com/magicleap/SuperGluePretrainedNetwork"
+     },
+     "community_links": [
+      "https://github.com/introlab/rtabmap/issues/896"
+     ]
+    },
+    {
+     "name": "Albumentations and AlbumentationsX",
+     "org": "Albumentations team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Original repo MIT but archived 2025-06; successor AlbumentationsX is AGPL-3.0 or commercial",
+     "released": "2018",
+     "status": "maintained",
+     "does": "Fast image augmentation (flips, crops, colour, blur, geometric warps) for training detectors and segmenters, preserving masks and boxes.",
+     "good_at": "Rich, fast augmentation pipelines on CPU.",
+     "weak_at": "The licence changed: the MIT project is archived and the actively developed fork is AGPL or paid.",
+     "people_say": "After the original Albumentations was described as no longer maintained, a fork called AlbumentationsX appeared as a drop-in replacement. A commenter says the fork's dual AGPL licence makes it unlikely to be usable in many projects. A maintainer said the project needed donations to keep up with its backlog, and recent AlbumentationsX changes add a dithering transform and speed up RGB uint8 transforms.",
+     "links": {
+      "repo": "https://github.com/albumentations-team/AlbumentationsX"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44452954",
+      "https://news.ycombinator.com/item?id=44541951",
+      "https://news.ycombinator.com/item?id=32985231",
+      "https://github.com/albumentations-team/AlbumentationsX/pull/695",
+      "https://github.com/albumentations-team/AlbumentationsX/pull/74"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "VLFeat",
+     "org": "Andrea Vedaldi and Brian Fulkerson",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2008",
+     "status": "stale",
+     "does": "A C library with clean reference implementations of SIFT, HOG, MSER, k-means, Fisher vectors and quick-shift; its SIFT is vendored inside COLMAP.",
+     "good_at": "Reference-quality classic algorithms and a portable C core.",
+     "weak_at": "No code push since 2022; most users now rely on OpenCV or COLMAP's own copy.",
+     "people_say": "No forum thread read. COLMAP's README still credits vlfeat among the building blocks it depends on.",
+     "links": {
+      "repo": "https://github.com/vlfeat/vlfeat",
+      "home": "https://www.vlfeat.org"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DISK (learned keypoints)",
+     "org": "EPFL CVLab",
+     "kind": "neural-model",
+     "params": "small CNN (U-Net)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Learns keypoint detection and descriptors with policy-gradient training; it is the Apache-licensed extractor that LightGlue supports as the clean-licence alternative to SuperPoint.",
+     "good_at": "Dense, repeatable keypoints on hard outdoor and photogrammetry image sets; permissive licence.",
+     "weak_at": "Larger keypoint counts than SIFT/ORB slow downstream matching; research repo with little tooling.",
+     "people_say": "The GitHub issues show researchers trying to reproduce and build on DISK, asking about training variance, why it trains on triplets rather than image pairs, and why detection scores look like unnormalized values instead of probabilities. They also report practical friction: unspecified library versions in requirements, a feature-map size error when running detection, and a request for the MegaDepth training dataset after its official site went offline.",
+     "links": {
+      "repo": "https://github.com/cvlab-epfl/disk"
+     },
+     "community_links": [
+      "https://github.com/cvlab-epfl/disk/issues/18",
+      "https://github.com/cvlab-epfl/disk/issues/11",
+      "https://github.com/cvlab-epfl/disk/issues/15",
+      "https://github.com/cvlab-epfl/disk/issues/7",
+      "https://github.com/cvlab-epfl/disk/issues/5",
+      "https://github.com/cvlab-epfl/disk/issues/27"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "ALIKED",
+     "org": "Shiaoming (community research group)",
+     "kind": "neural-model",
+     "params": "light CNN, variants t16/n16/n16rot/n32",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Keypoint detector and descriptor extractor with a sparse deformable descriptor head, built to be light and supported by LightGlue; the n16rot variant is trained with rotation augmentation.",
+     "good_at": "Lightweight, fast extraction with permissive licence; handles viewpoint change.",
+     "weak_at": "Large in-plane rotations still hurt; fewer ready-made integrations than SuperPoint.",
+     "people_say": "The GitHub issues show people wanting to use ALIKED beyond the demo: swapping it in for SuperPoint when training matchers like SuperGlue, exporting the n16rot model to TorchScript for C++, and asking for the training code. Reported friction includes trouble compiling the custom ops on Windows, difficulty with the TorchScript export, and one user who measured SuperPoint as faster than ALIKED-N(16) on the same images and keypoint count.",
+     "links": {
+      "repo": "https://github.com/Shiaoming/ALIKED",
+      "hf": "https://huggingface.co/kornia/lightglue"
+     },
+     "community_links": [
+      "https://github.com/Shiaoming/ALIKED/issues/7",
+      "https://github.com/Shiaoming/ALIKED/issues/4",
+      "https://github.com/Shiaoming/ALIKED/issues/2",
+      "https://github.com/Shiaoming/ALIKED/issues/14",
+      "https://github.com/Shiaoming/ALIKED/issues/8"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "DeDoDe (detect, do not describe)",
+     "org": "Johan Edstedt et al.",
+     "kind": "neural-model",
+     "params": "n/a (detector plus DINOv2-based descriptor)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (DINOv2-based descriptor-G under Apache-2.0)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Splits keypoint detection from description so detectors learn 3D-consistent, repeatable points; integrated into Kornia.",
+     "good_at": "Repeatable, 3D-consistent keypoints for SfM; MIT licence.",
+     "weak_at": "Heavier than ORB/ALIKED; a 2026 preprint notes LightGlue trained for DeDoDe did not work as well as with SuperPoint or ALIKED.",
+     "people_say": "The GitHub issues show people interested in DeDoDe but running into practical friction. Users report being unable to reproduce the MegaDepth-1500 evaluation results, getting no matches from the demo script, and hitting a Tensor `mT` attribute error in the sample. Others say the detector L and descriptor B models are too heavy for mobile or CPU use (about 5.4 fps at 640x480 even with TensorRT fp16) and ask for small/tiny versions, as well as for fine-tuning guidance for a medical use case.",
+     "links": {
+      "repo": "https://github.com/Parskatt/DeDoDe"
+     },
+     "community_links": [
+      "https://github.com/Parskatt/DeDoDe/issues/12",
+      "https://github.com/Parskatt/DeDoDe/issues/21",
+      "https://github.com/Parskatt/DeDoDe/issues/30",
+      "https://github.com/Parskatt/DeDoDe/issues/10",
+      "https://github.com/Parskatt/DeDoDe/issues/8"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "EfficientLoFTR",
+     "org": "Zhejiang University (zju3dv)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "see repo LICENSE (not confirmed)",
+     "released": "2024",
+     "status": "active",
+     "does": "Detector-free semi-dense matcher that gives matches with near sparse-method speed; a full and an optimised model are provided, and it is in Hugging Face Transformers since July 2025.",
+     "good_at": "Semi-dense matches on low-texture scenes at modest cost; mixed precision modes.",
+     "weak_at": "Trained on MegaDepth so best outdoors; licence not confirmed from the page.",
+     "people_say": "Practitioners raise some pointed concerns: one issue argues the paper's speed comparison is overstated because inference time was measured at a lower resolution than the accuracy figures, and that at the matching resolution it is much slower than LightGlue. Others report that visual localization with Hierarchical-Localization did not beat LoFTR under the same configs and gave sparser 3D reconstructions, and ask for training code, ONNX export for C++ use, and help with training errors.",
+     "links": {
+      "repo": "https://github.com/zju3dv/EfficientLoFTR"
+     },
+     "community_links": [
+      "https://github.com/zju3dv/EfficientLoFTR/issues/1",
+      "https://github.com/zju3dv/EfficientLoFTR/issues/55",
+      "https://github.com/zju3dv/EfficientLoFTR/issues/10",
+      "https://github.com/zju3dv/EfficientLoFTR/issues/29",
+      "https://github.com/zju3dv/EfficientLoFTR/issues/56"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "PoseLib",
+     "org": "Viktor Larsson and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2020-01",
+     "status": "active",
+     "does": "C++ library of minimal solvers and LO-RANSAC estimators for absolute pose, relative pose, homography and generalised cameras, with Python bindings and COLMAP-compatible camera models.",
+     "good_at": "Fast robust geometry estimation, tiny dependency set (Eigen).",
+     "weak_at": "No feature extraction; you must supply matches.",
+     "people_say": "A contributor PR adds a six-point relative-pose solver for two cameras with equal unknown focal lengths, plus a robust estimation step.",
+     "links": {
+      "repo": "https://github.com/PoseLib/PoseLib"
+     },
+     "community_links": [
+      "https://github.com/PoseLib/PoseLib/pull/92"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/opencv/opencv releases and the 4-to-5 migration wiki",
+    "huggingface.co/opencv (OpenCV Zoo models)",
+    "github.com/cvg (LightGlue, hloc, glue-factory)",
+    "github.com/kornia/kornia",
+    "r/computervision",
+    "r/opencv",
+    "OpenCV forum (forum.opencv.org)"
+   ],
+   "gap": "No open, permissively licensed learned keypoint extractor matches SuperPoint quality with a clean commercial licence except XFeat and the new commercially-trained LoMa weights; classic-feature tutorials are still mostly written for OpenCV 4 and are going stale for 5."
+  },
+  {
+   "name": "Photogrammetry (photos to 3D)",
+   "does": "Rebuilds camera positions and 3D shape (point cloud, mesh, textured model) from overlapping photographs, using geometry solvers or, increasingly, feed-forward neural networks.",
+   "uses": [
+    "3D-scanning objects and small scenes with a phone or camera",
+    "drone mapping: orthophotos, elevation models, point clouds",
+    "heritage and archaeology capture",
+    "camera poses to seed NeRF and Gaussian-splat training",
+    "game and VFX asset capture"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Classical structure-from-motion plus multi-view stereo is mature and open: COLMAP (4.2.1 on 2026-09-29) now contains the former GLOMAP as its global mapper, ships learned LoMa matching through ONNX and added HIP/ROCm dense reconstruction for AMD, while OpenMVS, OpenMVG, Meshroom (AliceVision) and OpenDroneMap cover meshing, texturing and drone workflows. The 16 GB budget is tight but workable: ODM's own table lists 4 GB for about 40 images and 16 GB for about 250, scaling roughly linearly, and Meshroom's depth maps require an NVIDIA CUDA GPU. The newest wave is feed-forward geometry transformers (DUSt3R, MASt3R, VGGT, MapAnything, Pi3, Depth Anything 3) that output poses and depth from a handful of images in one pass and fit in 16 GB, but many ship non-commercial weights and run out of memory on dozens of images. Practitioners treat them as seeds or fill-ins for classical pipelines rather than a full replacement. Open problems are metric scale, large image sets in limited VRAM, and the licence split between research and commercial weights.",
+   "entries": [
+    {
+     "name": "COLMAP",
+     "org": "Johannes Schoenberger and contributors (ETH Zurich, UNC)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "BSD-3-Clause (new BSD, per its README)",
+     "released": "2014",
+     "status": "active",
+     "does": "General-purpose structure-from-motion and multi-view stereo with a GUI, CLI and Python bindings (pycolmap). Version 4.2 adds the incremental, global (ex-GLOMAP) and hierarchical mappers, learned LoMa matching via ONNX, ROCm patch-match stereo, a local browser 3D viewer and many solver fixes.",
+     "good_at": "Accurate camera poses, handles ordered and unordered sets, the de facto pose provider for NeRF and Gaussian splatting, sparse reconstruction works on CPU, runs on Linux, Windows, macOS and in Docker.",
+     "weak_at": "Dense reconstruction needs an NVIDIA (or newer AMD) GPU; meshes are plain and usually textured with OpenMVS; big sets use a lot of RAM and VRAM, and the learning curve is real.",
+     "people_say": "A long GitHub issue shows dense patch-match returning empty or noise depth maps on RTX 50-series and DGX Spark (compute capability 100 and above) with pre-built 3.13 binaries, while some self-built versions worked. Users on a 2026 discussion say sequential matching misses loop closures unless loop detection is enabled, and another thread confirms the 'Discarding reconstruction' log lines are normal output when the mapper keeps trying to seed extra models. On Hacker News a commenter recommends it for handheld video walkthroughs and geotagged photo sets.",
+     "links": {
+      "repo": "https://github.com/colmap/colmap",
+      "home": "https://colmap.github.io"
+     },
+     "community_links": [
+      "https://github.com/colmap/colmap/issues/3514",
+      "https://github.com/colmap/colmap/discussions/4811",
+      "https://github.com/colmap/colmap/discussions/4302",
+      "https://news.ycombinator.com/item?id=32094603"
+     ]
+    },
+    {
+     "name": "GLOMAP",
+     "org": "Linfei Pan, Daniel Barath, Marc Pollefeys, Johannes Schoenberger",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2024-05",
+     "status": "superseded",
+     "does": "A global structure-from-motion pipeline that solves all camera rotations and positions together instead of adding images one at a time. Its repository is now deprecated because the functionality moved into COLMAP as the global mapper.",
+     "good_at": "Much faster than incremental SfM on large sets with comparable quality, takes a COLMAP database as input.",
+     "weak_at": "Repository archived 2026-01; the old mapper_resume mode has no direct equivalent in colmap global_mapper yet.",
+     "people_say": "A 2026 COLMAP discussion asks how to reproduce glomap mapper_resume with the new colmap global_mapper; a reply confirms global_mapper still builds a fresh reconstruction manager and has no input-path option in 4.2.0.",
+     "links": {
+      "repo": "https://github.com/colmap/glomap",
+      "paper": "https://arxiv.org/pdf/2407.20219",
+      "home": "https://lpanaf.github.io/eccv24_glomap/"
+     },
+     "community_links": [
+      "https://github.com/colmap/colmap/discussions/4493"
+     ]
+    },
+    {
+     "name": "OpenMVG",
+     "org": "Pierre Moulon and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MPL-2.0",
+     "released": "2013",
+     "status": "maintained",
+     "does": "A C++ multiple-view-geometry library and SfM pipelines (incremental and global) with clean, documented solvers, often paired with OpenMVS for dense output.",
+     "good_at": "Readable, modular geometry code, permissive MPL licence, good as a library inside other products.",
+     "weak_at": "Fewer new features than COLMAP, and lower-level to use for beginners.",
+     "people_say": "No forum thread read. The OpenMVS roadmap issue shows OpenMVG's author advising on scalable clustering for large scenes.",
+     "links": {
+      "repo": "https://github.com/openMVG/openMVG"
+     },
+     "community_links": [
+      "https://github.com/cdcseacave/openMVS/issues/438"
+     ]
+    },
+    {
+     "name": "OpenMVS",
+     "org": "Cosmin Cernazanu-Glavan (cdcseacave) and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2015",
+     "status": "active",
+     "does": "Takes a sparse SfM result (from COLMAP, OpenMVG, Metashape and others) and produces dense point clouds, meshes, refined meshes and textures.",
+     "good_at": "Turns COLMAP poses into a textured mesh, runs on CPU with optional CUDA, an actively maintained community default for the MVS stage.",
+     "weak_at": "AGPL licence is awkward for commercial products; very large scenes need the scalable pipeline and a lot of RAM; historic reports of meshing stalls.",
+     "people_say": "An early issue titled 'ReconstructMesh taking forever' shows the maintainer treating long meshing runs as abnormal and asking for reproduction details, and the scalable-pipeline roadmap issue describes divide-and-conquer processing to handle scenes of any size.",
+     "links": {
+      "repo": "https://github.com/cdcseacave/openMVS"
+     },
+     "community_links": [
+      "https://github.com/cdcseacave/openMVS/issues/180",
+      "https://github.com/cdcseacave/openMVS/issues/438"
+     ]
+    },
+    {
+     "name": "Meshroom and AliceVision",
+     "org": "AliceVision association",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MPL-2.0",
+     "released": "2018",
+     "status": "active",
+     "does": "A node-based photogrammetry app on the AliceVision framework. The 2025.1.0 release (August 2025) became a general visual-programming toolbox with a plugin system and optional AI plugins for segmentation, monocular depth, Gaussian splatting and geolocation.",
+     "good_at": "The friendliest free GUI from photos to textured mesh, with camera tracking, HDR panorama and photometric stereo nodes in the same tool.",
+     "weak_at": "Depth-map computation requires an NVIDIA CUDA GPU; no official macOS build; the 2025 release is over 10 GB to download.",
+     "people_say": "Hacker News readers call it fun and easy and report scans of toys and sculptures, but say speed lags RealityCapture and scale is arbitrary. A GPU-planning thread says VRAM matters most and one user had not seen more than 19 GB allocated even at full GPU use. Release-day comments complain about the 10 GB-plus size and broken download links.",
+     "links": {
+      "repo": "https://github.com/alicevision/Meshroom",
+      "home": "https://alicevision.org/#meshroom"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=23124417",
+      "https://github.com/alicevision/Meshroom/discussions/2727",
+      "https://github.com/alicevision/Meshroom/discussions/2839"
+     ]
+    },
+    {
+     "name": "OpenDroneMap (ODM) and WebODM",
+     "org": "OpenDroneMap community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2014",
+     "status": "active",
+     "does": "A toolkit and web interface that turn drone, balloon or kite photos into orthophotos, elevation models, point clouds and textured meshes; NodeODM exposes it over a REST API and can also drive MicMac.",
+     "good_at": "Turnkey aerial mapping with geotag handling and GCP support, Docker packaging, and a published RAM table so you can size hardware.",
+     "weak_at": "Memory scales with image count; the project's own docs say the GPU currently has no impact on performance; quality and ease of use trail the big commercial mapping suites.",
+     "people_say": "The ODM docs list 4 GB for about 40 images, 16 GB for 250, 32 GB for 500 and 64 GB for 1,500, scaling linearly. On Hacker News one commenter wanted their organisation to adopt it but found ease of use and output quality short of commercial mapping packages, while another said it was impressive on a recreational drone but missed guidance on how to shoot the photos.",
+     "links": {
+      "repo": "https://github.com/OpenDroneMap/ODM",
+      "home": "https://www.opendronemap.org/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=32094603",
+      "https://docs.opendronemap.org/installation/"
+     ]
+    },
+    {
+     "name": "MicMac",
+     "org": "IGN (French national mapping agency) and ENSG",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "CeCILL-B (BSD-like French licence)",
+     "released": "2016",
+     "status": "maintained",
+     "does": "An open photogrammetry suite from IGN for survey-grade work: bundle adjustment, dense matching, orthophoto and DEM production, with strong support for calibration and ground control.",
+     "good_at": "Metric accuracy and flexible camera models for surveyors and researchers, free for commercial use.",
+     "weak_at": "Steep learning curve and a command-line, parameter-heavy workflow.",
+     "people_say": "One commenter says they have not used MicMac but thinks it might be good. An issue reports that its user forum had been down for weeks.",
+     "links": {
+      "repo": "https://github.com/micmacIGN/micmac"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=23050272",
+      "https://github.com/micmacIGN/micmac/issues/161"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenSfM",
+     "org": "Mapillary (Meta); OpenDroneMap maintains a fork",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2014",
+     "status": "maintained",
+     "does": "A Python and C++ structure-from-motion pipeline with GPS and EXIF priors; it is the sparse reconstruction engine inside ODM.",
+     "good_at": "Handles large geotagged collections and street-level imagery, Python-friendly.",
+     "weak_at": "Dense reconstruction is left to other tools; less polished UI.",
+     "people_say": "Users running it through OpenDroneMap report much better reliability when they switch that pipeline to planar mode. One commenter says they love OpenSfM and OpenDroneMap, and a PR adds GPU SIFT for faster feature matching.",
+     "links": {
+      "repo": "https://github.com/mapillary/OpenSfM"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44810480",
+      "https://news.ycombinator.com/item?id=32127126",
+      "https://github.com/mapillary/OpenSfM/pull/623"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "hloc (Hierarchical Localization)",
+     "org": "ETH Zurich CVG",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-07",
+     "status": "active",
+     "does": "A toolbox that plugs learned features and matchers (SuperPoint, DISK, ALIKED, LightGlue, LoMa) into COLMAP SfM and visual localization pipelines.",
+     "good_at": "Easy way to upgrade a COLMAP pipeline to learned features and retrieval-based pair selection.",
+     "weak_at": "Python research code; model weights carry their own licences.",
+     "people_say": "A contributor PR adds RobotCar-specific code to the toolbox.",
+     "links": {
+      "repo": "https://github.com/cvg/Hierarchical-Localization"
+     },
+     "community_links": [
+      "https://github.com/cvg/Hierarchical-Localization/pull/31"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RealityScan (formerly RealityCapture)",
+     "org": "Epic Games / Capturing Reality",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Proprietary; per a 2026 roundup free only under stated exceptions, check Epic's current terms",
+     "released": "2016",
+     "status": "active",
+     "does": "A closed, GPU-accelerated Windows photogrammetry and laser-scan app often named the speed and quality yardstick for photo-to-mesh work.",
+     "good_at": "Very fast alignment and meshing on NVIDIA GPUs, widely used in games and VFX.",
+     "weak_at": "Closed source and Windows-focused; licence terms depend on revenue.",
+     "people_say": "On Hacker News people ask when Meshroom will catch up with Reality Capture in speed, and one asked for a head-to-head comparison since it seems to become the standard in non-free photogrammetry.",
+     "links": {
+      "home": "https://www.unrealengine.com/realityscan"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=23124417"
+     ]
+    },
+    {
+     "name": "Agisoft Metashape",
+     "org": "Agisoft",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 16,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Proprietary, paid (standard and professional editions)",
+     "released": "2010",
+     "status": "active",
+     "does": "A paid, closed photogrammetry package with Windows, macOS and Linux builds and a Python API, popular in survey, heritage and mapping work.",
+     "good_at": "Reliable end-to-end pipeline with good survey tooling and cross-platform support.",
+     "weak_at": "Paid licence and closed source; large projects want far more than 16 GB.",
+     "people_say": "Hobbyists and small-scale users call Metashape pretty good and a strong, affordable option, and one says its results are comparable to RealityCapture. People often feed drone or hand-taken photos into it to get meshes, and it is commonly run on NVIDIA GPUs with plenty of RAM. Meshroom is named as the free alternative.",
+     "links": {
+      "home": "https://www.agisoft.com"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=23127133",
+      "https://news.ycombinator.com/item?id=33090713",
+      "https://news.ycombinator.com/item?id=28937116",
+      "https://news.ycombinator.com/item?id=37328482",
+      "https://news.ycombinator.com/item?id=28084546"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DUSt3R",
+     "org": "NAVER LABS Europe",
+     "kind": "neural-model",
+     "params": "571M (ViT-Large, 512)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC BY-NC-SA 4.0 (non-commercial)",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "Predicts a pairwise 3D point map directly from two images without needing camera intrinsics or poses, then aligns many pairs globally to reconstruct a scene.",
+     "good_at": "Works from a few unposed images, even with very little overlap, and started the feed-forward 3D wave.",
+     "weak_at": "Non-commercial licence; relies on learned shape priors so fine detail and metric scale can be unreliable; pairwise alignment scales poorly with image count.",
+     "people_say": "On Hacker News people shared apartment-listing and kitchen reconstructions from two photos; one commenter noted it relies heavily on learned prior shapes like monocular depth models, which explains why it still works without overlap.",
+     "links": {
+      "hf": "https://huggingface.co/naver/DUSt3R_ViTLarge_BaseDecoder_512_dpt",
+      "repo": "https://github.com/naver/dust3r",
+      "home": "https://dust3r.europe.naverlabs.com/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39581047"
+     ]
+    },
+    {
+     "name": "MASt3R and MASt3R-SfM",
+     "org": "NAVER LABS Europe",
+     "kind": "neural-model",
+     "params": "689M (ViT-Large)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC BY-NC-SA 4.0 (non-commercial)",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Extends DUSt3R with dense local descriptors for accurate image matching, and a scalable SfM mode built on it; also the backbone of MASt3R-SLAM.",
+     "good_at": "Strong matches under big viewpoint change and metric-scale output, feeds many downstream SLAM and SfM tools.",
+     "weak_at": "Non-commercial licence; large collections exhaust RAM and VRAM.",
+     "people_say": "In a GitHub issue about running it on 1 to 5 thousand images, users report the process being killed for system RAM use and CUDA out-of-memory on a 230-photo phone set, with the only easy fix being smaller input images.",
+     "links": {
+      "hf": "https://huggingface.co/naver/MASt3R_ViTLarge_BaseDecoder_512_catmlpdpt_metric",
+      "repo": "https://github.com/naver/mast3r"
+     },
+     "community_links": [
+      "https://github.com/naver/mast3r/issues/61"
+     ]
+    },
+    {
+     "name": "VGGT (Visual Geometry Grounded Transformer)",
+     "org": "Meta AI and University of Oxford VGG",
+     "kind": "neural-model",
+     "params": "1.26B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Original weights CC BY-NC 4.0; a separate VGGT-1B-Commercial release under a custom Meta licence",
+     "released": "2025-03",
+     "status": "active",
+     "does": "A single feed-forward transformer that takes one to hundreds of images and outputs camera poses, depth maps, point maps and tracks in one pass, with an export script to COLMAP format.",
+     "good_at": "Seconds-fast reconstruction from small sets, good as a pose initialiser for Gaussian splatting or a classical pipeline.",
+     "weak_at": "Memory grows with image count; the licence is restrictive; reports of out-of-memory on 24 GB cards with the bundle-adjusted COLMAP demo.",
+     "people_say": "Hacker News readers liked the paper but one found a Hugging Face demo result mediocre (half the features missing) and another suspected famous landmarks in training data inflate the showcase. A GitHub issue reports CUDA out-of-memory running the COLMAP demo on a 4090 with 40 images while an A100 ran it using about 10 GB.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/VGGT-1B",
+      "repo": "https://github.com/facebookresearch/vggt"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43470651",
+      "https://github.com/facebookresearch/vggt/issues/238"
+     ]
+    },
+    {
+     "name": "Depth Anything 3",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "34M (small), 135M (base), 410M (large), 1.36B (giant)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0 for small and base; CC BY-NC 4.0 for large and giant",
+     "released": "2025-11",
+     "status": "active",
+     "does": "A visual-geometry model that predicts consistent depth and camera pose from any number of images, spanning monocular depth to multi-view reconstruction, with sizes small enough for laptops.",
+     "good_at": "A permissively licensed small and base tier, very light on memory, folded into pySLAM as a depth source.",
+     "weak_at": "Best accuracy sits in the non-commercial large and giant sizes; not a full photogrammetry pipeline.",
+     "people_say": "Most of the feedback comes from GitHub issues, where users run into rough edges: depth maps with artifacts or odd patterns, sparse or duplicated point clouds from multi-view input, COLMAP exports that fail when training Gaussian splatting, and garbled splats when extrinsics are supplied. Others note the Gaussian splatting output is not perfectly aligned across views, and that removing the predicted position offset fixes alignment but hurts novel-view rendering. One commenter says the Depth Anything family is too heavy for microcontrollers, where small CNNs still dominate.",
+     "links": {
+      "hf": "https://huggingface.co/depth-anything/DA3-BASE",
+      "repo": "https://github.com/ByteDance-Seed/Depth-Anything-3"
+     },
+     "community_links": [
+      "https://github.com/ByteDance-Seed/Depth-Anything-3/issues/22",
+      "https://github.com/ByteDance-Seed/Depth-Anything-3/issues/125",
+      "https://github.com/ByteDance-Seed/Depth-Anything-3/issues/117",
+      "https://github.com/ByteDance-Seed/Depth-Anything-3/issues/136",
+      "https://github.com/ByteDance-Seed/Depth-Anything-3/issues/46",
+      "https://github.com/ByteDance-Seed/Depth-Anything-3/issues/14"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "MapAnything",
+     "org": "Meta FAIR / Carnegie Mellon",
+     "kind": "neural-model",
+     "params": "1.23B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 variant (map-anything-apache); original CC BY-NC 4.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "A universal feed-forward model that returns metric 3D structure from images and optional extras (intrinsics, poses, depth) in one pass.",
+     "good_at": "Accepts partial known information to improve results, metric scale, has an Apache-licensed checkpoint.",
+     "weak_at": "Billion-parameter weights need a real GPU, and large image counts raise memory.",
+     "people_say": "Users find image-only inference gives reasonable-looking point clouds, but GitHub issues report problems when adding extra inputs: with ground-truth poses, scale improves but the cloud can turn incoherent, and posed multi-view input sometimes does worse than pose-free. Others report that outputs don't match LiDAR ground truth and that a recent update broke an integration. It's also used as a building block: a warehouse-dimensioning team cites it for predicting calibration directly, and ShapeR uses it to get metric points from monocular images.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/map-anything-apache",
+      "repo": "https://github.com/facebookresearch/map-anything"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/map-anything/issues/93",
+      "https://github.com/facebookresearch/map-anything/issues/9",
+      "https://github.com/facebookresearch/map-anything/issues/33",
+      "https://github.com/facebookresearch/map-anything/issues/116",
+      "https://news.ycombinator.com/item?id=48465090",
+      "https://news.ycombinator.com/item?id=46683639"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Pi3",
+     "org": "Chinese academic team (yyfz233)",
+     "kind": "neural-model",
+     "params": "959M (Pi3), 1.36B (Pi3X)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Pi3 weights BSD-2-Clause on the Hub; Pi3X CC BY-NC 4.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "A permutation-equivariant feed-forward reconstruction network that predicts poses and point maps without choosing a reference frame.",
+     "good_at": "No reference-view dependency, and the base Pi3 weights carry a permissive licence.",
+     "weak_at": "Same billion-parameter VRAM needs as VGGT; research code.",
+     "people_say": "No forum thread read for this entry; the Hub shows the base model with by far the most downloads of the pair.",
+     "links": {
+      "hf": "https://huggingface.co/yyfz233/Pi3",
+      "repo": "https://github.com/yyfz233/Pi3"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "ACE Zero (ACE0)",
+     "org": "Niantic",
+     "kind": "neural-model",
+     "params": "small scene-specific network trained per scene",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Niantic research licence (all rights reserved; non-commercial)",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "Learns the scene as a coordinate regression network during reconstruction, estimating camera parameters for unposed images without a classical SfM front end.",
+     "good_at": "Fast, retrieval-free structure from motion for the many unposed images used to seed splat training.",
+     "weak_at": "Per-scene training on a GPU and a restrictive licence.",
+     "people_say": "Practitioners on GitHub call it amazing work and are pairing its estimated poses with Gaussian splatting (a community Docker setup runs it alongside nerfstudio), though some features such as visualization rendering don't work in the container. Users also report setup trouble under WSL2 and ask for official high-quality settings guidance and for ways to freeze all camera intrinsics.",
+     "links": {
+      "repo": "https://github.com/nianticlabs/acezero"
+     },
+     "community_links": [
+      "https://github.com/nianticlabs/acezero/pull/31",
+      "https://github.com/nianticlabs/acezero/issues/9",
+      "https://github.com/nianticlabs/acezero/issues/40",
+      "https://github.com/nianticlabs/acezero/issues/39",
+      "https://github.com/nianticlabs/acezero/issues/8"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Fast3R",
+     "org": "Meta FAIR",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "FAIR NC Research License (non-commercial)",
+     "released": "2025",
+     "status": "active",
+     "does": "Reconstructs a scene from many unposed images in one forward pass, returning a point map per view and PnP-estimated camera poses.",
+     "good_at": "One-pass multi-view reconstruction with a Gradio demo.",
+     "weak_at": "Non-commercial licence; VRAM limits for large image counts are not stated.",
+     "people_say": "No forum thread read. Title claims 1000+ images in one pass but the page gives no tested limit.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/fast3r"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CUT3R",
+     "org": "CUT3R authors (CVPR 2025 Oral)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "see repo LICENSE (not confirmed)",
+     "released": "2025-01",
+     "status": "active",
+     "does": "Continuous 3D perception model with a persistent state: it ingests frames online and updates the reconstruction, with linear memory growth in frame count.",
+     "good_at": "Streaming, online reconstruction from video or image folders; viser viewer.",
+     "weak_at": "Checkpoints on Google Drive; licence not stated on the page.",
+     "people_say": "No forum thread read.",
+     "links": {
+      "repo": "https://github.com/CUT3R/CUT3R",
+      "paper": "https://arxiv.org/abs/2501.12387"
+     },
+     "community_links": []
+    },
+    {
+     "name": "StreamVGGT",
+     "org": "wzzheng (academic)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "see repo LICENSE.txt (not confirmed)",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Causal-attention VGGT variant with cached memory tokens that updates a reconstruction incrementally as frames arrive.",
+     "good_at": "Streaming 4D geometry without reprocessing past frames; FlashAttention-2 inference.",
+     "weak_at": "Licence and memory figures not stated.",
+     "people_say": "No forum thread read.",
+     "links": {
+      "repo": "https://github.com/wzzheng/StreamVGGT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MoGe, MoGe-2 and MoGe-3",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "35M to 1.25B (MoGe-2 vits/vitb/vitl, MoGe-3 vitl/vitg)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT code (DINOv2 parts Apache-2.0); check checkpoint card",
+     "released": "2025 (MoGe-3 2026-08)",
+     "status": "active",
+     "does": "Single-image geometry: metric point maps, depth, normals and camera field of view; the small MoGe-2 vits-normal is 35M parameters.",
+     "good_at": "Metric-scale geometry from one photo; sizes from tiny to ViT-g.",
+     "weak_at": "Single image only; weights licence must be read from the Hugging Face cards.",
+     "people_say": "Users on GitHub praise MoGe's results, with one amazed at how good equirectangular panoramas look when reprojected to point clouds. Common questions and complaints concern practical limits: scale is inconsistent between separate images of the same room and across video frames, and metric measurements from MoGe-2 can come out larger than real-life distances. Others ask for ONNX export, 360 panorama viewing, and whether the V2 data-refinement pipeline will be open sourced.",
+     "links": {
+      "repo": "https://github.com/microsoft/MoGe",
+      "paper": "https://arxiv.org/abs/2507.02546"
+     },
+     "community_links": [
+      "https://github.com/microsoft/MoGe/issues/73",
+      "https://github.com/microsoft/MoGe/issues/6",
+      "https://github.com/microsoft/MoGe/issues/75",
+      "https://github.com/microsoft/MoGe/issues/20",
+      "https://github.com/microsoft/MoGe/issues/19",
+      "https://github.com/microsoft/MoGe/issues/81"
+     ],
+     "voices_checked": "2026-12-03"
+    }
+   ],
+   "watch": [
+    "github.com/colmap/colmap releases and discussions",
+    "github.com/alicevision and github.com/meshroomHub",
+    "community.opendronemap.org",
+    "github.com/naver and github.com/facebookresearch (VGGT, MapAnything)",
+    "github.com/cvg",
+    "r/photogrammetry",
+    "r/3Dscanning",
+    "MeshLab and CloudCompare for mesh and cloud cleanup"
+   ],
+   "gap": "No open feed-forward reconstructor under a permissive licence scales past a few dozen images inside 16 GB; classic pipelines remain the only open path for hundreds of photos, and open, properly textured, scale-aware mesh output from the neural models is missing."
+  },
+  {
+   "name": "SLAM (live mapping and localisation)",
+   "does": "Builds a map of the surroundings while estimating the sensor's own position in it, in real time, from cameras, lidar and inertial sensors.",
+   "uses": [
+    "robot vacuum and mobile-robot navigation",
+    "drone and handheld mapping",
+    "AR and VR headset tracking",
+    "lidar scanning of buildings and forests",
+    "relocalizing a robot in a saved map"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Classic SLAM is stable and mostly CPU-friendly: ORB-SLAM3 and RTAB-Map for cameras, slam_toolbox for 2D lidar in ROS 2 and Nav2, and FAST-LIO, LIO-SAM, KISS-ICP and GLIM for lidar-inertial mapping, with GTSAM, g2o and Ceres as the optimisation back ends. Maintenance has thinned: ORB-SLAM3 and Cartographer have not had code pushes since 2024, while RTAB-Map (0.24.2 on 2026-10-25), slam_toolbox and LIO-SAM are active. The fast-moving edge is learned and dense SLAM: DROID-SLAM and DPVO, MASt3R-SLAM, VGGT-SLAM 2.0 and Gaussian-splat SLAM produce dense maps from plain video but need a GPU and often carry non-commercial licences. NVIDIA's cuVSLAM is now a Python package and ROS node tied to NVIDIA hardware. Open problems are long-term maps in changing scenes, dynamic objects, robustness to bad IMU calibration, and commercially usable learned SLAM.",
+   "entries": [
+    {
+     "name": "ORB-SLAM3",
+     "org": "University of Zaragoza (UZ-SLAMLab)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0 (closed-source commercial version available from the authors)",
+     "released": "2020-07",
+     "status": "maintained",
+     "does": "Feature-based visual, visual-inertial and multi-map SLAM for monocular, stereo and RGB-D cameras (pinhole and fisheye), with loop closing and an Atlas of maps that can be saved and loaded.",
+     "good_at": "The reference open visual-inertial SLAM, runs on a normal CPU, many datasets and tutorials.",
+     "weak_at": "GPL licence, last code push in July 2024, tricky to build against current OpenCV and Eigen, sensitive to wrong camera-IMU calibration.",
+     "people_say": "Issue threads show the common pain points: a RealSense D455 mono-inertial setup failing until the camera-to-IMU transform and IMU noise were set from librealsense values, and users who hit segmentation faults saving or loading the atlas.",
+     "links": {
+      "repo": "https://github.com/UZ-SLAMLab/ORB_SLAM3"
+     },
+     "community_links": [
+      "https://github.com/UZ-SLAMLab/ORB_SLAM3/issues/346",
+      "https://github.com/UZ-SLAMLab/ORB_SLAM3/issues/443"
+     ]
+    },
+    {
+     "name": "ORB-SLAM2",
+     "org": "Raul Mur-Artal and Juan Tardos",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2016-01",
+     "status": "superseded",
+     "does": "Real-time monocular, stereo and RGB-D SLAM with loop detection and relocalisation; the base for many forks and for OpenVSLAM.",
+     "good_at": "Small and easy to read, still used as a teaching baseline.",
+     "weak_at": "No inertial support and no multi-map handling; superseded by ORB-SLAM3.",
+     "people_say": "No thread read for this entry. stella_vslam's README notes that versions earlier than 0.3 of its predecessor should be treated as ORB-SLAM2 derivatives under GPL.",
+     "links": {
+      "repo": "https://github.com/raulmur/ORB_SLAM2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "stella_vslam (OpenVSLAM community fork)",
+     "org": "stella-cv community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause (fork changes); see LICENSE.original and LICENSE.fork",
+     "released": "2021-01",
+     "status": "maintained",
+     "does": "A versatile visual SLAM framework that supports monocular, stereo, RGB-D and equirectangular (360) cameras, with map storage, ROS integration and a socket viewer. Created when the original OpenVSLAM repository was withdrawn.",
+     "good_at": "Permissive licence, supports 360 and fisheye cameras, map save and reload, ROS 2 wrappers.",
+     "weak_at": "Smaller user base and less recent code than ORB-SLAM3; no IMU fusion.",
+     "people_say": "In a GitHub issue a user hit an Illegal instruction crash on the tutorial and the maintainer asked for CMake cache settings and suggested disabling SSE ORB, showing CPU-instruction mismatches are a common build problem.",
+     "links": {
+      "repo": "https://github.com/stella-cv/stella_vslam",
+      "home": "https://stella-cv.readthedocs.io"
+     },
+     "community_links": [
+      "https://github.com/stella-cv/stella_vslam/issues/455"
+     ]
+    },
+    {
+     "name": "RTAB-Map",
+     "org": "IntRoLab, Universite de Sherbrooke",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2014",
+     "status": "active",
+     "does": "Appearance-based graph SLAM for RGB-D, stereo and lidar, with a memory manager that keeps loop closure real-time over long sessions; ships a standalone app, ROS 1 and ROS 2 packages and an iOS app.",
+     "good_at": "Large-scale, long-term mapping, many sensor types, can use SuperPoint, SuperGlue-style learned features optionally, very active maintainer who answers issues.",
+     "weak_at": "Many parameters to tune; outdoor sunlight noise in depth cameras degrades occupancy maps.",
+     "people_say": "In an outdoor-mapping issue a user got false obstacles from a RealSense D415 in sunlight, and the maintainer pointed to camera visual presets and the Grid/ noise filters. In a memory-minimising discussion he advised starting from defaults, disabling unneeded features and lowering point-cloud density if loop closure is not needed.",
+     "links": {
+      "repo": "https://github.com/introlab/rtabmap",
+      "home": "http://introlab.github.io/rtabmap"
+     },
+     "community_links": [
+      "https://github.com/introlab/rtabmap/issues/1484",
+      "https://github.com/introlab/rtabmap/discussions/1513"
+     ]
+    },
+    {
+     "name": "Basalt",
+     "org": "TUM (Usenko and Demmel)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019-04",
+     "status": "maintained",
+     "does": "Visual-inertial odometry and mapping built on non-linear factor recovery, with camera and IMU calibration tools; GitHub is a mirror and development issues go to GitLab.",
+     "good_at": "Efficient, accurate VIO with good calibration tooling and a permissive licence.",
+     "weak_at": "Smaller community, research-style code.",
+     "people_say": "No forum thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/VladyslavUsenko/basalt"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenVINS",
+     "org": "RPNG, University of Delaware",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2019-01",
+     "status": "maintained",
+     "does": "A modular multi-state constraint Kalman filter visual-inertial estimator with online calibration and a research-oriented evaluation toolkit.",
+     "good_at": "Lightweight filter-based VIO, modular and well documented for research.",
+     "weak_at": "GPL; no loop-closing map by default; reported crashes on very small boards such as Jetson Nano.",
+     "people_say": "A GitHub issue shows the estimator node dying on a Jetson Nano developer kit, a reminder that even filter-based VIO needs careful setup on tiny boards.",
+     "links": {
+      "repo": "https://github.com/rpng/open_vins"
+     },
+     "community_links": [
+      "https://github.com/rpng/open_vins/issues/230"
+     ]
+    },
+    {
+     "name": "VINS-Mono and VINS-Fusion",
+     "org": "HKUST Aerial Robotics Group",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2017-05",
+     "status": "stale",
+     "does": "Optimisation-based visual-inertial estimators for monocular and stereo cameras, with loop closure and GPS fusion in VINS-Fusion.",
+     "good_at": "Popular drone-research baselines with ROS packages.",
+     "weak_at": "No code pushes since 2024; ROS 1 era, GPL.",
+     "people_say": "No forum thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/HKUST-Aerial-Robotics/VINS-Fusion"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kimera-VIO",
+     "org": "MIT SPARK Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2019-09",
+     "status": "maintained",
+     "does": "Visual-inertial odometry that also outputs a 3D mesh, with robust pose-graph optimisation (Kimera-RPGO) and semantic extensions.",
+     "good_at": "Produces a mesh and scene-graph friendly output rather than just a sparse map; permissive licence.",
+     "weak_at": "Research code and ROS 1 heritage.",
+     "people_say": "Users mostly report build trouble: Docker builds fail while building opengv, gtsam typedef errors break compiles, and make can stop silently on macOS. Contributors have patched the build to support OpenCV 3 and 4 and fixed the ROS dependency keys, and one user asked when the mono-only mode would ship.",
+     "links": {
+      "repo": "https://github.com/MIT-SPARK/Kimera-VIO"
+     },
+     "community_links": [
+      "https://github.com/MIT-SPARK/Kimera-VIO/issues/15",
+      "https://github.com/MIT-SPARK/Kimera-VIO/issues/115",
+      "https://github.com/MIT-SPARK/Kimera-VIO/issues/35",
+      "https://github.com/MIT-SPARK/Kimera-VIO/pull/100",
+      "https://github.com/MIT-SPARK/Kimera-VIO/pull/32",
+      "https://github.com/MIT-SPARK/Kimera-VIO/issues/81"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DSO and LSD-SLAM (direct methods)",
+     "org": "Jakob Engel; TU Munich",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2014",
+     "status": "stale",
+     "does": "Direct SLAM methods that use image intensities instead of feature descriptors: LSD-SLAM builds semi-dense maps from monocular video and DSO is a sparse direct visual odometry.",
+     "good_at": "Work in low-texture scenes where feature detectors fail, and were influential for later learned systems.",
+     "weak_at": "No code push since 2023 and 2024; need photometric calibration, GPL.",
+     "people_say": "No forum thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/JakobEngel/dso"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pySLAM",
+     "org": "Luigi Freda",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2019-04",
+     "status": "active",
+     "does": "A hybrid Python and C++ visual SLAM framework for experiments: many local features and global descriptors, loop closure, volumetric TSDF reconstruction, depth-prediction models, and feed-forward 3D models (DUSt3R, MASt3R, VGGT, Depth Anything V3).",
+     "good_at": "Fast way to try combinations of classic and learned components in one codebase, actively updated through late 2026.",
+     "weak_at": "A research testbed rather than a production system; inherits GPL and the licences of every model it wraps.",
+     "people_say": "One GitHub issue reports high trajectory error when running the main SLAM script on the KITTI 00 sequence and asks whether that is expected.",
+     "links": {
+      "repo": "https://github.com/luigifreda/pyslam"
+     },
+     "community_links": [
+      "https://github.com/luigifreda/pyslam/issues/158"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NVIDIA cuVSLAM and Isaac ROS Visual SLAM",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA Community License for cuVSLAM (use on NVIDIA platforms); Apache-2.0 for the Isaac ROS wrapper package",
+     "released": "2024-12",
+     "status": "active",
+     "does": "CUDA-accelerated visual and visual-inertial odometry and SLAM for stereo and multi-camera rigs, shipped as a Python wheel for x86 and Jetson Orin or Thor, and as a ROS 2 package; place recognition uses an AnyLoc TensorRT engine.",
+     "good_at": "Low-latency tracking on Jetson modules, ROS 2 integration, GPU-offloaded feature work leaving CPU free.",
+     "weak_at": "Only for NVIDIA hardware and licence terms tie use to NVIDIA platforms; closed core.",
+     "people_say": "Its public pull requests describe a CUDA-accelerated visual SLAM library that gained place recognition on TensorRT, epipolar-guided tracking for multi-camera rigs, and a Tracker class promoted into the C++ API.",
+     "links": {
+      "repo": "https://github.com/nvidia-isaac/cuVSLAM",
+      "home": "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_visual_slam"
+     },
+     "community_links": [
+      "https://github.com/nvidia-isaac/cuVSLAM/pull/206",
+      "https://github.com/nvidia-isaac/cuVSLAM/pull/71",
+      "https://github.com/nvidia-isaac/cuVSLAM/pull/87"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "slam_toolbox",
+     "org": "Steve Macenski",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-2.1",
+     "released": "2018-05",
+     "status": "active",
+     "does": "2D lidar SLAM for ROS 1 and 2 with synchronous and asynchronous mapping, lifelong mapping, serialised pose graphs, localisation mode and map merging; the currently supported ROS 2 SLAM library in Nav2.",
+     "good_at": "The default way to map a floor with a 2D lidar in ROS 2, handles very large maps, permissive-ish licence.",
+     "weak_at": "2D only; localisation can jump on bad setups.",
+     "people_say": "Issue history shows user questions about localisation jumps and flipping maps with RPLidar drivers; in one thread the author acknowledged a refactor bug where the map-to-odom transform was not updated in localisation mode and fixed it.",
+     "links": {
+      "repo": "https://github.com/SteveMacenski/slam_toolbox"
+     },
+     "community_links": [
+      "https://github.com/SteveMacenski/slam_toolbox/issues/112"
+     ]
+    },
+    {
+     "name": "Cartographer",
+     "org": "Google (Cartographer project)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2016-08",
+     "status": "stale",
+     "does": "Real-time 2D and 3D lidar SLAM with submaps and loop closure and optional IMU and odometry fusion.",
+     "good_at": "Still capable and widely deployed in older robots; permissive licence.",
+     "weak_at": "Effectively unmaintained: last push January 2024 and users in 2020 reported the original team had stopped responding.",
+     "people_say": "A 2020 'Project status update' issue asked if Google had dropped it; the slam_toolbox author replied he had heard enough from Google employees that it would probably not be resurrected, and users suggested LeGO-LOAM, hdl_graph_slam and SegMap instead.",
+     "links": {
+      "repo": "https://github.com/cartographer-project/cartographer"
+     },
+     "community_links": [
+      "https://github.com/cartographer-project/cartographer/issues/1675"
+     ]
+    },
+    {
+     "name": "GMapping and Hector SLAM",
+     "org": "OpenSLAM / TU Darmstadt",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "See repos (BSD-style for the ROS wrappers)",
+     "released": "2013",
+     "status": "stale",
+     "does": "Classic 2D laser SLAM: GMapping uses a Rao-Blackwellised particle filter with odometry, Hector SLAM scan-matches without odometry.",
+     "good_at": "Run on tiny computers, beginner-friendly ROS tutorials.",
+     "weak_at": "Superseded by slam_toolbox for new ROS 2 work.",
+     "people_say": "No forum thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/tu-darmstadt-ros-pkg/hector_slam"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LIO-SAM",
+     "org": "Tixiao Shan",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2020-07",
+     "status": "maintained",
+     "does": "Tightly-coupled lidar-inertial odometry and mapping on a factor graph with optional GPS and loop closure.",
+     "good_at": "Robust on spinning lidars with an IMU, well-known ROS stack, permissive licence.",
+     "weak_at": "Needs accurate IMU extrinsics and time sync; ROS 1 heritage with community ROS 2 ports.",
+     "people_say": "Users find the extrinsicRPY description in the README's IMU alignment section confusing, and one issue asks what that rotation physically means. A question about a new lidar-inertial project also asks how it overlaps with LIO-SAM, FAST-LIO2 and KISS-ICP.",
+     "links": {
+      "repo": "https://github.com/TixiaoShan/LIO-SAM"
+     },
+     "community_links": [
+      "https://github.com/TixiaoShan/LIO-SAM/issues/335",
+      "https://news.ycombinator.com/item?id=47969299"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FAST-LIO and FAST-LIO2 (with Point-LIO)",
+     "org": "HKU MARS Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2020-10",
+     "status": "maintained",
+     "does": "Fast lidar-inertial odometry using an iterated Kalman filter and an incremental k-d tree, supporting spinning and solid-state lidars; Point-LIO and FAST-LIVO2 extend it to high-bandwidth and lidar-visual-inertial use.",
+     "good_at": "Very efficient on embedded computers, supports many lidars including Livox, and is the base of many handheld scanners.",
+     "weak_at": "GPL; ROS 2 support came from community ports; drift reported on mismatched lidar-IMU setups.",
+     "people_say": "In the ROS 2 support issue maintainers promised a branch after a community member offered a Humble port, and other issues show users integrating new lidar brands such as Hesai.",
+     "links": {
+      "repo": "https://github.com/hku-mars/FAST_LIO"
+     },
+     "community_links": [
+      "https://github.com/hku-mars/FAST_LIO/issues/234"
+     ]
+    },
+    {
+     "name": "KISS-ICP",
+     "org": "PRBonn, University of Bonn",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022-09",
+     "status": "active",
+     "does": "A lidar odometry pipeline that aims to work on most sensors without parameter tuning, with Python and ROS 2 wrappers.",
+     "good_at": "Genuinely low-config: point it at a lidar dataset and get a trajectory; MIT licence.",
+     "weak_at": "Odometry, not a full loop-closing SLAM system.",
+     "people_say": "No forum thread read for this entry; its README advertises that it works in most cases without tuning any parameter.",
+     "links": {
+      "repo": "https://github.com/PRBonn/kiss-icp"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GLIM",
+     "org": "Kenji Koide (AIST)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021-11",
+     "status": "active",
+     "does": "A point-cloud mapping framework using direct multi-scan registration on factor graphs with optional GPU acceleration, for lidar, IMU and RGB-D inputs.",
+     "good_at": "High consistency of the final map, GPU acceleration, Docker images for ROS 2, tested on Jetson Orin.",
+     "weak_at": "The GPU path needs CUDA; fewer tutorials than LIO-SAM.",
+     "people_say": "The maintainers' proposal says that adding point attributes such as intensity currently requires changes across preprocessing, voxelization, CUDA kernels, serialization and the viewer, and asks for an extensible attribute system.",
+     "links": {
+      "repo": "https://github.com/koide3/glim"
+     },
+     "community_links": [
+      "https://github.com/koide3/glim/issues/290"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DROID-SLAM",
+     "org": "Princeton Vision and Learning Lab",
+     "kind": "neural-model",
+     "params": "small (a few million)",
+     "footprint_gb": 11,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2021-08",
+     "status": "maintained",
+     "does": "A deep visual SLAM system that iteratively refines camera poses and per-pixel depth with a recurrent network and a differentiable bundle adjustment; works with monocular, stereo and RGB-D.",
+     "good_at": "Robust tracking on hard video where feature-based systems lose track; permissive licence.",
+     "weak_at": "Its README says running the demos needs a GPU with at least 11 GB; training needs 24 GB; not suited to weak devices.",
+     "people_say": "The GitHub issues thank the authors for the work, but the reports are mostly setup and usage trouble. Users hit errors running the demos, such as a missing liblietorch.so and an unpacking error at inference. Others struggle to load the released droid.pth weights for training, see no loss convergence after 80,000 training steps, or ask how to visualize saved .npy reconstructions in Open3D. One user also asks whether training really works on monocular data alone, since the training code seems to need depth.",
+     "links": {
+      "repo": "https://github.com/princeton-vl/DROID-SLAM",
+      "paper": "https://arxiv.org/abs/2108.10869"
+     },
+     "community_links": [
+      "https://github.com/princeton-vl/DROID-SLAM/issues/75",
+      "https://github.com/princeton-vl/DROID-SLAM/issues/10",
+      "https://github.com/princeton-vl/DROID-SLAM/issues/52",
+      "https://github.com/princeton-vl/DROID-SLAM/issues/40",
+      "https://github.com/princeton-vl/DROID-SLAM/issues/115",
+      "https://github.com/princeton-vl/DROID-SLAM/issues/36"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "DPVO and DPV-SLAM",
+     "org": "Princeton Vision and Learning Lab",
+     "kind": "neural-model",
+     "params": "small recurrent network",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-08",
+     "status": "maintained",
+     "does": "A lighter deep visual odometry that tracks sparse image patches instead of dense depth, with a SLAM extension adding loop closure.",
+     "good_at": "Far lighter on GPU memory than DROID-SLAM, MIT licence.",
+     "weak_at": "Still GPU-bound; sparse output only.",
+     "people_say": "No forum thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/princeton-vl/DPVO"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MASt3R-SLAM",
+     "org": "Imperial College London Dyson Robotics Lab",
+     "kind": "neural-model",
+     "params": "uses MASt3R (689M)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC BY-NC-SA 4.0 (non-commercial; MASt3R checkpoints have their own notice)",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Real-time dense monocular SLAM that uses MASt3R two-view priors for matching and pointmaps, producing consistent dense reconstructions from plain video without known intrinsics.",
+     "good_at": "Dense maps from a webcam-style video stream, handles unknown cameras.",
+     "weak_at": "Non-commercial; needs a real GPU and the README documents shared-memory multiprocessing problems.",
+     "people_say": "No forum thread read for this entry. The README points users to a GitHub issue about a shared-memory problem and tells them to disable multiprocessing as a workaround.",
+     "links": {
+      "repo": "https://github.com/rmurai0610/MASt3R-SLAM"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VGGT-SLAM 2.0",
+     "org": "MIT SPARK Lab",
+     "kind": "neural-model",
+     "params": "uses VGGT (1.26B)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "BSD-2-Clause repository, but depends on VGGT, SAM 3 and Perception Encoder licences",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Dense RGB SLAM that stitches VGGT submaps together by optimising on the SL(4) manifold; version 2.0 adds real-time code (June 2026) and open-set object features.",
+     "good_at": "Dense maps from images alone, handles uncalibrated cameras, actively updated.",
+     "weak_at": "Dependency licences may bar commercial use; heavy GPU use.",
+     "people_say": "Users who tried it on GitHub call it excellent work, but their reports are mostly about problems. Several hit a \"Matrix determinant must be positive for SL(4) normalization\" error, one on a motion-capture video with people masked out. Others report a segmentation fault on the example office_loop data and drift that fails to close the loop with default settings. One user asks how to recover real physical scale for the camera trajectory.",
+     "links": {
+      "repo": "https://github.com/MIT-SPARK/VGGT-SLAM"
+     },
+     "community_links": [
+      "https://github.com/MIT-SPARK/VGGT-SLAM/issues/5",
+      "https://github.com/MIT-SPARK/VGGT-SLAM/issues/7",
+      "https://github.com/MIT-SPARK/VGGT-SLAM/issues/15",
+      "https://github.com/MIT-SPARK/VGGT-SLAM/issues/9",
+      "https://github.com/MIT-SPARK/VGGT-SLAM/issues/14"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "SLAM3R",
+     "org": "Peking University VCL-3DV",
+     "kind": "neural-model",
+     "params": "about 533M (image-to-pointmap network)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC BY-NC-SA 4.0 (non-commercial)",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Real-time dense reconstruction from an RGB video by regressing 3D pointmaps for short clips and aligning them, without explicit camera poses.",
+     "good_at": "Direct dense reconstruction from video, weights on Hugging Face.",
+     "weak_at": "Non-commercial; not a full SLAM with loop closure.",
+     "people_say": "Users on GitHub report that on a multi-room indoor scene of 525 images, SLAM3R ran in about 5 minutes but gave visibly worse results than MASt3R-SfM, which took over 8 hours. Several people ask how to feed it live camera input or why the demo doesn't show real-time reconstruction, and others hit setup problems such as a missing visualization output directory in the wild demo.",
+     "links": {
+      "hf": "https://huggingface.co/siyan824/slam3r_i2p",
+      "repo": "https://github.com/PKU-VCL-3DV/SLAM3R"
+     },
+     "community_links": [
+      "https://github.com/PKU-VCL-3DV/SLAM3R/issues/3",
+      "https://github.com/PKU-VCL-3DV/SLAM3R/issues/22",
+      "https://github.com/PKU-VCL-3DV/SLAM3R/issues/44",
+      "https://github.com/PKU-VCL-3DV/SLAM3R/issues/34",
+      "https://github.com/PKU-VCL-3DV/SLAM3R/issues/26"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Gaussian-splatting SLAM (MonoGS and SplaTAM)",
+     "org": "Imperial College London; CMU and others",
+     "kind": "neural-model",
+     "params": "scene-specific Gaussians",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "SplaTAM BSD-3-Clause; MonoGS custom non-commercial licence",
+     "released": "2023-11",
+     "status": "stale",
+     "does": "SLAM systems that represent the map as 3D Gaussians and track the camera by differentiable rendering, giving photo-realistic maps alongside poses.",
+     "good_at": "Photo-realistic live maps from RGB-D (and monocular for MonoGS) cameras.",
+     "weak_at": "Both repositories have had no code push since mid-2024, need a capable GPU, and splats are weak as geometry.",
+     "people_say": "On Hacker News a commenter lamented that the only live demo for the monocular-capable system used a RealSense D455 RGB-D camera, raising the bar for people to try it; another noted Gaussians share the weaknesses of point clouds when used as geometry rather than visualisation.",
+     "links": {
+      "repo": "https://github.com/muskie82/MonoGS",
+      "home": "https://rmurai.co.uk/projects/GaussianSplattingSLAM/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41221218"
+     ]
+    },
+    {
+     "name": "GTSAM",
+     "org": "Georgia Tech Borg Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD (simplified)",
+     "released": "2017",
+     "status": "active",
+     "does": "A C++ factor-graph optimisation library with Python bindings, used as the back end of many SLAM systems (LIO-SAM, GLIM, Kimera, iSAM2 incremental smoothing).",
+     "good_at": "Clean probabilistic modelling of robot problems, incremental updates with iSAM2.",
+     "weak_at": "A toolkit, not an end-to-end SLAM app.",
+     "people_say": "Its maintainers describe it as a BSD-licensed C++ library with a MATLAB wrapper, actively maintained with new features as papers are published, and without a full out-of-the-box SLAM pipeline.",
+     "links": {
+      "repo": "https://github.com/borglab/gtsam",
+      "home": "https://gtsam.org"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=7021121"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "g2o",
+     "org": "Rainer Kuemmerle and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD, with some modules LGPL-2.1+ or GPL-3+ (per its README)",
+     "released": "2011",
+     "status": "active",
+     "does": "A general framework for graph-based non-linear least squares, widely used for bundle adjustment and pose graph optimisation (ORB-SLAM uses it).",
+     "good_at": "Fast sparse optimisation with many ready-made vertex and edge types.",
+     "weak_at": "Mixed licences by module; steeper API than modern alternatives.",
+     "people_say": "One user reported that g2o_viewer segfaulted at launch on Ubuntu 14.04.",
+     "links": {
+      "repo": "https://github.com/RainerKuemmerle/g2o"
+     },
+     "community_links": [
+      "https://github.com/RainerKuemmerle/g2o/issues/151"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Ceres Solver",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2012",
+     "status": "active",
+     "does": "A large-scale non-linear least squares solver with automatic differentiation, used inside COLMAP, OpenMVG and many SLAM front and back ends.",
+     "good_at": "Mature, well documented, scales to big bundle adjustments.",
+     "weak_at": "A solver, not a SLAM pipeline; CUDA builds can be confusing (a COLMAP discussion asks why Ceres compiles without CUDA).",
+     "people_say": "A COLMAP discussion titled 'Why does CERES compile without CUDA?' shows users often assume GPU support that depends on build flags.",
+     "links": {
+      "repo": "https://github.com/ceres-solver/ceres-solver",
+      "home": "http://ceres-solver.org"
+     },
+     "community_links": [
+      "https://github.com/colmap/colmap/discussions/4427"
+     ]
+    },
+    {
+     "name": "Open3D",
+     "org": "Intel ISL and community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2016-12",
+     "status": "active",
+     "does": "A 3D data library for point clouds, meshes, ICP registration, RGB-D odometry and TSDF integration, with Python bindings and a visualiser.",
+     "good_at": "Quickly prototyping registration and mapping, great visualisation.",
+     "weak_at": "Not a real-time SLAM stack by itself.",
+     "people_say": "A contributor's pull request added pose-graph optimisation written from scratch with an Euler-angle rotation model, which it said gives simpler Jacobians than g2o's quaternion approach, with both numeric and analytic Jacobians supported.",
+     "links": {
+      "repo": "https://github.com/isl-org/Open3D",
+      "home": "http://www.open3d.org"
+     },
+     "community_links": [
+      "https://github.com/isl-org/Open3D/pull/60"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DLIO (Direct LiDAR-Inertial Odometry)",
+     "org": "UCLA VECTR lab",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Lightweight LiDAR-inertial odometry building continuous-time trajectories for motion correction; ROS1 by default with a community ROS2 branch.",
+     "good_at": "Fast, light, MIT-licensed LiDAR odometry.",
+     "weak_at": "Odometry only; ROS1/Ubuntu 20.04 oriented.",
+     "people_say": "One user reported that with a Livox lidar the output pose stayed at the origin even though the lidar (10 Hz) and IMU (200 Hz) topics looked correct.",
+     "links": {
+      "repo": "https://github.com/vectr-ucla/direct_lidar_inertial_odometry"
+     },
+     "community_links": [
+      "https://github.com/vectr-ucla/direct_lidar_inertial_odometry/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FAST-LIVO2",
+     "org": "HKU MARS lab",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPLv2 (alternative licence on request)",
+     "released": "2025-01",
+     "status": "active",
+     "does": "Fuses LiDAR, IMU and camera for real-time localisation and mapping in degraded scenes; authors also open-sourced a hardware-synced handheld rig and FAST-Calib.",
+     "good_at": "Direct, efficient LiDAR-inertial-visual fusion.",
+     "weak_at": "GPLv2; ROS1 and Ubuntu 18.04-20.04 build notes; needs calibrated multi-sensor hardware.",
+     "people_say": "Users have reproduced it with a Livox Mid-360 and a Hikvision camera, with calibration and camera driver setup named as the main hurdles. Memory growth is a recurring complaint: one user saw 40-45 GB used over an 8-minute mapping run on a 64 GB machine, and another ran out of memory after about ten minutes on 16 GB.",
+     "links": {
+      "repo": "https://github.com/hku-mars/FAST-LIVO2"
+     },
+     "community_links": [
+      "https://github.com/hku-mars/FAST-LIVO2/issues/119",
+      "https://github.com/hku-mars/FAST-LIVO2/issues/280",
+      "https://github.com/hku-mars/FAST-LIVO2/issues/68",
+      "https://github.com/hku-mars/FAST-LIVO2/issues/258"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PIN-SLAM",
+     "org": "PRBonn (University of Bonn)",
+     "kind": "neural-model",
+     "params": "n/a (implicit neural point map)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "LiDAR SLAM on a point-based implicit neural map with loop closure, also usable with RGB-D, and able to reconstruct meshes.",
+     "good_at": "Globally consistent maps and meshes; CPU mode works.",
+     "weak_at": "GPU above 4 GB recommended; CPU mode much slower.",
+     "people_say": "The GitHub issues show people appreciating the work and reproducing KITTI results close to the paper, but also hitting problems. These include z/attitude drift after turns on a custom dataset, crashes on SubT_MRS, a sanity-check failure during setup, and very poor results with the colour KITTI config. Users also ask for a pure-localization mode to localize inside a pre-built map.",
+     "links": {
+      "repo": "https://github.com/PRBonn/PIN_SLAM"
+     },
+     "community_links": [
+      "https://github.com/PRBonn/PIN_SLAM/issues/3",
+      "https://github.com/PRBonn/PIN_SLAM/issues/49",
+      "https://github.com/PRBonn/PIN_SLAM/issues/31",
+      "https://github.com/PRBonn/PIN_SLAM/issues/52",
+      "https://github.com/PRBonn/PIN_SLAM/issues/16"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "AirSLAM",
+     "org": "SAIR Lab (CMU)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "phone"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2024-08",
+     "status": "maintained",
+     "does": "Visual or visual-inertial SLAM that uses a CNN for keypoints and structural lines, built to survive lighting change, with TensorRT acceleration and a relocalisation pipeline.",
+     "good_at": "Robust to short- and long-term illumination change; reported real-time on PC and embedded.",
+     "weak_at": "GPL-3.0; Jetson deployment is involved because of ROS and custom operators; needs CUDA 12.1 and TensorRT.",
+     "people_say": "No forum thread read. Page notes a Jetson port needs a third-party guide.",
+     "links": {
+      "repo": "https://github.com/sair-lab/AirSLAM"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OKVIS2",
+     "org": "Smart Robotics Lab (Imperial/TUM)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Keyframe visual-inertial SLAM with loop closure, runnable on EuRoC data, RealSense cameras or ROS2 bags, with optional CNN sky masking.",
+     "good_at": "Scalable VI SLAM with permissive licence.",
+     "weak_at": "Self-described bleeding-edge research software; needs careful calibration and time sync.",
+     "people_say": "Users report that it succeeded on EuRoC and HILTI 2022 data, but several hit problems on their own setups: a segfault in visual-only mode with a ZED 2 under WSL2, a segfault on macOS with a RealSense D435i, and a ROS 2 bag run that stalled at 3-4% with IMU enabled.",
+     "links": {
+      "repo": "https://github.com/smartroboticslab/okvis2"
+     },
+     "community_links": [
+      "https://github.com/ethz-mrl/okvis2/issues/5",
+      "https://github.com/ethz-mrl/okvis2/issues/21",
+      "https://github.com/ethz-mrl/okvis2/issues/18"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Kalibr",
+     "org": "ETH Zurich ASL",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-style with advertising clause",
+     "released": "2014",
+     "status": "stale",
+     "does": "Calibration toolbox for multi-camera, camera-IMU, multi-IMU and rolling-shutter parameters, used to feed SLAM systems such as Basalt and OpenVINS.",
+     "good_at": "Spatial and temporal camera-IMU calibration.",
+     "weak_at": "ROS1 only; last news entry on the page is November 2022.",
+     "people_say": "No forum thread read. Page shows 119 open issues.",
+     "links": {
+      "repo": "https://github.com/ethz-asl/kalibr"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PCL (Point Cloud Library)",
+     "org": "Open Perception community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD",
+     "released": "2010",
+     "status": "active",
+     "does": "C++ library for point cloud filtering, registration, segmentation and surface reconstruction.",
+     "good_at": "Long-standing non-neural point cloud toolbox, commercial use allowed.",
+     "weak_at": "Large API; C++ build effort.",
+     "people_say": "No forum thread read.",
+     "links": {
+      "repo": "https://github.com/PointCloudLibrary/pcl"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/introlab/rtabmap",
+    "github.com/SteveMacenski/slam_toolbox and Nav2",
+    "github.com/hku-mars and github.com/koide3",
+    "github.com/princeton-vl",
+    "github.com/MIT-SPARK",
+    "ROS Discourse (discourse.ros.org)",
+    "r/robotics",
+    "r/ROS",
+    "OpenCV 5 ptcloud module (TSDF and visual odometry)"
+   ],
+   "gap": "No permissively licensed learned dense SLAM runs in real time inside 16 GB; most learned SLAM weights are non-commercial, and there is no actively maintained successor to ORB-SLAM3 under a permissive licence."
+  },
+  {
+   "name": "Motion and background-subtraction detection",
+   "does": "Spots what has changed between video frames, either by comparing each frame to a learned model of the static background or by measuring pixel and optical-flow differences.",
+   "uses": [
+    "security-camera motion triggers",
+    "people and vehicle counting",
+    "wildlife and trail cameras",
+    "first-stage filter before running object detection",
+    "traffic monitoring",
+    "measuring how things move (optical flow)"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The standard recipe is still classical: running averages, frame differencing, and Gaussian-mixture background models (OpenCV MOG2 and KNN, with MOG, GMG, CNT, GSOC and LSBP in opencv_contrib) feeding NVR software such as Frigate, Viseron, Motion and ZoneMinder. Frigate's docs frame motion as a cheap first pass that decides whether anything is worth sending to object detection, tuned by threshold, minimum contour area and a lightning-recalibration setting. BGSLibrary packages 43 algorithms, though only 26 compile against OpenCV 4 and later, and some well-known methods such as ViBe are covered by patents. Deep versions (per-scene trained foreground segmenters) exist but are scene-specific and little used in practice. Optical flow has moved to small neural nets (RAFT family, SEA-RAFT, MEMFOF, NeuFlow v2) that fit comfortably in 16 GB, while classical Lucas-Kanade and Farneback remain the CPU default.",
+   "entries": [
+    {
+     "name": "OpenCV MOG2 and KNN background subtractors",
+     "org": "OpenCV (Zivkovic's adaptive Gaussian mixture; K-nearest-neighbours)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (in OpenCV video module)",
+     "released": "2006",
+     "status": "active",
+     "does": "Per-pixel adaptive background models that mark pixels as foreground when they differ from recent history; MOG2 can also flag shadows, both have tunable history length and variance threshold.",
+     "good_at": "The default, one-line background subtraction for fixed cameras with stable lighting; very low CPU cost.",
+     "weak_at": "Fooled by lighting changes, moving trees, water and camera shake; shadow labelling is imperfect. GitHub issues show quirks such as the model still updating with a learning rate of zero.",
+     "people_say": "A GitHub issue notes the background model can still be updated even with learning rate 0, and another requests an optional foreground input mask so known motion areas can be excluded, both typical tuning pain points.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     },
+     "community_links": [
+      "https://github.com/opencv/opencv/issues/10077",
+      "https://github.com/opencv/opencv/issues/26476"
+     ]
+    },
+    {
+     "name": "OpenCV bgsegm (MOG, GMG, CNT, GSOC, LSBP)",
+     "org": "OpenCV contrib contributors",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (opencv_contrib)",
+     "released": "2012",
+     "status": "maintained",
+     "does": "Extra background-subtraction classes: MOG (original Gaussian mixture), GMG (Bayesian estimation), CNT (counting-based, designed to be fast on low-end hardware), GSOC (a Summer of Code design) and LSBP (local SVD binary pattern descriptors).",
+     "good_at": "Alternatives to try when MOG2 fails; CNT is explicitly tuned for weak hardware.",
+     "weak_at": "Contrib-only, sparse documentation, results vary by scene.",
+     "people_say": "No forum thread read for this entry; the header file itself describes CNT as fast on low-end hardware and GSOC as a non-paper algorithm that performs well on a public change-detection dataset.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv_contrib"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Frame differencing and running-average background",
+     "org": "Textbook methods",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu",
+      "browser"
+     ],
+     "licence": "Free (public methods)",
+     "released": "unknown",
+     "status": "mature",
+     "does": "Compare the current frame to the previous one or to an exponentially averaged background, threshold the difference and group changed pixels into boxes; the basis of most DIY and NVR motion detectors.",
+     "good_at": "Near-zero cost, works on microcontrollers and in browsers, easy to explain and tune.",
+     "weak_at": "Brightness changes, rain, insects, IR switching and wind all trigger it; no object understanding.",
+     "people_say": "A Hacker News reader of a Raspberry Pi multi-camera motion post noted most people expect to just install the motion daemon rather than hand-roll Python, and another said power draw, not code, was the surprising problem with several USB cameras.",
+     "links": {
+      "home": "https://docs.frigate.video/configuration/motion_detection"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=10924817"
+     ]
+    },
+    {
+     "name": "BGSLibrary",
+     "org": "Andrews Sobral",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2012",
+     "status": "maintained",
+     "does": "A C++ framework (with Python, Java and MATLAB wrappers and a GUI) bundling 43 background-subtraction algorithms behind one interface; 26 of them work with OpenCV 4 and later.",
+     "good_at": "The easiest way to compare many background subtractors on your own footage, MIT licence.",
+     "weak_at": "Several algorithms dropped out for OpenCV 4; algorithm authors may hold patents (ViBe) so check before commercial use.",
+     "people_say": "Users mostly report build and binding trouble: the Python wrapper crashed on import on macOS, memory kept growing when switching video sources, and CMake failed on NumPy include detection. One user also noted that over 20 of its algorithms, including DPAdaptiveMedian, MultiLayer and KDE, only build under OpenCV 2.x and 3.x.",
+     "links": {
+      "repo": "https://github.com/andrewssobral/bgslibrary"
+     },
+     "community_links": [
+      "https://github.com/andrewssobral/bgslibrary/issues/181",
+      "https://github.com/andrewssobral/bgslibrary/issues/104",
+      "https://github.com/andrewssobral/bgslibrary/issues/72",
+      "https://github.com/andrewssobral/bgslibrary/issues/223"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ViBe",
+     "org": "University of Liege (Barnich and Van Droogenbroeck)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Patented (EP2015252, US 8009918 B2, JP 4699564 B2); source offered for download, terms not stated on the authors' page",
+     "released": "2009",
+     "status": "maintained",
+     "does": "A random-sample background model: each pixel keeps a small set of past values and new pixels are compared to it, with random replacement and neighbour propagation; included in BGSLibrary.",
+     "good_at": "Fast, memory-light and simple, with good behaviour on many fixed-camera scenes.",
+     "weak_at": "Patent and unclear licence for commercial use.",
+     "people_say": "No forum thread read. The authors' page states ViBe is covered by several patents and is used in a digital camera and other applications.",
+     "links": {
+      "home": "https://www.telecom.uliege.be/research/vibe/"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SuBSENSE, PAWCS and LOBSTER",
+     "org": "Pierre-Luc St-Charles et al. (Universite Laval)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Free in BGSLibrary (MIT); original code under the authors' terms",
+     "released": "2014",
+     "status": "stale",
+     "does": "Pixel-level change detectors that combine colour and local binary similarity patterns with self-adjusting thresholds; strong pre-deep-learning references for tough scenes.",
+     "good_at": "Handle illumination change and camouflage better than basic mixture models, available in BGSLibrary for OpenCV 4.",
+     "weak_at": "Heavier on CPU than MOG2 and no longer developed.",
+     "people_say": "No forum thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/andrewssobral/bgslibrary"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Motion (the motion daemon)",
+     "org": "Motion-Project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2014",
+     "status": "maintained",
+     "does": "A long-running Linux daemon that watches camera streams, detects motion by pixel difference with thresholds and smart masks, and records images, video and events.",
+     "good_at": "Runs on a Raspberry Pi, supports many USB and network cameras, scriptable events, the engine under motionEye.",
+     "weak_at": "Config tuning is fiddly and users often fight false triggers; release cadence is slow (4.7.1 in September 2025).",
+     "people_say": "A GitHub issue shows a user setting minimum_motion_frames to 30 yet still seeing every small change recorded, and maintainers asking for the full config, reflecting how hard the threshold parameters are to reason about.",
+     "links": {
+      "repo": "https://github.com/Motion-Project/motion",
+      "home": "https://motion-project.github.io/"
+     },
+     "community_links": [
+      "https://github.com/Motion-Project/motion/issues/293"
+     ]
+    },
+    {
+     "name": "motionEye",
+     "org": "motionEye community (originally Calin Crisan)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2015",
+     "status": "maintained",
+     "does": "A web front end for the Motion daemon that adds camera setup, live view, recordings and notifications.",
+     "good_at": "Easiest browser-based setup for Pi cameras and IP cameras, low resource use.",
+     "weak_at": "Development stalled and was restarted by a community organisation in 2022; newer Pi camera stacks needed fixes.",
+     "people_say": "A long GitHub issue from March 2022 lays out the plan to continue after the original maintainer stepped away, starting with Python 3 support and then Docker and OS images.",
+     "links": {
+      "repo": "https://github.com/motioneye-project/motioneye"
+     },
+     "community_links": [
+      "https://github.com/motioneye-project/motioneye/issues/2307"
+     ]
+    },
+    {
+     "name": "Frigate",
+     "org": "Blake Blackshear and community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2019-01",
+     "status": "active",
+     "does": "A self-hosted NVR whose motion detection is a first-pass filter: changed regions (threshold, minimum contour area, lightning recalibration, motion masks) are cropped and sent to an object detector on a Coral, GPU or CPU.",
+     "good_at": "Tight Home Assistant integration, hardware-accelerated detection options, very active (0.18.3 on 2026-11-19), good motion-tuning UI.",
+     "weak_at": "Overly sensitive motion raises CPU load and false positives; docs warn masks are for non-target motion, not for hiding objects.",
+     "people_say": "In a November 2026 discussion a user ran a second 640 model beside a Coral and found frequent disagreements; maintainers answered that a second model makes it harder to know what to trust and that tracking low-scoring objects for review is planned.",
+     "links": {
+      "repo": "https://github.com/blakeblackshear/frigate",
+      "home": "https://docs.frigate.video/configuration/motion_detection"
+     },
+     "community_links": [
+      "https://github.com/blakeblackshear/frigate/discussions/24941"
+     ]
+    },
+    {
+     "name": "Viseron",
+     "org": "Viseron contributors (roflcoopter)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2020-08",
+     "status": "active",
+     "does": "A self-hosted, local-only NVR with motion detection, object detection, face and plate recognition and manual recordings, configurable per camera.",
+     "good_at": "Lightweight local pipeline with pluggable detectors including EdgeTPU, and an actively changing UI.",
+     "weak_at": "Smaller community than Frigate; users report high CPU and database load in some setups.",
+     "people_say": "A 2026 discussion titled 'High CPU' shows users watching resource use, and long-running issues cover Jetson Nano and EdgeTPU support.",
+     "links": {
+      "repo": "https://github.com/roflcoopter/viseron"
+     },
+     "community_links": [
+      "https://github.com/roflcoopter/viseron/discussions/1380"
+     ]
+    },
+    {
+     "name": "ZoneMinder",
+     "org": "ZoneMinder community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2013",
+     "status": "active",
+     "does": "The veteran open-source CCTV system for Linux with zone-based motion detection, event recording and ONVIF integration.",
+     "good_at": "Many cameras, fine-grained detection zones, long track record.",
+     "weak_at": "Zone types are confusing and the stack is older; modern object detection is bolted on through add-ons.",
+     "people_say": "A long-standing issue says the Preclusive and Inclusive zone types need to be reworked, showing the zone logic is a known source of confusion.",
+     "links": {
+      "repo": "https://github.com/ZoneMinder/zoneminder"
+     },
+     "community_links": [
+      "https://github.com/ZoneMinder/zoneminder/issues/2363"
+     ]
+    },
+    {
+     "name": "Lucas-Kanade and Farneback optical flow (OpenCV)",
+     "org": "OpenCV (Lucas and Kanade; Farneback)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "Apache-2.0 (OpenCV)",
+     "released": "1981",
+     "status": "mature",
+     "does": "Sparse (pyramidal Lucas-Kanade tracking of corners) and dense (Farneback polynomial expansion) estimates of how pixels move between two frames.",
+     "good_at": "CPU-only motion vectors for tracking, stabilisation and speed estimation.",
+     "weak_at": "Breaks under large motion, occlusion and textureless areas where learned flow does better.",
+     "people_say": "No forum thread read for this entry. One commenter on the OpenCV 5 thread asked whether it can detect the speed of a car from video, a typical use motion vectors get pulled into.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48421858"
+     ]
+    },
+    {
+     "name": "RAFT and SEA-RAFT",
+     "org": "Princeton Vision and Learning Lab",
+     "kind": "neural-model",
+     "params": "about 5M (RAFT); similar order for SEA-RAFT",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2020-03",
+     "status": "maintained",
+     "does": "Recurrent all-pairs optical-flow networks; SEA-RAFT (ECCV 2024 oral) is a simpler, more efficient redesign.",
+     "good_at": "Dense, accurate flow on hard motion; widely used as a flow backbone and exported to ONNX for OpenCV and mobile.",
+     "weak_at": "Full-HD frames need a GPU; flow is not itself object detection.",
+     "people_say": "The SEA-RAFT GitHub issues show people praising it as excellent work and trying to build on it: one team is porting it to Apple's MLX for on-device inference on Apple Silicon, and others ask about ONNX export, training infrastructure, and augmentation options. Complaints are mostly practical, such as the custom inference script failing on Windows and unclear licensing for the separately hosted checkpoints.",
+     "links": {
+      "repo": "https://github.com/princeton-vl/SEA-RAFT"
+     },
+     "community_links": [
+      "https://github.com/princeton-vl/SEA-RAFT/issues/31",
+      "https://github.com/princeton-vl/SEA-RAFT/issues/6",
+      "https://github.com/princeton-vl/SEA-RAFT/issues/8",
+      "https://github.com/princeton-vl/SEA-RAFT/issues/26",
+      "https://github.com/princeton-vl/SEA-RAFT/issues/17"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "MEMFOF",
+     "org": "MSU Video Group",
+     "kind": "neural-model",
+     "params": "75.8M",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2025-06",
+     "status": "active",
+     "does": "A memory-efficient optical-flow network designed for Full HD video, with checkpoints trained for real-world footage.",
+     "good_at": "Keeps VRAM low for high-resolution flow, permissive licence, one of the most downloaded flow models on the Hub.",
+     "weak_at": "Needs a GPU; newer and less battle-tested.",
+     "people_say": "No forum thread read for this entry.",
+     "links": {
+      "hf": "https://huggingface.co/egorchistov/optical-flow-MEMFOF-Tartan-T-TSKH",
+      "paper": "https://arxiv.org/abs/2506.23151"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "NeuFlow v2",
+     "org": "Neufield Robotics",
+     "kind": "neural-model",
+     "params": "small (edge-oriented)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "A compact optical-flow network aimed at edge devices and embedded GPUs.",
+     "good_at": "Small and permissively licensed, built for limited hardware.",
+     "weak_at": "No code push since September 2024; fewer pretrained options.",
+     "people_say": "No forum thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/neufieldrobotics/NeuFlow_v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FgSegNet_v2 (neural background subtraction)",
+     "org": "Long Ang Lim and Hacer Yalim Keles",
+     "kind": "neural-model",
+     "params": "small CNN",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "See repository licence file",
+     "released": "2018",
+     "status": "stale",
+     "does": "A multi-scale CNN that segments moving foreground in fixed-camera videos from a few labelled frames per scene.",
+     "good_at": "Higher quality than mixture models on its research benchmark videos when trained per scene.",
+     "weak_at": "Needs labelled frames per camera, no code since 2020, not generalisable, so rarely used outside research.",
+     "people_say": "No forum thread read for this entry; practitioner tools in this area (Frigate, Viseron) rely on classical motion plus object detection instead.",
+     "links": {
+      "repo": "https://github.com/lim-anggun/FgSegNet_v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CoTracker3",
+     "org": "Meta FAIR / Oxford VGG",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC (mostly; some parts MIT/Apache-2.0)",
+     "released": "2024-10",
+     "status": "active",
+     "does": "Transformer that tracks any pixel or a grid of points through a video, in offline or sliding-window online mode.",
+     "good_at": "Long-range point tracking through occlusion.",
+     "weak_at": "Non-commercial licence; GPU strongly recommended; VRAM not stated.",
+     "people_say": "No forum thread read. Online mode is described as more memory-efficient for long clips.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/co-tracker"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kerberos Agent (kerberos.io)",
+     "org": "Kerberos.io",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "active",
+     "does": "Lightweight camera recorder with pixel-change motion detection, polygon regions, pre/post recording and webhooks; runs on Raspberry Pi to Kubernetes.",
+     "good_at": "Very low resource use on ARM; commercial use allowed since v3.",
+     "weak_at": "Simple pixel-threshold motion, no object classes on its own.",
+     "people_say": "One user found it quick to get the Docker image running, but could not connect to Kerberos Hub from Docker Compose and got the error 'Something went wrong while verifying Kerberos Hub' after buying a plan.",
+     "links": {
+      "repo": "https://github.com/kerberos-io/agent"
+     },
+     "community_links": [
+      "https://github.com/kerberos-io/agent/issues/101"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Moonfire NVR",
+     "org": "Scott Lamb",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0-or-later",
+     "released": "2016",
+     "status": "maintained",
+     "does": "Network video recorder that stores H.264 RTSP streams without re-encoding; no motion detection yet.",
+     "good_at": "Very low CPU: six 1080p30 streams on a Raspberry Pi 2.",
+     "weak_at": "No motion or object detection; basic web UI.",
+     "people_say": "Described as an NVR that, like Frigate, records directly from each camera's RTSP stream, in contrast to Ubiquiti's approach.",
+     "links": {
+      "repo": "https://github.com/scottlamb/moonfire-nvr"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47311830"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/blakeblackshear/frigate discussions",
+    "github.com/roflcoopter/viseron",
+    "github.com/andrewssobral/bgslibrary",
+    "github.com/opencv/opencv_contrib",
+    "r/homeassistant",
+    "r/selfhosted",
+    "r/computervision",
+    "Home Assistant community forum"
+   ],
+   "gap": "No open, general neural background subtractor works across cameras without per-scene training; and no open tool ties classical motion, optical flow and small detectors into one tuned, explainable event pipeline outside NVR projects."
+  },
+  {
+   "name": "Audio fingerprinting",
+   "does": "Turns audio into compact fingerprints so a short or degraded clip can be matched against a database of known recordings.",
+   "uses": [
+    "identifying songs from a short clip",
+    "finding duplicate files in a music library",
+    "tagging music with MusicBrainz and AcoustID",
+    "monitoring broadcast streams",
+    "finding repeated intros in TV episodes"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Two classical families dominate: landmark or constellation methods in the style of Shazam (Dejavu, Olaf, Panako, audfprint, SoundFingerprinting) that survive noise and clipping, and Chromaprint, a compact chroma-based fingerprint built for near-identical files and used by AcoustID, MusicBrainz Picard, beets and Jellyfin's intro detection. Neural fingerprints (Neural Audio Fingerprint, the 2025 NMFP work) add robustness to heavy distortion and use FAISS search, but are research code. Shazam-style patents are a recurring caution in READMEs and forum threads. Everything useful runs far inside 16 GB; storage and index design matter more than compute. The big missing piece is an open, large reference database: AcoustID covers released music but live-audio identification of arbitrary tracks remains a cloud service.",
+   "entries": [
+    {
+     "name": "Chromaprint and AcoustID (fpcalc)",
+     "org": "Lukas Lalinsky / AcoustID",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT for its own code, but it includes FFmpeg LGPL-2.1 parts; building with FFTW3 makes the binary GPL",
+     "released": "2010",
+     "status": "maintained",
+     "does": "Generates compact chroma-based fingerprints of audio, designed for full-file identification, duplicate detection and long stream monitoring; the fpcalc tool feeds the AcoustID lookup service used by MusicBrainz Picard and beets, and an FFmpeg muxer wraps it.",
+     "good_at": "Tiny fingerprints, very fast search, the ecosystem standard for tagging and de-duplicating music; also the engine behind Jellyfin Intro Skipper's repeated-audio detection.",
+     "weak_at": "The README says it is not a general-purpose fingerprinting solution and trades robustness for speed; it cannot match cover versions or low-quality microphone recordings.",
+     "people_say": "The author answered in GitHub issues that it can only detect nearly-identical recordings and that fingerprints are not detailed enough to match music captured by low-quality microphones, and a user building an anti-piracy tool explained why codec and bitrate differences defeat byte hashing but not Chromaprint. A Hacker News reader joked the name sounds like image fingerprinting.",
+     "links": {
+      "repo": "https://github.com/acoustid/chromaprint",
+      "home": "https://acoustid.org/"
+     },
+     "community_links": [
+      "https://github.com/acoustid/chromaprint/issues/68",
+      "https://github.com/acoustid/chromaprint/issues/47",
+      "https://news.ycombinator.com/item?id=20045695"
+     ]
+    },
+    {
+     "name": "Olaf (Overly Lightweight Acoustic Fingerprinting)",
+     "org": "Joren Six (IPEM, Ghent University)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "browser",
+      "phone"
+     ],
+     "licence": "AGPL-3.0; README warns of patents US7627477 and US6990453 and others",
+     "released": "2020-08",
+     "status": "active",
+     "does": "A portable C library and CLI for landmark-style audio search that runs on embedded boards (ESP32), regular computers and in the browser via WebAssembly, storing fingerprints in LMDB.",
+     "good_at": "Runs where nothing else does (microcontrollers, browser), fast, indexed a 100,000-track music archive on one machine, actively developed through 2026.",
+     "weak_at": "Single writer process (LMDB), external decoding with ffmpeg, AGPL and patent warnings; short noisy queries need a big fingerprint set.",
+     "people_say": "A user trying a huge movie collection asked how to tune it, and the author explained how configuration changes with query length and noise and said he had only tested around 800 GB of music, not larger or non-music sets; a later reply points to improved parameter documentation.",
+     "links": {
+      "repo": "https://github.com/JorenSix/Olaf"
+     },
+     "community_links": [
+      "https://github.com/JorenSix/Olaf/issues/48"
+     ]
+    },
+    {
+     "name": "Panako",
+     "org": "Joren Six",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2014",
+     "status": "maintained",
+     "does": "A research-oriented Java acoustic fingerprinting system that stays reliable under tempo change, time-stretching and pitch shifting; its repo also bundles an Olaf implementation.",
+     "good_at": "Robust to speed and pitch changes where plain constellation methods fail, with a published JOSS paper.",
+     "weak_at": "Java and AGPL, heavier and slower than Olaf, patent caveats.",
+     "people_say": "Described as the only fully open-source implementation of the Shazam algorithm the author knew of, and as a framework for comparing fingerprinting techniques. One user running it in Docker hit a missing fingerprint database file, and another asked for matches ranked by similarity instead of exact lookup.",
+     "links": {
+      "repo": "https://github.com/JorenSix/Panako"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=12617791",
+      "https://github.com/JorenSix/Panako/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Dejavu",
+     "org": "Will Drevo",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2013",
+     "status": "stale",
+     "does": "A Python implementation of Shazam-style landmark fingerprinting using spectrogram peaks hashed into a MySQL or Postgres database.",
+     "good_at": "The most readable open example of the technique, MIT licence, good for learning and small private catalogues.",
+     "weak_at": "No code push since April 2024; decodes whole files in memory so long recordings eat RAM; patent worries; slows as the database grows.",
+     "people_say": "On the 2014 Hacker News thread one commenter who built a TV-recognition prototype warned of a patent minefield and that the approach got confused as the database grew; GitHub issues from 2014 report memory blow-ups on a 2-hour mp3 and slow queries past 500 songs.",
+     "links": {
+      "repo": "https://github.com/worldveil/dejavu"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=8303713",
+      "https://github.com/worldveil/dejavu/issues/18"
+     ]
+    },
+    {
+     "name": "audfprint",
+     "org": "Dan Ellis (Columbia / Google)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2014",
+     "status": "stale",
+     "does": "A Python landmark-based fingerprinter and matcher from an academic signal-processing lab, a common baseline in papers.",
+     "good_at": "Clear reference for landmark matching, used by other projects as a base.",
+     "weak_at": "No code push since 2019.",
+     "people_say": "No forum thread read; it appears in Panako's list of related open systems.",
+     "links": {
+      "repo": "https://github.com/dpwe/audfprint"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SoundFingerprinting (.NET)",
+     "org": "Sergiu Ciumac (AddictedCS)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2011",
+     "status": "active",
+     "does": "An audio (and video) fingerprinting library in C# with in-memory storage by default and an Emy server option for persistent storage, using FFmpeg for decoding.",
+     "good_at": "The mature option for .NET and Windows stacks, still updated in 2026, MIT licence.",
+     "weak_at": "Persistent storage pushes you to the Emy companion; .NET only.",
+     "people_say": "No forum thread read for this entry; the author's blog on how audio fingerprinting works drew a large Hacker News discussion with readers calling it an excellent introduction.",
+     "links": {
+      "repo": "https://github.com/AddictedCS/soundfingerprinting"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=29749817"
+     ]
+    },
+    {
+     "name": "seek-tune (Go Shazam-style)",
+     "org": "cgzirim",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "A Go implementation of Shazam's recognition algorithm with a database, client and Spotify-link song import.",
+     "good_at": "A compact, hackable modern reference for building your own recogniser.",
+     "weak_at": "Needs MongoDB; no push since late 2025; patents apply to the algorithm.",
+     "people_say": "On the Hacker News launch thread a commenter noted the Shazam algorithm is covered by an Apple patent, another asked why a Spotify link is needed when the point is identifying unknown songs, and a reviewer said it was nice code but not ready to post because setup instructions were incomplete and MongoDB was required.",
+     "links": {
+      "repo": "https://github.com/cgzirim/seek-tune"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41127726"
+     ]
+    },
+    {
+     "name": "audiofp (Rust)",
+     "org": "themankindproject",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-04",
+     "status": "active",
+     "does": "A Rust crate with Wang landmarks, Panako triplets and Haitsma-Kalker fingerprints, streaming extraction, in-memory matching and watermark detection.",
+     "good_at": "One crate with three classical algorithms and streaming support.",
+     "weak_at": "Very new, few users, no independent evaluation.",
+     "people_say": "The maintainer's issue tracker describes an in-memory matching layer for Wang, Haitsma-Kalker and Panako fingerprints, with planned work on scaling beyond memory, mutable catalog indexes and zero-allocation streaming. One reported limitation is that the crate cannot be fully no_std because its realfft dependency pulls in std.",
+     "links": {
+      "repo": "https://github.com/themankindproject/audiofp"
+     },
+     "community_links": [
+      "https://github.com/themankindproject/audiofp/issues/99",
+      "https://github.com/themankindproject/audiofp/issues/152"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "audiomatch",
+     "org": "Aleksei Maslakov (unmade)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "stale",
+     "does": "Compares two Chromaprint fingerprints and decides whether the audio is similar, to find duplicates or related recordings.",
+     "good_at": "Small helper to find similar files from existing Chromaprint output.",
+     "weak_at": "No code since 2024; inherits Chromaprint's limits.",
+     "people_say": "In a Chromaprint issue its author explained it was written to find similar voice memos of the same song, and the Chromaprint author reminded that the library only detects near-identical recordings.",
+     "links": {
+      "repo": "https://github.com/unmade/audiomatch"
+     },
+     "community_links": [
+      "https://github.com/acoustid/chromaprint/issues/68"
+     ]
+    },
+    {
+     "name": "Echoprint",
+     "org": "The Echo Nest / Spotify",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 for the server; codegen has its own terms",
+     "released": "2011",
+     "status": "superseded",
+     "does": "An open fingerprinting system with a code generator and a server, once the main open alternative to Shazam.",
+     "good_at": "Historical reference with a complete client-server design.",
+     "weak_at": "Both repositories archived in 2022.",
+     "people_say": "No thread read; the Panako documentation still lists it among related systems.",
+     "links": {
+      "repo": "https://github.com/spotify/echoprint-server"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Neural Audio Fingerprint (NAFP)",
+     "org": "Sungkyun Chang et al. (mimbres)",
+     "kind": "neural-model",
+     "params": "small CNN encoder",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021-02",
+     "status": "maintained",
+     "does": "A contrastive-learning fingerprinter (ICASSP 2021) that maps short audio segments to embeddings compared by nearest-neighbour search.",
+     "good_at": "More tolerant of noise, reverb and mic distortion than hand-crafted landmark hashes.",
+     "weak_at": "Research TensorFlow code; needs training or pretrained weights and a vector index.",
+     "people_say": "The GitHub issues show people find the Dataset-mini easy to train on (even on Colab) but struggle to reproduce the paper's full-dataset results, so they ask for a pretrained model. Several users report NaN training loss with the default setup, including on an RTX A5000 with an old CUDA stack. One user found fingerprint generation from a custom source very slow (about 1629 seconds for 2 queries), and another asks about how the paper's 500 test queries were selected and evaluated.",
+     "links": {
+      "repo": "https://github.com/mimbres/neural-audio-fp"
+     },
+     "community_links": [
+      "https://github.com/mimbres/neural-audio-fp/issues/10",
+      "https://github.com/mimbres/neural-audio-fp/issues/26",
+      "https://github.com/mimbres/neural-audio-fp/issues/33",
+      "https://github.com/mimbres/neural-audio-fp/issues/23",
+      "https://github.com/mimbres/neural-audio-fp/issues/24"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "NMFP (neural music fingerprinting)",
+     "org": "Pompeu Fabra University (raraz15)",
+     "kind": "neural-model",
+     "params": "small CNN encoder",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "An ISMIR 2025 upgrade of NAFP trained for robustness to audio degradation, with FAISS database management tools, Docker images with GPU support and pretrained models on Zenodo.",
+     "good_at": "Resumable FAISS extraction and fast database updates; trains in under a day on a 24 GB GPU and an independent evaluation found it among the most scalable systems tested.",
+     "weak_at": "GPL; only 8 kHz audio for training and evaluation; TensorFlow multiprocessing can hang after extraction.",
+     "people_say": "No forum thread read. The README quotes a 2026 independent evaluation and an ISMIR 2026 paper that treat it as a strong track-identification baseline, and lists the hanging-process caveat openly.",
+     "links": {
+      "repo": "https://github.com/raraz15/neural-music-fp",
+      "paper": "https://arxiv.org/abs/2506.22661"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/acoustid and community.metabrainz.org",
+    "github.com/JorenSix (Olaf, Panako)",
+    "github.com/raraz15/neural-music-fp and chymaera96",
+    "ISMIR proceedings",
+    "r/musicbrainz",
+    "r/DataHoarder",
+    "r/selfhosted"
+   ],
+   "gap": "There is no open, locally runnable equivalent of Shazam's database: open tools match against a catalogue you build yourself, and AcoustID covers file tagging rather than microphone recognition. No permissively licensed, well-supported neural fingerprinter with a ready index exists."
+  },
+  {
+   "name": "Media segment markers (intros, credits, ads)",
+   "does": "Finds the timestamps where a TV episode or movie has an intro, recap, credits, preview or ad break, so players can offer a skip button or cut them out.",
+   "uses": [
+    "skip-intro and skip-credits buttons in Jellyfin and Plex",
+    "removing commercials from DVR recordings",
+    "auto-skipping sponsor segments in online video",
+    "adding chapter marks to recordings",
+    "splitting video into shots or scenes"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Jellyfin now has a native MediaSegments API, and the Intro Skipper plugin (Jellyfin 12.x) publishes detected intros, credits, recaps, previews and commercials into it using Chromaprint audio matching, black-frame analysis, chapter names and subtitle patterns; crowdsourced databases such as TheIntroDB feed the same API. Plex does its own server-side detection (intros, credits, commercials are Plex Pass features per a third-party tool's README) and tools such as PlexAutoSkip act on those markers. For live-TV recordings Comskip, a long-lived GPL detector using black frames, logos, silence, aspect ratio, closed captions and scene changes, is still the open standard. Shot-boundary tools (PySceneDetect, TransNetV2) cover scene cuts, and SponsorBlock shows the crowdsourced alternative for online video. Open problems are credits detection without matching episodes, movies, and sharing markers between servers without legal friction.",
+   "entries": [
+    {
+     "name": "Intro Skipper (Jellyfin plugin)",
+     "org": "intro-skipper community (originally ConfusedPolarBear)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023-10",
+     "status": "active",
+     "does": "Analyses audio and video of episodes and movies to find intros, credits, previews, recaps and commercials, and publishes them through Jellyfin's native MediaSegments provider. It requires Jellyfin's ffmpeg fork with Chromaprint.",
+     "good_at": "Free, fully local, multiple detectors (Chromaprint, chapter patterns, black-frame, silence refinement, subtitle recap and preview patterns), per-client and per-user auto-skip, editable timestamps.",
+     "weak_at": "Intro matching needs several episodes with the same theme; users report overshoots, slow scans on large libraries and caches that grow into many thousands of files; scheduled tasks have occasionally reprocessed the whole library.",
+     "people_say": "A forum user with about 2 TB of shows said cached scanning took roughly 3 hours but worried about 20,000-plus Chromaprint files; a GitHub bug report says a scheduled run redid the entire library with ffmpeg taking days; a maintainer's reply to a settings question was that the defaults are the best settings.",
+     "links": {
+      "repo": "https://github.com/intro-skipper/intro-skipper",
+      "home": "https://github.com/intro-skipper/intro-skipper/wiki"
+     },
+     "community_links": [
+      "https://forum.jellyfin.org/t-introskipper?pid=55552",
+      "https://github.com/intro-skipper/intro-skipper/issues/834",
+      "https://github.com/orgs/intro-skipper/discussions/529"
+     ]
+    },
+    {
+     "name": "Jellyfin MediaSegments API",
+     "org": "Jellyfin project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "A server-side data model and plugin interface (introduced around Jellyfin 10.10, current in 12.4) that stores skippable segments per item and lets clients show skip buttons; providers such as Intro Skipper and TheIntroDB fill it.",
+     "good_at": "One shared segment format for all clients and providers instead of plugins modifying the web UI.",
+     "weak_at": "Needs a provider; segments appear only after the Media Segment Scan task has run, and SyncPlay skipping is client-controlled.",
+     "people_say": "Intro Skipper's maintainers say that as of Jellyfin 10.10 the plugin no longer modifies the UI, and in a discussion explained that it cannot know when another provider's timestamps will be ready, so users who rely only on external segments should disable its tasks.",
+     "links": {
+      "repo": "https://github.com/jellyfin/jellyfin",
+      "home": "https://jellyfin.org"
+     },
+     "community_links": [
+      "https://github.com/orgs/intro-skipper/discussions/1050"
+     ]
+    },
+    {
+     "name": "TheIntroDB and its Jellyfin plugin",
+     "org": "TheIntroDB community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Plugin GPL-3.0-or-later; database terms not stated on the pages read",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A community-submitted database of intro, recap, credits and preview timestamps looked up by TVDB, TMDB or IMDb ID, with a Jellyfin plugin that writes them into MediaSegments during the Media Segment Scan task.",
+     "good_at": "Skip data without decoding your own media; averaged submissions; optional API key raises rate limits.",
+     "weak_at": "Coverage depends on submissions; needs accurate metadata IDs and Jellyfin 12; cloud lookup rather than local analysis.",
+     "people_say": "A user reported that the plugin would not install on Jellyfin 10.11.8, and another asked for it to submit Jellyfin's own detected intro and credit timestamps back to the database. A recent pull request moved it to API v4 to fix episode-number ordering, while another user questioned whether its server-side calls fit the database's client-only API rule.",
+     "links": {
+      "repo": "https://github.com/TheIntroDB/jellyfin-plugin"
+     },
+     "community_links": [
+      "https://github.com/TheIntroDB/jellyfin-plugin/issues/6",
+      "https://github.com/TheIntroDB/jellyfin-plugin/issues/25",
+      "https://github.com/TheIntroDB/jellyfin-plugin/pull/33",
+      "https://github.com/TheIntroDB/jellyfin-plugin/issues/28"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Plex Media Server markers (intro, credits, ads)",
+     "org": "Plex Inc.",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Proprietary closed source; the server is free to run, marker detection is described as a Plex Pass feature by third-party tools",
+     "released": "unknown",
+     "status": "active",
+     "does": "The Plex server detects intro, credits, commercial and advertisement markers locally and its players show skip buttons.",
+     "good_at": "Works out of the box for Plex users and exposes markers over its API.",
+     "weak_at": "Closed; exact detection method and plan requirements are not open and can change; remote sessions limit third-party skip tools.",
+     "people_say": "PlexAutoSkip's README says its markers are Intros, Commercials, Advertisements and Credits 'with Plex Pass' and that development is winding down because Plex is moving native skipping to the client.",
+     "links": {
+      "home": "https://www.plex.tv"
+     },
+     "community_links": [
+      "https://github.com/mdhiggins/PlexAutoSkip"
+     ]
+    },
+    {
+     "name": "PlexAutoSkip",
+     "org": "Michael Higgins (mdhiggins)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022-01",
+     "status": "maintained",
+     "does": "A Python script that watches Plex sessions on the LAN and automatically presses skip for intros, credits, commercials and chapters, with offsets, per-user filters and custom markers.",
+     "good_at": "Auto-skip with fine controls and custom markers when Plex's own detection misses.",
+     "weak_at": "LAN sessions only; the author says no major new features because Plex is adding native skipping.",
+     "people_say": "Reports are mostly about specific clients: it works on iOS and Windows Plex, but users hit errors or 404s on Android TV and on a Fire TV Stick 4K. Others report that auto-next only worked on the first episode, or repeated the final episode of a series.",
+     "links": {
+      "repo": "https://github.com/mdhiggins/PlexAutoSkip"
+     },
+     "community_links": [
+      "https://github.com/mdhiggins/PlexAutoSkip/issues/48",
+      "https://github.com/mdhiggins/PlexAutoSkip/issues/33",
+      "https://github.com/mdhiggins/PlexAutoSkip/issues/36",
+      "https://github.com/mdhiggins/PlexAutoSkip/issues/14",
+      "https://github.com/mdhiggins/PlexAutoSkip/issues/39"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Comskip",
+     "org": "Erik Kaashoek",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A free commercial detector that processes recorded TV and outputs cut lists. Its default combines black frames, channel logos, resolution change, aspect ratio, silence and closed captions, with scene changes as an extra cue.",
+     "good_at": "Mature, scriptable, supports many output formats and is wrapped by DVR front ends; recent code activity (merge in November 2026, release V0.83 in February 2025).",
+     "weak_at": "Needs per-channel tuning and logo or caption cues; build and codec issues recur.",
+     "people_say": "Its issue tracker is mostly build and codec trouble (Windows cross-compile, unsupported codec errors, infinite loops on some H.264 files), which reflects how long it has depended on old FFmpeg APIs.",
+     "links": {
+      "repo": "https://github.com/erikkaashoek/Comskip"
+     },
+     "community_links": [
+      "https://github.com/erikkaashoek/Comskip/issues/71",
+      "https://github.com/erikkaashoek/Comskip/issues/31"
+     ]
+    },
+    {
+     "name": "comchap and comcut",
+     "org": "Brett Sheleski",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2016-09",
+     "status": "stale",
+     "does": "Shell scripts that run Comskip and write the result as chapters (comchap) or cut the commercials out (comcut) with FFmpeg.",
+     "good_at": "Simple post-processing for Plex DVR and similar recorders.",
+     "weak_at": "No code since 2023.",
+     "people_say": "No forum thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/BrettSheleski/comchap"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SponsorBlock",
+     "org": "Ajay Ramachandran and contributors",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "browser",
+      "phone"
+     ],
+     "licence": "Extension GPL-3.0; server AGPL-3.0; database and API CC BY-NC-SA 4.0",
+     "released": "2019-07",
+     "status": "active",
+     "does": "A crowdsourced browser extension and public database of timestamps for sponsors, intros, outros and reminders in YouTube videos, with clients for TVs, phones and alternative front ends.",
+     "good_at": "Human-voted accuracy at huge scale, free downloadable database, many third-party clients (iSponsorBlockTV, NewPipe forks).",
+     "weak_at": "Not automatic detection; the non-commercial share-alike data licence limits reuse; it covers online video rather than your own library.",
+     "people_say": "On the Hacker News thread, users praise it and list TV and Android clients, a small YouTuber is conflicted about the impact on revenue, and another asks that submitters pick the correct segment type rather than labelling self-promotion as sponsors.",
+     "links": {
+      "repo": "https://github.com/ajayyy/SponsorBlock",
+      "home": "https://sponsor.ajay.app/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41222577"
+     ]
+    },
+    {
+     "name": "AniSkip",
+     "org": "AniSkip contributors",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2021-01",
+     "status": "active",
+     "does": "A browser extension that skips anime openings and endings using a crowdsourced timestamp database.",
+     "good_at": "Anime-specific coverage where audio matching across episodes is awkward.",
+     "weak_at": "Streaming sites only; depends on community submissions.",
+     "people_say": "No forum thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/aniskip/aniskip-extension"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PySceneDetect",
+     "org": "Brandon Castellano",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2014-06",
+     "status": "active",
+     "does": "Detects cuts and fades in video using content change, threshold and adaptive detectors on OpenCV frames, with CLI, Python API and FFmpeg or mkvmerge splitting.",
+     "good_at": "Easy shot and scene lists to chapter or skip around, very active (v0.7.3 in November 2026).",
+     "weak_at": "Detects shot changes, not what a segment is; fast TikTok-style editing and strobing cause errors; split-video off-by-frames historically.",
+     "people_say": "The v0.7 notes describe a breaking release to handle variable-frame-rate video properly, and a user asked about cut-detection precision on TikToks and reels, which remains a hard case. Its repo page shows a v0.7.3 release dated November 2026, a content detector, an adaptive two-pass detector and a threshold detector for fades.",
+     "links": {
+      "repo": "https://github.com/Breakthrough/PySceneDetect"
+     },
+     "community_links": [
+      "https://github.com/Breakthrough/PySceneDetect/discussions/549",
+      "https://github.com/Breakthrough/PySceneDetect/discussions/538"
+     ]
+    },
+    {
+     "name": "TransNet V2",
+     "org": "Tomas Soucek and Jakub Lokoc (Charles University)",
+     "kind": "neural-model",
+     "params": "about 10M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "stale",
+     "does": "A small 3D-convolutional network that outputs the probability of a shot boundary for each frame, including gradual transitions.",
+     "good_at": "Handles dissolves and fades better than threshold methods; community PyTorch and ONNX ports exist.",
+     "weak_at": "Original code last pushed December 2023 and in TensorFlow; weights live in community mirrors.",
+     "people_say": "No forum thread read for this entry; Hugging Face hosts several unofficial copies and ports with low download counts.",
+     "links": {
+      "repo": "https://github.com/soCzech/TransNetV2",
+      "hf": "https://huggingface.co/MiaoshouAI/transnetv2-pytorch-weights"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AutoShot",
+     "org": "Wentao Zhu et al.",
+     "kind": "neural-model",
+     "params": "small",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-04",
+     "status": "stale",
+     "does": "A shot boundary detection network and short-video dataset from a CVPR workshop paper.",
+     "good_at": "Research reference for short-form video cuts.",
+     "weak_at": "No code push since April 2023.",
+     "people_say": "No forum thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/wentaozhu/AutoShot"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FFmpeg detection filters (blackdetect, silencedetect, freezedetect, scdet)",
+     "org": "FFmpeg project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "LGPL-2.1+ (GPL if built with GPL components)",
+     "released": "2012",
+     "status": "active",
+     "does": "Built-in filters that log black frames, silence, frozen video and scene changes with timestamps; the basic cues behind commercial and credit detectors, and the Jellyfin ffmpeg fork also carries Chromaprint.",
+     "good_at": "Zero extra dependencies, scriptable, the raw cues for custom marker pipelines.",
+     "weak_at": "Cues only; you must combine and threshold them yourself.",
+     "people_say": "Used as building blocks for detection work: one commenter ran scene-change detection to split a long lesson video into chapters before OCR on the frames, and another used silenceremove to cut silence from long recordings, noting the thresholds need fiddling. Several people say the filter-graph syntax is hard to learn at first.",
+     "links": {
+      "repo": "https://github.com/FFmpeg/FFmpeg",
+      "home": "https://ffmpeg.org"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=21910892",
+      "https://news.ycombinator.com/item?id=37341475",
+      "https://news.ycombinator.com/item?id=45567064",
+      "https://news.ycombinator.com/item?id=42706095"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Xenova SponsorBlock text classifiers",
+     "org": "Xenova (Joshua Lochner)",
+     "kind": "neural-model",
+     "params": "small BERT-style",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "not stated on the model card",
+     "released": "2022-03",
+     "status": "stale",
+     "does": "BERT-style text classifiers that label transcript snippets as sponsor, self-promotion or interaction reminder, an experiment in predicting SponsorBlock segments from captions.",
+     "good_at": "Shows how transcripts can propose candidate segments for human review.",
+     "weak_at": "2022 experiments with low downloads and no maintained pipeline.",
+     "people_say": "No forum thread read; the model-card widget examples show the three labels it predicts.",
+     "links": {
+      "hf": "https://huggingface.co/Xenova/sponsorblock-classifier-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "jellyfin-plugin-media-analyzer",
+     "org": "endrl",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023-04",
+     "status": "superseded",
+     "does": "An earlier Jellyfin plugin fork that fingerprinted audio to find intros and outros, adding black-frame based credits detection; archived in November 2024.",
+     "good_at": "Historical bridge between the original Intro Skipper and the current community plugin.",
+     "weak_at": "Archived; replaced by the intro-skipper organisation's plugin.",
+     "people_say": "No forum thread read for this entry.",
+     "links": {
+      "repo": "https://github.com/endrl/jellyfin-plugin-media-analyzer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Original ConfusedPolarBear intro-skipper",
+     "org": "ConfusedPolarBear",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022-04",
+     "status": "superseded",
+     "does": "The first Jellyfin plugin to fingerprint audio with Chromaprint to detect and skip intros; its repository is archived and the community plugin continues the work.",
+     "good_at": "Proved that cross-episode audio matching can find intros locally.",
+     "weak_at": "Archived in September 2023; no credits or MediaSegments support.",
+     "people_say": "A Hacker News Show HN of the project in 2022 drew almost no discussion, but it became the template for the current plugin.",
+     "links": {
+      "repo": "https://github.com/ConfusedPolarBear/intro-skipper"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Podly (podcast ad removal)",
+     "org": "Podly project (community)",
+     "kind": "tool-app",
+     "params": "Whisper plus local LLM",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "Builds an ad-free podcast RSS feed by transcribing with Whisper, having an LLM label ad segments and cutting them; the free tier runs entirely locally.",
+     "good_at": "Fully local, private option for podcast ads; Docker for CPU, NVIDIA and ROCm.",
+     "weak_at": "Quality depends on the LLM you point it at; hardware needs not stated.",
+     "people_say": "Users run it on local stacks: one commenter runs a local whisper server plus a local OpenAI-compatible LLM for scoring and reports it working for a couple of weeks, and another runs gemma2 on Ollama with faster-whisper-server and reports great results. Pull requests add Groq Whisper support as a cheaper transcription option and split the transcription and scoring clients so they can point at different hosts.",
+     "links": {
+      "repo": "https://github.com/jdrbc/podly_pure_podcasts"
+     },
+     "community_links": [
+      "https://github.com/podly-pure-podcasts/podly_pure_podcasts/pull/29",
+      "https://github.com/podly-pure-podcasts/podly_pure_podcasts/issues/24",
+      "https://github.com/podly-pure-podcasts/podly_pure_podcasts/pull/71"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/intro-skipper",
+    "github.com/jellyfin/jellyfin (MediaSegments)",
+    "forum.jellyfin.org",
+    "github.com/mdhiggins/PlexAutoSkip",
+    "github.com/erikkaashoek/Comskip",
+    "github.com/ajayyy/SponsorBlock",
+    "r/jellyfin",
+    "r/PleX",
+    "r/selfhosted"
+   ],
+   "gap": "No open model detects credits and recaps inside a single movie or one-off episode reliably without matching other episodes; most open detection is rule-based (audio match, black frames, chapters). There is no open, shareable, local-first marker database equivalent to a licensed commercial one."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Learned local feature matching",
+   "family": "Vision",
+   "why": "SuperPoint/LightGlue, XFeat, LoMa and RoMa are replacing SIFT inside SfM, SLAM and localisation, are small enough for 16 GB and change quickly, with their own licence traps.",
+   "examples": [
+    "LightGlue",
+    "XFeat",
+    "LoMa",
+    "RoMa v2",
+    "DISK",
+    "ALIKED",
+    "hloc",
+    "vismatch"
+   ]
+  },
+  {
+   "name": "Feed-forward multi-view 3D geometry",
+   "family": "Vision",
+   "why": "DUSt3R, MASt3R, VGGT, MapAnything, Pi3 and Depth Anything 3 produce poses and depth from unposed images in one pass; a distinct fast-moving category from classical photogrammetry and NeRF.",
+   "examples": [
+    "DUSt3R",
+    "MASt3R",
+    "VGGT",
+    "MapAnything",
+    "Pi3",
+    "Depth Anything 3",
+    "MoGe"
+   ]
+  },
+  {
+   "name": "Camera calibration and fiducial markers",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "Calibration (OpenCV calib, Kalibr) and tags (AprilTag, ArUco, ChArUco) underpin SLAM, photogrammetry and robotics yet have no catalogue category.",
+   "examples": [
+    "AprilTag",
+    "OpenCV ArUco and ChArUco",
+    "Kalibr",
+    "Basalt calibration tools"
+   ]
+  },
+  {
+   "name": "Perceptual hashing and near-duplicate detection",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "Image and video dedup tools run in tiny memory and are widely used for libraries and moderation, but sit between categories.",
+   "examples": [
+    "imagehash",
+    "pHash",
+    "videohash",
+    "dupeGuru",
+    "czkawka",
+    "Chromaprint for audio duplicates"
+   ]
+  },
+  {
+   "name": "Optical flow and point tracking",
+   "family": "Vision",
+   "why": "RAFT, SEA-RAFT, MEMFOF, NeuFlow v2 and trackers such as CoTracker are small neural models with distinct uses from background subtraction.",
+   "examples": [
+    "RAFT",
+    "SEA-RAFT",
+    "MEMFOF",
+    "NeuFlow v2",
+    "CoTracker",
+    "Farneback and Lucas-Kanade"
+   ]
+  },
+  {
+   "name": "Shot boundary and scene detection",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "Needed for chaptering, editing and ad or intro marking; small neural and classical options exist and deserve their own entries.",
+   "examples": [
+    "PySceneDetect",
+    "TransNet V2",
+    "AutoShot",
+    "FFmpeg scdet"
+   ]
+  },
+  {
+   "name": "Self-hosted NVR and camera event pipelines",
+   "family": "Agents & systems",
+   "why": "Frigate, Viseron, Scrypted, ZoneMinder and Motion combine motion detection, small detectors and recording; people compare them as complete systems.",
+   "examples": [
+    "Frigate",
+    "Viseron",
+    "Scrypted",
+    "ZoneMinder",
+    "motionEye",
+    "Home Assistant"
+   ]
+  },
+  {
+   "name": "Crowdsourced skip-segment databases",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "SponsorBlock, TheIntroDB and AniSkip supply markers without compute; licences and coverage differ from local detection.",
+   "examples": [
+    "SponsorBlock",
+    "TheIntroDB",
+    "AniSkip",
+    "DeArrow"
+   ]
+  },
+  {
+   "name": "Point cloud processing and registration",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "ICP, TSDF fusion and cloud editing (Open3D, PCL, CloudCompare, KISS-ICP) are the non-neural backbone of scanning and lidar workflows.",
+   "examples": [
+    "Open3D",
+    "PCL",
+    "CloudCompare",
+    "KISS-ICP",
+    "nvblox",
+    "MeshLab"
+   ]
+  },
+  {
+   "name": "Visual place recognition and loop closure",
+   "family": "Vision",
+   "why": "AnyLoc, NetVLAD, DBoW and similar retrieval models decide when SLAM and SfM revisit a place and are small, separable components.",
+   "examples": [
+    "AnyLoc",
+    "NetVLAD",
+    "DBoW2",
+    "DINOv2-based retrieval"
+   ]
+  },
+  {
+   "name": "Audio watermarking and provenance detection",
+   "family": "Speech & audio",
+   "why": "Libraries such as audiofp already bundle AudioSeal-compatible watermark detection next to fingerprinting, and it is a small-model use case.",
+   "examples": [
+    "AudioSeal",
+    "audiofp classical watermark",
+    "WavMark"
+   ]
+  },
+  {
+   "name": "Barcode and QR decoding",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "zxing-cpp, ZBar and OpenCV's QR detector are ubiquitous, tiny, and absent from the catalogue.",
+   "examples": [
+    "zxing-cpp",
+    "ZBar",
+    "OpenCV QRCodeDetector",
+    "pyzbar"
+   ]
+  },
+  {
+   "name": "Audio watermarking and provenance detection (AudioSeal, MIT)",
+   "family": "Speech & audio",
+   "why": "AudioSeal code and weights are MIT (since April 2024) and detect watermarks in long audio in one pass.",
+   "examples": [
+    "AudioSeal"
+   ]
+  },
+  {
+   "name": "Minimal solvers and robust estimation (RANSAC)",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "PoseLib, MAGSAC++ and similar are tiny, widely used geometry back-ends for every SfM and SLAM pipeline.",
+   "examples": [
+    "PoseLib",
+    "MAGSAC++",
+    "OpenCV USAC"
+   ]
+  },
+  {
+   "name": "Podcast and spoken-audio ad removal",
+   "family": "Speech & audio",
+   "why": "Podly shows a local Whisper plus LLM pipeline for cutting ads, distinct from video skip markers.",
+   "examples": [
+    "Podly"
+   ]
+  }
+ ]
+}

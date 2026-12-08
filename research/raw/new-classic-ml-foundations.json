@@ -1,0 +1,3614 @@
+{
+ "chunk": "new-classic-ml-foundations",
+ "family": "Time series, tabular & classic ML",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)",
+   "does": "Ready-made implementations of the standard non-deep learning algorithms (linear models, SVMs, trees, k-NN, clustering, pipelines) that train on a laptop CPU in seconds to minutes.",
+   "uses": [
+    "baseline classifiers and regressors on tabular data",
+    "text classification with hashed or sparse features",
+    "teaching and prototyping",
+    "large-scale linear models on millions of rows",
+    "embedding the model in a C++, Java or Rust application"
+   ],
+   "maturity": "mature",
+   "state_of_play": "scikit-learn is the default Python choice and is still shipping regular releases (1.9.1 in September 2026); its API is copied by most other libraries. Specialist engines still win on one axis: LIBSVM and LIBLINEAR for classic SVMs and sparse linear models, Vowpal Wabbit for out-of-core online learning on huge sparse data, mlpack for C++ deployment, Spark MLlib when the data already lives in a cluster. The JVM and .NET world is thinner: Weka's GitHub trunk mirror is archived and Accord.NET has been archived since 2020, while Smile and Tribuo are the live Java options. Rust (linfa) and Julia (MLJ) are viable but much smaller. GPU or Intel-accelerated drop-ins (cuML, scikit-learn-intelex) exist for people who want sklearn speed without changing code. Nothing here needs more than a few GB of RAM unless the dataset itself is big.",
+   "entries": [
+    {
+     "name": "scikit-learn",
+     "org": "community (scikit-learn consortium)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2010",
+     "status": "active",
+     "does": "The standard Python toolkit for classical machine learning: classifiers, regressors, clustering, preprocessing, model selection and pipelines behind one fit/predict API. Some estimators can run on GPU arrays through the array-API route.",
+     "good_at": "Fast, well-documented baselines on tabular data; consistent API; cross-validation and pipelines; the de facto interchange format other libraries imitate.",
+     "weak_at": "No native GPU training for most estimators, little support for streaming/online learning beyond partial_fit, not built for deep learning or very large out-of-core data.",
+     "people_say": "One commenter used scikit-learn to generate a decision tree model for a project. Another says many data scientists just import the library and leave the underlying math to its authors.",
+     "links": {
+      "repo": "https://github.com/scikit-learn/scikit-learn"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9958028",
+      "https://news.ycombinator.com/item?id=9931736"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "scikit-learn-intelex (Extension for Scikit-learn)",
+     "org": "UXL Foundation (originally Intel)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "active",
+     "does": "Patches scikit-learn so supported estimators (k-means, SVM, random forest, PCA and others) call optimised oneDAL kernels, with optional GPU offload on supported hardware.",
+     "good_at": "Speeding up existing scikit-learn code on x86 CPUs without rewriting it.",
+     "weak_at": "Covers only a subset of estimators and is aimed mostly at Intel hardware; gains depend on algorithm and data size.",
+     "people_say": "Commenters describe it as a drop-in replacement for much of scikit-learn on Intel CPUs, and one says it works with a simple enabled message. Others note that patching is optional, since estimators can be imported directly, and that it needs only x86 SIMD instructions. One commenter argues that the ecosystem work behind CUDA and MKL is why such tools are not free to develop.",
+     "links": {
+      "repo": "https://github.com/uxlfoundation/scikit-learn-intelex"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=30475994",
+      "https://news.ycombinator.com/item?id=29199401",
+      "https://news.ycombinator.com/item?id=29068164",
+      "https://news.ycombinator.com/item?id=37797478"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "mlpack",
+     "org": "community (mlpack contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2008",
+     "status": "active",
+     "does": "A header-only C++ machine learning library built on Armadillo with command-line programs and bindings for Python, Julia, R and Go, covering k-NN, k-means, random forests, linear models and more.",
+     "good_at": "Fast, low-overhead C++ deployments and embedded or server use where a Python runtime is unwelcome.",
+     "weak_at": "Smaller ecosystem and fewer tutorials than scikit-learn; long compile times for C++ users; its deep-learning module is minimal.",
+     "people_say": "The open-issue list is short and mostly housekeeping, with stale and keep-open labels, which reads as a small, steady maintainer team rather than a fast-moving project.",
+     "links": {
+      "repo": "https://github.com/mlpack/mlpack"
+     },
+     "community_links": [
+      "https://github.com/mlpack/mlpack/issues/4245"
+     ]
+    },
+    {
+     "name": "Weka",
+     "org": "University of Waikato",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "1997",
+     "status": "maintained",
+     "does": "A Java workbench with a point-and-click Explorer, Experimenter and Knowledge Flow plus a Java API for classic classification, regression, clustering and association mining, extended through installable packages.",
+     "good_at": "Teaching and quick exploratory comparison of many algorithms without writing code; broad algorithm coverage including Apriori and FP-Growth.",
+     "weak_at": "Java-only memory model (whole datasets in RAM by default), dated interface, little GPU or deep learning support, slow to fit modern Python workflows.",
+     "people_say": "Commenters recommend Weka as a starting point for data mining, and one says that working in Java means you also abandon Weka. A GitHub user reports that on macOS the Weka 3.8.3 app icon bounces in the dock and vanishes, and that launching the jar with java -jar works.",
+     "links": {
+      "home": "https://ml.cms.waikato.ac.nz/weka/",
+      "repo": "https://github.com/Waikato/weka-trunk"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=967382",
+      "https://news.ycombinator.com/item?id=954813",
+      "https://news.ycombinator.com/item?id=9341460",
+      "https://github.com/Waikato/weka-trunk/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Vowpal Wabbit",
+     "org": "Microsoft Research / community (originally Yahoo)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2007",
+     "status": "maintained",
+     "does": "A fast out-of-core online learner that uses the hashing trick, so memory stays fixed however many features there are; also implements contextual bandits, active learning and structured prediction as reductions.",
+     "good_at": "Streaming learning over billions of sparse examples on one machine; click-through and ranking style problems; contextual bandits (see the bandits category).",
+     "weak_at": "Idiosyncratic text-format input and command-line flags with a steep learning curve; limited to mostly linear and shallow models.",
+     "people_say": "One commenter calls Vowpal Wabbit the industry standard, noting it is easy to run with logistic loss. Others mention it as a streaming SGD option and as the basis of a variational Bayes LDA implementation.",
+     "links": {
+      "repo": "https://github.com/VowpalWabbit/vowpal_wabbit"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9351940",
+      "https://news.ycombinator.com/item?id=9351927",
+      "https://news.ycombinator.com/item?id=9184790"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LIBSVM",
+     "org": "National Taiwan University (Chih-Jen Lin group)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2000",
+     "status": "maintained",
+     "does": "The reference C++ implementation of kernel support vector machines for classification, regression and one-class problems, with bindings in many languages. scikit-learn's SVC wraps it.",
+     "good_at": "Small and medium datasets where a well-tuned RBF SVM is still competitive; stable and widely embedded.",
+     "weak_at": "Training time grows quickly beyond tens of thousands of rows for kernel models; no GPU.",
+     "people_say": "Commenters cite LIBSVM as a fast reference C++ library that others build on. A Windows user reports that its make.m fails under MinGW64 until the CFLAGS variable is renamed to COMPFLAGS.",
+     "links": {
+      "repo": "https://github.com/cjlin1/libsvm"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9052018",
+      "https://github.com/cjlin1/libsvm/issues/55"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LIBLINEAR",
+     "org": "National Taiwan University (Chih-Jen Lin group)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2008",
+     "status": "maintained",
+     "does": "Large-scale linear classifiers (logistic regression, linear SVM) and linear regression for sparse, high-dimensional data such as text. Also underlies scikit-learn's liblinear solver.",
+     "good_at": "Very fast training of linear models on millions of sparse rows, for example bag-of-words text.",
+     "weak_at": "Linear only; no nonlinear kernels.",
+     "people_say": "Users choose LIBLINEAR for problems with many features and few training examples, and one used it for news classification in a masters project. Another commenter notes its linear SVM training scales roughly linearly with the number of examples. A GitHub user complains that pull requests are not acted upon.",
+     "links": {
+      "repo": "https://github.com/cjlin1/liblinear"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=7740674",
+      "https://news.ycombinator.com/item?id=9283022",
+      "https://news.ycombinator.com/item?id=6793998",
+      "https://github.com/cjlin1/liblinear/issues/8"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Spark MLlib",
+     "org": "Apache Software Foundation",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2014",
+     "status": "active",
+     "does": "The machine learning library of Apache Spark: distributed classification, regression, clustering, recommendation (ALS), FP-Growth and pipelines over DataFrames.",
+     "good_at": "Training on data already sitting in a Spark cluster or data lake; works in local mode on a single machine too.",
+     "weak_at": "Heavy JVM and cluster overhead for small data; algorithm list and tuning options trail scikit-learn.",
+     "people_say": "Commenters call Spark MLlib a solid choice for machine learning at scale, and one author says they were happy basing a book's ML examples on it. Another was surprised it was left out of a library comparison.",
+     "links": {
+      "repo": "https://github.com/apache/spark"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=8637222",
+      "https://news.ycombinator.com/item?id=8636411",
+      "https://news.ycombinator.com/item?id=9718679"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Smile (Statistical Machine Intelligence and Learning Engine)",
+     "org": "community (Haifeng Li)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0 (see repo for any commercial terms)",
+     "released": "2014",
+     "status": "active",
+     "does": "A JVM library (Java, Scala, Kotlin) covering classification, regression, clustering, manifold learning, NLP and some deep learning with a shell and notebook interface.",
+     "good_at": "In-process learning inside JVM applications with a broad algorithm catalogue.",
+     "weak_at": "GPL licence is awkward for closed-source embedding; small community compared with Python tools.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/haifengl/smile"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Tribuo",
+     "org": "Oracle",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "maintained",
+     "does": "A Java machine learning library with provenance tracking, a unified interface over its own models and wrappers for XGBoost, LibSVM and ONNX models.",
+     "good_at": "Reproducible, auditable training runs in Java services.",
+     "weak_at": "Small user base outside Oracle and Java shops.",
+     "people_say": "Users praise Tribuo's built-in model and data provenance tracking as a first-class feature, and one team says it is solid for the algorithms they implement. Commenters point to it as a Java ML option, and one reports the community moving toward it after Smile 3.x's GPL relicensing.",
+     "links": {
+      "repo": "https://github.com/oracle/tribuo"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=35064339",
+      "https://news.ycombinator.com/item?id=25534014",
+      "https://news.ycombinator.com/item?id=35400733",
+      "https://news.ycombinator.com/item?id=39965193"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "dlib",
+     "org": "community (Davis King)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSL-1.0",
+     "released": "2014",
+     "status": "active",
+     "does": "A C++ toolkit with SVMs, structured prediction, optimisation, a small deep-learning module and a well-known Python face and shape-predictor binding.",
+     "good_at": "Permissively licensed C++ with solid numerical optimisers and few dependencies.",
+     "weak_at": "Not a broad data-science toolkit; less visible for general tabular work.",
+     "people_say": "Commenters rate dlib's face detection as the best of the open-source options they have used, and praise its facial landmark and pose estimation. One notes it does not offer gender or age prediction.",
+     "links": {
+      "repo": "https://github.com/davisking/dlib"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9778492",
+      "https://news.ycombinator.com/item?id=8556638",
+      "https://news.ycombinator.com/item?id=8559649"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Shogun",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2011",
+     "status": "stale",
+     "does": "A long-running C++ machine learning toolbox with kernel methods, structured output learning and many language bindings.",
+     "good_at": "Historically broad kernel-method coverage and multi-language bindings.",
+     "weak_at": "No pushes since late 2023; hard to build and largely overtaken by scikit-learn and mlpack.",
+     "people_say": "Mentioned mostly as a historical alternative today. (Based on repository activity, not a thread.)",
+     "links": {
+      "repo": "https://github.com/shogun-toolbox/shogun"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Accord.NET Framework",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-2.1",
+     "released": "2012",
+     "status": "superseded",
+     "does": ".NET machine learning, statistics and image processing library.",
+     "good_at": "Was the main full-featured ML library for C# and F#.",
+     "weak_at": "Repository archived since 2020; .NET users now look at ML.NET or call Python.",
+     "people_say": "Appears in old tutorials; archived status is the main thing to know. (Based on repository state.)",
+     "links": {
+      "repo": "https://github.com/accord-net/framework"
+     },
+     "community_links": []
+    },
+    {
+     "name": "tidymodels, caret and mlr3 (R machine learning frameworks)",
+     "org": "community (Posit and the mlr-org team)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (tidymodels), LGPL-3.0 (mlr3); caret is GPL per CRAN (not verified here)",
+     "released": "2014",
+     "status": "active",
+     "does": "Unified interfaces in R over hundreds of learners with resampling and tuning; caret is the older generation, tidymodels the current tidyverse-style successor, mlr3 an object-oriented alternative.",
+     "good_at": "Consistent resampling, tuning and recipes for R users; large pool of statistical learners.",
+     "weak_at": "Slower than compiled Python libraries on big data; caret is in maintenance mode.",
+     "people_say": "One GitHub issue reports tidymodels crashing RStudio, and a cross-posted report says the same happens with caret. Another issue asks for clearer rules on which functions go in tidymodels_prefer() versus conflicted_prefer(), since preferences conflict with readr.",
+     "links": {
+      "repo": "https://github.com/tidymodels/tidymodels"
+     },
+     "community_links": [
+      "https://github.com/tidymodels/tidymodels/issues/37",
+      "https://github.com/tidymodels/tidymodels/issues/72"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "linfa",
+     "org": "community (Rust-ML)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "active",
+     "does": "A scikit-learn-like toolkit in Rust with linear models, k-means, SVMs, trees, k-NN and more as separate crates.",
+     "good_at": "Dependency-light native binaries and WebAssembly builds.",
+     "weak_at": "Smaller algorithm list than Python tools; API still settling.",
+     "people_say": "Linfa shows up as one of several classic-algorithm sources in Rust ML stacks, such as PostgresML's rewrite and a data-science team that uses a couple of its algorithms. A commenter says the Rust ML ecosystem is uneven, with some tools best-in-class and others not.",
+     "links": {
+      "repo": "https://github.com/rust-ml/linfa"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=33270752",
+      "https://news.ycombinator.com/item?id=33186608",
+      "https://news.ycombinator.com/item?id=32209929"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MLJ.jl",
+     "org": "community (Alan Turing Institute / JuliaAI)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "active",
+     "does": "A Julia framework that gives one interface to many Julia and wrapped models with composable pipelines and tuning.",
+     "good_at": "Type-checked model composition and tuning in Julia.",
+     "weak_at": "Julia start-up latency and a smaller model zoo than scikit-learn.",
+     "people_say": "Commenters praise MLJ.jl's API as excellent and well thought out, and describe it as scikit-learn-like with broader interoperability through Tables.jl. Others note it gets little discussion in Julia forums compared with Flux.",
+     "links": {
+      "repo": "https://github.com/JuliaAI/MLJ.jl"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42425805",
+      "https://news.ycombinator.com/item?id=26118477",
+      "https://news.ycombinator.com/item?id=29905692"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ThunderSVM",
+     "org": "Xtra Computing group (NUS)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2014",
+     "status": "stale",
+     "does": "GPU- and multicore-accelerated SVM training with a LIBSVM-compatible interface.",
+     "good_at": "Speeding up kernel SVMs on mid-size data when you have a CUDA GPU.",
+     "weak_at": "No pushes since early 2024; CUDA build issues are likely on current toolchains.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/Xtra-Computing/thundersvm"
+     },
+     "community_links": []
+    },
+    {
+     "name": "skops",
+     "org": "community (scikit-learn ecosystem, Hugging Face)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "active",
+     "does": "Helps share scikit-learn models on the Hugging Face Hub, with safer persistence than pickle and auto-generated model cards.",
+     "good_at": "Publishing and reviewing sklearn models with an audit of what is inside the file.",
+     "weak_at": "The Hub holds few popular sklearn models; most are tutorial uploads.",
+     "people_say": "Commenters present skops as a safer alternative to pickle or joblib for persisting scikit-learn models, since it lets you check what a model loads before trusting it. They also note it is still a work in progress.",
+     "links": {
+      "repo": "https://github.com/skops-dev/skops"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41257093",
+      "https://news.ycombinator.com/item?id=35552206"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "scikit-learn releases and the array-API tracking issues",
+    "UXL Foundation (oneDAL)",
+    "mlpack blog",
+    "Vowpal Wabbit GitHub",
+    "r/MachineLearning",
+    "r/datascience",
+    "r/rstats"
+   ],
+   "gap": ""
+  },
+  {
+   "name": "Gaussian processes, Bayesian and hyperparameter optimisation (GPyTorch, BoTorch/Ax, SMAC3, Optuna, Hyperopt)",
+   "does": "Fits probabilistic surrogate models (Gaussian processes, random forests, tree-structured estimators) to expensive experiments and chooses the next setting to try, for tuning models or any costly black-box function.",
+   "uses": [
+    "tuning hyperparameters of gradient boosting or neural networks",
+    "lab and materials experiment design",
+    "calibrating simulators",
+    "A/B and adaptive experiments",
+    "uncertainty-aware regression on small data"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Optuna is the usual first choice for hyperparameter tuning, with its imperative define-by-run API, pruning and dashboard; it reached v5 in late 2026. Hyperopt is older and its repository shows only a handful of stale open issues, so most new projects pick Optuna. SMAC3 (random-forest surrogate, strong on mixed and conditional spaces) is the AutoML-research choice. For real Bayesian optimisation with Gaussian processes the stack is GPyTorch under BoTorch under Ax (Meta), with GPJax and GPflow as JAX and TensorFlow equivalents. scikit-optimize was archived in February 2024 and people are told to move on. Everything here runs on CPU and a modest GPU; Gaussian processes themselves scale badly past tens of thousands of points without sparse or inducing-point tricks.",
+   "entries": [
+    {
+     "name": "Optuna",
+     "org": "Preferred Networks / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "active",
+     "does": "A hyperparameter optimisation framework where you define the search space inside the objective function; ships TPE, CMA-ES, NSGA-II and Gaussian-process samplers, pruners and a web dashboard.",
+     "good_at": "Flexible conditional search spaces, early pruning, multi-objective search, easy distributed runs through a database, good docs.",
+     "weak_at": "Not a deep Gaussian-process engine; sampler quality varies by problem.",
+     "people_say": "A practitioner write-up judged it the better framework than Hyperopt, citing the define-by-run API, pruning callbacks, docs, visualisations and simpler distributed setup, and advised Hyperopt users to consider switching.",
+     "links": {
+      "repo": "https://github.com/optuna/optuna",
+      "home": "https://optuna.org/",
+      "paper": "https://arxiv.org/pdf/1907.10902"
+     },
+     "community_links": [
+      "https://dev.to/jakubczakon/optuna-vs-hyperopt-which-hyperparameter-optimization-library-should-you-choose-j7a"
+     ]
+    },
+    {
+     "name": "OptunaHub",
+     "org": "Preferred Networks / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "A registry and client library for community-contributed Optuna samplers, pruners and benchmarks.",
+     "good_at": "Trying new samplers without forking Optuna.",
+     "weak_at": "Quality of contributed packages varies.",
+     "people_say": "Users hit GitHub API rate limits when OptunaHub loads modules without authentication, which made load_module stall. Other pull requests fix settings propagation and remove a Google Analytics dependency that blocked Anaconda deployment.",
+     "links": {
+      "repo": "https://github.com/optuna/optunahub"
+     },
+     "community_links": [
+      "https://github.com/optuna/optunahub/pull/93",
+      "https://github.com/optuna/optunahub/pull/95"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Hyperopt",
+     "org": "community (James Bergstra and contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2011",
+     "status": "maintained",
+     "does": "Distributed asynchronous hyperparameter search with TPE, random search and adaptive TPE, using MongoDB or Spark for parallel trials.",
+     "good_at": "Wide range of sampling distributions and nested conditional spaces; widely embedded in older code.",
+     "weak_at": "Fewer features than Optuna (pruning, dashboard); open issues are mostly stale (pymongo 4 support, progress bars, cloudpickle errors).",
+     "people_say": "All five open issues carry the stale label, mostly about progress bars and MongoTrials and a request for newer pymongo support; practitioners comparing it with Optuna lean towards Optuna for new work.",
+     "links": {
+      "repo": "https://github.com/hyperopt/hyperopt"
+     },
+     "community_links": [
+      "https://github.com/hyperopt/hyperopt/issues/932",
+      "https://github.com/hyperopt/hyperopt/issues/937",
+      "https://dev.to/jakubczakon/optuna-vs-hyperopt-which-hyperparameter-optimization-library-should-you-choose-j7a"
+     ]
+    },
+    {
+     "name": "SMAC3",
+     "org": "AutoML.org (Freiburg and Hannover)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2016",
+     "status": "active",
+     "does": "Sequential model-based optimisation with random-forest or Gaussian-process surrogates, intensification, multi-fidelity (Hyperband) and multi-objective support, built for algorithm configuration and AutoML.",
+     "good_at": "Mixed, conditional and high-dimensional configuration spaces; algorithm configuration research.",
+     "weak_at": "Heavier setup than Optuna; open issues ask for newer Python support, batch ask and ASHA.",
+     "people_say": "The open list (82 issues) is dominated by requests for multi-fidelity (ASHA), parallel batch ask, and newer Python versions, which suggests a research-driven project with slow platform upkeep.",
+     "links": {
+      "repo": "https://github.com/automl/SMAC3"
+     },
+     "community_links": [
+      "https://github.com/automl/SMAC3/issues/1168",
+      "https://github.com/automl/SMAC3/issues/1170",
+      "https://github.com/automl/SMAC3/issues/1403"
+     ]
+    },
+    {
+     "name": "GPyTorch",
+     "org": "Cornell (Cornellius GP) and community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2017",
+     "status": "maintained",
+     "does": "Gaussian processes in PyTorch using blackbox matrix-matrix inference, with exact, scalable (KISS-GP), variational and deep-kernel models on GPU.",
+     "good_at": "Scaling Gaussian processes to large datasets on a GPU and composing them with PyTorch networks.",
+     "weak_at": "Needs care with kernels and inducing points; releases are infrequent (1.15.2 in February 2026).",
+     "people_say": "Practitioners say GPyTorch is much faster than scikit-learn's Gaussian processes, and one found it easy to fit high-performance models with it. Kernel design is still the hard part, one user says, and GPU support made some of their work feasible.",
+     "links": {
+      "repo": "https://github.com/cornellius-gp/gpytorch",
+      "home": "https://gpytorch.ai/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=30474522",
+      "https://news.ycombinator.com/item?id=27375178",
+      "https://news.ycombinator.com/item?id=36852950"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BoTorch",
+     "org": "Meta",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "active",
+     "does": "A modular Bayesian optimisation library on PyTorch with Monte-Carlo acquisition functions, multi-objective and constrained optimisation, using GPyTorch models.",
+     "good_at": "Research-grade, customisable Bayesian optimisation with native GPU and autograd.",
+     "weak_at": "A toolkit rather than a turnkey tuner; users usually go through Ax for a ready workflow.",
+     "people_say": "Engineers report using BoTorch for expensive simulation-based design, such as particle accelerator work, where it needs far fewer solver runs than design-of-experiments sampling. One team built its own engineering optimisation framework on top of it.",
+     "links": {
+      "repo": "https://github.com/meta-pytorch/botorch",
+      "home": "https://botorch.org/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37349667",
+      "https://news.ycombinator.com/item?id=37348798"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Ax (Adaptive Experimentation Platform)",
+     "org": "Meta",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "A platform for adaptive experiments that wraps BoTorch with a simple client loop (ask for trials, report results), storage and A/B-test style tooling.",
+     "good_at": "Running real-world experiments with constraints, multiple objectives and noisy measurements through a friendly interface.",
+     "weak_at": "Heavier than Optuna for plain model tuning; API changed substantially at the 1.0 release.",
+     "people_say": "One GitHub issue shows a user comparing Ax's acquisition-function candidates against random selection on a 4,000-row regression dataset.",
+     "links": {
+      "repo": "https://github.com/meta/Ax",
+      "home": "https://ax.dev/"
+     },
+     "community_links": [
+      "https://github.com/meta/Ax/issues/1557"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GPflow",
+     "org": "community (Secondmind, Prowler and others)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2016",
+     "status": "maintained",
+     "does": "Gaussian processes in TensorFlow 2 with variational and sparse approximations.",
+     "good_at": "Clean variational GP models for TensorFlow users.",
+     "weak_at": "Tied to TensorFlow and TensorFlow Probability.",
+     "people_say": "Researchers point to GPflow as the code to use for sparse Gaussian processes on large datasets, and one says they use it to train on GPUs in research.",
+     "links": {
+      "repo": "https://github.com/GPflow/GPflow"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=21003173",
+      "https://news.ycombinator.com/item?id=25609793",
+      "https://news.ycombinator.com/item?id=17592936"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GPJax",
+     "org": "community (JaxGaussianProcesses)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "active",
+     "does": "Gaussian processes in JAX and Equinox with composable kernels and variational inference.",
+     "good_at": "JAX-native, differentiable GP research code.",
+     "weak_at": "Smaller user base than GPyTorch.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/QuantClimate/GPJax"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GPy",
+     "org": "Sheffield ML group / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2012",
+     "status": "maintained",
+     "does": "The classic NumPy-based Gaussian process library with a wide kernel catalogue, sparse GPs and GP latent-variable models.",
+     "good_at": "Small-data GP regression with many kernels, and teaching.",
+     "weak_at": "CPU only, slow at scale, and it broke on NumPy 1.24 and later until patched.",
+     "people_say": "A NumPy-compatibility bug (np.int style removals) hit users in 2023 and was closed in November 2023, a sign that upkeep depends on a few volunteers.",
+     "links": {
+      "repo": "https://github.com/SheffieldML/GPy"
+     },
+     "community_links": [
+      "https://github.com/SheffieldML/GPy/issues/1004"
+     ]
+    },
+    {
+     "name": "scikit-learn GaussianProcessRegressor and GaussianProcessClassifier",
+     "org": "community (scikit-learn)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2012",
+     "status": "active",
+     "does": "A simple built-in exact Gaussian process with a kernel catalogue and marginal-likelihood fitting.",
+     "good_at": "Quick GP regression with uncertainty on a few thousand points without extra dependencies.",
+     "weak_at": "Exact O(n cubed) cost, no GPU, no sparse approximations.",
+     "people_say": "Often the first GP people try; they move to GPyTorch or GPflow when data grows. (General view.)",
+     "links": {
+      "repo": "https://github.com/scikit-learn/scikit-learn"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "scikit-optimize (skopt)",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2016",
+     "status": "superseded",
+     "does": "A small Bayesian optimisation library with a scipy.optimize-like interface and BayesSearchCV for scikit-learn.",
+     "good_at": "Was a lightweight way to get GP-based tuning inside scikit-learn pipelines.",
+     "weak_at": "Archived in February 2024; breaks on modern NumPy (np.int) without patching.",
+     "people_say": "Users hit the NumPy np.int removal, shared monkeypatches, asked whether the project was maintained, and one suggested moving to Optuna; the owner archived the repository in February 2024.",
+     "links": {
+      "repo": "https://github.com/scikit-optimize/scikit-optimize"
+     },
+     "community_links": [
+      "https://github.com/scikit-optimize/scikit-optimize/issues/1171"
+     ]
+    },
+    {
+     "name": "BayesianOptimization",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2014",
+     "status": "maintained",
+     "does": "A minimal pure-Python Gaussian-process Bayesian optimiser for low-dimensional continuous problems.",
+     "good_at": "Getting started quickly with a handful of continuous parameters.",
+     "weak_at": "Limited to simple spaces; no pruning or multi-objective features.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/bayesian-optimization/BayesianOptimization"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "HEBO",
+     "org": "Huawei Noah's Ark Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "see repo (GitHub detects no licence file)",
+     "released": "2021",
+     "status": "maintained",
+     "does": "A heteroscedastic evolutionary Bayesian optimisation library that handles noisy, non-stationary objectives and mixed spaces.",
+     "good_at": "Robust black-box tuning with input and output warping.",
+     "weak_at": "Licence is unclear from the repository metadata; smaller community.",
+     "people_say": "One commenter simply says HEBO is better than everything else, with no reasons given.",
+     "links": {
+      "repo": "https://github.com/huawei-noah/HEBO"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39953315"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Google Vizier (open-source)",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Open-source Python interface and algorithms based on the internal Google Vizier black-box optimisation service, runnable fully locally.",
+     "good_at": "A principled study-and-trial model and several built-in algorithms including GP-bandit.",
+     "weak_at": "Less documentation and community than Optuna.",
+     "people_say": "Commenters mostly discuss Vizier as the design behind Google's internal tuning service, and cite its published white paper for the approach. One GitHub issue reports a notebook failing in its first cell after pip install google-vizier.",
+     "links": {
+      "repo": "https://github.com/google/vizier"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=23023843",
+      "https://news.ycombinator.com/item?id=19020568",
+      "https://github.com/google/vizier/issues/162"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BayBE",
+     "org": "Merck KGaA (EMD Group)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "Bayesian optimisation and design of experiments aimed at chemistry and lab work, with categorical and chemical-descriptor encodings and transfer learning across campaigns.",
+     "good_at": "Experiment campaigns where parameters are substances or other non-numeric choices.",
+     "weak_at": "Narrower focus than general tuners.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/emdgroup/baybe"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Orion",
+     "org": "Epistimio (Mila)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2017",
+     "status": "maintained",
+     "does": "An asynchronous distributed hyperparameter optimiser with a database-backed experiment store and several algorithms.",
+     "good_at": "Reproducible distributed tuning with a CLI workflow.",
+     "weak_at": "Small community; last push in April 2026.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/Epistimio/orion"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "optuna/optuna and OptunaHub",
+    "meta-pytorch/botorch and meta/Ax",
+    "automl.org",
+    "cornellius-gp/gpytorch",
+    "r/MachineLearning",
+    "NeurIPS/ICML BayesOpt workshops"
+   ],
+   "gap": ""
+  },
+  {
+   "name": "Probabilistic programming and Bayesian modelling (PyMC, Stan, NumPyro)",
+   "does": "Lets you write a statistical model as code (priors, likelihood, hierarchy) and then draws samples or approximates the posterior automatically, giving full uncertainty on every parameter.",
+   "uses": [
+    "hierarchical and multilevel regression",
+    "A/B testing and marketing mix models",
+    "small-data science with honest uncertainty",
+    "epidemiology and ecology models",
+    "forecasting with uncertainty"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Stan, PyMC and NumPyro are the three engines most people choose between. Stan's NUTS sampler is regarded as the gold standard for medium-sized hierarchical models and it has interfaces for R, Python and Julia; PyMC is the most approachable Python library and moved to a Numba-default backend with nutpie sampling in v6; NumPyro runs on JAX and is the pick for GPU and speed-focused work. Around them sit specialist layers: Bambi and brms for formula-style models, ArviZ for diagnostics, PyMC-Marketing for marketing models, BlackJAX for composable samplers, and simulation-based inference tools (sbi, BayesFlow) when the likelihood is unavailable. All run on CPU on a laptop; GPUs help only for very large models. Open problems are scaling MCMC to big data and the learning curve of diagnosing a sampler.",
+   "entries": [
+    {
+     "name": "Stan",
+     "org": "Stan Development Team (NumFOCUS)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2012",
+     "status": "active",
+     "does": "A probabilistic programming language with a compiled C++ backend, the NUTS Hamiltonian Monte Carlo sampler and variational methods, accessed from R, Python and Julia.",
+     "good_at": "Reliable, well-diagnosed sampling for hierarchical models; huge documentation and case-study base.",
+     "weak_at": "Stan is its own language and needs a C++ compile step; no discrete parameters; less flexible than JAX-based tools for custom algorithms.",
+     "people_say": "Commenters call Stan's NUTS implementation excellent and easier to debug than Pyro or NumPyro for medium multilevel models, though less expressive; it also powers Prophet underneath.",
+     "links": {
+      "repo": "https://github.com/stan-dev/stan",
+      "home": "https://mc-stan.org/"
+     },
+     "community_links": [
+      "https://hn.svelte.dev/item/41828771",
+      "https://discourse.mc-stan.org/t/how-to-translate-between-pymc-and-stan/38574"
+     ]
+    },
+    {
+     "name": "CmdStanPy",
+     "org": "Stan Development Team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019",
+     "status": "active",
+     "does": "A lightweight Python interface to Stan that compiles and runs Stan programs through CmdStan and loads the draws into Python.",
+     "good_at": "Running Stan from Python without the heavier PyStan layer.",
+     "weak_at": "Requires a working C++ toolchain.",
+     "people_say": "Users of Prophet, which runs on cmdstanpy, report unexpected crashes in cloud deployments because they have little control over the backend. Others say cmdstanpy errors and output can crash or hang PyCharm when run from the IDE, and a cmdstanpy pull request addressed reports of hung subprocesses.",
+     "links": {
+      "repo": "https://github.com/stan-dev/cmdstanpy"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37690081",
+      "https://news.ycombinator.com/item?id=26041972",
+      "https://github.com/stan-dev/cmdstanpy/pull/461"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PyMC",
+     "org": "PyMC Labs / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2009",
+     "status": "active",
+     "does": "A Python library for building Bayesian models with a readable API on a PyTensor backend (Numba by default in v6), fitted by NUTS, ADVI or external samplers such as nutpie, NumPyro and BlackJAX.",
+     "good_at": "Approachable model building for Python users; strong learning material; flexible model graph.",
+     "weak_at": "Compilation overhead and occasional sampler tuning; Stan can be better for some hierarchical models.",
+     "people_say": "One commenter called PyMC and its accompanying book game-changing for writing hierarchical models in a few lines on pandas data, and a Stan forum thread points to a notebook translating between PyMC and Stan.",
+     "links": {
+      "repo": "https://github.com/pymc-devs/pymc",
+      "home": "https://www.pymc.io/",
+      "paper": "https://peerj.com:443/articles/cs-1516"
+     },
+     "community_links": [
+      "https://hn.svelte.dev/item/41828771",
+      "https://discourse.mc-stan.org/t/how-to-translate-between-pymc-and-stan/38574"
+     ]
+    },
+    {
+     "name": "NumPyro",
+     "org": "Pyro team (originally Uber AI, now community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "A Pyro-style probabilistic programming library on JAX with fast NUTS, SVI and JIT compilation for CPU, GPU and TPU.",
+     "good_at": "Speed and GPU use, and composing inference with other JAX code.",
+     "weak_at": "Lower-level than PyMC; fewer beginner tutorials.",
+     "people_say": "One practitioner reported good results with NumPyro; another commenter said both Pyro and NumPyro lean more towards variational inference than Stan does.",
+     "links": {
+      "repo": "https://github.com/pyro-ppl/numpyro",
+      "home": "https://num.pyro.ai/"
+     },
+     "community_links": [
+      "https://hn.svelte.dev/item/41828771"
+     ]
+    },
+    {
+     "name": "Pyro",
+     "org": "Uber AI / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017",
+     "status": "maintained",
+     "does": "Deep probabilistic programming on PyTorch with stochastic variational inference and MCMC.",
+     "good_at": "Combining neural networks with probabilistic models in PyTorch.",
+     "weak_at": "Slower than NumPyro for MCMC; momentum has shifted to JAX.",
+     "people_say": "One commenter said Pyro was used in production for demand forecasting with uncertainty.",
+     "links": {
+      "repo": "https://github.com/pyro-ppl/pyro"
+     },
+     "community_links": [
+      "https://hn.svelte.dev/item/41828771"
+     ]
+    },
+    {
+     "name": "TensorFlow Probability",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017",
+     "status": "maintained",
+     "does": "Distributions, bijectors, MCMC and structural time series on TensorFlow, with a JAX substrate.",
+     "good_at": "Building blocks for custom Bayesian layers and structural time-series models.",
+     "weak_at": "Less approachable for end-user modelling; momentum is low next to PyMC and NumPyro.",
+     "people_say": "Some practitioners point to its time-series package and its distribution abstractions for Monte Carlo work as useful. Others say it was hard to get running and that few people now use it, since the deep learning community has moved to PyTorch and the stats community to Stan or JAX-based tools.",
+     "links": {
+      "repo": "https://github.com/tensorflow/probability"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46408872",
+      "https://news.ycombinator.com/item?id=41059553",
+      "https://news.ycombinator.com/item?id=39871647",
+      "https://news.ycombinator.com/item?id=33448326"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Turing.jl",
+     "org": "TuringLang community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2016",
+     "status": "active",
+     "does": "General-purpose probabilistic programming in Julia with pluggable samplers.",
+     "good_at": "Julia users who want flexible models and fast samplers without leaving the language.",
+     "weak_at": "Julia compile latency and a smaller community.",
+     "people_say": "Commenters describe Turing.jl as one of the main reasons to use Julia for Bayesian statistics, calling it hard to match in Python. One team reported it outperforming PyMC and Dynesty on their comparison.",
+     "links": {
+      "repo": "https://github.com/TuringLang/Turing.jl"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46426925",
+      "https://news.ycombinator.com/item?id=42158456",
+      "https://news.ycombinator.com/item?id=35864060"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ArviZ",
+     "org": "community (ArviZ devs)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015",
+     "status": "active",
+     "does": "Diagnostics, plots and model comparison for Bayesian inference results from PyMC, Stan, NumPyro and others.",
+     "good_at": "A common data format and diagnostics across engines.",
+     "weak_at": "Not a modelling tool on its own.",
+     "people_say": "A user who represents posterior and posterior predictive distributions with it says the API is sane and easy to get around. Another says it works well with xarray for Bayesian modelling.",
+     "links": {
+      "repo": "https://github.com/arviz-devs/arviz"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43998014",
+      "https://news.ycombinator.com/item?id=43999287"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Bambi",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2016",
+     "status": "active",
+     "does": "A formula-based interface on top of PyMC for generalised linear mixed models, like brms for Python.",
+     "good_at": "Quick hierarchical regression from a one-line formula.",
+     "weak_at": "Limited to the model families it wraps.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/bambinos/bambi"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "brms",
+     "org": "community (Paul Buerkner)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2015",
+     "status": "active",
+     "does": "An R package that fits Bayesian generalised multilevel models through Stan using lme4-style formulas.",
+     "good_at": "The easiest way for R users to get Stan-quality multilevel models.",
+     "weak_at": "R only; needs a C++ toolchain.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/paul-buerkner/brms"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BlackJAX",
+     "org": "community (BlackJAX devs)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "active",
+     "does": "A library of composable JAX samplers (NUTS, HMC, SMC, variational) that works on any log-density function.",
+     "good_at": "Research and custom inference algorithms on GPU.",
+     "weak_at": "No modelling language of its own.",
+     "people_say": "A commenter notes that JAX-based NUTS samplers such as BlackJAX, like numpyro, can run chains on a GPU and are efficient for fitting Bayesian models from PyMC.",
+     "links": {
+      "repo": "https://github.com/blackjax-devs/blackjax"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50640391"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "nutpie",
+     "org": "PyMC developers",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "active",
+     "does": "A fast Rust NUTS sampler (nuts-rs) with a Python wrapper that can sample PyMC and Stan models.",
+     "good_at": "Faster sampling than the default PyMC NUTS in many cases.",
+     "weak_at": "Only NUTS.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/pymc-devs/nutpie"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PyMC-Marketing",
+     "org": "PyMC Labs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "active",
+     "does": "Bayesian marketing models on PyMC: media mix modelling, customer lifetime value and buy-till-you-die models.",
+     "good_at": "Ready-made, uncertainty-aware marketing analytics.",
+     "weak_at": "Narrow domain.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/pymc-labs/pymc-marketing"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NIMBLE",
+     "org": "community (UC Berkeley and others)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2014",
+     "status": "maintained",
+     "does": "An R system that extends the BUGS/JAGS modelling language with compiled MCMC and custom algorithms.",
+     "good_at": "Ecology and BUGS-style models with discrete parameters.",
+     "weak_at": "R only; smaller community than Stan.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/nimble-dev/nimble"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "emcee",
+     "org": "community (Dan Foreman-Mackey)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2011",
+     "status": "maintained",
+     "does": "An affine-invariant ensemble MCMC sampler for low-dimensional posteriors, popular in astronomy.",
+     "good_at": "Simple, gradient-free sampling of small problems.",
+     "weak_at": "Struggles in high dimensions.",
+     "people_say": "Scientists recommend it as a simple sampler for estimating parameter uncertainty in continuous models, since it needs no proposal distribution. One user calls it their favourite because of its strong parallelism support.",
+     "links": {
+      "repo": "https://github.com/dfm/emcee"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=8081465",
+      "https://news.ycombinator.com/item?id=9332700",
+      "https://news.ycombinator.com/item?id=9638607"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "sbi",
+     "org": "community (sbi-dev)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "active",
+     "does": "Simulation-based inference with neural density estimators: trains a small network on simulator runs to approximate the posterior when no likelihood is available.",
+     "good_at": "Fitting complex simulators in neuroscience, physics and biology.",
+     "weak_at": "Needs many simulations; network training is separate from classical MCMC.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/sbi-dev/sbi"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BayesFlow",
+     "org": "community (BayesFlow org)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "Amortised Bayesian inference with neural networks: train once, then get posteriors for new data almost instantly.",
+     "good_at": "Repeated inference for many datasets from one trained model.",
+     "weak_at": "Up-front training cost and validation burden.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/bayesflow-org/bayesflow"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Gen.jl",
+     "org": "MIT Probabilistic Computing Project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "maintained",
+     "does": "A general-purpose probabilistic programming system in Julia with programmable inference for structured and vision-style models.",
+     "good_at": "Custom inference programs and generative models with structure.",
+     "weak_at": "Research flavour; small community.",
+     "people_say": "Commenters point to it as a niche Julia option for online inference and non-linear filtering, and mention a talk on using it to clean messy tabular data.",
+     "links": {
+      "repo": "https://github.com/probcomp/Gen.jl"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45521311",
+      "https://news.ycombinator.com/item?id=36973299",
+      "https://news.ycombinator.com/item?id=27533173"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "Stan Discourse (discourse.mc-stan.org)",
+    "PyMC Discourse and pymc-devs",
+    "NumPyro and BlackJAX releases",
+    "Andrew Gelman's blog",
+    "r/statistics",
+    "r/bayesian"
+   ],
+   "gap": ""
+  },
+  {
+   "name": "Deep time-series forecasters trained per dataset (NeuralForecast, PyTorch Forecasting, Time-Series-Library)",
+   "does": "Neural forecasting models (MLPs, recurrent nets, patch-transformers) that you train from scratch on your own series, usually a few million parameters or fewer, rather than using a pretrained foundation model.",
+   "uses": [
+    "demand and sales forecasting across many series",
+    "energy load and weather-adjacent forecasting",
+    "traffic and sensor forecasting",
+    "probabilistic forecasts with quantiles",
+    "research benchmarking of new architectures"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Three toolkits dominate: Nixtla's NeuralForecast (N-BEATS, N-HiTS, TFT, PatchTST, iTransformer, TimesNet, TiDE, TSMixer, DLinear and more behind one fit/predict API with Optuna or Ray tuning), PyTorch Forecasting (TFT, N-BEATS, N-HiTS, DeepAR, PatchTST on Lightning, with a v2 redesign in beta), and Tsinghua's Time-Series-Library for research reproduction. Darts and GluonTS (DeepAR) cover similar ground and are listed in other categories. A recurring debate since the DLinear paper is whether simple linear models beat transformers, and TSLib issues show that reproducing published numbers is hard. Pretrained foundation models (Chronos, TimesFM) have taken the zero-shot niche, but per-dataset training is still the norm when you have lots of history or need custom losses. Everything trains on a single consumer GPU or even CPU; models are tiny.",
+   "entries": [
+    {
+     "name": "NeuralForecast",
+     "org": "Nixtla",
+     "kind": "library",
+     "params": "0.1M to 50M depending on model",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "active",
+     "does": "A scalable library of neural forecasters (NBEATS, NHITS, TFT, PatchTST, iTransformer, TimesNet, TiDE, DeepAR, TSMixer, DLinear, Informer and more) with automatic hyperparameter tuning and probabilistic losses.",
+     "good_at": "Training many models across thousands of series with a uniform API and pandas or polars frames.",
+     "weak_at": "Open issues report some leakage-prone and memory/speed behaviours (for example cross-validation without refit using held-out targets in scaling).",
+     "people_say": "The issue tracker (42 open) shows heavy performance and correctness hygiene work: scaler leakage in cross_validation(refit=False), quantile prediction overwriting trained quantiles, host-device syncs, and a proposal to make Ray optional and default Auto models to Optuna.",
+     "links": {
+      "repo": "https://github.com/Nixtla/neuralforecast"
+     },
+     "community_links": [
+      "https://github.com/Nixtla/neuralforecast/issues/1792",
+      "https://github.com/Nixtla/neuralforecast/issues/1795",
+      "https://github.com/Nixtla/neuralforecast/issues/1677"
+     ]
+    },
+    {
+     "name": "PyTorch Forecasting",
+     "org": "sktime community",
+     "kind": "library",
+     "params": "0.1M to 30M depending on model",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "active",
+     "does": "A PyTorch Lightning library with Temporal Fusion Transformer, N-BEATS, N-HiTS, DeepAR and PatchTST plus baselines, dataset classes and hyperparameter tuning.",
+     "good_at": "Interpretable TFT with variable importance and a well-structured TimeSeriesDataSet.",
+     "weak_at": "Its own README says the v2 API is unstable and to use v1 for production; verbose dataset setup.",
+     "people_say": "Users point to its Temporal Fusion Transformer implementation as a good fit for series that mix time-varying values with categorical and numeric features. One commenter prefers DARTS instead, citing more responsive developers and better docs.",
+     "links": {
+      "repo": "https://github.com/sktime/pytorch-forecasting"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=27696807",
+      "https://news.ycombinator.com/item?id=33449067",
+      "https://news.ycombinator.com/item?id=27697520"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Time-Series-Library (TSLib)",
+     "org": "Tsinghua University (THUML)",
+     "kind": "library",
+     "params": "0.1M to 100M depending on model",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "A research codebase implementing dozens of deep models (TimesNet, iTransformer, PatchTST, Autoformer, DLinear and others) for long and short forecasting, imputation, anomaly detection and classification.",
+     "good_at": "Comparing many architectures under one training script and standard benchmark datasets.",
+     "weak_at": "Reproducibility is a recurring complaint, and several issues raise data-leakage worries.",
+     "people_say": "Open issues repeatedly report that results do not match papers (#809, #759), ask whether implementations match original sources (#705), say PatchTST/TSMixer configs differ from official code (#838), and flag possible data leakage in imputation (#819).",
+     "links": {
+      "repo": "https://github.com/thuml/Time-Series-Library"
+     },
+     "community_links": [
+      "https://github.com/thuml/Time-Series-Library/issues/705",
+      "https://github.com/thuml/Time-Series-Library/issues/809",
+      "https://github.com/thuml/Time-Series-Library/issues/819",
+      "https://github.com/thuml/Time-Series-Library/issues/838"
+     ]
+    },
+    {
+     "name": "N-BEATS and N-HiTS",
+     "org": "Element AI / ServiceNow; Nixtla and CMU (N-HiTS)",
+     "kind": "neural-model",
+     "params": "1M to 20M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 / MIT via NeuralForecast and PyTorch Forecasting",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Stacked fully connected forecasters with trend and seasonality blocks (N-BEATS) and multi-rate pooling for long horizons (N-HiTS). Available in NeuralForecast and PyTorch Forecasting.",
+     "good_at": "Strong, fast univariate and multi-series forecasting without heavy feature engineering.",
+     "weak_at": "Limited support for rich exogenous covariates in the original form (NBEATSx and TFT add them).",
+     "people_say": "Common defaults in forecasting toolkits; the NeuralForecast tracker shows a 2026 report of a missing activation between linear layers in the NHITS block, so check current versions.",
+     "links": {
+      "repo": "https://github.com/Nixtla/neuralforecast"
+     },
+     "community_links": [
+      "https://github.com/Nixtla/neuralforecast/issues/1702"
+     ]
+    },
+    {
+     "name": "Temporal Fusion Transformer (TFT)",
+     "org": "Google Cloud AI research; implementations by the community",
+     "kind": "neural-model",
+     "params": "1M to 10M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT / Apache-2.0 via PyTorch Forecasting and NeuralForecast",
+     "released": "2019",
+     "status": "maintained",
+     "does": "An attention model for multi-horizon forecasting with static, known-future and past covariates and interpretable variable selection and attention.",
+     "good_at": "Series with many covariates and a need to explain which inputs mattered.",
+     "weak_at": "Heavier and slower to train than MLP-style models; sensitive to setup.",
+     "people_say": "Not sampled in this sweep; included in both major toolkits.",
+     "links": {
+      "repo": "https://github.com/sktime/pytorch-forecasting"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DeepAR (GluonTS)",
+     "org": "Amazon",
+     "kind": "neural-model",
+     "params": "0.1M to 5M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "maintained",
+     "does": "An autoregressive recurrent network that learns one global model across many related series and outputs a probability distribution.",
+     "good_at": "Probabilistic forecasts over thousands of similar series, including cold-start items.",
+     "weak_at": "Slower training and decoding than newer MLP models.",
+     "people_say": "A practitioner in payments forecasting found deep models trailed gradient-boosted trees, since they learn seasonality well but handle trends and shocks poorly. Another notes that DeepAR has supported external regressors since 2018.",
+     "links": {
+      "repo": "https://github.com/awslabs/gluonts"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40980151",
+      "https://news.ycombinator.com/item?id=39789407"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PatchTST",
+     "org": "Princeton and IBM researchers (Yuqi Nie et al.)",
+     "kind": "neural-model",
+     "params": "1M to 10M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "maintained",
+     "does": "A transformer that cuts each channel of a series into patches and shares weights across channels, for long-horizon forecasting and self-supervised pretraining.",
+     "good_at": "Long-horizon multivariate forecasting on modest hardware.",
+     "weak_at": "Weak on cross-channel interactions by design; official repo has had no commits since 2024.",
+     "people_say": "TSLib users report that its PatchTST configs differ from the official paper implementation (issue #838).",
+     "links": {
+      "repo": "https://github.com/yuqinie98/PatchTST"
+     },
+     "community_links": [
+      "https://github.com/thuml/Time-Series-Library/issues/838"
+     ]
+    },
+    {
+     "name": "iTransformer",
+     "org": "Tsinghua University (THUML)",
+     "kind": "neural-model",
+     "params": "1M to 10M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Applies attention across variables (inverted tokens) rather than across time steps, so each series becomes one token.",
+     "good_at": "Multivariate forecasting with many related channels.",
+     "weak_at": "Less natural for single-series problems.",
+     "people_say": "Users report that iTransformer's output includes many negative values on positive targets, and that runs on Traffic and PEMS datasets fall short of the paper's results even with the provided scripts. One person ran it on Apple hardware by swapping CUDA for MPS and got poor forecasts.",
+     "links": {
+      "repo": "https://github.com/thuml/iTransformer"
+     },
+     "community_links": [
+      "https://github.com/thuml/iTransformer/issues/116",
+      "https://github.com/thuml/iTransformer/issues/52",
+      "https://github.com/thuml/iTransformer/issues/93",
+      "https://github.com/thuml/iTransformer/issues/64"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DLinear and NLinear (LTSF-Linear)",
+     "org": "CUHK and IDEA researchers (Ailing Zeng et al.)",
+     "kind": "neural-model",
+     "params": "under 1M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "maintained",
+     "does": "One-layer linear forecasters (with trend/seasonal split in DLinear and last-value normalisation in NLinear) that the authors say match or beat transformers on long-horizon benchmarks.",
+     "good_at": "Tiny, fast, hard-to-beat baselines that train in seconds.",
+     "weak_at": "No cross-series interactions or nonlinear covariate handling.",
+     "people_say": "Users say their DLinear reproductions on ETT datasets do not match the multivariate numbers in the paper, and ask why results changed between paper versions. Others have questions about the label_len logic in the data loader and an error when enabling do_predict with Informer.",
+     "links": {
+      "repo": "https://github.com/cure-lab/LTSF-Linear"
+     },
+     "community_links": [
+      "https://github.com/cure-lab/LTSF-Linear/issues/76",
+      "https://github.com/cure-lab/LTSF-Linear/issues/16",
+      "https://github.com/cure-lab/LTSF-Linear/issues/18",
+      "https://github.com/cure-lab/LTSF-Linear/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TimeMixer",
+     "org": "Ant Group / Tsinghua researchers",
+     "kind": "neural-model",
+     "params": "1M to 10M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "maintained",
+     "does": "An all-MLP model that mixes decomposed multiscale seasonal and trend components for forecasting.",
+     "good_at": "Multi-scale patterns at low parameter count.",
+     "weak_at": "Mostly benchmarked on standard research datasets.",
+     "people_say": "Users report an IndexError during training and find that adapting the scripts to their own data is unclear. Others ask how to add future covariates such as forecast temperature, and one could not reproduce the weather results because the output only showed the scale-0 setting.",
+     "links": {
+      "repo": "https://github.com/kwuking/TimeMixer"
+     },
+     "community_links": [
+      "https://github.com/kwuking/TimeMixer/issues/28",
+      "https://github.com/kwuking/TimeMixer/issues/49",
+      "https://github.com/kwuking/TimeMixer/issues/24",
+      "https://github.com/kwuking/TimeMixer/issues/39"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Informer",
+     "org": "Beihang University (Haoyi Zhou et al.)",
+     "kind": "neural-model",
+     "params": "10M to 50M",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "superseded",
+     "does": "A ProbSparse-attention transformer that was the first widely used model for long-sequence forecasting.",
+     "good_at": "Historic reference point and still included in toolkits.",
+     "weak_at": "Outperformed by simpler and newer models in later benchmarks.",
+     "people_say": "Cited mainly as the model the DLinear paper challenged. (General view.)",
+     "links": {
+      "repo": "https://github.com/zhouhaoyi/Informer2020"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RevIN (Reversible Instance Normalization)",
+     "org": "KAIST researchers (Taesung Kim et al.)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "A normalise-then-denormalise layer that removes per-window mean and scale before the model and restores it after, easing distribution shift.",
+     "good_at": "A one-line change that helps almost any neural forecaster.",
+     "weak_at": "Not a model by itself.",
+     "people_say": "One user applying it on top of Informer raised a double-normalisation concern, since the data is already standardised before the RevIN layer.",
+     "links": {
+      "repo": "https://github.com/ts-kim/RevIN"
+     },
+     "community_links": [
+      "https://github.com/ts-kim/RevIN/issues/17"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BasicTS",
+     "org": "Gestalt Cognition Team (Beijing Jiaotong University)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "active",
+     "does": "A fair benchmark and toolkit for time-series and spatio-temporal forecasting, with unified data loaders and many baseline models.",
+     "good_at": "Reproducible comparisons across traffic and general forecasting models.",
+     "weak_at": "Research-oriented; less polished for production.",
+     "people_say": "A user found that running its data preparation and training scripts from PyCharm could not locate the dataset files, and shared path fixes along with usability suggestions.",
+     "links": {
+      "repo": "https://github.com/GestaltCogTeam/BasicTS"
+     },
+     "community_links": [
+      "https://github.com/GestaltCogTeam/BasicTS/issues/139"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "Nixtla (nixtlaverse) blog and GitHub",
+    "thuml on GitHub",
+    "sktime community",
+    "r/MachineLearning forecasting threads",
+    "ICLR and NeurIPS time-series workshops"
+   ],
+   "gap": "No single maintained benchmark settles which per-dataset architecture is best; reproducibility of published numbers is a documented problem."
+  },
+  {
+   "name": "Contextual bandits and online learning (Vowpal Wabbit, River)",
+   "does": "Learns one example at a time from a stream, and in the bandit case also decides which option to show next, balancing exploring new choices against exploiting what already works.",
+   "uses": [
+    "choosing which headline, product or notification to show",
+    "adaptive A/B testing",
+    "online ranking and recommendation",
+    "streaming classification with drift",
+    "learning from logged decisions (off-policy evaluation)"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Vowpal Wabbit (cb_explore_adf and related reductions) remains the main open-source engine for production contextual bandits, and River is the main Python library for general online machine learning, including a bandit module. Microsoft retired the hosted Azure AI Personalizer service on 25 August 2026, leaving self-hosted VW or River as the practical route; the cloud service itself is out of scope here. Open Bandit Pipeline (OBP) offers off-policy evaluation tooling but its repository has been quiet since mid-2024 and carries open correctness questions. MOA (Java) and CapyMOA (Python) cover stream mining with drift. Scikit-multiflow was merged into River and is superseded. All of this runs on CPU in well under a gigabyte.",
+   "entries": [
+    {
+     "name": "Vowpal Wabbit (contextual bandits)",
+     "org": "Microsoft Research / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2007",
+     "status": "maintained",
+     "does": "Provides contextual bandit learners with epsilon-greedy, bagging, cover and softmax exploration, action-dependent features, offline policy evaluation and bindings for Python, Java, C# and WebAssembly.",
+     "good_at": "Production-style decision services that must learn continuously with tiny memory; the engine behind the former Personalizer service.",
+     "weak_at": "Hard to learn; documentation and wheels have lagged; counterfactual evaluation needs discipline.",
+     "people_say": "The repository currently shows no open issues, and recent releases (9.11.x in 2026) show the project is still maintained, though it is described by users as powerful but terse. Microsoft's own Personalizer docs page announces the managed service's retirement on 25 August 2026.",
+     "links": {
+      "repo": "https://github.com/VowpalWabbit/vowpal_wabbit"
+     },
+     "community_links": [
+      "https://learn.microsoft.com/en-us/azure/ai-services/personalizer/"
+     ]
+    },
+    {
+     "name": "River",
+     "org": "community (Max Halford and contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019",
+     "status": "active",
+     "does": "Online machine learning in Python: incremental classifiers, regressors, clustering, anomaly detectors, drift detectors, feature pipelines and bandit policies, all updated one sample at a time.",
+     "good_at": "Learning from streams with constant memory, handling concept drift, and combining a model with preprocessing in one pipeline.",
+     "weak_at": "Slower per-sample than compiled engines; fewer models than scikit-learn; some correctness bugs still being found by audits.",
+     "people_say": "The open issue list (57) shows an active drift-module roadmap and a Rust speed-up exploration, alongside bug reports such as Hoeffding trees crashing on string values in 0.27.0.",
+     "links": {
+      "repo": "https://github.com/online-ml/river"
+     },
+     "community_links": [
+      "https://github.com/online-ml/river/issues/1914",
+      "https://github.com/online-ml/river/issues/2108"
+     ]
+    },
+    {
+     "name": "Open Bandit Pipeline (OBP)",
+     "org": "ZOZO Research",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "stale",
+     "does": "A Python toolkit for bandit simulation and off-policy evaluation with the public Open Bandit Dataset from ZOZOTOWN.",
+     "good_at": "Comparing off-policy estimators (IPW, doubly robust and others) on realistic logged data.",
+     "weak_at": "No commits since mid-2024; open issues question estimator correctness and note vulnerable pinned dependencies.",
+     "people_say": "Open issues ask whether the self-normalised estimator is wrong (#187), whether code trains on the test set (#202), and flag vulnerabilities in torch, pandas and Pillow (#206).",
+     "links": {
+      "repo": "https://github.com/st-tech/zr-obp"
+     },
+     "community_links": [
+      "https://github.com/st-tech/zr-obp/issues/187",
+      "https://github.com/st-tech/zr-obp/issues/202",
+      "https://github.com/st-tech/zr-obp/issues/206"
+     ]
+    },
+    {
+     "name": "MABWiser",
+     "org": "Fidelity Investments",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "maintained",
+     "does": "A Python library of parallel multi-armed and contextual bandits (UCB, Thompson sampling, LinUCB, epsilon-greedy and more) with a scikit-learn-style fit and predict interface.",
+     "good_at": "A friendly API for classic bandit policies with simulators and tests.",
+     "weak_at": "No pushes since September 2024; not a streaming engine.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/fidelity/mabwiser"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Mab2Rec",
+     "org": "Fidelity Investments",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "see repo (licence not detected by GitHub)",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Builds recommender systems from multi-armed bandits on top of MABWiser, with training, scoring and evaluation tools.",
+     "good_at": "Bandit-based recommenders with cold-start handling.",
+     "weak_at": "Small project; licence not clearly flagged in repo metadata.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/fidelity/mab2rec"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Coba",
+     "org": "Vowpal Wabbit team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2020",
+     "status": "maintained",
+     "does": "A benchmarking framework for contextual bandit algorithms across many datasets and learners including VW.",
+     "good_at": "Fair comparison of bandit algorithms.",
+     "weak_at": "Small community.",
+     "people_say": "A user of its evaluation tooling reports that the variance of the IPS estimator is so high they doubt decisions made from it when comparing VW models with non-VW baselines.",
+     "links": {
+      "repo": "https://github.com/VowpalWabbit/coba"
+     },
+     "community_links": [
+      "https://github.com/VowpalWabbit/coba/issues/38"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SMPyBandits",
+     "org": "community (Lilian Besson)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2016",
+     "status": "maintained",
+     "does": "A research framework for single- and multi-player multi-armed bandit algorithms with many policies and simulation tools.",
+     "good_at": "Reproducing and comparing academic bandit algorithms.",
+     "weak_at": "Research code rather than a production library.",
+     "people_say": "Open issues and pull requests propose newer bandit methods for the library, including SparseUCB, rotting arms and an adaptive tracker for distribution changes.",
+     "links": {
+      "repo": "https://github.com/SMPyBandits/SMPyBandits"
+     },
+     "community_links": [
+      "https://github.com/SMPyBandits/SMPyBandits/pull/206",
+      "https://github.com/SMPyBandits/SMPyBandits/issues/146",
+      "https://github.com/SMPyBandits/SMPyBandits/issues/73"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MOA (Massive Online Analysis)",
+     "org": "University of Waikato",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2007",
+     "status": "active",
+     "does": "A Java framework for data-stream mining with classifiers, regressors, clustering, outlier detection and concept-drift detectors, and tooling for stream evaluation.",
+     "good_at": "Established stream-mining algorithms and evaluation protocols.",
+     "weak_at": "Java-centric workflow.",
+     "people_say": "The Experimenter tab has a bug: clicking Browse to pick a results directory throws a NullPointerException.",
+     "links": {
+      "repo": "https://github.com/Waikato/moa"
+     },
+     "community_links": [
+      "https://github.com/Waikato/moa/issues/180"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CapyMOA",
+     "org": "University of Waikato and collaborators",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2023",
+     "status": "active",
+     "does": "A Python toolbox that wraps MOA and adds native learners for efficient stream classification, regression and drift detection.",
+     "good_at": "Using MOA's algorithm set from Python with fast evaluators.",
+     "weak_at": "Young project with a Java runtime requirement behind it.",
+     "people_say": "A recent CapyMOA pull request fixes anomaly detectors so the resolved random seed reaches the MOA component instead of being dropped.",
+     "links": {
+      "repo": "https://github.com/adaptive-machine-learning/CapyMOA"
+     },
+     "community_links": [
+      "https://github.com/adaptive-machine-learning/CapyMOA/pull/466"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "scikit-multiflow",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2017",
+     "status": "superseded",
+     "does": "An earlier Python streaming-ML package whose maintainers merged it with creme to form River.",
+     "good_at": "Historical tutorials and papers.",
+     "weak_at": "No pushes since late 2023.",
+     "people_say": "Its own repo describes it as one of the two ancestors of River, so new work goes to River. (From the repo description.)",
+     "links": {
+      "repo": "https://github.com/scikit-multiflow/scikit-multiflow"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LinUCB, Thompson sampling and epsilon-greedy (bandit policies)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "n/a (algorithms)",
+     "released": "2010",
+     "status": "active",
+     "does": "The three families people actually deploy: LinUCB uses a linear model per arm with an optimism bonus, Thompson sampling draws from a posterior, epsilon-greedy explores at random a fixed fraction of the time.",
+     "good_at": "Simple, interpretable exploration with a few lines of code.",
+     "weak_at": "Linear assumptions (LinUCB) and sensitivity to reward delay and logging mistakes.",
+     "people_say": "Typical advice is to start with Thompson sampling or epsilon-greedy and only add context once the baseline is logging properly. (General view; not a sampled thread.)",
+     "links": {
+      "repo": "https://github.com/fidelity/mabwiser"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FTRL-Proximal and Hoeffding trees (online learners)",
+     "org": "Google (FTRL); Domingos and Hulten (Hoeffding)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "n/a (algorithms, implemented in VW, River and MOA)",
+     "released": "2000",
+     "status": "active",
+     "does": "FTRL-Proximal is a sparse online linear learner used for ad click prediction; Hoeffding trees grow a decision tree incrementally from a stream using statistical bounds.",
+     "good_at": "Constant memory and one pass over unbounded streams.",
+     "weak_at": "Accuracy trails batch-trained boosted trees on stationary data.",
+     "people_say": "River contributors ported the skmultiflow tree algorithms to River's dictionary-based API, and a separate pull request adds Stochastic Gradient Trees, which it contrasts with Hoeffding trees.",
+     "links": {
+      "repo": "https://github.com/online-ml/river"
+     },
+     "community_links": [
+      "https://github.com/online-ml/river/pull/362",
+      "https://github.com/online-ml/river/pull/458"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "VowpalWabbit/vowpal_wabbit and coba",
+    "online-ml/river",
+    "Waikato MOA and CapyMOA",
+    "r/MachineLearning",
+    "RecSys and ICML bandit workshops"
+   ],
+   "gap": "Hosted personalisation services (Azure Personalizer, retired 25 August 2026) are out of scope; no turnkey open-source replacement with a UI exists, so teams assemble VW or River by hand."
+  },
+  {
+   "name": "Hidden Markov models and conditional random fields (hmmlearn, CRFsuite)",
+   "does": "Models a sequence as hidden states that emit observations (HMM) or as a labelled chain scored by features (CRF), then decodes the most likely state or label sequence.",
+   "uses": [
+    "named-entity and part-of-speech tagging with CRFs",
+    "regime detection in financial or sensor series",
+    "gesture and activity recognition",
+    "gene and protein sequence labelling",
+    "speech decoding in classic recognisers"
+   ],
+   "maturity": "mature",
+   "state_of_play": "hmmlearn (scikit-learn-style HMMs) and python-crfsuite/sklearn-crfsuite are the stable, small choices, and both are slow-moving: hmmlearn's last push was October 2024 and has had an open call for maintainers since 2017, while sklearn-crfsuite has seen little change. pomegranate was rewritten on PyTorch in 1.0 with GPU support but dropped some HMM features (silent states and Viterbi were not yet implemented) and users report NaNs and API confusion. Dynamax (JAX) and the ssm package are the modern research options for state-space and HMM models. In NLP, neural taggers replaced CRFs as the main approach, though a linear-chain CRF layer on top of a neural encoder (pytorch-crf, NCRF++) is still standard for sequence labelling. Everything is CPU-light.",
+   "entries": [
+    {
+     "name": "hmmlearn",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2014",
+     "status": "maintained",
+     "does": "Gaussian, multinomial, Poisson and Gaussian-mixture hidden Markov models with a scikit-learn-like API: fit with Baum-Welch, decode with Viterbi.",
+     "good_at": "Quick regime and sequence models on small data; the standard Python HMM package.",
+     "weak_at": "Numerical issues and non-convergence on GMM-HMMs; no neural emissions; slow-moving upkeep.",
+     "people_say": "A 2017 issue titled 'Looking for maintainers' is still open, and users report non-convergence, NaN start probabilities and missing min_covar support in GMMHMM.",
+     "links": {
+      "repo": "https://github.com/hmmlearn/hmmlearn"
+     },
+     "community_links": [
+      "https://github.com/hmmlearn/hmmlearn/issues/176",
+      "https://github.com/hmmlearn/hmmlearn/issues/365"
+     ]
+    },
+    {
+     "name": "pomegranate",
+     "org": "community (Jacob Schreiber)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2014",
+     "status": "maintained",
+     "does": "Probabilistic models (HMMs, Bayesian networks, mixtures) written as PyTorch modules with GPU support; version 1.0 was a ground-up rewrite.",
+     "good_at": "Batched, GPU-capable probabilistic models inside a PyTorch workflow.",
+     "weak_at": "The rewrite changed the API and left silent states and Viterbi decoding unimplemented; users report NaNs and device errors.",
+     "people_say": "Issues ask for the 1.0 equivalent of from_samples (#1105), report NaNs training DenseHMM (#1119) and a NotImplementedError for a zero-inflated Poisson HMM (#1107).",
+     "links": {
+      "repo": "https://github.com/jmschrei/pomegranate"
+     },
+     "community_links": [
+      "https://github.com/jmschrei/pomegranate/issues/1105",
+      "https://github.com/jmschrei/pomegranate/issues/1107",
+      "https://github.com/jmschrei/pomegranate/issues/1119"
+     ]
+    },
+    {
+     "name": "CRFsuite",
+     "org": "Naoaki Okazaki",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2007",
+     "status": "stale",
+     "does": "A fast C implementation of linear-chain conditional random fields with L-BFGS, SGD, averaged perceptron and other trainers.",
+     "good_at": "Fast, well-understood sequence labelling on hand-built features.",
+     "weak_at": "Linear-chain only; last push in 2024.",
+     "people_say": "Not sampled in this sweep; it is the engine behind the Python wrappers.",
+     "links": {
+      "repo": "https://github.com/chokkan/crfsuite"
+     },
+     "community_links": []
+    },
+    {
+     "name": "python-crfsuite",
+     "org": "Scrapinghub (Zyte) / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2014",
+     "status": "maintained",
+     "does": "A Python binding for CRFsuite that trains and tags without needing to build the C library yourself.",
+     "good_at": "Easy CRF training from Python with feature dictionaries.",
+     "weak_at": "Linear-chain only; features are hand-crafted.",
+     "people_say": "Installation is the recurring pain point: no Windows wheels, build failures on Python 3.10 and older gcc, and an import error on Python 2.7. Pull requests have proposed CI wheel builds and a cibuildwheel publishing workflow.",
+     "links": {
+      "repo": "https://github.com/scrapinghub/python-crfsuite"
+     },
+     "community_links": [
+      "https://github.com/scrapinghub/python-crfsuite/issues/29",
+      "https://github.com/scrapinghub/python-crfsuite/issues/130",
+      "https://github.com/scrapinghub/python-crfsuite/pull/45",
+      "https://github.com/scrapinghub/python-crfsuite/issues/23",
+      "https://github.com/scrapinghub/python-crfsuite/pull/53",
+      "https://github.com/scrapinghub/python-crfsuite/pull/144"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "sklearn-crfsuite",
+     "org": "community (TeamHG-Memex)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (per PyPI; GitHub does not detect a licence file)",
+     "released": "2015",
+     "status": "maintained",
+     "does": "A scikit-learn-style wrapper around python-crfsuite for tagging with cross-validation and metrics.",
+     "good_at": "Dropping a CRF into a scikit-learn workflow.",
+     "weak_at": "Thin wrapper; documentation is basic.",
+     "people_say": "Users hit breaks after scikit-learn updates, such as a repr AttributeError and flat_classification_report failing once scikit-learn enforced keyword arguments. Questions also come up about duplicate feature keys and about runs that give different results on identical input.",
+     "links": {
+      "repo": "https://github.com/TeamHG-Memex/sklearn-crfsuite"
+     },
+     "community_links": [
+      "https://github.com/TeamHG-Memex/sklearn-crfsuite/issues/60",
+      "https://github.com/TeamHG-Memex/sklearn-crfsuite/issues/66",
+      "https://github.com/TeamHG-Memex/sklearn-crfsuite/issues/23",
+      "https://github.com/TeamHG-Memex/sklearn-crfsuite/issues/9"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CRF++",
+     "org": "Taku Kudo",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD or LGPL (your choice)",
+     "released": "2005",
+     "status": "stale",
+     "does": "A classic C++ CRF toolkit that was the default for NER, chunking and Japanese segmentation before neural taggers.",
+     "good_at": "Template-based feature definitions and quick training.",
+     "weak_at": "Old codebase; most users moved to CRFsuite or neural layers.",
+     "people_say": "Still seen in older NLP pipelines. (General view.)",
+     "links": {
+      "repo": "https://github.com/taku910/crfpp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pytorch-crf",
+     "org": "community (Kemal Kurniawan)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2017",
+     "status": "stale",
+     "does": "A linear-chain CRF layer for PyTorch used on top of BiLSTM or transformer encoders for sequence labelling.",
+     "good_at": "Adding structured decoding to a neural tagger in a few lines.",
+     "weak_at": "No pushes since mid-2024.",
+     "people_say": "Widely copied into NER tutorials. (General view.)",
+     "links": {
+      "repo": "https://github.com/kmkurn/pytorch-crf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NCRF++",
+     "org": "community (Jie Yang, SUTD)",
+     "kind": "library",
+     "params": "about 1M to 10M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017",
+     "status": "stale",
+     "does": "A neural sequence-labelling toolkit (char LSTM/CNN, word LSTM/CNN plus CRF) driven by a config file.",
+     "good_at": "Reproducing BiLSTM-CRF NER and tagging systems.",
+     "weak_at": "Not updated since 2022; superseded by transformer taggers.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/jiesutd/NCRFpp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Dynamax",
+     "org": "Probabilistic ML group (Kevin Murphy et al.)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "active",
+     "does": "A JAX package for probabilistic state-space models including HMMs, linear dynamical systems and switching models, with parallel inference.",
+     "good_at": "Fast, differentiable, GPU-friendly HMM and state-space fitting.",
+     "weak_at": "JAX learning curve; less documentation than hmmlearn.",
+     "people_say": "A Dynamax pull request adds spherical, diagonal and tied covariance variants of the Gaussian HMM.",
+     "links": {
+      "repo": "https://github.com/probml/dynamax"
+     },
+     "community_links": [
+      "https://github.com/probml/dynamax/pull/133"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ssm (Bayesian state-space models)",
+     "org": "Linderman Lab (Stanford)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "stale",
+     "does": "Python package for HMMs, switching linear dynamical systems and recurrent variants used in neuroscience.",
+     "good_at": "Rich switching-state models for neural and behavioural time series.",
+     "weak_at": "Last push May 2025; Dynamax is the JAX successor path.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/lindermanlab/ssm"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pgmpy",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2013",
+     "status": "active",
+     "does": "Python toolkit for probabilistic graphical models: Bayesian and Markov networks, dynamic Bayesian networks, structure learning and causal inference.",
+     "good_at": "Teaching and small-network inference and structure learning.",
+     "weak_at": "Not built for very large networks.",
+     "people_say": "A pgmpy pull request adds a base class for continuous nodes that discretizes them into discrete factors. A Clojure post lists pgmpy among the Python libraries it can reach through libpython-clj.",
+     "links": {
+      "repo": "https://github.com/pgmpy/pgmpy"
+     },
+     "community_links": [
+      "https://github.com/pgmpy/pgmpy/pull/686",
+      "https://news.ycombinator.com/item?id=46417817"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "deeptime",
+     "org": "community (Moritz Hoffmann et al.)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "2018",
+     "status": "active",
+     "does": "A time-series analysis library with Markov state models, hidden Markov models, dimensionality reduction (TICA, VAMPnets) and clustering, aimed at molecular dynamics.",
+     "good_at": "Markov modelling of dynamical systems.",
+     "weak_at": "Domain-specific API.",
+     "people_say": "A deeptime pull request drafts VAMPnets with PyTorch as an optional dependency, flagged as still subject to API change.",
+     "links": {
+      "repo": "https://github.com/deeptime-ml/deeptime"
+     },
+     "community_links": [
+      "https://github.com/deeptime-ml/deeptime/pull/82"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "pytorch-struct",
+     "org": "Harvard NLP",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "stale",
+     "does": "Differentiable structured prediction (linear-chain CRF, HMM, trees, semi-Markov models) in PyTorch.",
+     "good_at": "Batched CRF and HMM inference inside neural models.",
+     "weak_at": "Research code, last pushed in 2022.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/harvardnlp/pytorch-struct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "seqlearn",
+     "org": "community (Lars Buitinck)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2013",
+     "status": "stale",
+     "does": "A sequence classification toolkit with structured perceptron and HMM taggers using a scikit-learn-like interface.",
+     "good_at": "Small structured-perceptron baselines.",
+     "weak_at": "No pushes since 2023.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/larsmans/seqlearn"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Viterbi, Baum-Welch and forward-backward (core HMM algorithms)",
+     "org": "community (textbook methods)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "n/a (algorithms)",
+     "released": "1967",
+     "status": "active",
+     "does": "Viterbi finds the single best hidden-state path, forward-backward gives per-step state probabilities, Baum-Welch learns parameters by expectation-maximisation.",
+     "good_at": "Small, transparent sequence models that run on microcontrollers.",
+     "weak_at": "Strong independence assumptions and local optima in training.",
+     "people_say": "Viterbi, forward-backward and Baum-Welch share the same dynamic programming and differ mainly in max versus sum. hmmlearn pull requests add scaled forward-backward for faster training and a memory fix for multi-sequence GMMHMM fits.",
+     "links": {
+      "repo": "https://github.com/hmmlearn/hmmlearn"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37891311",
+      "https://github.com/hmmlearn/hmmlearn/pull/426",
+      "https://github.com/hmmlearn/hmmlearn/pull/437"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "hmmlearn and pomegranate issues",
+    "probml/dynamax",
+    "Zyte open source",
+    "r/MachineLearning",
+    "r/LanguageTechnology"
+   ],
+   "gap": "No actively maintained GPU-ready HMM library with the stability of hmmlearn exists; hmmlearn's own maintainer call has been open since 2017."
+  },
+  {
+   "name": "Change-point detection (ruptures, BOCPD)",
+   "does": "Finds the points in a series where its statistical behaviour shifts (mean, variance, trend or pattern), either offline over a whole series or online as data arrives.",
+   "uses": [
+    "monitoring KPIs for sudden shifts",
+    "segmenting sensor or activity recordings",
+    "detecting drift in production models",
+    "regime detection in finance and climate data",
+    "log and incident analysis"
+   ],
+   "maturity": "mature",
+   "state_of_play": "ruptures is the standard Python library for offline detection (PELT, binary segmentation, window and dynamic programming with many cost functions), though it needs penalty and cost choices from the user and has no online mode; its tracker shows 23 open issues, requests for Python 3.14 support and documentation gaps. Bayesian online change-point detection (BOCPD) has mostly small research or hobby implementations; bayesian_changepoint_detection is slow-moving. R has the changepoint and Rbeast packages. ClaSPy and the aeon toolkit offer time-series segmentation, and the Turing Change Point benchmark repository compares many methods. Streaming drift detectors (ADWIN, Page-Hinkley) in River serve the online case. Deep change-point detectors exist in papers but rarely reach production. Everything is lightweight.",
+   "entries": [
+    {
+     "name": "ruptures",
+     "org": "community (Charles Truong, ENS Paris-Saclay)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2018",
+     "status": "maintained",
+     "does": "Offline change-point detection with PELT, binary segmentation, bottom-up, window sliding and dynamic programming, over cost functions such as L2, RBF, linear and auto-regressive.",
+     "good_at": "A clean, benchmarked set of classic segmentation algorithms with plots and metrics.",
+     "weak_at": "No online mode; results depend on cost and penalty choice; users hit misses on spikes and speed limits on large series.",
+     "people_say": "Open issues ask for advice on penalties and costs, report missed spikes (#331), slow Binseg (#245), and a request to test it in a real-time structural-break competition (#378).",
+     "links": {
+      "repo": "https://github.com/deepcharles/ruptures"
+     },
+     "community_links": [
+      "https://github.com/deepcharles/ruptures/issues/245",
+      "https://github.com/deepcharles/ruptures/issues/331",
+      "https://github.com/deepcharles/ruptures/issues/378"
+     ]
+    },
+    {
+     "name": "bayesian_changepoint_detection (BOCPD)",
+     "org": "community (Johannes Kulick)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2014",
+     "status": "maintained",
+     "does": "A Python implementation of Bayesian online change-point detection (Adams and MacKay) with online and offline variants.",
+     "good_at": "A probability of a change at every step with uncertainty.",
+     "weak_at": "Scales quadratically with run length unless pruned; needs a conjugate observation model.",
+     "people_say": "Its appeal is a probability for each possible change and easier extension to high-dimensional data. Pull requests sped up the online and offline detectors, with offline runs on long series dropping from minutes to seconds.",
+     "links": {
+      "repo": "https://github.com/hildensia/bayesian_changepoint_detection"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=36417890",
+      "https://github.com/hildensia/bayesian_changepoint_detection/pull/50",
+      "https://github.com/hildensia/bayesian_changepoint_detection/pull/114"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "changepoint (R package)",
+     "org": "community (Rebecca Killick and Idris Eckley)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL (see CRAN; GitHub shows none)",
+     "released": "2016",
+     "status": "maintained",
+     "does": "The standard R package for detecting changes in mean and variance with PELT, binary segmentation and segment neighbourhood.",
+     "good_at": "Reliable fast PELT; widely cited in statistics.",
+     "weak_at": "Mean/variance shifts only; limited to univariate series.",
+     "people_say": "A GitHub issue reports that cpt.mean with the CUSUM method always emits a warning, whatever the parameters.",
+     "links": {
+      "repo": "https://github.com/rkillick/changepoint"
+     },
+     "community_links": [
+      "https://github.com/rkillick/changepoint/issues/15"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ClaSPy",
+     "org": "community (Arik Ermshaus, Patrick Schaefer, Ulf Leser)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Time-series segmentation by classification score (ClaSP), which finds changes in shape or pattern rather than only mean or variance.",
+     "good_at": "Segmenting recordings with repeating patterns such as activity or ECG.",
+     "weak_at": "Heavier than classic cost-based methods; needs window size choice.",
+     "people_say": "The on-topic complaint is installation: pip cannot find any claspy distribution to install.",
+     "links": {
+      "repo": "https://github.com/ermshaua/claspy"
+     },
+     "community_links": [
+      "https://github.com/ermshaua/claspy/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Turing Change Point Detection Benchmark (TCPDBench)",
+     "org": "Alan Turing Institute",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "maintained",
+     "does": "A benchmark harness and annotated dataset for comparing change-point detectors written in Python and R.",
+     "good_at": "Seeing how many methods behave on the same annotated real series.",
+     "weak_at": "Benchmark code, not a production library.",
+     "people_say": "Custom-dataset runs hit problems: the prophet method was skipped by the abed runner, a BOCPDMS run failed on array broadcasting, and Docker builds broke on pip and freetype. A Python library wrapper has been requested.",
+     "links": {
+      "repo": "https://github.com/alan-turing-institute/TCPDBench"
+     },
+     "community_links": [
+      "https://github.com/alan-turing-institute/TCPDBench/issues/10",
+      "https://github.com/alan-turing-institute/TCPDBench/issues/8",
+      "https://github.com/alan-turing-institute/TCPDBench/issues/2",
+      "https://github.com/alan-turing-institute/TCPDBench/pull/5",
+      "https://github.com/alan-turing-institute/TCPDBench/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Rbeast (BEAST)",
+     "org": "community (Kaiguang Zhao)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "see repo (GitHub shows none)",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Bayesian change-point detection and decomposition into trend, season and outliers for R, Python and MATLAB, with probabilities for every change.",
+     "good_at": "Satellite and ecological time series with seasonality and trend breaks.",
+     "weak_at": "Slower than PELT; model assumptions to understand.",
+     "people_say": "One issue reports that Rbeast crashes MATLAB on Linux.",
+     "links": {
+      "repo": "https://github.com/zhaokg/Rbeast"
+     },
+     "community_links": [
+      "https://github.com/zhaokg/Rbeast/issues/13"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "aeon (segmentation module)",
+     "org": "community (aeon-toolkit)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2022",
+     "status": "active",
+     "does": "A time-series machine learning toolkit whose segmentation and anomaly modules include ClaSP-style detectors, and which wraps ruptures in its tests and CI.",
+     "good_at": "Using change-point detection alongside classification and clustering in one toolkit.",
+     "weak_at": "Segmentation coverage is smaller than the toolkit's classification coverage.",
+     "people_say": "ruptures' tracker has an issue about installing ruptures on aeon's CI (#351), showing the two projects are coupled.",
+     "links": {
+      "repo": "https://github.com/aeon-toolkit/aeon"
+     },
+     "community_links": [
+      "https://github.com/deepcharles/ruptures/issues/351"
+     ]
+    },
+    {
+     "name": "Kats (change-point detectors)",
+     "org": "Meta (Facebook Research)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "maintained",
+     "does": "A time-series toolkit that includes CUSUM and Bayesian online change-point detectors, outlier detection and forecasting.",
+     "good_at": "Using proven detectors from Meta's internal toolchain.",
+     "weak_at": "Dependency pins make installation hard on recent Python.",
+     "people_say": "Installation is the main complaint: pip install kats fails on Windows 10 and in Docker builds, and a numpy build error appears in a clean install. Some users also hit an ImportError on the outlier detector import.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/Kats"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/Kats/issues/308"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "STUMPY (FLUSS segmentation)",
+     "org": "community (TD Ameritrade open source)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019",
+     "status": "active",
+     "does": "Matrix-profile library whose FLUSS and FLOSS algorithms find regime changes by looking for where nearest-neighbour patterns stop crossing.",
+     "good_at": "Shape-based regime changes without choosing a cost function; streaming variant exists.",
+     "weak_at": "Need a window size; compute grows with series length.",
+     "people_say": "A work-in-progress STUMPY pull request adds top-k nearest-neighbour outputs to its matrix profile functions.",
+     "links": {
+      "repo": "https://github.com/stumpy-dev/stumpy"
+     },
+     "community_links": [
+      "https://github.com/stumpy-dev/stumpy/pull/595"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "River drift detectors (ADWIN, DDM, Page-Hinkley)",
+     "org": "community (River)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019",
+     "status": "active",
+     "does": "One-pass detectors that flag a change in the mean of a stream (often a model's error rate) as each value arrives.",
+     "good_at": "Online change detection with constant memory.",
+     "weak_at": "Univariate; sensitive to thresholds.",
+     "people_say": "River maintainers have opened a 'drift module roadmap' issue to broaden detector coverage and build an evaluation harness.",
+     "links": {
+      "repo": "https://github.com/online-ml/river"
+     },
+     "community_links": [
+      "https://github.com/online-ml/river/issues/1914"
+     ]
+    },
+    {
+     "name": "PELT and Binary Segmentation (methods)",
+     "org": "community (Killick, Fearnhead and Eckley 2012; Scott and Knott 1974)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "n/a (algorithms)",
+     "released": "2012",
+     "status": "active",
+     "does": "PELT finds the exact optimal set of change points under a penalty in near-linear time; binary segmentation greedily splits the series, faster but approximate.",
+     "good_at": "Fast offline detection on long series with a clear cost.",
+     "weak_at": "The penalty value drives the answer; no uncertainty estimate.",
+     "people_say": "ruptures users keep asking how to choose the penalty (#275) and how pruning works (#306).",
+     "links": {
+      "repo": "https://github.com/deepcharles/ruptures"
+     },
+     "community_links": [
+      "https://github.com/deepcharles/ruptures/issues/275",
+      "https://github.com/deepcharles/ruptures/issues/306"
+     ]
+    },
+    {
+     "name": "CUSUM and EWMA control charts (methods)",
+     "org": "community (Page 1954; industrial statistics)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "n/a (algorithms)",
+     "released": "1954",
+     "status": "active",
+     "does": "Running sums or smoothed averages that alarm when a stream shifts beyond a tolerance, used in quality control and sensors.",
+     "good_at": "Tiny, transparent online detectors for a known baseline.",
+     "weak_at": "Need a stable baseline and tuned thresholds.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/Kats"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Deep change-point detectors (TIRE and KL-CPD)",
+     "org": "research groups",
+     "kind": "neural-model",
+     "params": "about 1M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "varies by research repo",
+     "released": "2019",
+     "status": "stale",
+     "does": "Neural approaches that learn representations or discrepancy scores for change detection, such as autoencoder embeddings (TIRE) or kernel two-sample tests (KL-CPD).",
+     "good_at": "Multivariate or high-dimensional streams where classic costs fail.",
+     "weak_at": "Mostly paper code; rarely beats simple methods on standard benchmarks.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/alan-turing-institute/TCPDBench"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "deepcharles/ruptures",
+    "alan-turing-institute/TCPDBench",
+    "aeon-toolkit",
+    "r/statistics",
+    "r/datascience"
+   ],
+   "gap": "No maintained, general-purpose online multivariate change-point library with uncertainty estimates exists; BOCPD implementations are small research repos."
+  },
+  {
+   "name": "Association rule mining and frequent patterns (Apriori, FP-Growth, mlxtend)",
+   "does": "Finds items, events or purchases that occur together frequently and turns them into if-then rules with support, confidence and lift.",
+   "uses": [
+    "market-basket analysis",
+    "cross-sell and bundle suggestions",
+    "co-occurring alarms or log events",
+    "sequential pattern mining on click paths",
+    "rule-based interpretable classifiers"
+   ],
+   "maturity": "mature",
+   "state_of_play": "mlxtend's apriori, fpgrowth and association_rules functions on pandas DataFrames are what most Python users run; the cost is memory, and the tracker has several reports of dense blow-ups on large or sparse data (including a low-memory Apriori issue still open). Efficient-Apriori is a lean pure-Python alternative and apyori is stale. R users rely on arules; Java users on SPMF, which lists hundreds of pattern-mining algorithms under GPL-3 with a GUI and command line; Spark MLlib provides FP-Growth and PrefixSpan at cluster scale. Recent work is less about the algorithms and more about pruning the flood of redundant rules; interpretable rule learners such as RuleFit, skope-rules and imodels build on the same ideas for prediction. Memory scales with the number of frequent itemsets, not model size.",
+   "entries": [
+    {
+     "name": "mlxtend (apriori, fpgrowth, association_rules)",
+     "org": "community (Sebastian Raschka)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2014",
+     "status": "active",
+     "does": "Machine learning extensions for Python including frequent_patterns: Apriori, FP-Growth, FP-Max and rule generation on one-hot pandas DataFrames.",
+     "good_at": "A friendly way to mine itemsets and rules in a notebook with pandas.",
+     "weak_at": "Memory heavy on large or sparse data; the low-memory Apriori still materialises large dense blocks.",
+     "people_say": "Users report 'Association rules blows up memory and fails' (#837), ask for out-of-core processing (#298), and a bug on low-memory Apriori materialising dense blocks from sparse input (#1308).",
+     "links": {
+      "repo": "https://github.com/rasbt/mlxtend"
+     },
+     "community_links": [
+      "https://github.com/rasbt/mlxtend/issues/837",
+      "https://github.com/rasbt/mlxtend/issues/298",
+      "https://github.com/rasbt/mlxtend/issues/1308"
+     ]
+    },
+    {
+     "name": "Efficient-Apriori",
+     "org": "community (Tommy Odland)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "maintained",
+     "does": "A pure-Python Apriori implementation working on lists of transactions, without pandas.",
+     "good_at": "Quick and dependency-free for small to mid-size data.",
+     "weak_at": "Apriori is slower than FP-Growth on dense data.",
+     "people_say": "Slow runs are the main complaint: runs on modest tabular files have taken hours, and a KeyError can be raised while generating rules from itemsets.",
+     "links": {
+      "repo": "https://github.com/tommyod/Efficient-Apriori"
+     },
+     "community_links": [
+      "https://github.com/tommyod/Efficient-Apriori/issues/30",
+      "https://github.com/tommyod/Efficient-Apriori/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "apyori",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2016",
+     "status": "stale",
+     "does": "A simple Apriori implementation in one Python file.",
+     "good_at": "Short tutorials and quick demos.",
+     "weak_at": "No updates since 2021; slow on realistic data.",
+     "people_say": "Common in older market-basket tutorials. (General view.)",
+     "links": {
+      "repo": "https://github.com/ymoch/apyori"
+     },
+     "community_links": []
+    },
+    {
+     "name": "arules (R)",
+     "org": "community (Michael Hahsler)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2015",
+     "status": "active",
+     "does": "The standard R package for mining association rules and frequent itemsets (Apriori, Eclat, FP-Growth via extensions), with arulesViz for plots and sparse transaction storage.",
+     "good_at": "Compact sparse transactions, many interest measures, strong visualisation.",
+     "weak_at": "R only.",
+     "people_say": "A contributor used arules to mine generator itemsets and submitted a fork with changes for that.",
+     "links": {
+      "repo": "https://github.com/mhahsler/arules"
+     },
+     "community_links": [
+      "https://github.com/mhahsler/arules/pull/70"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SPMF",
+     "org": "community (Philippe Fournier-Viger)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2009",
+     "status": "active",
+     "does": "An open-source Java data-mining library and GUI with 374 algorithms for itemset, association rule, sequential pattern, high-utility and graph mining, also usable from Python, R and C#.",
+     "good_at": "Widest algorithm catalogue, including sequential rules and high-utility mining that others lack.",
+     "weak_at": "Java-first workflow with text-file input; GPL.",
+     "people_say": "Its homepage reported v2.69 released 22 November 2026, which shows it is actively maintained. (From the project site.)",
+     "links": {
+      "home": "https://www.philippe-fournier-viger.com/spmf/"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "scikit-mine",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2020",
+     "status": "stale",
+     "does": "A scikit-learn-style pattern-mining library with SLIM and other pattern-set miners that return small, non-redundant pattern sets.",
+     "good_at": "Compact summaries of frequent patterns.",
+     "weak_at": "No pushes since mid-2023.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/scikit-mine/scikit-mine"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Spark MLlib FP-Growth and PrefixSpan",
+     "org": "Apache Software Foundation",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015",
+     "status": "active",
+     "does": "Distributed FP-Growth for frequent itemsets and association rules and PrefixSpan for sequential patterns.",
+     "good_at": "Mining very large transaction sets in a cluster.",
+     "weak_at": "Overkill for small data; fewer interest measures.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/apache/spark"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RuleFit",
+     "org": "community (Christoph Molnar)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2015",
+     "status": "stale",
+     "does": "Extracts rules from tree ensembles and fits a sparse linear model over them for an interpretable predictor.",
+     "good_at": "Readable if-then rules with competitive accuracy.",
+     "weak_at": "No pushes since 2023.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/christophM/rulefit"
+     },
+     "community_links": []
+    },
+    {
+     "name": "imodels",
+     "org": "community (Chandan Singh, UC Berkeley)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "A scikit-learn-compatible collection of interpretable models including rule lists, RuleFit, Bayesian rule lists, optimal trees and greedy sparse models.",
+     "good_at": "Concise, transparent predictors for high-stakes tabular data.",
+     "weak_at": "Accuracy trails boosted trees on hard problems.",
+     "people_say": "One user who had tried a successor of FIGS, an interpretable tree model in this family, found the theory elegant but the benchmarking incomplete, with a gap between theory and practice.",
+     "links": {
+      "repo": "https://github.com/csinva/imodels"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42054686"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "skope-rules",
+     "org": "community (scikit-learn-contrib)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2018",
+     "status": "stale",
+     "does": "Learns logical rules from tree ensembles for a target class with precision and recall thresholds.",
+     "good_at": "Short rule sets for flagging cases.",
+     "weak_at": "No updates since early 2024.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/scikit-learn-contrib/skope-rules"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Apriori, FP-Growth and Eclat (algorithms)",
+     "org": "community (Agrawal and Srikant 1994; Han et al. 2000; Zaki 2000)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "n/a (algorithms)",
+     "released": "1994",
+     "status": "active",
+     "does": "Apriori counts candidate itemsets level by level, FP-Growth compresses transactions into a prefix tree and avoids candidate generation, Eclat uses vertical item-to-transaction lists.",
+     "good_at": "Exact, deterministic enumeration of frequent itemsets.",
+     "weak_at": "Rule explosion on low support thresholds; need one-hot data.",
+     "people_say": "mlxtend users ask for speed-ups when interested in only one consequent (#658) and for Boolean data frames (#620).",
+     "links": {
+      "repo": "https://github.com/rasbt/mlxtend"
+     },
+     "community_links": [
+      "https://github.com/rasbt/mlxtend/issues/658",
+      "https://github.com/rasbt/mlxtend/issues/620"
+     ]
+    },
+    {
+     "name": "Weka Apriori and FP-Growth",
+     "org": "University of Waikato",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "1999",
+     "status": "maintained",
+     "does": "Association rule miners inside the Weka workbench with a click-through interface.",
+     "good_at": "Exploring rules interactively without code.",
+     "weak_at": "Whole data in memory; discrete attributes only.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "home": "https://ml.cms.waikato.ac.nz/weka/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "rasbt/mlxtend issues",
+    "SPMF release notes",
+    "arules on CRAN",
+    "r/datascience",
+    "r/MachineLearning"
+   ],
+   "gap": "No maintained GPU or out-of-core Apriori/FP-Growth for pandas exists; large sparse market-basket data still needs custom code or Spark."
+  },
+  {
+   "name": "Process mining (pm4py)",
+   "does": "Reads event logs (case ID, activity, timestamp) from business systems and discovers, checks and analyses the real process behind them, such as a process map or conformance against a model.",
+   "uses": [
+    "discovering how an order-to-cash or ticket process really runs",
+    "finding bottlenecks and rework loops",
+    "conformance checking against a designed process",
+    "predicting next activity or remaining time",
+    "object-centric analysis across orders, items and deliveries"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The open-source core is pm4py (Python, AGPL-3.0 with a separate commercial licence from Process Intelligence Solutions), the Java ProM framework with its plug-ins (GPL core, LGPL plug-ins), and bupaR in R. Object-centric process mining (OCEL) is the active research front, and pm4py now offers extras for OCEL, LLM querying and drift. Rust4PM brings a fast core and Python bindings. Commercial tools such as Celonis are cloud products and out of scope; Fluxicon Disco is proprietary desktop software with a trial, mentioned for context only. Apromore's open-source Core edition repository is archived. Process mining runs on CPU and mostly needs RAM proportional to the log size.",
+   "entries": [
+    {
+     "name": "pm4py",
+     "org": "Process Intelligence Solutions (PIS) / Fraunhofer FIT origins",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 (commercial licence also sold)",
+     "released": "2018",
+     "status": "active",
+     "does": "A Python process-mining library for discovery (Alpha, Inductive, Heuristics Miner), conformance checking (alignments, token replay), object-centric logs, social networks, drift and trace clustering, plus optional LLM and Polars extras.",
+     "good_at": "The most complete open-source process-mining toolkit in Python, with a wide algorithm catalogue and pandas integration.",
+     "weak_at": "AGPL licence is a problem for closed-source embedding; Windows C++ build and dependency problems have been reported.",
+     "people_say": "Issues cover missing dependencies (#389), an InvalidVersion import error (#365), C++ compiler requirements on Windows (#153) and vulnerabilities in dependencies (#308), pointing to packaging as the main pain point.",
+     "links": {
+      "repo": "https://github.com/process-intelligence-solutions/pm4py"
+     },
+     "community_links": [
+      "https://github.com/process-intelligence-solutions/pm4py/issues/389",
+      "https://github.com/process-intelligence-solutions/pm4py/issues/365",
+      "https://github.com/process-intelligence-solutions/pm4py/issues/153"
+     ]
+    },
+    {
+     "name": "ProM",
+     "org": "Eindhoven University of Technology and community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL core, LGPL plug-ins",
+     "released": "2004",
+     "status": "maintained",
+     "does": "An extensible Java framework with a GUI where every process-mining technique is a plug-in; ProM 6.16 and ProM Lite 1.4 are listed on the site.",
+     "good_at": "The widest range of academic algorithms, from discovery to conformance and simulation.",
+     "weak_at": "Dated user interface, Java 8 era runtime, steep learning curve.",
+     "people_say": "The standard research workbench; the project site says it is free to download and plug-ins can be contributed by researchers.",
+     "links": {
+      "home": "https://promtools.org/"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "bupaR (bupaverse)",
+     "org": "Hasselt University",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2017",
+     "status": "maintained",
+     "does": "The core R package for business process analysis that handles event logs in tidyverse style, with companion packages for process maps and statistics.",
+     "good_at": "Exploratory analysis of event logs with the R tidyverse.",
+     "weak_at": "R only; fewer conformance algorithms than pm4py.",
+     "people_say": "Users report that bupaR's event-log creation is slow on large tables, with one reporting that a very large dataset took hours to convert.",
+     "links": {
+      "repo": "https://github.com/bupaverse/bupaR"
+     },
+     "community_links": [
+      "https://github.com/bupaverse/bupaR/issues/34"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Rust4PM",
+     "org": "community (Aaron Küsters, RWTH Aachen)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "A Rust process-mining library with Python and web bindings, strong on object-centric event data and fast importing.",
+     "good_at": "Fast OCEL processing and web or WebAssembly deployment.",
+     "weak_at": "Young project with a smaller algorithm set.",
+     "people_say": "A contributor proposed adding Criterion benchmarking and dhat heap profiling to track Rust4PM performance.",
+     "links": {
+      "repo": "https://github.com/aarkue/rust4pm"
+     },
+     "community_links": [
+      "https://github.com/aarkue/rust4pm/pull/51"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Apromore Core (open-source edition)",
+     "org": "Apromore",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "2015",
+     "status": "stale",
+     "does": "A web-based process-mining platform whose open-source Core edition offered discovery, filtering and conformance on a self-hosted server.",
+     "good_at": "A self-hosted web UI for process mining.",
+     "weak_at": "The GitHub repository is archived and the newer features sit in a commercial product.",
+     "people_say": "Not sampled in this sweep; archived status is the main thing to know.",
+     "links": {
+      "repo": "https://github.com/apromore/ApromoreCore"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Disco (Fluxicon)",
+     "org": "Fluxicon",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "proprietary, paid (buy button on site; terms not stated on the page I read)",
+     "released": "2011",
+     "status": "maintained",
+     "does": "A desktop process-mining tool that builds animated process maps from CSV, Excel, MXML and XES logs, with filtering and statistics.",
+     "good_at": "Fast, polished exploration of large logs with a very approachable interface.",
+     "weak_at": "Closed-source and commercial; Windows and macOS only; limited algorithm depth.",
+     "people_say": "Listed because many analysts use it as the friendly entry point; it advertises importing data sets with millions of events and ships a sandbox.",
+     "links": {
+      "home": "https://fluxicon.com/disco/"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Inductive Miner, Alpha Miner and Heuristics Miner (discovery algorithms)",
+     "org": "community (van der Aalst; Leemans; Weijters)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "n/a (algorithms, implemented in pm4py and ProM)",
+     "released": "2004",
+     "status": "active",
+     "does": "Algorithms that turn an event log into a process model: Alpha finds causal patterns, Heuristics Miner copes with noise, Inductive Miner guarantees a sound model.",
+     "good_at": "Producing readable Petri nets or process trees from logs.",
+     "weak_at": "Struggles on noisy or very varied real logs without filtering.",
+     "people_say": "An issue in pm4py reports alignments declaring a non-relaxed-sound workflow net on an Inductive Miner model (#132), a reminder to check model soundness.",
+     "links": {
+      "repo": "https://github.com/process-intelligence-solutions/pm4py"
+     },
+     "community_links": [
+      "https://github.com/process-intelligence-solutions/pm4py/issues/132"
+     ]
+    },
+    {
+     "name": "Alignments and token-replay conformance checking (methods)",
+     "org": "community (Adriansyah, van Dongen, van der Aalst)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "n/a (algorithms)",
+     "released": "2011",
+     "status": "active",
+     "does": "Compares logged behaviour to a reference model, either by replaying tokens on a Petri net (fast, approximate) or by computing optimal alignments (exact, slower).",
+     "good_at": "Finding deviations from the designed process.",
+     "weak_at": "Alignments can be slow on large nets.",
+     "people_say": "Users of pm4py's alignment and token-replay code have reported bugs: a token-replay diagnostics call returned empty output, best_worst_cost ignored the supplied model cost function, and an alignments call raised a TypeError on a None value.",
+     "links": {
+      "repo": "https://github.com/process-intelligence-solutions/pm4py"
+     },
+     "community_links": [
+      "https://github.com/process-intelligence-solutions/pm4py/issues/444",
+      "https://github.com/process-intelligence-solutions/pm4py/issues/75",
+      "https://github.com/process-intelligence-solutions/pm4py/issues/61"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Object-centric event logs (OCEL) and object-centric discovery",
+     "org": "community (OCEL standard, Aachen and Eindhoven groups)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "n/a (data standard and algorithms; implementations in pm4py and Rust4PM)",
+     "released": "2020",
+     "status": "moving-fast",
+     "does": "Extends process mining to events that touch several objects (an order, its items and a delivery) so one log can describe real multi-object processes.",
+     "good_at": "Capturing real ERP data without flattening it into one case notion.",
+     "weak_at": "Tooling and visualisation are still maturing.",
+     "people_say": "pm4py's own issue list shows a request to add a POWL 2.0 choice-graph inductive miner (#547), a sign that the research front keeps moving.",
+     "links": {
+      "repo": "https://github.com/process-intelligence-solutions/pm4py"
+     },
+     "community_links": [
+      "https://github.com/process-intelligence-solutions/pm4py/issues/547"
+     ]
+    }
+   ],
+   "watch": [
+    "process-intelligence-solutions/pm4py",
+    "promtools.org",
+    "bupaverse",
+    "Process mining workshop (ICPM)",
+    "r/datascience"
+   ],
+   "gap": "Few open predictive process-monitoring models are maintained: I found no usable maintained open repo or Hugging Face model for next-activity prediction, and the Hub holds only a few event-log datasets."
+  },
+  {
+   "name": "Predictive maintenance and remaining-useful-life estimation",
+   "does": "Uses sensor data from machines to predict failures or estimate how many hours or cycles of life a component has left, so maintenance can be scheduled before it breaks.",
+   "uses": [
+    "turbofan, bearing and battery remaining-life estimation",
+    "vibration-based fault classification",
+    "anomaly alerts on pumps and motors",
+    "survival and reliability analysis of fleets",
+    "digital-twin style prognostics"
+   ],
+   "maturity": "early",
+   "state_of_play": "There is no single dominant open model. Practitioners combine general tools: survival analysis (lifelines, scikit-survival) and reliability fitting (Weibull), gradient boosting on engineered features, anomaly detection and matrix-profile methods, and neural nets (LSTM, CNN, transformer) trained per asset on benchmarks such as NASA C-MAPSS turbofan data. NASA's ProgPy provides physics-based and data-driven prognostics models with particle-filter-style state estimation and uncertainty propagation. The Hugging Face Hub mostly holds C-MAPSS datasets and tiny one-off tutorial models, with near-zero downloads. Real deployments are limited by data: failures are rare, labels are sparse, and models trained on simulated benchmarks transfer poorly. Models are small and run on CPU or microcontrollers.",
+   "entries": [
+    {
+     "name": "ProgPy (NASA Prognostics Python Packages)",
+     "org": "NASA Ames Prognostics Center of Excellence",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "NASA Open Source Agreement (NOSA)",
+     "released": "2022",
+     "status": "active",
+     "does": "A Python framework combining the prog_models and prog_algs packages to build, simulate and evaluate prognostics models and estimate remaining useful life with state estimators and uncertainty propagation; optional data-driven models.",
+     "good_at": "Physics-based component models and a clear workflow from state estimation to RUL prediction with uncertainty.",
+     "weak_at": "Needs a model of the component; a NOSA licence rather than a standard OSI one; smaller community.",
+     "people_say": "A contributor submitted a PR adding a load-profiles example to the ProgPy simulation workflow.",
+     "links": {
+      "repo": "https://github.com/nasa/progpy"
+     },
+     "community_links": [
+      "https://github.com/nasa/progpy/pull/83"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "scikit-survival",
+     "org": "community (Sebastian Polsterl)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2016",
+     "status": "active",
+     "does": "Survival analysis on top of scikit-learn: Cox models, random survival forests, gradient-boosted survival and survival SVMs with censoring-aware metrics.",
+     "good_at": "Time-to-failure modelling with censored data in a scikit-learn pipeline.",
+     "weak_at": "GPL licence; not specific to machines.",
+     "people_say": "Users report that SurvivalTree.predict used too much memory on large inputs and that CoxPH fitting hit a singular-matrix error on a wide, large dataset; they have also asked for polars input and apply/decision_path support.",
+     "links": {
+      "repo": "https://github.com/sebp/scikit-survival"
+     },
+     "community_links": [
+      "https://github.com/sebp/scikit-survival/pull/369",
+      "https://github.com/sebp/scikit-survival/issues/28",
+      "https://github.com/sebp/scikit-survival/pull/592",
+      "https://github.com/sebp/scikit-survival/pull/291"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "lifelines",
+     "org": "community (Cameron Davidson-Pilon)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2013",
+     "status": "maintained",
+     "does": "A pure Python survival-analysis library with Kaplan-Meier, Cox regression, Weibull and other parametric models.",
+     "good_at": "Readable survival and reliability fits with plots and tests.",
+     "weak_at": "Last push in March 2026 with many open issues; less suited to big data.",
+     "people_say": "Users have hit failing CoxPH tests on normalized data, and a faster n log n concordance-index implementation was proposed because the original Fortran version scales quadratically. Aalen-Johansen and mixture-cure fitters have also been proposed.",
+     "links": {
+      "repo": "https://github.com/CamDavidsonPilon/lifelines"
+     },
+     "community_links": [
+      "https://github.com/CamDavidsonPilon/lifelines/pull/89"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "reliability (Python)",
+     "org": "community (Matthew Reid)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "A reliability-engineering toolkit with Weibull and other life-distribution fitting for censored failure data, accelerated life testing and repairable-system models.",
+     "good_at": "Classic Weibull-style analysis that maintenance engineers know.",
+     "weak_at": "Last push March 2025.",
+     "people_say": "Not sampled in this sweep.",
+     "links": {
+      "repo": "https://github.com/MatthewReid854/reliability"
+     },
+     "community_links": []
+    },
+    {
+     "name": "STUMPY (matrix profile)",
+     "org": "community (TD Ameritrade open source)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019",
+     "status": "active",
+     "does": "Finds recurring patterns (motifs) and unusual segments (discords) in vibration or sensor series without labels.",
+     "good_at": "Unsupervised discovery of abnormal operating patterns.",
+     "weak_at": "Needs a window size; scales with series length.",
+     "people_say": "A contributor opened a PR adding top-k nearest-neighbour output to the matrix profile function stump.",
+     "links": {
+      "repo": "https://github.com/stumpy-dev/stumpy"
+     },
+     "community_links": [
+      "https://github.com/stumpy-dev/stumpy/pull/595"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Weibull and Cox survival models (methods)",
+     "org": "community (textbook methods)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "n/a (algorithms)",
+     "released": "1951",
+     "status": "active",
+     "does": "Statistical life models: Weibull describes how hazard changes with age, Cox proportional hazards links covariates such as load to failure risk.",
+     "good_at": "Fleet-level failure forecasts and warranty analysis from few failures.",
+     "weak_at": "Coarse for individual machines without sensor features.",
+     "people_say": "Implementers of Cox models in lifelines have hit fragile behaviour: CoxPH tests failed on normalized data, and Harrell's concordance index was slow until a faster version was proposed.",
+     "links": {
+      "repo": "https://github.com/CamDavidsonPilon/lifelines"
+     },
+     "community_links": [
+      "https://github.com/CamDavidsonPilon/lifelines/pull/89",
+      "https://github.com/CamDavidsonPilon/lifelines/pull/145",
+      "https://github.com/CamDavidsonPilon/lifelines/pull/57"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Deep RUL regressors on C-MAPSS (LSTM, CNN, transformer baselines)",
+     "org": "research groups",
+     "kind": "neural-model",
+     "params": "0.1M to 5M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "varies by research repo",
+     "released": "2016",
+     "status": "active",
+     "does": "Neural networks that map a window of sensor readings to a remaining-life estimate, trained on NASA turbofan degradation benchmarks. Datasets such as SoyVitou/NASA-C-MAPSS-Turbofan-Engine are on the Hugging Face Hub.",
+     "good_at": "Learning degradation patterns from run-to-failure data when a lot of it exists.",
+     "weak_at": "Trained on simulated benchmarks; transfer to real fleets is unproven and labels are scarce.",
+     "people_say": "The Hub search found only a single old turbofan RUL predictor with zero downloads and a handful of tutorial predictive-maintenance models, so there is no community consensus model.",
+     "links": {
+      "hf": "https://huggingface.co/datasets/SoyVitou/NASA-C-MAPSS-Turbofan-Engine"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gradient boosting and anomaly detection on engineered features",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "n/a (methods; XGBoost and LightGBM are Apache-2.0, scikit-learn is BSD-3-Clause)",
+     "released": "2016",
+     "status": "active",
+     "does": "Hand-built features (RMS, kurtosis, spectral bands, rolling statistics) fed to boosted trees or isolation forests to classify faults or flag drift.",
+     "good_at": "Strong, explainable, tiny models that run on edge gateways.",
+     "weak_at": "Needs domain-specific feature engineering and labelled faults.",
+     "people_say": "On the Hub, the typical predictive-maintenance model is a single-user XGBoost classifier on a public tabular dataset, with tens of downloads.",
+     "links": {
+      "hf": "https://huggingface.co/kritikesh28/predictive-maintenance-xgboost"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NanoEdge AI Studio",
+     "org": "STMicroelectronics",
+     "kind": "tool-app",
+     "params": "tiny (kilobytes)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "proprietary freeware (free to use per my recollection; terms not verified in this sweep)",
+     "released": "2019",
+     "status": "maintained",
+     "does": "A desktop tool that searches for and exports a tiny anomaly-detection or classification library for microcontrollers from sensor samples, widely used for vibration-based predictive maintenance demos.",
+     "good_at": "Getting a working on-device anomaly detector from a few minutes of sensor data without ML expertise.",
+     "weak_at": "Closed tooling tied to ST ecosystems; hard to audit the generated models.",
+     "people_say": "One user says NanoEdge AI Studio is used for predictive maintenance and can retrain a small model on the device after deployment, so each machine, such as a particular water pump, gets its own model.",
+     "links": {},
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39026247"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "nasa/progpy and the PHM Society",
+    "Hugging Face C-MAPSS datasets",
+    "STUMPY",
+    "r/MachineLearning and r/PLC for industrial use",
+    "Annual PHM conference"
+   ],
+   "gap": "No open pretrained remaining-useful-life model or maintained foundation model for machine degradation exists; open material is limited to simulated benchmark datasets, small tutorial models and general survival or anomaly libraries."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Survival analysis and reliability engineering",
+   "family": "Time series, tabular & classic ML",
+   "why": "Time-to-event modelling (Cox, Weibull, random survival forests) is a distinct, widely used methods family with its own libraries and is only touched by predictive maintenance.",
+   "examples": [
+    "lifelines",
+    "scikit-survival",
+    "reliability",
+    "PySurvival",
+    "R survival package"
+   ]
+  },
+  {
+   "name": "Data stream mining and concept-drift detection",
+   "family": "Time series, tabular & classic ML",
+   "why": "River, MOA and CapyMOA, plus ADWIN-style drift detectors, form a coherent group beyond bandits and change points.",
+   "examples": [
+    "River",
+    "MOA",
+    "CapyMOA",
+    "scikit-multiflow",
+    "ADWIN"
+   ]
+  },
+  {
+   "name": "Probabilistic graphical models and Bayesian networks",
+   "family": "Time series, tabular & classic ML",
+   "why": "Bayesian and Markov networks, structure learning and causal discovery tools (pgmpy, pomegranate, bnlearn) are a separate classic area from HMMs and PPLs.",
+   "examples": [
+    "pgmpy",
+    "pomegranate",
+    "bnlearn",
+    "pyAgrum",
+    "Tetrad"
+   ]
+  },
+  {
+   "name": "Simulation-based and amortised Bayesian inference",
+   "family": "Time series, tabular & classic ML",
+   "why": "Neural posterior estimation for simulators (sbi, BayesFlow) is a fast-moving small-model niche that does not fit classic MCMC categories.",
+   "examples": [
+    "sbi",
+    "BayesFlow",
+    "lampe",
+    "swyft"
+   ]
+  },
+  {
+   "name": "Interpretable rule learning and symbolic tabular models",
+   "family": "Time series, tabular & classic ML",
+   "why": "RuleFit, imodels, skope-rules, CORELS and rule lists share association-mining ideas but target prediction with human-readable rules.",
+   "examples": [
+    "imodels",
+    "RuleFit",
+    "skope-rules",
+    "CORELS",
+    "Explainable Boosting Machine"
+   ]
+  },
+  {
+   "name": "Off-policy evaluation and counterfactual learning",
+   "family": "Time series, tabular & classic ML",
+   "why": "Estimating a new decision policy from logged data (IPW, doubly robust) is a method set for bandits and recommenders served by Open Bandit Pipeline, VW and similar tools.",
+   "examples": [
+    "Open Bandit Pipeline",
+    "Vowpal Wabbit",
+    "Coba",
+    "EconML"
+   ]
+  }
+ ]
+}

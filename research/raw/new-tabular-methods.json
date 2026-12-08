@@ -1,0 +1,2935 @@
+{
+ "chunk": "new-tabular-methods",
+ "family": "Time series, tabular & classic ML",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Tabular deep learning trained per dataset (TabM, RealMLP, FT-Transformer, pytorch-frame)",
+   "does": "Trains a small neural network from scratch on one table of rows and columns, as an alternative or partner to gradient-boosted trees.",
+   "uses": [
+    "Predicting a label from a spreadsheet-style dataset (churn, price, risk)",
+    "Ensembling with LightGBM or XGBoost for competition-grade accuracy",
+    "Tables with mixed text, categorical and numeric columns via pytorch-frame",
+    "Fast per-dataset baselines on a laptop GPU or plain CPU"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The recent story is that plain MLPs with good tricks (numerical-feature embeddings, ensembling, tuned defaults) have caught up with attention-based models. TabM (an ensemble of MLPs sharing most weights) and RealMLP (an MLP with strong pre-tuned defaults, shipped in PyTabKit) are the two most-used modern picks, and both train on a modest GPU or CPU in minutes for typical tables. FT-Transformer is still the best-known attention baseline but is slower and heavier. Retrieval-style models (TabR, ModernNCA) look up similar training rows at prediction time. Everything here is trained per dataset, so there is no pretrained download; pretrained in-context tabular foundation models are a different group. Open problems are strong results on very small data, missing values and text columns without hand-made preprocessing, and the setup cost of each library's own data format.",
+   "entries": [
+    {
+     "name": "TabM",
+     "org": "Yandex Research",
+     "kind": "neural-model",
+     "params": "n/a (an MLP ensemble sharing most weights; typically well under 10M)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "active",
+     "does": "A parameter-efficient ensemble: many MLPs trained in parallel that share most of their weights, so the whole thing is close to one MLP in size. Ships as a small pip package (tabm) plus the paper's code.",
+     "good_at": "Strong accuracy on typical medium-size tables with little tuning; cheap to train and serve compared with other tabular deep nets; handles large datasets (the README mentions a run on 100M+ rows).",
+     "weak_at": "Slower than a plain MLP or a GBDT at inference; needs numeric-feature embeddings and sensible preprocessing; no built-in handling of text columns.",
+     "people_say": "The README lists several Kaggle solutions that used TabM, including a winning solution in a survival-prediction competition. The few GitHub issues are mostly about reproducing the paper (preprocessing code for Covertype, requests for full evaluation logs).",
+     "links": {
+      "repo": "https://github.com/yandex-research/tabm",
+      "paper": "https://arxiv.org/abs/2410.24210",
+      "home": "https://pypi.org/project/tabm/"
+     },
+     "community_links": [
+      "https://github.com/yandex-research/tabm/issues/5",
+      "https://github.com/yandex-research/tabm/issues/14"
+     ]
+    },
+    {
+     "name": "RealMLP (via PyTabKit)",
+     "org": "Holzmueller, Grinsztajn, Steinwart (INRIA / Stuttgart)",
+     "kind": "neural-model",
+     "params": "n/a (MLP, a few hundred thousand to a few million weights)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-07",
+     "status": "active",
+     "does": "An improved MLP with meta-tuned default settings, delivered through the PyTabKit package with scikit-learn style classes. PyTabKit also wraps tuned LightGBM/XGBoost/CatBoost defaults, TabR, and ensemble and HPO helpers.",
+     "good_at": "Good results out of the box without a hyperparameter search; scikit-learn API; vectorized cross-validation for faster training.",
+     "weak_at": "The best settings use a long hyperparameter search plus ensembling that the authors themselves say can take very long; the README steers users to AutoGluon or TabArena for newer models and broader preprocessing.",
+     "people_say": "Issues show users asking for a time budget on the HPO variants (long fits with a fixed number of rounds) and for multi-target prediction. The README itself recommends AutoGluon when you want the best possible result.",
+     "links": {
+      "repo": "https://github.com/dholzmueller/pytabkit",
+      "paper": "https://arxiv.org/abs/2407.04491",
+      "home": "https://pypi.org/project/pytabkit/"
+     },
+     "community_links": [
+      "https://github.com/dholzmueller/pytabkit/issues/26",
+      "https://github.com/dholzmueller/pytabkit/issues/17"
+     ]
+    },
+    {
+     "name": "FT-Transformer (rtdl-revisiting-models)",
+     "org": "Yandex Research",
+     "kind": "neural-model",
+     "params": "n/a (a few million)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-06",
+     "status": "maintained",
+     "does": "Turns every column into a token and runs a transformer over them. The repo now offers a clean PyTorch package of FT-Transformer, ResNet and MLP baselines.",
+     "good_at": "A well-known, readable attention baseline for mixed numeric and categorical data; many tutorials and re-implementations exist.",
+     "weak_at": "Slower and heavier than tuned MLPs on wide tables; later papers (TabM, RealMLP) report it behind simpler nets; the repo's last push was in late 2024.",
+     "people_say": "Issues show users struggling to turn their own CSV into the repo's expected format and getting constant predictions on toy binary tasks, which points to setup rather than model problems. No data-preparation helper is provided in the repo.",
+     "links": {
+      "repo": "https://github.com/yandex-research/rtdl-revisiting-models",
+      "paper": "https://arxiv.org/abs/2106.11959",
+      "home": "https://pypi.org/project/rtdl-revisiting-models/"
+     },
+     "community_links": [
+      "https://github.com/yandex-research/rtdl-revisiting-models/issues/3",
+      "https://github.com/yandex-research/rtdl-revisiting-models/issues/46"
+     ]
+    },
+    {
+     "name": "rtdl-num-embeddings",
+     "org": "Yandex Research",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "Drop-in PyTorch modules that turn each numeric column into a richer vector (piecewise-linear encoding, periodic embeddings) before the network. TabM and many recent tabular nets rely on these.",
+     "good_at": "Often lifts a plain MLP a long way; small and easy to add to your own model.",
+     "weak_at": "Only a building block, not a full pipeline; needs numeric-column preprocessing and binning choices.",
+     "people_say": "No community thread was read for this entry; it is mainly discussed through the papers that adopt it (TabM, TabR, RealMLP).",
+     "links": {
+      "repo": "https://github.com/yandex-research/rtdl-num-embeddings",
+      "paper": "https://arxiv.org/abs/2203.05556"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TabR",
+     "org": "Yandex Research",
+     "kind": "neural-model",
+     "params": "n/a (a few million)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-07",
+     "status": "maintained",
+     "does": "An MLP with a retrieval step that looks up similar training rows and uses their labels while predicting, a neural take on nearest neighbours.",
+     "good_at": "Strong on tables where similar rows genuinely share outcomes; code is open and the idea carries into later retrieval models.",
+     "weak_at": "Has to keep the training set at inference time; the faiss dependency, which PyTabKit says is conda-only, complicates installs; heavier than TabM.",
+     "people_say": "A user asked how to predict on new data when no labels are available, since the usage example passes a y_test set.",
+     "links": {
+      "repo": "https://github.com/yandex-research/tabular-dl-tabr",
+      "paper": "https://arxiv.org/abs/2307.14338"
+     },
+     "community_links": [
+      "https://github.com/yandex-research/tabular-dl-tabr/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ModernNCA",
+     "org": "LAMDA (Nanjing University)",
+     "kind": "neural-model",
+     "params": "n/a (small)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "A modernised neighbourhood-components model that learns a distance and predicts from nearest training rows; its code is part of the TALENT toolkit.",
+     "good_at": "A simple, retrieval-style baseline that does well on several benchmark suites and is cheap to train.",
+     "weak_at": "Needs the training set at prediction time; the paper's own repo name was not found, so use it through TALENT.",
+     "people_say": "A TALENT issue asks for the ModernNCA and TALENT datasets to be released on Hugging Face (open); another raises that regression results look weaker than classification in a benchmark wrapper.",
+     "links": {
+      "repo": "https://github.com/LAMDA-Tabular/TALENT",
+      "paper": "https://arxiv.org/abs/2407.03257"
+     },
+     "community_links": [
+      "https://github.com/LAMDA-Tabular/TALENT/issues/22",
+      "https://github.com/LAMDA-Tabular/TALENT/issues/64"
+     ]
+    },
+    {
+     "name": "TALENT",
+     "org": "LAMDA (Nanjing University)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-07",
+     "status": "active",
+     "does": "A toolbox and benchmark that bundles 35+ tabular deep-learning methods and many datasets behind one training interface.",
+     "good_at": "Trying many tabular networks quickly on your own data in one framework; reproducing published comparisons.",
+     "weak_at": "Research-code style; users ask for results on newer compute-hungry methods like TabPFNv2 and TabICL, and the README-level docs are thin for production use.",
+     "people_say": "An issue from a benchmark user asks for TALENT results on TabPFNv2 and TabICL, noting those are compute-intensive. Another reports regression results trailing classification when wrapped in their benchmark.",
+     "links": {
+      "repo": "https://github.com/LAMDA-Tabular/TALENT",
+      "paper": "https://arxiv.org/abs/2407.04057"
+     },
+     "community_links": [
+      "https://github.com/LAMDA-Tabular/TALENT/issues/74",
+      "https://github.com/LAMDA-Tabular/TALENT/issues/64"
+     ]
+    },
+    {
+     "name": "pytorch-frame",
+     "org": "PyG team (Kumo AI)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-10",
+     "status": "maintained",
+     "does": "A PyTorch library where a table is a TensorFrame with typed columns (numeric, categorical, text, image embeddings), and models like FT-Transformer, TabNet and ExcelFormer plug in.",
+     "good_at": "Multi-modal tables that mix text and numbers; a clean modular design and a Hugging Face text-embedder hook; plays with PyG graph models.",
+     "weak_at": "Its own data format; users hit friction with scikit-learn and skorch; the recent release rate is slow.",
+     "people_say": "A long-running issue asks for a scikit-learn compatible interface because skorch could not handle TensorFrames. As of the thread a contributor had a nearly complete pull request awaiting review.",
+     "links": {
+      "repo": "https://github.com/pyg-team/pytorch-frame",
+      "home": "https://pypi.org/project/pytorch-frame/"
+     },
+     "community_links": [
+      "https://github.com/pyg-team/pytorch-frame/issues/147"
+     ]
+    },
+    {
+     "name": "PyTorch Tabular",
+     "org": "community (Manu Joseph and contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2021-01",
+     "status": "maintained",
+     "does": "A Lightning-based framework with a config-driven API over TabNet, NODE, FT-Transformer, GANDALF, category embedding nets and self-supervised pretraining.",
+     "good_at": "One consistent API for many architectures, with pandas input and built-in training loops.",
+     "weak_at": "Heavier configuration than a scikit-learn style tool; reports of save/load trouble on its self-supervised models.",
+     "people_say": "Issues include a request to publish on conda-forge and a bug saving the self-supervised tutorial model. The repo moved to a pytorch-tabular organisation.",
+     "links": {
+      "repo": "https://github.com/pytorch-tabular/pytorch_tabular",
+      "home": "https://pypi.org/project/pytorch-tabular/"
+     },
+     "community_links": [
+      "https://github.com/pytorch-tabular/pytorch_tabular/issues/280",
+      "https://github.com/pytorch-tabular/pytorch_tabular/issues/167"
+     ]
+    },
+    {
+     "name": "TabNet (pytorch-tabnet)",
+     "org": "DreamQuark (community port of Google's TabNet)",
+     "kind": "neural-model",
+     "params": "n/a (hundreds of thousands to a few million)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019-10",
+     "status": "stale",
+     "does": "Attention-based feature selection at each step, with built-in feature importance. This is the popular PyTorch implementation, last pushed in late 2024.",
+     "good_at": "Built-in sparse feature importance and self-supervised pretraining; widely documented and easy to run.",
+     "weak_at": "Typically no better than tuned trees or newer MLPs, and the repo is no longer actively updated.",
+     "people_say": "A well-read issue found the Forest Cover example scored near the paper after a label-offset bug was fixed, but the reporter still found it weaker than XGBoost, LightGBM and a plain feed-forward net in their runs.",
+     "links": {
+      "repo": "https://github.com/dreamquark-ai/tabnet",
+      "paper": "https://arxiv.org/abs/1908.07442",
+      "home": "https://pypi.org/project/pytorch-tabnet/"
+     },
+     "community_links": [
+      "https://github.com/dreamquark-ai/tabnet/issues/70"
+     ]
+    },
+    {
+     "name": "NODE",
+     "org": "Yandex Research (Qwicen)",
+     "kind": "neural-model",
+     "params": "n/a (tens of millions possible)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-09",
+     "status": "superseded",
+     "does": "Neural Oblivious Decision Ensembles: a differentiable version of tree ensembles trained end to end.",
+     "good_at": "Historically a strong neural rival to boosted trees, and the basis of later GAM-style variants.",
+     "weak_at": "Large and slow; the original repo has had no push since January 2021, and newer MLP ensembles are simpler.",
+     "people_say": "No community thread was read for it. It now mostly lives on inside PyTorch Tabular as one of its model choices.",
+     "links": {
+      "repo": "https://github.com/Qwicen/node",
+      "paper": "https://arxiv.org/abs/1909.06312"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/yandex-research (tabm, rtdl, tabr)",
+    "github.com/dholzmueller/pytabkit",
+    "github.com/LAMDA-Tabular/TALENT",
+    "github.com/autogluon/tabarena (a living comparison of tabular models)",
+    "r/MachineLearning",
+    "Kaggle competition discussion pages"
+   ],
+   "gap": "No single polished, pretrained or turnkey open model; every entry is trained per dataset. Weak spots are tiny datasets, missing values, long text columns and a shared data format. Hugging Face Hub holds almost none of these as downloadable weights."
+  },
+  {
+   "name": "Survival analysis and time-to-event models (lifelines, scikit-survival)",
+   "does": "Predicts how long until an event (death, churn, failure, recovery) when some subjects have not had the event yet (censoring).",
+   "uses": [
+    "Customer churn and subscription lifetime",
+    "Machine failure and maintenance planning",
+    "Clinical outcomes and trial analysis",
+    "Credit default and loan lifetime",
+    "Competing risks, where one event prevents another"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Classical survival analysis (Kaplan-Meier, Cox regression, parametric models, random survival forests) is solved, runs on a laptop CPU in seconds to minutes, and has a stable Python stack: lifelines for statistics-style work and scikit-survival for scikit-learn pipelines. Neural options (pycox, torchsurv, auton-survival) add deep Cox and discrete-time models but are research-grade and some are barely maintained. The weak spots are competing risks, scalable random forests, and agreement on how to evaluate models. The ecosystem is Python and R (the R packages survival and randomForestSRC are the reference tools); this catalog only lists the Python side that people run locally.",
+   "entries": [
+    {
+     "name": "lifelines",
+     "org": "community (Cameron Davidson-Pilon)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2013-12",
+     "status": "maintained",
+     "does": "The friendliest Python library for survival statistics: Kaplan-Meier, Nelson-Aalen, Cox regression with time-varying covariates, parametric and accelerated failure time models, with plotting and tests built in.",
+     "good_at": "Clear, statistics-first API with good plots and summaries; the go-to for analysis and reporting rather than prediction at scale.",
+     "weak_at": "No full competing-risks regression (Fine-Gray); not designed for very large data or machine-learning pipelines; recent pushes are sparse (last in March 2026).",
+     "people_say": "A long thread on competing risks says lifelines offers Aalen-Johansen cumulative incidence but not covariate-adjusted Fine-Gray; recoding competing events as censored gives only cause-specific hazards. Commenters pointed to wrappers around R's cmprsk and newer Python packages instead.",
+     "links": {
+      "repo": "https://github.com/CamDavidsonPilon/lifelines",
+      "home": "https://pypi.org/project/lifelines/"
+     },
+     "community_links": [
+      "https://github.com/CamDavidsonPilon/lifelines/issues/619"
+     ]
+    },
+    {
+     "name": "scikit-survival",
+     "org": "community (Sebastian Poelsterl)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0-or-later",
+     "released": "2016-12",
+     "status": "active",
+     "does": "Survival models in the scikit-learn style: penalised Cox (Coxnet), random survival forests, gradient boosting, survival SVMs, plus evaluation metrics such as concordance and time-dependent AUC.",
+     "good_at": "Fits into scikit-learn pipelines and cross-validation; broad set of machine-learning survival models with standard metrics.",
+     "weak_at": "Random survival forests get slow and memory-hungry on hundreds of thousands of rows; GPL licence matters if you ship it inside closed software.",
+     "people_say": "An issue reports hours of fitting and out-of-memory on 500k rows. The maintainer sped up the sort step, then said the remaining cost is storing survival functions in every tree node and that he has no easy fix.",
+     "links": {
+      "repo": "https://github.com/sebp/scikit-survival",
+      "home": "https://pypi.org/project/scikit-survival/"
+     },
+     "community_links": [
+      "https://github.com/sebp/scikit-survival/issues/343"
+     ]
+    },
+    {
+     "name": "pycox",
+     "org": "community (Havard Kvamme)",
+     "kind": "library",
+     "params": "n/a (small MLPs)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2019-12",
+     "status": "stale",
+     "does": "PyTorch survival models: DeepSurv-style Cox networks, Logistic Hazard and PMF discrete-time models, with benchmark datasets and evaluation tools.",
+     "good_at": "Compact reference implementations of the best-known neural survival models that run on CPU.",
+     "weak_at": "Last release in September 2024 and breaks on newer pandas versions; few new methods.",
+     "people_say": "A recent issue shows EvalSurv failing because newer pandas removed an attribute; users edit the assertion or pin an older pandas. A pull request is mentioned but the thread was still open.",
+     "links": {
+      "repo": "https://github.com/havakv/pycox",
+      "paper": "https://arxiv.org/abs/1907.00825",
+      "home": "https://pypi.org/project/pycox/"
+     },
+     "community_links": [
+      "https://github.com/havakv/pycox/issues/162"
+     ]
+    },
+    {
+     "name": "TorchSurv",
+     "org": "Novartis",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-04",
+     "status": "active",
+     "does": "A lightweight set of PyTorch losses and metrics for Cox and Weibull survival models, so you can attach survival objectives to any network.",
+     "good_at": "Plugging survival losses into custom deep models with GPU support; evaluation metrics included; JOSS-reviewed and actively updated.",
+     "weak_at": "Provides losses and metrics rather than ready model zoos; small community.",
+     "people_say": "Issues are practical: users asking how to plot Kaplan-Meier curves from model predictions, and a note that the Cox loss goes to zero at batch size 1.",
+     "links": {
+      "repo": "https://github.com/Novartis/torchsurv",
+      "paper": "https://arxiv.org/abs/2404.10761",
+      "home": "https://pypi.org/project/torchsurv/"
+     },
+     "community_links": [
+      "https://github.com/Novartis/torchsurv/issues/63",
+      "https://github.com/Novartis/torchsurv/issues/35"
+     ]
+    },
+    {
+     "name": "auton-survival",
+     "org": "Carnegie Mellon Auton Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-10",
+     "status": "stale",
+     "does": "A toolbox for censored time-to-event data covering preprocessing, deep survival regression, counterfactual estimation, clustering and phenotyping, and propensity-adjusted evaluation.",
+     "good_at": "Wide coverage in one package, including deep survival machines and treatment-effect style analyses.",
+     "weak_at": "Last push in April 2024; research-style code with few releases.",
+     "people_say": "No community thread was read for this entry; the maintainers' README presents it as a research toolbox.",
+     "links": {
+      "repo": "https://github.com/autonlab/auton-survival",
+      "paper": "https://arxiv.org/abs/2204.07276",
+      "home": "https://pypi.org/project/auton-survival/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "comprisk (formerly crforest)",
+     "org": "community (sunnyadn)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "A pure-Python competing-risks toolkit: a competing-risks random survival forest, Fine-Gray, cause-specific Cox, Aalen-Johansen curves and Gray's test, with scikit-learn style classes.",
+     "good_at": "Fills the competing-risks gap in lifelines and scikit-survival without going through R; its README claims large speed-ups on big datasets.",
+     "weak_at": "Marked alpha and brand new with a tiny user base (about 10 stars); its speed claims come from the authors.",
+     "people_say": "It was recommended in a 2026 comment on the lifelines competing-risks thread, which is how it surfaced here. Nothing more from independent users was found.",
+     "links": {
+      "repo": "https://github.com/sunnyadn/comprisk",
+      "home": "https://pypi.org/project/comprisk/"
+     },
+     "community_links": [
+      "https://github.com/CamDavidsonPilon/lifelines/issues/619"
+     ]
+    },
+    {
+     "name": "SurvivalEVAL",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2024-06",
+     "status": "active",
+     "does": "An evaluation package for survival models: concordance, calibration, and error metrics that handle censoring, usable with predictions from any library.",
+     "good_at": "Comparing models from different libraries on the same footing, including censoring-aware error and calibration.",
+     "weak_at": "Evaluation only; GPL licence; small project.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/shi-ang/SurvivalEVAL",
+      "home": "https://pypi.org/project/survivaleval/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "XGBSE (XGBoost Survival Embeddings)",
+     "org": "Loft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "superseded",
+     "does": "Uses XGBoost to build embeddings and then Kaplan-Meier or logistic models to give full survival curves instead of a single risk score.",
+     "good_at": "Full survival curves from a boosted-tree workflow that many teams already use.",
+     "weak_at": "The repo is archived (last push October 2024), so expect to freeze versions.",
+     "people_say": "No community thread was read; the archived status is the main thing to know.",
+     "links": {
+      "repo": "https://github.com/loft-br/xgboost-survival-embeddings"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepSurv (original code)",
+     "org": "Jared Katzman et al.",
+     "kind": "neural-model",
+     "params": "n/a (small MLP)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2016-06",
+     "status": "superseded",
+     "does": "A neural network with a Cox partial-likelihood loss, the model that started deep survival work.",
+     "good_at": "Historic reference; modern copies live in pycox and torchsurv.",
+     "weak_at": "Original Theano-era package has one 2016 release; use pycox or torchsurv instead.",
+     "people_say": "No community thread was read; people now use the newer PyTorch re-implementations.",
+     "links": {
+      "repo": "https://github.com/jaredleekatzman/DeepSurv",
+      "paper": "https://arxiv.org/abs/1606.00931",
+      "home": "https://pypi.org/project/deepsurv/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PySurvival",
+     "org": "community (Stephane Fotso)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-04",
+     "status": "stale",
+     "does": "A survival library with a single PyPI release in April 2019 that bundled linear, tree and neural survival models.",
+     "good_at": "Was a broad single-package option; now mainly seen in older tutorials.",
+     "weak_at": "No release since 2019; dependencies are old, so use lifelines, scikit-survival or pycox.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "home": "https://pypi.org/project/pysurvival/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/sebp/scikit-survival",
+    "github.com/CamDavidsonPilon/lifelines",
+    "github.com/Novartis/torchsurv",
+    "r/statistics",
+    "r/datascience",
+    "Stack Overflow tag survival-analysis"
+   ],
+   "gap": "Competing risks, scalable forests on millions of rows, and a maintained neural survival zoo are thin; most deep-survival repos are research code. No pretrained survival models on Hugging Face Hub were found."
+  },
+  {
+   "name": "Conformal prediction and calibrated uncertainty (MAPIE, crepes)",
+   "does": "Wraps any trained model so that it returns prediction intervals or prediction sets with a stated coverage rate, or recalibrates its probabilities, instead of a single bare guess.",
+   "uses": [
+    "Prediction intervals around a regression forecast",
+    "Prediction sets for a classifier that say 'could be A or B'",
+    "Probability calibration for risk scoring",
+    "Flagging uncertain predictions for human review",
+    "Uncertainty on top of a boosted-tree or neural model you already trained"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Conformal methods are cheap: they add a small calibration step on top of any scikit-learn-style or PyTorch model and run on CPU. MAPIE (scikit-learn-contrib, version 1.x) is the most-used general library, crepes is a tidy alternative with conformal predictive systems and Mondrian variants, and puncc and TorchCP serve deep-learning users. Older tools like nonconformist and Fortuna are no longer updated. The theory behind them is well established but the guarantees hold on average, not for every individual prediction, and need data that is roughly exchangeable between calibration and test. Open problems are memory use for the cross-validation variants, time series and shift, and making set sizes small enough to be useful.",
+   "entries": [
+    {
+     "name": "MAPIE",
+     "org": "scikit-learn-contrib (Capgemini Invent, Quantmetry and contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2021-04",
+     "status": "active",
+     "does": "A scikit-learn-compatible library that gives prediction intervals for regression, prediction sets for classification, and risk control, using split, CV+, jackknife+ and related conformal methods.",
+     "good_at": "Drop-in over scikit-learn estimators, many methods, active development (version 1.x in late 2026).",
+     "weak_at": "The cross-validation variants build arrays of size (training rows x test rows), which causes memory errors on large data; version 1 changed the API from 0.x.",
+     "people_say": "A maintainer explained a MemoryError with the CV+ method: the arrays are vectorised at size n_train by n_test, and the advice is to predict in batches; a built-in batch size was proposed but is in the backlog. Another long issue involved using MAPIE with a scikit-learn pipeline that does its own encoding.",
+     "links": {
+      "repo": "https://github.com/scikit-learn-contrib/MAPIE",
+      "home": "https://pypi.org/project/mapie/"
+     },
+     "community_links": [
+      "https://github.com/scikit-learn-contrib/MAPIE/issues/160",
+      "https://github.com/scikit-learn-contrib/MAPIE/issues/128"
+     ]
+    },
+    {
+     "name": "crepes",
+     "org": "community (Henrik Bostrom)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2021-11",
+     "status": "maintained",
+     "does": "Conformal classifiers, regressors and conformal predictive systems (full predictive distributions) on top of any model, with Mondrian and normalised variants and a crepes.extras module for difficulty estimates.",
+     "good_at": "Predictive systems that return whole distributions, per-category (Mondrian) calibration, a small clear API from an academic conformal group.",
+     "weak_at": "Smaller community than MAPIE; predictive systems can use a lot of memory on very large test sets.",
+     "people_say": "An issue reports a MemoryError calling predict on a conformal predictive system for a simple linear model with about 480k observations. Another asks beginner questions about how the wrapper treats predict_proba.",
+     "links": {
+      "repo": "https://github.com/henrikbostrom/crepes",
+      "home": "https://pypi.org/project/crepes/"
+     },
+     "community_links": [
+      "https://github.com/henrikbostrom/crepes/issues/9",
+      "https://github.com/henrikbostrom/crepes/issues/13"
+     ]
+    },
+    {
+     "name": "PUNCC",
+     "org": "DEEL (IRT Saint Exupery)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-12",
+     "status": "active",
+     "does": "Predictive uncertainty quantification with conformal methods for regression, classification, anomaly detection and object detection, working with scikit-learn, Keras or PyTorch models.",
+     "good_at": "Covers object detection and anomaly detection as well as plain tables; clear documentation.",
+     "weak_at": "Fewer users than MAPIE; some methods have had correction issues reported.",
+     "people_say": "Issues are narrow technical ones (a quantile correction missing in a CV method, a locally adaptive method complaining about the scale model's output). No wider community discussion was found.",
+     "links": {
+      "repo": "https://github.com/deel-ai/puncc",
+      "home": "https://pypi.org/project/puncc/"
+     },
+     "community_links": [
+      "https://github.com/deel-ai/puncc/issues/5",
+      "https://github.com/deel-ai/puncc/issues/50"
+     ]
+    },
+    {
+     "name": "TorchCP",
+     "org": "Sustech ML-Stat group",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "2023-12",
+     "status": "active",
+     "does": "A PyTorch toolbox of conformal methods for deep models, including classification, regression, graph neural networks and large language models, with GPU acceleration.",
+     "good_at": "Conformal methods for deep nets on GPU, including graph and LLM settings that other libraries skip.",
+     "weak_at": "The README calls the codebase under construction; LGPL licence.",
+     "people_say": "Users ask how to apply it to multi-task and non-scalar output models; the maintainers answered with example pointers. No broader discussion was found.",
+     "links": {
+      "repo": "https://github.com/ml-stat-Sustech/TorchCP",
+      "paper": "https://arxiv.org/abs/2402.12683",
+      "home": "https://pypi.org/project/torchcp/"
+     },
+     "community_links": [
+      "https://github.com/ml-stat-Sustech/TorchCP/issues/25",
+      "https://github.com/ml-stat-Sustech/TorchCP/issues/26"
+     ]
+    },
+    {
+     "name": "Conformal Prediction (Angelopoulos and Bates notebooks)",
+     "org": "Anastasios Angelopoulos (UC Berkeley)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Short, self-contained notebooks that implement conformal methods on real data (images, text, time series, regression), as a learning companion to the well-known gentle introduction.",
+     "good_at": "Learning the methods and copying a minimal implementation into your own code.",
+     "weak_at": "Not a pip package; no maintained API.",
+     "people_say": "No community thread was read for this entry; it is mostly used as teaching material.",
+     "links": {
+      "repo": "https://github.com/aangelopoulos/conformal-prediction"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Conformalized Quantile Regression (CQR)",
+     "org": "Yaniv Romano, Evan Patterson, Emmanuel Candes",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-05",
+     "status": "maintained",
+     "does": "Takes quantile regression and calibrates it so the intervals have guaranteed coverage while still widening and narrowing with the data. The reference code is on GitHub and the idea is built into MAPIE and crepes.",
+     "good_at": "Adaptive-width intervals; a standard way to get calibrated intervals from gradient boosting quantile models.",
+     "weak_at": "Reference repo is for reproducing the paper, so use the maintained libraries instead.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/yromano/cqr",
+      "paper": "https://arxiv.org/abs/1905.03222"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Venn-ABERS",
+     "org": "community (ip200)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-08",
+     "status": "active",
+     "does": "Venn-ABERS calibration for binary and multi-class classifiers: turns scores into probability intervals with validity guarantees.",
+     "good_at": "Better-behaved probabilities than Platt scaling or isotonic regression on small calibration sets, and it reports how uncertain the probability itself is.",
+     "weak_at": "Calibration only (no intervals for regression); small project.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/ip200/venn-abers",
+      "home": "https://pypi.org/project/venn-abers/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "netcal",
+     "org": "EFS (Elektronische Fahrwerksysteme)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-09",
+     "status": "maintained",
+     "does": "A calibration framework for measuring and fixing over- or under-confidence: temperature scaling, histogram binning, isotonic, beta calibration, plus calibration metrics and reliability diagrams.",
+     "good_at": "Many post-hoc calibration methods in one place, with metrics and plots; also covers detection and regression.",
+     "weak_at": "Gives probability calibration, not coverage-guaranteed sets.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/EFS-OpenSource/calibration-framework",
+      "home": "https://pypi.org/project/netcal/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Uncertainty Toolbox",
+     "org": "community (Stanford and Berkeley contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022-01",
+     "status": "stale",
+     "does": "Metrics, visualisations and recalibration for predictive uncertainty in regression.",
+     "good_at": "Quickly checking whether predicted uncertainty is well calibrated with standard plots.",
+     "weak_at": "Last release January 2023 and last push March 2025.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/uncertainty-toolbox/uncertainty-toolbox",
+      "home": "https://pypi.org/project/uncertainty-toolbox/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "nonconformist",
+     "org": "community (Henrik Linusson)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "superseded",
+     "does": "An early Python implementation of the conformal prediction framework for classification and regression, which many later libraries borrowed from.",
+     "good_at": "A readable reference implementation.",
+     "weak_at": "No push since March 2021; use MAPIE or crepes.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/donlnz/nonconformist"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Fortuna (AWS)",
+     "org": "Amazon Web Services Labs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "superseded",
+     "does": "A JAX-based uncertainty library with Bayesian and conformal methods for deep networks.",
+     "good_at": "Joined calibration, conformal and Bayesian approaches under one roof for JAX users.",
+     "weak_at": "Archived on GitHub; last push April 2025.",
+     "people_say": "No community thread was read for this entry; the archived flag is the main thing to know.",
+     "links": {
+      "repo": "https://github.com/awslabs/fortuna"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ConformalPrediction.jl",
+     "org": "Julia Trustworthy AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Conformal prediction for Julia's MLJ machine-learning models.",
+     "good_at": "Julia users who want conformal wrappers around MLJ models.",
+     "weak_at": "Julia only; small community.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/JuliaTrustworthyAI/ConformalPrediction.jl"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/scikit-learn-contrib/MAPIE",
+    "github.com/henrikbostrom/crepes",
+    "r/MachineLearning",
+    "r/statistics"
+   ],
+   "gap": "Little for time-series under distribution shift, and nothing pretrained on Hugging Face Hub (only a couple of stray repos matched a search). Memory-hungry CV variants are an unsolved practical issue."
+  },
+  {
+   "name": "Model explanation and interpretable models (SHAP, EBM, imodels, pyGAM)",
+   "does": "Either explains why a trained model made a prediction (post-hoc), or uses models that are readable by design, such as additive models and rule lists.",
+   "uses": [
+    "Showing which columns drove a loan, risk or churn score",
+    "Checking a model for leakage or odd behaviour before deployment",
+    "Regulated settings that need a model a human can read",
+    "What-if counterfactuals ('what would change the decision')",
+    "Feature importance for reports"
+   ],
+   "maturity": "mature",
+   "state_of_play": "SHAP is the near-universal explanation tool for tabular models and is very actively developed, with exact fast algorithms for tree ensembles. For models that are readable from the start, Explainable Boosting Machines (EBM, in InterpretML) are the practical favourite: they train like boosted trees but give additive per-feature curves. imodels collects rule lists, rule sets and similar models behind a scikit-learn API; pyGAM does classic generalised additive models. LIME is still cited but its repo has had no push since 2024. Everything runs on a CPU and fits in a few GB. Open problems include explanations that disagree between methods, slow Kernel SHAP on wide data, and correct statistics (p-values) on additive models.",
+   "entries": [
+    {
+     "name": "SHAP",
+     "org": "community (Scott Lundberg and contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2016-12",
+     "status": "active",
+     "does": "Assigns each feature a Shapley value for each prediction, with fast exact algorithms for tree models and approximations for deep and arbitrary models, plus plotting.",
+     "good_at": "The de facto standard for explaining tree ensembles; excellent plots; huge community.",
+     "weak_at": "Kernel SHAP is slow on many features; explainers are awkward to save and load; values depend on the background data you pick.",
+     "people_say": "A long-lived issue asks how to save a fitted explainer: pickling works for simple cases but fails for TreeExplainer on boosted models and deep explainers, and most people just save the computed SHAP values. The maintainers closed it as not planned in 2026 and have since been working on test coverage.",
+     "links": {
+      "repo": "https://github.com/shap/shap",
+      "paper": "https://arxiv.org/abs/1705.07874",
+      "home": "https://pypi.org/project/shap/"
+     },
+     "community_links": [
+      "https://github.com/shap/shap/issues/295",
+      "https://github.com/shap/shap/issues/3690"
+     ]
+    },
+    {
+     "name": "InterpretML (Explainable Boosting Machine)",
+     "org": "Microsoft Research and community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-05",
+     "status": "active",
+     "does": "The interpret package contains the Explainable Boosting Machine, a boosted additive model that is trained like a gradient-boosted tree but gives one readable curve per feature plus selected pairwise interactions, along with glassbox models and explanation dashboards.",
+     "good_at": "Accuracy near boosted trees while remaining fully inspectable, which suits regulated work; edits to the model are possible after fitting.",
+     "weak_at": "Slower to train than LightGBM on wide data; a purely additive structure cannot capture high-order interactions.",
+     "people_say": "A popular issue asks for monotone constraints like LightGBM supports, a common requirement in credit and insurance. Another asks whether the link function can be set by hand.",
+     "links": {
+      "repo": "https://github.com/interpretml/interpret",
+      "paper": "https://arxiv.org/abs/1909.09223",
+      "home": "https://pypi.org/project/interpret/"
+     },
+     "community_links": [
+      "https://github.com/interpretml/interpret/issues/184",
+      "https://github.com/interpretml/interpret/issues/137"
+     ]
+    },
+    {
+     "name": "imodels",
+     "org": "community (Chandan Singh, UC Berkeley)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020-09",
+     "status": "active",
+     "does": "A scikit-learn-style collection of simple, readable models: rule lists, rule sets, RuleFit, greedy and optimal trees, hierarchical shrinkage, Bayesian rule lists and more.",
+     "good_at": "Compact, human-readable models and a single place to compare several of them; good for teaching and for science.",
+     "weak_at": "Several methods have unmet dependencies (an optimal rule list import can fail silently and fall back to a greedy one); limited support for categorical inputs.",
+     "people_say": "Issues ask for sample weights and native categorical support, and one reports a binary-compatibility failure with the CORELS dependency. Maintainers respond but the package leans on research code.",
+     "links": {
+      "repo": "https://github.com/csinva/imodels",
+      "home": "https://pypi.org/project/imodels/"
+     },
+     "community_links": [
+      "https://github.com/csinva/imodels/issues/77",
+      "https://github.com/csinva/imodels/issues/214"
+     ]
+    },
+    {
+     "name": "pyGAM",
+     "org": "community (Daniel Servén and contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-05",
+     "status": "maintained",
+     "does": "Generalised additive models in Python: smooth splines per feature, many link functions, grid search, partial dependence plots.",
+     "good_at": "Classic, readable curves per feature with confidence intervals; a lighter-weight GAM tool than R's mgcv.",
+     "weak_at": "Reported p-values are known to be too small; the project calls for contributors and updates are slow.",
+     "people_say": "A long thread says the p-values for smooth terms come out far too small; the maintainer attributes it to an older approximation known to reject too readily, and a proposed fix consistent with mgcv had not been merged. Another issue shows Poisson GAM fits failing for some spline counts.",
+     "links": {
+      "repo": "https://github.com/dswah/pyGAM",
+      "home": "https://pypi.org/project/pygam/"
+     },
+     "community_links": [
+      "https://github.com/dswah/pyGAM/issues/163",
+      "https://github.com/dswah/pyGAM/issues/150"
+     ]
+    },
+    {
+     "name": "LIME",
+     "org": "community (Marco Tulio Ribeiro)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2016-03",
+     "status": "stale",
+     "does": "Explains one prediction by fitting a simple local model around it, for tables, text and images.",
+     "good_at": "Quick, model-agnostic explanations; very widely cited and taught.",
+     "weak_at": "Explanations can change between runs; last PyPI release 2020 and last push 2024.",
+     "people_say": "Issues are about how to read its output and getting empty explanations with wrapped data frames. Users commonly try SHAP instead.",
+     "links": {
+      "repo": "https://github.com/marcotcr/lime",
+      "paper": "https://arxiv.org/abs/1602.04938",
+      "home": "https://pypi.org/project/lime/"
+     },
+     "community_links": [
+      "https://github.com/marcotcr/lime/issues/113",
+      "https://github.com/marcotcr/lime/issues/243"
+     ]
+    },
+    {
+     "name": "Captum",
+     "org": "Meta (PyTorch)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019",
+     "status": "active",
+     "does": "Attribution methods for PyTorch models (integrated gradients, layer and neuron attributions, saliency) for vision, text and tabular networks.",
+     "good_at": "The standard toolkit for explaining PyTorch networks; works with the tabular deep nets above.",
+     "weak_at": "Deep-model attribution only; explanations can be hard to validate.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/meta-pytorch/captum"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DALEX",
+     "org": "MI2.AI (Warsaw University of Technology)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2020-03",
+     "status": "maintained",
+     "does": "A model-agnostic toolbox for exploring a model: variable importance, partial dependence, break-down plots, fairness checks, with a Python and an R version.",
+     "good_at": "A coherent explanation workflow with a book-length guide from the authors; also an R twin.",
+     "weak_at": "GPL licence; less mindshare than SHAP.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/ModelOriented/DALEX",
+      "home": "https://pypi.org/project/dalex/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Shapash",
+     "org": "MAIF",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-01",
+     "status": "active",
+     "does": "Wraps SHAP and LIME into a web app and report that business users can read, with plain-language labels for features.",
+     "good_at": "Presenting explanations to non-technical users with minimal code.",
+     "weak_at": "Depends on SHAP underneath; opinionated layout.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/MAIF/shapash",
+      "home": "https://pypi.org/project/shapash/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OmniXAI",
+     "org": "Salesforce",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2022-06",
+     "status": "stale",
+     "does": "One interface to many explainers for tabular, image, text and time-series models, with a dashboard.",
+     "good_at": "A single entry point to many methods across data types.",
+     "weak_at": "Last PyPI release in July 2023, so expect version pinning.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/salesforce/OmniXAI",
+      "home": "https://pypi.org/project/omnixai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Alibi",
+     "org": "Seldon",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Business Source License 1.1 (not open source; non-profit education production use only, converts to Apache-2.0 four years after each release)",
+     "released": "2019-05",
+     "status": "maintained",
+     "does": "Black-box explanation algorithms (anchors, counterfactuals, integrated gradients, kernel SHAP) with a consistent API.",
+     "good_at": "Anchors and counterfactual methods with a clean API.",
+     "weak_at": "The licence changed to Business Source, which limits commercial production use without a Seldon agreement; last PyPI release April 2024.",
+     "people_say": "No community thread was read for this entry; the licence change is the main thing practitioners should note.",
+     "links": {
+      "repo": "https://github.com/SeldonIO/alibi",
+      "home": "https://pypi.org/project/alibi/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DiCE",
+     "org": "Microsoft Research (interpretml)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Generates diverse counterfactual explanations that show what minimal changes to a record would flip a model's decision.",
+     "good_at": "Actionable 'what would need to change' explanations with feasibility constraints.",
+     "weak_at": "Slower on wide data; last push July 2025.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/interpretml/DiCE"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RuleFit",
+     "org": "community (Christoph Molnar)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Fits a sparse linear model over rules extracted from a tree ensemble, giving a short list of readable if-then rules.",
+     "good_at": "Readable rule sets with decent accuracy; also available inside imodels.",
+     "weak_at": "No push since 2023; imodels is the maintained route.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/christophM/rulefit"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/shap/shap",
+    "github.com/interpretml/interpret",
+    "github.com/csinva/imodels",
+    "r/MachineLearning",
+    "r/datascience",
+    "Interpretable Machine Learning book by Christoph Molnar"
+   ],
+   "gap": "No standard way to agree on whose explanation to trust; few options for explaining tabular foundation models; GAM statistics in Python lag behind R's mgcv."
+  },
+  {
+   "name": "Causal inference and uplift modelling (EconML, DoWhy, CausalML)",
+   "does": "Estimates what would happen if you changed something (a price, a treatment, a campaign) rather than just predicting what usually happens, including who responds most (uplift).",
+   "uses": [
+    "Marketing uplift: who to send the offer to",
+    "Estimating the effect of a price or policy change from observational data",
+    "Heterogeneous treatment effects in medicine and economics",
+    "Discovering a causal graph from data",
+    "Quasi-experiments such as synthetic control and difference-in-differences"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "A real Python stack now exists and runs on CPU in memory sized to your table. DoWhy provides the workflow (state assumptions, identify, estimate, refute) and EconML provides many machine-learning effect estimators, both under the PyWhy organisation. CausalML (Uber) is the most uplift-focused. DoubleML implements double machine learning, and CausalPy covers quasi-experiments with Bayesian methods. Causal discovery (causal-learn, LiNGAM, Tigramite) is a research-grade area. The biggest limits are not code but assumptions: every estimate depends on unverifiable ones, and installs can be fragile because the stacks pull in heavy dependencies.",
+   "entries": [
+    {
+     "name": "EconML",
+     "org": "PyWhy (originally Microsoft Research ALICE)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-03",
+     "status": "active",
+     "does": "Machine-learning estimators of heterogeneous treatment effects: double machine learning, causal forests, doubly robust learners, instrumental variables, with confidence intervals.",
+     "good_at": "The broadest set of modern effect estimators with scikit-learn style models underneath; interpretation helpers for effect-by-segment.",
+     "weak_at": "Results can shift between versions; some tools (such as SHAP on its causal forests) do not behave like ordinary models.",
+     "people_say": "An open issue notes that SHAP's additivity check fails on CausalForestDML because the model averages moments before inverting rather than averaging per-tree predictions; the maintainer says the values are still useful for importance. Another reports changed results between versions 0.8.1 and 0.9.0b1.",
+     "links": {
+      "repo": "https://github.com/py-why/EconML",
+      "home": "https://pypi.org/project/econml/"
+     },
+     "community_links": [
+      "https://github.com/py-why/EconML/issues/445",
+      "https://github.com/py-why/EconML/issues/387"
+     ]
+    },
+    {
+     "name": "DoWhy",
+     "org": "PyWhy (Microsoft and AWS contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-07",
+     "status": "active",
+     "does": "A four-step causal workflow (model, identify, estimate, refute) on top of a graph or assumptions, with a graphical causal model module for what-if and root-cause questions.",
+     "good_at": "Forces you to state assumptions and then tests them with refutation checks; plugs into EconML for estimation.",
+     "weak_at": "Setup of the graph and assumptions is on you; the last release was November 2025.",
+     "people_say": "Issue threads are mostly users asking how to apply the graph-based tools to their own data, for example finding feature influence on a target node.",
+     "links": {
+      "repo": "https://github.com/py-why/dowhy",
+      "paper": "https://arxiv.org/abs/2011.04216",
+      "home": "https://pypi.org/project/dowhy/"
+     },
+     "community_links": [
+      "https://github.com/py-why/dowhy/issues/1169"
+     ]
+    },
+    {
+     "name": "CausalML",
+     "org": "Uber",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-08",
+     "status": "active",
+     "does": "Uplift modelling and treatment-effect estimation: meta-learners (S, T, X, R), uplift trees and forests, plus evaluation curves for uplift.",
+     "good_at": "The most uplift-focused library, with uplift curves and Qini-style evaluation for marketing use.",
+     "weak_at": "Installation has been a recurring pain with compiled dependencies.",
+     "people_say": "Two of its most-discussed issues are about install failures with pip and conda on different Python versions.",
+     "links": {
+      "repo": "https://github.com/uber/causalml",
+      "paper": "https://arxiv.org/abs/2002.11631",
+      "home": "https://pypi.org/project/causalml/"
+     },
+     "community_links": [
+      "https://github.com/uber/causalml/issues/76",
+      "https://github.com/uber/causalml/issues/671"
+     ]
+    },
+    {
+     "name": "DoubleML",
+     "org": "DoubleML community (Bach, Chernozhukov, Kurz, Spindler)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2020-12",
+     "status": "active",
+     "does": "Double/debiased machine learning with an object-oriented interface that works with any scikit-learn learner, for partially linear, interactive and IV models; has an R twin.",
+     "good_at": "Valid confidence intervals for a treatment effect when using flexible models.",
+     "weak_at": "Some combinations are not supported, such as a continuous treatment with a categorical outcome.",
+     "people_say": "Issues show users asking about heterogeneous effects with continuous treatment and a binary outcome (not supported) and panel-data support.",
+     "links": {
+      "repo": "https://github.com/DoubleML/doubleml-for-py",
+      "paper": "https://arxiv.org/abs/2104.03220",
+      "home": "https://pypi.org/project/doubleml/"
+     },
+     "community_links": [
+      "https://github.com/DoubleML/doubleml-for-py/issues/203",
+      "https://github.com/DoubleML/doubleml-for-py/issues/194"
+     ]
+    },
+    {
+     "name": "CausalPy",
+     "org": "PyMC Labs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-11",
+     "status": "active",
+     "does": "Quasi-experimental causal inference with Bayesian and classical methods: synthetic control, difference-in-differences, regression discontinuity, interrupted time series.",
+     "good_at": "Posterior uncertainty on the effect and plots built for these designs.",
+     "weak_at": "Needs PyMC and its sampling time; tied to a quasi-experiment setup.",
+     "people_say": "Issues are feature work (a Bayesian interactive-fixed-effects synthetic control) and questions on accessing fitted values for custom plots.",
+     "links": {
+      "repo": "https://github.com/pymc-labs/CausalPy",
+      "home": "https://pypi.org/project/causalpy/"
+     },
+     "community_links": [
+      "https://github.com/pymc-labs/CausalPy/issues/418",
+      "https://github.com/pymc-labs/CausalPy/issues/1244"
+     ]
+    },
+    {
+     "name": "causal-learn",
+     "org": "PyWhy (CMU)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021-11",
+     "status": "active",
+     "does": "Causal discovery algorithms in Python (PC, FCI, GES, LiNGAM-style) that learn a graph from data.",
+     "good_at": "A Python port of the Tetrad-style discovery family under one roof.",
+     "weak_at": "Research-grade; the API for variable names is rough, and discovered graphs need domain checks.",
+     "people_say": "Users ask how to interpret BIC scores and how to handle named variables, which the maintainers acknowledge as missing.",
+     "links": {
+      "repo": "https://github.com/py-why/causal-learn",
+      "home": "https://pypi.org/project/causal-learn/"
+     },
+     "community_links": [
+      "https://github.com/py-why/causal-learn/issues/23",
+      "https://github.com/py-why/causal-learn/issues/38"
+     ]
+    },
+    {
+     "name": "LiNGAM (lingam)",
+     "org": "CDT15 (Osaka University and collaborators)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-09",
+     "status": "active",
+     "does": "Causal discovery assuming non-Gaussian linear relationships (LiNGAM variants, including time-series and latent-confounder versions).",
+     "good_at": "Identifies direction of cause when the noise is non-Gaussian; actively updated.",
+     "weak_at": "Relies on assumptions that fail on many real tables.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/cdt15/lingam",
+      "home": "https://pypi.org/project/lingam/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Tigramite",
+     "org": "Jakob Runge",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2018-11",
+     "status": "maintained",
+     "does": "Causal discovery and effect estimation for time series (PCMCI and relatives).",
+     "good_at": "Time-series causal discovery with conditional-independence tests.",
+     "weak_at": "GPL licence; tests can be slow for many variables or lags.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/jakobrunge/tigramite",
+      "home": "https://pypi.org/project/tigramite/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "scikit-uplift",
+     "org": "community (Maksim Shevchenko)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-12",
+     "status": "stale",
+     "does": "Uplift models and uplift metrics in a scikit-learn style (class transformation, two-model approaches, Qini curves).",
+     "good_at": "Small and simple for classic uplift approaches.",
+     "weak_at": "Last release August 2022 and last push October 2023.",
+     "people_say": "No community thread was read for this entry; CausalML is the more active option.",
+     "links": {
+      "repo": "https://github.com/maks-sh/scikit-uplift",
+      "home": "https://pypi.org/project/scikit-uplift/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pylift",
+     "org": "Wayfair",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2019-10",
+     "status": "superseded",
+     "does": "Uplift modelling with a transformed-outcome approach and Qini-style evaluation.",
+     "good_at": "Historic reference for the transformed-outcome method.",
+     "weak_at": "Archived on GitHub; no release since 2019.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/wayfair/pylift",
+      "home": "https://pypi.org/project/pylift/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CausalNex",
+     "org": "QuantumBlack (McKinsey)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-01",
+     "status": "superseded",
+     "does": "Bayesian-network based causal reasoning with the NOTEARS structure learner and what-if queries.",
+     "good_at": "Readable Bayesian-network workflow with domain-expert edits.",
+     "weak_at": "Archived on GitHub, so it receives no further changes.",
+     "people_say": "No community thread was read for this entry; the repo is read-only now.",
+     "links": {
+      "repo": "https://github.com/mckinsey/causalnex",
+      "home": "https://pypi.org/project/causalnex/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CausalTune",
+     "org": "PyWhy (Wise)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-06",
+     "status": "maintained",
+     "does": "AutoML for causal inference: tunes EconML estimators and picks one using causal validation metrics.",
+     "good_at": "Removes the guesswork of choosing a treatment-effect estimator.",
+     "weak_at": "Small project; model selection for causal tasks is itself unsolved.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/py-why/causaltune",
+      "home": "https://pypi.org/project/causaltune/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pgmpy",
+     "org": "community (pgmpy contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Bayesian networks, structure learning, inference and causal inference tools in Python.",
+     "good_at": "Probabilistic graphical models and discrete causal reasoning.",
+     "weak_at": "Exact inference scales poorly with large graphs.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/pgmpy/pgmpy"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/py-why",
+    "github.com/uber/causalml",
+    "github.com/pymc-labs/CausalPy",
+    "r/datascience",
+    "r/statistics",
+    "r/MachineLearning"
+   ],
+   "gap": "No pretrained causal models; assumptions remain the real bottleneck. Hugging Face Hub search found no causal-inference tabular models (matches were unrelated causal language models). Causal discovery tools are research-grade."
+  },
+  {
+   "name": "Synthetic tabular data generation (SDV, CTGAN)",
+   "does": "Learns the patterns in a real table (or set of linked tables) and generates new rows that look statistically similar, without copying real people's records.",
+   "uses": [
+    "Sharing a realistic stand-in for a sensitive dataset",
+    "Test data for software and pipelines",
+    "Balancing rare classes before training",
+    "Filling in or augmenting small datasets",
+    "Privacy-aware data release with differential privacy"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "SDV (Synthetic Data Vault) is the best-known Python ecosystem, with Gaussian copula, CTGAN, TVAE and multi-table synthesizers, and it runs locally on CPU or GPU. It and CTGAN are now under a Business Source License, so they are free to use internally but not to resell as a synthetic-data service. Alternatives with permissive licences include Synthcity (a plugin collection with privacy and fairness tools), the MOSTLY AI SDK, SmartNoise Synth (differential privacy) and the ydata/fg-data-synthetic package. Diffusion and language-model generators (TabDDPM, TabSyn, GReaT) give higher fidelity on some data but are heavier and research-grade. Open problems are multi-table consistency, quality evaluation, and genuine privacy guarantees: synthetic does not mean private unless a method says so.",
+   "entries": [
+    {
+     "name": "SDV (Synthetic Data Vault)",
+     "org": "DataCebo",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Business Source License 1.1 (source-available; free to use except as a commercial synthetic-data service)",
+     "released": "2018-06",
+     "status": "active",
+     "does": "A full Python library for single-table, multi-table and sequential synthetic data, with Gaussian copula, CTGAN, TVAE, hierarchical multi-table models, constraints and quality reports.",
+     "good_at": "The most complete open toolkit with documentation, constraints, and multi-table support.",
+     "weak_at": "The licence is not open source; multi-table models can emit unrealistic links or missing values; some synthesizers are slow on large tables.",
+     "people_say": "A well-read issue on a three-table healthcare dataset found NaN values, out-of-range dates and unrealistic links; maintainers traced NaNs to a known multi-table bug and a setting, and said SDV only generates NaNs when the real data has them. Another reports unexpected NaNs in sequence_index after a version update.",
+     "links": {
+      "repo": "https://github.com/sdv-dev/SDV",
+      "home": "https://pypi.org/project/sdv/"
+     },
+     "community_links": [
+      "https://github.com/sdv-dev/SDV/issues/1755",
+      "https://github.com/sdv-dev/SDV/issues/1808"
+     ]
+    },
+    {
+     "name": "CTGAN",
+     "org": "DataCebo (SDV)",
+     "kind": "neural-model",
+     "params": "n/a (a few million)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Business Source License 1.1 (source-available; free to use except as a commercial synthetic-data creation service)",
+     "released": "2019-11",
+     "status": "maintained",
+     "does": "A conditional GAN with mode-specific normalisation for tables mixing continuous and categorical columns; also includes the TVAE variational model.",
+     "good_at": "A simple well-known baseline; trains on a modest GPU or CPU.",
+     "weak_at": "GAN training is fiddly; newer diffusion and language-model generators beat it on some benchmarks.",
+     "people_say": "Issues show newcomers asking how to generate a single column and how to start on a small dataset. Most are Windows or beginner problems, which suggests it is popular but not trivially tuned.",
+     "links": {
+      "repo": "https://github.com/sdv-dev/CTGAN",
+      "paper": "https://arxiv.org/abs/1907.00503",
+      "home": "https://pypi.org/project/ctgan/"
+     },
+     "community_links": [
+      "https://github.com/sdv-dev/CTGAN/issues/64",
+      "https://github.com/sdv-dev/CTGAN/issues/61"
+     ]
+    },
+    {
+     "name": "SDMetrics",
+     "org": "DataCebo (SDV)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Quality and privacy metrics for synthetic datasets (column shapes, pair trends, detection by a classifier).",
+     "good_at": "Quickly checking how closely a synthetic table matches the real one, with any generator.",
+     "weak_at": "Metrics are no proof of privacy or usefulness.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/sdv-dev/SDMetrics"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Synthcity",
+     "org": "van der Schaar Lab (Cambridge)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-12",
+     "status": "maintained",
+     "does": "A plugin library of many generators (CTGAN, TVAE, TabDDPM, PATEGAN, PrivBayes, normalising flows, GReaT) plus metrics for fidelity, privacy and fairness.",
+     "good_at": "Comparing many generators on one dataset behind one API, including privacy-focused ones.",
+     "weak_at": "Plugin dependencies can break (one issue reports the GOGGLE plugin missing after a full install); last release May 2025.",
+     "people_say": "Issues include a missing GOGGLE plugin after a full install and a conditional-sampling error on the diffusion model.",
+     "links": {
+      "repo": "https://github.com/vanderschaarlab/synthcity",
+      "paper": "https://arxiv.org/abs/2301.07573",
+      "home": "https://pypi.org/project/synthcity/"
+     },
+     "community_links": [
+      "https://github.com/vanderschaarlab/synthcity/issues/272",
+      "https://github.com/vanderschaarlab/synthcity/issues/175"
+     ]
+    },
+    {
+     "name": "MOSTLY AI SDK",
+     "org": "MOSTLY AI",
+     "kind": "library",
+     "params": "n/a (TabularARGN, small)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-12",
+     "status": "active",
+     "does": "An SDK that trains generators locally on tables, multi-table and time-series data, with optional differential privacy, and also can fine-tune a Hugging Face language model for text columns. It can also connect to a remote server.",
+     "good_at": "Permissive licence, local mode by default, differential privacy, quality reports.",
+     "weak_at": "Vendor-led; remote mode connects to the company's platform (the local mode is the one that fits this catalog).",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/mostly-ai/mostlyai",
+      "home": "https://pypi.org/project/mostlyai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TabDDPM",
+     "org": "Yandex Research",
+     "kind": "neural-model",
+     "params": "n/a (tens of millions at most)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022-09",
+     "status": "stale",
+     "does": "A denoising diffusion model for tabular data, combining Gaussian diffusion for numbers with multinomial diffusion for categories.",
+     "good_at": "High-fidelity sampling that beat GAN baselines in its paper; good for research use.",
+     "weak_at": "Research code; slower training and sampling than GAN or copula models; no push since July 2024.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/yandex-research/tab-ddpm",
+      "paper": "https://arxiv.org/abs/2209.15421"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TabSyn",
+     "org": "Amazon Science",
+     "kind": "neural-model",
+     "params": "n/a (small)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-10",
+     "status": "stale",
+     "does": "Latent diffusion for mixed-type tables: a VAE embeds rows in a continuous space and a score-based diffusion model generates them.",
+     "good_at": "Handles mixed columns with a single model and faster sampling than tabular diffusion in pixel space.",
+     "weak_at": "Research code; no push since July 2024.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/amazon-science/tabsyn",
+      "paper": "https://arxiv.org/abs/2310.09656"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GReaT (be_great)",
+     "org": "Tabularis AI (original authors Borisov et al.)",
+     "kind": "neural-model",
+     "params": "0.3B with the default small distilled model (other language models can be swapped in)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022-10",
+     "status": "active",
+     "does": "Fine-tunes a pretrained language model on rows written as text, then samples new rows. Can also impute missing values. The README's example uses tabularisai/Qwen3-0.3B-distil, which is Apache-2.0 on Hugging Face.",
+     "good_at": "Handles mixed columns and conditional sampling by prompting; can fill in missing values.",
+     "weak_at": "Slow to sample compared with copulas or GANs; language-model training cost; row length limits.",
+     "people_say": "One user reports that generation fails after fitting a GReaT model on a tiny 11-row, 25-column table with distilgpt2, with a 'Breaking the generation' error.",
+     "links": {
+      "repo": "https://github.com/tabularis-ai/be_great",
+      "hf": "https://huggingface.co/tabularisai/Qwen3-0.3B-distil",
+      "paper": "https://arxiv.org/abs/2210.06280",
+      "home": "https://pypi.org/project/be-great/"
+     },
+     "community_links": [
+      "https://github.com/tabularis-ai/be_great/issues/45"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SmartNoise Synth",
+     "org": "OpenDP",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021-10",
+     "status": "maintained",
+     "does": "Differentially private synthetic data synthesizers (MWEM, PATE-CTGAN, AIM and others) with formal privacy budgets.",
+     "good_at": "Real, formal privacy guarantees rather than just statistical similarity.",
+     "weak_at": "Privacy budgets cost accuracy; small community.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/opendp/smartnoise-sdk",
+      "home": "https://pypi.org/project/smartnoise-synth/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "fg-data-synthetic (formerly ydata-synthetic)",
+     "org": "Data-Centric AI Community (YData)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021-01",
+     "status": "maintained",
+     "does": "Synthetic tabular and time-series data with GAN variants and a fast Gaussian-mixture model that needs no GPU, plus a small Streamlit app.",
+     "good_at": "A low-code start, with a CPU-only Gaussian mixture option and time-series generators.",
+     "weak_at": "Older GAN implementations; the repo and package were renamed so older tutorials point to the previous name.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/Data-Centric-AI-Community/fg-data-synthetic",
+      "home": "https://pypi.org/project/ydata-synthetic/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "arfpy (Adversarial Random Forests)",
+     "org": "BIPS (Leibniz Institute)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Uses random forests to estimate the data density and sample from it, giving fast tabular generation without neural nets.",
+     "good_at": "Fast, CPU-only, tree-based generation that is easy to run and is included in Synthcity.",
+     "weak_at": "Small project; fidelity on complex data is below deep generators in some comparisons.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/bips-hb/arfpy",
+      "paper": "https://arxiv.org/abs/2205.09435"
+     },
+     "community_links": []
+    },
+    {
+     "name": "gretel-synthetics",
+     "org": "Gretel",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Gretel Source Available License (not open source; see the repo LICENSE and gretel.ai/license)",
+     "released": "unknown",
+     "status": "superseded",
+     "does": "Synthetic structured and text data generators with differential privacy; the GitHub repo is archived.",
+     "good_at": "Historic reference for LSTM and DP-based generators.",
+     "weak_at": "Archived (last push June 2025); licence is not a standard open source one.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/gretelai/gretel-synthetics"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/sdv-dev",
+    "github.com/vanderschaarlab/synthcity",
+    "github.com/mostly-ai/mostlyai",
+    "r/MachineLearning",
+    "r/datascience"
+   ],
+   "gap": "Few permissively licensed multi-table generators; no widely used pretrained generators on Hugging Face Hub (the Hub search for tabular synthetic models returned almost nothing). Privacy claims of non-DP methods are weak."
+  },
+  {
+   "name": "Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)",
+   "does": "Checks whether the data a deployed model sees today has shifted from what it was trained on, and estimates whether its performance is slipping even when true labels have not arrived yet.",
+   "uses": [
+    "Daily drift reports on a deployed model's input features",
+    "Estimating accuracy without labels (delayed ground truth)",
+    "Alerts when a data feed changes format or distribution",
+    "Outlier and novelty detection on tabular, image or text embeddings",
+    "Streaming change detection in online learners"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Drift monitoring is mostly statistical tests (Kolmogorov-Smirnov, chi-squared, population stability index, MMD) wrapped in reports and dashboards, so it runs on CPU in a few hundred MB. Evidently is the most widely used and now also covers LLM evaluation; NannyML is distinctive for estimating performance without labels. alibi-detect offers broader detectors, including deep-embedding ones, but changed to a Business Source licence. Frouros is a research-flavoured library with streaming and batch detectors. Several former leaders have gone quiet: whylogs and NannyML have had no release since 2025 or earlier, and TorchDrift and Menelaus are stale. Open problems are false alarms from multi-feature tests, deciding whether drift actually matters, and consistent evaluation of detectors.",
+   "entries": [
+    {
+     "name": "Evidently",
+     "org": "Evidently AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-11",
+     "status": "active",
+     "does": "Open-source library that generates drift, data-quality and model-performance reports and test suites, and now also LLM evaluation metrics, with a self-hostable dashboard.",
+     "good_at": "The most polished reports and monitoring dashboards; many drift tests with sensible defaults; easy to self-host.",
+     "weak_at": "API has changed between versions, so older tutorials may not match; large HTML reports on big data.",
+     "people_say": "Old issues show users hitting errors with classification presets and complaining that exported HTML reports were too large, both from earlier versions. Maintainers have been actively refactoring since.",
+     "links": {
+      "repo": "https://github.com/evidentlyai/evidently",
+      "home": "https://pypi.org/project/evidently/"
+     },
+     "community_links": [
+      "https://github.com/evidentlyai/evidently/issues/701",
+      "https://github.com/evidentlyai/evidently/issues/15"
+     ]
+    },
+    {
+     "name": "NannyML",
+     "org": "NannyML",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-04",
+     "status": "maintained",
+     "does": "Estimates model performance without ground truth (CBPE for classification, DLE for regression), plus univariate and multivariate drift detection, and links drift to expected impact.",
+     "good_at": "The label-free performance estimate, which answers 'does this drift matter?' better than plain drift scores.",
+     "weak_at": "Slow releases (the last in July 2025); dependency upgrades such as Pydantic 2 and plotting libraries have lagged.",
+     "people_say": "Issues are mostly dependency housekeeping: a request for Pydantic 2 support and a move to a newer plotting stack and the uv tool.",
+     "links": {
+      "repo": "https://github.com/NannyML/nannyml",
+      "home": "https://pypi.org/project/nannyml/"
+     },
+     "community_links": [
+      "https://github.com/NannyML/nannyml/issues/331",
+      "https://github.com/NannyML/nannyml/issues/450"
+     ]
+    },
+    {
+     "name": "alibi-detect",
+     "org": "Seldon",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Business Source License 1.1 (not open source; production use needs a Seldon licence except for non-profit educational use; converts to Apache-2.0 four years after each release)",
+     "released": "2019-11",
+     "status": "maintained",
+     "does": "Algorithms for outlier, adversarial and drift detection on tables, images, text and time series, including MMD and learned-kernel detectors, with TensorFlow and PyTorch backends.",
+     "good_at": "The widest range of detectors, including deep and embedding-based ones.",
+     "weak_at": "The licence moved to Business Source, which blocks free commercial production use; GPU memory trouble reported on its example notebooks.",
+     "people_say": "An open issue reports a PyTorch out-of-memory error on a 10 GB RTX 3080 running the CIFAR-10 MMD example that worked in TensorFlow. Another shows a dtype error in the Wine Quality interpretable-drift example.",
+     "links": {
+      "repo": "https://github.com/SeldonIO/alibi-detect",
+      "home": "https://pypi.org/project/alibi-detect/"
+     },
+     "community_links": [
+      "https://github.com/SeldonIO/alibi-detect/issues/432",
+      "https://github.com/SeldonIO/alibi-detect/issues/411"
+     ]
+    },
+    {
+     "name": "Frouros",
+     "org": "IFCA (Spanish National Research Council and University of Cantabria)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2022-08",
+     "status": "active",
+     "does": "A library of concept-drift and data-drift detectors, both batch and streaming (KS, MMD, DDM, ADWIN-style), with scikit-learn friendly callbacks.",
+     "good_at": "Many documented detectors under a permissive licence; fits streaming use.",
+     "weak_at": "Smaller user base; latest PyPI release was October 2024 although the repo is active.",
+     "people_say": "Issues are bug reports from careful users (an incremental KS test failing, a histogram intersection distance returned as 1 minus the value), which were fixed.",
+     "links": {
+      "repo": "https://github.com/IFCA-Advanced-Computing/frouros",
+      "paper": "https://arxiv.org/abs/2208.06868",
+      "home": "https://pypi.org/project/frouros/"
+     },
+     "community_links": [
+      "https://github.com/IFCA-Advanced-Computing/frouros/issues/297",
+      "https://github.com/IFCA-Advanced-Computing/frouros/issues/156"
+     ]
+    },
+    {
+     "name": "River (drift detectors)",
+     "org": "River community (merger of creme and scikit-multiflow)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2021-04",
+     "status": "active",
+     "does": "An online machine-learning library that includes streaming drift detectors such as ADWIN, Page-Hinkley and DDM alongside incremental models.",
+     "good_at": "Per-record streaming detection with tiny memory; models learn on the fly.",
+     "weak_at": "Not a reporting tool: no dashboards or reports.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/online-ml/river",
+      "home": "https://pypi.org/project/river/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Deepchecks",
+     "org": "Deepchecks",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0 (per its file headers and issue discussion; commercial licence offered separately)",
+     "released": "2021-10",
+     "status": "stale",
+     "does": "Test suites for data and models (integrity, train-test validation, drift) for tables, vision and text.",
+     "good_at": "Ready-made test suites with HTML reports that fit continuous validation.",
+     "weak_at": "Last release December 2024; AGPL can be a blocker for closed software; the packaging metadata once mislabeled it as BSD.",
+     "people_say": "An issue points out that PyPI metadata wrongly said BSD even though the repo is AGPL, a point worth checking before embedding it.",
+     "links": {
+      "repo": "https://github.com/deepchecks/deepchecks",
+      "home": "https://pypi.org/project/deepchecks/"
+     },
+     "community_links": [
+      "https://github.com/deepchecks/deepchecks/issues/532"
+     ]
+    },
+    {
+     "name": "whylogs",
+     "org": "WhyLabs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-09",
+     "status": "stale",
+     "does": "Creates small statistical profiles of datasets (sketches) that can be compared over time to spot drift, without keeping the raw data.",
+     "good_at": "Lightweight, privacy-friendly summaries that scale to streaming and big data.",
+     "weak_at": "Last release December 2024 and last push January 2025, so treat as unmaintained.",
+     "people_say": "Open issues are mostly platform bugs (Windows) and CI warnings; no active maintainer discussion in the threads read.",
+     "links": {
+      "repo": "https://github.com/whylabs/whylogs",
+      "home": "https://pypi.org/project/whylogs/"
+     },
+     "community_links": [
+      "https://github.com/whylabs/whylogs/issues/1304"
+     ]
+    },
+    {
+     "name": "Menelaus",
+     "org": "MITRE",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-06",
+     "status": "stale",
+     "does": "Online and batch concept-drift and data-drift detectors with a unified interface.",
+     "good_at": "Clean detector API and a range of classic algorithms.",
+     "weak_at": "Last PyPI release December 2022; last push December 2023.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/mitre/menelaus",
+      "home": "https://pypi.org/project/menelaus/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TorchDrift",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unclear (GitHub reports no recognised licence; check the repo)",
+     "released": "2021-02",
+     "status": "stale",
+     "does": "Drift detection for PyTorch models using MMD tests on feature embeddings, with a clear tutorial.",
+     "good_at": "Embedding-level drift for image and other PyTorch models with a simple API.",
+     "weak_at": "No release since March 2021 and no push since August 2022.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/TorchDrift/TorchDrift",
+      "home": "https://pypi.org/project/torchdrift/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/evidentlyai/evidently",
+    "github.com/IFCA-Advanced-Computing/frouros",
+    "r/mlops",
+    "r/MachineLearning",
+    "MLOps Community Slack"
+   ],
+   "gap": "No open pretrained drift models; fragmented tooling with several abandoned projects and licence changes (alibi-detect, Deepchecks). A maintained, permissive, embedding-aware detector library is missing."
+  },
+  {
+   "name": "Symbolic regression and equation discovery (PySR, gplearn, PySINDy)",
+   "does": "Searches for a short mathematical formula or a set of differential equations that fits your data, instead of fitting a black-box model.",
+   "uses": [
+    "Finding compact formulas for physics, chemistry and engineering data",
+    "Discovering the equations that govern a dynamical system from measurements",
+    "Interpretable features or surrogate models for simulations",
+    "Teaching and exploratory science",
+    "Replacing a lookup table with a fast closed-form expression"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The practical tools are evolutionary: PySR (a Python front end to a fast Julia engine) is the community favourite, with gplearn as the simpler scikit-learn-style genetic programming option and Operon as a very fast C++ engine. For dynamical systems, PySINDy (sparse regression over a library of terms) is the standard. Neural approaches (NeSymReS, end-to-end transformers, TPSR, deep symbolic optimization) learn to propose equations and can have pretrained weights, but most remain research code. All of these run on CPU in a few GB. Open problems are noisy data, high-dimensional inputs, picking the right formula among many that fit, and trusting a formula beyond the range of the data.",
+   "entries": [
+    {
+     "name": "PySR",
+     "org": "Miles Cranmer (Cambridge) and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-09",
+     "status": "active",
+     "does": "Multi-population evolutionary symbolic regression, written in Julia (SymbolicRegression.jl) with a scikit-learn style Python API, custom operators, constraints and SymPy export.",
+     "good_at": "The most capable and best-supported open tool for discovering formulas; parallel and fast; custom loss and operators.",
+     "weak_at": "Needs a Julia install (pulled in at first import, which can cause library-path issues on some systems); only 16-, 32- and 64-bit floats unless you do manual tricks.",
+     "people_say": "In an issue about huge integer data the maintainer said PySR only accepts 16/32/64-bit precision, that arbitrary precision should be easy to support, and gave a manual workaround. Another thread covers it hanging on an old Python 3.7 setup.",
+     "links": {
+      "repo": "https://github.com/astroautomata/PySR",
+      "paper": "https://arxiv.org/abs/2305.01582",
+      "home": "https://pypi.org/project/pysr/"
+     },
+     "community_links": [
+      "https://github.com/astroautomata/PySR/issues/236",
+      "https://github.com/astroautomata/PySR/issues/832"
+     ]
+    },
+    {
+     "name": "SymbolicRegression.jl",
+     "org": "Miles Cranmer (Cambridge) and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "The Julia engine under PySR: distributed, high-performance evolutionary symbolic regression.",
+     "good_at": "Direct use from Julia and the fastest path for large searches on many cores.",
+     "weak_at": "Julia only; PySR is easier for Python users.",
+     "people_say": "No community thread was read for this entry; PySR's issue tracker carries most of the discussion.",
+     "links": {
+      "repo": "https://github.com/astroautomata/SymbolicRegression.jl"
+     },
+     "community_links": []
+    },
+    {
+     "name": "gplearn",
+     "org": "community (Trevor Stephens)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2015-05",
+     "status": "maintained",
+     "does": "Genetic programming in a scikit-learn style API for regression, classification and feature creation.",
+     "good_at": "Pure-Python, simple to install and teach; fits into scikit-learn pipelines.",
+     "weak_at": "Slower and less capable than PySR or Operon; custom functions complicate pickling; no way to seed a starting formula.",
+     "people_say": "Users hit pickling errors when saving a fitted model with a custom function, and ask whether a starting formula can be provided. Both are long-standing limits.",
+     "links": {
+      "repo": "https://github.com/trevorstephens/gplearn",
+      "home": "https://pypi.org/project/gplearn/"
+     },
+     "community_links": [
+      "https://github.com/trevorstephens/gplearn/issues/161",
+      "https://github.com/trevorstephens/gplearn/issues/36"
+     ]
+    },
+    {
+     "name": "PySINDy",
+     "org": "Dynamics Lab (University of Washington) and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018-12",
+     "status": "active",
+     "does": "Sparse identification of nonlinear dynamics: fits differential equations to time-series data by regressing derivatives on a library of candidate terms and keeping few.",
+     "good_at": "The standard for discovering ODEs and PDEs from measurements; many variants (weak form, control, ensembles).",
+     "weak_at": "Sensitive to noise and to derivative estimates; your choice of candidate terms limits what it can find.",
+     "people_say": "Issues are users working out how to express their model: fitting a generalised Lotka-Volterra system and using different libraries for inputs and control terms. Maintainers answer with worked examples.",
+     "links": {
+      "repo": "https://github.com/dynamicslab/pysindy",
+      "paper": "https://arxiv.org/abs/2111.08481",
+      "home": "https://pypi.org/project/pysindy/"
+     },
+     "community_links": [
+      "https://github.com/dynamicslab/pysindy/issues/157",
+      "https://github.com/dynamicslab/pysindy/issues/118"
+     ]
+    },
+    {
+     "name": "Operon (PyOperon)",
+     "org": "HEAL Research (University of Applied Sciences Upper Austria)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022-08",
+     "status": "active",
+     "does": "A C++ genetic-programming framework for symbolic regression with a Python binding (pyoperon), aimed at accurate and interpretable models.",
+     "good_at": "Speed on CPU and scalability for large symbolic regression searches.",
+     "weak_at": "C++ build can be a hurdle; the old PyPI 'operon' package is an unrelated 2018 GPL project, so install pyoperon.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/heal-research/operon",
+      "home": "https://pypi.org/project/pyoperon/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AI Feynman",
+     "org": "Silviu-Marian Udrescu and Max Tegmark (MIT)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-05",
+     "status": "stale",
+     "does": "Physics-inspired symbolic regression that uses dimensional analysis and symmetries to break a problem into easier parts.",
+     "good_at": "Rediscovering physics formulas from clean data; influential method.",
+     "weak_at": "Slow and tied to clean, low-noise data; no push since July 2024.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/SJ001/AI-Feynman",
+      "paper": "https://arxiv.org/abs/1905.11481"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Deep Symbolic Optimization (DSO)",
+     "org": "Lawrence Livermore National Laboratory",
+     "kind": "neural-model",
+     "params": "n/a (small RNN)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019-12",
+     "status": "maintained",
+     "does": "Trains a recurrent network with reinforcement learning to generate formulas, with a risk-seeking policy gradient so the best ones are favoured.",
+     "good_at": "A principled neural-guided search that also supports constraints and priors.",
+     "weak_at": "Training from scratch per problem; heavier setup than PySR.",
+     "people_say": "A user asked whether a PyTorch version of the control-task implementation exists, saying PyTorch would be easier to follow.",
+     "links": {
+      "repo": "https://github.com/dso-org/deep-symbolic-optimization",
+      "paper": "https://arxiv.org/abs/1912.04871"
+     },
+     "community_links": [
+      "https://github.com/dso-org/deep-symbolic-optimization/issues/62"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NeSymReS (Neural Symbolic Regression that Scales)",
+     "org": "Sapienza University of Rome and collaborators (Biggio, Bendinelli et al.)",
+     "kind": "neural-model",
+     "params": "n/a (small transformer)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021-06",
+     "status": "stale",
+     "does": "A transformer pretrained on millions of synthetic equations that proposes a formula from data points in one pass, with pretrained weights on Hugging Face.",
+     "good_at": "Fast inference once trained, with downloadable weights for small input dimensions.",
+     "weak_at": "Limited to the equation families and sizes it was pretrained on; weak on noisy or high-dimensional data.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/SymposiumOrganization/NeuralSymbolicRegressionThatScales",
+      "hf": "https://huggingface.co/TommasoBendinelli/NeuralSymbolicRegressionThatScales",
+      "paper": "https://arxiv.org/abs/2106.06427"
+     },
+     "community_links": []
+    },
+    {
+     "name": "End-to-end symbolic regression with transformers (E2E)",
+     "org": "Meta AI (FAIR)",
+     "kind": "neural-model",
+     "params": "n/a (transformer, tens of millions)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-04",
+     "status": "superseded",
+     "does": "A transformer that predicts the whole formula including constants, then refines the constants with a numeric optimiser.",
+     "good_at": "A baseline for pretrained SR models with accessible training code.",
+     "weak_at": "The GitHub repo is archived and has had no push since 2022.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/symbolicregression",
+      "paper": "https://arxiv.org/abs/2204.10532"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TPSR (Transformer-based Planning for Symbolic Regression)",
+     "org": "Deep Symbolic Mathematics group (NeurIPS 2023)",
+     "kind": "neural-model",
+     "params": "n/a (uses a pretrained SR transformer)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "Adds Monte Carlo tree search on top of a pretrained transformer so formula generation looks ahead using fit quality and complexity.",
+     "good_at": "Improves on plain transformer decoding when you can afford the extra search.",
+     "weak_at": "Research code; needs the pretrained models from the README.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/deep-symbolic-mathematics/TPSR",
+      "paper": "https://arxiv.org/abs/2303.06833"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pykan (Kolmogorov-Arnold Networks)",
+     "org": "Ziming Liu (MIT) and collaborators",
+     "kind": "neural-model",
+     "params": "n/a (small)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "Networks whose edges are learnable one-dimensional functions, which can be pruned and read off as symbolic formulas.",
+     "good_at": "Small interpretable models and a route to symbolic formulas for science problems.",
+     "weak_at": "Slow training and a small-scale design; the repo has had no push since January 2025.",
+     "people_say": "No community thread was read for this entry; the repo's star count shows broad interest.",
+     "links": {
+      "repo": "https://github.com/KindXiaoming/pykan",
+      "paper": "https://arxiv.org/abs/2404.19756",
+      "home": "https://pypi.org/project/pykan/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/astroautomata (PySR)",
+    "github.com/dynamicslab/pysindy",
+    "github.com/heal-research/operon",
+    "r/MachineLearning",
+    "r/Physics (applied uses)",
+    "SRBench-style benchmark papers on arXiv"
+   ],
+   "gap": "Pretrained transformers cover only small, clean inputs; there is no widely adopted pretrained model for noisy real data. Hugging Face Hub holds only a handful of repos (a single NeSymReS weight set is the useful one found)."
+  },
+  {
+   "name": "Record linkage and entity resolution (Splink, dedupe, recordlinkage)",
+   "does": "Finds records that refer to the same real-world person, company or product across messy tables, and merges duplicates without a shared ID.",
+   "uses": [
+    "De-duplicating customer, patient or supplier lists",
+    "Linking two datasets that have no common key",
+    "Master data management",
+    "Product matching across catalogues",
+    "Address normalisation as a first step"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The standard approach is probabilistic: block candidate pairs cheaply, score them with a Fellegi-Sunter style model or a learned classifier, then cluster. Splink (UK Ministry of Justice) is the current community favourite, running unsupervised on DuckDB (a million records on a laptop in about a minute, by its own claim) or on Spark for hundreds of millions. dedupe and recordlinkage are older, still widely used Python tools; dedupe learns from a few labelled pairs. Zingg offers an active-learning approach on Spark under AGPL. Deep-learning matchers (Ditto, DeepMatcher) use pretrained language models and can beat classical features on text-heavy products, but need labelled pairs and GPU time. Open problems are scale without a cluster, explaining match decisions, and cheap labelling.",
+   "entries": [
+    {
+     "name": "Splink",
+     "org": "UK Ministry of Justice (Analytical Services)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020-03",
+     "status": "active",
+     "does": "Probabilistic record linkage based on the Fellegi-Sunter model, with SQL backends (DuckDB, Spark, Athena and more), unsupervised training, term-frequency adjustments and interactive visual diagnostics.",
+     "good_at": "Fast, explainable linkage with no labelled data needed; diagnostics charts; version 5 released in 2026.",
+     "weak_at": "Quality hinges on choosing sensible blocking rules and comparisons; embedding-based similarity only recently added (DuckDB only).",
+     "people_say": "A well-read feature thread asked for embedding-based similarity; commenters offered SQL workarounds, and cosine-similarity support for DuckDB was merged in 2026 with Spark still pending. Another long open thread asks whether term-frequency adjustment can avoid needing an exact-match level.",
+     "links": {
+      "repo": "https://github.com/moj-analytical-services/splink",
+      "home": "https://pypi.org/project/splink/"
+     },
+     "community_links": [
+      "https://github.com/moj-analytical-services/splink/issues/1011",
+      "https://github.com/moj-analytical-services/splink/issues/2006"
+     ]
+    },
+    {
+     "name": "dedupe",
+     "org": "DataMade",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2014-04",
+     "status": "maintained",
+     "does": "Active-learning de-duplication and record linkage in Python: you label a handful of pairs, it learns blocking rules and a classifier, then clusters.",
+     "good_at": "Learns from small amounts of labelling; long track record; works on a laptop for modest data.",
+     "weak_at": "Memory use grows with data size; releases are slow (the last in August 2024).",
+     "people_say": "A long thread documents a repeatable MemoryError at 20 million records while 1 and 10 million worked; maintainers suggested capping chunk size and storing blocks outside RAM, and said they would not add an option to skip blocking.",
+     "links": {
+      "repo": "https://github.com/dedupeio/dedupe",
+      "home": "https://pypi.org/project/dedupe/"
+     },
+     "community_links": [
+      "https://github.com/dedupeio/dedupe/issues/529",
+      "https://github.com/dedupeio/dedupe/issues/436"
+     ]
+    },
+    {
+     "name": "recordlinkage (Python Record Linkage Toolkit)",
+     "org": "community (Jonathan de Bruin)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2016-06",
+     "status": "maintained",
+     "does": "A modular toolkit with indexing (blocking), comparison, classification (supervised, ECM and unsupervised) and evaluation steps built on pandas.",
+     "good_at": "Clean, teachable pipeline with many string comparators and classic classifiers.",
+     "weak_at": "Pandas-based, so memory heavy on big inputs; last PyPI release July 2023.",
+     "people_say": "A still-open issue reports memory errors on pair indexing for two CSVs of 1M and 650k rows. Another reports an SSL certificate failure loading its sample dataset.",
+     "links": {
+      "repo": "https://github.com/J535D165/recordlinkage",
+      "home": "https://pypi.org/project/recordlinkage/"
+     },
+     "community_links": [
+      "https://github.com/J535D165/recordlinkage/issues/33",
+      "https://github.com/J535D165/recordlinkage/issues/42"
+     ]
+    },
+    {
+     "name": "Zingg",
+     "org": "Zingg AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 (commercial licence on request)",
+     "released": "2022-08",
+     "status": "active",
+     "does": "Active-learning entity resolution on Spark with a Python API: label a few pairs interactively, then it blocks, matches and assigns cluster IDs across large datasets.",
+     "good_at": "Scales to large data on Spark or cloud warehouses; interactive labelling workflow.",
+     "weak_at": "Needs a Spark runtime, and AGPL licensing; heavier than DuckDB-based tools for small data.",
+     "people_say": "Very long issue threads revolve around match types such as NULL_OR_BLANK causing a null pointer error and the labelled pair counts showing as zero in the notebook flow, which suggests a steep setup curve.",
+     "links": {
+      "repo": "https://github.com/zinggAI/zingg",
+      "home": "https://pypi.org/project/zingg/"
+     },
+     "community_links": [
+      "https://github.com/zinggAI/zingg/issues/818",
+      "https://github.com/zinggAI/zingg/issues/842"
+     ]
+    },
+    {
+     "name": "Ditto",
+     "org": "Megagon Labs",
+     "kind": "neural-model",
+     "params": "66M with the default DistilBERT (BERT and ALBERT also supported)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-04",
+     "status": "stale",
+     "does": "Fine-tunes a pretrained language model to decide whether two records refer to the same entity, with data-augmentation and domain knowledge injection.",
+     "good_at": "Strong on text-heavy products and dirty data when you have labelled pairs; small enough to fine-tune on one GPU.",
+     "weak_at": "Needs labelled pairs; research code with no push since April 2024; pairwise scoring still needs blocking.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/megagonlabs/ditto",
+      "paper": "https://arxiv.org/abs/2004.00584"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepMatcher",
+     "org": "University of Wisconsin (anhaidgroup)",
+     "kind": "neural-model",
+     "params": "n/a (small)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2018-04",
+     "status": "stale",
+     "does": "Deep-learning entity matching with RNN, attention and hybrid models over attribute pairs.",
+     "good_at": "An early reference for deep entity matching with research-grade baselines.",
+     "weak_at": "Last release June 2021, older dependencies.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/anhaidgroup/deepmatcher",
+      "home": "https://pypi.org/project/deepmatcher/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "py_entitymatching (Magellan)",
+     "org": "University of Wisconsin (anhaidgroup)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2016-08",
+     "status": "stale",
+     "does": "A how-to-guide-driven entity matching toolkit with blocking, feature generation and machine-learning matchers on pandas.",
+     "good_at": "Careful end-to-end workflow with debugging tools.",
+     "weak_at": "Last release February 2024; pandas-bound scale.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/anhaidgroup/py_entitymatching",
+      "home": "https://pypi.org/project/py-entitymatching/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pyJedAI",
+     "org": "AI Team, University of Athens",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-09",
+     "status": "active",
+     "does": "Builds entity resolution pipelines in Python from blocking, filtering and matching steps, including embedding and transformer-based ones.",
+     "good_at": "Mix and match of classic and language-model steps in one pipeline; research-backed.",
+     "weak_at": "Small community.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/AI-team-UoA/pyJedAI",
+      "home": "https://pypi.org/project/pyjedai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RapidFuzz",
+     "org": "community (Max Bachmann)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Very fast fuzzy string metrics (Levenshtein, Jaro-Winkler, token set ratio) in C++ with a Python API, used as the comparison step in many matching pipelines.",
+     "good_at": "The quick way to compare names and addresses at scale; a building block for custom linkage.",
+     "weak_at": "String similarity only; no blocking, clustering or learning.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/rapidfuzz/RapidFuzz"
+     },
+     "community_links": []
+    },
+    {
+     "name": "libpostal",
+     "org": "community (OpenVenues)",
+     "kind": "library",
+     "params": "n/a (statistical model trained on OpenStreetMap and OpenAddresses)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A C library that parses and normalises street addresses in many countries, with Python bindings, a common pre-step before matching.",
+     "good_at": "Turns messy addresses into comparable components for linkage.",
+     "weak_at": "Needs a large model data download at install; last push May 2026.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/openvenues/libpostal"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/moj-analytical-services/splink",
+    "github.com/dedupeio/dedupe",
+    "github.com/zinggAI/zingg",
+    "r/datascience",
+    "r/dataengineering"
+   ],
+   "gap": "No maintained, widely adopted pretrained matcher on Hugging Face Hub (only a few small repos matched a search). A permissively licensed, GPU-light deep matcher is missing."
+  },
+  {
+   "name": "Automated feature engineering (featuretools, tsfresh)",
+   "does": "Automatically builds many candidate input columns from raw tables or time series (aggregates, ratios, statistical summaries) and keeps the useful ones, so a model needs less hand-made feature work.",
+   "uses": [
+    "Turning relational tables (customers, orders, items) into one feature table",
+    "Extracting hundreds of summary features from sensor or time-series windows",
+    "Quick strong baselines for boosted trees",
+    "Feature selection before training",
+    "Wearable and industrial signal classification"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Two established libraries define the category: featuretools (Deep Feature Synthesis on related tables) and tsfresh (hundreds of time-series features with hypothesis-test-based selection). Both run on CPU, although tsfresh can use lots of memory on very large inputs. Featuretools has had no release since May 2024, while tsfresh is still being updated. Faster time-series feature libraries (tsfel, tsflex, catch22) exist for edge and streaming cases, and feature-engine and autofeat cover general tabular preprocessing and symbolic features. A newer branch asks a language model to write features (CAAFE), which is outside the pure local scope when it calls a cloud model. Open problems are explosion of redundant features, leakage across time, and lack of maintenance on several projects.",
+   "entries": [
+    {
+     "name": "featuretools",
+     "org": "Alteryx",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2017-07",
+     "status": "stale",
+     "does": "Deep Feature Synthesis: given related tables and their relationships, it stacks aggregation and transformation primitives to produce a flat feature matrix.",
+     "good_at": "The standard open tool for features from multi-table relational data; transparent primitives you can read.",
+     "weak_at": "Slow and memory-hungry on large data; Spark and distributed support requests ran long; the last release was May 2024.",
+     "people_say": "Its longest threads ask for Spark and Koalas dataframe support, which shows how often people hit scale limits.",
+     "links": {
+      "repo": "https://github.com/alteryx/featuretools",
+      "home": "https://pypi.org/project/featuretools/"
+     },
+     "community_links": [
+      "https://github.com/alteryx/featuretools/issues/203",
+      "https://github.com/alteryx/featuretools/issues/887"
+     ]
+    },
+    {
+     "name": "tsfresh",
+     "org": "Blue Yonder (community maintained)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2016-10",
+     "status": "maintained",
+     "does": "Extracts hundreds of time-series features (statistics, spectral, entropy) and filters them with scalable hypothesis tests, with Dask and Spark support.",
+     "good_at": "The classic route from raw sensor series to a feature table for tree models; parallelised; selection built in.",
+     "weak_at": "Large inputs cause memory problems; feature calculation is slow on long series compared to lighter libraries.",
+     "people_say": "A long-running thread covers a pandas overflow error when extracting features from 350 million rows with about a million ids; the maintainer concluded it was a pandas limit and advised splitting the data. A very long feature request asked for shapelet extraction.",
+     "links": {
+      "repo": "https://github.com/blue-yonder/tsfresh",
+      "paper": "https://arxiv.org/abs/1610.07717",
+      "home": "https://pypi.org/project/tsfresh/"
+     },
+     "community_links": [
+      "https://github.com/blue-yonder/tsfresh/issues/418",
+      "https://github.com/blue-yonder/tsfresh/issues/111"
+     ]
+    },
+    {
+     "name": "TSFEL",
+     "org": "Fraunhofer Portugal",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019-05",
+     "status": "active",
+     "does": "Extracts 60-plus statistical, temporal and spectral features from time series, with a configuration file and a windowing helper.",
+     "good_at": "A lighter, faster-to-run alternative to tsfresh for sensor and wearable data.",
+     "weak_at": "No built-in feature selection from hypothesis tests; smaller feature set.",
+     "people_say": "Early issues ask about rolling-window extraction and the number of output samples, which are about learning the windowing options.",
+     "links": {
+      "repo": "https://github.com/fraunhoferportugal/tsfel",
+      "home": "https://pypi.org/project/tsfel/"
+     },
+     "community_links": [
+      "https://github.com/fraunhoferportugal/tsfel/issues/33",
+      "https://github.com/fraunhoferportugal/tsfel/issues/32"
+     ]
+    },
+    {
+     "name": "tsflex",
+     "org": "IDLab (Ghent University)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021-06",
+     "status": "stale",
+     "does": "Flexible time-series feature extraction and processing on windows, handling multiple series with different sampling rates.",
+     "good_at": "Handles irregular or multi-rate sensor data and works with any feature function.",
+     "weak_at": "Last release September 2024.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/predict-idlab/tsflex",
+      "home": "https://pypi.org/project/tsflex/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "catch22 (pycatch22)",
+     "org": "Dynamics and Neural Systems group (Sydney)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022-07",
+     "status": "active",
+     "does": "A fixed set of 22 carefully chosen features that describe a time series, implemented in C with Python, R and Julia wrappers.",
+     "good_at": "Very small and fast feature set with strong general performance in classification tasks; C code suits constrained devices.",
+     "weak_at": "Only 22 features; GPL licence.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/DynamicsAndNeuralSystems/catch22",
+      "paper": "https://arxiv.org/abs/1901.10200",
+      "home": "https://pypi.org/project/pycatch22/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Feature-engine",
+     "org": "community (Soledad Galli)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2018-12",
+     "status": "active",
+     "does": "A scikit-learn-compatible library of feature transformers: encoders, imputers, discretisers, outlier handlers, creation of math and datetime features, and feature selection.",
+     "good_at": "Reliable building blocks that return data frames and fit in pipelines.",
+     "weak_at": "Not automatic in the generate-hundreds-of-features sense; you pick the transformers.",
+     "people_say": "Issues include a performance complaint that MathFeatures was much slower than a plain pandas sum and a request for smoothing on the mean encoder; the maintainers engaged with both.",
+     "links": {
+      "repo": "https://github.com/feature-engine/feature_engine",
+      "home": "https://pypi.org/project/feature-engine/"
+     },
+     "community_links": [
+      "https://github.com/feature-engine/feature_engine/issues/576",
+      "https://github.com/feature-engine/feature_engine/issues/315"
+     ]
+    },
+    {
+     "name": "OpenFE",
+     "org": "IIIS Li Group (Tsinghua University)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022-11",
+     "status": "stale",
+     "does": "Automatically generates and ranks candidate features (operator combinations) for tabular data using a fast feature-boosting and pruning algorithm.",
+     "good_at": "Search for useful feature combinations with a method designed to stay fast on large datasets.",
+     "weak_at": "No release since May 2023 and Windows multiprocessing and pandas version errors in issues.",
+     "people_say": "Issues report a multiprocessing global-variable failure on Windows and an error from a pandas version change (Int64Index), both signs of aging dependencies.",
+     "links": {
+      "repo": "https://github.com/IIIS-Li-Group/OpenFE",
+      "paper": "https://arxiv.org/abs/2211.12507",
+      "home": "https://pypi.org/project/openfe/"
+     },
+     "community_links": [
+      "https://github.com/IIIS-Li-Group/OpenFE/issues/1",
+      "https://github.com/IIIS-Li-Group/OpenFE/issues/25"
+     ]
+    },
+    {
+     "name": "autofeat",
+     "org": "community (Franziska Horn)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-01",
+     "status": "stale",
+     "does": "Builds nonlinear features (products, ratios, powers, logs) with physical units awareness and selects a sparse set for a linear model.",
+     "good_at": "Interpretable, formula-like features that keep a linear model readable.",
+     "weak_at": "Last release July 2024; slower on many features.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/cod3licious/autofeat",
+      "home": "https://pypi.org/project/autofeat/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "featurewiz",
+     "org": "AutoViML",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-11",
+     "status": "stale",
+     "does": "One-line feature selection and engineering using SULOV and recursive XGBoost, aimed at quick tabular baselines.",
+     "good_at": "Minimal-code way to prune features and add simple engineered ones.",
+     "weak_at": "Last release February 2025; opinionated pipeline.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/AutoViML/featurewiz",
+      "home": "https://pypi.org/project/featurewiz/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CAAFE",
+     "org": "Noah Hollmann, Samuel Mueller, Frank Hutter (University of Freiburg)",
+     "kind": "library",
+     "params": "n/a (calls a language model)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-05",
+     "status": "stale",
+     "does": "Context-Aware Automated Feature Engineering: asks a language model to write feature code from a dataset description, then keeps features that improve a classifier.",
+     "good_at": "Uses a description of what columns mean, which classic automated tools cannot.",
+     "weak_at": "The README example uses a hosted GPT-4 model, so it is only local if you plug in your own model; last push December 2024.",
+     "people_say": "No community thread was read for this entry.",
+     "links": {
+      "repo": "https://github.com/noahho/CAAFE",
+      "paper": "https://arxiv.org/abs/2305.03403"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/alteryx/featuretools",
+    "github.com/blue-yonder/tsfresh",
+    "github.com/feature-engine/feature_engine",
+    "r/datascience",
+    "r/MachineLearning",
+    "Kaggle feature engineering notebooks"
+   ],
+   "gap": "Featuretools is no longer being released and no maintained successor handles multi-table feature synthesis at scale. Local language-model feature generation is only a prototype. Hugging Face Hub has no real feature-engineering models."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "AutoML for tabular data",
+   "family": "Time series, tabular & classic ML",
+   "why": "AutoGluon, FLAML and similar stack, tune and ensemble models for you; PyTabKit's README itself recommends AutoGluon for best results, yet no category covers it.",
+   "examples": [
+    "AutoGluon",
+    "FLAML",
+    "TabArena (as a comparison harness)"
+   ]
+  },
+  {
+   "name": "Data validation and profiling",
+   "family": "Time series, tabular & classic ML",
+   "why": "Schema, quality and profile checks (whylogs, Deepchecks, pandera, Great Expectations) are adjacent to drift monitoring but are about data contracts, not shift.",
+   "examples": [
+    "whylogs",
+    "Deepchecks",
+    "pandera"
+   ]
+  },
+  {
+   "name": "Online and streaming machine learning",
+   "family": "Time series, tabular & classic ML",
+   "why": "River and similar libraries learn one record at a time with built-in drift detectors, a different workflow from batch training.",
+   "examples": [
+    "River"
+   ]
+  },
+  {
+   "name": "Bayesian networks and probabilistic graphical models",
+   "family": "Time series, tabular & classic ML",
+   "why": "pgmpy, CausalNex and related tools do discrete probabilistic reasoning and structure learning that sits between causal inference and classic ML.",
+   "examples": [
+    "pgmpy",
+    "CausalNex"
+   ]
+  },
+  {
+   "name": "Causal discovery",
+   "family": "Time series, tabular & classic ML",
+   "why": "Learning a causal graph from data (causal-learn, LiNGAM, Tigramite) is a different task from estimating treatment effects and could be its own category.",
+   "examples": [
+    "causal-learn",
+    "LiNGAM",
+    "Tigramite"
+   ]
+  },
+  {
+   "name": "String similarity and address parsing",
+   "family": "Time series, tabular & classic ML",
+   "why": "RapidFuzz and libpostal are small fast non-neural building blocks for matching and data cleaning that fit neither retrieval nor linkage cleanly.",
+   "examples": [
+    "RapidFuzz",
+    "libpostal"
+   ]
+  }
+ ]
+}

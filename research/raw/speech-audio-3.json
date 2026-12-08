@@ -1,0 +1,3181 @@
+{
+ "chunk": "speech-audio-3",
+ "family": "Speech & audio",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Small audio LLMs and speech-to-speech",
+   "does": "Language models that take speech or audio in directly (and often talk back) without a separate transcription and voice-synthesis chain, small enough to run on one consumer GPU, a laptop or a phone.",
+   "uses": [
+    "local voice assistant with no cloud round trip",
+    "full-duplex phone-call style agents that can be interrupted",
+    "on-device spoken question answering and translation",
+    "voice front end for home automation or robots",
+    "spoken tool calling"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Three shapes now coexist. First, native speech-in text-out models (Voxtral Mini, Phi-4-multimodal, Gemma 4 E2B/E4B, Ultravox) that listen well but answer in text. Second, end-to-end speech-in speech-out models (LFM3-Audio and LFM2.5-Audio, Qwen2.5-Omni, MiniCPM-o 4.5, Ming 3.0 Audio Tiny, Step-Audio 2 mini). Third, full-duplex models that listen and speak at the same time (Moshi, PersonaPlex, Haru-4B, Sophon-Realtime-4B). Liquid AI's 1.5B to 2B models are the only ones that practically fit a phone or a CPU-only box; most full-duplex models still want a 12 GB GPU or more and are research bases rather than assistants. Practitioners keep reporting that the pipeline approach (VAD, ASR, small LLM, TTS, glued by Pipecat, LiveKit Agents or Hugging Face speech-to-speech) is still more controllable than any single model, while the end-to-end models win on latency. The llama.cpp ecosystem is catching up through dedicated audio runners and the audio.cpp engine, which now runs LFM, PersonaPlex, Ming and several others from GGUF. Anything at Qwen3-Omni-30B-A3B size or above, and 24 GB-class models such as Fun-Audio-Chat-8B, is out of scope here.",
+   "entries": [
+    {
+     "name": "LFM3-Audio-2B",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "LFM Open License v1.0 (custom, check terms for commercial use)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A compact audio model that takes text or audio and answers with text, speech or both, with a causal audio encoder and a custom audio tokenizer so replies can stream. It transcribes, synthesises and translates speech and answers questions about recordings.",
+     "good_at": "Low-latency voice chat on laptops and edge devices, speech recognition, synthesis and translation in one model, turning spoken requests into tool calls, 18 speech languages.",
+     "weak_at": "Voice chat is English only at launch; very new, so third-party runtimes (including audio.cpp's, marked experimental) are still catching up; long recordings are better handled by transcribing first.",
+     "people_say": "On the launch thread people asked whether to feed an hour-long recording straight to the audio model or transcribe first and summarise with the text model, and noted the live mode restarts its text window about every 30 seconds. The Liquid engineer in the thread pitched it as a specialised local model rather than a general chatbot.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM3-Audio-2B",
+      "home": "https://www.liquid.ai/blog/lfm3",
+      "repo": "https://github.com/Liquid4All/liquid-audio"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50262229"
+     ]
+    },
+    {
+     "name": "LFM2.5-Audio-1.5B",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "LFM Open License v1.0 (custom)",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "End-to-end speech and text model: a FastConformer audio encoder, a 1.2B LFM backbone and a small detokenizer. It does interleaved speech-in speech-out chat and, in sequential mode, ASR and TTS. A Japanese variant exists.",
+     "good_at": "Tiny footprint with GGUF builds for CPU; real-time conversational loop; one model instead of ASR plus TTS plus LLM.",
+     "weak_at": "Small backbone limits reasoning and knowledge; limited languages (English and Japanese in the runners); llama.cpp support goes through dedicated audio runners rather than the generic multimodal path.",
+     "people_say": "The llama.cpp pull request adding its audio CLI and server shows linker errors and a CUDA out-of-memory report during testing, so expect rough edges. Users on the model page mostly ask about language coverage (for example Indonesian) and fine-tuning.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM2.5-Audio-1.5B",
+      "repo": "https://github.com/Liquid4All/liquid-audio",
+      "home": "https://docs.liquid.ai/lfm/models/lfm25-audio-1.5b"
+     },
+     "community_links": [
+      "https://github.com/ggml-org/llama.cpp/pull/18641",
+      "https://huggingface.co/LiquidAI/LFM2.5-Audio-1.5B/discussions/10"
+     ]
+    },
+    {
+     "name": "Moshi (Moshiko / Moshika)",
+     "org": "Kyutai",
+     "kind": "neural-model",
+     "params": "7.7B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "CC-BY-4.0 weights, Apache-2.0 code",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "The original open full-duplex speech-text model: it listens and speaks at once through the Mimi streaming codec, with about 200 ms practical latency. Moshiko and Moshika are the male and female voice variants; int8 and 4-bit builds exist for candle and MLX.",
+     "good_at": "True full-duplex behaviour, very low latency, runs on a 4-bit Mac or an Nvidia card, small well-documented Rust and PyTorch and MLX codebases.",
+     "weak_at": "Weak reasoning and factual knowledge for a 7B, a fixed persona, English only, and it can ramble or loop.",
+     "people_say": "On launch people were impressed by the instant replies but reported filler answers, loops and an unhinged persona, and some doubted the public weights matched the demo. GitHub issues show the Mac web UI path is fiddly: the microphone meters move but no audio comes back until a working install recipe is followed.",
+     "links": {
+      "hf": "https://huggingface.co/kyutai/moshiko-pytorch-bf16",
+      "repo": "https://github.com/kyutai-labs/moshi",
+      "paper": "https://arxiv.org/pdf/2505.15670v4"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41581480",
+      "https://github.com/kyutai-labs/moshi/issues/75"
+     ]
+    },
+    {
+     "name": "PersonaPlex-7B-v1",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "7B (8.4B with audio parts)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "NVIDIA open model licence (gated model card); code MIT",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A Moshi-based full-duplex speech model with a hybrid prompt: a text prompt sets the role and a short audio clip sets the voice. 4-bit MLX and Q4 GGUF community builds exist, and audio.cpp can run the GGUF.",
+     "good_at": "Persona and voice control on top of a duplex model, natural turn-taking, an active repo with many forks adding tools and Mac support.",
+     "weak_at": "Only three prompt modes in practice (assistant, customer support, chit-chat); reactive rather than speaking first; the bf16 build needs about 17 GB, and choppy audio is common on GPUs that cannot keep up in real time.",
+     "people_say": "A GitHub thread shows 12 to 16 GB cards struggling: CPU offload crashes, and choppy audio on a DGX Spark and an RTX 5070. NVIDIA staff said the model cannot be steered into custom modes such as reading a text aloud. A Hacker News user noted the Swift Mac port only handles a wav file, not live conversation.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/personaplex-7b-v1",
+      "repo": "https://github.com/NVIDIA/personaplex",
+      "paper": "https://arxiv.org/html/2602.06053v1",
+      "home": "https://research.nvidia.com/labs/adlr/personaplex"
+     },
+     "community_links": [
+      "https://github.com/NVIDIA/personaplex/issues/10",
+      "https://github.com/NVIDIA/personaplex/issues/3",
+      "https://huggingface.co/nvidia/personaplex-7b-v1/discussions/20",
+      "https://news.ycombinator.com/item?id=47258801"
+     ]
+    },
+    {
+     "name": "Haru-4B",
+     "org": "higurashi-ai",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A full-duplex spoken dialogue base model that runs at 7.5 frames per second, summing user audio, its own text and its own audio latent into one language-model position and producing a continuous 64-dimension audio frame in a single step. A text card sets the character and a reference clip sets the voice.",
+     "good_at": "Fast multilingual duplex dialogue (nine languages), no discrete audio tokens, MLX and PyTorch implementations and a vLLM-Omni plugin.",
+     "weak_at": "Released as a research base model: answers can be off-topic, and it just misses a 12 GB card without optimisation.",
+     "people_say": "One user on a 4070 Super with 12 GB saw it spill into system RAM and become unusable, while another reported about 300 ms latency on a 3060 12 GB and a third said Triton codec and linear-attention kernels fixed latency. A Chinese-language issue calls it poor in testing, with replies that miss the question.",
+     "links": {
+      "hf": "https://huggingface.co/higurashi-ai/Haru-4B",
+      "repo": "https://github.com/higurashi-ai/Haru",
+      "home": "https://blog.higurashi.ai/melte/haru4b/"
+     },
+     "community_links": [
+      "https://huggingface.co/higurashi-ai/Haru-4B/discussions/3",
+      "https://github.com/higurashi-ai/Haru/issues/6",
+      "https://news.ycombinator.com/item?id=50576999"
+     ]
+    },
+    {
+     "name": "Sophon-Realtime-4B-Flash",
+     "org": "adventists-ai",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A full-duplex voice model with tag-based expressive speech and few-second voice cloning. It uses a compact talker of about 350M parameters that turns the reply straight into voice vectors. Ships with LoRA fine-tuning scripts, GGUF and MLX builds.",
+     "good_at": "Natural turn-taking with a short time to first audio, voice cloning, expressive tags, easy fine-tuning (about 12 GB for LoRA).",
+     "weak_at": "Borderline for this catalog: about 21 GB on an Nvidia card, or a Mac with 16 GB or more; best in Chinese and English only. Comparisons against rival models in the card are the author's own.",
+     "people_say": "Only a fresh Show HN post exists so far, with no discussion yet, so there is no independent field report; the quality claims come from the authors' own comparison write-up.",
+     "links": {
+      "hf": "https://huggingface.co/adventists-ai/Sophon-Realtime-4B-Flash",
+      "repo": "https://github.com/adventists-ai/sophon-realtime"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50687806"
+     ]
+    },
+    {
+     "name": "Qwen2.5-Omni (3B and 7B)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "3B / 7B (5.5B / 10.7B with talker)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "7B Apache-2.0; 3B Qwen Research licence (non-commercial)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "A thinker-talker model that takes text, audio, images and video and answers in text and streamed speech. The 3B GGUF at 4-bit is the practical small variant; AWQ and unsloth GGUF builds of the 7B also exist.",
+     "good_at": "One model for audio understanding, voice chat and video-with-sound; widely supported in GGUF; a good Apache base for fine-tuning.",
+     "weak_at": "Two stock voices; video input eats memory fast; speech replies take seconds on laptops; superseded by the Qwen3-Omni line (too large for this catalog).",
+     "people_say": "A Mac thread reports an M2 Max with 32 GB runs it only with nothing else open, an M1 Max with 64 GB took about 2.5 seconds to start talking, and a 15-second video can need around 90 GB. Other issues complain about ASR numbers not being reproducible and about serving one batch per 40 GB card in vLLM.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen2.5-Omni-7B",
+      "repo": "https://github.com/QwenLM/Qwen2.5-Omni"
+     },
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen2.5-Omni-7B/discussions/30",
+      "https://github.com/QwenLM/Qwen2.5-Omni/issues/211"
+     ]
+    },
+    {
+     "name": "Voxtral Mini 3B",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "3B (4.7B with encoder)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "A speech-in text-out model that transcribes, translates and answers questions about audio up to tens of minutes long. GGUF, MLX and quantized Transformers builds exist; the later Voxtral Mini 4B Realtime is a streaming transcription model.",
+     "good_at": "Strong for its size at transcription plus audio Q&A in one prompt, long context, Apache licence.",
+     "weak_at": "Slips on noisy or mixed-language audio compared with Whisper large; vLLM serving is memory-hungry; the newer Voxtral 3 generation is closed.",
+     "people_say": "A model-page thread calls it surprisingly good for 3B but less robust than Whisper large-v3 on messy audio; a user got it under 5 GB with Transformers quantization after vLLM used far more. On Hacker News the closed Voxtral 3 release prompted people to point at Qwen ASR, Kokoro and Kyutai alternatives for local use.",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Voxtral-Mini-3B-2507",
+      "home": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602"
+     },
+     "community_links": [
+      "https://huggingface.co/mistralai/Voxtral-Mini-3B-2507/discussions/15",
+      "https://news.ycombinator.com/item?id=50168396"
+     ]
+    },
+    {
+     "name": "Gemma 4 E2B / E4B (audio input)",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "2.3B / 4.5B effective (5.1B / 8B with embeddings)",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "General small multimodal LLMs with a roughly 300M-parameter audio encoder, so they accept speech and sound clips (plus images) and answer in text. The 12B Unified variant also takes audio.",
+     "good_at": "Broad everyday ability plus audio understanding in a model that runs on phones and laptops with good tooling (llama.cpp, MLX, ExecuTorch).",
+     "weak_at": "Text-out only: no speech output. Small variants are weak at structured JSON with numbers.",
+     "people_say": "Model-page threads praise it but report hallucinated numbers when parsing JSON and weak structured output at E2B size. Show HN posts show people fine-tuning it with audio on Apple Silicon and using it as an on-device first line with a cloud fallback.",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-4-E2B-it",
+      "home": "https://huggingface.co/google/gemma-4-E4B-it"
+     },
+     "community_links": [
+      "https://huggingface.co/google/gemma-4-E2B-it/discussions/47",
+      "https://news.ycombinator.com/item?id=47680309"
+     ]
+    },
+    {
+     "name": "Gemma 3n E2B / E4B",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "5.4B / 7.9B (2B / 4B effective)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Gemma terms",
+     "released": "2025-06",
+     "status": "superseded",
+     "does": "The first Gemma family with an audio encoder: speech recognition, translation and audio question answering on-device, with text output.",
+     "good_at": "Mobile-class audio understanding with wide quantization support (MLX 4/6/8-bit, GGUF).",
+     "weak_at": "Superseded by Gemma 4; text output only; Gemma licence rather than a standard open one.",
+     "people_say": "Mostly used through MLX and Ollama quantizations; the active conversation has moved to Gemma 4.",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-3n-E2B-it"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Phi-4-multimodal-instruct",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "5.6B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "A 5.6B text, vision and speech model with a LoRA speech adapter: speech recognition, translation, summarisation and spoken question answering, text out. ONNX and community GGUF builds exist.",
+     "good_at": "MIT licence, solid speech recognition and translation for its size, an ONNX path for edge runtimes.",
+     "weak_at": "No speech output; integration is fiddly (transformers version pinning, gibberish output reports, multi-GPU training errors when the speech encoder is unfrozen).",
+     "people_say": "The model page is full of integration threads: version pins, HF-format conversion and garbage output on some setups, so people treat it as capable but finicky to deploy.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct"
+     },
+     "community_links": [
+      "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/discussions/68",
+      "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/discussions/63"
+     ]
+    },
+    {
+     "name": "MiniCPM-o 4.5",
+     "org": "OpenBMB",
+     "kind": "neural-model",
+     "params": "9.4B",
+     "footprint_gb": 7,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "An omni model for on-device streaming: video, audio and text in, text and speech out, with GGUF and AWQ builds and llama.cpp support through the MiniCPM-V repo.",
+     "good_at": "Full-duplex-style streaming omni on local hardware, a very active repo, quantized builds.",
+     "weak_at": "Streaming chat path had bugs (needed sampling flags), and users report cut-off TTS; heavier than the 1 to 4B options.",
+     "people_say": "Early model-page comments say the effect is quite good, while issues report chat(stream=True) breaking unless sampling is enabled and speech cutting off mid-sentence.",
+     "links": {
+      "hf": "https://huggingface.co/openbmb/MiniCPM-o-4_5",
+      "repo": "https://github.com/OpenBMB/MiniCPM-V"
+     },
+     "community_links": [
+      "https://huggingface.co/openbmb/MiniCPM-o-4_5/discussions/13",
+      "https://huggingface.co/openbmb/MiniCPM-o-4_5/discussions/17"
+     ]
+    },
+    {
+     "name": "Ultravox v0.5 (Llama-3.2-1B)",
+     "org": "Fixie.ai",
+     "kind": "neural-model",
+     "params": "1B LLM plus Whisper encoder (0.7B trainable)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "A projector that lets an existing Llama (1B, 8B and larger variants exist) consume speech directly, giving speech-in text-out chat without a separate ASR step. ONNX and GGUF builds of the 1B exist.",
+     "good_at": "Cheapest way to add voice input to a small LLM; MIT licence; first-token latency lower than ASR plus LLM.",
+     "weak_at": "Text out only (needs a separate TTS); the 1B backbone is weak; reports of date reasoning failures in agent use.",
+     "people_say": "A developer who built an appointment-booking agent reported that relative dates like next Wednesday confused it even with a date table in the prompt. Other issues are about vLLM compatibility after updates.",
+     "links": {
+      "hf": "https://huggingface.co/fixie-ai/ultravox-v0_5-llama-3_2-1b",
+      "repo": "https://github.com/fixie-ai/ultravox"
+     },
+     "community_links": [
+      "https://github.com/fixie-ai/ultravox/issues/279",
+      "https://github.com/fixie-ai/ultravox/issues/272"
+     ]
+    },
+    {
+     "name": "Ming 3.0 Audio Tiny",
+     "org": "inclusionAI (Ant Group)",
+     "kind": "neural-model",
+     "params": "8.9B total (mixture of experts)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A Whisper encoder, a hybrid mixture-of-experts thinker that writes text, and a separate continuous-latent talker with an audio VAE that speaks it. It does transcription, audio understanding and speech with named voices and cloning in zh and en.",
+     "good_at": "Compact MoE with speech out and cloning, Q4_K GGUF through audio.cpp with no Python runtime.",
+     "weak_at": "Offline sessions only in audio.cpp (no streaming), and only Chinese and English.",
+     "people_say": "No sizeable community discussion yet; it appears mainly in the audio.cpp release notes and model docs.",
+     "links": {
+      "hf": "https://huggingface.co/inclusionAI/Ming-3.0-audio-tiny",
+      "repo": "https://github.com/inclusionAI/Ming-3.0-audio-flash"
+     },
+     "community_links": [
+      "https://github.com/0xShug0/audio.cpp/issues/484"
+     ]
+    },
+    {
+     "name": "Step-Audio 2 mini",
+     "org": "StepFun",
+     "kind": "neural-model",
+     "params": "8.3B",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "An end-to-end audio model for speech understanding and spoken conversation with tool calling and a thinking variant. Footprint is unclear: bf16 is about 17 GB and no widely used quantized build was found.",
+     "good_at": "Open Apache weights with audio understanding, speech conversation and tool use.",
+     "weak_at": "Borderline for a 16 GB limit without a maintained quant; vLLM serving and real-time chat code were open questions on the model page.",
+     "people_say": "Model-page threads ask about vLLM support, real-time chat code and the audio codec, indicating interest but a thin local tooling story.",
+     "links": {
+      "hf": "https://huggingface.co/stepfun-ai/Step-Audio-2-mini",
+      "repo": "https://github.com/stepfun-ai/Step-Audio2"
+     },
+     "community_links": [
+      "https://huggingface.co/stepfun-ai/Step-Audio-2-mini/discussions/7",
+      "https://huggingface.co/stepfun-ai/Step-Audio-2-mini/discussions/11"
+     ]
+    },
+    {
+     "name": "Kimi-Audio-7B-Instruct",
+     "org": "Moonshot AI",
+     "kind": "neural-model",
+     "params": "9.8B",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "stale",
+     "does": "An audio foundation model for speech recognition, audio understanding and speech conversation built on a Qwen2.5-7B core. No widely used quantized build exists, so the practical footprint is unclear.",
+     "good_at": "MIT licence and broad audio task coverage.",
+     "weak_at": "Hard to fit in 16 GB without a maintained quant; repeated-output bugs; repo quiet since mid-2025.",
+     "people_say": "The most-commented GitHub issue asks how much memory is needed after failing on a single Titan X and even a 3090 in some attempts; others report repeated output and encoder loading errors.",
+     "links": {
+      "hf": "https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct",
+      "repo": "https://github.com/MoonshotAI/Kimi-Audio"
+     },
+     "community_links": [
+      "https://github.com/MoonshotAI/Kimi-Audio/issues/16"
+     ]
+    },
+    {
+     "name": "GLM-4-Voice-9B",
+     "org": "Zhipu AI (Z.ai)",
+     "kind": "neural-model",
+     "params": "9B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "GLM-4 licence (repo Apache-2.0)",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "A Chinese-and-English end-to-end spoken chatbot with a 12.5 Hz speech tokenizer and a separate decoder. An int4 community build exists.",
+     "good_at": "Emotion and speaking-style control in Chinese and English; an early open speech-to-speech model.",
+     "weak_at": "Older, no active updates since late 2024, GPU only, two-model deployment.",
+     "people_say": "Mostly cited as an early reference; Kyutai released 'voice of reason' fine-tunes of it in 2026, showing researchers still use it as a base.",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/glm-4-voice-9b",
+      "repo": "https://github.com/zai-org/GLM-4-Voice"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41581480"
+     ]
+    },
+    {
+     "name": "Mini-Omni2",
+     "org": "community (gpt-omni)",
+     "kind": "neural-model",
+     "params": "about 0.5B backbone",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "A small speech-to-speech model that hears and talks while thinking, built on a Qwen2 0.5B backbone with Whisper-small input and SNAC output; a community GGUF conversion exists.",
+     "good_at": "Smallest open end-to-end speech chat model, MIT licence, runs on modest GPUs.",
+     "weak_at": "Quality and knowledge limited by the 0.5B backbone, no updates since late 2024.",
+     "people_say": "Named on the Moshi launch thread as one of the early peers alongside LLaMA-Omni; little recent discussion.",
+     "links": {
+      "hf": "https://huggingface.co/gpt-omni/mini-omni2",
+      "repo": "https://github.com/gpt-omni/mini-omni"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41581480"
+     ]
+    },
+    {
+     "name": "LLaMA-Omni / LLaMA-Omni2",
+     "org": "ICT/CAS (ictnlp)",
+     "kind": "neural-model",
+     "params": "0.5B to 7B (LLaMA-Omni2); 8B (original)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 for the original code; check each LLaMA-Omni2 card",
+     "released": "2025-04",
+     "status": "stale",
+     "does": "Low-latency speech-in speech-out models: the original on Llama 3.1 8B, and LLaMA-Omni2 on Qwen2.5 backbones from 0.5B to 7B including bilingual variants.",
+     "good_at": "Offers genuinely small sizes (0.5B and 1.5B) for research and fine-tuning.",
+     "weak_at": "Weights have almost no downloads, tooling is research-grade and licence statements on the model cards are blank.",
+     "people_say": "Mentioned as related work in the Moshi launch thread; no practitioner reports found.",
+     "links": {
+      "hf": "https://huggingface.co/ICTNLP/LLaMA-Omni2-0.5B",
+      "repo": "https://github.com/ictnlp/LLaMA-Omni"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41581480"
+     ]
+    },
+    {
+     "name": "Hertz-dev",
+     "org": "Standard Intelligence",
+     "kind": "neural-model",
+     "params": "about 8.5B",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "A base audio-to-audio model for full-duplex conversational audio: prompted with audio, it continues with audio. It does not know about text.",
+     "good_at": "Open Apache base for research on audio-native dialogue.",
+     "weak_at": "No text channel, so no reasoning or tool use; no updates since late 2024; footprint not verified.",
+     "people_say": "On Hacker News people confirmed it is an audio-in audio-out language model and that it cannot be used as a TTS because it knows nothing about text.",
+     "links": {
+      "hf": "https://huggingface.co/si-pbc/hertz-dev"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42036995"
+     ]
+    },
+    {
+     "name": "audio.cpp",
+     "org": "community (0xShug0)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "browser",
+      "npu"
+     ],
+     "licence": "see repo (model weights keep their own licences)",
+     "released": "2026-06",
+     "status": "active",
+     "does": "A pure C++ ggml engine and server that runs 160 audio model families from GGUF, including LFM2.5 and LFM3 audio, PersonaPlex, Ming 3.0 Audio Tiny, SAMSONE and d1-Omni, over CUDA, ROCm, Vulkan, Metal, WebGPU and CPU.",
+     "good_at": "One native runtime instead of dozens of Python environments, quantized packages, a WebUI with arena, OpenAI-style endpoints, very fast release cadence.",
+     "weak_at": "Several families are community-contributed or marked experimental; quality parity depends on the model; some need an upstream source checkout.",
+     "people_say": "The feature-tracker thread is full of praise for replacing juggling TTS and music tools through separate Python or ComfyUI setups, plus requests for restoration models and a Whisper check pass. Issues show active bug fixing around Higgs voice cloning and browser audio upload formats.",
+     "links": {
+      "repo": "https://github.com/0xShug0/audio.cpp",
+      "hf": "https://huggingface.co/audio-cpp/audio.cpp-gguf"
+     },
+     "community_links": [
+      "https://github.com/0xShug0/audio.cpp/issues/484"
+     ]
+    },
+    {
+     "name": "Hugging Face speech-to-speech",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "active",
+     "does": "A modular open pipeline (voice activity detection, speech recognition, a language model and speech synthesis) with swappable models and an OpenAI-realtime-style API, for building voice agents with fully local models.",
+     "good_at": "Easy to swap components and run entirely locally; good reference for the cascaded approach.",
+     "weak_at": "Early versions produced choppy audio on slower GPUs and had Mac MPS install problems; AMD support was a long-standing request.",
+     "people_say": "Issues report choppy playback on GPUs that cannot keep ahead of the speech model (the maintainer suggested a smaller TTS or a larger play step), plus Mac MPS install failures after fresh clones.",
+     "links": {
+      "repo": "https://github.com/huggingface/speech-to-speech"
+     },
+     "community_links": [
+      "https://github.com/huggingface/speech-to-speech/issues/24",
+      "https://github.com/huggingface/speech-to-speech/issues/33"
+     ]
+    },
+    {
+     "name": "Pipecat",
+     "org": "Daily and community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2024",
+     "status": "active",
+     "does": "An open Python framework for real-time voice agents: it connects transports, voice activity detection, turn detection, speech recognition, an LLM and speech synthesis, with local-model backends available.",
+     "good_at": "The de facto glue layer for cascaded local voice agents, with many integrations and a debugger ecosystem.",
+     "weak_at": "It is plumbing; latency and quality come from the models you plug in.",
+     "people_say": "Show HN posts keep building on it, for example an open-source voice dictation tool, a real-time debugger called Whisker and a Go port named Jargo, which shows it is the reference stack others copy.",
+     "links": {
+      "repo": "https://github.com/pipecat-ai/pipecat"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46264158",
+      "https://news.ycombinator.com/item?id=45017314",
+      "https://news.ycombinator.com/item?id=49047201"
+     ]
+    },
+    {
+     "name": "LiveKit Agents",
+     "org": "LiveKit",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "An open framework for realtime voice and video agents over WebRTC with plugin slots for local speech recognition, LLMs and speech synthesis.",
+     "good_at": "Production-grade transport, turn detection and telephony pieces; Apache licence.",
+     "weak_at": "Plugin-heavy and cloud-oriented by default; local-only setups need assembly.",
+     "people_say": "Hacker News commenters point to LiveKit as the easy way to get the hard realtime parts when wrapping a local speech model in a phone-friendly app.",
+     "links": {
+      "repo": "https://github.com/livekit/agents"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47258801"
+     ]
+    }
+   ],
+   "watch": [
+    "Liquid AI (LFM3 family, liquid-audio repo)",
+    "Kyutai (Moshi, delayed-streams-modeling)",
+    "NVIDIA ADLR (PersonaPlex)",
+    "audio.cpp releases and its Audio Model Architecture Atlas",
+    "Hugging Face any-to-any and audio-text-to-text pipeline filters",
+    "r/LocalLLaMA and Hacker News Show HN voice threads",
+    "OpenMOSS, StepFun, Qwen, OpenBMB, inclusionAI"
+   ],
+   "gap": "No small (under 16 GB) full-duplex model is both capable and ready to use as a local assistant: the 4B duplex models are research bases, and PersonaPlex only has three prompt modes. Open speech-to-speech models with real tool calling and a proper streaming runtime under 8 GB are still missing."
+  },
+  {
+   "name": "Audio question (\"decision\") models",
+   "does": "Models that answer questions about a recording or spoken question in one pass: either a calibrated label or extracted value (decision models) or a short text answer (audio question answering and captioning).",
+   "uses": [
+    "routing voice messages and calls by intent",
+    "sound event questions such as is someone speaking",
+    "audio captioning and quick question answering",
+    "zero-shot sound tagging by text prompt",
+    "on-device audio assistants on a phone"
+   ],
+   "maturity": "early",
+   "state_of_play": "Liquid AI's d1 family introduced a new shape: a decision model returns typed, calibrated answers from a single forward pass with no generated tokens, and d1-Omni-2B and d1-omni-600M add audio input (the 600M is called experimental by the vendor). Around it sit more conventional audio-question-answering LLMs: MOSS-Audio, MiDashengLM, Audio Flamingo 3 and Next, Qwen2-Audio, and tiny on-device models such as Samsung's SAMSONE. CLAP-style models cover zero-shot tagging by text prompt rather than free-form questions. Independent calibration checks of d1 exist on the model page, but dedicated audio decision evaluations are described by the vendor as still unsettled. Licences are a minefield: Audio Flamingo is non-commercial and the d1 family uses Liquid's custom licence.",
+   "entries": [
+    {
+     "name": "d1-Omni-2B",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "2.17B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "LFM Open License v1.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A decision model for text, pictures and audio built on LFM3-Omni-2B. Give it a clip or spoken question and named questions and it returns typed answers with probabilities in one forward pass, including extracted numbers, dates and spans, with no transcript or speech generated.",
+     "good_at": "Millisecond decisions such as call and voice-message routing and sound events; spoken questions score about the same as written ones on unseen tasks according to the card; 16 languages in text, a subset in speech; GGUF Q8, MLX and a Rust single-file build.",
+     "weak_at": "Not a chat model. Long spoken passages lose accuracy, most of all outside Latin-script languages; Hindi, Thai, Vietnamese and Indonesian are not covered in speech; a transformers version pin was needed at release.",
+     "people_say": "The model page shows quick community pull requests fixing loading on newer transformers and a Rust single-file local build; for the sister d1-3B model an independent user ran a calibration check on BoolQ and reported probabilities were well calibrated, with option order flipping a small share of low-confidence picks. On Hacker News people asked whether one set of weights could do both modes for RAM-poor setups.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/d1-Omni-2B",
+      "home": "https://www.liquid.ai/blog/open-d1",
+      "repo": "https://huggingface.co/LiquidAI/d1-Omni-2B-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/LiquidAI/d1-Omni-2B/discussions/5",
+      "https://huggingface.co/LiquidAI/d1-3B/discussions/10",
+      "https://news.ycombinator.com/item?id=49995724"
+     ]
+    },
+    {
+     "name": "d1-omni-600M",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "587M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu",
+      "phone"
+     ],
+     "licence": "LFM Open License v1.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "An edge-sized decision model on an LFM2.5 encoder trunk with a 94M vision encoder and a 112M FastConformer audio encoder; it handles text plus either an image or up to 30 seconds of speech in a single pass.",
+     "good_at": "Tiny footprint for yes/no, multiple-choice and typed decisions about what was said or seen; GGUF and MLX builds.",
+     "weak_at": "Labelled experimental for audio by Liquid; a smaller model than d1-Omni-2B so less accurate; 16K context shared across modalities.",
+     "people_say": "Hacker News reaction to the d1 launch focuses on how cheap decision models are to make from ordinary LLMs; there are few field reports on audio use yet.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/d1-omni-600M",
+      "home": "https://www.liquid.ai/blog/open-d1"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49995724"
+     ]
+    },
+    {
+     "name": "SAMSONE (99M, 134M, 356M)",
+     "org": "Samsung Research",
+     "kind": "neural-model",
+     "params": "99M / 134M / 356M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "no licence file published (repo); review before redistribution",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A family of small English audio-language models for captioning, question answering and sound, music and speech understanding on clips up to 30 seconds, with mobile ExecuTorch checkpoints and an Android app.",
+     "good_at": "By far the smallest audio-QA models, genuinely phone sized, Interspeech 2026 paper with training and export code.",
+     "weak_at": "English only, short clips, and no explicit licence from upstream.",
+     "people_say": "No community discussion yet; audio.cpp's port notes that upstream has not published a licence file.",
+     "links": {
+      "repo": "https://github.com/SamsungLabs/samsone"
+     },
+     "community_links": [
+      "https://github.com/0xShug0/audio.cpp/issues/484"
+     ]
+    },
+    {
+     "name": "MiDashengLM (0.6B and 7B)",
+     "org": "Xiaomi (mispeech)",
+     "kind": "neural-model",
+     "params": "0.6B / 7B (8.3B on disk)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "General audio captioning and understanding models using the Dasheng audio encoder with a Qwen backbone, trained with caption data without task prompts. The 0.6B is pitched as on-device captioning; GGUF builds of both sizes exist and a MiDashengLM-Gen sibling generates audio.",
+     "good_at": "Holistic audio description of speech, sound and music at a very small size; Apache licence; GGUF and fp32 builds.",
+     "weak_at": "Captioning-first, so less suited to precise instruction following or reasoning; limited community testing.",
+     "people_say": "Model-page threads are mostly housekeeping (library metadata, a broken prompt file link); no practitioner write-ups found beyond the vendor's own.",
+     "links": {
+      "hf": "https://huggingface.co/mispeech/midashenglm-0.6b-fp32",
+      "repo": "https://github.com/xiaomi-research/dasheng-lm"
+     },
+     "community_links": [
+      "https://huggingface.co/mispeech/midashenglm-7b-0804-fp32/discussions/2"
+     ]
+    },
+    {
+     "name": "MOSS-Audio (4B and 8B, Instruct and Thinking)",
+     "org": "OpenMOSS / MOSI.AI",
+     "kind": "neural-model",
+     "params": "4B / 8B (5.2B / 9B on disk)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Open audio understanding models for speech, environmental sound and music: captioning, question answering, time-aware questions and reasoning, using inserted time markers so answers can cite timestamps. Community GGUF (4B) and MLX 4/8-bit (8B Thinking) builds exist.",
+     "good_at": "Time-aware audio questions, music and sound understanding, a Thinking variant, Apache licence and an 8B model that fits when quantized.",
+     "weak_at": "Understanding only (no speech output); the 4B GGUF is a community conversion.",
+     "people_say": "The model pages are young and quiet: a handful of downloads and one off-topic question, so practitioner experience is thin. The vendor claims large gains in timestamped transcription accuracy over bigger models, which has not been independently verified.",
+     "links": {
+      "hf": "https://huggingface.co/OpenMOSS-Team/MOSS-Audio-4B-Instruct",
+      "repo": "https://github.com/OpenMOSS/MOSS-Audio"
+     },
+     "community_links": [
+      "https://huggingface.co/OpenMOSS-Team/MOSS-Audio-4B-Instruct/discussions/1"
+     ]
+    },
+    {
+     "name": "Audio Flamingo 3 and Audio Flamingo Next",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "8.3B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "NVIDIA OneWay Noncommercial licence (research only)",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Large audio-language models for long-form audio understanding across speech, sound and music, with captioner and think variants in the Next generation and a Music Flamingo sibling. audio.cpp runs them from GGUF at Q8 or Q4.",
+     "good_at": "Strong open audio reasoning over long clips and music.",
+     "weak_at": "Non-commercial licence only; training data partly subject to Qwen research terms.",
+     "people_say": "Community threads are mostly transformers-version fixes; a contributor announced a native C++ port in audio.cpp so it runs with no Python at Q8 or Q4.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/audio-flamingo-3-hf",
+      "home": "https://huggingface.co/nvidia/audio-flamingo-next-hf"
+     },
+     "community_links": [
+      "https://huggingface.co/nvidia/audio-flamingo-3-hf/discussions/4",
+      "https://huggingface.co/nvidia/audio-flamingo-3-hf/discussions/2"
+     ]
+    },
+    {
+     "name": "Qwen2-Audio-7B-Instruct",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "7B (8.4B on disk)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-07",
+     "status": "superseded",
+     "does": "The classic open audio chat and analysis model: voice chat and audio analysis modes, speech recognition, translation, sound and music question answering. Many GGUF and MLX 4-bit builds exist.",
+     "good_at": "Mature and widely quantized, with fine-tuning guides and 125K monthly downloads.",
+     "weak_at": "Superseded by Qwen2.5-Omni and Qwen3-Omni; no speech out; users asked for TTS and vLLM support.",
+     "people_say": "Threads ask for TTS support, vLLM support and step-by-step fine-tuning guides; a bug fix thread updates its demo for newer transformers.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct"
+     },
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct/discussions/4",
+      "https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct/discussions/10"
+     ]
+    },
+    {
+     "name": "LAION CLAP and CLAP2",
+     "org": "LAION",
+     "kind": "neural-model",
+     "params": "30M to 340M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-02",
+     "status": "maintained",
+     "does": "Contrastive audio-text embedding models: score an audio clip against text prompts for zero-shot sound or music tagging and audio-text retrieval. CLAP2 (2026) adds five sizes from 30M up, with GGUF conversions.",
+     "good_at": "Tiny, fast zero-shot labelling by text prompt; huge ecosystem (8M monthly downloads for the original); easy retrieval embeddings.",
+     "weak_at": "Not a question answering model; labels depend on prompt wording; weaker on speech content.",
+     "people_say": "Model-page threads include people asking about running it on a Raspberry Pi; it is the default recommendation for zero-shot audio tagging.",
+     "links": {
+      "hf": "https://huggingface.co/laion/clap-htsat-fused",
+      "home": "https://huggingface.co/laion/clap2-small-audioxl-s1B"
+     },
+     "community_links": [
+      "https://huggingface.co/laion/larger_clap_general/discussions/1"
+     ]
+    }
+   ],
+   "watch": [
+    "Liquid AI LFM3 and d1 collections",
+    "OpenMOSS-Team and mispeech on Hugging Face",
+    "NVIDIA audio-flamingo releases",
+    "SamsungLabs/samsone",
+    "audio.cpp (families tagged Classify and Audio understanding)",
+    "arXiv cs.SD audio question answering papers"
+   ],
+   "gap": "No small open model is validated for audio decisions beyond vendor material: there is no independent audio calibration test for d1-Omni, and nothing in this category runs well on a microcontroller. Classical methods (rule engines over MFCC or event detectors) are not covered here; they belong to sound-event categories."
+  },
+  {
+   "name": "Speaker traits (age, gender, emotion from voice)",
+   "does": "Models and feature extractors that estimate who is speaking in broad terms (age, gender, emotion, arousal and valence, voice attributes) from a short audio clip.",
+   "uses": [
+    "call-centre and customer-support analytics",
+    "adaptive voice assistants",
+    "dataset filtering and labelling",
+    "mental-health and wellbeing research",
+    "game and accessibility tooling"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Speech emotion recognition is still dominated by fine-tuned self-supervised encoders (wav2vec 2.0, HuBERT, WavLM, Whisper encoders) on small acted datasets, with a long tail of language-specific community checkpoints. The most-downloaded single model is audEERING's age and gender regressor, but its licence is non-commercial. The practical newer options are emotion2vec plus and SenseVoice (emotion and audio events with speech recognition), Vox-Profile models on MSP-Podcast, and LAION's lightweight voice-attribute heads over a frozen encoder. Classic openSMILE feature sets and pitch/formant analysis remain the non-neural baseline. Common practitioner warnings: models trained on acted corpora do not transfer to real calls, dimensional (arousal, valence, dominance) output is more robust than categorical labels, and many HF pipelines silently drop the custom regression head.",
+   "entries": [
+    {
+     "name": "audEERING wav2vec2 age and gender (24-layer and 6-layer)",
+     "org": "audEERING",
+     "kind": "neural-model",
+     "params": "0.32B / 0.09B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2023-09",
+     "status": "maintained",
+     "does": "Predicts age (roughly 0 to 100 years) and gender (child, female, male) from raw 16 kHz speech, fine-tuned from wav2vec2 large robust on aGender, Common Voice, TIMIT and VoxCeleb 2; also returns pooled hidden states. An ONNX export is available.",
+     "good_at": "Reliable broad age and gender estimates; extremely widely used (tens of millions of Hub downloads); ONNX path.",
+     "weak_at": "Non-commercial licence; trained on short 2 to 6 second segments; age is a rough regression.",
+     "people_say": "On the model page the authors advise segmenting long audio into short chunks and pooling predictions per speaker, since performance does not drop until about 3 seconds but is not meant for minute-long input.",
+     "links": {
+      "hf": "https://huggingface.co/audeering/wav2vec2-large-robust-24-ft-age-gender",
+      "repo": "https://github.com/audeering/w2v2-age-gender-how-to",
+      "paper": "https://arxiv.org/abs/2306.16962"
+     },
+     "community_links": [
+      "https://huggingface.co/audeering/wav2vec2-large-robust-24-ft-age-gender/discussions/6"
+     ]
+    },
+    {
+     "name": "audEERING wav2vec2 emotion (arousal, dominance, valence)",
+     "org": "audEERING",
+     "kind": "neural-model",
+     "params": "0.17B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2022-04",
+     "status": "maintained",
+     "does": "A 12-layer wav2vec2 model that outputs dimensional emotion (arousal, dominance, valence from 0 to 1) rather than category labels, trained on MSP-Podcast.",
+     "good_at": "Dimensional output is more robust and easier to threshold than categorical emotion; popular baseline.",
+     "weak_at": "Non-commercial; the Hugging Face audio-classification pipeline gives wrong values because it builds a different head.",
+     "people_say": "A model-page thread shows pipeline users getting near-identical values around 3.2 to 3.4 for all three dimensions; maintainers explain the pooling and projection layers are in a different order, so you must use the model card's own code.",
+     "links": {
+      "hf": "https://huggingface.co/audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim"
+     },
+     "community_links": [
+      "https://huggingface.co/audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim/discussions/11"
+     ]
+    },
+    {
+     "name": "Wav2Small",
+     "org": "audEERING",
+     "kind": "neural-model",
+     "params": "17K",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "phone"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (research only; commercial licence from audEERING)",
+     "released": "2024-08",
+     "status": "maintained",
+     "does": "A 17,000-parameter distilled model that predicts arousal, dominance and valence from 16 kHz audio.",
+     "good_at": "Smallest emotion model found, suited to microcontrollers and always-on devices.",
+     "weak_at": "Research licence only; dimensional output only; less accurate than the large models.",
+     "people_say": "Few downloads and no discussion yet; the page itself points commercial users to a paid audEERING licence.",
+     "links": {
+      "hf": "https://huggingface.co/audeering/wav2small",
+      "paper": "https://arxiv.org/abs/2408.13920"
+     }
+    },
+    {
+     "name": "emotion2vec plus (large, base, seed)",
+     "org": "Alibaba DAMO / emotion2vec team",
+     "kind": "neural-model",
+     "params": "about 0.3B (large) / 0.09B (base)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "FunASR model licence (custom, check terms)",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "A self-supervised speech emotion representation model fine-tuned for categorical emotion with pseudo-labelled data; runs through FunASR and exports embeddings or labels at utterance level.",
+     "good_at": "Good default categorical emotion model, multilingual, small enough for CPU; MLX and unofficial ONNX conversions exist.",
+     "weak_at": "No official ONNX; custom licence; categorical labels still struggle on spontaneous speech.",
+     "people_say": "A GitHub issue shows users trying to export it to ONNX with dimension mismatches and the authors saying they provide no ONNX model and welcome contributions. A model-page post suggests SenseVoice as an all-in-one alternative.",
+     "links": {
+      "hf": "https://huggingface.co/emotion2vec/emotion2vec_plus_large",
+      "repo": "https://github.com/ddlBoJack/emotion2vec"
+     },
+     "community_links": [
+      "https://github.com/ddlBoJack/emotion2vec/issues/55",
+      "https://huggingface.co/emotion2vec/emotion2vec_plus_large/discussions/1"
+     ]
+    },
+    {
+     "name": "SenseVoiceSmall",
+     "org": "Alibaba FunAudioLLM",
+     "kind": "neural-model",
+     "params": "about 0.23B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "code MIT; model under FunASR model licence",
+     "released": "2024-07",
+     "status": "active",
+     "does": "A small multilingual speech model that does speech recognition (Mandarin, Cantonese, English, Japanese, Korean), language identification, emotion recognition and audio-event detection in one pass. GGUF, MLX and CoreML builds exist.",
+     "good_at": "Emotion and audio event tags for free alongside transcription; very fast on CPU.",
+     "weak_at": "Emotion labels are coarse; five main languages; commercial terms under the FunASR licence need reading.",
+     "people_say": "A model-page question asks about commercial use under the FunASR MODEL_LICENSE; people also recommend it as the one-model alternative to chaining ASR and a separate emotion model.",
+     "links": {
+      "hf": "https://huggingface.co/FunAudioLLM/SenseVoiceSmall",
+      "repo": "https://github.com/QwenAudio/SenseVoice"
+     },
+     "community_links": [
+      "https://huggingface.co/FunAudioLLM/SenseVoiceSmall/discussions/18",
+      "https://huggingface.co/emotion2vec/emotion2vec_plus_large/discussions/1"
+     ]
+    },
+    {
+     "name": "SpeechBrain emotion recognition (wav2vec2 on IEMOCAP)",
+     "org": "SpeechBrain",
+     "kind": "neural-model",
+     "params": "about 0.1B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-03",
+     "status": "stale",
+     "does": "A wav2vec2-base model with attentive statistical pooling fine-tuned for four-class emotion on IEMOCAP, with a full SpeechBrain training recipe.",
+     "good_at": "Permissive licence and reproducible recipe that is easy to adapt to your own labels.",
+     "weak_at": "Acted four-class data; breaks on newer SpeechBrain versions (import errors for the wav2vec2 wrapper class).",
+     "people_say": "Most discussion on the model page is import errors after SpeechBrain refactors and requests for Apple silicon support.",
+     "links": {
+      "hf": "https://huggingface.co/speechbrain/emotion-recognition-wav2vec2-IEMOCAP",
+      "repo": "https://github.com/speechbrain/speechbrain"
+     },
+     "community_links": [
+      "https://huggingface.co/speechbrain/emotion-recognition-wav2vec2-IEMOCAP/discussions/5"
+     ]
+    },
+    {
+     "name": "wav2vec2-large-xlsr English emotion (ehcalabres)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "0.32B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-03",
+     "status": "stale",
+     "does": "A popular community fine-tune of wav2vec2-large-xlsr-53 on the RAVDESS actor recordings for eight emotions (angry, calm, disgust, fearful, happy, neutral, sad, surprised).",
+     "good_at": "Drop-in Transformers pipeline and a long track record in tutorials.",
+     "weak_at": "Trained on about 1,400 acted clips, so it generalises poorly to natural speech.",
+     "people_say": "The model page is mostly newcomers asking how to run it on a local file or why it will not load.",
+     "links": {
+      "hf": "https://huggingface.co/ehcalabres/wav2vec2-lg-xlsr-en-speech-emotion-recognition"
+     },
+     "community_links": [
+      "https://huggingface.co/ehcalabres/wav2vec2-lg-xlsr-en-speech-emotion-recognition/discussions/2",
+      "https://huggingface.co/ehcalabres/wav2vec2-lg-xlsr-en-speech-emotion-recognition/discussions/4"
+     ]
+    },
+    {
+     "name": "Whisper-large-v3 speech emotion classifier (firdhokk)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "0.64B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "A Whisper encoder fine-tuned for emotion on a merge of RAVDESS, SAVEE, TESS and Urdu emotion data.",
+     "good_at": "Uses a strong general-purpose encoder with multi-corpus training.",
+     "weak_at": "Still acted corpora; one community maintainer and no independent evaluation.",
+     "people_say": "Moderate downloads and likes; no substantive field reports found.",
+     "links": {
+      "hf": "https://huggingface.co/firdhokk/speech-emotion-recognition-with-openai-whisper-large-v3"
+     }
+    },
+    {
+     "name": "Vox-Profile emotion and trait models",
+     "org": "University research (tiantiaf0627)",
+     "kind": "neural-model",
+     "params": "0.3B to 1.5B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "OpenRAIL (model cards); repo licence unspecified",
+     "released": "2025-05",
+     "status": "active",
+     "does": "A benchmark and set of WavLM-large and Whisper-large-v3 models that predict categorical and dimensional emotion on MSP-Podcast and other speaker traits and speech properties.",
+     "good_at": "Natural-speech training data and both categorical and dimensional outputs.",
+     "weak_at": "Research code with RAIL-style terms; larger encoders.",
+     "people_say": "A researcher reproducing the speaker-age component asked how to map Common Voice's decade age labels to the continuous targets that the CCC loss needs.",
+     "links": {
+      "hf": "https://huggingface.co/tiantiaf/wavlm-large-msp-podcast-emotion-dim",
+      "repo": "https://github.com/tiantiaf0627/vox-profile-release"
+     },
+     "community_links": [
+      "https://github.com/tiantiaf0627/vox-profile-release/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LAION VoiceCLAP attribute heads and Empathic Insight Voice",
+     "org": "LAION",
+     "kind": "neural-model",
+     "params": "about 0.11B encoder plus 50K to 100K per head",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-4.0 / Apache-2.0 (heads); a non-commercial small variant exists",
+     "released": "2026-07",
+     "status": "active",
+     "does": "A frozen 768-dimension voice embedding with 61 tiny regression heads (55 emotion and perceptual dimensions, 4 audio-quality scores, age, gender, duration and talking speed). Earlier Empathic Insight Voice models cover similar emotion taxonomies.",
+     "good_at": "Broad set of continuous voice attributes at about 17 MB of heads on top of one small encoder; commercial-friendly licence for the commercial encoder.",
+     "weak_at": "New and lightly documented; trained on synthetic or annotator-derived labels, and the authors' own comparisons against vendor APIs are unverified.",
+     "people_say": "No community threads yet; it surfaces mainly through LAION's own cards.",
+     "links": {
+      "hf": "https://huggingface.co/laion/voiceclap-commercial-attribute-heads",
+      "home": "https://huggingface.co/laion/Empathic-Insight-Voice-Large"
+     }
+    },
+    {
+     "name": "HuBERT-large DUSHA Russian emotion",
+     "org": "community (xbgoose)",
+     "kind": "neural-model",
+     "params": "0.32B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-05",
+     "status": "stale",
+     "does": "HuBERT-large fine-tuned on the 200K-utterance DUSHA Russian dataset for four-class emotion.",
+     "good_at": "Large real-world-style Russian training set; heavily downloaded (190K) as the default Russian emotion model.",
+     "weak_at": "Russian only; four coarse classes.",
+     "people_say": "No substantive threads; used as the standard Russian baseline in notebooks.",
+     "links": {
+      "hf": "https://huggingface.co/xbgoose/hubert-large-speech-emotion-recognition-russian-dusha-finetuned"
+     }
+    },
+    {
+     "name": "openSMILE",
+     "org": "audEERING",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "source-available research licence; commercial use needs a licence from audEERING",
+     "released": "2010",
+     "status": "maintained",
+     "does": "A C++ toolkit that extracts classical acoustic feature sets (eGeMAPS, ComParE and others) used as inputs to classic emotion, trait and paralinguistic classifiers, with Python and Android bindings.",
+     "good_at": "Standard non-neural paralinguistic features, extremely lightweight, decades of benchmarks.",
+     "weak_at": "Licence is restrictive; Android build docs are thin; features need a separate classifier.",
+     "people_say": "Issues show people asking for Android integration docs and trying to feed it streaming input via ffmpeg or RTMP.",
+     "links": {
+      "repo": "https://github.com/audeering/opensmile"
+     },
+     "community_links": [
+      "https://github.com/audeering/opensmile/issues/5"
+     ]
+    },
+    {
+     "name": "pyAudioAnalysis",
+     "org": "community (Giannakopoulos)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015",
+     "status": "maintained",
+     "does": "A Python library of short-term audio features with classic classifiers (SVM, kNN, random forest) for segment classification, emotion and gender style tasks.",
+     "good_at": "Fully classical, trainable in minutes on a CPU with your own labelled data.",
+     "weak_at": "Accuracy trails neural encoders on hard speaker traits.",
+     "people_say": "Thousands of stars; mostly taught as the no-GPU baseline.",
+     "links": {
+      "repo": "https://github.com/tyiannak/pyAudioAnalysis"
+     }
+    },
+    {
+     "name": "Praat / Parselmouth",
+     "org": "community (Boersma, Jadoul)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2018",
+     "status": "active",
+     "does": "Praat's classic pitch, formant and voice-quality measurements exposed in Python; used for rule-based speaker gender and age cues and voice-quality research.",
+     "good_at": "Transparent signal-processing measurements trusted in phonetics.",
+     "weak_at": "Rule-based thresholds are crude and the GPL licence is viral.",
+     "people_say": "Standard in phonetics workflows; no complaints found.",
+     "links": {
+      "repo": "https://github.com/YannickJadoul/Parselmouth"
+     }
+    },
+    {
+     "name": "SpeechBrain emotion diarization (WavLM large)",
+     "org": "SpeechBrain",
+     "kind": "neural-model",
+     "params": "0.3B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-07",
+     "status": "maintained",
+     "does": "Marks which time spans of a recording carry which emotion (neutral, happy, sad, angry) rather than labelling the whole clip, using WavLM large with the SpeechBrain toolkit.",
+     "good_at": "Frame-level emotion segments within long speech; permissive licence.",
+     "weak_at": "English only; trained on small acted corpora so real-world calls are harder.",
+     "people_say": "Far fewer downloads than the clip-level classifiers, but it is the one open model that answers where in the audio the emotion changes.",
+     "links": {
+      "hf": "https://huggingface.co/speechbrain/emotion-diarization-wavlm-large",
+      "paper": "https://arxiv.org/abs/2306.12991"
+     },
+     "community_links": []
+    },
+    {
+     "name": "hubert-base-ch-speech-emotion-recognition (Chinese)",
+     "org": "xmj2002 (community)",
+     "kind": "neural-model",
+     "params": "0.09B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-05",
+     "status": "stale",
+     "does": "HuBERT base fine-tuned for Mandarin speech emotion classification.",
+     "good_at": "A Chinese emotion classifier with a permissive licence and small size.",
+     "weak_at": "Single-corpus training, not updated since 2023.",
+     "people_say": "Hub listing shows very heavy download use for a niche model, suggesting it is the default Mandarin pick.",
+     "links": {
+      "hf": "https://huggingface.co/xmj2002/hubert-base-ch-speech-emotion-recognition"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Aniemore wav2vec2 XLSR-53 Russian emotion",
+     "org": "Aniemore (community)",
+     "kind": "neural-model",
+     "params": "0.32B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-05",
+     "status": "maintained",
+     "does": "Russian speech emotion classifier fine-tuned from jonatasgrosman XLSR-53 Russian on the RESD dataset; needs custom code.",
+     "good_at": "Russian acted-speech emotion with an MIT licence.",
+     "weak_at": "Acted data; requires trust_remote_code style custom loading.",
+     "people_say": "Used alongside the DUSHA HuBERT model as one of two main Russian emotion options.",
+     "links": {
+      "hf": "https://huggingface.co/Aniemore/wav2vec2-xlsr-53-russian-emotion-recognition"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lajavaness wav2vec2 XLSR French emotion",
+     "org": "Lajavaness (community)",
+     "kind": "neural-model",
+     "params": "0.32B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "French speech emotion classifier based on wav2vec2 large XLSR.",
+     "good_at": "One of few open French emotion models.",
+     "weak_at": "Small acted training sets.",
+     "people_say": "Niche but the main French option on the Hub.",
+     "links": {
+      "hf": "https://huggingface.co/Lajavaness/wav2vec2-lg-xlsr-fr-speech-emotion-recognition"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ChunkFormer gender-emotion-dialect-age classifier",
+     "org": "khanhld (community)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "early",
+     "does": "One ChunkFormer-based model predicting gender, emotion, dialect and age together, aimed at Vietnamese speech and long audio.",
+     "good_at": "Multi-task head with long-form input via chunking.",
+     "weak_at": "Very new, little community validation, mostly Vietnamese.",
+     "people_say": "Almost no discussion yet; treat as a starting point.",
+     "links": {
+      "hf": "https://huggingface.co/khanhld/chunkformer-gender-emotion-dialect-age-classification",
+      "paper": "https://arxiv.org/abs/2502.14673"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "audEERING (models and openSMILE)",
+    "emotion2vec and FunASR repos",
+    "Vox-Profile and MSP-Podcast ecosystem",
+    "LAION VoiceNet / VoiceCLAP",
+    "speechbrain recipes"
+   ],
+   "gap": "Open commercially-licensed age and gender models are scarce (the leading one is non-commercial). No small model is validated on spontaneous, multilingual, telephone-quality speech."
+  },
+  {
+   "name": "Audio quality / aesthetics scoring",
+   "does": "Predicts how good a clip sounds (naturalness, noise, production quality, enjoyment) without a reference recording, or compares degraded audio to a reference.",
+   "uses": [
+    "rank TTS and voice-conversion outputs",
+    "clean up training datasets by filtering bad clips",
+    "monitor call and meeting audio quality",
+    "score generated music and sound effects",
+    "reward signals for training audio models"
+   ],
+   "maturity": "mature",
+   "state_of_play": "UTMOS (and the later UTMOSv2) is the go-to predictor of speech naturalness, DNSMOS is the go-to for noise and enhancement, and Meta's Audiobox Aesthetics scores production quality, content complexity, enjoyment and usefulness across speech, music and sound. Reference-based classics (PESQ, STOI, ViSQOL) are still used when a clean reference exists. Toolkits such as VERSA and TTSDS bundle many metrics together. Practitioners warn that no single score captures what listeners care about, that recent TTS has pushed past what older predictors were trained on, and that stochastic inference can make scores jump between runs. Music has its own scorers such as SongEval.",
+   "entries": [
+    {
+     "name": "UTMOS (UTMOS22 strong learner, SpeechMOS)",
+     "org": "University of Tokyo SaruLab; SpeechMOS by tarepan",
+     "kind": "neural-model",
+     "params": "about 0.1B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (SpeechMOS and torch-native ports)",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Non-intrusive predictor of how natural a speech clip sounds on the 1 to 5 mean-opinion-score scale, built on self-supervised speech features and an ensemble. Easy ports exist as SpeechMOS and prj-beatrice's torch-native version, plus MLX.",
+     "good_at": "The common default for ranking TTS and voice conversion output; trivial to install.",
+     "weak_at": "Trained on older TTS output so it saturates on modern systems; English-centric; the SpeechMOS repo has not been updated since 2023.",
+     "people_say": "The SpeechMOS issue tracker shows users asking for UTMOSv2 integration as the successor; evaluation papers warn that objective MOS predictors may not track human ratings on the newest TTS.",
+     "links": {
+      "hf": "https://huggingface.co/prj-beatrice/utmos22-torch-native",
+      "repo": "https://github.com/tarepan/SpeechMOS"
+     },
+     "community_links": [
+      "https://github.com/tarepan/SpeechMOS/issues/21"
+     ]
+    },
+    {
+     "name": "UTMOSv2",
+     "org": "University of Tokyo SaruLab",
+     "kind": "neural-model",
+     "params": "about 0.2B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "Successor to UTMOS that fuses a spectrogram branch (an EfficientNetV2 extractor) with self-supervised features to predict speech naturalness across multiple domains.",
+     "good_at": "Better multi-domain behaviour than UTMOS22; maintained repo with a hosted demo.",
+     "weak_at": "Inference is not deterministic: scores vary from run to run because it samples random segments, and a user found this made it hard to use at scale.",
+     "people_say": "A GitHub issue titled about repeatability reports scores not stable between runs; maintainers answer that the paper averages five random-segment passes over five folds, so you should average several runs.",
+     "links": {
+      "repo": "https://github.com/sarulab-speech/UTMOSv2",
+      "hf": "https://huggingface.co/prj-beatrice/utmosv2-torch-native"
+     },
+     "community_links": [
+      "https://github.com/sarulab-speech/UTMOSv2/issues/56"
+     ]
+    },
+    {
+     "name": "DNSMOS (P.808 and P.835)",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "small ONNX models",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "CC-BY-4.0 (repo)",
+     "released": "2020",
+     "status": "maintained",
+     "does": "ONNX models from the Deep Noise Suppression challenge that predict overall quality, signal quality and background noise quality (P.835) and a P.808-style MOS for noisy or enhanced speech.",
+     "good_at": "Fast, small and consistent for noise-suppression evaluation; often used as the headline reference-free metric.",
+     "weak_at": "Built for enhancement, not TTS naturalness, so it is less sensitive to synthetic artefacts; the full challenge repo is very large to clone.",
+     "people_say": "Issues complain about the huge clone size and missing helper CSVs; evaluation papers use its overall score as a stable metric for TTS because it is consistent across runs and not biased toward clip length.",
+     "links": {
+      "repo": "https://github.com/microsoft/DNS-Challenge",
+      "hf": "https://huggingface.co/prj-beatrice/dnsmos-torch-native"
+     },
+     "community_links": [
+      "https://github.com/microsoft/DNS-Challenge/issues/43"
+     ]
+    },
+    {
+     "name": "Audiobox Aesthetics",
+     "org": "Meta FAIR",
+     "kind": "neural-model",
+     "params": "about 0.1B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "A WavLM-based model that scores speech, music and sound on four axes: production quality, production complexity, content enjoyment and content usefulness. Input is downsampled to 16 kHz mono.",
+     "good_at": "One model for speech, music and sound with multi-axis scores; permissive licence; pip install; ONNX port exists.",
+     "weak_at": "16 kHz mono input throws away high-frequency and spatial information, which users noticed for film and music at 44.1 or 48 kHz.",
+     "people_say": "A GitHub thread asks whether downsampling to 16 kHz hurts quality scoring of full-band content and the authors confirm training used 16 kHz mono; TTS evaluation papers adopt its production quality axis because it correlates with listener MOS.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/audiobox-aesthetics",
+      "repo": "https://github.com/facebookresearch/audiobox-aesthetics",
+      "paper": "https://arxiv.org/abs/2502.05139"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/audiobox-aesthetics/issues/5",
+      "https://arxiv.org/html/2506.19441v1"
+     ]
+    },
+    {
+     "name": "NISQA",
+     "org": "TU Berlin (Gabriel Mittag)",
+     "kind": "neural-model",
+     "params": "small CNN plus self-attention",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "stale",
+     "does": "Non-intrusive speech quality predictor that outputs overall MOS plus noisiness, colouration, discontinuity and loudness dimensions, with a TTS naturalness model.",
+     "good_at": "Dimension-level diagnosis of why a clip sounds bad; good for telephony and conferencing.",
+     "weak_at": "Repo quiet since late 2024; ONNX export and newer PyTorch versions cause errors.",
+     "people_say": "Open issues are about a dtype runtime error with new numpy and failing ONNX export; people still reach for it as the explainable quality dimensions model.",
+     "links": {
+      "repo": "https://github.com/gabrielmittag/NISQA"
+     },
+     "community_links": [
+      "https://github.com/gabrielmittag/NISQA/issues/23",
+      "https://github.com/gabrielmittag/NISQA/issues/26"
+     ]
+    },
+    {
+     "name": "TorchAudio-SQUIM",
+     "org": "Meta / PyTorch",
+     "kind": "neural-model",
+     "params": "small",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-2-Clause code; SquimSubjective weights CC-BY-NC-4.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Reference-free estimators shipped in torchaudio: SQUIM objective predicts STOI, PESQ and SI-SDR, and SQUIM subjective predicts MOS given a non-matching reference.",
+     "good_at": "Estimates reference-based metrics when no clean reference exists.",
+     "weak_at": "torchaudio is in maintenance mode and some features were removed; the subjective model is non-commercial.",
+     "people_say": "The torchaudio README states it has moved to a maintenance phase and that some features were deprecated or removed in the migration, so check your version before depending on it.",
+     "links": {
+      "repo": "https://github.com/pytorch/audio"
+     },
+     "community_links": [
+      "https://github.com/pytorch/audio"
+     ]
+    },
+    {
+     "name": "Distill-MOS",
+     "org": "Microsoft Research",
+     "kind": "neural-model",
+     "params": "compact",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "custom (see repo)",
+     "released": "2025",
+     "status": "active",
+     "does": "A compact speech quality assessment model distilled from a larger wav2vec 2.0 XLS-R based predictor and pruned; pip install distillmos.",
+     "good_at": "Much smaller and faster than the XLS-R teacher, suited to scoring large datasets.",
+     "weak_at": "Little independent testing and a custom licence.",
+     "people_say": "No public discussion found beyond the repo.",
+     "links": {
+      "repo": "https://github.com/microsoft/Distill-MOS"
+     },
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "VERSA",
+     "org": "WAVLab (CMU)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "A versatile evaluation toolkit for speech and audio that wraps dozens of metrics (MOS predictors, intelligibility, speaker similarity, enhancement metrics) behind one config.",
+     "good_at": "Reproducible multi-metric evaluation in one place; actively maintained.",
+     "weak_at": "Heavy dependency footprint, each wrapped metric brings its own licence.",
+     "people_say": "Research community staple for TTS and codec papers; few independent forum threads.",
+     "links": {
+      "repo": "https://github.com/wavlab-speech/versa"
+     }
+    },
+    {
+     "name": "TTSDS (TTSDS2)",
+     "org": "community research (ttsds)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unspecified",
+     "released": "2024",
+     "status": "active",
+     "does": "A benchmark and toolkit that scores synthetic speech by factors such as prosody, speaker identity and intelligibility, and compares them with real speech distributions rather than one MOS number.",
+     "good_at": "Multi-factor view of how close TTS is to human speech.",
+     "weak_at": "Research tool; licence not stated; slower than a single predictor.",
+     "people_say": "Its paper argues no single score captures what listeners care about and that combining metrics is reasonable.",
+     "links": {
+      "repo": "https://github.com/ttsds/ttsds",
+      "paper": "https://arxiv.org/html/2506.19441v1"
+     },
+     "community_links": [
+      "https://arxiv.org/html/2506.19441v1"
+     ]
+    },
+    {
+     "name": "ViSQOL",
+     "org": "Google",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2012",
+     "status": "maintained",
+     "does": "A reference-based perceptual quality estimator using spectro-temporal similarity and a support vector regression, for speech and audio modes.",
+     "good_at": "Open alternative to PESQ and POLQA with a speech and an audio mode; C++ with no model weights to download.",
+     "weak_at": "Needs a reference recording; Bazel build problems on Windows are a long-standing complaint.",
+     "people_say": "Issues ask for a pip-installable Python package and report Windows and Bazel build failures.",
+     "links": {
+      "repo": "https://github.com/google/visqol"
+     },
+     "community_links": [
+      "https://github.com/google/visqol/issues/3",
+      "https://github.com/google/visqol/issues/6"
+     ]
+    },
+    {
+     "name": "PESQ and STOI (python-pesq, pystoi)",
+     "org": "community wrappers (ITU algorithms)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT wrappers (the P.862 algorithm has its own ITU terms)",
+     "released": "2018",
+     "status": "maintained",
+     "does": "Standard reference-based metrics for speech quality (PESQ) and intelligibility (STOI) as Python packages.",
+     "good_at": "Universally understood, CPU-only metrics for enhancement and codec work.",
+     "weak_at": "Need a clean aligned reference; poor match to modern neural TTS and codecs.",
+     "people_say": "Still reported in nearly every enhancement paper even though they are known to disagree with human ratings on neural codecs.",
+     "links": {
+      "repo": "https://github.com/ludlows/PESQ",
+      "home": "https://github.com/mpariente/pystoi"
+     }
+    },
+    {
+     "name": "SongEval aesthetics scorer",
+     "org": "ASLP lab (Northwestern Polytechnical University)",
+     "kind": "neural-model",
+     "params": "MuQ-based, medium",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "code Apache-2.0; checkpoints CC-BY-NC-SA-4.0; needs MuQ backbone (CC-BY-NC-4.0)",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Scores full-length songs (vocals plus accompaniment) on five aesthetic dimensions: overall coherence, memorability, naturalness of vocal breathing and phrasing, clarity of structure and overall musicality.",
+     "good_at": "One of the few open scorers for song aesthetics; useful as a filter for generated music.",
+     "weak_at": "Non-commercial checkpoints and dependency chain.",
+     "people_say": "A licence-clarification issue shows two conflicting statements in the repo; maintainers confirm code is Apache but trained checkpoints are non-commercial, and a user notes the backbone adds another non-commercial layer.",
+     "links": {
+      "repo": "https://github.com/ASLP-lab/SongEval",
+      "paper": "https://arxiv.org/pdf/2505.10793"
+     },
+     "community_links": [
+      "https://github.com/ASLP-lab/SongEval/issues/8"
+     ]
+    },
+    {
+     "name": "MOSNet / SSL-MOS (mos-finetune-ssl)",
+     "org": "NII Yamagishi lab",
+     "kind": "neural-model",
+     "params": "about 0.1B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2021",
+     "status": "superseded",
+     "does": "The research baseline that fine-tunes wav2vec 2.0 to predict MOS for voice conversion and TTS; the ancestor of UTMOS.",
+     "good_at": "Clear reference implementation for training your own MOS predictor on listening-test data.",
+     "weak_at": "Superseded by UTMOS and UTMOSv2; no updates since 2023.",
+     "people_say": "Mostly cited as the VoiceMOS challenge baseline.",
+     "links": {
+      "repo": "https://github.com/nii-yamagishilab/mos-finetune-ssl"
+     }
+    }
+   ],
+   "watch": [
+    "VoiceMOS challenge results",
+    "sarulab-speech and wavlab-speech repos",
+    "Meta audiobox-aesthetics releases",
+    "TTSDS benchmark",
+    "arXiv eess.AS (MOS prediction and TTS evaluation)"
+   ],
+   "gap": "There is no open, well-validated quality predictor for modern expressive neural TTS and for full-band stereo music; most scorers are 16 kHz mono. No good open scorer for singing voice synthesis naturalness exists beyond SongEval."
+  },
+  {
+   "name": "Voice and singing conversion",
+   "does": "Changes who a voice sounds like (and for singing, keeps pitch and melody) while keeping the words and timing, either by training a voice model or zero-shot from a short reference clip.",
+   "uses": [
+    "live voice changing for streaming and games",
+    "covers and demos with a different singer",
+    "dubbing and anonymisation",
+    "accent or timbre transfer",
+    "creating TTS voice data"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two families coexist. Trained-voice systems (RVC and its forks like Applio, so-vits-svc-fork, DDSP-SVC, and Japan's Beatrice 2) need minutes of clean data per voice and dominate hobbyist use. Zero-shot systems (Seed-VC, kNN-VC, FreeVC, OpenVoice tone-color converter, Chatterbox, Vevo2, SoulX-Singer SVC, MeanVC and MeanVC2) convert from a few seconds of reference with no training. The older repos are showing their age: the original so-vits-svc and Seed-VC are archived, RVC's main repo has had governance friction, and new streaming-first work comes from research labs (MeanVC). audio.cpp now ships RVC, Seed-VC, Vevo2, MeanVC2 and SoulX-Singer in one runtime. Realtime clients (VCClient) matter as much as models. Classical signal-processing methods (WORLD, PSOLA in Praat) still handle pure pitch and formant shifts. Misuse and consent are the hard problem; many repos add consent warnings.",
+   "entries": [
+    {
+     "name": "RVC (Retrieval-based Voice Conversion WebUI)",
+     "org": "community (RVC-Project)",
+     "kind": "neural-model",
+     "params": "about 0.1B per voice",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "maintained",
+     "does": "Trains a per-voice conversion model from about 10 minutes of audio using retrieval of HuBERT features, then converts speech or singing in near real time. The default for hobbyist voice cloning and covers.",
+     "good_at": "Fast training on ordinary GPUs, huge pre-made model library, many GUIs and forks.",
+     "weak_at": "One model per voice; Windows and Nvidia are best supported; AMD, Apple MPS and RTX 50-series support are long-running requests; messy governance.",
+     "people_say": "The repo's most active threads are AMD segfaults, Apple MPS and RTX 50 support. One maintainer essay says the original author refuses outside changes, which is why a fork carries newer code.",
+     "links": {
+      "repo": "https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI"
+     },
+     "community_links": [
+      "https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI/issues/2109",
+      "https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI/issues/2574"
+     ]
+    },
+    {
+     "name": "Applio",
+     "org": "community (IAHispano)",
+     "kind": "tool-app",
+     "params": "RVC-based",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-10",
+     "status": "active",
+     "does": "An actively maintained RVC-family app with a polished UI for training, inference, real-time conversion and a plugin system; one of the easiest ways to run RVC models today.",
+     "good_at": "Active development, ease of use, built-in training and realtime tabs.",
+     "weak_at": "Inherits RVC's one-model-per-voice limit.",
+     "people_say": "Guides name it as the actively maintained RVC-family project since the original repo slowed down.",
+     "links": {
+      "repo": "https://github.com/IAHispano/Applio",
+      "hf": "https://huggingface.co/IAHispano/Applio"
+     },
+     "community_links": [
+      "https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI/issues/2109"
+     ]
+    },
+    {
+     "name": "Seed-VC",
+     "org": "community (Plachtaa)",
+     "kind": "neural-model",
+     "params": "about 0.1B to 0.3B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2024-09",
+     "status": "stale",
+     "does": "Zero-shot voice conversion and singing voice conversion using a diffusion transformer and a 1 to 30 second reference clip, with a real-time mode of about 300 to 400 ms. The GitHub repo is now archived; audio.cpp provides a C++ port.",
+     "good_at": "No per-voice training, strong similarity from short references, streaming mode.",
+     "weak_at": "Audio quality slightly below RVC v2 on noise-style metrics per its own docs; repo archived; slow inference reports; GPL licence.",
+     "people_say": "Issues ask for larger Whisper encoders, report slow inference and say the first version beat the newer one for cross-gender zero-shot conversion.",
+     "links": {
+      "repo": "https://github.com/Plachtaa/seed-vc",
+      "hf": "https://huggingface.co/Plachta/Seed-VC",
+      "paper": "https://arxiv.org/html/2411.09943v1"
+     },
+     "community_links": [
+      "https://github.com/Plachtaa/seed-vc/issues/58",
+      "https://github.com/Plachtaa/seed-vc/issues/48"
+     ]
+    },
+    {
+     "name": "so-vits-svc-fork",
+     "org": "community (voicepaw)",
+     "kind": "neural-model",
+     "params": "about 0.1B per voice",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "see repo (other)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "A maintained fork of SoftVC VITS singing voice conversion with real-time support, a GUI and CLI; trains per-singer models.",
+     "good_at": "Long-standing singing conversion with an active fork and real-time option.",
+     "weak_at": "Training regressions reported (robotic output, accent bleed), dependency install pain.",
+     "people_say": "The top issues report models trained on newer Python versions sounding robotic or taking an English accent, and Windows dependency errors.",
+     "links": {
+      "repo": "https://github.com/voicepaw/so-vits-svc-fork"
+     },
+     "community_links": [
+      "https://github.com/voicepaw/so-vits-svc-fork/issues/438",
+      "https://github.com/voicepaw/so-vits-svc-fork/issues/270"
+     ]
+    },
+    {
+     "name": "so-vits-svc (original SoftVC VITS)",
+     "org": "svc-develop-team",
+     "kind": "neural-model",
+     "params": "about 0.1B per voice",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2023-03",
+     "status": "superseded",
+     "does": "The original viral singing voice conversion project; archived since late 2023 and carried on by forks.",
+     "good_at": "Historical importance and still used for legacy voice models.",
+     "weak_at": "Archived; superseded by forks, RVC and zero-shot systems.",
+     "people_say": "An HN post from 2023 introduced it; community energy moved to forks.",
+     "links": {
+      "repo": "https://github.com/svc-develop-team/so-vits-svc"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=35593854"
+     ]
+    },
+    {
+     "name": "DDSP-SVC",
+     "org": "community (yxlllc)",
+     "kind": "neural-model",
+     "params": "small, per voice",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Real-time singing voice conversion using differentiable digital signal processing (a harmonic-plus-noise synthesiser) with an optional diffusion enhancer; trains in a short time on small GPUs.",
+     "good_at": "Light training and inference, real-time on modest hardware, clear DSP structure.",
+     "weak_at": "Quality below diffusion or RVC-class systems on hard voices; NaN loss training issues.",
+     "people_say": "Issues are about training NaN loss, unknown model errors after updates and requests for better Chinese HuBERT.",
+     "links": {
+      "repo": "https://github.com/yxlllc/DDSP-SVC"
+     },
+     "community_links": [
+      "https://github.com/yxlllc/DDSP-SVC/issues/69"
+     ]
+    },
+    {
+     "name": "kNN-VC",
+     "org": "University research (bshall)",
+     "kind": "neural-model",
+     "params": "WavLM plus HiFi-GAN",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "see repo",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Any-to-any voice conversion with nothing but nearest neighbours: WavLM features of the source are replaced by their nearest matches from a few minutes of target speech, then vocoded.",
+     "good_at": "Very simple, no training for new speakers, needs only target audio.",
+     "weak_at": "Needs minutes (not seconds) of clean target speech; vocoder quality depends on training data; some downloads fail.",
+     "people_say": "Issues ask about training the vocoder on higher-quality data, loss problems in fine-tuning and a slow prematch step.",
+     "links": {
+      "repo": "https://github.com/bshall/knn-vc"
+     },
+     "community_links": [
+      "https://github.com/bshall/knn-vc/issues/11"
+     ]
+    },
+    {
+     "name": "FreeVC",
+     "org": "community (OlaWod)",
+     "kind": "neural-model",
+     "params": "about 0.1B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "Text-free one-shot voice conversion with a WavLM content extractor and information bottleneck, built on a VITS decoder.",
+     "good_at": "Small, one-shot, easy to embed.",
+     "weak_at": "Outclassed in similarity by diffusion and flow-based zero-shot models; unmaintained since early 2025.",
+     "people_say": "Mostly used as a lightweight baseline and inside TTS toolkits such as Coqui.",
+     "links": {
+      "repo": "https://github.com/OlaWod/FreeVC"
+     }
+    },
+    {
+     "name": "OpenVoice v2 (tone color converter)",
+     "org": "MyShell and MIT",
+     "kind": "neural-model",
+     "params": "small",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "A tone-color converter that makes the output of any base TTS or recording sound like a reference speaker; audio.cpp has a Tone Color VC port.",
+     "good_at": "Very light, MIT, fast, works across languages.",
+     "weak_at": "Similarity is weaker than newer zero-shot VC for many voices; repo quiet since 2025.",
+     "people_say": "Early users said output sounded nothing like them and bias toward a few voices; later issues report noise or silence and install failures; others dispute how open the data is.",
+     "links": {
+      "repo": "https://github.com/myshell-ai/OpenVoice"
+     },
+     "community_links": [
+      "https://github.com/myshell-ai/OpenVoice/issues/43",
+      "https://github.com/myshell-ai/OpenVoice/issues/432"
+     ]
+    },
+    {
+     "name": "Chatterbox (voice conversion mode)",
+     "org": "Resemble AI",
+     "kind": "neural-model",
+     "params": "0.5B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "active",
+     "does": "An open TTS with zero-shot voice cloning that also exposes a voice conversion mode, with a multilingual and a turbo version, GGUF, ONNX and MLX builds, and Perth watermarking built in.",
+     "good_at": "Strong, easy zero-shot cloning and conversion with an MIT licence and many ports.",
+     "weak_at": "TTS first, VC second; latency and fine-tuning were the most requested topics.",
+     "people_say": "Top issues ask how to reduce latency, want fine-tuning code and new languages; the community has made many quantized and browser ports.",
+     "links": {
+      "repo": "https://github.com/resemble-ai/chatterbox",
+      "hf": "https://huggingface.co/ResembleAI/chatterbox"
+     },
+     "community_links": [
+      "https://github.com/resemble-ai/chatterbox/issues/193"
+     ]
+    },
+    {
+     "name": "MeanVC and MeanVC2",
+     "org": "ASLP lab (Northwestern Polytechnical University)",
+     "kind": "neural-model",
+     "params": "small",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (MeanVC); check MeanVC2 repo",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Lightweight streaming zero-shot voice conversion with mean flows, converting in chunks with low latency; MeanVC2 targets robustness at 120 ms and 40 ms chunk settings. ONNX, GGUF F32/Q4 conversions exist.",
+     "good_at": "Streaming low-latency zero-shot VC on small hardware.",
+     "weak_at": "Research code; MeanVC raised a test-set overfitting question; chunk size choices are fiddly.",
+     "people_say": "Issues cover full-file inference, chunk size and an overfitting concern on a Chinese test set that was later marked invalid.",
+     "links": {
+      "repo": "https://github.com/ASLP-lab/MeanVC",
+      "hf": "https://huggingface.co/ASLP-lab/MeanVC2"
+     },
+     "community_links": [
+      "https://github.com/ASLP-lab/MeanVC/issues/9",
+      "https://github.com/ASLP-lab/MeanVC/issues/2"
+     ]
+    },
+    {
+     "name": "Beatrice 2",
+     "org": "Project Beatrice (Japan)",
+     "kind": "tool-app",
+     "params": "about 35 MB model",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "VST repo MIT; trainer MIT; some Beatrice assets under a custom licence (see VCClient README)",
+     "released": "2024",
+     "status": "active",
+     "does": "A very light real-time voice changer distributed as a VST plug-in and in VCClient, running on a single CPU thread; the training code is open (beatrice-trainer, with a Colab) so you can make your own voice.",
+     "good_at": "Near-zero extra load for streaming and gaming, no GPU at inference time.",
+     "weak_at": "Training still needs an Nvidia GPU; Japanese-first documentation; model licence terms are custom.",
+     "people_say": "Japanese press describe it as CPU-only with no noticeable delay in testing; the VCClient README marks the original Beatrice JVS edition as not MIT-licensed.",
+     "links": {
+      "repo": "https://github.com/prj-beatrice/beatrice-vst",
+      "hf": "https://huggingface.co/fierce-cats/beatrice-trainer",
+      "home": "https://prj-beatrice.com"
+     },
+     "community_links": [
+      "https://forest.watch.impress.co.jp/docs/serial/yajiuma/1611613.html",
+      "https://github.com/w-okada/voice-changer"
+     ]
+    },
+    {
+     "name": "VCClient (voice-changer)",
+     "org": "community (w-okada)",
+     "kind": "tool-app",
+     "params": "client for RVC, so-vits-svc, DDSP-SVC, Beatrice",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "mixed (see repo; Beatrice parts not MIT)",
+     "released": "2022",
+     "status": "active",
+     "does": "A real-time voice changer client with a server-client design that runs RVC, so-vits-svc, DDSP-SVC, MMVC and Beatrice models and can offload the model to another PC.",
+     "good_at": "The standard live-streaming front end: pick a model, choose audio devices, go.",
+     "weak_at": "Mac installs are a recurring pain point; v2 reports of poor audio.",
+     "people_say": "The largest issue threads are M1 Mac installs and a v2 report titled sounding terrible.",
+     "links": {
+      "repo": "https://github.com/w-okada/voice-changer"
+     },
+     "community_links": [
+      "https://github.com/w-okada/voice-changer/issues/516",
+      "https://github.com/w-okada/voice-changer/issues/1259"
+     ]
+    },
+    {
+     "name": "SoulX-Singer (singing voice conversion)",
+     "org": "Soul AI Lab",
+     "kind": "neural-model",
+     "params": "mid-size",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A zero-shot singing system that does both singing voice synthesis and singing voice conversion from existing vocals plus a reference voice, in Mandarin, English and Cantonese; audio.cpp provides F16 and Q8 GGUF.",
+     "good_at": "Zero-shot singing conversion and synthesis with a permissive licence.",
+     "weak_at": "Likeness is disputed, slow on long clips, needs NeMo for English ASR in some paths.",
+     "people_say": "Users say it works like a pitch-following voice changer, but one tester wrote that even his parents could not recognise his own voice in the result, and another reported minutes of runtime for 8 seconds of audio.",
+     "links": {
+      "repo": "https://github.com/Soul-AILab/SoulX-Singer",
+      "hf": "https://huggingface.co/Soul-AILab/SoulX-Singer"
+     },
+     "community_links": [
+      "https://github.com/Soul-AILab/SoulX-Singer/issues/5",
+      "https://github.com/Soul-AILab/SoulX-Singer/issues/25"
+     ]
+    },
+    {
+     "name": "Vevo and Vevo2",
+     "org": "Amphion (CUHK-Shenzhen)",
+     "kind": "neural-model",
+     "params": "about 1B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Amphion toolkit MIT; check each model card",
+     "released": "2025",
+     "status": "active",
+     "does": "A controllable family for zero-shot speech and singing: timbre, style and prosody can be separated, so it does voice conversion, singing voice conversion, TTS and speech editing; audio.cpp's Vevo2 package is about 3.2 GB at Q8.",
+     "good_at": "Explicit control routes for timbre, style and prosody.",
+     "weak_at": "Route choice matters, and the zero-shot TTS path can leak the reference transcript into the output.",
+     "people_say": "The audio.cpp docs warn that the official Python TTS route can echo parts of the reference prompt and ask for matching transcripts.",
+     "links": {
+      "repo": "https://github.com/open-mmlab/Amphion"
+     },
+     "community_links": [
+      "https://github.com/0xShug0/audio.cpp/issues/484"
+     ]
+    },
+    {
+     "name": "WORLD vocoder (pyworld) and Praat PSOLA",
+     "org": "Morise; Boersma",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "WORLD modified BSD; Praat/Parselmouth GPL",
+     "released": "2016",
+     "status": "maintained",
+     "does": "Classic signal-processing analysis and resynthesis: WORLD splits speech into pitch, spectral envelope and aperiodicity so you can shift pitch and formants; Praat's PSOLA does pitch and duration changes.",
+     "good_at": "Deterministic, instant, no GPU and no training; good for pitch and formant shifting and as a feature front end for neural VC.",
+     "weak_at": "Robotic artefacts for large speaker changes; not a true speaker conversion.",
+     "people_say": "Still used inside neural pipelines (as the F0 and spectral analysis step) and in teaching.",
+     "links": {
+      "repo": "https://github.com/mmorise/World",
+      "home": "https://github.com/JeremyCCHsu/Python-Wrapper-for-World-Vocoder"
+     }
+    }
+   ],
+   "watch": [
+    "ASLP-lab (MeanVC)",
+    "Amphion (Vevo)",
+    "Soul-AILab (SoulX-Singer)",
+    "audio.cpp (families tagged VC)",
+    "IAHispano (Applio)",
+    "w-okada voice-changer",
+    "r/RVC and r/VoiceConversion communities (not read directly)"
+   ],
+   "gap": "No open real-time zero-shot VC runs reliably on a CPU in under 100 ms yet; Beatrice is the closest but is per-voice and Japanese-focused. Consent and provenance tooling around VC is still weak."
+  },
+  {
+   "name": "Singing voice synthesis",
+   "does": "Turns lyrics and a melody (notes or pitch contour) into a sung vocal, either from a trained singer voicebank or zero-shot from a reference voice.",
+   "uses": [
+    "virtual singers and vocal covers",
+    "producing vocals for songwriters without a singer",
+    "vocaloid-style music in games and anime",
+    "full-song generation with lyrics",
+    "voicebank creation by hobbyists"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The hobbyist centre of gravity is DiffSinger voicebanks rendered inside OpenUtau, with a small commercial island in Synthesizer V and VOICEVOX's newer song feature. A newer zero-shot track (SoulX-Singer) and lyrics-to-song generators (ACE-Step 1.5, YuE and YuE2, HeartMuLa) now produce vocals from text, which blurs the category: they sing but control is by prompt rather than by a score. Older research toolkits (NNSVS, ESPnet-Muskits, VISinger2) are stale. The practical pain point is building voicebanks: you need aligned singing data (tools like SOFA and MakeDiffSinger help) and, for DiffSinger, a GPU to train. Licensing of voicebanks and training data is a recurring issue.",
+   "entries": [
+    {
+     "name": "DiffSinger (OpenVPI)",
+     "org": "OpenVPI community",
+     "kind": "neural-model",
+     "params": "small acoustic plus variance models",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "active",
+     "does": "A refactored shallow-diffusion singing synthesiser at 44.1 kHz with acoustic and variance models, controllable pitch, energy and breathiness, and ONNX export for production use inside OpenUtau.",
+     "good_at": "High fidelity and controllability, a large community voicebank scene and strong tooling.",
+     "weak_at": "Training a voicebank needs a GPU and careful aligned data; documentation and discussion are largely in Chinese.",
+     "people_say": "OpenUtau's own wiki recommends DiffSinger over its other ML option for quality and resources. The issues are about variance-model inference, ONNX export and a deep refactor to newer PyTorch and Lightning.",
+     "links": {
+      "repo": "https://github.com/openvpi/DiffSinger",
+      "paper": "https://arxiv.org/abs/2105.02446"
+     },
+     "community_links": [
+      "https://github.com/stakira/OpenUtau/wiki/Voicebank-development",
+      "https://github.com/openvpi/DiffSinger/issues/74"
+     ]
+    },
+    {
+     "name": "OpenUtau",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "active",
+     "does": "An open singing-synthesis editor and UTAU successor that hosts classic UTAU voicebanks plus DiffSinger neural voicebanks and phonemizers for several languages.",
+     "good_at": "Free, cross-platform, large voicebank ecosystem, good phonemizer plugins including VOICEVOX-based ones.",
+     "weak_at": "Phonemizer and voicebank edge cases (consonants not sung, phonemizer breakages after updates).",
+     "people_say": "Issue threads cover a WASM port idea, an English-to-Japanese phonemizer break in a recent release and voicebanks that do not sing consonants.",
+     "links": {
+      "repo": "https://github.com/openutau/OpenUtau",
+      "home": "https://github.com/stakira/OpenUtau/wiki/Voicebank-development"
+     },
+     "community_links": [
+      "https://github.com/openutau/OpenUtau/issues/1847",
+      "https://github.com/openutau/OpenUtau/issues/1532"
+     ]
+    },
+    {
+     "name": "SoulX-Singer (singing synthesis)",
+     "org": "Soul AI Lab",
+     "kind": "neural-model",
+     "params": "mid-size",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Zero-shot singing voice synthesis from aligned phonemes and notes or a pitch contour plus a reference singing clip; also a singing conversion path.",
+     "good_at": "Zero-shot, three languages (Mandarin, English, Cantonese), permissive licence, quantized GGUF in audio.cpp.",
+     "weak_at": "It does not transcribe lyrics or convert MIDI by itself; runtime on a 5090 and likeness were questioned by users.",
+     "people_say": "A maintainer explains it supports pitch-conditioned and note-conditioned modes; users on the HF page ask whether anyone got it running on a 5090.",
+     "links": {
+      "repo": "https://github.com/Soul-AILab/SoulX-Singer",
+      "hf": "https://huggingface.co/Soul-AILab/SoulX-Singer"
+     },
+     "community_links": [
+      "https://huggingface.co/Soul-AILab/SoulX-Singer/discussions/5",
+      "https://github.com/Soul-AILab/SoulX-Singer/issues/5"
+     ]
+    },
+    {
+     "name": "VOICEVOX (song feature)",
+     "org": "VOICEVOX project (Japan)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "software free to use; engine and per-character voice terms vary (read before commercial use)",
+     "released": "2021",
+     "status": "active",
+     "does": "A free Japanese text-to-speech editor whose recent versions add a song mode that gives its speaking characters pitch and vibrato to sing.",
+     "good_at": "Free, easy, many characters, Japanese lyrics.",
+     "weak_at": "Song mode is a young feature and Japanese-only; voice licences differ per character.",
+     "people_say": "Japanese press covered v0.16.0 as adding the song feature as a prototype that auto-adds vibrato; the OpenUtau wiki lists VOICEVOX-based phonemizers.",
+     "links": {
+      "repo": "https://github.com/VOICEVOX/voicevox",
+      "home": "https://forest.watch.impress.co.jp/docs/news/1567478.html"
+     },
+     "community_links": [
+      "https://forest.watch.impress.co.jp/docs/news/1567478.html"
+     ]
+    },
+    {
+     "name": "Synthesizer V Studio (Basic)",
+     "org": "Dreamtonics",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "proprietary; free Basic edition limited to 3 tracks and export length, paid Pro and voice databases",
+     "released": "2019",
+     "status": "active",
+     "does": "A commercial desktop singing synthesiser with AI voice databases, AI pitch generation and rapping support, used widely by producers; Basic is free and not time-limited.",
+     "good_at": "Natural-sounding vocal tracks and a polished editor; free trial voices.",
+     "weak_at": "Closed source, per-voice purchases, free edition capped (tracks, export length, cores).",
+     "people_say": "KVR threads track it as the polished free-and-payware option next to the open stack; trade review coverage exists but it is not an independent measure.",
+     "links": {
+      "home": "https://dreamtonics.com/download-free-trials"
+     },
+     "community_links": [
+      "https://www.kvraudio.com/forum/viewtopic.php?p=7148479"
+     ]
+    },
+    {
+     "name": "ACE-Step 1.5",
+     "org": "ACE Studio and StepFun",
+     "kind": "neural-model",
+     "params": "2B DiT plus 0.6B to 4B LM; XL 4B DiT",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-02",
+     "status": "active",
+     "does": "An open music foundation model that turns a text prompt and lyrics into a full song with vocals in 50+ languages, with cover, repaint and vocal-to-accompaniment modes. The README maps VRAM tiers from 6 GB (DiT only with INT8 and CPU offload) up.",
+     "good_at": "Fast on consumer GPUs, wide hardware support, LoRA training in about 12 GB.",
+     "weak_at": "Control is by prompt, not by score; lyrics adherence complaints; installs have been painful.",
+     "people_say": "Early issue threads ask whether anyone got it to work (hanging installs, torchao errors) and complain about lyrics not being followed; the install matured with portable builds and ComfyUI nodes.",
+     "links": {
+      "repo": "https://github.com/ACE-Music/ACE-Step-1.5"
+     },
+     "community_links": [
+      "https://github.com/ACE-Music/ACE-Step-1.5/issues/108",
+      "https://github.com/ACE-Music/ACE-Step-1.5/issues/391"
+     ]
+    },
+    {
+     "name": "YuE and YuE2",
+     "org": "Multimodal Art Projection (M-A-P)",
+     "kind": "neural-model",
+     "params": "7B (YuE v1); YuE2 larger",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "active",
+     "does": "Lyrics-to-song models with vocals and accompaniment; YuE2 adds a symbolic melody-and-chord plan and editing. The official YuE2 README lists a 24 GB BF16 GPU, while a community exllamav2 build of YuE v1 reached 8 GB.",
+     "good_at": "Full songs with vocals under Apache, with zero-shot cover support in the YuE2 notes.",
+     "weak_at": "Needs 24 GB at full precision; slow generation; the community quant is the only sub-16 GB path.",
+     "people_say": "The most-commented issues ask for fp8 or q4 versions and a Windows portable build; the exllamav2 port claims 2 to 10 times speedups and 8 GB minimum with 4.25 bits per weight.",
+     "links": {
+      "repo": "https://github.com/multimodal-art-projection/YuE"
+     },
+     "community_links": [
+      "https://github.com/multimodal-art-projection/YuE/issues/44",
+      "https://github.com/multimodal-art-projection/YuE/issues/8"
+     ]
+    },
+    {
+     "name": "HeartMuLa (oss-3B)",
+     "org": "MuLa Labs",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "An open music language model that generates songs from lyrics and tags in many languages, with HeartCodec, a lyrics transcriptor and a reference-audio cover mode; a larger 7B is not released.",
+     "good_at": "Apache licence on all weights and an active ComfyUI and Studio ecosystem.",
+     "weak_at": "Community guidance puts about 8 GB with lazy model loading as a floor, and 10 to 12 GB for comfortable use; the best 7B is internal only.",
+     "people_say": "Community docs describe about 6.2 GB peak with lazy loading for the 3B model and a Studio project that asks for 10 GB or more; those are community numbers rather than vendor specifications.",
+     "links": {
+      "repo": "https://github.com/HeartMuLa/heartlib",
+      "paper": "https://arxiv.org/html/2601.10547v2"
+     },
+     "community_links": [
+      "https://github.com/fspecii/HeartMuLa-Studio"
+     ]
+    },
+    {
+     "name": "VISinger2",
+     "org": "academic (zhangyongmao)",
+     "kind": "neural-model",
+     "params": "about 0.1B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "no licence file",
+     "released": "2022",
+     "status": "stale",
+     "does": "An end-to-end singing synthesis model (VITS-based) enhanced by a digital signal processing synthesiser.",
+     "good_at": "Compact end-to-end research model.",
+     "weak_at": "No licence file, last update 2024, limited tooling compared with DiffSinger.",
+     "people_say": "Mainly cited in papers; no practitioner threads found.",
+     "links": {
+      "repo": "https://github.com/zhangyongmao/VISinger2"
+     }
+    },
+    {
+     "name": "NNSVS",
+     "org": "community (r9y9)",
+     "kind": "library",
+     "params": "small neural nets",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "stale",
+     "does": "A neural-network singing synthesis library for research with a pipeline of time-lag, duration and acoustic models over WORLD features.",
+     "good_at": "Readable research toolkit and recipes for Japanese singing.",
+     "weak_at": "No updates since 2023; outperformed by diffusion approaches.",
+     "people_say": "Quiet; mostly used as the base for older UTAU-adjacent neural voicebanks.",
+     "links": {
+      "repo": "https://github.com/nnsvs/nnsvs"
+     }
+    },
+    {
+     "name": "ESPnet-Muskits",
+     "org": "SJTU music team",
+     "kind": "library",
+     "params": "various",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "stale",
+     "does": "An ESPnet-style music processing toolkit including singing synthesis recipes and baselines; the repo is archived.",
+     "good_at": "Reproducible research recipes.",
+     "weak_at": "Archived; superseded by newer models and OpenVPI tooling.",
+     "people_say": "No community discussion found.",
+     "links": {
+      "repo": "https://github.com/SJTMusicTeam/Muskits"
+     }
+    },
+    {
+     "name": "Sinsy (HMM singing synthesis)",
+     "org": "Nagoya Institute of Technology",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "open source (check upstream)",
+     "released": "2009",
+     "status": "stale",
+     "does": "A hidden Markov model singing synthesis system that renders MusicXML scores to a sung vocal without neural networks.",
+     "good_at": "Fully classical and CPU-only, a historical baseline.",
+     "weak_at": "Dated, buzzy sound compared with neural systems.",
+     "people_say": "A 2018 Hacker News discussion covered it as an early open singing synthesiser.",
+     "links": {
+      "home": "https://news.ycombinator.com/item?id=17213314"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=17213314"
+     ]
+    },
+    {
+     "name": "SOFA and MakeDiffSinger (voicebank tools)",
+     "org": "OpenVPI community",
+     "kind": "library",
+     "params": "small",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT (SOFA); BSD-3-Clause (MakeDiffSinger)",
+     "released": "2023",
+     "status": "active",
+     "does": "SOFA is a singing-oriented forced aligner and MakeDiffSinger is a pipeline to build a DiffSinger dataset (alignment, pitch, labelling).",
+     "good_at": "These are the practical glue for making your own singing voicebank.",
+     "weak_at": "Workflow is manual and Chinese-heavy.",
+     "people_say": "The OpenUtau voicebank wiki points to the DiffSinger toolchain as the route to a neural voicebank.",
+     "links": {
+      "repo": "https://github.com/qiuqiao/SOFA",
+      "home": "https://github.com/openvpi/MakeDiffSinger"
+     },
+     "community_links": [
+      "https://github.com/stakira/OpenUtau/wiki/Voicebank-development"
+     ]
+    }
+   ],
+   "watch": [
+    "openvpi (DiffSinger, SOFA, MakeDiffSinger)",
+    "OpenUtau releases and voicebank forums",
+    "Soul-AILab",
+    "ACE-Music, M-A-P and MuLa Labs",
+    "audio.cpp (music and singing families)"
+   ],
+   "gap": "There is no open, zero-shot, score-controlled singer that is both high quality and small: SoulX-Singer is close but heavy and not well loved, and DiffSinger needs a per-singer voicebank. Voicebank data licensing remains murky."
+  },
+  {
+   "name": "Audio deepfake and AI-music detection",
+   "does": "Classifies whether a clip of speech or music was synthesised or cloned by AI rather than recorded by a human.",
+   "uses": [
+    "fraud and voice-clone call screening",
+    "newsroom verification",
+    "content platform moderation",
+    "dataset provenance checks",
+    "forensics research"
+   ],
+   "maturity": "unsolved",
+   "state_of_play": "Dozens of open detectors exist but they generalise badly: models trained on ASVspoof 2019 do poorly on modern voice clones and in-the-wild audio, and several recent benchmarks and papers say so. The standard architecture is a self-supervised front end (wav2vec 2.0 XLS-R, WavLM) with an AASIST or Nes2Net back end, with newer universal models (DF Arena) trained on many datasets and singing and environmental data. A flood of small Hugging Face wav2vec2 and AST fine-tunes report near-perfect accuracy on their own splits and should be treated skeptically. For music, SONICS's SpecTTTra and a small spectral-fakeprint classifier target Suno and Udio, and commercial detectors such as Deezer's are closed. Expect to fine-tune on fresh generators, and expect cat-and-mouse with adversarial attacks and codec resynthesis.",
+   "entries": [
+    {
+     "name": "AASIST",
+     "org": "NAVER Clova",
+     "kind": "neural-model",
+     "params": "about 0.3M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "stale",
+     "does": "A graph-attention anti-spoofing network over raw waveforms, the standard back end and baseline in ASVspoof work; AASIST-L is a lightweight version.",
+     "good_at": "Tiny, fast, a standard reference.",
+     "weak_at": "Poor generalisation to modern TTS and unseen conditions; results vary with random seeds.",
+     "people_say": "Issues show people unable to reproduce the paper's numbers exactly and the authors say results vary with initialisation, which is why they report averages. The benchmark arena that ships a trained copy shows large drops on in-the-wild data.",
+     "links": {
+      "repo": "https://github.com/clovaai/aasist",
+      "hf": "https://huggingface.co/SpeechAntiSpoofingBenchmarks/AASIST"
+     },
+     "community_links": [
+      "https://github.com/clovaai/aasist/issues/7",
+      "https://github.com/clovaai/aasist/issues/5"
+     ]
+    },
+    {
+     "name": "W2V2-AASIST (SSL anti-spoofing)",
+     "org": "EURECOM (Tak et al.) and benchmark ports",
+     "kind": "neural-model",
+     "params": "0.3B (XLS-R 300M plus AASIST)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "A wav2vec 2.0 XLS-R 300M front end with an AASIST back end trained with data augmentation, the usual strong open baseline; ports exist in the SpeechAntiSpoofingBenchmarks hub and the DeepFense framework.",
+     "good_at": "Much better cross-dataset behaviour than raw-waveform models of the same era.",
+     "weak_at": "Still trained mostly on ASVspoof data, so modern cloning systems slip past; needs about 4 seconds of audio.",
+     "people_say": "Repo issues are about training scheme and loading pretrained models; the benchmark card lists large differences between its easy and in-the-wild datasets.",
+     "links": {
+      "repo": "https://github.com/TakHemlata/SSL_Anti-spoofing",
+      "hf": "https://huggingface.co/SpeechAntiSpoofingBenchmarks/W2V2-AASIST"
+     },
+     "community_links": [
+      "https://github.com/TakHemlata/SSL_Anti-spoofing/issues/4"
+     ]
+    },
+    {
+     "name": "DF Arena detectors (1B, 500M, 100M)",
+     "org": "Speech-Arena community",
+     "kind": "neural-model",
+     "params": "1B / 500M / 100M",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "non-commercial licence",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Universal anti-spoofing models trained on ASVspoof 2019 and 2024, Codecfake, LibriSeVoc, DFADD, CTRSVDD, SpoofCeleb, MLAAD and EnvSDD, so they cover speech, singing and environmental deepfakes; usable through a Transformers pipeline.",
+     "good_at": "Broadest training coverage and a public leaderboard; popular (56K monthly downloads).",
+     "weak_at": "Non-commercial; trust_remote_code loading problems; a reviewer asked whether LibriSeVoc training data overlaps the arena's own test splits.",
+     "people_say": "A model-page thread raises a possible data leakage issue between the training set and the evaluation protocol, and another reports a missing conformer file when loading.",
+     "links": {
+      "hf": "https://huggingface.co/Speech-Arena-2025/DF_Arena_1B_V_1"
+     },
+     "community_links": [
+      "https://huggingface.co/Speech-Arena-2025/DF_Arena_1B_V_1/discussions/8",
+      "https://huggingface.co/Speech-Arena-2025/DF_Arena_1B_V_1/discussions/5"
+     ]
+    },
+    {
+     "name": "Spectra-AASIST and AASIST3",
+     "org": "lab260",
+     "kind": "neural-model",
+     "params": "0.3B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (Spectra); CC-BY-NC-4.0 (AASIST3)",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "A KAN-enhanced AASIST variant with a wav2vec2 encoder; the Spectra-AASIST release is the newer Apache-licensed version while the original AASIST3 is marked outdated.",
+     "good_at": "Strong in-domain results with a permissive licence for the Spectra version.",
+     "weak_at": "Near-perfect numbers on easy corpora are unlikely to hold on modern clones.",
+     "people_say": "Hugging Face listing is quiet; the maintainers flag AASIST3 as outdated.",
+     "links": {
+      "hf": "https://huggingface.co/lab260/Spectra-AASIST"
+     }
+    },
+    {
+     "name": "Nes2Net anti-spoofing family",
+     "org": "SpeechAntiSpoofingBenchmarks community",
+     "kind": "neural-model",
+     "params": "SSL front end plus small back end",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "mcu"
+     ],
+     "licence": "MIT / Apache-2.0 / CC-BY-NC-4.0 depending on checkpoint",
+     "released": "2026-06",
+     "status": "active",
+     "does": "A nested Res2Net back end over WavLM or XLS-R features; checkpoints exist for speech, partial-spoof and singing (CtrSVDD) tasks, plus a TFLite export for devices.",
+     "good_at": "Compact back end that works with several SSL front ends; deployable on the edge.",
+     "weak_at": "Mixed licences by checkpoint.",
+     "people_say": "Few threads; appears in arena leaderboards.",
+     "links": {
+      "hf": "https://huggingface.co/SpeechAntiSpoofingBenchmarks/Nes2Net"
+     }
+    },
+    {
+     "name": "Community wav2vec2 and AST deepfake classifiers (MelodyMachine, mo-thecreator)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "0.09B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "Small fine-tuned audio classifiers that label clips real or fake; the most downloaded detectors on the Hub.",
+     "good_at": "Trivial to run from the Transformers pipeline.",
+     "weak_at": "Training data undocumented; they report near-perfect accuracy on their own split and should not be trusted on real-world cloning.",
+     "people_say": "Model-page threads ask what data was used and report trouble loading the model.",
+     "links": {
+      "hf": "https://huggingface.co/MelodyMachine/Deepfake-audio-detection-V2",
+      "home": "https://huggingface.co/mo-thecreator/Deepfake-audio-detection"
+     },
+     "community_links": [
+      "https://huggingface.co/MelodyMachine/Deepfake-audio-detection-V2/discussions/2"
+     ]
+    },
+    {
+     "name": "DeepFense",
+     "org": "community research",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A modular framework for building and benchmarking deepfake audio detectors with wav2vec2, WavLM and HuBERT front ends and AASIST, Nes2Net and other back ends, with many trained seeds on the Hub.",
+     "good_at": "Swap front ends and back ends and evaluate across datasets.",
+     "weak_at": "Research code; many near-duplicate checkpoints.",
+     "people_say": "A 2026 benchmark in the search results notes open models using big SSL encoders still cannot separate modern voice clones without current training data.",
+     "links": {
+      "repo": "https://github.com/Yaselley/deepfense-framework"
+     },
+     "community_links": [
+      "https://arxiv.org/pdf/2509.21597"
+     ]
+    },
+    {
+     "name": "SpecRNet and RawNetLite",
+     "org": "academic (piotrkawa, adipiz99)",
+     "kind": "neural-model",
+     "params": "small",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "stale",
+     "does": "Lightweight deepfake detectors built for speed and accessibility (SpecRNet) and for end-to-end raw audio (RawNetLite).",
+     "good_at": "Small and fast, runs on CPU.",
+     "weak_at": "Research code and weaker generalisation than SSL models.",
+     "people_say": "Seldom discussed beyond papers.",
+     "links": {
+      "repo": "https://github.com/piotrkawa/specrnet",
+      "home": "https://github.com/adipiz99/RawNetLite"
+     }
+    },
+    {
+     "name": "SafeEar",
+     "org": "academic (LetterLiGo)",
+     "kind": "neural-model",
+     "params": "small",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "other (see repo)",
+     "released": "2024",
+     "status": "stale",
+     "does": "A content-privacy-preserving detector that works on codec tokens that discard spoken content, so you can screen calls without transcribing them.",
+     "good_at": "Privacy-preserving screening idea.",
+     "weak_at": "Research prototype with an unclear licence.",
+     "people_say": "Mostly cited in privacy and security papers.",
+     "links": {
+      "repo": "https://github.com/LetterLiGo/SafeEar"
+     }
+    },
+    {
+     "name": "SONICS SpecTTTra",
+     "org": "academic (awsaf49)",
+     "kind": "neural-model",
+     "params": "small transformer",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (weights)",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "A spectro-temporal tokens transformer for detecting fully AI-generated songs (Suno and Udio) in 5-second and 120-second variants, trained on the SONICS dataset of 97K songs.",
+     "good_at": "Fast and memory-efficient for long clips; open dataset and code.",
+     "weak_at": "Trained on a fixed set of generators, so newer ones may evade it; real-song downloading was a recurring user problem.",
+     "people_say": "Issues ask for real-song downloading help and for the real songs dataset because the originals were hard to obtain.",
+     "links": {
+      "repo": "https://github.com/awsaf49/sonics",
+      "hf": "https://huggingface.co/awsaf49/sonics-spectttra-gamma-5s",
+      "paper": "https://arxiv.org/abs/2408.14080"
+     },
+     "community_links": [
+      "https://github.com/awsaf49/sonics/issues/7"
+     ]
+    },
+    {
+     "name": "AI music detector (spectral fakeprint, lofcz)",
+     "org": "community (lofcz)",
+     "kind": "classical-method",
+     "params": "3,585 feature logistic regression",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A logistic-regression classifier on spectral fakeprints (regular peaks left by transposed-convolution upsampling) that flags Suno up to version 5 and Udio up to 1.5; exported to ONNX.",
+     "good_at": "Tiny, interpretable, no GPU, runs anywhere.",
+     "weak_at": "Specific to named generators and versions, easily defeated by re-encoding or a changed upsampler.",
+     "people_say": "No forum discussion found; the card is explicit that it targets specific generator versions.",
+     "links": {
+      "hf": "https://huggingface.co/lofcz/ai-music-detector"
+     }
+    },
+    {
+     "name": "AI-Music-Detection AST classifiers",
+     "org": "community (SleepyJesse)",
+     "kind": "neural-model",
+     "params": "0.09B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unspecified",
+     "released": "2024-12",
+     "status": "stale",
+     "does": "AST models fine-tuned to tell AI-generated from human-composed music on 60-second and 10-second windows.",
+     "good_at": "Quick baseline with a documented notebook.",
+     "weak_at": "Small dataset, undeclared licence, and unproven on current generators.",
+     "people_say": "Barely discussed.",
+     "links": {
+      "hf": "https://huggingface.co/AI-Music-Detection/ai_music_detection_large_60s"
+     }
+    },
+    {
+     "name": "Gustking wav2vec2-large-xlsr deepfake classifier",
+     "org": "Gustking (community)",
+     "kind": "neural-model",
+     "params": "0.32B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "A wav2vec2 XLSR-53 classifier fine-tuned from a gender-recognition model to label speech as real or synthetic.",
+     "good_at": "Simple transformers pipeline drop-in; very heavily downloaded and wrapped by many demo Spaces.",
+     "weak_at": "Trained on a narrow set of synthetic voices; generalises poorly to new TTS and codecs.",
+     "people_say": "Many hobby API Spaces wrap it, which makes it common but not a proven detector.",
+     "links": {
+      "hf": "https://huggingface.co/Gustking/wav2vec2-large-xlsr-deepfake-audio-classification"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pella audio deepfake detector (v2, v3)",
+     "org": "Sadanie (community)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-07",
+     "status": "early",
+     "does": "Recent community anti-spoofing classifiers with a gradio and MCP demo Space.",
+     "good_at": "MIT licence, actively updated, easy to try.",
+     "weak_at": "No paper or training-data description on the card that I could confirm.",
+     "people_say": "Fresh and rising in downloads, but unvetted.",
+     "links": {
+      "hf": "https://huggingface.co/Sadanie/pellav3-audio-deepfake-detector"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "SpeechAntiSpoofingBenchmarks and Speech-Arena hubs",
+    "ASVspoof and SAFE challenge results",
+    "media-sec-lab Audio-Deepfake-Detection reading list",
+    "Deezer research on AI-music detection (tool itself is closed)",
+    "Fraunhofer AISEC deepfake demo"
+   ],
+   "gap": "There is no open detector that reliably catches state-of-the-art voice clones in the wild at the time of writing; nothing open matches the closed commercial detectors for music. The open scene needs fresh training data from every new generator."
+  },
+  {
+   "name": "Audio watermarking",
+   "does": "Embeds an inaudible mark (or a short message) in audio so it can later be detected, usually to label AI-generated or licensed audio.",
+   "uses": [
+    "mark synthetic speech from your TTS",
+    "attribute leaked audio to a recipient",
+    "provenance for generated music",
+    "detect partial AI edits",
+    "broadcast and licensing tracking"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "AudioSeal (Meta, MIT including weights) is the reference neural watermark: sample-level localisation, fast detection and streaming support in v0.2. WavMark and SilentCipher are older neural alternatives; Resemble's Perth ships inside its Chatterbox TTS; audiowmark is the classical spread-spectrum open tool; newer entries such as AWARE and IDEAW target edit robustness. Benchmarks and surveys (AudioMarkBench, RAW-Bench, an SoK study) agree that none of the open schemes survive physical re-recording and neural codec resynthesis, and watermark removal toolkits are already public. Practitioners test whether the detector gives false positives on clean audio or survives voice cloning.",
+   "entries": [
+    {
+     "name": "AudioSeal",
+     "org": "Meta FAIR",
+     "kind": "neural-model",
+     "params": "small generator and detector",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (code and weights)",
+     "released": "2024-02",
+     "status": "active",
+     "does": "A localised watermark: a generator adds an imperceptible mark and a detector flags watermarked fragments at sample level in one fast pass, with optional multi-bit messages and a v0.2 streaming mode.",
+     "good_at": "Fast detection (orders of magnitude faster than earlier neural marks), localisation of AI-edited segments, permissive licence, GGUF port.",
+     "weak_at": "Some users reported false positives on audio that was not marked; does not survive aggressive neural resynthesis.",
+     "people_say": "The highest-traffic issue in the repo is a user who built a detector app and saw positives on clean audio and cloned voices; Meta's maintainer asked for reproduction samples and could not reproduce on their own samples.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/audioseal",
+      "hf": "https://huggingface.co/facebook/audioseal",
+      "paper": "https://arxiv.org/pdf/2401.17264"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/audioseal/issues/14",
+      "https://github.com/facebookresearch/audioseal/issues/52"
+     ]
+    },
+    {
+     "name": "WavMark",
+     "org": "Renmin University researchers",
+     "kind": "neural-model",
+     "params": "small invertible network",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "stale",
+     "does": "A neural watermark that hides 32 bits per second in 16 kHz mono audio using an invertible network and decodes with a matching network.",
+     "good_at": "High capacity, good survival of common edits and compression.",
+     "weak_at": "Not designed for clone attacks; repo quiet since January 2024; 16 kHz mono only.",
+     "people_say": "An issue reports it did not survive cloning by a commercial voice service and one of the authors answered that clone attacks were not considered, pointing to AudioSeal instead.",
+     "links": {
+      "repo": "https://github.com/wavmark/wavmark"
+     },
+     "community_links": [
+      "https://github.com/wavmark/wavmark/issues/10"
+     ]
+    },
+    {
+     "name": "SilentCipher",
+     "org": "Sony Research",
+     "kind": "neural-model",
+     "params": "small",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "A deep-learning watermark for 44.1 kHz audio (and a 16 kHz model) that embeds a short message in a way designed to survive compression and filtering.",
+     "good_at": "Works at full-band 44.1 kHz.",
+     "weak_at": "Repo quiet since mid-2024, training code requested, awkward sampling-rate handling.",
+     "people_say": "Issues ask how to encode messages for the 16 kHz model and for training code.",
+     "links": {
+      "repo": "https://github.com/sony/silentcipher",
+      "hf": "https://huggingface.co/Sony/SilentCipher"
+     },
+     "community_links": [
+      "https://github.com/sony/silentcipher/issues/3",
+      "https://github.com/sony/silentcipher/issues/4"
+     ]
+    },
+    {
+     "name": "Perth (Resemble)",
+     "org": "Resemble AI",
+     "kind": "neural-model",
+     "params": "small",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "An open audio watermarking tool whose implicit watermarker is embedded in Resemble's Chatterbox TTS output and detectable with the same library.",
+     "good_at": "Free, simple pip package, used in a widely downloaded TTS.",
+     "weak_at": "Requests about the detection code and custom marks show the open surface is thin.",
+     "people_say": "Issues ask whether the detection code would be published and how to add a custom watermark, and a dependency problem thread is the most active.",
+     "links": {
+      "repo": "https://github.com/resemble-ai/Perth"
+     },
+     "community_links": [
+      "https://github.com/resemble-ai/Perth/issues/1",
+      "https://github.com/resemble-ai/Perth/issues/7"
+     ]
+    },
+    {
+     "name": "audiowmark",
+     "org": "Stefan Westerfeld",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2018",
+     "status": "maintained",
+     "does": "A command-line spread-spectrum watermarker with error correction that embeds a 128-bit message into music, using no neural network.",
+     "good_at": "Well tested on large music sets, runs anywhere, robust to common compression, and is the best open non-neural option.",
+     "weak_at": "Audible artefacts or non-detection on some files; build problems on Windows and with libgcrypt.",
+     "people_say": "A user who calls it the best open-source audio watermarking software reports noise even at low strength on one flute-like file; the author says he has never found an unmarkable file and asks for the sample; others report compile errors.",
+     "links": {
+      "repo": "https://github.com/swesterfeld/audiowmark"
+     },
+     "community_links": [
+      "https://github.com/swesterfeld/audiowmark/issues/48",
+      "https://github.com/swesterfeld/audiowmark/issues/45"
+     ]
+    },
+    {
+     "name": "AWARE (Audio Watermarking via Adversarial Resistance to Edits)",
+     "org": "deepmark",
+     "kind": "neural-model",
+     "params": "small",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "A pip-installable watermark with a 20-bit payload designed to resist edits, with a mode that embeds per second of audio and built-in BER and PESQ metrics.",
+     "good_at": "Edit-focused design with an easy API.",
+     "weak_at": "New, few independent tests, needs a C compiler to install some dependencies.",
+     "people_say": "The first PyPI release is being prepared as aware 2.0.0 because the PyPI name is held by an unrelated 2012 package, and pip would otherwise pick that older version over a 0.x release.",
+     "links": {
+      "repo": "https://github.com/deepmark/aware"
+     },
+     "community_links": [
+      "https://github.com/deepmark/aware/pull/9"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "IDEAW",
+     "org": "academic (PecholaL)",
+     "kind": "neural-model",
+     "params": "small",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "Robust neural audio watermarking with invertible dual embedding, adding a locator so the watermark can be found even after cropping or editing.",
+     "good_at": "Handles localisation after edits.",
+     "weak_at": "Research code, no updates since late 2024.",
+     "people_say": "Mostly cited in surveys.",
+     "links": {
+      "repo": "https://github.com/PecholaL/IDEAW"
+     }
+    },
+    {
+     "name": "RAW-Bench and AudioMarkBench",
+     "org": "Sony Research; Duke researchers",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (RAW-Bench); MPL-2.0 (AudioMarkBench)",
+     "released": "2024",
+     "status": "active",
+     "does": "Benchmark suites that attack watermarked audio with compression, noise, resampling and neural codecs to test whether a watermark survives; RAW-Bench has a PyPI package and an erratum for its DAC and MP3 attack numbers.",
+     "good_at": "Lets you test any watermark against a realistic attack list before you rely on it.",
+     "weak_at": "Not a watermark itself; RAW-Bench published an erratum for some attack implementations.",
+     "people_say": "Papers using them conclude that none of the open schemes tested hold up against physical re-recording or neural-codec resynthesis.",
+     "links": {
+      "repo": "https://github.com/SonyResearch/raw_bench",
+      "home": "https://github.com/mileskuo42/AudioMarkBench",
+      "paper": "https://arxiv.org/pdf/2406.06979"
+     },
+     "community_links": [
+      "https://arxiv.org/html/2503.19176v1"
+     ]
+    },
+    {
+     "name": "vocoder watermark detectors (small and large)",
+     "org": "mlr2000 (community)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unknown",
+     "released": "2026-07",
+     "status": "early",
+     "does": "Hub models that detect whether audio was produced by a watermarked vocoder.",
+     "good_at": "Tiny detector checkpoints.",
+     "weak_at": "Almost no documentation or usage.",
+     "people_say": "Not discussed anywhere I found.",
+     "links": {
+      "hf": "https://huggingface.co/mlr2000/vocoder-small-watermark-detector"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "facebookresearch/audioseal releases",
+    "Sony Research (SilentCipher, RAW-Bench)",
+    "deepmark repos",
+    "arXiv watermark robustness and removal papers",
+    "C2PA and content-credential work"
+   ],
+   "gap": "No open audio watermark is shown to survive neural-codec re-synthesis or voice cloning, and removal tools are already public. A detector that is robust, public and has low false positives is missing; open signing standards for audio provenance are not covered here."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Text-to-music and song generation",
+   "family": "Speech & audio",
+   "why": "ACE-Step 1.5, YuE, HeartMuLa, MiDashengLM-Gen and MOSS-SoundEffect are fully fledged open models that run in 16 GB or less and overlap singing synthesis only partially.",
+   "examples": [
+    "ACE-Step 1.5",
+    "YuE / YuE2 (exllamav2 4-bit)",
+    "HeartMuLa-oss-3B",
+    "DiffRhythm",
+    "Stable Audio Open small"
+   ]
+  },
+  {
+   "name": "Neural audio codecs and speech tokenizers",
+   "family": "Speech & audio",
+   "why": "Mimi, MOSS-Audio-Tokenizer, NeuCodec, MioCodec, Qwen3-TTS tokenizer and LiquidCodec are the building blocks of every audio LLM and speech-to-speech model and are tiny.",
+   "examples": [
+    "Mimi (Kyutai)",
+    "NeuCodec",
+    "MOSS-Audio-Tokenizer-Nano",
+    "MioCodec",
+    "SNAC"
+   ]
+  },
+  {
+   "name": "Voice agent frameworks, turn detection and semantic VAD",
+   "family": "Speech & audio",
+   "why": "Pipecat, LiveKit Agents, Hugging Face speech-to-speech and small turn-taking models are how most local voice assistants are actually built.",
+   "examples": [
+    "Pipecat",
+    "LiveKit Agents",
+    "Hugging Face speech-to-speech",
+    "Smart Turn style turn detectors",
+    "Silero VAD"
+   ]
+  },
+  {
+   "name": "Audio event tagging and audio captioning",
+   "family": "Speech & audio",
+   "why": "AST, CED, BEATs, PANNs, YAMNet, CLAP and tiny captioners like SAMSONE are the closest classical and small-neural relatives of audio question answering and are widely used on edge devices.",
+   "examples": [
+    "AST AudioSet",
+    "CED",
+    "BEATs",
+    "PANNs",
+    "YAMNet",
+    "LAION CLAP"
+   ]
+  },
+  {
+   "name": "Singing and music transcription, lyrics alignment",
+   "family": "Speech & audio",
+   "why": "ROSVOT, SOFA, MuScriptor and HeartTranscriptor are needed to build singing voicebanks and are small specialist models in their own right.",
+   "examples": [
+    "ROSVOT",
+    "SOFA",
+    "HeartTranscriptor",
+    "Basic Pitch",
+    "MuScriptor"
+   ]
+  },
+  {
+   "name": "Audio fingerprinting and content identification",
+   "family": "Speech & audio",
+   "why": "Fingerprinting is the classical sibling of watermarking and provenance and has mature open tools (Chromaprint, Dejavu, Panako) that run on a CPU.",
+   "examples": [
+    "Chromaprint / AcoustID",
+    "Dejavu",
+    "Panako",
+    "audfprint"
+   ]
+  },
+  {
+   "name": "Audio provenance signing and content credentials",
+   "family": "Speech & audio",
+   "why": "C2PA-style signed metadata is the non-ML counterpart of watermarking and deepfake detection; open tooling exists (c2patool) but was not researched here.",
+   "examples": [
+    "c2patool",
+    "C2PA content credentials",
+    "Truepic-style signing libraries"
+   ]
+  },
+  {
+   "name": "Source separation and stem splitting",
+   "family": "Speech & audio",
+   "why": "BS-RoFormer, UVR models, python-audio-separator, SAM-Audio, TIGER and Apollo underpin voice conversion, singing and karaoke workflows; they appeared repeatedly in this research as prerequisites.",
+   "examples": [
+    "BS-RoFormer",
+    "Ultimate Vocal Remover",
+    "python-audio-separator",
+    "SAM-Audio",
+    "TIGER"
+   ]
+  },
+  {
+   "name": "Speech enhancement, denoising and restoration",
+   "family": "Speech & audio",
+   "why": "RE-USE, DeepFilterNet, RNNoise, MossFormer2, GTCRN and Voice Isolator are tiny models that clean audio before every other task here; check the catalog already covers them.",
+   "examples": [
+    "RNNoise",
+    "DeepFilterNet2",
+    "GTCRN",
+    "RE-USE",
+    "MossFormer2"
+   ]
+  }
+ ]
+}

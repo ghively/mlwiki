@@ -1,0 +1,173 @@
+# K
+
+169 entries. [All letters](../INDEX.md) · [families](../README.md)
+
+- [k-means and Gaussian mixtures (methods)](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#k-means-and-gaussian-mixtures-methods) — Clustering and dimensionality reduction
+- [K-means and GMM anomaly blocks](../ecosystems-hubs-catalogs/edge-impulse.md#k-means-and-gmm-anomaly-blocks) — Edge Impulse
+- [k3-agentic-skills (EmbeddingGemma skill indexer)](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#k3-agentic-skills-embeddinggemma-skill-indexer) — Tool and skill retrieval for agents
+- [Kaggle ASL Signs 1st-place model (TFLite)](../long-tail-domains/sign-language-recognition-and-translation.md#kaggle-asl-signs-1st-place-model-tflite) — Sign language recognition and translation
+- [Kaggle Datasets (with kagglehub client)](../ecosystems-hubs-catalogs/dataset-discovery-and-open-data-repositories-kaggle-datasets-openml-ze.md#kaggle-datasets-with-kagglehub-client) — Dataset discovery and open-data repositories (Kaggle Datasets, OpenML, Zenodo, Google Dataset Search)
+- [Kaggle Models hub (kaggle.com/models)](../ecosystems-hubs-catalogs/kaggle-models.md#kaggle-models-hub-kagglecommodels) — Kaggle Models
+- [kagglehub](../ecosystems-hubs-catalogs/kaggle-models.md#kagglehub) — Kaggle Models
+- [KAIR toolbox: DnCNN, FFDNet and DRUNet](../long-tail-domains/image-denoise-and-low-light-enhancement.md#kair-toolbox-dncnn-ffdnet-and-drunet) — Image denoise and low-light enhancement
+- [Kaldi](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#kaldi) — Classic speech recognition (Kaldi-era)
+- [Kaldi](../speech-audio/speech-to-text-offline-transcription.md#kaldi) — Speech-to-text (offline transcription)
+- [Kaldi i-vector / x-vector + PLDA recipes](../speech-audio/speaker-verification-voiceprint.md#kaldi-i-vector--x-vector--plda-recipes) — Speaker verification (voiceprint)
+- [kaldi-active-grammar](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#kaldi-active-grammar) — Classic speech recognition (Kaldi-era)
+- [kaldi-gstreamer-server and PyKaldi](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#kaldi-gstreamer-server-and-pykaldi) — Classic speech recognition (Kaldi-era)
+- [Kalibr](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#kalibr) — SLAM (live mapping and localisation)
+- [Kalibr](../classic-cv-audio-signal-search-engines-pre-deep-learning/camera-calibration-and-fiducial-markers-opencv-calib-kalibr-apriltag-a.md#kalibr) — Camera calibration and fiducial markers (OpenCV calib, Kalibr, AprilTag, ArUco)
+- [Kalman filter and recursive Bayesian estimation (method)](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#kalman-filter-and-recursive-bayesian-estimation-method) — Home statistical sensors (Bayesian, filters)
+- [Kalman filter plus Hungarian assignment (SORT family)](../vision/person-re-identification-and-tracking.md#kalman-filter-plus-hungarian-assignment-sort-family) — Person re-identification and tracking
+- [KalmanNet](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#kalmannet) — Kalman filters and state estimation
+- [Kanana-2-3B-instruct (and 1.3B)](../mid-size-single-job-llms/multilingual-small-chat.md#kanana-2-3b-instruct-and-13b) — Multilingual small chat
+- [Kandinsky 5.0 Image Lite](../generation-image-3d-animation/text-to-image-general.md#kandinsky-50-image-lite) — Text-to-image (general)
+- [Kandinsky 5.0 T2V Pro (19B, GGUF Q8)](../generation-video-music-sound/text-to-video.md#kandinsky-50-t2v-pro-19b-gguf-q8) — Text-to-video
+- [Kandinsky 6.0 Lite (distilled 5s)](../generation-video-music-sound/text-to-video.md#kandinsky-60-lite-distilled-5s) — Text-to-video
+- [Kandinsky 6.0 Video Lite](../generation-video-music-sound/text-to-video.md#kandinsky-60-video-lite) — Text-to-video
+- [Kandinsky 6.0 Video Lite](../generation-video-music-sound/image-to-video.md#kandinsky-60-video-lite) — Image-to-video
+- [Kandinsky 6.0 Video Lite](../generation-video-music-sound/joint-video-audio-generation.md#kandinsky-60-video-lite) — Joint video + audio generation
+- [Kandinsky 6.0 VSR 2.0 (distilled 2-step)](../generation-video-music-sound/video-to-video-and-video-upscaling.md#kandinsky-60-vsr-20-distilled-2-step) — Video-to-video and video upscaling
+- [Kandinsky ImageSR 2.0](../vision/image-upscaling-super-resolution.md#kandinsky-imagesr-20) — Image upscaling (super-resolution)
+- [Kandinsky ImageSR 2.0 (and Prune-2.7B)](../generation-image-3d-animation/image-editing-and-inpainting.md#kandinsky-imagesr-20-and-prune-27b) — Image editing and inpainting
+- [Kandinsky S2V 1.0 Lite](../generation-video-music-sound/talking-head-video.md#kandinsky-s2v-10-lite) — Talking-head video
+- [Kandinsky-ImageSR-2.0-Prune-2.7B](../vision/image-upscaling-super-resolution.md#kandinsky-imagesr-20-prune-27b) — Image upscaling (super-resolution)
+- [KaniTTS 2](../speech-audio/text-to-speech.md#kanitts-2) — Text-to-speech
+- [Kansallisarkisto multicentury HTR](../documents-text/handwriting-recognition.md#kansallisarkisto-multicentury-htr) — Handwriting recognition
+- [Karakeep (formerly Hoarder)](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#karakeep-formerly-hoarder) — Bookmark and note auto-tagging
+- [Kassandra](../security-ops/fraud-account-abuse-and-user-behaviour-ueba-scoring-tirreno-and-simila.md#kassandra) — Fraud, account-abuse and user-behaviour (UEBA) scoring (tirreno and similar)
+- [Kata Containers, Lima and Apple Containerization](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#kata-containers-lima-and-apple-containerization) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
+- [KataGo](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#katago) — Game-tree search engines (chess, Go)
+- [KataGo](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#katago) — Reinforcement learning (agents that learn by trial and error)
+- [KataGo](../robotics-games-simulation/game-playing-and-npc-agents.md#katago) — Game-playing and NPC agents
+- [KataGo human SL net](../classic-cv-audio-signal-search-engines-pre-deep-learning/human-like-game-engines.md#katago-human-sl-net) — Human-like game engines
+- [KaTrain](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#katrain) — Game-tree search engines (chess, Go)
+- [Kats](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#kats) — Classic statistical forecasting (ARIMA, ETS, Theta)
+- [Kats](../security-ops/metric-anomaly-detection.md#kats) — Metric anomaly detection
+- [Kats (change-point detectors)](../time-series-tabular-classic-ml/change-point-detection-ruptures-bocpd.md#kats-change-point-detectors) — Change-point detection (ruptures, BOCPD)
+- [Kavach-PII-270M](../documents-text/pii-detection-and-scrubbing.md#kavach-pii-270m) — PII detection and scrubbing
+- [Kawai aesthetic scorer (ConvNeXt V2)](../long-tail-domains/photo-quality-metrics.md#kawai-aesthetic-scorer-convnext-v2) — Photo quality metrics
+- [KBIR keyphrase extraction (ml6team)](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#kbir-keyphrase-extraction-ml6team) — Bookmark and note auto-tagging
+- [KBLab swedish-ocr-correction](../documents-text/ocr-quality-estimation-and-post-correction.md#kblab-swedish-ocr-correction) — OCR quality estimation and post-correction
+- [KD-GAT (CAN intrusion detection)](../long-tail-domains/vehicle-can-bus-and-obd-ii-telemetry-decoding-intrusion-and-anomaly-de.md#kd-gat-can-intrusion-detection) — Vehicle CAN-bus and OBD-II telemetry (decoding, intrusion and anomaly detection)
+- [Keep it Simple (KiS)](../documents-text/text-simplification-and-generation-from-tables.md#keep-it-simple-kis) — Text simplification and generation-from-tables
+- [KenLM](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#kenlm) — Classic speech recognition (Kaldi-era)
+- [KenLM (n-gram language model)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#kenlm-n-gram-language-model) — Multiple-choice and fill-mask (BERT-era tasks)
+- [KenLM perplexity filtering](../documents-text/readability-and-text-quality-scoring-readability-formulas-fineweb-edu-.md#kenlm-perplexity-filtering) — Readability and text-quality scoring (readability formulas, FineWeb-Edu-style quality classifiers)
+- [Kenney Asset Forge](../generation-image-3d-animation/local-prompt-to-game-asset-studios.md#kenney-asset-forge) — Local prompt-to-game-asset studios
+- [Keras](../neural-networks-and-graph-learning/deep-learning-frameworks-pytorch-tensorflow-jax-keras-mlx.md#keras) — Deep learning frameworks (PyTorch, TensorFlow, JAX, Keras, MLX)
+- [keras-ocr](../documents-text/cpu-only-ocr.md#keras-ocr) — CPU-only OCR
+- [KerasCV YOLOV8](../ecosystems-hubs-catalogs/kaggle-models.md#kerascv-yolov8) — Kaggle Models
+- [Kerberos Agent (kerberos.io)](../classic-cv-audio-signal-search-engines-pre-deep-learning/motion-and-background-subtraction-detection.md#kerberos-agent-kerberosio) — Motion and background-subtraction detection
+- [Kern (kern-ai)](../agents-safety/pipelines-and-teams-of-small-specialist-models-orchestrator-and-worker.md#kern-kern-ai) — Pipelines and teams of small specialist models (orchestrator and workers, compound systems)
+- [Kervyn-OCR-130M-Preview](../documents-text/cpu-only-ocr.md#kervyn-ocr-130m-preview) — CPU-only OCR
+- [Kev (0.8B, 4B, 9B)](../agents-safety/decision-pick-one-of-n-encoders.md#kev-08b-4b-9b) — Decision / pick-one-of-N encoders
+- [key-cnn](../speech-audio/music-tagging-key-mood-and-genre-analysis.md#key-cnn) — Music tagging, key, mood and genre analysis
+- [KeyBART](../documents-text/keyword-and-keyphrase-extraction.md#keybart) — Keyword and keyphrase extraction
+- [KeyBERT](../documents-text/keyword-and-keyphrase-extraction.md#keybert) — Keyword and keyphrase extraction
+- [KeyBERT](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#keybert) — Bookmark and note auto-tagging
+- [KeyBERT and keyphrase extractors](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#keybert-and-keyphrase-extractors) — Classic NLP pipelines
+- [Keye-VL-8B](../vision/video-question-answering-small-video-llms.md#keye-vl-8b) — Video question answering (small video LLMs)
+- [KeyPhraseTransformer](../documents-text/keyword-and-keyphrase-extraction.md#keyphrasetransformer) — Keyword and keyphrase extraction
+- [KeyphraseVectorizers and PatternRank](../documents-text/keyword-and-keyphrase-extraction.md#keyphrasevectorizers-and-patternrank) — Keyword and keyphrase extraction
+- [Keypoint-MoSeq](../science-bio-medical/lab-animal-pose-and-behaviour-tracking.md#keypoint-moseq) — Lab animal pose and behaviour tracking
+- [Keyword or BM25 tool selection](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#keyword-or-bm25-tool-selection) — Tool and skill retrieval for agents
+- [Keyword spotting transfer-learning block](../ecosystems-hubs-catalogs/edge-impulse.md#keyword-spotting-transfer-learning-block) — Edge Impulse
+- [kezekshi-l1 (local Wazuh alert triage)](../security-ops/host-intrusion-detection-and-file-integrity-monitoring-wazuh-ossec-fai.md#kezekshi-l1-local-wazuh-alert-triage) — Host intrusion detection and file integrity monitoring (Wazuh, OSSEC, fail2ban, OpenSnitch)
+- [KF-GINS](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#kf-gins) — Kalman filters and state estimation
+- [KFR](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-dsp-filtering-and-spectral-analysis-scipy-signal-wavelets-filt.md#kfr) — Classic DSP filtering and spectral analysis (SciPy signal, wavelets, filter design)
+- [KGW green-list watermark (lm-watermarking)](../documents-text/text-watermarking-for-llm-output-synthid-text-and-open-schemes.md#kgw-green-list-watermark-lm-watermarking) — Text watermarking for LLM output (SynthID-Text and open schemes)
+- [Kilo Code](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#kilo-code) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
+- [Kimera-VIO](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#kimera-vio) — SLAM (live mapping and localisation)
+- [Kimi-Audio-7B-Instruct](../speech-audio/small-audio-llms-and-speech-to-speech.md#kimi-audio-7b-instruct) — Small audio LLMs and speech-to-speech
+- [Kimi-Audio-7B-Instruct (bf16)](../speech-audio/small-audio-llms-and-speech-to-speech.md#kimi-audio-7b-instruct-bf16) — Small audio LLMs and speech-to-speech
+- [Kimi-VL-A3B](../vision/small-vision-language-models-image-chat.md#kimi-vl-a3b) — Small vision-language models (image chat)
+- [Kimi-VL-A3B (Instruct / Thinking)](../vision/video-question-answering-small-video-llms.md#kimi-vl-a3b-instruct--thinking) — Video question answering (small video LLMs)
+- [Kimina-Autoformalizer 7B](../mid-size-single-job-llms/theorem-proving-lean-4.md#kimina-autoformalizer-7b) — Theorem proving (Lean 4)
+- [Kimina-Prover 1.7B and 0.6B (Distill and RL)](../mid-size-single-job-llms/theorem-proving-lean-4.md#kimina-prover-17b-and-06b-distill-and-rl) — Theorem proving (Lean 4)
+- [Kimina-Prover-Distill (0.6B, 1.7B, 8B) and Kimina Lean Server](../mid-size-single-job-llms/formal-verification-of-code-dafny-verus-lean-program-proofs.md#kimina-prover-distill-06b-17b-8b-and-kimina-lean-server) — Formal verification of code (Dafny, Verus, Lean program proofs)
+- [Kimina-Prover-Distill 8B](../mid-size-single-job-llms/theorem-proving-lean-4.md#kimina-prover-distill-8b) — Theorem proving (Lean 4)
+- [Kimina-Prover-Distill-1.7B](../time-series-tabular-classic-ml/automated-theorem-provers-and-classical-proof-assistants-vampire-e-isa.md#kimina-prover-distill-17b) — Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)
+- [Kimodo](../generation-image-3d-animation/text-to-motion-3d-character-animation.md#kimodo) — Text-to-motion (3D character animation)
+- [Kimodo front-ends for Blender, Unity and MMD](../generation-image-3d-animation/text-to-motion-3d-character-animation.md#kimodo-front-ends-for-blender-unity-and-mmd) — Text-to-motion (3D character animation)
+- [kimodo.cpp](../generation-image-3d-animation/text-to-motion-3d-character-animation.md#kimodocpp) — Text-to-motion (3D character animation)
+- [Kingfisher](../security-ops/secret-detection-in-code-and-logs.md#kingfisher) — Secret detection in code and logs
+- [KISS-ICP](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#kiss-icp) — SLAM (live mapping and localisation)
+- [KISS-ICP](../classic-cv-audio-signal-search-engines-pre-deep-learning/point-cloud-processing-and-registration-open3d-pcl-cloudcompare-pdal-k.md#kiss-icp) — Point-cloud processing and registration (Open3D, PCL, CloudCompare, PDAL, KISS-ICP)
+- [KISS-ICP](../retrieval-embeddings/3d-point-cloud-encoders.md#kiss-icp) — 3D point-cloud encoders
+- [KISS-Matcher](../classic-cv-audio-signal-search-engines-pre-deep-learning/point-cloud-processing-and-registration-open3d-pcl-cloudcompare-pdal-k.md#kiss-matcher) — Point-cloud processing and registration (Open3D, PCL, CloudCompare, PDAL, KISS-ICP)
+- [Kisum fall-detection prototype (Wi-Fi CSI + 60 GHz fusion)](../tiny-tinyml-on-device/fall-detection.md#kisum-fall-detection-prototype-wi-fi-csi--60-ghz-fusion) — Fall detection
+- [KitOps / ModelKit](../runtimes-tooling-serving/oci-and-container-model-registries-docker-model-runner-docker-hub-ai-r.md#kitops--modelkit) — OCI and container model registries (Docker Model Runner, Docker Hub ai/, RamaLama)
+- [Kitsune (Kitsune-py, KitNET)](../security-ops/network-intrusion-detection-signatures-and-ml.md#kitsune-kitsune-py-kitnet) — Network intrusion detection (signatures and ML)
+- [Kitten TTS 0.8 (nano 15M, mini 80M)](../tiny-tinyml-on-device/tiny-text-to-speech.md#kitten-tts-08-nano-15m-mini-80m) — Tiny text-to-speech
+- [Kitten TTS 2 (1.7B, cloning)](../speech-audio/voice-cloning-and-expressive-speech.md#kitten-tts-2-17b-cloning) — Voice cloning and expressive speech
+- [Kitten TTS 2 pico / nano / mini](../tiny-tinyml-on-device/tiny-text-to-speech.md#kitten-tts-2-pico--nano--mini) — Tiny text-to-speech
+- [KittenTTS](../speech-audio/text-to-speech.md#kittentts) — Text-to-speech
+- [KittenTTS 2 (1.7B voice-cloning model)](../tiny-tinyml-on-device/tiny-text-to-speech.md#kittentts-2-17b-voice-cloning-model) — Tiny text-to-speech
+- [KIVI](../runtimes-tooling-serving/kv-cache-compression-and-long-context-efficiency-kvpress-snapkv-stream.md#kivi) — KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)
+- [Kiwi (kiwipiepy)](../documents-text/morphological-analysers-and-language-specific-tokenisers.md#kiwi-kiwipiepy) — Morphological analysers and language-specific tokenisers
+- [Klear-Reasoner-8B](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#klear-reasoner-8b) — Competitive-programming reasoners (14B and under, RL-trained)
+- [klipper-print-failure-detection](../long-tail-domains/3d-print-failure-detection.md#klipper-print-failure-detection) — 3D-print failure detection
+- [KLM 1.6-Chat](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#klm-16-chat) — Tiny language models (100-600M)
+- [kmack/malicious-url-detection](../security-ops/phishing-url-detection.md#kmackmalicious-url-detection) — Phishing URL detection
+- [kNN router and RoRF (embedding plus nearest neighbours or random forest)](../agents-safety/model-routers.md#knn-router-and-rorf-embedding-plus-nearest-neighbours-or-random-forest) — Model routers
+- [kNN-VC](../speech-audio/voice-and-singing-conversion.md#knn-vc) — Voice and singing conversion
+- [Knowledgator GLiNER variants (multitask, bi-encoder, X, relex)](../documents-text/named-entity-and-relation-extraction.md#knowledgator-gliner-variants-multitask-bi-encoder-x-relex) — Named-entity and relation extraction
+- [knowledgator GLiNER-PII (large/base/small/edge v1.0)](../documents-text/pii-detection-and-scrubbing.md#knowledgator-gliner-pii-largebasesmalledge-v10) — PII detection and scrubbing
+- [Koala (noise suppression)](../ecosystems-hubs-catalogs/picovoice-proprietary-voice-stack.md#koala-noise-suppression) — Picovoice (proprietary voice stack)
+- [KoalaAI Text-Moderation](../documents-text/toxicity-and-profanity-detection.md#koalaai-text-moderation) — Toxicity and profanity detection
+- [KoalaAI Text-Moderation](../long-tail-domains/kids-safe-text-filtering.md#koalaai-text-moderation) — Kids-safe text filtering
+- [KoboldCpp](../mid-size-single-job-llms/creative-writing-and-roleplay.md#koboldcpp) — Creative writing and roleplay
+- [KoboldCpp](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#koboldcpp) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
+- [KoboldCpp](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#koboldcpp) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
+- [Kociemba two-phase solver (RubikTwoPhase, kociemba, min2phase)](../classic-cv-audio-signal-search-engines-pre-deep-learning/puzzle-solvers.md#kociemba-two-phase-solver-rubiktwophase-kociemba-min2phase) — Puzzle solvers
+- [koelectra-small-v2-distilled-korquad-384](../documents-text/extractive-question-answering-legacy.md#koelectra-small-v2-distilled-korquad-384) — Extractive question answering (legacy)
+- [Koivisto](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#koivisto) — Game-tree search engines (chess, Go)
+- [Kokoro-82M](../ecosystems-hubs-catalogs/hugging-face-hub.md#kokoro-82m) — Hugging Face Hub
+- [Kokoro-82M](../long-tail-domains/ebook-to-audiobook.md#kokoro-82m) — Ebook to audiobook
+- [Kokoro-82M](../speech-audio/text-to-speech.md#kokoro-82m) — Text-to-speech
+- [Kokoro-82M](../tiny-tinyml-on-device/tiny-text-to-speech.md#kokoro-82m) — Tiny text-to-speech
+- [Kokoro-82M ONNX (Transformers.js)](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#kokoro-82m-onnx-transformersjs) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
+- [kokoro-onnx](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#kokoro-onnx) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
+- [Kolors](../generation-image-3d-animation/text-to-image-general.md#kolors) — Text-to-image (general)
+- [KoNLPy](../documents-text/morphological-analysers-and-language-specific-tokenisers.md#konlpy) — Morphological analysers and language-specific tokenisers
+- [KoNLPy](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#konlpy) — Classic NLP pipelines
+- [Koogu](../speech-audio/underwater-and-marine-passive-acoustic-monitoring.md#koogu) — Underwater and marine passive acoustic monitoring
+- [Kornia](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#kornia) — Classic feature detection and image processing (OpenCV)
+- [kornia (feature module)](../vision/feature-matching.md#kornia-feature-module) — Feature matching
+- [Kosmos-2](../vision/visual-grounding-and-pointing-referring-expressions-to-boxes-or-points.md#kosmos-2) — Visual grounding and pointing (referring expressions to boxes or points)
+- [Kosmos-2](../vision/open-vocabulary-detection.md#kosmos-2) — Open-vocabulary detection
+- [Kosmos-2 (captions)](../vision/image-captioning.md#kosmos-2-captions) — Image captioning
+- [Kotoba-Whisper v2.x (Japanese)](../speech-audio/low-resource-and-dialect-speech-recognition.md#kotoba-whisper-v2x-japanese) — Low-resource and dialect speech recognition
+- [KPConv-PyTorch](../retrieval-embeddings/3d-point-cloud-encoders.md#kpconv-pytorch) — 3D point-cloud encoders
+- [Kraken](../documents-text/handwriting-recognition.md#kraken) — Handwriting recognition
+- [Kraken](../documents-text/historical-archival-and-non-latin-script-ocr-htr.md#kraken) — Historical, archival and non-Latin-script OCR/HTR
+- [Kraken](../how-people-use-them-app-level-categories/classic-ocr-engines.md#kraken) — Classic OCR engines
+- [Kraken community models (Yiddish, Avestan, blla base)](../documents-text/historical-archival-and-non-latin-script-ocr-htr.md#kraken-community-models-yiddish-avestan-blla-base) — Historical, archival and non-Latin-script OCR/HTR
+- [Krea 2 (Turbo / Raw)](../generation-image-3d-animation/text-to-image-general.md#krea-2-turbo--raw) — Text-to-image (general)
+- [Krea 2 and Krea 2 Turbo](../ecosystems-hubs-catalogs/civitai.md#krea-2-and-krea-2-turbo) — Civitai
+- [Krea 2 Pixel Art LoRAs (32/64/128)](../generation-image-3d-animation/pixel-art-and-sprites.md#krea-2-pixel-art-loras-3264128) — Pixel art and sprites
+- [Krea 2 PixelArt 16x16 (Angais, single-icon and 2x2 sheet LoRAs)](../generation-image-3d-animation/pixel-art-and-sprites.md#krea-2-pixelart-16x16-angais-single-icon-and-2x2-sheet-loras) — Pixel art and sprites
+- [Kreuzberg (now xberg)](../documents-text/html-to-markdown-conversion.md#kreuzberg-now-xberg) — HTML to Markdown conversion
+- [Krita AI Diffusion](../generation-image-3d-animation/image-editing-and-inpainting.md#krita-ai-diffusion) — Image editing and inpainting
+- [Krita AI Diffusion (Live Painting)](../generation-image-3d-animation/real-time-image-to-image-streamdiffusion-sd-turbo-lcm-live-canvas-and-.md#krita-ai-diffusion-live-painting) — Real-time image-to-image (StreamDiffusion, SD-Turbo, LCM live canvas and webcam)
+- [Krita Colorize Mask and trapped-ball fill](../generation-image-3d-animation/line-art-colourisation-and-paint-bucket-automation.md#krita-colorize-mask-and-trapped-ball-fill) — Line-art colourisation and paint-bucket automation
+- [Kroko ASR (community English/Spanish/French/German/Portuguese models)](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#kroko-asr-community-englishspanishfrenchgermanportuguese-models) — Tiny speech recognition (CPU/phone)
+- [Kromoss (MOSS-Image full fine-tune)](../generation-image-3d-animation/text-to-image-general.md#kromoss-moss-image-full-fine-tune) — Text-to-image (general)
+- [Kronos (mini / small / base)](../mid-size-single-job-llms/finance-llms.md#kronos-mini--small--base) — Finance LLMs
+- [Kronos (mini, small, base)](../time-series-tabular-classic-ml/financial-candlestick-models.md#kronos-mini-small-base) — Financial candlestick models
+- [Kronos tokenizer (base and 2k)](../time-series-tabular-classic-ml/financial-candlestick-models.md#kronos-tokenizer-base-and-2k) — Financial candlestick models
+- [Kumo Tabular (tabular foundation model)](../ecosystems-hubs-catalogs/nvidia-ngc-riva-tao.md#kumo-tabular-tabular-foundation-model) — NVIDIA NGC (Riva, TAO)
+- [Kumo-Forecast (DARR)](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#kumo-forecast-darr) — Time-series foundation models (zero-shot forecasting)
+- [KURE-Reranker (nano / base)](../retrieval-embeddings/language-specific-retrieval-models.md#kure-reranker-nano--base) — Language-specific retrieval models
+- [KURE-Sparse-nano / splade-ko-v1 / PIXIE-Splade (v1.0, v1.5 and Preview, Korean+English)](../retrieval-embeddings/sparse-retrieval-encoders.md#kure-sparse-nano--splade-ko-v1--pixie-splade-v10-v15-and-preview-koreanenglish) — Sparse retrieval encoders
+- [KURE-v1](../retrieval-embeddings/language-specific-retrieval-models.md#kure-v1) — Language-specific retrieval models
+- [KURE-v3](../retrieval-embeddings/language-specific-retrieval-models.md#kure-v3) — Language-specific retrieval models
+- [KVAE-2D 3.0](../generation-image-3d-animation/fast-preview-decoders.md#kvae-2d-30) — Fast preview decoders
+- [KVAE-Audio](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#kvae-audio) — Neural audio codecs and vocoders
+- [kvpress](../runtimes-tooling-serving/kv-cache-compression-and-long-context-efficiency-kvpress-snapkv-stream.md#kvpress) — KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)
+- [kvpress (KV cache compression)](../documents-text/prompt-compression-and-context-pruning.md#kvpress-kv-cache-compression) — Prompt compression and context pruning
+- [KYD (Know Your Device) Zeek package](../security-ops/iot-device-fingerprinting.md#kyd-know-your-device-zeek-package) — IoT device fingerprinting
+- [Kyutai STT 1B (en/fr)](../speech-audio/streaming-speech-to-text.md#kyutai-stt-1b-enfr) — Streaming speech-to-text
+- [Kyutai STT 2.6B (en)](../speech-audio/streaming-speech-to-text.md#kyutai-stt-26b-en) — Streaming speech-to-text
+- [Kyutai Unmute](../speech-audio/voice-agent-frameworks-and-pipeline-orchestration.md#kyutai-unmute) — Voice agent frameworks and pipeline orchestration

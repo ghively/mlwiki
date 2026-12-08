@@ -1,0 +1,156 @@
+# U
+
+152 entries. [All letters](../INDEX.md) · [families](../README.md)
+
+- [U-Net](../neural-networks-and-graph-learning/core-neural-network-architectures-mlp-cnn-lstm-transformer-autoencoder.md#u-net) — Core neural network architectures (MLP, CNN, LSTM, transformer, autoencoder)
+- [U2-Net](../vision/saliency-prediction-and-smart-cropping.md#u2-net) — Saliency prediction and smart cropping
+- [U2-Net and U2-Netp](../vision/background-removal-and-matting.md#u2-net-and-u2-netp) — Background removal and matting
+- [Ubiquity Robotics fiducials](../classic-cv-audio-signal-search-engines-pre-deep-learning/camera-calibration-and-fiducial-markers-opencv-calib-kalibr-apriltag-a.md#ubiquity-robotics-fiducials) — Camera calibration and fiducial markers (OpenCV calib, Kalibr, AprilTag, ArUco)
+- [Ubisoft Generative Base Material (texture stage)](../generation-image-3d-animation/seamless-texture-tiling.md#ubisoft-generative-base-material-texture-stage) — Seamless texture tiling
+- [UCE (Universal Cell Embeddings)](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#uce-universal-cell-embeddings) — Single-cell and transcriptomics foundation models
+- [UDOP](../documents-text/document-question-answering-legacy.md#udop) — Document question answering (legacy)
+- [UDPipe](../documents-text/morphological-analysers-and-language-specific-tokenisers.md#udpipe) — Morphological analysers and language-specific tokenisers
+- [UDPipe](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#udpipe) — Classic NLP pipelines
+- [udsoncan](../long-tail-domains/vehicle-can-bus-and-obd-ii-telemetry-decoding-intrusion-and-anomaly-de.md#udsoncan) — Vehicle CAN-bus and OBD-II telemetry (decoding, intrusion and anomaly detection)
+- [UForm-Gen2 (DPO and Qwen-0.5B)](../vision/visual-question-answering-classic.md#uform-gen2-dpo-and-qwen-05b) — Visual question answering (classic)
+- [UForm3 (multilingual base, English small/large)](../vision/zero-shot-image-classification-and-image-search-clip.md#uform3-multilingual-base-english-smalllarge) — Zero-shot image classification and image search (CLIP)
+- [UGround-V1 (2B / 7B)](../vision/screen-and-gui-parsing.md#uground-v1-2b--7b) — Screen and GUI parsing
+- [UGround-V1 (2B, 7B)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#uground-v1-2b-7b) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [UI-TARS Desktop](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#ui-tars-desktop) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [UI-TARS-1.5 (7B) and UI-TARS 2B-SFT](../vision/screen-and-gui-parsing.md#ui-tars-15-7b-and-ui-tars-2b-sft) — Screen and GUI parsing
+- [UI-TARS-1.5-7B](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#ui-tars-15-7b) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [UI-TARS-2B-SFT and UI-TARS-7B-DPO (first generation)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#ui-tars-2b-sft-and-ui-tars-7b-dpo-first-generation) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [UI-Venus 1.5 (2B / 8B) and UI-Venus-2 (9B)](../vision/screen-and-gui-parsing.md#ui-venus-15-2b--8b-and-ui-venus-2-9b) — Screen and GUI parsing
+- [UI-Venus 1.5 (2B, 8B) and UI-Venus-Ground/Navi 7B](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#ui-venus-15-2b-8b-and-ui-venus-groundnavi-7b) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [UI-Venus-1.5-30B-A3B (Q4_K_M)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#ui-venus-15-30b-a3b-q4_k_m) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [UI-Venus-2-9B](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#ui-venus-2-9b) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [UIED (UI Element Detection)](../vision/screen-and-gui-parsing.md#uied-ui-element-detection) — Screen and GUI parsing
+- [uLipSync](../generation-video-music-sound/lip-sync.md#ulipsync) — Lip-sync
+- [uLipSync](../speech-audio/phoneme-to-viseme-lip-sync-for-animation-rigs.md#ulipsync) — Phoneme-to-viseme lip-sync for animation rigs
+- [Ultimate Vocal Remover (UVR)](../speech-audio/music-stem-separation.md#ultimate-vocal-remover-uvr) — Music stem separation
+- [Ultimate Vocal Remover and Demucs](../generation-video-music-sound/cover-remix-and-repaint-of-existing-songs.md#ultimate-vocal-remover-and-demucs) — Cover, remix and repaint of existing songs
+- [ULTRA](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#ultra) — Graph ML and graph foundation models
+- [ULTRA (foundation model for KG reasoning)](../retrieval-embeddings/knowledge-graph-embeddings-and-link-prediction.md#ultra-foundation-model-for-kg-reasoning) — Knowledge-graph embeddings and link prediction
+- [ULTRA (Unbiased Learning to Rank Algorithms toolbox)](../retrieval-embeddings/learning-to-rank-and-personalised-reranking.md#ultra-unbiased-learning-to-rank-algorithms-toolbox) — Learning-to-rank and personalised reranking
+- [Ultra-Fast-Lane-Detection (v1 and v2)](../robotics-games-simulation/lane-and-road-scene-perception-lane-detection-traffic-sign-recognition.md#ultra-fast-lane-detection-v1-and-v2) — Lane and road-scene perception (lane detection, traffic sign recognition)
+- [Ultra-FineWeb classifier](../documents-text/readability-and-text-quality-scoring-readability-formulas-fineweb-edu-.md#ultra-fineweb-classifier) — Readability and text-quality scoring (readability formulas, FineWeb-Edu-style quality classifiers)
+- [Ultra-Light-Fast-Generic-Face-Detector (UltraFace)](../vision/face-recognition-and-clustering.md#ultra-light-fast-generic-face-detector-ultraface) — Face recognition and clustering
+- [Ultra-Light-Fast-Generic-Face-Detector-1MB](../tiny-tinyml-on-device/face-detection-on-microcontrollers.md#ultra-light-fast-generic-face-detector-1mb) — Face detection on microcontrollers
+- [ultrabert-380M-go-emotions](../documents-text/sentiment-and-emotion-classification.md#ultrabert-380m-go-emotions) — Sentiment and emotion classification
+- [Ultralytics auto_annotate](../vision/auto-labelling-and-teacher-student-distillation-pipelines-sam-3-ground.md#ultralytics-auto_annotate) — Auto-labelling and teacher-student distillation pipelines (SAM 3, Grounding DINO, autodistill to a tiny closed-set model)
+- [Ultralytics built-in trackers (BoT-SORT / ByteTrack)](../vision/person-re-identification-and-tracking.md#ultralytics-built-in-trackers-bot-sort--bytetrack) — Person re-identification and tracking
+- [Ultralytics built-in trackers (BoT-SORT, ByteTrack)](../vision/multi-object-tracking-detector-agnostic-sort-family-bytetrack-boxmot-n.md#ultralytics-built-in-trackers-bot-sort-bytetrack) — Multi-object tracking, detector-agnostic (SORT family, ByteTrack, BoxMOT, Norfair, Roboflow trackers)
+- [Ultralytics YOLO (thermal fine-tuning)](../vision/thermal-and-infrared-image-analysis.md#ultralytics-yolo-thermal-fine-tuning) — Thermal and infrared image analysis
+- [Ultralytics YOLO (YOLO26, YOLO11, YOLOv8)](../long-tail-domains/retail-product-recognition-and-shelf-analytics.md#ultralytics-yolo-yolo26-yolo11-yolov8) — Retail product recognition and shelf analytics
+- [Ultralytics YOLO classification (crop verifier)](../vision/visual-yes-no-verification-and-decision-models-cropped-detection-check.md#ultralytics-yolo-classification-crop-verifier) — Visual yes/no verification and decision models (cropped-detection checks, false-alarm filtering, typed answers over image state)
+- [Ultralytics YOLO pose](../science-bio-medical/lab-animal-pose-and-behaviour-tracking.md#ultralytics-yolo-pose) — Lab animal pose and behaviour tracking
+- [Ultralytics YOLO pose (YOLO11 / YOLO26-pose)](../vision/keypoint-and-pose-estimation.md#ultralytics-yolo-pose-yolo11--yolo26-pose) — Keypoint and pose estimation
+- [Ultralytics YOLO pose (YOLO11 and YOLO26) with AIGym rep counting](../long-tail-domains/exercise-pose-and-rep-counting.md#ultralytics-yolo-pose-yolo11-and-yolo26-with-aigym-rep-counting) — Exercise pose and rep counting
+- [Ultralytics YOLO segmentation (YOLO11 / YOLO26 -seg)](../vision/semantic-and-panoptic-segmentation.md#ultralytics-yolo-segmentation-yolo11--yolo26--seg) — Semantic and panoptic segmentation
+- [Ultralytics YOLO-OBB](../vision/small-object-tiled-and-oriented-box-detection-aerial-drone-sahi-tiling.md#ultralytics-yolo-obb) — Small-object, tiled and oriented-box detection (aerial, drone, SAHI tiling, rotated DETRs)
+- [Ultralytics YOLO-seg (YOLOv8 / YOLO11 / YOLO26)](../vision/instance-segmentation-closed-set-real-time-yolo-seg-rtmdet-ins-mask-r-.md#ultralytics-yolo-seg-yolov8--yolo11--yolo26) — Instance segmentation (closed-set, real-time: YOLO-seg, RTMDet-Ins, Mask R-CNN class)
+- [Ultralytics YOLO11 / YOLOv8 nano](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#ultralytics-yolo11--yolov8-nano) — Tiny object detection (CPU/NPU)
+- [Ultralytics YOLO26 (n/s)](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#ultralytics-yolo26-ns) — Tiny object detection (CPU/NPU)
+- [Ultralytics YOLO26, YOLO11, YOLOv8 (and YOLOv5)](../vision/object-detection.md#ultralytics-yolo26-yolo11-yolov8-and-yolov5) — Object detection
+- [UltraTex (FLUX.2 klein 9B LoRAs)](../generation-image-3d-animation/scene-texturing-projection.md#ultratex-flux2-klein-9b-loras) — Scene texturing / projection
+- [Ultravox v0.5 (Llama-3.2-1B)](../speech-audio/small-audio-llms-and-speech-to-speech.md#ultravox-v05-llama-32-1b) — Small audio LLMs and speech-to-speech
+- [UMA (Universal Model for Atoms)](../science-bio-medical/machine-learned-interatomic-potentials-and-md-engines.md#uma-universal-model-for-atoms) — Machine-learned interatomic potentials and MD engines
+- [UMA (Universal Model for Atoms) and fairchem](../science-bio-medical/molecular-property-prediction.md#uma-universal-model-for-atoms-and-fairchem) — Molecular property prediction
+- [UMAP](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#umap) — Clustering and dimensionality reduction
+- [UMI (Universal Manipulation Interface)](../robotics-games-simulation/imitation-learning-visuomotor-policies-act-diffusion-policy-lerobot.md#umi-universal-manipulation-interface) — Imitation-learning visuomotor policies (ACT, Diffusion Policy, LeRobot)
+- [Umi-OCR](../documents-text/cpu-only-ocr.md#umi-ocr) — CPU-only OCR
+- [Umless-Lite-0.8B (and Umless app)](../how-people-use-them-app-level-categories/dictation-transcript-clean-up-and-rewrite-models.md#umless-lite-08b-and-umless-app) — Dictation transcript clean-up and rewrite models
+- [UMR (Unified Motion Retargeting)](../generation-image-3d-animation/motion-retargeting-and-skeleton-mapping.md#umr-unified-motion-retargeting) — Motion retargeting and skeleton mapping
+- [Uncertainty Toolbox](../time-series-tabular-classic-ml/conformal-prediction-and-calibrated-uncertainty-mapie-crepes.md#uncertainty-toolbox) — Conformal prediction and calibrated uncertainty (MAPIE, crepes)
+- [understand.ai anonymizer](../vision/visual-anonymisation-and-redaction.md#understandai-anonymizer) — Visual anonymisation and redaction
+- [unfake.js / unfake.py](../generation-image-3d-animation/pixel-art-and-sprites.md#unfakejs--unfakepy) — Pixel art and sprites
+- [unfake.js / unfake.py](../generation-image-3d-animation/pixel-art-clean-up-and-downscaling.md#unfakejs--unfakepy) — Pixel-art clean-up and downscaling
+- [UNI and UNI2-h](../science-bio-medical/pathology-and-histology-foundation-models.md#uni-and-uni2-h) — Pathology and histology foundation models
+- [Uni-Dock](../science-bio-medical/molecular-docking-and-virtual-screening.md#uni-dock) — Molecular docking and virtual screening
+- [Uni-Mol](../science-bio-medical/cheminformatics-toolkits.md#uni-mol) — Cheminformatics toolkits
+- [Uni-Mol and Uni-Mol2](../science-bio-medical/molecular-property-prediction.md#uni-mol-and-uni-mol2) — Molecular property prediction
+- [Uni-Sign](../long-tail-domains/sign-language-recognition-and-translation.md#uni-sign) — Sign language recognition and translation
+- [Uni3D](../retrieval-embeddings/3d-point-cloud-encoders.md#uni3d) — 3D point-cloud encoders
+- [UniAnimate-DiT](../generation-video-music-sound/character-and-pose-driven-animation.md#unianimate-dit) — Character and pose-driven animation
+- [UniChart](../documents-text/chart-and-figure-to-data-table.md#unichart) — Chart and figure to data table
+- [uniCOIL and doc2query-T5 (Anserini/Pyserini lineage)](../retrieval-embeddings/sparse-retrieval-encoders.md#unicoil-and-doc2query-t5-anserinipyserini-lineage) — Sparse retrieval encoders
+- [Unidecode](../documents-text/transliteration-romanisation-and-diacritic-restoration.md#unidecode) — Transliteration, romanisation and diacritic restoration
+- [UniDepth V2](../vision/metric-depth-estimation.md#unidepth-v2) — Metric depth estimation
+- [UniDepth V2 intrinsics head](../vision/single-image-camera-calibration.md#unidepth-v2-intrinsics-head) — Single-image camera calibration
+- [UniEval](../documents-text/text-generation-evaluation-metrics-rouge-bertscore-sari-easse-textstat.md#unieval) — Text-generation evaluation metrics (ROUGE, BERTScore, SARI, EASSE, textstat)
+- [UniFace](../long-tail-domains/gaze-tracking.md#uniface) — Gaze tracking
+- [UniFace](../vision/facial-landmarks-blendshapes-expression-and-blink-detection.md#uniface) — Facial landmarks, blendshapes, expression and blink detection
+- [UniFace](../security-ops/face-liveness-anti-spoofing.md#uniface) — Face liveness / anti-spoofing
+- [Unified Planning](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#unified-planning) — Pathfinding and classic game AI
+- [Unified Planning (AIPlan4EU)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classical-ai-planning-pddl-planners-fast-downward.md#unified-planning-aiplan4eu) — Classical AI planning (PDDL planners: Fast Downward)
+- [UnifiedQA (T5)](../documents-text/extractive-question-answering-legacy.md#unifiedqa-t5) — Extractive question answering (legacy)
+- [UnifiedReward (2.0, Edit, Think, Flex)](../generation-image-3d-animation/generated-image-preference-and-reward-scorers-pickscore-imagereward-hp.md#unifiedreward-20-edit-think-flex) — Generated-image preference and reward scorers (PickScore, ImageReward, HPS)
+- [UnifoLM-ER-1 (4B)](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#unifolm-er-1-4b) — Embodied reasoning, drone and driving scene VLMs (RoboBrain, RynnBrain, UAV VLMs)
+- [UnifoLM-VLA-Base and UnifoLM-WMA-0](../robotics-games-simulation/robot-vision-language-action-policies.md#unifolm-vla-base-and-unifolm-wma-0) — Robot vision-language-action policies
+- [UniGaze](../long-tail-domains/gaze-tracking.md#unigaze) — Gaze tracking
+- [Unigram-Watermark](../documents-text/text-watermarking-for-llm-output-synthid-text-and-open-schemes.md#unigram-watermark) — Text watermarking for LLM output (SynthID-Text and open schemes)
+- [UniK3D](../vision/panoramic-360-depth-and-geometry.md#unik3d) — Panoramic (360) depth and geometry
+- [UniK3D](../vision/metric-depth-estimation.md#unik3d) — Metric depth estimation
+- [UniMatch (flow + stereo + depth)](../vision/stereo-matching-and-disparity.md#unimatch-flow--stereo--depth) — Stereo matching and disparity
+- [UniMed-CLIP](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#unimed-clip) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
+- [UniMERNet (tiny, small, base)](../documents-text/math-formula-ocr.md#unimernet-tiny-small-base) — Math formula OCR
+- [UniPortrait](../generation-image-3d-animation/identity-preserving-portraits.md#uniportrait) — Identity-preserving portraits
+- [Unique3D (multi-view diffuser)](../vision/image-to-3d-single-object.md#unique3d-multi-view-diffuser) — Image-to-3D (single object)
+- [UniRig](../generation-image-3d-animation/automatic-rigging.md#unirig) — Automatic rigging
+- [UniSal](../vision/saliency-prediction-and-smart-cropping.md#unisal) — Saliency prediction and smart cropping
+- [UniTable](../documents-text/layout-and-table-structure-detection.md#unitable) — Layout and table structure detection
+- [unitary multilingual-toxic-xlm-roberta](../long-tail-domains/kids-safe-text-filtering.md#unitary-multilingual-toxic-xlm-roberta) — Kids-safe text filtering
+- [unitary multilingual-toxic-xlm-roberta and citizenlab multilingual DistilBERT](../documents-text/toxicity-and-profanity-detection.md#unitary-multilingual-toxic-xlm-roberta-and-citizenlab-multilingual-distilbert) — Toxicity and profanity detection
+- [unitary/toxic-bert](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#unitarytoxic-bert) — Tiny jailbreak / guard classifiers
+- [Unitree RL Gym, unitree_rl_lab and unitree_rl_mjlab](../robotics-games-simulation/robot-locomotion-and-whole-body-control-policies-rl-trained-onnx-polic.md#unitree-rl-gym-unitree_rl_lab-and-unitree_rl_mjlab) — Robot locomotion and whole-body control policies (RL-trained ONNX policies, GEAR-SONIC)
+- [unitree-g1-29dof-velocity-mjlab (shared ONNX policy)](../robotics-games-simulation/robot-locomotion-and-whole-body-control-policies-rl-trained-onnx-polic.md#unitree-g1-29dof-velocity-mjlab-shared-onnx-policy) — Robot locomotion and whole-body control policies (RL-trained ONNX policies, GEAR-SONIC)
+- [Unity Inference Engine (formerly Sentis)](../robotics-games-simulation/game-engine-llm-plugins-nobodywho-llmunity-godot-llm.md#unity-inference-engine-formerly-sentis) — Game-engine LLM plugins (NobodyWho, LLMUnity, godot-llm)
+- [Unity ML-Agents](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#unity-ml-agents) — Reinforcement learning (agents that learn by trial and error)
+- [Unity ML-Agents](../robotics-games-simulation/game-playing-and-npc-agents.md#unity-ml-agents) — Game-playing and NPC agents
+- [Universal LPC Spritesheet Character Generator](../generation-image-3d-animation/local-prompt-to-game-asset-studios.md#universal-lpc-spritesheet-character-generator) — Local prompt-to-game-asset studios
+- [Universal Sentence Encoder](../ecosystems-hubs-catalogs/kaggle-models.md#universal-sentence-encoder) — Kaggle Models
+- [Universal Sentence Encoder / TF-IDF + LSA (classic baselines)](../retrieval-embeddings/text-embeddings.md#universal-sentence-encoder--tf-idf--lsa-classic-baselines) — Text embeddings
+- [UniversalFakeDetect (UnivFD)](../security-ops/image-and-video-deepfake-detection.md#universalfakedetect-univfd) — Image and video deepfake detection
+- [UniversalNER (UniNER-7B)](../documents-text/named-entity-and-relation-extraction.md#universalner-uniner-7b) — Named-entity and relation extraction
+- [UniVTG](../vision/video-moment-retrieval-and-highlight-detection.md#univtg) — Video moment retrieval and highlight detection
+- [UniXcoder](../retrieval-embeddings/code-embeddings-and-code-search.md#unixcoder) — Code embeddings and code search
+- [Unlimited-OCR](../documents-text/document-ocr-and-parsing-small-vlms.md#unlimited-ocr) — Document OCR and parsing (small VLMs)
+- [Unlimited-OCR / Unlimited-OCR-2](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#unlimited-ocr--unlimited-ocr-2) — Document-management AI (paperless pipelines)
+- [Unlimited-OCR-2](../documents-text/document-ocr-and-parsing-small-vlms.md#unlimited-ocr-2) — Document OCR and parsing (small VLMs)
+- [Unlimited-SVG](../generation-image-3d-animation/image-to-vector-svg.md#unlimited-svg) — Image to vector (SVG)
+- [UNO](../generation-image-3d-animation/identity-preserving-portraits.md#uno) — Identity-preserving portraits
+- [UNO](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#uno) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
+- [Unsloth](../tiny-tinyml-on-device/task-distilled-specialist-small-lms-teacher-to-student-single-task-270.md#unsloth) — Task-distilled specialist small LMs (teacher-to-student single-task 270M-4B models)
+- [Unsloth (on-device-class LoRA training)](../tiny-tinyml-on-device/federated-and-on-device-training-flower-on-device-fine-tuning.md#unsloth-on-device-class-lora-training) — Federated and on-device training (Flower, on-device fine-tuning)
+- [Unsloth (Studio and GGUF publisher)](../ecosystems-hubs-catalogs/hugging-face-hub.md#unsloth-studio-and-gguf-publisher) — Hugging Face Hub
+- [Unsloth Dynamic GGUFs](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#unsloth-dynamic-ggufs) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
+- [Unsloth Studio (Unsloth Desktop)](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#unsloth-studio-unsloth-desktop) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
+- [Unstructured (chunk_by_title)](../documents-text/semantic-chunking-for-search.md#unstructured-chunk_by_title) — Semantic chunking for search
+- [Unstructured (open source)](../documents-text/layout-and-table-structure-detection.md#unstructured-open-source) — Layout and table structure detection
+- [Upscayl](../vision/photo-and-footage-restoration-and-colourisation.md#upscayl) — Photo and footage restoration and colourisation
+- [Upscayl](../vision/image-upscaling-super-resolution.md#upscayl) — Image upscaling (super-resolution)
+- [Upscayl](../tiny-tinyml-on-device/tiny-super-resolution.md#upscayl) — Tiny super-resolution
+- [Urik](../documents-text/swipe-keyboard-decoding.md#urik) — Swipe-keyboard decoding
+- [urlbert-tiny-v4 malicious-URL classifier](../security-ops/phishing-url-detection.md#urlbert-tiny-v4-malicious-url-classifier) — Phishing URL detection
+- [urlbert-tiny-v4 phishing classifier](../security-ops/phishing-url-detection.md#urlbert-tiny-v4-phishing-classifier) — Phishing URL detection
+- [urlbert-tiny-v4-phishing-classifier](../documents-text/phishing-and-spam-email-classification.md#urlbert-tiny-v4-phishing-classifier) — Phishing and spam email classification
+- [urlbert-tiny-v6 (encoder with 10 classification heads)](../security-ops/phishing-url-detection.md#urlbert-tiny-v6-encoder-with-10-classification-heads) — Phishing URL detection
+- [URLNet](../security-ops/phishing-url-detection.md#urlnet) — Phishing URL detection
+- [URLTran](../security-ops/phishing-url-detection.md#urltran) — Phishing URL detection
+- [uroman](../documents-text/transliteration-romanisation-and-diacritic-restoration.md#uroman) — Transliteration, romanisation and diacritic restoration
+- [US EPA PurpleAir correction equations](../geospatial-earth-observation/air-quality-wildfire-and-ocean-wave-forecasting.md#us-epa-purpleair-correction-equations) — Air quality, wildfire and ocean-wave forecasting
+- [usaddress](../documents-text/address-parsing-and-toponym-normalisation.md#usaddress) — Address parsing and toponym normalisation
+- [usaddress](../geospatial-earth-observation/geocoding-and-routing-non-ml-infrastructure.md#usaddress) — Geocoding and routing (non-ML infrastructure)
+- [USearch](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#usearch) — Vector indexes and local vector databases
+- [USER-bge-m3 and BERTA / rubert-mini-frida](../retrieval-embeddings/language-specific-retrieval-models.md#user-bge-m3-and-berta--rubert-mini-frida) — Language-specific retrieval models
+- [USER2 (small / base)](../retrieval-embeddings/language-specific-retrieval-models.md#user2-small--base) — Language-specific retrieval models
+- [USO](../generation-image-3d-animation/identity-preserving-portraits.md#uso) — Identity-preserving portraits
+- [USO](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#uso) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
+- [USV_AutoDetection (XBAT template matching)](../speech-audio/laboratory-ultrasonic-vocalisation-analysis.md#usv_autodetection-xbat-template-matching) — Laboratory ultrasonic vocalisation analysis
+- [USVSEG and USVSEG for Python](../speech-audio/laboratory-ultrasonic-vocalisation-analysis.md#usvseg-and-usvseg-for-python) — Laboratory ultrasonic vocalisation analysis
+- [uTensor](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#utensor) — Microcontroller model compilers and quantisers
+- [UTMOS (UTMOS22 strong learner, SpeechMOS)](../speech-audio/audio-quality-aesthetics-scoring.md#utmos-utmos22-strong-learner-speechmos) — Audio quality / aesthetics scoring
+- [UTMOSv2](../speech-audio/audio-quality-aesthetics-scoring.md#utmosv2) — Audio quality / aesthetics scoring
+- [Utonia](../retrieval-embeddings/3d-point-cloud-encoders.md#utonia) — 3D point-cloud encoders
+- [utter-dictation-cleanup (Qwen3-1.7B)](../how-people-use-them-app-level-categories/dictation-transcript-clean-up-and-rewrite-models.md#utter-dictation-cleanup-qwen3-17b) — Dictation transcript clean-up and rewrite models
+- [UVDoc](../documents-text/document-image-pre-processing-orientation-deskew-dewarp-binarisation.md#uvdoc) — Document image pre-processing (orientation, deskew, dewarp, binarisation)

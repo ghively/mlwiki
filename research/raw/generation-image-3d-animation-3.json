@@ -1,0 +1,3204 @@
+{
+ "chunk": "generation-image-3d-animation-3",
+ "family": "Generation: image, 3D & animation",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Text-to-motion (3D character animation)",
+   "does": "Turns a short text prompt (and sometimes pose, path or keyframe constraints) into a skeletal 3D motion clip that can be retargeted onto a character.",
+   "uses": [
+    "Game and film previs animation",
+    "Filling in motion between keyframes",
+    "Humanoid robot motion data",
+    "VTuber and avatar gestures",
+    "Blender, Unity and Unreal rigs"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "2026 changed this field: NVIDIA released Kimodo (Mar 2026), ARDY (Jul 2026) and MotionBricks, all trained on hundreds of hours of studio mocap, while Tencent released HY-Motion 1.0 (Dec 2025). The older academic line (MDM, T2M-GPT, MoMask, MotionLCM) is small and runs on almost anything, but it is trained on the HumanML3D/AMASS data and tops out at 22-joint skeletons with licence strings attached to the data. The new models are far better but heavy mostly because of the text encoder: Kimodo and ARDY use an 8B Llama-based LLM2Vec encoder (about 14-17 GB), and people have been quantizing or offloading it to get under 16 GB. Community C++/GGML ports (kimodo.cpp, motion-bricks.cpp) and Blender/ComfyUI/Unity front-ends appeared within weeks. Open problems are foot sliding, non-humanoid rigs, multi-person scenes, and clean retargeting to Mixamo-style skeletons. Several of the largest open models (HY-Motion 1.0 at 1B, MotionStreamer at about 20 GB measured) do not fit 16 GB in their stock form.",
+   "entries": [
+    {
+     "name": "Kimodo",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Code Apache-2.0; weights NVIDIA Open Model License (SOMA, Unitree G1) or NVIDIA R&D Model License (SMPL-X); text encoder is a gated Llama-3-based LLM2Vec",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Kinematic diffusion model that makes 3D human and humanoid-robot motion from text with kinematic constraints (keyframes, root paths, sparse joints). Trained on about 700 hours of optical mocap (or a public 288-hour subset); nine checkpoints across SOMA, Unitree G1 and SMPL-X skeletons, v1.2 shipped Oct 2026.",
+     "good_at": "Natural, controllable studio-quality motion; keyframe and path constraints; exports NPZ, MuJoCo CSV for the G1 robot and AMASS NPZ for SMPL-X; a lot of community tooling already (Blender, Unity, ComfyUI).",
+     "weak_at": "README says about 17 GB VRAM on GPU because of the text encoder; moving the encoder to CPU brings VRAM under 3 GB but then the 8B encoder needs a lot of system RAM (my inference, not stated). Encoder cannot simply be swapped for another LLM. Gated Llama weights need a Hugging Face token; Blackwell GPUs needed fixes.",
+     "people_say": "A maintainer explained that the Llama-3-8B is wrapped by LLM2Vec so you cannot just swap in Qwen without retraining that module. A user got it working on an AMD Radeon 9070 XT using AMD's PyTorch on Windows with Python 3.12. An RTX 5090 user reported it failing on the 50-series.",
+     "links": {
+      "repo": "https://github.com/nv-tlabs/kimodo",
+      "home": "https://kimodo.net/"
+     },
+     "community_links": [
+      "https://github.com/nv-tlabs/kimodo/issues/39",
+      "https://github.com/nv-tlabs/kimodo/issues/30",
+      "https://github.com/nv-tlabs/kimodo/issues/53"
+     ]
+    },
+    {
+     "name": "kimodo.cpp",
+     "org": "LocalAI team (community port of NVIDIA Kimodo)",
+     "kind": "library",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 code; model weights gated (Hugging Face licences for SMPL-X checkpoint and the Llama base must be accepted)",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Native C++/GGML port of Kimodo that runs on CPU or Vulkan with a C API, with the text encoder run in 8-layer chunks to cut memory.",
+     "good_at": "Removes the PyTorch/CUDA stack; runs off NVIDIA hardware; embeddable in game engines and Go via the C API.",
+     "weak_at": "Early: no quantized models yet, only SMPL-X skeleton, no constraints yet, no FBX/GLB export, no Blender integration; build needs Nix and CMake.",
+     "people_say": "A 3D-tools review called it a building block rather than a DCC tool and praised a README that is direct about gaps. Open issues ask for Linux/Windows installers, a CUDA backend and AMD/Mac support.",
+     "links": {
+      "repo": "https://github.com/localai-org/kimodo.cpp",
+      "home": "https://3dxdev.com/assets/kimodo-cpp-text-to-motion-animation-running-locally-in-c/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ARDY",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Code Apache-2.0; weights NVIDIA Open Model Agreement; gated Llama-3-based text encoder",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Autoregressive diffusion model for interactive motion: streaming text prompts, root paths and keyframes with a browser demo and optional TensorRT. Core and G1 checkpoints came Jul 2026, SOMA in Oct 2026.",
+     "good_at": "Interactive, responsive generation and block-to-block transitions; works inside the toyxyz Blender add-on.",
+     "weak_at": "Default bf16 text encoder is about 14 GB; weights are gated; constraint sampling from motion files only works for the G1 skeleton; Windows demo needed an npm fix.",
+     "people_say": "A field report quantized the text encoder: INT8 cut steady memory from about 15 to about 8.5 GiB on an A100 with the motion model unchanged, INT4 shifted motions in action-dependent ways, and INT8 on the denoiser failed long-horizon checks. Verdict: INT8 text encoder is the usable path.",
+     "links": {
+      "repo": "https://github.com/nv-tlabs/ardy"
+     },
+     "community_links": [
+      "https://github.com/nv-tlabs/ardy/issues/9"
+     ]
+    },
+    {
+     "name": "MotionBricks",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Code Apache-2.0; models NVIDIA Open Model Agreement; sample motions evaluation-only licence",
+     "released": "2026",
+     "status": "active",
+     "does": "Modular latent generative model that fills transitions between recent poses and up to four target poses at about 30 fps, for real-time character and robot control (SOMA human, Unitree G1).",
+     "good_at": "Real-time locomotion chaining and object-interaction poses (vaulting, sitting) without retraining.",
+     "weak_at": "TensorRT runtime needs an NVIDIA GPU and a few minutes to build a plan on first launch; no VRAM figure published; not accepting outside contributions.",
+     "people_say": "Mostly discussed through its ports and tools; the toyxyz Blender add-on wraps it. I did not find independent hands-on reports in this pass.",
+     "links": {
+      "repo": "https://github.com/NVlabs/motionbricks"
+     },
+     "community_links": []
+    },
+    {
+     "name": "motion-bricks.cpp",
+     "org": "LocalAI team (community port of MotionBricks)",
+     "kind": "library",
+     "params": "183M (G1 inference path)",
+     "footprint_gb": 0.73,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 code; NVIDIA Open Model License weights",
+     "released": "2026",
+     "status": "active",
+     "does": "GGML/C++ port of MotionBricks for G1 robot and SOMA characters with an interactive demo, C API and Go bindings. Published G1 F32 GGUF plus style bundles are about 0.73 GB.",
+     "good_at": "Tiny and fast on a plain CPU (project reports around a millisecond per encoder-decoder pair on one Ryzen 9 core); CPU/Vulkan parity checked.",
+     "weak_at": "Initial version; Kimodo-to-style conversion and some pose-encoder wiring are still integration work; token choices can differ between CPU and CUDA arithmetic.",
+     "people_say": "A user asked whether the port needed updating after NVIDIA released its own MotionBricks repository with a pretrained SOMA model.",
+     "links": {
+      "repo": "https://github.com/localai-org/motion-bricks.cpp"
+     },
+     "community_links": [
+      "https://github.com/localai-org/motion-bricks.cpp/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "HY-Motion 1.0-Lite",
+     "org": "Tencent Hunyuan",
+     "kind": "neural-model",
+     "params": "0.46B (full model 1.0B)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Tencent HY-Motion Community License (not available in EU, UK and South Korea)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Flow-matching diffusion transformer for text-to-skeleton animation, trained with large-scale pretraining plus reinforcement learning from feedback. Official guidance is 24 GB (Lite) to 26 GB (full).",
+     "good_at": "Broad vocabulary of humanoid actions from plain English; the community ComfyUI node adds GLB/FBX export, Mixamo retargeting and a Three.js viewer.",
+     "weak_at": "Official footprint is over 16 GB; the 8 GB figure is a community claim (about 4 GB for the Lite model plus a 3-4 GB quantized Qwen3-8B encoder). No non-humanoids, multi-person scenes, camera or loops; foot sliding and floating.",
+     "people_say": "A robotics user said foot sliding and floating make the motions unusable for RL training without cleanup, and the team replied they were working on it. Others struggled to convert output to a Mixamo-compatible FBX, saying retargeting messes up stance and arms.",
+     "links": {
+      "repo": "https://github.com/Tencent-Hunyuan/HY-Motion-1.0",
+      "paper": "https://arxiv.org/pdf/2512.23464"
+     },
+     "community_links": [
+      "https://github.com/Tencent-Hunyuan/HY-Motion-1.0/issues/38",
+      "https://github.com/Tencent-Hunyuan/HY-Motion-1.0/issues/42"
+     ]
+    },
+    {
+     "name": "ComfyUI-HY-Motion1",
+     "org": "community (jtydhr88)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Follows the HY-Motion 1.0 licence (no licence of its own stated)",
+     "released": "2026-08",
+     "status": "maintained",
+     "does": "ComfyUI plugin around HY-Motion with int8/int4/AWQ and GGUF (Qwen3-8B Q4_K_M about 5 GB) text-encoder options, CPU offload, GLB/FBX export and Mixamo retargeting.",
+     "good_at": "Gets HY-Motion into low-VRAM territory; dependency-free GLB export; interactive viewer.",
+     "weak_at": "FBX export needs fbxsdkpy, which can be hard to install; GLB has to be exported manually from the viewer.",
+     "people_say": "Users want the Qwen3 8B text encoder supported as GGUF, since quantizing it through the pipeline takes about a minute and text inference is slow. Other reports include a GGUF load error through transformers (with llama-cpp-python suggested as faster), a preview that shows no character, and a large Qwen3 text encoder requirement.",
+     "links": {
+      "repo": "https://github.com/jtydhr88/ComfyUI-HY-Motion1"
+     },
+     "community_links": [
+      "https://github.com/jtydhr88/ComfyUI-HY-Motion1/issues/34",
+      "https://github.com/jtydhr88/ComfyUI-HY-Motion1/issues/12",
+      "https://github.com/jtydhr88/ComfyUI-HY-Motion1/issues/5",
+      "https://github.com/jtydhr88/ComfyUI-HY-Motion1/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Kimodo front-ends for Blender, Unity and MMD",
+     "org": "community (toyxyz, atticus-lv, animatica, OneYoungMean and others)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Mostly GPL-3.0 add-ons (toyxyz, atticus-lv kimodo_motion, animatica); the Unity bridge is Apache-2.0; underlying model terms still apply",
+     "released": "2026",
+     "status": "active",
+     "does": "A cluster of add-ons that put Kimodo, ARDY and MotionBricks inside Blender (toyxyz Motion AI Tool needs Blender 5.2+ and a Windows companion app; default NF4 setup needs no Hugging Face token), Unity and an MMD in-betweener.",
+     "good_at": "Motion blocks, pose keys and paths, FBX export and retargeting onto your own rig, instead of a command line.",
+     "weak_at": "Windows companion and NVIDIA GPU required for the toyxyz tool; several are single-maintainer projects.",
+     "people_say": "Showcase posts in the Kimodo issue tracker suggest real adoption; no critical reviews read in this pass.",
+     "links": {
+      "repo": "https://github.com/toyxyz/toyxyz-motion-ai-tool"
+     },
+     "community_links": [
+      "https://github.com/nv-tlabs/kimodo/issues/47"
+     ]
+    },
+    {
+     "name": "MoMask",
+     "org": "Eric Guo et al. (University of Alberta / Snap)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT code; depends on SMPL/SMPL-X and datasets with their own (often non-commercial) terms",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "Generative masked transformer over residual-quantized motion tokens that generates 22-joint HumanML3D motion from text, with temporal inpainting.",
+     "good_at": "Small enough for CPU (about 0.5 GB of weights per a benchmark repo) and a long-standing reference model for quick tests.",
+     "weak_at": "HumanML3D skeleton only; foot IK 'sometimes fails'; retargeting with some tools gives large foot errors.",
+     "people_say": "The README's own notes say naive foot IK is hit and miss and recommend keemap.rig.transfer over Rokoko retargeting. A VRM benchmark repo recommends it as a good first model because it runs on CPU.",
+     "links": {
+      "repo": "https://github.com/EricGuo5513/momask-codes",
+      "home": "https://github.com/arianpg/vrm-motion-bench"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SnapMoGen (MoMask++)",
+     "org": "Snap Research",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Licence file present but its terms were not stated on the README; check the LICENSE before commercial use",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Expressive-text motion generator (MoMask++: multi-scale residual VQ-VAE plus a masked transformer) released with a text-motion dataset on Hugging Face.",
+     "good_at": "Handles longer, richer prompts than HumanML3D-style captions; weights are downloadable.",
+     "weak_at": "Pretrained weights are fetched via script/Google Drive; no VRAM figure; older Python 3.8 stack.",
+     "people_say": "No community discussion read in this pass.",
+     "links": {
+      "repo": "https://github.com/snap-research/SnapMoGen",
+      "paper": "https://arxiv.org/abs/2507.09122"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MotionLCM / MotionLCM-V2",
+     "org": "Dai et al.",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Custom licence that does not allow commercial use",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "Latent consistency model for one- or few-step text-to-motion with a latent motion ControlNet for trajectory and pelvis control; V2 arrived Dec 2024.",
+     "good_at": "Very few sampling steps, so near-interactive control on one GPU.",
+     "weak_at": "Non-commercial licence; old pinned PyTorch 1.13 / Python 3.10 environment; HumanML3D skeleton only.",
+     "people_say": "No community reports read in this pass.",
+     "links": {
+      "repo": "https://github.com/Dai-Wenxun/MotionLCM"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DartControl (DART)",
+     "org": "Kaifeng Zhao et al.",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 for code and model (SMPL-X, AMASS keep their own licences)",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Diffusion-based autoregressive motion model for real-time text-driven control: online text prompts, composition, in-betweening, scene interaction and waypoint goal reaching; the policy runs above 300 fps per the authors.",
+     "good_at": "Interactive text control with goals, joints or scenes; exports NPZ for Blender with the SMPL-X add-on.",
+     "weak_at": "Repo says it is 'under construction'; action coverage follows BABEL; custom scenes need SDF preprocessing; training needs AMASS and BABEL.",
+     "people_say": "Authors profiled on an RTX 4090; I did not find independent reports.",
+     "links": {
+      "repo": "https://github.com/zkf1997/DART"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MARDM",
+     "org": "NEU 3DVI",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-11",
+     "status": "active",
+     "does": "CVPR 2025 method that combines diffusion with masked autoregression over continuous latents, with fixed-precision 'redundant representation' removal; actively updated through Dec 2026.",
+     "good_at": "Clean MIT-licensed research code and recent maintenance.",
+     "weak_at": "Same HumanML3D-scale data and skeleton limits as other academic models.",
+     "people_say": "No community reports read in this pass.",
+     "links": {
+      "repo": "https://github.com/neu-3dvi/MARDM"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Human Motion Diffusion Model (MDM)",
+     "org": "Tevet et al.",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-09",
+     "status": "superseded",
+     "does": "The original transformer-diffusion text-to-motion baseline that most later papers compare against; also the base for editing and prefix completion.",
+     "good_at": "Simple, readable, widely forked; good teaching and baseline model.",
+     "weak_at": "Slow multi-step sampling and weaker realism than 2025-26 models.",
+     "people_say": "Still the code most later repos fork; no fresh community opinions read in this pass.",
+     "links": {
+      "repo": "https://github.com/GuyTevet/motion-diffusion-model",
+      "hf": "https://huggingface.co/guytevet/motion-diffusion-model"
+     },
+     "community_links": []
+    },
+    {
+     "name": "T2M-GPT",
+     "org": "Zhang et al.",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-01",
+     "status": "stale",
+     "does": "VQ-VAE plus GPT that generates HumanML3D motions from text.",
+     "good_at": "Compact and easy to reproduce.",
+     "weak_at": "Surpassed by masked and diffusion successors; HumanML3D skeleton only.",
+     "people_say": "No community reports read in this pass.",
+     "links": {
+      "repo": "https://github.com/Mael-zys/T2M-GPT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MotionGPT",
+     "org": "OpenMotionLab",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-06",
+     "status": "stale",
+     "does": "Treats motion as a foreign language so one language model does text-to-motion, motion captioning and prediction.",
+     "good_at": "Multi-task: caption motions as well as generate them.",
+     "weak_at": "Older HumanML3D-quality output; repo mostly dormant since mid-2025.",
+     "people_say": "No community reports read in this pass.",
+     "links": {
+      "repo": "https://github.com/OpenMotionLab/MotionGPT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TMR (text-to-motion retrieval)",
+     "org": "Petrovich et al.",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-04",
+     "status": "stale",
+     "does": "Contrastive text-motion embedding that retrieves existing mocap clips for a text query instead of generating new motion.",
+     "good_at": "Returns real captured motion, so no foot-sliding invented by a generator; useful as a search layer over a mocap library.",
+     "weak_at": "Only returns what is in your library; no new motion.",
+     "people_say": "No community reports read in this pass.",
+     "links": {
+      "repo": "https://github.com/Mathux/TMR"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Motion matching (learned and classic)",
+     "org": "Daniel Holden / community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (example implementation)",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Non-neural way to animate: search a mocap database for the clip that best continues the current pose and blend into it. The linked repo is a Learned Motion Matching example, which replaces the big database lookup with small networks.",
+     "good_at": "Predictable, artist-controllable, no GPU needed; the baseline in many shipped games.",
+     "weak_at": "Needs a curated mocap database and does not follow free-form text prompts.",
+     "people_say": "People use motion matching to recover short fragments of motion that fit a target, such as matching phonemes in a talking-head video, though one reader found the resulting hand movement erratic. One user asked how to build the feature file for the classic Motion-Matching repo.",
+     "links": {
+      "repo": "https://github.com/orangeduck/Motion-Matching"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42249651",
+      "https://github.com/orangeduck/Motion-Matching/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/nv-tlabs and github.com/NVlabs (Kimodo, ARDY, MotionBricks)",
+    "Tencent-Hunyuan/HY-Motion-1.0 issues",
+    "github.com/hongify/awesome-text-to-motion",
+    "github.com/arianpg/vrm-motion-bench (local benchmarking)",
+    "localai-org (GGML ports)",
+    "SIGGRAPH / SIGGRAPH Asia and CVPR motion-generation tracks"
+   ],
+   "gap": "No small (under 16 GB) model with Kimodo-class quality and a text encoder that is light by design: every strong 2026 model leans on an 8B LLM encoder and needs quantizing or offloading. No good open non-humanoid (animal, creature) generator for general use, no clean one-click Mixamo retargeting, and foot contact is still a weak spot."
+  },
+  {
+   "name": "2D puppet rigging (Live2D-style)",
+   "does": "Turns flat 2D character art into a layered, mesh-deformable puppet that can blink, turn its head, lip-sync and be driven by a webcam or an animation.",
+   "uses": [
+    "VTubing avatars",
+    "2.5D game characters",
+    "Desktop pets and chat companions",
+    "Animating illustrations without redrawing",
+    "Web and OBS overlays"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The classic bottleneck was layer separation and hand rigging in Live2D Cubism. In 2026 that chain became partly automatic: See-through (SIGGRAPH 2026, Apache-2.0 code) splits a single anime illustration into up to 23 inpainted layers with depth, and psd2live, Anime2.5DRig, Stretchy Studio and iki turn those layers into rigs with generated meshes, blink, gaze, lip-sync and hair physics. Several of these are mostly procedural, not neural, and run in a browser. On the neural side, Talking Head Anime (THA3/THA4) animates a single image with a learned model and powers EasyVtuber. Inochi2D and nijigenerate are the open-source answer to Live2D's proprietary runtime. Open problems: occluded art (a closed eye or an open mouth must be drawn or invented), non-anime styles, the Live2D licence for exported moc3 files, and the 8-24 GB VRAM needed for layer splitting, though NF4/GGUF builds bring it to roughly 6-8 GB.",
+   "entries": [
+    {
+     "name": "See-through",
+     "org": "Shitagaki Lab",
+     "kind": "neural-model",
+     "params": "SDXL-based LayerDiff 3D plus Marigold depth and SAM body parsing",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Code Apache-2.0; weights carry the licences of their bases (Animagine XL 4.0 / LayerDiffuse Open RAIL licences for LayerDiff 3D) after cards were updated",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Splits one anime character illustration into up to 23 fully inpainted semantic layers (hair, face, eyes, clothing) with drawing order and depth, exported as a layered PSD. SIGGRAPH 2026 paper; V3 added 23-part body tagging in Apr 2026.",
+     "good_at": "Makes a rig-ready PSD from a flat image; NF4 and block-swap paths run about 8 GB at 1280 px; works with psd2live, Stretchy Studio and ComfyUI.",
+     "weak_at": "Anime and VTuber style only; no rigging or physics; does not draw closed eyes or teeth, so a mouth drawn closed cannot open; slow under heavy offload; 12 GB GPU on Windows spills into system RAM.",
+     "people_say": "A developer asked about commercial use and the authors updated all five Hugging Face cards to spell out inherited Open RAIL terms. A Windows 12 GB user (reported with Claude Code's help) found the README's group-offload setting spilled into system RAM and ran about 10x slower.",
+     "links": {
+      "repo": "https://github.com/shitagaki-lab/see-through",
+      "paper": "https://arxiv.org/abs/2602.03749"
+     },
+     "community_links": [
+      "https://github.com/shitagaki-lab/see-through/issues/43",
+      "https://github.com/shitagaki-lab/see-through/issues/52"
+     ]
+    },
+    {
+     "name": "SeeThrough-GGUF-Win",
+     "org": "community (Mingri196)",
+     "kind": "tool-app",
+     "params": "GGUF Q5_1 layer model plus Q8_0 depth model",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 code; model weights are not shipped and descend from CreativeML OpenRAIL++-M sources",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Windows web UI over a GGUF-quantized See-through runtime that outputs layered PSD, depth maps and RTMPose-guided bone parts.",
+     "good_at": "Reference card is a 6 GB GPU; quantized weights stay in VRAM; five memory profiles trade speed for memory.",
+     "weak_at": "Windows 10/11 and NVIDIA CUDA 12.8 only; about 26 GB disk; one job at a time; on a 6 GB card about 300 s per step at 1024 px versus about 37 s per step at 768 px.",
+     "people_say": "Project notes it is slow without quantized loading and says to confirm licence permission with the model authors before redistributing weights.",
+     "links": {
+      "repo": "https://github.com/Mingri196/SeeThrough-GGUF-Win"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ComfyUI-See-through",
+     "org": "community (jtydhr88)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "No licence shown on repo; upstream model terms apply",
+     "released": "2026-03",
+     "status": "maintained",
+     "does": "ComfyUI plugin wrapping See-through for single-image layer decomposition inside node graphs.",
+     "good_at": "Lets See-through run in a familiar workflow tool.",
+     "weak_at": "Inherits See-through's VRAM and style limits.",
+     "people_say": "Users report the See-through layer generation node running out of VRAM even at reduced resolution, and a macOS run aborting ComfyUI. Output PSD files have been reported as corrupted and unopenable in Photoshop, and fetches failing after several minutes. Requests include higher resolution, more model choices, and speed-up LoRA support because it is slow on mid and low-end GPUs.",
+     "links": {
+      "repo": "https://github.com/jtydhr88/ComfyUI-See-through"
+     },
+     "community_links": [
+      "https://github.com/jtydhr88/ComfyUI-See-through/issues/32",
+      "https://github.com/jtydhr88/ComfyUI-See-through/issues/31",
+      "https://github.com/jtydhr88/ComfyUI-See-through/issues/29",
+      "https://github.com/jtydhr88/ComfyUI-See-through/issues/7",
+      "https://github.com/jtydhr88/ComfyUI-See-through/issues/14",
+      "https://github.com/jtydhr88/ComfyUI-See-through/issues/12"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PSD2Live",
+     "org": "tsunehimatoi",
+     "kind": "tool-app",
+     "params": "n/a (largely algorithmic)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "App and Cubism/PSD export targets GPL-3.0; IR format, evaluator and Rust runtime MIT. Does not include or distribute Live2D's proprietary Cubism SDK",
+     "released": "2026",
+     "status": "active",
+     "does": "Turns a layered PSD into an editable rigged model: adaptive meshes, deformer chains, face parameters, idle/blink/nod motion, hair and cloth physics, with real .moc3/.cmo3 export (Cubism 3.0-5.3) and exports for VTube Studio, a Rust runtime, web and video.",
+     "good_at": "One-click auto-rig that outputs real Cubism files; MCP interface for agents; runs on Windows, macOS and Linux with a bundled Java runtime.",
+     "weak_at": "Results depend on PSD layer quality (separate eyes, mouth, front/back hair); features Cubism lacks are baked or lost on export; check Live2D terms yourself before commercial release.",
+     "people_say": "The author says PSD2Live was originally based on See-through but declined to bundle it because of heavy environments and large weights. Issues are mostly PSD-import edge cases (ears split into several layers, missing iris layers).",
+     "links": {
+      "repo": "https://github.com/tsunehimatoi/psd2live"
+     },
+     "community_links": [
+      "https://github.com/tsunehimatoi/psd2live/issues/99",
+      "https://github.com/tsunehimatoi/psd2live/issues/75"
+     ]
+    },
+    {
+     "name": "Anime2.5DRig",
+     "org": "852wa",
+     "kind": "tool-app",
+     "params": "n/a (procedural; MediaPipe FaceMesh for tracking)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "MIT (bundled ag-psd MIT, MediaPipe FaceMesh Apache-2.0)",
+     "released": "2026",
+     "status": "active",
+     "does": "Browser tool that auto-rigs a parts-separated PSD into an animated 2.5D avatar with idle, blink, lip-sync, hair physics, webcam tracking and OBS browser-source output; everything runs client-side.",
+     "good_at": "No install; runs entirely in the browser; transparent WebM export and OBS output.",
+     "weak_at": "Needs parts-separated layers (recommends See-through for splitting); mouth just switches open/closed images; Safari cannot export transparent WebM.",
+     "people_say": "Used downstream in several small community avatar and desktop-pet projects; no critical reviews read in this pass.",
+     "links": {
+      "repo": "https://github.com/852wa/Anime2.5DRig"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Stretchy Studio",
+     "org": "community (MangoLion)",
+     "kind": "tool-app",
+     "params": "uses DWPose for pose detection",
+     "footprint_gb": 2,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "Free browser editor that turns layered illustrations (especially See-through PSDs) into mesh-deformable characters with timeline animation, auto skeleton from DWPose and vertex skinning, exporting Spine 4.0 JSON.",
+     "good_at": "Timeline-first workflow rather than bone rigging; Spine export feeds game engines.",
+     "weak_at": "Anime-trained decomposition only; occluded areas need manual joint and mesh work; page does not say whether AI features run locally.",
+     "people_say": "One user tested it for several hours and said they were very satisfied, calling it an incredible project. Requested improvements include quick navigation and Ctrl/Cmd+Z undo, which the user could not find.",
+     "links": {
+      "repo": "https://github.com/MangoLion/stretchystudio"
+     },
+     "community_links": [
+      "https://github.com/MangoLion/stretchystudio/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "iki",
+     "org": "zeikar",
+     "kind": "tool-app",
+     "params": "n/a (geometry measured from layer pixels, no model)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "Open 2D puppet engine for the web ('Live2D alternative that rigs itself'); its .iki JSON format and WebGL2 runtime play characters with blink, gaze, lip-sync, nod and hair physics. Rigging is pixel geometry; AI only drives the workflow through Claude Code or Codex plugins.",
+     "good_at": "Free for commercial use; plays in a browser, Electron or OBS; clean typed format.",
+     "weak_at": "0.x, format may change; no face tracking; cannot load .moc3; drawing parts through the Codex image tool is a paid cloud call; front-facing busts only.",
+     "people_say": "A new project with no independent reports yet.",
+     "links": {
+      "repo": "https://github.com/zeikar/iki"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Inochi2D",
+     "org": "Inochi2D project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.001,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2020",
+     "status": "active",
+     "does": "Open reference implementation of a real-time 2D puppet standard, with Inochi Creator for riggers and Inochi Session for VTubers; bindings for Unity, Godot, C/C++/Rust and WebAssembly.",
+     "good_at": "A fully open Live2D-class runtime; needs only 1 GB RAM and SSE4/NEON CPUs.",
+     "weak_at": "Rigging is manual; Creator releases have had macOS and Krita-import bugs; 'still in development' per its README.",
+     "people_say": "Creator issues are mostly macOS startup crashes and Krita/PSD import quirks; the project is a staple of Linux VTubing lists.",
+     "links": {
+      "repo": "https://github.com/Inochi2D/inochi2d"
+     },
+     "community_links": [
+      "https://github.com/Inochi2D/inochi-creator/issues/522"
+     ]
+    },
+    {
+     "name": "nijigenerate / nijilive",
+     "org": "nijigenerate community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2024",
+     "status": "active",
+     "does": "Open-source editor and runtime for the nijilive puppet format derived from Inochi2D v0.8.",
+     "good_at": "Actively developed fork-style continuation with an editor and runtime.",
+     "weak_at": "Smaller ecosystem than Inochi2D; I did not verify format compatibility beyond the repo description.",
+     "people_say": "Recent pull requests add depth-map import and editing from PSD, PNG and DepthDraw sources, an anime AutoRig workflow for front-view standing artwork, and fixes for PSD clipping import and welding. Other changes cover folder-structure preservation on import and computer-use drag support for deformation tools.",
+     "links": {
+      "repo": "https://github.com/nijigenerate/nijigenerate"
+     },
+     "community_links": [
+      "https://github.com/nijigenerate/nijigenerate/pull/194",
+      "https://github.com/nijigenerate/nijigenerate/pull/195",
+      "https://github.com/nijigenerate/nijigenerate/pull/196",
+      "https://github.com/nijigenerate/nijigenerate/pull/203",
+      "https://github.com/nijigenerate/nijigenerate/pull/19"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Talking Head Anime 3 (THA3)",
+     "org": "Pramook Khungurn",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Code MIT; model files CC BY 4.0 (credit the author if you redistribute them)",
+     "released": "2023-08",
+     "status": "stale",
+     "does": "Animates a single 512x512 upright anime character image (face and now body) from pose parameters, with webcam and iFacialMocap drivers. Basis of the EasyVtuber app.",
+     "good_at": "No rigging at all: supply one PNG and drive it live.",
+     "weak_at": "Needs a strong NVIDIA GPU; one upright forward-facing humanoid only; iFacialMocap needs an iPhone.",
+     "people_say": "A GitHub issue notes it works only conditionally on Python 3.10, and users ask how to fine-tune or improve the model. Still widely used because it needs no rig. The README says it needs a recent, powerful NVIDIA GPU (author ran it on a Titan RTX).",
+     "links": {
+      "repo": "https://github.com/pkhungurn/talking-head-anime-3-demo"
+     },
+     "community_links": [
+      "https://github.com/pkhungurn/talking-head-anime-3-demo/issues/21"
+     ]
+    },
+    {
+     "name": "Talking Head Anime 4 (THA4)",
+     "org": "Pramook Khungurn",
+     "kind": "neural-model",
+     "params": "student models under 2 MB each",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Code MIT; THA4 models and sample images CC BY-NC 4.0 (non-commercial)",
+     "released": "2024-03",
+     "status": "stale",
+     "does": "Improved full model plus a distillation pipeline that trains a tiny per-character 'student' model that animates in real time from a GUI, iFacialMocap or MediaPipe webcam.",
+     "good_at": "Small fast students; better image quality than THA3.",
+     "weak_at": "Each character needs about 30 hours of distillation on an RTX A6000; full model is not real-time; students are PyTorch only.",
+     "people_say": "The author says it needs a recent powerful NVIDIA GPU (anything newer than an RTX 2080) and that THA3 is easier to use.",
+     "links": {
+      "repo": "https://github.com/pkhungurn/talking-head-anime-4-demo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EasyVtuber",
+     "org": "yuyuyzl",
+     "kind": "tool-app",
+     "params": "uses THA3",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-04",
+     "status": "maintained",
+     "does": "Windows VTuber app on Talking Head Anime 3 that works like VTube Studio, driven by iFacialMocap or a webcam.",
+     "good_at": "VTubing from a single static image.",
+     "weak_at": "Issues are disabled, so support is by README only; requires NVIDIA GPU and phone or webcam tracking.",
+     "people_say": "Star count is high (over 3,000) but I found no recent discussion threads.",
+     "links": {
+      "repo": "https://github.com/yuyuyzl/EasyVtuber"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Animated Drawings",
+     "org": "Meta AI",
+     "kind": "neural-model",
+     "params": "detector and pose estimator via OpenMMLab",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT for code, weights and the Amateur Drawings Dataset; ChildlikeSHAPES CC BY 4.0",
+     "released": "2022-11",
+     "status": "stale",
+     "does": "Detects and segments a child's drawing of a human figure, predicts joints, and animates it with BVH motion using as-rigid-as-possible deformation.",
+     "good_at": "Fun, forgiving and open; browser-based joint-fixing step; the only open end-to-end drawing-to-animation pipeline read here.",
+     "weak_at": "Humanoid with two arms and two legs only; archived read-only in Sep 2025; needs Docker/TorchServe for the automatic pipeline; masks and joints often need fixing.",
+     "people_say": "The owner archived the repository and said they can no longer maintain it.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/AnimatedDrawings"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenSeeFace",
+     "org": "emilianavt",
+     "kind": "library",
+     "params": "small ONNX landmark models",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2020-01",
+     "status": "maintained",
+     "does": "Robust real-time face and landmark tracking that runs on CPU with Unity integration; the usual free tracker feeding VTuber puppets.",
+     "good_at": "Runs without a GPU, so tracking and the puppet do not fight for VRAM.",
+     "weak_at": "Tracking only; no avatar included.",
+     "people_say": "Users find it hard to install, citing outdated dependencies and no clear guide for Arch Linux, and one reported trouble running it alongside VSeeFace on Bazzite. Others ask for training code, a rescaled network for small face crops, VMC protocol output, and support for OAK-D depth cameras.",
+     "links": {
+      "repo": "https://github.com/emilianavt/OpenSeeFace"
+     },
+     "community_links": [
+      "https://github.com/emilianavt/OpenSeeFace/issues/39",
+      "https://github.com/emilianavt/OpenSeeFace/issues/99",
+      "https://github.com/emilianavt/OpenSeeFace/issues/1",
+      "https://github.com/emilianavt/OpenSeeFace/issues/9",
+      "https://github.com/emilianavt/OpenSeeFace/issues/38",
+      "https://github.com/emilianavt/OpenSeeFace/issues/32"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "jpg-to-live2d workflow (See-through + psd2live)",
+     "org": "community (flowingduskpro)",
+     "kind": "tool-app",
+     "params": "See-through NF4 weights",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT workflow code; models and psd2live keep their own terms",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Glue pipeline from one JPG through See-through NF4 layers, psd2live auto-rig to moc3 and VTube Studio, with measured results on an 8 GB RTX 4060 laptop.",
+     "good_at": "Concrete 8 GB numbers: about 6 minutes at 768 px with 5.4 GB peak; 1024 px runs at the edge of 8 GB.",
+     "weak_at": "At 768 px output the face layer is only about 100x127 px; upscaling with anime ESRGAN models invented detail; 512 px yields an empty head layer; no closed-eye or mouth-open art.",
+     "people_say": "The author reports that desktop GPU load swings the same run from about 6 minutes to over an hour and that sharpness metrics mislead when upscalers add artificial detail.",
+     "links": {
+      "repo": "https://github.com/flowingduskpro/jpg-to-live2d-workflow"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VTube Studio",
+     "org": "DenchiSoft",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Closed-source app; the linked repo is its MIT-licensed plugin API",
+     "released": "2019",
+     "status": "active",
+     "does": "Widely used VTuber app that plays Live2D models with webcam or phone tracking and a plugin API; psd2live and others export to its format.",
+     "good_at": "Mature tracking and plugin ecosystem.",
+     "weak_at": "Proprietary; I did not read its pricing or licence terms in this pass.",
+     "people_say": "No threads read in this pass.",
+     "links": {
+      "repo": "https://github.com/DenchiSoft/VTubeStudio"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Live2D Cubism Editor and SDK",
+     "org": "Live2D Inc.",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Proprietary; editor has free and paid tiers and the Cubism runtime/SDK has its own licence (not read in this pass)",
+     "released": "2014",
+     "status": "active",
+     "does": "The commercial reference for 2D puppet rigging whose .moc3/.cmo3 formats the open tools above try to target.",
+     "good_at": "Industry standard with a large model and tutorial ecosystem.",
+     "weak_at": "Proprietary format and SDK terms; PSD2Live's README stresses it is not affiliated and tells users to check Live2D terms before commercial release.",
+     "people_say": "Auto-rig projects explicitly route around the editor but still depend on it to validate output.",
+     "links": {},
+     "community_links": [
+      "https://github.com/tsunehimatoi/psd2live"
+     ]
+    }
+   ],
+   "watch": [
+    "github.com/shitagaki-lab (See-through)",
+    "tsunehimatoi/psd2live and its examples repo",
+    "github.com/Inochi2D and nijigenerate",
+    "pkhungurn on GitHub (Talking Head Anime)",
+    "VTubing-on-Linux awesome list",
+    "SIGGRAPH 2026 layer-decomposition follow-ups"
+   ],
+   "gap": "No open model that invents the missing art (closed eyes, open mouth, teeth, back hair) with consistent style, so every auto-rig inherits the one drawn expression. No open decomposition model for non-anime art, and no fully open path to .moc3 without trusting Live2D's proprietary runtime for validation."
+  },
+  {
+   "name": "2D in-betweening (cartoon frame interpolation)",
+   "does": "Generates the missing drawings between two animation keyframes (or smooths and interpolates anime video), keeping line art and flat colours intact.",
+   "uses": [
+    "Assisting 2D animators with in-between drawings",
+    "Converting 12 fps anime to 24-60 fps",
+    "Colourising sketch sequences from a character sheet",
+    "Smoother GIFs and cel loops"
+   ],
+   "maturity": "early",
+   "state_of_play": "Practical day-to-day use is still general video frame interpolation: RIFE (and anime-aware wrappers around it like DRBA and GMFSS) is what people run through Flowframes or REAL Video Enhancer, and it works on small GPUs. True animator-style in-betweening that invents new drawings across big pose changes is research: ToonCrafter (Apache-2.0, SIGGRAPH Asia 2024) uses a video diffusion prior but needs about 24 GB officially and 10-12 GB with community fp16 builds, AniDoc (about 14 GB) colourises sketch sequences and can in-between, and AnimeInbet works on vectorised line graphs but is non-commercial and tied to a 2021 PyTorch stack. 2025's strongest model, ToonComposer, sits on Wan2.1 14B and needs about 57 GB, so it is out of scope here. The category is genuinely thin at the small end. Most daily users never touch the research models: the ncnn/Vulkan RIFE builds and the Video2X front-end are what people install, because they run on any GPU with no Python stack.",
+   "entries": [
+    {
+     "name": "ToonCrafter",
+     "org": "Tencent AI Lab and CUHK (Doubiiu)",
+     "kind": "neural-model",
+     "params": "DynamiCrafter-based video diffusion",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 code (repo label); no licence stated for the weights on the repo page",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "Interpolates two cartoon frames with an image-to-video diffusion prior, at 512x320 up to 16 frames, with sparse-sketch guidance and reference-based sketch colourisation.",
+     "good_at": "Handles big motion between keyframes that flow-based interpolators smear; sketch guidance and colourisation modes.",
+     "weak_at": "Official figure is about 24 GB (users report 24-27 GB); community pruned fp16 builds run around 10-12 GB; output is inconsistent and fixed small resolution; authors warn it is research code.",
+     "people_say": "Users hit CUDA out-of-memory on an RTX 3090 with the full 16-frame length and asked for quantized or lower-VRAM variants and a sketch-guidance release. One Colab T4 report was closed because it belonged to a third-party fork.",
+     "links": {
+      "repo": "https://github.com/Doubiiu/ToonCrafter",
+      "hf": "https://huggingface.co/Doubiiu/ToonCrafter"
+     },
+     "community_links": [
+      "https://github.com/Doubiiu/ToonCrafter/issues/71",
+      "https://github.com/Doubiiu/ToonCrafter/issues/74"
+     ]
+    },
+    {
+     "name": "AniDoc",
+     "org": "Robbyant Research (Ant Group)",
+     "kind": "neural-model",
+     "params": "SVD-based with ControlNet",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Colourises a 14-frame sketch sequence to match a reference character sheet, with correspondence from CoTracker2; the paper also targets sparse-sketch in-betweening.",
+     "good_at": "Tracks identity from a character sheet through large pose changes; Apache-2.0.",
+     "weak_at": "Sparse-sketch interpolation code and training code were still unreleased per the README; fixed 14-frame clips; about 14 GB inference.",
+     "people_say": "Users on GitHub call the sketch-colourisation results impressive and accurate, and see it as useful for animators. Common asks are for the sparse-sketch in-betweening code to be released, for long-video colourisation, and for checkpoints (including CoTracker) on Hugging Face. Others report that the inference script needed small fixes, and one user built a Windows version with a Gradio interface that works well.",
+     "links": {
+      "repo": "https://github.com/robbyant-research/AniDoc"
+     },
+     "community_links": [
+      "https://github.com/robbyant-research/AniDoc/issues/6",
+      "https://github.com/robbyant-research/AniDoc/issues/14",
+      "https://github.com/robbyant-research/AniDoc/issues/3",
+      "https://github.com/robbyant-research/AniDoc/issues/4",
+      "https://github.com/robbyant-research/AniDoc/issues/7",
+      "https://github.com/robbyant-research/AniDoc/issues/9"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AnimeInbet",
+     "org": "Siyao Li et al.",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Non-commercial code; MixamoLine240 dataset CC BY-NC-SA 4.0",
+     "released": "2023-08",
+     "status": "stale",
+     "does": "Converts two line drawings into vertex graphs, matches vertices with a transformer and fuses the graphs to produce intermediate line frames.",
+     "good_at": "Works on clean line art without colour; produces geometry-aware in-betweens.",
+     "weak_at": "Black-and-white line input only; pinned to Python 3.8 / PyTorch 1.7 / CUDA 10.1; non-commercial.",
+     "people_say": "No fresh community threads read; later papers use it as a baseline.",
+     "links": {
+      "repo": "https://github.com/lisiyao21/AnimeInbet",
+      "paper": "https://arxiv.org/abs/2309.16643"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AnimeInterp",
+     "org": "Siyao Li et al.",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "superseded",
+     "does": "CVPR 2021 animation-specific video interpolation with segment-guided matching, recurrent flow refinement and the ATD-12K triplet dataset (12,000 triplets).",
+     "good_at": "First model designed for cartoon motion rather than photographic video; dataset is still the common benchmark.",
+     "weak_at": "README requires PyTorch 0.4 to 1.1; superseded by RIFE-family models in practice.",
+     "people_say": "The author points to AnimeInbet as the newer follow-up.",
+     "links": {
+      "repo": "https://github.com/lisiyao21/AnimeInterp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Thin-plate-spline line inbetweening (tps-inbetween)",
+     "org": "Tian-one et al.",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-08",
+     "status": "stale",
+     "does": "Uses thin-plate spline warping to handle large motion in line-art in-betweening and introduces a weighted Chamfer distance metric.",
+     "good_at": "Handles large motion in line art with a small research codebase.",
+     "weak_at": "Small project (about 48 stars) with no GUI.",
+     "people_say": "No community reports read.",
+     "links": {
+      "repo": "https://github.com/Tian-one/tps-inbetween",
+      "paper": "https://arxiv.org/abs/2408.09131"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DRBA (Distance Ratio Based Adjuster)",
+     "org": "routineLife1",
+     "kind": "tool-app",
+     "params": "wraps RIFE or GMFSS with GMFlow",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "Control layer for interpolation networks aimed at anime that computes a distance-ratio map to keep original pacing and avoid distortions on nonlinear regions.",
+     "good_at": "Anime-specific pacing logic on top of RIFE speed or GMFSS quality; scene-change detection; VapourSynth/TensorRT variant.",
+     "weak_at": "README does not say how 'ones and twos' duplicate frames are handled; NVIDIA needed for hardware encode.",
+     "people_say": "No threads read in this pass.",
+     "links": {
+      "repo": "https://github.com/routineLife1/DRBA"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GMFSS (Fortuna / union)",
+     "org": "98mxr",
+     "kind": "neural-model",
+     "params": "GMFlow-based anime VFI",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-04",
+     "status": "maintained",
+     "does": "GMFlow-based video frame interpolation tuned for anime, used as the quality option in DRBA and REAL Video Enhancer.",
+     "good_at": "Better handling of anime line motion than plain RIFE at higher cost.",
+     "weak_at": "Slower than RIFE; few docs.",
+     "people_say": "Credited in REAL Video Enhancer as a 'GMFlow based Anime VFI' model.",
+     "links": {
+      "repo": "https://github.com/98mxr/GMFSS_Fortuna"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RIFE (Practical-RIFE)",
+     "org": "hzwer",
+     "kind": "neural-model",
+     "params": "small flow network, lite variants",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (models stated to be under the same licence)",
+     "released": "2020-11",
+     "status": "maintained",
+     "does": "Real-time intermediate flow estimation for frame interpolation; v4.25 and v4.26 (Sep 2024) are the usual picks and the 4.25 notes say anime scenes were significantly improved.",
+     "good_at": "Fast, tiny and everywhere: ComfyUI, Flowframes, NCNN-Vulkan builds, TensorRT; runs on 4 GB Vulkan GPUs through NCNN.",
+     "weak_at": "No dedicated anime model; interpolates held frames badly without dedup logic; the original author says he moved to LLM research and may not continue.",
+     "people_say": "In an issue, the author said he has largely moved from CV to LLM research and is unsure he will improve RIFE further; users still request a successor.",
+     "links": {
+      "repo": "https://github.com/hzwer/Practical-RIFE",
+      "hf": "https://huggingface.co/Comfy-Org/Frame-Interpolation"
+     },
+     "community_links": [
+      "https://github.com/hzwer/Practical-RIFE/issues/144"
+     ]
+    },
+    {
+     "name": "FILM (Frame Interpolation for Large Motion)",
+     "org": "Google Research",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-01",
+     "status": "stale",
+     "does": "Single-network frame interpolation designed for large motion between near-duplicate photos; shipped in the ComfyUI frame-interpolation bundle as film_net_fp16.",
+     "good_at": "Handles larger displacement than early RIFE versions.",
+     "weak_at": "Photographic training data; last updated 2024.",
+     "people_say": "No community threads read.",
+     "links": {
+      "repo": "https://github.com/google-research/frame-interpolation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GIMM-VFI",
+     "org": "Gong et al. (NeurIPS 2024)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Licence shown as NOASSERTION on GitHub; check repo",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "Generalizable implicit motion modelling for frame interpolation, with arbitrary-timestep interpolation.",
+     "good_at": "Arbitrary-timestep output, useful for retiming.",
+     "weak_at": "Heavier than RIFE; not anime-specific.",
+     "people_say": "No community threads read.",
+     "links": {
+      "repo": "https://github.com/GSeanCDAT/GIMM-VFI"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EMA-VFI",
+     "org": "MCG-NJU (CVPR 2023)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "Inter-frame attention for efficient video frame interpolation.",
+     "good_at": "Clean Apache-2.0 reference implementation.",
+     "weak_at": "No anime tuning; no updates since 2023.",
+     "people_say": "No community threads read.",
+     "links": {
+      "repo": "https://github.com/MCG-NJU/EMA-VFI"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Flowframes",
+     "org": "n00mkrad",
+     "kind": "tool-app",
+     "params": "wraps RIFE and DAIN-NCNN",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2020-11",
+     "status": "maintained",
+     "does": "Windows GUI for video interpolation using RIFE (CUDA or NCNN) or DAIN (NCNN).",
+     "good_at": "Point-and-click interpolation with a long track record in anime-upscaling circles; NCNN builds can use non-NVIDIA GPUs.",
+     "weak_at": "Windows only; model updates lag upstream (issue asks how to install new RIFE models).",
+     "people_say": "Users run it to interpolate frames with RIFE, for example to bring restored Super 8 footage up to a smoother frame rate, and describe it as free with extra features on Patreon. One user reported that it would not install because it could not download its required files.",
+     "links": {
+      "repo": "https://github.com/n00mkrad/flowframes"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39124067",
+      "https://news.ycombinator.com/item?id=32475014",
+      "https://github.com/n00mkrad/flowframes/issues/392"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "REAL Video Enhancer",
+     "org": "TNTwise",
+     "kind": "tool-app",
+     "params": "RIFE 4.6-4.25, GMFSS, IFRNet plus upscalers",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2023-02",
+     "status": "active",
+     "does": "Cross-platform GUI for interpolation, upscaling and denoising with TensorRT, PyTorch and NCNN-Vulkan backends and anime upscalers (AnimeJaNai, AniSD, AnimeSR).",
+     "good_at": "Runs on Windows, Linux and macOS; NCNN backend needs only 4 GB VRAM and any Vulkan 1.3 GPU.",
+     "weak_at": "TensorRT can fail on cards with limited VRAM; ROCm path flagged buggy; PyInstaller builds may be flagged as malware falsely.",
+     "people_say": "A user says it runs beautifully and they use it daily, but asks for a way to set a fixed upscaling resolution that keeps the aspect ratio so output is not stretched or padded with black boxes.",
+     "links": {
+      "repo": "https://github.com/TNTwise/REAL-Video-Enhancer"
+     },
+     "community_links": [
+      "https://github.com/TNTwise/REAL-Video-Enhancer/issues/9"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Squirrel-RIFE",
+     "org": "Justin62628",
+     "kind": "tool-app",
+     "params": "RIFE-based",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2021-01",
+     "status": "superseded",
+     "does": "Older Chinese-language RIFE interpolation GUI aimed at removing anime stutter, with frame-extraction handling.",
+     "good_at": "Was the go-to anime interpolation tool in its time.",
+     "weak_at": "No updates since 2023.",
+     "people_say": "Listed for completeness; no recent threads.",
+     "links": {
+      "repo": "https://github.com/Justin62628/Squirrel-RIFE"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Optical-flow interpolation in OpenCV",
+     "org": "OpenCV community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Classical dense optical flow (Farneback, DIS) plus warping and blending to synthesize intermediate frames with no learned model.",
+     "good_at": "Zero training, CPU only, predictable; a baseline that tells you if a neural model is worth running.",
+     "weak_at": "Ghosting and smearing on flat-colour cartoons with big motion; cannot invent new drawings.",
+     "people_say": "The motivation for AnimeInterp and AnimeInbet is exactly that generic flow fails on animation.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "rife-ncnn-vulkan",
+     "org": "nihui",
+     "kind": "library",
+     "params": "RIFE variants (v1.2 to v4.6 and rife-anime)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Portable RIFE frame interpolation built on ncnn and Vulkan, so it needs no CUDA or PyTorch; ships a rife-anime model plus TTA and UHD modes and an FFmpeg recipe for whole videos.",
+     "good_at": "Runs on Intel, AMD and NVIDIA GPUs, and on CPU with -g -1; prebuilt binaries for Windows, Linux and macOS; the engine behind several GUI front-ends.",
+     "weak_at": "Command-line only; sensitive to GPU driver versions; high thread counts raise GPU memory use; no anime-specific pacing logic.",
+     "people_say": "Users run it where the PyTorch-based DAIN did not work, such as on an M1 Mac. One user benchmarking against the PyTorch CUDA version found the CUDA build clearly faster, with this Vulkan build using much less of the GPU. Requests include newer RIFE 4.7 and 4.8 anime models, a VapourSynth or Avisynth plugin, and working ensemble mode for 4.6.",
+     "links": {
+      "repo": "https://github.com/nihui/rife-ncnn-vulkan"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=32666598",
+      "https://github.com/nihui/rife-ncnn-vulkan/issues/22",
+      "https://github.com/nihui/rife-ncnn-vulkan/issues/66",
+      "https://github.com/nihui/rife-ncnn-vulkan/issues/11",
+      "https://github.com/nihui/rife-ncnn-vulkan/issues/56"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Video2X",
+     "org": "k4yt3x and contributors",
+     "kind": "tool-app",
+     "params": "wraps Real-ESRGAN, Real-CUGAN, Anime4K v4 and RIFE",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2018",
+     "status": "active",
+     "does": "Video upscaler and frame interpolator with a Windows installer, Linux AppImage and Docker images, running its models through ncnn/Vulkan.",
+     "good_at": "One tool for anime upscaling and RIFE interpolation; works on any Vulkan GPU; free Colab path.",
+     "weak_at": "Needs an AVX2 CPU and a Vulkan GPU; AGPL licence matters if you embed it in a service; no new-drawing in-betweening.",
+     "people_say": "One user upscaled an old low-quality anime DVD rip with it and found the output good enough and easy to install, using its embedded ffmpeg for encoding. Another noted that its bundled models are tuned toward anime. A reported problem is an output video that stays black while the audio plays.",
+     "links": {
+      "repo": "https://github.com/k4yt3x/video2x"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44988392",
+      "https://news.ycombinator.com/item?id=39893877",
+      "https://github.com/k4yt3x/video2x/issues/77"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AMT (All-Pairs Multi-Field Transforms)",
+     "org": "MCG-NKU (CVPR 2023)",
+     "kind": "neural-model",
+     "params": "AMT-S, AMT-L, AMT-G variants",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC BY-NC 4.0 (non-commercial)",
+     "released": "2023-04",
+     "status": "stale",
+     "does": "Lightweight, fast frame interpolation with small, large and giant checkpoints and an arbitrary-timestep GoPro model; takes video or frame folders.",
+     "good_at": "Small checkpoints; multi-frame input; arbitrary timestep model.",
+     "weak_at": "Non-commercial; not anime-specific; no hardware figures published.",
+     "people_say": "No community threads read in this pass.",
+     "links": {
+      "repo": "https://github.com/MCG-NKU/AMT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VFIMamba",
+     "org": "MCG-NJU (NeurIPS 2024)",
+     "kind": "neural-model",
+     "params": "VFIMamba-S and VFIMamba",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (components RIFE, EMA-VFI, MambaIR, SGM-VFI keep their own)",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "Frame interpolation built on a state-space (Mamba) backbone, 2x or arbitrary Nx, with an efficient S variant.",
+     "good_at": "Efficient on high-resolution input (README says scale 0.5 for 2K and 0.25 for 4K).",
+     "weak_at": "Pinned old CUDA 11.7 / torch 1.13 / mamba_ssm stack; not tuned for cartoons.",
+     "people_say": "No community threads read in this pass.",
+     "links": {
+      "repo": "https://github.com/MCG-NJU/VFIMamba",
+      "paper": "https://arxiv.org/abs/2407.02315"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/TencentARC (ToonComposer)",
+    "github.com/lisiyao21",
+    "TNTwise/REAL-Video-Enhancer and routineLife1 on GitHub",
+    "arXiv cs.CV: 'inbetweening', 'sketch-guided animation'",
+    "ComfyUI frame-interpolation nodes (Fannovel16)",
+    "Awesome-AI4Animation survey list"
+   ],
+   "gap": "No open in-betweening model under 16 GB that matches ToonComposer (about 57 GB on Wan2.1 14B) or SketchKeyAnime (no code). Nothing production-ready for line-art in-betweening with a commercial licence; AnimeInbet is non-commercial and ToonCrafter is capped at 512x320. Wan/LTX first-last-frame video models were not evaluated here."
+  },
+  {
+   "name": "Image to vector (SVG)",
+   "does": "Converts a raster image (logo, icon, illustration, scan) into clean, editable SVG paths, either by tracing pixels or by a model that writes SVG code.",
+   "uses": [
+    "Logo and icon clean-up",
+    "Laser cutting, vinyl and CNC from bitmaps",
+    "Scaling pixel art and scans",
+    "Editable illustrations for design tools",
+    "Diagram and chart redraws"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two worlds exist side by side. Classical tracers (Potrace, AutoTrace, VTracer) are fast, tiny, run anywhere including the browser, and are what most people actually use. Since 2024 vision-language models that write SVG have appeared: StarVector (1B/8B, Apache-2.0), OmniSVG 1.1 (Qwen-VL based, 4B about 16 GB), and in Dec 2026 Baidu's Unlimited-SVG, a 3B mixture-of-experts model (0.5B active, MIT, built on DeepSeek-OCR) that rewrites images up to 2048 px into structured SVG with outputs over 10,000 tokens. GGUF builds exist for llama.cpp, Ollama and LM Studio. Neural output is more semantic and layered than tracing, but it can hallucinate, loop under greedy decoding on photos and old scans, and be slow. Open problems: photographs, faithful colour gradients, duplicate ids and broken renderers, and tools for comparing fidelity honestly.",
+   "entries": [
+    {
+     "name": "VTracer",
+     "org": "Vision Cortex",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Rust raster-to-SVG converter that handles colour images with a linear-time pipeline (unlike Potrace's black-and-white optimal polygon search); desktop apps, CLI, Python binding and a WebAssembly npm package.",
+     "good_at": "Fast, colour-aware, permissive licence, and a lot of other tools wrap it.",
+     "weak_at": "Tracing only: produces many small paths rather than semantic shapes; no docs on quality trade-offs; issues are disabled on GitHub.",
+     "people_say": "Users pair VTracer with image generators to turn simple graphics, such as line drawings or images with few colours, into SVGs, and find its colour-limit settings help. Practitioners still often clean up the trace by hand in Inkscape, and one says AI tools that just wrap VTracer or Potrace do not give clean control points.",
+     "links": {
+      "repo": "https://github.com/visioncortex/vtracer"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49780386",
+      "https://news.ycombinator.com/item?id=48683242",
+      "https://news.ycombinator.com/item?id=46797308",
+      "https://news.ycombinator.com/item?id=43616343",
+      "https://news.ycombinator.com/item?id=50075554"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Potrace",
+     "org": "Peter Selinger",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "GPL-2.0 (the reason SVGcode and similar tools are GPL)",
+     "released": "2001",
+     "status": "maintained",
+     "does": "The classic bitmap-to-vector tracer for black-and-white shapes, ported to JS, Python and WebAssembly; the engine inside Inkscape's Trace Bitmap and many font tools.",
+     "good_at": "Smooth, compact paths from clean line art, scans and silhouettes.",
+     "weak_at": "Two-colour only by itself; colour needs layering tricks; GPL.",
+     "people_say": "Referenced in SVGcode's README as the tool it compiled to WebAssembly; multi-colour wrappers like btk/vectorizer are built on it.",
+     "links": {
+      "repo": "https://github.com/skyrpex/potrace"
+     },
+     "community_links": [
+      "https://github.com/tomayac/SVGcode"
+     ]
+    },
+    {
+     "name": "AutoTrace",
+     "org": "autotrace community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2002",
+     "status": "maintained",
+     "does": "Bitmap-to-vector converter with colour quantization and centerline tracing options, still updated in Dec 2026.",
+     "good_at": "Centerline mode traces strokes instead of outlines, useful for line drawings and CNC.",
+     "weak_at": "Output paths are less polished than Potrace for clean art; GPL.",
+     "people_say": "Users describe AutoTrace as a long-standing 1999-era tool whose centerline mode can do in one command what an LLM spent many tokens attempting. It is seen as entrenched in its niche alongside Inkscape. A recent patch adds an off-by-default option to trace anti-aliased artwork as hard edges.",
+     "links": {
+      "repo": "https://github.com/autotrace/autotrace"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46741209",
+      "https://news.ycombinator.com/item?id=47282256",
+      "https://github.com/autotrace/autotrace/pull/397"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SVGcode",
+     "org": "Thomas Steiner (tomayac)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2021",
+     "status": "active",
+     "does": "Progressive Web App that converts colour bitmaps to colour SVG in the browser using Potrace compiled to WebAssembly and svgo optimisation.",
+     "good_at": "No upload, nothing to install; modern file-handling APIs.",
+     "weak_at": "GPL-2.0 from Potrace; limited controls compared with desktop tools.",
+     "people_say": "A widely used no-install option (over 1,100 stars).",
+     "links": {
+      "repo": "https://github.com/tomayac/SVGcode"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenVector",
+     "org": "Microck",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "browser",
+      "cpu",
+      "apple",
+      "amd",
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0 (Qt-derived parts need LGPL review)",
+     "released": "2026",
+     "status": "active",
+     "does": "One shared Rust engine behind a web editor, desktop app, CLI and Node library that traces images and exports SVG, PDF, EPS, AI, DXF and EMF with palette control and background removal.",
+     "good_at": "Local tracing in the browser with batch conversion and many export formats.",
+     "weak_at": "Does not say which tracing library it uses; AGPL.",
+     "people_say": "New project, over 650 stars; no independent reviews read.",
+     "links": {
+      "repo": "https://github.com/Microck/openvector"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Unlimited-SVG",
+     "org": "Baidu",
+     "kind": "neural-model",
+     "params": "3B total, about 0.5B active (mixture-of-experts)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-12",
+     "status": "active",
+     "does": "Multimodal model built on DeepSeek-OCR that redraws an image (up to 2048x2048, 1024 vision tokens) as structured editable SVG, with greedy decoding for diagrams and charts and higher temperature for photos.",
+     "good_at": "Long outputs (often over 10,000 tokens), thin strokes and small text kept; community GGUF builds for llama.cpp, Ollama and LM Studio and several ComfyUI nodes appeared within days.",
+     "weak_at": "Official examples need x86-64 Linux, an NVIDIA BF16 GPU and a vLLM install that patches site-packages (footprint figure is my estimate from the 3B size, not published); greedy decoding loops on old posters and some icons; duplicate ids break some renderers.",
+     "people_say": "A ComfyUI node author reported greedy repetition loops on scanned 1930s posters and a Tango icon, flat illustrations being fine, and duplicate ids that make resvg drop fills. A user of a community ZeroGPU studio reported notches in a capybara illustration's ears and heavily simplified gradients.",
+     "links": {
+      "repo": "https://github.com/baidu/Unlimited-SVG",
+      "hf": "https://huggingface.co/baidu/Unlimited-SVG"
+     },
+     "community_links": [
+      "https://github.com/baidu/Unlimited-SVG/issues/8",
+      "https://github.com/baidu/Unlimited-SVG/issues/16"
+     ]
+    },
+    {
+     "name": "StarVector (1B and 8B im2svg)",
+     "org": "StarVector authors (joanrod and collaborators)",
+     "kind": "neural-model",
+     "params": "1B and 8B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "Vision-language model trained on SVG-Stack that generates SVG code from images or text. Not for natural photos or illustrations.",
+     "good_at": "Good on icons, logos, diagrams and simple vector art; GGUF community builds exist for the 1B and 8B.",
+     "weak_at": "Model card says it will not work for natural images or illustrations; installation is fragile (strict requirements, flash-attn); footprint figure is an estimate from 1B in fp16.",
+     "people_say": "GitHub issues describe days of dependency debugging, tensor-size mismatches and white-image outputs; one user said quality was far below the paper's after finally running it.",
+     "links": {
+      "repo": "https://github.com/joanrod/star-vector",
+      "hf": "https://huggingface.co/starvector/starvector-1b-im2svg",
+      "paper": "https://arxiv.org/abs/2312.11556"
+     },
+     "community_links": [
+      "https://github.com/joanrod/star-vector/issues/73"
+     ]
+    },
+    {
+     "name": "OmniSVG 1.1 (4B)",
+     "org": "OmniSVG team",
+     "kind": "neural-model",
+     "params": "4B (built on Qwen2.5-VL-3B); an 8B variant also exists",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 model; MMSVG dataset is CC BY-NC-SA 4.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Unified SVG generator that makes icons through detailed illustrations from text or an image; 4B needs about 16 GB (7.6 GB download), the 8B about 26 GB.",
+     "good_at": "Handles more complex illustrations than StarVector; GGUF community builds and ComfyUI wrapper exist.",
+     "weak_at": "4B sits at the edge of 16 GB; about 83 s for 4096 tokens; needs the Cairo system library and older CUDA/PyTorch pins.",
+     "people_say": "Reactions in the GitHub issues are mostly enthusiasm about the open-sourcing, plus requests for training code so people can finetune it and questions about how SVG tokenization works. One user reported trouble getting good image-to-SVG results locally, even on the demo's own example images, and another flagged a mislabeled entry in the MMSVG-Illustration dataset.",
+     "links": {
+      "repo": "https://github.com/OmniSVG/OmniSVG",
+      "hf": "https://huggingface.co/OmniSVG/OmniSVG1.1_4B"
+     },
+     "community_links": [
+      "https://github.com/OmniSVG/OmniSVG/issues/7",
+      "https://github.com/OmniSVG/OmniSVG/issues/35",
+      "https://github.com/OmniSVG/OmniSVG/issues/9",
+      "https://github.com/OmniSVG/OmniSVG/issues/17",
+      "https://github.com/OmniSVG/OmniSVG/issues/15"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SVGFaith-Decomposer",
+     "org": "Yukinonooo",
+     "kind": "neural-model",
+     "params": "9B (Qwen3.5-9B base)",
+     "footprint_gb": 7,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Fine-tune of Qwen3.5-9B tagged text-to-SVG with a scene-graph/faithfulness focus (arXiv 2611.06048); GGUF quants run from about 4 GB (Q2) to 9.9 GB (Q8), with Q4_K_M at 5.9 GB.",
+     "good_at": "Small GGUFs for llama.cpp-style runtimes; Apache-2.0.",
+     "weak_at": "Model card gives little detail; I did not verify image-to-SVG ability, only the text-to-SVG tags.",
+     "people_say": "About 1,000 downloads of the static GGUF quants in the first weeks; no reviews read.",
+     "links": {
+      "hf": "https://huggingface.co/mradermacher/SVGFaith-Decomposer-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DiffVG",
+     "org": "Tzu-Mao Li",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "stale",
+     "does": "Differentiable rasterizer for 2D vector graphics, the foundation for optimisation-based vectorisers (LIVE, CLIPasso, VectorFusion): you fit paths to a target image by gradient descent.",
+     "good_at": "Mathematically faithful vectorisation controlled by path count; the building block behind many papers.",
+     "weak_at": "Slow per-image optimisation; fiddly build with submodules and old Python 3.7 instructions; 62 open issues.",
+     "people_say": "Used as the base layer by PyTorch-SVGRender, which packages LIVE, CLIPasso, VectorFusion and SVGDreamer.",
+     "links": {
+      "repo": "https://github.com/BachiLi/diffvg"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PyTorch-SVGRender (LIVE, CLIPasso, SVGDreamer and others)",
+     "org": "ximinng",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MPL-2.0",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "Collection of differentiable-rendering vectorisers: image vectorisation (DiffVG, LIVE, CLIPasso, CLIPascene) and text-to-SVG (VectorFusion, DiffSketcher, SVGDreamer, Word-As-Image).",
+     "good_at": "One place to run many research vectorisers.",
+     "weak_at": "Stable Diffusion based methods need model downloads; xFormers install issues; layout pipeline unfinished.",
+     "people_say": "No community reports read.",
+     "links": {
+      "repo": "https://github.com/ximinng/PyTorch-SVGRender"
+     },
+     "community_links": []
+    },
+    {
+     "name": "png2svg",
+     "org": "xyproto",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Converts small PNGs to SVG Tiny 1.2 by rectangle and colour-run merging, aimed at pixel art and icons.",
+     "good_at": "Exact pixel-faithful output for tiny images.",
+     "weak_at": "Not for photos or smooth art; produces rectangle-based vectors.",
+     "people_say": "Users report generated SVGs look semi-transparent in some viewers, and ask for a Debian package, Apple Silicon builds, and a user-set colour count, since the colour limit is fixed. One user said they used a web converter instead for that colour control. A contributor praised the tool and added a macOS binary release.",
+     "links": {
+      "repo": "https://github.com/xyproto/png2svg"
+     },
+     "community_links": [
+      "https://github.com/xyproto/png2svg/issues/1",
+      "https://github.com/xyproto/png2svg/issues/4",
+      "https://github.com/xyproto/png2svg/issues/3",
+      "https://github.com/xyproto/png2svg/issues/5",
+      "https://github.com/xyproto/png2svg/pull/7"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/baidu/Unlimited-SVG and its ComfyUI forks",
+    "github.com/OmniSVG and starvector orgs on Hugging Face",
+    "visioncortex repos",
+    "r/graphic_design and r/svg for tooling threads",
+    "arXiv cs.CV 'SVG generation' listings",
+    "Inkscape tracing issues"
+   ],
+   "gap": "No small open model that handles photographs into clean layered SVG with colour accuracy; neural tools are weak on gradients, text and dense art, and there is no open fidelity checker that renders and compares SVGs across resvg, browsers and Inkscape. Tracing tools remain better for scans and line art."
+  },
+  {
+   "name": "Font generation",
+   "does": "Creates new typefaces or completes missing glyphs from a few reference characters, a handwriting sheet or a text description, and packages them as installable fonts.",
+   "uses": [
+    "Turning handwriting into a real font",
+    "Completing CJK fonts that miss thousands of characters",
+    "Style-transfer from a few sample glyphs",
+    "Generating variable-font axes",
+    "Quick brand or game fonts"
+   ],
+   "maturity": "early",
+   "state_of_play": "Neural font generation is dominated by few-shot Chinese/Korean research: you give a handful of style glyphs and the model draws the other thousands (MX-Font, LF-Font, DG-Font, VQ-Font, CF-Font, DA-Font, FontDiffuser, ALD-Font, HanziGen). Almost all output bitmaps; turning them into vector outlines still goes through Potrace and FontForge. True vector-font models (DeepVecFont-v2, VecFusion, FlowVecFont, VecGlypher) exist but the newest are either unreleased or too big (VecGlypher is 27B). The tools people actually use for handwriting-to-font are classical: photo, threshold, Potrace, FontForge/fontTools (draw-your-font, handwrite). Most research weights are non-commercial or trained per font. A healthy Nov 2026 sign: many 2026 papers now release code (ActiveRef-FontGen, NIV, InkDiffuser).",
+   "entries": [
+    {
+     "name": "draw-your-font",
+     "org": "danilo-znamerovszkij",
+     "kind": "tool-app",
+     "params": "n/a (classical image processing; a vision LLM only labels letters)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "Turns a photo of your handwriting into a TTF/WOFF/WOFF2 using adaptive thresholding, blob detection and Potrace; runs as a local Node CLI and the README says AI never draws the letters.",
+     "good_at": "No GPU, no uploads, MIT, you own the resulting font.",
+     "weak_at": "No kerning, ligatures or letter randomisation yet; single-variant font; unlabeled photos need labeling; examples are Latin only.",
+     "people_say": "Nearly 900 stars; no independent reviews read in this pass.",
+     "links": {
+      "repo": "https://github.com/danilo-znamerovszkij/draw-your-font"
+     },
+     "community_links": []
+    },
+    {
+     "name": "handwrite",
+     "org": "yashlamba",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Python tool that builds a font from a filled-in handwriting template using Potrace and FontForge (with an SVG-to-TTF converter).",
+     "good_at": "Simple, offline, accessible (README mentions dysgraphia).",
+     "weak_at": "Output quality and language coverage not stated; single style.",
+     "people_say": "Over 550 stars; no threads read.",
+     "links": {
+      "repo": "https://github.com/yashlamba/handwrite"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FontForge",
+     "org": "FontForge project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Free font editor that creates and converts OpenType, TrueType and UFO fonts; the usual last step after tracing or generating glyphs.",
+     "good_at": "Mature, scriptable, supports many formats; active development with thousands of commits.",
+     "weak_at": "Dated UI; about 1,000 open issues.",
+     "people_say": "Users use it to convert old Mac font files and to build and edit fonts, and it is available in most Linux repositories. It is described as the most evolved, feature-heavy free font editor, once clunky on macOS though one user says that has changed. One user used it to export smaller subsets of a large Chinese font.",
+     "links": {
+      "repo": "https://github.com/fontforge/fontforge"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9709670",
+      "https://news.ycombinator.com/item?id=9314886",
+      "https://news.ycombinator.com/item?id=9314852",
+      "https://news.ycombinator.com/item?id=8025362"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "fontTools",
+     "org": "fontTools community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Python library to read, edit and write font files; used to build and subset the fonts that generators produce.",
+     "good_at": "Foundation of Python font tooling; also used by clovaai font models to read fonts.",
+     "weak_at": "Low-level; no generation.",
+     "people_say": "People use fontTools to subset fonts, for example with pyftsubset to keep only the glyphs they need, and one reader found it works pretty well as a Python alternative to FontForge bindings. Another used it to composite a glyph at the font level rather than swapping characters in source. Its build speed has been a topic in the fontmake project.",
+     "links": {
+      "repo": "https://github.com/fonttools/fonttools"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=7810112",
+      "https://news.ycombinator.com/item?id=47285528",
+      "https://github.com/fonttools/fonttools/issues/1095"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FontDiffuser",
+     "org": "SCUT / Lianwen Jin's group (yeungchenwa)",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Non-commercial research only (contact the group for commercial use)",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "One-shot font generation by diffusion: given one style reference image and a content glyph it renders unseen characters, with multi-scale content aggregation and a style contrastive module; shows Chinese-to-Korean transfer.",
+     "good_at": "One reference glyph is enough; handles complex characters and strong style changes better than GAN baselines.",
+     "weak_at": "Non-commercial; weights distributed through Google Drive and Baidu; pinned PyTorch 1.13 / CUDA 11.7; outputs bitmaps.",
+     "people_say": "Spawned many small forks (handwriting-font pipelines, an MLX port and calligraphy variants), which suggests people use it for personal handwriting fonts.",
+     "links": {
+      "repo": "https://github.com/yeungchenwa/FontDiffuser",
+      "paper": "https://arxiv.org/abs/2312.12142"
+     },
+     "community_links": []
+    },
+    {
+     "name": "clovaai few-shot font generation (MX-Font, LF-Font, DM-Font, FUNIT)",
+     "org": "NAVER CLOVA",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (FUNIT directory adapted from NVlabs)",
+     "released": "2021",
+     "status": "stale",
+     "does": "Unified repo of few-shot font GANs: DM-Font for compositional scripts like Korean, LF-Font and MX-Font for Chinese-style components.",
+     "good_at": "Reference implementations that most later papers compare against.",
+     "weak_at": "No datasets or pretrained weights mentioned in the README; you collect your own fonts; Chinese needs code changes for DM-Font.",
+     "people_say": "Still the starting point for newer work such as MX-Font++ (MIT).",
+     "links": {
+      "repo": "https://github.com/clovaai/fewshot-font-generation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MX-Font++",
+     "org": "stephensun11",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-03",
+     "status": "stale",
+     "does": "Mixture of heterogeneous aggregation experts that improves content/style separation for unseen low-resource characters.",
+     "good_at": "Fixes MX-Font weaknesses on rare characters.",
+     "weak_at": "Small repo; no weights mentioned in my read.",
+     "people_say": "No community reports read.",
+     "links": {
+      "repo": "https://github.com/stephensun11/MXFontpp",
+      "paper": "https://arxiv.org/abs/2503.02799"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DA-Font",
+     "org": "wrchen2001",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "ACM MM 2025 few-shot font generator with a dual-attention hybrid module for stroke accuracy and texture; sibling GC-Font (BMVC 2025) is also Apache-2.0.",
+     "good_at": "Recent, permissively licensed few-shot Chinese font research code.",
+     "weak_at": "Research code; footprint unknown.",
+     "people_say": "No community reports read.",
+     "links": {
+      "repo": "https://github.com/wrchen2001/DA-Font",
+      "paper": "https://arxiv.org/abs/2509.16632"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VQ-Font",
+     "org": "awei669 / Yaomingshuai",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (ICCV 2023 version)",
+     "released": "2023",
+     "status": "stale",
+     "does": "Few-shot font generation with structure-aware enhancement and quantization-based local similarity transfer.",
+     "good_at": "Keeps fine stroke details via a learned codebook.",
+     "weak_at": "Two separate repos (ICCV 2023 and AAAI 2024) with different maintainers; licence only checked on the first.",
+     "people_say": "No community reports read.",
+     "links": {
+      "repo": "https://github.com/awei669/VQ-Font"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HanziGen",
+     "org": "wangwenho",
+     "kind": "neural-model",
+     "params": "latent diffusion with VQ-VAE (trained per font)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (bundled resources such as the jf7000 character set may be CC BY-SA 4.0)",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Analyses which Han characters a font lacks, trains a small latent diffusion model on that font's glyphs plus a reference font, generates the missing glyphs and converts them to SVG for FontForge.",
+     "good_at": "Real practical workflow with only 4 GB VRAM; font completion rather than style transfer.",
+     "weak_at": "Not a general model: each target font needs its own training; no weights provided; complex characters may show broken strokes.",
+     "people_say": "Users on GitHub say it works better than expected for many characters, and they want other reference fonts such as Source Han Sans and Plangothic, though one hit an error after swapping the reference font under WSL. Reported problems include broken structure on complex, many-stroke characters (one asks whether higher resolution would help), and a Pillow text-shaping issue that renders some glyphs as the wrong character in the dataset, which switching to the basic layout engine avoids. Someone training on calligraphy glyphs on a 6GB laptop GPU saw rising validation loss, overfitting and collapsed character structure, and is now asking whether a bigger dataset or a different reference font would help.",
+     "links": {
+      "repo": "https://github.com/wangwenho/HanziGen"
+     },
+     "community_links": [
+      "https://github.com/wangwenho/HanziGen/issues/2",
+      "https://github.com/wangwenho/HanziGen/issues/3",
+      "https://github.com/wangwenho/HanziGen/issues/7",
+      "https://github.com/wangwenho/HanziGen/issues/8",
+      "https://github.com/wangwenho/HanziGen/issues/11",
+      "https://github.com/wangwenho/HanziGen/issues/14"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ALD-Font",
+     "org": "JayLee1002",
+     "kind": "neural-model",
+     "params": "diffusion transformer on Stable Diffusion 2.1 weights",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "No licence shown",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Architecture-level disentangled diffusion for few-shot Chinese font generation, no fine-tune needed (optional PEFT), published in Neural Networks.",
+     "good_at": "Newest few-shot diffusion approach with code.",
+     "weak_at": "You must train it yourself (no weights), four-GPU example command and a multi-stage pipeline; reference images must be named by character.",
+     "people_say": "Tiny repo with a few stars; no reports.",
+     "links": {
+      "repo": "https://github.com/JayLee1002/ALD-Font",
+      "paper": "https://arxiv.org/abs/2602.18874"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepVecFont-v2",
+     "org": "Yizhi Wang et al.",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "Transformer-based vector font synthesiser that produces Bezier outlines directly from a few reference glyphs, with a refinement stage.",
+     "good_at": "True vector output with control points instead of bitmaps.",
+     "weak_at": "Latin-style fonts only in the original; no updates since Dec 2023.",
+     "people_say": "No community reports read.",
+     "links": {
+      "repo": "https://github.com/yizhiwang96/deepvecfont-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NIV (Neural Axis Variations)",
+     "org": "ndvbd",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NOASSERTION on GitHub; check repo",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Turns a static font into a variable font by predicting per-point displacements along design axes.",
+     "good_at": "Fills a niche nobody else covers: variable-font axes from a static font.",
+     "weak_at": "Research code; no outside reports.",
+     "people_say": "No community reports read.",
+     "links": {
+      "repo": "https://github.com/ndvbd/NIV",
+      "paper": "https://arxiv.org/abs/2606.05261"
+     },
+     "community_links": []
+    },
+    {
+     "name": "InkDiffuser",
+     "org": "JingVIPLab",
+     "kind": "neural-model",
+     "params": "not stated",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "No licence shown",
+     "released": "2026-05",
+     "status": "active",
+     "does": "One-shot Chinese calligraphy generator with a differentiable morphological loss for ink-stroke realism.",
+     "good_at": "Aims at brush calligraphy, which FontDiffuser-style models handle poorly.",
+     "weak_at": "Early; tiny repo.",
+     "people_say": "No community reports read.",
+     "links": {
+      "repo": "https://github.com/JingVIPLab/Inkdiffuser",
+      "paper": "https://arxiv.org/abs/2605.05865"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "arXiv cs.CV 'font generation' and ICDAR/ICCV tracks",
+    "github.com/clovaai",
+    "fontforge/fontforge and fonttools issues",
+    "yeungchenwa (FontDiffuser) forks",
+    "MFEK on GitHub for open glyph tooling"
+   ],
+   "gap": "No open general-purpose vector-font model that runs in 16 GB (VecGlypher is 27B; FlowVecFont, VecFontLLM and FontCrafter have no code in my read). No packaged tool that goes from a few glyphs to a complete, kerned, installable font with a permissive licence; most weights are non-commercial or per-font."
+  },
+  {
+   "name": "Identity-preserving portraits",
+   "does": "Generates new images of a specific person (or edits their photo) from one or a few reference photos so the face stays recognisably the same, without training a new model per person.",
+   "uses": [
+    "Personal avatars and profile pictures",
+    "Photo recrafting in new styles and scenes",
+    "Consistent characters across a series of images",
+    "Concept art with a model's face",
+    "Game and story characters from a reference"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The 2024 generation of tuning-free adapters (IP-Adapter-FaceID, InstantID, PhotoMaker, PuLID, ConsistentID, Arc2Face) is built on SDXL or SD1.5 and fits comfortably in 8-12 GB; they depend on InsightFace face embeddings, whose licence is non-commercial and is the main legal trap. FLUX-era versions (PuLID-FLUX, InfiniteYou) need about 12-16 GB with quantization and offload and InfiniteYou's weights are non-commercial. By late 2025 the centre of gravity moved to general reference-editing models that preserve identity through in-context image input: FLUX.1 Kontext dev (12B, non-commercial), FLUX.2 klein 4B (Apache-2.0, about 13 GB), Qwen-Image-Edit-2511 (20B, Apache-2.0, GGUF Q4 about 12.8 GB) and OmniGen2 (Apache-2.0, 4B). Users now also ask for PuLID and InfiniteYou on Z-Image, Qwen-Image and Krea, which do not exist yet, and per-person LoRA training on a 6B model like Z-Image is cheap. Open problems: group photos, non-Western faces, gender drift, licence-clean face encoders.",
+   "entries": [
+    {
+     "name": "InstantID",
+     "org": "InstantX team",
+     "kind": "neural-model",
+     "params": "SDXL adapter plus IdentityNet ControlNet",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Code Apache-2.0; checkpoints research use only; InsightFace models non-commercial research only",
+     "released": "2024-01",
+     "status": "stale",
+     "does": "Zero-shot identity-preserving generation from a single face photo using an ArcFace-style embedding adapter plus a face-landmark ControlNet on SDXL; compatible with LoRAs and other ControlNets.",
+     "good_at": "One photo is enough; strong likeness and the largest community footprint (about 92k downloads of the Hugging Face weights, ComfyUI nodes from cubiq and others).",
+     "weak_at": "Only the largest face is used (no multi-person); strong settings over-saturate; the research-only weights and InsightFace terms block commercial use.",
+     "people_say": "The issue tracker is now flooded with spam and unrelated posts, and one open request asks for Z-Image compatibility; the model has not been refreshed since 2024.",
+     "links": {
+      "repo": "https://github.com/instantX-research/InstantID",
+      "hf": "https://huggingface.co/InstantX/InstantID"
+     },
+     "community_links": [
+      "https://github.com/instantX-research/InstantID/issues/297"
+     ]
+    },
+    {
+     "name": "IP-Adapter-FaceID (Plus / PlusV2 / Portrait)",
+     "org": "Tencent AI Lab (h94 hosting)",
+     "kind": "neural-model",
+     "params": "adapters on SD1.5/SDXL",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Research only; depends on InsightFace non-commercial models",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "Adapters that condition Stable Diffusion on face-recognition embeddings (plus a CLIP image embedding in Plus/PlusV2); FaceID-Portrait takes several photos with no LoRA or ControlNet; SDXL versions are experimental.",
+     "good_at": "Lightweight and widely supported in A1111, ComfyUI (cubiq's IPAdapter plus) and Diffusers; about 255k downloads.",
+     "weak_at": "Not perfectly photoreal or consistent; limited by base model and the recognition model; non-commercial.",
+     "people_say": "The model card itself says they do not achieve perfect photorealism or ID consistency.",
+     "links": {
+      "hf": "https://huggingface.co/h94/IP-Adapter-FaceID"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PhotoMaker V2",
+     "org": "Tencent ARC",
+     "kind": "neural-model",
+     "params": "SDXL adapter with stacked ID embedding",
+     "footprint_gb": 11,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Licence section present in repo (terms not read); HF cards list Apache-2.0",
+     "released": "2024-01",
+     "status": "stale",
+     "does": "Training-free SDXL customization that fuses several photos of a person into a stacked ID embedding; V2 (Jul 2024) improves fidelity and adds ControlNet, T2I-Adapter and IP-Adapter scripts.",
+     "good_at": "Works with any SDXL checkpoint and LoRAs; minimum about 11 GB GPU per the README; stylisation controls.",
+     "weak_at": "More input photos needed for best likeness; high style strength reduces ID fidelity; sensitive to a torch 2.5.0 regression.",
+     "people_say": "One user got outputs unrelated to the input in the Gradio demo; the cause was a torch 2.5.0 problem fixed by downgrading.",
+     "links": {
+      "repo": "https://github.com/TencentARC/PhotoMaker",
+      "hf": "https://huggingface.co/TencentARC/PhotoMaker-V2"
+     },
+     "community_links": [
+      "https://github.com/TencentARC/PhotoMaker/issues/205"
+     ]
+    },
+    {
+     "name": "PuLID (SDXL v1.1 and FLUX v0.9.1)",
+     "org": "ByteDance (ToTheBeginning)",
+     "kind": "neural-model",
+     "params": "adapter on SDXL or FLUX.1-dev",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 repo; weights follow base models and InsightFace terms",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "Tuning-free ID customization using contrastive alignment and a Lightning-style loss so the adapter does not disturb the base model's prompt following; FLUX version runs on a 16 GB card and the local demo supports 12 GB with fp8.",
+     "good_at": "Good prompt-following while keeping identity; FLUX variant is consumer-GPU friendly.",
+     "weak_at": "v0.9.0 FLUX had weak ID fidelity for some male inputs (v0.9.1 improves); no Qwen-Image, Z-Image or Krea versions despite repeated requests.",
+     "people_say": "Users asked for PuLID on Z-Image, Qwen-Image, Krea and Wan 2.2, and one contributor got PuLID-FLUX running on an Apple M3 Ultra with MPS patches (about 22 s at 512 px, 98 s at 1024 px).",
+     "links": {
+      "repo": "https://github.com/ToTheBeginning/PuLID",
+      "hf": "https://huggingface.co/guozinan/PuLID"
+     },
+     "community_links": [
+      "https://github.com/ToTheBeginning/PuLID/issues/220",
+      "https://github.com/ToTheBeginning/PuLID/issues/217"
+     ]
+    },
+    {
+     "name": "InfiniteYou (FLUX)",
+     "org": "ByteDance",
+     "kind": "neural-model",
+     "params": "adapter on FLUX.1-dev",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Code Apache-2.0; weights CC BY-NC 4.0 (academic research only)",
+     "released": "2025-03",
+     "status": "stale",
+     "does": "ICCV 2025 Highlight: FLUX-based photo recrafting that keeps identity (sim_stage1 for similarity, aes_stage2 for aesthetics); full bf16 needs about 43 GB, with CPU offload plus 8-bit about 16 GB peak.",
+     "good_at": "Strong FLUX-quality identity photos and works with schnell for 4-step runs.",
+     "weak_at": "Non-commercial weights; needs offload and quantization to hit 16 GB; may mis-gender the subject without prompt hints; users ask for Z-Image and Chroma support.",
+     "people_say": "Open issues ask for newer base-model support (Z-Image, Chroma), animal support and ControlNet combinations.",
+     "links": {
+      "repo": "https://github.com/bytedance/InfiniteYou",
+      "hf": "https://huggingface.co/ByteDance/InfiniteYou"
+     },
+     "community_links": [
+      "https://github.com/bytedance/InfiniteYou/issues/47"
+     ]
+    },
+    {
+     "name": "ConsistentID",
+     "org": "JackAILab",
+     "kind": "neural-model",
+     "params": "adapter on SD1.5 and SDXL",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT per the repo sidebar (README badge says Apache-2.0)",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "Adds facial parsing and ID embeddings for fine-grained identity-preserving portrait generation, customization in seconds with no LoRA training, accepted to TPAMI in Dec 2025.",
+     "good_at": "MIT-licensed option; supports gender, age changes and identity mixing; LoRA compatible.",
+     "weak_at": "Licence labels conflict; extended SDXL model and data were still to-do.",
+     "people_say": "No community reports read.",
+     "links": {
+      "repo": "https://github.com/JackAILab/ConsistentID",
+      "hf": "https://huggingface.co/JackAILab/ConsistentID"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Arc2Face",
+     "org": "Foivos Paraperas Papantoniou et al.",
+     "kind": "neural-model",
+     "params": "SD1.5 with ArcFace-embedding conditioning",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Code MIT; weights licence not stated; depends on InsightFace antelopev2 and an ArcFace model",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "ECCV 2024 Oral: generates face images from only an ArcFace identity vector, with ControlNet pose control and an Expression Adapter (Oct 2025) using FLAME blendshapes.",
+     "good_at": "Pure identity-to-face model, useful for synthetic datasets (SynthFaces extends it); permissive code.",
+     "weak_at": "Faces only (no scenes or text prompting); ControlNet setup is the trickiest part; only the largest face is used.",
+     "people_say": "A 2026 arXiv paper (SynthFaces) built a balanced identity dataset on it, so researchers actively use it.",
+     "links": {
+      "repo": "https://github.com/foivospar/Arc2Face",
+      "hf": "https://huggingface.co/FoivosPar/Arc2Face"
+     },
+     "community_links": []
+    },
+    {
+     "name": "UniPortrait",
+     "org": "hejunjie9666",
+     "kind": "neural-model",
+     "params": "adapter",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Customizes one or several identities in the same image with a face-aware adapter, targeting multi-person scenes.",
+     "good_at": "Multi-ID composition that InstantID and PuLID lack.",
+     "weak_at": "A 2026 study found it can shift the identities of non-target people in two-person scenes.",
+     "people_say": "Listed on Hugging Face at a few hundred downloads; arXiv study reports cross-person identity change.",
+     "links": {
+      "hf": "https://huggingface.co/hejunjie9666/UniPortrait"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FLUX.2 klein 4B",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 13,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (the 9B variant is under a different licence)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Rectified-flow transformer for text-to-image and multi-reference editing in one model; runs in about 13 GB on RTX 3090/4070-class cards, with fp8 and GGUF builds.",
+     "good_at": "Commercial-friendly licence; reference images can be supplied for editing so a face can be carried across images.",
+     "weak_at": "Card makes no identity-preservation claims; rendered text can be distorted.",
+     "people_say": "Practitioners note the 4B model is small enough to run on phones: one commenter says it runs on iPhone through the Draw Things app with 6- or 8-bit quantization, and that it is faster there than a rival 1-bit model, with a package including text encoder of about 6 GiB. Others praise a pure-C, zero-dependency implementation of it, and one commenter points to the Klein 4B and 9B as examples of models people could serve on spare Apple hardware. Some are skeptical of Black Forest Labs' pitch for 'latency-critical production' use.",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48350290",
+      "https://news.ycombinator.com/item?id=48350273",
+      "https://news.ycombinator.com/item?id=46689032",
+      "https://news.ycombinator.com/item?id=47789034",
+      "https://news.ycombinator.com/item?id=46654854"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FLUX.1 Kontext dev",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "FLUX.1 [dev] Non-Commercial License (model page says outputs can be used commercially; check the licence)",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "In-context image editing that keeps a character, style or object across successive edits without fine-tuning; GGUF and Nunchaku quantizations make 12B workable on consumer cards.",
+     "good_at": "Strong at keeping a subject consistent through multi-step edits; huge community quantization ecosystem.",
+     "weak_at": "Non-commercial licence; the card makes no specific facial-identity claim; VRAM guidance only via Diffusers docs.",
+     "people_say": "Hugging Face shows hundreds of thousands of downloads of GGUF versions from QuantStack, Unsloth and others.",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev",
+      "paper": "https://arxiv.org/abs/2506.15742"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen-Image-Edit-2511",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "20B",
+     "footprint_gb": 13,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "20B image-editing model whose 2511 update lists reduced drift and better character and identity consistency, including multi-person group photos; Unsloth GGUF quants run from 7.7 GB (Q2) to 40.9 GB, with Q4_K_M at 12.8 GB.",
+     "good_at": "Apache-2.0 and very strong instruction editing; Lightning (few-step) variants are popular.",
+     "weak_at": "Q4 file is 12.8 GB before the text encoder, so a 16 GB card needs offload; footprint figure is the diffusion-weights file, not a measured total.",
+     "people_say": "Commenters call Qwen-Image-Edit-2511 a decent open-weight editor, one of Alibaba's two main image models alongside Z-Image, and some use it as an extra refinement step after Flux.2 Klein or Z-Image outputs. Its Apache 2.0 license was seen as a competitive pressure on Black Forest Labs' FLUX.2 release, though there is worry that Alibaba may not release further open-weight image models.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49023998",
+      "https://news.ycombinator.com/item?id=46728858",
+      "https://news.ycombinator.com/item?id=46047753"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OmniGen2",
+     "org": "OmniGen2 team",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Unified multimodal generator with in-context generation from human and object reference images; natively about 17 GB, CPU offload halves it, sequential offload goes under 3 GB (slowly).",
+     "good_at": "Apache-2.0; GGUF and DF11 builds exist; one model for generation and editing.",
+     "weak_at": "Small or blurry inputs give poor output; higher image guidance can ignore the prompt; does not market identity preservation.",
+     "people_say": "Commenters mention OmniGen2 mainly as one of several open models in image-generation and editing comparisons, where smaller local models like it were seen as more constrained and needing extra prompting to get odd subjects right. One user said it tends to change the image globally when editing, though careful prompting can reduce the alterations. Another wished open models with similar functionality, like OmniGen2, got as much attention as the closed Kontext.",
+     "links": {
+      "hf": "https://huggingface.co/OmniGen2/OmniGen2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46655718",
+      "https://news.ycombinator.com/item?id=45217118",
+      "https://news.ycombinator.com/item?id=44561199"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Z-Image-Turbo (plus per-person LoRA)",
+     "org": "Tongyi-MAI (Alibaba)",
+     "kind": "neural-model",
+     "params": "6B",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "6B distilled image model that fits comfortably within 16 GB; the README says a LoRA trains in a couple of hours on consumer GPUs, which makes per-person identity LoRAs cheap. Z-Image-Edit was still unreleased.",
+     "good_at": "Fast, realistic and Apache-2.0; community GGUFs run in as little as 4 GB through stable-diffusion.cpp (README, unverified).",
+     "weak_at": "No built-in identity feature; ID adapters like PuLID and InfiniteYou do not yet exist for it.",
+     "people_say": "Users in the PuLID and InfiniteYou trackers are asking for ports to Z-Image because of its speed and training ease.",
+     "links": {
+      "repo": "https://github.com/Tongyi-MAI/Z-Image",
+      "hf": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+     },
+     "community_links": [
+      "https://github.com/ToTheBeginning/PuLID/issues/217"
+     ]
+    },
+    {
+     "name": "Per-identity LoRA training (ai-toolkit, kohya sd-scripts, OneTrainer)",
+     "org": "ostris / kohya-ss / Nerogar",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "ai-toolkit MIT; sd-scripts Apache-2.0; OneTrainer AGPL-3.0",
+     "released": "2022",
+     "status": "active",
+     "does": "The traditional route to identity: fine-tune a LoRA on 10-30 photos of a person for SDXL, FLUX or Z-Image, then prompt normally.",
+     "good_at": "Highest likeness and works with any base model; no face-embedding licence problem.",
+     "weak_at": "Needs a minute-to-hours training run and a photo set per person; VRAM depends on base model (my estimate for 12 GB with quantization).",
+     "people_say": "The tools are all actively updated in Nov-Dec 2026 and ai-toolkit alone has over 12,000 stars.",
+     "links": {
+      "repo": "https://github.com/ostris/ai-toolkit"
+     },
+     "community_links": []
+    },
+    {
+     "name": "UNO",
+     "org": "ByteDance (ICCV 2025)",
+     "kind": "neural-model",
+     "params": "trained from FLUX.1-dev",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 code; base FLUX.1-dev terms apply",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "One model that takes one or several reference images plus a prompt to generate the same subject(s) in a new scene, single- and multi-subject.",
+     "good_at": "Multi-subject consistency without per-subject training; fp8 plus offload mode.",
+     "weak_at": "README peak is about 16 GB in fp8 with offload (40-60 s per image on an RTX 3090); references are downscaled to 512 px (320 px for multi); authors say generalization is limited by data; AMD, RTX 50 and MPS need a manual torch install.",
+     "people_say": "The GitHub reports are mostly setup trouble: one user on a 3090 with 24GB said generation took about 30 minutes, and others hit device and checkpoint-loading errors, including on a new RTX 50-series card. A community tutorial notes the Flux-based model needs close to 80GB of downloads, and shows it working for placing a logo on a mug or an object under a parasol from up to four reference images. Training users also reported trouble saving the LoRA checkpoint.",
+     "links": {
+      "repo": "https://github.com/bytedance/UNO",
+      "hf": "https://huggingface.co/bytedance-research/UNO",
+      "paper": "https://arxiv.org/abs/2504.02160"
+     },
+     "community_links": [
+      "https://github.com/bytedance/UNO/issues/19",
+      "https://github.com/bytedance/UNO/issues/48",
+      "https://github.com/bytedance/UNO/issues/42",
+      "https://github.com/bytedance/UNO/issues/30",
+      "https://github.com/bytedance/UNO/issues/52"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "USO",
+     "org": "ByteDance",
+     "kind": "neural-model",
+     "params": "FLUX.1-dev based",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 code; base FLUX.1-dev terms apply; weights need an HF token",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Unified style- and subject-driven generation: put a subject in a scene, apply one or two style references, or both at once, optionally with ControlNet and LoRA.",
+     "good_at": "Combines identity and style in a single pass; ComfyUI support.",
+     "weak_at": "README peak is about 16 GB (single reference) to 18 GB (multiple) with fp8 and offload; framing of the reference must match the prompt; training code not yet released.",
+     "people_say": "Users on the USO GitHub report that likeness is a weak spot: one tried a selfie on the Hugging Face demo and said even their mother didn't recognize the result, and another found it couldn't blend a referenced woman into a New York street scene. Others ask for ComfyUI support, LoRA training guidance and a quantized checkpoint that fits a 4090, and report setup problems such as a startup error in app.py and noisy output on macOS MPS.",
+     "links": {
+      "repo": "https://github.com/bytedance/USO",
+      "hf": "https://huggingface.co/bytedance-research/USO",
+      "paper": "https://arxiv.org/abs/2508.18966"
+     },
+     "community_links": [
+      "https://github.com/bytedance/USO/issues/13",
+      "https://github.com/bytedance/USO/issues/9",
+      "https://github.com/bytedance/USO/issues/14",
+      "https://github.com/bytedance/USO/issues/5",
+      "https://github.com/bytedance/USO/issues/26",
+      "https://github.com/bytedance/USO/issues/20"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DreamO",
+     "org": "ByteDance (SIGGRAPH Asia 2025)",
+     "kind": "neural-model",
+     "params": "FLUX-based, LoRA-style modules",
+     "footprint_gb": 6.5,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Unified customization framework covering identity, object/character (IP), virtual try-on and style, and combinations of them, in one FLUX-based model.",
+     "good_at": "Official nunchaku-quantized mode with offload cuts the 24 GB need to about 6.5 GB (about 20 s per 1024 px image on an RTX 3080); runs on Apple MPS; Turbo LoRA drops steps to 12.",
+     "weak_at": "README admits face contamination worse than PuLID, glossy faces, over-saturation, limb or text artifacts, and style consistency that is not stable; v1.1 with nunchaku needs diffusers 0.33.1.",
+     "people_say": "The GitHub issues show people want ComfyUI support, and a Nunchaku PR aimed at faster inference with under ~7GB of VRAM. Reported problems include setup failures on Windows with an RTX 3090, incompatibility with newer diffusers versions, and 'plastic'-looking faces in the Hugging Face demo regardless of step count.",
+     "links": {
+      "repo": "https://github.com/bytedance/DreamO",
+      "paper": "https://arxiv.org/abs/2504.16915"
+     },
+     "community_links": [
+      "https://github.com/bytedance/DreamO/issues/12",
+      "https://github.com/bytedance/DreamO/issues/35",
+      "https://github.com/bytedance/DreamO/pull/97",
+      "https://github.com/bytedance/DreamO/issues/15",
+      "https://github.com/bytedance/DreamO/issues/20",
+      "https://github.com/bytedance/DreamO/issues/9"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/ToTheBeginning/PuLID issues (porting requests)",
+    "bytedance and instantX-research on GitHub/HF",
+    "Tongyi-MAI and Qwen on Hugging Face",
+    "black-forest-labs",
+    "r/StableDiffusion and r/comfyui for workflow threads",
+    "arXiv cs.CV 'identity-preserving' (about 300 papers in 2026)"
+   ],
+   "gap": "No licence-clean, small open face encoder: nearly every strong adapter depends on InsightFace non-commercial weights. No ID adapter for Z-Image, Qwen-Image or Krea yet; group-photo identity (5-10 people) is research-only; and the newest open reference-edit models rarely publish identity-specific guidance."
+  },
+  {
+   "name": "Portrait animation",
+   "does": "Animates a single still face image so it moves and talks, driven by a reference video (expression transfer), by audio (talking head) or by a webcam.",
+   "uses": [
+    "Avatars and virtual presenters",
+    "Lip-syncing dubbed video",
+    "Bringing old photos to life",
+    "Live-streaming a stylised avatar",
+    "Game NPC faces"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two families coexist. Implicit-keypoint models (LivePortrait, Ditto, IMTalker, JoyVASA on top of LivePortrait) are tiny, fast and need only a few GB, which is why LivePortrait, with 19,000+ stars, is the community default and has real-time TensorRT and webcam forks. Diffusion-based models (Hallo, AniPortrait, V-Express, EchoMimic, LatentSync, MuseTalk, PersonaLive) give richer motion and lip-sync but are heavier; the lighter ones now fit 4-12 GB (MuseTalk 1.5 on a 4 GB laptop in fp16, LatentSync 1.5 at 8 GB, EchoMimicV3 at 12 GB, PersonaLive at 12 GB). The largest recent models (Sonic tested on 32 GB, HunyuanPortrait 24 GB, FantasyPortrait on Wan 14B, InfiniteTalk 14B) are outside 16 GB. Licensing is a recurring snag: Wav2Lip, Sonic, InfiniteYou-style checkpoints and several weights are non-commercial, and InsightFace dependencies appear in many pipelines. Open problems: teeth and jaw artefacts, 256-512 px face resolution, expression leakage and RTX 50-series compatibility. A second tier appeared in 2025: Wan2.1-based audio avatars (InfiniteTalk, FantasyPortrait, FantasyTalking, OmniAvatar, StableAvatar) give much richer body and camera motion than the older face-only models, but the 14B ones only fit small cards through offload that moves the weights into system RAM; the 1.3B StableAvatar is the lightest of them.",
+   "entries": [
+    {
+     "name": "LivePortrait",
+     "org": "Kuaishou (KlingAIResearch)",
+     "kind": "neural-model",
+     "params": "five small modules (about 130M parameters total, per the model card table)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Models MIT on the Hugging Face page; GitHub shows NOASSERTION; InsightFace face detector is non-commercial and commenters said it can be swapped",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "Efficient implicit-keypoint portrait animation with stitching and retargeting control: drives a source image or video from a driving video or motion template, with expression/pose editing, regional control and an animals mode for cats and dogs.",
+     "good_at": "Very fast and small (per-module times under 8 ms on an RTX 4090), controllable, huge ecosystem of ComfyUI nodes, web UIs and real-time forks.",
+     "weak_at": "No lip-sync from audio by itself; large head rotations deform faces; jaw-open often creates unwanted teeth; Apple Silicon is about 20x slower than an RTX 4090; animals mode is Linux/Windows NVIDIA only. Footprint figure is my estimate from the small module sizes, not published.",
+     "people_say": "On Hacker News people called it fast and impressive, with caveats: slight head bobbing, deformation on large rotations and a licensing question about InsightFace that the author answered by pointing to MIT code and a swappable detector. Issues now cover fp16 overflow on CPU, memory leaks on long video and unwanted teeth.",
+     "links": {
+      "repo": "https://github.com/KlingAIResearch/LivePortrait",
+      "hf": "https://huggingface.co/KwaiVGI/LivePortrait",
+      "paper": "https://arxiv.org/abs/2407.03168"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40876840",
+      "https://github.com/KlingAIResearch/LivePortrait/issues/565"
+     ]
+    },
+    {
+     "name": "FasterLivePortrait",
+     "org": "warmshao (community)",
+     "kind": "tool-app",
+     "params": "LivePortrait via ONNX/TensorRT",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Code MIT; models keep their own licences",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "Real-time LivePortrait using TensorRT or ONNX Runtime with webcam mode, Gradio UI, multi-face support, JoyVASA audio driving and Kokoro-82M text-to-video; author reports 30+ fps on an RTX 3090.",
+     "good_at": "Real-time webcam avatars; Windows integrated package and Docker image.",
+     "weak_at": "TensorRT 8.x only (10.x incompatible); custom grid_sample plugin; CPU impractical; macOS slow; RTX 50-series trouble. VRAM figure is my estimate.",
+     "people_say": "Issues show RTX 50-series users unable to run it and ask for one-click packages and full-body driving; a commenter points to PersonaLive as the newer real-time option.",
+     "links": {
+      "repo": "https://github.com/warmshao/FasterLivePortrait"
+     },
+     "community_links": [
+      "https://github.com/warmshao/FasterLivePortrait/issues/195"
+     ]
+    },
+    {
+     "name": "JoyVASA",
+     "org": "jdh-algo",
+     "kind": "neural-model",
+     "params": "diffusion transformer motion generator on top of LivePortrait",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "Audio-driven talking portrait and animal animation: a diffusion transformer turns audio (wav2vec2 or Chinese HuBERT) into motion that drives LivePortrait's 3D keypoints, with sliding-window long videos.",
+     "good_at": "Adds audio driving to the LivePortrait stack at small cost; bilingual; tested on an 8 GB laptop RTX 4060.",
+     "weak_at": "wav2vec2 motion model not yet released; animal mode needs an optional MultiScaleDeformableAttention build; mismatched mode and image gives wrong results.",
+     "people_say": "The relevant reports are GitHub issues that mostly concern setup and output quality. Users hit Windows errors, dependency trouble on CUDA 11.5, and a case where custom audio produced no output video while the bundled example audio worked. Others say frame transitions look harsh and not smooth, and one raised a concern about how training handles short motion sequences by repeating them.",
+     "links": {
+      "repo": "https://github.com/jdh-algo/JoyVASA",
+      "paper": "https://arxiv.org/abs/2411.09209"
+     },
+     "community_links": [
+      "https://github.com/jdh-algo/JoyVASA/issues/5",
+      "https://github.com/jdh-algo/JoyVASA/issues/7",
+      "https://github.com/jdh-algo/JoyVASA/issues/14",
+      "https://github.com/jdh-algo/JoyVASA/issues/31",
+      "https://github.com/jdh-algo/JoyVASA/issues/30"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PersonaLive",
+     "org": "GVCLab",
+     "kind": "neural-model",
+     "params": "diffusion on Stable Diffusion image-variations base",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (academic-research use stated)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "CVPR 2026 real-time streamable diffusion framework for live-streaming portrait animation of unlimited length; TensorRT conversion roughly doubles speed.",
+     "good_at": "Genuinely streaming diffusion; 12 GB for long offline videos; training code released May 2026.",
+     "weak_at": "xformers partly incompatible with RTX 50-series; bundled TensorRT engine built on H100 should be rebuilt locally; latency depends on device.",
+     "people_say": "Users report that offline inference on a longer video renders well, but getting the 25fps online mode to run smoothly is harder: the shipped TensorRT engine is built for an H100 and has to be rebuilt with torch2trt.py on other GPUs. Setup problems are common in the issues, including dependency build errors on Windows, a CUDA-less torch install breaking the TRT conversion, xformers failing on RTX 50-series Blackwell cards, and the online demo stuck on \"Wait...\" on an RTX 3090.",
+     "links": {
+      "repo": "https://github.com/GVCLab/PersonaLive"
+     },
+     "community_links": [
+      "https://github.com/GVCLab/PersonaLive/issues/8",
+      "https://github.com/GVCLab/PersonaLive/issues/10",
+      "https://github.com/GVCLab/PersonaLive/issues/6",
+      "https://github.com/GVCLab/PersonaLive/issues/54",
+      "https://github.com/GVCLab/PersonaLive/issues/34"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MuseTalk 1.5",
+     "org": "Tencent Music Lyra Lab",
+     "kind": "neural-model",
+     "params": "single-step latent inpainting UNet (SD 1.4) with whisper-tiny",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT code; weights stated usable for any purpose including commercial, with a caveat to contact the HDTF dataset owner",
+     "released": "2024-04",
+     "status": "active",
+     "does": "Real-time lip-sync that inpaints the mouth region of an existing face video or image in a frozen VAE's latent space, not a diffusion process; 1.5 (Mar 2025) improves clarity and identity.",
+     "good_at": "Runs on a 4 GB laptop GPU in fp16 and the authors cite 30+ fps on a V100; MIT licence; training code released.",
+     "weak_at": "Face region only 256x256, so pair with a super-resolution model; can lose mustaches and lip shape; frame-by-frame jitter; static photo input is a feature request.",
+     "people_say": "Users asked the maintainers to clarify licensing because GitHub shows NOASSERTION; another posted a working RTX 5060 Ti Blackwell setup with Python 3.12 and a mediapipe patch.",
+     "links": {
+      "repo": "https://github.com/TMElyralab/MuseTalk"
+     },
+     "community_links": [
+      "https://github.com/TMElyralab/MuseTalk/issues/428",
+      "https://github.com/TMElyralab/MuseTalk/issues/409"
+     ]
+    },
+    {
+     "name": "LatentSync 1.5 / 1.6",
+     "org": "ByteDance",
+     "kind": "neural-model",
+     "params": "Stable Diffusion based latent diffusion with Whisper audio",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 code; users asked ByteDance to clarify terms for the 1.5/1.6 weights",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "End-to-end audio-conditioned latent diffusion lip-sync: video plus audio in, lip-synced video out, no intermediate motion representation; 1.6 (Jun 2025) trains at 512x512.",
+     "good_at": "High-quality lip-sync on real and stylised faces; Gradio UI and ComfyUI wrapper.",
+     "weak_at": "1.5 inference needs 8 GB, 1.6 about 18 GB; a T4 ran out of memory until fp16 and VAE slicing were forced; static plates can dissolve the lip line and smear teeth; higher guidance causes jitter.",
+     "people_say": "A T4 user showed fp16 plus VAE slicing makes it fit in about 5.5 GiB; others complained about teeth rendering, RTX 50-series compatibility and unclear commercial weight licences.",
+     "links": {
+      "repo": "https://github.com/bytedance/LatentSync"
+     },
+     "community_links": [
+      "https://github.com/bytedance/LatentSync/issues/374"
+     ]
+    },
+    {
+     "name": "EchoMimicV3 (1.3B)",
+     "org": "Ant Group",
+     "kind": "neural-model",
+     "params": "1.3B on Wan2.1-Fun-1.3B-InP",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "AAAI 2026 unified audio- and text-driven portrait and half-body animation built on a 1.3B Wan model; the Flash weights (Jan 2026) list a 12 GB requirement and ComfyUI support runs on 16 GB.",
+     "good_at": "Small enough for a 12 GB card yet does body as well as face; Apache-2.0.",
+     "weak_at": "Higher audio CFG improves sync but lowers visual quality; body animation needs 15-25 steps versus 5 for faces.",
+     "people_say": "Users hit VRAM trouble early: one reported that even a 4090 could not run V3, and another with a 24 GB RTX 3090 still got out-of-memory errors in the Gradio app despite shortening the inference length. A quantized Gradio UI (app_mm.py) was released that needs at least 12 GB, though it reportedly takes about 7 minutes to render a 5-second video, and a community PR added a Gradio demo as well.",
+     "links": {
+      "repo": "https://github.com/antgroup/echomimic_v3"
+     },
+     "community_links": [
+      "https://github.com/antgroup/echomimic_v3/issues/11",
+      "https://github.com/antgroup/echomimic_v3/issues/47",
+      "https://github.com/antgroup/echomimic_v3/issues/24",
+      "https://github.com/antgroup/echomimic_v3/pull/10"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Ditto",
+     "org": "Ant Group",
+     "kind": "neural-model",
+     "params": "motion-space diffusion with ONNX/TensorRT",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "ACM MM 2025 real-time talking-head synthesis: audio-driven diffusion in a motion space that drives a renderer; weights on Hugging Face in ONNX, TensorRT and PyTorch (July 2025).",
+     "good_at": "Apache-2.0 and real-time oriented; training code released Nov 2025.",
+     "weak_at": "Prebuilt TensorRT engines need Ampere or newer; tested only on an A100; no VRAM figures given.",
+     "people_say": "No independent reports read.",
+     "links": {
+      "repo": "https://github.com/antgroup/ditto-talkinghead",
+      "hf": "https://huggingface.co/digital-avatar/ditto-talkinghead"
+     },
+     "community_links": []
+    },
+    {
+     "name": "IMTalker",
+     "org": "BIGAI NLCo",
+     "kind": "neural-model",
+     "params": "implicit-motion generator and renderer",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "maintained",
+     "does": "Efficient audio- or video-driven talking face at 512x512 with head-pose and gaze inputs; authors report about 42 fps audio-driven on an RTX 4090.",
+     "good_at": "Fast and small-footprint design, with Apache-2.0 weights on Hugging Face.",
+     "weak_at": "Head-and-face only; mostly English training data; complex backgrounds cause jitter; no VRAM figure published.",
+     "people_say": "Brand-new project; no reports read.",
+     "links": {
+      "repo": "https://github.com/bigai-nlco/IMTalker",
+      "paper": "https://arxiv.org/abs/2511.22167"
+     },
+     "community_links": []
+    },
+    {
+     "name": "V-Express",
+     "org": "Tencent AI Lab",
+     "kind": "neural-model",
+     "params": "diffusion with V-Kps conditioning",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Code academic and commercial; released checkpoints research-only",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "Talking-head video from a reference portrait, audio and optional keypoint video, with balanced conditioning so audio is not drowned out by pose; peak about 8 GB on a V100 with --save_gpu_memory.",
+     "good_at": "Works in three modes (fixed face, video-driven, retarget); training code released Oct 2024.",
+     "weak_at": "Naive retargeting; slow on long audio (about 2,600 s for 31 s); English works best; checkpoints are research-only.",
+     "people_say": "No fresh community reports read.",
+     "links": {
+      "repo": "https://github.com/tencent-ailab/V-Express"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hallo",
+     "org": "Fudan Generative Vision",
+     "kind": "neural-model",
+     "params": "Stable Diffusion 1.5 plus AnimateDiff",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "Hierarchical audio-driven portrait animation on SD1.5 with AnimateDiff motion modules; Hallo2 (long, high resolution) and Hallo3 (video-DiT) followed.",
+     "good_at": "MIT licence, training code, widely cited baseline.",
+     "weak_at": "Tested only on A100 and no VRAM figure; square face crops covering 50-70% of frame, English WAV audio; 114 open issues; no commits since 2024-09.",
+     "people_say": "Open issues include Windows problems, frame loss and sensitivity to audio volume.",
+     "links": {
+      "repo": "https://github.com/fudan-generative-vision/hallo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AniPortrait",
+     "org": "Zejun Yang et al.",
+     "kind": "neural-model",
+     "params": "Stable Diffusion 1.5 pipeline",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-03",
+     "status": "stale",
+     "does": "Audio-driven, face-reenactment (vid2vid) and pose-driven portrait animation with an audio2pose model on SD1.5 and wav2vec2.",
+     "good_at": "Three modes in one repo; Apache-2.0; 5,000 stars.",
+     "weak_at": "Generation is slow without a frame-interpolation flag; head pose control needs a separate pose file; training needs preprocessing of VFHQ/CelebV-HQ.",
+     "people_say": "No fresh reports read.",
+     "links": {
+      "repo": "https://github.com/Zejun-Yang/AniPortrait"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SadTalker",
+     "org": "OpenTalker",
+     "kind": "neural-model",
+     "params": "3D motion coefficients plus face renderer",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "README says licence updated to Apache-2.0 with the non-commercial restriction removed; GitHub shows NOASSERTION",
+     "released": "2022-11",
+     "status": "superseded",
+     "does": "CVPR 2023 single-image audio-driven talking head via 3D motion coefficients; the long-time default in Stable Diffusion web UIs and tutorials.",
+     "good_at": "Runs on modest GPUs; huge tutorial ecosystem; has a full-body mode.",
+     "weak_at": "Faces rendered at 256 (a 512 'beta' exists); the repo has 632 open issues and no changelog entry since mid-2023.",
+     "people_say": "The repo shows 632 open issues and 43 open pull requests, so maintainer capacity is clearly saturated.",
+     "links": {
+      "repo": "https://github.com/OpenTalker/SadTalker",
+      "paper": "https://arxiv.org/abs/2211.12194"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Wav2Lip",
+     "org": "Rudrabha Mukhopadhyay et al.",
+     "kind": "neural-model",
+     "params": "GAN lip-sync with SyncNet expert",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Personal, research and non-commercial use only; pretrained models trained on LRS2 prohibit commercial use",
+     "released": "2020-08",
+     "status": "superseded",
+     "does": "The classic speech-to-lip generator that re-renders the mouth region of a video to match any audio, including CGI faces and synthetic voices.",
+     "good_at": "Ubiquitous baseline; trivial pipeline; wrapped by countless Wav2Lip-GFPGAN style repos.",
+     "weak_at": "Low-resolution mouths (needs separate face enhancement); two-mouth artefacts without --nosmooth; the README itself points users to a hosted API with 'much higher quality'.",
+     "people_say": "The README admits fine-tuning on a few minutes of a single speaker may give poor results and calls it an unsolved research problem.",
+     "links": {
+      "repo": "https://github.com/Rudrabha/Wav2Lip"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Rhubarb Lip Sync",
+     "org": "Daniel Wolf",
+     "kind": "classical-method",
+     "params": "PocketSphinx speech recognition (not a generative model)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Licence file present, type not read in this pass",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Command-line tool that derives 2D mouth-shape timing from a recording using speech recognition, outputting TSV, XML, JSON and Moho/OpenToonz data for After Effects, Spine, Vegas and others.",
+     "good_at": "Not neural video generation: it drives 2D cartoon mouths deterministically on a CPU and is a standard in 2D indie animation.",
+     "weak_at": "English-tuned (a phonetic recogniser handles other languages); only a small set of mouth shapes (A-F plus optional G, H, X).",
+     "people_say": "Users like it for turning audio into 2D mouth-shape timing for tools such as Spine and After Effects. Reported issues include a crash on a WAV that starts with music, and requests for other languages and Spine skin placeholders. A streaming developer found the latency too high for real-time use, and a C++20 library refactor was proposed to ease embedding.",
+     "links": {
+      "repo": "https://github.com/DanielSWolf/rhubarb-lip-sync"
+     },
+     "community_links": [
+      "https://github.com/DanielSWolf/rhubarb-lip-sync/issues/25",
+      "https://github.com/DanielSWolf/rhubarb-lip-sync/issues/5",
+      "https://github.com/DanielSWolf/rhubarb-lip-sync/issues/108",
+      "https://news.ycombinator.com/item?id=46774352",
+      "https://github.com/DanielSWolf/rhubarb-lip-sync/pull/175"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FantasyPortrait",
+     "org": "Fantasy-AMAP (Alibaba AMAP)",
+     "kind": "neural-model",
+     "params": "expression adapter on Wan2.1-I2V-14B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Animates one or several portrait images from driving videos with an expression-augmented diffusion transformer, including cross-subject and multi-person cases.",
+     "good_at": "Multi-person portraits with separate drivers; README measured about 5 GB at zero persistent parameters on an A100.",
+     "weak_at": "5 GB mode is slow (about 42 s per step) and relies on the 14B base sitting in system RAM, so the real constraint is RAM; flash attention required.",
+     "people_say": "Users are interested in the model and ask about hardware requirements and a Replicate listing, but most of the feedback is troubleshooting. Reported problems include blurry output with a grid-like overlay and a Triton compilation error in the ComfyUI workflow, and others ask for the CogVLM2 training prompts and clarification of the paper's architecture figure.",
+     "links": {
+      "repo": "https://github.com/Fantasy-AMAP/fantasy-portrait",
+      "hf": "https://huggingface.co/acvlab/FantasyPortrait",
+      "paper": "https://arxiv.org/abs/2507.12956"
+     },
+     "community_links": [
+      "https://github.com/Fantasy-AMAP/fantasy-portrait/issues/3",
+      "https://github.com/Fantasy-AMAP/fantasy-portrait/issues/14",
+      "https://github.com/Fantasy-AMAP/fantasy-portrait/issues/16",
+      "https://github.com/Fantasy-AMAP/fantasy-portrait/issues/11",
+      "https://github.com/Fantasy-AMAP/fantasy-portrait/issues/10",
+      "https://github.com/Fantasy-AMAP/fantasy-portrait/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FLOAT",
+     "org": "DeepBrain AI (ICCV 2025)",
+     "kind": "neural-model",
+     "params": "flow-matching in a motion latent space",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Non-commercial (CC BY-NC-ND 4.0 per README); research use only",
+     "released": "2025-02",
+     "status": "stale",
+     "does": "Audio-driven talking portrait from one image using flow matching in a learned motion latent, with emotion inferred from audio or set to one of seven labels.",
+     "good_at": "Few sampling steps and lower memory than pixel diffusion; emotion control.",
+     "weak_at": "Frontal heads only; heavy background music hurts it; inference code only, no training code; non-commercial.",
+     "people_say": "README calls it a one-time research code drop; commercial use needs contacting the authors.",
+     "links": {
+      "repo": "https://github.com/deepbrainai-research/float"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MimicTalk",
+     "org": "yerfor (NeurIPS 2024)",
+     "kind": "neural-model",
+     "params": "per-identity adapted Real3D-Portrait",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Fine-tunes a 3D talking-face model on a short video of one person (about 10 minutes for 2,000 steps per README), then drives it with audio plus optional style and pose videos.",
+     "good_at": "Personalized, expressive 3D-aware faces; training reported at about 8 GB for batch size 1.",
+     "weak_at": "Setup needs the BFM 3DMM model and many checkpoints; static pose unless you supply a pose video; consent disclaimer.",
+     "people_say": "The only relevant reports are GitHub issues. One user followed the README but could not reproduce the paper's quality, calling the results unsatisfactory. Others hit setup and runtime problems, including a segmentation fault during inference, a memory error and a missing config directory when training, and a failure loading the background image during training data loading. Early on, someone also asked whether the code would be released.",
+     "links": {
+      "repo": "https://github.com/yerfor/MimicTalk"
+     },
+     "community_links": [
+      "https://github.com/yerfor/MimicTalk/issues/13",
+      "https://github.com/yerfor/MimicTalk/issues/58",
+      "https://github.com/yerfor/MimicTalk/issues/6",
+      "https://github.com/yerfor/MimicTalk/issues/34",
+      "https://github.com/yerfor/MimicTalk/issues/10",
+      "https://github.com/yerfor/MimicTalk/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "InfiniteTalk",
+     "org": "MeiGen-AI",
+     "kind": "neural-model",
+     "params": "audio adapter on Wan2.1-I2V-14B-480P",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Audio-driven video dubbing or image-to-video talking avatar with unlimited-length streaming and multi-person support; syncs lips plus head, body and expression.",
+     "good_at": "Long (about a minute and more) talking clips; fp8 build and a zero-persistent-parameter low-VRAM flag; 4-8 step LoRAs.",
+     "weak_at": "14B base: borderline for 16 GB even with fp8, so treat as the heaviest tier in this catalog; color drift after about a minute; FusionX LoRA worsens ID preservation.",
+     "people_say": "The HN posts about InfiniteTalk read as promotional, so the practitioner reports come from GitHub issues. Users call it excellent work and run it in ComfyUI with Kijai's workflow, but they ask whether image-to-video is capped in length. They also report poor lip-sync timing with Japanese audio, background people lip-syncing along with the main speaker, motion that looks exaggerated and jerky compared with MultiTalk, and install trouble with flash_attn and numpy versions.",
+     "links": {
+      "repo": "https://github.com/MeiGen-AI/InfiniteTalk",
+      "hf": "https://huggingface.co/MeiGen-AI/InfiniteTalk",
+      "paper": "https://arxiv.org/abs/2508.14033"
+     },
+     "community_links": [
+      "https://github.com/MeiGen-AI/InfiniteTalk/issues/10",
+      "https://github.com/MeiGen-AI/InfiniteTalk/issues/69",
+      "https://github.com/MeiGen-AI/InfiniteTalk/issues/70",
+      "https://github.com/MeiGen-AI/InfiniteTalk/issues/65",
+      "https://github.com/MeiGen-AI/InfiniteTalk/issues/177",
+      "https://github.com/MeiGen-AI/InfiniteTalk/issues/77"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "StableAvatar",
+     "org": "Francis-Rings",
+     "kind": "neural-model",
+     "params": "StableAvatar-1.3B on Wan2.1-1.3B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Infinite-length, identity-preserving audio-driven avatar video from a reference image, audio and prompt at 512x512, 480x832 or 832x480.",
+     "good_at": "Small 1.3B base: about 18 GB full-load, roughly half with model CPU offload, about 3 GB with sequential offload (slower); about 3 minutes for 5 s at 480x832 on an RTX 4090.",
+     "weak_at": "Output has no audio track (mux with ffmpeg); background music hurts sync; VAE decode of very long clips needs a lot of memory; Blackwell needs a cu128 torch build.",
+     "people_say": "Users praise the easy installation, but GitHub issues report mixed results: with TeaCache enabled, noise is not eliminated, and without it, lip sync is poor, though a 10-second clip took about three minutes and used roughly 28 GB of VRAM. Others report garbled frames, different outputs between single-GPU and multi-GPU inference, an attention assertion error when running the 14B model with DeepSpeed ZeRO-3, and setup errors on Windows and with checkpoint loading.",
+     "links": {
+      "repo": "https://github.com/Francis-Rings/StableAvatar",
+      "hf": "https://huggingface.co/FrancisRing/StableAvatar",
+      "paper": "https://arxiv.org/abs/2508.08248"
+     },
+     "community_links": [
+      "https://github.com/Francis-Rings/StableAvatar/issues/17",
+      "https://github.com/Francis-Rings/StableAvatar/issues/31",
+      "https://github.com/Francis-Rings/StableAvatar/issues/50",
+      "https://github.com/Francis-Rings/StableAvatar/issues/54",
+      "https://github.com/Francis-Rings/StableAvatar/issues/33",
+      "https://github.com/Francis-Rings/StableAvatar/issues/63"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OmniAvatar",
+     "org": "Omni-Avatar",
+     "kind": "neural-model",
+     "params": "1.3B and 14B Wan2.1-based",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Audio-driven full-body avatar video with adaptive body animation from prompt, reference image and audio; 14B weights June 2025, 1.3B in July 2025.",
+     "good_at": "14B drops to 8 GB with zero persistent parameters (22 s per step on A800); the 1.3B variant is the realistic small option.",
+     "weak_at": "480p only; quality depends heavily on prompt; overlap setting trades coherence for error build-up; needs separate Wan2.1 and wav2vec downloads.",
+     "people_say": "The comments are mostly GitHub issues about practical hurdles rather than praise. Users with little VRAM try the 1.3B model and ask for 14B output to compare, while others struggle to run multi-GPU inference on 4090s and to get it working on RTX 50-series cards under Windows. People trying to reproduce training report difficulty, such as no lip-sync alignment after days of training, and ask for details on input setup and data-cleaning thresholds.",
+     "links": {
+      "repo": "https://github.com/Omni-Avatar/OmniAvatar",
+      "paper": "https://arxiv.org/abs/2506.18866"
+     },
+     "community_links": [
+      "https://github.com/Omni-Avatar/OmniAvatar/issues/19",
+      "https://github.com/Omni-Avatar/OmniAvatar/issues/21",
+      "https://github.com/Omni-Avatar/OmniAvatar/issues/23",
+      "https://github.com/Omni-Avatar/OmniAvatar/issues/70",
+      "https://github.com/Omni-Avatar/OmniAvatar/issues/52",
+      "https://github.com/Omni-Avatar/OmniAvatar/issues/37"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FantasyTalking",
+     "org": "Fantasy-AMAP",
+     "kind": "neural-model",
+     "params": "audio adapter on Wan2.1-I2V-14B-720P",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Talking portrait video from an image, audio and optional text prompt, with coherent facial and body motion.",
+     "good_at": "README measured about 5 GB VRAM with zero persistent parameters (slow), 20 GB with 7B persistent.",
+     "weak_at": "14B base needs large system RAM in the low-VRAM mode; several multi-GB downloads; lip sync depends on audio-CFG tuning.",
+     "people_say": "The GitHub issues show people are interested in using their own audio and in other languages like Mandarin and Japanese. Reported problems include running out of memory on a 32GB RTX 5090 even at minimal settings, a fence-like mesh artifact when parallelizing inference across eight GPUs, and the first few frames flickering from dark to bright. One user was also confused that the face encoder and motion module described for the model don't seem to be in the released code.",
+     "links": {
+      "repo": "https://github.com/Fantasy-AMAP/fantasy-talking"
+     },
+     "community_links": [
+      "https://github.com/Fantasy-AMAP/fantasy-talking/issues/17",
+      "https://github.com/Fantasy-AMAP/fantasy-talking/issues/1",
+      "https://github.com/Fantasy-AMAP/fantasy-talking/issues/52",
+      "https://github.com/Fantasy-AMAP/fantasy-talking/issues/54",
+      "https://github.com/Fantasy-AMAP/fantasy-talking/issues/22",
+      "https://github.com/Fantasy-AMAP/fantasy-talking/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "KlingAIResearch/LivePortrait issues (ecosystem hub)",
+    "warmshao/FasterLivePortrait and GVCLab/PersonaLive for real-time",
+    "antgroup (EchoMimic, Ditto)",
+    "bytedance/LatentSync and TMElyralab/MuseTalk",
+    "r/StableDiffusion, r/comfyui, r/aivideo",
+    "arXiv cs.CV 'portrait animation' (2026 entries: Emo-LiveSync, SyncCache, Knot Forcing)"
+   ],
+   "gap": "No open model that combines audio-driven full-expression animation, 512+ px output, real-time speed and a clean commercial licence in under 16 GB: the best (Sonic, HunyuanPortrait, FantasyPortrait, InfiniteTalk) are 24-32 GB or on 14B bases, and fast ones lack lip-sync. Many 2026 real-time papers (RAP, Teller, MirrorMe, MobilePortrait) have no code."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Face swap and live face replacement",
+   "family": "Generation: image, 3D & animation",
+   "why": "Several of the most-starred local tools (Deep-Live-Cam, FaceFusion, VisoMaster, ComfyUI-ReActor, SimSwap) run on a consumer GPU and are a distinct job from identity-preserving generation. Consent, impersonation and licence (InsightFace non-commercial, AGPL/GPL) issues should be stated plainly in the entries.",
+   "examples": [
+    "Deep-Live-Cam",
+    "FaceFusion",
+    "VisoMaster",
+    "ComfyUI-ReActor",
+    "SimSwap"
+   ]
+  },
+  {
+   "name": "Lip sync and audio-driven talking-head video",
+   "family": "Generation: image, 3D & animation",
+   "why": "MuseTalk, LatentSync, Wav2Lip, Ditto, IMTalker and EchoMimic are a larger and faster-moving field than the single 'Portrait animation' row, and overlap speech/audio models; a separate category would let dubbing-style lip sync be compared on its own.",
+   "examples": [
+    "MuseTalk",
+    "LatentSync",
+    "Wav2Lip",
+    "Ditto",
+    "IMTalker",
+    "Rhubarb Lip Sync"
+   ]
+  },
+  {
+   "name": "Single-image layer decomposition and image-to-PSD",
+   "family": "Generation: image, 3D & animation",
+   "why": "See-through (SIGGRAPH 2026) and a March 2026 'workflow-aware structured layer decomposition' paper split illustrations into editable layers; this is the real bottleneck for Live2D-style rigging and for 2.5D games.",
+   "examples": [
+    "See-through",
+    "SeeThrough-GGUF-Win",
+    "Anime-layer-decomposition (zty0304)"
+   ]
+  },
+  {
+   "name": "Line-art colourisation and paint-bucket automation (2D animation)",
+   "family": "Generation: image, 3D & animation",
+   "why": "BasicPBC (CVPR 2024 inclusion matching), AniDoc and sketch colorizers are the other half of 2D animation automation next to in-betweening and are small enough for consumer GPUs.",
+   "examples": [
+    "BasicPBC",
+    "AniDoc",
+    "Paint Bucket Colorization with character design sheets"
+   ]
+  },
+  {
+   "name": "Humanoid and robot motion generation and retargeting",
+   "family": "Robotics and embodied AI",
+   "why": "Kimodo, ARDY and MotionBricks ship Unitree G1 checkpoints with MuJoCo qpos export, and robotics users are asking about foot-sliding for RL training; retargeting (AMASS, SMPL-X, BVH, Mixamo) is also a repeated pain point.",
+   "examples": [
+    "Kimodo G1",
+    "MotionBricks G1",
+    "keemap.rig.transfer",
+    "ardy2bvh"
+   ]
+  },
+  {
+   "name": "Video and monocular human motion capture to animation",
+   "family": "Vision",
+   "why": "GEM-X (NVIDIA, Apache-2.0 code, about 12 GB) turns video into SOMA motion and is the capture side of the generation story; it pairs with pose estimators and with motion retargeting tools.",
+   "examples": [
+    "GEM-X",
+    "SMPL-X Blender add-on",
+    "DWPose"
+   ]
+  },
+  {
+   "name": "Audio-driven gesture and dance generation",
+   "family": "Generation: image, 3D & animation",
+   "why": "EMAGE (speech to SMPL-X body, face and hands, about 0.7 GB) and EDGE (music to dance, about 12.5 GB measured) appear next to text-to-motion in benchmarking repos and are small enough for local use.",
+   "examples": [
+    "EMAGE (PantoMatrix)",
+    "EDGE (Stanford)"
+   ]
+  },
+  {
+   "name": "Identity-preserving video generation",
+   "family": "Generation: video",
+   "why": "Stand-In (Apache-2.0, lightweight plug-in) and ConsisID (CVPR 2025 Highlight) extend identity preservation to video on small footprints; they sit between portrait animation and general video generation.",
+   "examples": [
+    "Stand-In",
+    "ConsisID"
+   ]
+  },
+  {
+   "name": "Visual text and glyph rendering in images",
+   "family": "Generation: image, 3D & animation",
+   "why": "Font generation research (AnyArtisticGlyph, UM-Text, FontCrafter) overlaps with models that render legible, styled text inside generated images; this is a separate practical problem from making font files.",
+   "examples": [
+    "AnyArtisticGlyph",
+    "UM-Text",
+    "FontCrafter"
+   ]
+  },
+  {
+   "name": "Raster-to-vector classical tracing tools",
+   "family": "Generation: image, 3D & animation",
+   "why": "Potrace, AutoTrace, VTracer, OpenVector and SVGcode are the production workhorses and could be tracked as a separate non-neural subsection with the 'Image to vector' neural models.",
+   "examples": [
+    "Potrace",
+    "AutoTrace",
+    "VTracer",
+    "SVGcode",
+    "OpenVector"
+   ]
+  },
+  {
+   "name": "Automatic 3D rigging and skinning",
+   "family": "Generation: image, 3D & animation",
+   "why": "Generated or scanned meshes need skeletons and skin weights before any motion model can drive them; UniRig (MIT, needs about 8 GB for inference, SIGGRAPH 2025) and its successor SkinTokens are the open entries, with Rigify as the classic Blender baseline.",
+   "examples": [
+    "UniRig",
+    "SkinTokens",
+    "Blender Rigify",
+    "Mixamo auto-rigger (free but closed)"
+   ]
+  },
+  {
+   "name": "Anime and video upscaling and restoration",
+   "family": "Generation: image, 3D & animation",
+   "why": "Video2X, Real-ESRGAN, Real-CUGAN and Anime4K run on any Vulkan GPU and are what animation users pair with frame interpolation.",
+   "examples": [
+    "Video2X",
+    "Real-ESRGAN",
+    "Real-CUGAN",
+    "Anime4K"
+   ]
+  },
+  {
+   "name": "Subject-driven and multi-reference image generation",
+   "family": "Generation: image, 3D & animation",
+   "why": "UNO, USO and DreamO are a distinct small-model class (reference images in, new scene out, fp8 or nunchaku in 6-16 GB) wider than face identity.",
+   "examples": [
+    "UNO",
+    "USO",
+    "DreamO",
+    "OmniGen2"
+   ]
+  }
+ ]
+}

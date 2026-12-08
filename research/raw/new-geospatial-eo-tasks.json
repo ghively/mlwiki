@@ -1,0 +1,3054 @@
+{
+ "chunk": "new-geospatial-eo-tasks",
+ "family": "Geospatial & earth observation",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Photo geolocation (GeoCLIP, StreetCLIP)",
+   "does": "Estimates where on Earth a ground-level photo was taken, either as a GPS coordinate, a country/city label, or a probability map, by matching the image against learned location representations or an indexed set of street-view images.",
+   "uses": [
+    "OSINT and journalism verification of where a photo or video was shot",
+    "Tagging untagged personal photo libraries with a rough location",
+    "Visual place recognition and relocalization against a street-level image index",
+    "Geo-aware image search and dataset curation",
+    "GeoGuessr-style research and game bots"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Open geolocation models fall into two families. Global models (GeoCLIP, StreetCLIP, the OSV-5M baseline, PLONK) take any photo and return a coordinate or a country/region guess; they are small (tens of millions to a few hundred million parameters) and run on a laptop GPU or CPU. Retrieval pipelines (CosPlace, EigenPlaces, SALAD, MegaLoc, and OSINT tools built on them such as Netryx) match a photo against a pre-built index of street-view panoramas and can reach street level, but only inside areas you have indexed. The strongest published global system, PIGEON/PIGEOTTO, keeps its weights behind a request process for privacy reasons, so it is not a drop-in open model. Licences are a recurring friction: StreetCLIP is non-commercial and several OSINT tools ship without a licence file. Cloud services (Gemini or GPT-based pipelines, Picarta, GeoSpy) are left out of this catalog.",
+   "entries": [
+    {
+     "name": "GeoCLIP",
+     "org": "UCF Center for Research in Computer Vision (Vivanco Cepeda, Nayak, Shah)",
+     "kind": "neural-model",
+     "params": "CLIP ViT-L/14 image tower plus ~9M location encoder",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2023-09",
+     "status": "maintained",
+     "does": "Contrastively aligns photos with GPS coordinates: a GPS encoder turns candidate locations into CLIP-style embeddings and the model ranks a gallery of coordinates for each image. Installs with `pip install geoclip` and returns top-k coordinates with probabilities.",
+     "good_at": "Quick, small, worldwide coordinate guesses from a single photo; the GPS location encoder is reusable on its own as a location feature for other models.",
+     "weak_at": "Coarse (city or region level) rather than street level; accuracy drops on indoor, close-up or generic scenes with no regional cues.",
+     "people_say": "Issues on the repo are mostly about reproducing benchmark splits and the loss function, which suggests people mainly use it as a research baseline. Community ports exist, including an ONNX build for transformers.js and a Core ML macOS app.",
+     "links": {
+      "repo": "https://github.com/VicenteVivan/geo-clip",
+      "paper": "https://arxiv.org/abs/2309.16020",
+      "hf": "https://huggingface.co/MVRL/geoclip-location-encoder"
+     },
+     "community_links": [
+      "https://github.com/VicenteVivan/geo-clip/issues/14",
+      "https://github.com/VicenteVivan/geo-clip/issues/22"
+     ]
+    },
+    {
+     "name": "GeoCLIP ONNX (Xenova build)",
+     "org": "community (Xenova / Hugging Face)",
+     "kind": "neural-model",
+     "params": "~0.4B (CLIP ViT-L/14 based)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "An ONNX conversion of GeoCLIP so it can run in the browser or Node through transformers.js, with no Python or server.",
+     "good_at": "Private, client-side geolocation demos where the photo never leaves the machine.",
+     "weak_at": "Large download for a browser (file set is about 3.3 GB across formats); slower than native PyTorch on a GPU.",
+     "people_say": "Little discussion found beyond the model page; it is mainly used as a building block for web demos.",
+     "links": {
+      "hf": "https://huggingface.co/Xenova/geoclip-large-patch14"
+     },
+     "community_links": []
+    },
+    {
+     "name": "StreetCLIP",
+     "org": "Lukas Haas, Silas Alberti, Michal Skreta (Stanford, published as geolocal)",
+     "kind": "neural-model",
+     "params": "~0.4B (CLIP ViT-L/14-336 fine-tune)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2023-01",
+     "status": "stale",
+     "does": "A CLIP model fine-tuned on street-view imagery so that zero-shot prompts like 'a photo from <country>' or '<city>' work as a geolocator. Used through the standard transformers zero-shot-image-classification pipeline; an ONNX build also exists.",
+     "good_at": "Zero-shot country and city classification from street-level photos with no extra training; easy to fine-tune for a single city.",
+     "weak_at": "Gives labels you must supply (a list of candidate places), not coordinates; non-commercial licence blocks product use; weights last updated in 2023.",
+     "people_say": "A hub discussion thread on licensing has a commenter saying it is a great project but wishing the licence were permissive. Another thread reports difficulty reproducing the paper's numbers. It still draws the most downloads of any open geolocation model.",
+     "links": {
+      "hf": "https://huggingface.co/geolocal/StreetCLIP"
+     },
+     "community_links": [
+      "https://huggingface.co/geolocal/StreetCLIP/discussions/6",
+      "https://huggingface.co/geolocal/StreetCLIP/discussions/4"
+     ]
+    },
+    {
+     "name": "PLONK (Around the World in 80 Timesteps)",
+     "org": "Dufour, Picard, Kalogeiton, Landrieu (Ecole des Ponts / LIGM)",
+     "kind": "neural-model",
+     "params": "36M (iNaturalist variant 9M)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "A generative geolocator: it denoises random locations conditioned on image features, using diffusion or flow matching, to produce a probability density map over the globe rather than a single point. Checkpoints for OpenStreetView-5M, YFCC and iNaturalist are on the Hub and `pip install diff-plonk` loads them.",
+     "good_at": "Probabilistic answers (several plausible regions) and a sense of how localizable a photo is; small checkpoints (about 0.14 GB).",
+     "weak_at": "Still coarse; works from precomputed image embeddings so needs the matching image backbone installed; some requested variants (R3 diffusion and flow) lack released weights.",
+     "people_say": "A GitHub issue asks for the missing pretrained weights for the R3 diffusion and flow-matching variants, and another asks how to apply it to practical geolocation; there is little wider community chatter yet.",
+     "links": {
+      "repo": "https://github.com/nicolas-dufour/plonk",
+      "paper": "https://arxiv.org/abs/2412.06781",
+      "hf": "https://huggingface.co/nicolas-dufour/PLONK_OSV_5M",
+      "home": "https://nicolas-dufour.github.io/plonk"
+     },
+     "community_links": [
+      "https://github.com/nicolas-dufour/plonk/issues/4",
+      "https://github.com/nicolas-dufour/plonk/issues/7"
+     ]
+    },
+    {
+     "name": "OSV-5M baseline",
+     "org": "Astruc et al. (Ecole des Ponts / Imagine lab)",
+     "kind": "neural-model",
+     "params": "~0.3B (CLIP-sized backbone, checkpoint 1.3 GB)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "The reference baseline released with the OpenStreetView-5M benchmark: a fine-tuned vision transformer that predicts a geographic cell and then refines to coordinates. Useful as the starting point for training on your own region.",
+     "good_at": "A clean, documented training and evaluation recipe over five million street-level images.",
+     "weak_at": "A baseline, not a polished product; the repository has seen few updates since 2024.",
+     "people_say": "Issues are people asking where the best weights and the quadtree files live, which hints at friction in reproducing the setup.",
+     "links": {
+      "repo": "https://github.com/gastruc/osv5m",
+      "hf": "https://huggingface.co/osv5m/baseline"
+     },
+     "community_links": [
+      "https://github.com/gastruc/osv5m/issues/2",
+      "https://github.com/gastruc/osv5m/issues/4"
+     ]
+    },
+    {
+     "name": "MegaLoc",
+     "org": "Gabriele Berton, Carlo Masone (Politecnico di Torino)",
+     "kind": "neural-model",
+     "params": "DINOv2 ViT-B/14 backbone plus aggregator (~0.1B)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "A single image-retrieval model trained across six place-recognition datasets (indoor, outdoor, day, night, seasonal). It turns a photo into a compact descriptor you search against an index of geotagged images. Loads through torch.hub.",
+     "good_at": "Finding the right neighbourhood for a query photo when you hold a geotagged reference set; robust across conditions.",
+     "weak_at": "Needs your own reference index; train code and data were not released at first, and one user could not reproduce a published recall figure.",
+     "people_say": "Used as the retrieval stage in newer OSINT tools. Issues ask for training code, fine-tuning help and a Hugging Face release; one user could not reproduce the numbers on the Baidu Mall dataset.",
+     "links": {
+      "repo": "https://github.com/gmberton/MegaLoc"
+     },
+     "community_links": [
+      "https://github.com/gmberton/MegaLoc/issues/13",
+      "https://github.com/gmberton/MegaLoc/issues/5"
+     ]
+    },
+    {
+     "name": "CosPlace",
+     "org": "Gabriele Berton et al. (Politecnico di Torino)",
+     "kind": "neural-model",
+     "params": "ResNet-50 class backbone, 512-d descriptors",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "A visual place recognition model that turns a photo into a 512-dimensional descriptor for nearest-neighbour search over geotagged images; trained on a large street-view dataset in a way that scales to big areas.",
+     "good_at": "Cheap, fast global descriptors for large street-level indexes.",
+     "weak_at": "Older than EigenPlaces and MegaLoc and less robust to viewpoint change.",
+     "people_say": "Still the retrieval stage in the first Netryx tool, where users ask where to download the index shards. Little other discussion found.",
+     "links": {
+      "repo": "https://github.com/gmberton/CosPlace"
+     },
+     "community_links": [
+      "https://github.com/sparkyniner/Netryx-OpenSource-Next-Gen-Street-Level-Geolocation/issues/4"
+     ]
+    },
+    {
+     "name": "EigenPlaces",
+     "org": "Gabriele Berton et al. (Politecnico di Torino)",
+     "kind": "neural-model",
+     "params": "ResNet or ViT backbones, descriptors of a few hundred dims",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-07",
+     "status": "maintained",
+     "does": "A place recognition model trained to be robust to viewpoint change by clustering training images by viewing direction.",
+     "good_at": "Matching photos taken from a different angle than the reference images.",
+     "weak_at": "Like other retrieval models, only as good as the geotagged index you search.",
+     "people_say": "Users report they could not reproduce the paper's ResNet-50 recall on the SF-XL test, with a noticeable gap to the published numbers. Others ask how to build a training set from car-mounted cameras rather than panoramas, and one reports that the MultiSimilarity loss stayed at zero.",
+     "links": {
+      "repo": "https://github.com/gmberton/EigenPlaces"
+     },
+     "community_links": [
+      "https://github.com/gmberton/EigenPlaces/issues/3",
+      "https://github.com/gmberton/EigenPlaces/issues/4",
+      "https://github.com/gmberton/EigenPlaces/issues/14",
+      "https://github.com/gmberton/EigenPlaces/issues/8",
+      "https://github.com/gmberton/EigenPlaces/issues/15"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SALAD",
+     "org": "Sergio Izquierdo, Javier Civera (Universidad de Zaragoza)",
+     "kind": "neural-model",
+     "params": "DINOv2 backbone plus optimal-transport aggregator",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "A visual place recognition model that aggregates DINOv2 patch features using optimal transport to produce a global descriptor for retrieval.",
+     "good_at": "Strong retrieval descriptors from a foundation-model backbone.",
+     "weak_at": "GPL-3.0 licence is a barrier for closed products; needs a reference index.",
+     "people_say": "Users say they could not match the reported DINOv2+SALAD results when following the repo's training and evaluation pipeline. Others ask for smaller-descriptor pretrained models because the large 8192+256 version is slow on big datasets, and for a torch.hub release.",
+     "links": {
+      "repo": "https://github.com/serizba/salad"
+     },
+     "community_links": [
+      "https://github.com/serizba/salad/issues/6",
+      "https://github.com/serizba/salad/issues/20",
+      "https://github.com/serizba/salad/issues/1",
+      "https://github.com/serizba/salad/issues/7"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Netryx Astra V2",
+     "org": "community (sparkyniner)",
+     "kind": "tool-app",
+     "params": "MegaLoc (DINOv2 ViT-B/14) plus MASt3R matcher",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "no licence file found on the repo (README calls it open source); depends on MASt3R, which is non-commercial",
+     "released": "2026-03",
+     "status": "active",
+     "does": "A local-first street-level geolocator. It indexes street-view panoramas for an area you choose, retrieves candidates with MegaLoc, then confirms the match with MASt3R dense 3D matching and a spatial-consensus step, returning coordinates down to a few meters.",
+     "good_at": "Pinpointing exactly where a photo or video frame was shot inside a city you have indexed, with no cloud calls.",
+     "weak_at": "Only works where you have built an index; indexing is slow and can miss panoramas; the ambition ('sub-50 m, no landmarks needed') is a project claim, not independently confirmed; licence is unclear.",
+     "people_say": "Users report setup pain on Windows (model downloads, index generation, Triton compile) and an index with large missing swaths of panoramas for one European city. On the earlier release one user got it running on an AMD Strix Halo APU after installing nightly ROCm PyTorch.",
+     "links": {
+      "repo": "https://github.com/sparkyniner/Netryx-Astra-V2-Geolocation-Tool"
+     },
+     "community_links": [
+      "https://github.com/sparkyniner/Netryx-Astra-V2-Geolocation-Tool/issues/20",
+      "https://github.com/sparkyniner/Netryx-Astra-V2-Geolocation-Tool/issues/8",
+      "https://github.com/sparkyniner/Netryx-OpenSource-Next-Gen-Street-Level-Geolocation/issues/1"
+     ]
+    },
+    {
+     "name": "Netryx (original, CosPlace + ALIKED/DISK + LightGlue)",
+     "org": "community (sparkyniner)",
+     "kind": "tool-app",
+     "params": "CosPlace ResNet-50 plus keypoint matchers",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "superseded",
+     "does": "The first Netryx release: CosPlace retrieval followed by ALIKED/DISK keypoints and LightGlue matching, with fallbacks. The README itself now points to Astra V2.",
+     "good_at": "Same indexed street-level workflow as V2 with a lighter classical matching stack.",
+     "weak_at": "Nine-stage heuristic pipeline described as fragile by its own author; replaced by V2.",
+     "people_say": "Issues include a request for AMD GPU support, where the author says CPU fallback is 10 to 20 times slower, and a question about where to download the CosPlace index files.",
+     "links": {
+      "repo": "https://github.com/sparkyniner/Netryx-OpenSource-Next-Gen-Street-Level-Geolocation"
+     },
+     "community_links": [
+      "https://github.com/sparkyniner/Netryx-OpenSource-Next-Gen-Street-Level-Geolocation/issues/1"
+     ]
+    },
+    {
+     "name": "Community GeoGuessr classifiers on the Hub",
+     "org": "community (various)",
+     "kind": "neural-model",
+     "params": "small to base-sized classifiers (ConvNeXt V2, ViT, SigLIP-class)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "varies per repository (check each card)",
+     "released": "2024",
+     "status": "active",
+     "does": "Country or region classifiers fine-tuned on street-view or GeoGuessr-style screenshots, for example prithivMLmods/GeoGuessr-55 and several ConvNeXt V2 and ViT fine-tunes.",
+     "good_at": "Fast, tiny country-level guesses that can be fine-tuned further on a small GPU.",
+     "weak_at": "Country-level only, quality varies widely, training data provenance is often unstated.",
+     "people_say": "Download counts are small (tens to low hundreds), so they read as hobby projects and course work rather than established tools.",
+     "links": {
+      "hf": "https://huggingface.co/prithivMLmods/GeoGuessr-55"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EXIF GPS extraction (ExifLooter and ExifTool)",
+     "org": "community / Phil Harvey (ExifTool)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "ExifLooter Apache-2.0; ExifTool is Perl open source",
+     "released": "unknown",
+     "status": "active",
+     "does": "The non-ML first step: read GPS and timestamp tags embedded in the image file. ExifLooter scans URLs or folders for geolocation metadata and can look coordinates up on OpenStreetMap.",
+     "good_at": "Instant, exact location when a photo still carries its original metadata.",
+     "weak_at": "Most social platforms strip metadata, so it often returns nothing.",
+     "people_say": "Users of exifLooter hit install and run problems, including 'command not found' after a go install and a 'package is not in GOROOT' error on Go 1.18. One user was also unsure what its 'not Vulnerable' output meant on 360-camera images.",
+     "links": {
+      "repo": "https://github.com/aydinnyunus/exifLooter"
+     },
+     "community_links": [
+      "https://github.com/aydinnyunus/exifLooter/issues/5",
+      "https://github.com/aydinnyunus/exifLooter/issues/2",
+      "https://github.com/aydinnyunus/exifLooter/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "MVRL (Washington University) and the GeoCLIP authors",
+    "Lukas Haas / Stanford (PIGEON, StreetCLIP)",
+    "gmberton on GitHub (CosPlace, EigenPlaces, MegaLoc)",
+    "OpenStreetView-5M and the Hugging Face geolocation tag",
+    "Bellingcat and OSINT communities that test these tools"
+   ],
+   "gap": "No open, high-quality global model fine-tuned from a modern vision-language model is available as weights: PIGEON/PIGEOTTO weights are request-only, and the strongest results in the literature rely on closed multimodal APIs. There is also no permissively licensed street-level retrieval index; every open tool makes you crawl and index your own panoramas."
+  },
+  {
+   "name": "Land cover, flood and change detection from satellite imagery",
+   "does": "Labels each pixel of satellite or aerial imagery as land-cover class, water or flooded area, or marks where two dates differ, using fine-tuned foundation models, small segmentation networks or classical index and time-series methods.",
+   "uses": [
+    "Flood extent mapping after storms from Sentinel-1 radar or Sentinel-2 optical scenes",
+    "Land-cover and land-use maps for planning and carbon accounting",
+    "Burn-scar and deforestation change monitoring",
+    "Building and infrastructure change detection between two image dates",
+    "Cheap baselines before spending effort on a bigger model"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Practitioners now start from an open geospatial foundation model (Prithvi-EO-2.0, TerraMind, Granite geospatial) and fine-tune a small decoder through TerraTorch or TorchGeo; ready-made flood and burn-scar checkpoints exist for these. For radar flood mapping Microsoft's small Sentinel-1 model is a lightweight open option. Bi-temporal change detection remains a research-heavy area with many Siamese transformer and Mamba models, but toolkits like open-cd and torchange bundle them behind one config system, and the repos often need hand-fixing for custom band counts and CUDA ops. Classic methods stay in daily use: water indices with Otsu thresholds, random forests in Orfeo Toolbox or eo-learn, and CCDC-style time-series break detection. Global land-cover products (Dynamic World, ESA WorldCover, Esri) are consumed as data; I found no open weights for the models behind them. Cloud cover and domain shift between regions remain the main open problems.",
+   "entries": [
+    {
+     "name": "Prithvi-EO-2.0 (300M) with burn-scar and flood fine-tunes",
+     "org": "IBM and NASA",
+     "kind": "neural-model",
+     "params": "300M (checkpoint ~1.3 GB)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "active",
+     "does": "A multi-temporal Harmonized Landsat-Sentinel-2 foundation model with released fine-tuned checkpoints, including one for burn-scar segmentation; a 100M Prithvi-EO-1.0 checkpoint fine-tuned on Sen1Floods11 water mapping is also on the Hub.",
+     "good_at": "Starting point for flood, burn-scar and cropland segmentation on HLS-style six-band data using TerraTorch.",
+     "weak_at": "Expects HLS-like bands and 30 m scale; best on the regions and sensors it was trained on.",
+     "people_say": "Hub download counts are high for the base model and modest for the task checkpoints; people mostly use them as backbones inside TerraTorch pipelines.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-BurnScars"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Prithvi-EO-1.0 100M Sen1Floods11 flood checkpoint",
+     "org": "IBM and NASA",
+     "kind": "neural-model",
+     "params": "100M (checkpoint ~1.2 GB)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-08",
+     "status": "superseded",
+     "does": "Earlier Prithvi checkpoint fine-tuned for surface-water and flood segmentation on the Sen1Floods11 dataset.",
+     "good_at": "A small, ready checkpoint for water mapping from Sentinel-2 bands.",
+     "weak_at": "Superseded by Prithvi-EO-2.0 and TerraMind-based flood models; Hub download counts are near zero.",
+     "people_say": "Little discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TerraMind-base-Flood",
+     "org": "IBM and ESA",
+     "kind": "neural-model",
+     "params": "TerraMind base fine-tune (checkpoint ~0.7 GB)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "TerraMind base model fine-tuned on the ImpactMesh-Flood dataset with a temporal wrapper that fuses multi-date and multi-sensor inputs (optical, radar, elevation) to map floods.",
+     "good_at": "Multimodal, multi-temporal flood mapping when you have several sensors for the same event.",
+     "weak_at": "Brand-new; the technical report is marked as coming soon on the card; needs TerraTorch and the ImpactMesh data modules.",
+     "people_say": "Little discussion found beyond the model page.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-esa-geospatial/TerraMind-base-Flood"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Granite geospatial UKI flood detection",
+     "org": "IBM Research",
+     "kind": "neural-model",
+     "params": "Prithvi-class backbone fine-tune (checkpoint ~1.1 GB)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Segments surface water and flood from Sentinel-2 and Sentinel-1 imagery, fine-tuned on Copernicus Emergency Management events in the UK and Ireland; the base model can be fine-tuned for other regions.",
+     "good_at": "Flooded-area maps in the UK and Ireland, with a Colab notebook on a T4.",
+     "weak_at": "Tuned to UK and Ireland flood events; some events were obscured by cloud in training.",
+     "people_say": "Little discussion found; the card suggests fine-tuning the base model for other places.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-geospatial-uki-flooddetection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Flood foundation Prithvi 600M (chrimerss)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "600M",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "stale",
+     "does": "A community fine-tune of the 600M Prithvi model for flood segmentation, published as a single large checkpoint.",
+     "good_at": "Larger-backbone flood segmentation experiments.",
+     "weak_at": "About 6.6 GB of files; sparse documentation; last updated 2025-07.",
+     "people_say": "Little discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/chrimerss/flood-foundation-prithvi-600m"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Microsoft AI for Good flood model (ai4g-flood)",
+     "org": "Microsoft AI for Good",
+     "kind": "neural-model",
+     "params": "small (checkpoint ~30 MB)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "A compact Sentinel-1 radar model that takes a pre-event and post-event pair (VV and VH) and outputs flooded areas. Runs from Planetary Computer queries or local image pairs.",
+     "good_at": "Flood mapping through cloud cover, with a small model that runs on a laptop.",
+     "weak_at": "Trained on radiometrically terrain-corrected Sentinel-1 data from a specific provider and needs same-satellite, same-time-of-day image pairs; documents post-filtering for false positives.",
+     "people_say": "Windows users report a NotImplementedError when loading the checkpoint, because it was saved on Linux or macOS with PosixPath objects. A pull request adds a fix for this cross-platform loading problem.",
+     "links": {
+      "repo": "https://github.com/microsoft/ai4g-flood",
+      "hf": "https://huggingface.co/torchgeo/ai4g_flood"
+     },
+     "community_links": [
+      "https://github.com/microsoft/ai4g-flood/issues/15",
+      "https://github.com/microsoft/ai4g-flood/pull/16"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "open-cd",
+     "org": "Kaiyu Li (likyoo)",
+     "kind": "library",
+     "params": "n/a (model zoo)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-07",
+     "status": "maintained",
+     "does": "An OpenMMLab-style change-detection toolbox with many Siamese and transformer models behind one config system.",
+     "good_at": "Comparing and training many bi-temporal change detectors on building, land-cover or custom datasets.",
+     "weak_at": "MMCV/MMSeg version juggling; custom band counts need code changes.",
+     "people_say": "A highly commented issue describes a 4-band RGB plus near-infrared dataset that trains and validates but fails when drawing test masks; custom-dataset and config questions dominate the tracker.",
+     "links": {
+      "repo": "https://github.com/likyoo/open-cd"
+     },
+     "community_links": [
+      "https://github.com/likyoo/open-cd/issues/53"
+     ]
+    },
+    {
+     "name": "ChangeFormer",
+     "org": "Wele Gedara Chaminda Bandara, Vishal Patel (Johns Hopkins)",
+     "kind": "neural-model",
+     "params": "tens of millions (transformer Siamese)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021-12",
+     "status": "stale",
+     "does": "A hierarchical transformer Siamese network that compares two aligned images and predicts a binary change map.",
+     "good_at": "A well-known transformer baseline for building-change datasets like LEVIR-CD and DSIFN.",
+     "weak_at": "Binary change only out of the box; users keep asking how to extend it to multiple classes or new datasets.",
+     "people_say": "The most-commented issues are about multi-class labels and training on new datasets, which suggests people adopt it as a starting recipe and then struggle to adapt it.",
+     "links": {
+      "repo": "https://github.com/wgcban/ChangeFormer"
+     },
+     "community_links": [
+      "https://github.com/wgcban/ChangeFormer/issues/42",
+      "https://github.com/wgcban/ChangeFormer/issues/40"
+     ]
+    },
+    {
+     "name": "ChangeMamba",
+     "org": "Hongruixuan Chen et al. (University of Tokyo / RIKEN)",
+     "kind": "neural-model",
+     "params": "Mamba (VMamba) backbones, tiny to base",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "Applies state-space (Mamba) backbones to binary change detection, semantic change detection and building damage assessment.",
+     "good_at": "Change detection with a linear-cost global-context backbone; covers building damage assessment as well.",
+     "weak_at": "Needs the compiled mamba selective-scan CUDA ops, so NVIDIA GPU only and awkward to install.",
+     "people_say": "Issue threads include a missing selective_scan CUDA symbol error at inference and users who cannot match the reported accuracy on SYSU-CD when loading checkpoints.",
+     "links": {
+      "repo": "https://github.com/ChenHongruixuan/ChangeMamba"
+     },
+     "community_links": [
+      "https://github.com/ChenHongruixuan/ChangeMamba/issues/59",
+      "https://github.com/ChenHongruixuan/ChangeMamba/issues/24"
+     ]
+    },
+    {
+     "name": "torchange (AnyChange, Changen2)",
+     "org": "Zhuo Zheng et al. (Stanford)",
+     "kind": "library",
+     "params": "n/a (model zoo; AnyChange builds on SAM)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "A unified change-representation learning library including AnyChange, a zero-shot approach that reuses the Segment Anything model to find changes between two dates without change-specific training.",
+     "good_at": "Zero-shot change proposals and synthetic change training data.",
+     "weak_at": "Zero-shot masks are class-agnostic and need filtering; recent dependency breakages are reported.",
+     "people_say": "Open issues include a request to release AnyChange on the Hub and recent breakages tied to new Albumentations and verbose-flag changes.",
+     "links": {
+      "repo": "https://github.com/Z-Zheng/pytorch-change-models"
+     },
+     "community_links": [
+      "https://github.com/Z-Zheng/pytorch-change-models/issues/5",
+      "https://github.com/Z-Zheng/pytorch-change-models/issues/42"
+     ]
+    },
+    {
+     "name": "BIT (Bitemporal Image Transformer)",
+     "org": "Hao Chen, Zipeng Qi, Zhenwei Shi (Beihang University)",
+     "kind": "neural-model",
+     "params": "small (ResNet-18 backbone plus transformer)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "no licence file",
+     "released": "2021-07",
+     "status": "stale",
+     "does": "An early transformer change detector that turns each image into a few tokens and models context between dates.",
+     "good_at": "A light, easily understood baseline for building change detection.",
+     "weak_at": "No licence is stated on the repo; not updated since 2021.",
+     "people_say": "Often cited and reimplemented in later toolkits; little current discussion.",
+     "links": {
+      "repo": "https://github.com/justchenhao/BIT_CD"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Fully convolutional Siamese change detection (FC-EF, FC-Siam-conc, FC-Siam-diff)",
+     "org": "Rodrigo Caye Daudt (ONERA / ETH)",
+     "kind": "neural-model",
+     "params": "~1M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "no licence file",
+     "released": "2018",
+     "status": "stale",
+     "does": "Small fully convolutional networks that take two co-registered images and output a change map; the standard tiny baselines.",
+     "good_at": "Training from scratch on small datasets on any machine, including CPU.",
+     "weak_at": "Older architectures; no pretrained foundation-model features.",
+     "people_say": "Still re-implemented as the lower bound in newer papers and toolkits; no fresh discussion found.",
+     "links": {
+      "repo": "https://github.com/rcdaudt/fully_convolutional_change_detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SegFormer land-cover fine-tunes (DeepGlobe, LoveDA, OpenEarthMap)",
+     "org": "community (Hub users)",
+     "kind": "neural-model",
+     "params": "3.7M (B0) to 64M (B5)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "varies per repository (check each card)",
+     "released": "2023",
+     "status": "active",
+     "does": "Community SegFormer fine-tunes for land-cover classes on public datasets, for example segformer-b0 on DeepGlobe and SegFormer fine-tunes on LoveDA and landcover datasets.",
+     "good_at": "Quick RGB land-cover maps and demos on a small GPU or CPU.",
+     "weak_at": "Trained on a specific aerial dataset and class list; little validation outside it; cards are thin.",
+     "people_say": "Download counts reach into the low thousands for the best of them; mostly used as starting points for fine-tuning.",
+     "links": {
+      "hf": "https://huggingface.co/nave1616/SegFormer-landcover-FT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenEarthMap-SAR baseline U-Net (DFC 2025)",
+     "org": "IEEE GRSS Data Fusion Contest organisers via TorchGeo",
+     "kind": "neural-model",
+     "params": "U-Net with EfficientNet-B4 encoder",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "A baseline U-Net trained for land-cover segmentation directly from SAR imagery (Umbra open data).",
+     "good_at": "Land cover from radar when optical imagery is cloudy.",
+     "weak_at": "A contest baseline, not a tuned production model; Umbra imagery is high resolution and not global.",
+     "people_say": "Little discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/torchgeo/umbra_gec_unet_effb4_openearthmap_sar"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NDWI/MNDWI water index with Otsu thresholding",
+     "org": "community (classic remote sensing)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "n/a (standard method; implemented in scikit-image, rasterio and GIS tools)",
+     "released": "1996",
+     "status": "active",
+     "does": "Computes a normalized water index from green and near-infrared or shortwave-infrared bands and picks a threshold automatically (Otsu) to map open water.",
+     "good_at": "Fast, explainable surface-water maps with no training data; a sensible first baseline for flood work.",
+     "weak_at": "Struggles with shadows, built-up areas, turbid or vegetated water and anything under cloud.",
+     "people_say": "Widely recommended as the first thing to try before any deep model; no specific thread read.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "Orfeo ToolBox (OTB)",
+     "org": "CNES (French space agency) and community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015",
+     "status": "active",
+     "does": "An image-processing library for remote sensing with random-forest and SVM classifiers, segmentation, change detection and large-scene streaming; the SR4RS tool also builds on it.",
+     "good_at": "Classical supervised land-cover classification on large rasters without loading them into RAM.",
+     "weak_at": "Learning curve; fewer deep-learning conveniences than the Python stacks.",
+     "people_say": "Maintained continuously (the GitHub mirror was updated the same day I checked); no thread read.",
+     "links": {
+      "repo": "https://github.com/orfeotoolbox/OTB"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "eo-learn",
+     "org": "Sinergise (Sentinel Hub)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018-05",
+     "status": "maintained",
+     "does": "A Python framework that structures Sentinel and other EO data into patches, handles cloud masking and compositing, and plugs into scikit-learn or deep-learning training for land cover and crop mapping.",
+     "good_at": "End-to-end, reproducible EO pipelines from download to classifier.",
+     "weak_at": "Heavily oriented to Sentinel Hub data access; a large dependency stack.",
+     "people_say": "Widely used in the Sentinel Hub community; no thread read for this catalogue.",
+     "links": {
+      "repo": "https://github.com/sentinel-hub/eo-learn"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "pyccd (CCDC continuous change detection)",
+     "org": "USGS EROS (LCMAP team)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Unlicense (repository archived)",
+     "released": "2016-09",
+     "status": "stale",
+     "does": "A Python implementation of the Continuous Change Detection and Classification algorithm that fits harmonic time-series models per pixel and flags breaks in Landsat stacks.",
+     "good_at": "Dating forest loss, burns and land-use change from long Landsat time series.",
+     "weak_at": "The listed repository is archived; per-pixel fitting is slow in pure Python.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/repository-preservation/lcmap-pyccd"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "IBM Research and NASA geospatial on the Hub (Prithvi, TerraMind, Granite)",
+    "Microsoft AI for Good and the Planetary Computer",
+    "TorchGeo and TerraTorch releases",
+    "Sentinel Hub / eo-learn community",
+    "IEEE GRSS Data Fusion Contest releases"
+   ],
+   "gap": "No open, globally trained land-cover model with released weights comparable to Dynamic World or Esri land cover; those models are consumed only as map products. Open multi-class bi-temporal change detection that works across sensors without retraining is also missing."
+  },
+  {
+   "name": "Remote-sensing vision-language models (GeoChat, EarthDial, SkySenseGPT)",
+   "does": "Multimodal chat models that look at satellite or aerial images and answer questions, describe scenes, count objects, or ground text to boxes and regions, usually by fine-tuning a general vision-language model on remote-sensing instruction data.",
+   "uses": [
+    "Asking natural-language questions about overhead imagery (what is here, how many, where)",
+    "Scene description and region captioning for image archives",
+    "Visual grounding of objects and regions in aerial photos",
+    "Multi-temporal change questions on image pairs",
+    "Research baselines for remote-sensing assistants"
+   ],
+   "maturity": "early",
+   "state_of_play": "The field started with LLaVA-style 7B models (GeoChat, SkySenseGPT, VHM, LHRS-Bot, TEOChat) and has moved to 3B to 4B models built on InternVL or Qwen2.5-VL (EarthDial, EarthMind, AdaptLLM's remote-sensing Qwen2.5-VL). A 7B model fits a 16 GB card only when quantized (4-bit via bitsandbytes), while the 3B to 4B models fit in bf16. Support is research-grade: demos break on missing files, training data and code are often delayed, and many weights ship without a clear licence. EarthDial adds multispectral and methane or urban-heat-island variants, TEOChat handles image sequences, and GeoPixel adds pixel-level grounding but a user reported out-of-memory on a 14.6 GB card, so I left it out of the 16 GB catalogue. Community GGUF builds exist for a few models, which makes llama.cpp or Ollama use plausible but untested here.",
+   "entries": [
+    {
+     "name": "GeoChat",
+     "org": "MBZUAI (Mohamed bin Zayed University of AI)",
+     "kind": "neural-model",
+     "params": "7B (LLaVA-1.5 with Vicuna, CLIP vision tower)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (weights on the Hub; repo has no licence file)",
+     "released": "2023-11",
+     "status": "stale",
+     "does": "The first grounded vision-language model for remote sensing: it answers questions about aerial images, describes regions, and returns bounding-box grounded answers. A community GGUF build is on the Hub.",
+     "good_at": "General chat, region description and grounding on aerial and satellite RGB imagery.",
+     "weak_at": "Footprint estimate is for 4-bit loading; the demo is brittle; the repo was last updated in late 2024.",
+     "people_say": "The most-commented issues are about launching the demo: a missing image processor and loader errors, with users posting hand-edited fixes to the CLIP encoder file. Another thread asks how to run a LoRA-fine-tuned checkpoint.",
+     "links": {
+      "repo": "https://github.com/mbzuai-oryx/GeoChat",
+      "hf": "https://huggingface.co/MBZUAI/geochat-7B"
+     },
+     "community_links": [
+      "https://github.com/mbzuai-oryx/GeoChat/issues/13",
+      "https://github.com/mbzuai-oryx/GeoChat/issues/35"
+     ]
+    },
+    {
+     "name": "EarthDial",
+     "org": "IBM Research and MBZUAI",
+     "kind": "neural-model",
+     "params": "4.1B (InternVL-style)",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (code); weights licence not stated on the card",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "A CVPR 2025 conversational model for multi-sensor Earth observation with RGB, multispectral and a methane or urban-heat-island variant, supporting classification, detection, captioning and change questions.",
+     "good_at": "Questions over multispectral and multi-temporal inputs, not just RGB.",
+     "weak_at": "Requires several separate checkpoints per sensor type; demo and training code gaps.",
+     "people_say": "Issues report the demo failing on missing configuration files and ask for the Stage 1 pretraining code and the instruction dataset.",
+     "links": {
+      "repo": "https://github.com/hiyamdebary/EarthDial",
+      "hf": "https://huggingface.co/akshaydudhane/EarthDial_4B_RGB",
+      "paper": "https://arxiv.org/abs/2412.15190"
+     },
+     "community_links": [
+      "https://github.com/hiyamdebary/EarthDial/issues/5",
+      "https://github.com/hiyamdebary/EarthDial/issues/2"
+     ]
+    },
+    {
+     "name": "SkySenseGPT (SkySense-Chat)",
+     "org": "Junwei Luo et al. (Luo-Z13 on GitHub)",
+     "kind": "neural-model",
+     "params": "7B (LLaVA-style with CLIP vision tower)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (repo)",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "A scene-graph-enhanced remote-sensing vision-language model with a large instruction dataset aimed at fine-grained object relations; the repo is now named SkySense-Chat.",
+     "good_at": "Describing relationships between objects in overhead imagery.",
+     "weak_at": "Dataset images are not bundled; weights have no stated licence.",
+     "people_say": "Issues ask about the training stage and where to find the dataset's images, which suggests reproduction is difficult.",
+     "links": {
+      "repo": "https://github.com/Luo-Z13/SkySense-Chat",
+      "hf": "https://huggingface.co/ll-13/SkySenseGPT-7B-CLIP-ViT"
+     },
+     "community_links": [
+      "https://github.com/Luo-Z13/SkySense-Chat/issues/9",
+      "https://github.com/Luo-Z13/SkySense-Chat/issues/6"
+     ]
+    },
+    {
+     "name": "TEOChat",
+     "org": "Jeremy Irvin et al. (Stanford, Ermon group)",
+     "kind": "neural-model",
+     "params": "7B (LLaVA-1.5 style)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "The first vision-language assistant for temporal Earth observation: it takes sequences of images and answers questions about change, with 4-bit loading supported through bitsandbytes.",
+     "good_at": "Multi-date questions, change description and temporal classification.",
+     "weak_at": "Quantized inference has hit bitsandbytes shape errors; the full release is a 27 GB file set.",
+     "people_say": "Issues report a bitsandbytes assertion error in the projector during inference, trouble running the local demo, and requests for inference and validation code.",
+     "links": {
+      "repo": "https://github.com/ermongroup/TEOChat",
+      "hf": "https://huggingface.co/jirvin16/TEOChat"
+     },
+     "community_links": [
+      "https://github.com/ermongroup/TEOChat/issues/17",
+      "https://github.com/ermongroup/TEOChat/issues/3"
+     ]
+    },
+    {
+     "name": "LHRS-Bot (Nova)",
+     "org": "NJU-LHRS (Nanjing University)",
+     "kind": "neural-model",
+     "params": "7B (Llama-2 based)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (repo); MIT (Nova weights card)",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "A multimodal model for remote sensing trained with volunteered geographic information paired to imagery, with a Nova update for better grounding.",
+     "good_at": "Classification, captioning and visual grounding questions on RGB imagery.",
+     "weak_at": "Needs a local copy of the Llama-2 base model and a code path that expects a hub id.",
+     "people_say": "A reported issue is the inference script trying to download Llama-2 from the Hub even when a local copy is configured; others question the visual-grounding evaluation protocol.",
+     "links": {
+      "repo": "https://github.com/NJU-LHRS/LHRS-Bot",
+      "hf": "https://huggingface.co/LHRS/LHRS-Bot-Nova"
+     },
+     "community_links": [
+      "https://github.com/NJU-LHRS/LHRS-Bot/issues/3",
+      "https://github.com/NJU-LHRS/LHRS-Bot/issues/18"
+     ]
+    },
+    {
+     "name": "VHM (Versatile and Honest remote-sensing VLM)",
+     "org": "community research (FitzPC on the Hub)",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not stated on the card",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "A 7B remote-sensing vision-language model trained with honesty-oriented data so it can say when an object is not present. A GGUF conversion exists on the Hub.",
+     "good_at": "Question answering and refusal when the object is absent.",
+     "weak_at": "Sparse documentation; no licence on the card.",
+     "people_say": "Little public discussion found; a small community GGUF build exists.",
+     "links": {
+      "hf": "https://huggingface.co/FitzPC/vhm_7B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EarthMind (4B)",
+     "org": "community research (sy1998)",
+     "kind": "neural-model",
+     "params": "3.9B",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "A 4B multi-granular multi-sensor remote-sensing model, with a multi-sensor variant, intended for understanding and grounding across optical and SAR inputs.",
+     "good_at": "Multi-sensor and pixel-level reasoning in a model small enough for one consumer GPU.",
+     "weak_at": "Few independent reports; several third-party retrains of the weights appear on the Hub.",
+     "people_say": "Little discussion found beyond the model page.",
+     "links": {
+      "hf": "https://huggingface.co/sy1998/EarthMind-4B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AdaptLLM remote-sensing Qwen2.5-VL-3B",
+     "org": "AdaptLLM (domain-adaptive post-training, EMNLP 2025)",
+     "kind": "neural-model",
+     "params": "~3.8B (Qwen2.5-VL-3B base)",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Qwen research licence (non-commercial terms, per the card)",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Qwen2.5-VL-3B post-trained on remote-sensing visual instructions, so it behaves like a stock modern VLM with better aerial image knowledge.",
+     "good_at": "A familiar transformers pipeline and a base model that already supports high-resolution inputs.",
+     "weak_at": "The Qwen research licence limits commercial use; the card shows no remote-sensing-specific grounding abilities.",
+     "people_say": "Modest uptake (hundreds of downloads); no community threads read.",
+     "links": {
+      "hf": "https://huggingface.co/AdaptLLM/remote-sensing-Qwen2.5-VL-3B-Instruct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AdaptLLM remote-sensing Qwen2-VL-2B (GGUF)",
+     "org": "AdaptLLM; GGUF by mradermacher",
+     "kind": "neural-model",
+     "params": "~2B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (per the GGUF card)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "A 2B Qwen2-VL model adapted to remote-sensing visual instructions, with community GGUF quantizations for llama.cpp-style runtimes.",
+     "good_at": "Running a remote-sensing VLM on CPU or a small GPU.",
+     "weak_at": "Small model; GGUF vision support depends on the runtime.",
+     "people_say": "Hundreds of downloads of the GGUF; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/mradermacher/remote-sensing-Qwen2-VL-2B-Instruct-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GeoGround",
+     "org": "VisionXLab",
+     "kind": "neural-model",
+     "params": "7B (LLaVA-style)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not stated on the card",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A unified model for remote-sensing visual grounding that handles horizontal boxes, oriented boxes and segmentation-style outputs.",
+     "good_at": "Grounding objects with rotated boxes in aerial scenes.",
+     "weak_at": "Training code and some files were not released at first.",
+     "people_say": "Issues ask for the training code, report missing related files, and request the dataset.",
+     "links": {
+      "repo": "https://github.com/VisionXLab/GeoGround",
+      "hf": "https://huggingface.co/erenzhou/GeoGround"
+     },
+     "community_links": [
+      "https://github.com/VisionXLab/GeoGround/issues/7",
+      "https://github.com/VisionXLab/GeoGround/issues/6"
+     ]
+    }
+   ],
+   "watch": [
+    "MBZUAI Oryx (GeoChat, EarthDial, GeoPixel)",
+    "IBM Research geospatial",
+    "Stanford Ermon group (TEOChat)",
+    "Hugging Face tags for remote-sensing and image-text-to-text",
+    "IEEE GRSS and CVPR EarthVision workshops"
+   ],
+   "gap": "No remote-sensing VLM ships with a clean permissive licence, a quantized one-command runtime and a maintained demo; most require hand-fixing, and the best pixel-grounding model (GeoPixel 7B) was reported to run out of memory on a 14.6 GB GPU."
+  },
+  {
+   "name": "Canopy height and above-ground biomass estimation",
+   "does": "Predicts tree or vegetation height and the mass of living plant material per pixel from optical or radar satellite imagery, usually trained against spaceborne or airborne lidar such as GEDI.",
+   "uses": [
+    "Forest carbon accounting and nature-based-solution verification",
+    "Mapping tree height from high-resolution imagery for forestry and fire-risk models",
+    "Gap-filling lidar coverage with continuous maps",
+    "Tracking deforestation and regrowth over time",
+    "Cheap baselines using tabular models on GEDI footprints"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Open canopy-height models now come in three flavours: Meta's high-resolution models built on a self-supervised ViT and trained on commercial 0.6 m imagery (v1 with a DINO backbone, and a 2026 gated v2 on DINOv3), ETH's 10 m global Sentinel-2 model trained against GEDI, and IBM's Granite geospatial fine-tunes of Prithvi for canopy height and biomass from Harmonized Landsat-Sentinel imagery. Biomass is harder: it is rarely observed directly, labels are sparse lidar-derived estimates, and models saturate in dense forest, so most users compare several products or fit their own gradient-boosting model on GEDI footprints. Tooling around GEDI data (gediDB, pySL4Land) is mature. Models trained in one region generalise poorly elsewhere and a third-party validation card for the Meta v2 mirror shows substantial disagreement with its reference tiles, so local validation is essential. Airborne-lidar tree-height tools (lidR) are covered under tree-crown catalog entries.",
+   "entries": [
+    {
+     "name": "HighResCanopyHeight (Meta and WRI)",
+     "org": "Meta AI and World Resources Institute (Tolan et al.)",
+     "kind": "neural-model",
+     "params": "self-supervised ViT backbone plus DPT head (model download ~2.9 GB)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-10",
+     "status": "maintained",
+     "does": "Predicts meter-scale canopy height from 0.5 to 1 m RGB aerial or satellite imagery. Inference code and model checkpoints are on GitHub and a global map is hosted on AWS open data.",
+     "good_at": "Detailed tree-height maps from high-resolution RGB imagery; the global product covers the whole world.",
+     "weak_at": "Tile seams: predictions jump at tile boundaries unless you overlap tiles; weights are tied to commercial Maxar-style imagery and the setup scripts need data fetched from S3.",
+     "people_say": "A user mapping the Himalaya saw jumps at tile edges (for example 18 m to 26 m) and the Meta authors replied to use overlapping tiles and blend them. Another thread complained that the project was incomplete and got a data-download command added to the README.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/HighResCanopyHeight"
+     },
+     "community_links": [
+      "https://github.com/facebookresearch/HighResCanopyHeight/issues/14",
+      "https://github.com/facebookresearch/HighResCanopyHeight/issues/3"
+     ]
+    },
+    {
+     "name": "Canopy Height Model v2 (DINOv3 ViT-L, Meta)",
+     "org": "Meta AI",
+     "kind": "neural-model",
+     "params": "337M (DINOv3 ViT-L/16 plus DPT head; checkpoint 1.5 GB)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "browser"
+     ],
+     "licence": "DINOv3 licence (custom Meta licence, gated on the Hub)",
+     "released": "2026-03",
+     "status": "active",
+     "does": "The successor to the Meta canopy-height model: a DPT head on the DINOv3 satellite ViT-L backbone, distributed as a gated checkpoint with an ONNX conversion for transformers.js and a third-party packaged mirror.",
+     "good_at": "Canopy height estimation with a more modern backbone and a transformers-compatible pipeline.",
+     "weak_at": "Gated access; new, so little independent testing; the mirror's own validation card shows large disagreement with its reference tiles.",
+     "people_say": "Little discussion beyond the model page; one Hub discussion is a request to add Transformers weights.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/dinov3-vitl16-chmv2-dpt-head",
+      "repo": "https://github.com/facebookresearch/dinov3"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Global canopy height model (ETH Zurich, Lang et al.)",
+     "org": "ETH Zurich EcoVision lab (Nico Lang et al.)",
+     "kind": "neural-model",
+     "params": "CNN ensemble regressing GEDI heights",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-06",
+     "status": "stale",
+     "does": "A 10 m global canopy-height approach using Sentinel-2 imagery and GEDI lidar labels, with code for training and for producing the maps.",
+     "good_at": "Large-area, 10 m canopy-height mapping with an uncertainty estimate.",
+     "weak_at": "Pretrained weights are hard to find in the repo; dataset files in HDF5.",
+     "people_say": "Issues ask for pretrained model files, package versions, and help reading the HDF5 dataset; the repo has not been touched since 2023.",
+     "links": {
+      "repo": "https://github.com/langnico/global-canopy-height-model"
+     },
+     "community_links": [
+      "https://github.com/langnico/global-canopy-height-model/issues/4",
+      "https://github.com/langnico/global-canopy-height-model/issues/8"
+     ]
+    },
+    {
+     "name": "Granite geospatial canopy height",
+     "org": "IBM Research",
+     "kind": "neural-model",
+     "params": "Prithvi-class backbone fine-tune (checkpoint ~1.1 GB)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "Predicts canopy height from Harmonized Landsat-Sentinel-2 imagery, fine-tuned on GEDI L2A labels from 15 biomes; runs through TerraTorch with a Colab notebook.",
+     "good_at": "Canopy height from HLS tiles anywhere in its 15 biomes.",
+     "weak_at": "Source repository is archived; HLS 30 m resolution.",
+     "people_say": "Little discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-geospatial-canopyheight",
+      "repo": "https://github.com/ibm-granite/granite-geospatial-canopyheight"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Granite geospatial biomass",
+     "org": "IBM Research",
+     "kind": "neural-model",
+     "params": "Prithvi-class backbone fine-tune (checkpoint ~1.4 GB)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "Predicts total above-ground biomass from HLS imagery, fine-tuned on GEDI L4A labels collected from 15 biomes; includes a few-shot fine-tuning notebook for a single biome.",
+     "good_at": "Biomass maps from HLS with an open, TerraTorch-ready checkpoint.",
+     "weak_at": "Source repository archived; the notebook environment is fragile.",
+     "people_say": "A GitHub issue reports the few-shot fine-tuning step in the example notebook failing and asks for the right package versions.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-geospatial-biomass",
+      "repo": "https://github.com/ibm-granite/granite-geospatial-biomass"
+     },
+     "community_links": [
+      "https://github.com/ibm-granite/granite-geospatial-biomass/issues/3"
+     ]
+    },
+    {
+     "name": "Depth Any Canopy (base)",
+     "org": "DarthReca (Hub user)",
+     "kind": "neural-model",
+     "params": "97M (Depth Anything base fine-tune)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "A Depth Anything V2 model fine-tuned for canopy height from RGB aerial imagery, with a small variant; usable with the standard transformers depth-estimation pipeline.",
+     "good_at": "A tiny, easy canopy-height estimator for RGB aerial photos.",
+     "weak_at": "Trained on US NEON-style imagery only; the card says generalization elsewhere is not guaranteed.",
+     "people_say": "Little discussion; downloads in the tens.",
+     "links": {
+      "hf": "https://huggingface.co/DarthReca/depth-any-canopy-base"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BioMassters winning solutions",
+     "org": "BioMassters challenge winners (hosted by DrivenData)",
+     "kind": "neural-model",
+     "params": "U-Net and UTAE style networks",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-02",
+     "status": "stale",
+     "does": "Code from the winners of the BioMassters competition on predicting Finnish forest biomass from time series of Sentinel-1 and Sentinel-2 imagery.",
+     "good_at": "Reference recipes for multi-temporal, multi-sensor biomass regression.",
+     "weak_at": "Competition code, regional to Finland, not packaged for reuse.",
+     "people_say": "Little discussion found.",
+     "links": {
+      "repo": "https://github.com/drivendataorg/the-biomassters"
+     },
+     "community_links": []
+    },
+    {
+     "name": "gediDB",
+     "org": "Simon Besnard et al. (GFZ Potsdam)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "EUPL-1.2",
+     "released": "2026",
+     "status": "active",
+     "does": "A toolbox for processing and serving GEDI L2A to L4C lidar data in a queryable tile database, the usual source of training labels for canopy-height and biomass models.",
+     "good_at": "Building label tables of canopy height or biomass footprints for a region.",
+     "weak_at": "Requires a data store and download of large GEDI archives.",
+     "people_say": "A user importing gedidb on Windows gets a TileDB warning that tiledb.cc is deprecated and should be replaced with tiledb.libtiledb.",
+     "links": {
+      "repo": "https://github.com/simonbesnard1/gedidb"
+     },
+     "community_links": [
+      "https://github.com/simonbesnard1/gedidb/issues/17"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Gradient-boosting and random-forest regression on GEDI footprints",
+     "org": "community (scikit-learn, XGBoost, LightGBM workflows)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "n/a (standard libraries)",
+     "released": "2020",
+     "status": "active",
+     "does": "Joins GEDI footprint height or biomass values with Sentinel-1, Sentinel-2 and terrain features and fits a tabular regressor, then predicts wall to wall.",
+     "good_at": "Strong cheap baseline and a way to quantify uncertainty for one region.",
+     "weak_at": "Saturates in dense forest; spatial autocorrelation makes naive validation optimistic.",
+     "people_say": "Dozens of small repos on GitHub follow this recipe (for example Sentinel-1/2 plus GEDI biomass pipelines), which shows it is the common first approach.",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Meta AI and WRI canopy-height releases",
+    "IBM Granite geospatial on the Hub",
+    "ETH EcoVision lab",
+    "GEDI and ICESat-2 science teams (NASA)",
+    "ESA Biomass mission data products"
+   ],
+   "gap": "No open model reliably estimates biomass in dense tropical forest or transfers between regions; GEDI-trained maps are all noisy there. There is no small open model that combines radar and optical canopy height at meter scale for free."
+  },
+  {
+   "name": "Field boundary and agricultural parcel delineation (Delineate Anything, Fields of the World)",
+   "does": "Finds the outlines of individual agricultural fields or parcels in satellite and aerial images and returns them as polygons.",
+   "uses": [
+    "Building field-boundary layers for crop monitoring and yield models",
+    "Farm-level analytics without a cadastral dataset",
+    "Subsidy and insurance checks against declared parcels",
+    "Preparing field masks for per-field crop-type classification",
+    "Country-scale field inventories"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two open lines dominate. Delineate Anything (v2, an AGPL YOLO-style instance model trained on a 73-million-field dataset at 0.25 to 10 m resolution) is the practical choice when you have RGB imagery at almost any resolution and want polygons directly. The Fields of the World project provides a Sentinel-2 two-season segmentation baseline (field, boundary, background), a command-line tool that downloads imagery, predicts and polygonizes, and newer PlanetScope 3 m models. Older work (ResUNet-a field delineation from Sinergise, the DECODE approach) is still referenced but stale. Parcels and fields differ: models can merge neighbouring fields on high-resolution orthophotos, and no model tells you the legal parcel. AGPL and non-commercial licences matter for products. Classical segmentation (mean-shift, watershed) still works as a preprocessing or fallback tool.",
+   "entries": [
+    {
+     "name": "Delineate Anything (v2)",
+     "org": "Mykola Lavreniuk, Nataliia Kussul and colleagues (listed with ESA APEX)",
+     "kind": "neural-model",
+     "params": "YOLO-style instance segmentation (small build ~20 MB, full checkpoint ~0.3 GB)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "A resolution-agnostic field instance-segmentation model trained on a 73-million-instance dataset from 61 countries; v2 was accepted at ECCV 2026. Works from RGB tiles with a merging step for seams; runs in QGIS and there is a Hugging Face demo.",
+     "good_at": "Direct field polygons from almost any imagery source and resolution without retraining.",
+     "weak_at": "Over-merging of neighbouring fields on very high-resolution orthophotos; AGPL-3.0 licence limits closed use; models distinguish fields from parcels only roughly.",
+     "people_say": "A QGIS user on 0.6 m orthophotos reported one giant polygon merging six cultivated areas while missing visible boundaries. Other threads ask for dataset availability, for the weights to be published on the Hub, and whether the post-processing stage can be used on masks from another model.",
+     "links": {
+      "repo": "https://github.com/Lavreniuk/Delineate-Anything",
+      "hf": "https://huggingface.co/MykolaL/DelineateAnything",
+      "paper": "https://arxiv.org/abs/2504.02534",
+      "home": "https://lavreniuk.github.io/Delineate-Anything/"
+     },
+     "community_links": [
+      "https://github.com/Lavreniuk/Delineate-Anything/issues/42",
+      "https://github.com/Lavreniuk/Delineate-Anything/issues/1",
+      "https://github.com/Lavreniuk/Delineate-Anything/issues/7"
+     ]
+    },
+    {
+     "name": "Delineate Anything small, TorchGeo and ONNX builds",
+     "org": "TorchGeo community and Hub users",
+     "kind": "neural-model",
+     "params": "small model (~20 MB file)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Re-hosted and converted small variants of Delineate Anything for TorchGeo and ONNX runtimes.",
+     "good_at": "Embedding field delineation in other Python or edge pipelines.",
+     "weak_at": "Download counts are small; inherits AGPL-3.0.",
+     "people_say": "Little discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/torchgeo/delineate-anything-s"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Fields of the World baselines and ftw CLI",
+     "org": "Fields of the World project (Kerner Lab, Taylor Geospatial)",
+     "kind": "neural-model",
+     "params": "U-Net with EfficientNet encoders (several checkpoint sizes)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (code); model weights have their own licences (some CC-BY, some non-commercial)",
+     "released": "2024-09",
+     "status": "active",
+     "does": "A Sentinel-2 field-boundary baseline: pairs of images from planting and harvest windows feed a 3-class segmentation model (field, boundary, background); the ftw command downloads imagery, runs inference and polygonizes to GeoParquet. The CLI also wraps Delineate Anything.",
+     "good_at": "A reproducible, CPU-capable, country-scale Sentinel-2 pipeline with downloadable pretrained checkpoints.",
+     "weak_at": "Needs two aligned seasonal scenes; the tool depends on the GDAL/rasterio stack and tracker issues cover environment and output-format errors.",
+     "people_say": "Issues include a request to split the CLI into its own repository, an inference example that did not work, and hard-coded coordinate system problems when polygonizing.",
+     "links": {
+      "repo": "https://github.com/fieldsoftheworld/ftw-baselines",
+      "hf": "https://huggingface.co/fieldsoftheworld/ftw-q",
+      "home": "https://fieldsofthe.world/"
+     },
+     "community_links": [
+      "https://github.com/fieldsoftheworld/ftw-baselines/issues/28",
+      "https://github.com/fieldsoftheworld/ftw-baselines/issues/14",
+      "https://github.com/fieldsoftheworld/ftw-baselines/issues/160"
+     ]
+    },
+    {
+     "name": "Fields of the Planet (FTP-PRUE+ B3 and B7)",
+     "org": "Taylor Geospatial Institute and collaborators",
+     "kind": "neural-model",
+     "params": "13M (B3) and 67M (B7)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2026-07",
+     "status": "active",
+     "does": "3 m PlanetScope field-boundary models from the Fields of the Planet companion to FTW, with U-Net decoders on EfficientNet encoders and ONNX exports.",
+     "good_at": "Higher-resolution (3 m) field boundaries than Sentinel-2, with tiny checkpoints.",
+     "weak_at": "Non-commercial licence; needs PlanetScope data, which is commercial.",
+     "people_say": "Very new and very few downloads; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/fieldsoftheworld/ftp-b3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sinergise field-delineation (ResUNet-a)",
+     "org": "Sinergise (Sentinel Hub)",
+     "kind": "neural-model",
+     "params": "ResUNet-a (tens of millions)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (repository archived)",
+     "released": "2020-10",
+     "status": "stale",
+     "does": "A Sentinel-2 field-delineation pipeline built on eo-learn and the ResUNet-a architecture, producing extent, boundary and distance masks.",
+     "good_at": "A documented, end-to-end open recipe for per-field extents from Sentinel-2.",
+     "weak_at": "Archived; superseded by newer models.",
+     "people_say": "Cited as an early reference; no threads read.",
+     "links": {
+      "repo": "https://github.com/sentinel-hub/field-delineation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DECODE (Fractal ResUNet)",
+     "org": "Francois Waldner (CSIRO) and colleagues",
+     "kind": "neural-model",
+     "params": "Fractal ResUNet (MXNet)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "no licence file",
+     "released": "2020-11",
+     "status": "stale",
+     "does": "Python code for the DECODE method: a fractal ResUNet predicts field extent, boundary and distance, then conventional segmentation closes contours.",
+     "good_at": "An early convolutional approach to boundaries that explains the 3-output design reused by later models.",
+     "weak_at": "MXNet code and no licence; not maintained since 2021.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/waldnerf/decode"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mean-shift and watershed segmentation (OTB, scikit-image)",
+     "org": "Orfeo Toolbox and scikit-image communities",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (OTB); BSD-3-Clause (scikit-image)",
+     "released": "2015",
+     "status": "active",
+     "does": "Classic large-scale mean-shift segmentation, region growing and watershed on imagery or edge maps, then polygonize.",
+     "good_at": "Works with no training data and scales to big rasters; a fallback when the deep models fail on your imagery.",
+     "weak_at": "Over- and under-segments heterogeneous fields; needs parameter tuning per region.",
+     "people_say": "Used as the baseline in many field-boundary papers; no thread read.",
+     "links": {
+      "repo": "https://github.com/orfeotoolbox/OTB"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "Fields of the World project and source.coop",
+    "Delineate Anything authors and ESA APEX",
+    "Taylor Geospatial Institute (Fields of the Planet)",
+    "Hugging Face tags for field-boundary segmentation",
+    "TorchGeo model weights"
+   ],
+   "gap": "Nothing open predicts legal cadastral parcels with confidence scores or separates fields from parcels reliably; permissive-licence (MIT or Apache) field models at meter resolution are missing, since the strongest ones are AGPL or non-commercial."
+  },
+  {
+   "name": "Satellite cloud and shadow masking (OmniCloudMask)",
+   "does": "Labels each pixel of a satellite scene as clear, thick cloud, thin cloud or cloud shadow so cloudy pixels can be dropped before analysis or compositing.",
+   "uses": [
+    "Masking Sentinel-2 and Landsat scenes before time-series analysis",
+    "Building cloud-free median mosaics",
+    "Screening scenes in tasking and archive search",
+    "Preparing training data for land-cover, flood and crop models",
+    "Onboard or pipeline cloud screening for small satellites"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Classical rule-based masks (Fmask, Sen2Cor scene classification) are built into most processing chains and remain the default, but they miss thin cloud and shadow. Open learned models fill the gap: OmniCloudMask works across Sentinel-2, Landsat 8, PlanetScope and Maxar from just red, green and near-infrared bands and has become a common drop-in; s2cloudless is the older gradient-boosted pixel classifier; CloudSEN12 gave the community expert-labelled data and pretrained U-Nets. Fmask 5 now combines machine learning with the original geometry-based shadow logic. Licences vary in important ways: OmniCloudMask code and recent weights are MIT but its first weights are non-commercial, and the CloudSEN12 model repos differ between CC0 and non-commercial. Google's Cloud Score+ is Earth Engine only and left out. Typical remaining problems are bright snow, sand or salt flats read as cloud, no-data handling and resolution changes.",
+   "entries": [
+    {
+     "name": "OmniCloudMask",
+     "org": "Nick Wright et al. (DPIRD-DMA on GitHub)",
+     "kind": "neural-model",
+     "params": "RegNetY-004, EdgeNeXt-small and ConvNeXtV2-nano ensemble (weights ~0.5 GB)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT code; weights V2 to V4 MIT, V1 CC-BY-NC-4.0",
+     "released": "2024-06",
+     "status": "active",
+     "does": "A Python library that segments cloud and cloud shadow from just red, green and near-infrared bands at 10 to 50 m (5 m in the newest versions). Outputs clear, thick cloud, thin cloud and shadow. Validated on Sentinel-2, Landsat 8, PlanetScope and Maxar imagery.",
+     "good_at": "Sensor-agnostic masking from only three bands; installs with pip and has loaders for Sentinel-2 SAFE files, HLS and PlanetScope.",
+     "weak_at": "Reported false cloud over bright lagoon and reef areas; the model is sensitive to band order; resolution choice matters.",
+     "people_say": "Users like the accuracy at 10 m but report large false regions when running on 20 m Sentinel-2 bands, areas that are always labeled cloud over a Pacific atoll, no-data pixels sharing the clear label, and different results when the band order is swapped.",
+     "links": {
+      "repo": "https://github.com/DPIRD-DMA/OmniCloudMask",
+      "hf": "https://huggingface.co/NickWright/OmniCloudMask",
+      "home": "https://omnicloudmask.readthedocs.io/"
+     },
+     "community_links": [
+      "https://github.com/DPIRD-DMA/OmniCloudMask/issues/9",
+      "https://github.com/DPIRD-DMA/OmniCloudMask/issues/1",
+      "https://github.com/DPIRD-DMA/OmniCloudMask/issues/11",
+      "https://github.com/DPIRD-DMA/OmniCloudMask/issues/25"
+     ]
+    },
+    {
+     "name": "S2Mosaic",
+     "org": "DPIRD-DMA",
+     "kind": "library",
+     "params": "n/a (uses OmniCloudMask)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Creates cloud-free Sentinel-2 mosaics for a tile, bounding box or polygon by choosing scenes and masking clouds, with OmniCloudMask as the mask.",
+     "good_at": "One-call cloud-free composites from public Sentinel-2 archives.",
+     "weak_at": "Relies on the quality of the underlying mask.",
+     "people_say": "Users report that the AWS source is hard-coded to an older Sentinel-2 L2A collection, and one hit a failure fetching tiles by grid ID in Databricks. A contributor added a cloud-percentage filter because the cloud mask did poorly on mostly cloudy scenes.",
+     "links": {
+      "repo": "https://github.com/DPIRD-DMA/S2Mosaic"
+     },
+     "community_links": [
+      "https://github.com/DPIRD-DMA/S2Mosaic/issues/5",
+      "https://github.com/DPIRD-DMA/S2Mosaic/issues/3",
+      "https://github.com/DPIRD-DMA/S2Mosaic/pull/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CloudSEN12 models (cloudsen12_models)",
+     "org": "IPL-UV, Universitat de Valencia (Aybar, Mateo-Garcia, Gomez-Chova)",
+     "kind": "neural-model",
+     "params": "small U-Nets (checkpoints ~0.2 to 0.4 GB)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "package LGPL-3.0; weights CC0 on one Hub repo and CC-BY-NC-4.0 on another",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Pretrained cloud and shadow models from the CloudSEN12 project, trained on 13-band Sentinel-2 L1C or 12-band L2A inputs from an expert-labelled global dataset; run with a Python package.",
+     "good_at": "Well-labelled training data heritage and models for both L1C and L2A inputs.",
+     "weak_at": "Weight licences differ per repo; check before commercial use.",
+     "people_say": "Little public chatter found beyond the dataset papers.",
+     "links": {
+      "repo": "https://github.com/IPL-UV/cloudsen12_models",
+      "hf": "https://huggingface.co/tacofoundation/CloudSEN12-models",
+      "home": "https://ipl-uv.github.io/cloudsen12_models/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "s2cloudless (Sentinel Hub cloud detector)",
+     "org": "Sinergise (Sentinel Hub)",
+     "kind": "neural-model",
+     "params": "gradient-boosted trees on 10 Sentinel-2 bands",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "CC-BY-SA-4.0",
+     "released": "2018-01",
+     "status": "maintained",
+     "does": "A pixel-based cloud detector for Sentinel-2 that uses a gradient-boosted classifier on band values, with an optional morphological step for the cloud probability mask.",
+     "good_at": "Fast on CPU, tiny, easy to reason about; works as a cloud-probability layer for compositing.",
+     "weak_at": "Pixel-wise, no context; no shadow detection; share-alike licence.",
+     "people_say": "One user asks for an example of preparing Sentinel-2 bands as an ndarray input without using the WMS service.",
+     "links": {
+      "repo": "https://github.com/sentinel-hub/sentinel2-cloud-detector"
+     },
+     "community_links": [
+      "https://github.com/sentinel-hub/sentinel2-cloud-detector/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Fmask 5 (Physics-informed ML)",
+     "org": "GERSL (Zhe Zhu, University of Connecticut)",
+     "kind": "library",
+     "params": "small segmentation networks plus physical shadow rules",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-10",
+     "status": "active",
+     "does": "The latest of the Fmask line: machine-learning cloud detection plus geometry-based shadow detection for Landsat 4 to 9 and Sentinel-2 L1C, with UPL and LPL model options and tuning on your own scenes.",
+     "good_at": "A widely trusted scientific mask for Landsat and Sentinel-2 that handles shadows explicitly.",
+     "weak_at": "Install is a conda-and-pip assembly (rasterio, GDAL, segmentation-models-pytorch); Hawaii and other tricky landscapes can fail.",
+     "people_say": "An issue thread collects problem scenes; a USGS land-cover team reported cases in Hawaii where it struggles.",
+     "links": {
+      "repo": "https://github.com/GERSL/Fmask"
+     },
+     "community_links": [
+      "https://github.com/GERSL/Fmask/issues/1"
+     ]
+    },
+    {
+     "name": "python-fmask",
+     "org": "UBARSC (Sam Gillingham, Neil Flood)",
+     "kind": "library",
+     "params": "n/a (rule-based)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2015",
+     "status": "maintained",
+     "does": "A Python implementation of the original Fmask rule-based cloud and shadow algorithm for Landsat and Sentinel-2, used as a command-line tool.",
+     "good_at": "Classic, deterministic and auditable cloud and shadow masks without training data.",
+     "weak_at": "Rule-based; weak on thin cloud; GPL-3.0 licence.",
+     "people_say": "Users want python-fmask published as an official PyPI package, so it can be pip-installed as a dependency and is protected from name conflicts.",
+     "links": {
+      "repo": "https://github.com/ubarsc/python-fmask"
+     },
+     "community_links": [
+      "https://github.com/ubarsc/python-fmask/issues/30"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MAJA (CNES multi-temporal cloud and atmosphere)",
+     "org": "CNES and DLR",
+     "kind": "library",
+     "params": "n/a (multi-temporal rules)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2016",
+     "status": "stale",
+     "does": "CNES's Level-2A processor that uses temporal series of images to detect clouds and shadows and correct the atmosphere; powers French Theia products.",
+     "good_at": "High-quality multi-date masks for operational production.",
+     "weak_at": "Heavy setup; the GitHub mirror has not been updated since 2021 and points to a newer repository.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/CNES/MAJA"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SEnSeI (Sensor-Independent cloud masking)",
+     "org": "Alistair Francis (University of Oxford)",
+     "kind": "neural-model",
+     "params": "encoder plus segmentation network",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2021-05",
+     "status": "stale",
+     "does": "A spectral encoder that lets a single cloud-mask model take any set of bands from different satellites, so it can be trained on one sensor and applied to another.",
+     "good_at": "Sensor-independent cloud detection across mixed instrument sets.",
+     "weak_at": "Research code, last updated in 2021.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/aliFrancis/SEnSeI"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VHR cloudmask (NASA CISTO)",
+     "org": "NASA Center for Climate Simulation, CISTO data science group",
+     "kind": "neural-model",
+     "params": "U-Net-class, checkpoint ~0.75 GB",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "A cloud-mask model for very-high-resolution commercial imagery of the kind NASA uses for ice and vegetation mapping.",
+     "good_at": "VHR cloud masks where Sentinel-2 oriented tools do not fit.",
+     "weak_at": "Sparse documentation; one-off release.",
+     "people_say": "No threads read; zero downloads recorded.",
+     "links": {
+      "hf": "https://huggingface.co/nasa-cisto-data-science-group/vhr-cloudmask"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CloudSEN12 community fine-tunes (Hub)",
+     "org": "community (various Hub users)",
+     "kind": "neural-model",
+     "params": "U-Net and CLIPSeg variants",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "varies per repository",
+     "released": "2026",
+     "status": "active",
+     "does": "Hub-hosted U-Net and CLIPSeg fine-tunes trained on CloudSEN12 or CloudSEN12+ data.",
+     "good_at": "Starting points for text-prompted or custom cloud masks.",
+     "weak_at": "Unreviewed cards and unspecified licences on some.",
+     "people_say": "Download counts are in the tens to low hundreds.",
+     "links": {
+      "hf": "https://huggingface.co/Ritberger/cloudsen12-unet-cloud-detection"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "DPIRD-DMA (OmniCloudMask, S2Mosaic)",
+    "IPL-UV CloudSEN12 and the CloudSEN12+ dataset",
+    "GERSL Fmask",
+    "Sentinel Hub / Sinergise",
+    "ESA Sen2Cor and SNAP forums"
+   ],
+   "gap": "There is no open, validated cloud mask for thin cirrus over snow, ice and bright desert, and none for radar-optical fusion; most users still pair a model with a rule-based mask and manually check problem scenes."
+  },
+  {
+   "name": "Satellite super-resolution (SEN2SR, LDSR-S2)",
+   "does": "Increases the apparent spatial resolution of satellite images, for example turning Sentinel-2 10 m and 20 m bands into 2.5 m or 5 m imagery, using neural networks (single-image or multi-frame) or classical sharpening.",
+   "uses": [
+    "Sharper Sentinel-2 images for visual interpretation and field-scale mapping",
+    "Harmonising bands to one grid for downstream models",
+    "Boosting small-object detection when only free imagery is available",
+    "Pan-sharpening and multi-sensor fusion",
+    "Research on trustworthy generative restoration"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The most active open line is ESA OpenSR: SEN2SR (a lightweight U-Net-like Lite model and a Mamba-based full model, CC0) and LDSR-S2 (a latent diffusion model for RGB plus near-infrared) both reach 2.5 m from Sentinel-2. Other options include Ai2's Satlas ESRGAN models that power a global SR map, EVOLAND's 5 m model trained on Sen2Venus pairs, and older research code (DSen2, SR4RS, HighRes-Net). The main caveat is that these models invent plausible detail: users report strong hallucination in dense urban areas, and results depend on radiometric preprocessing (a Lite model produced broken images when inputs were not scaled by 10,000). Evidence for downstream accuracy gains is thin, so project teams build benchmarks such as OpenSR-test. Multi-frame super-resolution from several revisits is more physically grounded but less packaged. Full-size models can fit 16 GB, but Mamba variants need a recent CUDA toolchain.",
+   "entries": [
+    {
+     "name": "SEN2SR (SEN2SRLite and SEN2SR)",
+     "org": "ESA OpenSR (IPL-UV, University of Valencia, and partners)",
+     "kind": "neural-model",
+     "params": "Lite model very small (~10 MB), full Mamba model ~0.6 GB",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC0-1.0",
+     "released": "2025-05",
+     "status": "active",
+     "does": "A Python package (pip install sen2sr) that super-resolves Sentinel-2 bands to 2.5 m using neural models trained for radiometric and spatial consistency. The Lite version runs on CPU; the full version uses the Mamba architecture and needs a CUDA 12 GPU.",
+     "good_at": "Consistent multi-band super-resolution that preserves original band values; colab notebooks available; CC0 licence.",
+     "weak_at": "Full model needs mamba-ssm with a GPU build, which is slow to install; no ground truth at 2.5 m means gains are hard to verify.",
+     "people_say": "An early user got broken images until noticing the input must be divided by 10,000; another asked about vegetation-boundary detection and was told boundaries are enhanced but that using LDSR-S2 for RGB-NIR plus SEN2SR for the rest is the recommended route. Maintainers invite reports on downstream tasks.",
+     "links": {
+      "repo": "https://github.com/ESAOpenSR/SEN2SR",
+      "hf": "https://huggingface.co/tacofoundation/SEN2SR"
+     },
+     "community_links": [
+      "https://github.com/ESAOpenSR/SEN2SR/issues/3",
+      "https://github.com/ESAOpenSR/SEN2SR/issues/4"
+     ]
+    },
+    {
+     "name": "LDSR-S2 (opensr-model)",
+     "org": "ESA OpenSR",
+     "kind": "neural-model",
+     "params": "latent diffusion model, RGB plus NIR",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT base repository with a CompVis-derived file (see LICENSE)",
+     "released": "2023-10",
+     "status": "active",
+     "does": "A latent diffusion super-resolution model for Sentinel-2 RGB and NIR bands, with a few-step DPM-Solver++ sampler by default and uncertainty-aware tooling.",
+     "good_at": "Higher-fidelity RGB-NIR super-resolution with measurable uncertainty; used together with SEN2SR for the other bands.",
+     "weak_at": "Diffusion sampling is slower than a feed-forward model; hallucination risk; tiling issues on large scenes.",
+     "people_say": "Issues report mamba-ssm taking very long to build on Colab (the maintainer removed that dependency for this notebook), patches missing on large-scene processing, and questions about data splits.",
+     "links": {
+      "repo": "https://github.com/ESAOpenSR/opensr-model"
+     },
+     "community_links": [
+      "https://github.com/ESAOpenSR/opensr-model/issues/19",
+      "https://github.com/ESAOpenSR/opensr-model/issues/20"
+     ]
+    },
+    {
+     "name": "opensr-test",
+     "org": "ESA OpenSR",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-07",
+     "status": "stale",
+     "does": "A benchmark and metric toolkit for real-world Sentinel-2 super-resolution, built to check consistency and hallucination rather than just sharpness.",
+     "good_at": "Checking whether a super-resolution model invents detail before trusting its output.",
+     "weak_at": "Last updated in 2025; focuses on Sentinel-2.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/ESAOpenSR/opensr-test"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Satlas super-resolution (ESRGAN family)",
+     "org": "Allen Institute for AI (Ai2)",
+     "kind": "neural-model",
+     "params": "ESRGAN-style generators",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-07",
+     "status": "maintained",
+     "does": "Training and inference code and weights for the single-image and multi-image models that generate the global Satlas super-resolution map from Sentinel-2.",
+     "good_at": "Strong visual results in rural and suburban areas; weights and training sets are published.",
+     "weak_at": "Hallucination in dense urban areas.",
+     "people_say": "A researcher reported that, in dense built-up parts of Buenos Aires, the released ESRGAN checkpoint hallucinated heavily and differed greatly from the Satlas map shown on the website.",
+     "links": {
+      "repo": "https://github.com/allenai/satlas-super-resolution"
+     },
+     "community_links": [
+      "https://github.com/allenai/satlas-super-resolution/issues/27"
+     ]
+    },
+    {
+     "name": "EVOLAND sentinel2_superresolution",
+     "org": "EVOLAND Horizon Europe project (CESBIO / CNES)",
+     "kind": "neural-model",
+     "params": "single-image network trained on Sen2Venus",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "Generates 5 m imagery for ten Sentinel-2 bands from Theia L2A products using a network trained on Venus-Sentinel-2 pairs (the Sen2Venus dataset), with extra models in the repository.",
+     "good_at": "Radiometrically faithful 5 m super-resolution across ten bands, including the 20 m ones.",
+     "weak_at": "Install pulls from a French GitLab with a GPU extra that can fail; expects L2A in Theia format.",
+     "people_say": "One issue is a pip installation failure for the GPU extra due to a redirect; another clarifies radiometric offsets are not applied beforehand.",
+     "links": {
+      "repo": "https://github.com/Evoland-Land-Monitoring-Evolution/sentinel2_superresolution"
+     },
+     "community_links": [
+      "https://github.com/Evoland-Land-Monitoring-Evolution/sentinel2_superresolution/issues/2",
+      "https://github.com/Evoland-Land-Monitoring-Evolution/sentinel2_superresolution/issues/7"
+     ]
+    },
+    {
+     "name": "SR4RS",
+     "org": "Remi Cresson (INRAE) with Orfeo ToolBox and OTBTF",
+     "kind": "neural-model",
+     "params": "GAN generator, small to medium",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020-03",
+     "status": "maintained",
+     "does": "An open tool for training and applying super-resolution to remote sensing images, with a pretrained model that turns Sentinel-2 into 1.5 m style imagery learned from pansharpened SPOT-6/7.",
+     "good_at": "Easy to retrain for your own sensor pair via OTBTF; docker images provided.",
+     "weak_at": "Requires OTBTF and docker; a sharp-looking output may not be spectrally faithful.",
+     "people_say": "Issues include a user getting poor results from the saved model on their own Sentinel-2 data and GPU kernel compatibility errors in training.",
+     "links": {
+      "repo": "https://github.com/remicres/sr4rs"
+     },
+     "community_links": [
+      "https://github.com/remicres/sr4rs/issues/57",
+      "https://github.com/remicres/sr4rs/issues/26"
+     ]
+    },
+    {
+     "name": "DSen2",
+     "org": "Charis Lanaras et al. (ETH Zurich)",
+     "kind": "neural-model",
+     "params": "residual CNN (~few million)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2018-03",
+     "status": "superseded",
+     "does": "An early deep residual network that super-resolves the 20 m and 60 m Sentinel-2 bands to 10 m using the 10 m bands as guidance.",
+     "good_at": "A small, reproducible baseline for band sharpening.",
+     "weak_at": "Old Keras code and no packaged install; targets 10 m, not 2.5 m.",
+     "people_say": "Early issues are about installation steps and demo errors; replaced by SEN2SR in practice.",
+     "links": {
+      "repo": "https://github.com/lanha/DSen2"
+     },
+     "community_links": [
+      "https://github.com/lanha/DSen2/issues/4"
+     ]
+    },
+    {
+     "name": "HighRes-Net and WorldStrat",
+     "org": "ServiceNow Research and WorldStrat authors",
+     "kind": "neural-model",
+     "params": "multi-frame fusion network",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "HighRes-Net licence unspecified on GitHub; WorldStrat dataset BSD-3-Clause",
+     "released": "2019",
+     "status": "stale",
+     "does": "A multi-frame super-resolution network that fuses several low-resolution revisits into one sharper frame, plus the WorldStrat dataset that pairs Sentinel-2 time series with high-resolution imagery.",
+     "good_at": "Physically grounded detail recovery from multiple dates.",
+     "weak_at": "Research code, not maintained since about 2022.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/ServiceNow/HighRes-Net"
+     },
+     "community_links": []
+    },
+    {
+     "name": "L1BSR",
+     "org": "Centre Borelli (ENS Paris-Saclay)",
+     "kind": "neural-model",
+     "params": "single-image SR network",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023-06",
+     "status": "stale",
+     "does": "Self-supervised single-image super-resolution for Sentinel-2 L1B imagery that exploits detector overlap and band parallax to avoid needing high-resolution ground truth.",
+     "good_at": "A ground-truth-free approach for real Sentinel-2 data.",
+     "weak_at": "Works on L1B products which few people have; not updated since 2023.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/centreborelli/L1BSR"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Landsat-8 and Sentinel-2 harmonization and super-resolution",
+     "org": "venkatesh-thiru (GitHub)",
+     "kind": "neural-model",
+     "params": "small CNN",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Code for a deep-learning method that harmonises Landsat-8 imagery to Sentinel-2 characteristics and increases its resolution.",
+     "good_at": "Building denser multi-sensor time series.",
+     "weak_at": "Research code, single-author repo.",
+     "people_say": "One user reports that the loss and plotting modules named in the inference code cannot be found in the repo as published.",
+     "links": {
+      "repo": "https://github.com/venkatesh-thiru/Deep-Harmonization"
+     },
+     "community_links": [
+      "https://github.com/venkatesh-thiru/Deep-Harmonization/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Pan-sharpening and interpolation (Orfeo ToolBox, bicubic or Lanczos)",
+     "org": "Orfeo ToolBox community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015",
+     "status": "active",
+     "does": "Standard non-neural resolution enhancement: resampling and pan-sharpening applications that fuse a high-resolution panchromatic band with multispectral bands.",
+     "good_at": "Spectrally faithful and deterministic, with no hallucinated structures.",
+     "weak_at": "Needs a panchromatic band for sharpening; interpolation only smooths.",
+     "people_say": "One practitioner argues that interpolation-based 'superresolution' only increases edge response and adds no real resolution, which is the concern with plain resampling and pan-sharpening.",
+     "links": {
+      "repo": "https://github.com/orfeotoolbox/OTB"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=34836651"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "ESAOpenSR GitHub org and the OpenSR workshops",
+    "Ai2 Satlas",
+    "Hugging Face tag for super-resolution plus Sentinel-2",
+    "EVOLAND and CESBIO",
+    "IEEE GRSS super-resolution challenges"
+   ],
+   "gap": "No open super-resolution model is validated against real 2.5 m ground truth at global scale, and none of them gives dependable per-pixel uncertainty; the ones that look best also hallucinate most in cities."
+  },
+  {
+   "name": "Road network and vector map extraction (SAM-Road, Sat2Graph)",
+   "does": "Turns aerial or satellite images into road centrelines or a connected graph of intersections and segments, rather than just a pixel mask of road surface.",
+   "uses": [
+    "Updating OpenStreetMap and national road layers from new imagery",
+    "Building routable graphs for disaster response where maps are missing",
+    "Estimating travel times and connectivity from imagery",
+    "Autonomous driving map pre-annotation",
+    "Infrastructure inventories"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Road extraction has moved from pixel segmentation (D-LinkNet, RoboSat) plus skeletonisation to methods that output graphs directly. Sat2Graph (graph-tensor encoding) and RNGDet++ (transformer with iterative graph building) are the reference graph methods; SAM-Road adapts Segment Anything with a light graph head for large-scale, fast vectorised extraction, and SAM-Road++ adds a global-scale dataset and refinements. CRESI is the SpaceNet-5 pipeline that adds travel-time estimates. Most code is research-grade: training is expected, checkpoints are only for benchmark cities, and using your own imagery needs ground-truth graphs or preprocessing, a recurring complaint. Ready-made vector roads (Microsoft Road Detections, Overture) are alternatives to running models, but the Microsoft repository is archived. Topology errors, thin rural roads and occlusion under trees are open problems.",
+   "entries": [
+    {
+     "name": "SAM-Road",
+     "org": "Congrui Hetang, Yihui He et al. (Carnegie Mellon University)",
+     "kind": "neural-model",
+     "params": "SAM ViT-B backbone (~100M) with light graph head",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "Adapts the Segment Anything Model to predict road and intersection keypoint masks and then vectorises them into a graph with a small head, designed to scale to large images fast.",
+     "good_at": "Fast, large-scale vector road graph extraction from aerial images.",
+     "weak_at": "Needs an NVIDIA GPU and the SAM ViT-B checkpoint; training on your own area requires ground-truth graphs; not updated since 2024.",
+     "people_say": "The busiest issues are people asking how to run it on their own 512 by 512 or other imagery (the author answers that ground-truth graphs are needed to generate keypoint masks), missing requirements files and import errors.",
+     "links": {
+      "repo": "https://github.com/htcr/sam_road"
+     },
+     "community_links": [
+      "https://github.com/htcr/sam_road/issues/32",
+      "https://github.com/htcr/sam_road/issues/33",
+      "https://github.com/htcr/sam_road/issues/37"
+     ]
+    },
+    {
+     "name": "SAM-Road++",
+     "org": "Xi'an Jiaotong University (Pan Yin, Kaiyu Li, Xiangyong Cao et al.)",
+     "kind": "neural-model",
+     "params": "SAM-based",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "no licence file",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "A CVPR 2025 follow-up to SAM-Road with a global-scale satellite road-graph dataset and a refined method.",
+     "good_at": "A larger, more diverse dataset and updated method for graph extraction.",
+     "weak_at": "Dataset is shared via a Baidu link; one user could not reproduce the reported recall.",
+     "people_say": "One thread reports a recall gap versus the paper on City-scale, which the authors attribute to different epoch settings; another asks for the global-scale dataset release.",
+     "links": {
+      "repo": "https://github.com/earth-insights/samroadplus",
+      "paper": "https://arxiv.org/abs/2411.16733"
+     },
+     "community_links": [
+      "https://github.com/earth-insights/samroadplus/issues/9",
+      "https://github.com/earth-insights/samroadplus/issues/2"
+     ]
+    },
+    {
+     "name": "Sat2Graph",
+     "org": "MIT CSAIL (Songtao He et al.)",
+     "kind": "neural-model",
+     "params": "encoder-decoder producing graph-tensor encoding",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020-07",
+     "status": "stale",
+     "does": "Extracts road graphs from satellite imagery by encoding the graph as a tensor that a standard segmentation-style network can predict, then decoding it back to vertices and edges. Comes with a Docker inference server and an iD editor demo.",
+     "good_at": "Directly connected road graphs rather than disjoint segments; docker server for use inside OSM editors.",
+     "weak_at": "Old stack (Go dependency for decoding); dataset download scripts broke.",
+     "people_say": "Issues include a broken data-download script and a user whose iD editor integration did nothing, where the author asked for browser console logs.",
+     "links": {
+      "repo": "https://github.com/songtaohe/Sat2Graph",
+      "paper": "https://arxiv.org/pdf/2007.09547.pdf"
+     },
+     "community_links": [
+      "https://github.com/songtaohe/Sat2Graph/issues/4",
+      "https://github.com/songtaohe/Sat2Graph/issues/6"
+     ]
+    },
+    {
+     "name": "RNGDet++",
+     "org": "Zhenhua Xu et al. (HKUST)",
+     "kind": "neural-model",
+     "params": "transformer with instance segmentation",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022-09",
+     "status": "maintained",
+     "does": "A transformer that iteratively walks along roads to build the graph, improved with instance segmentation and multi-scale feature enhancement; published in RA-L 2023.",
+     "good_at": "Graph quality on the City-scale and SpaceNet benchmarks, with training code.",
+     "weak_at": "Iterative tracing is slower than direct methods; GPL-3.0 licence.",
+     "people_say": "Users trying to train or fine-tune RNGDet++ on their own data ask how to convert segmentation road maps into graph labels, and one reports that fine-tuned weights fail at inference. A Go APLS metric script also failed to build against the current rtreego API.",
+     "links": {
+      "repo": "https://github.com/TonyXuQAQ/RNGDetPlusPlus",
+      "home": "https://tonyxuqaq.github.io/projects/RNGDetPlusPlus/"
+     },
+     "community_links": [
+      "https://github.com/TonyXuQAQ/RNGDetPlusPlus/issues/18",
+      "https://github.com/TonyXuQAQ/RNGDetPlusPlus/issues/23",
+      "https://github.com/TonyXuQAQ/RNGDetPlusPlus/issues/19",
+      "https://github.com/TonyXuQAQ/RNGDetPlusPlus/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CRESI (City-scale Road Extraction from Satellite Imagery)",
+     "org": "CosmiQ Works / In-Q-Tel (Adam Van Etten)",
+     "kind": "neural-model",
+     "params": "multi-class segmentation (U-Net/ResNet family) plus graph post-processing",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-07",
+     "status": "stale",
+     "does": "The SpaceNet 5 baseline: segments roads with speed classes, skeletonises them, and builds a graph with travel-time estimates.",
+     "good_at": "Routable graphs with speed and travel time, useful for emergency routing.",
+     "weak_at": "Tied to SpaceNet data formats and a docker environment; archived-feeling since 2022.",
+     "people_say": "Issues say graph generation fails on imagery that does not come from SpaceNet and report skeleton-to-graph key errors.",
+     "links": {
+      "repo": "https://github.com/avanetten/cresi"
+     },
+     "community_links": [
+      "https://github.com/avanetten/cresi/issues/15",
+      "https://github.com/avanetten/cresi/issues/18"
+     ]
+    },
+    {
+     "name": "D-LinkNet",
+     "org": "Zhou et al. (Beijing University of Posts and Telecommunications)",
+     "kind": "neural-model",
+     "params": "LinkNet with pretrained encoder and dilated convolutions (tens of millions)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "stale",
+     "does": "The DeepGlobe road-extraction challenge winner: a LinkNet with a pretrained encoder and dilated centre block that predicts a road-surface mask.",
+     "good_at": "A classic, easy segmentation baseline that runs on one consumer GPU.",
+     "weak_at": "Mask output only; needs skeleton and graph post-processing.",
+     "people_say": "Still the baseline in new road-extraction papers; no threads read.",
+     "links": {
+      "repo": "https://github.com/zlckanata/DeepGlobe-Road-Extraction-Challenge"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RoboSat (Mapbox)",
+     "org": "Mapbox",
+     "kind": "library",
+     "params": "U-Net segmentation pipeline",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018-06",
+     "status": "stale",
+     "does": "An end-to-end pipeline for semantic segmentation of aerial imagery in slippy-map tile format, extracting roads, buildings and parking lots, with tools to download OSM masks and train.",
+     "good_at": "A full tile-based workflow from OSM labels to predicted features.",
+     "weak_at": "Aging dependencies and a tile-centric workflow.",
+     "people_say": "A long issue thread asks how to run it offline on a local GeoTIFF and how to convert to slippy tiles, which hints at its tile-centric design.",
+     "links": {
+      "repo": "https://github.com/mapbox/robosat"
+     },
+     "community_links": [
+      "https://github.com/mapbox/robosat/issues/200"
+     ]
+    },
+    {
+     "name": "CoANet",
+     "org": "Jie Mei et al. (Nankai University)",
+     "kind": "neural-model",
+     "params": "connectivity attention network",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022-11",
+     "status": "stale",
+     "does": "A road extraction network that adds strip convolution and connectivity attention to better preserve road connectivity in the predicted mask.",
+     "good_at": "Connected road predictions in segmentation form.",
+     "weak_at": "GPL-3.0 and mask-only output.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/mj129/CoANet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RoadTracer",
+     "org": "MIT CSAIL",
+     "kind": "neural-model",
+     "params": "CNN with iterative graph construction",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2018-04",
+     "status": "stale",
+     "does": "The earlier iterative approach to road graph extraction: a CNN decides where to extend the road from the current end, building the graph step by step.",
+     "good_at": "A conceptual predecessor to Sat2Graph and RNGDet.",
+     "weak_at": "Slow; last updated in 2019.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/mitroadmaps/roadtracer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Skeletonize-and-trace (scikit-image, sknw, OSMnx)",
+     "org": "community (classical computer vision)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause (scikit-image)",
+     "released": "unknown",
+     "status": "active",
+     "does": "A non-neural post-processing recipe: threshold a road-probability map, skeletonise it, and convert the skeleton to a graph, then use graph libraries to clean topology.",
+     "good_at": "Gets a first routable graph out of any segmentation model with a few lines of code.",
+     "weak_at": "Spurs, gaps and false junctions need manual cleanup; no learning of topology.",
+     "people_say": "Standard final stage in CRESI-style pipelines.",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "SpaceNet and the DeepGlobe/IEEE GRSS challenges",
+    "Authors of Sat2Graph and SAM-Road at MIT and CMU",
+    "OpenStreetMap AI communities (HOT, Meta road detection, Overture)",
+    "opengeos/geoai for packaged road extraction",
+    "Hugging Face tag for road segmentation"
+   ],
+   "gap": "No open model is maintained to take arbitrary new imagery to an OSM-ready routable graph without ground-truth graphs for retraining; checkpoints are for benchmark cities only, and the Microsoft Road Detections repository was archived."
+  },
+  {
+   "name": "SAR imagery analysis and ship detection",
+   "does": "Processes synthetic aperture radar (radar) satellite imagery, mainly Sentinel-1, to detect ships and other objects, map floods and land cover, filter speckle noise, and measure ground motion with interferometry.",
+   "uses": [
+    "Detecting ships that do not broadcast AIS (dark vessels) for maritime monitoring and fisheries enforcement",
+    "Flood extent mapping through cloud",
+    "Terrain-corrected radar backscatter for time-series analysis",
+    "Ground deformation and subsidence monitoring with InSAR",
+    "Speckle removal and SAR-optical land-cover work"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "SAR work splits into two toolchains. Processing is dominated by classical, mature open software: ESA SNAP, pyroSAR, the OPERA RTC chain on ISCE3, and InSAR packages like ISCE and MintPy. Detection and mapping uses neural nets: small YOLO-class ship detectors trained on HRSID, SSDD, LS-SSDD or xView3 data, Ai2's Skylight vessel models for Sentinel-1, the OpenSAR Insight pose-style detector that works directly on range-compressed raw data, and Microsoft's compact Sentinel-1 flood model. Many public ship repos are student projects, so check the training data and class of ships. The xView3 first-place solution has heavy inference needs (a 24 GB card ran out of memory in one report), so it is left out. SAR foundation models and SAR-CLIP models exist but are new. Speckle, geometry (layover and shadow) and the need for careful calibration make off-the-shelf optical models a poor fit.",
+   "entries": [
+    {
+     "name": "OpenSAR Insight vessel detection",
+     "org": "OpenSAR Insight consortium (ESA Phi-Lab code, University of Alcala project site)",
+     "kind": "neural-model",
+     "params": "YOLO26s-Pose teacher and distilled YOLO26n-Pose student",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0 (weights); MIT for other pipeline components",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Ultralytics YOLO-pose checkpoints that detect vessels, including those not broadcasting AIS, in range-compressed Sentinel-1 data, outputting a box plus heading keypoints. A lightweight student is meant for fast or onboard use.",
+     "good_at": "Dark-vessel detection from very early processing levels with tiny models; open dataset and pipeline.",
+     "weak_at": "Very new, with few stars and no community reports; AGPL for the weights.",
+     "people_say": "No discussion found yet; the project is at an early stage.",
+     "links": {
+      "hf": "https://huggingface.co/opensar-insight/vessel-detection-model",
+      "repo": "https://github.com/ESA-PhiLab/OpenSARInsight",
+      "home": "https://opensarinsightweb.web.uah.es/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Ai2 vessel-detection-sentinels (Skylight)",
+     "org": "Allen Institute for AI (Ai2)",
+     "kind": "neural-model",
+     "params": "detector models for Sentinel-1 and Sentinel-2 (details not checked)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (repository archived)",
+     "released": "2023-08",
+     "status": "stale",
+     "does": "Open code, annotations and models for detecting vessels in Sentinel-1 radar and Sentinel-2 optical/infrared imagery, the same models that run in production in the Skylight ocean-conservation platform.",
+     "good_at": "A production-hardened, openly documented training set and tools for maritime detection.",
+     "weak_at": "The repository is archived; training imagery must be downloaded from ESA.",
+     "people_say": "No threads read; the card links to a 2023 paper on deploying satellite AI for ocean conservation.",
+     "links": {
+      "repo": "https://github.com/allenai/vessel-detection-sentinels",
+      "paper": "https://arxiv.org/abs/2312.03207"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Marine vessel YOLO models for Sentinel-2",
+     "org": "Janne Mäyrä and colleagues",
+     "kind": "neural-model",
+     "params": "YOLOv8 and YOLO11 small (tens of MB)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2023-08",
+     "status": "maintained",
+     "does": "YOLO detectors for marine vessels in Sentinel-2 RGB imagery from a Remote Sensing of Environment study on recreational boat traffic, with newer weights and a TorchGeo re-host.",
+     "good_at": "Detecting small boats in optical imagery when radar is not available.",
+     "weak_at": "Optical only (clouds block it); AGPL; an older YOLOv8 release is marked mostly obsolete by the author.",
+     "people_say": "Small download counts; the card flags the older repo as obsolete in favour of the newer one.",
+     "links": {
+      "hf": "https://huggingface.co/torchgeo/yolo11s_marine_vessel_detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SARfish",
+     "org": "MJCruickshank (GitHub)",
+     "kind": "neural-model",
+     "params": "Faster R-CNN with ResNet-50-FPN (LS-SSDD trained)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022-08",
+     "status": "stale",
+     "does": "A command-line OSINT helper that splits a Sentinel-1 VH GeoTIFF into 800 by 800 tiles, detects possible ships and writes a GeoJSON of points.",
+     "good_at": "A simple, readable baseline to see Sentinel-1 ship detection end to end.",
+     "weak_at": "The README warns outputs should not be relied on; trained on one dataset; low maintenance.",
+     "people_say": "An issue proposes making it pip- and conda-installable and the maintainers welcomed the idea; another asks for an older GDAL version.",
+     "links": {
+      "repo": "https://github.com/MJCruickshank/SARfish"
+     },
+     "community_links": [
+      "https://github.com/MJCruickshank/SARfish/issues/5"
+     ]
+    },
+    {
+     "name": "Community SAR ship YOLO fine-tunes (HRSID and SSDD)",
+     "org": "community (various Hub users)",
+     "kind": "neural-model",
+     "params": "YOLOv5, YOLOv8n and small DETR variants",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "varies per repository",
+     "released": "2023",
+     "status": "active",
+     "does": "Hub checkpoints trained on public SAR ship datasets such as HRSID, SSDD and LS-SSDD; the datasets themselves have open licences (HRSID GPL-3.0, SSDD and LS-SSDD Apache-2.0).",
+     "good_at": "Quick experiments and teaching with tiny detectors.",
+     "weak_at": "Small chips from a few sensors; sensitive to sea state, port clutter and resolution; many are untested personal projects.",
+     "people_say": "Download counts are in the single or low double digits.",
+     "links": {
+      "hf": "https://huggingface.co/PUSHPENDAR/hrsid-ship-detection",
+      "repo": "https://github.com/chaozhong2010/HRSID"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Two-parameter CFAR ship detection",
+     "org": "community (classical radar detection; example MATLAB code)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (example repository)",
+     "released": "unknown",
+     "status": "active",
+     "does": "A constant false alarm rate detector that estimates local sea-clutter statistics and flags pixels brighter than a threshold; improved variants add Rayleigh models and morphology.",
+     "good_at": "No training data, interpretable, runs anywhere, and is the standard method in ESA's tools.",
+     "weak_at": "False alarms on rough seas and ports; hard to tune for different incidence angles.",
+     "people_say": "A user studying the CFAR code asks where its threshold formula comes from and whether the mean-and-deviation test carries over to Rayleigh-distributed sea clutter.",
+     "links": {
+      "repo": "https://github.com/Rc-W024/SAR_Ship_detection_CFAR"
+     },
+     "community_links": [
+      "https://github.com/Rc-W024/SAR_Ship_detection_CFAR/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ESA SNAP (Sentinel-1 toolbox)",
+     "org": "European Space Agency (SNAP development team)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "The desktop and command-line toolbox for Sentinel data: calibration, terrain correction, speckle filtering, coregistration and object detection graphs for Sentinel-1.",
+     "good_at": "The reference workflow for SAR preprocessing, used by almost every open SAR project.",
+     "weak_at": "Java and large-memory; graph XML is fiddly; Python access via snappy is awkward.",
+     "people_say": "SNAP is praised as a powerful free toolkit for downloading and processing ESA satellite imagery, and it pairs well with QGIS through their Python bindings. Developers have also contributed fixes to its engine, such as clipping and rounding in tile sample writes.",
+     "links": {
+      "repo": "https://github.com/senbox-org/snap-engine"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=29696429",
+      "https://github.com/senbox-org/snap-engine/pull/267"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "pyroSAR",
+     "org": "John Truckenbrodt and contributors",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "A Python framework for large-scale SAR processing that drives SNAP and GAMMA, handles scene metadata, geocoding and archive management.",
+     "good_at": "Scripting Sentinel-1 processing chains at scale.",
+     "weak_at": "Depends on SNAP or GAMMA installs; learning curve.",
+     "people_say": "Newcomers ask for help starting out and report geocoding errors; the maintainers answer in issues.",
+     "links": {
+      "repo": "https://github.com/johntruckenbrodt/pyroSAR"
+     },
+     "community_links": [
+      "https://github.com/johntruckenbrodt/pyroSAR/issues/297"
+     ]
+    },
+    {
+     "name": "OPERA RTC-S1 processor",
+     "org": "NASA JPL OPERA project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-07",
+     "status": "maintained",
+     "does": "NASA's software that produces radiometrically terrain-corrected Sentinel-1 backscatter on ISCE3, the basis for several OPERA products.",
+     "good_at": "Carefully calibrated, analysis-ready backscatter.",
+     "weak_at": "Heavy installation (conda with ISCE3) and compute.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/opera-adt/RTC"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MintPy",
+     "org": "Zhang Yunjun, Heresh Fattahi and the InSAR community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "custom licence (not detected by GitHub; check repository)",
+     "released": "2014-08",
+     "status": "active",
+     "does": "Python toolbox that takes stacks of interferograms and produces displacement time series and velocity maps for ground deformation.",
+     "good_at": "Subsidence, landslide and earthquake deformation mapping with a well-documented workflow.",
+     "weak_at": "Memory use grows quickly with large stacks.",
+     "people_say": "A long-running issue reports MemoryError on a 15-degree swath with more than 1000 interferograms.",
+     "links": {
+      "repo": "https://github.com/insarlab/MintPy"
+     },
+     "community_links": [
+      "https://github.com/insarlab/MintPy/issues/216"
+     ]
+    },
+    {
+     "name": "ISCE2 and ISCE3",
+     "org": "NASA JPL and Caltech",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "custom licence (not detected by GitHub; check repository)",
+     "released": "2019",
+     "status": "active",
+     "does": "InSAR Scientific Computing Environment: C++ and Python software for SAR focusing, coregistration and interferogram formation; ISCE3 is the new generation used for NASA missions.",
+     "good_at": "Rigorous interferogram generation for research and operations.",
+     "weak_at": "Hard to install and configure; research-lab documentation.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/isce-framework/isce3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Microsoft AI for Good SAR flood model",
+     "org": "Microsoft AI for Good",
+     "kind": "neural-model",
+     "params": "small (checkpoint ~30 MB)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Maps flood extent from a pre- and post-event Sentinel-1 pair; see the land-cover and flood category for details.",
+     "good_at": "Through-the-cloud flood mapping on a laptop.",
+     "weak_at": "Needs matching acquisitions and terrain-corrected data.",
+     "people_say": "Windows users report a NotImplementedError when loading the checkpoint, because it was saved on Linux or macOS with PosixPath objects. A pull request adds a fix for this cross-platform loading problem.",
+     "links": {
+      "repo": "https://github.com/microsoft/ai4g-flood"
+     },
+     "community_links": [
+      "https://github.com/microsoft/ai4g-flood/issues/15",
+      "https://github.com/microsoft/ai4g-flood/pull/16"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SARCLIP",
+     "org": "BiliSakura (Hub user)",
+     "kind": "neural-model",
+     "params": "CLIP ViT-L/14 class",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-02",
+     "status": "maintained",
+     "does": "A CLIP-style image-text model for SAR imagery that supports zero-shot classification, retrieval and image-text inference.",
+     "good_at": "Zero-shot labelling and search over SAR chips.",
+     "weak_at": "Third-party release; the card recommends a 12 GB GPU.",
+     "people_say": "Little discussion found; roughly tens of downloads.",
+     "links": {
+      "hf": "https://huggingface.co/BiliSakura/SARCLIP-ViT-L-14"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SAR2SAR despeckling",
+     "org": "Emanuele Dalsasso (Telecom Paris) and colleagues",
+     "kind": "neural-model",
+     "params": "small CNN (~1M-class)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "no licence file",
+     "released": "2020-06",
+     "status": "stale",
+     "does": "A self-supervised despeckling network that trains on pairs of independent speckle realisations of the same scene, with a notebook implementation.",
+     "good_at": "Removing speckle without clean reference images.",
+     "weak_at": "Tied to the sensor statistics it was trained on; stale since 2021.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/emanueledalsasso/SAR2SAR"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Classical speckle filters (Lee, refined Lee, Frost)",
+     "org": "community (implemented in SNAP and pyroSAR)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "n/a (standard algorithms; GPL-3.0 inside SNAP)",
+     "released": "1980",
+     "status": "active",
+     "does": "Adaptive local-statistics filters that reduce speckle while trying to preserve edges.",
+     "good_at": "Fast, deterministic cleanup before detection or classification.",
+     "weak_at": "Blurs thin features; one size does not fit all scenes.",
+     "people_say": "Standard first step in all SAR workflows.",
+     "links": {},
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "ESA Phi-Lab and Copernicus",
+    "Ai2 Skylight and Global Fishing Watch",
+    "NASA JPL OPERA and ASF",
+    "IEEE GRSS SAR challenges (xView3, SpaceNet 6)",
+    "Hugging Face tags for SAR and remote sensing"
+   ],
+   "gap": "There are few open, well-documented SAR ship detectors trained on diverse sensors and sea states; many Hub checkpoints are small-dataset experiments. No open SAR foundation model has a mature, easy-to-run fine-tuning path."
+  },
+  {
+   "name": "Hyperspectral image analysis and spectral unmixing (including mineral mapping)",
+   "does": "Analyses images with tens to hundreds of narrow spectral bands to classify materials, separate mixed pixels into fractions of pure endmembers (spectral unmixing), and identify minerals or gases from their absorption features.",
+   "uses": [
+    "Mineral mapping and mining exploration from airborne or EMIT/EnMAP satellite data",
+    "Methane and other gas plume detection from imaging spectrometers",
+    "Crop, tree-species and land-cover classification from hyperspectral cubes",
+    "Coastal and water-quality analysis",
+    "Unmixing mixed pixels into material fractions"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Classical spectroscopy still does most of the real work: spectral angle mapping, linear unmixing with algorithms like N-FINDR, VCA, FCLS and SUnSAL (implemented in Spectral Python, PySptools and the HySUPP package, which bundles 20 methods), and USGS Tetracorder, which NASA's EMIT mineral products use. Deep learning is strongest in classification benchmarks (DeepHyperX, HyperSIGMA, SpectralGPT, SpectralEarth) and, for operational use, in methane detection (UNEP-IMEO's EMIT models). The new EnMAP, EMIT and PRISMA data have pushed open hyperspectral foundation models, but their repos mix research code with replication problems; users on HyperSIGMA report low accuracy when loading released weights. Hyperspectral labels are scarce, spectral libraries do not transfer between sensors and atmospheric correction affects everything. Tools like EnMAP-Box (QGIS) and HyperCoast make visualisation approachable but are still developer-grade.",
+   "entries": [
+    {
+     "name": "Spectral Python (SPy)",
+     "org": "Thomas Boggs (spectralpython)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2014-02",
+     "status": "active",
+     "does": "A pure-Python library for reading ENVI and other hyperspectral cubes, viewing them, and running classic algorithms such as spectral angle mapper, PCA, MNF, matched filters and classifiers.",
+     "good_at": "A lightweight first stop for exploring hyperspectral data and running textbook algorithms.",
+     "weak_at": "Visualisation depends on wxPython and OpenGL, which breaks on modern systems; deep learning is out of scope.",
+     "people_say": "A long-running issue thread concerns the 3-D cube viewer failing to import on newer setups, so people use it mostly for I/O and algorithms.",
+     "links": {
+      "repo": "https://github.com/spectralpython/spectral"
+     },
+     "community_links": [
+      "https://github.com/spectralpython/spectral/issues/45"
+     ]
+    },
+    {
+     "name": "HySUPP",
+     "org": "Behnood Rasti, Jocelyn Chanussot and colleagues",
+     "kind": "library",
+     "params": "20 unmixing methods (classical and deep)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-01",
+     "status": "maintained",
+     "does": "An open-source Python package for hyperspectral unmixing that bundles twenty methods in three categories (geometrical, statistical, deep), with simulated and real datasets and four metrics.",
+     "good_at": "Comparing unmixing algorithms under one interface and dataset set.",
+     "weak_at": "Dependency friction (SPAMS) and the MLXP experiment manager, which has config incompatibilities with newer versions.",
+     "people_say": "Issues cover a logger attribute error, figure errors and an MLXP configuration key rejected by newer versions.",
+     "links": {
+      "repo": "https://github.com/BehnoodRasti/HySUPP"
+     },
+     "community_links": [
+      "https://github.com/BehnoodRasti/HySUPP/issues/6",
+      "https://github.com/BehnoodRasti/HySUPP/issues/3"
+     ]
+    },
+    {
+     "name": "PySptools",
+     "org": "Christian Therien",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2016-03",
+     "status": "stale",
+     "does": "A hyperspectral library for Python with endmember extraction (PPI, N-FINDR, ATGP), abundance mapping (NNLS, FCLS, UCLS), detectors and classifiers.",
+     "good_at": "Compact reference implementations of standard unmixing steps.",
+     "weak_at": "Not updated since 2018; the repository listed here is a fork copy.",
+     "people_say": "Frequently cited and wrapped by other packages; no threads read.",
+     "links": {
+      "repo": "https://github.com/ctherien/pysptools"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EnMAP-Box",
+     "org": "EnMAP-Box team (Humboldt University Berlin, GFZ and others)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022-08",
+     "status": "active",
+     "does": "A QGIS plugin for visualising and processing hyperspectral data, with spectral library handling, classification and regression workflows aimed at EnMAP and similar sensors.",
+     "good_at": "A GUI route into hyperspectral analysis for GIS users, with spectral profile plotting.",
+     "weak_at": "Plugin crashes and metadata glitches (wavelength units, losing wavelength info in GeoTIFFs) are common complaints.",
+     "people_say": "Busiest issues include QGIS crashing when activating the plugin, support for spatial profile plotting, and wavelength metadata lost or guessed when saving GeoTIFFs.",
+     "links": {
+      "repo": "https://github.com/EnMAP-Box/enmap-box"
+     },
+     "community_links": [
+      "https://github.com/EnMAP-Box/enmap-box/issues/403",
+      "https://github.com/EnMAP-Box/enmap-box/issues/1051"
+     ]
+    },
+    {
+     "name": "HyperCoast",
+     "org": "Qiusheng Wu (University of Tennessee, opengeos)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-04",
+     "status": "active",
+     "does": "A Python package for visualising and analysing hyperspectral data for coastal environments, including readers for EMIT, PACE, DESIS and others, interactive maps and a QGIS plugin.",
+     "good_at": "Interactive exploration of new spaceborne hyperspectral datasets in notebooks.",
+     "weak_at": "Newer sensors are added slowly; one user could not get 3-D cubes to work for Wyvern imagery.",
+     "people_say": "A request thread about Wyvern cubes shows users pushing it to new commercial sensors with mixed results.",
+     "links": {
+      "repo": "https://github.com/opengeos/HyperCoast"
+     },
+     "community_links": [
+      "https://github.com/opengeos/HyperCoast/issues/236"
+     ]
+    },
+    {
+     "name": "EMIT mineral mapping (emit-sds-l2b with Tetracorder)",
+     "org": "NASA JPL EMIT science data system and USGS",
+     "kind": "library",
+     "params": "n/a (spectral matching)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-01",
+     "status": "active",
+     "does": "Generates EMIT mineral maps by running USGS Tetracorder spectral identification against library spectra and aggregating the band-depth maps into a 10-class mineral abundance product.",
+     "good_at": "Interpretable, expert-curated mineral identification from imaging spectroscopy.",
+     "weak_at": "Needs the Tetracorder environment and ISOFIT-corrected reflectance; unusual to install outside a JPL-style environment.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/emit-sds/emit-sds-l2b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EMIT-Data-Resources",
+     "org": "NASA (LP DAAC and EMIT team)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-12",
+     "status": "maintained",
+     "does": "NASA guides and notebooks for downloading, orthorectifying and working with EMIT hyperspectral data.",
+     "good_at": "The fastest path to practical EMIT workflows.",
+     "weak_at": "Tutorial collection rather than a polished package.",
+     "people_say": "Users call the EMIT notebooks excellent and build on them, such as the HyperCoast package for interactive visualization. Reported problems include a glt_x orientation flip needed for some granules and a KeyError in the methane time-series tutorial.",
+     "links": {
+      "repo": "https://github.com/nasa/EMIT-Data-Resources"
+     },
+     "community_links": [
+      "https://github.com/nasa/EMIT-Data-Resources/issues/57",
+      "https://github.com/nasa/EMIT-Data-Resources/issues/28",
+      "https://github.com/nasa/EMIT-Data-Resources/issues/55"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MARS hyperspectral methane models",
+     "org": "UNEP International Methane Emissions Observatory",
+     "kind": "neural-model",
+     "params": "ensemble of five U-Nets on EMIT RGB+WMF inputs (checkpoints ~1.5 GB total)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Models from a paper on operational machine-learning detection of methane point sources from imaging spectrometers; the recommended setup is an ensemble of five EMIT RGB plus matched-filter models.",
+     "good_at": "Operational methane plume detection from EMIT and similar sensors.",
+     "weak_at": "Non-commercial licence; very new with no community reports.",
+     "people_say": "No discussion found yet.",
+     "links": {
+      "hf": "https://huggingface.co/UNEP-IMEO/MARS-Hyperspectral-models"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HyperSIGMA",
+     "org": "Wuhan University (WHU-Sigma group, Di Wang et al.)",
+     "kind": "neural-model",
+     "params": "spatial and spectral ViT backbones, base to large (full release ~31 GB)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "A hyperspectral foundation model pretrained on the HyperGlobal-450K dataset, with separate spatial and spectral ViT branches and downstream recipes for classification, detection, unmixing-style tasks and fusion.",
+     "good_at": "A large pretrained backbone for hyperspectral tasks with released code and weights.",
+     "weak_at": "Multi-gigabyte weights; users struggled to reproduce reported classification results from the released checkpoints.",
+     "people_say": "A heavily commented issue asks whether the image-classification model has been replicated, with one user getting poor test accuracy after loading the released spatial and spectral checkpoints; others report keyword-argument errors and ask about dataset download.",
+     "links": {
+      "repo": "https://github.com/WHU-Sigma/HyperSIGMA",
+      "hf": "https://huggingface.co/WHU-Sigma/HyperSIGMA"
+     },
+     "community_links": [
+      "https://github.com/WHU-Sigma/HyperSIGMA/issues/3",
+      "https://github.com/WHU-Sigma/HyperSIGMA/issues/5"
+     ]
+    },
+    {
+     "name": "SpectralGPT",
+     "org": "Danfeng Hong et al.",
+     "kind": "neural-model",
+     "params": "spectral foundation model (tens to hundreds of millions)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "no licence file",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "A spectral remote-sensing foundation model trained on a million multispectral images with 3-D tokens over bands.",
+     "good_at": "Pretraining for multi- and hyperspectral tasks.",
+     "weak_at": "No licence is stated; environment details are thin.",
+     "people_say": "Issues ask for the Python version, whether multispectral and multitemporal inputs can be used together, and about hyperspectral inputs.",
+     "links": {
+      "repo": "https://github.com/danfenghong/IEEE_TPAMI_SpectralGPT"
+     },
+     "community_links": [
+      "https://github.com/danfenghong/IEEE_TPAMI_SpectralGPT/issues/24",
+      "https://github.com/danfenghong/IEEE_TPAMI_SpectralGPT/issues/34"
+     ]
+    },
+    {
+     "name": "SpectralEarth",
+     "org": "Nassim Ait Ali Braham et al. (DLR and TUM)",
+     "kind": "neural-model",
+     "params": "ViT-class backbones pretrained on EnMAP (checkpoints ~2.4 GB total)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "no licence file on the repo",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Pretrained hyperspectral models from a 3.3 TB EnMAP dataset, with fine-tuning code for crop-type, land-cover and tree-species tasks.",
+     "good_at": "A hyperspectral pretraining recipe specifically using spaceborne EnMAP data.",
+     "weak_at": "Large dataset behind a DLR portal registration; no licence stated.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/AABNassim/spectral_earth",
+      "hf": "https://huggingface.co/aabnassim/spectral-earth-checkpoints",
+      "paper": "https://arxiv.org/abs/2408.08447"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepHyperX",
+     "org": "Nicolas Audebert (CNAM)",
+     "kind": "library",
+     "params": "small 1-D, 2-D and 3-D CNNs",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unspecified licence (archived)",
+     "released": "2019-01",
+     "status": "stale",
+     "does": "A PyTorch toolbox for hyperspectral classification that wraps many published networks and standard datasets (Indian Pines, Pavia).",
+     "good_at": "Reproducing and comparing classic hyperspectral classification networks.",
+     "weak_at": "Archived and old.",
+     "people_say": "Used as a reference in many papers; no threads read.",
+     "links": {
+      "repo": "https://github.com/nshaud/DeepHyperX"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hand-specimen mineral image classifiers on the Hub",
+     "org": "community (various Hub users)",
+     "kind": "neural-model",
+     "params": "SwinV2, DeiT and SegFormer fine-tunes",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "varies per repository",
+     "released": "2023",
+     "status": "active",
+     "does": "Ordinary-photo classifiers trained to name minerals or segment ore minerals from rock-sample pictures, not spectral cubes.",
+     "good_at": "Teaching demos and quick lookup of common minerals.",
+     "weak_at": "Not a substitute for spectroscopy; small, curated datasets.",
+     "people_say": "Download counts are small, tens to low hundreds.",
+     "links": {
+      "hf": "https://huggingface.co/minatosnow/swinv2-base-patch4-window8-256-mineral"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Spectral angle mapper, linear unmixing and band-ratio mineral indices",
+     "org": "community (classical remote sensing)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "n/a (standard methods; implemented in SPy, PySptools and HySUPP)",
+     "released": "unknown",
+     "status": "active",
+     "does": "The classic recipe: compare each pixel's spectrum to library endmembers by angle, solve a constrained least-squares fit for abundance fractions, or use hand-designed band ratios for clay or iron-oxide indices.",
+     "good_at": "Transparent and effective when you have good reference spectra; the backbone of mineral mapping.",
+     "weak_at": "Sensitive to atmospheric correction and to spectral libraries that do not match the sensor.",
+     "people_say": "Where people typically start before any deep model.",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "NASA JPL EMIT and PRISMA/EnMAP science teams",
+    "USGS spectroscopy lab (Tetracorder)",
+    "UNEP IMEO and Carbon Mapper",
+    "EnMAP-Box and Spectral Python communities",
+    "Hyperspectral foundation model authors at WHU, DLR and TUM"
+   ],
+   "gap": "No open model reliably identifies minerals across sensors without spectral-library matching; open hyperspectral foundation models fail to reproduce in third-party hands and rarely ship with permissive licences."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Visual place recognition and image retrieval for localization",
+   "family": "Geospatial & earth observation",
+   "why": "Retrieval models (CosPlace, EigenPlaces, SALAD, MegaLoc) are the engine behind street-level geolocation tools but are also used on their own for robot relocalization and map matching; they differ from classifiers that output a country or coordinate.",
+   "examples": [
+    "MegaLoc",
+    "CosPlace",
+    "EigenPlaces",
+    "SALAD"
+   ]
+  },
+  {
+   "name": "InSAR and ground-deformation time series",
+   "family": "Geospatial & earth observation",
+   "why": "Interferometric SAR processing and time-series inversion is a distinct, classical-software-heavy workflow with its own open tools and active communities, separate from SAR ship detection or flood mapping.",
+   "examples": [
+    "MintPy",
+    "ISCE2 and ISCE3",
+    "ASF HyP3 SDK"
+   ]
+  },
+  {
+   "name": "Methane and gas plume detection from imaging spectrometers",
+   "family": "Geospatial & earth observation",
+   "why": "Operational plume detectors for EMIT-type hyperspectral data (matched filters plus small U-Nets) are open and specialised enough to deserve their own category rather than sitting under general hyperspectral analysis.",
+   "examples": [
+    "MARS hyperspectral methane models (UNEP IMEO)",
+    "EMIT-Data-Resources"
+   ]
+  },
+  {
+   "name": "Satellite data cubes and STAC-based EO pipelines",
+   "family": "Geospatial & earth observation",
+   "why": "Libraries that fetch, mask, composite and tile satellite imagery into ML-ready arrays (eo-learn, S2Mosaic, cubo, odc-stac) are a distinct layer under almost every geospatial model but are not models themselves.",
+   "examples": [
+    "eo-learn",
+    "S2Mosaic",
+    "cubo",
+    "odc-stac"
+   ]
+  },
+  {
+   "name": "Maritime vessel detection and dark-vessel monitoring",
+   "family": "Geospatial & earth observation",
+   "why": "Ship detectors across SAR and optical imagery plus AIS fusion form a coherent application area with its own datasets (HRSID, SSDD, xView3) and open models, spanning several imaging modalities.",
+   "examples": [
+    "OpenSAR Insight vessel detection",
+    "Ai2 vessel-detection-sentinels",
+    "Marine vessel YOLO for Sentinel-2",
+    "SARfish"
+   ]
+  }
+ ]
+}

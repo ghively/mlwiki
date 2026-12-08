@@ -1,0 +1,3921 @@
+{
+ "chunk": "speech-audio-2",
+ "family": "Speech & audio",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Speaker verification (voiceprint)",
+   "does": "Turns a short clip of speech into a fixed-length voiceprint (embedding) so you can check whether two clips come from the same person or match an enrolled speaker.",
+   "uses": [
+    "Ignore the TV and only answer enrolled household members",
+    "Voice-based access control or per-user assistant profiles",
+    "Labelling speakers inside diarization pipelines",
+    "Finding the same speaker across a podcast archive",
+    "Conditioning voice-cloning or target-speaker models"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The workhorse models are small ResNet, ECAPA-TDNN, TitaNet and CAM++ style embedders in the 1-30M parameter range, and they all run comfortably on a CPU. The standard open toolkits are SpeechBrain, WeSpeaker, NVIDIA NeMo and 3D-Speaker, and almost every diarization pipeline (pyannote, Senko, diarize, sherpa-onnx) quietly reuses one of them. 2026 brought ReDimNet2, which scales from about 1M to 12M parameters and is the most interesting new architecture, plus codec-robust variants aimed at phone-call audio. Weights trained on VoxCeleb inherit that dataset's research-oriented terms, so licences range from Apache-2.0 to CC-BY-4.0 and CC-BY-NC; check each checkpoint. Open problems are very short clips (under a second), telephone and codec mismatch, and spoofing (voice clones fool any embedding model); anti-spoofing is a separate, thinly covered task.",
+   "entries": [
+    {
+     "name": "SpeechBrain ECAPA-TDNN (spkrec-ecapa-voxceleb)",
+     "org": "SpeechBrain",
+     "kind": "neural-model",
+     "params": "~20M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (trained on VoxCeleb, which has research-oriented terms)",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "The most downloaded standalone speaker-verification checkpoint on the Hub: a 192-dimensional ECAPA-TDNN embedder with a simple cosine-score API inside SpeechBrain. Also ships a classifier head over VoxCeleb speakers.",
+     "good_at": "Drop-in 'is this the same person' scoring with a few lines of Python; well documented; runs on CPU in real time.",
+     "weak_at": "Needs a few seconds of clean speech; degrades on telephone audio, strong noise and very short clips; no built-in anti-spoofing.",
+     "people_say": "It is the default speaker encoder in many hobby and self-hosted voice tools (for example the local-first whospeaks diarization package lists SpeechBrain ECAPA embeddings in its CPU profile). Newer WeSpeaker and ReDimNet2 checkpoints are usually chosen when people want the best accuracy per megabyte.",
+     "links": {
+      "hf": "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb",
+      "repo": "https://github.com/speechbrain/speechbrain"
+     },
+     "community_links": [
+      "https://pypi.org/project/whospeaks/"
+     ]
+    },
+    {
+     "name": "NVIDIA TitaNet (Large / Medium / Small)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "6M-25M (Small to Large)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2022-07",
+     "status": "maintained",
+     "does": "A 1D depth-wise separable convolution embedder with global context pooling, shipped as a NeMo checkpoint and used inside NeMo's diarization pipelines. Community ports now exist for ONNX, GGUF and Core ML.",
+     "good_at": "Strong general-purpose English embeddings at small size; integrates directly with NeMo clustering diarization; many ready-made edge conversions.",
+     "weak_at": "NeMo dependency is heavy unless you use a converted ONNX/GGUF build; English-centric training; short-clip behaviour is mixed.",
+     "people_say": "A November 2026 preprint on sub-second speaker embedding for voice agents found TitaNet and ECAPA close to each other and CAM++ generalising best on very short raw clips, so there is no clear winner for short utterances. Community GGUF and Core ML conversions appeared in 2026, which suggests demand for running it outside NeMo.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/speakerverification_en_titanet_large",
+      "paper": "https://arxiv.org/abs/2110.04410",
+      "repo": "https://github.com/NVIDIA-NeMo/Speech"
+     },
+     "community_links": [
+      "https://arxiv.org/pdf/2611.09516"
+     ]
+    },
+    {
+     "name": "WeSpeaker (ResNet34/293, ECAPA, CAM++, ReDimNet checkpoints)",
+     "org": "WeNet community (wenet-e2e)",
+     "kind": "library",
+     "params": "6.6M (ResNet34) to ~29M (ResNet293)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0 code; many pretrained weights are CC-BY-4.0 or Apache-2.0 depending on training data",
+     "released": "2023",
+     "status": "active",
+     "does": "Production-oriented speaker verification and diarization toolkit with a model zoo, ONNX export and C++ runtime. Its ResNet34-LM checkpoint is the embedding model used inside pyannote's diarization pipelines.",
+     "good_at": "Best accuracy-per-size family for general use; clean export to ONNX; wide ecosystem (pyannote, Senko, diarize, FluidAudio, sherpa-onnx all reuse its models).",
+     "weak_at": "Per-checkpoint licences vary and must be read; documentation is thinner than SpeechBrain's; larger variants are overkill on CPU.",
+     "people_say": "A Show HN diarization author built their CPU pipeline around Silero VAD plus WeSpeaker ResNet34 embeddings and found speaker counting, not the embeddings, the hard part. The pyannote-packaged ResNet34-LM copy has millions of downloads, so in practice many people use WeSpeaker without knowing it.",
+     "links": {
+      "hf": "https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34-LM",
+      "repo": "https://github.com/wenet-e2e/wespeaker"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47233487"
+     ]
+    },
+    {
+     "name": "ReDimNet / ReDimNet2 (B0-B6) and ReDimNet2+",
+     "org": "IDRnD / PalabraAI (ReDimNet2+ by lab260)",
+     "kind": "neural-model",
+     "params": "1.1M-12.3M (ReDimNet2 B0-B6)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "MIT (code); check each checkpoint, ReDimNet2+ is Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Reshape-dimensions architecture that moves between 1D and 2D processing and, in version 2, pools over time so channels can scale without proportional compute. Seven sizes from B0 to B6 loadable with torch.hub; ReDimNet2+ is a robustness fine-tune for codec and channel mismatch producing 192-d embeddings.",
+     "good_at": "Excellent accuracy for the parameter count, with a size ladder from microcontroller-class to server-class; community ONNX, Core ML and QNN conversions already exist.",
+     "weak_at": "Very new, so far less battle-tested; default checkpoint is VoxCeleb2-only; roadmap items in the repo are still being filled in.",
+     "people_say": "Appeared on the Hub within weeks of the paper and picked up Core ML, ONNX and Chinese-language conversions quickly, which signals practitioner interest as a successor to ResNet34 and ECAPA. The repo roadmap still lists planned items, so check which checkpoints are actually downloadable.",
+     "links": {
+      "hf": "https://huggingface.co/lab260/redimnet2-plus",
+      "repo": "https://github.com/PalabraAI/redimnet2",
+      "paper": "https://arxiv.org/abs/2603.11841"
+     },
+     "community_links": [
+      "https://github.com/PalabraAI/redimnet2/wiki"
+     ]
+    },
+    {
+     "name": "3D-Speaker (CAM++, ERes2Net, ERes2NetV2)",
+     "org": "Alibaba / ModelScope",
+     "kind": "neural-model",
+     "params": "~5M-25M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "npu"
+     ],
+     "licence": "Apache-2.0 (code); weights on ModelScope, per-model terms",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Toolkit and checkpoints for speaker verification and diarization, including CAM++ (context-aware masking, small and fast) and ERes2Net. Also provides a Chinese-heavy training set and diarization recipes that other projects copy.",
+     "good_at": "Small, fast Mandarin and English embeddings; CAM++ is the usual choice when latency and CPU cost matter; broadly converted to ONNX, MNN and vendor NPUs.",
+     "weak_at": "Documentation and discussions skew Chinese; weights are hosted on ModelScope, so Hub-first workflows need conversions; last repo push was December 2025.",
+     "people_say": "The Senko diarizer explicitly says it is a heavily optimised version of the 3D-Speaker pipeline, and several 2026 ports (QNN, MNN, Axera NPU) target CAM++ and ERes2NetV2, so people treat it as the edge-friendly option.",
+     "links": {
+      "repo": "https://github.com/modelscope/3D-Speaker",
+      "paper": "https://arxiv.org/abs/2303.00332"
+     },
+     "community_links": [
+      "https://github.com/narcotic-sh/senko"
+     ]
+    },
+    {
+     "name": "ECAPA2",
+     "org": "IDLab (Ghent University)",
+     "kind": "neural-model",
+     "params": "~27M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2023-08",
+     "status": "maintained",
+     "does": "Successor to ECAPA-TDNN with hierarchical feature aggregation, published as a ready-to-load checkpoint on the Hub.",
+     "good_at": "Higher accuracy than classic ECAPA at similar footprint; simple load-and-embed API.",
+     "weak_at": "Non-commercial licence blocks product use; small ecosystem; no ONNX/edge conversions in the main repo.",
+     "people_say": "Liked on the Hub (25 likes with no listed downloads, because it is loaded by code) but rarely mentioned in practitioner threads; people needing a commercial licence pick WeSpeaker or SpeechBrain instead.",
+     "links": {
+      "hf": "https://huggingface.co/Jenthe/ECAPA2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "microsoft/wavlm-base-plus-sv (x-vector head on WavLM)",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "~95M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "unspecified on the model card (WavLM code is MIT)",
+     "released": "2022-03",
+     "status": "stale",
+     "does": "WavLM self-supervised encoder with an x-vector head fine-tuned on VoxCeleb, exposed through the Transformers AudioXVector API. A Transformers.js build runs it in the browser.",
+     "good_at": "Easiest path if you already live in Hugging Face Transformers or the browser; decent robustness from large-scale pretraining.",
+     "weak_at": "Much bigger than purpose-built embedders for similar quality; licence is not stated on the card; no updates since 2022.",
+     "people_say": "Nearly 900k downloads, mostly from tutorials and notebooks, but practitioners building real pipelines tend to move to WeSpeaker or ECAPA for size and speed.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/wavlm-base-plus-sv"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Resemblyzer (GE2E d-vector)",
+     "org": "Resemble AI",
+     "kind": "library",
+     "params": "small (17 MB checkpoint)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "Tiny LSTM voice encoder trained with the GE2E loss. One call gives a 256-d voice embedding; used for quick speaker comparison and as conditioning for older voice-cloning systems.",
+     "good_at": "Dead-simple, tiny and fast; still fine for rough 'same voice?' checks and clustering clean studio audio.",
+     "weak_at": "Clearly behind modern embedders on noisy or varied audio; repo last pushed October 2023.",
+     "people_say": "Still shows up in hobby diarization and voice-clone tutorials because it is easy to install, but newer projects treat it as legacy.",
+     "links": {
+      "repo": "https://github.com/resemble-ai/Resemblyzer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "sherpa-onnx speaker embedding and speaker ID",
+     "org": "k2-fsa (Next-gen Kaldi)",
+     "kind": "library",
+     "params": "n/a (runs 3D-Speaker, WeSpeaker, NeMo embedders as ONNX)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu",
+      "npu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "Cross-platform runtime that wraps pretrained embedders for speaker identification and verification, alongside ASR, VAD, diarization and enhancement. Bindings for C, C++, Python, Go, Swift, Kotlin, WASM and more.",
+     "good_at": "Runs voiceprints on phones, Raspberry Pi, RISC-V boards and in the browser without PyTorch; one dependency for the whole speech stack.",
+     "weak_at": "You choose and convert the model yourself; accuracy is whatever the underlying embedder gives; enrolment management is minimal.",
+     "people_say": "Very active repo (pushed the day of research) that keeps adding new denoisers, diarizers and NPU backends, so many edge projects standardise on it.",
+     "links": {
+      "repo": "https://github.com/k2-fsa/sherpa-onnx"
+     },
+     "community_links": [
+      "https://github.com/k2-fsa/sherpa-onnx/pull/3276"
+     ]
+    },
+    {
+     "name": "Kaldi i-vector / x-vector + PLDA recipes",
+     "org": "Kaldi community (JHU)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2011",
+     "status": "stale",
+     "does": "The pre-deep-learning speaker recognition stack: MFCC features, a universal background model, i-vectors or early x-vectors, then PLDA scoring. Still the reference for how evaluations are defined.",
+     "good_at": "Fully understood, CPU-only, trainable on small in-domain data; good teaching material.",
+     "weak_at": "Clearly behind modern neural embedders; building Kaldi is painful; no maintained pretrained models you can drop in.",
+     "people_say": "Mentioned mostly as the baseline new papers compare against; practitioners starting fresh skip it.",
+     "links": {
+      "repo": "https://github.com/kaldi-asr/kaldi"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "SpeechBrain, WeSpeaker and 3D-Speaker repos",
+    "PalabraAI/redimnet2 and lab260 on the Hub",
+    "NVIDIA NeMo Speech releases",
+    "VoxCeleb / VoxBlink / CN-Celeb dataset licences",
+    "Interspeech and ICASSP speaker-verification tracks (arXiv cs.SD)",
+    "huggingface.co/models?pipeline_tag=audio-classification&search=speaker"
+   ],
+   "gap": "No widely used open anti-spoofing / replay-attack detector bundled with an embedder; no open embedder explicitly trained for sub-second clips; most checkpoints inherit research-only VoxCeleb data terms, so clean commercial-licence weights are scarce."
+  },
+  {
+   "name": "Speaker diarization (who spoke when)",
+   "does": "Splits a recording into time segments and labels which speaker is talking in each, without knowing the speakers in advance.",
+   "uses": [
+    "Meeting and interview transcripts with speaker labels",
+    "Podcast and call-centre analysis",
+    "Live captions that show who is speaking",
+    "Preparing multi-speaker data for TTS or ASR training",
+    "Home or voice-agent turn tracking"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "pyannote.audio remains the default open toolkit and its community-1 pipeline (4.0, CC-BY-4.0, gated behind a Hugging Face click-through) replaced 3.1 as the usual starting point. The big 2025-2026 shift is NVIDIA's Sortformer family and then Nemotron-3-Diarization (about 100M parameters, up to 8 speakers, streaming or offline, OpenMDW licence), which is small, fast and runs through C++ and GGUF/ONNX/Core ML builds. DiariZen (WavLM plus Conformer, pruned) is the strongest research-licensed option for many-speaker meetings but its weights are non-commercial. A wave of fast re-implementations (Senko, diarize, speakrs, pyannote-rs, FluidAudio) trades a little accuracy for large speedups, especially on CPU and Apple Silicon. Open problems: unknown speaker counts, heavy overlap, long recordings (memory), and models that cap at 4 or 8 speakers.",
+   "entries": [
+    {
+     "name": "pyannote.audio (speaker-diarization-3.1 and community-1)",
+     "org": "pyannote (Herve Bredin, pyannoteAI)",
+     "kind": "neural-model",
+     "params": "~8M total (segmentation plus WeSpeaker embedder)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT (3.1); CC-BY-4.0 (community-1); both gated behind accepting conditions on Hugging Face",
+     "released": "2023-11 (3.1); 2025 (community-1 with pyannote.audio 4.0)",
+     "status": "active",
+     "does": "Pipeline of a powerset segmentation model, a speaker embedder and clustering. community-1 adds an 'exclusive' diarization output that assigns overlapping speech to one speaker, which makes word-level transcript merging easier.",
+     "good_at": "Robust default across languages and domains; automatic speaker counting; huge ecosystem (WhisperX, noScribe, whisper-diarization all call it).",
+     "weak_at": "Slower than newer neural diarizers on CPU; gated download needs an HF token; v3.1 was reported markedly slower than 3.0 on CPU; a paid pyannoteAI tier is more accurate than the open one.",
+     "people_say": "Most Show HN diarization projects start by calling pyannote and then try to beat its speed. GitHub issues repeatedly mention CPU slowness and licence-gate friction. In a clinical-audio comparison posted to LocalLLaMA, the paid pyannote tier did best and open community-1 was behind Nemotron 3, but the author called the set small.",
+     "links": {
+      "hf": "https://huggingface.co/pyannote/speaker-diarization-community-1",
+      "repo": "https://github.com/pyannote/pyannote-audio",
+      "home": "https://pyannote.ai/blog/community-1"
+     },
+     "community_links": [
+      "https://github.com/pyannote/pyannote-audio/issues/1621",
+      "https://news.ycombinator.com/item?id=44643903",
+      "https://prismix.dev/news/eb9da93763d9"
+     ]
+    },
+    {
+     "name": "Nemotron-3-Diarization",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "99M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "OpenMDW-1.1 (commercial use allowed)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Sortformer-style end-to-end diarizer that supports up to eight speakers, streaming from about 0.32 s buffers or offline with 30 s buffers, with arrival-order speaker caching. Official 8-bit GGUF is about 110 MB and NeMo-Speech.cpp gives a native CLI.",
+     "good_at": "Small, fast, streaming-capable and commercially usable; very good fit for local meeting tools; many community ports (GGUF, ONNX, Core ML, LiteRT, MLX).",
+     "weak_at": "Caps at eight speakers; a vendor test found it can invent extra speakers on single-speaker recordings and lose to pyannote community-1 on meetings with nine or more voices.",
+     "people_say": "Quickly became the most downloaded new diarizer (hundreds of thousands of downloads in two months). Vendor and community comparisons say it is faster and lighter than pyannote community-1 but have mixed accuracy findings on speaker-count extremes.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
+      "repo": "https://github.com/NVIDIA/NeMo-Speech.cpp",
+      "paper": "https://arxiv.org/abs/2611.12246"
+     },
+     "community_links": [
+      "https://whispernotes.app/blog/nemotron-3-vs-pyannote-speaker-diarization",
+      "https://prismix.dev/news/eb9da93763d9"
+     ]
+    },
+    {
+     "name": "Streaming Sortformer (diar_streaming_sortformer_4spk v2 / v2.1) and Sortformer v1",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "117M-123M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "v2: CC-BY-4.0; v2.1: NVIDIA custom ('other'); v1: CC-BY-NC-4.0 (non-commercial)",
+     "released": "2024-12 (v1); 2025-06 (v2); 2025-10 (v2.1)",
+     "status": "superseded",
+     "does": "End-to-end transformer diarizer with permutation resolved by speaker arrival order; the streaming versions add an arrival-order speaker cache and FIFO buffer for low-latency live labelling of up to four speakers.",
+     "good_at": "Low latency for four-speaker conversations; good fit for voice agents; GGUF, Core ML and MLX ports exist.",
+     "weak_at": "Hard four-speaker cap; quality drops as speaker count rises; NVIDIA now points to Nemotron-3-Diarization as the successor; v1 is non-commercial.",
+     "people_say": "A 2025 benchmarking paper and a vendor guide describe Sortformer as fast and good for few speakers but weaker than DiariZen with many speakers; one guide recommends 16 GB or more of VRAM for long files with the NeMo toolkit.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2.1",
+      "paper": "https://arxiv.org/abs/2507.18446",
+      "home": "https://developer.nvidia.com/blog/identify-speakers-in-meetings-calls-and-voice-apps-in-real-time-with-nvidia-streaming-sortformer"
+     },
+     "community_links": [
+      "https://vast.ai/article/whisper-pyannote-sortformer-diarization-vast",
+      "https://arxiv.org/abs/2509.26177"
+     ]
+    },
+    {
+     "name": "DiariZen",
+     "org": "BUT Speech@FIT (Brno)",
+     "kind": "neural-model",
+     "params": "~63M WavLM-Large pruned plus Conformer; base variant smaller",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT code; weights CC-BY-NC-4.0 (non-commercial); diarizen-meeting-base is MIT",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Hybrid system: a WavLM-plus-Conformer end-to-end segmenter (up to four overlapping speakers, 80 percent structured pruning) followed by VBx-style clustering with PLDA.",
+     "good_at": "Best open results reported for meetings with many speakers and overlap; designed for far-field multi-party audio.",
+     "weak_at": "Non-commercial weights; heavier than pyannote; long recordings can use a lot of RAM (one user saw about 18 GB on a 90 minute file on a Mac).",
+     "people_say": "Held up as the accuracy pick in the 'Benchmarking Diarization Models' paper, while GitHub users report installation conflicts and memory trouble on long audio and macOS.",
+     "links": {
+      "hf": "https://huggingface.co/BUT-FIT/diarizen-wavlm-large-s80-md-v2",
+      "repo": "https://github.com/BUTSpeechFIT/DiariZen",
+      "paper": "https://arxiv.org/abs/2409.09408"
+     },
+     "community_links": [
+      "https://github.com/BUTSpeechFIT/DiariZen/issues/19",
+      "https://arxiv.org/abs/2509.26177"
+     ]
+    },
+    {
+     "name": "NVIDIA NeMo clustering / MSDD diarizer (with TitaNet)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "TitaNet 6-25M plus small MSDD head",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 toolkit; model cards mostly CC-BY-4.0",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Modular diarizer: VAD, TitaNet embeddings, multi-scale clustering, optionally a neural MSDD refinement for overlap. Pretrained telephonic (8 kHz) and meeting (16 kHz) variants.",
+     "good_at": "Configurable, well documented, trainable; the telephone-audio variant is useful for call recordings.",
+     "weak_at": "Heavy NeMo install; superseded in NVIDIA's own docs by Sortformer and Nemotron-3-Diarization.",
+     "people_say": "An Ask HN reply recommended NeMo's telephonic and mic MSDD models over pyannote 3.1 for cross-talk, though the same thread mostly pushed hosted APIs.",
+     "links": {
+      "repo": "https://github.com/NVIDIA-NeMo/Speech"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44643903"
+     ]
+    },
+    {
+     "name": "Rev Reverb diarization (v1 / v2)",
+     "org": "Rev",
+     "kind": "neural-model",
+     "params": "pyannote 3.0 fine-tune (small)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Rev custom licence (tagged other; research and personal use, not general commercial)",
+     "released": "2024-08",
+     "status": "stale",
+     "does": "Pyannote-3.0-based diarization fine-tuned on a large human-labelled set from Rev, released alongside Reverb ASR; ONNX conversions exist for sherpa-onnx.",
+     "good_at": "Fine-tuned for conversational and business audio; easy to swap into pyannote pipelines.",
+     "weak_at": "Restrictive licence; little development since 2025; now outpaced by community-1 and Nemotron.",
+     "people_say": "Mostly encountered through sherpa-onnx and community ONNX mirrors; few practitioner write-ups.",
+     "links": {
+      "hf": "https://huggingface.co/Revai/reverb-diarization-v2",
+      "repo": "https://github.com/revdotcom/reverb"
+     },
+     "community_links": []
+    },
+    {
+     "name": "diart (online diarization)",
+     "org": "Juan Manuel Coria (community)",
+     "kind": "library",
+     "params": "uses pyannote models",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Python library that makes pyannote-style diarization work incrementally on live audio streams, with rolling buffers and incremental speaker clustering.",
+     "good_at": "Gives real-time diarization on top of pyannote models without writing buffering code; websocket server included.",
+     "weak_at": "Latency and accuracy trail purpose-built streaming models such as Streaming Sortformer; still depends on gated pyannote weights.",
+     "people_say": "A common answer when people ask for live diarization with pyannote; newer end-to-end streaming models are now the alternative.",
+     "links": {
+      "repo": "https://github.com/juanmc2005/diart"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Senko",
+     "org": "narcotic-sh (community)",
+     "kind": "library",
+     "params": "CAM++ embedder plus pyannote segmentation or Silero VAD",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "Heavily optimised four-stage pipeline derived from 3D-Speaker (VAD, Fbank, CAM++ embeddings, spectral or UMAP+HDBSCAN clustering) that processes an hour of audio in seconds on a recent GPU or Apple Silicon.",
+     "good_at": "Extreme speed on both NVIDIA and Mac; permissive licence and no gated downloads; simple Python API.",
+     "weak_at": "Single-author project; accuracy is good but not the best on meeting data; 16 kHz mono input only.",
+     "people_say": "Used in local media players and meeting recorders as a faster, ungated alternative to pyannote.",
+     "links": {
+      "repo": "https://github.com/narcotic-sh/senko"
+     },
+     "community_links": []
+    },
+    {
+     "name": "diarize (FoxNoseTech)",
+     "org": "FoxNoseTech (community)",
+     "kind": "library",
+     "params": "Silero VAD plus WeSpeaker ResNet34 plus GMM-BIC clustering",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "CPU-only Python package: one function returns speaker segments, with automatic speaker counting by GMM and BIC and no HF token or account.",
+     "good_at": "Easy pip install, permissive licence, runs without a GPU, fast on laptops.",
+     "weak_at": "Exact speaker-count estimation is the weak spot by the author's own account; meeting-domain validation was still in progress at launch.",
+     "people_say": "The author said speaker count estimation, not embeddings, was the hardest part; commenters added it to their local-first meeting recorders.",
+     "links": {
+      "repo": "https://github.com/FoxNoseTech/diarize"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47233487"
+     ]
+    },
+    {
+     "name": "speakrs and pyannote-rs (Rust ports)",
+     "org": "community (avencera; RustedBytes)",
+     "kind": "library",
+     "params": "pyannote-family models in ONNX / native GPU kernels",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (speakrs); MIT (pyannote-rs)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Native Rust implementations of the pyannote pipeline that avoid Python and PyTorch and, in speakrs' case, use custom GPU kernels for large speedups.",
+     "good_at": "Single static binary deployment; far higher throughput than the reference Python implementation.",
+     "weak_at": "Small, young projects; feature set and model coverage lag pyannote.audio.",
+     "people_say": "Posted on HN as 'native PyAnnote in Rust' and 'how I made speakrs 60x faster'; interest is mostly from people embedding diarization in apps.",
+     "links": {
+      "repo": "https://github.com/avencera/speakrs"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46645628",
+      "https://news.ycombinator.com/item?id=50278252"
+     ]
+    },
+    {
+     "name": "FluidAudio (Swift / Core ML diarization)",
+     "org": "FluidInference",
+     "kind": "library",
+     "params": "pyannote and Sortformer/Nemotron models converted to Core ML",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (models MIT or Apache-2.0 per card)",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Swift SDK that runs online and offline speaker diarization, VAD and ASR on the Apple Neural Engine, with converted Core ML models.",
+     "good_at": "Best way to ship diarization inside a Mac or iPhone app with low power use.",
+     "weak_at": "Apple-only; conversions lag upstream model releases by weeks.",
+     "people_say": "Launched on HN as 'Swift speaker diarization on Core ML' and is now the engine behind several local Mac meeting apps.",
+     "links": {
+      "repo": "https://github.com/FluidInference/FluidAudio",
+      "hf": "https://huggingface.co/FluidInference/speaker-diarization-coreml"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44546863"
+     ]
+    },
+    {
+     "name": "sherpa-onnx speaker diarization",
+     "org": "k2-fsa",
+     "kind": "library",
+     "params": "pyannote segmentation 3.0 plus 3D-Speaker/WeSpeaker/NeMo embedders (ONNX)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Offline diarization in plain ONNX Runtime: pyannote-style segmentation, a speaker embedder and clustering, with bindings for a dozen languages and a WASM build.",
+     "good_at": "No Python needed; runs on phones, SBCs and in the browser; ungated models.",
+     "weak_at": "Offline only; you wire up model files yourself; fewer tuning knobs than pyannote.",
+     "people_say": "Popular for embedded deployments; community WASM and NPU builds keep appearing on the Hub.",
+     "links": {
+      "repo": "https://github.com/k2-fsa/sherpa-onnx"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Spectral clustering and VBx over x-vectors (classical)",
+     "org": "Google (SpectralCluster); BUT (VBx)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (SpectralCluster); no licence file (VBx)",
+     "released": "2018",
+     "status": "maintained",
+     "does": "Non-neural back ends that cluster embedding windows: constrained spectral clustering (Google's diarization system) and a variational-Bayes HMM over x-vectors (VBx). Many modern pipelines still use them for the final clustering step.",
+     "good_at": "Transparent, tunable and fast; strong when paired with a good embedder; the standard way to count speakers.",
+     "weak_at": "Do not handle overlap on their own; need a separate VAD and embedder; the supervised UIS-RNN alternative is archived.",
+     "people_say": "Keep reappearing inside newer systems (DiariZen uses VBx-style clustering) because they are hard to beat for the clustering step.",
+     "links": {
+      "repo": "https://github.com/wq2012/SpectralCluster"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SpeakerKit (Argmax OSS)",
+     "org": "Argmax",
+     "kind": "library",
+     "params": "n/a (pyannote v4 community-1 on Core ML)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "MIT (third-party notices apply)",
+     "released": "2025",
+     "status": "active",
+     "does": "Swift diarization kit that runs pyannote community-1 through Core ML on Apple silicon, with speaker count and clustering threshold controls.",
+     "good_at": "Native on-device diarization for macOS 13+ and iOS 16+.",
+     "weak_at": "Apple only; memory not documented.",
+     "people_say": "Ships inside the WhisperKit repo.",
+     "links": {
+      "repo": "https://github.com/argmaxinc/WhisperKit"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "NVIDIA NeMo Speech repo and Nemotron collection",
+    "pyannote and pyannoteAI blog",
+    "BUTSpeechFIT/DiariZen",
+    "FluidInference and k2-fsa on the Hub",
+    "arXiv cs.SD search 'diarization'",
+    "DIHARD / CHiME / NOTSOFAR challenge results"
+   ],
+   "gap": "No open model combines a commercial-friendly licence, more than eight speakers, streaming operation and strong overlap handling; non-commercial DiariZen weights remain the accuracy leader for many-speaker meetings."
+  },
+  {
+   "name": "Joint transcription + diarization",
+   "does": "Produces a transcript in which every word or turn already carries a speaker label (and often timestamps), either by gluing ASR, alignment and diarization together or by one model doing all of it.",
+   "uses": [
+    "Meeting minutes with named turns",
+    "Interview and podcast transcripts",
+    "Call recording analysis",
+    "Subtitles for multi-speaker video",
+    "Feeding speaker-tagged text to a local LLM for summaries"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two families exist. The pipeline family (WhisperX, whisper-diarization, noScribe, Scriberr, sherpa-onnx, NeMo-Speech.cpp) runs ASR, forced alignment and a separate diarizer and then merges by timestamp. The newer end-to-end family emits speaker tags inside the transcript: Microsoft VibeVoice-ASR (about 9B parameters, one hour of audio in a single pass, MIT, with quantized builds that fit on a 16 GB card), IBM Granite-Speech-4.1-2B-Plus (2B, Apache-2.0, speaker-attributed mode by prompt), NVIDIA's multitalker Parakeet (0.6B, one instance per speaker) and Nemotron 3.5 Transcribe (30B-A4B mixture of experts, tagged speakers, only fits 16 GB in heavy quantization). The pipeline approach is still the pragmatic default; end-to-end models win on long audio coherence and overlapped speech but are newer, bigger and less proven. Open problems: overlapping speech, unknown speaker count, hour-plus recordings and speaker names rather than numbered labels.",
+   "entries": [
+    {
+     "name": "WhisperX",
+     "org": "Max Bain (community)",
+     "kind": "library",
+     "params": "Whisper (via faster-whisper) plus wav2vec2 aligner plus pyannote",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-2-Clause (pyannote models are gated)",
+     "released": "2022-12",
+     "status": "active",
+     "does": "Batched faster-whisper transcription, wav2vec2 forced alignment for word timestamps, then pyannote diarization and word-to-speaker assignment, in one command.",
+     "good_at": "The de facto standard local pipeline; fast on GPU; word-level timestamps; huge community and many wrappers.",
+     "weak_at": "Dependency churn (pyannote and torch changes break installs); no Apple GPU support in the main project; pyannote gating; alignment models exist for only some languages.",
+     "people_say": "In an Ask HN on diarization tools one builder said WhisperX 'works the most reliable'. Its issue tracker is dominated by diarization slowness, Apple Silicon requests and pickle/weights-loading errors after torch upgrades.",
+     "links": {
+      "repo": "https://github.com/m-bain/whisperX"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44643903",
+      "https://github.com/m-bain/whisperX/issues/499",
+      "https://github.com/m-bain/whisperX/issues/109"
+     ]
+    },
+    {
+     "name": "whisper-diarization",
+     "org": "MahmoudAshraf97 (community)",
+     "kind": "library",
+     "params": "Whisper plus ctc-forced-aligner plus NeMo MSDD diarizer",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2023-01",
+     "status": "active",
+     "does": "Alternative to WhisperX that uses NeMo's MSDD diarizer and CTC forced alignment, with punctuation-based realignment of speaker boundaries.",
+     "good_at": "Ungated models; punctuation-aware speaker boundaries; reliable on clean two-person audio.",
+     "weak_at": "Heavier NeMo install; slower than WhisperX; fewer tuning options.",
+     "people_say": "Several thousand GitHub stars and active development; positioned as the NeMo-based alternative to WhisperX.",
+     "links": {
+      "repo": "https://github.com/MahmoudAshraf97/whisper-diarization"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VibeVoice-ASR (and BitNet / Streaming variants)",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "8.7B (BitNet variant 0.3B LM; Streaming-1.5B about 2.8B)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "One model that jointly outputs who spoke, when and what for up to 60 minutes of audio in a single 64K-token pass, with hotword support and 50+ languages. Streaming variants emit speaker-attributed text as audio arrives; a BitNet build compresses the model to about 1.6 GB for CPUs.",
+     "good_at": "Long-form coherence (consistent speaker identity over an hour), code-switching, custom hotwords; community Q4 GGUF is about 4.8 GB so it fits 8 GB cards.",
+     "weak_at": "The full model is 17 GB in 16-bit so needs quantization for 16 GB; no speaker enrolment or naming; the BitNet card does not claim speaker labels; new and lightly evaluated by independent users.",
+     "people_say": "Very popular on the Hub (hundreds of thousands of downloads and over a thousand likes), and GGUF, vLLM and Transformers ports followed within weeks. Independent accuracy comparisons are still scarce.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/VibeVoice-ASR",
+      "repo": "https://github.com/microsoft/VibeVoice",
+      "paper": "https://arxiv.org/abs/2601.18184"
+     },
+     "community_links": [
+      "https://huggingface.co/cstr/vibevoice-asr-GGUF"
+     ]
+    },
+    {
+     "name": "Granite-Speech-4.1-2B-Plus",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "2.1B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Speech LLM whose prompt selects plain ASR, speaker-attributed ASR (numbered [Speaker N] tags in arrival order) or word-level timestamps. Weights were updated in October 2026 for better keyword biasing and long-sample timestamps.",
+     "good_at": "Small and Apache-2.0 with diarization-style output from a single model; no punctuation mode is traded for tags.",
+     "weak_at": "The plus model gives no punctuation or capitalisation; speaker labels are by order of appearance, not identity; limited to the languages IBM lists.",
+     "people_say": "Part of IBM's Granite Speech line that is widely mirrored in GGUF; few practitioner reports on its speaker mode yet.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Multitalker Parakeet Streaming 0.6B",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "NVIDIA open model licence (tagged 'other')",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "Streaming FastConformer ASR that injects 'speaker kernels' from diarization output so each model instance transcribes one speaker, handling fully overlapped speech without enrolment audio.",
+     "good_at": "Streaming transcription of overlapping speakers; plugs straight into Sortformer or Nemotron-3-Diarization outputs; GGUF ports exist.",
+     "weak_at": "One model instance per speaker, so compute grows with speaker count; NeMo-based; English-oriented.",
+     "people_say": "A GGUF port has tens of thousands of downloads, but there are few write-ups from practitioners running multi-instance setups.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/multitalker-parakeet-streaming-0.6b-v1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Nemotron 3.5 Transcribe 30B-A4B",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "30B total, about 4.3B active",
+     "footprint_gb": 11,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "OpenMDW-1.1",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Speech-augmented LLM for 40 languages and recordings up to an hour that can emit speaker tags, word timestamps and rich transcripts, using a frozen Nemotron 3 Diarization component as its speaker encoder.",
+     "good_at": "Whole-meeting transcripts with speaker tags and timestamps from a single prompt.",
+     "weak_at": "Marginal for 16 GB: community 2-bit GGUF is about 11 GB and 3-bit about 15 GB, with unreported quality loss; NVIDIA's official serving target is one H100 80 GB.",
+     "people_say": "Very high Hub interest (over a thousand likes) and several unofficial GGUF quantizations within days, mostly aimed at squeezing it onto consumer cards.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "home": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf"
+     },
+     "community_links": [
+      "https://huggingface.co/maternion/Nemotron-3.5-Transcribe-30B-A4B-IQ-GGUF"
+     ]
+    },
+    {
+     "name": "NeMo-Speech.cpp (nemo-speech transcribe --diarize)",
+     "org": "NVIDIA",
+     "kind": "tool-app",
+     "params": "Parakeet / Canary ASR plus Nemotron-3-Diarization",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Lightweight native C++ runtime and CLI from NVIDIA that runs NeMo speech models locally, including diarization and word-level speaker tags on transcripts.",
+     "good_at": "No Python or PyTorch; one binary; official support for the new diarizer.",
+     "weak_at": "Young project (pushed daily); limited to NVIDIA's model set.",
+     "people_say": "Referenced directly on the Nemotron-3-Diarization model card as the recommended local route.",
+     "links": {
+      "repo": "https://github.com/NVIDIA/NeMo-Speech.cpp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "noScribe",
+     "org": "kaixxx (community)",
+     "kind": "tool-app",
+     "params": "Whisper plus pyannote",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023",
+     "status": "active",
+     "does": "Desktop GUI that transcribes interviews locally with Whisper and labels speakers with pyannote, aimed at qualitative researchers.",
+     "good_at": "Click-and-run installers for non-programmers; built-in editor; privacy-friendly.",
+     "weak_at": "Slower than GPU pipelines on laptops; pyannote labels still need manual correction.",
+     "people_say": "Aimed at researchers who cannot upload interviews to cloud services; the repo has a few thousand stars and active releases.",
+     "links": {
+      "repo": "https://github.com/kaixxx/noScribe"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Scriberr",
+     "org": "rishikanthc (community)",
+     "kind": "tool-app",
+     "params": "Whisper / Parakeet plus diarization",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "Self-hosted web app for audio transcription with speaker diarization, summaries and notes.",
+     "good_at": "Docker deploy on a home server; browser UI; queued batch jobs.",
+     "weak_at": "Depends on the underlying pipeline models; setup needs an HF token for pyannote.",
+     "people_say": "A few thousand GitHub stars; pitched as a self-hosted replacement for cloud transcription services.",
+     "links": {
+      "repo": "https://github.com/rishikanthc/Scriberr"
+     },
+     "community_links": []
+    },
+    {
+     "name": "whospeaks (WhoSpeaksLive)",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "Kroko ASR plus faster-whisper alignment plus SpeechBrain ECAPA",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "see PyPI listing",
+     "released": "2026",
+     "status": "active",
+     "does": "Local-first speaker diarization app with a browser UI that turns live or replayed media into speaker-labelled transcripts; has a CPU-only profile.",
+     "good_at": "Runs entirely locally on CPU; live use.",
+     "weak_at": "Small project with limited public evaluation.",
+     "people_say": "One of several PyPI packages found when searching for local diarization tools; few independent reports.",
+     "links": {
+      "home": "https://pypi.org/project/whospeaks/"
+     },
+     "community_links": [
+      "https://pypi.org/project/whospeaks/"
+     ]
+    },
+    {
+     "name": "ESPnet multi-talker Whisper (AMI) and Qwen3-ASR diarization fine-tunes",
+     "org": "ESPnet; community (mrfakename)",
+     "kind": "neural-model",
+     "params": "Whisper-small (about 0.24B); Qwen3-ASR-1.7B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-4.0 (ESPnet checkpoint); Apache-2.0 (Qwen fine-tune)",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Research and hobby fine-tunes that teach a general ASR model to emit speaker turns on meeting data (AMI), showing the single-model approach on small backbones.",
+     "good_at": "Proof that a 1-2B ASR model can learn speaker-attributed output; useful starting points for domain fine-tuning.",
+     "weak_at": "Experimental, trained on a narrow corpus, minimal documentation.",
+     "people_say": "Tiny download counts; interesting mainly as a sign that fine-tuning for diarized output is becoming routine.",
+     "links": {
+      "hf": "https://huggingface.co/espnet/multi-talker-whisper-small-ami"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "microsoft/VibeVoice repo",
+    "ibm-granite on the Hub",
+    "NVIDIA NeMo Speech and Nemotron collections",
+    "m-bain/whisperX issues",
+    "LocalLLaMA and r/selfhosted transcription threads",
+    "arXiv cs.SD / cs.CL: 'speaker-attributed ASR', 'multi-talker ASR'"
+   ],
+   "gap": "No small (under 3B) end-to-end model that does speaker-attributed transcription for hour-long meetings in many languages with real speaker naming; most open single-model options are either 8B+ or limited to a few hundred million parameters on narrow data."
+  },
+  {
+   "name": "Speech enhancement, isolation and echo cancellation",
+   "does": "Cleans up speech audio by removing background noise, reverberation and speaker-playback echo, or by pulling one voice or sound out of a mixture.",
+   "uses": [
+    "Virtual microphone that suppresses keyboard and fan noise",
+    "Cleaning recordings before transcription",
+    "Echo cancellation for voice assistants and VoIP",
+    "Isolating a speaker or sound by text prompt",
+    "Pre-processing speech datasets"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Real-time denoising is a solved problem at tiny sizes: RNNoise (about 60K weights, classical-plus-GRU hybrid) is the packaged workhorse, DeepFilterNet gives better quality and ships a PipeWire/LADSPA plugin, and 2025-2026 models like GTCRN (48K parameters), DPDFNet (2-4M, 8/16/48 kHz) and LocalVQE (echo plus noise plus dereverb, from 49K to 5M parameters) push quality per CPU cycle further. Echo cancellation needs a far-end reference signal; the classical WebRTC AEC3 and SpeexDSP still ship in nearly every VoIP stack, while neural AEC (DeepVQE-style, DTLN-aec, LocalVQE) is the new option. Toolkits like ClearerVoice-Studio, SpeechBrain and sherpa-onnx bundle many models. Generative restoration (Resemble Enhance, VoiceFixer, SGMSE+) sounds richer but can hallucinate. The new arrival is prompt-driven isolation (Meta's SAM Audio) with a gated licence. Open problems: artefacts that confuse ASR, music and non-speech sounds, auditory-processing-disorder listeners, and honest cross-model comparisons.",
+   "entries": [
+    {
+     "name": "DeepFilterNet (v2 / v3)",
+     "org": "Hendrik Schroeter (Rikorose)",
+     "kind": "neural-model",
+     "params": "~2M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT or Apache-2.0 (dual)",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Full-band (48 kHz) real-time speech enhancement using deep filtering in the frequency domain; ships a Rust runtime, a LADSPA plugin for PipeWire and many third-party Core ML, MLX and ONNX ports.",
+     "good_at": "Natural-sounding noise removal at real-time speed on a laptop CPU; easy PipeWire integration; widely ported.",
+     "weak_at": "Upstream development is slow; can sound over-processed on strong noise; speech only, not music.",
+     "people_say": "The 2023 HN launch drew 200+ points: commenters praised open-source catching up with proprietary denoisers but several said the demo sounded like classic spectral denoising with artefacts, and one asked that denoisers be tested with listeners who have auditory processing difficulty. Linux users commonly pair it with Easy Effects or a dedicated PipeWire plugin.",
+     "links": {
+      "repo": "https://github.com/Rikorose/DeepFilterNet"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=36221534",
+      "https://www.linuxlinks.com/deepfilternet-plus-noise-suppression-microphones-recordings/",
+      "https://github.com/Rikorose/DeepFilterNet/pull/433"
+     ]
+    },
+    {
+     "name": "DPDFNet",
+     "org": "Ceva IP",
+     "kind": "neural-model",
+     "params": "2.3M-3.6M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "npu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "DeepFilterNet-derived streaming speech enhancer with 8, 16 and 48 kHz variants and ONNX/TFLite builds, plus a PyPI package and sherpa-onnx support.",
+     "good_at": "Clean permissive licence, tiny size, edge-device targeting, easy pip install; powers the HushMic PipeWire microphone filter.",
+     "weak_at": "Young; fewer independent listening reports; Ceva is an IP vendor so training details are limited.",
+     "people_say": "HushMic's own README ranks it above DeepFilterNet 3, GTCRN and RNNoise on its demo clips, but that is the author's own comparison.",
+     "links": {
+      "repo": "https://github.com/ceva-ip/DPDFNet",
+      "paper": "https://arxiv.org/abs/2512.16420"
+     },
+     "community_links": [
+      "https://raw.githubusercontent.com/Fovty/HushMic/main/README.md",
+      "https://github.com/k2-fsa/sherpa-onnx/pull/3276"
+     ]
+    },
+    {
+     "name": "RNNoise",
+     "org": "Xiph / Jean-Marc Valin",
+     "kind": "neural-model",
+     "params": "~0.06-0.1M (GRU hybrid)",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2017",
+     "status": "maintained",
+     "does": "Small recurrent network that predicts per-band gains on top of classical pitch filtering, in plain C. Version 0.2 (2024) retrained on publicly available data. Wrapped by OBS, Easy Effects, NoiseTorch and many plugins.",
+     "good_at": "Negligible CPU use, runs anywhere, trivially embeddable; the safe default when voice quality matters more than maximum suppression.",
+     "weak_at": "Weaker than newer neural enhancers on non-stationary noise; speech only; 48 kHz mono.",
+     "people_say": "Commenters on the 2021 ALSA plugin thread called it fantastic and nearly free on CPU for gaming and Discord; others in 2017 found it more distracting than Speex suppression. A 2024 release thread flagged an arbitrary download step in the build.",
+     "links": {
+      "repo": "https://github.com/xiph/rnnoise",
+      "home": "https://obsproject.com/kb/noise-suppression-filter"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=25978111",
+      "https://news.ycombinator.com/item?id=15362982",
+      "https://github.com/xiph/rnnoise/issues/221",
+      "https://hobo.house/2024/03/01/easy-noise-suppression-with-rnnoise"
+     ]
+    },
+    {
+     "name": "GTCRN",
+     "org": "Xiaobin Rong (community)",
+     "kind": "neural-model",
+     "params": "48K",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Grouped temporal convolutional recurrent network, an ultra-lightweight 16 kHz speech enhancer supported by sherpa-onnx and several NPU toolchains.",
+     "good_at": "Smallest neural denoiser with usable quality; real-time even on microcontroller-class hardware.",
+     "weak_at": "16 kHz only; noticeably less clean than larger models on difficult noise.",
+     "people_say": "Users report that ONNX inference on a Cortex-A7 device takes about 20 ms per 16 ms frame, too slow for real time, and ask how to trim the model. Others ask for ONNX export tweaks that cut operators, how to port it to an MCU with an NPU (GRU is unsupported in TFLite but GRUCell works), and how to distill a smaller student model. One user saw NaN losses during training.",
+     "links": {
+      "repo": "https://github.com/Xiaobin-Rong/gtcrn"
+     },
+     "community_links": [
+      "https://github.com/Xiaobin-Rong/gtcrn/issues/37",
+      "https://github.com/Xiaobin-Rong/gtcrn/issues/19",
+      "https://github.com/Xiaobin-Rong/gtcrn/issues/59",
+      "https://github.com/Xiaobin-Rong/gtcrn/issues/58",
+      "https://github.com/Xiaobin-Rong/gtcrn/issues/11"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LocalVQE",
+     "org": "LocalAI team (LocalAI-org)",
+     "kind": "neural-model",
+     "params": "2.7K-4.8M depending on variant; 49K compact line",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Causal streaming GGML models derived from DeepVQE that do acoustic echo cancellation, noise suppression and dereverberation at 16 kHz with 16 ms latency. There are echo-only builds that keep room and noise, and a Raspberry Pi-class 49K line.",
+     "good_at": "Joint echo plus noise plus reverb removal on commodity CPUs with no GPU; clear size ladder.",
+     "weak_at": "Needs a far-end reference (loopback) signal; only F32 and BF16 weights so far; card warns it must not be relied on for safety-critical audio.",
+     "people_say": "Show HN described it as a tiny roughly one-million-parameter model that cancels echo and noise; early reception was small but practitioners following LocalAI see it as the missing open AEC.",
+     "links": {
+      "repo": "https://github.com/localai-org/LocalVQE",
+      "hf": "https://huggingface.co/LocalAI-io/LocalVQE",
+      "paper": "https://arxiv.org/abs/2306.03177"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47973955"
+     ]
+    },
+    {
+     "name": "ClearerVoice-Studio (MossFormer2_SE_48K, FRCRN_SE_16K, MossFormerGAN)",
+     "org": "Alibaba SpeechLab (ModelScope)",
+     "kind": "library",
+     "params": "n/a (tens of millions per model)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "Unified inference toolkit with pretrained speech denoising, separation (MossFormer2), 48 kHz super-resolution and audio-visual target-speaker extraction.",
+     "good_at": "High quality at 48 kHz; one install for several tasks; models are permissively licensed.",
+     "weak_at": "Heavier than DeepFilterNet; last repo push August 2025; documentation is thin.",
+     "people_say": "The project reports millions of ModelScope calls for its FRCRN denoiser; many Hub community ports (MLX, Core ML, ONNX) of MossFormer2-SE suggest steady use.",
+     "links": {
+      "repo": "https://github.com/modelscope/ClearerVoice-Studio"
+     },
+     "community_links": []
+    },
+    {
+     "name": "WebRTC audio processing (AEC3, noise suppression, AGC)",
+     "org": "Google WebRTC / freedesktop packaging",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2011",
+     "status": "maintained",
+     "does": "The classical echo canceller (AEC3), noise suppressor and gain control used in browsers and VoIP, packaged standalone as webrtc-audio-processing and used by PipeWire and PulseAudio echo-cancel modules.",
+     "good_at": "Battle-tested, real-time everywhere, no model files; the default AEC on Linux desktops.",
+     "weak_at": "Struggles with nonlinear echo and heavy noise; noise suppressor is modest compared with neural models.",
+     "people_say": "Still the baseline neural AEC projects compare to, and the thing most Linux users actually run when they enable echo cancellation.",
+     "links": {
+      "repo": "https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SpeexDSP (preprocessor and echo canceller)",
+     "org": "Xiph",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "BSD-style (see repo)",
+     "released": "2003",
+     "status": "maintained",
+     "does": "Classic DSP library with a spectral-subtraction denoiser, adaptive echo canceller, jitter buffer and resampler.",
+     "good_at": "Tiny, portable to microcontrollers, deterministic; still used in embedded voice assistants.",
+     "weak_at": "Noise suppression sounds robotic compared with neural methods.",
+     "people_say": "In the 2017 RNNoise thread, some listeners preferred Speex's smoother suppression over RNNoise for intelligibility, showing the trade-off is not one-way.",
+     "links": {
+      "repo": "https://github.com/xiph/speexdsp"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=15362982"
+     ]
+    },
+    {
+     "name": "DTLN and DTLN-aec",
+     "org": "Nils Westhausen (community)",
+     "kind": "neural-model",
+     "params": "1.8M-10.4M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "stale",
+     "does": "Dual-signal transformation LSTM network for 16 kHz real-time noise suppression, with a separate echo-cancellation version in three sizes shipped as TFLite and ONNX.",
+     "good_at": "Small enough for embedded and mobile CPU use; open echo-cancelling weights.",
+     "weak_at": "Repos have been idle since 2022-2023; 16 kHz only; quality behind newer models.",
+     "people_say": "Still the open AEC reference that newer Core ML and ONNX conversions cite.",
+     "links": {
+      "repo": "https://github.com/breizhn/DTLN-aec",
+      "paper": "https://arxiv.org/abs/2010.14337"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Resemble Enhance",
+     "org": "Resemble AI",
+     "kind": "neural-model",
+     "params": "n/a (denoiser plus enhancer)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "Two-stage generative speech restoration: a denoiser then an enhancer that restores distortion and extends bandwidth to 44.1 kHz.",
+     "good_at": "Rescues badly degraded voice recordings and old podcasts with a richer, restored sound.",
+     "weak_at": "Can hallucinate or alter timbre; heavy for real time; repo idle since December 2024.",
+     "people_say": "Launched on HN as an open source speech denoising and enhancement model; community GGUF and LiteRT conversions appeared in 2026.",
+     "links": {
+      "repo": "https://github.com/resemble-ai/resemble-enhance",
+      "hf": "https://huggingface.co/ResembleAI/resemble-enhance"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=38641748"
+     ]
+    },
+    {
+     "name": "VoiceFixer",
+     "org": "Haohe Liu",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "stale",
+     "does": "General speech restoration that handles noise, reverberation, low resolution and clipping at once.",
+     "good_at": "Single model for several degradations including old, band-limited recordings.",
+     "weak_at": "44.1 kHz vocoder gives a slightly synthetic voice; development paused.",
+     "people_say": "Mentioned alongside Resemble Enhance as the older generative option.",
+     "links": {
+      "repo": "https://github.com/haoheliu/voicefixer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SGMSE+ (score-based diffusion enhancement)",
+     "org": "University of Hamburg (sp-uhh)",
+     "kind": "neural-model",
+     "params": "~65M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Diffusion-based speech enhancement and dereverberation with pretrained checkpoints and later fast variants.",
+     "good_at": "Strong generalisation across noise types and for dereverberation; research baseline.",
+     "weak_at": "Iterative sampling is slow; not suited to live use.",
+     "people_say": "Most reports are setup failures: a missing CUDA_HOME error, a missing C++ compiler on Windows, and a libstdc++ load error under WSL2. Users also report NaN losses when training with a changed FFT size and ask which directories the metrics script expects.",
+     "links": {
+      "repo": "https://github.com/sp-uhh/sgmse",
+      "hf": "https://huggingface.co/sp-uhh/speech-enhancement-sgmse"
+     },
+     "community_links": [
+      "https://github.com/sp-uhh/sgmse/issues/6",
+      "https://github.com/sp-uhh/sgmse/issues/5",
+      "https://github.com/sp-uhh/sgmse/issues/33",
+      "https://github.com/sp-uhh/sgmse/issues/30",
+      "https://github.com/sp-uhh/sgmse/issues/54"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SAM Audio (small / base / large)",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "small / base / large (bf16 GGUF 2.8 / 4.1 / 7.7 GB)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "SAM licence (gated, manual approval)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Prompt-driven audio separation: describe a sound in text, click a time span or use video to isolate that source from a mixture, with a judge model to rank outputs.",
+     "good_at": "Flexible 'isolate the dog bark / the guitar / the voice' editing without training a model per task.",
+     "weak_at": "Gated licence; original code needs lots of VRAM; HN commenters broke it on espresso machine and train sounds; community Lite builds exist.",
+     "people_say": "HN threads (about 170-220 points) praised the demos but noted failures on some prompts and the 30 GB-class VRAM need, which a Show HN 'AudioGhost' project cut to 4-6 GB. GGUF builds now exist.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/sam-audio-small",
+      "paper": "https://arxiv.org/abs/2512.18099",
+      "home": "https://ai.meta.com/blog/sam-audio/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46293932",
+      "https://news.ycombinator.com/item?id=46368333"
+     ]
+    },
+    {
+     "name": "SpeechBrain SepFormer and MetricGAN+ enhancement/separation models",
+     "org": "SpeechBrain",
+     "kind": "neural-model",
+     "params": "~26M (SepFormer)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Pretrained transformer-based separation and enhancement checkpoints (WHAM!, WHAMR!, DNS4 16 kHz, LibriMix) with a few-line API.",
+     "good_at": "Reliable academic baselines with permissive licence for noise removal and 2-3 speaker separation.",
+     "weak_at": "Heavier and slower than purpose-built real-time denoisers; checkpoints date from 2022-2023.",
+     "people_say": "Used widely in research code; practitioners looking for live use prefer DeepFilterNet or RNNoise.",
+     "links": {
+      "hf": "https://huggingface.co/speechbrain/sepformer-dns4-16k-enhancement",
+      "repo": "https://github.com/speechbrain/speechbrain"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "noisereduce (spectral gating)",
+     "org": "Tim Sainburg",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Pure-Python spectral-gating noise reduction (stationary and non-stationary) for speech, bioacoustics and general audio.",
+     "good_at": "No model or GPU, predictable, works on non-speech like animal calls; good first-pass.",
+     "weak_at": "Poor on non-stationary or speech-like noise; leaves musical-noise artefacts.",
+     "people_say": "A standard pre-processing step in bioacoustics notebooks.",
+     "links": {
+      "repo": "https://github.com/timsainb/noisereduce"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Easy Effects, NoiseTorch and noise-suppression-for-voice (RNNoise wrappers)",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "wraps RNNoise or DeepFilterNet",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0 (Easy Effects, noise-suppression-for-voice); NoiseTorch see repo",
+     "released": "2019",
+     "status": "active",
+     "does": "Desktop plugins and virtual-microphone apps that put RNNoise or DeepFilterNet in front of any app on Linux (PipeWire/PulseAudio) and Windows (VST, OBS).",
+     "good_at": "Install-and-forget virtual mic with negligible CPU cost; works in Discord, Zoom and OBS.",
+     "weak_at": "Quality ceiling is the underlying model; Linux audio stack differences (PipeWire vs Pulse) cause setup friction; the original lawl/NoiseTorch repo is archived after a security incident and users moved to a maintained fork.",
+     "people_say": "GamingOnLinux covered NoiseTorch as another tool for removing background noise on Linux, and blog posts and forum threads show RNNoise-based virtual mics as the usual free alternative to Nvidia Broadcast.",
+     "links": {
+      "repo": "https://github.com/wwmm/easyeffects",
+      "home": "https://github.com/werman/noise-suppression-for-voice"
+     },
+     "community_links": [
+      "https://www.gamingonlinux.com/2020/07/noisetorch-is-another-tool-to-remove-background-noise-while-recordingon-linux/",
+      "https://github.com/noisetorch/NoiseTorch"
+     ]
+    },
+    {
+     "name": "Intel OpenVINO AI plugins for Audacity",
+     "org": "Intel",
+     "kind": "tool-app",
+     "params": "bundles noise suppression, Demucs separation, Whisper and others",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023",
+     "status": "active",
+     "does": "Free Audacity effects that run AI models locally on Intel CPUs, GPUs and NPUs, including noise suppression and music separation.",
+     "good_at": "Brings local denoise and stem separation into a familiar editor without a command line.",
+     "weak_at": "Tuned for Intel hardware; plugin install is fiddly.",
+     "people_say": "A StemDeck HN commenter said they had been happy with Audacity's separation results via these plugins.",
+     "links": {
+      "repo": "https://github.com/intel/openvino-plugins-ai-audacity"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49486081"
+     ]
+    },
+    {
+     "name": "WeSep (target speaker extraction)",
+     "org": "WeNet community",
+     "kind": "library",
+     "params": "varies by recipe",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Toolkit for extracting one target speaker from a mixture given an enrolment clip, reusing WeSpeaker embeddings.",
+     "good_at": "Cleaner than blind separation when you know whose voice you want; production-oriented recipes.",
+     "weak_at": "Needs enrolment audio; few ready-made checkpoints compared with denoisers.",
+     "people_say": "Small but active; the main open toolkit named for target-speaker extraction.",
+     "links": {
+      "repo": "https://github.com/wenet-e2e/wesep"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MP-SENet",
+     "org": "yxlu-0102 (USTC/community)",
+     "kind": "neural-model",
+     "params": "n/a (small)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Parallel magnitude and phase spectrum denoiser for 16 kHz speech; a longer-context version also covers dereverberation and bandwidth extension.",
+     "good_at": "Clean denoising that keeps phase, trained on VoiceBank+DEMAND.",
+     "weak_at": "Trained on a small clean-speech set so real-world noise generalisation is limited; 16 kHz only; no streaming in the README.",
+     "people_say": "Users report out-of-memory errors on a 24 GB GPU when enhancing their own audio, and failing to reproduce the paper's VoiceBank-DEMAND results when training from scratch because training was unstable. Others ask about 48 kHz input, which the 16 kHz model rejects, and about how the bandwidth-extension variant should be set up.",
+     "links": {
+      "repo": "https://github.com/yxlu-0102/MP-SENet"
+     },
+     "community_links": [
+      "https://github.com/yxlu-0102/MP-SENet/issues/13",
+      "https://github.com/yxlu-0102/MP-SENet/issues/15",
+      "https://github.com/yxlu-0102/MP-SENet/issues/20",
+      "https://github.com/yxlu-0102/MP-SENet/issues/40"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Demucs denoiser (facebookresearch/denoiser)",
+     "org": "Meta AI",
+     "kind": "neural-model",
+     "params": "~18-64M (H=48 / H=64)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2020",
+     "status": "stale",
+     "does": "Causal waveform-domain speech denoiser based on the Demucs encoder-decoder; removes noise and some reverb and can run live.",
+     "good_at": "Real-time on a laptop CPU with the smaller H=48 model; handles stationary and non-stationary noise.",
+     "weak_at": "Repository archived Oct 2023; non-commercial licence; H=64 only just real time on 4 threads of an old i5.",
+     "people_say": "The repo's own benchmarks show about real-time on a 2 GHz quad-core; superseded in practice by DeepFilterNet and GTCRN.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/denoiser"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sidon (speech restoration)",
+     "org": "Sarulab (Univ. of Tokyo)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT code and Sidon v0.1 weights; DialogueSidon checkpoints CC-BY-NC-4.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Two-stage restoration (feature cleaner plus vocoder) built to clean noisy multilingual recordings for TTS datasets; DialogueSidon variants separate and restore two-speaker mono audio.",
+     "good_at": "Restoring badly recorded speech across languages; two-speaker separation.",
+     "weak_at": "Weights for the dialogue models are non-commercial; built for dataset cleaning rather than live use.",
+     "people_say": "Newer project, not yet widely discussed in threads I could read.",
+     "links": {
+      "repo": "https://github.com/sarulab-speech/Sidon"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Rikorose/DeepFilterNet, ceva-ip/DPDFNet, Xiaobin-Rong/gtcrn",
+    "LocalAI-org/LocalVQE",
+    "Microsoft DNS Challenge and AEC Challenge repos",
+    "modelscope/ClearerVoice-Studio",
+    "k2-fsa/sherpa-onnx (adds new denoisers)",
+    "Easy Effects and PipeWire release notes",
+    "arXiv cs.SD 'speech enhancement'"
+   ],
+   "gap": "No open, permissively licensed full-band neural AEC with published quantized weights; honest independent benchmarks of real-time denoisers on ASR accuracy and listener comfort are still missing."
+  },
+  {
+   "name": "Audio super-resolution (bandwidth extension)",
+   "does": "Reconstructs the missing high frequencies of low-sample-rate or lossy audio (for example 8-16 kHz speech or MP3 music) and outputs fuller 44.1 or 48 kHz sound.",
+   "uses": [
+    "Restoring old or telephone-quality recordings",
+    "Upscaling TTS or ASR dataset audio to 48 kHz",
+    "Repairing low-bitrate MP3 music",
+    "Improving muffled video-call recordings",
+    "Preparing training data for voice models"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The field has split into heavy diffusion models (AudioSR, a latent diffusion model that handles music, speech and effects but costs several GB and seconds per clip) and fast GAN or vocoder-based ones (AP-BWE for speech at fixed rate pairs, FlashSR one-step distillation, and in 2026 LavaSR, a 50 MB Vocos-based model that accepts any input rate from 8 to 48 kHz and runs well above real time on CPU). Resemble's FLowHigh uses single-step flow matching, and Apollo targets music damaged by lossy codecs. Speech-restoration suites (Resemble Enhance, VoiceFixer, ClearerVoice's MossFormer2-SR) bundle bandwidth extension with denoising. Because the extra detail is generated, results sound better without being more accurate, and results vary with the training data. Open problems: faithful vs plausible restoration, music at high rates, and honest evaluation outside the authors' own test sets.",
+   "entries": [
+    {
+     "name": "LavaSR (v2)",
+     "org": "YatharthS (community)",
+     "kind": "neural-model",
+     "params": "~50 MB (Vocos-based)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Bandwidth-extension model that takes any 8-48 kHz input and returns 48 kHz, paired with a small UL-UNAS denoiser; a lightweight Linkwitz-Riley style refiner merges the real low band with the generated highs.",
+     "good_at": "Extremely fast on both CPU and GPU, tiny download, permissive licence, simple Python API; good for batch restoring voice datasets.",
+     "weak_at": "Speech-focused (trained on VCTK) so music suffers; comparison tables on the card are the author's own and not peer reviewed.",
+     "people_say": "Users say the README commands did not work and they could not tell how to run it. One user ported it to ComfyUI, and another submitted an alternate ONNX build. Others say it is not real-time because the model is non-causal, and ask for training code.",
+     "links": {
+      "hf": "https://huggingface.co/YatharthS/LavaSR",
+      "repo": "https://github.com/ysharma3501/LavaSR",
+      "paper": "https://arxiv.org/abs/2603.07285"
+     },
+     "community_links": [
+      "https://github.com/ysharma3501/LavaSR/issues/11",
+      "https://github.com/ysharma3501/LavaSR/issues/9",
+      "https://github.com/ysharma3501/LavaSR/issues/8",
+      "https://github.com/ysharma3501/LavaSR/issues/18"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AudioSR (versatile audio super resolution)",
+     "org": "Haohe Liu (University of Surrey) et al.",
+     "kind": "neural-model",
+     "params": "latent diffusion, multi-GB checkpoint",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT code; Apache-2.0 weights tag on the Hub",
+     "released": "2023-09",
+     "status": "maintained",
+     "does": "Latent-diffusion model that upsamples any audio (music, speech, effects) from 2-16 kHz to 48 kHz; separate 'basic' and 'speech' checkpoints.",
+     "good_at": "General audio including music, not just speech; very natural-sounding extension when it works.",
+     "weak_at": "Slow (diffusion with many steps), several GB of memory, can invent content; tested mostly at moderate lengths.",
+     "people_say": "A 2023 Show HN wrapping AudioSR and DeepFilterNet drew a commenter asking whether music enhancement existed for old band recordings; newer fast models such as LavaSR compare themselves directly against AudioSR on speed and size.",
+     "links": {
+      "repo": "https://github.com/haoheliu/versatile_audio_super_resolution",
+      "hf": "https://huggingface.co/haoheliu/audiosr_basic"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37944516"
+     ]
+    },
+    {
+     "name": "FlashSR",
+     "org": "FlashSR authors; community inference repos",
+     "kind": "neural-model",
+     "params": "distilled AudioSR-style diffusion",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "weights tagged Apache-2.0 on a community HF mirror; official inference repo has no licence file",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "One-step diffusion distillation of AudioSR that upsamples 4-32 kHz audio to 48 kHz; the paper reports roughly 20x faster inference than AudioSR.",
+     "good_at": "Keeps AudioSR's versatility (music and speech) at much lower latency.",
+     "weak_at": "Licence status is unclear across repos; quality varies by source type; less documentation than the AudioSR original.",
+     "people_say": "One user asked the inference repository to add a license file so it could be listed in a resource collection, and thanked the authors for the work.",
+     "links": {
+      "repo": "https://github.com/jakeoneijk/FlashSR_Inference",
+      "hf": "https://huggingface.co/YatharthS/FlashSR",
+      "paper": "https://arxiv.org/abs/2501.10807"
+     },
+     "community_links": [
+      "https://github.com/jakeoneijk/FlashSR_Inference/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AP-BWE",
+     "org": "Ye-Xin Lu et al. (USTC)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-01",
+     "status": "maintained",
+     "does": "Speech bandwidth extension GAN that predicts amplitude and phase spectra in parallel for 8, 12 or 16 kHz to 48 kHz.",
+     "good_at": "Fast and light, strong speech quality, simple recipe.",
+     "weak_at": "Speech only and fixed input-output rate pairs, one checkpoint per pair; last push April 2025.",
+     "people_say": "One user reports that 24 kHz to 48 kHz output is indistinguishable from the 24 kHz input, while 16 kHz to 48 kHz works as expected.",
+     "links": {
+      "repo": "https://github.com/yxlu-0102/AP-BWE",
+      "paper": "https://arxiv.org/abs/2401.06387"
+     },
+     "community_links": [
+      "https://github.com/yxlu-0102/AP-BWE/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FLowHigh",
+     "org": "Resemble AI",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "stale",
+     "does": "Audio super-resolution using single-step flow matching, accepting various input rates and producing 48 kHz audio.",
+     "good_at": "Flow-matching quality with a single step; open weights and code.",
+     "weak_at": "Repo idle since May 2025; small community.",
+     "people_say": "Few practitioner mentions; Axera NPU and ONNX ports exist.",
+     "links": {
+      "repo": "https://github.com/resemble-ai/flowhigh",
+      "hf": "https://huggingface.co/ResembleAI/FlowHigh"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Apollo (music restoration for lossy audio)",
+     "org": "Tsinghua University / Tencent AI Lab",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-SA-4.0 per the Hub card; the GitHub repo reports no standard licence",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Band-split plus RoFormer sequence model that repairs artefacts from MP3 and other lossy codecs, especially at low bitrates, and can run in streaming mode.",
+     "good_at": "Cleaning up MP3-era music where AudioSR-type models are too generic.",
+     "weak_at": "Music only; licence ambiguity; repository has mostly research-style packaging.",
+     "people_say": "One user training a vocal-stem model on a single RTX 3090 says bfloat16 halved VRAM use, and asks how much longer single-GPU training takes than the paper's 8-GPU setup.",
+     "links": {
+      "repo": "https://github.com/JusperLee/Apollo",
+      "hf": "https://huggingface.co/JusperLee/Apollo",
+      "paper": "https://arxiv.org/abs/2409.08514"
+     },
+     "community_links": [
+      "https://github.com/JusperLee/Apollo/issues/6"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NU-Wave 2",
+     "org": "MINDs Lab (maum-ai)",
+     "kind": "neural-model",
+     "params": "small",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2022",
+     "status": "stale",
+     "does": "Diffusion neural upsampler for various input rates up to 48 kHz using bandwidth-conditioned layers.",
+     "good_at": "Small and clean research implementation.",
+     "weak_at": "Slower than GAN approaches; idle since 2023; surpassed by newer models.",
+     "people_say": "Mainly cited as a baseline in newer super-resolution papers.",
+     "links": {
+      "repo": "https://github.com/maum-ai/nuwave2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ClearerVoice MossFormer2_SR_48K",
+     "org": "Alibaba SpeechLab",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "maintained",
+     "does": "Speech super-resolution model inside ClearerVoice-Studio that outputs 48 kHz, with MLX conversions available.",
+     "good_at": "Fits in an existing toolkit alongside denoising and separation.",
+     "weak_at": "Limited public documentation; less used than AudioSR or LavaSR.",
+     "people_say": "Users of the ClearerVoice-Studio package say installs fail on Python 3.10 and newer, and that it seems to need Python 3.8. One Chinese-language report says the hosted demo gave much better results than the open-source code, and another asks whether the streaming mode is supported.",
+     "links": {
+      "repo": "https://github.com/modelscope/ClearerVoice-Studio"
+     },
+     "community_links": [
+      "https://github.com/modelscope/ClearerVoice-Studio/issues/13",
+      "https://github.com/modelscope/ClearerVoice-Studio/issues/52",
+      "https://github.com/modelscope/ClearerVoice-Studio/issues/57",
+      "https://github.com/modelscope/ClearerVoice-Studio/issues/83"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Resemble Enhance (enhancer stage)",
+     "org": "Resemble AI",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "Generative enhancer that restores distortions and extends bandwidth to 44.1 kHz after a denoiser stage.",
+     "good_at": "One tool for noisy plus low-bandwidth speech.",
+     "weak_at": "Can change timbre or hallucinate; slow; repo idle since 2024.",
+     "people_say": "Seen as the go-to open option for rescuing speech before newer models arrived.",
+     "links": {
+      "repo": "https://github.com/resemble-ai/resemble-enhance"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=38641748"
+     ]
+    },
+    {
+     "name": "Polyphase / sinc resampling (SoX, libsoxr, FFmpeg aresample)",
+     "org": "SoX / libsoxr / FFmpeg",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "GPL-2.0-or-later (SoX); LGPL (libsoxr, FFmpeg)",
+     "released": "2000s",
+     "status": "maintained",
+     "does": "Conventional high-quality sample-rate conversion. It changes the sample rate faithfully but does not invent missing high frequencies.",
+     "good_at": "Lossless-faithful, instant, no GPU; the right choice when you only need a different sample rate.",
+     "weak_at": "Cannot restore bandwidth that was never recorded; neural methods are needed for that.",
+     "people_say": "Used as the sanity baseline in super-resolution papers and workflows.",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "haoheliu, ysharma3501, yxlu-0102 and resemble-ai repos",
+    "arXiv cs.SD 'bandwidth extension' and 'audio super-resolution'",
+    "Interspeech and ICASSP papers using Vocos-based BWE",
+    "Hugging Face audio-to-audio pipeline tag",
+    "AudioLBM / latent bridge model releases"
+   ],
+   "gap": "No open music-quality bandwidth extension that is both fast and trained on clearly licensed data; no independent benchmark that lets users compare LavaSR, AudioSR, FlashSR and AP-BWE on the same material."
+  },
+  {
+   "name": "Sound-event tagging",
+   "does": "Labels what is happening in an audio clip (dog bark, glass breaking, alarm, speech, music, hundreds of everyday sound classes), either per clip or over time.",
+   "uses": [
+    "Home Assistant or Frigate alerts for barking, crying, alarms or breaking glass",
+    "Auto-tagging sound libraries and field recordings",
+    "Content moderation or video indexing by sound",
+    "Pre-filtering long recordings before transcription or bioacoustic analysis",
+    "Zero-shot audio search with text queries"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Almost everything is trained on AudioSet's 527-class ontology. YAMNet (a 3.7M-parameter MobileNet) is still the model shipped inside Frigate and MediaPipe because it is tiny and Apache-2.0. Bigger transformers (AST, BEATs) lead accuracy, while efficient CNNs (PANNs MobileNets, EfficientAT, CED, and sherpa-onnx zipformer/CED tagging models) give most of that accuracy on a Raspberry Pi. Self-supervised encoders (Dasheng, BEATs) and contrastive models (LAION CLAP, including the new 2026 CLAP2 family) support zero-shot tagging from text prompts. Whisper-AT shows that a Whisper encoder can tag sounds as well as transcribe. Streaming accuracy on short 1-2 second windows is lower than on full 10 second clips for transformer models. Open problems: AudioSet licence and label noise, the 'speech' label firing constantly in smart-home use, and robust class names for security events.",
+   "entries": [
+    {
+     "name": "YAMNet",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "~3.7M (MobileNetV1)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Mel-spectrogram MobileNet that predicts 521 AudioSet classes every 0.48 s; the model behind Frigate's built-in audio detection and MediaPipe's audio classifier.",
+     "good_at": "Tiny, runs everywhere including microcontrollers and TFLite; good coverage of household sounds.",
+     "weak_at": "Dated accuracy; 'speech' triggers constantly; related classes like glass breaking are scattered across several labels you must map yourself.",
+     "people_say": "Frigate's docs note that speech and similar frequent labels generate many events so users should enable only a small set, and users on Frigate discussions ask how to trigger on any noise or group related labels.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/MediaPipe-AudioClassifier-YAMNet",
+      "repo": "https://github.com/tensorflow/models"
+     },
+     "community_links": [
+      "https://docs.frigate.video/configuration/audio_detectors",
+      "https://github.com/blakeblackshear/frigate/discussions/19965"
+     ]
+    },
+    {
+     "name": "Frigate audio detection",
+     "org": "Frigate / Blake Blackshear",
+     "kind": "tool-app",
+     "params": "YAMNet",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "NVR feature that runs YAMNet on camera audio and fires events for chosen labels such as bark, fire alarm, scream, speech and yell, wired into Home Assistant and MQTT.",
+     "good_at": "Turnkey smart-home sound alerts alongside video detection with no extra hardware.",
+     "weak_at": "Limited to what YAMNet knows; labels must be tuned to avoid false triggers.",
+     "people_say": "Docs warn that common labels such as speech generate many events; the label list differs between docs versions, so verify against your installed labelmap.",
+     "links": {
+      "repo": "https://github.com/blakeblackshear/frigate",
+      "home": "https://docs.frigate.video/configuration/audio_detectors"
+     },
+     "community_links": [
+      "https://docs.frigate.video/configuration/audio_detectors",
+      "https://github.com/blakeblackshear/frigate/discussions/19965"
+     ]
+    },
+    {
+     "name": "PANNs (CNN14, CNN10, CNN6, MobileNetV1/V2)",
+     "org": "Qiuqiang Kong et al. (University of Surrey / ByteDance)",
+     "kind": "neural-model",
+     "params": "4M (MobileNetV2) to ~80M (CNN14)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "MIT code; weights published on Zenodo",
+     "released": "2019",
+     "status": "stale",
+     "does": "Large-scale pretrained audio neural networks trained on AudioSet; the classic tagging and transfer-learning backbones with sound-event detection variants.",
+     "good_at": "Strong, simple baselines; MobileNet variants fit Raspberry Pi; ONNX and LiteRT conversions exist.",
+     "weak_at": "Repo last pushed 2024; surpassed by AST, BEATs and EfficientAT for accuracy and speed.",
+     "people_say": "A 2025 study of PANNs, MobileNetV3 and ConvNeXt-tiny on a Raspberry Pi shows they are still the usual edge baselines.",
+     "links": {
+      "repo": "https://github.com/qiuqiangkong/audioset_tagging_cnn",
+      "paper": "https://arxiv.org/abs/2509.14049"
+     },
+     "community_links": [
+      "https://arxiv.org/abs/2509.14049"
+     ]
+    },
+    {
+     "name": "AST (Audio Spectrogram Transformer)",
+     "org": "MIT (Yuan Gong et al.)",
+     "kind": "neural-model",
+     "params": "~87M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2021",
+     "status": "stale",
+     "does": "Vision-transformer-style audio tagger with several AudioSet fine-tunes available through Transformers, plus ONNX for Transformers.js.",
+     "good_at": "Excellent accuracy on AudioSet with trivial Transformers integration (1.6M monthly downloads).",
+     "weak_at": "Heavy compared with MobileNet-class models; fixed 10 s input unless adapted; weaker on very short windows.",
+     "people_say": "The default 'audio classification' example in Hugging Face tutorials; practitioners needing real-time edge use move to EfficientAT or CED.",
+     "links": {
+      "hf": "https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593",
+      "repo": "https://github.com/YuanGongND/ast"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BEATs",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "~90M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-12",
+     "status": "maintained",
+     "does": "Self-supervised audio pretraining with acoustic tokenizers; fine-tuned checkpoints give top-tier AudioSet tagging and the encoder is reused in audio LLMs such as NatureLM-audio.",
+     "good_at": "High accuracy and a strong frozen feature extractor for transfer.",
+     "weak_at": "Part of the large unilm repo (clunky to use); accuracy dropped noticeably in a streaming study when given only 2 s of context.",
+     "people_say": "Streaming-tagging papers use BEATs as the high-accuracy baseline that struggles with low-latency chunks.",
+     "links": {
+      "repo": "https://github.com/microsoft/unilm"
+     },
+     "community_links": [
+      "https://arxiv.org/pdf/2305.17834"
+     ]
+    },
+    {
+     "name": "EfficientAT (MobileNetV3 / DyMN)",
+     "org": "Florian Schmid et al. (JKU Linz)",
+     "kind": "neural-model",
+     "params": "4M-68M (mn04 to mn40)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2022-11",
+     "status": "maintained",
+     "does": "MobileNets distilled from transformers for AudioSet tagging, with a family of sizes for different latency budgets.",
+     "good_at": "Best accuracy-per-compute among CNN taggers; good Raspberry Pi and phone fit.",
+     "weak_at": "Research repo with limited packaging; last push November 2024.",
+     "people_say": "Cited in edge-evaluation papers as the efficient CNN family to pick when latency matters.",
+     "links": {
+      "repo": "https://github.com/fschmid56/EfficientAT",
+      "paper": "https://arxiv.org/abs/2211.04772"
+     },
+     "community_links": [
+      "https://arxiv.org/abs/2509.14049"
+     ]
+    },
+    {
+     "name": "CED (Consistent Ensemble Distillation: tiny / mini / small / base)",
+     "org": "Xiaomi (mispeech; Heinrich Dinkel)",
+     "kind": "neural-model",
+     "params": "~5.5M, 9.6M, 22M, 86M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (HF weights); GPL-3.0 (code repo)",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "Small ViT-style audio taggers distilled from an ensemble; the tiny model has a few million parameters. sherpa-onnx ships ONNX versions for on-device audio tagging.",
+     "good_at": "Very small models with good AudioSet accuracy; ready-made ONNX for sherpa-onnx.",
+     "weak_at": "Code repository is GPL-3.0 while weights are Apache-2.0, which complicates redistribution; smaller community.",
+     "people_say": "One user reported a traceback when training the CED mini model with torch 1.13 and CUDA 11.6 after preparing the data, and asked how to fix it.",
+     "links": {
+      "hf": "https://huggingface.co/mispeech/ced-tiny",
+      "repo": "https://github.com/RicherMans/CED"
+     },
+     "community_links": [
+      "https://github.com/RicherMans/CED/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "sherpa-onnx audio tagging (zipformer / CED)",
+     "org": "k2-fsa",
+     "kind": "library",
+     "params": "zipformer small to CED base",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-04",
+     "status": "active",
+     "does": "ONNX audio-tagging models trained with icefall (zipformer) or converted from CED, callable from C, C++, Python, Kotlin, Swift and WASM.",
+     "good_at": "No PyTorch dependency; easy phone and embedded deployment.",
+     "weak_at": "Fewer tuning options than full training frameworks; AudioSet taxonomy only.",
+     "people_say": "Part of the actively developed sherpa-onnx stack used by many embedded voice projects.",
+     "links": {
+      "repo": "https://github.com/k2-fsa/sherpa-onnx",
+      "hf": "https://huggingface.co/k2-fsa/sherpa-onnx-zipformer-audio-tagging-2024-04-09"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Dasheng (base / 0.6B / 1.2B)",
+     "org": "Xiaomi (mispeech)",
+     "kind": "neural-model",
+     "params": "86M / 0.6B / 1.2B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Large self-supervised audio encoders pretrained on a huge audio pool, used for tagging, speaker and emotion tasks via light heads; the same team also released a denoiser and audio tokenizer.",
+     "good_at": "Strong general-purpose audio features for fine-tuning small classifiers.",
+     "weak_at": "Needs fine-tuning for a specific label set; big variants are overkill on edge.",
+     "people_say": "Mostly used by researchers as a frozen encoder; Hub downloads are in the low thousands.",
+     "links": {
+      "hf": "https://huggingface.co/mispeech/dasheng-base"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Whisper-AT",
+     "org": "Yuan Gong (MIT)",
+     "kind": "neural-model",
+     "params": "Whisper-tiny to large plus tagging head",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2023-07",
+     "status": "stale",
+     "does": "Adds an audio-tagging head to frozen Whisper so one model transcribes speech and labels background sounds.",
+     "good_at": "One forward pass for both transcript and sound tags; noise-aware ASR insight.",
+     "weak_at": "Repo idle since 2024; not tuned for real-time use.",
+     "people_say": "A neat demo that Whisper encodes non-speech sounds; rarely deployed in production.",
+     "links": {
+      "repo": "https://github.com/YuanGongND/whisper-at"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CLAP (LAION CLAP and CLAP2)",
+     "org": "LAION",
+     "kind": "neural-model",
+     "params": "xxs to large (tens of millions to hundreds of millions)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC0 (original code); Apache-2.0 (CLAP2 family)",
+     "released": "2023 (CLAP); 2026-10 (CLAP2)",
+     "status": "active",
+     "does": "Contrastive language-audio models that embed sounds and text together for zero-shot tagging and audio search. CLAP2 comes in five sizes with GGUF builds.",
+     "good_at": "Tag with arbitrary text labels, no retraining; useful for search over sound libraries.",
+     "weak_at": "Less precise than supervised taggers on fixed classes; thresholds are fiddly.",
+     "people_say": "A recent transformers update broke load_state_dict for the CLAP text branch; a community patch removes the position_ids key to restore loading.",
+     "links": {
+      "repo": "https://github.com/LAION-AI/CLAP",
+      "hf": "https://huggingface.co/laion/clap2-small-audioxl-s1B"
+     },
+     "community_links": [
+      "https://github.com/LAION-AI/CLAP/pull/118"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenL3 and VGGish embeddings",
+     "org": "NYU MARL; Google",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (OpenL3); Apache-2.0 (VGGish)",
+     "released": "2017 (VGGish); 2019 (OpenL3)",
+     "status": "superseded",
+     "does": "Older general audio embeddings used for classification, search and anomaly detection.",
+     "good_at": "Still used as simple feature extractors for small classifiers and in legacy pipelines.",
+     "weak_at": "Superseded by BEATs, CLAP and Perch; torchvggish is archived; OpenL3 idle since 2023.",
+     "people_say": "Frequently seen in older tutorials; new projects choose newer encoders.",
+     "links": {
+      "repo": "https://github.com/marl/openl3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PaSST (Patchout spectrogram transformer)",
+     "org": "Koutini et al. (JKU)",
+     "kind": "neural-model",
+     "params": "~86M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Audio transformer trained with Patchout to cut memory; AudioSet checkpoints for tagging and embeddings.",
+     "good_at": "Cheaper AST-style training and embeddings.",
+     "weak_at": "Larger than mobile models; repo has 32 open issues.",
+     "people_say": "A user hit a version clash between pytorch-lightning and sacred; upgrading pytorch-lightning fixed that error, but the sacred problem remained.",
+     "links": {
+      "repo": "https://github.com/kkoutini/PaSST"
+     },
+     "community_links": [
+      "https://github.com/kkoutini/PaSST/issues/16"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "HTS-AT",
+     "org": "Chen et al.",
+     "kind": "neural-model",
+     "params": "~30M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "Swin-style hierarchical audio transformer for classification and event detection.",
+     "good_at": "Efficient classification and DESED localisation.",
+     "weak_at": "Single-GPU training; 26 open issues.",
+     "people_say": "Used as the audio encoder in CLAP.",
+     "links": {
+      "repo": "https://github.com/RetroCirce/HTS-Audio-Transformer"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Frigate and Home Assistant audio threads",
+    "k2-fsa/sherpa-onnx and icefall",
+    "mispeech (Xiaomi) on the Hub",
+    "DCASE challenge task pages",
+    "LAION audio models",
+    "arXiv cs.SD 'audio tagging' and 'sound event detection'"
+   ],
+   "gap": "No small open tagger tuned for home-security classes (glass break, smoke alarm, forced entry) with a clean permissive licence, and no taxonomy beyond AudioSet that is widely adopted."
+  },
+  {
+   "name": "Bioacoustics (birds, bats, wildlife)",
+   "does": "Detects and identifies animal sounds (birds, bats, whales, frogs, insects) in field recordings or live microphone streams.",
+   "uses": [
+    "Always-on backyard bird logging on a Raspberry Pi or home server",
+    "Biodiversity surveys from passive recorders",
+    "Bat activity monitoring with ultrasonic detectors",
+    "Marine mammal detection in hydrophone data",
+    "Building few-shot classifiers for a new species with embeddings"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two model families dominate bird sound identification: BirdNET (Cornell and Chemnitz; v2.4 weights are CC-BY-NC-SA, while the new 3.0 acoustic and geo models are Apache-2.0 with an acceptable-use policy) and Google's Perch 2.0 (EfficientNet-B3 trained on about 14,600 species across taxa, which transfers surprisingly well to whales and other marine tasks). Self-hosted apps wrap them: BirdNET-Go (Go, CC-BY-NC-SA, runs BirdNET, Perch and bat models in parallel) and BirdNET-Pi (Raspberry Pi; original archived, a fork continues). Bat tools are thinner: BatDetect2, BSG-BAT (CC-BY-4.0, 21 European species), and BattyBirdNET. Audio-language models for animals have appeared (NatureLM-audio, built on a Llama-class model and non-commercial), alongside self-supervised encoders (AVES, now AVEX) and toolkits (OpenSoundscape, Perch-Hoplite, bioacoustics-model-zoo). Classical methods (spectral gating, acoustic indices, template matching) remain useful. Open problems: regional species coverage, frogs and insects, commercial licences, and false positives from mimics such as mockingbirds.",
+   "entries": [
+    {
+     "name": "BirdNET (v2.4 and v3.0) with BirdNET-Analyzer",
+     "org": "Cornell Lab of Ornithology and Chemnitz University of Technology",
+     "kind": "neural-model",
+     "params": "n/a (about 50 MB TFLite)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Code MIT. v3.0 models Apache-2.0 with an acceptable-use policy; v2.4 and older models CC-BY-NC-SA 4.0 (non-commercial; research and education treated as freely permitted)",
+     "released": "2021 (v2.4: 2023; v3.0: 2026)",
+     "status": "active",
+     "does": "Identifies thousands of bird species (BirdNET-Analyzer lists over 11,000) from sound, with a GUI, command-line tools, training of custom classifiers, embeddings, and a separate geographic model. Models are hosted on Zenodo and mirrored by the community.",
+     "good_at": "Widest species coverage of any open bird model; runs on a Raspberry Pi; strong ecosystem (BirdNET-Go, BirdNET-Pi, Android and iOS apps).",
+     "weak_at": "Older v2.4 weights are non-commercial; mimics and rare species give false positives; accuracy varies by region.",
+     "people_say": "The 2021 HN thread (700+ points) was full of people using the app to find birds and noting missing species in their region. Users of the Pi variants describe it as fun and effective but note mockingbirds and catbirds confusing it.",
+     "links": {
+      "repo": "https://github.com/birdnet-team/BirdNET-Analyzer",
+      "home": "https://birdnet.cornell.edu"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=27929150",
+      "https://news.ycombinator.com/item?id=31072485",
+      "https://github.com/birdnet-team/BirdNET-Analyzer/issues/177"
+     ]
+    },
+    {
+     "name": "Perch 2.0 (and Perch-Hoplite)",
+     "org": "Google DeepMind / Google Research",
+     "kind": "neural-model",
+     "params": "~12M (EfficientNet-B3)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Apache-2.0 code; check the Kaggle model terms",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Multi-taxa bioacoustic classifier and embedding model trained on about 14,600 species of birds, mammals, amphibians and insects. Perch-Hoplite provides tooling for agile modeling: embed audio, search, and train few-shot classifiers. It transfers well to underwater tasks without being trained on marine mammals.",
+     "good_at": "Excellent embeddings for few-shot detectors of new species; very small; int8 TFLite, ONNX and LiteRT ports available.",
+     "weak_at": "Original repo warns that pip install is unlikely to work now; model is distributed through Kaggle rather than the Hub; licence of weights needs checking.",
+     "people_say": "IEEE Spectrum and Google blogs highlight its marine transfer. Bird-feeder tinkerers add it to BirdNET-Go as a second opinion model.",
+     "links": {
+      "repo": "https://github.com/google-research/perch",
+      "paper": "https://arxiv.org/abs/2508.04665",
+      "home": "https://research.google/blog/how-ai-trained-on-birds-is-surfacing-underwater-mysteries/",
+      "hf": "https://huggingface.co/justinchuby/Perch-onnx"
+     },
+     "community_links": [
+      "https://spectrum.ieee.org/foundation-models-google-birds-whales"
+     ]
+    },
+    {
+     "name": "BirdNET-Go",
+     "org": "Tomi Hakala (tphakala) and contributors",
+     "kind": "tool-app",
+     "params": "runs BirdNET, Perch, bat models",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-SA 4.0 (non-commercial)",
+     "released": "2023",
+     "status": "active",
+     "does": "Self-hosted 24/7 soundscape monitor written in Go that listens to local mics or RTSP streams and shows detections, spectrograms and recordings in a web dashboard. An in-app gallery installs BirdNET v2.4, BirdNET+ v3.0 (global and 44 regional models), Perch v2, BattyBirdNET and BSG-BAT, with cross-model consensus.",
+     "good_at": "Turnkey home deployment (Docker, Unraid, Pi), alerts to MQTT, Home Assistant, ntfy and Telegram, BirdWeather upload.",
+     "weak_at": "Non-commercial licence; relies on third-party model licences; mimic species cause false positives.",
+     "people_say": "Active repo (2,500 stars, pushed daily) with a growing Discord; HN's 2026 'urban wrens singing at 1 am' post was a BirdNET-Go dataset story.",
+     "links": {
+      "repo": "https://github.com/tphakala/birdnet-go"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48503016",
+      "https://news.ycombinator.com/item?id=45450392"
+     ]
+    },
+    {
+     "name": "BirdNET-Pi",
+     "org": "Patrick McGuire; maintained by the Nachtzuster fork",
+     "kind": "tool-app",
+     "params": "BirdNET TFLite",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-SA 4.0 (non-commercial)",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Realtime bird classifier for Raspberry Pi 5, 4B, 3B+ and Zero 2 W that logs, plays back and graphs detections. The original repository is archived; the Nachtzuster fork continues.",
+     "good_at": "Cheap always-on station with a web UI; huge hobby community.",
+     "weak_at": "Archived upstream; fork has fewer updates than BirdNET-Go; same BirdNET licence limits.",
+     "people_say": "The 2022 HN thread (almost 470 points) was full of enthusiasts proposing nationwide listening networks and solar-powered Zero builds.",
+     "links": {
+      "repo": "https://github.com/Nachtzuster/BirdNET-Pi"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=31072485",
+      "https://hannahilea.com/blog/birdnet-intro/"
+     ]
+    },
+    {
+     "name": "BatDetect2",
+     "org": "Oisin Mac Aodha et al. (University of Edinburgh)",
+     "kind": "neural-model",
+     "params": "small CNN",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "non-standard licence (see repo; not a standard open SPDX id)",
+     "released": "2022-12",
+     "status": "maintained",
+     "does": "Deep learning pipeline that detects individual bat echolocation calls and classifies them, outputting bounding boxes per call; trained on UK species with a Python API and CLI.",
+     "good_at": "Call-level detection with timing and frequency boxes; open and light.",
+     "weak_at": "Default model covers UK species; authors strongly advise validating on your own data; PyPI releases are still betas.",
+     "people_say": "Users say the finetuning code is broken, and that background noise extends calls so that wrong or extra species appear at the ends of correct detections. One user hit a no-output error on Ubuntu 22.04, and another wrote a viewer that charts its output in the browser.",
+     "links": {
+      "repo": "https://github.com/macaodha/batdetect2",
+      "paper": "https://www.biorxiv.org/content/10.1101/2022.12.14.520490v1"
+     },
+     "community_links": [
+      "https://github.com/macaodha/batdetect2/issues/41",
+      "https://github.com/macaodha/batdetect2/issues/50",
+      "https://github.com/macaodha/batdetect2/issues/3",
+      "https://github.com/macaodha/batdetect2/issues/51"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BSG-BAT (BSG-BATS)",
+     "org": "University of Jyvaskyla (Meramo et al.)",
+     "kind": "neural-model",
+     "params": "small CNN",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "CNN classifier for 21 European bat species plus an open annotation portal; ONNX conversion hosted for BirdNET-Go.",
+     "good_at": "Openly licensed, European coverage, designed to be improved with community annotation.",
+     "weak_at": "Limited to 21 species in the first release.",
+     "people_say": "Presented in the Methods in Ecology and Evolution blog and an SLU article as a step toward open bat monitoring; hobbyist uptake comes via BirdNET-Go.",
+     "links": {
+      "hf": "https://huggingface.co/tphakala/BSG-BAT",
+      "home": "https://methodsblog.com/2025/12/11/teaching-models-to-listen-to-bats-the-story-behind-bsg-bats/"
+     },
+     "community_links": [
+      "https://www.slu.se/en/news/2026/01/researchers-sharpen-bat-monitoring-with-an-open-access-tool/"
+     ]
+    },
+    {
+     "name": "BattyBirdNET",
+     "org": "community (BattyBirdNET-Analyzer)",
+     "kind": "neural-model",
+     "params": "BirdNET embeddings plus small regional heads",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA 4.0 (non-commercial)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Two-stage bat classifier: BirdNET v2.4 extracts 1024-d embeddings from ultrasonic recordings (the slow-down trick feeds 256 kHz audio without resampling) and regional heads (UK, EU, USA and others) assign species.",
+     "good_at": "Piggybacks on BirdNET tooling so existing Pi stations can add bats.",
+     "weak_at": "Non-commercial; accuracy depends on region and recording quality.",
+     "people_say": "It is used as the bat-call option inside birdnet-go and is planned for a friendlier BirdNET-Pi variant. One hobbyist runs it over nightly ultrasonic recordings behind a homemade catalog UI.",
+     "links": {
+      "hf": "https://huggingface.co/tphakala/BattyBirdNET-onnx"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49719729",
+      "https://news.ycombinator.com/item?id=47703202",
+      "https://news.ycombinator.com/item?id=47693222"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NatureLM-audio",
+     "org": "Earth Species Project",
+     "kind": "neural-model",
+     "params": "~8B (BEATs encoder plus Llama-class LLM)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-SA 4.0 (non-commercial)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Audio-language model for bioacoustics that can classify species, detect and caption animal sounds from text prompts.",
+     "good_at": "Zero-shot style queries on animal audio; benchmark BEANS authored by the same group.",
+     "weak_at": "Large for a classifier (quantized to fit 16 GB); non-commercial; much more expensive than BirdNET or Perch for plain detection.",
+     "people_say": "Over 100,000 Hub downloads, though practitioner threads are scarce.",
+     "links": {
+      "hf": "https://huggingface.co/EarthSpeciesProject/NatureLM-audio",
+      "repo": "https://github.com/earthspecies/NatureLM-audio"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42294403"
+     ]
+    },
+    {
+     "name": "AVES / AVEX (animal vocalization encoders) and BioLingual",
+     "org": "Earth Species Project; Robinson et al. (BioLingual)",
+     "kind": "neural-model",
+     "params": "~95M (HuBERT-style) / CLAP-style",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (AVES/AVEX code); BioLingual license not stated on card",
+     "released": "2022-10 (AVES); 2023-07 (BioLingual)",
+     "status": "maintained",
+     "does": "Self-supervised encoders trained on animal sound (AVES, now the AVEX library) and a CLAP-style contrastive model for zero-shot animal sound queries (BioLingual).",
+     "good_at": "Reusable embeddings for new species or tasks with few labels.",
+     "weak_at": "Research-oriented packaging; superseded in coverage by Perch 2.0 for many tasks.",
+     "people_say": "Recent open pull requests refactor the AVEX library's dataset registry and transform registry so new datasets and transforms can be loaded and validated from config.",
+     "links": {
+      "repo": "https://github.com/earthspecies/avex",
+      "hf": "https://huggingface.co/davidrrobinson/BioLingual"
+     },
+     "community_links": [
+      "https://github.com/earthspecies/avex/pull/22",
+      "https://github.com/earthspecies/avex/pull/13"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenSoundscape and bioacoustics-model-zoo",
+     "org": "Kitzes Lab (University of Pittsburgh)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "active",
+     "does": "Python toolkit for bioacoustic analysis (spectrograms, annotation, training CNN classifiers, running BirdNET, Perch and others through a unified model zoo).",
+     "good_at": "Ecologist-friendly API; runs many published models from one interface; training and evaluation helpers.",
+     "weak_at": "Python research code with frequent API changes; not a production server.",
+     "people_say": "Common in ecology notebooks and workshops; the model zoo repo is where new bioacoustic checkpoints get wrapped.",
+     "links": {
+      "repo": "https://github.com/kitzeslab/opensoundscape"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HawkEars",
+     "org": "Jan Huus",
+     "kind": "neural-model",
+     "params": "small CNN ensemble",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "Scans recordings and identifies Canadian birds, amphibians and other classes, with a focus on accuracy at low false-positive rates.",
+     "good_at": "Strong regional model for North America; MIT licence permits commercial use.",
+     "weak_at": "Regional species list; small user base.",
+     "people_say": "A user asked for the initializer to skip re-downloading checkpoints when they already exist, so the model can be set up offline.",
+     "links": {
+      "repo": "https://github.com/jhuus/HawkEars"
+     },
+     "community_links": [
+      "https://github.com/jhuus/HawkEars/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BirdSet models (ConvNeXT, EfficientNet, AudioProtoPNet)",
+     "org": "DBD research group (BirdSet)",
+     "kind": "neural-model",
+     "params": "5M-90M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "AudioProtoPNet CC-BY-NC-4.0; other checkpoints see cards; BirdSet code BSD-3-Clause",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Benchmark-trained bird classifiers released on the Hub, including interpretable prototype-based AudioProtoPNet.",
+     "good_at": "Reproducible research baselines; prototype explanations.",
+     "weak_at": "Not as complete in species coverage as BirdNET or Perch; mixed licences.",
+     "people_say": "A community tutorial walks through training a ResNet on the BirdSet pipeline end to end, from loading data and checking spectrograms to evaluation and inference.",
+     "links": {
+      "repo": "https://github.com/DBD-research-group/BirdSet",
+      "hf": "https://huggingface.co/DBD-research-group/ConvNeXT-Base-BirdSet-XCL"
+     },
+     "community_links": [
+      "https://github.com/DBD-research-group/BirdSet/pull/204"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "scikit-maad (acoustic indices) and spectral template matching",
+     "org": "scikit-maad community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Quantitative soundscape analysis with classical signal processing: acoustic complexity and diversity indices, spectrogram segmentation and spectral template matching, with no neural network.",
+     "good_at": "Species-agnostic ecosystem health summaries; transparent, runs on any CPU.",
+     "weak_at": "Indices do not identify species; template matching is brittle across noise and individuals.",
+     "people_say": "Standard in ecoacoustics papers as the non-ML baseline.",
+     "links": {
+      "repo": "https://github.com/scikit-maad/scikit-maad"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BirdVoxDetect and TweetyNet / vak",
+     "org": "NYU BirdVox; Yarden Cohen and David Nicholson",
+     "kind": "neural-model",
+     "params": "small CNN / CNN-RNN",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (BirdVoxDetect); BSD-3-Clause (TweetyNet, vak)",
+     "released": "2019",
+     "status": "stale",
+     "does": "BirdVoxDetect finds nocturnal flight calls in continuous recordings; TweetyNet and the vak framework segment and classify song elements for research.",
+     "good_at": "Niche tasks no general model covers: night migration counting and song element annotation.",
+     "weak_at": "Little maintenance since 2024; narrow scope.",
+     "people_say": "Used mainly in academic studies.",
+     "links": {
+      "repo": "https://github.com/BirdVox/birdvoxdetect",
+      "home": "https://github.com/vocalpy/vak"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepSqueak",
+     "org": "Coffey lab",
+     "kind": "tool-app",
+     "params": "n/a (YOLO v2 detector)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019",
+     "status": "maintained",
+     "does": "MATLAB app that detects and clusters rodent ultrasonic vocalisations with a retrainable detector and VAE clustering.",
+     "good_at": "Mouse and rat USV analysis.",
+     "weak_at": "Needs MATLAB; narrow to rodent calls.",
+     "people_say": "Widely cited in neuroscience labs.",
+     "links": {
+      "repo": "https://github.com/DrCoffey/DeepSqueak"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ANIMAL-SPOT",
+     "org": "Bergler et al.",
+     "kind": "neural-model",
+     "params": "~11M (ResNet18)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022",
+     "status": "maintained",
+     "does": "ResNet18 framework for detecting and classifying animal sounds: target/noise, species, or call type; output opens in Raven.",
+     "good_at": "Training your own detector for a species with few labels.",
+     "weak_at": "Small repo; you must train it yourself.",
+     "people_say": "A user reported a 'cannot pickle weakref.ReferenceType' error on macOS with Python 3.8 and 3.10 after installing the listed packages and editing config.py.",
+     "links": {
+      "repo": "https://github.com/ChristianBergler/ANIMAL-SPOT"
+     },
+     "community_links": [
+      "https://github.com/ChristianBergler/ANIMAL-SPOT/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Whombat",
+     "org": "Santiago-Martinez Balvanera",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Web-based audio annotation tool aimed at producing labelled data for bioacoustic model training.",
+     "good_at": "Labelling spectrograms collaboratively.",
+     "weak_at": "Annotation only; no model of its own.",
+     "people_say": "Installable via pip or bundled executables.",
+     "links": {
+      "repo": "https://github.com/mbsantiago/whombat"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "birdnet-team repos and Zenodo records",
+    "google-research/perch and perch-hoplite",
+    "tphakala (BirdNET-Go) releases and Discord",
+    "Earth Species Project on the Hub",
+    "r/BirdNET_Analyzer and r/birding",
+    "Methods in Ecology and Evolution",
+    "Cornell K. Lisa Yang Center for Conservation Bioacoustics"
+   ],
+   "gap": "No openly licensed (commercial-friendly) model with broad frog, insect and bat coverage; most bat and regional bird models are non-commercial or cover a single continent; a standard way to compare models on user data does not exist."
+  },
+  {
+   "name": "Music stem separation",
+   "does": "Splits a finished song into separate stems such as vocals, drums, bass, guitar, piano and the rest, or into just vocals and instrumental.",
+   "uses": [
+    "Karaoke and backing tracks",
+    "Practising along with a band minus your instrument",
+    "Sampling, remixing and DJ tools",
+    "Cleaning vocals before transcription or voice conversion",
+    "Pre-processing for audio-to-MIDI and lyric alignment"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Demucs v4 (HTDemucs, with a fine-tuned bag and a six-stem model including guitar and piano) is still the reliable all-rounder and is MIT licensed, but the original Facebook repo is archived and an adefossez fork continues it. For vocals the current community-favourite checkpoints are Roformer models (Mel-Band RoFormer and BS-RoFormer variants by Kimberley Jensen, viperx, becruily, anvuew and others), distributed through Ultimate Vocal Remover (UVR), python-audio-separator, and ZFTurbo's Music-Source-Separation-Training framework. Ensembles of several models (BS-Roformer, Mel-Roformer, SCNet) are what hosted services benchmark. Newer entrants include Meta's prompt-driven SAM Audio, tiny Mini-BS-RoFormer (18M), browser and Rust ports of Demucs, and the StemDeck desktop app. Licences are the trap: code is usually MIT but community checkpoints range from MIT to GPL-3 and non-commercial. Open problems: guitar and piano stems, bleed and artefacts at high quality, and clarity about training-data rights.",
+   "entries": [
+    {
+     "name": "Demucs v4 (HTDemucs, htdemucs_ft, htdemucs_6s)",
+     "org": "Meta FAIR (Alexandre Defossez); fork maintained by adefossez",
+     "kind": "neural-model",
+     "params": "about 42M per model (ft is a bag of four)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2022-11",
+     "status": "maintained",
+     "does": "Hybrid transformer model working on both waveform and spectrogram that outputs drums, bass, vocals and other (six-stem variant adds guitar and piano).",
+     "good_at": "Dependable all-round separation with no tuning; very widely packaged (CLI, GUI, browser, Core ML, MLX, ONNX, C++).",
+     "weak_at": "Vocal quality now trails Roformer models; guitar and piano stems in the 6-stem model are weaker; upstream Facebook repo archived since April 2024.",
+     "people_say": "A 2026 StemDeck HN thread's top skeptic noted it is 'just a wrapper of htdemucs', which commenters accepted as the baseline. UVR users typically ensemble it with MDX-Net vocal models.",
+     "links": {
+      "repo": "https://github.com/adefossez/demucs",
+      "home": "https://github.com/facebookresearch/demucs"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49486081",
+      "https://github.com/Anjok07/ultimatevocalremovergui/discussions/444"
+     ]
+    },
+    {
+     "name": "Mel-Band RoFormer (community vocal / karaoke / guitar checkpoints)",
+     "org": "ByteDance (architecture); Kimberley Jensen, viperx, becruily and others (checkpoints)",
+     "kind": "neural-model",
+     "params": "n/a (tens to a few hundred million; varies by checkpoint)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple",
+      "amd"
+     ],
+     "licence": "code MIT (lucidrains implementation); each checkpoint has its own terms (MIT to CC-BY-NC)",
+     "released": "2023-10",
+     "status": "active",
+     "does": "Transformer on mel-scale frequency bands; community checkpoints are trained for vocals, karaoke (lead vs backing), guitar, dereverb and instrumental extraction.",
+     "good_at": "Cleanest vocal and instrumental separation available openly; huge ecosystem of fine-tunes; GGUF and ComfyUI ports exist.",
+     "weak_at": "Heavy on VRAM and slow on CPU; mel-band projection is weaker on bass; checkpoint licences and provenance vary.",
+     "people_say": "The most-used vocal checkpoint (Kimberley Jensen's) is called the recommended default on community model lists. UVR discussions repeatedly say to chain or ensemble models for the best result, and low-VRAM users lower the segment size.",
+     "links": {
+      "repo": "https://github.com/lucidrains/BS-RoFormer",
+      "paper": "https://arxiv.org/abs/2310.01809",
+      "hf": "https://huggingface.co/becruily/mel-band-roformer-vocals"
+     },
+     "community_links": [
+      "https://github.com/Anjok07/ultimatevocalremovergui/discussions/689",
+      "https://huggingface.co/AEmotionStudio/roformer-models/blob/main/README.md"
+     ]
+    },
+    {
+     "name": "BS-RoFormer (band-split RoPE transformer)",
+     "org": "ByteDance (architecture); community checkpoints",
+     "kind": "neural-model",
+     "params": "n/a (tens to over a hundred million; varies)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "code MIT; checkpoints vary (for example GPL-3.0 for some anvuew models)",
+     "released": "2023",
+     "status": "active",
+     "does": "Band-split transformer used for top results in music separation challenges; community models for vocals, dereverb, karaoke and multi-stem.",
+     "good_at": "Strong on bass and drums when latency does not matter; widely used inside ensembles.",
+     "weak_at": "Slower than Demucs; heavy VRAM.",
+     "people_say": "A 2026 benchmark blog says BS-RoFormer is better mainly on bass and only when you can wait roughly two to three times longer than htdemucs; vendors view it as current state of the art.",
+     "links": {
+      "repo": "https://github.com/lucidrains/BS-RoFormer",
+      "hf": "https://huggingface.co/anvuew/BS-RoFormer"
+     },
+     "community_links": [
+      "https://dev.to/codesugar_lin_037a57b06a4/htdemucs-vs-bs-roformer-vs-spleeter-a-2026-audio-source-separation-benchmark-2ll8"
+     ]
+    },
+    {
+     "name": "SCNet (sparse compression network)",
+     "org": "research; community ports",
+     "kind": "neural-model",
+     "params": "up to ~130M (Huge); smaller variants exist",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 on the Hub conversions; research code varies",
+     "released": "2024",
+     "status": "active",
+     "does": "Efficient frequency-band compression network for multi-stem separation, supported by ZFTurbo's training framework and used in hosted ensembles.",
+     "good_at": "Good speed-quality trade-off; four-stem and vocal variants.",
+     "weak_at": "Fewer ready-to-run checkpoints than Roformer; small community.",
+     "people_say": "Appears mostly as an ensemble member in MVSEP-style leaderboards rather than a standalone favourite.",
+     "links": {
+      "hf": "https://huggingface.co/Aname-Tommy/Huge-SCNet-4stems",
+      "repo": "https://github.com/ZFTurbo/Music-Source-Separation-Training"
+     },
+     "community_links": [
+      "https://www.mvsep.com/algorithms"
+     ]
+    },
+    {
+     "name": "MDX-Net and MDX23C (UVR models)",
+     "org": "KUIELAB; Anjok07 and the UVR community",
+     "kind": "neural-model",
+     "params": "n/a (tens of millions)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (KUIELAB code and UVR); per-model terms",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Frequency-domain convolutional models from the 2021 Music Demixing Challenge, retrained by UVR contributors for vocals, instrumentals, drums (drumsep) and more.",
+     "good_at": "Lightweight and fast; many specialised checkpoints; still used inside UVR ensembles.",
+     "weak_at": "Overtaken in quality by Roformers; the original repo is idle since 2023.",
+     "people_say": "In UVR discussions users recommend 'MDX-NET Inst 3' plus Kim Vocal and htdemucs_ft ensembles for instrumentals.",
+     "links": {
+      "repo": "https://github.com/kuielab/mdx-net"
+     },
+     "community_links": [
+      "https://github.com/Anjok07/ultimatevocalremovergui/discussions/444"
+     ]
+    },
+    {
+     "name": "Ultimate Vocal Remover (UVR)",
+     "org": "Anjok07 and contributors",
+     "kind": "tool-app",
+     "params": "hosts VR Arch, MDX-Net, Demucs, MDX23C and Roformer models",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT (GUI); each model has its own terms",
+     "released": "2019",
+     "status": "maintained",
+     "does": "The reference desktop GUI for stem and vocal removal that downloads and runs many separator architectures with ensemble mode and advanced options.",
+     "good_at": "One place to try every community model; ensemble mode; mature and free.",
+     "weak_at": "GUI-only workflow; heavy VRAM use; CPU is very slow; model terms are not centrally documented.",
+     "people_say": "27,000+ GitHub stars; threads asking for the best model for instrumentals or clean vocals show users rely on community advice and ensembles.",
+     "links": {
+      "repo": "https://github.com/Anjok07/ultimatevocalremovergui"
+     },
+     "community_links": [
+      "https://github.com/Anjok07/ultimatevocalremovergui/discussions/444",
+      "https://github.com/Anjok07/ultimatevocalremovergui/discussions/689"
+     ]
+    },
+    {
+     "name": "python-audio-separator",
+     "org": "nomadkaraoke",
+     "kind": "library",
+     "params": "runs UVR-supported models (MDX, VR, Demucs, MDXC, Roformer)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "CLI and Python package that runs UVR-style models headlessly; the engine behind many karaoke and Hugging Face Space front ends, with AMD ROCm and Apple support added in 2026.",
+     "good_at": "Scriptable batch separation with auto model download; actively maintained.",
+     "weak_at": "No built-in ensemble yet (a long-open feature request); speed depends heavily on GPU.",
+     "people_say": "Users ask about speeding it up, adding new Roformer models and ensemble mode in its issue tracker.",
+     "links": {
+      "repo": "https://github.com/nomadkaraoke/python-audio-separator"
+     },
+     "community_links": [
+      "https://github.com/nomadkaraoke/python-audio-separator/issues/12",
+      "https://github.com/nomadkaraoke/python-audio-separator/issues/32"
+     ]
+    },
+    {
+     "name": "Music-Source-Separation-Training (ZFTurbo)",
+     "org": "ZFTurbo",
+     "kind": "library",
+     "params": "n/a (trains and runs BS-/Mel-RoFormer, SCNet, MDX23C, Demucs)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT (code; check each checkpoint)",
+     "released": "2023",
+     "status": "active",
+     "does": "Framework for training and inferring many separation architectures, with a registry of community checkpoints and configs that other tools reuse. Supports many architectures including BandIt, SCNet, Apollo, MDX23C and Mel-Band RoFormer.",
+     "good_at": "Reference implementation for custom stems (guitar, drums subparts, dereverb); pushed the day of research.",
+     "weak_at": "Training-oriented; needs ML experience.",
+     "people_say": "Referenced across Hub model cards as the config source for Roformer and SCNet checkpoints.",
+     "links": {
+      "repo": "https://github.com/ZFTurbo/Music-Source-Separation-Training"
+     },
+     "community_links": []
+    },
+    {
+     "name": "StemDeck",
+     "org": "stemdeckapp (community)",
+     "kind": "tool-app",
+     "params": "wraps Demucs-family models",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Free local desktop app that splits a song into up to six stems and opens a practice studio with mute, solo, loop, key change, tempo slowdown and karaoke mode.",
+     "good_at": "Friendly practice tooling for musicians; no accounts or uploads.",
+     "weak_at": "Quality equals the underlying model (htdemucs); AGPL licence; heavy installer.",
+     "people_say": "The HN launch drew about 250 points and 65 comments, with praise for accuracy and a few comments that it is a wrapper around htdemucs.",
+     "links": {
+      "repo": "https://github.com/stemdeckapp/stemdeck"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49486081"
+     ]
+    },
+    {
+     "name": "Spleeter",
+     "org": "Deezer",
+     "kind": "neural-model",
+     "params": "~19M (2/4/5-stem U-Nets)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "stale",
+     "does": "The model that popularised AI stem separation: TensorFlow U-Nets for 2, 4 or 5 stems that run fast on CPU.",
+     "good_at": "Very fast and light; trivial to run; still fine for rough vocal removal.",
+     "weak_at": "Clearly lower quality than Demucs and Roformers; TensorFlow dependency issues.",
+     "people_say": "Benchmarks and community advice today call it a speed-only option; 28,000 GitHub stars show its legacy.",
+     "links": {
+      "repo": "https://github.com/deezer/spleeter"
+     },
+     "community_links": [
+      "https://dev.to/codesugar_lin_037a57b06a4/htdemucs-vs-bs-roformer-vs-spleeter-a-2026-audio-source-separation-benchmark-2ll8"
+     ]
+    },
+    {
+     "name": "Open-Unmix (UMX)",
+     "org": "Inria / SigSep",
+     "kind": "neural-model",
+     "params": "~9M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "stale",
+     "does": "Reference BLSTM spectrogram model for four-stem separation designed as a clean open baseline.",
+     "good_at": "Small, readable, trainable; good teaching and research baseline.",
+     "weak_at": "Quality behind modern models; repo idle since June 2024.",
+     "people_say": "Cited as a baseline; MLX conversions exist on the Hub.",
+     "links": {
+      "repo": "https://github.com/sigsep/open-unmix-pytorch"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mini-BS-RoFormer (18M)",
+     "org": "HiDolen (community)",
+     "kind": "neural-model",
+     "params": "18M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Compact BS-RoFormer variant intended to run on modest hardware with a GGUF build available.",
+     "good_at": "Fits low-end GPUs and CPUs while staying close to the Roformer approach.",
+     "weak_at": "Lower quality ceiling than full Roformers; single-maintainer project.",
+     "people_say": "A small but visible signal that people want lighter Roformer models.",
+     "links": {
+      "hf": "https://huggingface.co/HiDolen/Mini-BS-RoFormer-18M"
+     },
+     "community_links": []
+    },
+    {
+     "name": "demucs.cpp and demucs-rs (native and browser ports)",
+     "org": "Sevag H.; Nikhil Unni",
+     "kind": "library",
+     "params": "HTDemucs weights ported",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (demucs.cpp); Apache-2.0 (demucs-rs)",
+     "released": "2023",
+     "status": "active",
+     "does": "C++ (ggml) and Rust (burn, WebAssembly) reimplementations of Demucs that run without PyTorch, including in the browser.",
+     "good_at": "Embeddable binaries and client-side separation; no GPU required.",
+     "weak_at": "Slower than CUDA PyTorch; fewer model variants.",
+     "people_say": "A 2026 Show HN for the Rust browser build drew about 19 points and positive comments from users who tested it on their own songs.",
+     "links": {
+      "repo": "https://github.com/nikhilunni/demucs-rs",
+      "home": "https://github.com/sevagh/demucs.cpp"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47234566"
+     ]
+    },
+    {
+     "name": "SAM Audio (text-prompted separation)",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "small / base / large (bf16 GGUF 2.8 / 4.1 / 7.7 GB)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "SAM licence (gated)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "General audio separation steered by text, visual or time-span prompts, including music; not a fixed stem set.",
+     "good_at": "Pull out arbitrary sounds (an instrument, a voice) from complex mixes without training.",
+     "weak_at": "Gated licence; less predictable than dedicated stem models; heavy in original form.",
+     "people_say": "HN commenters were impressed by demos but one broke it on espresso and train sounds; a Moises user complained that benchmark rankings did not match their experience of commercial tools.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/sam-audio-small",
+      "home": "https://ai.meta.com/blog/sam-audio/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46293932"
+     ]
+    },
+    {
+     "name": "BandIt / BandIt Plus (cinematic dialogue-music-effects separation)",
+     "org": "Kwatcharasupat et al.",
+     "kind": "neural-model",
+     "params": "~26-83M by variant",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Band-split RNN family trained to split film audio into dialogue, music and effects stems, with checkpoints on Zenodo.",
+     "good_at": "Pulling speech out of a film or video mix; also supported as a model type in ZFTurbo training repo.",
+     "weak_at": "Aimed at cinematic content rather than pop vocals; weights hosted outside Hugging Face.",
+     "people_say": "One user found it very good at separating voices from music and ambient noise, but saw much higher GPU memory use than expected when running the dnr-3s-mus64-l1snd-plus checkpoint.",
+     "links": {
+      "repo": "https://github.com/kwatcharasupat/bandit"
+     },
+     "community_links": [
+      "https://github.com/kwatcharasupat/bandit/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LarsNet (drum stem separation)",
+     "org": "Politecnico di Milano (ISPL)",
+     "kind": "neural-model",
+     "params": "n/a (562 MB weights)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Weights CC-BY-NC-4.0; code licence not stated in README",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Parallel dedicated U-Nets that split a stereo drum track into kick, snare, toms, hi-hat and cymbals faster than real time.",
+     "good_at": "Breaking a drum stem into five parts, which general stem separators do not do.",
+     "weak_at": "Non-commercial weights; input is expected to be an already isolated drum stem.",
+     "people_say": "Used as the standard open option for drum-piece splitting.",
+     "links": {
+      "repo": "https://github.com/polimi-ispl/larsnet"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "ZFTurbo/Music-Source-Separation-Training",
+    "Anjok07/ultimatevocalremovergui discussions",
+    "nomadkaraoke/python-audio-separator",
+    "becruily, anvuew, viperx and Kimberley Jensen model pages",
+    "MVSEP algorithm pages (hosted benchmark; ensembles)",
+    "SigSep and the Music Demixing Challenge",
+    "HN 'stem separation' threads"
+   ],
+   "gap": "Clear, permissively licensed training data and weights for top-tier Roformer models are scarce; guitar, piano and strings stems remain weak; a trusted open leaderboard that is independent of the model authors is missing."
+  },
+  {
+   "name": "Audio-to-MIDI transcription",
+   "does": "Converts a recording into note events (MIDI), ranging from single melodies to multi-instrument polyphonic music with drums.",
+   "uses": [
+    "Turning a hummed or played riff into MIDI for a DAW",
+    "Transcribing piano recordings for sheet music or study",
+    "Learning songs by getting notes for each instrument",
+    "Building datasets for symbolic music models",
+    "Pitch tracking for singing and tuning tools"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Spotify's Basic Pitch (about 17K parameters, Apache-2.0, instrument-agnostic with pitch bends) remains the practical lightweight default. 2026 changed the multi-instrument picture: Kyutai and Mirelo released MuScriptor (small 103M, medium, large 1.37B parameters, CC-BY-NC-4.0) and then a solo developer's Dettato (20M parameters in a four-model chain, Apache-2.0, trained without copyrighted recordings) claimed to beat it in a Show HN with 300+ points. Older multi-instrument options are Magenta's MT3 and YourMT3+ (GPL-3.0). Piano has dedicated, higher-quality systems: ByteDance piano transcription, Transkun, and EleutherAI's Aria-AMT. Monophonic pitch tracking is handled by classical algorithms (pYIN, aubio, YIN) and the CREPE neural network. Closed commercial services (Klangio, Songscription) are mentioned by users as the polished alternatives. Open problems: assigning notes to the correct instrument, quantized sheet music rather than performance MIDI, velocity and expressive detail, and clear training-data rights.",
+   "entries": [
+    {
+     "name": "Basic Pitch",
+     "org": "Spotify Audio Intelligence Lab",
+     "kind": "neural-model",
+     "params": "~17K",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-06",
+     "status": "maintained",
+     "does": "Lightweight polyphonic note transcriber that works on any instrument or voice and detects pitch bends. Python, command line and web versions; LiteRT, ONNX and GGUF ports exist.",
+     "good_at": "Tiny and fast, no GPU; handles voice, guitar and piano reasonably; easy install and a free web demo.",
+     "weak_at": "Accuracy is below newer heavy models on dense polyphony; no instrument separation; occasional TensorFlow install issues (Apple Silicon crash reports).",
+     "people_say": "The 2022 launch drew a mix of musician enthusiasm and questions about whether it beats Ableton's converter on fast chords; HN commenters worried about ownership of outputs. Still the first thing people recommend for quick audio-to-MIDI.",
+     "links": {
+      "repo": "https://github.com/spotify/basic-pitch",
+      "home": "https://basicpitch.spotify.com/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=31595188",
+      "https://news.ycombinator.com/item?id=35955934",
+      "https://github.com/spotify/basic-pitch/issues/52"
+     ]
+    },
+    {
+     "name": "MuScriptor (small / medium / large)",
+     "org": "Kyutai with Mirelo",
+     "kind": "neural-model",
+     "params": "103M / ~0.6B / 1.37B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial); gated, auto-approved",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Multi-instrument transcription: give it any recording and it writes MIDI for every instrument without being told which are present. Three sizes plus a GGUF build.",
+     "good_at": "Handles pop, jazz, classical and metal in one model; users say transcriptions of guitar riffs were close to perfect where chord apps struggle.",
+     "weak_at": "Non-commercial licence; large model is 1.4B parameters; a public demo wrapper limits clips to 10 s.",
+     "people_say": "A Show HN of a public instance drew about 58 points; one commenter said it 'works way better than I expected' on a guitar triad riff. A later Dettato thread says a 20M model beats the 1.3B version.",
+     "links": {
+      "hf": "https://huggingface.co/MuScriptor/muscriptor-large",
+      "home": "https://kyutai.org/blog/2026-07-10-muscriptor/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49389846",
+      "https://news.ycombinator.com/item?id=50526023"
+     ]
+    },
+    {
+     "name": "Dettato",
+     "org": "KobiMusic (solo developer)",
+     "kind": "neural-model",
+     "params": "20M total (15.3M transcriber, 4.9M evidence repairer, 2.9M grouper, 5.0M drums)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (commercial use allowed)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Four small models in a chain that output a multi-track performance MIDI file with beat alignment and a drum track, trained on synthetic audio, CC solo instrument recordings and soundfont-derived timbres only.",
+     "good_at": "Tiny, permissive, trained on clean-rights data; the author claims it beats much larger multi-instrument models on public sets.",
+     "weak_at": "The grouper step assigns notes to the wrong instrument track at times (the author gives a jazz saxophone-in-piano example); outputs performance MIDI, not quantized sheet music; the four-model chain has not been scored end to end.",
+     "people_say": "The Show HN hit over 300 points. Commenters asked about overlapping instruments, offsets and velocity and praised training on open or public domain recordings; one said a 20M model beating a 1.3B one was crazy.",
+     "links": {
+      "repo": "https://github.com/kobimusic/dettato",
+      "hf": "https://huggingface.co/kobimusic/dettato",
+      "home": "https://kobi.music/research/dettato"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50526023"
+     ]
+    },
+    {
+     "name": "MT3 (Music Transformer 3)",
+     "org": "Google Magenta",
+     "kind": "neural-model",
+     "params": "T5-small-scale (tens of millions)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Sequence-to-sequence transformer that turns spectrograms into multi-instrument MIDI tokens.",
+     "good_at": "First widely usable multi-instrument transcriber; open training pipeline.",
+     "weak_at": "JAX/T5X stack is awkward to install; accuracy is behind 2026 models.",
+     "people_say": "Dettato's Show HN commenter said they had been out of the loop since MT3 and found the new model much better and smaller.",
+     "links": {
+      "repo": "https://github.com/magenta/mt3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50526023"
+     ]
+    },
+    {
+     "name": "YourMT3+",
+     "org": "Sungkyun Chang et al. (mimbres)",
+     "kind": "neural-model",
+     "params": "n/a (T5-style with mixture-of-experts variants)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2024-07",
+     "status": "stale",
+     "does": "Multi-task multi-track transcription model with instrument-aware tokens; ONNX and vocal-enhanced community variants exist.",
+     "good_at": "Strong open multi-instrument baseline before MuScriptor; includes a pretrained demo space.",
+     "weak_at": "GPL-3.0; repo idle since November 2024.",
+     "people_say": "Used as the comparison baseline in the MuScriptor and Dettato write-ups.",
+     "links": {
+      "repo": "https://github.com/mimbres/YourMT3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Transkun",
+     "org": "Yujia Yan",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Piano-only transcription system with a neural semi-CRF approach, shipped as a pip-installable package.",
+     "good_at": "High-quality solo piano MIDI including pedal.",
+     "weak_at": "Piano only; no new weights since 2024.",
+     "people_say": "On an M1 Mac, users hit an NNPACK 'Unsupported hardware' warning and a missing ffmpeg warning when running the script.",
+     "links": {
+      "repo": "https://github.com/Yujia-Yan/Transkun"
+     },
+     "community_links": [
+      "https://github.com/Yujia-Yan/Transkun/issues/7"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Aria-AMT",
+     "org": "EleutherAI",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Sequence-to-sequence piano transcription tuned for robustness to real recordings; created for building the Aria piano MIDI dataset.",
+     "good_at": "Handles noisy, real-world piano audio; efficient implementation.",
+     "weak_at": "Piano only; small user base.",
+     "people_say": "A user reported numerous errors when installing from a fresh clone with pip install -e and running it on a new instance.",
+     "links": {
+      "repo": "https://github.com/EleutherAI/aria-amt"
+     },
+     "community_links": [
+      "https://github.com/EleutherAI/aria-amt/issues/62"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ByteDance piano transcription (high-resolution)",
+     "org": "Qiuqiang Kong / ByteDance",
+     "kind": "neural-model",
+     "params": "~20M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0; inference package MIT",
+     "released": "2020",
+     "status": "stale",
+     "does": "CRNN piano transcriber with onset, offset, velocity and pedal prediction; the original repo is archived, a maintained inference package continues.",
+     "good_at": "Widely used for dataset annotation; works on CPU.",
+     "weak_at": "Dated; piano only.",
+     "people_say": "A long-standing baseline for piano transcription and dataset annotation.",
+     "links": {
+      "repo": "https://github.com/qiuqiangkong/piano_transcription_inference"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Omnizart",
+     "org": "Music and Culture Technology Lab (Taiwan)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Toolkit offering transcription of music, drums, chords, beats, vocals and note-level pitch with a unified CLI.",
+     "good_at": "Many music-analysis tasks in one package.",
+     "weak_at": "Dependency-heavy; accuracy trails newer models.",
+     "people_say": "Last pushed May 2026; broad but shallow coverage compared with dedicated models.",
+     "links": {
+      "repo": "https://github.com/Music-and-Culture-Technology-Lab/omnizart"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CREPE (monophonic pitch tracker)",
+     "org": "NYU MARL",
+     "kind": "neural-model",
+     "params": "~22M (full) down to ~0.5M (tiny)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "stale",
+     "does": "Convolutional network that estimates fundamental frequency from raw audio for monophonic sources like voice, flute and lead lines.",
+     "good_at": "Robust pitch curves on single voices; multiple model sizes.",
+     "weak_at": "Monophonic only; the repo has not been updated since 2024.",
+     "people_say": "A 2026 HN karaoke-game project combined Demucs, RMVPE (a neural vocal pitch tracker) and forced alignment, showing the usual toolchain around pitch trackers.",
+     "links": {
+      "repo": "https://github.com/marl/crepe"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48584840"
+     ]
+    },
+    {
+     "name": "pYIN, YIN and aubio (classical pitch and onset)",
+     "org": "librosa; aubio; Essentia",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "ISC (librosa); GPL-3.0 (aubio); AGPL-3.0 (Essentia)",
+     "released": "2002",
+     "status": "maintained",
+     "does": "Signal-processing algorithms for monophonic pitch (YIN, pYIN) and onset detection with no neural network.",
+     "good_at": "Zero model size, real time on microcontrollers; the baseline for tuners and simple melody capture.",
+     "weak_at": "Fail on polyphony and noisy mixes; copyleft licences for aubio and Essentia.",
+     "people_say": "The conventional baseline when only one note sounds at a time.",
+     "links": {
+      "repo": "https://github.com/librosa/librosa",
+      "home": "https://github.com/aubio/aubio"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NeuralNote (v2 with MuScriptor)",
+     "org": "Damien Ronssin (community)",
+     "kind": "tool-app",
+     "params": "103M-1.4B (MuScriptor)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Plugin Apache-2.0; MuScriptor weights CC-BY-NC-4.0",
+     "released": "2023",
+     "status": "active",
+     "does": "DAW plugin (VST3, AU, standalone) that transcribes audio to MIDI locally; v2 swaps in MuScriptor for full mixes grouped by instrument.",
+     "good_at": "Drop-in use inside a DAW; downloads of about 210 MB, 620 MB or 2.7 GB by model size.",
+     "weak_at": "Large model is about half real time even on GPU and not advised on CPU; model weights are non-commercial.",
+     "people_say": "v2 replaced Spotify Basic Pitch with MuScriptor; Linux binaries were listed as pending.",
+     "links": {
+      "repo": "https://github.com/DamRsn/NeuralNote"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Onsets and Frames (Magenta piano and drum transcription)",
+     "org": "Google Magenta",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unknown (not shown in README)",
+     "released": "2018",
+     "status": "superseded",
+     "does": "Original piano and drum (E-GMD) transcription models with velocity estimation.",
+     "good_at": "Historic reference; velocity-aware piano notes.",
+     "weak_at": "Repo archived Jan 2026 and points users to MT3.",
+     "people_say": "Treated as legacy; MT3 and Transkun are used now.",
+     "links": {
+      "repo": "https://github.com/magenta/magenta/tree/main/magenta/models/onsets_frames_transcription"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ADTOF (automatic drum transcription)",
+     "org": "M. Zehren et al.",
+     "kind": "neural-model",
+     "params": "n/a (small CNN)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "CNN drum transcriber trained on rhythm-game charts, outputting five drum classes; includes a notebook and a PyTorch port exists.",
+     "good_at": "Drum onsets in full mixes.",
+     "weak_at": "Only five drum classes; non-commercial licence.",
+     "people_say": "One user thanked the authors for the dataset but could not install an automix module that the alignment converter script imports.",
+     "links": {
+      "repo": "https://github.com/MZehren/ADTOF"
+     },
+     "community_links": [
+      "https://github.com/MZehren/ADTOF/issues/15"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "A2M and Pianoscribe",
+     "org": "independent developer",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Local Windows apps that turn solo piano recordings into MIDI with timing, dynamics and optional pedals, without uploading audio.",
+     "good_at": "Clean solo piano.",
+     "weak_at": "Poor on mixed ensembles; Windows oriented.",
+     "people_say": "SourceForge listing says best results come from clean solo piano.",
+     "links": {
+      "home": "https://sourceforge.net/projects/a2m/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "kyutai-labs and MuScriptor on the Hub",
+    "kobimusic (Dettato) repos",
+    "spotify/basic-pitch",
+    "EleutherAI and Magenta repos",
+    "ISMIR proceedings",
+    "HN 'audio to midi' threads"
+   ],
+   "gap": "No open model transcribes multi-instrument music into correctly quantized, instrument-assigned notation that a musician can play from; the best performance-MIDI models are either non-commercial or cannot reliably assign notes to instruments."
+  },
+  {
+   "name": "Forced alignment",
+   "does": "Takes audio plus its known transcript and returns the exact start and end time of each word or phoneme.",
+   "uses": [
+    "Karaoke-style and word-highlighted subtitles",
+    "Audiobook and ebook synchronisation",
+    "Cutting filler words and pauses from podcasts",
+    "Phonetics research and TTS dataset preparation",
+    "Lip-sync and animation timing"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The Montreal Forced Aligner (Kaldi GMM-HMM based, MIT, v3.4.5 in November 2026, with a June 2026 paper on its state) is still the research and phonetics standard and, in an independent 2026 comparison against human word boundaries, was the most precise aligner tested. For speed and language coverage, CTC aligners built on wav2vec2 or Meta MMS (torchaudio forced_align, ctc-forced-aligner, WhisperX's alignment step, NeMo Forced Aligner) are the everyday tools, though they tend to start words late because most frames inside a word go to the blank token. New in 2026 is Qwen3-ForcedAligner-0.6B (Apache-2.0), an LLM-style aligner for 11 languages and up to five minutes of audio that reports higher timestamp accuracy than CTC and NAR baselines, though the evidence is self-reported. Whisper-derived timestamps (whisper-timestamped, stable-ts, whisper.cpp) work without a transcript but are less precise. Classical dynamic-time-warping tools (aeneas, Gentle) are still used for text-audio sync. Open problems: singing and music, noisy spontaneous speech, low-resource languages and phoneme-level accuracy.",
+   "entries": [
+    {
+     "name": "Montreal Forced Aligner (MFA 3.x)",
+     "org": "Montreal Corpus Tools (McAuliffe, Sonderegger et al.)",
+     "kind": "classical-method",
+     "params": "Kaldi GMM-HMM / DNN acoustic models, tens of MB",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2016",
+     "status": "active",
+     "does": "Kaldi-based aligner that produces word and phone boundaries as TextGrids, with pretrained acoustic models and dictionaries for dozens of languages, model adaptation, G2P for unseen words and training of your own models.",
+     "good_at": "Most precise word and phone boundaries in independent comparisons; phone-level output; CPU-only; many languages and dialects.",
+     "weak_at": "Needs a pronunciation dictionary or G2P and clean-ish transcripts; install and database errors are common on Windows and for Japanese models; slower than GPU CTC aligners.",
+     "people_say": "Its issue tracker is full of install and multiprocessing errors, misalignment around silences, and Kaldi (_kalpy) DLL problems; users still choose it because the phone-level output is better. A 2026 independent comparison found it the most precise of nine aligner setups and noted CTC aligners start words late.",
+     "links": {
+      "repo": "https://github.com/MontrealCorpusTools/Montreal-Forced-Aligner",
+      "paper": "https://arxiv.org/abs/2606.18466"
+     },
+     "community_links": [
+      "https://github.com/MontrealCorpusTools/Montreal-Forced-Aligner/issues/386",
+      "https://github.com/MontrealCorpusTools/Montreal-Forced-Aligner/issues/731",
+      "https://arxiv.org/pdf/2610.17782"
+     ]
+    },
+    {
+     "name": "Qwen3-ForcedAligner-0.6B",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "0.92B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Non-autoregressive speech-LLM aligner that predicts timestamps for words, sentences or paragraphs in 11 languages for up to five minutes of audio, released with the Qwen3-ASR family. 4-bit MLX and GGUF builds are available.",
+     "good_at": "Multilingual, handles arbitrary units, simple API through the Qwen3-ASR toolkit; permissive licence.",
+     "weak_at": "Language list limited to 11; 5 minute cap per call; accuracy claims against MFA and CTC are self-reported on MFA-derived references; larger than CTC aligners.",
+     "people_say": "Hundreds of thousands of downloads in under a year with Transformers, MLX, GGUF and OpenVINO ports. The authors report beating MFA, NFA and wav2vec2 aligners, but independent work in 2026 still ranked MFA as the most precise on human labels and did not test Qwen.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B",
+      "repo": "https://github.com/QwenLM/Qwen3-ASR",
+      "paper": "https://arxiv.org/abs/2601.21337"
+     },
+     "community_links": [
+      "https://arxiv.org/pdf/2610.17782"
+     ]
+    },
+    {
+     "name": "WhisperX alignment (wav2vec2 CTC)",
+     "org": "Max Bain (community)",
+     "kind": "library",
+     "params": "wav2vec2-base/large per language (95M-315M)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2022-12",
+     "status": "active",
+     "does": "Runs a language-specific wav2vec2 phoneme-or-character CTC model over Whisper's transcript to produce word-level timestamps, then optionally adds speaker labels.",
+     "good_at": "Quick word timestamps for subtitles with minimal setup; GPU speed.",
+     "weak_at": "Only some languages have alignment models; CTC starts words late; breaks when upstream torch changes.",
+     "people_say": "A HN builder said WhisperX 'works the most reliable' for speaker-tagged transcripts; an HN commenter on word timestamps suggested wav2vec2 plus torchaudio.forced_align with nudging heuristics gets accurate results.",
+     "links": {
+      "repo": "https://github.com/m-bain/whisperX"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44643903",
+      "https://news.ycombinator.com/item?id=50532515"
+     ]
+    },
+    {
+     "name": "ctc-forced-aligner and torchaudio forced_align (MMS aligner)",
+     "org": "MahmoudAshraf97; Meta (MMS)",
+     "kind": "library",
+     "params": "MMS-300M aligner, ~0.3B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "BSD-2-Clause (code); aligner weights CC-BY-NC-4.0 (non-commercial)",
+     "released": "2024-05",
+     "status": "active",
+     "does": "Multilingual CTC forced alignment using Meta's MMS-300M model covering about 1,100 languages, through the ctc-forced-aligner package or torchaudio's forced_align.",
+     "good_at": "Broadest language coverage of any open aligner; very popular (over two million downloads of the Hub aligner).",
+     "weak_at": "Weights are non-commercial; CTC boundary bias; character-level not phone-level.",
+     "people_say": "An HN commenter said facebook/mms-1b-all works 'extremely well' for multilingual alignment but is slow on CPU; another noted torchaudio.functional.forced_align gives accurate frames with simple heuristics.",
+     "links": {
+      "repo": "https://github.com/MahmoudAshraf97/ctc-forced-aligner",
+      "hf": "https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50532515"
+     ]
+    },
+    {
+     "name": "NVIDIA NeMo Forced Aligner (NFA)",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "uses a NeMo CTC ASR model (0.1B-1B)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (tool); model licences vary",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Script in NeMo that aligns audio and text with CTC-based NeMo models and outputs token, word and segment timestamps in CTM and ASS (subtitle) formats.",
+     "good_at": "Handles long audio; subtitle-ready outputs; works with Parakeet and Canary-CTC checkpoints.",
+     "weak_at": "Needs the heavy NeMo install; best on languages with NeMo models.",
+     "people_say": "A GGUF port of the Canary-CTC aligner appeared on the Hub in 2026, showing demand to run it without NeMo.",
+     "links": {
+      "repo": "https://github.com/NVIDIA-NeMo/Speech",
+      "hf": "https://huggingface.co/cstr/canary-ctc-aligner-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "fast-forced-aligner (CUDA kernels)",
+     "org": "brthor (community)",
+     "kind": "library",
+     "params": "n/a (kernel replacement for CTC alignment)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "see repo",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Optimised CUDA kernels for the Viterbi step of CTC forced alignment, claimed to be much faster than the standard implementation.",
+     "good_at": "Batch alignment of large datasets on GPU.",
+     "weak_at": "NVIDIA only; correctness is described as measured agreement rather than guaranteed equivalence.",
+     "people_say": "The Show HN thread drew a comment that data on correctness was thin and the claim wishy-washy.",
+     "links": {
+      "repo": "https://github.com/brthor/fast-forced-aligner"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50310134"
+     ]
+    },
+    {
+     "name": "Gentle",
+     "org": "Robert Ochshorn (community)",
+     "kind": "classical-method",
+     "params": "Kaldi English acoustic model",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2015",
+     "status": "maintained",
+     "does": "Kaldi-based English forced aligner with a simple web and API front end, tolerant of transcripts that do not exactly match the audio.",
+     "good_at": "Simple to run via Docker; robust to transcript errors; English.",
+     "weak_at": "English only; accuracy and tooling behind MFA 3.",
+     "people_say": "Still pushed in 2026 (July); used in subtitle and lip-sync tool chains.",
+     "links": {
+      "repo": "https://github.com/strob/gentle"
+     },
+     "community_links": []
+    },
+    {
+     "name": "aeneas",
+     "org": "Alberto Pettarin (ReadBeyond)",
+     "kind": "classical-method",
+     "params": "n/a (DTW over synthesised audio)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2015",
+     "status": "maintained",
+     "does": "Synchronises audio and text using dynamic time warping against a synthesised reading of the text, popular for audiobook and ebook sync maps.",
+     "good_at": "No acoustic model training; works for many languages through eSpeak voices; light CPU use.",
+     "weak_at": "Boundary precision is coarser than neural or Kaldi aligners; AGPL licence.",
+     "people_say": "Long-running tool for text-audio sync of audiobooks; the repo had a push in November 2026.",
+     "links": {
+      "repo": "https://github.com/readbeyond/aeneas"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Charsiu",
+     "org": "Jian Zhu (University of Michigan) et al.",
+     "kind": "neural-model",
+     "params": "wav2vec2-base size",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "Neural phonetic aligner that can run with or without a transcript, with English and Mandarin checkpoints and G2P models.",
+     "good_at": "Transcript-free phone alignment option; MIT licence.",
+     "weak_at": "Repo idle since September 2022; few languages.",
+     "people_say": "The English w2v2 FC checkpoint still gets about 90,000 Hub downloads, so people keep using it.",
+     "links": {
+      "repo": "https://github.com/lingjzhu/charsiu",
+      "hf": "https://huggingface.co/charsiu/en_w2v2_fc_10ms"
+     },
+     "community_links": []
+    },
+    {
+     "name": "whisper-timestamped and stable-ts (Whisper-based word times)",
+     "org": "LINAGORA (whisper-timestamped); jianfch (stable-ts)",
+     "kind": "library",
+     "params": "Whisper models",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "AGPL-3.0 (whisper-timestamped); MIT (stable-ts, archived)",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Derive word timestamps from Whisper's cross-attention weights with dynamic time warping, and in stable-ts align a given transcript to audio.",
+     "good_at": "No extra alignment model; works with any Whisper size.",
+     "weak_at": "Less precise than CTC or Kaldi aligners; stable-ts was archived in May 2026; AGPL for whisper-timestamped.",
+     "people_say": "Used in subtitle tooling; note that stable-ts is now archived while whisper-timestamped is still pushed.",
+     "links": {
+      "repo": "https://github.com/linto-ai/whisper-timestamped",
+      "home": "https://github.com/jianfch/stable-ts"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CTC-Segmentation (ESPnet / NeMo / SpeechBrain)",
+     "org": "Lumaku (Ludwig Kürzinger)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Python package that finds utterance timestamps in long audio from the CTC output of a neural ASR model; wrapped by ESPnet asr_align.",
+     "good_at": "Aligning long recordings and mining corpora from audio-book style data.",
+     "weak_at": "Needs a CTC model for the language; not word-precise like MFA.",
+     "people_say": "Integrated into three major toolkits, which is why it appears under other names.",
+     "links": {
+      "repo": "https://github.com/lumaku/ctc-segmentation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Rhubarb Lip Sync",
+     "org": "Daniel Wolf (community)",
+     "kind": "tool-app",
+     "params": "n/a (PocketSphinx)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "see repo LICENSE (not confirmed)",
+     "released": "2016",
+     "status": "maintained",
+     "does": "Command-line tool that aligns phonemes in a voice recording to mouth shapes, outputting TSV, XML or JSON for animation software.",
+     "good_at": "Cartoon and game lip-sync from English speech.",
+     "weak_at": "English-centred by default; other languages use a phonetic recogniser with lower quality.",
+     "people_say": "Popular with indie animators; integrates with Spine, Moho, After Effects.",
+     "links": {
+      "repo": "https://github.com/DanielSWolf/rhubarb-lip-sync"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "MontrealCorpusTools releases and MFA model repository",
+    "QwenLM/Qwen3-ASR",
+    "NVIDIA NeMo tools/nemo_forced_aligner",
+    "MahmoudAshraf97/ctc-forced-aligner",
+    "arXiv cs.CL / eess.AS 'forced alignment' (2026 benchmark papers)",
+    "HN 'word timestamps' threads"
+   ],
+   "gap": "No open aligner that is permissively licensed, covers most languages, gives phone-level boundaries and is accurate on singing or noisy spontaneous speech; most multilingual CTC aligners carry non-commercial weights."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Pitch (F0) and vocal melody tracking",
+   "family": "Speech & audio",
+   "why": "Pitch trackers (CREPE, RMVPE, FCPE, pYIN, aubio) underpin audio-to-MIDI, karaoke, tuning and voice-conversion pipelines but have no category of their own.",
+   "examples": [
+    "CREPE",
+    "RMVPE",
+    "pYIN (librosa)",
+    "aubio",
+    "Basic Pitch"
+   ]
+  },
+  {
+   "name": "Beat, tempo and downbeat tracking",
+   "family": "Speech & audio",
+   "why": "Needed for DJ tools, quantizing transcriptions and music apps; HN audio-to-MIDI commenters asked for beat and measure detection; models like Beat This! and classical madmom/Essentia are not catalogued.",
+   "examples": [
+    "Beat This! (CPJKU)",
+    "madmom",
+    "Essentia TempoCNN",
+    "librosa beat tracker"
+   ]
+  },
+  {
+   "name": "Target-speaker extraction and multi-speaker speech separation",
+   "family": "Speech & audio",
+   "why": "Pulling one enrolled voice or separating overlapping speakers is a distinct task from denoising; WeSep, MossFormer2-SS, SepFormer, pyannote speech-separation and SAM Audio fit here.",
+   "examples": [
+    "WeSep",
+    "MossFormer2 separation",
+    "SpeechBrain SepFormer",
+    "pyannote speech-separation-ami-1.0",
+    "SAM Audio"
+   ]
+  },
+  {
+   "name": "Dereverberation",
+   "family": "Speech & audio",
+   "why": "Room-echo removal has dedicated models (BS-RoFormer dereverb, SGMSE+ dereverb, LocalVQE) and is a common pre-ASR step, separate from noise suppression.",
+   "examples": [
+    "anvuew dereverb_bs_roformer",
+    "SGMSE+ dereverb",
+    "LocalVQE",
+    "WPE (classical)"
+   ]
+  },
+  {
+   "name": "Overlapped speech detection and speaker counting",
+   "family": "Speech & audio",
+   "why": "Speaker count estimation was named the hardest part of CPU diarization by one author; pyannote overlapped-speech-detection and counting models are used standalone.",
+   "examples": [
+    "pyannote overlapped-speech-detection",
+    "GMM-BIC speaker counting",
+    "NeMo speaker count models"
+   ]
+  },
+  {
+   "name": "Phoneme recognition and pronunciation assessment",
+   "family": "Speech & audio",
+   "why": "Small phoneme recognizers and pronunciation scorers (wav2vec2 phoneme models, tiny scorers shown on HN) are used for language learning and as aligner front ends.",
+   "examples": [
+    "wav2vec2-xls-r phoneme models",
+    "slplab L2 English phoneme recognizer",
+    "Allosaurus",
+    "tone/pronunciation scoring models from Show HN"
+   ]
+  },
+  {
+   "name": "Sound source localisation and direction of arrival",
+   "family": "Speech & audio",
+   "why": "Microphone-array DOA (GCC-PHAT, MUSIC, SELD networks) is classical and neural, needed for robots and smart speakers, and is not in the catalog.",
+   "examples": [
+    "GCC-PHAT",
+    "MUSIC / SRP-PHAT",
+    "pyroomacoustics",
+    "SELD baselines (DCASE)"
+   ]
+  },
+  {
+   "name": "Underwater and marine passive acoustic monitoring",
+   "family": "Speech & audio",
+   "why": "Whale, dolphin and reef sound detectors (Google multispecies whale, SurfPerch, Perch 2.0 transfer, OrcaHello-style detectors) are a distinct hydrophone workflow from terrestrial bioacoustics.",
+   "examples": [
+    "Google multispecies whale model",
+    "SurfPerch",
+    "Perch 2.0 marine transfer"
+   ]
+  },
+  {
+   "name": "Music tagging, key and genre analysis",
+   "family": "Speech & audio",
+   "why": "Essentia models, MTG-Jamendo taggers and key/tempo estimators serve DJ and library software and sit between audio embeddings and chord recognition.",
+   "examples": [
+    "Essentia models",
+    "MTG-Jamendo taggers",
+    "madmom key/chord",
+    "CLAP zero-shot"
+   ]
+  },
+  {
+   "name": "Voice anti-spoofing for speaker verification",
+   "family": "Speech & audio",
+   "why": "Replay and voice-clone attacks defeat embedding models; open anti-spoofing models (AASIST, wav2vec2-AASIST) should be paired with the verification category.",
+   "examples": [
+    "AASIST",
+    "RawNet2 anti-spoofing",
+    "ASVspoof baselines"
+   ]
+  },
+  {
+   "name": "Lyrics transcription and lyrics-to-audio alignment",
+   "family": "Speech & audio",
+   "why": "Singing breaks normal ASR and aligners; karaoke and lyric tools (Demucs plus Whisper plus alignment) have dedicated models and forced aligners for Japanese/English karaoke.",
+   "examples": [
+    "MMS karaoke aligner (NextFire)",
+    "Whisper on separated vocals",
+    "LyricsAlignment"
+   ]
+  },
+  {
+   "name": "Voice activity detection",
+   "family": "Speech & audio",
+   "why": "VAD (Silero VAD, TEN VAD, WebRTC VAD, pyannote segmentation) is a front end to every ASR and diarization pipeline and has no category here.",
+   "examples": [
+    "Silero VAD",
+    "TEN VAD",
+    "WebRTC VAD",
+    "pyannote segmentation"
+   ]
+  },
+  {
+   "name": "Keyword spotting and wake word",
+   "family": "Speech & audio",
+   "why": "Tiny always-on models for MCU and phone (openWakeWord, microWakeWord, ESP-SR, Porcupine alternatives, Edge Impulse KWS).",
+   "examples": [
+    "openWakeWord",
+    "microWakeWord",
+    "ESP-SR",
+    "Sherpa-onnx KWS"
+   ]
+  },
+  {
+   "name": "Drum transcription and drum stem separation",
+   "family": "Speech & audio",
+   "why": "Dedicated drum tools (ADTOF, LarsNet, DrumSep, E-GMD models) differ from general transcription.",
+   "examples": [
+    "ADTOF",
+    "LarsNet",
+    "DrumSep",
+    "Onsets and Frames drums"
+   ]
+  },
+  {
+   "name": "Lip-sync and phoneme-to-viseme",
+   "family": "Speech & audio",
+   "why": "Animation lip-sync from audio (Rhubarb, Papagayo-NG, audio2face style models).",
+   "examples": [
+    "Rhubarb Lip Sync",
+    "Papagayo-NG"
+   ]
+  },
+  {
+   "name": "Animal ultrasonic vocalisation analysis",
+   "family": "Speech & audio",
+   "why": "Rodent USV tools (DeepSqueak, A-MUD, VocalMat) are neuroscience-specific.",
+   "examples": [
+    "DeepSqueak",
+    "VocalMat"
+   ]
+  },
+  {
+   "name": "Audio annotation and dataset labelling tools",
+   "family": "Speech & audio",
+   "why": "Whombat, Audino, Label Studio audio and Raven are needed to train any custom detector.",
+   "examples": [
+    "Whombat",
+    "Audino",
+    "Label Studio"
+   ]
+  },
+  {
+   "name": "Cinematic dialogue-music-effects separation",
+   "family": "Speech & audio",
+   "why": "Splitting film audio into DnR stems (BandIt) is distinct from music stem separation.",
+   "examples": [
+    "BandIt",
+    "Divide and Remaster models"
+   ]
+  }
+ ]
+}

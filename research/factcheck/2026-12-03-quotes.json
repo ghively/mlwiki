@@ -1,0 +1,29 @@
+{
+ "date": "2026-12-03",
+ "what": "quotes picked by number from Hacker News comments",
+ "picked": 895,
+ "confirmed_by_judge": 667,
+ "spot_check": {
+  "by": "one reviewer agent",
+  "sampled": 20,
+  "fine": 13,
+  "minor": 4,
+  "seriously_wrong": 3,
+  "limit": 1,
+  "result": "failed, not published"
+ },
+ "causes": [
+  "a sentence cut from a later reversal or an earlier reason",
+  "a project mentioned but not the thing judged",
+  "a quote from an account made for the occasion",
+  "footnote markers"
+ ],
+ "next": "if revisited: let the picker read whole comments instead of single sentences, then spot check again",
+ "second_look": {
+  "checked": 667,
+  "remaining": 20,
+  "removed_by_code_or_account_screen": 148,
+  "finding": "the judge's whole-comment scores did not separate the first sample's good quotes from its bad ones, so most good quotes fell too",
+  "result": "quotes stay unpublished"
+ }
+}

@@ -1,0 +1,2455 @@
+{
+ "chunk": "new-classic-cv-planning-signal",
+ "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Camera calibration and fiducial markers (OpenCV calib, Kalibr, AprilTag, ArUco)",
+   "does": "Recover a camera's lens and pose parameters (and its position relative to other cameras, IMUs, LiDARs or robot arms) from images of known patterns, and detect printed square markers to give a camera a known reference in the scene.",
+   "uses": [
+    "Intrinsic and distortion calibration before any measurement or SLAM",
+    "Camera-IMU and multi-camera rig calibration for robots and drones",
+    "Marker-based robot localisation and AR anchoring",
+    "Hand-eye calibration of a camera on a robot arm",
+    "Targetless LiDAR-camera extrinsic calibration"
+   ],
+   "maturity": "mature",
+   "state_of_play": "This whole area is classical geometry and optimisation, not neural networks, and the tools have barely changed shape in a decade. OpenCV (calib3d plus the ArUco/ChArUco module) is the default for single cameras, AprilTag is the default fiducial for robotics, and Kalibr is the usual answer for camera-IMU and multi-camera rigs, although it is still ROS 1 only. Newer toolkits such as mrcal (strong on lens models and uncertainty estimates) and direct_visual_lidar_calibration (no target needed) fill specific gaps. OpenCV maintainers have an open proposal to overhaul the ArUco module for OpenCV 5.0. Recurring problems are bad results from poor capture technique rather than software, ROS 1 end-of-life friction, and ROS 2 ports lagging behind. No neural model is needed or widely used here.",
+   "entries": [
+    {
+     "name": "OpenCV calib3d with ArUco / ChArUco",
+     "org": "OpenCV",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2000",
+     "status": "active",
+     "does": "The standard open-source toolbox for checkerboard and ChArUco camera calibration (pinhole and fisheye) and for detecting ArUco markers and boards. ChArUco combines ArUco markers inside a checkerboard so corners are labelled and usable even when partly hidden.",
+     "good_at": "Calibrating one camera quickly from a printed board; marker detection that runs on almost any CPU, phone or browser; huge amount of tutorials and bindings.",
+     "weak_at": "Calibrating camera rigs with IMUs; giving uncertainty estimates for the result; detection is sensitive to settings and image size.",
+     "people_say": "The issue tracker shows users hitting inconsistent ChArUco calibration and corner-detection results across versions and platforms, and detection varying with image size. Maintainers have an open RFC to overhaul ArUco for OpenCV 5.0.",
+     "links": {
+      "repo": "https://github.com/opencv/opencv",
+      "home": "https://github.com/opencv/opencv_contrib/tree/4.x/modules/aruco"
+     },
+     "community_links": [
+      "https://github.com/opencv/opencv/issues?q=is%3Aissue+aruco"
+     ]
+    },
+    {
+     "name": "Zhang-style checkerboard calibration",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "n/a (published method)",
+     "released": "2000",
+     "status": "maintained",
+     "does": "Estimates a camera's focal length, principal point and lens distortion from several views of a flat checkerboard, then refines everything by minimising reprojection error. It is the method behind most calibrate-camera buttons and OpenCV's calibrateCamera.",
+     "good_at": "Cheap, repeatable single-camera calibration with a printed board.",
+     "weak_at": "Needs varied board poses to be accurate; weak on very wide fisheye lenses unless a fisheye model is used.",
+     "people_say": "No community thread read for this item; it is the baseline that the newer tools above are compared against in their own documentation.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "AprilTag (AprilTag 3 C library)",
+     "org": "APRIL Robotics Lab, University of Michigan / AprilRobotics",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2011",
+     "status": "active",
+     "does": "A visual fiducial system: detects square tags and returns each tag's ID and 3D pose relative to the camera. The C library has no external dependencies and is described as able to run in real time on phone-grade processors.",
+     "good_at": "Robust, fast marker detection for robot localisation, calibration targets and tracking; many tag families including ones for small tags.",
+     "weak_at": "Missed or ghost detections in low light, with rotated or occluded tags; official support is Linux only (Windows works for many users).",
+     "people_say": "Open issues are mostly about missed detections on clearly visible tags, ghost tags, low-light detection, slow frame rates on a Jetson Nano and questions about improving pose accuracy over a generic PnP solve.",
+     "links": {
+      "repo": "https://github.com/AprilRobotics/apriltag",
+      "home": "https://april.eecs.umich.edu/software/apriltag"
+     },
+     "community_links": [
+      "https://github.com/AprilRobotics/apriltag/issues"
+     ]
+    },
+    {
+     "name": "pupil-apriltags",
+     "org": "Pupil Labs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-style (inherits AprilTag; check the repo LICENSE)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Python bindings for the AprilTag 3 library with pre-built wheels, installable with pip. Originated in duckietown's apriltags3-py.",
+     "good_at": "Getting AprilTag detection into a Python script in one pip install.",
+     "weak_at": "Thin wrapper only; no calibration tooling; the Releases page is empty so version tracking is by PyPI.",
+     "people_say": "Python bindings for AprilTag 3 with prebuilt wheels, though reported install and runtime problems are common. Reports include a DLL 'Could not find module' error on Windows with Python 3.8 and later (a fix PR addresses it), a wheel build that stalls on Windows, a segfault on exit on a Raspberry Pi 4 with Python 3.7, and no detections on some tagStandard52h13 and tagCircle21h7 test images.",
+     "links": {
+      "repo": "https://github.com/pupil-labs/apriltags"
+     },
+     "community_links": [
+      "https://github.com/pupil-labs/apriltags/pull/48",
+      "https://github.com/pupil-labs/apriltags/issues/38",
+      "https://github.com/pupil-labs/apriltags/issues/34",
+      "https://github.com/pupil-labs/apriltags/issues/41",
+      "https://github.com/pupil-labs/apriltags/issues/32"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "apriltag_ros (ROS 2 node)",
+     "org": "community (Christian Rauch)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A ROS 2 node that runs AprilTag detection on rectified images and publishes tag poses on /tf and a detections topic. Can run standalone or as a composable node.",
+     "good_at": "Dropping marker detection into a ROS 2 robot stack.",
+     "weak_at": "Needs rectified images and camera_info; ROS 2 only.",
+     "people_say": "A ROS 2 node for AprilTag detection that publishes tag poses on tf. A PR adds tag bundles solved with PnP, configured by tag IDs, sizes and transforms. On AprilTags generally, practitioners note they hold up well at range but degrade under fast motion and motion blur, and need markers large enough in frame.",
+     "links": {
+      "repo": "https://github.com/christianrauch/apriltag_ros"
+     },
+     "community_links": [
+      "https://github.com/christianrauch/apriltag_ros/pull/59",
+      "https://news.ycombinator.com/item?id=28257006"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TagSLAM",
+     "org": "community (Bernd Pfrommer)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Uses AprilTag detections from one or more cameras (plus optional odometry) to estimate camera and tag poses, from a rosbag or live. Includes a node that synchronises detections across cameras.",
+     "good_at": "Marker-based mapping and localisation with multiple cameras.",
+     "weak_at": "The ROS 2 version is marked work in progress with documentation to follow.",
+     "people_say": "One reported problem is a 'bayes tree node not found' error when tuning TagSLAM on a bag file from a Gazebo simulation, with markers placed in the global frame and odometry from the simulator.",
+     "links": {
+      "repo": "https://github.com/berndpfrommer/tagslam"
+     },
+     "community_links": [
+      "https://github.com/berndpfrommer/tagslam/issues/33"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Ubiquity Robotics fiducials",
+     "org": "Ubiquity Robotics",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A ROS package for fiducial-marker SLAM: ceiling or floor markers let a robot find its location, and the system builds a marker map from pairs seen in the same image.",
+     "good_at": "Cheap indoor robot localisation with printed markers and one camera.",
+     "weak_at": "Needs markers deployed in the space; ROS only.",
+     "people_say": "A ROS fiducial-marker SLAM package, since ported to ROS 2 Foxy, that gained parameters to ignore fiducial IDs and override marker sizes. One reported issue is pose jumps of about 180 degrees around the x-axis when a floor marker sits in the image centre. Fisheye support was added because the original algorithm did not undistort fisheye images.",
+     "links": {
+      "repo": "https://github.com/UbiquityRobotics/fiducials"
+     },
+     "community_links": [
+      "https://github.com/UbiquityRobotics/fiducials/issues/223",
+      "https://github.com/UbiquityRobotics/fiducials/pull/248",
+      "https://github.com/UbiquityRobotics/fiducials/pull/113",
+      "https://github.com/UbiquityRobotics/fiducials/pull/232"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "STag",
+     "org": "community (Burak Benligiray)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "stale",
+     "does": "A stable fiducial marker system designed for steady pose estimates. The original repository says it is no longer actively maintained and points to a maintained fork and Python package.",
+     "good_at": "Marker pose stability.",
+     "weak_at": "Original repo is not maintained.",
+     "people_say": "Maintainer states in the README that the repo is no longer actively maintained.",
+     "links": {
+      "repo": "https://github.com/bbenligiray/stag"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kalibr",
+     "org": "ETH Zurich Autonomous Systems Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-style (with advertising and no-endorsement clauses)",
+     "released": "2013",
+     "status": "maintained",
+     "does": "Toolbox for multi-camera intrinsic and extrinsic calibration, camera-IMU spatial and temporal calibration, IMU-IMU calibration and rolling-shutter camera calibration, using an AprilGrid target.",
+     "good_at": "The reference tool for camera-IMU rigs on drones and robots, including time offsets.",
+     "weak_at": "ROS 1 only (Docker images for Ubuntu 16.04 to 20.04); initialisation failures on unusual setups; hard to judge whether a result is good.",
+     "people_say": "Recent issues include crashes during pinhole and EUCM intrinsic initialisation, broken dataset downloads, a Raspberry Pi 5 convergence problem, and people asking how to use results in a ROS 2 state estimator or whether their calibration is fine.",
+     "links": {
+      "repo": "https://github.com/ethz-asl/kalibr"
+     },
+     "community_links": [
+      "https://github.com/ethz-asl/kalibr/issues"
+     ]
+    },
+    {
+     "name": "mrcal",
+     "org": "Caltech JPL (Dima Kogan)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A general toolkit for camera calibration and structure-from-motion style problems, with C and Python libraries and command-line tools such as mrcal-calibrate-cameras. Topics include lens modelling and uncertainty quantification.",
+     "good_at": "Rich lens models and quantifying how trustworthy a calibration is.",
+     "weak_at": "Smaller user base and less tutorial material than OpenCV.",
+     "people_say": "A calibration toolkit valued for high-precision lens models with uncertainty quantification. One user says its splined models fit every lens better than simpler models and that its validation shows this explicitly. Another user has used it for some time and says it inspired their own lens tool. A long-standing request is for a native Windows MSVC build.",
+     "links": {
+      "repo": "https://github.com/dkogan/mrcal"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40585332",
+      "https://news.ycombinator.com/item?id=47238396",
+      "https://github.com/dkogan/mrcal/issues/12"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CamOdoCal",
+     "org": "ETH Zurich (Lionel Heng et al.)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "see LICENSE.txt in repo (not confirmed)",
+     "released": "unknown",
+     "status": "stale",
+     "does": "C++ library for generic camera intrinsic calibration (pinhole, unified Mei model, equidistant fisheye) and extrinsic self-calibration of multi-camera rigs using odometry.",
+     "good_at": "Self-calibrating a car or robot camera rig from driving data without a target.",
+     "weak_at": "Older code base; the page shows no recent activity dates.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/hengli/camodocal"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Basalt (camera-IMU calibration tools)",
+     "org": "TUM / Vladyslav Usenko",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Visual-inertial odometry library that also ships camera, camera-IMU and motion-capture calibration tools, built around a double-sphere camera model and B-spline trajectories.",
+     "good_at": "Calibrating wide-angle cameras together with an IMU and consuming Kalibr datasets.",
+     "weak_at": "GitHub copy is a mirror; issues go to GitLab.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/VladyslavUsenko/basalt"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "direct_visual_lidar_calibration",
+     "org": "community (Kenji Koide)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Targetless LiDAR-camera extrinsic calibration from a single LiDAR scan and image pair using pixel-level direct registration. Works with spinning and non-repetitive LiDARs and pinhole, fisheye or omnidirectional cameras; SuperGlue is optional.",
+     "good_at": "Getting a LiDAR-camera calibration without printing a target, with no initial guess.",
+     "weak_at": "Heavy dependency list (ROS, PCL, GTSAM, Ceres); about 70 open issues.",
+     "people_say": "A targetless LiDAR-camera calibration tool with reported build and setup problems, including CMake and Boost errors during install, a Docker initial-guess error, and a Blickfield lidar where the bag's intensity field was not read. A Velodyne 16-line calibration reportedly did not complete. Requests include a ROS 2 camera-LiDAR fusion node and better fisheye support.",
+     "links": {
+      "repo": "https://github.com/koide3/direct_visual_lidar_calibration"
+     },
+     "community_links": [
+      "https://github.com/koide3/direct_visual_lidar_calibration/issues/14",
+      "https://github.com/koide3/direct_visual_lidar_calibration/issues/83",
+      "https://github.com/koide3/direct_visual_lidar_calibration/issues/85",
+      "https://github.com/koide3/direct_visual_lidar_calibration/issues/13",
+      "https://github.com/koide3/direct_visual_lidar_calibration/issues/48"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "easy_handeye",
+     "org": "IFL-CAMP, TU Munich",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "see LICENSE.md in repo (not confirmed)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "ROS package and GUI to compute eye-in-hand or eye-on-base hand-eye calibration between a camera and a robot, using OpenCV's solvers (Tsai-Lenz, Park, Horaud, Andreff, Daniilidis), and publish the result as a tf transform.",
+     "good_at": "Quickly calibrating a camera on a robot arm with a marker.",
+     "weak_at": "ROS 1 original; a separate easy_handeye2 repo is the ROS 2 development version.",
+     "people_say": "Used for hand-eye calibration of a gripper and a Kinect 2 camera mounted on a UR robot arm.",
+     "links": {
+      "repo": "https://github.com/IFL-CAMP/easy_handeye"
+     },
+     "community_links": [
+      "https://github.com/IFL-CAMP/easy_handeye/issues/32"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/opencv/opencv issues for the ArUco 2.0 / OpenCV 5 overhaul",
+    "github.com/AprilRobotics",
+    "github.com/ethz-asl/kalibr",
+    "r/computervision",
+    "r/robotics",
+    "ROS Discourse"
+   ],
+   "gap": "Kalibr has no ROS 2 port in its repo, and no single open tool covers camera, IMU, LiDAR and radar rigs with easy-to-read quality diagnostics."
+  },
+  {
+   "name": "Shot boundary and scene detection (PySceneDetect, TransNet V2, AutoShot)",
+   "does": "Find the frames where one continuous camera shot ends and the next begins, so a video can be split into clips.",
+   "uses": [
+    "Splitting long videos into clips for editing or archives",
+    "Preparing video datasets for training (cutting into single-shot clips)",
+    "Thumbnails and indexing for media libraries",
+    "Finding motion events in security footage"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Two worlds coexist. PySceneDetect (histogram and content-difference detectors, CPU-only, BSD licence, new release in November 2026) is what most people script against, while TransNet V2 (a small neural net from 2020) is the usual choice when accuracy on dissolves and other gradual transitions matters. Several recent papers that use shot splitting for video training data pick TransNet V2 over PySceneDetect, with authors noting it handles gradual transitions better. AutoShot (2023, found by architecture search, with a new short-video dataset) is newer but is distributed with weights on Baidu Cloud. PySceneDetect users keep asking for a deep-learning detector. The open problems are fades, flashes, fast camera moves and sports footage, where simple detectors need tuning.",
+   "entries": [
+    {
+     "name": "PySceneDetect",
+     "org": "community (Brandon Castellano)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2014",
+     "status": "active",
+     "does": "Command-line tool and Python library that detects scene cuts using content change in HSV colour space (ContentDetector), an adaptive two-pass variant for fast camera movement (AdaptiveDetector) and a fade in/out detector (ThresholdDetector). It can split videos with ffmpeg and export EDL or OTIO.",
+     "good_at": "Fast, dependency-light cut detection on a laptop; easy to tune; good integration with ffmpeg and editing formats.",
+     "weak_at": "Gradual transitions and flashes; needs threshold tuning per source; compared in papers as less accurate than TransNet V2.",
+     "people_say": "Open issues ask for a deep-learning detector, black-frame detection and a CUDA backend, and report timecode drift at NTSC frame rates and inaccurate frame numbers on variable-frame-rate video.",
+     "links": {
+      "repo": "https://github.com/Breakthrough/PySceneDetect"
+     },
+     "community_links": [
+      "https://github.com/Breakthrough/PySceneDetect/issues"
+     ]
+    },
+    {
+     "name": "DVR-Scan",
+     "org": "community (Brandon Castellano)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2016",
+     "status": "active",
+     "does": "Command-line tool, from the same author as PySceneDetect, that finds motion events in security-camera style video and saves each event as its own clip. Windows installer and pip install are available.",
+     "good_at": "Skimming hours of fixed-camera footage for the parts where something moved.",
+     "weak_at": "It detects motion, not shot changes, so it is not a scene splitter.",
+     "people_say": "A command-line motion detector for security footage that wraps OpenCV. One user finds it slow and hard to tune, while another found YOLOv8 more effective but still keeps the motion-detected archives it produces for months. A GPU acceleration flag has been requested.",
+     "links": {
+      "repo": "https://github.com/Breakthrough/DVR-Scan"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=34237485",
+      "https://news.ycombinator.com/item?id=38206787",
+      "https://github.com/Breakthrough/DVR-Scan/issues/12"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TransNet V2",
+     "org": "Tomas Soucek, Jakub Lokoc (Charles University)",
+     "kind": "neural-model",
+     "params": "~10M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020-08",
+     "status": "maintained",
+     "does": "A small 3D-convolutional network that labels which frames are shot transitions, including gradual ones. Weights are released and training code is included.",
+     "good_at": "Dissolves and other gradual transitions; the common choice in video-data curation pipelines.",
+     "weak_at": "Slower than histogram methods; original code uses TensorFlow with a PyTorch variant; repo has Git LFS and Docker problems.",
+     "people_say": "Issues are about Git LFS budget being exceeded, outdated NVIDIA keys in the Docker image, how to run on other image sizes and requests for a PyPI release and an OpenCV inference script. Papers using it report it handles gradual transitions better than PySceneDetect.",
+     "links": {
+      "repo": "https://github.com/soCzech/TransNetV2",
+      "paper": "https://arxiv.org/abs/2008.04838"
+     },
+     "community_links": [
+      "https://github.com/soCzech/TransNetV2/issues"
+     ]
+    },
+    {
+     "name": "transnetv2-pytorch",
+     "org": "community (Allen Day)",
+     "kind": "neural-model",
+     "params": "~10M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Pip-installable PyTorch port of TransNet V2 for inference, with a CLI and Python API. It is stated to give identical results to the TensorFlow original.",
+     "good_at": "Using TransNet V2 without TensorFlow.",
+     "weak_at": "Inference only; the README warns that Apple MPS gives inconsistent results (66 scenes on MPS versus 108 on CPU in its example).",
+     "people_say": "Package description itself warns about MPS inconsistency; no forum thread read.",
+     "links": {
+      "home": "https://pypi.org/project/transnetv2-pytorch/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AutoShot",
+     "org": "Wentao Zhu et al.",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-04",
+     "status": "stale",
+     "does": "Shot boundary detector whose architecture came from neural architecture search over 3D convolutions and Transformers, released with SHOT, a dataset of 853 short videos with shot labels (aimed at short-form video).",
+     "good_at": "Short-form video such as phone or social clips, according to its paper.",
+     "weak_at": "Small repo (20 commits), checkpoint is hosted on Baidu Cloud with a passcode, no formal releases.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/wentaozhu/AutoShot",
+      "paper": "https://arxiv.org/abs/2304.06116"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Shotdetect",
+     "org": "community (Johan Mathe)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Command-line and wxWidgets tool that finds shots and scenes, writes an XML description and can export key frames.",
+     "good_at": "Quick XML shot lists and key frames.",
+     "weak_at": "Little recent visible maintenance; in one older benchmark on a 2014 laptop it was moderate in speed.",
+     "people_say": "An old public benchmark compared it with ffprobe and PySceneDetect on three clips: all did well on a game show, all struggled on sports, and Shotdetect did best on a movie.",
+     "links": {
+      "repo": "https://github.com/johmathe/Shotdetect"
+     },
+     "community_links": [
+      "https://github.com/albanie/shot-detection-benchmarks"
+     ]
+    },
+    {
+     "name": "FFmpeg scene detection filters (scdet and select scene score)",
+     "org": "FFmpeg project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "phone"
+     ],
+     "licence": "LGPL-2.1-or-later (GPL if built with GPL components)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Built-in filters that score frame-to-frame change so cuts can be found in a single ffmpeg command line, without installing anything extra. Detailed options were not read; see the FFmpeg filter documentation.",
+     "good_at": "Very fast detection with no extra dependencies.",
+     "weak_at": "Crude score thresholds that need tuning; no handling of gradual transitions.",
+     "people_say": "In the old benchmark above, ffprobe was by far the fastest of the three tools tried.",
+     "links": {
+      "home": "https://ffmpeg.org/ffmpeg-filters.html#scdet"
+     },
+     "community_links": [
+      "https://github.com/albanie/shot-detection-benchmarks"
+     ]
+    },
+    {
+     "name": "Colour-histogram difference cut detection",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "n/a (published method)",
+     "released": "1990s",
+     "status": "maintained",
+     "does": "Compare colour histograms (often in HSV) of consecutive frames and mark a cut when the difference passes a threshold. PySceneDetect's detectors are tuned versions of this idea.",
+     "good_at": "Hard cuts in clean footage at very low cost.",
+     "weak_at": "Fades, flashes, fast motion and sports with similar-coloured fields.",
+     "people_say": "The old benchmark found every default-settings tool missed many cuts on sports footage, and tuning raised recall but lowered precision.",
+     "links": {},
+     "community_links": [
+      "https://github.com/albanie/shot-detection-benchmarks"
+     ]
+    }
+   ],
+   "watch": [
+    "github.com/Breakthrough/PySceneDetect",
+    "github.com/soCzech/TransNetV2",
+    "arXiv cs.CV shot boundary detection",
+    "r/VideoEditing"
+   ],
+   "gap": "Thin category: only one maintained neural detector (TransNet V2) is easy to install; AutoShot weights are on Baidu Cloud, and PySceneDetect has no learned detector yet. No Reddit or Hacker News threads were read in this pass."
+  },
+  {
+   "name": "Point-cloud processing and registration (Open3D, PCL, CloudCompare, PDAL, KISS-ICP)",
+   "does": "Load, clean, align, map and measure 3D point clouds from LiDAR, depth cameras and photogrammetry.",
+   "uses": [
+    "Aligning two scans (registration) and building maps",
+    "LiDAR odometry on robots and cars",
+    "Survey and drone point-cloud pipelines",
+    "Cleaning, filtering, segmenting and comparing scans",
+    "Reading and writing LAS/LAZ files at scale"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Open3D is the Python-first library most people start with, PCL is the long-standing C++ one, CloudCompare is the GUI for inspecting and comparing clouds, and PDAL is the pipeline tool for large survey data. For registration and odometry the fast, simple classical methods have become the practical default: KISS-ICP (no tuning), small_gicp (fast GICP), and for lidar-inertial work FAST-LIO2 and DLIO. Learned registration such as GeoTransformer exists but needs a GPU and a CUDA stack. PCL's tracker signals a maintainer shortage (a pinned request for volunteers, build breaks with new VTK), while Open3D's open issues are mostly packaging and rendering. Most of this runs well inside 16 GB.",
+   "entries": [
+    {
+     "name": "Open3D",
+     "org": "Intel / Open3D team (isl-org)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "active",
+     "does": "Library for 3D data with C++ and Python APIs: point cloud and mesh processing, ICP and feature-based registration, scene reconstruction, visualisation, and PyTorch and TensorFlow integration. Pre-built pip packages cover Linux, macOS and Windows.",
+     "good_at": "Quick Python scripts for registration, downsampling, normals and viewing.",
+     "weak_at": "Packaging breaks around new Python and CMake versions; some GPU rendering regressions.",
+     "people_say": "The tracker (about 1,300 open issues) shows trouble with development wheels, CMake 4.x, a macOS wheel linking to a Homebrew libusb, and offscreen rendering returning black images on NVIDIA Vulkan.",
+     "links": {
+      "repo": "https://github.com/isl-org/Open3D"
+     },
+     "community_links": [
+      "https://github.com/isl-org/Open3D/issues"
+     ]
+    },
+    {
+     "name": "PCL (Point Cloud Library)",
+     "org": "community (PointCloudLibrary)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2011",
+     "status": "maintained",
+     "does": "The long-standing C++ library for 2D/3D point cloud processing: filters, features, segmentation, registration, surface reconstruction and I/O. Latest tagged release seen is 1.15.1.",
+     "good_at": "Breadth of C++ algorithms and a huge installed base in robotics code.",
+     "weak_at": "Dependency pain (VTK, FLANN, Qhull) on Windows and with new library versions; slower-moving than newer tools.",
+     "people_say": "Recent issues report compile failures with new VTK versions, missing DLLs on Windows, CUDA race conditions on newer NVIDIA GPUs, and there is a pinned request for maintainers and volunteers.",
+     "links": {
+      "repo": "https://github.com/PointCloudLibrary/pcl"
+     },
+     "community_links": [
+      "https://github.com/PointCloudLibrary/pcl/issues"
+     ]
+    },
+    {
+     "name": "CloudCompare",
+     "org": "community (Daniel Girardeau-Montaut and contributors)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "GPL (v3)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Free desktop application for viewing, editing, segmenting, comparing and aligning point clouds and meshes, with a plugin system. Runs on Windows, Linux (also on Flathub) and macOS.",
+     "good_at": "Inspecting and comparing large scans by hand; cloud-to-cloud and cloud-to-mesh distances; ICP alignment through the GUI.",
+     "weak_at": "No undo/redo; macOS plugin and signing problems; some crashes in segmentation and noise removal on large clouds.",
+     "people_say": "Open issues mention macOS plugin crashes, no SpaceMouse support, freezes in statistical outlier removal, and requests for undo, redo and level-of-detail rendering.",
+     "links": {
+      "repo": "https://github.com/CloudCompare/CloudCompare"
+     },
+     "community_links": [
+      "https://github.com/CloudCompare/CloudCompare/issues"
+     ]
+    },
+    {
+     "name": "PDAL",
+     "org": "community (PDAL project)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-style (see LICENSE.txt)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Described as GDAL for point cloud data: a library and command-line pipeline tool for reading, filtering, reprojecting and writing LAS/LAZ and many other point-cloud formats.",
+     "good_at": "Batch processing of large survey, drone and airborne LiDAR data.",
+     "weak_at": "Not a viewer or a registration research tool.",
+     "people_say": "A pipeline tool for point clouds that Python-based geospatial and ML users pair with GDAL, for example for tree segmentation with its litree filter. A PR adds GDAL virtual file system input and output so remote files in cloud storage can be read, at the cost of extra seeks.",
+     "links": {
+      "repo": "https://github.com/PDAL/PDAL"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47446115",
+      "https://news.ycombinator.com/item?id=47413016",
+      "https://github.com/PDAL/PDAL/pull/4647"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "laspy",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-style (see LICENSE.txt)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Python library for reading, modifying and creating LAS 1.0-1.4 and LAZ files, with chunked streaming, COPC support (local or over HTTPS) and CRS handling.",
+     "good_at": "Pure-Python access to LiDAR file formats.",
+     "weak_at": "I/O only, not processing.",
+     "people_say": "A contributor added full-waveform read and write support, lazy or eager, with external WDP files. This lets a large LAS file be tiled without fully copying the accompanying waveform file.",
+     "links": {
+      "repo": "https://github.com/laspy/laspy"
+     },
+     "community_links": [
+      "https://github.com/laspy/laspy/pull/360"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MeshLab",
+     "org": "ISTI-CNR Visual Computing Lab",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Open-source system for processing and editing 3D triangle meshes and point clouds, built on the VCGlib library, with binaries for Windows, macOS and Linux.",
+     "good_at": "Mesh cleaning, simplification, normal estimation and surface reconstruction from clouds.",
+     "weak_at": "Mesh-centric rather than large-scan survey workflows.",
+     "people_say": "Praised for reducing dense meshes from millions of triangles to a few thousand with good results, and recommended alongside COLMAP and CloudCompare in photogrammetry pipelines. Also cited as a free viewer for checking point clouds. A GitHub issue reports that the 2016 release crashed on launch on dual Intel and Nvidia GPU laptops.",
+     "links": {
+      "repo": "https://github.com/cnr-isti-vclab/meshlab"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49266537",
+      "https://news.ycombinator.com/item?id=48473615",
+      "https://news.ycombinator.com/item?id=49951623",
+      "https://github.com/cnr-isti-vclab/meshlab/issues/29"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "KISS-ICP",
+     "org": "University of Bonn (PRBonn)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "A LiDAR odometry pipeline built on point-to-point ICP with adaptive thresholds. The project says it works on most cases without tuning any parameter and ships with ROS 2 support.",
+     "good_at": "Getting a working LiDAR trajectory and map with no per-sensor tuning.",
+     "weak_at": "Sparse LiDARs need smarter downsampling (open feature request); LiDAR only, no IMU fusion.",
+     "people_say": "Recent issues include a pip install failing in the CMake stage, a missing sensor-to-base-frame transform in the ROS 2 local map, and a request to add sparse-LiDAR downsampling.",
+     "links": {
+      "repo": "https://github.com/PRBonn/kiss-icp"
+     },
+     "community_links": [
+      "https://github.com/PRBonn/kiss-icp/issues"
+     ]
+    },
+    {
+     "name": "small_gicp",
+     "org": "community (Kenji Koide)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "Header-only C++ library (with Python bindings) for ICP, point-to-plane ICP, GICP and VGICP, plus parallel downsampling, KD-tree and normal estimation using OpenMP or TBB. Its README claims it is faster than PCL's GICP and the author's earlier fast_gicp.",
+     "good_at": "Fast multi-threaded registration on CPU, optional drop-in PCL interface.",
+     "weak_at": "No GPU implementation; needs C++17 and Eigen.",
+     "people_say": "The maintainer is a researcher rather than a full-time open-source developer, and asks users to post how they use the library, since that helps justify continued work on it.",
+     "links": {
+      "repo": "https://github.com/koide3/small_gicp"
+     },
+     "community_links": [
+      "https://github.com/koide3/small_gicp/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "libpointmatcher",
+     "org": "Norlab, Universite Laval",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A modular C++ ICP library with Python bindings, where each stage (matching, outlier rejection, error minimiser, filters) is configurable by YAML.",
+     "good_at": "Configurable ICP for mobile robot mapping research.",
+     "weak_at": "Windows support is partial; many open issues (92).",
+     "people_say": "Praised as a strong option for point-cloud alignment. Its pipeline stages are configured by YAML, and Python bindings were added through a contributed PR. Recent work includes outlier filter documentation, a 4-DOF point-to-Gaussian minimisation option and a modernised CMake build.",
+     "links": {
+      "repo": "https://github.com/norlab-ulaval/libpointmatcher"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=23128772",
+      "https://github.com/norlab-ulaval/libpointmatcher/pull/397",
+      "https://github.com/norlab-ulaval/libpointmatcher/pull/360",
+      "https://github.com/norlab-ulaval/libpointmatcher/pull/392"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TEASER++",
+     "org": "MIT SPARK Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Fast, certifiably robust registration: finds the rigid transform between two point clouds even when most of the given correspondences are wrong. C++ with Python and MATLAB bindings.",
+     "good_at": "Global alignment from noisy feature matches with no initial guess.",
+     "weak_at": "Needs feature correspondences from elsewhere (FPFH or learned features).",
+     "people_say": "Users report the registration example running very slowly on clouds of around 10k points, and some get unexpected FPFH example output. The README build steps have been hard to follow for the CMake build folder, and a pull request added pip installation for Python users.",
+     "links": {
+      "repo": "https://github.com/MIT-SPARK/TEASER-plusplus"
+     },
+     "community_links": [
+      "https://github.com/MIT-SPARK/TEASER-plusplus/issues/150",
+      "https://github.com/MIT-SPARK/TEASER-plusplus/issues/2",
+      "https://github.com/MIT-SPARK/TEASER-plusplus/pull/196"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "KISS-Matcher",
+     "org": "MIT SPARK Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "Fast, scalable global point cloud registration in C++ and Python, with ROS 2 SLAM examples. A Python package was announced on PyPI in May 2026.",
+     "good_at": "Global registration for loop closure and map merging.",
+     "weak_at": "Young project.",
+     "people_say": "Running many registrations in a loop has produced a double free crash after a few hundred alignments, which a later pull request addressed by pre-reserving a hash map to avoid rehashing during parallel work. Installing the Python bindings has hit a missing shared library ImportError, and a ROS 2 RViz visualisation was added.",
+     "links": {
+      "repo": "https://github.com/MIT-SPARK/KISS-Matcher"
+     },
+     "community_links": [
+      "https://github.com/MIT-SPARK/KISS-Matcher/issues/30",
+      "https://github.com/MIT-SPARK/KISS-Matcher/pull/33",
+      "https://github.com/MIT-SPARK/KISS-Matcher/issues/37"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FAST-LIO / FAST-LIO2",
+     "org": "HKU MARS Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2021-07",
+     "status": "maintained",
+     "does": "Tightly coupled LiDAR-inertial odometry using an iterated extended Kalman filter. FAST-LIO2 adds an incremental ikd-tree map and works with spinning (Velodyne, Ouster) and solid-state (Livox) LiDARs.",
+     "good_at": "Robust fast-motion LiDAR-IMU odometry on modest CPUs.",
+     "weak_at": "ROS 1 (catkin) code base; GPL licence limits commercial reuse.",
+     "people_say": "Users find it built mainly around Livox LiDARs, so using Velodyne, Hesai or Mid-70 sensors has needed manual code edits, and a ROS 2 port was requested. Reported problems include odometry drift and a PCL voxel-grid overflow with a Mid-70.",
+     "links": {
+      "repo": "https://github.com/hku-mars/FAST_LIO"
+     },
+     "community_links": [
+      "https://github.com/hku-mars/FAST_LIO/issues/410",
+      "https://github.com/hku-mars/FAST_LIO/issues/101",
+      "https://github.com/hku-mars/FAST_LIO/issues/52",
+      "https://github.com/hku-mars/FAST_LIO/issues/234"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DLIO (Direct LiDAR-Inertial Odometry)",
+     "org": "UCLA VECTR Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "LiDAR-inertial odometry using a coarse-to-fine approach with continuous-time motion correction; can save the map as a .pcd file. Tested on ROS Noetic, with ROS 2 on a feature branch.",
+     "good_at": "Lightweight, fast LIO with simple setup.",
+     "weak_at": "About 48 open issues; ROS 2 and Livox support live on separate branches.",
+     "people_say": "A user reports that with a Livox LiDAR and a 200 Hz IMU the odometry pose stayed at the origin and never changed, even though the LiDAR and IMU topics looked correct.",
+     "links": {
+      "repo": "https://github.com/vectr-ucla/direct_lidar_inertial_odometry"
+     },
+     "community_links": [
+      "https://github.com/vectr-ucla/direct_lidar_inertial_odometry/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GeoTransformer",
+     "org": "Zheng Qin et al.",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "A PyTorch model (CVPR 2022 oral) that matches superpoints using pairwise distances and triplet angles for learned point cloud registration. Pretrained weights for 3DMatch, KITTI and ModelNet40.",
+     "good_at": "Learned registration with low overlap between scans, per the paper.",
+     "weak_at": "Old CUDA/PyTorch stack (PyTorch 1.7, CUDA 11) is awkward to install; many open issues (50).",
+     "people_say": "Repo page shows about 1,000 stars and 50 open issues; no forum thread read.",
+     "links": {
+      "repo": "https://github.com/qinzheng93/GeoTransformer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ICP with FPFH / RANSAC (classical registration)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "n/a (published methods, implemented in Open3D, PCL and others)",
+     "released": "1992",
+     "status": "maintained",
+     "does": "Iterative Closest Point refines an alignment from a rough start; FPFH features with RANSAC give a rough global alignment first. Still the baseline most pipelines use.",
+     "good_at": "Fine alignment of overlapping scans.",
+     "weak_at": "ICP needs a good starting pose and fails with little overlap; FPFH+RANSAC is slow on big clouds.",
+     "people_say": "No community thread read for this item.",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/PRBonn (KISS-ICP)",
+    "github.com/koide3",
+    "github.com/MIT-SPARK",
+    "github.com/isl-org/Open3D",
+    "r/robotics",
+    "r/computervision",
+    "ROS Discourse"
+   ],
+   "gap": "Learned registration models are not widely packaged for easy install; most useful learned tools need GPU and old dependency stacks. GPU-accelerated open classical registration beyond Open3D CUDA is thin."
+  },
+  {
+   "name": "Classic DSP filtering and spectral analysis (SciPy signal, wavelets, filter design)",
+   "does": "Design and apply digital filters, compute spectra, spectrograms and wavelet transforms of one-dimensional signals such as sensor, vibration, audio and biomedical data.",
+   "uses": [
+    "Removing noise or drift from sensor data",
+    "Spectral analysis of vibration, EEG, radio and audio",
+    "Time-frequency analysis with wavelets",
+    "Embedded filtering and FFTs on microcontrollers",
+    "Software-defined radio signal chains"
+   ],
+   "maturity": "mature",
+   "state_of_play": "SciPy's scipy.signal is the default toolbox in Python (filter design, filtering, Welch spectra, spectrograms, short-time FFT, peak finding). In SciPy 1.15 its old wavelet functions were removed and users are told to use PyWavelets instead. FFTW is still the reference FFT library, with pyFFTW wrapping it. For embedded work CMSIS-DSP covers Arm Cortex-M and Cortex-A, for radio there is liquid-dsp and GNU Radio, and Julia users have DSP.jl. Specialised tools like ssqueezepy (synchrosqueezed transforms, optional GPU) and PyEMD (empirical mode decomposition) cover niches. Nothing neural is required; the open issues are mostly edge cases and numerics.",
+   "entries": [
+    {
+     "name": "SciPy signal (scipy.signal)",
+     "org": "SciPy community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2001",
+     "status": "active",
+     "does": "Convolution, FIR and IIR filter design (Butterworth, Chebyshev, elliptic, Bessel), filtering (lfilter, sosfilt, filtfilt), Savitzky-Golay, resampling, spectral estimates (Welch, periodogram, spectrogram, ShortTimeFFT), chirp z-transform, Hilbert transform and peak finding.",
+     "good_at": "Nearly everything classical in 1D filtering and spectra.",
+     "weak_at": "No wavelet functions since SciPy 1.15 (use PyWavelets); some edge-case bugs.",
+     "people_say": "The signal issue label (about 700 issues) shows edge cases in filtfilt with gust, decimate, tf2sos and ShortTimeFFT padding, plus doc gaps for Savitzky-Golay window choice.",
+     "links": {
+      "repo": "https://github.com/scipy/scipy",
+      "home": "https://docs.scipy.org/doc/scipy/reference/signal.html"
+     },
+     "community_links": [
+      "https://github.com/scipy/scipy/issues?q=is%3Aissue+label%3Ascipy.signal",
+      "https://docs.scipy.org/doc/scipy/release/1.15.0-notes.html"
+     ]
+    },
+    {
+     "name": "PyWavelets",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Wavelet transforms in Python: 1D, 2D and nD discrete wavelet transforms, stationary and packet transforms, a 1D continuous wavelet transform and over 100 built-in wavelet filters.",
+     "good_at": "Denoising, multi-resolution analysis and compression with a wide wavelet choice.",
+     "weak_at": "Continuous wavelet users often ask how to interpret scales and power.",
+     "people_say": "Open issues (about 76) include precision of stored symlet and biorthogonal coefficients, a threshold_firm NaN bug, many CWT interpretation questions and a request for a Rust/SIMD backend.",
+     "links": {
+      "repo": "https://github.com/PyWavelets/pywt"
+     },
+     "community_links": [
+      "https://github.com/PyWavelets/pywt/issues"
+     ]
+    },
+    {
+     "name": "ssqueezepy",
+     "org": "community (OverLordGoldDragon)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Continuous wavelet transform, STFT and their synchrosqueezed versions (forward and inverse), generalised Morse wavelets and ridge extraction, with optional GPU via CuPy or PyTorch.",
+     "good_at": "Sharper time-frequency pictures than plain spectrograms.",
+     "weak_at": "Informal support; the author says they may or may not respond to questions.",
+     "people_say": "About 800 stars; no forum thread read.",
+     "links": {
+      "repo": "https://github.com/OverLordGoldDragon/ssqueezepy"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PyEMD",
+     "org": "community (Dawid Laszuk)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (see LICENSE.md)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Empirical mode decomposition and variants (EEMD, CEEMDAN) that split a signal into intrinsic oscillation modes. Experimental JIT and 2D (image) modes are marked questionable in the README.",
+     "good_at": "Adaptive decomposition of non-stationary signals without choosing a basis.",
+     "weak_at": "2D decomposition output is not guaranteed to be meaningful, per the author.",
+     "people_say": "Recent releases (v1.8, v1.9 in 2025-11) improved speed and moved the build to uv and nox.",
+     "links": {
+      "repo": "https://github.com/laszukdawid/PyEMD"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FilterPy",
+     "org": "community (Roger Labbe)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2015",
+     "status": "stale",
+     "does": "Python library for Kalman filters (including extended and unscented), particle filters, g-h filters, H-infinity and smoothers; companion code to the book Kalman and Bayesian Filters in Python.",
+     "good_at": "Learning and prototyping recursive estimation.",
+     "weak_at": "Single-maintainer project with signs of age (README discusses Python 2.7).",
+     "people_say": "About 3.9k stars and 38 open issues; README itself says the author is the only developer.",
+     "links": {
+      "repo": "https://github.com/rlabbe/filterpy"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FFTW",
+     "org": "MIT (Frigo and Johnson)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "phone"
+     ],
+     "licence": "GPL-2.0 (commercial licence available from MIT)",
+     "released": "1997",
+     "status": "maintained",
+     "does": "The reference C library for fast Fourier transforms of any size, which many numeric stacks call. The GitHub repository is the code generator and warns users to download release tarballs from fftw.org instead.",
+     "good_at": "Fast, tuned FFTs on CPU.",
+     "weak_at": "GPL licence is a problem for closed products.",
+     "people_say": "FFTW is treated as the reference C FFT, though one person argues FFTS can beat it on many sizes without runtime planning calibration. Audio plugin developers have asked for a thread-safe planner, since plugins loaded into a host need one.",
+     "links": {
+      "repo": "https://github.com/FFTW/fftw3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9985251",
+      "https://github.com/FFTW/fftw3/issues/16"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "pyFFTW",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause (wraps GPL FFTW)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Python wrapper around FFTW 3 that implements the NumPy and SciPy fft interfaces, with multithreading. Wheels cover CPython 3.12 to 3.15 on Windows, macOS and Linux.",
+     "good_at": "Faster repeated FFTs than NumPy for big arrays.",
+     "weak_at": "Inherits FFTW's GPL terms when linked.",
+     "people_say": "Users say it is much faster than NumPy's single-threaded FFTPACK port, with multithreading. Maintainers have said they have little time for upkeep, and Windows and newer Python wheels and build-system fixes have been recurring work.",
+     "links": {
+      "repo": "https://github.com/pyFFTW/pyFFTW"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37762899",
+      "https://news.ycombinator.com/item?id=39788054",
+      "https://github.com/pyFFTW/pyFFTW/pull/323"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CMSIS-DSP",
+     "org": "Arm",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.001,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Optimised DSP kernels for Arm Cortex-M (Helium) and Cortex-A (Neon): filters, FFT, MFCC, DCT, statistics and some classical ML, in float and fixed-point formats, plus a NumPy-compatible Python wrapper (cmsisdsp).",
+     "good_at": "Filters and FFTs on microcontrollers with tiny memory.",
+     "weak_at": "Neon support is manual; the C++ DSP++ API is not supported with Neon yet.",
+     "people_say": "Embedded developers use its fixed-point Q31 functions on Cortex-M for real-time DSP and report them faster than float, and a Rust wrapper of it is said to work well. Complaints include the cmsisdsp Python wrapper failing to build from pip on newer Python and GCC volatile handling slowing the FFT.",
+     "links": {
+      "repo": "https://github.com/ARM-software/CMSIS-DSP"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=28901156",
+      "https://news.ycombinator.com/item?id=45786530",
+      "https://github.com/ARM-software/CMSIS-DSP/issues/308",
+      "https://news.ycombinator.com/item?id=41762613"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "liquid-dsp",
+     "org": "community (Joseph Gaeddert)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "C library of DSP building blocks for software-defined radio on embedded hardware: filters, oscillators, modems, synchronisers, FFTs, forward error correction and framing. Depends only on the C standard and math libraries.",
+     "good_at": "Radio signal chains with a small footprint.",
+     "weak_at": "Optional FFTW use brings GPL terms.",
+     "people_say": "Some people build software-defined radio prototypes in plain C with it instead of GNU Radio, because it compiles and runs without version churn. Others praise its modular, lightweight code and want to port it to STM32 microcontrollers.",
+     "links": {
+      "repo": "https://github.com/jgaeddert/liquid-dsp"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=29946841",
+      "https://github.com/jgaeddert/liquid-dsp/issues/277",
+      "https://news.ycombinator.com/item?id=17086580"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GNU Radio",
+     "org": "GNU Radio project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Free signal-processing runtime and graphical block editor, mostly used with software-defined radio hardware. GNU Radio 4.0 is under development in a separate repository.",
+     "good_at": "Building radio and signal flowgraphs without writing everything from scratch.",
+     "weak_at": "A big dependency stack; 4.0 is not yet the main line.",
+     "people_say": "Hobbyists use it for software-defined radio flowgraphs and for things like TCP/IP over ultrasound, and it is the usual first step for DIY radio work. Installing it from distro packages has been difficult for some, so PyBombs was used instead.",
+     "links": {
+      "repo": "https://github.com/gnuradio/gnuradio"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9445727",
+      "https://news.ycombinator.com/item?id=9593850",
+      "https://news.ycombinator.com/item?id=9562315"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DSP.jl",
+     "org": "JuliaDSP",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Julia package for periodograms, filter design and filtering, convolution, linear predictive coding and window functions.",
+     "good_at": "Fast DSP in Julia.",
+     "weak_at": "Smaller ecosystem than Python.",
+     "people_say": "Contributors describe its overlap-save convolution as substantially faster than ImageFiltering.jl for large inputs, and its pure Julia Remez filter design as faster than C on a few long filters. Frequency estimators and a multitaper spectrogram have been added.",
+     "links": {
+      "repo": "https://github.com/JuliaDSP/DSP.jl"
+     },
+     "community_links": [
+      "https://github.com/JuliaDSP/DSP.jl/pull/286",
+      "https://github.com/JuliaDSP/DSP.jl/pull/210"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "KFR",
+     "org": "community (KFR / Dan Cazarin)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple"
+     ],
+     "licence": "GPL-2.0-or-later or commercial (dual)",
+     "released": "unknown",
+     "status": "active",
+     "does": "SIMD-optimised C++ DSP library: FFT of any size, DCT, convolution, resampling, IIR/FIR/biquad filter design and audio file I/O on x86, Arm and RISC-V, including WebAssembly. Current line is KFR 7 (C++20).",
+     "good_at": "Fast C++ filters and FFTs across many platforms.",
+     "weak_at": "GPL or paid licence for closed products.",
+     "people_say": "A pull request fixed DFT compilation with GCC 6 and 7, which suggests compiler portability has been a practical problem for this library.",
+     "links": {
+      "repo": "https://github.com/kfrlib/kfr"
+     },
+     "community_links": [
+      "https://github.com/kfrlib/kfr/pull/46"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "scipy release notes",
+    "github.com/PyWavelets/pywt",
+    "ARM-software/CMSIS-DSP",
+    "r/DSP",
+    "r/embedded",
+    "r/RTLSDR"
+   ],
+   "gap": "Audio-specific analysis (librosa, Essentia and similar) is intentionally not covered here and belongs in an audio category. No Reddit threads were read in this pass."
+  },
+  {
+   "name": "Imperfect-information game solvers (CFR, postflop-solver, OpenSpiel CFR)",
+   "does": "Compute near-optimal strategies for games with hidden information (poker, Liar's Dice, Dou Dizhu) using counterfactual regret minimisation and related equilibrium methods.",
+   "uses": [
+    "Poker study and strategy review (postflop solvers)",
+    "Research on equilibrium finding and exploitability",
+    "Card-game bots and agents",
+    "Teaching game theory"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The open-source postflop poker solvers (WASM Postflop, Desktop Postflop and the Rust postflop-solver behind them, plus TexasSolver) are usable on a normal PC, but the main open Rust solver's author suspended development in October 2023 to start a commercial solver. Paid local Windows apps such as PioSOLVER and GTO+ remain what many serious players use. For research, OpenSpiel (CFR on Kuhn and Leduc poker, Goofspiel and more) and RLCard are the standard environments, and ReBeL's code covers only Liar's Dice. Neural agents like DouZero show learning-based play in Dou Dizhu on modest hardware. Superhuman-scale poker training (Pluribus-style) is still outside a 16 GB setup.",
+   "entries": [
+    {
+     "name": "OpenSpiel",
+     "org": "Google DeepMind",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "A collection of game environments and algorithms for reinforcement learning and search, covering perfect and imperfect information games, with C++ core and Python bindings. Tutorials implement CFR and REINFORCE on Kuhn poker, Leduc poker and Goofspiel.",
+     "good_at": "Reference CFR and many other algorithms across dozens of games; research reproducibility.",
+     "weak_at": "Not a tool for solving full poker; recent issues report memory-safety bugs in parsers and missing Windows wheels for some games.",
+     "people_say": "The open issues (46) include heap and stack overflow reports in parsers, universal poker rule bugs, and missing Hanabi and universal poker in Windows wheels.",
+     "links": {
+      "repo": "https://github.com/google-deepmind/open_spiel"
+     },
+     "community_links": [
+      "https://github.com/google-deepmind/open_spiel/issues"
+     ]
+    },
+    {
+     "name": "postflop-solver",
+     "org": "community (b-inary)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2022",
+     "status": "stale",
+     "does": "Rust library for solving Texas hold'em postflop spots using Discounted CFR, with multithreading and optional 16-bit compression. Development was suspended in October 2023 by its author.",
+     "good_at": "Fast open-source postflop solving; the engine behind the browser and desktop apps.",
+     "weak_at": "No longer developed; no preflop solving; memory grows quickly with large trees.",
+     "people_say": "The most-discussed issue is the announcement that development is suspended. Others ask for a GPU version, releasing RAM after solving and a Pot-Limit Omaha extension, and a community trainer was built on top of it.",
+     "links": {
+      "repo": "https://github.com/b-inary/postflop-solver"
+     },
+     "community_links": [
+      "https://github.com/b-inary/postflop-solver/issues"
+     ]
+    },
+    {
+     "name": "WASM Postflop",
+     "org": "community (b-inary)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2022",
+     "status": "stale",
+     "does": "Free browser-based GTO solver for Texas hold'em using WebAssembly, multithreading and Discounted CFR. The author benchmarked it at about 1.25 GB for a 32-bit float tree and 660 MB for 16-bit mode.",
+     "good_at": "Free, zero-install postflop solving.",
+     "weak_at": "Development suspended; limited by browser memory; no server mode or export.",
+     "people_say": "Open issues ask for import, export of results, running the engine on a server and a donation link; one reports a source build error.",
+     "links": {
+      "repo": "https://github.com/b-inary/wasm-postflop"
+     },
+     "community_links": [
+      "https://github.com/b-inary/wasm-postflop/issues"
+     ]
+    },
+    {
+     "name": "Desktop Postflop",
+     "org": "community (b-inary)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2022",
+     "status": "stale",
+     "does": "Desktop version of the same open postflop solver, without the browser memory limits. Development suspended.",
+     "good_at": "Larger solves than the browser version on a PC with enough RAM.",
+     "weak_at": "No longer developed.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/b-inary/desktop-postflop"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TexasSolver",
+     "org": "community (bupticybee)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 (commercial licence needed to embed the solver code or run it as a service)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Open-source Texas hold'em and short-deck GTO solver with a GUI, a console version and JSON strategy dumps. The author says results are aligned with PioSOLVER and points to a faster TexasSolverGPU variant.",
+     "good_at": "Free desktop postflop solving on Windows, macOS and Linux.",
+     "weak_at": "Uses more memory than PioSOLVER in the author's own benchmark (about 1.6 GB versus 0.5 GB on a flop test); intermittent crashes on some boards; slow multithreading on Linux reported.",
+     "people_say": "Open issues (87) include intermittent crashes on 4-card boards, impossible combos in dumped results, Windows DLL and multi-size bug reports, and requests for preflop solving like HRC.",
+     "links": {
+      "repo": "https://github.com/bupticybee/TexasSolver"
+     },
+     "community_links": [
+      "https://github.com/bupticybee/TexasSolver/issues"
+     ]
+    },
+    {
+     "name": "noambrown/poker_solver",
+     "org": "Noam Brown",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A river-subgame solver for no-limit hold'em with CFR, CFR+, external-sampling MCCFR, fictitious play and DCFR, with a Python reference implementation and an optimised C++ solver, validated on Kuhn and Leduc poker.",
+     "good_at": "Clear reference code for comparing CFR variants.",
+     "weak_at": "River only; very new (2 commits when read).",
+     "people_say": "About 170 stars; no forum thread read.",
+     "links": {
+      "repo": "https://github.com/noambrown/poker_solver"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "robopoker",
+     "org": "community (krukah)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "A poker AI written in Rust that aims for functional parity with Pluribus. Its README reports a measured losing result against Slumbot over 86K hands, so it is not superhuman.",
+     "good_at": "An open codebase for full-game poker AI research.",
+     "weak_at": "Not yet strong; training a full blueprint may need far more than 16 GB.",
+     "people_say": "Author is open that the live result against Slumbot is a loss and some litmus checks fail.",
+     "links": {
+      "repo": "https://github.com/krukah/robopoker"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ReBeL (Liar's Dice)",
+     "org": "Meta AI Research",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "stale",
+     "does": "Self-play reinforcement learning plus search for imperfect-information games; the public repo covers Liar's Dice only. It was archived in November 2024.",
+     "good_at": "Reference code for combining learning with CFR search.",
+     "weak_at": "Only Liar's Dice; training is CPU heavy (an example uses 60 CPU threads) and CFR-based training is slow.",
+     "people_say": "Repo is archived and read-only.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/rebel"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RLCard",
+     "org": "DATA Lab (datamllab)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Toolkit for reinforcement learning in card games (Dou Dizhu, Mahjong, Texas hold'em, Leduc and others) with ready-made agents such as DQN, NFSP, DeepCFR and DouZero-style DMC.",
+     "good_at": "Quickly trying RL agents on card games.",
+     "weak_at": "Docs are partly outdated; many open how-do-I issues.",
+     "people_say": "Open issues (about 70) include outdated hosted docs, how to save or access agents such as DeepCFR, training no-limit hold'em agents and Dou Dizhu convergence time on CPU.",
+     "links": {
+      "repo": "https://github.com/datamllab/rlcard"
+     },
+     "community_links": [
+      "https://github.com/datamllab/rlcard/issues"
+     ]
+    },
+    {
+     "name": "DouZero",
+     "org": "Kuaishou (kwai)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "stale",
+     "does": "Self-play deep reinforcement learning agent for the card game Dou Dizhu, released with pretrained baseline models and a pip package. Evaluation runs on CPU; training was designed for GPUs.",
+     "good_at": "A playable Dou Dizhu AI that runs on a normal PC.",
+     "weak_at": "Training needs multiple GPUs or long runs; CPU-only training and Windows GPU actors are problematic.",
+     "people_say": "Open issues (33) ask about zero frames per second in training, slow multi-GPU training, GPU memory filling up, running on Colab and requests for pretrained models.",
+     "links": {
+      "repo": "https://github.com/kwai/DouZero"
+     },
+     "community_links": [
+      "https://github.com/kwai/DouZero/issues"
+     ]
+    },
+    {
+     "name": "Gambit",
+     "org": "Gambit project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Package for non-cooperative game theory: build games in extensive or strategic form, compute Nash equilibria and quantal response equilibria. Python package pygambit on PyPI.",
+     "good_at": "Exact equilibria for small to medium game trees.",
+     "weak_at": "Does not scale to full poker.",
+     "people_say": "A pull request fixes the catalog update script, which imported whichever pygambit was installed on the path rather than a fresh build of the package.",
+     "links": {
+      "repo": "https://github.com/gambitproject/gambit"
+     },
+     "community_links": [
+      "https://github.com/gambitproject/gambit/pull/974"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PokerKit",
+     "org": "University of Toronto CPRG (uoftcprg)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "Python library that simulates many poker variants and evaluates hands, used as the game-engine layer for bots and analysis.",
+     "good_at": "Correct rule handling across poker variants.",
+     "weak_at": "Not a solver.",
+     "people_say": "Poker bot builders use it as the game engine for simulations, and one project credits it for that role. A reported bug in heads-up no-limit simulations has the big blind acting before the small blind.",
+     "links": {
+      "repo": "https://github.com/uoftcprg/pokerkit"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45731532",
+      "https://github.com/uoftcprg/pokerkit/issues/24"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PioSOLVER",
+     "org": "Piosolutions",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "paid, closed-source local app (price not confirmed on the page read)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Commercial Hold'em GTO solver; version 3.12 added 6-Plus Hold'em and smaller save files. The download-and-run model is implied but not stated on the page read.",
+     "good_at": "Fast, widely used for professional study.",
+     "weak_at": "Paid; not open source.",
+     "people_say": "Players describe it as the first public poker solver and value its node-locking feature for building exploitative strategies against a modelled opponent. Study advice often lists it alongside GTO+ and GTOWizard as the solver to get for serious work.",
+     "links": {
+      "home": "https://piosolver.com/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41002139",
+      "https://news.ycombinator.com/item?id=39463163",
+      "https://news.ycombinator.com/item?id=41009139"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GTO+",
+     "org": "GTO+",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "paid, closed-source local app (price not confirmed on the page read)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Self-contained Hold'em game-theory analysis software for postflop heads-up spots, with small save files.",
+     "good_at": "Lightweight standalone analysis.",
+     "weak_at": "Paid; heads-up focus.",
+     "people_say": "Poker study advice recommends it as one of the solvers to get for serious postflop work, alongside PioSOLVER and GTOWizard.",
+     "links": {
+      "home": "https://www.gtoplus.com/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41009139"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Discounted CFR / CFR+ (classical method)",
+     "org": "community (academic)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "n/a (published methods)",
+     "released": "2007",
+     "status": "maintained",
+     "does": "Counterfactual regret minimisation repeatedly plays both sides of a game and averages the strategy, which converges toward a Nash equilibrium in two-player zero-sum games. CFR+ and Discounted CFR speed it up; implemented in OpenSpiel, postflop-solver and poker_solver.",
+     "good_at": "Reliable convergence in two-player zero-sum imperfect-information games.",
+     "weak_at": "Memory explodes with game size; multiplayer guarantees are weak.",
+     "people_say": "ReBeL's README notes CFR-based training is pretty slow.",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/b-inary",
+    "github.com/google-deepmind/open_spiel",
+    "r/poker",
+    "r/GTO",
+    "r/MachineLearning",
+    "arXiv cs.GT"
+   ],
+   "gap": "No actively developed open preflop-plus-postflop solver after postflop-solver's suspension; no open superhuman multiplayer poker model that fits in 16 GB. No Reddit threads were read in this pass."
+  },
+  {
+   "name": "Multi-agent path finding and crowd avoidance (LaCAM, PIBT, RVO2/ORCA)",
+   "does": "Plan collision-free paths for many agents at once, either offline on grids (MAPF) or live as agents steer around each other in a crowd.",
+   "uses": [
+    "Warehouse and fleet robot planning",
+    "Game and film crowd simulation",
+    "Navigation meshes and local avoidance in game engines",
+    "Research benchmarks for multi-robot coordination"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "For grid MAPF, the LaCAM family (LaCAM, LaCAM2, LaCAM3 from Keisuke Okumura, all MIT-licensed C++) and PIBT are the current open state of the art for large instance counts, with the author's lacam3 targeting more than a thousand agents. CBS-family solvers like EECBS and LNS-based MAPF-LNS2 are widely used but carry a USC research licence. A new neural line, MAPF-GPT (2M to 85M parameters, MIT), imitates expert solvers and runs decentralised. For live crowd steering, RVO2/ORCA and Recast/Detour's DetourCrowd are the long-standing tools. Open problems are lifelong (continuous) MAPF, partial observability and real-robot dynamics.",
+   "entries": [
+    {
+     "name": "LaCAM3 (Engineering LaCAM*)",
+     "org": "Keisuke Okumura",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "C++17 implementation of LaCAM*, a search-based MAPF planner aimed at large instances with more than 1,000 agents. A Python interface lives on a separate pybind branch (March 2025).",
+     "good_at": "Fast, scalable grid MAPF, improving solutions as time allows.",
+     "weak_at": "Small repo (12 commits on main), experiments scripted in Julia.",
+     "people_say": "Open issues ask for C++17 support, mention an extension to 3D and request result visualisation.",
+     "links": {
+      "repo": "https://github.com/Kei18/lacam3"
+     },
+     "community_links": [
+      "https://github.com/Kei18/lacam3/issues"
+     ]
+    },
+    {
+     "name": "LaCAM2",
+     "org": "Keisuke Okumura",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "superseded",
+     "does": "C++ LaCAM* planner that optimises makespan or sum-of-loss and reports bounds; the IJCAI-23 version. The README points users to a newer refactored version.",
+     "good_at": "Scalable, eventually optimal grid planning.",
+     "weak_at": "Superseded by lacam3 and lacam0; tests described as not comprehensive.",
+     "people_say": "README recommends the newer lacam0 over this repo.",
+     "links": {
+      "repo": "https://github.com/Kei18/lacam2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LaCAM (original)",
+     "org": "Keisuke Okumura",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "superseded",
+     "does": "Original search-based MAPF algorithm (AAAI-23) in C++17.",
+     "good_at": "Quick MAPF solutions.",
+     "weak_at": "Superseded by LaCAM2, lacam3 and lacam0.",
+     "people_say": "README recommends lacam0.",
+     "links": {
+      "repo": "https://github.com/Kei18/lacam"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PIBT / PIBT2",
+     "org": "Keisuke Okumura",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Priority Inheritance with Backtracking: a one-step-at-a-time MAPF planner, bundled with HCA*, Push and Swap and TP for comparison, covering MAPF and pickup-and-delivery (MAPD). Includes a Python minimal version (pypibt) and an openFrameworks visualiser.",
+     "good_at": "Very fast, scalable planning for lifelong and many-agent problems; basis of other solvers.",
+     "weak_at": "Solution quality is not optimal.",
+     "people_say": "Recent issues ask whether PIBT works in decentralised fleets with limited communication, report a MAPD visualisation showing no agents and ask for a build option on Apple M1.",
+     "links": {
+      "repo": "https://github.com/Kei18/pibt2"
+     },
+     "community_links": [
+      "https://github.com/Kei18/pibt2/issues"
+     ]
+    },
+    {
+     "name": "EECBS",
+     "org": "Jiaoyang Li et al. (USC)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "USC Research License (not an OSI licence)",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Bounded-suboptimal MAPF solver built on CBS with Explicit Estimation Search, bypassing and symmetry reasoning.",
+     "good_at": "Solutions guaranteed within a chosen factor of optimal.",
+     "weak_at": "Research licence; slower than LaCAM on very large instances.",
+     "people_say": "Users running the bundled driver program ask how to get the success rate printed from its runs.",
+     "links": {
+      "repo": "https://github.com/Jiaoyang-Li/EECBS"
+     },
+     "community_links": [
+      "https://github.com/Jiaoyang-Li/EECBS/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MAPF-LNS2",
+     "org": "Jiaoyang Li et al. (USC)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "USC Research License (not an OSI licence)",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Large neighbourhood search that quickly repairs colliding paths; also includes the anytime MAPF-LNS method.",
+     "good_at": "Getting a feasible solution fast and improving it.",
+     "weak_at": "Research licence.",
+     "people_say": "Users reading the code ask what soft obstacles mean in the implementation, and how the reservation table tells vertex conflicts from edge conflicts.",
+     "links": {
+      "repo": "https://github.com/Jiaoyang-Li/MAPF-LNS2"
+     },
+     "community_links": [
+      "https://github.com/Jiaoyang-Li/MAPF-LNS2/issues/1",
+      "https://github.com/Jiaoyang-Li/MAPF-LNS2/issues/4"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MAPF-GPT / MAPF-GPT-DDG",
+     "org": "AIRI Institute / Cognitive AI Systems",
+     "kind": "neural-model",
+     "params": "2M, 6M, 85M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-08",
+     "status": "active",
+     "does": "GPT-style decentralised MAPF policy trained by imitation learning from expert solutions; the DDG follow-on adds a data-generation step that finds and corrects failure cases. Smaller models run on CPU; Apple GPUs via mps.",
+     "good_at": "A learned planner that agents run independently with only local observations.",
+     "weak_at": "Not optimal; GPU recommended for the largest model; young project.",
+     "people_say": "One user reports the repository works well after setup. Others ask how big the dataset is (around 258 GB) and how to fine-tune the model on a custom Pogema environment.",
+     "links": {
+      "hf": "https://huggingface.co/aandreychuk/MAPF-GPT",
+      "repo": "https://github.com/Cognitive-AI-Systems/MAPF-GPT"
+     },
+     "community_links": [
+      "https://github.com/Cognitive-AI-Systems/MAPF-GPT-DDG/issues/1",
+      "https://github.com/Cognitive-AI-Systems/MAPF-GPT-DDG/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "POGEMA",
+     "org": "AIRI Institute",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "see LICENSE in repo (not confirmed)",
+     "released": "2024",
+     "status": "active",
+     "does": "Grid environment for multi-agent pathfinding under partial observability, with PettingZoo, Gymnasium and other integrations and a separate benchmark repository.",
+     "good_at": "Training and benchmarking learned MAPF agents.",
+     "weak_at": "Small community.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/AIRI-Institute/pogema"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RVO2 (ORCA)",
+     "org": "UNC Chapel Hill (Jur van den Berg et al.; maintained by Jamie Snape)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2008",
+     "status": "maintained",
+     "does": "C++98 library for 2D collision avoidance: each agent solves a small linear program per step to pick a collision-free velocity, without communicating. Uses OpenMP.",
+     "good_at": "Smooth local avoidance for hundreds of agents.",
+     "weak_at": "2D; local avoidance only, no global path planning.",
+     "people_say": "Repo has about 1,000 stars and no open issues shown in the issue list read.",
+     "links": {
+      "repo": "https://github.com/snape/RVO2"
+     },
+     "community_links": [
+      "https://github.com/snape/RVO2/issues"
+     ]
+    },
+    {
+     "name": "Python-RVO2",
+     "org": "community (Sybren Stuvel)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Python bindings for RVO2 built with CMake and Cython.",
+     "good_at": "Using ORCA from Python.",
+     "weak_at": "README says it was tested only on Python 2.7, 3.4 and 3.6.",
+     "people_say": "12 open issues; no forum thread read.",
+     "links": {
+      "repo": "https://github.com/sybrenstuvel/Python-RVO2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Recast and Detour (DetourCrowd)",
+     "org": "community (Mikko Mononen and contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "Zlib",
+     "released": "unknown",
+     "status": "active",
+     "does": "Navmesh generation (Recast), runtime pathfinding (Detour) and agent movement, collision avoidance and crowd simulation (DetourCrowd), used in many game engines.",
+     "good_at": "Game-ready crowds on navigation meshes.",
+     "weak_at": "100 open issues; crowd steering is simple compared with research methods.",
+     "people_say": "Commenters call Recast and Detour terrific and robust, and one says it turns raw triangles into a high quality navigation mesh very quickly. One commenter notes it is used in a number of AAA game titles. A contributor reported that pre-sorting input triangles speeds up rasterization.",
+     "links": {
+      "repo": "https://github.com/recastnavigation/recastnavigation"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9087615",
+      "https://news.ycombinator.com/item?id=9087785",
+      "https://news.ycombinator.com/item?id=2899269",
+      "https://github.com/recastnavigation/recastnavigation/issues/332"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Menge",
+     "org": "UNC GAMMA / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Crowd simulation framework where different pedestrian models (including ORCA) can be plugged in and compared.",
+     "good_at": "Comparing crowd models for research.",
+     "weak_at": "68 open issues; the page shows no dates or releases.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/MengeCrowdSim/Menge"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mapf-visualizer",
+     "org": "Keisuke Okumura",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "openFrameworks visualiser for MAPF solutions, used with the LaCAM and PIBT planners.",
+     "good_at": "Watching and debugging solutions.",
+     "weak_at": "Visualiser only.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/Kei18/mapf-visualizer"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/Kei18",
+    "github.com/AIRI-Institute",
+    "MAPF benchmark site (movingai) and AAMAS/ICAPS/SoCS papers",
+    "r/robotics",
+    "r/gamedev"
+   ],
+   "gap": "Most strong MAPF code is research-licensed (USC) or lives in research repos; few packaged, pip-installable open planners; lifelong MAPF tooling is thin. No Reddit threads were read in this pass."
+  },
+  {
+   "name": "Classical AI planning (PDDL planners: Fast Downward)",
+   "does": "Take a symbolic description of a problem (actions, preconditions, effects, goals in PDDL) and search for a sequence of actions that reaches the goal.",
+   "uses": [
+    "Robot task planning",
+    "Logistics and scheduling research",
+    "Automated game and workflow agents",
+    "Checking LLM-generated plans against a formal model",
+    "Teaching AI planning"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Fast Downward (GPL-3.0) is the reference open planner, with release 26.6 out in September, and it carries the LAMA configuration that many people run by default. Around it there are forks (SymK for optimal and top-k planning), a teaching planner (pyperplan), the VAL validator, planutils for installing planners, the Unified Planning library for a Python interface to many engines, and Java and Lisp options (PDDL4J, SHOP3 for hierarchical planning). ROS users usually go through PlanSys2 (ROS 2) or the older ROSPlan. Numeric and temporal planning is served by ENHSP, POPF and OPTIC. A recurring modern pattern is LLM plus planner: the model writes PDDL and a classical planner solves it. Open issues are mostly parsing edge cases, temporal and multi-agent engine limits, and installation.",
+   "entries": [
+    {
+     "name": "Fast Downward",
+     "org": "University of Basel and contributors (AIBasel)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "GPL-3.0-or-later",
+     "released": "2004",
+     "status": "active",
+     "does": "Domain-independent classical planning system that reads PDDL and runs heuristic search with many configurations. Tested on Ubuntu, macOS and Windows; LP-based heuristics need CPLEX or SoPlex. Release 26.6 was tagged on 10 September.",
+     "good_at": "The reference open planner; huge range of search algorithms and heuristics; also the base for other planners.",
+     "weak_at": "Windows lacks time and memory limits and portfolios; GPL licence for embedding; classical (non-numeric, non-temporal) PDDL only.",
+     "people_say": "I could not read the issue list (the page loaded empty), so there is no first-hand community note here.",
+     "links": {
+      "repo": "https://github.com/aibasel/downward",
+      "home": "https://www.fast-downward.org/latest/"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LAMA (in Fast Downward)",
+     "org": "Silvia Richter, Matthias Westphal et al.",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "GPL-3.0-or-later (part of Fast Downward)",
+     "released": "2008",
+     "status": "active",
+     "does": "A satisficing planner configuration built on Fast Downward that combines landmark heuristics with the FF heuristic and iteratively improves plan quality. The Fast Downward README says the current codebase merges the original planner, LAMA and FD-Tech.",
+     "good_at": "Fast first plans and then better ones; the default choice when you just want a plan.",
+     "weak_at": "Not optimal; classical PDDL only.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/aibasel/downward"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SymK",
+     "org": "David Speck et al.",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Fast Downward extension for optimal and top-k planning with symbolic search: find one optimal plan, the k best plans, or count plans. Available as the up-symk Python package and an Apptainer image.",
+     "good_at": "Optimal planning and generating several good alternative plans.",
+     "weak_at": "Mainly tested on Linux; state-dependent action costs and oversubscription planning are no longer supported in the current code.",
+     "people_say": "A GitHub user reports that the default q value is misleading: the config symq-bd(plan_selection=top_k(num_plans=1000)) returns only optimal plans and stops once they are found, not the first 1000 plans. The reporter suggests the default should be infinity.",
+     "links": {
+      "repo": "https://github.com/speckdavid/symk"
+     },
+     "community_links": [
+      "https://github.com/speckdavid/symk/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "pyperplan",
+     "org": "AIBasel",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Lightweight STRIPS planner in Python that favours clean code over speed, for teaching and prototyping. Installable from PyPI.",
+     "good_at": "Readable code for learning how planners work.",
+     "weak_at": "Slow compared with Fast Downward.",
+     "people_say": "A user with a cleaned-up parser (type annotations) and a branch adding action-cost support asks whether the maintainers plan to improve the library and whether pull requests would be accepted.",
+     "links": {
+      "repo": "https://github.com/aibasel/pyperplan"
+     },
+     "community_links": [
+      "https://github.com/aibasel/pyperplan/issues/21"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Unified Planning (AIPlan4EU)",
+     "org": "AIPlan4EU",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Python library to model planning problems once and solve them with native solvers or any PDDL planner, with a PDDL reader and writer and problem-compilation helpers.",
+     "good_at": "A single Python API over many planners.",
+     "weak_at": "PDDL parsing edge cases, temporal planning and multi-agent engines are rough in the open issues.",
+     "people_say": "Open issues cover HDDL and PDDL reader bugs, compilers that drop conditional assignments, ENHSP failing on continuous time and FMAP not finding plans; installation problems on Windows and Manjaro are also reported.",
+     "links": {
+      "repo": "https://github.com/aiplan4eu/unified-planning"
+     },
+     "community_links": [
+      "https://github.com/aiplan4eu/unified-planning/issues"
+     ]
+    },
+    {
+     "name": "planutils",
+     "org": "AI-Planning community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Package manager for planners: planutils install fetches tools such as VAL, POPF, OPTIC, Fast Downward, LAMA and planning.domains. A Docker image is published.",
+     "good_at": "Getting several planners installed with one command.",
+     "weak_at": "29 open issues; some documented features are marked upcoming.",
+     "people_say": "Presented as an ICAPS 2022 system demonstration.",
+     "links": {
+      "repo": "https://github.com/AI-Planning/planutils"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "VAL (plan validator)",
+     "org": "KCL Planning group",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Tools to validate plans and planning models, with a PDDL 2.2 parser, support for continuous effects, derived predicates and timed initial literals. Prebuilt binaries for Linux, Windows and macOS from CI.",
+     "good_at": "Checking that a plan (for example one written by an LLM) really works under the domain.",
+     "weak_at": "24 open issues; no formal releases.",
+     "people_say": "A GitHub issue reports that the VAL release has no prebuilt binary for Apple Silicon Macs, so the VS Code PDDL extension cannot find a matching build to configure.",
+     "links": {
+      "repo": "https://github.com/KCL-Planning/VAL"
+     },
+     "community_links": [
+      "https://github.com/KCL-Planning/VAL/issues/56"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ENHSP",
+     "org": "Enrico Scala et al.",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0-or-later",
+     "released": "2018",
+     "status": "maintained",
+     "does": "Expressive Numeric Heuristic Search Planner for classical, linear and non-linear numeric planning from PDDL.",
+     "good_at": "Planning with numeric variables such as fuel, battery or money.",
+     "weak_at": "Continuous-time behaviour fails in some Unified Planning reports.",
+     "people_say": "A Unified Planning issue notes ENHSP failing on continuous time.",
+     "links": {
+      "repo": "https://gitlab.com/enricos83/ENHSP-Public"
+     },
+     "community_links": [
+      "https://github.com/aiplan4eu/unified-planning/issues"
+     ]
+    },
+    {
+     "name": "PDDL4J",
+     "org": "Damien Pellier et al.",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Java library for building planning tools: PDDL 3.1 and HDDL 1.0 parsers, grounding, classical heuristics and example planners such as FastForward.",
+     "good_at": "Embedding PDDL parsing and planning in Java applications.",
+     "weak_at": "Java 8+ and Gradle; 30 open issues.",
+     "people_say": "GitHub issues describe a planner returning a plan for an unsatisfiable goal, object-fluent parsing failures, and negative effects being grounded as positive. Users also ask for action-cost support.",
+     "links": {
+      "repo": "https://github.com/pellierd/pddl4j"
+     },
+     "community_links": [
+      "https://github.com/pellierd/pddl4j/issues/42",
+      "https://github.com/pellierd/pddl4j/issues/9",
+      "https://github.com/pellierd/pddl4j/issues/119",
+      "https://github.com/pellierd/pddl4j/issues/11"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SHOP3",
+     "org": "SIFT / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MPL-1.1 (repo also carries GPL-2.0 and LGPL-2.1 files)",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Hierarchical Task Network planner in Common Lisp that can also translate PDDL domains. Version 4.2 (31 March 2026) added PDDL axioms and fixed numeric fluents without initial values.",
+     "good_at": "Domain-specific hierarchical planning where you encode expert task decompositions.",
+     "weak_at": "Needs a Common Lisp environment; 31 open issues.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/shop-planner/shop3"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PlanSys2",
+     "org": "community (ROS 2 Planning System)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "PDDL-based task planning framework for ROS 2, with a terminal interface and packages for plan solvers including POPF. Has CI branches for several ROS 2 distributions.",
+     "good_at": "Connecting a PDDL planner to a ROS 2 robot's actions.",
+     "weak_at": "ROS 2 only; needs a PDDL model of every robot action.",
+     "people_say": "Derived from the ROSPlan project; only 2 open issues on the repo page.",
+     "links": {
+      "repo": "https://github.com/PlanSys2/ros2_planning_system"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ROSPlan",
+     "org": "KCL Planning group",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Task-planning and dispatch framework for ROS 1 (Kinetic and Melodic on Ubuntu 16.04/18.04).",
+     "good_at": "Historic reference for robot PDDL planning.",
+     "weak_at": "ROS 1 only; PlanSys2 is its ROS 2 successor.",
+     "people_say": "52 open issues on the repo page; no forum thread read.",
+     "links": {
+      "repo": "https://github.com/KCL-Planning/ROSPlan"
+     },
+     "community_links": []
+    },
+    {
+     "name": "vscode-pddl",
+     "org": "community (Jan Dolejsi)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "VS Code extension for editing PDDL, running planners and validating plans.",
+     "good_at": "A friendly editing environment for PDDL models.",
+     "weak_at": "VS Code only.",
+     "people_say": "Users report that the extension hangs on Discovering packages when pointed at a self-hosted planning-as-a-service server, fails with a spawn ENOENT error on macOS when the VAL parser is missing, and segfaults when the default planner runs. Another user reports that durative-action autocomplete produces a wrong template.",
+     "links": {
+      "repo": "https://github.com/jan-dolejsi/vscode-pddl"
+     },
+     "community_links": [
+      "https://github.com/jan-dolejsi/vscode-pddl/issues/191",
+      "https://github.com/jan-dolejsi/vscode-pddl/issues/57",
+      "https://github.com/jan-dolejsi/vscode-pddl/issues/115",
+      "https://github.com/jan-dolejsi/vscode-pddl/issues/71"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PlanBench",
+     "org": "Karthik Valmeekam et al.",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "An evaluation suite for testing how well language models plan, built on Blocksworld-style PDDL problems. Included here because it is the usual way people compare LLM planning against classical planners; it reports no scores in this catalog.",
+     "good_at": "Giving a fixed set of planning problems for LLM tests.",
+     "weak_at": "Not a planner.",
+     "people_say": "Researchers running PlanBench on o1 reportedly asked for higher API rate limits, and one commenter says o1 did much better on it than other providers' models. A GitHub user reports that VAL returns empty responses when evaluating PlanBench instances.",
+     "links": {
+      "repo": "https://github.com/karthikv792/LLMs-Planning"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41691409",
+      "https://news.ycombinator.com/item?id=41702101",
+      "https://github.com/karthikv792/LLMs-Planning/issues/21"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/aibasel/downward",
+    "github.com/AI-Planning",
+    "github.com/aiplan4eu",
+    "ICAPS and IPC competition pages",
+    "planning.domains"
+   ],
+   "gap": "No Fast Downward issue discussion could be read in this pass. Neural planners (for example learned heuristics) have no easily installed open release in this sweep; LLM-plus-planner code such as LLM+P depends on a closed API and is left out."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "LiDAR odometry and SLAM",
+   "family": "Robotics, games & simulation",
+   "why": "KISS-ICP, FAST-LIO2, DLIO, Basalt and TagSLAM form a distinct group of classical state-estimation tools that run on CPU.",
+   "examples": [
+    "KISS-ICP",
+    "FAST-LIO2",
+    "DLIO",
+    "Basalt",
+    "TagSLAM"
+   ]
+  },
+  {
+   "name": "Robot task and motion planning frameworks (ROS)",
+   "family": "Robotics, games & simulation",
+   "why": "PlanSys2, ROSPlan and similar link PDDL planners to robot actions and are not covered by the planner category.",
+   "examples": [
+    "PlanSys2",
+    "ROSPlan",
+    "SHOP3"
+   ]
+  },
+  {
+   "name": "Crowd simulation and local collision avoidance",
+   "family": "Robotics, games & simulation",
+   "why": "RVO2/ORCA, DetourCrowd and Menge solve live steering rather than offline MAPF and deserve their own entry.",
+   "examples": [
+    "RVO2",
+    "Recast/Detour",
+    "Menge"
+   ]
+  },
+  {
+   "name": "Hand-eye and sensor-to-robot calibration",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "easy_handeye, direct_visual_lidar_calibration and Kalibr cover extrinsic calibration between sensors and robots, which is a different job from lens calibration.",
+   "examples": [
+    "easy_handeye",
+    "direct_visual_lidar_calibration",
+    "Kalibr"
+   ]
+  },
+  {
+   "name": "Software-defined radio and embedded DSP",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "liquid-dsp, GNU Radio and CMSIS-DSP form a systems-level DSP group that does not fit scipy-style analysis.",
+   "examples": [
+    "liquid-dsp",
+    "GNU Radio",
+    "CMSIS-DSP"
+   ]
+  },
+  {
+   "name": "State estimation and Kalman filtering",
+   "family": "Time series, tabular & classic ML",
+   "why": "FilterPy and related libraries are a standard classical tool for tracking and sensor fusion.",
+   "examples": [
+    "FilterPy"
+   ]
+  },
+  {
+   "name": "Poker and card-game AI agents",
+   "family": "Robotics, games & simulation",
+   "why": "DouZero, RLCard, robopoker and PokerKit are learning-based and rule-engine agents distinct from equilibrium solvers.",
+   "examples": [
+    "DouZero",
+    "RLCard",
+    "robopoker",
+    "PokerKit"
+   ]
+  },
+  {
+   "name": "Game-theory equilibrium computation",
+   "family": "Classic CV, audio signal & search engines (pre-deep-learning)",
+   "why": "Gambit and related exact equilibrium solvers are a general-purpose solver category beyond poker.",
+   "examples": [
+    "Gambit",
+    "OpenSpiel"
+   ]
+  }
+ ]
+}

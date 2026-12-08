@@ -1,0 +1,419 @@
+{
+ "chunk": "band32-generation-image-3d-animation",
+ "family": "Generation: image, 3D & animation",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Text-to-image (general)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "The 32 GB class is where the 12-20B diffusion transformers live: FLUX.1-dev at bf16, Qwen-Image at Q8, HiDream-I1 at Q8 and FLUX.2-dev at Q4. Most need the text encoder offloaded to fit a 24 GB GPU or 32 GB Mac.",
+   "entries": [
+    {
+     "name": "FLUX.1-dev (bf16 transformer)",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "FLUX.1 [dev] non-commercial",
+     "released": "2024-08",
+     "status": "active",
+     "does": "12B rectified-flow text-to-image transformer, full bf16 weights (23.8 GB GGUF F16 equivalent). Footprint is the diffusion transformer only; text encoder and VAE add several GB, so offload the encoder after prompt encoding on a 24 GB card.",
+     "good_at": "Prompt adherence, anatomy and the largest LoRA/ControlNet ecosystem of any open image model.",
+     "weak_at": "Non-commercial licence; Q8 (12.7 GB) is nearly as good if memory is tight.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+      "repo": "https://huggingface.co/city96/FLUX.1-dev-gguf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FLUX.1-Krea-dev (bf16)",
+     "org": "Black Forest Labs / Krea",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "FLUX.1 [dev] non-commercial",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Opinionated FLUX.1-dev variant tuned for a less glossy, more photographic look; same 12B size and bf16 footprint.",
+     "good_at": "Photographic realism with less over-polished look.",
+     "weak_at": "Same non-commercial licence; same memory as FLUX.1-dev.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen-Image (Q8_0 GGUF)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "20B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "20.4B MMDiT image model with Qwen2.5-VL text encoder; Q8_0 GGUF transformer is 21.8 GB (Q6_K 16.8 GB, Q4_K_M 13.1 GB). Text encoder adds more unless offloaded.",
+     "good_at": "Complex prompts and accurate in-image text, Chinese and English.",
+     "weak_at": "Heavy: bf16 is ~41 GB; Q8 plus encoder needs offloading on 24 GB.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen-Image",
+      "repo": "https://huggingface.co/QuantStack/Qwen-Image-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HiDream-I1-Full (Q8_0 GGUF)",
+     "org": "HiDream.ai",
+     "kind": "neural-model",
+     "params": "17B",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "active",
+     "does": "17B sparse-MoE diffusion transformer; Q8_0 GGUF is 18.7 GB (bf16 34 GB). Uses several text encoders including a Llama, which add memory.",
+     "good_at": "MIT-licensed, strong prompt following and style range.",
+     "weak_at": "Many large text encoders; slower than FLUX.1-dev at equal size.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/HiDream-ai/HiDream-I1-Full",
+      "repo": "https://huggingface.co/city96/HiDream-I1-Full-gguf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FLUX.2 [dev] (Q4_K_M GGUF)",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "FLUX [dev] non-commercial",
+     "released": "2025-11",
+     "status": "active",
+     "does": "32B transformer with a large Mistral text encoder; Unsloth Q4_K_M transformer is 20.0 GB (Q5_K_M 23.9 GB, Q6_K 27.4 GB, bf16 64 GB). Encoder must be quantised or offloaded.",
+     "good_at": "Highest-fidelity open FLUX with built-in multi-reference editing.",
+     "weak_at": "Barely fits 32 GB with the encoder; non-commercial licence.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/FLUX.2-dev",
+      "repo": "https://huggingface.co/unsloth/FLUX.2-dev-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "HunyuanImage-3.0 (80B MoE, 83B params) needs far more than 28 GB even quantised."
+   ],
+   "gap": ""
+  },
+  {
+   "name": "Image editing and inpainting",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Instruction editing at 20B (Qwen-Image-Edit) and 12B (FLUX Kontext, Fill) lands in the band at Q8 or bf16.",
+   "entries": [
+    {
+     "name": "FLUX.1-Kontext-dev (bf16)",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "FLUX.1 [dev] non-commercial",
+     "released": "2025-05",
+     "status": "active",
+     "does": "In-context instruction image editing on the 12B FLUX transformer, bf16 ~24 GB.",
+     "good_at": "Consistent character and object edits by text instruction.",
+     "weak_at": "Non-commercial; Q8 halves memory.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FLUX.1-Fill-dev (bf16)",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "FLUX.1 [dev] non-commercial",
+     "released": "2024-11",
+     "status": "active",
+     "does": "Inpainting and outpainting model on the 12B FLUX transformer.",
+     "good_at": "Clean mask inpainting and outpainting.",
+     "weak_at": "Non-commercial; single-task.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen-Image-Edit-2509 (Q8_0 GGUF)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "20B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "20B editing model with multi-image input; Q8_0 GGUF 21.8 GB (Q4_K_M 13.1 GB).",
+     "good_at": "Text-preserving edits and multi-image composition.",
+     "weak_at": "Large; needs text encoder offload on 24 GB.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen-Image-Edit-2509",
+      "repo": "https://huggingface.co/QuantStack/Qwen-Image-Edit-2509-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen-Image-Edit-2511 (Q8 equivalent)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "20B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Later 20B Qwen edit release, same architecture as 2509; Q8 footprint inferred from identical parameter count (no GGUF repo checked).",
+     "good_at": "Improved consistency over 2509.",
+     "weak_at": "GGUF availability not verified here.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HiDream-E1.1 (Q8-class)",
+     "org": "HiDream.ai",
+     "kind": "neural-model",
+     "params": "17B",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Instruction editing built on HiDream-I1; 17.1B params, Q8 footprint inferred from the I1 GGUF.",
+     "good_at": "MIT-licensed instruction editing.",
+     "weak_at": "Less community tooling than Kontext or Qwen edit.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/HiDream-ai/HiDream-E1-1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BAGEL-7B-MoT (bf16/quantised)",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "14B (7B active)",
+     "footprint_gb": 28,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Unified multimodal model that understands, generates and edits images; 14.7B total params means ~29 GB at bf16, so use an 8-bit or compressed build to land under 28 GB (not verified here).",
+     "good_at": "One model for chat, generation and editing.",
+     "weak_at": "bf16 just exceeds the band; quantised builds not verified.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Layer decomposition and transparent RGBA generation (LayerDiffuse, Qwen-Image RGBA, See-through image-to-PSD)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Qwen-Image-Layered splits an image into editable RGBA layers; at 20B it needs Q8 to fit 32 GB.",
+   "entries": [
+    {
+     "name": "Qwen-Image-Layered (Q8-class)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "20B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Decomposes an image into multiple RGBA layers for layer-wise editing; 20.4B params, Q8 footprint inferred from Qwen-Image GGUF sizes.",
+     "good_at": "Layered, independently editable outputs.",
+     "weak_at": "Large; GGUF builds not verified here.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen-Image-Layered"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Subject-driven and multi-reference image generation (UNO, USO, DreamO)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "These are FLUX.1-dev based, so bf16 runs land near 24 GB; FLUX.2-dev adds native multi-reference at a larger size.",
+   "entries": [
+    {
+     "name": "DreamO (on FLUX.1-dev bf16)",
+     "org": "ByteDance",
+     "kind": "neural-model",
+     "params": "12B base",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (base model non-commercial)",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Unified identity, subject, style and try-on customization framework on FLUX.1-dev; footprint is the bf16 base estimate, not a measured figure.",
+     "good_at": "Combining several reference conditions in one image.",
+     "weak_at": "Inherits FLUX.1-dev licence limits and memory.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance/DreamO"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "UNO and USO (also FLUX-based, Apache-2.0 adapters) follow the same memory profile."
+   ],
+   "gap": ""
+  },
+  {
+   "name": "Text-to-3D",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Image-to-3D with PBR output reaches the 24 GB band with TRELLIS.2.",
+   "entries": [
+    {
+     "name": "TRELLIS.2-4B",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Image-to-3D flow-matching transformer on sparse O-Voxel latents producing PBR textured meshes up to 1536^3; README requires an NVIDIA GPU with at least 24 GB, Linux only.",
+     "good_at": "Arbitrary topology and PBR materials with transparency.",
+     "weak_at": "CUDA/Linux only; small holes in raw meshes.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/TRELLIS.2-4B",
+      "repo": "https://github.com/microsoft/TRELLIS.2",
+      "paper": "https://arxiv.org/abs/2512.14692",
+      "home": "https://microsoft.github.io/TRELLIS.2"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Hunyuan3D-2.1 (tencent/Hunyuan3D-2.1) is reported near the top of the band or above for shape plus texture; footprint not verified."
+   ],
+   "gap": ""
+  },
+  {
+   "name": "Prompt enhancers and text-encoder LLMs for image and video generators",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "A 30B-class MoE LLM at Q4 can rewrite prompts locally for any generator, but shares memory with the image model.",
+   "entries": [
+    {
+     "name": "Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "30B (3B active)",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "MoE chat model; Unsloth Q4_K_M GGUF is 18.6 GB. Usable as a prompt rewriter in front of an image generator.",
+     "good_at": "Fast (3B active) prompt expansion.",
+     "weak_at": "Cannot co-reside with a 20B image model on 32 GB.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  }
+ ],
+ "new_categories": []
+}

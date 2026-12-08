@@ -1,0 +1,3902 @@
+{
+ "chunk": "ecosystems-hubs-catalogs-1",
+ "family": "Ecosystems, hubs & catalogs",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Hugging Face Hub",
+   "does": "The main public registry where open model weights, datasets and demo apps are published, versioned and downloaded, with built-in tooling for GGUF, ONNX, safetensors and 'use this model' commands for local apps.",
+   "uses": [
+    "Finding and downloading almost any open small model",
+    "Pulling GGUF or MLX builds straight into llama.cpp, LM Studio, Ollama or Jan",
+    "Checking whether a model fits your RAM or VRAM before downloading",
+    "Hosting your own fine-tunes, quants and ONNX exports"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The Hub is where everything lands first: of the 30 most-downloaded repos on 2026-12-02, the top slots are still 2022-2024 workhorses (all-MiniLM-L6-v2, ms-marco-MiniLM, bge-small, bert-base) while the trending list is full of Qwen3.8, Inkling 2 Mini, Gemma 4, ternary Bonsai builds and decision models. Local use is now a first-class feature: the 'Use this model' menu lists Llama, llama.cpp, LM Studio, Jan, Atomic Chat, Unsloth Desktop, Ollama, vLLM, SGLang, MLX LM, Docker Model Runner, Lemonade, Pi, Hermes Agent, OpenClaw, Draw Things, DiffusionBee and JoyFusion, and model pages with GGUF or MLX files show a hardware-compatibility estimate against hardware you save in settings. ggml.ai (llama.cpp) announced on 2026-02-20 that it is joining Hugging Face, so the Hub, the GGUF format and the main local runtime now sit under one roof; the project says it stays open source and community-led. Practical friction points are rate limits (anonymous clients get a few hundred API calls per 5 minutes per IP, and a plain curl loop from a home IP hit a 429 during this research), ambiguous quant tags in generated ollama commands, and a very uneven licence landscape (apache-2.0 and mit next to 'other', gated and non-commercial cards). Anything that must fit in 16 GB should be sized from the actual GGUF or safetensors file list, not the parameter count.",
+   "entries": [
+    {
+     "name": "Hugging Face Hub",
+     "org": "Hugging Face",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [],
+     "licence": "Hosting service (free tier plus paid PRO, Team and Enterprise); every repo carries its own licence, including gated and 'other' cards",
+     "released": "2016",
+     "status": "active",
+     "does": "Hosts model, dataset and Space repos with git-style versioning, a search and filter UI by pipeline tag, library and 'apps' (llama.cpp, Ollama and so on), and a public API plus CLI.",
+     "good_at": "Widest coverage of open models in every format (safetensors, GGUF, ONNX, MLX, LiteRT), fast CDN downloads, tags that let you filter to a runtime, and a hardware-fit estimate on GGUF and MLX pages.",
+     "weak_at": "Quality and licences vary wildly; names are not unique across mirrors and re-quants; anonymous API use is rate limited per IP; some repos are gated or manual-approval.",
+     "people_say": "Hacker News readers calling the ggml deal news praised Hugging Face as the open steward of local AI ('the silent GOAT') while others doubted its independence pledge and said the transformers library breaks backward compatibility often. People who started with Ollama's smaller library say Hub GGUFs are where fresher models appear.",
+     "links": {
+      "home": "https://huggingface.co",
+      "repo": "https://github.com/huggingface/hub-docs"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47088037",
+      "https://news.ycombinator.com/item?id=49268552"
+     ]
+    },
+    {
+     "name": "huggingface_hub library and hf CLI",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "active",
+     "does": "The official Python client and the 'hf' command line tool: login, download, upload, cache management, repo and bucket handling, jobs and an agent skill. Versions 1.2.0 and later read the RateLimit header and wait exactly the reset time on a 429.",
+     "good_at": "Resumable, deduplicated (Xet-backed) downloads with a local cache, --dry-run and cache prune/verify, machine-readable output for scripts and agents.",
+     "weak_at": "Still needs HF_TOKEN to avoid anonymous rate limits; the old huggingface-cli name is replaced by hf, so older tutorials are out of date.",
+     "people_say": "Hugging Face's own rate-limit guidance says the number one cause of being throttled is not passing HF_TOKEN to downstream libraries and apps, and that programmatic users should go through huggingface_hub for its retry logic. No separate practitioner thread was read for the CLI itself.",
+     "links": {
+      "repo": "https://github.com/huggingface/huggingface_hub",
+      "home": "https://huggingface.co/docs/huggingface_hub/guides/cli"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hub Local Apps and hardware-compatibility panel",
+     "org": "Hugging Face",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Free feature of the Hub",
+     "released": "unknown",
+     "status": "active",
+     "does": "A 'Use this model' dropdown that only shows apps able to run that repo and copies the exact command, plus a panel that estimates whether each GGUF or MLX quant fits the hardware you saved at huggingface.co/settings/hardware.",
+     "good_at": "Turns a model page into a one-line run command for the runtime you actually use; filters the model list by app (for example apps=llama.cpp).",
+     "weak_at": "The generated Ollama command carries only the quant label, so a repo with two Q8_0 files can silently resolve to the wrong one; the fit estimate is only as good as the hardware you declared.",
+     "people_say": "A Hugging Face forum thread reports exactly that ambiguity: ollama run hf.co/...:Q8_0 pulled the V5 file instead of the V6 file in a repo with both, and the fix was to use the full filename as the tag.",
+     "links": {
+      "home": "https://huggingface.co/docs/hub/local-apps"
+     },
+     "community_links": [
+      "https://discuss.huggingface.co/t/site-problem-for-ollama-pull/178339"
+     ]
+    },
+    {
+     "name": "llama.cpp and the GGUF format",
+     "org": "ggml-org (joined Hugging Face 2026-02)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "active",
+     "does": "The C/C++ inference engine and single-file GGUF container (weights plus metadata) that most local LLM apps are built on; now ships an OpenAI-compatible server with a web UI, router mode and multimodal support.",
+     "good_at": "Runs quantized models on almost any CPU or GPU; GGUF is the default exchange format on the Hub and in LM Studio, Ollama and Jan.",
+     "weak_at": "New architectures need a recent build; command-line flags are many; chat-template and tool-call handling differ by model.",
+     "people_say": "In the Hacker News thread asking whether llama.cpp beats Ollama, commenters say 'people who have used them all converge on llama.cpp', while others still find it harder to use and note that new architectures fail on older builds. On the ggml-joins-Hugging-Face thread, praise centred on Georgi Gerganov starting the local-model revolution and concern on whether independence will last.",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.cpp",
+      "home": "https://huggingface.co/blog/ggml-joins-hf"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49268552",
+      "https://news.ycombinator.com/item?id=47088037"
+     ]
+    },
+    {
+     "name": "Llama (llama.app) desktop app",
+     "org": "Hugging Face / ggml-org",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (free, open source)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A native macOS menu-bar and Windows tray app (Windows build released 2026-10-13) that installs a GGUF from the Hub in one click, picks settings for your machine and serves an OpenAI-compatible endpoint; Linux gets a command-line tool only.",
+     "good_at": "No terminal, no build step, no admin rights; recommends models that suit the PC; plugs into agents such as Pi, Hermes Agent and OpenClaw.",
+     "weak_at": "Very new; reports mention Windows Smart App Control blocking the unsigned llama.exe server and no published privacy policy as of late October 2026; Windows NPU (Snapdragon) is not supported.",
+     "people_say": "Paul Thurrott's write-up frames it as the Windows counterpart of the Mac app and quotes Hugging Face on 'no terminal, no build step, no admin rights'. No long practitioner thread was read yet.",
+     "links": {
+      "home": "https://llama.app",
+      "repo": "https://github.com/ggml-org/Llama-Windows"
+     },
+     "community_links": [
+      "https://www.thurrott.com/a-i/local-ai/342899/hugging-face-releases-llama-windows"
+     ]
+    },
+    {
+     "name": "Transformers",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "active",
+     "does": "The model-definition framework in Python for text, vision, audio and multimodal models; its architecture code is the reference that GGUF, ONNX, MLX and Transformers.js ports are made from.",
+     "good_at": "Day-one support for new architectures and a huge number of checkpoints; Hugging Face says it wants new models to move from transformers into llama.cpp with minimal effort.",
+     "weak_at": "Heavy install and full-precision memory use compared with GGUF or ONNX builds; API churn between major versions.",
+     "people_say": "A Hacker News commenter on the ggml news said transformers, accelerate and datasets 'break backwards compatibility constantly' and worried about more llama.cpp work being pulled toward HF's Python stack.",
+     "links": {
+      "repo": "https://github.com/huggingface/transformers"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47088037"
+     ]
+    },
+    {
+     "name": "Optimum",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "active",
+     "does": "Hardware-optimization wrappers that export and run Transformers, Diffusers, TIMM and Sentence-Transformers models through ONNX Runtime, OpenVINO and other back ends; it is how most Transformers.js ONNX models are produced.",
+     "good_at": "Converting a Hub model to ONNX with quantization for CPU, browser or NPU use.",
+     "weak_at": "Per-architecture export gaps; each back end has its own sub-package and version pins.",
+     "people_say": "No practitioner thread read in this pass; the Transformers.js docs name Optimum as the supported route for converting custom PyTorch, TensorFlow or JAX models to ONNX.",
+     "links": {
+      "repo": "https://github.com/huggingface/optimum"
+     },
+     "community_links": []
+    },
+    {
+     "name": "hf-mem",
+     "org": "community (Napuh)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A command-line estimator that reads Safetensors, GGUF and ONNX metadata with HTTP range requests and tells you how much memory a Hub model needs, with an optional KV-cache estimate and a --gpu-memory fit check; no weights are downloaded.",
+     "good_at": "Answering 'will this fit in 16 GB' before a multi-gigabyte download (uvx hf-mem --model-id <id>).",
+     "weak_at": "Marked experimental by its author with flags that may change before 1.0; the KV-cache estimate is an experimental option.",
+     "people_say": "No community thread read; the PyPI page itself warns it is experimental.",
+     "links": {
+      "repo": "https://github.com/Napuh/hf-mem",
+      "home": "https://pypi.org/project/hf-mem/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hub kernels (kernels library)",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Lets you build compute kernels and load prebuilt ones from the Hub at run time instead of compiling them locally.",
+     "good_at": "Avoids long source builds of attention and quantization kernels when trying a new model.",
+     "weak_at": "Young project; coverage depends on which kernels publishers ship for your GPU and torch version.",
+     "people_say": "No practitioner thread read in this pass.",
+     "links": {
+      "repo": "https://github.com/huggingface/kernels"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Unsloth (Studio and GGUF publisher)",
+     "org": "Unsloth",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (code); each published quant follows its base model's licence",
+     "released": "2023",
+     "status": "active",
+     "does": "A local UI and library to run and fine-tune LLMs and diffusion models, and the most-downloaded publisher of dynamic-quant GGUFs on the Hub (Qwen3.8-27B-GGUF alone has over 8 million downloads).",
+     "good_at": "Fast same-day GGUF quants of new releases, many quant sizes per model, QLoRA fine-tuning recipes with low VRAM.",
+     "weak_at": "Quant choice is large and confusing; quality claims for individual dynamic quants are hard to check.",
+     "people_say": "On the ggml-joins-HF thread, readers called Unsloth's docs and quants 'a very trustworthy brand'; its maintainer replied that systematic quant benchmarking costs about $20 per quant on 8 GPUs and is still being worked out.",
+     "links": {
+      "repo": "https://github.com/unslothai/unsloth",
+      "hf": "https://huggingface.co/unsloth"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47088037"
+     ]
+    },
+    {
+     "name": "mlx-community (MLX conversions)",
+     "org": "community (MLX community on the Hub)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "Per base model",
+     "released": "2023",
+     "status": "active",
+     "does": "A large organisation of Apple-silicon (MLX) conversions: 4-bit LLMs, Whisper and Parakeet speech models and more, runnable with MLX LM or LM Studio's MLX engine.",
+     "good_at": "Day-one Mac builds; Parakeet TDT 0.6B v3 and Whisper turbo conversions each have hundreds of thousands to millions of downloads.",
+     "weak_at": "Apple-only; quality and naming vary between uploaders.",
+     "people_say": "No dedicated thread read; download counts on the org page show speech models (Parakeet, Whisper) sitting beside Qwen3.8-27B-4bit.",
+     "links": {
+      "hf": "https://huggingface.co/mlx-community",
+      "repo": "https://github.com/ml-explore/mlx-lm"
+     },
+     "community_links": []
+    },
+    {
+     "name": "all-MiniLM-L6-v2",
+     "org": "sentence-transformers",
+     "kind": "neural-model",
+     "params": "22.7M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "A 384-dimension sentence embedding model that turns short text into vectors for semantic search, clustering and de-duplication.",
+     "good_at": "Tiny, fast on CPU, supported by every embedding runtime; the Hub's single most-downloaded model (about 158 million downloads).",
+     "weak_at": "English-focused, short context, older than current embedding models.",
+     "people_say": "Builders mostly pick it as a small, local default for embeddings: it runs via ONNX or Transformers.js with no cloud or API keys, and is used in hybrid search that pairs it with BM25, and in local agent memory tools. One commenter says it is small enough for mobile and edge and held up well on a banking intent classification test compared with a much larger bge model. The main limit mentioned is its 512-token window, which pushes people to chunk documents.",
+     "links": {
+      "hf": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50487241",
+      "https://news.ycombinator.com/item?id=49886037",
+      "https://news.ycombinator.com/item?id=49833068",
+      "https://news.ycombinator.com/item?id=49739903",
+      "https://news.ycombinator.com/item?id=47623673"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "ms-marco-MiniLM-L6-v2 cross-encoder",
+     "org": "sentence-transformers (cross-encoder)",
+     "kind": "neural-model",
+     "params": "22.7M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "A small cross-encoder that scores how relevant a passage is to a query, used as a cheap second-stage reranker.",
+     "good_at": "Reranking the top 20-100 hits from any retriever on CPU; about 52 million downloads.",
+     "weak_at": "English, trained on web-search style queries; short max length.",
+     "people_say": "No thread read; the download count shows it is the default lightweight reranker.",
+     "links": {
+      "hf": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "bge-small-en-v1.5",
+     "org": "BAAI",
+     "kind": "neural-model",
+     "params": "33M",
+     "footprint_gb": 0.15,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2023-09",
+     "status": "maintained",
+     "does": "A 384-dimension English text embedder that is a step up from MiniLM for retrieval while staying tiny.",
+     "good_at": "Small, MIT-licensed, available as ONNX for Transformers.js and in most vector-DB stacks; about 42 million downloads.",
+     "weak_at": "English only; 512-token input.",
+     "people_say": "Practitioners mostly mention it as a default small embedder for local and offline setups: hybrid search over personal document stores on consumer hardware, a semantic code search CLI using ONNX and SQLite, agentic RAG demos, and local anomaly detection. People note its 384-dimension vectors are tiny, so brute-force similarity over small collections is very cheap, and one developer ported BERT inference to pure Go and matched Python embeddings. Some treat it as swappable, with one team considering a move to Google's Gemma embedding model.",
+     "links": {
+      "hf": "https://huggingface.co/BAAI/bge-small-en-v1.5"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48813994",
+      "https://news.ycombinator.com/item?id=47306582",
+      "https://news.ycombinator.com/item?id=46748307",
+      "https://news.ycombinator.com/item?id=45160130",
+      "https://news.ycombinator.com/item?id=43965384",
+      "https://news.ycombinator.com/item?id=42613891"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Kokoro-82M",
+     "org": "hexgrad",
+     "kind": "neural-model",
+     "params": "82M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "active",
+     "does": "A very small text-to-speech model with a fixed set of voices; ONNX builds run in the browser (86 MB at q8f16).",
+     "good_at": "Natural-sounding English speech at real-time speed on CPU; permissive licence; about 7,400 likes and 14 million downloads.",
+     "weak_at": "No voice cloning; fixed voice set.",
+     "people_say": "Users praise Kokoro as one of the best-sounding local TTS engines, light enough to run on CPU, an older 8GB MacBook Air, or even phones, and commonly use it to turn PDFs and EPUBs into audiobooks or to build small CLI and Mac tools. Complaints include occasional mispronunciations of common words and phrases, speed that is not real-time on a home server, a lack of the human touch needed for long listening (one commenter finds PocketTTS at 100M crosses that threshold), and requests for more languages such as German and Vietnamese.",
+     "links": {
+      "hf": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "repo": "https://github.com/hexgrad/kokoro"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50683909",
+      "https://news.ycombinator.com/item?id=50605244",
+      "https://news.ycombinator.com/item?id=50233586",
+      "https://news.ycombinator.com/item?id=50169984",
+      "https://news.ycombinator.com/item?id=48850404",
+      "https://github.com/hexgrad/kokoro/issues/35"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Chronos-2",
+     "org": "Amazon (AutoGluon mirror)",
+     "kind": "neural-model",
+     "params": "120M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "A pretrained time-series forecasting model that predicts new series without training, including with extra covariates.",
+     "good_at": "Zero-shot forecasting on CPU; the autogluon mirror shows about 80 million downloads, most likely automated pipeline pulls.",
+     "weak_at": "Forecasts only; no explanations; very long horizons need care.",
+     "people_say": "Commenters describe Chronos-2 as the current state of the art in time-series foundation models, built on a T5-style architecture much like an LLM, except that tokens map to real-valued subintervals. They say the promise mirrors LLMs: pretrain on large, varied time-series data and transfer to different use cases, though they advise checking what data the model was trained on.",
+     "links": {
+      "hf": "https://huggingface.co/amazon/chronos-2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46375288",
+      "https://news.ycombinator.com/item?id=46363153"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "WhisperKit CoreML models",
+     "org": "Argmax",
+     "kind": "neural-model",
+     "params": "39M-1.5B (Whisper sizes)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-02",
+     "status": "active",
+     "does": "CoreML builds of Whisper for Apple silicon, the model store behind the WhisperKit Swift package.",
+     "good_at": "On-device iPhone and Mac transcription using the Neural Engine; about 107 million downloads, second only to MiniLM, mostly app auto-downloads.",
+     "weak_at": "Apple platforms only; it is Whisper underneath, so it keeps Whisper's habits (hallucination on silence).",
+     "people_say": "The WhisperKit maintainer says longform transcription is sped up by splitting audio at the longest low-energy silence with a WebRTC-style VAD, which lets many concurrent inference requests run through CoreML's async prediction API. They add that Whisper already handles silent chunks cheaply by stopping after prefill, though a good VAD model could skip the roughly 100ms encoder run.",
+     "links": {
+      "hf": "https://huggingface.co/argmaxinc/whisperkit-coreml"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47678515"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Florence-2-base",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "231M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "A compact vision-language model driven by task prompts for captioning, object detection, OCR and region description.",
+     "good_at": "Many vision tasks from one 0.2B model on CPU; ONNX version runs in Transformers.js; about 22 million downloads.",
+     "weak_at": "Not a chat model; prompts are fixed task tokens.",
+     "people_say": "One commenter notes that Florence-2-base is tiny enough to run in a browser (via an ONNX build), but says that small size means it is not very smart.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/Florence-2-base"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47659383"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Ternary Bonsai 2.5 27B (GGUF)",
+     "org": "Prism ML",
+     "kind": "neural-model",
+     "params": "27B (ternary, 1.76 bits per weight)",
+     "footprint_gb": 7,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A ternary-weight rebuild of Qwen3.8-27B in 5.93 GB, targeted at tool-calling and agentic coding, with multi-token-prediction variants; the Q2_0 files run on stock llama.cpp and PTQ1_0 needs a patched fork.",
+     "good_at": "Fits a 27B-class hybrid-attention model into 6-8 GB; the vendor says tool calling stays close to full precision (vendor claim, not checked here).",
+     "weak_at": "Quality claims come from the publisher's own whitepaper; some quant types still depend on a fork pending upstream review.",
+     "people_say": "One Mac mini M5 Pro (24GB) user reports about 22-25 tokens/s with the Q2 GGUF and says 128k context fits in memory, calling it pretty impressive for a small model and potentially useful for batch agentic coding. They later reported roughly doubling decode speed with speculative decoding in the Splash app using the PQ2_0 quant, though the comparison was not controlled. Another commenter pointed to an uncensored community variant for people who dislike the model's refusals.",
+     "links": {
+      "hf": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "repo": "https://github.com/PrismML-Eng/Bonsai-demo"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50635106",
+      "https://news.ycombinator.com/item?id=50736824",
+      "https://news.ycombinator.com/item?id=50635850"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "audio.cpp GGUF packages",
+     "org": "audio-cpp (community)",
+     "kind": "library",
+     "params": "40M-7B (many models)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Per model ('other' on the repo card)",
+     "released": "2026-07",
+     "status": "active",
+     "does": "A single Hub repo of audio.cpp-native GGUF conversions of dozens of speech and music models (Parakeet TDT, Qwen3-ASR, Kokoro-class TTS, MossFormer2 enhancement and separation, Sortformer diarization, ACE-Step music, Stable Audio 3 and more) for the audio.cpp runtime.",
+     "good_at": "One C++ runtime for ASR, TTS, voice conversion, source separation and diarization on CPU; reached about 10 million downloads.",
+     "weak_at": "Licences differ per bundled model; the card warns converted packages should be checked; the runtime is young.",
+     "people_say": "Users run its GGUF audio models on CPU and NVIDIA GPUs but report problems, such as Higgs TTS voice cloning failing and generation hitting max tokens before the end of speech. Requests include non-WAV uploads for Open WebUI and new music models, and an experimental ROCm build has been tried on AMD Strix Halo.",
+     "links": {
+      "hf": "https://huggingface.co/audio-cpp/audio.cpp-gguf",
+      "repo": "https://github.com/0xShug0/audio.cpp"
+     },
+     "community_links": [
+      "https://github.com/0xShug0/audio.cpp/issues/471",
+      "https://github.com/0xShug0/audio.cpp/issues/313",
+      "https://github.com/0xShug0/audio.cpp/issues/499",
+      "https://github.com/0xShug0/audio.cpp/pull/48"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Inkling 2 Mini",
+     "org": "Thinking Machines Lab",
+     "kind": "neural-model",
+     "params": "26.4B MoE (5.4B active)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "An open-weight multimodal (text and image in, text out) looped-layer MoE with adjustable reasoning and a 1M-token context; the shipped checkpoint is about 20 GB (NVFP4/MXFP8).",
+     "good_at": "Local agent and coding use on 32 GB machines; Unsloth GGUF files range from 7.8 GB (IQ1_S) to 22.9 GB, with IQ3_XXS at 11.7 GB.",
+     "weak_at": "Only the lowest quants fit 16 GB, and those lose quality; the maker recommends 32 GB or more.",
+     "people_say": "Users report it as succinct, with little overthinking and more coherent prose (including code comments) than Qwen or DeepSeek, and some switched to it from a Qwen model whose prose they disliked; one finds it comparable to a 27B model but faster on a Spark. Others note that higher reasoning effort helps only up to a point: in one local code-audit test on a 48GB MacBook, results improved for the first few levels, but at higher levels some calls returned no answer and the top level could not finish thinking. People also complain that effort levels are barely documented or benchmarked, and one commenter calls the speedup mostly a re-branded vLLM setup with a separate draft model.",
+     "links": {
+      "hf": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "home": "https://ollama.com/library/inkling-2-mini"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50721975",
+      "https://news.ycombinator.com/item?id=50718946",
+      "https://news.ycombinator.com/item?id=50716380",
+      "https://news.ycombinator.com/item?id=50732401",
+      "https://news.ycombinator.com/item?id=50724266",
+      "https://news.ycombinator.com/item?id=50732969"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "OpenAI privacy-filter",
+     "org": "OpenAI",
+     "kind": "neural-model",
+     "params": "1.4B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "An open token-classification model for finding personal-data spans in text so they can be redacted; it has ONNX weights and WebGPU demo Spaces.",
+     "good_at": "Local PII tagging without sending text to an API; browser demo exists.",
+     "weak_at": "At 1.4B it is much heavier than classic regex or NER taggers; coverage by language and PII type not checked here.",
+     "people_say": "People describe it as a decent, lightweight open PII-masking model that runs almost anywhere, including a Chrome extension that downloads it from Hugging Face into the browser. One developer reports it is under 1GB and runs at roughly a thousand tokens per second on a MacBook, and others suggest running requests through it locally before sending them to outside APIs. A competing release, GLiNER2-PII, claims to outperform it.",
+     "links": {
+      "hf": "https://huggingface.co/openai/privacy-filter"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48886326",
+      "https://news.ycombinator.com/item?id=49997306",
+      "https://news.ycombinator.com/item?id=48586220",
+      "https://news.ycombinator.com/item?id=47918832",
+      "https://news.ycombinator.com/item?id=48137496"
+     ],
+     "voices_checked": "2026-12-03"
+    }
+   ],
+   "watch": [
+    "huggingface.co/models?sort=trending and ?apps=llama.cpp",
+    "ggml-org, unsloth, bartowski, mlx-community, lmstudio-community, litert-community, onnx-community on the Hub",
+    "huggingface/hub-docs and huggingface_hub releases",
+    "r/LocalLLaMA",
+    "Hugging Face forum (discuss.huggingface.co) Site Feedback and Beginners boards"
+   ],
+   "gap": "No single 'fits in 16 GB' filter on the Hub; the hardware panel only estimates per quant after you open a model, so size has to be read from file lists or hf-mem."
+  },
+  {
+   "name": "ModelScope",
+   "does": "Alibaba's model hub and Python toolchain, with about 300 thousand models, deep coverage of Chinese speech, vision and diffusion models, and mirrors of many Hugging Face GGUF repos.",
+   "uses": [
+    "Chinese and multilingual speech front ends (VAD, ASR, punctuation, speaker embeddings)",
+    "Downloading Qwen, Z-Image and other Alibaba-ecosystem weights from inside China",
+    "Fine-tuning small models with ms-swift",
+    "Document-parsing weights used by MinerU"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The ModelScope API reports 300,477 models. Its most-downloaded list is almost entirely the FunASR speech chain: FSMN-VAD (about 300 million downloads), SeACo-Paraformer, CT-Transformer punctuation, SenseVoiceSmall, CAM++ and a Chinese FST text normaliser, with Qwen small models, PDF-Extract-Kit and old DAMO vision models (face detection, matting) next. The most-starred list is dominated by Alibaba and partner releases: Z-Image-Turbo, MiniMax-H3, Qwen3.8-27B, DeepSeek, IndexTTS-2 and CosyVoice2-0.5B. About 21,500 of its models have GGUF in the name, many being mirrors of Unsloth, LM Studio and Ubergarm uploads, so it works as a China-reachable copy of the Hugging Face GGUF ecosystem. The FunASR toolkit is very active (v1.4.29 on 2026-11-23) and its model zoo now includes Fun-ASR-Nano, Qwen3-ASR, GLM-ASR-Nano and a new 'audio decision' model family. Documentation and issue threads are mostly in Chinese, which is the main barrier for English-speaking users.",
+   "entries": [
+    {
+     "name": "ModelScope Hub (modelscope.cn)",
+     "org": "Alibaba (ModelScope community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [],
+     "licence": "Hosting service; per-model licences (most Apache-2.0 or MIT on the iic/ speech and vision models)",
+     "released": "2022-11",
+     "status": "active",
+     "does": "A model, dataset and app (Studio) hub with a REST API, a Python pipeline library, per-task tags and a download CLI; about 300,477 models listed on 2026-12-02.",
+     "good_at": "Chinese-language and Chinese-vendor models, mirrored Alibaba weights that download quickly inside China, thousands of older DAMO vision and speech models.",
+     "weak_at": "Mostly Chinese-language documentation; some old pipelines need pinned legacy dependencies; its search is less polished than the Hub's.",
+     "people_say": "A long-running GitHub issue shows the library is still used for datasets and models, but most current community discussion has moved to the FunASR repo and is written in Chinese; nothing English-language read beyond that.",
+     "links": {
+      "home": "https://modelscope.cn",
+      "repo": "https://github.com/modelscope/modelscope"
+     },
+     "community_links": []
+    },
+    {
+     "name": "modelscope Python library",
+     "org": "Alibaba (ModelScope)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-11",
+     "status": "maintained",
+     "does": "A 'Model-as-a-Service' package with pipeline(), Trainer and hub clients for model lookup, versioning and caching, with extras for cv, nlp, audio, multi-modal and science.",
+     "good_at": "One-line inference for the older iic/ task models; official CPU and GPU Docker images.",
+     "weak_at": "Supports old stacks (Python 3.7+, PyTorch 1.8+, TensorFlow 1.15), some CV models need mmcv-full, and audio models need libsndfile.",
+     "people_say": "No recent practitioner thread read; the repo's pushes are monthly.",
+     "links": {
+      "repo": "https://github.com/modelscope/modelscope"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FunASR toolkit",
+     "org": "Alibaba / ModelScope",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "npu"
+     ],
+     "licence": "MIT (toolkit); model weights licensed separately",
+     "released": "2022",
+     "status": "active",
+     "does": "An open-source speech recognition toolkit for training, inference, streaming ASR, VAD, punctuation, speaker diarization, with OpenAI-compatible and MCP serving and a llama.cpp-based runtime with Vulkan and CUDA builds.",
+     "good_at": "A full Chinese-first ASR pipeline (VAD, ASR, punctuation, speaker) in one package; about 21 thousand stars; releases every few days (v1.4.29 on 2026-11-23).",
+     "weak_at": "Bugs in some serving paths: one issue reports a Vulkan crash on AMD GPUs on Windows and another a realtime WebSocket path whose audio buffer grows without release.",
+     "people_say": "Users in Chinese-language issues ask for a roadmap and for a clearer split between modelscope/FunASR and FunAudioLLM/Fun-ASR; a maintainer agreed the boundary was unclear and said toolkit fixes for long audio and concurrency had not been synced to the model repo.",
+     "links": {
+      "repo": "https://github.com/modelscope/FunASR"
+     },
+     "community_links": [
+      "https://github.com/modelscope/FunASR/issues/3203"
+     ]
+    },
+    {
+     "name": "FSMN-VAD (fsmn-vad)",
+     "org": "Alibaba DAMO / FunASR",
+     "kind": "neural-model",
+     "params": "0.4M",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "A tiny voice-activity detector for 16 kHz Chinese and English audio that finds speech segments; there are PyTorch and ONNX builds.",
+     "good_at": "Near-zero cost segmentation in front of an ASR model; the PyTorch model has about 300 million downloads and the ONNX one 92 million on ModelScope.",
+     "weak_at": "Voice detection only; tuned on Chinese-general audio.",
+     "people_say": "Its download count (the highest on the whole hub) shows it is embedded in many pipelines, mostly as a FunASR dependency; no thread read.",
+     "links": {
+      "home": "https://modelscope.cn/models/iic/speech_fsmn_vad_zh-cn-16k-common-pytorch"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Paraformer-zh (offline and streaming)",
+     "org": "Alibaba DAMO / FunASR",
+     "kind": "neural-model",
+     "params": "220M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "maintained",
+     "does": "A non-autoregressive Chinese and English speech recogniser with timestamps; offline, long-audio (VAD plus punctuation), speaker-labelled and streaming ONNX variants exist, plus a hot-word (SeACo) version.",
+     "good_at": "Fast Mandarin transcription on CPU with hot-word biasing.",
+     "weak_at": "Older design than the LLM-style Fun-ASR family; Chinese-first.",
+     "people_say": "A FunASR issue says adding hotwords made sentences shorter and replaced unrelated words, so hot-word biasing needs testing on your audio.",
+     "links": {
+      "home": "https://modelscope.cn/models/iic/speech_paraformer-large-vad-punc_asr_nat-zh-cn-16k-common-vocab8404-pytorch",
+      "repo": "https://github.com/modelscope/FunASR"
+     },
+     "community_links": [
+      "https://github.com/modelscope/FunASR/issues/3203"
+     ]
+    },
+    {
+     "name": "SenseVoiceSmall",
+     "org": "Alibaba (FunAudioLLM)",
+     "kind": "neural-model",
+     "params": "234M",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "FunASR Model Open Source License (custom 'model-license' on the HF card)",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "A speech model that does multilingual ASR (Chinese, English, Japanese, Korean, Cantonese), language ID, emotion recognition and audio-event detection in one pass.",
+     "good_at": "Fast low-latency recognition with emotion and event tags; about 69 million ModelScope downloads.",
+     "weak_at": "Five languages; custom licence rather than a standard one; heavier models beat it on accuracy.",
+     "people_say": "Practitioners call the small model usable but clearly behind Whisper large v3 overall, and the extra annotations (emotion, audio events) are seen as interesting. One user found it fast and good enough for daily use and contributed an OpenAI-compatible server Docker setup, while others noted the project's comparisons oversell it, since the small model's edge is mainly in Chinese and Cantonese. GitHub issues show people asking for timestamps for subtitles, Ascend NPU support, and help fine-tuning on dialect data.",
+     "links": {
+      "hf": "https://huggingface.co/FunAudioLLM/SenseVoiceSmall",
+      "repo": "https://github.com/QwenAudio/SenseVoice"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41828467",
+      "https://news.ycombinator.com/item?id=41826943",
+      "https://github.com/QwenAudio/SenseVoice/pull/26",
+      "https://github.com/QwenAudio/SenseVoice/issues/99",
+      "https://github.com/QwenAudio/SenseVoice/issues/110",
+      "https://github.com/QwenAudio/SenseVoice/issues/179"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Fun-ASR-Nano and Fun-ASR-MLT-Nano",
+     "org": "Alibaba (FunAudioLLM)",
+     "kind": "neural-model",
+     "params": "800M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "LLM-style speech recognisers: Nano covers Chinese, English, Japanese and Chinese dialects and accents; MLT-Nano covers 31 languages; Nano has native Hugging Face Transformers support.",
+     "good_at": "Dialect and accent coverage in Chinese; a realtime WebSocket server example ships in the repo.",
+     "weak_at": "800M is larger than Paraformer; the realtime sample server had a growing-buffer problem that maintainers acknowledged.",
+     "people_say": "In the same FunASR issue thread a user traced the realtime sample's buffer growth to repeated array concatenation, and the maintainer confirmed it was worse than a resident buffer.",
+     "links": {
+      "hf": "https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512",
+      "repo": "https://github.com/modelscope/FunASR"
+     },
+     "community_links": [
+      "https://github.com/modelscope/FunASR/issues/3203"
+     ]
+    },
+    {
+     "name": "CT-Transformer punctuation (ct-punc)",
+     "org": "Alibaba DAMO / FunASR",
+     "kind": "neural-model",
+     "params": "290M",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Restores punctuation in raw ASR text, with Chinese and Chinese-English variants and realtime ONNX versions.",
+     "good_at": "Dropping straight behind Paraformer; the Chinese model has about 122 million downloads.",
+     "weak_at": "Chinese and English only; Chinese sentence segmentation is still being refined according to open issues.",
+     "people_say": "Open FunASR issues ask for better Chinese sentence breaking, so users still tweak this stage.",
+     "links": {
+      "home": "https://modelscope.cn/models/iic/punc_ct-transformer_zh-cn-common-vocab272727-pytorch",
+      "repo": "https://github.com/modelscope/FunASR"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "CAM++ speaker embedding",
+     "org": "Alibaba (3D-Speaker)",
+     "kind": "neural-model",
+     "params": "7.2M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "A small speaker-verification and embedding network used for diarization and speaker labelling in FunASR (about 63 million ModelScope downloads).",
+     "good_at": "Cheap speaker vectors for meeting transcripts.",
+     "weak_at": "Trained mostly on Chinese speakers; the 3D-Speaker repo has not been updated since 2025-12.",
+     "people_say": "One developer building a diarization pipeline on the 3D-Speaker recipe credits CAM++ embeddings for most of its speed, reporting it far faster than Pyannote 3.1 on both an RTX 4090 and an M3 MacBook Air. GitHub issues show users hitting rough edges: a case where speakers in a TV clip with background sound all collapsed into one, ONNX output differing from PyTorch, and questions about fine-tuning and searching against a library of speakers.",
+     "links": {
+      "home": "https://modelscope.cn/models/iic/speech_campplus_sv_zh-cn_16k-common",
+      "repo": "https://github.com/modelscope/3D-Speaker"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45106442",
+      "https://github.com/modelscope/3D-Speaker/issues/52",
+      "https://github.com/modelscope/3D-Speaker/issues/139",
+      "https://github.com/modelscope/3D-Speaker/issues/37",
+      "https://github.com/modelscope/3D-Speaker/issues/123"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "emotion2vec+ large",
+     "org": "Alibaba (iic)",
+     "kind": "neural-model",
+     "params": "300M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "maintained",
+     "does": "A speech emotion recognition backbone (about 51 million ModelScope downloads).",
+     "good_at": "Emotion labels from audio without text.",
+     "weak_at": "Emotion categories are coarse and culture-dependent.",
+     "people_say": "The only mention is from a developer whose local speech-testing web UI, Speechos, bundles emotion2vec+ alongside Whisper, Vosk, HuBERT and Silero VAD as a built-in model that needs no Docker. The comment says nothing about how well emotion2vec+ performs, so there are no practitioner opinions on quality.",
+     "links": {
+      "home": "https://modelscope.cn/models/iic/emotion2vec_plus_large"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47193492"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Chinese FST inverse text normalization (fst_itn_zh, wetext)",
+     "org": "community (thuduj12, pengzhendong)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Finite-state-transducer rules that turn spoken-form Chinese ('twenty three') into written numerals and dates, with an 891 KB ITN grammar; about 65 million downloads for fst_itn_zh and 45 million for wetext.",
+     "good_at": "Deterministic, instant, and no GPU: the classic rule engine that sits after ASR.",
+     "weak_at": "Rules do not generalise to odd phrasing; Chinese only.",
+     "people_say": "Download counts put these among the ten most downloaded models on ModelScope, which shows rule-based stages remain in production ASR chains; no thread read.",
+     "links": {
+      "home": "https://modelscope.cn/models/thuduj12/fst_itn_zh"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CosyVoice2-0.5B",
+     "org": "Alibaba (FunAudioLLM)",
+     "kind": "neural-model",
+     "params": "0.5B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "A streaming multilingual text-to-speech and voice-cloning model.",
+     "good_at": "Zero-shot voice cloning with low latency; about 2 million ModelScope downloads.",
+     "weak_at": "Needs a GPU for comfortable speed; repo now lives under a new org and had its last push in May 2026.",
+     "people_say": "Users find CosyVoice2-0.5B the more stable option, with one person saying the newer Fun-CosyVoice3 repeats sentences in zero-shot cloning where CosyVoice2 did not. Common concerns are speed and streaming quality: people ask for vLLM acceleration since its LLM module is Qwen-based, contribute CUDA graph speedups, and report popping or crackling sounds when streaming straight to speakers.",
+     "links": {
+      "home": "https://modelscope.cn/models/iic/CosyVoice2-0.5B",
+      "repo": "https://github.com/QwenAudio/CosyVoice",
+      "hf": "https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B"
+     },
+     "community_links": [
+      "https://github.com/QwenAudio/CosyVoice/issues/1703",
+      "https://github.com/QwenAudio/CosyVoice/issues/873",
+      "https://github.com/QwenAudio/CosyVoice/pull/305",
+      "https://github.com/QwenAudio/CosyVoice/issues/341"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Z-Image-Turbo",
+     "org": "Tongyi-MAI (Alibaba)",
+     "kind": "neural-model",
+     "params": "6.15B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "A few-step text-to-image diffusion model; the most-starred model on ModelScope and also a Civitai base model (ZImageTurbo).",
+     "good_at": "Fast image generation on one consumer GPU; quantized checkpoints of about 3.3 GB circulate on Civitai.",
+     "weak_at": "About 12 GB at bf16 and needs a separate text encoder, so 16 GB cards use quantized or offloaded builds.",
+     "people_say": "Practitioners treat Z-Image Turbo as a small (~6B), fast open-weight text-to-image model that runs on modest hardware, so it is often suggested for low-RAM setups. People say it outshone Flux 2 at launch because Flux 2 needed far more VRAM, ran slower and had a restrictive license, and they still favorably compare its anatomy and quality to newer same-size models. One person ran it experimentally on an 8GB GPU with custom kernels that used only about 1GB of VRAM.",
+     "links": {
+      "hf": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+      "home": "https://modelscope.cn/models/Tongyi-MAI/Z-Image-Turbo"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50283032",
+      "https://news.ycombinator.com/item?id=50127055",
+      "https://news.ycombinator.com/item?id=49776977",
+      "https://news.ycombinator.com/item?id=49736651",
+      "https://news.ycombinator.com/item?id=49244968",
+      "https://news.ycombinator.com/item?id=49038315"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Qwen3-ASR (0.6B and 1.7B)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "0.6B and 1.7B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Speech-recognition models from the Qwen team; the FunASR zoo lists the 1.7B model as supporting 52 languages.",
+     "good_at": "Multilingual ASR with an easy path from the FunASR toolkit and audio.cpp GGUF conversions.",
+     "weak_at": "Larger than Paraformer or SenseVoice; independent comparisons not read here.",
+     "people_say": "One user found the 1.7B model clearly better than Parakeet for heavily accented English, and was happy with its transcription quality and speed on an RTX 5080. Another uses it in a live Zoom transcription pipeline with Silero VAD and pyannote diarization. Commenters also note that, like Parakeet, it accepts context or hotwords to bias transcription, while Whisper is still recommended for broad multilingual use.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-ASR-0.6B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50013705",
+      "https://news.ycombinator.com/item?id=50373463",
+      "https://news.ycombinator.com/item?id=50019469",
+      "https://news.ycombinator.com/item?id=49860871"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "PDF-Extract-Kit 1.0 (MinerU weights)",
+     "org": "OpenDataLab (Shanghai AI Lab)",
+     "kind": "neural-model",
+     "params": "several small models",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Toolkit repo AGPL-3.0; MinerU uses its own licence (check before commercial use)",
+     "released": "2024",
+     "status": "maintained",
+     "does": "The weight bundle used by the MinerU PDF-to-Markdown pipeline (layout, formula and OCR detectors); about 84 million ModelScope downloads.",
+     "good_at": "Scanned and academic PDF parsing in a few hundred MB of weights.",
+     "weak_at": "AGPL on the kit repo and a custom licence on MinerU are traps for commercial use; the kit repo itself has not been pushed since January 2025.",
+     "people_say": "MinerU has about 85 thousand GitHub stars, which says the pipeline is in wide use even though the kit repo is quiet.",
+     "links": {
+      "home": "https://modelscope.cn/models/OpenDataLab/PDF-Extract-Kit-1.0",
+      "repo": "https://github.com/opendatalab/MinerU"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DamoFD face detection and BSHM matting",
+     "org": "Alibaba DAMO",
+     "kind": "neural-model",
+     "params": "small (DamoFD 0.5G-FLOPs variant)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (DamoFD) and Apache-2.0 (BSHM)",
+     "released": "2022",
+     "status": "stale",
+     "does": "Older DAMO vision models: a light face detector with landmarks and a universal portrait-matting network (about 19 million downloads each).",
+     "good_at": "Cheap face boxes and cut-outs on CPU.",
+     "weak_at": "Not updated since 2023; newer detectors and matting networks exist.",
+     "people_say": "Still in the top 20 by download count, which suggests legacy pipelines; no thread read.",
+     "links": {
+      "home": "https://modelscope.cn/models/iic/cv_ddsar_face-detection_iclr23-damofd"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ms-swift",
+     "org": "ModelScope",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "A fine-tuning and alignment framework (PEFT, full-parameter, CPT, SFT, DPO, GRPO) covering 600+ LLMs and 300+ multimodal models including Qwen3.8, Gemma 4 and DeepSeek-V4.",
+     "good_at": "One recipe format across a very wide model range; direct pull from ModelScope.",
+     "weak_at": "Fine-tuning memory depends on the base model; documentation partly in Chinese.",
+     "people_say": "No thread read; the repo pushed on the day of research.",
+     "links": {
+      "repo": "https://github.com/modelscope/ms-swift"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DiffSynth-Studio",
+     "org": "ModelScope",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "A diffusion inference and training engine from the ModelScope team that supports Z-Image, Qwen-Image and Wan-style video models with low-VRAM offload.",
+     "good_at": "Running large diffusion models in small VRAM; about 13 thousand stars.",
+     "weak_at": "Moves fast; API changes with each model.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/modelscope/DiffSynth-Studio"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "modelscope.cn model trends and the iic/, Qwen/, Tongyi-MAI/ organisations",
+    "github.com/modelscope/FunASR releases and issues",
+    "ModelScope Studio spaces",
+    "hf-mirror style mirrors of Hub GGUFs",
+    "r/LocalLLaMA for English summaries of Alibaba drops"
+   ],
+   "gap": "English documentation and discussion are thin; there is no ModelScope-native hardware-fit panel; GGUF repos there are mostly re-uploads, so provenance needs checking."
+  },
+  {
+   "name": "Kaggle Models",
+   "does": "Google-run model catalog inside Kaggle that inherited TensorFlow Hub, hosts Google research and Gemma releases, and downloads through the kagglehub Python package.",
+   "uses": [
+    "Bioacoustics (Perch) and camera-trap species classification (SpeciesNet)",
+    "TF.js and TFLite face, hand, pose and audio models",
+    "Gemma and other open LLM weights for offline notebooks",
+    "Competition notebooks that need attached weights"
+   ],
+   "maturity": "mature",
+   "state_of_play": "TensorFlow Hub moved into Kaggle Models on 2023-11-15 and unmigrated assets were deleted on 2024-03-18, so the old tfhub.dev classics (BlazeFace, MediaPipe hand and face, MoveNet, YAMNet, Universal Sentence Encoder, MobileNet, toxicity) sit at the top of the downloads list with last updates in 2023. The live end of the catalog is Google's own work: Perch (Perch v2 listed at 410 MB, Apache-2.0), SpeciesNet (EfficientNet V2 M, 230 MB, updated 2026-06) and the Gemma family (Gemma 4 has 47 variations including QAT q4_0, GGUF, ONNX and 190 MB assistant drafters for multi-token prediction, and EmbeddingGemma 2 is listed). Newest and 'hottest' uploads are mostly user mirrors of Hugging Face weights ('unmodified mirror of ...') put there so competition notebooks can attach them offline, plus tiny XGBoost, LoRA and Titanic-style uploads; the API reports a capped 10,000 results. Decision-model vendors are starting to publish here too (Nace.AI Drex Max). Browsing needs JavaScript, but a public list API works without login and kagglehub needs a token only for gated or private assets.",
+   "entries": [
+    {
+     "name": "Kaggle Models hub (kaggle.com/models)",
+     "org": "Google (Kaggle)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [],
+     "licence": "Hosting service; each variation names its own licence (Apache 2.0, MIT, Gemma terms, 'Other')",
+     "released": "2023-11",
+     "status": "active",
+     "does": "Catalog of models grouped as owner/model/framework/variation, with frameworks such as TensorFlow 2, TFLite, TF.js, Keras, PyTorch, JAX, GGUF, ONNX and Transformers.",
+     "good_at": "Canonical home for Google research models and for TF Hub's legacy assets; easy attachment to Kaggle notebooks.",
+     "weak_at": "Search is JavaScript-only in the browser; most new uploads are mirrors; framework and variation naming is awkward compared with the Hub.",
+     "people_say": "The practical complaint is the inherited tfhub.dev break: unmigrated assets (including NVIDIA industrial U-Nets and Silero STT models) were deleted after 2024-03-18. No other practitioner thread read.",
+     "links": {
+      "home": "https://www.kaggle.com/models",
+      "repo": "https://github.com/tensorflow/tfhub.dev"
+     },
+     "community_links": []
+    },
+    {
+     "name": "kagglehub",
+     "org": "Kaggle",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Python library with model_download() and model_upload() using owner/model/framework/variation handles and a local cache in ~/.cache/kagglehub.",
+     "good_at": "Scripted downloads of Kaggle models; authentication only needed for private or consent-gated assets.",
+     "weak_at": "Small project (about 560 stars); open issues include improving resumable downloads and Windows install steps.",
+     "people_say": "The most active open issue asks for HTTP range validation and safer recovery on resumable downloads, which suggests large downloads are still brittle.",
+     "links": {
+      "repo": "https://github.com/Kaggle/kagglehub"
+     },
+     "community_links": [
+      "https://github.com/Kaggle/kagglehub/issues/322"
+     ]
+    },
+    {
+     "name": "Perch (Bird Vocalization Classifier v1 and v2)",
+     "org": "Google Research",
+     "kind": "neural-model",
+     "params": "about 100 MB (v1) / 410 MB (v2)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-02",
+     "status": "active",
+     "does": "A bioacoustics model that classifies nearly 15,000 species and produces audio embeddings for downstream tasks such as individual identification or coral-reef health; v2 is the current variation.",
+     "good_at": "5-second window bird and wildlife audio embeddings on a laptop.",
+     "weak_at": "The card says v1 logits are uncalibrated and the embedding is the real goal; TensorFlow packaging.",
+     "people_say": "About 440 votes on Kaggle, which is the highest of any non-LLM research model there; no thread read.",
+     "links": {
+      "home": "https://www.kaggle.com/models/google/bird-vocalization-classifier"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "SpeciesNet",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "EfficientNet V2 M (about 230 MB)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "A species classifier for motion-triggered wildlife camera-trap images, with Keras and PyTorch variations (v4.0.0 to v4.0.2).",
+     "good_at": "Triage of camera-trap photos by species on a modest machine.",
+     "weak_at": "Aimed at wildlife stills; not a general animal recogniser.",
+     "people_say": "The few relevant comments are brief: one commenter calls another model best-in-class and names Google's SpeciesNet as the next best option, and another asks how SpeciesNet compares with BioCLIP 2 and iNaturalist's model. Another notes that the name echoes ImageNet. There are no detailed reports of hands-on use.",
+     "links": {
+      "home": "https://www.kaggle.com/models/google/speciesnet"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47630392",
+      "https://news.ycombinator.com/item?id=47635829",
+      "https://news.ycombinator.com/item?id=43251218"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "BlazeFace (TF.js)",
+     "org": "Google (TensorFlow)",
+     "kind": "neural-model",
+     "params": "about 0.1M",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "browser",
+      "phone",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-10",
+     "status": "stale",
+     "does": "A lightweight single-shot face detector made for mobile GPUs and the browser.",
+     "good_at": "Real-time face boxes with almost no cost; it is the single most downloaded model in the Kaggle list.",
+     "weak_at": "Face detection only; not updated since 2023.",
+     "people_say": "Top of the downloads list by a long way, yet the model has barely changed since 2020; no thread read.",
+     "links": {
+      "home": "https://www.kaggle.com/models/tensorflow/blazeface",
+      "paper": "https://arxiv.org/abs/1907.05047"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MediaPipe hand, face and pose landmark models",
+     "org": "Google (MediaPipe)",
+     "kind": "neural-model",
+     "params": "2-6 MB each",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "browser",
+      "phone",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Kaggle-hosted TF.js models for face detection, face mesh, iris tracking, hand pose, BlazePose 3D and selfie segmentation, all built for real-time use on phones and in browsers.",
+     "good_at": "Webcam gesture and pose features with a few MB of weights; the MediaPipe repo has about 38 thousand stars.",
+     "weak_at": "Landmarks and segmentation only; the Kaggle copies were last updated in January 2023.",
+     "people_say": "The comments are mostly setup and integration problems rather than verdicts on the models. People report trouble installing the Python package, including on a Raspberry Pi 3 where a missing framework bindings module errors out. Others struggle to embed hand tracking in an existing Visual Studio C++ project, to add custom face effects with little documentation, and to run Holistic in a web worker.",
+     "links": {
+      "home": "https://www.kaggle.com/models/mediapipe/handpose-3d",
+      "repo": "https://github.com/google-ai-edge/mediapipe"
+     },
+     "community_links": [
+      "https://github.com/google-ai-edge/mediapipe/issues/1325",
+      "https://github.com/google-ai-edge/mediapipe/issues/1162",
+      "https://github.com/google-ai-edge/mediapipe/issues/3130",
+      "https://github.com/google-ai-edge/mediapipe/issues/1155",
+      "https://github.com/google-ai-edge/mediapipe/issues/2506"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "MoveNet",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "3-36 MB variants",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "browser",
+      "phone",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-04",
+     "status": "maintained",
+     "does": "A fast human-pose model (Lightning and Thunder, single and multi-pose) in TF.js, TFLite and TF2 builds, including int8 versions of 3-7 MB.",
+     "good_at": "Fitness and movement apps in the browser or on a phone CPU.",
+     "weak_at": "2D keypoints only; the Kaggle copy is from 2023.",
+     "people_say": "The few mentions are brief: one hobbyist built a posture-checking app on MoveNet in the browser and notes the model could support richer posture detection than the simple eye-height check they currently use. Another commenter points to MoveNet from TensorFlow.js paired with three.js as the tech behind a pose-tracking project.",
+     "links": {
+      "home": "https://www.kaggle.com/models/google/movenet"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=33773435",
+      "https://news.ycombinator.com/item?id=43826611"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "YAMNet",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "about 3.7M (MobileNet v1)",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-10",
+     "status": "maintained",
+     "does": "An audio event classifier that predicts 521 AudioSet classes from raw waveform, with TF2, TFLite, Coral and TF.js builds (4-18 MB).",
+     "good_at": "Generic sound tagging and embeddings on very small hardware.",
+     "weak_at": "521 fixed classes; trained in 2020.",
+     "people_say": "Practitioners mention YAMNet as an easy off-the-shelf choice for tagging audio, such as finding music sections in podcasts, feeding file-search pipelines, or serving as a pretrained embedding extractor with simple models like KNN or clustering on top. One commenter says that, being trained on YouTube data, it isn't very good for specific use cases and you'd need a custom model, and another team fine-tuned it for mobile classification but said Apple's newer built-in classifier was outstanding.",
+     "links": {
+      "home": "https://www.kaggle.com/models/google/yamnet"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49940790",
+      "https://news.ycombinator.com/item?id=48354633",
+      "https://news.ycombinator.com/item?id=47764705",
+      "https://news.ycombinator.com/item?id=37123082",
+      "https://news.ycombinator.com/item?id=28669678"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Universal Sentence Encoder",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "lite about 30 MB; multilingual 280 MB",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-12",
+     "status": "superseded",
+     "does": "Sentence encoders (English, lite, multilingual, CMLM) for similarity and classification.",
+     "good_at": "Still easy to load in TF.js and TF2.",
+     "weak_at": "Superseded by transformer embedders such as MiniLM, BGE and EmbeddingGemma.",
+     "people_say": "Kept alive by TF.js demos; no thread read.",
+     "links": {
+      "home": "https://www.kaggle.com/models/google/universal-sentence-encoder"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TF.js Toxicity classifier",
+     "org": "Google (TensorFlow)",
+     "kind": "neural-model",
+     "params": "29 MB",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-10",
+     "status": "stale",
+     "does": "A browser-side classifier for threatening, insulting, obscene and identity-hate text, trained on the Civil Comments dataset.",
+     "good_at": "Zero-server toxicity flagging in a web page.",
+     "weak_at": "Old model with known bias toward identity terms; not updated since 2023.",
+     "people_say": "298 votes, which is high for a 2020 model; no thread read.",
+     "links": {
+      "home": "https://www.kaggle.com/models/tensorflow/toxicity"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MiDaS depth (TFLite)",
+     "org": "Intel ISL",
+     "kind": "neural-model",
+     "params": "small-lite 66 MB",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2020-10",
+     "status": "superseded",
+     "does": "Monocular depth estimation from one RGB image in TFLite form (v2.1 small and small-lite).",
+     "good_at": "Cheap relative depth on a phone.",
+     "weak_at": "Newer depth models are sharper and metric.",
+     "people_say": "33 votes; no thread read.",
+     "links": {
+      "home": "https://www.kaggle.com/models/intel/midas"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Segment Anything (SAM 1)",
+     "org": "Meta FAIR",
+     "kind": "neural-model",
+     "params": "ViT-B 375 MB, ViT-L 1.25 GB, ViT-H 2.6 GB",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-04",
+     "status": "superseded",
+     "does": "The original promptable segmentation model; checkpoints are attached on Kaggle for notebooks.",
+     "good_at": "Point or box prompted masks; widespread tooling.",
+     "weak_at": "Superseded by SAM 2 and SAM 3 (SAM 3 on the Hub is manual-gated); no text prompts.",
+     "people_say": "484 Kaggle votes; no thread read.",
+     "links": {
+      "home": "https://www.kaggle.com/models/metaresearch/segment-anything",
+      "hf": "https://huggingface.co/facebook/sam3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "KerasCV YOLOV8",
+     "org": "Keras team",
+     "kind": "neural-model",
+     "params": "backbones up to xl (124 MB)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Keras implementation of the YOLOv8 detector with COCO and Pascal VOC checkpoints.",
+     "good_at": "Object detection in the Keras ecosystem under Apache-2.0 instead of the Ultralytics AGPL licence.",
+     "weak_at": "Not the same code as Ultralytics; fewer features around export and tracking.",
+     "people_say": "The only relevant mention is a Hacker News comment pointing people to KerasCV for pretrained models, listing YOLOv8 among the classics available there and noting that new models are added regularly. The other comments are repeated job ads or about different YOLO versions, so there is no hands-on feedback on this model.",
+     "links": {
+      "home": "https://www.kaggle.com/models/keras/yolov8"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=36682997"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "MobileNet and EfficientNet classifiers (TF Hub legacy)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "0.3M-20M",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-10",
+     "status": "maintained",
+     "does": "ImageNet classification and feature-vector models (MobileNet v1-v3, EfficientNet, EfficientNet V2) in TF2, TFLite and TF.js, from 2 MB to a few tens of MB; MobileNet v2 alone has 135 variations.",
+     "good_at": "Transfer-learning backbones that run on microcontrollers and phones.",
+     "weak_at": "Old ImageNet-1k features; modern backbones (DINO, SigLIP) transfer better.",
+     "people_say": "MobileNet v2 has 559 votes, second only to LLM families; no thread read.",
+     "links": {
+      "home": "https://www.kaggle.com/models/google/mobilenet-v3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 4 on Kaggle (E2B, E4B, QAT and drafters)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "E2B / E4B (about 8B with embeddings) plus 12B, 26B-A4B, 31B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "The Gemma 4 family with 47 variations on Kaggle across Flax, GGUF, ONNX and Transformers; the E4B QAT q4_0 GGUF is 5.15 GB on the Hub and 190 MB assistant checkpoints support multi-token-prediction speculative decoding.",
+     "good_at": "Multimodal (text, image, audio) small models that run on one 12-16 GB GPU or a phone; first-party QAT builds.",
+     "weak_at": "The larger sizes (26B, 31B) do not fit 16 GB comfortably; E4B has a quirky parameter count because of embedding tables.",
+     "people_say": "1,005 Kaggle votes and 30 million Ollama pulls; the Ollama default E4B tag is 9.5 GB while the QAT GGUF is 5.15 GB, so pick the build deliberately.",
+     "links": {
+      "home": "https://www.kaggle.com/models/google/gemma-4",
+      "hf": "https://huggingface.co/google/gemma-4-E4B-it-qat-q4_0-gguf"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "ModernBERT",
+     "org": "Answer.AI",
+     "kind": "neural-model",
+     "params": "base about 150M, large about 395M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "active",
+     "does": "A modern encoder-only (BERT-style) model trained on 2 trillion tokens of English and code with 8,192-token context, offered as ONNX, PyTorch and Transformers variations.",
+     "good_at": "Fast backbone for classifiers and rerankers; Convai's 421M Laya decision model is built on ModernBERT-large.",
+     "weak_at": "English and code only; needs fine-tuning for most tasks.",
+     "people_say": "Practitioners use ModernBERT as a compact base for fine-tuned task models, such as classifiers, judges, NLI and zero-shot models, and an on-device Android action picker that hands uncertain steps to a larger LLM. Commenters note the large zeroshot variant runs on modest hardware without a GPU and that it works well as an embedder in a simple classic pipeline. One person found it beat a T5 encoder for NLI, though Ettin did better still, and parameter for parameter encoders did well up to about 1B before a LoRA-tuned larger Qwen overtook them.",
+     "links": {
+      "home": "https://www.kaggle.com/models/answer-ai/modernbert"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50552564",
+      "https://news.ycombinator.com/item?id=50438297",
+      "https://news.ycombinator.com/item?id=50355300",
+      "https://news.ycombinator.com/item?id=50102792",
+      "https://news.ycombinator.com/item?id=50093240",
+      "https://news.ycombinator.com/item?id=50047102"
+     ],
+     "voices_checked": "2026-12-03"
+    }
+   ],
+   "watch": [
+    "kaggle.com/models?sortBy=updateTime",
+    "google, keras, mediapipe and qwen-lm owners on Kaggle",
+    "tensorflow/tfhub.dev migration notes",
+    "github.com/Kaggle/kagglehub issues",
+    "Kaggle competition Discussions for model-in-notebook tricks"
+   ],
+   "gap": "The catalog is thin for non-Google small specialist models; discoverability by task is weak and most new uploads are mirrors rather than originals."
+  },
+  {
+   "name": "Civitai",
+   "does": "A community hub for image-generation checkpoints, LoRAs, embeddings, upscalers and detectors, with a public REST API and an on-site generator.",
+   "uses": [
+    "Finding SDXL, Illustrious, Pony, Anima and Krea 2 checkpoints and LoRAs",
+    "ESRGAN-style upscalers for hires fixes",
+    "ADetailer YOLO detectors for face and hand repair",
+    "Textual inversions such as EasyNegative"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The Civitai API shows the all-time download leaders are still SD 1.5 and SDXL-era models (Realistic Vision V6.0 at 2.4 million, DreamShaper, majicMIX, Pony Diffusion V6 XL, epiCRealism, EasyNegative), but the last month's most-downloaded non-NSFW items are almost all on new bases: Anima (2B anime model from CircleStone Labs and Comfy Org), MOSS Image (OpenMOSS 5B, Apache-2.0), Krea 2 and Krea 2 Turbo (12.8B), MiniMax H3 Image, Illustrious and Z-Image Turbo. LoRAs account for over half of the top monthly downloads and a tenth are workflows. Upscalers and detectors are old and stable: 4x-UltraSharp, Remacri and NMKD Superscale are 64 MB ESRGAN files from 2023, and ADetailer detectors run 6 to 137 MB. The platform tightened its rules in 2025 after payment-processor pressure and a ban on real-person likeness models, and users archived removed models on Hugging Face; the licence field on each Civitai upload is a per-model rental/sell permission list, not an SPDX licence. The site source is open (civitai/civitai, Apache-2.0) and a new civitai CLI and agent skill read and download via the public API.",
+   "entries": [
+    {
+     "name": "Civitai (civitai.com)",
+     "org": "Civitai",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [],
+     "licence": "Hosting service; platform source Apache-2.0; each upload lists its own permissions (Image, RentCivit, Rent, Sell, SellMerge)",
+     "released": "2022",
+     "status": "active",
+     "does": "A model-sharing site with a public REST API (/api/v1/models filterable by type, base model, period and NSFW), an on-site generator, articles and a new Apps beta.",
+     "good_at": "By far the largest catalog of community diffusion checkpoints and LoRAs, with example images and version history.",
+     "weak_at": "Content policy has changed repeatedly and models vanish; the site blocks scripted page fetches (HTTP 403) so only the API is usable; most downloads need a token.",
+     "people_say": "404 Media reported in May 2025 that Civitai banned models generating real people's likeness, partly under pressure from payment processors and new AI laws, and users then mirrored removed models onto Hugging Face.",
+     "links": {
+      "home": "https://civitai.com",
+      "repo": "https://github.com/civitai/civitai"
+     },
+     "community_links": [
+      "https://404media.co/civitai-ban-of-real-people-content-deals-major-blow-to-the-nonconsensual-ai-porn-ecosystem"
+     ]
+    },
+    {
+     "name": "civitai CLI",
+     "org": "Civitai",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "A single static binary that browses and downloads models, images and articles from the public API and scaffolds and validates Civitai Apps (submission is invite-only beta).",
+     "good_at": "Scripted model downloads without the web UI; anonymous reads, token for most downloads.",
+     "weak_at": "Apps submission is gated; project is only a few weeks old.",
+     "people_say": "No community thread read; it ships an agent-onboarding prompt and an agent skill for image generation.",
+     "links": {
+      "repo": "https://github.com/civitai/cli"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Anima (CircleStone Labs x Comfy Org)",
+     "org": "CircleStone Labs / Comfy Org",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "CircleStone Labs non-commercial licence",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A 2-billion-parameter anime and illustration text-to-image model with Base, Aesthetic and Turbo (CFG 1, 8-12 steps) versions; a 4.1 GB bf16 checkpoint plus separate text encoder and VAE.",
+     "good_at": "Fast anime and stylised art on small GPUs; the biggest base model by downloads on Civitai this month.",
+     "weak_at": "Non-commercial licence; poor at realism; trained on anime data cut off in September 2025.",
+     "people_say": "Its Turbo v1.2 release was the top monthly checkpoint on Civitai (about 325 thousand downloads), and its author recommends starting with Turbo for iteration.",
+     "links": {
+      "hf": "https://huggingface.co/circlestone-labs/Anima",
+      "home": "https://civitai.com/models/2458426"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "MOSS-Image",
+     "org": "OpenMOSS-Team (Comfy-Org repack)",
+     "kind": "neural-model",
+     "params": "5B (plus Qwen3.5-9B text encoder)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A bilingual (English and Chinese) text-to-image diffusion model in Base and SFT versions with an 8-step distilled variant, ComfyUI-ready int8 builds and Unsloth GGUF quants as small as 2.8 GB.",
+     "good_at": "Apache-licensed base with Civitai LoRAs already in the monthly top list; runs in under 16 GB with the text encoder quantized.",
+     "weak_at": "Very new; ecosystem tooling and the text encoder add memory.",
+     "people_say": "Users are impressed that a 5B model gets fine details like eyes right, with some calling it better than Flux 2 Klein for text-to-image and praising its design capabilities out of the box. Reports of problems are milder: occasional bad anatomy that a different seed fixes, and the step-distilled version struggling with photo-quality skin. People run it in ComfyUI on machines like a DGX Spark, where one user saw 30-step 1-megapixel images take roughly 2-3 minutes.",
+     "links": {
+      "hf": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50728671",
+      "https://news.ycombinator.com/item?id=50636865",
+      "https://news.ycombinator.com/item?id=50377455",
+      "https://news.ycombinator.com/item?id=50132525",
+      "https://news.ycombinator.com/item?id=50124379"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Krea 2 and Krea 2 Turbo",
+     "org": "Krea",
+     "kind": "neural-model",
+     "params": "12.8B",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Krea 2 Community License",
+     "released": "2026-06",
+     "status": "active",
+     "does": "A 12.8B open-weight text-to-image model with Raw and Turbo versions; Comfy-Org repacks include fp8 and int8 files that bring it near 13 GB.",
+     "good_at": "High-quality general image generation with a growing set of official style LoRAs (watercolor, tarot, retro anime and more).",
+     "weak_at": "Barely fits 16 GB even at fp8; bespoke community licence.",
+     "people_say": "Practitioners note that Krea released both Turbo and a fine-tunable Raw version, and that Koboldcpp already runs Krea 2 Turbo via GGUF. One commenter objects that it isn't truly open source because the license caps commercial use at companies under $1M in annual revenue. Another says hosted Krea 2 Medium Turbo is cheap per image and comparable in quality to a cheap competing flash model.",
+     "links": {
+      "hf": "https://huggingface.co/Comfy-Org/Krea-2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48678407",
+      "https://news.ycombinator.com/item?id=48670478",
+      "https://news.ycombinator.com/item?id=50548797",
+      "https://news.ycombinator.com/item?id=48661957"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Illustrious XL",
+     "org": "OnomaAI Research",
+     "kind": "neural-model",
+     "params": "2.57B (SDXL-class)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Fair AI Public License 1.0-SD",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "An SDXL-based anime base model that many fine-tunes (Babes, Pie and others) and LoRAs use.",
+     "good_at": "Large LoRA ecosystem; runs in 8 GB VRAM.",
+     "weak_at": "Being displaced by newer small bases (Anima) for anime work.",
+     "people_say": "Illustrious LoRAs and checkpoints still hold about 5 to 11 of the weekly top 100 on Civitai, down from earlier dominance.",
+     "links": {
+      "hf": "https://huggingface.co/OnomaAIResearch/Illustrious-xl-early-release-v0"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pony Diffusion V6 XL",
+     "org": "Pony Diffusion team (community)",
+     "kind": "neural-model",
+     "params": "SDXL-class (6.6 GB file)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Custom per-model licence on the Civitai page",
+     "released": "2024",
+     "status": "maintained",
+     "does": "An SDXL model trained for stylised and character content with tag-style prompts, base for many LoRAs and mixes (CyberRealistic Pony, Not Artists Styles).",
+     "good_at": "Character and style flexibility; very large LoRA library.",
+     "weak_at": "Prompting depends on score tags; superseded in mindshare by newer bases.",
+     "people_say": "Over 1.1 million downloads on its page; Pony LoRAs are still among the all-time top uploads.",
+     "links": {
+      "home": "https://civitai.com/models/257749"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SD 1.5 realism checkpoints (Realistic Vision, DreamShaper, majicMIX, epiCRealism)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "about 0.9B (2 GB files)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Per-model (typically image use and rent allowed; check each page)",
+     "released": "2023",
+     "status": "stale",
+     "does": "Fine-tuned Stable Diffusion 1.5 checkpoints; Realistic Vision V6.0 has about 2.4 million downloads, DreamShaper 1.7 million, majicMIX 1.3 million, epiCRealism 0.9 million.",
+     "good_at": "Run in 4 GB VRAM or on phones and Macs; huge LoRA and ControlNet compatibility.",
+     "weak_at": "Low native resolution and weak text and hands compared with SDXL and newer bases.",
+     "people_say": "Still lead the all-time download table, but are absent from the monthly top list, which is now dominated by newer bases.",
+     "links": {
+      "home": "https://civitai.com/models/4201"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SDXL realism checkpoints (RealVisXL V5, DreamShaper XL, epiCRealism XL)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "about 2.6B (6.6 GB files)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Per-model",
+     "released": "2024",
+     "status": "maintained",
+     "does": "SDXL fine-tunes with 0.6 to 0.7 million downloads each; the Lightning and Hyper variants work in 4-8 steps.",
+     "good_at": "1024-pixel output on an 8 GB card.",
+     "weak_at": "Superseded for new work by 2026 bases.",
+     "people_say": "One commenter says SDXL is still very viable for realism thanks to the large number of fine-tuned checkpoints and LoRAs. They add that prompt adherence is weak: newer models like Qwen-Image, Z-Image and Flux.2 crush it on moderately complex scenes.",
+     "links": {
+      "home": "https://civitai.com/models/139562"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48201311"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "ESRGAN upscalers (4x-UltraSharp, Remacri, NMKD Superscale)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "about 16M (64 MB files)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Per-model; usually shown as image use allowed",
+     "released": "2023",
+     "status": "maintained",
+     "does": "ESRGAN-family .pth upscalers used in hires fix and tile upscaling; 4x-UltraSharp has about 271 thousand downloads, Remacri 183 thousand.",
+     "good_at": "Sharp 4x upscales for diffusion output; run on 2-4 GB VRAM.",
+     "weak_at": "Can add artefacts and an over-sharp look; no generative detail.",
+     "people_say": "Commenters treat ESRGAN-family upscalers as a standard, easy fix for weak-looking images. They run them before img2img or ControlNet passes, and they are also built into apps like Draw Things. Real-ESRGAN gets praise for cleaning up old low-res anime. One caveat is that upscalers can't recover lost information and effectively hallucinate detail, and one user saw fine-tuning ESRGAN on earlier upscales amplify subtle artifacts.",
+     "links": {
+      "home": "https://civitai.com/models/116225"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44837380",
+      "https://news.ycombinator.com/item?id=34089437",
+      "https://news.ycombinator.com/item?id=39123364",
+      "https://news.ycombinator.com/item?id=39890956",
+      "https://news.ycombinator.com/item?id=35332972"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "ADetailer YOLO detectors",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "3M-70M (6-137 MB files)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Per upload; many are YOLOv8-derived and carry the Ultralytics AGPL-3.0 terms",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Detection and segmentation weights (eyes, hands, anime faces, mouths, speech bubbles, teeth) that tell ADetailer or ComfyUI nodes which region to re-draw.",
+     "good_at": "Automatic fix-ups of small faces and hands in generated images at almost no cost.",
+     "weak_at": "Licence is murky for commercial use because of AGPL lineage; each file is single purpose.",
+     "people_say": "The Eyeful and Eyes-detection uploads have 40 to 60 thousand downloads each; no thread read.",
+     "links": {
+      "home": "https://civitai.com/models/178518"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EasyNegative (textual inversion)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "embedding (KB-sized)",
+     "footprint_gb": 0.001,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Per-model (image, rent and sell permissions)",
+     "released": "2023-02",
+     "status": "stale",
+     "does": "A negative-prompt embedding for SD 1.5 that suppresses common defects; about 764 thousand downloads.",
+     "good_at": "One-token fix for SD 1.5 artefacts.",
+     "weak_at": "Only for SD 1.5 family; newer bases do not use it.",
+     "people_say": "Its 51 thousand likes show how embedded it is in older prompt recipes; no thread read.",
+     "links": {
+      "home": "https://civitai.com/models/7808"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Style and concept LoRAs",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "rank-limited adapters (55-265 MB)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Per-model",
+     "released": "2023",
+     "status": "active",
+     "does": "Small adapter files that bolt a style, character or concept onto a base model; LoRAs were 54 of the 100 most-downloaded items last month.",
+     "good_at": "Cheap specialisation without a new checkpoint.",
+     "weak_at": "Tied to one base model; quality and safety of uploads vary.",
+     "people_say": "Users describe a large community that teaches Stable Diffusion new styles and concepts at home cheaply with LoRAs, alongside textual inversions, checkpoints and ControlNet. Others report limits: grabbing LoRAs from Civitai to force a model to draw something unfamiliar runs into entangled form and style in the base model, and flaws like mangled hands or concept bleed seem too deep for fine-tuning to fix.",
+     "links": {
+      "home": "https://civitai.com/models/599757"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=38012163",
+      "https://news.ycombinator.com/item?id=35818514",
+      "https://news.ycombinator.com/item?id=41130829",
+      "https://news.ycombinator.com/item?id=34261120"
+     ],
+     "voices_checked": "2026-12-03"
+    }
+   ],
+   "watch": [
+    "civitai.com/api/v1/models?sort=Most Downloaded&period=Month",
+    "github.com/civitai/cli and civitai/civitai",
+    "Comfy-Org and circlestone-labs repos on the Hub",
+    "404 Media and Decrypt policy reporting",
+    "r/StableDiffusion and r/comfyui"
+   ],
+   "gap": "No stable permanent archive: removed models survive only as community mirrors; licences are per-upload permission flags rather than SPDX; the web site cannot be scraped, so completeness depends on the API."
+  },
+  {
+   "name": "Ollama library",
+   "does": "A curated registry of ready-to-run packaged models for the Ollama runtime, pulled with one command and served over a local REST and OpenAI-compatible API.",
+   "uses": [
+    "One-command local chat, embedding and vision models",
+    "Embedding backends for RAG and agent memory",
+    "Local tool-calling models for agents",
+    "Typed decision and routing models"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The library page lists 273 model families on 2026-12-02. By pulls the leaders are still Llama 3.1 (121.6 million), nomic-embed-text (99.9 million), DeepSeek-R1 (95.6 million), Llama 3.2 and Qwen2.5, with Gemma 4 (30 million) and Qwen3.5 (28 million) as the newest big entries. Small specialists are well represented: embedding families (nomic-embed-text, mxbai-embed-large, bge-m3, all-minilm, qwen3-embedding, embeddinggemma-2), OCR (glm-ocr at 9.6 million pulls, deepseek-ocr), translategemma, medgemma, functiongemma at 270M, reader-lm, nuextract, guard models, plus a new 'decision' capability tag for models that return calibrated answers instead of text (laya, d1, d3, strands-decider, nimble, tev1, kev, pplx-decider, clef). Many new entries are 'cloud' only (GLM, Kimi, MiniMax, DeepSeek V4, Muse Spark Open), which are out of scope here, and Ollama v0.40.19 is current (2026-11-26). Critics say Ollama's names can mislead (the deepseek-r1 default tag is a small distilled model), its template handling and registry packaging lag upstream, storage is in hashed blobs that other tools cannot reuse and cloud models blur the local-only promise; fans say it remains the easiest way to get a working model. You can also pull any Hub GGUF with ollama run hf.co/<user>/<repo>:<quant>.",
+   "entries": [
+    {
+     "name": "Ollama (runtime and registry)",
+     "org": "Ollama",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (source); free app; paid cloud tiers excluded here",
+     "released": "2023-07",
+     "status": "active",
+     "does": "A local model server and CLI with its own registry, Modelfile packaging, an MLX runner on Apple silicon and a v1/systemone endpoint for decision models; v0.40.19 was released 2026-11-26.",
+     "good_at": "Easiest first run: one command, sensible defaults, bundled chat template and parameters, an enormous integration ecosystem (about 189 thousand GitHub stars).",
+     "weak_at": "Hashed model storage not shared with other tools; limited quant choices; names can hide that a tag is a distilled variant; cloud models appear in the same list.",
+     "people_say": "A dev.to summary of the r/LocalLLaMA 'Stop using Ollama' thread (1,175 upvotes, 345 comments) lists complaints about about attribution to llama.cpp, lock-in and conservative defaults, while noting replies still credited its easy setup and curated registry; a Hacker News commenter found the store out of date and moved to llama-swap with raw GGUFs, another said a curated library is simpler than browsing Hub.",
+     "links": {
+      "home": "https://ollama.com/library",
+      "repo": "https://github.com/ollama/ollama"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49268552",
+      "https://news.ycombinator.com/item?id=47788385",
+      "https://sleepingrobots.com/dreams/stop-using-ollama/",
+      "https://dev.to/jamilxt/1175-redditors-just-told-you-to-stop-using-ollama-heres-why-local-ai-tooling-got-serious-2eia",
+      "https://discuss.huggingface.co/t/gguf-vs-ollama-direct-pull-which-one-actually-performs-better-need-guidance/175181"
+     ]
+    },
+    {
+     "name": "Ollama hf.co direct pull",
+     "org": "Hugging Face / Ollama",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Per model",
+     "released": "2024",
+     "status": "active",
+     "does": "Lets Ollama run any GGUF repo on the Hub (ollama run hf.co/user/repo:Q4_K_M), bypassing the curated library.",
+     "good_at": "Gets new models and any quant size the day they land on the Hub.",
+     "weak_at": "Template and parameters may not be set the way the creator intended; an ambiguous quant tag can resolve to the wrong file.",
+     "people_say": "A Hugging Face forum answer says GGUF is not worse than Ollama's own pull; the difference usually comes from chat template, stop tokens, context length and default parameters, which Ollama bundles for you.",
+     "links": {
+      "home": "https://huggingface.co/docs/hub/en/ollama"
+     },
+     "community_links": [
+      "https://discuss.huggingface.co/t/gguf-vs-ollama-direct-pull-which-one-actually-performs-better-need-guidance/175181",
+      "https://discuss.huggingface.co/t/site-problem-for-ollama-pull/178339"
+     ]
+    },
+    {
+     "name": "embeddinggemma-2",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "270M-740M (multimodal)",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A multimodal embedder that maps text, code, images, video and audio into one 768-dimension space; Ollama has 270M (378 MB), 440M, 570M (990 MB) and 740M (1.3 GB, text plus image) packages, and Transformers.js ONNX and LiteRT-LM builds exist.",
+     "good_at": "Smallest sizes run on a phone; one embedding space for mixed media; Matryoshka-style sizes.",
+     "weak_at": "Newer, so fewer retrieval comparisons by independent users; larger variants need more memory for the audio and vision towers.",
+     "people_say": "Practitioners are enthusiastic: one says it has been \"absolutely blowing my mind,\" another says people aren't paying enough attention to it, and commenters see it as part of Google's push into multimedia with audio and image support. One builder embedded all of Hacker News with it on a laptop's integrated GPU, then ran int8 queries on the CPU. It is a multimodal embedding model rather than a decision model, so for few-shot classification one commenter would rather use a small audio-capable LLM, though a traditional classifier trained on its embeddings works well.",
+     "links": {
+      "hf": "https://huggingface.co/google/embeddinggemma-2",
+      "home": "https://ollama.com/library/embeddinggemma-2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50199218",
+      "https://news.ycombinator.com/item?id=50071960",
+      "https://news.ycombinator.com/item?id=50480483",
+      "https://news.ycombinator.com/item?id=50290768",
+      "https://news.ycombinator.com/item?id=50135748",
+      "https://news.ycombinator.com/item?id=50080176"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "nomic-embed-text",
+     "org": "Nomic AI",
+     "kind": "neural-model",
+     "params": "137M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "A long-context text embedder (the Ollama tag is 274 MB at fp16).",
+     "good_at": "The default Ollama embedding model with about 99.9 million pulls; fast on CPU; also in Transformers.js.",
+     "weak_at": "English-centred v1.5; newer multilingual models (v2-moe, bge-m3, Qwen3-Embedding) are stronger across languages.",
+     "people_say": "Practitioners mostly mention nomic-embed-text as the default local embedder in small retrieval and agent-memory projects, typically run through Ollama and paired with SQLite, Chroma or BM25 keyword search in hybrid setups. It's also suggested as a go-to choice when searching Hugging Face for embedding models, alongside Qwen3-Embedding. One builder using it for semantic search over Urban Dictionary says they are still looking for a better open-source embedding model.",
+     "links": {
+      "hf": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
+      "home": "https://ollama.com/library/nomic-embed-text"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47353339",
+      "https://news.ycombinator.com/item?id=47349319",
+      "https://news.ycombinator.com/item?id=48841008",
+      "https://news.ycombinator.com/item?id=47304386"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "all-minilm",
+     "org": "sentence-transformers",
+     "kind": "neural-model",
+     "params": "22M and 33M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "The smallest embedding packages in the registry (22M and 33M).",
+     "good_at": "Instant embeddings on any machine; about 4 million pulls.",
+     "weak_at": "English, short context.",
+     "people_say": "Practitioners mostly mention all-MiniLM-L6-v2 as a tiny default embedder for local retrieval, for example paired with BM25 in a local ADR search CLI via Transformers.js, and as small enough for mobile/edge at about 91 MB (45 MB quantized). One user reports it stays close to a much larger bge model on a banking intent classification task, while others note its 512-token window forces chunking and that gte-small scores higher on MTEB.",
+     "links": {
+      "home": "https://ollama.com/library/all-minilm",
+      "hf": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50487241",
+      "https://news.ycombinator.com/item?id=49886037",
+      "https://news.ycombinator.com/item?id=49833068",
+      "https://news.ycombinator.com/item?id=49739903",
+      "https://news.ycombinator.com/item?id=48812082"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "mxbai-embed-large",
+     "org": "mixedbread.ai",
+     "kind": "neural-model",
+     "params": "335M",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "A large English embedder with 17.6 million Ollama pulls.",
+     "good_at": "Higher retrieval quality than MiniLM-class models while still small.",
+     "weak_at": "English; 512-token input.",
+     "people_say": "Practitioners mention mxbai-embed-large as a go-to local embedder through Ollama, for example in a fully local Dify setup that ingests Obsidian notes for question answering, or for precomputing word embeddings for a lookup tool. One user found it gave more enjoyable results than a coding-focused embedding model they tried, and another lists it as a small (about 669 MB) staple alongside their chat models.",
+     "links": {
+      "hf": "https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1",
+      "home": "https://ollama.com/library/mxbai-embed-large"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43989121",
+      "https://news.ycombinator.com/item?id=40898717",
+      "https://news.ycombinator.com/item?id=41652123"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "bge-m3",
+     "org": "BAAI",
+     "kind": "neural-model",
+     "params": "567M",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-01",
+     "status": "maintained",
+     "does": "A multilingual, multi-function (dense, sparse, multi-vector) embedder with 8K context; the Ollama package is 1.2 GB.",
+     "good_at": "Cross-lingual search and long documents; about 9 million pulls and 38 million Hub downloads.",
+     "weak_at": "Larger than MiniLM-class; the Ollama tag exposes only the dense vector.",
+     "people_say": "Practitioners mention bge-m3 mainly as a go-to open embedder for dense retrieval, often paired with BM25 in hybrid search, and as the 1024-dim local embedder served through Ollama in memory and RAG tools. One commenter found another model \"junk compared to BGE M3\" on their retrieval tasks, and its 8,192-token input window and multilingual coverage come up, including a smaller multilingual model distilled from it.",
+     "links": {
+      "hf": "https://huggingface.co/BAAI/bge-m3",
+      "home": "https://ollama.com/library/bge-m3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47204524",
+      "https://news.ycombinator.com/item?id=47078119",
+      "https://news.ycombinator.com/item?id=46083076",
+      "https://news.ycombinator.com/item?id=49740582",
+      "https://news.ycombinator.com/item?id=48875295"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "qwen3-embedding",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "0.6B, 4B, 8B",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "A multilingual embedding family in three sizes; the 0.6B package is 639 MB and the 4B is 2.5 GB.",
+     "good_at": "Size choices from a laptop CPU to a 16 GB GPU; 0.6B has 5.6 million Hub downloads.",
+     "weak_at": "The default 'latest' tag is the 8B at 4.7 GB.",
+     "people_say": "People mostly mention the small 0.6B model as a go-to local embedder for RAG and semantic search, often run via llama.cpp or MLX and stored in SQLite or Postgres with pgvector, sometimes paired with a Qwen reranker or hybrid lexical search. The 4B is also run locally, with one user noting it works on an older 8 GB GPU at a decent fraction of a bigger card's speed, and the long context window is cited as making chunking easier.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
+      "home": "https://ollama.com/library/qwen3-embedding"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50058950",
+      "https://news.ycombinator.com/item?id=47619455",
+      "https://news.ycombinator.com/item?id=47585050",
+      "https://news.ycombinator.com/item?id=48841008",
+      "https://news.ycombinator.com/item?id=49740803",
+      "https://news.ycombinator.com/item?id=49739903"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "granite-embedding 30M",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "30M and 278M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Small English (30M) and multilingual (278M) dense embedders; a 30M sparse variant also exists on the Hub.",
+     "good_at": "Apache-licensed corporate-friendly embedder at MiniLM size.",
+     "weak_at": "Low download counts compared with MiniLM and BGE.",
+     "people_say": "One commenter noticed that a small AI-text-detection classifier shares the architecture of ibm-granite/granite-embedding-30m-english, with a binary classification head on top. They used that model to build a browser extension that highlights likely LLM-generated text, so the 30M English embedder looks usable as a base for fine-tuned classifiers.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-embedding-30m-english",
+      "home": "https://ollama.com/library/granite-embedding"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48976190"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "functiongemma",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "270M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Gemma terms",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A Gemma 3 270M variant fine-tuned for function calling in single-turn scenarios; 301 MB on Ollama.",
+     "good_at": "A tool-call router small enough for a phone or Raspberry Pi; designed to be fine-tuned on your own tool set.",
+     "weak_at": "Not a chat model; the card says it needs task-specific fine-tuning for best accuracy; Gemma licence terms apply.",
+     "people_say": "Commenters see FunctionGemma as a tiny, fast model that is meant to be fine-tuned for a specific tool set. One person's fine-tune reached good tool-call accuracy on a Runescape database interface and beat the other small models they tried. Without fine-tuning, others found it unreliable, too error-prone for a terminal assistant, and worse than Liquid's LFM2.5 230M. It is also listed among the very small, very limited models whose usefulness depends on the use case.",
+     "links": {
+      "hf": "https://huggingface.co/google/functiongemma-270m-it",
+      "home": "https://ollama.com/library/functiongemma"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49760514",
+      "https://news.ycombinator.com/item?id=49568989",
+      "https://news.ycombinator.com/item?id=49568789",
+      "https://news.ycombinator.com/item?id=49568717",
+      "https://news.ycombinator.com/item?id=49256008",
+      "https://news.ycombinator.com/item?id=48709078"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "translategemma",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "4B, 12B, 27B",
+     "footprint_gb": 3.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Gemma terms (gated on the Hub)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Open translation models built on Gemma 3 for 55 languages, with text and image input; Ollama packages are 3.3 GB (4B), 8.1 GB (12B) and 17 GB (27B).",
+     "good_at": "Local translation on a laptop at 4B; handles text inside images.",
+     "weak_at": "Single fixed prompt format; the 27B package does not fit 16 GB.",
+     "people_say": "Users report good results for its size: one developer uses it in an Android Studio localization plugin, another runs the 27B locally on a MacBook to extract text from images, translate it to English and describe the picture, and a short comment simply calls it great. People also use it as a local translator for privacy and as a base for fine-tuning on smaller languages like Welsh, though one tester noted that models differ in the interface they expect and in how they handle proper nouns and markdown.",
+     "links": {
+      "hf": "https://huggingface.co/google/translategemma-4b-it",
+      "home": "https://ollama.com/library/translategemma"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49311345",
+      "https://news.ycombinator.com/item?id=47847238",
+      "https://news.ycombinator.com/item?id=47585755",
+      "https://news.ycombinator.com/item?id=47431107",
+      "https://news.ycombinator.com/item?id=48121803",
+      "https://news.ycombinator.com/item?id=47851124"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "glm-ocr",
+     "org": "Z.ai (Zhipu)",
+     "kind": "neural-model",
+     "params": "1.3B",
+     "footprint_gb": 1.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A document OCR model with a CogViT visual encoder and a 0.5B GLM decoder; Ollama packages are 1.8 GB (q8_0) to 2.7 GB (bf16), with GGUF and Transformers.js support.",
+     "good_at": "Complex-document OCR at under 3 GB; about 9.6 million Ollama pulls and 2.5 million Hub downloads.",
+     "weak_at": "Specific to documents; not independently compared here.",
+     "people_say": "Practitioners praise GLM-OCR as a small model that runs on modest hardware, even laptops, with no token costs, and some say it beats Claude at plain OCR. One user found it slightly less accurate than Datalab Chandra but faster and cheaper, and another got good results on complex handwritten documents. A complaint from a datasheet-processing project was slow output, hallucinations, and failure to follow the requested schema.",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/GLM-OCR",
+      "home": "https://ollama.com/library/glm-ocr"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49577756",
+      "https://news.ycombinator.com/item?id=49421088",
+      "https://news.ycombinator.com/item?id=48750605",
+      "https://news.ycombinator.com/item?id=48937089"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "deepseek-ocr",
+     "org": "DeepSeek",
+     "kind": "neural-model",
+     "params": "3.3B",
+     "footprint_gb": 6.7,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "A vision-language OCR model that compresses page images into few tokens; the Ollama package is 6.7 GB.",
+     "good_at": "Token-efficient OCR with grounding prompts.",
+     "weak_at": "Sensitive to exact prompt punctuation and newlines according to its Ollama page; superseded by DeepSeek-OCR-2 (2026-01).",
+     "people_say": "Practitioners mostly mention DeepSeek-OCR as one option among open OCR models. One commenter who tested many models found it performed significantly worse than Datalab Chandra and GLM OCR, which they rated more accurate or faster and cheaper. Others see its token-compressing approach as promising for cutting long-context costs, and note that newer models are being fine-tuned from it.",
+     "links": {
+      "hf": "https://huggingface.co/deepseek-ai/DeepSeek-OCR",
+      "home": "https://ollama.com/library/deepseek-ocr"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49421088",
+      "https://news.ycombinator.com/item?id=50233587",
+      "https://news.ycombinator.com/item?id=50726010"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "medgemma (4B)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "4B (27B also)",
+     "footprint_gb": 3.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Health AI Developer Foundations terms (gated)",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Gemma 3 variants trained on medical text and images; MedGemma 1.5 4B is the update; both 4B packages are 3.3 GB on Ollama.",
+     "good_at": "Local medical image and text comprehension prototypes.",
+     "weak_at": "Not a medical device; gated licence; the 27B package (17 GB) does not fit 16 GB.",
+     "people_say": "Reports are mixed: one commenter says the 27B is on par with frontier models and the 4B is \"insanely good\" for lighter workloads, and another runs medgemma locally via llama.cpp with good GGUF results. Others are critical: a pathology test of the 27B and 1.5 4B found very low full agreement with reference diagnoses while both models reported high confidence, and a medical nonprofit found gpt-5-mini beat medgemma on specialist-recommendation cases.",
+     "links": {
+      "hf": "https://huggingface.co/google/medgemma-1.5-4b-it",
+      "home": "https://ollama.com/library/medgemma1.5"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48280595",
+      "https://news.ycombinator.com/item?id=48361161",
+      "https://news.ycombinator.com/item?id=48718018",
+      "https://news.ycombinator.com/item?id=48001678"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Laya (decision model)",
+     "org": "Convai Innovations",
+     "kind": "neural-model",
+     "params": "421M (322M multilingual)",
+     "footprint_gb": 0.85,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "An encoder (ModernBERT-large) with a decision head that scores every option of up to 64 typed questions in one forward pass, with no text generation; shipped for email triage, content safety, intent routing and fact verification.",
+     "good_at": "Millisecond routing and classification with calibrated probabilities, as the card puts it 'nothing to parse, nothing to hallucinate'.",
+     "weak_at": "Not a chat model; you must frame the question and options; needs Ollama 0.40 or newer.",
+     "people_say": "Its Hub repo has about 5,900 likes in two and a half months but only 17 thousand downloads, which suggests more interest than deployment so far.",
+     "links": {
+      "hf": "https://huggingface.co/convaiinnovations/laya",
+      "home": "https://ollama.com/library/laya"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "d3 (vLLM Semantic Router decision models)",
+     "org": "vLLM Semantic Router",
+     "kind": "neural-model",
+     "params": "2B, 4B, 9B, 27B",
+     "footprint_gb": 3.6,
+     "runs_on": [
+      "apple",
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Decision models that take text, JSON state or a still image plus typed questions and return scores for choices, yes/no and rating scales, used to route support tickets and triage documents; d3:2b needs about 3.6 GB and the 4B default about 5.6 GB on Apple silicon.",
+     "good_at": "Tiny-to-mid sizes that sit in front of an agent as a router or judge.",
+     "weak_at": "Quality figures are the publisher's own index and are not repeated here; larger sizes (27B at 28.6 GB) exceed 16 GB.",
+     "people_say": "Ollama shows about 156 thousand pulls and a d3-ultra repo (26B) is on the Hub; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/vllm-sr/d3-ultra",
+      "home": "https://ollama.com/library/d3"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "d1 and d1-omni (Liquid AI decision models)",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "3B (d1) and 600M (d1-omni)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "LFM Open License v1",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Decision models built on LFM2.5-VL-3B (d1, 3.7 GB) and a 600M multimodal audio-capable variant (d1-omni) that return calibrated probabilities for typed questions.",
+     "good_at": "Small multimodal decisions on-device.",
+     "weak_at": "LFM Open License has usage conditions; not a chat model.",
+     "people_say": "About 104 thousand and 89 thousand Ollama pulls; no thread read.",
+     "links": {
+      "home": "https://ollama.com/library/d1"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "strands-decider",
+     "org": "Strands Agents",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A 2B decision model on Qwen3.5-2B-Base with a trained decision head for classification, routing and scoring; the Ollama package is 2.0 GB and needs Ollama 0.40 on an Apple-silicon Mac (MLX).",
+     "good_at": "Agent routing decisions for the Strands framework.",
+     "weak_at": "Ollama build is Mac-only; Hub repos exist for other runtimes.",
+     "people_say": "Commenters describe Strands Decider as a discriminative model with a classification head rather than a generative LLM, similar in purpose to Jev, and see the main story as a tiny 2B model replacing a large, expensive LLM (Sonnet 4.6) in a high-volume classification workload at Amazon. Some pushed back that the setup isn't really an \"agent\", and one flagged that on long tickets it drops the oldest comments to fit.",
+     "links": {
+      "hf": "https://huggingface.co/StrandsAgents/strands-decider-2B-qwen3.5-v1-2610",
+      "home": "https://ollama.com/library/strands-decider"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50540296",
+      "https://news.ycombinator.com/item?id=50539672",
+      "https://news.ycombinator.com/item?id=50440543",
+      "https://news.ycombinator.com/item?id=50444431",
+      "https://news.ycombinator.com/item?id=50439491"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "bonsai-2 (ternary vision models)",
+     "org": "Prism ML",
+     "kind": "neural-model",
+     "params": "2B, 4B, 9B, 27B (ternary)",
+     "footprint_gb": 0.9,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Vision-capable thinking and tool-calling models in ternary weights: 2B is 911 MB, 4B 1.6 GB, default 3.2 GB and 27B 8.3 GB on Ollama, all with 256K context.",
+     "good_at": "A 27B-class model in 8.3 GB; about half the size of standard 4-bit builds.",
+     "weak_at": "Vendor-reported quality; some low-bit kernels are in a fork.",
+     "people_say": "Users running the 27B Ternary Bonsai 2.5 on a 24GB Mac mini report roughly 22-25 tokens/s with the Q2 GGUF, rising to about 49 tokens/s with speculative decoding, and 128k context fits in memory, making it plausible for agentic or batch coding. One says it is the first local model that lets them skip a cheap hosted model like Haiku for tasks in that scope. Others are more cautious: Bonsai 2 was judged worse than Qwen 27B Q4 in agentic coding, 2.5 is seen as a very good Q2-style quant trading some quality for speed, and one user's long-task test improved on time but not on steps passed.",
+     "links": {
+      "hf": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf",
+      "home": "https://ollama.com/library/bonsai-2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50736824",
+      "https://news.ycombinator.com/item?id=50718343",
+      "https://news.ycombinator.com/item?id=50636582",
+      "https://news.ycombinator.com/item?id=50635106",
+      "https://news.ycombinator.com/item?id=50634916",
+      "https://news.ycombinator.com/item?id=50634870"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "LFM3 family (1.7B, VL-2B, Audio-2B, Omni-2B)",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "1.7B-2B",
+     "footprint_gb": 1.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "LFM Open License v1",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Tri-hybrid on-device models: a 1.7B text/tool model (1.7 GB on Ollama, about 1 GB at 4-bit), a 1.9B vision-language model, an audio model and an omni model that takes text, image, video and audio and replies in text and speech.",
+     "good_at": "Agentic tool use in a phone-sized memory footprint, with 256K context on the text model.",
+     "weak_at": "LFM licence is not OSI open source; video input for VL is marked 'soon'.",
+     "people_say": "Commenters mostly talk about the LFM2.5 generation rather than LFM3 itself. They praise Liquid's tiny models as reliably designed, with fewer doom loops, a vision variant, and better moderation than some much larger models. They also say it's still a tiny model, so don't expect it to code, and that odd output is often a chat template or tool-parser misconfiguration when serving.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "home": "https://ollama.com/library/lfm3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49253806",
+      "https://news.ycombinator.com/item?id=48095563",
+      "https://news.ycombinator.com/item?id=50267510",
+      "https://news.ycombinator.com/item?id=49258097"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "gemma4 (E2B, E4B)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "E2B and E4B (about 8B with embeddings)",
+     "footprint_gb": 5.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Multimodal (text, image, audio) small Gemma 4 models with thinking and tools; Ollama's default E4B tag is 9.5 GB while the Google QAT q4_0 GGUF is 5.15 GB.",
+     "good_at": "One of the most-pulled new small models (about 30 million pulls) with first-party QAT builds.",
+     "weak_at": "The default Ollama tag is much bigger than the QAT build.",
+     "people_say": "One developer who builds a local macOS grammar checker tested small models on proofreading and found Gemma 4 E4B close to Qwen3.5 4B and ahead of Apple's on-device model, though still behind the cloud models. Others mention fine-tuning E4B with LoRA for video QA and running self-hosted Gemma 4 in production with tool calling.",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-4-E4B-it",
+      "home": "https://ollama.com/library/gemma4"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50721767",
+      "https://news.ycombinator.com/item?id=50718420",
+      "https://news.ycombinator.com/item?id=50718075"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "qwen3.5 small sizes (0.8B-9B)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "0.8B, 2B, 4B, 9B (plus 27B, 35B, 122B)",
+     "footprint_gb": 1.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Open multimodal thinking and tool-calling models; Ollama packages are 1.3 GB (0.8B), 3.1 GB (2B), 4.0 GB (4B) and 7.6 GB (9B), and WebLLM and LM Studio list them.",
+     "good_at": "One family across phone, browser and 16 GB laptop; 4B GGUF Q4_K_M is 2.7 GB.",
+     "weak_at": "The Hybrid DeltaNet architecture needed new runtime support (WebLLM had an open model-request issue for it).",
+     "people_say": "28 million Ollama pulls and about 3 million Hub downloads for the 4B; a WebLLM issue asked for Qwen3.5 because its 3B-active MoE would suit browsers, and a maintainer later shipped it.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.5-4B",
+      "home": "https://ollama.com/library/qwen3.5"
+     },
+     "community_links": [
+      "https://github.com/mlc-ai/web-llm/issues/778"
+     ]
+    },
+    {
+     "name": "smollm2 (135M, 360M, 1.7B)",
+     "org": "Hugging Face",
+     "kind": "neural-model",
+     "params": "135M, 360M, 1.7B",
+     "footprint_gb": 0.27,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "superseded",
+     "does": "Tiny general text models (271 MB, 726 MB, 1.8 GB on Ollama) that run in a browser tab; superseded by SmolLM3.",
+     "good_at": "Smallest usable chat models; WebLLM and Transformers.js demos use the 135M and 360M sizes.",
+     "weak_at": "Limited reasoning and factual accuracy.",
+     "people_say": "About 4.3 million Ollama pulls and 800 thousand Hub downloads for the 135M instruct; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct",
+      "home": "https://ollama.com/library/smollm2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "moondream (v2)",
+     "org": "Moondream (vikhyatk)",
+     "kind": "neural-model",
+     "params": "1.9B",
+     "footprint_gb": 1.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-03",
+     "status": "stale",
+     "does": "A tiny vision-language model described as 'a tiny vision language model that kicks ass and runs anywhere'; 1.7 GB on Ollama.",
+     "good_at": "Quick image captioning and simple VQA on edge devices.",
+     "weak_at": "Ollama tag is old; the card warns it can struggle with nuanced instructions.",
+     "people_say": "About 2.3 million Ollama pulls and 2.3 million Hub downloads show lasting use despite age.",
+     "links": {
+      "hf": "https://huggingface.co/vikhyatk/moondream2",
+      "home": "https://ollama.com/library/moondream"
+     },
+     "community_links": []
+    },
+    {
+     "name": "reader-lm",
+     "org": "Jina AI",
+     "kind": "neural-model",
+     "params": "0.5B and 1.5B",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2024-09",
+     "status": "superseded",
+     "does": "Converts raw HTML to Markdown (352 MB for 0.5B); the Hub now carries ReaderLM-v2.",
+     "good_at": "Clean article text from messy HTML in a small model.",
+     "weak_at": "Non-commercial licence on the 0.5B weights; ReaderLM-v2 replaced it.",
+     "people_say": "About 997 thousand Ollama pulls; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/jinaai/reader-lm-0.5b",
+      "home": "https://ollama.com/library/reader-lm"
+     },
+     "community_links": []
+    },
+    {
+     "name": "nuextract",
+     "org": "NuMind",
+     "kind": "neural-model",
+     "params": "3.8B (tiny 0.46B on the Hub)",
+     "footprint_gb": 2.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (NuExtract-tiny); check the card per size",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "A model fine-tuned to fill a JSON template from unstructured text; the Ollama package is 2.2 GB; NuExtract3 (4.5B, Apache-2.0, 2026-04) is the newer image-capable version.",
+     "good_at": "Schema-driven information extraction.",
+     "weak_at": "The Ollama tag is two years old and has a 4K context.",
+     "people_say": "One user reports using NuExtract locally to OCR bank statements with no fixed structure, finding it much better than Tesseract or a generic vision model and running fine on a single RTX 4090, though they note NuMind's hosted API costs about a third as much. NuMind's CEO says the models are meant to be fine-tuned to become really useful, pointing to the Hugging Face model card for the input/output format.",
+     "links": {
+      "hf": "https://huggingface.co/numind/NuExtract3",
+      "home": "https://ollama.com/library/nuextract"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49290410",
+      "https://news.ycombinator.com/item?id=40884554"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "llama-guard3",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "1B and 8B",
+     "footprint_gb": 1.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Llama 3.2 community licence (gated on the Hub)",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Content-safety classifiers for LLM inputs and outputs; 1B is 1.6 GB and 8B is 4.9 GB on Ollama.",
+     "good_at": "A small prompt/response guard before or after another model.",
+     "weak_at": "Llama licence terms; categories fixed by Meta's taxonomy.",
+     "people_say": "Practitioners running red teams say Llama models, Llama Guard included, punch above their weight on safety accuracy without excessive guardrails, and Llama Guard 3 is welcomed for adding categories like defamation, elections and code interpreter abuse. Others say Meta's Llama Guard models lag behind newer moderation models from smaller labs. It is used for flagging bad actors, but commenters warn that it is only a classifier enforced by the serving process, so it is easy to skip with open weights, and that no detector can catch every injection attack.",
+     "links": {
+      "hf": "https://huggingface.co/meta-llama/Llama-Guard-3-1B",
+      "home": "https://ollama.com/library/llama-guard3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41047795",
+      "https://news.ycombinator.com/item?id=49178347",
+      "https://news.ycombinator.com/item?id=49082826",
+      "https://news.ycombinator.com/item?id=48305866",
+      "https://news.ycombinator.com/item?id=48242101"
+     ],
+     "voices_checked": "2026-12-03"
+    }
+   ],
+   "watch": [
+    "ollama.com/library?sort=newest",
+    "github.com/ollama/ollama releases",
+    "r/ollama and r/LocalLLaMA",
+    "Hacker News threads on Ollama vs llama.cpp",
+    "Hugging Face forum threads on hf.co pulls"
+   ],
+   "gap": "The registry has no filter for 'fits 16 GB', packaging lags upstream for new architectures, and the visible 'updated' dates on cards are relative strings, so true release dates have to be taken from the Hub."
+  },
+  {
+   "name": "LM Studio catalog",
+   "does": "The curated model browser inside the LM Studio desktop app, plus a public lmstudio.ai/models page of staff-picked GGUF and MLX builds with capability tags.",
+   "uses": [
+    "Picking a ready local LLM on Mac, Windows or Linux",
+    "Running an OpenAI-compatible local server",
+    "Local models behind coding agents and MCP clients",
+    "Headless serving with llmster and the lms CLI"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The public catalog lists 60 models on 2026-12-02: 50 local and 11 cloud (one is both), and none is tagged for embeddings. Most are chat and agent models, so the small-specialist picks are few: FunctionGemma 270M, LFM2 350M-1.2B, LFM3-VL-2B, Granite 4.1 (3B, 8B), Qwen3.5 2B-9B, Gemma 4 (5.1B-12B), Ministral 3 (3B, 8B, 14B), GLM-4.6V-Flash 9B, olmOCR 2 7B, Rnj-1 8B, ternary Bonsai 27B and Inkling 2 Mini. A growing share is cloud-only (GLM 5.4, Kimi K3.1 Pro, DeepSeek V4, Beam, Muse Spark Open), because LM Studio now sells hosted inference ('Bionic' tiers at $20 and $100 per month) next to the free local app, which is out of scope here. The app is proprietary freeware: the terms grant personal and internal-business use, and the CLI, SDKs and MLX engine are MIT. Real model discovery happens through Hugging Face search inside the app and the lmstudio-community Hub org. Recurring bug-tracker pain is GPU runtime detection (a ROCm failure after an AMD driver update left some users with zero detected GPUs).",
+   "entries": [
+    {
+     "name": "LM Studio (desktop app and llmster)",
+     "org": "LM Studio",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Proprietary freeware: licence for personal and internal business use, no source; hosted cloud tiers are paid",
+     "released": "2023-05",
+     "status": "active",
+     "does": "A desktop app for macOS, Windows and Linux that downloads models through Hugging Face search, runs llama.cpp (GGUF) and Apple MLX runtimes, serves OpenAI-compatible and REST APIs, acts as an MCP client, and has a headless build (llmster) plus LM Link for routing across devices.",
+     "good_at": "Friendliest GUI for local models with a per-runtime manager; the most recommended easy option in the Ollama-alternative Hacker News thread.",
+     "weak_at": "Closed source; GPU runtime handling breaks after some driver updates; the catalog page is small.",
+     "people_say": "Hacker News readers name LM Studio as the most frequently recommended easy alternative to Ollama because it credits llama.cpp, but some note it is not fully open source; a bug-tracker thread shows AMD RX 9070 XT users losing ROCm detection after a driver update.",
+     "links": {
+      "home": "https://lmstudio.ai",
+      "repo": "https://github.com/lmstudio-ai/lms"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47788385",
+      "https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/1906"
+     ]
+    },
+    {
+     "name": "lms CLI and LM Studio SDKs",
+     "org": "LM Studio",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "A command-line client (lms chat, get, server, runtime) and Python and TypeScript SDKs for loading models, generating text, embedding and building agents.",
+     "good_at": "Scriptable runtime management; in one bug thread the fix for a broken ROCm runtime was lms runtime ls, remove and get.",
+     "weak_at": "Python SDK has had no push since 2025-10.",
+     "people_say": "The user fix for the ROCm detection failure was to run lms runtime commands, which shows the CLI is the recovery path when the GUI is stuck.",
+     "links": {
+      "repo": "https://github.com/lmstudio-ai/lms"
+     },
+     "community_links": [
+      "https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/1906"
+     ]
+    },
+    {
+     "name": "LM Studio mlx-engine",
+     "org": "LM Studio",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "The Apple MLX inference engine used by LM Studio for MLX-format models.",
+     "good_at": "Fast Apple-silicon decoding in the same GUI as GGUF.",
+     "weak_at": "Mac only.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/lmstudio-ai/mlx-engine"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FunctionGemma 270M (LM Studio listing)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "270M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Gemma terms",
+     "released": "2025-12",
+     "status": "active",
+     "does": "The smallest model in the catalog and the only one tagged for tool use at 270M.",
+     "good_at": "A tool-call front end small enough for any laptop.",
+     "weak_at": "Needs fine-tuning for your tools.",
+     "people_say": "People see FunctionGemma 270M as a starter model for local agent setups that call out to bigger models, and most of the enthusiasm is about fine-tuning it on your own functions, including one walkthrough that takes it from about 50% to 95%+ accuracy. Without fine-tuning, though, one user says it never worked well and found Liquid's 230M and 350M models far better, and another lumps it in with very small models that are \"very stupid\" and only feasible for narrow use cases.",
+     "links": {
+      "hf": "https://huggingface.co/google/functiongemma-270m-it",
+      "home": "https://lmstudio.ai/models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46317511",
+      "https://news.ycombinator.com/item?id=46336496",
+      "https://news.ycombinator.com/item?id=49568989",
+      "https://news.ycombinator.com/item?id=48709078"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "LFM2 (350M, 700M, 1.2B)",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "350M-1.2B",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "apple",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "LFM Open License v1",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Hybrid on-device language models; the 350M size is also used in Transformers.js (LFM2.5-350M ONNX is 255 MB at q4f16).",
+     "good_at": "Tiny sizes with fast CPU decoding; LFM2.5-350M powers a structured-output demo in the Transformers.js 4.3 release notes.",
+     "weak_at": "LFM licence conditions; older than LFM3.",
+     "people_say": "Practitioners mostly talk about the newer LFM2.5 line rather than LFM2 itself. A developer running LFM2.5 1.2B on budget Android phones, CPU only, says 1.2B models turn out to be decent at asking reflective questions in a journal app, and another uses an LFM2.5 mode for note taking on a homemade voice device. The larger LFM2.5-24B-A2B gets called surprisingly good, with one Mac user saying it writes Python scripts well.",
+     "links": {
+      "home": "https://lmstudio.ai/models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50330022",
+      "https://news.ycombinator.com/item?id=50568806",
+      "https://news.ycombinator.com/item?id=50253704",
+      "https://news.ycombinator.com/item?id=50242394"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "LFM3-VL-2B",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "1.92B",
+     "footprint_gb": 1.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "LFM Open License v1",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A vision-language model for on-device image (and soon video) understanding with reasoning, tool use and 128K context.",
+     "good_at": "Image Q&A at under 2 GB.",
+     "weak_at": "Video input not yet available; licence conditions.",
+     "people_say": "Commenters describe LFM3-VL-2B as a very strong OCR model for its size that improves a lot when fine-tuned to a specific output format. One user found it gave better text-only answers than LFM3-1.7B in the playground, though they suspected a low-quant issue, since Q8 builds of both gave the right answer. A Liquid representative says it beats the Omni variant on text and vision tasks, and one user asked whether to pick the model matching the needed capability or just use Omni.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM3-VL-2B",
+      "home": "https://lmstudio.ai/models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50264926",
+      "https://news.ycombinator.com/item?id=50265767",
+      "https://news.ycombinator.com/item?id=50268047",
+      "https://news.ycombinator.com/item?id=50267304"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Granite 4.1 (3B, 8B)",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "3B, 8B, 30B",
+     "footprint_gb": 2.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Enterprise-oriented tool-use models; Granite 4.1 3B is a 3.4B dense model, with Switch, Vision (4B) and Guardian variants alongside.",
+     "good_at": "Permissive licence with tool calling at 2-5 GB.",
+     "weak_at": "The 30B size does not fit 16 GB.",
+     "people_say": "Users describe Granite 4.1 3B as small and fast, taking about 2GB of memory, running quietly on Mac laptops (even an M1, faster with MLX builds), supporting tool calling, and giving good results compared with much larger models. One person says it works fine for agentic tasks, but they still switch to larger models for coding and heavier lifting. The Granite Speech and Vision 4B variants also get mentions, with Speech called a reliable workhorse though larger than Parakeet.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-4.1-3b",
+      "home": "https://lmstudio.ai/models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48695558",
+      "https://news.ycombinator.com/item?id=48565964",
+      "https://news.ycombinator.com/item?id=48559371",
+      "https://news.ycombinator.com/item?id=48895258",
+      "https://news.ycombinator.com/item?id=48568714"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Qwen3.5 (2B, 4B, 9B) in LM Studio",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "2B, 4B, 9B (plus 27B, 35B)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Multimodal tool-use and reasoning models; the catalog lists 2B to 35B.",
+     "good_at": "A single family that covers 4-16 GB machines.",
+     "weak_at": "27B and 35B need a bigger machine.",
+     "people_say": "Users report that LM Studio runs Qwen3.5-9B much faster than raw llama.cpp did for one beginner (77 vs 9 tokens/s), and the 4B and 9B sizes are recommended as starting points for modest hardware. At the larger end, one user found Qwen3.5 122B in LM Studio with Opencode close to Claude Code in feel, while another found the 35B-A3B model started well but fell apart over several tool calls in a coding agent.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.5-4B",
+      "home": "https://lmstudio.ai/models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49328415",
+      "https://news.ycombinator.com/item?id=48873369",
+      "https://news.ycombinator.com/item?id=47204963",
+      "https://news.ycombinator.com/item?id=48302188"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Gemma 4 (E2B to 12B) in LM Studio",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "5.1B, 7.9B, 12B (plus 26B, 31B)",
+     "footprint_gb": 5.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Google's open multimodal family listed with tool use, reasoning and vision.",
+     "good_at": "First-party QAT builds and good Mac MLX support.",
+     "weak_at": "The 26B and 31B sizes exceed 16 GB at normal quants.",
+     "people_say": "Users recommend LM Studio as a low-friction way to run Gemma 4 and find it useful for learning: one has the 12B QAT version drive search/browse tools to write starter documentation, though they note its limits. Reports are mixed on stability and speed: one user's LM Studio setup locked up a 32GB M5 with the 26B model while llama.cpp ran it fine and impressed them, and another found MLX builds had much slower time to first token than GGUF. Gemma and Llama families are also said to be prone to repetitive looping in long agentic editing tasks.",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-4-E4B-it",
+      "home": "https://lmstudio.ai/models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48556989",
+      "https://news.ycombinator.com/item?id=48723108",
+      "https://news.ycombinator.com/item?id=47626657",
+      "https://news.ycombinator.com/item?id=47804628",
+      "https://news.ycombinator.com/item?id=48824232"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Ministral 3 (3B, 8B, 14B)",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "3B, 8B, 14B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "Edge-oriented vision models with tool use and reasoning variants (8B Reasoning exists on the Hub).",
+     "good_at": "A European-origin small model line with an Apache licence.",
+     "weak_at": "Not updated in the catalog for a year.",
+     "people_say": "Users run the small Ministral 3 models locally as everyday workhorses: the 3B Reasoning variant for fast coding lookups (one prefers it to similarly sized Qwen), the 8B for document summarization and MCP/agent chat over business tools, and the 14B Reasoning for prototyping and some production systems, where it is said to punch above its weight. Instruction-following is called good enough, though the 14B missed an exact syllable count on a haiku a couple of times. One commenter dismisses Ministral 3 as a boring release compared with Mistral's best models, and another notes it won't replace top models for agentic coding beyond small refactors.",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512",
+      "home": "https://lmstudio.ai/models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48174686",
+      "https://news.ycombinator.com/item?id=48647304",
+      "https://news.ycombinator.com/item?id=48171876",
+      "https://news.ycombinator.com/item?id=48853510",
+      "https://news.ycombinator.com/item?id=49607711",
+      "https://news.ycombinator.com/item?id=48237809"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "GLM-4.6V-Flash",
+     "org": "Z.ai",
+     "kind": "neural-model",
+     "params": "10.3B (9B class)",
+     "footprint_gb": 6.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "A vision-language model with tool use and reasoning, tagged for local use in LM Studio.",
+     "good_at": "MIT-licensed multimodal model in 16 GB.",
+     "weak_at": "Larger than other small VLMs; Ollama carries newer glm-ocr instead for documents.",
+     "people_say": "One user running it in LM Studio on a 32GB RAM, 12GB VRAM gaming PC found it fast and was stunned by its image analysis, especially guessing photo locations from landmarks, writing and traffic signs. It also shows up on lists of free hosted API tiers, including Z.ai's own and a third-party gateway offering it at no cost.",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/GLM-4.6V-Flash",
+      "home": "https://lmstudio.ai/models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46987423",
+      "https://news.ycombinator.com/item?id=47821043",
+      "https://news.ycombinator.com/item?id=47309662"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "olmOCR 2 (7B)",
+     "org": "Allen Institute for AI",
+     "kind": "neural-model",
+     "params": "8.3B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "A fine-tuned vision-language model that turns PDF pages into clean text; FP8 and GGUF builds exist.",
+     "good_at": "Open, fully reproducible PDF-to-text with an FP8 version that has 132 thousand downloads.",
+     "weak_at": "Large for an OCR model (8B).",
+     "people_say": "Practitioners mention olmOCR 2 as one of the stronger open OCR models, ranking above DeepSeek OCR on the OCR Arena leaderboard and often named alongside dots.ocr, Chandra and PaddleOCR-VL. One person running olmocr-2-7b over roughly 500K page images from document dumps found it handled garbled, half-redacted text surprisingly well, though at that scale it ran slowly.",
+     "links": {
+      "hf": "https://huggingface.co/allenai/olmOCR-2-7B-1025",
+      "home": "https://lmstudio.ai/models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47034720",
+      "https://news.ycombinator.com/item?id=46887445",
+      "https://news.ycombinator.com/item?id=46887306",
+      "https://news.ycombinator.com/item?id=46330558"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Rnj-1 (8B)",
+     "org": "Essential AI",
+     "kind": "neural-model",
+     "params": "8.3B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "An 8B dense model trained from scratch with tool use and reasoning tags; a Rnj-1.5 update exists on the Hub.",
+     "good_at": "Open-weight US-built 8B with Apache licence.",
+     "weak_at": "Low download counts, small community.",
+     "people_say": "One user who tried many models on 16GB and 32GB Macs called rnj-1 a pretty good small reasoning model, listing it alongside small Mistral models as a favorite for limited memory.",
+     "links": {
+      "hf": "https://huggingface.co/EssentialAI/rnj-1-instruct",
+      "home": "https://lmstudio.ai/models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47076799"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Bonsai 27B (LM Studio listing)",
+     "org": "Prism ML",
+     "kind": "neural-model",
+     "params": "27B (1-bit and ternary)",
+     "footprint_gb": 7,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A 27B vision, reasoning and tool-use model in 1-bit and ternary weights.",
+     "good_at": "About 804 thousand LM Studio downloads, the highest of any local model in the catalog after Qwen3.8; the ternary 27B package is 8.3 GB on Ollama.",
+     "weak_at": "Needs the LM Studio runtime that supports the low-bit format.",
+     "people_say": "Users running Bonsai 2 27B on 16GB Macs report it fits with around 100k context, but it is slow, roughly 4-8 tok/s. They call it almost usable for coding assistants and better suited to async workflows. Others say it runs in about 8.5GB on a MacBook Air M3, and one notes it seems to struggle on long-horizon benchmarks.",
+     "links": {
+      "hf": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "home": "https://lmstudio.ai/models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50622180",
+      "https://news.ycombinator.com/item?id=50622057",
+      "https://news.ycombinator.com/item?id=50620674"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Inkling 2 Mini (LM Studio listing)",
+     "org": "Thinking Machines Lab",
+     "kind": "neural-model",
+     "params": "26.4B MoE",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A looped-layer vision-language model with adjustable reasoning and 1M context; the catalog's newest local entry.",
+     "good_at": "Large-model capability with 5.4B active parameters.",
+     "weak_at": "Needs 32 GB for comfortable use; only IQ3 or smaller GGUFs fit 16 GB.",
+     "people_say": "Users who switched to it from Qwen and DeepSeek models praise its blunt, succinct output and more coherent prose, including in code comments, and one finds it comparable to a 27B model but faster on a Spark. One tester found that raising reasoning effort helped only for the first few levels, after which calls came back without an answer or never finished thinking. Others note there are few public benchmarks across effort levels, and a skeptic calls the LM Studio packaging rebranded vLLM with a draft model behind the speedup.",
+     "links": {
+      "hf": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "home": "https://lmstudio.ai/models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50721975",
+      "https://news.ycombinator.com/item?id=50718946",
+      "https://news.ycombinator.com/item?id=50716380",
+      "https://news.ycombinator.com/item?id=50732401",
+      "https://news.ycombinator.com/item?id=50724266",
+      "https://news.ycombinator.com/item?id=50732969"
+     ],
+     "voices_checked": "2026-12-03"
+    }
+   ],
+   "watch": [
+    "lmstudio.ai/models (Recently added sort)",
+    "huggingface.co/lmstudio-community",
+    "github.com/lmstudio-ai/lmstudio-bug-tracker",
+    "r/LocalLLaMA and r/LMStudio",
+    "LM Studio blog and changelog"
+   ],
+   "gap": "The catalog has no embedding, speech, OCR (beyond olmOCR) or classification models; specialist models must be found through Hugging Face search. Licence terms for the app itself are not a standard open licence."
+  },
+  {
+   "name": "Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)",
+   "does": "Libraries that run models inside a web page (WebGPU or WebAssembly) or in an Android or iOS app with no server.",
+   "uses": [
+    "Offline in-page chat, embeddings and speech",
+    "Private on-device PII redaction or classification",
+    "Edge agents on phones with Gemma 4",
+    "Demos and dashboards that need no backend"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Transformers.js v4 (npm 4.0.0 on 2026-03-30, v4.3.2 on 2026-10-28) moved to a new C++ WebGPU runtime built with the ONNX Runtime team, supports about 200 architectures, can run models over 8B parameters, added structured JSON-schema output in 4.3 and Safari 26 WebGPU. WebLLM (v0.2.89, 2026-11-17) ships 177 prebuilt model ids that now include Gemma 4 E2B and Qwen3.5 0.8B to 9B, with the smallest needing about 240 MB of VRAM. LiteRT-LM (v0.20.0, 2026-11-23) is Google's production edge LLM runtime that powers Chrome, Chromebook Plus and Pixel Watch, with stable Python, Kotlin and C++ bindings and an early JavaScript web binding; Gemma 4 E2B has a 2.0 GB web bundle. Newer models need new compiler or operator support first, so the browser lags the Hub by weeks to months. Open issues show where the pain is: LiteRT-LM NPU bundles for Gemma 3 lose prefill chunks on Qualcomm and Intel and iOS GPU float16 duplicates digits at long context, and WebLLM needed a TVM change for Qwen3.5. WebNN is a W3C spec still in draft and TensorFlow.js has seen few updates since mid-2026.",
+   "entries": [
+    {
+     "name": "Transformers.js",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "A JavaScript port of the Transformers pipeline API on ONNX Runtime with WASM (default q8) and WebGPU (fp32 default; fp16, q8, q4 available) back ends, also for Node, Deno and Bun.",
+     "good_at": "Many tasks in one library (embeddings, ASR, TTS, detection, segmentation, depth, OCR, small LLMs); roughly 200 architectures; thousands of ONNX models on the Hub under the transformers.js tag.",
+     "weak_at": "No video classification, text-to-image or tabular tasks; WebGPU is still experimental in many browsers.",
+     "people_say": "Release notes claim a roughly 4x speedup for BERT-style embedding models from a fused attention operator and GPT-OSS 20B at about 60 tokens per second on a high-end M4 Mac; those are the team's own numbers, not independent checks.",
+     "links": {
+      "repo": "https://github.com/huggingface/transformers.js",
+      "home": "https://huggingface.co/blog/transformersjs-v4"
+     },
+     "community_links": []
+    },
+    {
+     "name": "WebLLM (MLC)",
+     "org": "MLC AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-04",
+     "status": "active",
+     "does": "An in-browser LLM engine on WebGPU with an OpenAI-compatible API, streaming, JSON mode, Web Worker and Service Worker support and a Chrome-extension path; models are MLC-compiled weights plus a WASM model library.",
+     "good_at": "The most polished in-browser chat stack; 177 prebuilt model ids including SmolLM2-135M (about 360 MB) up to Qwen3.5-9B.",
+     "weak_at": "Needs WebGPU; new architectures need a TVM recompilation; some devices hit buffer-size limits.",
+     "people_say": "A Qwen3.5 model-request issue asked for the 35B-A3B MoE because only 3B active parameters suit browsers, and a maintainer said a new release would follow subgroup-operation support; one commenter on that thread noted old AMD cards do better with llama.cpp Vulkan.",
+     "links": {
+      "repo": "https://github.com/mlc-ai/web-llm"
+     },
+     "community_links": [
+      "https://github.com/mlc-ai/web-llm/issues/778"
+     ]
+    },
+    {
+     "name": "LiteRT-LM",
+     "org": "Google AI Edge",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone",
+      "browser",
+      "cpu",
+      "npu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "An edge LLM runtime on top of LiteRT for Android, iOS, web, desktop and Raspberry Pi with GPU and NPU acceleration, vision and audio input, tool use and .litertlm model bundles; CLI via uv tool install litert-lm.",
+     "good_at": "Official Gemma 3n and Gemma 4 E2B/E4B bundles (E2B web build 2.0 GB, E4B 3.0 GB), multi-token-prediction speculative decoding, production use in Chrome and Pixel Watch.",
+     "weak_at": "NPU and float16 GPU paths have open correctness bugs; JavaScript and Swift bindings are early previews.",
+     "people_say": "On Galaxy S25-class phones a tester found Google's Gemma 3 NPU bundles dropped everything after the first 128-token prefill chunk on Qualcomm and Intel NPUs while Gemma 4 was fine, and another reported Gemma 4 E4B repeating digits on iPhone GPU at about 3.7K tokens until float32 activations were used.",
+     "links": {
+      "repo": "https://github.com/google-ai-edge/LiteRT-LM",
+      "hf": "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm"
+     },
+     "community_links": [
+      "https://github.com/google-ai-edge/LiteRT-LM/issues/3508",
+      "https://github.com/google-ai-edge/LiteRT-LM/issues/3913"
+     ]
+    },
+    {
+     "name": "LiteRT (TensorFlow Lite successor)",
+     "org": "Google AI Edge",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone",
+      "cpu",
+      "npu",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Google's on-device ML runtime that replaces TensorFlow Lite, with model conversion and GPU and NPU delegates; the base LiteRT-LM is built on.",
+     "good_at": "Vision, audio and small NLP models on Android and iOS; sample apps and recipes are in litert-samples.",
+     "weak_at": "Conversion pipelines are model specific.",
+     "people_say": "No thread read for LiteRT alone.",
+     "links": {
+      "repo": "https://github.com/google-ai-edge/LiteRT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Google AI Edge Gallery",
+     "org": "Google AI Edge",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "A gallery app that lets people try on-device ML and GenAI use cases and run models locally on a phone.",
+     "good_at": "Fastest way to try Gemma and other LiteRT-LM bundles on a phone; about 25.5 thousand GitHub stars.",
+     "weak_at": "A showcase, not a general chat client.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/google-ai-edge/gallery"
+     },
+     "community_links": []
+    },
+    {
+     "name": "wllama",
+     "org": "community (ngxson)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "A WebAssembly binding for llama.cpp so GGUF models run in the browser on CPU without WebGPU.",
+     "good_at": "Runs any GGUF where WebGPU is not available; pushes in late November 2026.",
+     "weak_at": "CPU speed; an old open issue reports 'data cannot be cloned' out-of-memory errors when moving large models.",
+     "people_say": "The most-commented issue is a postMessage out-of-memory error from May 2024, still open, which points to the browser memory ceiling.",
+     "links": {
+      "repo": "https://github.com/ngxson/wllama"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MLC LLM",
+     "org": "MLC AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone",
+      "browser",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-04",
+     "status": "active",
+     "does": "A machine-learning compiler and deployment engine that builds the MLC weights and WASM libraries WebLLM uses, and also targets Android, iOS and desktop GPUs.",
+     "good_at": "One compiled path to many GPUs; about 23.5 thousand stars.",
+     "weak_at": "Each new architecture needs compiler work.",
+     "people_say": "No thread read beyond the WebLLM issue.",
+     "links": {
+      "repo": "https://github.com/mlc-ai/mlc-llm"
+     },
+     "community_links": [
+      "https://github.com/mlc-ai/web-llm/issues/778"
+     ]
+    },
+    {
+     "name": "ONNX Runtime Web",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser",
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "active",
+     "does": "The inference engine under Transformers.js, with WASM and WebGPU back ends; v4 of Transformers.js ships a rewritten C++ WebGPU runtime developed with the ONNX Runtime team.",
+     "good_at": "Broadest operator coverage for browser inference; custom operators such as fused attention.",
+     "weak_at": "Models must be exported to ONNX first.",
+     "people_say": "No thread read; its link is shown only via the Transformers.js release notes.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "ExecuTorch",
+     "org": "PyTorch (Meta)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone",
+      "mcu",
+      "npu",
+      "cpu"
+     ],
+     "licence": "BSD-style (GitHub shows NOASSERTION)",
+     "released": "2023",
+     "status": "active",
+     "does": "PyTorch's on-device runtime for mobile, embedded and edge devices.",
+     "good_at": "PyTorch-native export to phones and microcontrollers.",
+     "weak_at": "Smaller model catalog than LiteRT.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/pytorch/executorch"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TensorFlow.js",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "maintained",
+     "does": "The older WebGL-accelerated JavaScript ML library that hosts MediaPipe, MoveNet, BlazeFace and toxicity models.",
+     "good_at": "Mature ecosystem of tiny pre-trained models.",
+     "weak_at": "Last push in June 2026; most new work happens in Transformers.js and LiteRT.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/tensorflow/tfjs"
+     },
+     "community_links": []
+    },
+    {
+     "name": "WebNN (W3C Web Neural Network API)",
+     "org": "W3C Web Machine Learning WG",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser",
+      "npu",
+      "cpu"
+     ],
+     "licence": "W3C spec licence (GitHub shows NOASSERTION)",
+     "released": "2020",
+     "status": "active",
+     "does": "A draft browser API that lets pages use NPUs, GPUs and CPUs for neural networks; the TF.js-based polyfill is archived.",
+     "good_at": "Potential access to NPUs from the browser.",
+     "weak_at": "Not a stable standard; limited browser support.",
+     "people_say": "No thread read.",
+     "links": {
+      "repo": "https://github.com/webmachinelearning/webnn"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Xenova all-MiniLM-L6-v2 (ONNX)",
+     "org": "Hugging Face (Xenova)",
+     "kind": "neural-model",
+     "params": "22.7M",
+     "footprint_gb": 0.03,
+     "runs_on": [
+      "browser",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-05",
+     "status": "maintained",
+     "does": "The ONNX conversion of MiniLM used for in-browser embedding; 23 MB at uint8.",
+     "good_at": "Semantic search in a web page with no server; about 4.8 million downloads.",
+     "weak_at": "English short text only.",
+     "people_say": "Top of the Transformers.js model list among MiniLM variants; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/Xenova/all-MiniLM-L6-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kokoro-82M ONNX (Transformers.js)",
+     "org": "onnx-community",
+     "kind": "neural-model",
+     "params": "82M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "active",
+     "does": "ONNX text-to-speech weights (86 MB q8f16, 155 MB q4f16) for in-browser TTS.",
+     "good_at": "Natural English TTS in a tab; about 1 million downloads.",
+     "weak_at": "Fixed voices.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Whisper tiny.en (Transformers.js)",
+     "org": "OpenAI (Xenova ONNX)",
+     "kind": "neural-model",
+     "params": "39M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "browser",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-05",
+     "status": "maintained",
+     "does": "Smallest English Whisper in ONNX; encoder is 6 MB at q4f16.",
+     "good_at": "In-browser transcription with no upload; about 911 thousand downloads.",
+     "weak_at": "Lower accuracy than larger Whisper or Parakeet; hallucinates on silence.",
+     "people_say": "Practitioners treat tiny.en as a small, fast English-only model that is surprisingly usable: one person found it transcribed a dictated minute of audio accurately where Siri did poorly, with medium.en adding only a few commas. It is widely used for in-browser demos via Transformers.js (the whisper-web site), though one commenter noted the model download is sizable for real apps. Users of the browser version report practical snags like Firefox worker-module setup, CORS when hosting it, and token errors after upgrading Transformers.js.",
+     "links": {
+      "hf": "https://huggingface.co/Xenova/whisper-tiny.en",
+      "repo": "https://github.com/xenova/whisper-web"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=32933888",
+      "https://news.ycombinator.com/item?id=35454063",
+      "https://news.ycombinator.com/item?id=33894793",
+      "https://github.com/xenova/whisper-web/issues/8",
+      "https://github.com/xenova/whisper-web/issues/65",
+      "https://github.com/xenova/whisper-web/issues/60"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "LFM2.5-350M ONNX",
+     "org": "Liquid AI (onnx-community)",
+     "kind": "neural-model",
+     "params": "350M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "browser",
+      "cpu",
+      "phone"
+     ],
+     "licence": "LFM Open License v1",
+     "released": "2026",
+     "status": "active",
+     "does": "A small language model whose q4f16 ONNX build is 255 MB; used as the example for Transformers.js structured-output (JSON-schema constrained generation).",
+     "good_at": "Schema-constrained classification in a tab.",
+     "weak_at": "Small model; LFM licence.",
+     "people_say": "No thread read.",
+     "links": {
+      "hf": "https://huggingface.co/onnx-community/LFM2.5-350M-ONNX"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 4 E2B web bundle (LiteRT-LM and WebLLM)",
+     "org": "Google (litert-community, MLC)",
+     "kind": "neural-model",
+     "params": "E2B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "browser",
+      "phone",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Gemma 4 E2B packaged as a 2.0 GB .litertlm web bundle and as a WebLLM q4f16 build, plus E4B web bundles of about 3.0 GB.",
+     "good_at": "A multimodal-capable model that loads in a browser tab on a decent GPU.",
+     "weak_at": "Multi-gigabyte first download; WebGPU required.",
+     "people_say": "Hugging Face's v4 demo collection includes a Gemma 4 WebGPU demo; no practitioner thread read.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/huggingface/transformers.js and huggingface.co/webml-community",
+    "github.com/mlc-ai/web-llm releases",
+    "github.com/google-ai-edge/LiteRT-LM and litert-community on the Hub",
+    "W3C Web Machine Learning WG (WebNN)",
+    "r/LocalLLaMA and r/webdev for WebGPU reports"
+   ],
+   "gap": "No browser-ready catalog filtered by size and task; WebGPU support differs by browser and OS, and there is no robust cross-browser benchmark of what actually runs."
+  },
+  {
+   "name": "Vendor model zoos and edge-device catalogs",
+   "does": "Hardware vendors publish pre-converted, device-tuned model collections so small models run on their phones, NPUs and microcontrollers without conversion work.",
+   "uses": [
+    "Deploy a detector on a Snapdragon phone or Windows-on-Arm laptop",
+    "Run a quantized classifier on an ESP32-S3",
+    "Find a ready ONNX or TFLite model for an edge board"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Qualcomm AI Hub Models is the largest living vendor catalog, with roughly 270 models across vision, audio, generative and multimodal, mirrored on Hugging Face. Espressif's ESP-DL ships a small zoo for microcontrollers (YOLO-class detectors, MobileNetV2, PP-OCR). Intel's Open Model Zoo and the ONNX Model Zoo are both frozen: Intel points people to openvino_notebooks and the Hugging Face OpenVINO org, and ONNX moved its weights to Hugging Face. The trend is that vendor zoos are becoming Hub organisations rather than separate sites. Model licences vary per model even when the code repo has a single licence.",
+   "entries": [
+    {
+     "name": "Qualcomm AI Hub Models",
+     "org": "Qualcomm",
+     "kind": "library",
+     "params": "varies (about 270 models)",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone",
+      "npu",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause for the repo; individual model licences vary",
+     "released": "2024",
+     "status": "active",
+     "does": "Pre-optimized vision, audio, generative and multimodal models exported to Qualcomm AI Engine Direct, LiteRT and ONNX for Snapdragon phones, PCs and IoT boards.",
+     "good_at": "Ready-to-run on-device builds with per-device packaging; broad vision and audio coverage.",
+     "weak_at": "Tuned for Snapdragon; export and profiling lean on Qualcomm's cloud Workbench; per-model licences must be checked.",
+     "people_say": "Listed device support covers Galaxy S21-S25, Xiaomi 12-17, Snapdragon X Elite and RB3/RB5 boards. Radxa documents using it for its Qualcomm boards.",
+     "links": {
+      "repo": "https://github.com/quic/ai-hub-models",
+      "hf": "https://huggingface.co/qualcomm",
+      "home": "https://aihub.qualcomm.com/compute/models"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ESP-DL and its model zoo",
+     "org": "Espressif",
+     "kind": "library",
+     "params": "n/a (models from 1M to a few M)",
+     "footprint_gb": null,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "active",
+     "does": "Inference framework and quantization flow for ESP32-S3 and ESP32-P4 with ready models: YOLO11n and YOLO26 detectors, ESPDet-Pico, MobileNetV2 and PP-OCR text recognition.",
+     "good_at": "Genuine neural inference on microcontrollers with a documented quantize-and-deploy path.",
+     "weak_at": "Only Espressif chips; models are tiny and narrow; needs ESP-IDF 5.3 or later.",
+     "people_say": "The README shows continued releases through late 2026 (v3.3.x).",
+     "links": {
+      "repo": "https://github.com/espressif/esp-dl"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Open Model Zoo (OpenVINO)",
+     "org": "Intel",
+     "kind": "library",
+     "params": "varies",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "stale",
+     "does": "Collection of Intel and public pre-trained models with a downloader, demos and accuracy checker for the OpenVINO toolkit.",
+     "good_at": "Classic detection, face, pose and OCR IR models for Intel CPUs and iGPUs.",
+     "weak_at": "Repo declares itself in maintenance mode; docs reference OpenVINO 2023.",
+     "people_say": "The README itself redirects to openvino_notebooks; treat as legacy.",
+     "links": {
+      "repo": "https://github.com/openvinotoolkit/open_model_zoo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ONNX Model Zoo",
+     "org": "ONNX community",
+     "kind": "library",
+     "params": "varies",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "superseded",
+     "does": "Historical set of ONNX-format vision, language and speech models.",
+     "good_at": "A reference set of classic ONNX models.",
+     "weak_at": "Git LFS downloads stopped 1 July 2025; no new models.",
+     "people_say": "Preserved for history only; weights now live under huggingface.co/onnxmodelzoo.",
+     "links": {
+      "repo": "https://github.com/onnx/models"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MediaPipe Solutions and samples",
+     "org": "Google AI Edge",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone",
+      "browser",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "Low-code Tasks API and web demos for on-device vision, audio and text tasks with bundled small models.",
+     "good_at": "Landmarks, detection, classification and embeddings on phone and web.",
+     "weak_at": "Task models are fixed Google builds; custom models go through Model Maker or LiteRT.",
+     "people_say": "Official samples repo is the practical entry point.",
+     "links": {
+      "repo": "https://github.com/google-ai-edge/mediapipe-samples"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/qualcomm",
+    "github.com/espressif/esp-dl",
+    "github.com/google-ai-edge",
+    "huggingface.co/OpenVINO"
+   ],
+   "gap": "NVIDIA NGC and Jetson model catalogs were not verified in this pass (search budget exhausted); Jetson-targeted small models still need a dedicated check."
+  },
+  {
+   "name": "Self-hosted model servers with built-in galleries",
+   "does": "Local servers that expose an OpenAI-style API and ship their own installable model gallery or catalog.",
+   "uses": [
+    "Replace a cloud API with a home server",
+    "Serve STT, TTS, image and chat from one box",
+    "Use AMD NPUs or iGPUs"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "LocalAI (about 50k stars) bundles 80+ swappable backends and a gallery spanning chat, vision, speech and image. Lemonade, AMD-sponsored but community-built, targets Ryzen NPUs and Vulkan/ROCm GPUs and pulls from Hugging Face or ModelScope. llmfit complements both by recommending which models fit given hardware. All three overlap with Ollama and LM Studio but differ in breadth of modalities.",
+   "entries": [
+    {
+     "name": "LocalAI",
+     "org": "Ettore Di Giacinto / community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (name and logo reserved)",
+     "released": "2023",
+     "status": "active",
+     "does": "Self-hosted engine with OpenAI and Anthropic-compatible APIs and over 80 installable backends (llama.cpp, vLLM, whisper.cpp and its own).",
+     "good_at": "Wide modality coverage in one server; pulls from HF, Ollama and OCI registries.",
+     "weak_at": "Large surface area; backends are separate images that pull on demand.",
+     "people_say": "About 50.7k stars; used as the all-in-one self-hosting option.",
+     "links": {
+      "repo": "https://github.com/mudler/LocalAI"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lemonade",
+     "org": "AMD-sponsored community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "amd",
+      "nvidia",
+      "apple",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Local server for LLM, speech and image models with AMD XDNA2 NPU, ROCm and Vulkan backends and OpenAI/Ollama-compatible APIs.",
+     "good_at": "Best path to AMD NPUs and Strix Halo; GGUF, FLM and ONNX formats.",
+     "weak_at": "Backends differ by OS; NPU paths are partly Windows only.",
+     "people_say": "About 6.3k stars and an active issue tracker.",
+     "links": {
+      "repo": "https://github.com/lemonade-sdk/lemonade",
+      "home": "https://lemonade-server.ai/models.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "llmfit",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "Terminal tool that detects CPU, RAM and GPU and ranks models by memory fit, speed estimate and context, with an optional local benchmark.",
+     "good_at": "Answers the 16 GB question directly.",
+     "weak_at": "Estimates come from parameter counts and bandwidth models, not measurement until you benchmark.",
+     "people_say": "Users recommend it as a terminal tool that filters models by what fits their machine and shows the speeds to expect. One developer vibe-coded a replacement after finding it annoying, and another says it is a great terminal alternative that filters out models compatible with the machine.",
+     "links": {
+      "repo": "https://github.com/AlexsJones/llmfit"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49199198",
+      "https://news.ycombinator.com/item?id=48999097",
+      "https://news.ycombinator.com/item?id=48398747",
+      "https://news.ycombinator.com/item?id=49353473"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/mudler/LocalAI",
+    "github.com/lemonade-sdk/lemonade"
+   ],
+   "gap": ""
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Local desktop LLM front ends and launchers (Llama app, Jan, LM Studio, GPT4All, koboldcpp, llamafile)",
+   "family": "Runtimes and deployment",
+   "why": "Hugging Face's own Local Apps list now names 19 apps and the Hub generates run commands for each; they are what most people actually install, and each has its own catalog, licence and bugs.",
+   "examples": [
+    "Llama (ggml-org/Llama-macOS, MIT)",
+    "Jan",
+    "GPT4All",
+    "koboldcpp (AGPL-3.0)",
+    "llamafile",
+    "Unsloth Desktop",
+    "Lemonade (AMD)"
+   ]
+  },
+  {
+   "name": "OCI and container model registries (Docker Hub ai/ namespace, Docker Model Runner, RamaLama)",
+   "family": "Runtimes and deployment",
+   "why": "Docker Hub's ai/ namespace lists 139 model repos (gemma4 about 2 million pulls, qwen3.5, smollm2) and Docker Model Runner and RamaLama pull them like images, a distinct distribution channel from Ollama and Hugging Face.",
+   "examples": [
+    "hub.docker.com/u/ai",
+    "docker/model-runner (Apache-2.0)",
+    "containers/ramalama (MIT)"
+   ]
+  },
+  {
+   "name": "Hardware-fit and memory estimators",
+   "family": "Efficiency and serving",
+   "why": "The 16 GB rule is the central filter of this catalog, and tools that read model metadata to say whether a model fits are now their own category.",
+   "examples": [
+    "hf-mem",
+    "llmfit (MIT, about 39 thousand stars)",
+    "Hub hardware-compatibility panel"
+   ]
+  },
+  {
+   "name": "Model-swap and routing proxies for local servers",
+   "family": "Runtimes and deployment",
+   "why": "Hacker News commenters who left Ollama named llama-swap and similar proxies as the way to load and unload GGUFs on demand.",
+   "examples": [
+    "llama-swap (MIT)",
+    "llama.cpp router mode",
+    "LM Link"
+   ]
+  },
+  {
+   "name": "Typed decision and routing models (Jev / System One)",
+   "family": "Agents & safety",
+   "why": "Ollama now has a 'decision' capability with an endpoint and at least ten model families that return calibrated answers rather than text, and Kaggle and the Hub carry more of them.",
+   "examples": [
+    "Laya (421M)",
+    "d3 (2B-27B)",
+    "d1 and d1-omni",
+    "strands-decider",
+    "nimble and nimble-v3",
+    "tev1",
+    "kev",
+    "pplx-decider",
+    "Drex Max"
+   ]
+  },
+  {
+   "name": "Ternary and 1-bit low-bit model builds",
+   "family": "Efficiency and serving",
+   "why": "Prism ML's Bonsai releases put 27B-class models in 6-8 GB and are listed on Ollama, LM Studio and the Hub, so low-bit formats (Q2_0, PTQ1_0, NVFP4) deserve their own tracking.",
+   "examples": [
+    "Ternary Bonsai 2 and 2.5",
+    "Unsloth IQ1/IQ2 dynamic quants",
+    "NVFP4 and MXFP8 checkpoints"
+   ]
+  },
+  {
+   "name": "Mobile and edge LLM runtimes with NPU delegates",
+   "family": "Runtimes and deployment",
+   "why": "LiteRT-LM issues show Qualcomm, Intel and Apple NPU and GPU paths need per-device tracking beyond browser runtimes.",
+   "examples": [
+    "LiteRT-LM",
+    "ExecuTorch",
+    "MLC LLM Android",
+    "Google AI Edge Gallery",
+    "Cactus"
+   ]
+  },
+  {
+   "name": "Hub mirrors and offline model caches",
+   "family": "Ecosystems, hubs & catalogs",
+   "why": "ModelScope mirrors tens of thousands of Hub GGUFs and Kaggle fills with 'unmodified mirror' uploads made for offline notebooks, so provenance and licence tracking across mirrors is a real problem.",
+   "examples": [
+    "ModelScope GGUF mirrors",
+    "Kaggle mirror uploads",
+    "hf-mirror.com",
+    "kagglehub cache"
+   ]
+  },
+  {
+   "name": "Diffusion base-model families and community checkpoints",
+   "family": "Generation: image, 3D & animation",
+   "why": "Civitai's monthly downloads show the base models are turning over every few months (Anima, MOSS Image, Krea 2, MiniMax H3 Image, Z-Image Turbo, Illustrious), each with its own LoRA ecosystem and licence.",
+   "examples": [
+    "Anima (2B)",
+    "MOSS-Image (5B)",
+    "Krea 2 Turbo (12.8B)",
+    "Z-Image-Turbo (6B)",
+    "Illustrious XL"
+   ]
+  },
+  {
+   "name": "Hub-hosted speech runtimes packaged as GGUF (audio.cpp)",
+   "family": "Speech & audio",
+   "why": "audio.cpp-gguf reached about 10 million Hub downloads as a single repo of dozens of ASR, TTS, enhancement and music models for one C++ runtime.",
+   "examples": [
+    "audio-cpp/audio.cpp-gguf",
+    "Parakeet TDT GGUF",
+    "MossFormer2 GGUF",
+    "Kokoro-class TTS GGUF"
+   ]
+  },
+  {
+   "name": "NVIDIA NGC / Jetson small-model catalogs",
+   "family": "Ecosystems, hubs & catalogs",
+   "why": "Not verified this pass; edge GPU zoo likely missing.",
+   "examples": [
+    "NGC catalog",
+    "Jetson AI Lab"
+   ]
+  }
+ ]
+}

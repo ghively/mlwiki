@@ -1,0 +1,6759 @@
+{
+"videomomentretrievalandhighlightdetection/univtg": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facedetectiononmicrocontrollers/insightfacedetectionandrecognitionpacks": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46404556",
+"https://news.ycombinator.com/item?id=44426391",
+"https://news.ycombinator.com/item?id=44133652",
+"https://news.ycombinator.com/item?id=49156082"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinysuperresolution/waifu2xncnnvulkanandnunif": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=9580466",
+"https://news.ycombinator.com/item?id=9580906",
+"https://news.ycombinator.com/item?id=9581281",
+"https://news.ycombinator.com/item?id=9581519"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanactivityrecognitionimu/nanoedgeaistudio": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=39026247",
+"https://news.ycombinator.com/item?id=22412951"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"panoramic360depthandgeometry/da360depthanythingin360": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"falldetection/falllabv21dualesp32s3wificsifalldetector": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keywordspottingonmicrocontrollers/sherpaonnxkeywordspottingzipformer3m": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoembeddingsandvideotextretrieval/cosmosembed1": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"autolabellingandteacherstudentdistillationpipelinessam3groundingdinoautodistilltoatinyclosedsetmodel/sam3segmentanythingwithconcepts": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagefeaturebackbones/jinaclipv2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanomalydetectionforindustrialinspectionanomalibpatchcorepadimefficientadwinclip/adaclip": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"personreidentificationandtracking/edgetam": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"handgesturerecognition/rtmposehandandwholebodymmpose": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerecognitionandclustering/blazefacemediapipefacedetector": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytexttospeech/pockettts": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50169765",
+"https://news.ycombinator.com/item?id=50169419"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"vehiclemakemodelcolourandvehiclereidentification/openmodelzoovehicleattributesrecognitionbarrier00390042": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"semanticandpanopticsegmentation/pidnet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"roomlayoutestimation/led2net": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"eventcameraneuromorphicvision/v2e": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualplacerecognitionandloopclosure/eigenplaces": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"scenetextdetectionandrecognition/craft": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"reasoningandreferringsegmentationllmdrivenmaskslisastylemodels/sa2va1b4b8b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerestoration/facexlib": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videomomentretrievalandhighlightdetection/timelens24b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"domainspecificclipencodersspeciesfashionmedicalremotesensingpathology/pybioclip": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"openvocabularyspeechrecognitiononmicrocontrollers/espsrmultinet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiobjecttrackingdetectoragnosticsortfamilybytetrackboxmotnorfairroboflowtrackers/trackeval": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageto3dsingleobject/colmapandmeshroomphotogrammetry": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=19689636",
+"https://news.ycombinator.com/item?id=27615267"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagesafetymoderationbeyondnudity/shieldgemma2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiobjecttrackingdetectoragnosticsortfamilybytetrackboxmotnorfairroboflowtrackers/roboflowtrackers": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"semanticandpanopticsegmentation/bisenetbisenetv2coincheungimplementation": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageclassification/timmpytorchimagemodels": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanactivityrecognitionimu/stgmpharglobalmaxpoolingcnn": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"persondetectionvisualwakeword/nxpvisualwakewordimx": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"panoramic360depthandgeometry/unik3d": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44980927",
+"https://news.ycombinator.com/item?id=43724659"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"thermalandinfraredimageanalysis/yolov8humandetectionthermal": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiobjecttrackingdetectoragnosticsortfamilybytetrackboxmotnorfairroboflowtrackers/torchreid": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facedetectiononmicrocontrollers/haarcascadesviolajonesopencv": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=9777165",
+"https://news.ycombinator.com/item?id=9486307",
+"https://news.ycombinator.com/item?id=8714044",
+"https://news.ycombinator.com/item?id=8657623"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"objectdetection/paddledetectionppyoloepicodetrtdetr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"aestheticscoringandphotoculling/classicsharpnessandexposuremetricslaplacianvariancetenengradhistograms": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageupscalingsuperresolution/amdfidelityfxsuperresolution10": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinysuperresolution/upscayl": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45719093",
+"https://news.ycombinator.com/item?id=46133856"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"backgroundremovalandmatting/imglybackgroundremovaljs": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videodepthwithtemporalconsistency/flashdepth": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50253506"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keypointandposeestimation/sapiens2pose": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanonymisationandredaction/opencvlicenseplatedetectionyunetbased": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dhumanposemeshrecoveryandmarkerlessmotioncapture/nlfneurallocalizerfieldsmetrabs": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanactivityrecognitionimu/edgeimpulsemotionclassification": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"vehiclemakemodelcolourandvehiclereidentification/clipreid": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"rawphotodenoiseandneuralisp/cycleisp": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"metricdepthestimation/lingbotdepth": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyjailbreakguardclassifiers/qwen3guardgen06bandqwen3guardstream06b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"relativedepthestimation/depthanything3smallandbase": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyobjectdetectioncpunpu/rfdetrattotolarge": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48644088",
+"https://news.ycombinator.com/item?id=48643825",
+"https://news.ycombinator.com/item?id=48643402"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualrelocalisationandrelativecamerapose/opencvessentialmatrixransacclassicalrelativepose": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"featurematching/lightglue": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"persondetectionvisualwakeword/frigate": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"persondetectionvisualwakeword/tensorflowlitemicropersondetectionmlperftinyvwwreference": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=40786293"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoobjectsegmentationandpromptabletracking/devatrackinganythingwithdecoupledvideosegmentation": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerestoration/diffbir": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=41916957"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"relativedepthestimation/depthanything3largegiantnested": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"saliencypredictionandsmartcropping/smartcropjs": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=16281332",
+"https://news.ycombinator.com/item?id=11955967"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyjailbreakguardclassifiers/nemoguardrails": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualrelocalisationandrelativecamerapose/hlochierarchicallocalization": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"hashembeddings/berthashembeddingsfemtopiconanoincllitert": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"objectdetection/edgeimpulsefomo": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoquestionansweringsmallvideollms/videochatflash2b7b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanonymisationandredaction/paddleocrdoctreasyocr": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=36572654",
+"https://news.ycombinator.com/item?id=36575222"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"relativedepthestimation/depthanythingv2small": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"faciallandmarksblendshapesexpressionandblinkdetection/eyeaspectratioearblinkanddrowsinessdetection": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyspeechrecognitioncpuphone/distilwhisperdistilsmallen": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualrelocalisationandrelativecamerapose/mickey": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"licenceplaterecognition/openalpr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"faciallandmarksblendshapesexpressionandblinkdetection/libreface": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyrerankers/flashrank": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"picostorymodels10m/simplestories125m5m11m35m": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanactivityrecognitionimu/sktime": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=39344409",
+"https://news.ycombinator.com/item?id=36436140",
+"https://news.ycombinator.com/item?id=36436100",
+"https://news.ycombinator.com/item?id=36435719",
+"https://news.ycombinator.com/item?id=36435678"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nearduplicateimagedetectionandperceptualhashing/czkawkakrokietcedinia": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"fireandsmokedetection/firedetectionsiglip2andvitfiredetection": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/sonymodelcompressiontoolkitmct": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"personreidentificationandtracking/tapirbootstapirtapnexttapnet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerecognitionandclustering/dbscanhdbscanclusteringoffaceembeddings": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"intentclassificationvoiceassistants/finetunedsmallbertsclinc150banking77massive": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"domainspecificclipencodersspeciesfashionmedicalremotesensingpathology/marqofashionclipmarqofashionsiglip": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"instancesegmentationclosedsetrealtimeyolosegrtmdetinsmaskrcnnclass/yoloesegmentationvariants": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"aestheticscoringandphotoculling/laionaestheticpredictorv1linearandimprovedmlpv2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiview3dreconstruction/opensfm": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"instancesegmentationclosedsetrealtimeyolosegrtmdetinsmaskrcnnclass/rtmdetins": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyrerankers/graniteembeddingrerankerenglishr2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"promptablesegmentationcutoutbyclickortext/sa2va1b4bqwen3vl4bqwen3vl4bsam3": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dlidarobjectdetection/centerpoint": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"scenetextdetectionandrecognition/openocrsvtrv2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"scenetextdetectionandrecognition/parseq": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"saliencypredictionandsmartcropping/transalnet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"handgesturerecognition/communityyolonanohandgesturefinetunes": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"singleimagecameracalibration/depthpro2focallengthestimator": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"panoramic360depthandgeometry/depthanypanoramasdap": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"autolabellingandteacherstudentdistillationpipelinessam3groundingdinoautodistilltoatinyclosedsetmodel/lightlytraindistillationpretraining": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"zeroshotimageclassificationandimagesearchclip/faissusearchandsqlitevecvectorindex": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=40244277",
+"https://news.ycombinator.com/item?id=44119387",
+"https://news.ycombinator.com/item?id=41991726",
+"https://news.ycombinator.com/item?id=40248216"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytexttospeech/kittentts2piconanomini": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"rawphotodenoiseandneuralisp/openisp": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualyesnoverificationanddecisionmodelscroppeddetectionchecksfalsealarmfilteringtypedanswersoverimagestate/outlines": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=9995097"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"falldetection/mediapipeposelandmarkerblazepose": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoquestionansweringsmallvideollms/qwen3508b2b4b9b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50681419"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"1bitternaryllms/falcone1b3bandfalcon3158bit": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagetaggingmultilabel/pixaitaggerv10": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"screenandguiparsing/guiactor2b3b7b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoobjectsegmentationandpromptabletracking/sam3sam31": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50556557",
+"https://news.ycombinator.com/item?id=48997142",
+"https://news.ycombinator.com/item?id=50558807"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"featurematching/vismatchimagematchingmodels": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerestoration/gpen": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoquestionansweringsmallvideollms/internvl351bto8b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45033159"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"objectdetection/detectron2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanomalydetectionforindustrialinspectionanomalibpatchcorepadimefficientadwinclip/segmentanyanomaly": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoobjectsegmentationandpromptabletracking/efficienttam": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=42369791"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"gaussiansplatandnerftrainingfromposedphotos/colmapandglomapposefrontends": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=41944074"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytexttospeech/neuttsairnano2e": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"gaussiansplatandnerftrainingfromposedphotos/gsplat": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"animalindividualreidentification/megadescriptortsblswinfamily": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"eventcameraneuromorphicvision/e2vid": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagefeaturebackbones/siglip2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"roomlayoutestimation/spatiallm": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiview3dreconstruction/glomapglobalsfm": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ondevicetranslation/opusmthelsinkinlp": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=31106812",
+"https://news.ycombinator.com/item?id=25995828"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagecaptioning/taggui": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=41521806",
+"https://news.ycombinator.com/item?id=41522105"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"animalindividualreidentification/miewidmsv2msv3": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"backgroundremovalandmatting/inspyrenettransparentbackground": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"falldetection/seeed60ghzmmwavefalldetectionmodulesmr60fda1mr60fda2withesphome": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"personreidentificationandtracking/supervision": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallobjecttiledandorientedboxdetectionaerialdronesahitilingrotateddetrs/mmrotateorientedrcnnrtmdetrroitransformerfamily": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualplacerecognitionandloopclosure/cosplace": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytoolcallers/cactusengine": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49257569"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"picostorymodels10m/tinystorieschinesevariants110mtinystorieszh": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiobjecttrackingdetectoragnosticsortfamilybytetrackboxmotnorfairroboflowtrackers/deepsort": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50660658"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinysuperresolution/realesrganncnnvulkanportableexecutables": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44987329",
+"https://news.ycombinator.com/item?id=39890030",
+"https://news.ycombinator.com/item?id=32642713"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"classagnosticandexemplarbasedobjectcountingincludingcrowddensitycounting/famnetlearningtocounteverything": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"reasoningandreferringsegmentationllmdrivenmaskslisastylemodels/clipseg": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48640535"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"backgroundremovalandmatting/birefnetliteandmattingvariants": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"vehiclemakemodelcolourandvehiclereidentification/fastreid": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"autolabellingandteacherstudentdistillationpipelinessam3groundingdinoautodistilltoatinyclosedsetmodel/fiftyonewithmodelzoo": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"opticalflowandpointtracking/perceiverioopticalflow": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"classagnosticandexemplarbasedobjectcountingincludingcrowddensitycounting/countgdcountgd": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"hashembeddings/scikitlearnhashingvectorizerfeaturehashing": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerecognitionandclustering/retinafaceretinafacepackage": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"instancesegmentationclosedsetrealtimeyolosegrtmdetinsmaskrcnnclass/rfdetrsegmentationnanotoxlarge": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45988930",
+"https://news.ycombinator.com/item?id=48984985"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"intentclassificationvoiceassistants/model2vecclassifier": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49946839"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keywordspottingonmicrocontrollers/edgeimpulse": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44162037",
+"https://news.ycombinator.com/item?id=41101076",
+"https://news.ycombinator.com/item?id=41086380"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"animalindividualreidentification/wildlifetools": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"objectdetection/torchvisiondetectionmodelsfasterrcnnretinanetssdlite": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=36172508"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keypointandposeestimation/deeplabcutwithsuperanimalmodels": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"featurematching/loma": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"domainspecificclipencodersspeciesfashionmedicalremotesensingpathology/speciesnetcameratrapclassifier": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47630392",
+"https://news.ycombinator.com/item?id=47635829",
+"https://news.ycombinator.com/item?id=43251218"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"reasoningandreferringsegmentationllmdrivenmaskslisastylemodels/glamm": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"depthcompletionandlidarprompteddepth/promptdepthanythingvitsandtransparent": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/tensorflowliteformicrocontrollerstflm": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=39020641",
+"https://news.ycombinator.com/item?id=34634098"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"falldetection/mafnmmwaveradarwearableimufusion": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"picostorymodels10m/tinystories1m3m8m28m33m": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"objectdetection/sahislicedinferenceandroboflowsupervision": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerecognitionandclustering/adafaceandcvlfacetoolkit": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facedetectiononmicrocontrollers/scrfd": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiobjecttrackingdetectoragnosticsortfamilybytetrackboxmotnorfairroboflowtrackers/boxmot": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageclassification/convnextv1andv2": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49868556",
+"https://news.ycombinator.com/item?id=48598784",
+"https://news.ycombinator.com/item?id=44628524",
+"https://news.ycombinator.com/item?id=43889212"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagetaggingmultilabel/clipsiglipzeroshottagging": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"photoandfootagerestorationandcolourisation/openmodeldb": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46140330",
+"https://news.ycombinator.com/item?id=41801030",
+"https://news.ycombinator.com/item?id=38742302"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"stereomatchinganddisparity/nvidiaessisaacrosdnnstereodepth": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dhumanposemeshrecoveryandmarkerlessmotioncapture/freemocap": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=42006665",
+"https://news.ycombinator.com/item?id=29435908"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"opticalflowandpointtracking/flowformer": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanomalydetectionforindustrialinspectionanomalibpatchcorepadimefficientadwinclip/mahalanobisfeaturedistributionbaseline": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nsfwimagedetection/nsfwjs": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerestoration/pmrfposteriormeanrectifiedflow": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"hashembeddings/allminilml6v2densebaseline": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49886037",
+"https://news.ycombinator.com/item?id=49833068",
+"https://news.ycombinator.com/item?id=49739903"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"scenetextdetectionandrecognition/easyocr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualplacerecognitionandloopclosure/megaloc": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallobjecttiledandorientedboxdetectionaerialdronesahitilingrotateddetrs/lsknet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"opticalflowandpointtracking/memfof": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyobjectdetectioncpunpu/nanodetmnxpint8forimxrtnpu": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanactivityrecognitionimu/tsaitimeseriesai": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"eventcameraneuromorphicvision/openebpropheseemetavisionopenmodules": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"machinesoundanomalyonmicrocontrollers/beatsaudioembeddings": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallvisionlanguagemodelsimagechat/transformersjsandwebgpudemos": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44681124",
+"https://news.ycombinator.com/item?id=47574565",
+"https://news.ycombinator.com/item?id=43694051",
+"https://news.ycombinator.com/item?id=47071808"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanonymisationandredaction/yunetopencvzoo": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45946601"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videounderstandingactionrecognition/vjepa2vitlvitg": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46954162"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"saliencypredictionandsmartcropping/msinet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videomomentretrievalandhighlightdetection/lighthouse": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyrerankers/ettinreranker17m32m68m150m400m1b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"depthcompletionandlidarprompteddepth/omnidc": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytexttospeech/moonshinevoicettsincludingrp2350neuraldiphone": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48964204"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"vehiclemakemodelcolourandvehiclereidentification/stanfordcarsfinetunesconvnextclip": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyobjectdetectioncpunpu/opencvzooyunetnanodetyoloxpalmandhandpose": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=43739794"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagesafetymoderationbeyondnudity/generallocalvlmasapolicyjudgegemma3qwenvletc": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytoolcallers/archfunction15b3b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=43274719",
+"https://news.ycombinator.com/item?id=42188057"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"intentclassificationvoiceassistants/sentenceembeddingslogisticregressionscikitlearn": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyimagebackbonesandzeroshot/efficientvitb0b3lseries": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=41862602"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyaudioeventtagginganddenoise/perch20": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanactivityrecognitionimu/ggir": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageupscalingsuperresolution/waifu2xnunif": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=9580242"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageto3dsingleobject/hunyuan3d202mvmultiview": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyobjectdetectioncpunpu/dfinenanosmall": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49086256",
+"https://news.ycombinator.com/item?id=48643825"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"promptablesegmentationcutoutbyclickortext/watershedrandomwalkerandslicsuperpixelsscikitimage": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/mlperftinybenchmarksuite": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"eventcameraneuromorphicvision/evreal": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"photoandfootagerestorationandcolourisation/chainner": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46140330",
+"https://news.ycombinator.com/item?id=36794014",
+"https://news.ycombinator.com/item?id=33492128"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"personreidentificationandtracking/bytetrack": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagesafetymoderationbeyondnudity/nsfwimageclassifiersfalconsaimarqofreepik": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46668475"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nearduplicateimagedetectionandperceptualhashing/dupeguru": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=42007790",
+"https://news.ycombinator.com/item?id=43535610",
+"https://news.ycombinator.com/item?id=41197684"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanonymisationandredaction/presidioimageredactor": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"licenceplaterecognition/nomeroffnet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"instancesegmentationclosedsetrealtimeyolosegrtmdetinsmaskrcnnclass/maskdino": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinysuperresolution/opencvdnnsuperresedsrespcnfsrcnnlapsrn": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoquestionansweringsmallvideollms/gemma4e2be4b12b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50718075",
+"https://news.ycombinator.com/item?id=50690695"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"personreidentificationandtracking/torchreidosnet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"hashembeddings/fasttexthashedngramembeddings": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiobjecttrackingdetectoragnosticsortfamilybytetrackboxmotnorfairroboflowtrackers/ocsort": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"roomlayoutestimation/polylayout": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoquestionansweringsmallvideollms/ffmpegpyscenedetectframesamplinglocalvlmorasr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facedetectiononmicrocontrollers/yunetlibfacedetection": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45946601"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagetaggingmultilabel/comfyuiboorutagger": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualplacerecognitionandloopclosure/netvladandpatchnetvlad": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"domainspecificclipencodersspeciesfashionmedicalremotesensingpathology/skyclipskyscript": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"domainspecificclipencodersspeciesfashionmedicalremotesensingpathology/fashionclip": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"opticalflowandpointtracking/searaft": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"photoandfootagerestorationandcolourisation/gfpgan": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=40675986",
+"https://news.ycombinator.com/item?id=45149368",
+"https://news.ycombinator.com/item?id=39156418"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dlidarobjectdetection/voxelnext": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinysuperresolution/video2x": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44988392",
+"https://news.ycombinator.com/item?id=39893877"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"vehiclemakemodelcolourandvehiclereidentification/siglip2vehiclereidcommunityfinetunes": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"semanticandpanopticsegmentation/detectron2mask2formerpanopticfpnhost": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"singleimagecameracalibration/opencvcameracalibrationcheckerboardcharucofisheye": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"vehiclemakemodelcolourandvehiclereidentification/clipzeroshotvehicleattributes": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"1bitternaryllms/vibevoiceasrbitnet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanomalydetectionforindustrialinspectionanomalibpatchcorepadimefficientadwinclip/fastflowcflowstfpmreversedistillationanomalibmodels": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyrerankers/spladev3": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"fireandsmokedetection/intelfireandsmokedetectionqwen352bvlm": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"semanticandpanopticsegmentation/mediapipeimagesegmenter": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"floorplanrasterparsing/rtdetrv2floorplandoors": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"depthcompletionandlidarprompteddepth/classicalguideddepthdensificationbilateralguidedfiltersipbasicstyle": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"domainspecificclipencodersspeciesfashionmedicalremotesensingpathology/bioclipbioclip2bioclip25": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"falldetection/csiposewificsiposewithrulebasedfalldetection": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagetaggingmultilabel/deepdanbooru": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyjailbreakguardclassifiers/llamaguard31bandint4": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"openvocabularydetection/omdetturbo": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualrelocalisationandrelativecamerapose/reloc3r": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"rawphotodenoiseandneuralisp/darktableneuralrestore": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47762121"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualquestionansweringclassic/viltb32finetunedonvqav2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/nanoedgeaistudio": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=39026247"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dhumanposemeshrecoveryandmarkerlessmotioncapture/rtmposertmwviartmlib": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagecaptioning/smolvlm2256mand500m": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageclassification/hogfeaturessvm": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=37127625"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyspeechrecognitioncpuphone/moonshinetinybaseandstreamingtinysmallmedium": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"panoramic360depthandgeometry/pager": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualyesnoverificationanddecisionmodelscroppeddetectionchecksfalsealarmfilteringtypedanswersoverimagestate/ultralyticsyoloclassificationcropverifier": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=39948279"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"floorplanrasterparsing/rastertovectorfloorplantransformation": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoobjectsegmentationandpromptabletracking/xmem": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"reasoningandreferringsegmentationllmdrivenmaskslisastylemodels/groundedsam2vlmsam2chain": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageclassification/resnet50resnet18timma1recipe": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyrerankers/qwen3reranker06b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50120300",
+"https://news.ycombinator.com/item?id=49918498",
+"https://news.ycombinator.com/item?id=47585050"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualplacerecognitionandloopclosure/anyloc": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagefeaturebackbones/metaclip2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dhumanposemeshrecoveryandmarkerlessmotioncapture/mediapipeposeblazepose": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49682478",
+"https://news.ycombinator.com/item?id=43334727"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"saliencypredictionandsmartcropping/unisal": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualplacerecognitionandloopclosure/selavprandcricavpr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"surfacenormalsandintrinsicimagedecomposition/geowizard": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageto3dsingleobject/trellismac": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoquestionansweringsmallvideollms/molmo24b8b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46463632",
+"https://news.ycombinator.com/item?id=46591384"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualplacerecognitionandloopclosure/dbow2dbow3fbow": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keywordspottingonmicrocontrollers/localwake": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keywordspottingonmicrocontrollers/horchd": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinysuperresolution/superimageedsrmsrnandothersmallsrmodels": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=35136641"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"licenceplaterecognition/fastalpr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"machinesoundanomalyonmicrocontrollers/isolationforestoneclasssvmandpyodclassicaloutlierdetection": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyspeechrecognitioncpuphone/sherpaonnx": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50287289",
+"https://news.ycombinator.com/item?id=47331039"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyjailbreakguardclassifiers/interlockshellcommandsafetyclassifier": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"surfacenormalsandintrinsicimagedecomposition/marigoldiidappearanceandlighting": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanactivityrecognitionimu/stepcountoxfordwriststepcounter": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nsfwimagedetection/adamcoddvitbasensfwdetector": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualgroundingandpointingreferringexpressionstoboxesorpoints/mmgroundingdino": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallobjecttiledandorientedboxdetectionaerialdronesahitilingrotateddetrs/ultralyticsyoloobb": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"openvocabularydetection/rexomni": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"opticalflowandpointtracking/raft": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiview3dreconstruction/colmap": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiobjecttrackingdetectoragnosticsortfamilybytetrackboxmotnorfairroboflowtrackers/multiobjecttrackermotrackers": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=26365595"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videomatting/corridorkey20": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"licenceplaterecognition/yoloplatedetectorfinetunesyolov11yolov5rtdetr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"objectdetection/efficientdetliteandssdmobilenetmediapipeobjectdetector": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanparsingandhumancentricdenseprediction/clothsegmentationu2netlitertbuild": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyaudioeventtagginganddenoise/deepfilternetv1v3": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50072357",
+"https://news.ycombinator.com/item?id=49625462",
+"https://news.ycombinator.com/item?id=48888313",
+"https://news.ycombinator.com/item?id=47259336",
+"https://news.ycombinator.com/item?id=46778168",
+"https://news.ycombinator.com/item?id=43462885"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"vehiclemakemodelcolourandvehiclereidentification/boxmotosnetandclipreidtrackerweights": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanomalydetectionforindustrialinspectionanomalibpatchcorepadimefficientadwinclip/padim": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"floorplanrasterparsing/qwen25vl3bfloorplanadapterssftandgrpo": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"intentclassificationvoiceassistants/duckling": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageto3dsingleobject/trellis24b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49112047",
+"https://news.ycombinator.com/item?id=47829945",
+"https://news.ycombinator.com/item?id=47830057"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"openvocabularydetection/vlxseek1510band1606b3b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"machinesoundanomalyonmicrocontrollers/stumpymatrixprofile": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"radargestureandpresencesensing/infineonxensivradarpresencelibrary": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanomalydetectionforindustrialinspectionanomalibpatchcorepadimefficientadwinclip/anomalib": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"surfacenormalsandintrinsicimagedecomposition/stablenormalandstablenormalturbo": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"autolabellingandteacherstudentdistillationpipelinessam3groundingdinoautodistilltoatinyclosedsetmodel/groundedsegmentanything": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=42820432",
+"https://news.ycombinator.com/item?id=41105030"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/adiai8xtrainingandai8xsynthesismax78000max78002": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"faciallandmarksblendshapesexpressionandblinkdetection/emotiefflibformerlyhsemotion": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytoolcallers/archrouter15b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44437364"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"personreidentificationandtracking/ocsortdeepocsort": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoembeddingsandvideotextretrieval/videoprism": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=40308606"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyspeechrecognitioncpuphone/canaryqwen25b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44945684"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytoolcallers/constraineddecodinggrammarjsonschema": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50246423",
+"https://news.ycombinator.com/item?id=50246270",
+"https://news.ycombinator.com/item?id=50246079",
+"https://news.ycombinator.com/item?id=50245873"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videomatting/corridorkeyv1": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"rawphotodenoiseandneuralisp/learningtoseeinthedark": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"stereomatchinganddisparity/stereoanywhere": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"classagnosticandexemplarbasedobjectcountingincludingcrowddensitycounting/countingbypointingmolmomolmopoint": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"radargestureandpresencesensing/esphomeld2410ld2450ld2402presenceradarcomponents": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"featurematching/aliked": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyimagebackbonesandzeroshot/mobilenetv4timmweights": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualgroundingandpointingreferringexpressionstoboxesorpoints/qwen3vl2b4b8b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49677132",
+"https://news.ycombinator.com/item?id=49858568"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagecaptioning/pixaitaggerv10": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"fireandsmokedetection/dfiredatasetandbaselinedetectors": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"zeroshotimageclassificationandimagesearchclip/mobileclipandmobileclip2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyaudioeventtagginganddenoise/birdnetanalyzerandmodels": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50438095",
+"https://news.ycombinator.com/item?id=50254110",
+"https://news.ycombinator.com/item?id=49990304"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyimagebackbonesandzeroshot/fastvitandmobileone": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerecognitionandclustering/auraface": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanparsingandhumancentricdenseprediction/segformerb5faceparsingjonathandinu": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"intentclassificationvoiceassistants/homeassistantassistintentshassilhomeassistantintents": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageupscalingsuperresolution/spandrel": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyimagebackbonesandzeroshot/dinov2dinov3smallvits": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45986456"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"stereomatchinganddisparity/cfoundationstereosmallcommercialusecheckpoint": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"saliencypredictionandsmartcropping/isnetdis": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keywordspottingonmicrocontrollers/picovoiceporcupine": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=18201325",
+"https://news.ycombinator.com/item?id=22579662"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageupscalingsuperresolution/chainner": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46140330",
+"https://news.ycombinator.com/item?id=42099693",
+"https://news.ycombinator.com/item?id=36794014"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"gaussiansplatandnerftrainingfromposedphotos/nerfstudionerfactoandsplatfacto": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49285485",
+"https://news.ycombinator.com/item?id=46487710"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiview3dreconstruction/meshroomalicevision": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"objectdetection/qualcommaihubmodels": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=39539393"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoobjectsegmentationandpromptabletracking/edgetam": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videomomentretrievalandhighlightdetection/momentdetrqvhighlights": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageto3dsingleobject/pixal3d": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49950247"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagesafetymoderationbeyondnudity/llamaguard412b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keypointandposeestimation/rtmposemmpose": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"saliencypredictionandsmartcropping/u2net": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=41364405"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"instancesegmentationclosedsetrealtimeyolosegrtmdetinsmaskrcnnclass/yolov5seg": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=23482277",
+"https://news.ycombinator.com/item?id=23485102"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"domainspecificclipencodersspeciesfashionmedicalremotesensingpathology/biomedclip": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"openvocabularyspeechrecognitiononmicrocontrollers/moonshinevoicemicrorp2350commandstt": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiview3dreconstruction/hlochierarchicallocalizationwithlightglue": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyimagebackbonesandzeroshot/mobilenetv5gemma3nvisionencoder": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/onnx2c": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=43895634"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/stedgeaicoremodelzooandmodelexplorer": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dhumanposemeshrecoveryandmarkerlessmotioncapture/sam3dbody": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"hashembeddings/embeddinggemma300m": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45143161",
+"https://news.ycombinator.com/item?id=45129498"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"1bitternaryllms/1bitbonsai17b4b8b27b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49178537",
+"https://news.ycombinator.com/item?id=49177774",
+"https://news.ycombinator.com/item?id=48911314"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"personreidentificationandtracking/norfair": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"promptablesegmentationcutoutbyclickortext/sam2andsam21tinysmallbaselarge": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"instancesegmentationclosedsetrealtimeyolosegrtmdetinsmaskrcnnclass/eomtencoderonlymasktransformer": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44913209"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"aestheticscoringandphotoculling/qrealign": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nsfwimagedetection/shieldgemma24b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallvisionlanguagemodelsimagechat/llamacpplibmtmdmultimodal": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50722060"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"intentclassificationvoiceassistants/rhasspy25and3": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44382292",
+"https://news.ycombinator.com/item?id=44806892",
+"https://news.ycombinator.com/item?id=44814995"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualyesnoverificationanddecisionmodelscroppeddetectionchecksfalsealarmfilteringtypedanswersoverimagestate/llmvisionhomeassistant": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"machinesoundanomalyonmicrocontrollers/mlperftinyanomalydetectionreferencetoyadmosautoencoder": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facedetectiononmicrocontrollers/blazefacemediapipefacedetector": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44227491",
+"https://news.ycombinator.com/item?id=43598383",
+"https://news.ycombinator.com/item?id=39817251"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"fireandsmokedetection/yolofireandsmokefinetunesrabahdevfireviewerandothers": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"licenceplaterecognition/lpdyunetopencvzoo": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"radargestureandpresencesensing/infineonxensivradargestureslibrary": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"aestheticscoringandphotoculling/imagereward": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"singleimagecameracalibration/cameracalibrationgenericcameramodels": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"semanticandpanopticsegmentation/paddlesegpplitesegppmobilesegpphumanseg": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nearduplicateimagedetectionandperceptualhashing/clipordinov2embeddingswithfaiss": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"photoandfootagerestorationandcolourisation/scunet": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=43576101"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"animalindividualreidentification/hotspotter": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"machinesoundanomalyonmicrocontrollers/emlearnoutlierdetectiononmicrocontrollers": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagefeaturebackbones/dinov2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageclassification/mobilenetv4convsmallmediumlarge": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"zeroshotimageclassificationandimagesearchclip/perceptualhashingphashdhashahashviaimagehash": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=8518539"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagefeaturebackbones/perceptionencoderpecore": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dlidarobjectdetection/openpcdet": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49703194"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyjailbreakguardclassifiers/llamapromptguard222m86m": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"surfacenormalsandintrinsicimagedecomposition/lotusdepthandnormal": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"faciallandmarksblendshapesexpressionandblinkdetection/dlib68pointshapepredictor": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ondevicetranslation/apertium": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=8046735",
+"https://news.ycombinator.com/item?id=9137365",
+"https://news.ycombinator.com/item?id=753438"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerestoration/scikitimagewienerrichardsonlucydeconvolution": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"backgroundremovalandmatting/pymatting": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyjailbreakguardclassifiers/llmguard": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49856151",
+"https://news.ycombinator.com/item?id=49494457"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"objectdetection/libreyolo": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48641898"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"floorplanrasterparsing/floorplanto3dwalls": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualyesnoverificationanddecisionmodelscroppeddetectionchecksfalsealarmfilteringtypedanswersoverimagestate/llamacppgrammarconstrainedoutputgbnf": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45346771",
+"https://news.ycombinator.com/item?id=46653342"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dlidarobjectdetection/secondsecondpytorch": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyspeechrecognitioncpuphone/pocketsphinx": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=9660617",
+"https://news.ycombinator.com/item?id=9160070"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageupscalingsuperresolution/bicubiclanczosresamplingpillowimagemagickopencv": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=43225542"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinysuperresolution/quicksrnetsmallmediumlargequalcommaihub": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"radargestureandpresencesensing/infineonbgt60driversandsensordspopenmitapache": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"fireandsmokedetection/colourandmotionrulebasedflameandsmokedetection": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoobjectsegmentationandpromptabletracking/samurai": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"1bitternaryllms/bitnetmcu": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=43892965"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoquestionansweringsmallvideollms/minicpmv45": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"photoandfootagerestorationandcolourisation/seedvr27bfp16": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageclassification/linearorlogisticheadonfrozenembeddingsscikitlearn": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"opticalflowandpointtracking/cotracker3": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=37314086"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"persondetectionvisualwakeword/synapticsastrasr100persondetection256x480480x640andpersonpose": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"aestheticscoringandphotoculling/pyiqaiqapytorchmetricsincludingtopiq": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"backgroundremovalandmatting/rmbg30": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualquestionansweringclassic/lxmertvisualbertvqaheads": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytoolcallers/hammer2105b15b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualrelocalisationandrelativecamerapose/vggtvisualgeometrygroundedtransformer": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46181949",
+"https://news.ycombinator.com/item?id=44452268"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nsfwimagedetection/pdqperceptualhashing": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinysuperresolution/animejanaimpv2xanimeupscaler": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"classagnosticandexemplarbasedobjectcountingincludingcrowddensitycounting/supervisionlineandpolygonzones": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageclassification/bagofvisualwordssiftorbkmeanssvm": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=7525085",
+"https://news.ycombinator.com/item?id=6560476",
+"https://news.ycombinator.com/item?id=6560025"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"singleimagecameracalibration/deepsingleimagecalibration": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"backgroundremovalandmatting/transformersjsbackgroundremovalpipelinebirefnetlitemodnetrmbg": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"fireandsmokedetection/smallwildfirevlmsqwen2wildfire2blfm25vl450mwildfire": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanactivityrecognitionimu/handcraftedfeaturestreeensemblestsfreshscikitlearn": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageupscalingsuperresolution/opencvdnnsuperresedsrespcnfsrcnnlapsrn": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanonymisationandredaction/haarandhogclassicalfacedetectorsopencvdlib": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"openvocabularyspeechrecognitiononmicrocontrollers/esp32pieasrkrokoenglish24bit": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nsfwimagedetection/marqonsfwimagedetection384": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"promptablesegmentationcutoutbyclickortext/xanylabelingandanylabeling": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"eventcameraneuromorphicvision/rvtrecurrentvisiontransformers": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"aestheticscoringandphotoculling/aestheticpredictorv25": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"classagnosticandexemplarbasedobjectcountingincludingcrowddensitycounting/intelobjectcountingdlstreameropenvino": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"featurematching/korniafeaturemodule": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinysuperresolution/xlsrqualcommaihub": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keywordspottingonmicrocontrollers/livekitwakeword": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"eventcameraneuromorphicvision/tonic": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/emlearn": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44910622",
+"https://news.ycombinator.com/item?id=44754376",
+"https://news.ycombinator.com/item?id=44019845"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"photoandfootagerestorationandcolourisation/ddcolor": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45149368"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"falldetection/rtmposemmpose": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=35226619"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiview3dreconstruction/mapanything": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dhumanposemeshrecoveryandmarkerlessmotioncapture/sports2d": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"photoandfootagerestorationandcolourisation/upscayl": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46133856",
+"https://news.ycombinator.com/item?id=45719093"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"licenceplaterecognition/alprdatabase": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageclassification/fastai": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageupscalingsuperresolution/anime4k": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50676568",
+"https://news.ycombinator.com/item?id=40038535"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoquestionansweringsmallvideollms/qwen3vl2b4b8b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49858568",
+"https://news.ycombinator.com/item?id=49677132"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"faciallandmarksblendshapesexpressionandblinkdetection/facealignmentfan": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"relativedepthestimation/depthanythingcpp": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"screenandguiparsing/holo153b7b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45247632"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualrelocalisationandrelativecamerapose/lightglue": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"fireandsmokedetection/firenetandyolov5firedetectionrepos": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"machinesoundanomalyonmicrocontrollers/1dcnnvibrationpredictivemaintenanceonesp32": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanonymisationandredaction/deface": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"saliencypredictionandsmartcropping/thumbor": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=9243925",
+"https://news.ycombinator.com/item?id=9502248"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"metricdepthestimation/depthanything3metriclarge": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"objectdetection/mmdetectionandrtmdet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyjailbreakguardclassifiers/graniteguardianhap38m125m": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videounderstandingactionrecognition/frigatenvr": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47621084",
+"https://news.ycombinator.com/item?id=48357319"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagecaptioning/gemma4e2basacaptioner": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50252050"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagesafetymoderationbeyondnudity/communityweapondetectorsyoloanddetrfinetunes": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagefeaturebackbones/opencliplaioncheckpoints": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualyesnoverificationanddecisionmodelscroppeddetectionchecksfalsealarmfilteringtypedanswersoverimagestate/moondreamquerydetectskills": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50095781",
+"https://news.ycombinator.com/item?id=49988784",
+"https://news.ycombinator.com/item?id=48715538"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualquestionansweringclassic/blip2opt27bflant5xl": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48594235"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"gaussiansplatandnerftrainingfromposedphotos/brush": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyaudioeventtagginganddenoise/webrtcaudioprocessingandspeexdsp": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/iree": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videodepthwithtemporalconsistency/videodepthanythingsmall": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ondevicetranslation/mariannmt": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanonymisationandredaction/scrfdinsightface": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"picostorymodels10m/tinyllm13m": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoembeddingsandvideotextretrieval/xclip": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiview3dreconstruction/orbslam3": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoquestionansweringsmallvideollms/lfm3vl2b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50264926",
+"https://news.ycombinator.com/item?id=50265767",
+"https://news.ycombinator.com/item?id=50268047"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/microflow": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=39020641"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"screenandguiparsing/uitars157banduitars2bsft": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyjailbreakguardclassifiers/nemoguardjailbreakdetect": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"roomlayoutestimation/scenescript": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanactivityrecognitionimu/limubertandlimubertx": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualgroundingandpointingreferringexpressionstoboxesorpoints/rexomni": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"saliencypredictionandsmartcropping/birefnet": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45989592",
+"https://news.ycombinator.com/item?id=47766646",
+"https://news.ycombinator.com/item?id=49074829"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"picostorymodels10m/picomistral23mandabstractsllama8m": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"falldetection/sisfallstyleclassicalmlsvmrandomforestxgboost": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualquestionansweringclassic/blipvqabasecapfiltlarge": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"radargestureandpresencesensing/radarstreamtimimorawdatatoolchain": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiobjecttrackingdetectoragnosticsortfamilybytetrackboxmotnorfairroboflowtrackers/sort": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"rawphotodenoiseandneuralisp/pynet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"1bitternaryllms/bitnetb1582b4t": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50341539",
+"https://news.ycombinator.com/item?id=49278321",
+"https://news.ycombinator.com/item?id=47337358"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/brevitasandqkerasquantisationawaretraining": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallvisionlanguagemodelsimagechat/mirage": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualyesnoverificationanddecisionmodelscroppeddetectionchecksfalsealarmfilteringtypedanswersoverimagestate/frigategenaireview": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videomomentretrievalandhighlightdetection/qwen3vl4binstructtimestampgrounding": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/espdlandespppq": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"rawphotodenoiseandneuralisp/topazphoto": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45400480",
+"https://news.ycombinator.com/item?id=42021317"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"scenetextdetectionandrecognition/doctr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nsfwimagedetection/nudenetv3": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"metricdepthestimation/metric3dv2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallobjecttiledandorientedboxdetectionaerialdronesahitilingrotateddetrs/sahislicingaidedhyperinference": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nearduplicateimagedetectionandperceptualhashing/immichduplicatedetection": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ondevicetranslation/argostranslate": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=37851640",
+"https://news.ycombinator.com/item?id=42160221"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dhumanposemeshrecoveryandmarkerlessmotioncapture/motionbert": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinysuperresolution/mpvprescalersravunnedi3styleshaders": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"hashembeddings/colbertmuverafemtopiconanomicrosmall": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"reasoningandreferringsegmentationllmdrivenmaskslisastylemodels/lisa": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"singleimagecameracalibration/moge2moge3fieldofviewoutput": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"singleimagecameracalibration/geocalib": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"surfacenormalsandintrinsicimagedecomposition/dsine": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45535158"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/ambiqneuralspotandneuralspotx": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytexttospeech/piper": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"vehiclemakemodelcolourandvehiclereidentification/dima806carmodelscarbrandsvitclassifiers": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiview3dreconstruction/depthanything3anyviewmode": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"stereomatchinganddisparity/igevstereoigev": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyspeechrecognitioncpuphone/vosk": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"promptablesegmentationcutoutbyclickortext/sam3cpuandonnxmlxggufportsofsam3": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyaudioeventtagginganddenoise/speechbrainsepformerdns416khz": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nearduplicateimagedetectionandperceptualhashing/imagededup": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=21178069",
+"https://news.ycombinator.com/item?id=21460253",
+"https://news.ycombinator.com/item?id=21179015"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanparsingandhumancentricdenseprediction/sapiens2segposenormalpointmapmatting": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"domainspecificclipencodersspeciesfashionmedicalremotesensingpathology/remoteclip": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageclassification/dinov2smallbasefrozenfeatures": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytoolcallers/functiongemma270m": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49249984",
+"https://news.ycombinator.com/item?id=46317511"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"stereomatchinganddisparity/crestereo": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"aestheticscoringandphotoculling/pixcull": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"metricdepthestimation/unidepthv2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualgroundingandpointingreferringexpressionstoboxesorpoints/rexseek": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"radargestureandpresencesensing/openradarpresense": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanactivityrecognitionimu/aeontimeseriesclassificationtoolkit": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualplacerecognitionandloopclosure/openfabmap": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"metricdepthestimation/promptdepthanything": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"singleimagecameracalibration/unidepthv2intrinsicshead": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"aestheticscoringandphotoculling/facet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinysuperresolution/basicsrtrainingtoolbox": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"classagnosticandexemplarbasedobjectcountingincludingcrowddensitycounting/dmcount": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"eventcameraneuromorphicvision/snntorch": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=42518168",
+"https://news.ycombinator.com/item?id=41780631"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"semanticandpanopticsegmentation/dinov3backboneswithsegmentationheads": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"relativedepthestimation/videodepthanything": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualrelocalisationandrelativecamerapose/depthanything3": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47931280"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"personreidentificationandtracking/fastreid": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageclassification/mobilenetv3timm": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=41779501",
+"https://news.ycombinator.com/item?id=30891265"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyjailbreakguardclassifiers/debertav3basepromptinjectionv2andsmall": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallvisionlanguagemodelsimagechat/minicpmv471band46": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"openvocabularydetection/mmgroundingdinotinybaselarge": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facedetectiononmicrocontrollers/espdlhumanfacedetectmsrmnpandespdetpicoface": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"opticalflowandpointtracking/neuflowv2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytexttospeech/voxcpm05b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"hashembeddings/vowpalwabbithashingandminhashsimhashlshdatasketch": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"objectdetection/haarcascadesopencvandhogsvmdetectorsdlib": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyimagebackbonesandzeroshot/fastvlm05b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"persondetectionvisualwakeword/edgeimpulsefomo": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videounderstandingactionrecognition/mmaction2": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=26232230",
+"https://news.ycombinator.com/item?id=25903180",
+"https://news.ycombinator.com/item?id=25901754"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"objectdetection/frigatenvr": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47621084",
+"https://news.ycombinator.com/item?id=48357319"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"semanticandpanopticsegmentation/segformer": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=32194078"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanactivityrecognitionimu/stignharignatovstylecnn": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videounderstandingactionrecognition/internvideo21b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"radargestureandpresencesensing/everythingpresenceoneesphomeconfigs": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44703445",
+"https://news.ycombinator.com/item?id=44702315"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"intentclassificationvoiceassistants/speechtophrase": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50013475"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nsfwimagedetection/llavaguardv1205b7b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagecaptioning/qwen3vl4b8binstructasacaptioner": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"autolabellingandteacherstudentdistillationpipelinessam3groundingdinoautodistilltoatinyclosedsetmodel/cvat": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"animalindividualreidentification/wildbookwbiaplatform": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinysuperresolution/amdfidelityfxsdkfsrupscalersmit": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"instancesegmentationclosedsetrealtimeyolosegrtmdetinsmaskrcnnclass/yolactyolact": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"singleimagecameracalibration/perspectivefields": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videomatting/sammieroto2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallobjecttiledandorientedboxdetectionaerialdronesahitilingrotateddetrs/rtdetrdfinedeimrealtimedetrfamily": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48643825"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"screenandguiparsing/uieduielementdetection": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"aestheticscoringandphotoculling/brisqueandniqeclassicalnoreferencequality": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageto3dsingleobject/hunyuan3d21": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"backgroundremovalandmatting/rembg": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nearduplicateimagedetectionandperceptualhashing/opencvimghashmodule": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keypointandposeestimation/sleap": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"licenceplaterecognition/frigatelpr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"gaussiansplatandnerftrainingfromposedphotos/3dgaussiansplattingoriginalreferencecode": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49710424",
+"https://news.ycombinator.com/item?id=49707154"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dhumanposemeshrecoveryandmarkerlessmotioncapture/opencapopencapcore": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videomatting/robustvideomattingrvm": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keywordspottingonmicrocontrollers/mlperftinykeywordspottingdscnn": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"depthcompletionandlidarprompteddepth/promptdepthanythingvitl": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"falldetection/thresholdandpostureheuristicsclassicalaccelerometer": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"opticalflowandpointtracking/tapnexttapnext": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualyesnoverificationanddecisionmodelscroppeddetectionchecksfalsealarmfilteringtypedanswersoverimagestate/ollamastructuredoutputs": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49628636",
+"https://news.ycombinator.com/item?id=44871641",
+"https://news.ycombinator.com/item?id=44651850",
+"https://news.ycombinator.com/item?id=43111708"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerestoration/adetailer": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=37205410",
+"https://news.ycombinator.com/item?id=37101615",
+"https://news.ycombinator.com/item?id=37078453",
+"https://news.ycombinator.com/item?id=41014011"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagefeaturebackbones/dinov3vitsblconvnexttsbl": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyrerankers/rubricstylerelevancewithdecisionmodelsjevstyle": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"faciallandmarksblendshapesexpressionandblinkdetection/openface30": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"openvocabularydetection/sam3textprompteddetection": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"1bitternaryllms/esp32s3bitnetllmcluster": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"thermalandinfraredimageanalysis/thermalobjectdetectionfinetunefoduu": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyaudioeventtagginganddenoise/efficientat": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"surfacenormalsandintrinsicimagedecomposition/marigoldnormalsv11": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytoolcallers/homefunctiongemma270manddistilhomeassistantfunctiongemma": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyspeechrecognitioncpuphone/whispercpp": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50570433",
+"https://news.ycombinator.com/item?id=50373071",
+"https://news.ycombinator.com/item?id=50071395",
+"https://news.ycombinator.com/item?id=50070754"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"screenandguiparsing/paddleocrtesseracttextlayer": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46698066",
+"https://news.ycombinator.com/item?id=45744557"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiobjecttrackingdetectoragnosticsortfamilybytetrackboxmotnorfairroboflowtrackers/ultralyticsbuiltintrackersbotsortbytetrack": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanomalydetectionforindustrialinspectionanomalibpatchcorepadimefficientadwinclip/anomalydino": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"roomlayoutestimation/lgtnet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinysuperresolution/openmodeldbspandrelandchainnermodelregistryandrunners": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"animalindividualreidentification/wildlifedatasets": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagecaptioning/florence2captionsbaseandlargeplussd3captionerfinetune": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualrelocalisationandrelativecamerapose/mast3r": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=42798260",
+"https://news.ycombinator.com/item?id=42216135",
+"https://news.ycombinator.com/item?id=41369005",
+"https://news.ycombinator.com/item?id=40989226"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"personreidentificationandtracking/botsort": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"falldetection/mmwaveradarmultihumantrackingandfalldetection": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"screenandguiparsing/agentcpmgui8b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facedetectiononmicrocontrollers/ultralightfastgenericfacedetector1mb": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyimagebackbonesandzeroshot/timmpytorchimagemodels": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"backgroundremovalandmatting/birefnet": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49427056",
+"https://news.ycombinator.com/item?id=47766646",
+"https://news.ycombinator.com/item?id=45989592"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keypointandposeestimation/rfdetrkeypointpreview": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"thermalandinfraredimageanalysis/thermalgen": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"hashembeddings/wordllama": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50507787",
+"https://news.ycombinator.com/item?id=42327318"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"saliencypredictionandsmartcropping/deepgazeiieiii": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"reasoningandreferringsegmentationllmdrivenmaskslisastylemodels/segzero": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"opticalflowandpointtracking/opencvclassicalflowfarnebackdislucaskanadetvl1": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"1bitternaryllms/bitnetembedding270m06b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"animalindividualreidentification/bioclip225": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videodepthwithtemporalconsistency/videodepthanythingbaseandlarge": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videounderstandingactionrecognition/framedifferencingandopticalflowopencv": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nsfwimagedetection/freepiknsfwimagedetector": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/edgeimpulseeoncompilerandeontuner": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=41101076",
+"https://news.ycombinator.com/item?id=41086380"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerecognitionandclustering/deepface": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"machinesoundanomalyonmicrocontrollers/genrepasdbeatsgenericrepresentationsforasd": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyobjectdetectioncpunpu/espdetpicoespdetection": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagesafetymoderationbeyondnudity/vitbaseviolencedetection": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"floorplanrasterparsing/floorplantoblender3d": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=42193029"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keywordspottingonmicrocontrollers/espsrmultinetofflinespeechcommands": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"picostorymodels10m/picostories853k": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"instancesegmentationclosedsetrealtimeyolosegrtmdetinsmaskrcnnclass/maskrcnndetectron2torchvision": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"1bitternaryllms/ternarybonsai2527b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50736824"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinysuperresolution/realsrncnnvulkan": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageupscalingsuperresolution/upscayl": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45719093",
+"https://news.ycombinator.com/item?id=41915929"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageclassification/efficientnetandefficientnetv2andefficientnetlite": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ondevicetranslation/translatelocally": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=42790203",
+"https://news.ycombinator.com/item?id=40031320",
+"https://news.ycombinator.com/item?id=40027867",
+"https://news.ycombinator.com/item?id=37663229"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ondevicetranslation/gemmatranslatorofflinevoicetranslatorappliance": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"eventcameraneuromorphicvision/eraft": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanomalydetectionforindustrialinspectionanomalibpatchcorepadimefficientadwinclip/dinomaly": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoembeddingsandvideotextretrieval/languagebindvideo": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"machinesoundanomalyonmicrocontrollers/twfrgmmtimeweightedfrequencyfeaturesgaussianmixture": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ondevicetranslation/bergamottranslatorandfirefoxtranslationsmodels": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=32384615",
+"https://news.ycombinator.com/item?id=31606045",
+"https://news.ycombinator.com/item?id=49724514"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dhumanposemeshrecoveryandmarkerlessmotioncapture/gemx": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/zant": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"openvocabularydetection/autodistill": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keywordspottingonmicrocontrollers/willowesp32s3boxvoiceassistant": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageto3dsingleobject/triposg": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"aestheticscoringandphotoculling/superpicky": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"classagnosticandexemplarbasedobjectcountingincludingcrowddensitycounting/csrnet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"handgesturerecognition/mediapipegesturerecognizerhandlandmarker": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facedetectiononmicrocontrollers/dlibhogandcnnfacedetectors": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=8556638",
+"https://news.ycombinator.com/item?id=28336559"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerecognitionandclustering/immichfacialrecognition": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"promptablesegmentationcutoutbyclickortext/xiaomilens04b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"openvocabularydetection/wevisonevl2b4b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ondevicetranslation/indictrans2ai4bharat": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanactivityrecognitionimu/harnetsslwearablesoxford": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualquestionansweringclassic/qwen3508b2basvqareplacement": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiobjecttrackingdetectoragnosticsortfamilybytetrackboxmotnorfairroboflowtrackers/bytetrack": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=38282578",
+"https://news.ycombinator.com/item?id=37314744"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"falldetection/stmovenetandyolov8nposestm32zooposebackbones": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"opticalflowandpointtracking/tapirbootstapir": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nsfwimagedetection/skincolourthresholdingwithopencv": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallobjecttiledandorientedboxdetectionaerialdronesahitilingrotateddetrs/mmyolortmdetrotated": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"singleimagecameracalibration/deepcalib": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerecognitionandclustering/edgeface": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualyesnoverificationanddecisionmodelscroppeddetectionchecksfalsealarmfilteringtypedanswersoverimagestate/qwen3vl2b4basverifier": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"machinesoundanomalyonmicrocontrollers/dcasetask2baselineautoencoder2023to2026": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"stereomatchinganddisparity/opencvstereobmstereosgbm": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanactivityrecognitionimu/arduinotensorflowlitemicromotiontutorials": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallvisionlanguagemodelsimagechat/ollamavisionmodels": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50728617",
+"https://news.ycombinator.com/item?id=50728838"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"featurematching/disk": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagetaggingmultilabel/camietaggerv2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualgroundingandpointingreferringexpressionstoboxesorpoints/groundingdinotinybase": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48642418",
+"https://news.ycombinator.com/item?id=48641233",
+"https://news.ycombinator.com/item?id=47015920"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"radargestureandpresencesensing/esphomefp2ngaqarafp2onesphome": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"handgesturerecognition/mediapipehanddetectionandgesturequalcommaihubbuilds": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"radargestureandpresencesensing/stillpointopenhardware60ghzceilingsensor": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinysuperresolution/spanswiftparameterfreeattentionnetwork": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagetaggingmultilabel/ramrecognizeanythingplus": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"stereomatchinganddisparity/libsgm": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=2131985"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"promptablesegmentationcutoutbyclickortext/edgetam": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"hashembeddings/txtai": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49275777",
+"https://news.ycombinator.com/item?id=48816301",
+"https://news.ycombinator.com/item?id=48722985"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytoolcallers/needle3": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49760514",
+"https://news.ycombinator.com/item?id=49757531"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"personreidentificationandtracking/intelpersonreidentificationretail0287": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"photoandfootagerestorationandcolourisation/flux1kontextdevbf16": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44507671",
+"https://news.ycombinator.com/item?id=44388441"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"screenandguiparsing/osaccessibilitytreesatspiuiautomationaxuielement": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagesafetymoderationbeyondnudity/llavaguardv1205b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagetaggingmultilabel/wdeva02tagger2026canary": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"vehiclemakemodelcolourandvehiclereidentification/fastalprandfastplateocradjacentplatereading": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"zeroshotimageclassificationandimagesearchclip/bioclip2and25": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"roomlayoutestimation/horizonnet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videounderstandingactionrecognition/videomaevideomaev2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"faciallandmarksblendshapesexpressionandblinkdetection/mediapipefacelandmarker": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videomatting/mattinganything2mam2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagefeaturebackbones/perceptualhashingphashdhashahashwhash": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"semanticandpanopticsegmentation/segmentationmodelspytorch": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"intentclassificationvoiceassistants/nlpjs": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=24965605"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"screenandguiparsing/omniparserv2v3detector": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46130230",
+"https://news.ycombinator.com/item?id=45077363",
+"https://news.ycombinator.com/item?id=45076835",
+"https://news.ycombinator.com/item?id=43990311",
+"https://news.ycombinator.com/item?id=43969412"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualplacerecognitionandloopclosure/mixvpr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"zeroshotimageclassificationandimagesearchclip/jinaclipv2andv1": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=43966166"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinysuperresolution/amdfsr10andnvidiaimagescalingspatialupscalers": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"scenetextdetectionandrecognition/tesseract": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=9828789",
+"https://news.ycombinator.com/item?id=9782832",
+"https://news.ycombinator.com/item?id=9813402"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"featurematching/dust3rmast3r": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"handgesturerecognition/handgesturerecognitionusingmediapipekeypointmlplstm": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyobjectdetectioncpunpu/ultralyticsyolo26ns": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49470500"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/utensor": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=18761018",
+"https://news.ycombinator.com/item?id=17287570"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoquestionansweringsmallvideollms/smolvlm2256m500m22bvideo": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46766571",
+"https://news.ycombinator.com/item?id=46294477",
+"https://news.ycombinator.com/item?id=43943706"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"relativedepthestimation/depthanything3monolarge": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerecognitionandclustering/compreface": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"handgesturerecognition/skincoloursegmentationandconvexitydefectfingercountingopencv": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageto3dsingleobject/hunyuan3d2mini06bshape": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageclassification/localbinarypatternsandtexturefeaturessvmorrandomforest": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualgroundingandpointingreferringexpressionstoboxesorpoints/molmopoint8bimagegui8bvid4b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"thermalandinfraredimageanalysis/thermalface": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/mcunetandtinyengine": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyaudioeventtagginganddenoise/noisereduce": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytexttospeech/kittentts08nano15mmini80m": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47447994"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"eventcameraneuromorphicvision/videotoeventsvid2eesim": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dhumanposemeshrecoveryandmarkerlessmotioncapture/genmogemsmplvariant": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyaudioeventtagginganddenoise/tenvad": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44518367",
+"https://news.ycombinator.com/item?id=44518271",
+"https://news.ycombinator.com/item?id=44441459"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/cmsisnn": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=22307840",
+"https://news.ycombinator.com/item?id=22307021",
+"https://news.ycombinator.com/item?id=24758054"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageupscalingsuperresolution/video2x": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44988392",
+"https://news.ycombinator.com/item?id=39893877"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"objectdetection/dfinensmlxanddfineseg": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48984985"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"thermalandinfraredimageanalysis/basicirstd": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"backgroundremovalandmatting/sapiens2humanmatting1b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyjailbreakguardclassifiers/llamafirewall": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"domainspecificclipencodersspeciesfashionmedicalremotesensingpathology/conchconchz": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"intentclassificationvoiceassistants/setfit": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyaudioeventtagginganddenoise/silerovad": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50373463",
+"https://news.ycombinator.com/item?id=50287289",
+"https://news.ycombinator.com/item?id=49940790",
+"https://news.ycombinator.com/item?id=49373052"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"faciallandmarksblendshapesexpressionandblinkdetection/openseeface": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"licenceplaterecognition/easyocr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"intentclassificationvoiceassistants/padatiouspadaciosoadaptovosandmycroftintentparsers": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"zeroshotimageclassificationandimagesearchclip/tipsv2b14l14so400m14g14": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47896073"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallvisionlanguagemodelsimagechat/qwen3vl2b4b8b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dlidarobjectdetection/open3dml": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"1bitternaryllms/bitnetcpp": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48917668",
+"https://news.ycombinator.com/item?id=48198412",
+"https://news.ycombinator.com/item?id=47336813"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualquestionansweringclassic/pix2structdocvqachartqascreenqa": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=35341739",
+"https://news.ycombinator.com/item?id=43591823"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/tiedgeaitensorlab": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanactivityrecognitionimu/momentsmallbaselarge": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"licenceplaterecognition/paddleocrppocrtextrecognition": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"promptablesegmentationcutoutbyclickortext/grabcutopencv": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualyesnoverificationanddecisionmodelscroppeddetectionchecksfalsealarmfilteringtypedanswersoverimagestate/smolvlm2256m500m22b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46766571",
+"https://news.ycombinator.com/item?id=46294477",
+"https://news.ycombinator.com/item?id=43943706"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagesafetymoderationbeyondnudity/llavaguardv127bov": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallobjecttiledandorientedboxdetectionaerialdronesahitilingrotateddetrs/opencvminarearectfrommasks": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videomatting/mumattingalphamatte4k": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallobjecttiledandorientedboxdetectionaerialdronesahitilingrotateddetrs/obbdetection": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualrelocalisationandrelativecamerapose/dust3r": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=43472212",
+"https://news.ycombinator.com/item?id=42798260"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanparsingandhumancentricdenseprediction/pphumansegopencvzoobuild": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"zeroshotimageclassificationandimagesearchclip/perceptionencoderpecore": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=43897493",
+"https://news.ycombinator.com/item?id=48024985"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualquestionansweringclassic/deplot": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47215684",
+"https://news.ycombinator.com/item?id=42654796"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"reasoningandreferringsegmentationllmdrivenmaskslisastylemodels/visionreasoner": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualgroundingandpointingreferringexpressionstoboxesorpoints/florence2baselarge": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47659383",
+"https://news.ycombinator.com/item?id=42978179"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/executorchmicrocontrollerbackends": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48655974",
+"https://news.ycombinator.com/item?id=49248246"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagetaggingmultilabel/cltagger": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"hashembeddings/berthashfemtopiconano": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"stereomatchinganddisparity/raftstereo": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"classagnosticandexemplarbasedobjectcountingincludingcrowddensitycounting/opencvblobandconnectedcomponentcounting": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"roomlayoutestimation/atlantanet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"screenandguiparsing/fara154b9b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"metricdepthestimation/moge2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"machinesoundanomalyonmicrocontrollers/nanoedgeaistudioanomalydetection": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=39026247",
+"https://news.ycombinator.com/item?id=22412951"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/siliconlabsmachinelearningtoolkitmltk": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytoolcallers/lfm25230m350mandlfm212btool": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerecognitionandclustering/frigatefacerecognition": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"falldetection/wisensewificsipresencefallsbreathing": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"handgesturerecognition/hagridbaselinesyolov10ngesturedetectormobilenetv3classifier": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyjailbreakguardclassifiers/detoxify": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerecognitionandclustering/digikamfacerecognition": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"singleimagecameracalibration/onlinefr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keypointandposeestimation/ultralyticsyoloposeyolo11yolo26pose": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"licenceplaterecognition/fastplateocr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nearduplicateimagedetectionandperceptualhashing/pdqandtmkpdqf": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"instancesegmentationclosedsetrealtimeyolosegrtmdetinsmaskrcnnclass/solov2condinstadelaidet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallvisionlanguagemodelsimagechat/fastvlm05b15b7b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45071567",
+"https://news.ycombinator.com/item?id=46331414"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nearduplicateimagedetectionandperceptualhashing/sscdselfsuperviseddescriptorforcopydetection": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=34619153"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualplacerecognitionandloopclosure/salad": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"autolabellingandteacherstudentdistillationpipelinessam3groundingdinoautodistilltoatinyclosedsetmodel/groundedsam2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"autolabellingandteacherstudentdistillationpipelinessam3groundingdinoautodistilltoatinyclosedsetmodel/xanylabeling": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videomatting/matanyone2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"domainspecificclipencodersspeciesfashionmedicalremotesensingpathology/georscliprs5m": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"picostorymodels10m/esp32llmllama2conesp32s3": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47107338",
+"https://news.ycombinator.com/item?id=44050440"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualquestionansweringclassic/uformgen2dpoandqwen05b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"semanticandpanopticsegmentation/ilastik": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"persondetectionvisualwakeword/hogsvmpeopledetectorandbackgroundsubtractionopencv": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"rawphotodenoiseandneuralisp/rawninddenoisersbayerandlinearrgb": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerecognitionandclustering/sfaceopencvzoo": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"floorplanrasterparsing/roomformer": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagesafetymoderationbeyondnudity/intelfightandviolencedetectionandfireandsmokedetectionqwen352bvlmrecipes": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"gaussiansplatandnerftrainingfromposedphotos/lichtfeldstudio": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49063061",
+"https://news.ycombinator.com/item?id=48192665"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyobjectdetectioncpunpu/deimv2nanoandup": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiview3dreconstruction/vggtomega": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"promptablesegmentationcutoutbyclickortext/efficientsam3andsam3litetext": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"picostorymodels10m/babylmbaselinesgptbert10m100m": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"aestheticscoringandphotoculling/imagededup": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"photoandfootagerestorationandcolourisation/deoldify": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=36991762",
+"https://news.ycombinator.com/item?id=30448349"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualgroundingandpointingreferringexpressionstoboxesorpoints/paligemma23b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"relativedepthestimation/depthcrafter": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nsfwimagedetection/falconsainsfwimagedetection": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"promptablesegmentationcutoutbyclickortext/sam3andsam31": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanomalydetectionforindustrialinspectionanomalibpatchcorepadimefficientadwinclip/winclip": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nsfwimagedetection/opennsfw2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facedetectiononmicrocontrollers/retinafaceretinafacepackage": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=39503538"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"openvocabularydetection/locateanything3b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"instancesegmentationclosedsetrealtimeyolosegrtmdetinsmaskrcnnclass/ultralyticsyolosegyolov8yolo11yolo26": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46015130",
+"https://news.ycombinator.com/item?id=46014866"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nearduplicateimagedetectionandperceptualhashing/antidupl": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"openvocabularydetection/yoloeandyoloe26": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/apachetvmmicrotvmandaheadoftimecompilation": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44151956",
+"https://news.ycombinator.com/item?id=44145235",
+"https://news.ycombinator.com/item?id=42384523"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"autolabellingandteacherstudentdistillationpipelinessam3groundingdinoautodistilltoatinyclosedsetmodel/autodistill": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45984797",
+"https://news.ycombinator.com/item?id=45981400"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"metricdepthestimation/videodepthanythingmetric": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"machinesoundanomalyonmicrocontrollers/stfpaimonitor1conditionmonitoringfunctionpack": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"semanticandpanopticsegmentation/opencvgrabcutandwatershed": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videomatting/matanyone": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiview3dreconstruction/openmvgandopenmvs": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageto3dsingleobject/trelliscpp": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videodepthwithtemporalconsistency/depthcrafter": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"personreidentificationandtracking/boxmot": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"roomlayoutestimation/appleroomplan": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videomatting/videomama": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"thermalandinfraredimageanalysis/cddfuse": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"persondetectionvisualwakeword/mcunetvwwmodelsmcunetvww012": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerestoration/restoreformerrestoreformer": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallvisionlanguagemodelsimagechat/mlxvlm": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50264968",
+"https://news.ycombinator.com/item?id=50013940"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"stereomatchinganddisparity/unimatchflowstereodepth": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"scenetextdetectionandrecognition/dbnetdbnet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagetaggingmultilabel/wdtaggersv3swinv2vitconvnexteva02large": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videomomentretrievalandhighlightdetection/timelens7band8b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"aestheticscoringandphotoculling/photocullbrowserclassical": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanparsingandhumancentricdenseprediction/segformerb2clothes": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videomomentretrievalandhighlightdetection/qddetr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"screenandguiparsing/florence2base023blarge077b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47659383",
+"https://news.ycombinator.com/item?id=42978179"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videomatting/comfyuimatanyonenodes": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"animalindividualreidentification/megadescriptordinov2518andclip336": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"relativedepthestimation/depthanythingv2baselargegiant": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"personreidentificationandtracking/ultralyticsbuiltintrackersbotsortbytetrack": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageclassification/mediapipeimageclassifierefficientnetlitemobilenet": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44151070"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"objectdetection/darknetyolohankaifork": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videounderstandingactionrecognition/xclip": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"openvocabularyspeechrecognitiononmicrocontrollers/oido": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50018859"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ondevicetranslation/rtranslatorandroidrealtimeconversationtranslator": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=41947829",
+"https://news.ycombinator.com/item?id=40730722",
+"https://news.ycombinator.com/item?id=40730927"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoembeddingsandvideotextretrieval/qwen3vlembedding2b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47587873"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"photoandfootagerestorationandcolourisation/video2x": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44988392",
+"https://news.ycombinator.com/item?id=39893877"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"stereomatchinganddisparity/foundationstereo": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"featurematching/romaromav2tinyroma": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualquestionansweringclassic/moondreamqueryskill": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoobjectsegmentationandpromptabletracking/trackanythingandsegmentandtrackanything": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"machinesoundanomalyonmicrocontrollers/edgeimpulseanomalydetectionblocks": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"saliencypredictionandsmartcropping/twitterimagecropanalysis": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=31166636"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanomalydetectionforindustrialinspectionanomalibpatchcorepadimefficientadwinclip/simplenet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"zeroshotimageclassificationandimagesearchclip/openclipandlaionclipcheckpoints": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiview3dreconstruction/vggt1bcommercial": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagecaptioning/wdv3taggerseva02largevitswinv2convnext": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"objectdetection/deimanddeimv2withdinov3": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ondevicetranslation/libretranslate": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47365711",
+"https://news.ycombinator.com/item?id=47322742",
+"https://news.ycombinator.com/item?id=46050158"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"licenceplaterecognition/intellicenseplaterecognitionopenvino": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keypointandposeestimation/sam3dbody": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiview3dreconstruction/vggt1b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanomalydetectionforindustrialinspectionanomalibpatchcorepadimefficientadwinclip/efficientad": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualplacerecognitionandloopclosure/boqbagofqueries": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagesafetymoderationbeyondnudity/imagesafetyclassifierxssml": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerecognitionandclustering/photoprismfaces": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"hashembeddings/biomedberthashnanoembeddingscolbert": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"intentclassificationvoiceassistants/fasttextsupervisedclassifier": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=16224727",
+"https://news.ycombinator.com/item?id=16501760"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoobjectsegmentationandpromptabletracking/sam2sam21": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=41105030"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videounderstandingactionrecognition/pyslowfastpytorchvideo": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"openvocabularydetection/groundingdinotinybase": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48642418",
+"https://news.ycombinator.com/item?id=48641233",
+"https://news.ycombinator.com/item?id=48458256",
+"https://news.ycombinator.com/item?id=47015920"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"1bitternaryllms/ternarybonsai22b4b9b27b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50736824",
+"https://news.ycombinator.com/item?id=50622057"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videounderstandingactionrecognition/videoprism": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=40308606"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"floorplanrasterparsing/cubicasa5kmodelanddataset": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageupscalingsuperresolution/seedvr23b7b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50707596",
+"https://news.ycombinator.com/item?id=50712239",
+"https://news.ycombinator.com/item?id=50711027"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinysuperresolution/anime4k": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=39252264",
+"https://news.ycombinator.com/item?id=40038535",
+"https://news.ycombinator.com/item?id=41766579",
+"https://news.ycombinator.com/item?id=50676568"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanparsingandhumancentricdenseprediction/sapiensv1posepartsegmentationdepthnormal": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"intentclassificationvoiceassistants/rasaopensourcenlu": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44328108",
+"https://news.ycombinator.com/item?id=35860122",
+"https://news.ycombinator.com/item?id=13315708"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dlidarobjectdetection/nvidialidaraisolutioncudapointpillarscudabevfusion": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualyesnoverificationanddecisionmodelscroppeddetectionchecksfalsealarmfilteringtypedanswersoverimagestate/viseron": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=41782891",
+"https://news.ycombinator.com/item?id=41778011",
+"https://news.ycombinator.com/item?id=34408242"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keywordspottingonmicrocontrollers/wekwswenetkeywordspotting": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"objectdetection/rtdetrrtdetrv2andrtdetrv4": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"persondetectionvisualwakeword/intelpersondetectionyolo26int8openvino": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"relativedepthestimation/marigolddepthv11": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"faciallandmarksblendshapesexpressionandblinkdetection/pyfeat": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facedetectiononmicrocontrollers/mtcnnipazcmtcnn": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44426391",
+"https://news.ycombinator.com/item?id=21287436",
+"https://news.ycombinator.com/item?id=25780570"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiobjecttrackingdetectoragnosticsortfamilybytetrackboxmotnorfairroboflowtrackers/strongsort": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"gaussiansplatandnerftrainingfromposedphotos/supersplat": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48192177",
+"https://news.ycombinator.com/item?id=48194246",
+"https://news.ycombinator.com/item?id=48195111",
+"https://news.ycombinator.com/item?id=48197575",
+"https://news.ycombinator.com/item?id=47481503"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"nearduplicateimagedetectionandperceptualhashing/imagehash": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=9868607"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"surfacenormalsandintrinsicimagedecomposition/rgbxrgbtoxxtorgb": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallobjecttiledandorientedboxdetectionaerialdronesahitilingrotateddetrs/dotadevkitimagesplittingutilities": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerestoration/vqfr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"machinesoundanomalyonmicrocontrollers/momentanomalydetectionmode": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"scenetextdetectionandrecognition/rapidocr": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49429823",
+"https://news.ycombinator.com/item?id=46333378"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dhumanposemeshrecoveryandmarkerlessmotioncapture/pose2sim": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"metricdepthestimation/opencvstereosgbmstereobm": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/glowandtinymlgenlegacyconverters": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"falldetection/kisumfalldetectionprototypewificsi60ghzfusion": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytexttospeech/espeakng": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47778642",
+"https://news.ycombinator.com/item?id=47778520"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyobjectdetectioncpunpu/qualcommaihubmodelzoo": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"relativedepthestimation/pixelperfectdepth": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyrerankers/bm25bm25srankbm25lucenefamily": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=9082538",
+"https://news.ycombinator.com/item?id=9246416",
+"https://news.ycombinator.com/item?id=9246596"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"autolabellingandteacherstudentdistillationpipelinessam3groundingdinoautodistilltoatinyclosedsetmodel/ultralyticsautoannotate": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanonymisationandredaction/mediapipefacedetectorblazeface": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=41849994",
+"https://news.ycombinator.com/item?id=41850132",
+"https://news.ycombinator.com/item?id=41849900",
+"https://news.ycombinator.com/item?id=42920974"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageclassification/dinov3vitsbldistilled": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"classagnosticandexemplarbasedobjectcountingincludingcrowddensitycounting/geco2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyimagebackbonesandzeroshot/mobileclipandmobileclip2s0s4b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dlidarobjectdetection/autowarelidarcenterpoint": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"semanticandpanopticsegmentation/scikitimagesegmentationwatershedslicfelzenszwalbrandomwalker": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"gaussiansplatandnerftrainingfromposedphotos/instantngp": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46560362",
+"https://news.ycombinator.com/item?id=42792786"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallobjecttiledandorientedboxdetectionaerialdronesahitilingrotateddetrs/supervisioninferenceslicer": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"personreidentificationandtracking/kalmanfilterplushungarianassignmentsortfamily": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"metricdepthestimation/depthanythingv2metricindooroutdoor": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"radargestureandpresencesensing/acconeera121gesturecontrolandexplorationtool": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"singleimagecameracalibration/wildcamera": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytoolcallers/janv1edge": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyspeechrecognitioncpuphone/fasterwhisper": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49358916",
+"https://news.ycombinator.com/item?id=49253849",
+"https://news.ycombinator.com/item?id=49989374"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keypointandposeestimation/dwpose": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"featurematching/dedodev2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallvisionlanguagemodelsimagechat/internvl351bto8b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45033159"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyobjectdetectioncpunpu/florence2base": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47659383"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"depthcompletionandlidarprompteddepth/marigolddc": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyjailbreakguardclassifiers/piguardformerlyinjecguard": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"rawphotodenoiseandneuralisp/rawrefinery": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videodepthwithtemporalconsistency/depthanything3streamingmode": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47931280"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"hashembeddings/spacyhashembedmultihashembedbloomembeddings": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dlidarobjectdetection/mmdetection3d": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49703194"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanonymisationandredaction/tesseractocr": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=9828789",
+"https://news.ycombinator.com/item?id=9776155"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualquestionansweringclassic/gitbasevqav2textvqa": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"screenandguiparsing/qwen3vlasageneralscreenreader": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiobjecttrackingdetectoragnosticsortfamilybytetrackboxmotnorfairroboflowtrackers/deepocsort": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keywordspottingonmicrocontrollers/microwakeword": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50566992",
+"https://news.ycombinator.com/item?id=47411044"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keywordspottingonmicrocontrollers/espsrwakenetwakenet99s9l1010s": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyrerankers/bgererankerv2m3": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47161787"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"metricdepthestimation/moge3": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"promptablesegmentationcutoutbyclickortext/groundedsamgroundedsam2andlangsegmentanything": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageupscalingsuperresolution/topazgigapixelphotovideo": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=36424013"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"autolabellingandteacherstudentdistillationpipelinessam3groundingdinoautodistilltoatinyclosedsetmodel/labelstudiomlbackend": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"screenandguiparsing/uivenus152b8banduivenus29b": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyspeechrecognitioncpuphone/canary1bflash": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=43428043"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"objectdetection/openvinoopenmodelzoo": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keypointandposeestimation/pose2sim": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"roomlayoutestimation/dulanet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"3dlidarobjectdetection/pointpillarspytorchimplementations": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyjailbreakguardclassifiers/gptosssafeguard20b": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49819683",
+"https://news.ycombinator.com/item?id=48366696"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"intentclassificationvoiceassistants/snipsnlu": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=16696090",
+"https://news.ycombinator.com/item?id=17180223",
+"https://news.ycombinator.com/item?id=17704628",
+"https://news.ycombinator.com/item?id=17883568",
+"https://news.ycombinator.com/item?id=18553298"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"semanticandpanopticsegmentation/ultralyticsyolosegmentationyolo11yolo26seg": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyaudioeventtagginganddenoise/rnnoise": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49727042",
+"https://news.ycombinator.com/item?id=48003927"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyobjectdetectioncpunpu/pppicodet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoembeddingsandvideotextretrieval/viclip": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"featurematching/siftorbakazewithransacopencv": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagefeaturebackbones/nomicembedvisionv15": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"gaussiansplatandnerftrainingfromposedphotos/spirulastudio": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50443766"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"smallvisionlanguagemodelsimagechat/moondream2": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45392782",
+"https://news.ycombinator.com/item?id=45392508"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanparsingandhumancentricdenseprediction/fashnhumanparser": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keypointandposeestimation/mediapipeposelandmarkerblazepose": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanomalydetectionforindustrialinspectionanomalibpatchcorepadimefficientadwinclip/patchcore": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageupscalingsuperresolution/phhofmcommunitymodelsnomosrealplksretc": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"featurematching/minima": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualgroundingandpointingreferringexpressionstoboxesorpoints/molmo7bd": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=46130230",
+"https://news.ycombinator.com/item?id=41657706"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageto3dsingleobject/triposr": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47050674",
+"https://news.ycombinator.com/item?id=47039045",
+"https://news.ycombinator.com/item?id=42376484"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageupscalingsuperresolution/swin2sr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/nnom": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"gaussiansplatandnerftrainingfromposedphotos/opensplat": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48256292",
+"https://news.ycombinator.com/item?id=46672400",
+"https://news.ycombinator.com/item?id=43076906"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"ondevicetranslation/ctranslate2": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=43899254",
+"https://news.ycombinator.com/item?id=43884238",
+"https://news.ycombinator.com/item?id=43150499"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"picostorymodels10m/tinystories260konagameboycolor": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keypointandposeestimation/rtmlib": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagetaggingmultilabel/joytag": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoobjectsegmentationandpromptabletracking/cutie": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanparsingandhumancentricdenseprediction/schpselfcorrectionforhumanparsing": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyimagebackbonesandzeroshot/repvit": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"intentclassificationvoiceassistants/gliclassv4edgeandfamily": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagecaptioning/minicpmv471basacaptioner": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"hashembeddings/model2vecpotionblinkstaticembeddings": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"handgesturerecognition/opencvzoomppalmdetandmphandpose": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"scenetextdetectionandrecognition/paddleocrppocrv5ppocrv6": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50711882",
+"https://news.ycombinator.com/item?id=50711685",
+"https://news.ycombinator.com/item?id=49956215"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanparsingandhumancentricdenseprediction/bisenetfaceparsingfaceparsingpytorch": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualrelocalisationandrelativecamerapose/romarobustdensefeaturematching": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"zeroshotimageclassificationandimagesearchclip/jinaembeddingsv4multimodalandvisualdocuments": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47764705"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyaudioeventtagginganddenoise/gtcrn": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"zeroshotimageclassificationandimagesearchclip/immichsmartsearch": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=39090783",
+"https://news.ycombinator.com/item?id=39095744"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyimagebackbonesandzeroshot/mcunetclassificationnetworkstinynas": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytexttospeech/kokoro82m": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50683909",
+"https://news.ycombinator.com/item?id=50605244",
+"https://news.ycombinator.com/item?id=50233586",
+"https://news.ycombinator.com/item?id=50169984"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinytexttospeech/melotts": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=45408904",
+"https://news.ycombinator.com/item?id=40870160"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageupscalingsuperresolution/apisr": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imageto3dsingleobject/trellisv1imagelarge": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagefeaturebackbones/mobileclip2": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"personreidentificationandtracking/trackersroboflow": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"zeroshotimageclassificationandimagesearchclip/clipretrieval": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=34692907"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"keywordspottingonmicrocontrollers/openwakeword": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49079144",
+"https://news.ycombinator.com/item?id=50382206",
+"https://news.ycombinator.com/item?id=48969343"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"promptablesegmentationcutoutbyclickortext/wevisonevl2b4bforreferringsegmentationandmatting": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"personreidentificationandtracking/cotracker3": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/litertconverterandquantisationtooling": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/microsoftedgemlbonsaiprotonnfastgrnnseedot": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=15477156"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyobjectdetectioncpunpu/owlv2base": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"falldetection/ruviewwifisensingplatform": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=47238371",
+"https://news.ycombinator.com/item?id=48235950"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"vehiclemakemodelcolourandvehiclereidentification/transreid": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"licenceplaterecognition/openimagemodelsplatedetectorsyolov9": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"rawphotodenoiseandneuralisp/pmrid": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"thermalandinfraredimageanalysis/ultralyticsyolothermalfinetuning": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44462022",
+"https://news.ycombinator.com/item?id=46752451"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"faciallandmarksblendshapesexpressionandblinkdetection/uniface": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"roomlayoutestimation/dopnet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"humanactivityrecognitionimu/scikitdigitalhealthskdh": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"scenetextdetectionandrecognition/clip4str": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyrerankers/answeraicolbertsmallv1andmxbaiedgecolbertv017m32m": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"personreidentificationandtracking/deepsort": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50660658"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"backgroundremovalandmatting/comfyuirmbg": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerestoration/codeformer": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=36418925",
+"https://news.ycombinator.com/item?id=33435608"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"intentclassificationvoiceassistants/homellmhomemodelsandintegration": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=49451663"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoembeddingsandvideotextretrieval/internvideo2clipdistilledsbl": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"classagnosticandexemplarbasedobjectcountingincludingcrowddensitycounting/p2pnet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"rawphotodenoiseandneuralisp/dxopurerawdeepprime": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48571662",
+"https://news.ycombinator.com/item?id=45900887",
+"https://news.ycombinator.com/item?id=43577972"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyspeechrecognitioncpuphone/distilwhisperlargev35": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualanonymisationandredaction/egoblur": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44898326",
+"https://news.ycombinator.com/item?id=44898190",
+"https://news.ycombinator.com/item?id=44331567"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerestoration/gfpgan": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=40675986",
+"https://news.ycombinator.com/item?id=39156418"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualgroundingandpointingreferringexpressionstoboxesorpoints/moondreammoondream2": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=48715538",
+"https://news.ycombinator.com/item?id=49988784"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"eventcameraneuromorphicvision/spikingjelly": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyrerankers/mxbairerankxsmallbasev1": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"fireandsmokedetection/pyronearpyroenginepyrotrainmodelsanddataset": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=44520026",
+"https://news.ycombinator.com/item?id=50477285"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"metricdepthestimation/libsgmcudasemiglobalmatching": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=2131985"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"tinyaudioeventtagginganddenoise/espsrafeandnsnetespressif": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videounderstandingactionrecognition/mediapipeposeholisticruleorsmallclassifier": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiobjecttrackingdetectoragnosticsortfamilybytetrackboxmotnorfairroboflowtrackers/botsort": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"objectdetection/yoloxnanotinysmlx": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50309703",
+"https://news.ycombinator.com/item?id=43694225"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagecaptioning/qwen354basacaptioner": {
+"rules": 2,
+"links": [
+"https://news.ycombinator.com/item?id=50501942",
+"https://news.ycombinator.com/item?id=50389020",
+"https://news.ycombinator.com/item?id=50307760"
+],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerecognitionandclustering/facerecognitiondlib": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"semanticandpanopticsegmentation/mmsegmentation": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"multiobjecttrackingdetectoragnosticsortfamilybytetrackboxmotnorfairroboflowtrackers/norfair": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"microcontrollermodelcompilersandquantisers/tensorflowmodeloptimizationtoolkitandtinyneuralnetwork": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"imagecaptioning/joycaptionbetaone": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"facerecognitionandclustering/insightfacebuffalolscrfdarcfacer50": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"panoramic360depthandgeometry/hohonet": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"videoobjectsegmentationandpromptabletracking/segmentanything2realtime": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+},
+"visualyesnoverificationanddecisionmodelscroppeddetectionchecksfalsealarmfilteringtypedanswersoverimagestate/paligemma2finetunedforyesno": {
+"rules": 2,
+"links": [],
+"checked": "2026-12-03",
+"by": "claude-haiku-5-5/b39b302b"
+}
+}

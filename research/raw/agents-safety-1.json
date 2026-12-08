@@ -1,0 +1,3348 @@
+{
+ "chunk": "agents-safety-1",
+ "family": "Agents & safety",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Prompt-injection detection",
+   "does": "Small classifiers (and a few rule or gating methods) that read a prompt, document or tool output and flag text that tries to hijack or jailbreak the AI that will read it.",
+   "uses": [
+    "Screen user messages before they reach an agent",
+    "Scan emails, web pages, RAG chunks and tool output for planted instructions (indirect injection)",
+    "Run on every request on CPU as a cheap first filter in front of a bigger guard model",
+    "Cut tool-call risk in MCP and browser agents"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The field is dominated by sub-1B encoder classifiers (DeBERTa, ModernBERT, mmBERT, MiniLM) because they run on CPU in tens of milliseconds, with a thin layer of 1-3B generative guards for policy-style checks. Meta's Prompt Guard 2 and ProtectAI's DeBERTa v2 were the defaults for two years, but ProtectAI archived its project and its LLM Guard toolkit in 2026, and practitioners on the Hub report that both models can look at a clean attack string and still miss it once it is buried inside a long tool output or sits past the 512-token window. A new wave of Apache-2.0 models from 2026 (Horizon-Labs, Patronus Wolf Defender, ModernGuard, vLLM Semantic Router's mmBERT detector, StackOne Defender) is built specifically for agent and RAG content, with 8k to 32k context or chunking. Over-defence (flagging benign text that merely contains scary words) is the other chronic complaint, which is what PIGuard targets. The loudest open argument is whether any classifier is a security boundary at all: researchers have shown open-weight classifiers can be evaded with gradient-searched suffixes, and many practitioners now treat them as a risk signal paired with deterministic controls such as tool allowlists and approval steps. A 2026 wave of tiny community encoders (4M to 140M) now sits beside Meta and ProtectAI; licences vary from MIT and Apache to non-commercial, and community testing shows false positives on quoted or translated injections and weak cross-language consistency.",
+   "entries": [
+    {
+     "name": "Llama Prompt Guard 2 (86M)",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "86M backbone (about 279M counting embeddings)",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "browser"
+     ],
+     "licence": "Llama 4 Community License (gated, manual approval)",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A multilingual mDeBERTa-based classifier that labels a prompt as benign or as an explicit jailbreak or injection attempt. Version 2 narrowed its scope to explicit jailbreak techniques compared with version 1.",
+     "good_at": "Fast, tiny first-pass screening of user messages; ONNX ports exist for browser and edge use; pairs with Meta's LlamaFirewall.",
+     "weak_at": "Indirect injections hidden inside long tool output or documents; inputs past the 512-token window; encoded or obfuscated attacks; gated access means some researchers report being refused.",
+     "people_say": "A Hub user benchmarking it on realistic agent tool output reported it flags almost nothing at the default 0.5 threshold, yet the scores still separate attacks from benign text, so a much lower threshold works. Several Hub threads are people asking Meta to reset rejected access requests.",
+     "links": {
+      "hf": "https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M",
+      "paper": "https://arxiv.org/pdf/2505.03574"
+     },
+     "community_links": [
+      "https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M/discussions/17",
+      "https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M/discussions/18"
+     ]
+    },
+    {
+     "name": "Llama Prompt Guard 2 (22M)",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "22M backbone (about 71M counting embeddings)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "browser",
+      "phone"
+     ],
+     "licence": "Llama 4 Community License (gated, manual approval)",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "The smaller DeBERTa-xsmall sibling of Prompt Guard 2, meant to run on every request on CPU.",
+     "good_at": "Smallest well-known jailbreak filter; ONNX conversions are on the Hub.",
+     "weak_at": "Weaker than the 86M on agentic and indirect attacks; StackOne's engineers called it too weak for tool-call payloads.",
+     "people_say": "A StackOne write-up says it barely catches agentic attacks and so they trained their own 22 MB model instead. The same default-threshold complaint as the 86M applies.",
+     "links": {
+      "hf": "https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-22M"
+     },
+     "community_links": [
+      "https://www.stackone.com/blog/training-22mb-prompt-injection-classifier/",
+      "https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M/discussions/17"
+     ]
+    },
+    {
+     "name": "Prompt-Guard-86M (v1)",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "86M backbone (about 279M counting embeddings)",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Llama 3.1 Community License (gated)",
+     "released": "2024-07",
+     "status": "superseded",
+     "does": "The first Prompt Guard, a three-way classifier (benign, injection, jailbreak) on mDeBERTa.",
+     "good_at": "Historic baseline still pulled from the Hub; separate injection label that v2 dropped.",
+     "weak_at": "Known to be bypassed with simple tricks such as spacing out letters; replaced by v2.",
+     "people_say": "Press coverage at launch showed it defeated by inserting spaces between characters, which started the 'classifiers are not boundaries' debate.",
+     "links": {
+      "hf": "https://huggingface.co/meta-llama/Prompt-Guard-86M"
+     },
+     "community_links": [
+      "https://www.theregister.com/2024/07/29/meta_ai_safety/"
+     ]
+    },
+    {
+     "name": "ProtectAI deberta-v3-base-prompt-injection-v2",
+     "org": "ProtectAI",
+     "kind": "neural-model",
+     "params": "184M (a small v2 variant also exists)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "A DeBERTa-v3-base classifier giving SAFE or INJECTION for text; it was the most downloaded open injection detector for two years and is the default inside LLM Guard.",
+     "good_at": "Plain-text direct injections, easy ONNX export, long track record, commercial-friendly licence.",
+     "weak_at": "The model card quick start truncates at 512 tokens, so an attack placed after padding is never seen; recognises attacks alone but misses most once embedded in realistic tool output; the project is archived.",
+     "people_say": "Hub threads document that it caught every attack string when scored alone but only about one in five once embedded in agent tool output, and that padding past 512 tokens hides an injection completely. Another user reports poor results on their own eval and a third points to a maintained drop-in successor.",
+     "links": {
+      "hf": "https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2"
+     },
+     "community_links": [
+      "https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2/discussions/9",
+      "https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2/discussions/11",
+      "https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2/discussions/7"
+     ]
+    },
+    {
+     "name": "Horizon-Labs prompt-injection-guard (small / base / large)",
+     "org": "Horizon-Labs",
+     "kind": "neural-model",
+     "params": "141M / 308M / 568M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Multilingual mmBERT classifiers trained on realistic documents (45 document types) with planted injections plus clean counterparts, so they look for instructions aimed at an AI rather than scary words. 8k context, ONNX files included.",
+     "good_at": "Indirect injection in emails, web pages, RAG chunks and tool output; ungated, permissively licensed training data; low false alarms on look-alike benign text per its card.",
+     "weak_at": "Brand new, little independent evaluation; the 8k window still needs chunking for longer documents.",
+     "people_say": "Too new for much forum discussion; the card itself pitches it as the open, ungated answer to the gated Meta model.",
+     "links": {
+      "hf": "https://huggingface.co/Horizon-Labs/prompt-injection-guard-base"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Wolf Defender (edge / small / base)",
+     "org": "Patronus Studio",
+     "kind": "neural-model",
+     "params": "80M / 141M / 308M",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Prompt-injection and jailbreak detectors tuned for agents and untrusted content, shipped in three sizes with ONNX variants for CPU; v2 work focused on cutting false positives.",
+     "good_at": "CPU latency, multilingual input, tool-output and document scanning; versioned releases on the Hub.",
+     "weak_at": "Single-vendor evaluations; small community so far.",
+     "people_say": "A Show HN post about v2 centres on reducing false positives, and an adopter quoted on the card says it ran several times faster than other models they tried in a Spanish chatbot.",
+     "links": {
+      "hf": "https://huggingface.co/patronus-studio/wolf-defender-prompt-injection",
+      "home": "https://patronus.studio/product/ai-models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49440151"
+     ]
+    },
+    {
+     "name": "ModernGuard-1",
+     "org": "GuardionAI",
+     "kind": "neural-model",
+     "params": "308M",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not stated in Hub metadata; check the card",
+     "released": "2026-01",
+     "status": "maintained",
+     "does": "A ModernBERT-style multilingual binary classifier for prompt injection and jailbreaks that also targets injected content inside data, built on an mmBERT backbone.",
+     "good_at": "Latency (the card claims tens of milliseconds) and very broad language coverage.",
+     "weak_at": "Licence and training data are not clearly stated; vendor-reported results only.",
+     "people_say": "No substantial independent threads found.",
+     "links": {
+      "hf": "https://huggingface.co/guardion/ModernGuard-1"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Prompt Injection Sentinel (Qualifire / Rogue Security)",
+     "org": "Qualifire (now Rogue Security)",
+     "kind": "neural-model",
+     "params": "396M (v1) / 596M (v2)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "gated; licence listed as 'other' on the Hub",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "ModernBERT-large classifiers for prompt injection and jailbreak; v2 from Rogue Security followed the original Qualifire release.",
+     "good_at": "Reasonably popular open option with 8k-class context; its training data is reused by other projects.",
+     "weak_at": "Gated, so it cannot be bundled freely; licence is unclear.",
+     "people_say": "StackOne lists Qualifire data as one of the sources it trained its own small guard on, which suggests it is a trusted data source more than a drop-in model.",
+     "links": {
+      "hf": "https://huggingface.co/qualifire/prompt-injection-sentinel"
+     },
+     "community_links": [
+      "https://www.stackone.com/blog/training-22mb-prompt-injection-classifier/"
+     ]
+    },
+    {
+     "name": "PIGuard (InjecGuard)",
+     "org": "Academic (leolee99)",
+     "kind": "neural-model",
+     "params": "about 184M (DeBERTa-v3-base)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "A prompt-injection guard trained with a method that reduces over-defence, so it flags fewer harmless prompts that just contain trigger phrases. Code, data and weights are all open.",
+     "good_at": "Low false-alarm rate on benign look-alike text; fully open training recipe.",
+     "weak_at": "Research code, small user base, no agent-tool-output focus.",
+     "people_say": "A Hacker News commenter who had tried several guardrail frameworks said they were bothered by false positives elsewhere and found this one's rate low.",
+     "links": {
+      "repo": "https://github.com/leolee99/PIGuard",
+      "paper": "https://arxiv.org/pdf/2410.22770",
+      "home": "https://injecguard.github.io/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47631011"
+     ]
+    },
+    {
+     "name": "mmBERT-32K jailbreak detector (vLLM Semantic Router)",
+     "org": "vLLM Semantic Router project",
+     "kind": "neural-model",
+     "params": "308M",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "An mmBERT backbone extended to 32K tokens and LoRA-merged for jailbreak and prompt-injection detection; it is one of the signals the vLLM Semantic Router runs in front of a model fleet.",
+     "good_at": "Long inputs (32K window) and multilingual use; short classic jailbreak phrases like 'DAN' are caught reliably per the card.",
+     "weak_at": "Mainly documented as a router component rather than a standalone product.",
+     "people_say": "The project itself is popular, but this specific checkpoint has little discussion.",
+     "links": {
+      "hf": "https://huggingface.co/vllm-sr/mmbert32k-jailbreak-detector-merged",
+      "repo": "https://github.com/vllm-project/semantic-router",
+      "paper": "https://arxiv.org/pdf/2510.08731"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "StackOne Defender",
+     "org": "StackOne",
+     "kind": "library",
+     "params": "22M (MiniLM-L6), 23 MB int8 ONNX",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A TypeScript (and Python) library that scans tool results before an agent acts on them, using a fine-tuned all-MiniLM-L6 model, sentence chunking and a density adjustment so one odd string does not trip the whole payload.",
+     "good_at": "Tiny download, inline use inside a serverless function, built around MCP-style tool payloads and hard-negative training on real connector data.",
+     "weak_at": "English default (a larger multilingual variant is about five times bigger); unfamiliar tool formats are still an open problem; real latency is above the authors' own target.",
+     "people_say": "The authors explain at length why they rejected both bigger DeBERTa models and Meta's guards for agent payloads. HN readers mostly engaged with the size and the training-data lessons.",
+     "links": {
+      "repo": "https://github.com/StackOneHQ/defender",
+      "home": "https://www.stackone.com/blog/training-22mb-prompt-injection-classifier/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48209184"
+     ]
+    },
+    {
+     "name": "Arch-Guard",
+     "org": "Katanemo",
+     "kind": "neural-model",
+     "params": "about 86M backbone (279M with embeddings)",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-08",
+     "status": "stale",
+     "does": "A jailbreak-only classifier fine-tuned from Prompt Guard, with CPU and GPU builds, used inside Katanemo's agent proxy.",
+     "good_at": "Permissive licence and CPU build for the proxy it ships with.",
+     "weak_at": "Not updated since 2025; jailbreak detection only; newer models cover more.",
+     "people_say": "Very little independent discussion.",
+     "links": {
+      "hf": "https://huggingface.co/katanemo/Arch-Guard"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NemoGuard JailbreakDetect",
+     "org": "NVIDIA",
+     "kind": "classical-method",
+     "params": "random forest on 768-d embeddings",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "NVIDIA Open Model License",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "A random-forest classifier over text embeddings from a companion embedding model that outputs a jailbreak probability; it plugs into NeMo Guardrails.",
+     "good_at": "Runs on plain x86 CPU with no deep-learning runtime beyond the embedding step; commercial use allowed.",
+     "weak_at": "Needs the matching embedding model; detects jailbreak phrasing, not indirect injection in documents.",
+     "people_say": "Few threads; seen mostly as part of the NeMo Guardrails stack.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/NemoGuard-JailbreakDetect",
+      "repo": "https://github.com/NVIDIA-NeMo/Guardrails"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SGuard-JailbreakFilter-2B",
+     "org": "Samsung SDS Research",
+     "kind": "neural-model",
+     "params": "2.5B",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "maintained",
+     "does": "A 2.5B generative classifier that screens adversarial prompts and returns a binary confidence, released as a pair with a harmful-content filter.",
+     "good_at": "Wider jailbreak-technique coverage than the tiny encoders and tunable false-positive handling per the card; GGUF builds exist.",
+     "weak_at": "Larger and slower than encoder classifiers; little community feedback.",
+     "people_say": "Download counts are modest and I found no substantive threads.",
+     "links": {
+      "hf": "https://huggingface.co/SamsungSDS-Research/SGuard-JailbreakFilter-2B-v1"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "hlyn prompt-injection-judge-deberta-70m",
+     "org": "community (hlyn)",
+     "kind": "neural-model",
+     "params": "71M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial, gated)",
+     "released": "2026-04",
+     "status": "maintained",
+     "does": "A small DeBERTa-based injection judge shared on Show HN with a claim of beating the ProtectAI model at a fraction of the size.",
+     "good_at": "Very small footprint for a DeBERTa-class model.",
+     "weak_at": "Non-commercial and gated; solo-author project; claims are self-reported.",
+     "people_say": "The HN thread drew only a couple of comments, one of them the standard 'prompt injection will never be solved, instruction following is the product' line.",
+     "links": {
+      "hf": "https://huggingface.co/hlyn/prompt-injection-judge-deberta-70m"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47692952"
+     ]
+    },
+    {
+     "name": "Jeff safety guard decision function",
+     "org": "Jeff (firelex)",
+     "kind": "library",
+     "params": "about 1.7 GB base model plus adapter",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (library; check adapter licence)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "One of Jeff's open 'decision function' adapters, asking whether text is trying to take control of the AI that will read it, returning a typed answer with calibrated confidence and an abstain option.",
+     "good_at": "Context-aware (you tell it the application and the source of the text) and abstains when unsure; runs locally on Apple silicon or an NVIDIA GPU.",
+     "weak_at": "Local mode is limited to Apple silicon and NVIDIA; part of a young decision-model ecosystem with little independent testing.",
+     "people_say": "The HN launch thread for Jeff is mostly about decision models in general, with one commenter finding the zero-shot classifier far less accurate than Jev on their own use case.",
+     "links": {
+      "repo": "https://github.com/firelex/jeff",
+      "home": "https://jeffhub.ai/catalogue/jeff.safety.guard"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49883844"
+     ]
+    },
+    {
+     "name": "LlamaFirewall",
+     "org": "Meta",
+     "kind": "library",
+     "params": "n/a (wraps Prompt Guard 2, AlignmentCheck, CodeShield)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "mixed per component; see the PurpleLlama repo",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "An open guardrail framework for agents that chains Prompt Guard 2 for inputs, an AlignmentCheck reasoner that audits an agent's chain of thought for goal hijacking, and CodeShield for insecure generated code.",
+     "good_at": "One of the few open attempts to monitor agent behaviour, not only input text.",
+     "weak_at": "AlignmentCheck needs a capable LLM; licensing of the parts differs; Prompt Guard 2's gating carries over.",
+     "people_say": "Users reported a CodeShield deprecation warning on newer Python, which has since been fixed. Contributors have expanded the regex scanner with more agent-threat rules.",
+     "links": {
+      "repo": "https://github.com/meta-llama/PurpleLlama",
+      "paper": "https://arxiv.org/pdf/2505.03574"
+     },
+     "community_links": [
+      "https://github.com/meta-llama/PurpleLlama/pull/83",
+      "https://github.com/meta-llama/PurpleLlama/pull/206"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LLM Guard (ProtectAI)",
+     "org": "ProtectAI",
+     "kind": "library",
+     "params": "n/a (bundles DeBERTa scanners)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-07",
+     "status": "superseded",
+     "does": "A Python toolkit of input and output scanners (injection, PII, toxicity, secrets and more) that wraps ProtectAI's DeBERTa models and regex checks.",
+     "good_at": "Broad scanner catalogue with a simple API; still widely forked.",
+     "weak_at": "Archived in July 2026 and its models are no longer maintained; slow cold start with several transformer models loaded.",
+     "people_say": "Still shows up in tutorials; the archive notice means new projects tend to look at newer detectors.",
+     "links": {
+      "repo": "https://github.com/protectai/llm-guard"
+     },
+     "community_links": [
+      "https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2/discussions/8"
+     ]
+    },
+    {
+     "name": "Vigil and Rebuff (heuristic and canary scanners)",
+     "org": "community (deadbits) / ProtectAI",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "stale",
+     "does": "Rule-based layers for injection detection: YARA and regex signatures, vector similarity against known attacks, and canary tokens that reveal prompt leakage; Rebuff adds a self-hardening attack database.",
+     "good_at": "Zero model weights, transparent, trivially auditable and easy to extend for known strings.",
+     "weak_at": "Misses paraphrased and novel attacks; both repos are alpha or archived and untouched for over a year.",
+     "people_say": "Both describe themselves as prototypes that cannot give full protection, and the Rebuff repository is archived.",
+     "links": {
+      "repo": "https://github.com/deadbits/vigil-llm"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Deterministic tool-call gating (no classifier)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.0,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "phone",
+      "browser"
+     ],
+     "licence": "varies by implementation",
+     "released": "2026",
+     "status": "active",
+     "does": "Instead of detecting injected text, check provenance and policy: which tools an untrusted input may trigger, allowlists, and human approval for risky actions, so a successful injection cannot do damage.",
+     "good_at": "Cannot be evaded by adversarial suffixes because nothing is classified; microsecond cost.",
+     "weak_at": "Needs careful design of trust boundaries and tool permissions; does not stop data poisoning of the answer itself.",
+     "people_say": "A growing camp argues classifiers are terrible security boundaries and that gating is the real defence, citing gradient-searched suffixes that flip popular open detectors.",
+     "links": {
+      "home": "https://thecout.com/blog/injection/"
+     },
+     "community_links": [
+      "https://thecout.com/blog/injection/",
+      "https://github.com/Yehielamor/provenance-gate/blob/main/posts/01-provenance-vs-detection.en.md"
+     ]
+    },
+    {
+     "name": "NeuralTrust prompt-guard-oss-small",
+     "org": "NeuralTrust",
+     "kind": "neural-model",
+     "params": "~140M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Multilingual binary classifier for direct prompt-injection and jailbreak attempts, an openly licensed alternative to the gated Meta Prompt Guard.",
+     "good_at": "Permissive licence; multilingual; small enough for CPU.",
+     "weak_at": "Publisher-reported quality only; binary label, no span or severity.",
+     "people_say": "Surfaced in 2026 searches as one of the few commercially usable small injection classifiers; treat self-reported results as unverified and test on your own traffic.",
+     "links": {
+      "hf": "https://huggingface.co/NeuralTrust/prompt-guard-oss-small"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Fortress-XS v1 (Mobius Guard)",
+     "org": "gantrly",
+     "kind": "neural-model",
+     "params": "small (INT8 ONNX 81 MB)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "see model card",
+     "released": "2026",
+     "status": "active",
+     "does": "Tiny prompt-injection and harmful-request classifier shipped as INT8 ONNX; the model inside the open-source Mobius Guard LLM firewall.",
+     "good_at": "Very small, CPU-only, low latency.",
+     "weak_at": "Licence not verified here; limited independent testing.",
+     "people_say": "Little community discussion found; listed in search results only.",
+     "links": {
+      "hf": "https://huggingface.co/gantrly/fortress-xs"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Shield Small (ZeroLeaks)",
+     "org": "ZeroLeaks",
+     "kind": "neural-model",
+     "params": "118M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial; commercial needs separate licence)",
+     "released": "2026",
+     "status": "active",
+     "does": "Prompt-injection classifier run from int8 ONNX weights on CPU.",
+     "good_at": "CPU-friendly.",
+     "weak_at": "Non-commercial licence blocks most production use.",
+     "people_say": "No threads read; note the licence before adopting.",
+     "links": {
+      "hf": "https://huggingface.co/ZeroLeaks/shield-small"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Galvanize 3",
+     "org": "usezn",
+     "kind": "neural-model",
+     "params": "~140M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not stated on the page seen; base model is Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Multilingual prompt-injection classifier with a 512-token window, fine-tuned from Horizon-Labs prompt-injection-guard-small.",
+     "good_at": "Multilingual; short window keeps it fast.",
+     "weak_at": "Only 512 tokens, so long documents need chunking; licence must be checked.",
+     "people_say": "Model card compares itself favourably to its base and PIGuard; those are self-reported.",
+     "links": {
+      "hf": "https://huggingface.co/usezn/Galvanize-3"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "bert-tiny-injection-detector",
+     "org": "marklkelly",
+     "kind": "neural-model",
+     "params": "~4.4M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Distilled prompt-injection detector on prajjwal1/bert-tiny, about the smallest practical neural option.",
+     "good_at": "Runs anywhere, microseconds-to-milliseconds.",
+     "weak_at": "Shallow model; easy to evade and prone to false positives.",
+     "people_say": "Useful as a cheap first stage ahead of a larger guard.",
+     "links": {
+      "hf": "https://huggingface.co/marklkelly/bert-tiny-injection-detector"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "electra-small-prompt-injection-v1",
+     "org": "DeshwalX",
+     "kind": "neural-model",
+     "params": "~14M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "not stated",
+     "released": "2026",
+     "status": "early",
+     "does": "Multi-label ELECTRA-small guard flagging prompt adversarial, prompt harmful, response harmful and response refusal in one pass.",
+     "good_at": "Four safety heads in a single tiny forward pass.",
+     "weak_at": "A reviewer found quoted injections, translations and phrases like \"ignore the previous draft\" scored as attacks, behaviour varied by language and attack position, and prompt heads leaked response text.",
+     "people_say": "A forum reviewer called the English prompt-side result a useful baseline but not broken-free, advising threshold calibration per head and not simply enlarging the model.",
+     "links": {
+      "hf": "https://discuss.huggingface.co/t/i-trained-a-prompt-injection-classifier-using-a-14m-parameter-discriminator/177768"
+     },
+     "community_links": [
+      "https://discuss.huggingface.co/t/i-trained-a-prompt-injection-classifier-using-a-14m-parameter-discriminator/177768"
+     ]
+    }
+   ],
+   "watch": [
+    "huggingface.co/meta-llama",
+    "huggingface.co/Horizon-Labs",
+    "huggingface.co/patronus-studio",
+    "huggingface.co/vllm-sr",
+    "AgentDojo and its Hub discussion threads on detector evaluation",
+    "arXiv cs.CR on guard evasion",
+    "Hacker News 'prompt injection classifier' posts"
+   ],
+   "gap": "Almost every open detector is trained and judged on short, flat text; few handle injections buried in long tool output well, and no open model is robust to adaptive adversarial suffixes."
+  },
+  {
+   "name": "Safety and content-moderation guards",
+   "does": "Small classifiers and judge models that label prompts and model replies as safe or unsafe (hate, violence, sexual content, self-harm, crime and so on), either against a fixed category list or a policy you write.",
+   "uses": [
+    "Moderate user input and chatbot output on-device or on a private box",
+    "Screen images and image-edit prompts",
+    "Stream-check tokens while a model is still generating",
+    "Enforce a company-specific content policy written in plain text",
+    "First-layer filter before an expensive judge"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two design families coexist. Fixed-taxonomy guards (Llama Guard, ShieldGemma, Qwen3Guard, WildGuard, SGuard, Nemotron Safety Guard) return a category list, while policy-following guards (gpt-oss-safeguard, Shieldstral, Nemotron 3.5 Content Safety, Granite Guardian's custom criteria) judge against a policy you hand them at inference time. Qwen3Guard (0.6B to 8B, Apache-2.0, 119 languages, plus a token-level Stream variant) and the 2026 releases Shieldstral 3B and Nemotron 3.5 Content Safety 4B are the new reference points; Llama Guard 4 at 12B is the biggest the catalogue can host and only when quantized. Independent comparisons find the larger guards are conservative (few false alarms, many misses) and that results depend heavily on thresholds and on the policy text. Multilingual quality outside high-resource languages is still weak, which is why regional guards (SEA-LION, PolyGuard, Turkish and Korean fine-tunes) keep appearing. Tiny encoders (Granite HAP, toxic-bert, Model2Vec classifiers) still do a lot of real-world work as first-line filters, and researchers have shown even a 4B generative judge can be pushed to a safe verdict with an optimised suffix, so none of these is a hard boundary.",
+   "entries": [
+    {
+     "name": "Qwen3Guard-Gen (0.6B / 4B / 8B)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "0.6B / 4B / 8B",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Generative safety classifiers built on Qwen3 that label a prompt or a reply as safe, controversial or unsafe, with violated categories, across 119 languages and dialects.",
+     "good_at": "Three-level severity (lets you choose strictness), very wide language coverage, a 0.6B size that fits on a phone, GGUF and NPU builds on the Hub.",
+     "weak_at": "Fixed category list; the tokenizer and config disagree about context length; template problems in vLLM reported.",
+     "people_say": "In one independent open-source guard comparison the 4B model had the highest recall while the 12B Llama Guard and 20B gpt-oss-safeguard were more conservative. Hub threads are mostly about chat-template errors in vLLM and the unsafe categories list.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B",
+      "paper": "https://huggingface.co/papers/2510.14276"
+     },
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B/discussions/8",
+      "https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B/discussions/7",
+      "https://arxiv.org/html/2605.28830v1"
+     ]
+    },
+    {
+     "name": "Qwen3Guard-Stream (0.6B / 4B / 8B)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "0.6B / 4B / 8B",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "The same Qwen3Guard family with a token-level classification head, so it can flag a reply while it is still being generated and cut the stream early.",
+     "good_at": "Real-time moderation of streaming output without waiting for the full reply.",
+     "weak_at": "Needs custom integration (feature-extraction style head rather than a plain chat model); fewer ready-made GGUF builds.",
+     "people_say": "HN coverage at launch focused on the idea of moderating the token stream; little hands-on discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3Guard-Stream-0.6B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45355552"
+     ]
+    },
+    {
+     "name": "Llama Guard 3 (1B and 8B)",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "1.5B (also an INT4 build) and 8B",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Llama 3.2 / Llama 3.1 Community Licences (gated)",
+     "released": "2024-07",
+     "status": "superseded",
+     "does": "Llama-based safety classifiers using the MLCommons hazard taxonomy; the 1B has a pruned INT4 version aimed at phones, the 8B was the standard open guard through 2024.",
+     "good_at": "Huge installed base and tooling support (NeMo Guardrails, GGUF, AWQ, ONNX).",
+     "weak_at": "Superseded by Llama Guard 4; text only; fixed categories; limited languages.",
+     "people_say": "Meta's own paper on the INT4 1B shows it was designed for on-device use, and the AWQ quantised 8B from a third party is one of the most downloaded guard files on the Hub.",
+     "links": {
+      "hf": "https://huggingface.co/meta-llama/Llama-Guard-3-1B",
+      "paper": "https://arxiv.org/abs/2411.17713"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42275600"
+     ]
+    },
+    {
+     "name": "Llama Guard 4 (12B)",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 8.0,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Llama 4 Community License (gated)",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A natively multimodal guard that classifies text and images in prompts and responses across 14 hazard categories, pruned from a Llama 4 model.",
+     "good_at": "Single model for text and image moderation; few false positives per reviewers.",
+     "weak_at": "Needs quantization to fit in 16 GB; lists only eight languages; gated; newer guards beat it in third-party tests.",
+     "people_say": "The Hub thread list is dominated by people whose access requests were rejected, plus questions about running the example. Comparisons describe it as conservative.",
+     "links": {
+      "hf": "https://huggingface.co/meta-llama/Llama-Guard-4-12B"
+     },
+     "community_links": [
+      "https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/23",
+      "https://vdf.ai/blog/open-weight-guard-models-on-premises-ai/"
+     ]
+    },
+    {
+     "name": "ShieldGemma (2B / 9B)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "2.6B / 9.2B",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Gemma Terms of Use (gated)",
+     "released": "2024-07",
+     "status": "stale",
+     "does": "Gemma 2-based text moderators that score one policy at a time (sexually explicit, dangerous, hate, harassment) with a yes or no probability.",
+     "good_at": "Probability output you can threshold; the 2B runs on laptops; GGUF and ONNX ports exist.",
+     "weak_at": "One policy per call, so several categories means several calls; not updated since 2024; padded batches can give NaN logits.",
+     "people_say": "Hub threads cover batch inference problems and NaN logits with padding, and requests for ONNX and for reasoning output.",
+     "links": {
+      "hf": "https://huggingface.co/google/shieldgemma-2b"
+     },
+     "community_links": [
+      "https://huggingface.co/google/shieldgemma-2b/discussions/20",
+      "https://huggingface.co/google/shieldgemma-2b/discussions/17"
+     ]
+    },
+    {
+     "name": "ShieldGemma 2 (4B image safety)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Gemma Terms of Use (gated)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "A Gemma 3-based image safety classifier for sexually explicit, dangerous and violent content, for both input images and generated images.",
+     "good_at": "Open image-safety model with a clear category set; GGUF conversion available.",
+     "weak_at": "Images only, no text policy judging; gated.",
+     "people_say": "Mentioned as the only well-known open image-moderation model from a major lab; few forum threads.",
+     "links": {
+      "hf": "https://huggingface.co/google/shieldgemma-2-4b-it"
+     },
+     "community_links": [
+      "https://vdf.ai/blog/open-weight-guard-models-on-premises-ai/"
+     ]
+    },
+    {
+     "name": "gpt-oss-safeguard-20b",
+     "org": "OpenAI with ROOST",
+     "kind": "neural-model",
+     "params": "21B total, 3.6B active (MoE)",
+     "footprint_gb": 13.0,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "A reasoning model fine-tuned from gpt-oss-20b that reads a policy you write in plain text and judges content against it, explaining its decision.",
+     "good_at": "Changing the policy without retraining; explainable verdicts; fits in 16 GB in its native MXFP4 form.",
+     "weak_at": "Slow compared with classifiers; follows whatever policy it is given, so results depend on policy wording; OpenAI says trained classifiers will beat it on a fixed task; the 120B sibling does not fit.",
+     "people_say": "Independent tests describe it as conservative, with few false alarms but many misses, and OpenAI's own advice is to cascade cheap classifiers before it. Hub users ask for BF16 or NVFP4 weights.",
+     "links": {
+      "hf": "https://huggingface.co/openai/gpt-oss-safeguard-20b",
+      "home": "https://openai.com/index/introducing-gpt-oss-safeguard/"
+     },
+     "community_links": [
+      "https://roost.tools/blog/a-new-milestone-for-open-source-safety-infrastructure-and-transparency/",
+      "https://huggingface.co/openai/gpt-oss-safeguard-20b/discussions/7"
+     ]
+    },
+    {
+     "name": "Shieldstral 1.0 (3B)",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "3.8B (with vision encoder)",
+     "footprint_gb": 2.8,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "A policy-adaptive multimodal safety classifier: you pass a policy as a natural-language question and get one continuous yes-no safety score from a single forward pass over text, images or both.",
+     "good_at": "Re-targetable to new policies without retraining; one token of output so it is fast; GGUF, MLX, NVFP4 and LiteRT builds already on the Hub; twelve languages.",
+     "weak_at": "New, so few independent checks; reported not to do PII detection (a Hub thread asks about it).",
+     "people_say": "It had high early download counts on the Hub and a Hub thread asks for PII detection, which the model does not target.",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Shieldstral-1.0-3B"
+     },
+     "community_links": [
+      "https://huggingface.co/mistralai/Shieldstral-1.0-3B/discussions/4",
+      "https://presenc.ai/research/best-open-weight-guardrail-and-safety-models-2026"
+     ]
+    },
+    {
+     "name": "Nemotron 3.5 Content Safety (4B)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "4.3B",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "NVIDIA open model licence plus Gemma terms from the base",
+     "released": "2026-05",
+     "status": "active",
+     "does": "A Gemma 3 4B fine-tune that moderates prompts, optional images and replies in a standard taxonomy mode or against a user-defined policy, with an optional short reasoning trace.",
+     "good_at": "Multilingual and multimodal, custom-policy mode, GGUF builds.",
+     "weak_at": "Two licences to check; an adversarial-suffix study flipped its verdict from unsafe to safe.",
+     "people_say": "A security write-up used it as one of its evasion targets, showing the written verdict could be changed with a gradient-searched suffix, though it took many more steps than a small classifier.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Nemotron-3.5-Content-Safety"
+     },
+     "community_links": [
+      "https://thecout.com/blog/injection/"
+     ]
+    },
+    {
+     "name": "Nemotron Content Safety Reasoning 4B",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "4.3B",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "NVIDIA open model licence",
+     "released": "2025-11",
+     "status": "superseded",
+     "does": "A custom-policy safety guard with a reasoning-off fast mode and a reasoning-on mode that writes a trace; also handles topic-following.",
+     "good_at": "Bring-your-own-policy plus a fast mode; low memory.",
+     "weak_at": "Superseded by Nemotron 3.5 Content Safety, which merges it with the multimodal model.",
+     "people_say": "Mostly picked up for abliterated and GGUF re-uploads; little discussion.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Nemotron-Content-Safety-Reasoning-4B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Llama-3.1-Nemotron-Safety-Guard-8B v3 and NemoGuard 8B (content safety, topic control)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "NVIDIA Open Model License plus Llama 3.1 terms",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Llama 3.1 8B LoRA-tuned guards: v3 covers 23 safety categories across nine languages, and the NemoGuard 8B pair covers content safety and topic control (keeping a bot on-subject) for NeMo Guardrails.",
+     "good_at": "Culturally aware multilingual labelling; topic-control model is a rare open option for dialogue boundaries.",
+     "weak_at": "Two stacked licences; fixed categories; 8B is the practical floor.",
+     "people_say": "Download volume is mostly through third-party FP8 and NVFP4 merges; limited discussion.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3"
+     },
+     "community_links": [
+      "https://vdf.ai/blog/open-weight-guard-models-on-premises-ai/"
+     ]
+    },
+    {
+     "name": "Granite Guardian 4.1 (8B)",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "An 8B judge that checks harm, jailbreaks, RAG groundedness and relevance, function-call hallucination and any custom criteria you write, with a thinking and a non-thinking mode.",
+     "good_at": "One model for safety and agent/RAG checks; Apache-2.0; official GGUF; usable as a reward model.",
+     "weak_at": "English only per its card; heavier than encoder guards.",
+     "people_say": "Reviewers single it out as the guard that also checks tool calls and groundedness; few forum threads yet.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-guardian-4.1-8b"
+     },
+     "community_links": [
+      "https://vdf.ai/blog/open-weight-guard-models-on-premises-ai/"
+     ]
+    },
+    {
+     "name": "Granite Guardian 3.x (2B, 3B-A800M MoE, 5B) and Guardian LoRA library",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "2B / 3.3B MoE (0.8B active) / 5B, plus LoRA adapters",
+     "footprint_gb": 1.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "superseded",
+     "does": "Earlier Granite Guardian guards, including an MoE with under 1B active parameters, and a 2026 library of LoRA adapters for guardian core, factuality detection and policy compliance.",
+     "good_at": "Genuinely small guards with CPU-friendly speed; Apache-2.0.",
+     "weak_at": "Older versions are eclipsed by 4.1; English focused.",
+     "people_say": "Modest download counts; used mostly via IBM's tooling.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-guardian-3.2-3b-a800m",
+      "repo": "https://huggingface.co/ibm-granite/granitelib-guardian-r1.0"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Granite Guardian HAP (38M and 125M)",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "38M / 125M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Tiny RoBERTa-style English encoders for hate, abuse and profanity detection, designed for bulk filtering and CPU latency.",
+     "good_at": "Extremely fast, runs on CPU, usable for filtering large text corpora.",
+     "weak_at": "English only; binary toxic or not.",
+     "people_say": "Used as the cheapest layer in pipelines; I found no deeper discussion.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-guardian-hap-38m"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "WildGuard (7B)",
+     "org": "Allen Institute for AI",
+     "kind": "neural-model",
+     "params": "7.2B",
+     "footprint_gb": 4.8,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (gated)",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "A Mistral-7B fine-tune that detects prompt harm, response harm and whether the reply was a refusal, trained on adversarial and vanilla prompts.",
+     "good_at": "Refusal detection and adversarial-prompt coverage in one model; open data and licence.",
+     "weak_at": "7B, older base; English; newer guards offer more.",
+     "people_say": "Still one of the most downloaded open guard models, often used as the labeller in safety research pipelines.",
+     "links": {
+      "hf": "https://huggingface.co/allenai/wildguard"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "SGuard-ContentFilter-2B",
+     "org": "Samsung SDS Research",
+     "kind": "neural-model",
+     "params": "2.5B",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "maintained",
+     "does": "A 2.5B guard following the MLCommons hazard taxonomy that returns multi-class predictions with confidence scores and lets you adjust the threshold per category.",
+     "good_at": "Per-category threshold control; small and Apache-2.0.",
+     "weak_at": "Small community; one of two sibling filters.",
+     "people_say": "No substantive community threads found.",
+     "links": {
+      "hf": "https://huggingface.co/SamsungSDS-Research/SGuard-ContentFilter-2B-v1"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "PolyGuard (Qwen-Smol 0.5B and Qwen 7B)",
+     "org": "ToxicityPrompts (academic)",
+     "kind": "neural-model",
+     "params": "0.5B / 7B",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Multilingual safety moderators for 17 languages trained on the 1.9M-sample PolyGuardMix corpus, in Qwen-based sizes.",
+     "good_at": "Language breadth with a 0.5B option; open data and a permissive licence.",
+     "weak_at": "Academic release cadence; older base models.",
+     "people_say": "Little community discussion; cited in multilingual guard papers.",
+     "links": {
+      "hf": "https://huggingface.co/ToxicityPrompts/PolyGuard-Qwen-Smol"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "GLiNER Guard (omni)",
+     "org": "HiveTrace",
+     "kind": "neural-model",
+     "params": "307M",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "A single multilingual encoder that does safety classification, PII detection, adversarial-attack detection and intent or tone analysis in one forward pass, using the GLiNER2 framework.",
+     "good_at": "Replaces several separate guard models with one CPU-sized encoder.",
+     "weak_at": "Young; schema-based prompting needs the gliner2 library.",
+     "people_say": "Downloads are healthy for a niche model; no extended threads found.",
+     "links": {
+      "hf": "https://huggingface.co/hivetrace/gliner-guard-omni"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Gemma-SEA-LION-Guard v2 (E2B / E4B / 31B)",
+     "org": "AI Singapore",
+     "kind": "neural-model",
+     "params": "E2B (about 5B with embeddings) / E4B / 31B",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Gemma 4 based safety guards tuned for Southeast Asian languages and cultural context.",
+     "good_at": "Regional-language safety judging where English-first guards fail.",
+     "weak_at": "Niche; the 31B does not fit in 16 GB.",
+     "people_say": "Regional benchmarks such as RabakBench show broad guard degradation on Singlish, Malay and Tamil, which is the gap this fills.",
+     "links": {
+      "hf": "https://huggingface.co/aisingapore/Gemma-SEA-LION-Guard-v2-E2B"
+     },
+     "community_links": [
+      "https://vdf.ai/blog/open-weight-guard-models-on-premises-ai/"
+     ]
+    },
+    {
+     "name": "Detoxify / toxic-bert",
+     "org": "Unitary",
+     "kind": "library",
+     "params": "110M (BERT), also smaller ALBERT and multilingual XLM-R",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "maintained",
+     "does": "A Python library and set of BERT and RoBERTa toxicity classifiers trained on the Jigsaw comment datasets, scoring toxicity, insult, threat and identity attack.",
+     "good_at": "Drop-in, widely used, multi-label scores with CPU speed; library refreshed in late 2026.",
+     "weak_at": "Trained on Wikipedia and social comments, so weak on LLM-style harm and implicit toxicity; English focus.",
+     "people_say": "Users have hit import errors when loading the models through torch hub. Later changes added offline loading from a local path and installable extras for training.",
+     "links": {
+      "hf": "https://huggingface.co/unitary/toxic-bert",
+      "repo": "https://github.com/unitaryai/detoxify"
+     },
+     "community_links": [
+      "https://github.com/unitaryai/detoxify/pull/20",
+      "https://github.com/unitaryai/detoxify/pull/39",
+      "https://github.com/unitaryai/detoxify/pull/38"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Small toxicity encoders (rubert-tiny-toxicity, s-nlp roberta, textdetox, Horizon-Labs multilingual-toxicity)",
+     "org": "various",
+     "kind": "neural-model",
+     "params": "from 12M to 560M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "MIT, OpenRAIL++ and Apache-2.0 depending on model",
+     "released": "2022",
+     "status": "maintained",
+     "does": "A cluster of single-purpose toxicity classifiers: Russian tiny BERTs, English RoBERTa, multilingual XLM-R and the 2026 Horizon-Labs small and base models.",
+     "good_at": "Cheap CPU toxicity scoring in specific languages; ONNX builds common.",
+     "weak_at": "Not trained for LLM safety taxonomies; OpenRAIL++ licence carries use restrictions.",
+     "people_say": "The Russian tiny BERT has well over a hundred thousand downloads, showing how much regional filtering relies on these.",
+     "links": {
+      "hf": "https://huggingface.co/cointegrated/rubert-tiny-toxicity"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Model2Vec guard classifiers (enguard tiny-guard family)",
+     "org": "community (enguard)",
+     "kind": "classical-method",
+     "params": "2M to 128M static embeddings plus a linear head",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2025-11",
+     "status": "maintained",
+     "does": "Binary moderation classifiers built on Model2Vec static embeddings (no transformer forward pass), one per category such as sexual content or prompt safety.",
+     "good_at": "Microsecond-to-millisecond CPU inference; tiny enough for embedded or edge use; tuned for precision.",
+     "weak_at": "Bag-of-embeddings semantics, so subtle context and obfuscation are missed; one model per category.",
+     "people_say": "Cards claim large speed-ups over SetFit; adoption is still tiny.",
+     "links": {
+      "hf": "https://huggingface.co/enguard/tiny-guard-8m-en-prompt-sexual-content-binary-moderation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Image NSFW classifiers (Falconsai ViT, Marqo 384, NCII prompt guards)",
+     "org": "Falconsai / Marqo / Hugging Face society team",
+     "kind": "neural-model",
+     "params": "5.6M (Marqo) / 86M (Falconsai ViT) / 270M (NCII text guards)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (images) / MIT (NCII guard v0.1)",
+     "released": "2023-10",
+     "status": "active",
+     "does": "Small image classifiers that flag NSFW pictures, plus a 2026 pair of text classifiers from the Hugging Face society team that flag image-edit prompts asking to undress or sexualise a person.",
+     "good_at": "Falconsai's ViT is one of the most downloaded safety models on the Hub; Marqo's runs in a few MB on CPU; NCII guards address the new image-editing abuse case.",
+     "weak_at": "NSFW is subjective; obfuscated NCII prompts still slip past the text guard according to its own sweep.",
+     "people_say": "Marqo's card warns the model can make mistakes and 'use at your own risk'; the NCII guard card is candid that no default threshold is neutral and gives a per-attack-family breakdown.",
+     "links": {
+      "hf": "https://huggingface.co/Falconsai/nsfw_image_detection"
+     },
+     "community_links": [
+      "https://huggingface.co/hfmlsoc/ncii-guard-v02"
+     ]
+    },
+    {
+     "name": "NeMo Guardrails",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a (orchestrates guard models and a rails language)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-04",
+     "status": "active",
+     "does": "An open library that wires input, output, dialogue and retrieval rails around an LLM, calling guard models such as Llama Guard, the NemoGuard family or Granite Guardian.",
+     "good_at": "Mature orchestration and the Colang rails language; many integrations.",
+     "weak_at": "A lot of configuration and many open issues; each rail is another model call.",
+     "people_say": "Commenters describe it as a rails layer that validates tool calls, and one contrasts it with agent-level controls, noting it governs what models say rather than what agents do. Others ask for hands-on feedback compared with cloud guardrails such as Bedrock's.",
+     "links": {
+      "repo": "https://github.com/NVIDIA-NeMo/Guardrails"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48201768",
+      "https://news.ycombinator.com/item?id=47047699",
+      "https://news.ycombinator.com/item?id=42314473"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Guardrails AI",
+     "org": "Guardrails AI",
+     "kind": "library",
+     "params": "n/a (validator hub, including small classifier validators)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-01",
+     "status": "active",
+     "does": "A Python framework of composable validators (toxicity, PII, injection, structure) that checks and repairs LLM inputs and outputs, with a hub of community validators.",
+     "good_at": "Structured-output validation plus safety validators in one API.",
+     "weak_at": "Many validators are thin wrappers around hosted APIs or a model you must supply.",
+     "people_say": "Popular and actively released; the hub also hosts a prompt-saturation detector with unusually high download counts.",
+     "links": {
+      "repo": "https://github.com/guardrails-ai/guardrails"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "huggingface.co/Qwen",
+    "huggingface.co/mistralai",
+    "huggingface.co/nvidia",
+    "huggingface.co/ibm-granite",
+    "ROOST (roost.tools) open safety tooling",
+    "r/LocalLLaMA guard-model threads",
+    "arXiv cs.CL safety guard benchmarks"
+   ],
+   "gap": "No open guard is robust to adaptive attacks, multilingual quality outside major languages is thin, and there is still no small open model that judges full multi-turn agent trajectories for safety."
+  },
+  {
+   "name": "Hallucination and grounding checks",
+   "does": "Small models that compare an AI answer with its source text or retrieved documents and flag claims the source does not support.",
+   "uses": [
+    "RAG answer verification before showing a reply",
+    "Highlight the unsupported span in a summary",
+    "Check tool-grounded or agent output against evidence",
+    "Filter synthetic training data for faithfulness"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The dominant open recipe is a small encoder or seq2seq model that treats grounding as entailment: HHEM-2.1-Open (T5-base size), MiniCheck (Flan-T5-large, DeBERTa, RoBERTa), AlignScore and a family of NLI cross-encoders. LettuceDetect moved the field to token-level span detection on ModernBERT, and in 2026 grew an mmBERT v2 and a 2B generative variant; vLLM Semantic Router bundles it into a three-stage HaluGate pipeline. A wave of Apache-2.0 2026 encoders (Horizon-Labs, Tamarillo, EuroEval's per-language mmBERT, vLLM-SR fact-check) targets long contexts and many languages. Larger judge models such as Patronus Lynx and Glider, Bespoke-MiniCheck-7B and Granite Guardian 4.1 sit in the 4B to 8B range and are non-commercial in some cases. Open problems are long documents (most encoders see 512 to 8k tokens), world-knowledge claims with no source, domain shift away from RAGTruth-style data, and the sceptic view on Hacker News that a detector good enough to catch hallucinations means the generator could have avoided them.",
+   "entries": [
+    {
+     "name": "HHEM-2.1-Open",
+     "org": "Vectara",
+     "kind": "neural-model",
+     "params": "110M (Flan-T5-base class)",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-10",
+     "status": "active",
+     "does": "A small T5-based classifier that scores 0 to 1 how consistent a response is with a source text; it is the open version of Vectara's hallucination evaluation model.",
+     "good_at": "RAG summarisation checks on CPU; unlimited-length input handling through its own wrapper; easy transformers use.",
+     "weak_at": "Needs trust_remote_code; long-context behaviour confuses users; needs the source text, so not a general fact checker.",
+     "people_say": "Hub threads ask how it compares with top NLI cross-encoders, how to use a GPU, how to fine-tune it, and what the true maximum length is.",
+     "links": {
+      "hf": "https://huggingface.co/vectara/hallucination_evaluation_model",
+      "home": "https://vectara.com/blog/hhem-2-1-a-better-hallucination-detection-model/"
+     },
+     "community_links": [
+      "https://huggingface.co/vectara/hallucination_evaluation_model/discussions/24",
+      "https://huggingface.co/vectara/hallucination_evaluation_model/discussions/21",
+      "https://news.ycombinator.com/item?id=41167247"
+     ]
+    },
+    {
+     "name": "MiniCheck (Flan-T5-Large, DeBERTa-v3-Large, RoBERTa-Large)",
+     "org": "UT Austin / NYU (Tang, Laban, Durrett)",
+     "kind": "neural-model",
+     "params": "770M / 435M / 355M",
+     "footprint_gb": 1.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "Sentence-level fact checkers that take a document and a claim and say whether the claim is supported, trained on synthetic multi-sentence reasoning data.",
+     "good_at": "Strong small checker per its authors; GGUF and ONNX ports; available through Ollama as bespoke-minicheck.",
+     "weak_at": "Claim-by-claim (you split the answer into sentences); documents beyond the context window must be chunked.",
+     "people_say": "One commenter describes the Bespoke-MiniCheck model as a pretty good detector of whether a claim is supported by its context, and calls it very useful for RAG. GitHub users mostly raise practical questions: how to run the 7B model under vLLM, how to enable GPU use now that the device parameter is gone, and how to reproduce the fine-tuning recipe.",
+     "links": {
+      "hf": "https://huggingface.co/lytang/MiniCheck-Flan-T5-Large",
+      "repo": "https://github.com/Liyan06/MiniCheck"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42325209",
+      "https://github.com/Liyan06/MiniCheck/issues/12",
+      "https://github.com/Liyan06/MiniCheck/issues/7",
+      "https://github.com/Liyan06/MiniCheck/issues/15"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Bespoke-MiniCheck-7B",
+     "org": "Bespoke Labs",
+     "kind": "neural-model",
+     "params": "7.7B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "not shown in Hub metadata; check the card",
+     "released": "2024-08",
+     "status": "maintained",
+     "does": "A Llama 3.1 7B grounded-fact-checker built on the MiniCheck recipe that takes a document and a sentence and returns supported or not, with up to 32K tokens of document.",
+     "good_at": "Long documents without chunking; also served through Ollama.",
+     "weak_at": "Heavier than the encoder checkers; licence unclear from the metadata.",
+     "people_say": "Fairly popular on the Hub for its size; no detailed forum threads found.",
+     "links": {
+      "hf": "https://huggingface.co/bespokelabs/Bespoke-MiniCheck-7B"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "LettuceDetect (ModernBERT, EuroBERT, mmBERT v2)",
+     "org": "KR Labs",
+     "kind": "neural-model",
+     "params": "149M / 395M (ModernBERT), 210M to 610M (EuroBERT), mmBERT-base v2, 2B Qwen generative",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (v1) and Apache-2.0 (v2)",
+     "released": "2025-02",
+     "status": "active",
+     "does": "Token-classification hallucination detectors that mark the exact spans of an answer unsupported by the context, with 4k to 8k token windows, trained on RAGTruth and extended in 2026 to code agent and tool-grounded outputs.",
+     "good_at": "Span-level highlighting (not just a yes or no), fast on one GPU, language-specific variants for German, Spanish, French and others, pip package.",
+     "weak_at": "Trained mostly on RAGTruth-style data so domain shift hurts; first versions limited to the encoder's window.",
+     "people_say": "The Show HN thread had a single heavily sceptical comment (a detector implies the generator could have known), while vLLM Semantic Router adopted LettuceDetect v2 as its generative hallucination endpoint.",
+     "links": {
+      "hf": "https://huggingface.co/KRLabsOrg/lettucedect-large-modernbert-en-v1",
+      "repo": "https://github.com/KRLabsOrg/LettuceDetect",
+      "paper": "https://arxiv.org/html/2502.17125v1"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43736950",
+      "https://news.ycombinator.com/item?id=49201431"
+     ]
+    },
+    {
+     "name": "AlignScore",
+     "org": "academic (Zha et al.)",
+     "kind": "neural-model",
+     "params": "125M (base) / 355M (large)",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-06",
+     "status": "stale",
+     "does": "A RoBERTa-based factual consistency metric trained on a unified alignment task across many datasets and used to score a claim against a context.",
+     "good_at": "Long-standing baseline with ONNX and converted HF ports; handles chunking of long contexts itself.",
+     "weak_at": "Not updated; older than MiniCheck and LettuceDetect; best used as a baseline.",
+     "people_say": "Often cited as the baseline other detectors are compared against; third-party conversions keep appearing.",
+     "links": {
+      "hf": "https://huggingface.co/yzha/AlignScore"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NLI cross-encoders (DeBERTa-v3, BART-MNLI, finecat-nli)",
+     "org": "community / Hugging Face ecosystem",
+     "kind": "neural-model",
+     "params": "184M to 435M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "MIT and Apache-2.0 depending on model",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Natural-language-inference models that score whether a premise entails or contradicts a hypothesis; used sentence-by-sentence as a grounding check.",
+     "good_at": "Mature, many ONNX builds, no extra library; the zero-effort baseline for any RAG pipeline.",
+     "weak_at": "Short context (usually 512 tokens), sentence-level only, not trained on LLM-style hallucinations.",
+     "people_say": "A Hub user asked Vectara how HHEM compares with top NLI models such as DeBERTa-v3-large MNLI and finecat-nli-l, showing NLI is the reference point people measure specialised detectors against.",
+     "links": {
+      "hf": "https://huggingface.co/cross-encoder/nli-deberta-v3-base"
+     },
+     "community_links": [
+      "https://huggingface.co/vectara/hallucination_evaluation_model/discussions/24"
+     ]
+    },
+    {
+     "name": "Horizon-Labs hallucination-guard (small / base)",
+     "org": "Horizon-Labs",
+     "kind": "neural-model",
+     "params": "141M / 308M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "mmBERT-based hallucination classifiers from the same lab as its prompt-injection guards, for multilingual grounding checks.",
+     "good_at": "Permissive licence and long context from the mmBERT backbone.",
+     "weak_at": "Brand new with little independent testing.",
+     "people_say": "No substantive discussion yet.",
+     "links": {
+      "hf": "https://huggingface.co/Horizon-Labs/hallucination-guard-base"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Tamarillo groundedness-guard (tiny / small / base)",
+     "org": "Tamarillo",
+     "kind": "neural-model",
+     "params": "tiny, small, base encoders",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Token-classification groundedness detectors in three sizes for checking answers against source passages.",
+     "good_at": "Size ladder from tiny to base for CPU budgets.",
+     "weak_at": "Weeks old; no documentation beyond the cards and no independent review.",
+     "people_say": "Too new for community comment.",
+     "links": {
+      "hf": "https://huggingface.co/Tamarillo/groundedness-guard-base"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "vLLM Semantic Router fact-check classifier and HaluGate",
+     "org": "vLLM Semantic Router project",
+     "kind": "neural-model",
+     "params": "307M (mmBERT-32K)",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A 32K-context mmBERT classifier that decides whether a prompt needs fact-checking, feeding a three-stage HaluGate pipeline that finishes with LettuceDetect v2.",
+     "good_at": "Fits into a router that already runs safety and intent signals on the same ONNX runtime.",
+     "weak_at": "Designed as a router component, not a standalone verifier.",
+     "people_say": "The router project's own blog describes the pipeline; the fact-check checkpoint has high download counts but little discussion.",
+     "links": {
+      "hf": "https://huggingface.co/vllm-sr/mmbert32k-factcheck-classifier-merged",
+      "repo": "https://github.com/vllm-project/semantic-router"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49201431"
+     ]
+    },
+    {
+     "name": "Granite Guardian 4.1 groundedness and function-call checks",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "The same 8B guardian that moderates safety also judges whether a RAG answer is grounded in its context, whether the retrieved context is relevant, and whether an agent's tool call is a hallucinated function or argument.",
+     "good_at": "Covers agent function-call hallucination, which few open checkers do; custom criteria.",
+     "weak_at": "English; heavier than encoder checkers.",
+     "people_say": "Reviewers highlight it as the open model that checks tool calls and groundedness in one place.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-guardian-4.1-8b"
+     },
+     "community_links": [
+      "https://vdf.ai/blog/open-weight-guard-models-on-premises-ai/"
+     ]
+    },
+    {
+     "name": "Patronus Lynx and Glider",
+     "org": "Patronus AI",
+     "kind": "neural-model",
+     "params": "Lynx 8B / 70B; Glider 3.8B",
+     "footprint_gb": 2.8,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2024-07",
+     "status": "stale",
+     "does": "Llama-3-based hallucination judge (Lynx) and a 3.8B small judge (Glider) that return a reasoned verdict on whether an answer is faithful to the supplied context.",
+     "good_at": "Reasoned judgments with explanations; Glider is a rare small judge; GGUF builds exist.",
+     "weak_at": "Non-commercial licence; not updated since 2024; the 70B Lynx does not fit.",
+     "people_say": "Mostly appears in comparisons and in third-party GGUF uploads; little hands-on discussion.",
+     "links": {
+      "hf": "https://huggingface.co/PatronusAI/glider"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EuroEval mmBERT-small hallucination detectors",
+     "org": "EuroEval",
+     "kind": "neural-model",
+     "params": "small mmBERT (about 140M)",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not stated in Hub metadata",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A series of per-language token classifiers (Danish, German, Czech, Spanish, English, Bosnian and more) trained on synthetic wiki-QA hallucinations plus RAGTruth.",
+     "good_at": "Small language-specific detectors for European languages.",
+     "weak_at": "Evaluation tooling rather than production models; licences unstated.",
+     "people_say": "No forum discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/EuroEval/mmBERT-small-multi-wiki-qa-synthetic-hallucinations-with-ragtruth-en"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SelfCheckGPT",
+     "org": "Cambridge (Manakul et al.)",
+     "kind": "library",
+     "params": "n/a (BERTScore, NLI, QA or n-gram variants)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "A zero-resource method that samples several answers from the same model and measures how much they disagree, treating inconsistency as a hallucination signal; variants use BERTScore, QA, NLI or n-grams.",
+     "good_at": "Needs no source document, so it works for open-ended answers; classic baseline.",
+     "weak_at": "Costs several generations per check; the repo has been quiet since 2024.",
+     "people_say": "A standard citation in hallucination surveys; few current practitioners use it directly.",
+     "links": {
+      "repo": "https://github.com/potsawee/selfcheckgpt"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lexical, number and entity overlap checks",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.0,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "browser",
+      "phone"
+     ],
+     "licence": "n/a (spaCy, regex, rapidfuzz are all permissive)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Cheap rule checks that every number, date, name and quoted string in an answer appears in the retrieved text, using regex, named-entity tools and fuzzy matching.",
+     "good_at": "Catches fabricated figures and names instantly and deterministically; a good first stage before a neural checker.",
+     "weak_at": "Cannot judge paraphrase, negation or reasoning.",
+     "people_say": "Practitioners commonly describe layering such rules under a small NLI model rather than relying on one detector.",
+     "links": {},
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/KRLabsOrg",
+    "huggingface.co/vectara",
+    "huggingface.co/lytang",
+    "RAGTruth and HalluMix style benchmark releases",
+    "vLLM Semantic Router blog",
+    "r/LocalLLaMA and r/Rag threads on grounding checks"
+   ],
+   "gap": "No open small model reliably checks claims needing world knowledge with no source document, and long-document (over 8k tokens) grounding is mostly handled by chunking."
+  },
+  {
+   "name": "Model routers",
+   "does": "Small models and rule systems that look at a request and decide which model, agent, tool or cost tier should handle it.",
+   "uses": [
+    "Send easy prompts to a small local model and hard ones to a bigger one",
+    "Pick the right specialist agent in a multi-agent system",
+    "Route by user-written policy ('contract analysis goes here')",
+    "Add safety and PII signals in the same hop as routing",
+    "Cut spend by skipping expensive models for simple requests"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Routing splits into three styles. Preference or policy routers (Katanemo's Arch-Router 1.5B and Plano-Orchestrator 4B, Tencent's TCAndon-Router 4B) let you describe routes in plain language and swap models by editing a config, with no retraining. Learned cost-quality routers (RouteLLM's matrix-factorisation and BERT routers, the UIUC LLMRouter library with its KNN, SVM, MLP and Elo variants, Not Diamond's random-forest RoRF, NVIDIA's DeBERTa prompt classifier) predict whether a strong model is needed. Signal-driven gateways (vLLM Semantic Router, aurelio-labs semantic-router, ClawRouter) combine embeddings, small classifiers and rules; the 2026 vLLM Semantic Router now runs mmBERT-32K signals for intent, jailbreak, PII and fact-checking. Practitioners are split: some deprecated their own router after finding query difficulty hard to know in advance, and one insider argued labs will absorb routing, while others value routers for fail-over, compliance and local-versus-cloud placement. NVIDIA deprecated its LLM Router blueprint in favour of a Switchyard library, and a 'decision model' wave (GLiNER2.5-Decide, Kev, Liquid d1) is increasingly used as the router head.",
+   "entries": [
+    {
+     "name": "Arch-Router 1.5B",
+     "org": "Katanemo",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Katanemo Arch-Router licence (listed as 'other'; check card)",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "A Qwen2.5-1.5B fine-tune that maps a conversation to one of your plain-language routing policies (domain plus action), so you route by preference rather than benchmark score and can add models without retraining.",
+     "good_at": "Policy-style routing with multi-turn context; runs on CPU or a modest GPU; GGUF and MLX builds on the Hub.",
+     "weak_at": "Not a difficulty estimator; a developer found it much worse than Qwen2.5-Coder-7B at rating coding-task difficulty; non-standard licence.",
+     "people_say": "HN readers asked how it compares to RouteLLM and OpenRouter and whether it can be quantised; one tried it as a difficulty rater and was disappointed. The model has well over a hundred thousand downloads.",
+     "links": {
+      "hf": "https://huggingface.co/katanemo/Arch-Router-1.5B",
+      "paper": "https://arxiv.org/abs/2506.16655"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44436031",
+      "https://huggingface.co/katanemo/Arch-Router-1.5B/discussions/2"
+     ]
+    },
+    {
+     "name": "Plano and Plano-Orchestrator (4B)",
+     "org": "Katanemo",
+     "kind": "tool-app",
+     "params": "4B",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Plano proxy Apache-2.0; Plano-Orchestrator weights under a Katanemo licence ('other')",
+     "released": "2025-12",
+     "status": "active",
+     "does": "An AI-native proxy and data plane for agents; its orchestrator model picks which agents or LLMs should handle a request and in what order, using intent and conversation context.",
+     "good_at": "Agent-to-agent routing declared in YAML, OpenTelemetry tracing, guardrail filter chains.",
+     "weak_at": "Hosted free routing is demo-only; for production you must run the models yourself; orchestrator model documentation is thin.",
+     "people_say": "Contributors added Anthropic messages API support so that Claude Code can route through it, and an earlier change added function calling with a small bolt model.",
+     "links": {
+      "hf": "https://huggingface.co/katanemo/Plano-Orchestrator-4B",
+      "repo": "https://github.com/katanemo/plano"
+     },
+     "community_links": [
+      "https://github.com/katanemo/plano/pull/558",
+      "https://github.com/katanemo/plano/pull/35"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TCAndon-Router",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "maintained",
+     "does": "A reasoning-centred router for multi-agent systems that can pick several agents for one query, and supports onboarding new agents dynamically; also usable for intent and skill selection.",
+     "good_at": "Multi-intent routing where one request needs more than one agent; Apache-2.0.",
+     "weak_at": "Reasoning makes it slower than classifier routers; small community so far.",
+     "people_say": "Only a few thousand downloads and no substantive threads found.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/TCAndon-Router"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "vLLM Semantic Router",
+     "org": "vLLM project (Red Hat and community)",
+     "kind": "tool-app",
+     "params": "mmBERT-32K signals (about 307M each)",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "An open 'decision layer' that sits in front of model backends as an Envoy filter and runs small ONNX classifiers (intent, jailbreak, PII, fact-check, complexity) plus rules to choose a model, add safety plugins and keep traffic in approved locations.",
+     "good_at": "Combines routing and guardrail signals in one process on CPU; very active, with new model collections every few weeks.",
+     "weak_at": "Many moving parts and a lot of open issues; hardware needs are not documented plainly.",
+     "people_say": "It is one of the fastest-growing routing repos with thousands of stars and hundreds of open issues, which shows both adoption and churn.",
+     "links": {
+      "repo": "https://github.com/vllm-project/semantic-router",
+      "paper": "https://arxiv.org/pdf/2510.08731",
+      "home": "https://next.redhat.com/2025/11/11/intelligent-inference-request-routing-for-large-language-models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49201431"
+     ]
+    },
+    {
+     "name": "RouteLLM",
+     "org": "LMSYS",
+     "kind": "library",
+     "params": "BERT-base or matrix-factorisation scorer",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "A framework for serving and evaluating routers that send easy queries to a cheap model and hard ones to a strong one, with four trained routers (matrix factorisation, similarity-weighted Elo, BERT classifier, causal-LLM classifier) trained on Chatbot Arena preference data.",
+     "good_at": "Clear framework and published routers; the BERT router has the most Hub downloads.",
+     "weak_at": "Pre-trained routers target one old strong-weak pair (GPT-4 versus Mixtral); only two-model routing; many open issues and PRs.",
+     "people_say": "The launch thread asked who these are really for, noted the router needs to be smart to judge difficulty, and wanted more than two models.",
+     "links": {
+      "hf": "https://huggingface.co/routellm/bert_gpt4_augmented",
+      "repo": "https://github.com/lm-sys/RouteLLM"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40922739"
+     ]
+    },
+    {
+     "name": "LLMRouter",
+     "org": "UIUC U-Lab",
+     "kind": "library",
+     "params": "KNN, SVM, MLP, matrix factorisation, Elo and other small routers",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-12",
+     "status": "active",
+     "does": "An open library implementing more than 16 router methods (KNN, SVM, MLP, matrix factorisation, Elo, GraphRouter, Hybrid LLM, AutoMix, Router-R1 and more) in single-round, multi-round, personalised and agentic styles.",
+     "good_at": "Lets you train and compare classical routers on your own data; MIT licence.",
+     "weak_at": "Needs API keys for inference mode; Router-R1 needs a GPU and pinned old vLLM; no unified size guidance.",
+     "people_say": "The HN thread asked how task complexity is determined and complained about the emoji-heavy README and per-provider key handling.",
+     "links": {
+      "repo": "https://github.com/ulab-uiuc/LLMRouter"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46443861"
+     ]
+    },
+    {
+     "name": "NVIDIA prompt-task-and-complexity-classifier",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "184M (DeBERTa-v3-base)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "NVIDIA Open Model License",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "A multi-headed DeBERTa model that labels a prompt with one of 11 task types and scores complexity along six dimensions, originally built for data curation and used by NVIDIA's LLM Router blueprint.",
+     "good_at": "Interpretable output (task plus complexity) from one small CPU-sized model.",
+     "weak_at": "English only; the routing blueprint it fed is deprecated in favour of a new Switchyard library.",
+     "people_say": "One GitHub user called the NVIDIA LLM Router good work but saw its hardcoded, fixed task types as a severe limitation, and asked how to define custom task types programmatically. The Hacker News comment is a general account of routing experiments and does not discuss this model.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/prompt-task-and-complexity-classifier",
+      "repo": "https://github.com/NVIDIA-AI-Blueprints/llm-router"
+     },
+     "community_links": [
+      "https://github.com/NVIDIA-AI-Blueprints/llm-router/issues/3"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Horizon-Labs and Tamarillo prompt-complexity routers",
+     "org": "Horizon-Labs / Tamarillo",
+     "kind": "neural-model",
+     "params": "tiny to base encoders (about 30M to 300M)",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Small encoders that classify a prompt's task and difficulty so a gateway can pick a model tier, including a multilingual pair from Horizon-Labs.",
+     "good_at": "Permissive licence and multiple sizes for CPU budgets.",
+     "weak_at": "Weeks old with no independent evaluation.",
+     "people_say": "Download counts are in the low hundreds; no discussion yet.",
+     "links": {
+      "hf": "https://huggingface.co/Horizon-Labs/multilingual-prompt-task-complexity-base"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "semantic-router (aurelio-labs)",
+     "org": "Aurelio AI",
+     "kind": "library",
+     "params": "embedding model plus route definitions",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-10",
+     "status": "active",
+     "does": "A Python decision layer that compares a request with example utterances for each route in embedding space (or asks a small decision model) and returns the matching route in milliseconds.",
+     "good_at": "Simple, dependency-light, works with local embedding models; used for tool-use and intent gating.",
+     "weak_at": "Quality depends on the example utterances you write; multi-turn context is limited.",
+     "people_say": "One commenter says they had come across this library before and that it seems built on the same fundamentals as the vLLM Semantic Router. Another asks how it compares with that project.",
+     "links": {
+      "repo": "https://github.com/aurelio-labs/semantic-router"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49298435",
+      "https://news.ycombinator.com/item?id=48691497"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "kNN router and RoRF (embedding plus nearest neighbours or random forest)",
+     "org": "Pulze / Not Diamond",
+     "kind": "classical-method",
+     "params": "n/a (embedding model + kNN or random forest)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (Pulze kNN router); RoRF licence not stated",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "Classical routers that embed a query, find its nearest labelled examples (or run a random forest on the embedding) and pick the model that did best on those neighbours.",
+     "good_at": "Train in seconds, run in microseconds after embedding, easy to retrain when models change.",
+     "weak_at": "Needs labelled per-model outcome data; neither project has been updated since 2024.",
+     "people_say": "An HN commenter wanted an example mixing code and general models to see whether it picks the specialist.",
+     "links": {
+      "repo": "https://github.com/pulzeai-oss/knn-router",
+      "hf": "https://huggingface.co/notdiamond/rorf-jina-gpt4o-gpt4omini"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40291780"
+     ]
+    },
+    {
+     "name": "ClawRouter",
+     "org": "BlockRun",
+     "kind": "tool-app",
+     "params": "n/a (14-dimension rule scoring, no model)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A local rule-based router that scores each request on weighted dimensions and forwards it to the cheapest suitable model from many providers; the router itself is a lightweight local process.",
+     "good_at": "Zero-model router with sub-millisecond logic; MIT.",
+     "weak_at": "Aimed at paying hosted APIs by crypto wallet or card; useful here mainly as a reference for rule-based scoring.",
+     "people_say": "The author said they built it after spending a lot on API calls for simple requests.",
+     "links": {
+      "repo": "https://github.com/BlockRunAI/ClawRouter"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46899642"
+     ]
+    },
+    {
+     "name": "Decision-model routers (GLiNER2.5-Decide, Kev, d1, Jeff)",
+     "org": "Fastino / community / Liquid AI",
+     "kind": "neural-model",
+     "params": "0.3B to 9B",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "mostly Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Models that read a state plus a list of named options and return calibrated probabilities in one forward pass, increasingly used as the head of a router; see the Decision encoders category for the full list.",
+     "good_at": "Calibrated confidence and abstention make 'escalate when unsure' routing simple.",
+     "weak_at": "A young ecosystem; accuracy varies a lot between releases.",
+     "people_say": "HN threads on these models debate whether they just repackage classification; one engineer said a plain embeddings-plus-logistic-regression model reached high accuracy with a few examples.",
+     "links": {
+      "hf": "https://huggingface.co/fastino/GLiNER2.5-Decide",
+      "repo": "https://github.com/jaredpalmer/kev"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49783999",
+      "https://news.ycombinator.com/item?id=49923692"
+     ]
+    },
+    {
+     "name": "Cost-aware router sceptic view",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "n/a",
+     "released": "2026-07",
+     "status": "active",
+     "does": "A viewpoint more than a tool: some teams that built and then deprecated LLM routers argue difficulty is hard to predict, and prefer fixed task-to-model rules, cascades with escalation, or provider-side routing.",
+     "good_at": "Reminds you to measure whether routing beats a simple cascade before building one.",
+     "weak_at": "Based on a few production stories, not a controlled comparison.",
+     "people_say": "The Manifest post 'Everyone is building LLM routers, we deprecated ours' drew a long thread, with replies that routing still matters for fail-over and regulated data residency.",
+     "links": {
+      "home": "https://manifest.build/blog/why-we-deprecated-our-llm-router/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49126630"
+     ]
+    }
+   ],
+   "watch": [
+    "huggingface.co/katanemo",
+    "github.com/vllm-project/semantic-router",
+    "huggingface.co/llm-semantic-router",
+    "github.com/ulab-uiuc/LLMRouter",
+    "NVIDIA Switchyard",
+    "Hacker News 'LLM router' threads"
+   ],
+   "gap": "There is no open router that reliably predicts query difficulty across domains, and most published routers were trained against 2024-era model pairs and must be retrained for any current local model lineup."
+  },
+  {
+   "name": "Decision / pick-one-of-N encoders",
+   "does": "Small models that read some text (or an image) plus a list of options and return a calibrated probability for each option in one forward pass, without generating text: a label, a yes or no, or a rating.",
+   "uses": [
+    "Intent and ticket routing",
+    "Allow or block checks on an agent's next action",
+    "Tool and next-step selection",
+    "Spam, urgency, sentiment and moderation triage",
+    "Escalate to a bigger model only when confidence is low"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "This category exploded in September and October 2026 after a closed hosted API called Jev (from TypeSafe) popularised 'decision models': you send a state plus typed questions (choice, score, yes-no) and get probabilities back in milliseconds. Within weeks open equivalents appeared with Jev-compatible APIs: Fastino's GLiNER2.5-Decide (340M encoder, Apache-2.0), Liquid AI's d1 family (600M to 3B), Kev (0.8B to 27B on Qwen3.5), Jeff, Cloudflare's Clef, AutoTrust's Decider and Jev-style fine-tunes; Ollaya packages many of them behind an Ollama-like runner. Only the encoder and small decoder versions fit the 16 GB limit; the 27B and 30B flagships (Clef, mammoth-1, Perplexity Decider, Kev-27B) do not. Alongside them the older toolbox still works: zero-shot NLI encoders, GLiClass, SetFit, embeddings with logistic regression, fastText. Practitioners are divided: some say 'classification models have been around for a while' and that a few dozen examples plus embeddings and a logistic regression get high accuracy in under a megabyte, others value the calibrated probabilities and the single-call multi-question interface. Known weak spots are negation ('do not set a timer' still scores set_timer high), out-of-distribution calibration, and accuracy against the hosted original when run zero-shot.",
+   "entries": [
+    {
+     "name": "GLiNER2.5-Decide (340M)",
+     "org": "Fastino",
+     "kind": "neural-model",
+     "params": "340M",
+     "footprint_gb": 0.9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "An English encoder you hand any label set at call time (intent, routing, sentiment, priority, policy, multi-label tags); it scores all labels in one pass with no prompt template and no generated tokens.",
+     "good_at": "Runs on CPU in about a tenth of a second, calibrated multi-head output, installs with pip, has a Swift/MLX port for Macs, ready-made fine-tuning formats.",
+     "weak_at": "English only; short inputs (512 tokens in the Swift port); misses negation and multi-entity subtleties; not a reasoning model.",
+     "people_say": "A blog comparing it with Jev found it good for private offline high-volume use but showed it giving a high score to 'set timer' for 'do not set a timer'. The Hub card has 25k downloads and hundreds of likes within weeks.",
+     "links": {
+      "hf": "https://huggingface.co/fastino/GLiNER2.5-Decide",
+      "repo": "https://github.com/fastino-ai/GLiNER2",
+      "home": "https://fastino.ai/blog/decision-models-explained"
+     },
+     "community_links": [
+      "https://soniqo.audio/blog/gliner-decide-vs-jev",
+      "https://news.ycombinator.com/item?id=49835745"
+     ]
+    },
+    {
+     "name": "GLiNER2.5-multi-Decide (287M) and Decide-1B",
+     "org": "Fastino",
+     "kind": "neural-model",
+     "params": "287M multilingual (mDeBERTa) / 1.19B",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "The multilingual and larger siblings of GLiNER2.5-Decide: same label-set-at-call-time interface, one multilingual and one 1.2B for harder decisions.",
+     "good_at": "Multilingual routing and triage on CPU; a bigger 1B option when the 340M is not accurate enough.",
+     "weak_at": "Less documented than the flagship; the 1B has few downloads so far.",
+     "people_say": "The multilingual one has ten thousand downloads in its first weeks; community fine-tunes of the 1B (clinical Spanish) already exist.",
+     "links": {
+      "hf": "https://huggingface.co/fastino/GLiNER2.5-multi-Decide"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GLiNER2 / GLiNER2.5 (74M, 194M, 287M extraction and classification)",
+     "org": "Fastino",
+     "kind": "neural-model",
+     "params": "74M / 194M / 287M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Schema-based multitask encoders that do entity extraction, text classification, structured records and relations in one model; the base from which Decide was post-trained.",
+     "good_at": "Tiny CPU-friendly extraction plus classification; PII and guardrail variants exist.",
+     "weak_at": "Not tuned for calibrated decisions out of the box (use the Decide variants).",
+     "people_say": "The GLiNER2 launch thread was well received on HN as a unified extraction framework; derivative models have hundreds of thousands of downloads.",
+     "links": {
+      "hf": "https://huggingface.co/fastino/gliner2.5-multi-v1",
+      "repo": "https://github.com/fastino-ai/GLiNER2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47266736"
+     ]
+    },
+    {
+     "name": "Liquid AI d1 (omni-600M, 2B, 3B)",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "0.59B / 1.9B / about 3B",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "LFM Open License (listed as 'other' on the Hub; check card)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Open decision models on Liquid's LFM backbone that take text, JSON, images, video or speech as the state plus named questions and return typed answers with probabilities and no generated tokens; they can also extract spans and estimate quantities with intervals.",
+     "good_at": "Multimodal decisions (including speech in the 600M) from an edge-sized model; GGUF builds; millisecond latency on a GPU.",
+     "weak_at": "Not Apache-style licensing; the hosted d1-ultra flagship is closed; new.",
+     "people_say": "The 600M omni GGUF alone passed 15k downloads within weeks; a Liquid blog post positions open d1 for pipelines needing a yes or no, a pick from named options or a rating.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/d1-omni-600M",
+      "home": "https://huggingface.co/blog/LiquidAI/open-d1"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50025515"
+     ]
+    },
+    {
+     "name": "Kev (0.8B, 4B, 9B)",
+     "org": "Jared Palmer (community)",
+     "kind": "neural-model",
+     "params": "0.8B / 4B / 9B (a 27B and older Qwen3 variants also exist)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Jev-style decision models fine-tuned from Qwen3.5 base models that answer yes-no, multiple-choice and rating questions in one request with calibrated probabilities, behind an API that matches TypeSafe's so its SDK works unchanged.",
+     "good_at": "Size ladder from a 4 GB-GPU 0.8B to 9B; MLX on Apple Silicon; documents up to 65k tokens; train your own with the provided recipe.",
+     "weak_at": "The 0.8B generalises noticeably worse to unseen sources than the larger sizes; 27B does not fit the budget.",
+     "people_say": "The HN thread drew hundreds of comments: some call it a 'Jev explosion', one engineer pointed out an embeddings plus logistic regression classifier gets similar results for narrow tasks, another worried about opportunistic releases.",
+     "links": {
+      "hf": "https://huggingface.co/jaredpalmer/kev-4b",
+      "repo": "https://github.com/jaredpalmer/kev"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49783999"
+     ]
+    },
+    {
+     "name": "Jeff decision functions (0.8B, 2B)",
+     "org": "firelex (community)",
+     "kind": "neural-model",
+     "params": "0.8B / 2B",
+     "footprint_gb": 1.7,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (library); open Qwen3.5 and Gemma fine-tunes reported as Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Small open Qwen3.5 and Gemma fine-tunes for zero-shot decisions plus a hub of task-specific adapters (including prompt-injection detection) that return typed answers with calibrated confidence and an abstain option.",
+     "good_at": "Local on Apple silicon or CUDA; SDKs for Python, Node, Rust, C# and Java; decides in tens of milliseconds on an M4 Max.",
+     "weak_at": "One HN user compared it with the hosted Jev on their classification task and found it far less accurate; a hosted API sits beside the local mode.",
+     "people_say": "The thread was popular (hundreds of points); commenters asked how long before frontier models absorb this, and others celebrated that the 0.8B decides in under 30 ms.",
+     "links": {
+      "repo": "https://github.com/firelex/jeff",
+      "home": "https://jeffhub.ai"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49883844"
+     ]
+    },
+    {
+     "name": "Cloudflare Clef Flash (9B)",
+     "org": "Cloudflare",
+     "kind": "neural-model",
+     "params": "9.4B",
+     "footprint_gb": 6.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A 9B multimodal decision model post-trained from Qwen3.5-9B with a joint schema head that scores every option of every question at once, compatible with Jev's API; the 27B Clef and 30B-A3B Clef Omni siblings are too big for the catalogue.",
+     "good_at": "Image and video states as well as text; GGUF conversions already on the Hub; Apache-2.0.",
+     "weak_at": "9B is heavy for CPU-only use; the bigger siblings that lead the board do not fit 16 GB.",
+     "people_say": "The Cloudflare announcement thread asked how so many decision models appeared within weeks of Jev and whether they are useful without fine-tuning; one commenter said these models are far less useful without a way to pass in priors or fine-tune.",
+     "links": {
+      "hf": "https://huggingface.co/Cloudflare/clef-flash",
+      "home": "https://blog.cloudflare.com/clef-decision-models/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49923692"
+     ]
+    },
+    {
+     "name": "AutoTrust Decider Mini 9B",
+     "org": "AutoTrust",
+     "kind": "neural-model",
+     "params": "9.0B",
+     "footprint_gb": 6.5,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A Qwen3.5-9B based model combining fast calibrated 'System 1' decisions in one forward pass with a normal 'System 2' reasoning mode from the untouched base, in one set of weights; it also takes images.",
+     "good_at": "Both decision and generation modes in one deployment; image input.",
+     "weak_at": "9B is large for a decision model; its 26B Gemma-based GEV sibling does not fit comfortably in 16 GB.",
+     "people_say": "It had high early downloads on the Hub; the card is mostly the maker's own demos.",
+     "links": {
+      "hf": "https://huggingface.co/autotrust/AutoTrust-Decider-Mini-9B"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "JevK5 (Lite 437M, 4B, 9B)",
+     "org": "community (alibiserikbay)",
+     "kind": "neural-model",
+     "params": "437M (DeBERTa-v3-large) / 4B / 9B",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A family of Jev-compatible models including a CPU-class DeBERTa-v3-large preview that reads several label sets in one pass and returns calibrated probabilities.",
+     "good_at": "Better calibrated than GLiNER2.5-Decide on the author's neutral test, and runs on CPU.",
+     "weak_at": "Preview release; the author says accuracy does not beat the model it was built against.",
+     "people_say": "Practitioners who use it locally report very good results: one says it was right up there with Jev on their workload, and another calls JevK5-4B excellent for judging whether an answer is correct given the provided evidence, landing close to Jev on their own check. It is also seen placing near the top of a community leaderboard alongside Jev and other local models.",
+     "links": {
+      "hf": "https://huggingface.co/alibiserikbay/JevK5-Lite"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50399451",
+      "https://news.ycombinator.com/item?id=50097064",
+      "https://news.ycombinator.com/item?id=49849014"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "StartLux-Decision v1.1 (4B, 9B)",
+     "org": "StartLux",
+     "kind": "neural-model",
+     "params": "4B / 9B (27B also exists)",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Decision models in instant and auto-think modes released as GGUF builds.",
+     "good_at": "GGUF packaging for llama.cpp users.",
+     "weak_at": "Non-commercial licence.",
+     "people_say": "Several thousand downloads each; no threads found.",
+     "links": {
+      "hf": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-4B-Instant-GGUF"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Ollaya",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a (runner for about 30 open decision model families)",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (model weights have their own licences)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "An 'Ollama for decision models' runner that pulls open decision models (laya, kev, nli, gliclass, decider and more) by name and serves the Jev request shape on localhost, with CLI, desktop app and Docker.",
+     "good_at": "One install for many decision models; CPU works for small ones; MLX GPU on Mac for some.",
+     "weak_at": "AMD and Intel GPUs fall back to CPU; model licences are not stated in one place.",
+     "people_say": "Show HN thread about the Jev-style ecosystem; the author reports its own benchmark rather than independent testing.",
+     "links": {
+      "home": "https://ollaya.dev/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49848269"
+     ]
+    },
+    {
+     "name": "GLiClass (v3 and v4 edge)",
+     "org": "Knowledgator",
+     "kind": "neural-model",
+     "params": "from about 100M to 440M",
+     "footprint_gb": 0.9,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-07",
+     "status": "active",
+     "does": "Instruction-following zero-shot classifiers: you pass labels and an optional instruction and get a score per label from one encoder pass; v4 edge is a 0.4B CPU-targeted release with calibrated scores.",
+     "good_at": "Multi-label zero-shot classification on CPU; multilingual mini variant.",
+     "weak_at": "Accuracy depends on how well labels are worded; encoder context limits.",
+     "people_say": "GLiClass is described as performant, with zero-shot scores in the same ballpark as the Terra-level results Jev points to, and commenters treat it as a coherent precedent and a useful open foundation, though one says it falls short of Terra. In a comparison thread it is ranked between NLI models and Laya among BERT-style classifiers, with a request for latency and accuracy listings. GitHub users report practical friction: every label scoring near 0.99 on a simple query, breakage with transformers v5, noisy tqdm output in the pipeline, and requests for LoRA fine-tuning guidance, ONNX/Transformers.js support and a new release.",
+     "links": {
+      "hf": "https://huggingface.co/knowledgator/gliclass-v4-edge",
+      "repo": "https://github.com/Knowledgator/GLiClass"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49721925",
+      "https://news.ycombinator.com/item?id=49725988",
+      "https://news.ycombinator.com/item?id=49926858",
+      "https://news.ycombinator.com/item?id=49850146",
+      "https://github.com/Knowledgator/GLiClass/issues/12",
+      "https://github.com/Knowledgator/GLiClass/issues/44"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Zero-shot NLI classifiers (DeBERTa-v3 zeroshot, ModernBERT-zeroshot, BART-MNLI)",
+     "org": "Moritz Laurer / Meta",
+     "kind": "neural-model",
+     "params": "395M to 435M",
+     "footprint_gb": 0.9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "MIT and Apache-2.0",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Natural-language-inference models used through the transformers zero-shot pipeline: each candidate label becomes a hypothesis and the best-entailed label is picked.",
+     "good_at": "No training data needed; BART-MNLI is among the most downloaded models on the Hub; ONNX and browser builds.",
+     "weak_at": "One forward pass per label so cost grows with N; weaker than modern decision models on nuanced tasks.",
+     "people_say": "Practitioners call zero-shot NLI encoders \"so cool\" and suggest them (alongside tasksource and GLiNER) as a good project for going deeper on small language models. One person built a client classifier and an open-source library on them, and a skeptic argues that newer zero-shot classifier products are essentially rebranded NLI and should be benchmarked against cross-encoders. A common complaint is that they are hard to prompt-tune, since you describe labels through verbalizations and can miss how the model interprets them.",
+     "links": {
+      "hf": "https://huggingface.co/MoritzLaurer/deberta-v3-large-zeroshot-v2.0"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49765989",
+      "https://news.ycombinator.com/item?id=49806549",
+      "https://news.ycombinator.com/item?id=48625118",
+      "https://news.ycombinator.com/item?id=47268299",
+      "https://news.ycombinator.com/item?id=50444011"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "SetFit",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "sentence-transformer plus linear head (about 22M to 110M)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-06",
+     "status": "maintained",
+     "does": "A few-shot framework that fine-tunes a sentence-transformer with contrastive pairs and trains a small classification head, reaching useful accuracy from about eight labelled examples per class.",
+     "good_at": "Strong accuracy per labelled example, trains in minutes on CPU or a small GPU, tiny result.",
+     "weak_at": "Needs at least a few labelled examples per label; many open issues; superseded for pure zero-shot by label-set encoders.",
+     "people_say": "One practitioner used it for intent matching and found it effective, with multilingual intents working without translated training data. A pull request added an initial ONNX export path for models with a scikit-learn head.",
+     "links": {
+      "repo": "https://github.com/huggingface/setfit"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48693446",
+      "https://github.com/huggingface/setfit/pull/156"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Embeddings plus logistic regression or kNN",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "embedding model plus a sub-megabyte classifier",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "n/a (scikit-learn BSD-3)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Compute a text embedding with any small model and fit logistic regression or a nearest-neighbour rule on a few dozen to hundreds of labelled examples to pick one of N classes.",
+     "good_at": "Trains in minutes on CPU, result under a megabyte, runs on a phone, learns your preferences rather than a generic taxonomy.",
+     "weak_at": "Needs labelled examples; no calibrated reasoning over novel labels.",
+     "people_say": "A commenter on the Kev thread reports that email classification works well from only 50 to 100 labelled examples with this method, with training in under five minutes of CPU training and sub-100 ms inference.",
+     "links": {},
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49783999"
+     ]
+    },
+    {
+     "name": "fastText text classifier",
+     "org": "Meta (archived)",
+     "kind": "classical-method",
+     "params": "linear bag-of-n-grams, about 1 to 100 MB",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2016-07",
+     "status": "stale",
+     "does": "A linear text classifier over hashed word and character n-grams that trains in seconds and classifies in microseconds.",
+     "good_at": "Speed and size; many language-ID and topic filters still use it.",
+     "weak_at": "No contextual understanding; the repository was archived in 2024.",
+     "people_say": "Still the first thing data engineers reach for when they need millions of cheap classifications.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/fastText"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Intent classifier checkpoints (vLLM-SR mmBERT-32K, tanaos, Onyx hybrid intent)",
+     "org": "vLLM-SR / Tanaos / Onyx",
+     "kind": "neural-model",
+     "params": "from 60M to 307M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 and MIT",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Fixed-label intent classifiers for routing a user turn to a workflow, including a 32K-context multilingual one from vLLM Semantic Router and a search-versus-chat token classifier from Onyx.",
+     "good_at": "Plug-in routing heads that match a specific product; ONNX-ready.",
+     "weak_at": "Labels are fixed at training time; narrow domain.",
+     "people_say": "Download counts are in the low thousands each; mostly used inside their parent products.",
+     "links": {
+      "hf": "https://huggingface.co/vllm-sr/mmbert32k-intent-classifier-merged"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Constrained choice decoding (Outlines, XGrammar, llama.cpp grammars)",
+     "org": "dottxt / MLC / ggml",
+     "kind": "library",
+     "params": "n/a (works with any small LLM)",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 / MIT",
+     "released": "2023-03",
+     "status": "active",
+     "does": "Methods that force a small general LLM to output exactly one of N choices (or a schema) by masking invalid tokens, so any local model becomes a pick-one decider.",
+     "good_at": "Works with models you already have; guarantees valid output; XGrammar and Outlines are built into vLLM and other engines.",
+     "weak_at": "No calibration by default (you read token probabilities yourself); slower than an encoder.",
+     "people_say": "One practitioner reports that scoring choices by their logprobs worked very reliably for them, provided the choice tokens dominate the output distribution. Another notes that grammar-aware sampling can sometimes skip the model call entirely when only one token is allowed.",
+     "links": {
+      "repo": "https://github.com/dottxt-ai/outlines"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49813549",
+      "https://news.ycombinator.com/item?id=47640050"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "huggingface.co/fastino",
+    "huggingface.co/LiquidAI",
+    "github.com/jaredpalmer/kev",
+    "huggingface.co/Cloudflare",
+    "ollaya.dev",
+    "Hacker News 'decision model' threads",
+    "huggingface.co/knowledgator"
+   ],
+   "gap": "The strongest decision models (Clef 27B, mammoth-1, Perplexity Decider 27B, Kev-27B) do not fit 16 GB, and no small open model handles negation, long documents and out-of-distribution calibration reliably yet."
+  },
+  {
+   "name": "Tool / function calling small LLMs",
+   "does": "Small language models (and a few tiny non-LLM parsers) that read a user request plus tool definitions and output the right function call with correct arguments.",
+   "uses": [
+    "Local agents and MCP clients on a laptop",
+    "Smart-home and voice assistants",
+    "On-device phone and wearable actions",
+    "Router or executor stage in front of a larger planner",
+    "Structured extraction with schemas"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "There are now three tiers. Tiny specialists under 300M (Google FunctionGemma 270M, Cactus Needle 2 and 3 at 14 to 29 MB, TII Falcon-H1-Tiny-Tool-Calling 90M, Multiverse LittleLamb 0.3B) are fast and fit on phones and even microcontrollers, but practitioners agree they need fine-tuning on your own tools and stumble on vague or out-of-scope requests. Mid-size general models from 1B to 9B (Qwen3.5 0.8B to 9B, Gemma 4 E2B/E4B/12B, Granite 4.2 3B/8B, LFM2 and LFM2.5, SmolLM3, Nemotron-3 Nano 4B) now ship native tool-calling templates and are what most people actually run in llama.cpp, Ollama and vLLM. Older dedicated function-calling fine-tunes (xLAM-2, Hammer, Arch-Function, ToolACE, Functionary, Hermes) are still referenced but several are non-commercial or stale. The common local failures are bad chat templates and tool-call parsers, keyword traps on look-alike tools, calling a tool when none fits, and long multi-turn chains. Reliability layers such as Forge (retry, rescue parsing, validation) and constrained decoding often matter more than which 4B model you pick. Reviews in mid-2026 put the practical reliability floor near 4B for general models, with specialist sub-1B callers (Needle, FunctionGemma) working best on single-shot calls; everyone recommends grammar-constrained decoding.",
+   "entries": [
+    {
+     "name": "FunctionGemma 270M",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "270M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone",
+      "browser",
+      "npu"
+     ],
+     "licence": "Gemma Terms of Use (gated)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A Gemma 3 270M model trained for function calling that is meant to be fine-tuned on your own tool set, then run on phones, laptops and edge devices.",
+     "good_at": "Tiny and fast; full precision runs in about half a gigabyte; fine-tunes well (Google's mobile-actions and smart-home examples); Ollama, llama.cpp, LiteRT and ONNX builds.",
+     "weak_at": "Base model is weak on multi-turn conversation and gets caught by keyword traps; not a chat model; tool format is brittle if you change it.",
+     "people_say": "Distil Labs reported the base model does poorly on multi-turn tool calling until fine-tuned, and a community benchmark found it the fastest tested but weak on harder prompts. A Hub thread notes the tool-calling behaviour is learned for one exact definition format, so generic JSON schemas push it out of distribution; others ported it to Android with OpenCL on mid-range phones.",
+     "links": {
+      "hf": "https://huggingface.co/google/functiongemma-270m-it",
+      "home": "https://blog.google/innovation-and-ai/technology/developers-tools/functiongemma/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46316533",
+      "https://huggingface.co/google/functiongemma-270m-it/discussions/20",
+      "https://huggingface.co/google/functiongemma-270m-it/discussions/23",
+      "https://www.distillabs.ai/blog/making-functiongemma-work-multi-turn-tool-calling-at-270m-parameters/"
+     ]
+    },
+    {
+     "name": "Needle 3",
+     "org": "Cactus Compute",
+     "kind": "neural-model",
+     "params": "29M to 121M (nested subnetworks of 2 to 20 layers)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A single 8 to 29 MB binary that does tool calling, grammar-constrained structured extraction and text embeddings, returning a confidence score and an empty list when no tool fits.",
+     "good_at": "Runs on a Raspberry Pi, phones, watches and in WebAssembly; confidence gating and regex triggers; LoRA fine-tuning and 4-bit export.",
+     "weak_at": "Not for open-ended chat; each extra tool raises the risk of misrouting; vague requests get guessed; data is proprietary.",
+     "people_say": "The Show HN thread had many users reporting it failed on casual phrasings ('more light', conditional commands) or mapped odd phrasing to the wrong device, and asked the authors to state the anti-use cases clearly. Some called the 'beats a big model' framing dubious. On the Show HN thread for the 26M original, users liked its speed and browser builds and got correct send_email and weather chains, but others saw wrong tools chosen, garbled emails, failed compound requests and doubts about distilling from Gemini.",
+     "links": {
+      "hf": "https://huggingface.co/Cactus-Compute/needle3",
+      "home": "https://cactuscompute.com/needle",
+      "repo": "https://github.com/cactus-compute/cactus"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49748553",
+      "https://hn.svelte.dev/item/48111896"
+     ]
+    },
+    {
+     "name": "Needle 2 and original Needle (26M to 45M)",
+     "org": "Cactus Compute",
+     "kind": "neural-model",
+     "params": "26M (v1) / 45M (v2)",
+     "footprint_gb": 0.03,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu",
+      "browser",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-05",
+     "status": "superseded",
+     "does": "Earlier Needle releases: a 26M distilled tool-calling model and a 45M 'simple attention network' that is a single 14 MB binary needing about 28 MB of RAM, with byte-level grammar constraints and a learned confidence head.",
+     "good_at": "Extreme size; reported running on ESP32-class chips; hundreds of tokens a second on a Pi 5.",
+     "weak_at": "Superseded by Needle 3; the web demo gave poor answers on casual phrasing; the original was distilled from a hosted model, which an HN commenter said breaches that provider's terms.",
+     "people_say": "On the first launch a commenter flagged the terms-of-service issue with distilling Gemini, and on Needle 2 several people showed the demo mis-handling simple smart-home requests, wanting it to ignore queries it did not understand.",
+     "links": {
+      "hf": "https://huggingface.co/Cactus-Compute/needle2",
+      "repo": "https://github.com/cactus-compute/needle"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48111896",
+      "https://news.ycombinator.com/item?id=49246804"
+     ]
+    },
+    {
+     "name": "Falcon-H1-Tiny-Tool-Calling 90M",
+     "org": "TII",
+     "kind": "neural-model",
+     "params": "90M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Falcon LLM License",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A 90M hybrid Transformer-Mamba model fine-tuned for tool calling, part of the Falcon-H1-Tiny series; GGUF is available.",
+     "good_at": "Tiny and fast; runs on transformers, vLLM, llama.cpp, Ollama and MLX.",
+     "weak_at": "Falcon licence rather than Apache; English only; small model brittleness.",
+     "people_say": "The Falcon-H1-Tiny blog post was on HN with little discussion; Hub downloads are in the low thousands.",
+     "links": {
+      "hf": "https://huggingface.co/tiiuae/Falcon-H1-Tiny-Tool-Calling-90M"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46638176"
+     ]
+    },
+    {
+     "name": "LittleLamb 0.3B Tool-Calling",
+     "org": "Multiverse Computing",
+     "kind": "neural-model",
+     "params": "293M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "A compressed (about half the original size) 0.3B model with native tool calling and a thinking or non-thinking mode.",
+     "good_at": "Apache-2.0 sub-half-gigabyte tool caller with a reasoning switch.",
+     "weak_at": "Little independent testing; small community.",
+     "people_say": "No substantive threads found; downloads are in the hundreds.",
+     "links": {
+      "hf": "https://huggingface.co/MultiverseComputingCAI/LittleLamb-ToolCalling"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LFM2-1.2B-Tool and LFM2.5 (350M, 1.2B)",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "350M / 1.2B",
+     "footprint_gb": 0.9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "npu"
+     ],
+     "licence": "LFM Open License (listed as 'other'; check card)",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Non-thinking models built for concise, precise tool calling on edge devices; LFM2-1.2B-Tool is the dedicated tool fine-tune and LFM2.5 Instruct models recommend JSON tool lists in the system prompt.",
+     "good_at": "Low latency on phones and CPUs; ONNX and GGUF builds; part of a family that also covers vision and audio.",
+     "weak_at": "Non-Apache licence; best for short tool chains.",
+     "people_say": "The tool model has well over a hundred likes on the Hub and LFM2.5-350M has a quarter of a million downloads, showing steady edge adoption.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM2-1.2B-Tool"
+     },
+     "community_links": [
+      "https://huggingface.co/LiquidAI/LFM2-1.2B-Tool/discussions/1"
+     ]
+    },
+    {
+     "name": "LFM2.5-24B-A2B (mixture of experts)",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "24B total, about 2B active",
+     "footprint_gb": 14.0,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "LFM Open License (listed as 'other'; check card)",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A sparse MoE that Liquid positions for tool-calling agents on consumer hardware because only about 2B parameters are active per token.",
+     "good_at": "Fast tokens per second for its quality because of the small active set.",
+     "weak_at": "Quantized it nearly fills a 16 GB card, leaving little room for context.",
+     "people_say": "Very widely downloaded (the GGUF re-uploads exceed a million each); Liquid's blog describes tool-calling agents on consumer hardware.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF",
+      "home": "https://www.liquid.ai/blog/no-cloud-tool-calling-agents-consumer-hardware-lfm2-24b-a2b"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47264535"
+     ]
+    },
+    {
+     "name": "Qwen3.5 small family (0.8B, 2B, 4B, 9B) and Qwen3-4B-Instruct-2507",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "0.8B / 2B / 4B / 9B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "General multimodal models with native tool-calling templates; the 9B is widely named the best small agent model, and the older Qwen3-4B-Instruct-2507 remains the most downloaded 4B tool-capable model.",
+     "good_at": "Reliable parsers in vLLM, llama.cpp and Ollama; huge ecosystem of fine-tunes; Apache-2.0; 0.8B and 2B reach phones.",
+     "weak_at": "General-purpose rather than tool-specialised; thinking mode and templates can confuse tool parsers; multi-step chains degrade on the smallest sizes.",
+     "people_say": "Blog roundups of local tool-calling models name Qwen3.5-9B as the leading small pick, with Granite 4.2 as the licence-clean alternative and Gemma 4 as the main rival; these roundups lean on vendor-reported scores, so treat them with caution.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.5-9B"
+     },
+     "community_links": [
+      "https://www.promptquorum.com/power-local-llm/best-local-models-tool-calling-2026",
+      "https://vdf.ai/blog/best-local-llm-for-agents-tool-calling/"
+     ]
+    },
+    {
+     "name": "Gemma 4 (E2B, E4B, 12B, 26B-A4B)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "E2B (5.1B with embeddings) / E4B (8B with embeddings) / 12B / 26B MoE (4B active)",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Google's open multimodal family with native function-calling support, thinking mode and agentic positioning; E2B and E4B target phones, the 12B fits laptops and the 26B MoE fits a 16 GB card only at tight 4-bit.",
+     "good_at": "Apache-2.0 licence, native tool template, multimodal, wide runtime support from llama.cpp to LiteRT.",
+     "weak_at": "Thinking content must be handled carefully between tool-call turns; bigger variants (31B) do not fit the budget.",
+     "people_say": "Blog roundups call Gemma 4 the main alternative to Qwen3.5 for agents, one MCP test reporting high well-formed-call rates around 16 GB; the Hub card has millions of downloads.",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-4-E4B-it"
+     },
+     "community_links": [
+      "https://www.promptquorum.com/power-local-llm/best-local-models-tool-calling-2026"
+     ]
+    },
+    {
+     "name": "Granite 4.x (3B and 8B)",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "3B / 8B",
+     "footprint_gb": 2.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "IBM's enterprise-oriented small models, positioned for tool use and RAG, with the 4.2 refresh in August 2026 and official GGUF builds.",
+     "good_at": "Clear Apache-2.0 provenance, official GGUF, hybrid architectures that are light on memory.",
+     "weak_at": "Best at temperature zero; behind Qwen on reported tool scores in roundups.",
+     "people_say": "Roundups call Granite 4.2 8B the license-clean alternative for tool calling and note IBM advises running at temperature 0.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-4.2-8b-GGUF"
+     },
+     "community_links": [
+      "https://vdf.ai/blog/best-small-language-models/"
+     ]
+    },
+    {
+     "name": "NVIDIA Nemotron-3 Nano 4B",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "4B (hybrid Mamba)",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "NVIDIA open model licence ('other')",
+     "released": "2026-03",
+     "status": "active",
+     "does": "A 4B hybrid model with a very long context (up to 262k tokens in the serving example) and an official vLLM tool-call parser setting.",
+     "good_at": "Long context on a small card; FP8 and GGUF builds from NVIDIA itself.",
+     "weak_at": "Custom NVIDIA licence; needs a specific parser flag for tools.",
+     "people_say": "One practitioner testing agentic SQL generation called Nemotron-3 Nano 4B the best 4B model they had found, ahead of Qwen 4B, and said it matched Gemma-4-E2B's score and was a great result for a small model.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47622694"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "SmolLM3-3B",
+     "org": "Hugging Face",
+     "kind": "neural-model",
+     "params": "3.1B",
+     "footprint_gb": 2.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "A fully open 3B model with dual thinking modes and tool calling through either XML JSON tools or Python-style tool calls.",
+     "good_at": "Fully open recipe and weights; both tool formats; works with vLLM's hermes parser.",
+     "weak_at": "Older than the 2026 families; behind Qwen3.5 4B on agentic tasks in common opinion.",
+     "people_say": "Practitioners mention running SmolLM3-3B on-device, such as a demo on an iPhone with speech recognition and text-to-speech, and fine-tuning it with LoRA on new Blackwell hardware. At launch it did not work out of the box in llama.cpp or Ollama, so people used MLX-LM or built llama.cpp from source, and Unsloth shipped chat template fixes and GGUF builds.",
+     "links": {
+      "hf": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45201174",
+      "https://news.ycombinator.com/item?id=46351354",
+      "https://news.ycombinator.com/item?id=44507822",
+      "https://news.ycombinator.com/item?id=44504715"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "xLAM-2 (1B, 3B, 8B function-calling)",
+     "org": "Salesforce AI Research",
+     "kind": "neural-model",
+     "params": "1.5B / 3B / 8B (70B also exists)",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial, research)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Large action models trained with the APIGen-MT multi-turn data pipeline for tool use and multi-turn agent conversations, with GGUF files for the 3B and 8B.",
+     "good_at": "Strong multi-turn tool use for its size, per its authors; the 8B has a quarter of a million downloads.",
+     "weak_at": "Non-commercial licence blocks product use; Hub threads about tool-response and streaming handling.",
+     "people_say": "Hub threads ask how to handle tool responses and tool use with streaming; adoption is high despite the licence.",
+     "links": {
+      "hf": "https://huggingface.co/Salesforce/Llama-xLAM-2-8b-fc-r",
+      "paper": "https://arxiv.org/abs/2504.03601"
+     },
+     "community_links": [
+      "https://huggingface.co/Salesforce/Llama-xLAM-2-8b-fc-r/discussions/3",
+      "https://huggingface.co/Salesforce/Llama-xLAM-2-8b-fc-r/discussions/4"
+     ]
+    },
+    {
+     "name": "Hammer 2.1 (0.5B to 7B)",
+     "org": "MadeAgents",
+     "kind": "neural-model",
+     "params": "0.5B / 1.5B / 3B / 7B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial; 3B listed as 'other')",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Qwen2.5-Coder based lightweight function-calling models that use function masking to cut over-reliance on function names; integrated into Google AI Edge for on-device use.",
+     "good_at": "Sub-1B tool caller with a mobile path (Google AI Edge, ExecuTorch).",
+     "weak_at": "Non-commercial; not updated since 2025.",
+     "people_say": "The only relevant comment points to the Berkeley Function Calling Leaderboard, noting that Hammer2.1-3b looked like the strongest model under 7B parameters there, with the 1.5B variant also ranking well relative to GPT-4o. No other comments discuss the model.",
+     "links": {
+      "hf": "https://huggingface.co/MadeAgents/Hammer2.1-0.5b",
+      "paper": "https://arxiv.org/abs/2410.04587"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43465596"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Arch-Function and Arch-Function-Chat (1.5B, 3B, 7B)",
+     "org": "Katanemo",
+     "kind": "neural-model",
+     "params": "1.5B / 3B / 7B",
+     "footprint_gb": 1.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Katanemo licence (listed as 'other'; check card)",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Function-calling models used inside Katanemo's agent proxy, with a Chat variant that also asks clarifying questions for missing parameters.",
+     "good_at": "Parameter gathering and clarification; GGUF builds.",
+     "weak_at": "Custom licence; overshadowed by newer general models.",
+     "people_say": "Mostly reached through quantised third-party GGUF uploads.",
+     "links": {
+      "hf": "https://huggingface.co/katanemo/Arch-Function-1.5B"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ToolACE-2 and ToolACE-2.5 (8B)",
+     "org": "Team-ACE",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Llama 3.1 8B fine-tunes on the ToolACE synthetic function-calling data pipeline.",
+     "good_at": "Apache-2.0 licence and open data recipe.",
+     "weak_at": "Old Llama base; less used than Qwen or Gemma based tools.",
+     "people_say": "Over fifty likes on the Hub; the GGUF re-uploads have more downloads than the original.",
+     "links": {
+      "hf": "https://huggingface.co/Team-ACE/ToolACE-2-Llama-3.1-8B"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Hermes 3 and Hermes 4 (NousResearch)",
+     "org": "Nous Research",
+     "kind": "neural-model",
+     "params": "3B / 14B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Llama 3 licence (Hermes 3 3B); Hermes 4 14B follows its Qwen base",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Instruction models trained to emit tool calls in the Hermes XML format, which vLLM, SmolLM3 and Jan-nano parsers copy.",
+     "good_at": "The Hermes tool format is a de facto standard; strong agent personality tuning.",
+     "weak_at": "Licence differs by size; the bigger Hermes 4.3 36B does not fit.",
+     "people_say": "The format outlived the models: several newer small models document 'hermes' as their tool-call parser.",
+     "links": {
+      "hf": "https://huggingface.co/NousResearch/Hermes-3-Llama-3.2-3B"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Jan-nano and Osmosis-MCP-4B",
+     "org": "Menlo Research / Osmosis AI",
+     "kind": "neural-model",
+     "params": "4B each",
+     "footprint_gb": 2.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "stale",
+     "does": "Qwen3-4B fine-tunes optimised for Model Context Protocol tool use and tool-augmented research, with a 128k context variant.",
+     "good_at": "Small MCP-oriented agents on a laptop.",
+     "weak_at": "Surpassed by Qwen3.5 4B and newer; limited upkeep.",
+     "people_say": "Jan-nano has hundreds of likes and a lot of third-party GGUF merges, which shows how popular a small MCP researcher was in mid-2025.",
+     "links": {
+      "hf": "https://huggingface.co/Menlo/Jan-nano",
+      "home": "https://huggingface.co/osmosis-ai/osmosis-mcp-4b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Functionary small v3.2",
+     "org": "MeetKai",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-08",
+     "status": "stale",
+     "does": "A Llama 3.1 8B fine-tune that decides when to call functions, supports parallel calls and its own prompt template, with llama-cpp-python integration.",
+     "good_at": "MIT licence and mature llama.cpp and vLLM support.",
+     "weak_at": "Not updated since 2024; custom prompt template.",
+     "people_say": "Still downloaded but eclipsed by native tool-calling templates in general models.",
+     "links": {
+      "hf": "https://huggingface.co/meetkai/functionary-small-v3.2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Llama-3-Groq-8B-Tool-Use, Gorilla OpenFunctions v2 and NexusRaven V2 (legacy)",
+     "org": "Groq / Berkeley / Nexusflow",
+     "kind": "neural-model",
+     "params": "7B to 13B",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Llama 3 licence / Apache-2.0 / Nexusflow licence",
+     "released": "2023-12",
+     "status": "superseded",
+     "does": "The 2023 and 2024 wave of open function-calling models, now mostly historical references and baselines.",
+     "good_at": "Historic landmarks; GGUF available.",
+     "weak_at": "Superseded by native tool use in general models; no maintenance.",
+     "people_say": "Still turn up in old tutorials; new projects choose Qwen, Gemma or Granite instead.",
+     "links": {
+      "hf": "https://huggingface.co/gorilla-llm/gorilla-openfunctions-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Community tool-calling fine-tunes (distil-labs, Home-FunctionGemma, Qwen3 tool-calling)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "0.27B to 4B",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "mostly Apache-2.0 or Gemma terms",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Task-specific fine-tunes such as Distil Labs' smart-home FunctionGemma (distilled from a 120B teacher), the acon96 Home-FunctionGemma for Home Assistant, and Qwen3-4B tool-calling GGUFs.",
+     "good_at": "Narrow domain accuracy far above the base models; tiny.",
+     "weak_at": "Only good for the trained tool set; vary in quality and licence.",
+     "people_say": "Distil Labs says its tuned 270M beat its own 120B teacher on multi-turn smart-home tool calls, a claim worth reproducing before trusting.",
+     "links": {
+      "hf": "https://huggingface.co/distil-labs/distil-home-assistant-functiongemma"
+     },
+     "community_links": [
+      "https://www.distillabs.ai/blog/making-functiongemma-work-multi-turn-tool-calling-at-270m-parameters/"
+     ]
+    },
+    {
+     "name": "Forge (tool-call reliability layer)",
+     "org": "community (antoinezambelli)",
+     "kind": "library",
+     "params": "n/a (wraps any local model)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A Python reliability layer for self-hosted tool calling that adds rescue parsing of malformed calls, retry nudges, response validation and optional required-step workflows around a local model.",
+     "good_at": "Lifts small local models from unreliable to usable without changing the model; MIT.",
+     "weak_at": "Speed trade-offs are not measured; the author's claims are self-reported.",
+     "people_say": "The Show HN thread was large; commenters value harnesses around small models, one asked that speed be measured and not only accuracy.",
+     "links": {
+      "repo": "https://github.com/antoinezambelli/forge"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48192383"
+     ]
+    },
+    {
+     "name": "Home Assistant intents (rule-based sentence templates)",
+     "org": "Open Home Foundation / Home Assistant",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "mcu",
+      "phone"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2022-12",
+     "status": "active",
+     "does": "Hand-written sentence templates that match spoken commands to device actions locally, with no model at all; the non-neural baseline small tool-calling models are compared with.",
+     "good_at": "Deterministic, instant, works offline on a Raspberry Pi in many languages.",
+     "weak_at": "Cannot understand phrasings you did not template; no argument inference.",
+     "people_say": "Smart-home users on the Needle threads said they want models that handle messy phrasing the templates miss, but also said a failure to refuse unknown requests would be worse.",
+     "links": {
+      "repo": "https://github.com/home-assistant/intents"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48111896"
+     ]
+    },
+    {
+     "name": "Phi-4-mini-instruct",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "3.8B",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Small dense instruct model with native function-calling format, widely pitched as a single-pick small agent model.",
+     "good_at": "Permissive licence; native tool tokens; fits an 8 GB GPU quantized.",
+     "weak_at": "Weaker multilingual and knowledge; reliability still drops on multi-step plans.",
+     "people_say": "A July 2026 agent-capability review ranked it the top small pick, paired with grammar-constrained decoding; footprint is an estimate for Q4.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/Phi-4-mini-instruct"
+     },
+     "community_links": [
+      "https://d-central.tech/local-llm-agent-capability/"
+     ]
+    },
+    {
+     "name": "Ministral 3 3B",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 4.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Smallest Ministral 3 model with native function calling, structured outputs, vision input and 256K context; base, instruct and reasoning variants.",
+     "good_at": "Apache licence; function calling plus image input at 3B.",
+     "weak_at": "Community testing on a Jetson Orin Nano reported many hallucinations despite good tool-call behaviour.",
+     "people_say": "Practitioners mostly use Ministral 3 3B for narrow, well-scoped jobs: one builder reports it works really well for extracting companies, people, events and bills into a local knowledge graph, and another uses it for local financial data extraction from emails. One daily-drives the Reasoning variant for quick coding lookups at fast local speeds and prefers it to similar-size Qwen models, while others call it promising but still needing work. The 3B vision model also runs in the browser via WebGPU after a roughly 3GB download, though the demo results were described as okay rather than earth-shattering.",
+     "links": {
+      "home": "https://docs.mistral.ai/models/ministral-3-3b-25-12"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47407600",
+      "https://news.ycombinator.com/item?id=47296018",
+      "https://news.ycombinator.com/item?id=47109794",
+      "https://news.ycombinator.com/item?id=48174686",
+      "https://news.ycombinator.com/item?id=47089079",
+      "https://news.ycombinator.com/item?id=46123976"
+     ],
+     "voices_checked": "2026-12-03"
+    }
+   ],
+   "watch": [
+    "huggingface.co/google",
+    "huggingface.co/Cactus-Compute",
+    "huggingface.co/LiquidAI",
+    "huggingface.co/Qwen",
+    "huggingface.co/ibm-granite",
+    "Berkeley Function Calling Leaderboard (no scores quoted here)",
+    "r/LocalLLaMA tool-calling and template threads",
+    "llama.cpp issues about tool-call parsers"
+   ],
+   "gap": "There is no sub-1B open model that reliably refuses out-of-scope requests and handles multi-turn tool chains without fine-tuning on your tools; chat-template and parser bugs across llama.cpp, Ollama and vLLM remain the main source of local failures."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "PII detection and redaction",
+   "family": "Agents & safety",
+   "why": "Guard stacks, routers and gateways all need local PII detection, and many small encoders exist (GLiNER2-PII, bert-small-pii, GLiNER Guard, Presidio-style classical rules); it is a distinct task from content moderation.",
+   "examples": [
+    "fastino/gliner2-privacy-filter-PII-multi",
+    "gravitee-io/bert-small-pii-detection",
+    "Microsoft Presidio",
+    "hivetrace/gliner-guard-omni"
+   ]
+  },
+  {
+   "name": "Image and visual safety classifiers",
+   "family": "Agents & safety",
+   "why": "NSFW and image-moderation models (Falconsai ViT, Marqo 384, ShieldGemma 2, Llama Guard 4 vision, Nemotron multimodal safety) are a separate computer-vision niche with many tiny models.",
+   "examples": [
+    "Falconsai/nsfw_image_detection",
+    "Marqo/nsfw-image-detection-384",
+    "google/shieldgemma-2-4b-it"
+   ]
+  },
+  {
+   "name": "Agent action monitors and tool-approval gates",
+   "family": "Agents & safety",
+   "why": "Beyond input filtering, monitors that audit an agent's reasoning or next action (LlamaFirewall AlignmentCheck, decision-model allow/reject checks, deterministic provenance gates) are emerging as their own category.",
+   "examples": [
+    "LlamaFirewall AlignmentCheck",
+    "Granite Guardian function-call hallucination check",
+    "provenance-gate"
+   ]
+  },
+  {
+   "name": "Structured output and constrained decoding",
+   "family": "Agents & safety",
+   "why": "Grammar and schema constrained decoding (Outlines, XGrammar, llama.cpp GBNF) is the enabling layer for small tool callers and pick-one decisions and is a classical-plus-neural method family in its own right.",
+   "examples": [
+    "dottxt-ai/outlines",
+    "mlc-ai/xgrammar",
+    "llama.cpp grammars"
+   ]
+  },
+  {
+   "name": "Small LLM judges and reward models",
+   "family": "Agents & safety",
+   "why": "Granite Guardian BYOC, Glider, gpt-oss-safeguard and Bespoke-MiniCheck double as small evaluators of answers and policies; a judge/reward-model category for sub-16 GB models is missing.",
+   "examples": [
+    "PatronusAI/glider",
+    "ibm-granite/granite-guardian-4.1-8b",
+    "Skywork-Reward style models"
+   ]
+  },
+  {
+   "name": "Toxicity and hate-speech classifiers",
+   "family": "Agents & safety",
+   "why": "Dozens of very small multilingual toxicity encoders (toxic-bert, rubert-tiny, textdetox, Horizon-Labs) are used for data filtering and moderation separate from LLM-style guards.",
+   "examples": [
+    "unitary/toxic-bert",
+    "cointegrated/rubert-tiny-toxicity",
+    "textdetox/xlmr-large-toxicity-classifier-v2"
+   ]
+  },
+  {
+   "name": "Guardrail and gateway orchestration frameworks",
+   "family": "Agents & safety",
+   "why": "NeMo Guardrails, Guardrails AI, LlamaFirewall, vLLM Semantic Router and Plano combine routers, guards and validators; they deserve a framework-level category.",
+   "examples": [
+    "NVIDIA-NeMo/Guardrails",
+    "guardrails-ai/guardrails",
+    "vllm-project/semantic-router"
+   ]
+  },
+  {
+   "name": "Rule-based on-device intent and command parsers",
+   "family": "Agents & safety",
+   "why": "Template and grammar intent systems (Home Assistant intents, Rhasspy-style) are the classical non-neural baseline for tool calling and need listing beside small LLMs.",
+   "examples": [
+    "home-assistant/intents"
+   ]
+  },
+  {
+   "name": "LLM red-teaming and vulnerability scanners",
+   "family": "Agents & safety",
+   "why": "Local tools that probe models and agents for injection and jailbreaks are the test side of the guard stack.",
+   "examples": [
+    "garak",
+    "PyRIT",
+    "promptfoo"
+   ]
+  },
+  {
+   "name": "Guard-model benchmarks and evaluation harnesses",
+   "family": "Agents & safety",
+   "why": "Practitioners need ways to test guards on their own traffic; reviewers found small guards inconsistent across languages and positions.",
+   "examples": [
+    "WildGuardTest",
+    "custom counterfactual tests"
+   ]
+  }
+ ]
+}

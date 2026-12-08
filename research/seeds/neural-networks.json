@@ -1,0 +1,623 @@
+{
+ "family": "Neural networks and graph learning",
+ "categories": [
+  {
+   "name": "Deep learning frameworks (PyTorch, TensorFlow, JAX, Keras, MLX)",
+   "family": "Neural networks and graph learning",
+   "does": "The base libraries for defining, training and running neural networks.",
+   "uses": [
+    "Training a model from scratch",
+    "Fine-tuning a downloaded model",
+    "Running inference in your own code",
+    "Research on new architectures",
+    "Learning how neural networks work"
+   ],
+   "maturity": "mature",
+   "state_of_play": "PyTorch, TensorFlow, JAX and Keras are the long-standing choices; MLX targets Apple hardware, and smaller projects trade features for readability or size.",
+   "gap": "Serving a finished model is usually done with a separate runtime, listed under runtimes and serving.",
+   "watch": [
+    "github.com/pytorch/pytorch",
+    "github.com/jax-ml/jax",
+    "r/MachineLearning"
+   ],
+   "entries": [
+    {
+     "name": "PyTorch",
+     "org": "PyTorch Foundation",
+     "kind": "library",
+     "source": "gh:pytorch/pytorch",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "BSD-3-Clause",
+     "weak_at": "Building from source is heavy, needing a modern C++ compiler, lots of disk space and a long first build; prebuilt binaries are the easier route. Mobile and edge deployment goes through the separate ExecuTorch project, and there is no built-in high-level training loop."
+    },
+    {
+     "name": "TensorFlow",
+     "org": "Google",
+     "kind": "library",
+     "source": "gh:tensorflow/tensorflow",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "JAX",
+     "org": "Google",
+     "kind": "library",
+     "source": "gh:jax-ml/jax",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Keras",
+     "org": "Keras team",
+     "kind": "library",
+     "source": "gh:keras-team/keras",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ]
+    },
+    {
+     "name": "MLX",
+     "org": "Apple",
+     "kind": "library",
+     "source": "gh:ml-explore/mlx",
+     "footprint_gb": 2,
+     "runs_on": [
+      "apple"
+     ]
+    },
+    {
+     "name": "tinygrad",
+     "org": "tinygrad",
+     "kind": "library",
+     "source": "gh:tinygrad/tinygrad",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ]
+    },
+    {
+     "name": "PaddlePaddle",
+     "org": "Baidu",
+     "kind": "library",
+     "source": "gh:PaddlePaddle/Paddle",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "MindSpore",
+     "org": "Huawei",
+     "kind": "library",
+     "source": "gh:mindspore-ai/mindspore",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Flux.jl",
+     "org": "FluxML",
+     "kind": "library",
+     "source": "gh:FluxML/Flux.jl",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT"
+    },
+    {
+     "name": "Burn",
+     "org": "Tracel AI",
+     "kind": "library",
+     "source": "gh:tracel-ai/burn",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT or Apache-2.0"
+    },
+    {
+     "name": "Candle",
+     "org": "Hugging Face",
+     "kind": "library",
+     "source": "gh:huggingface/candle",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "micrograd",
+     "org": "Andrej Karpathy",
+     "kind": "library",
+     "source": "gh:karpathy/micrograd",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "status": "stale"
+    },
+    {
+     "name": "Apache MXNet",
+     "org": "Apache",
+     "kind": "library",
+     "source": "gh:apache/mxnet",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "status": "stale"
+    }
+   ]
+  },
+  {
+   "name": "Neural network training toolkits (Lightning, Flax, Optax, einops)",
+   "family": "Neural networks and graph learning",
+   "does": "Libraries that sit on top of a framework and handle layers, optimisers, training loops and multi-device setup.",
+   "uses": [
+    "Writing less training boilerplate",
+    "Layers and optimisers for JAX",
+    "Training across several devices",
+    "Using neural networks with scikit-learn style code"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Each framework has its own set of helpers. Most are optional: they save repeated code rather than add new abilities.",
+   "gap": "Adds a layer of abstraction that can make debugging harder.",
+   "watch": [
+    "github.com/Lightning-AI/pytorch-lightning",
+    "github.com/google/flax"
+   ],
+   "entries": [
+    {
+     "name": "PyTorch Lightning",
+     "org": "Lightning AI",
+     "kind": "library",
+     "source": "gh:Lightning-AI/pytorch-lightning",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Flax",
+     "org": "Google",
+     "kind": "library",
+     "source": "gh:google/flax",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Equinox",
+     "org": "Patrick Kidger",
+     "kind": "library",
+     "source": "gh:patrick-kidger/equinox",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Optax",
+     "org": "Google DeepMind",
+     "kind": "library",
+     "source": "gh:google-deepmind/optax",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "einops",
+     "org": "Alex Rogozhnikov",
+     "kind": "library",
+     "source": "gh:arogozhnikov/einops",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ]
+    },
+    {
+     "name": "Hugging Face Accelerate",
+     "org": "Hugging Face",
+     "kind": "library",
+     "source": "gh:huggingface/accelerate",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ]
+    },
+    {
+     "name": "skorch",
+     "org": "skorch developers",
+     "kind": "library",
+     "source": "gh:skorch-dev/skorch",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "PyTorch Ignite",
+     "org": "PyTorch",
+     "kind": "library",
+     "source": "gh:pytorch/ignite",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Composer",
+     "org": "MosaicML",
+     "kind": "library",
+     "source": "gh:mosaicml/composer",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Core neural network architectures (MLP, CNN, LSTM, transformer, autoencoder)",
+   "family": "Neural networks and graph learning",
+   "does": "The standard building blocks that most neural models are made from.",
+   "uses": [
+    "Classifying images with convolutions",
+    "Modelling sequences and sensor signals",
+    "Compressing data or spotting anomalies",
+    "Generating new samples",
+    "Understanding what a downloaded model is made of"
+   ],
+   "maturity": "mature",
+   "state_of_play": "These designs are implemented in every major framework. Small versions train on a laptop; what matters is matching the design to the shape of the data.",
+   "gap": "These are methods, not pretrained models.",
+   "watch": [
+    "r/MachineLearning",
+    "r/learnmachinelearning"
+   ],
+   "entries": [
+    {
+     "name": "Multilayer perceptron (MLP)",
+     "org": "classic method",
+     "kind": "classical-method",
+     "source": "wiki:Multilayer perceptron",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Convolutional neural network (CNN)",
+     "org": "classic method",
+     "kind": "classical-method",
+     "source": "wiki:Convolutional neural network",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Recurrent neural network (RNN)",
+     "org": "classic method",
+     "kind": "classical-method",
+     "source": "wiki:Recurrent neural network",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Long short-term memory (LSTM)",
+     "org": "Hochreiter and Schmidhuber",
+     "kind": "classical-method",
+     "source": "wiki:Long short-term memory",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Gated recurrent unit (GRU)",
+     "org": "Cho et al.",
+     "kind": "classical-method",
+     "source": "wiki:Gated recurrent unit",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Transformer",
+     "org": "Google",
+     "kind": "classical-method",
+     "source": "wiki:Transformer (deep learning architecture)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Autoencoder",
+     "org": "classic method",
+     "kind": "classical-method",
+     "source": "wiki:Autoencoder",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Variational autoencoder (VAE)",
+     "org": "Kingma and Welling",
+     "kind": "classical-method",
+     "source": "wiki:Variational autoencoder",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Generative adversarial network (GAN)",
+     "org": "Goodfellow et al.",
+     "kind": "classical-method",
+     "source": "wiki:Generative adversarial network",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Residual network (ResNet)",
+     "org": "Microsoft Research",
+     "kind": "classical-method",
+     "source": "wiki:Residual neural network",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "U-Net",
+     "org": "University of Freiburg",
+     "kind": "classical-method",
+     "source": "wiki:U-Net",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Diffusion model",
+     "org": "various",
+     "kind": "classical-method",
+     "source": "wiki:Diffusion model",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Mixture of experts",
+     "org": "various",
+     "kind": "classical-method",
+     "source": "wiki:Mixture of experts",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Hopfield network",
+     "org": "John Hopfield",
+     "kind": "classical-method",
+     "source": "wiki:Hopfield network",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Alternative architectures: continuous-time, spiking, state-space and liquid networks",
+   "family": "Neural networks and graph learning",
+   "does": "Neural network designs that depart from the usual stack of layers: ones built on differential equations, spikes, state-space recurrences or symmetry.",
+   "uses": [
+    "Irregularly sampled time series",
+    "Very long sequences at lower memory",
+    "Low-power event-based hardware",
+    "Small controllers for robotics"
+   ],
+   "maturity": "early",
+   "state_of_play": "Several have usable libraries, but they are used far less than the standard architectures. See also snnTorch, pykan and the neural PDE surrogates listed elsewhere.",
+   "gap": "Tooling, pretrained weights and community experience are thinner than for mainstream designs.",
+   "watch": [
+    "github.com/state-spaces/mamba",
+    "r/MachineLearning"
+   ],
+   "entries": [
+    {
+     "name": "torchdiffeq (neural ODEs)",
+     "org": "Ricky Chen",
+     "kind": "library",
+     "source": "gh:rtqichen/torchdiffeq",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "weak_at": "The adjoint method needs the function to be an nn.Module, or its parameters passed explicitly, and backpropagating through solver internals is not numerically stable for all solvers. The released package offers mostly explicit solvers, so stiff problems may need the SciPy wrapper or the newer implicit solvers in the repository."
+    },
+    {
+     "name": "Diffrax",
+     "org": "Patrick Kidger",
+     "kind": "library",
+     "source": "gh:patrick-kidger/diffrax",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "ncps (liquid and closed-form networks)",
+     "org": "Mathias Lechner",
+     "kind": "library",
+     "source": "gh:mlech26l/ncps",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Mamba (state-space models)",
+     "org": "state-spaces",
+     "kind": "library",
+     "source": "gh:state-spaces/mamba",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ]
+    },
+    {
+     "name": "xLSTM",
+     "org": "NXAI",
+     "kind": "library",
+     "source": "gh:NX-AI/xlstm",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "SpikingJelly",
+     "org": "SpikingJelly team",
+     "kind": "library",
+     "source": "gh:fangwei123456/spikingjelly",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Norse",
+     "org": "Norse developers",
+     "kind": "library",
+     "source": "gh:norse/norse",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Lava",
+     "org": "Intel",
+     "kind": "library",
+     "source": "gh:lava-nc/lava",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause; LGPL-2.1+ for compiler and runtime"
+    },
+    {
+     "name": "RWKV",
+     "org": "BlinkDL",
+     "kind": "library",
+     "source": "gh:BlinkDL/RWKV-LM",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "weak_at": "There is no simple drop-in RWKV-7 layer, because initialisation, weight decay and learning rate are set per parameter; adapting it to another task means changing the reference training code. The FLA implementation is not yet aligned with the reference and performs worse."
+    },
+    {
+     "name": "Hopfield layers",
+     "org": "JKU Linz",
+     "kind": "library",
+     "source": "gh:ml-jku/hopfield-layers",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    },
+    {
+     "name": "Neural Tangents",
+     "org": "Google",
+     "kind": "library",
+     "source": "gh:google/neural-tangents",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+line-length = 140
+
+[lint]
+ignore = ["E401", "E701", "E702", "E731", "E741"]  # compact style used on purpose

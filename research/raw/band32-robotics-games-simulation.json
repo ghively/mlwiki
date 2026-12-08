@@ -1,0 +1,130 @@
+{
+ "chunk": "band32-robotics-games-simulation",
+ "family": "Robotics, games & simulation",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Embodied reasoning, drone and driving scene VLMs (RoboBrain, RynnBrain, UAV VLMs)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "The 30-32B embodied VLMs fit a 32 GB machine at Q4/Q5 via GGUF; they are Qwen-VL-class backbones post-trained for spatial and physical reasoning.",
+   "entries": [
+    {
+     "name": "Cosmos-Reason2-32B (Q4_K_M GGUF)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 21,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "NVIDIA Open Model License (other)",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Physical-AI reasoning VLM for video and image understanding, embodied planning and data curation.",
+     "good_at": "Physical common sense, spatio-temporal reasoning over video, robot task planning.",
+     "weak_at": "Needs a 24 GB+ card or 32 GB Mac with little headroom; Q4_K_M file is 19.8 GB before context.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Cosmos-Reason2-32B",
+      "repo": "https://huggingface.co/mradermacher/Cosmos-Reason2-32B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RoboBrain2.0-32B (Q4_K_M GGUF)",
+     "org": "BAAI",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 21,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Embodied-brain VLM for pointing, affordance, trajectory and multi-step task planning.",
+     "good_at": "Spatial grounding, affordance and trajectory prediction for manipulation.",
+     "weak_at": "Older Qwen2.5-VL base; Q4_K_M is 19.9 GB, Q5_K_M 23.3 GB.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/BAAI/RoboBrain2.0-32B",
+      "repo": "https://huggingface.co/mradermacher/RoboBrain2.0-32B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RynnBrain-30B-A3B (Q4)",
+     "org": "Alibaba DAMO Academy",
+     "kind": "neural-model",
+     "params": "30B MoE (3B active)",
+     "footprint_gb": 19,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "MoE embodied-perception and reasoning VLM based on Qwen3-VL-30B-A3B.",
+     "good_at": "Fast generation thanks to 3B active params; embodied QA and grounding.",
+     "weak_at": "Full 31B weights must be resident; bf16 is about 62 GB so use a quant (footprint is an estimate from the base Qwen3-VL-30B-A3B quants).",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Alibaba-DAMO-Academy/RynnBrain-30B-A3B"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Isaac-0.5 (Perceptron, 36B, Apache-2.0): bf16 is 71 GB; no verified GGUF so left out until a Q4 exists."
+   ],
+   "gap": "No verified 32 GB-class drone or driving-specific VLM beyond general 30B+ VLMs."
+  },
+  {
+   "name": "World models and interactive video",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Interactive game-world models are mostly 5-14B diffusion transformers; Matrix-Game 3.0 just fits 32 GB with the text encoder offloaded. Cosmos-Predict2-14B (28.5 GB checkpoints) and Hunyuan-GameCraft (30 GB) exceed the band at bf16.",
+   "entries": [
+    {
+     "name": "Matrix-Game-3.0 (base model, bf16, text encoder offloaded)",
+     "org": "Skywork",
+     "kind": "neural-model",
+     "params": "~6B DiT + umT5-XXL",
+     "footprint_gb": 26,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (per Matrix-Game-2.0 card; check 3.0 card)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Real-time interactive world model that generates controllable game video from an image and action inputs.",
+     "good_at": "Keyboard and mouse controlled world generation, long-horizon coherence.",
+     "weak_at": "Footprint estimated from file sizes (12.9 GB DiT + 11.4 GB umT5 + VAEs); NVIDIA GPU is the practical target, Apple support is community MLX ports.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Skywork/Matrix-Game-3.0"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Cosmos3-Nano (15.7B, 35 GB bf16) is just over the band until a verified quant appears.",
+    "Hunyuan-GameCraft-1.0 (30 GB checkpoint) needs quantisation to fit."
+   ],
+   "gap": ""
+  }
+ ],
+ "new_categories": []
+}

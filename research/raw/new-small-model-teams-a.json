@@ -1,0 +1,365 @@
+{
+ "chunk": "new-small-model-teams-a",
+ "researched": "2026-12-05",
+ "categories": [
+  {
+   "name": "Small-model cascades and escalation (answer cheaply, escalate on low confidence)",
+   "family": "Agents & safety",
+   "does": "Run a small model first, check its answer with a confidence signal (token probabilities, stated confidence, self-check, a test or a verifier) and pass the query to a bigger local model only when the check fails. Unlike a router, which picks a model before answering, a cascade looks at the answer first.",
+   "uses": [
+    "Answer easy questions on a 1B-4B model and keep a 7B-14B model for the hard ones",
+    "Cut energy and latency on a laptop or phone by skipping the big model most of the time",
+    "Keep private data on the device and escalate to a larger model on the same machine",
+    "Add a second opinion step before a small model's answer is trusted"
+   ],
+   "maturity": "research",
+   "state_of_play": "Cascades are well described in papers (FrugalGPT, AutoMix, cascade routing, speculative cascades, Inter-Cascade) but I found few ready-to-run open tools. The usable code I opened is AutoMix and the ETH cascade-routing library, and both are research code whose examples use 8B to 70B models, often through hosted APIs. Several 2026 preprints I saw in search results study confidence-driven escalation. I opened two: one uses verbalized confidence and finds that how well the small model's confidence separates right from wrong answers is the bottleneck (some small models give near-constant confidence and cannot be cascaded at any threshold); the other proposes confidence-based selection starting from the smallest model. Neither page lists code. I found no off-the-shelf Ollama or llama.cpp tool that escalates on token-probability thresholds. In practice people write a small wrapper. The Hazy Research Minions protocol pairs a small local model with a cloud model, so it is outside this encyclopedia's local-only rule, but its blog says local models below 3B are not effective for it. Existing routers (RouteLLM, Arch-Router and others) are already in the Model routers category.",
+   "gap": "Almost no open cascade tooling is tested with models of 4B or less as the first stage. Calibration of tiny models' confidence is weak and workload-specific, and there is no packaged local escalation tool. On the question of whether teams of small models beat one bigger model: I found no head-to-head evidence for sub-4B teams in the pages I opened. The only related statement I read is the Minions blog saying models under 3B are not effective for its small-plus-cloud protocol, and the AutoMix and cascade-routing repos only demonstrate 8B-70B pairs. Treat the claim as untested at this size.",
+   "watch": [
+    "https://github.com/automix-llm/automix",
+    "https://github.com/eth-sri/cascade-routing",
+    "https://arxiv.org/abs/2604.19781",
+    "https://arxiv.org/abs/2602.22090"
+   ],
+   "entries": [
+    {
+     "name": "FrugalGPT",
+     "org": "Stanford (Chen, Zaharia, Zou)",
+     "kind": "classical-method",
+     "params": "model-agnostic",
+     "footprint_gb": null,
+     "runs_on": [],
+     "licence": "unknown",
+     "released": "2023-05",
+     "status": "maintained",
+     "does": "The original paper on LLM cascades: query a cheap model first, score the answer, and only pass the query to a pricier model when the score is low. It also covers prompt adaptation and LLM approximation as other cost cuts.",
+     "good_at": "A clear description of the cascade idea and the learned choice of which models to chain.",
+     "weak_at": "The arXiv page links no code, so there is no official implementation to run. It was written around paid commercial APIs, not local small models.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": null,
+      "hf": null,
+      "paper": "https://arxiv.org/abs/2305.05176",
+      "home": null
+     },
+     "community_links": []
+    },
+    {
+     "name": "AutoMix",
+     "org": "CMU, Google and collaborators (automix-llm)",
+     "kind": "library",
+     "params": "model-agnostic; repo data uses Llama-2 13B and 70B",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-10",
+     "status": "maintained",
+     "does": "Small model answers, the same small model checks its own answer (self-verification), and a small meta-verifier decides whether to send the query to a larger model. Repo has notebooks for each step and is on PyPI as automix-llm.",
+     "good_at": "A concrete, readable pipeline for escalate-on-doubt with a verifier that needs no extra trained judge model.",
+     "weak_at": "Repo examples use 13B and 70B models on long-context QA sets, not sub-4B models. Input data is hosted on Google Drive. Last commit date not shown on the page.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": "https://github.com/automix-llm/automix",
+      "hf": null,
+      "paper": "https://arxiv.org/pdf/2310.12963",
+      "home": null
+     },
+     "community_links": []
+    },
+    {
+     "name": "Cascade routing (eth-sri/cascade-routing)",
+     "org": "ETH Zurich SRI Lab (Dekoninck, Baader, Vechev)",
+     "kind": "library",
+     "params": "model-agnostic; examples use Llama-3.1 8B and 70B",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "Python library that combines routing (pick one model up front) and cascading (try models in order) in one framework. You supply quality and cost estimators, fit a CascadeRouter on logged answers of your candidate models, then call predict on new queries.",
+     "good_at": "Lets you test cascade, route or both on your own logged model answers. Accepted at ICML 2025.",
+     "weak_at": "The README examples query models through the Together API and the full experiments need many CPU cores and days; no sub-4B model is shown. No releases published.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": "https://github.com/eth-sri/cascade-routing",
+      "hf": null,
+      "paper": "https://arxiv.org/abs/2410.10347",
+      "home": "https://proceedings.mlr.press/v267/dekoninck25a.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Faster cascades via speculative decoding",
+     "org": "Google Research",
+     "kind": "classical-method",
+     "params": "T5 and Gemma family in the paper",
+     "footprint_gb": null,
+     "runs_on": [],
+     "licence": "unknown",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "Method where the small model drafts tokens and the large model checks them in parallel, with a cascade deferral rule (such as confidence thresholds) built into the speculative step. Aims to get cascade savings and speculative-decoding speed together.",
+     "good_at": "A principled way to merge the two tricks; ICLR 2025 oral.",
+     "weak_at": "No official code was found. Only the paper and proceedings pages are available.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": null,
+      "hf": null,
+      "paper": "https://arxiv.org/html/2405.19261v2",
+      "home": "https://research.google/pubs/faster-cascades-via-speculative-decoding/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Inter-Cascade (interactive LLM cascade)",
+     "org": "Yu Wu, Shuo Wu, Ye Tao, Yansong Li, Anand D. Sarwate",
+     "kind": "classical-method",
+     "params": "model-agnostic",
+     "footprint_gb": null,
+     "runs_on": [],
+     "licence": "unknown",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Cascade where the strong model, after solving a hard query, writes a reusable strategy that is stored and injected into the weak model's context on later similar queries, so the weak model needs fewer escalations over time without fine-tuning.",
+     "good_at": "Treats escalation as teaching, not just deferral; no weight updates needed.",
+     "weak_at": "The authors say the code is open source, but the repository URL was not found, so I list no repo.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": null,
+      "hf": null,
+      "paper": "https://arxiv.org/html/2509.22984v2",
+      "home": null
+     },
+     "community_links": []
+    }
+   ]
+  },
+  {
+   "name": "LoRA adapter multiplexing (one small base model, many specialist adapters)",
+   "family": "Agents & safety",
+   "does": "Keep one small base model in memory and attach or switch small LoRA adapter files, one per task, so a single model acts as many specialists. Memory cost is the base plus a small adapter per task instead of a full model per task.",
+   "uses": [
+    "One 1B-4B base with separate adapters for extraction, summarising, classification and style",
+    "Per-user or per-customer adapters on a single local server",
+    "Swap a task adapter on a laptop or phone without reloading the base model",
+    "Mix adapters automatically (gated mixing) instead of picking one"
+   ],
+   "maturity": "growing",
+   "state_of_play": "Multi-adapter serving is built into the mainstream servers: vLLM, SGLang and llama.cpp, plus Hugging Face PEFT for Python. The research systems that pioneered it (S-LoRA, Punica, LoRAX) are all archived read-only, so the capability has moved into general engines. On Apple platforms, the Foundation Models adapter toolkit is already in the catalog. Adapter composition research exists (LoraHub, MIT licence, composes up to many Flan-T5 task adapters without gradients; X-LoRA gating). A 2026 study of nearly 1000 user-contributed Llama 3.1 8B LoRAs on Hugging Face found adaptive merging gives limited gain over simply training a new LoRA on the same 100 examples, and that gains mostly looked like regularisation. Open collections of many small-base task adapters are scarce; the largest I opened was a community repo for a 135M SmolLM2 whose own page calls most older adapters experimental.",
+   "gap": "Most serving papers and docs target 7B+ bases on datacentre GPUs, and archived repos need old CUDA stacks. I found no tested guide for hosting many adapters on a 1B-4B base on a phone or CPU-only box, and llama.cpp does not batch requests with different adapters. I found no open, well-documented library of task adapters on sub-4B bases that you could mix and match. On whether a team of adapters on a small base beats one bigger model: I found no direct evidence; the only relevant study I opened (recycled LoRAs on an 8B base) is about merging and did not compare against a bigger model.",
+   "watch": [
+    "https://docs.vllm.ai/en/latest/features/lora.html",
+    "https://docs.sglang.io/advanced_features/lora.html",
+    "https://github.com/huggingface/peft",
+    "https://github.com/sail-sg/lorahub"
+   ],
+   "entries": [
+    {
+     "name": "LoRAX (LoRA eXchange)",
+     "org": "Predibase",
+     "kind": "library",
+     "params": "base model dependent",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Inference server that keeps one base model on the GPU and loads LoRA adapters per request from Hugging Face, Predibase or a local folder, batching requests for different adapters together. OpenAI-compatible API, Docker images and Helm charts.",
+     "good_at": "Serving many adapters on one base model with adapters swapped between GPU and CPU memory.",
+     "weak_at": "Needs an Nvidia Ampere-or-newer GPU on Linux. The repository was archived by its owner on 2026-10-12 and is read-only. Release date not shown on the page.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": "https://github.com/predibase/lorax",
+      "hf": null,
+      "paper": null,
+      "home": null
+     },
+     "community_links": []
+    },
+    {
+     "name": "S-LoRA",
+     "org": "UC Berkeley and Stanford researchers",
+     "kind": "library",
+     "params": "base model dependent",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-11",
+     "status": "stale",
+     "does": "Research serving system that stores all adapters in main memory, pages the active ones into GPU memory with a shared pool for adapters and KV cache, and batches adapters of different ranks with custom kernels. Includes tensor parallelism and a fair scheduler.",
+     "good_at": "The reference design for thousands of adapters on one base model.",
+     "weak_at": "Repository archived on 2024-12-02. Needs a CUDA 11.8 GPU with bfloat16 (T4 not supported) and old PyTorch (1.13 to 2.0.1).",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": "https://github.com/S-LoRA/S-LoRA",
+      "hf": null,
+      "paper": "https://arxiv.org/abs/2311.03285",
+      "home": null
+     },
+     "community_links": []
+    },
+    {
+     "name": "Punica",
+     "org": "punica-ai",
+     "kind": "library",
+     "params": "base model dependent",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-10",
+     "status": "stale",
+     "does": "Multi-tenant LoRA serving built on a CUDA kernel (SGMV) that batches the LoRA part of requests for different adapters while sharing the base model.",
+     "good_at": "Early, influential kernel design for batched multi-adapter inference.",
+     "weak_at": "Repository archived on 2026-08-30 and read-only. Needs CUDA 11.8 or 12.1 and Python 3.10 or 3.11.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": "https://github.com/punica-ai/punica",
+      "hf": null,
+      "paper": "https://arxiv.org/abs/2310.18547",
+      "home": null
+     },
+     "community_links": []
+    },
+    {
+     "name": "vLLM multi-LoRA serving",
+     "org": "vLLM project",
+     "kind": "library",
+     "params": "base model dependent",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "active",
+     "does": "vLLM serves a base model plus several LoRA adapters: enable with --enable-lora, register with --lora-modules, and pick an adapter by putting its name in the model field of a request. Optional runtime load and unload endpoints, and resolver plugins that load adapters on demand from a folder or Hugging Face.",
+     "good_at": "Adapter and base requests run side by side in one server with the usual OpenAI-compatible API.",
+     "weak_at": "Runtime loading needs VLLM_ALLOW_RUNTIME_LORA_UPDATING and the docs warn it is only for fully trusted environments. The base model must support LoRA in vLLM. Hugging Face resolver is marked not for production. Hardware support beyond what the docs page states was not checked.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": null,
+      "hf": null,
+      "paper": null,
+      "home": "https://docs.vllm.ai/en/latest/features/lora.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SGLang multi-LoRA serving",
+     "org": "SGLang project",
+     "kind": "library",
+     "params": "base model dependent",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "active",
+     "does": "SGLang serves many adapters with a GPU pool of adapter slots (default 8 per batch), a CPU-memory pool, LRU or FIFO eviction, pinning, and runtime /load_lora_adapter and /unload_lora_adapter admin endpoints. Adapter chosen with base-model:adapter-name in the model field.",
+     "good_at": "Fine control over how many adapters sit on the GPU versus CPU, plus pinned adapters.",
+     "weak_at": "Dynamic loading needs an admin key or returns 403. Dynamically loaded adapters must fit the startup rank and target modules. Embedding-layer LoRA and unified paging are listed as under development.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": null,
+      "hf": null,
+      "paper": null,
+      "home": "https://docs.sglang.io/advanced_features/lora.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "llama.cpp LoRA adapters (llama-server hot-swap)",
+     "org": "ggml-org",
+     "kind": "library",
+     "params": "base model dependent",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "unknown",
+     "released": "2024-07",
+     "status": "active",
+     "does": "llama.cpp can load several GGUF LoRA adapters (--lora, --lora-scaled), keep them unmerged, and change their scale at runtime; the library API adds and removes adapters on a context without touching model weights. The server completion endpoint takes a per-request lora list of id and scale.",
+     "good_at": "The practical way to run one small quantized base with swappable adapters on CPU or consumer GPUs.",
+     "weak_at": "Requests with different LoRA settings are not batched together, so throughput drops. Needs adapters converted to GGUF. I did not read the /lora-adapters endpoint details.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.cpp/tree/master/tools/server",
+      "hf": null,
+      "paper": null,
+      "home": "https://github.com/ggml-org/llama.cpp/pull/8332"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hugging Face PEFT adapter switching and hotswap",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "base model dependent",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "active",
+     "does": "In PEFT you load several LoRA adapters on one base model with load_adapter, switch with set_adapter, remove with delete_adapter, and run a mixed batch where each sample uses a different adapter through adapter_names. hotswap_adapter replaces a loaded adapter's weights in place and avoids recompiling under torch.compile.",
+     "good_at": "The simplest Python route to many adapters on one small model, also for diffusers.",
+     "weak_at": "Mixed batches are inference only, shrink effective batch size per adapter, do not work with DoRA or merged adapters; docs suggest LoRAX, Punica or S-LoRA for many adapters. Hotswap needs the same PEFT method and same or fewer target layers.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": null,
+      "hf": null,
+      "paper": null,
+      "home": "https://huggingface.co/docs/peft/main/en/developer_guides/lora"
+     },
+     "community_links": [
+      "https://github.com/huggingface/peft/blob/main/docs/source/package_reference/hotswap.md"
+     ]
+    },
+    {
+     "name": "X-LoRA and mistral.rs per-request adapters",
+     "org": "Eric Buehler (xlora, mistral.rs)",
+     "kind": "library",
+     "params": "base model dependent; xlora examples use a 7B model",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (xlora), MIT (mistral.rs)",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "X-LoRA mixes several frozen LoRA adapters with a learned gate that scales each adapter per token, dense by default with a sparse top-k option. mistral.rs, a Rust inference engine, lists per-request LoRA selection and X-LoRA mixing as features.",
+     "good_at": "A way to combine specialist adapters automatically instead of choosing one by hand.",
+     "weak_at": "xlora examples use Mistral-7B, not sub-4B bases, and pip release was pending. For mistral.rs it is not confirmed how many adapters or whether adapters swap at runtime.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": "https://github.com/EricLBuehler/xlora",
+      "hf": null,
+      "paper": "https://arxiv.org/abs/2402.07148",
+      "home": "https://github.com/EricLBuehler/mistral.rs"
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ]
+}

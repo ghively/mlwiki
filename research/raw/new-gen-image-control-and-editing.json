@@ -1,0 +1,2681 @@
+{
+ "chunk": "new-gen-image-control-and-editing",
+ "family": "Generation: image, 3D & animation",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)",
+   "does": "Small add-on networks that steer a frozen text-to-image model with an extra input such as edges, depth, pose, a reference image or a face, without retraining the base model.",
+   "uses": [
+    "Keep a pose or composition from a sketch or photo",
+    "Copy the style or look of a reference image",
+    "Lay out a scene from a depth map or line art",
+    "Upscale or add detail with a tile controlnet",
+    "Keep a face recognisable across generations"
+   ],
+   "maturity": "mature",
+   "state_of_play": "ControlNet (SD1.5 and SDXL) and IP-Adapter are the long-standing defaults and are supported by every UI (ComfyUI, Forge, Krita, diffusers). The SDXL community moved to xinsir's Apache-2.0 controlnets and the single 'union' model that handles many control types in one file. Each new base model family (FLUX.1, Qwen-Image, Z-Image) now gets its own union controlnet, mostly from third parties (InstantX, Shakker-Labs, Alibaba PAI) rather than the base-model lab. Newer instruction-editing models (Kontext, Qwen-Image-Edit, FLUX.2 klein) take over some jobs that used to need a controlnet, but controlnets still win when you need exact pose or depth. Open problems: control quality differs a lot between releases, licences are inherited from the base model (FLUX.1 dev ones are non-commercial), and face adapters depend on InsightFace models that are research-only.",
+   "entries": [
+    {
+     "name": "ControlNet 1.0 / 1.1 (SD1.5)",
+     "org": "Lvmin Zhang (lllyasviel)",
+     "kind": "neural-model",
+     "params": "~0.36B per control model",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "CreativeML OpenRAIL-M weights; Apache-2.0 reference code",
+     "released": "2023-02",
+     "status": "stale",
+     "does": "The original conditional-control network: a trainable copy of the UNet encoder that takes canny, depth, openpose, scribble, segmentation, lineart, softedge, tile and inpaint inputs. Each condition is a separate model file.",
+     "good_at": "Precise structure control on SD1.5 checkpoints; huge ecosystem of preprocessors, UI integrations and community-trained variants.",
+     "weak_at": "One file per condition; SD1.5 only; the reference repo is no longer updated; results depend on the preprocessor you pick.",
+     "people_say": "Still the baseline everyone compares against. The oldest issues were about getting it to run in 8 GB of VRAM, and later ones about 'half-render' output after updates, which shows how much of the experience depends on the host UI version.",
+     "links": {
+      "repo": "https://github.com/lllyasviel/ControlNet",
+      "hf": "https://huggingface.co/lllyasviel/ControlNet-v1-1"
+     },
+     "community_links": [
+      "https://github.com/lllyasviel/ControlNet/issues/3",
+      "https://github.com/lllyasviel/ControlNet/issues/255"
+     ]
+    },
+    {
+     "name": "ControlNet Union SDXL 1.0 (ProMax)",
+     "org": "xinsir",
+     "kind": "neural-model",
+     "params": "1.26B",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "A single SDXL controlnet that handles openpose, depth, canny, lineart, anime lineart, mlsd, scribble, softedge, segmentation, normal and tile (ProMax adds inpaint/outpaint) from one file.",
+     "good_at": "Replacing a folder of separate SDXL controlnets with one model; very widely downloaded and liked.",
+     "weak_at": "Adds more than a gigabyte of weights on top of an already heavy SDXL pipeline; users report inconsistent results when channel order or the control-type input is set wrong.",
+     "people_say": "Threads on the model page include a user who pruned it into a ControlLoRA to save VRAM, questions about RGB/BGR channel order, the ProMax variant erroring, and requests for a lighter version.",
+     "links": {
+      "hf": "https://huggingface.co/xinsir/controlnet-union-sdxl-1.0"
+     },
+     "community_links": [
+      "https://huggingface.co/xinsir/controlnet-union-sdxl-1.0/discussions",
+      "https://huggingface.co/xinsir/controlnet-union-sdxl-1.0/discussions/53",
+      "https://huggingface.co/xinsir/controlnet-union-sdxl-1.0/discussions/50"
+     ]
+    },
+    {
+     "name": "xinsir SDXL controlnets (openpose, canny, depth, tile)",
+     "org": "xinsir",
+     "kind": "neural-model",
+     "params": "~1.26B each",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "Single-purpose SDXL controlnets; the openpose one is the most downloaded controlnet on the Hub.",
+     "good_at": "Strong, predictable pose, edge, depth and tile control on SDXL; permissive licence.",
+     "weak_at": "SDXL only; one model per condition.",
+     "people_say": "Download counts show these replaced the older thibaud and diffusers SDXL controlnets in most workflows.",
+     "links": {
+      "hf": "https://huggingface.co/xinsir/controlnet-openpose-sdxl-1.0"
+     },
+     "community_links": []
+    },
+    {
+     "name": "T2I-Adapter",
+     "org": "TencentARC",
+     "kind": "neural-model",
+     "params": "~79M (SDXL canny adapter)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (SDXL adapters)",
+     "released": "2023-02",
+     "status": "stale",
+     "does": "A very small side network that injects a condition (canny, depth, sketch, lineart, openpose, colour) into the base UNet once, so it adds little compute per step.",
+     "good_at": "Tiny files and almost no speed cost; handy on low-VRAM machines and with few-step samplers.",
+     "weak_at": "Weaker, less precise control than ControlNet; few new releases since 2023.",
+     "people_say": "Mostly treated as the lightweight alternative; the HF listing shows only a few thousand downloads against hundreds of thousands for the SDXL ControlNets.",
+     "links": {
+      "repo": "https://github.com/TencentARC/T2I-Adapter",
+      "hf": "https://huggingface.co/TencentARC/t2i-adapter-canny-sdxl-1.0"
+     },
+     "community_links": []
+    },
+    {
+     "name": "IP-Adapter",
+     "org": "Tencent AI Lab",
+     "kind": "neural-model",
+     "params": "~22M for the base adapter",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-08",
+     "status": "stale",
+     "does": "Feeds a CLIP image embedding into the diffusion model through decoupled cross-attention, so a reference image acts like an image prompt for style, content or face (several variants: plus, light, full-face).",
+     "good_at": "Style or subject transfer with no training; combines with ControlNet and text.",
+     "weak_at": "Colour and detail drift, weak identity on its own, and variants confuse newcomers.",
+     "people_say": "Issues show users fighting colour shifts (a red hoodie turning grey in an inpainting run) and asking what each variant is for; the maintainer opened an 'open discussion' thread to collect feedback.",
+     "links": {
+      "repo": "https://github.com/tencent-ailab/IP-Adapter",
+      "hf": "https://huggingface.co/h94/IP-Adapter"
+     },
+     "community_links": [
+      "https://github.com/tencent-ailab/IP-Adapter/issues/187",
+      "https://github.com/tencent-ailab/IP-Adapter/issues/175",
+      "https://github.com/tencent-ailab/IP-Adapter/issues/140"
+     ]
+    },
+    {
+     "name": "IP-Adapter-FaceID (and Plus / PlusV2)",
+     "org": "h94 (Hu Ye) / Tencent AI Lab",
+     "kind": "neural-model",
+     "params": "small adapter plus InsightFace encoder",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "not stated on the card; relies on InsightFace models that are non-commercial research only",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "An IP-Adapter variant conditioned on a face-recognition embedding (from InsightFace) rather than a CLIP image embedding, for identity-preserving generation on SD1.5 and SDXL.",
+     "good_at": "Keeping a person recognisable across scenes without per-person training.",
+     "weak_at": "Faces only (bodies cropped out), grainy or odd eyes in some outputs, install errors with onnxruntime and InsightFace versions, and a licence problem for commercial use.",
+     "people_say": "Model-page threads include commercial-use and authorisation requests for the InsightFace models, grainy results, a user saying the older SDXL LoRA beat the newer one, and many ComfyUI/Forge loading errors.",
+     "links": {
+      "hf": "https://huggingface.co/h94/IP-Adapter-FaceID"
+     },
+     "community_links": [
+      "https://huggingface.co/h94/IP-Adapter-FaceID/discussions",
+      "https://huggingface.co/h94/IP-Adapter-FaceID/discussions/77",
+      "https://huggingface.co/h94/IP-Adapter-FaceID/discussions/53"
+     ]
+    },
+    {
+     "name": "FLUX.1 IP-Adapters (InstantX, XLabs)",
+     "org": "InstantX / XLabs-AI",
+     "kind": "neural-model",
+     "params": "unknown (adapter)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "FLUX.1-dev non-commercial licence (InstantX)",
+     "released": "2024-08",
+     "status": "stale",
+     "does": "Image-prompt adapters for FLUX.1 dev so a reference image influences the result; InstantX also made one for SD3.5 Large.",
+     "good_at": "Reference-style guidance on FLUX without a full editing model.",
+     "weak_at": "Needs a quantized FLUX.1 dev to fit in 16 GB; weaker than newer reference-image models like Kontext or FLUX.2 klein; non-commercial.",
+     "people_say": "Download counts are modest (tens of thousands) compared with the SDXL adapters; most people now reach for Kontext-style editors instead.",
+     "links": {
+      "hf": "https://huggingface.co/InstantX/FLUX.1-dev-IP-Adapter"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FLUX.1 ControlNet Union Pro 2.0 (and InstantX Union)",
+     "org": "Shakker-Labs / InstantX",
+     "kind": "neural-model",
+     "params": "2.14B (Pro 2.0), 3.3B (InstantX Union)",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "FLUX.1-dev non-commercial licence",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "One controlnet for FLUX.1 dev covering canny, soft edge, depth, pose and grayscale; Pro 2.0 dropped the mode input of the earlier union model.",
+     "good_at": "Structure control on FLUX.1 dev with a single file.",
+     "weak_at": "Big add-on for a 12B base; only fits 16 GB with a GGUF/fp8 FLUX and offload; non-commercial.",
+     "people_say": "The most downloaded FLUX.1 union controlnet on the Hub; the HF listing shows tens of thousands of downloads.",
+     "links": {
+      "hf": "https://huggingface.co/Shakker-Labs/FLUX.1-dev-ControlNet-Union-Pro-2.0"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FLUX.1 Canny / Depth dev LoRA",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "LoRA rank on FLUX.1 dev",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "FLUX.1-dev non-commercial licence, gated",
+     "released": "2024-11",
+     "status": "superseded",
+     "does": "Official LoRA versions of the FLUX.1 Tools canny and depth control, applied to FLUX.1 dev instead of a separate controlnet.",
+     "good_at": "Light-weight structure control from the base-model maker.",
+     "weak_at": "Gated, non-commercial, and overtaken by Kontext and community controlnets.",
+     "people_say": "Low download counts on the Hub suggest most people use the Union controlnets or Kontext.",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/FLUX.1-Depth-dev-lora"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Z-Image-Turbo Fun Controlnet Union 2.1",
+     "org": "Alibaba PAI",
+     "kind": "neural-model",
+     "params": "unknown (adapter for a 6.15B base)",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A union controlnet (canny, depth, pose and others) for Z-Image-Turbo, the 6B few-step model; Alibaba PAI also ships a Qwen-Image-2512 Fun Controlnet Union (20B base, borderline for 16 GB).",
+     "good_at": "Control on a fast, permissively licensed base that fits consumer GPUs.",
+     "weak_at": "Young ecosystem; the model card and workflows are mostly in ComfyUI-style examples; version churn (v1 to 2.1).",
+     "people_say": "Over a hundred thousand downloads for 2.1 in about a year, so it is the de facto control option for Z-Image.",
+     "links": {
+      "hf": "https://huggingface.co/alibaba-pai/Z-Image-Turbo-Fun-Controlnet-Union-2.1",
+      "repo": "https://github.com/aigc-apps/VideoX-Fun"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ControlNet++",
+     "org": "Liming Jiang et al. (liming-ai)",
+     "kind": "neural-model",
+     "params": "~0.36B per control (SD1.5)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "ControlNets fine-tuned with a pixel-level consistency reward so generated images match the control input more closely.",
+     "good_at": "Tighter adherence to edges, depth and segmentation than the original on SD1.5.",
+     "weak_at": "Research code; not widely packaged in UIs; no new releases since early 2025.",
+     "people_say": "Mentioned in research roundups but rarely in practical user threads.",
+     "links": {
+      "repo": "https://github.com/liming-ai/ControlNet_Plus_Plus"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ControlNeXt",
+     "org": "CUHK / JIA-Lab",
+     "kind": "neural-model",
+     "params": "lightweight control branch",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "A much lighter control branch for SD1.5, SDXL and video models that trains faster and uses far fewer extra parameters than ControlNet.",
+     "good_at": "Lower VRAM and training cost for control.",
+     "weak_at": "Little UI support; development slowed after 2024.",
+     "people_say": "Seen mainly in research and video-animation pipelines, not in everyday image UIs.",
+     "links": {
+      "repo": "https://github.com/dvlab-research/ControlNeXt"
+     },
+     "community_links": []
+    },
+    {
+     "name": "controlnet_aux preprocessors (comfyui_controlnet_aux, huggingface/controlnet_aux)",
+     "org": "community / Hugging Face",
+     "kind": "library",
+     "params": "n/a (bundles many small models plus classical filters)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-03",
+     "status": "active",
+     "does": "Collections of preprocessors that turn a photo into a control image: classical filters (canny edges, lineart, MLSD lines, HED/softedge) and small neural models (depth, normals, pose, segmentation).",
+     "good_at": "Gives every controlnet its input; the ComfyUI node pack is updated frequently.",
+     "weak_at": "Preprocessor choice and resolution change results; some bundled models carry their own, stricter licences.",
+     "people_say": "Users mostly report errors after install, such as missing modules, a BertConfig import failure in the MeshGraphormer depth preprocessor, and onnxruntime warnings. One request asks for Metric3D to be added as a depth and normal preprocessor.",
+     "links": {
+      "repo": "https://github.com/Fannovel16/comfyui_controlnet_aux",
+      "home": "https://github.com/huggingface/controlnet_aux"
+     },
+     "community_links": [
+      "https://github.com/Fannovel16/comfyui_controlnet_aux/issues/502",
+      "https://github.com/Fannovel16/comfyui_controlnet_aux/issues/3",
+      "https://github.com/Fannovel16/comfyui_controlnet_aux/issues/75",
+      "https://github.com/Fannovel16/comfyui_controlnet_aux/issues/343"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Depth Anything V2",
+     "org": "HKU / TikTok",
+     "kind": "neural-model",
+     "params": "25M (Small) up to 1.3B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0 for the Small model; larger models carry a non-commercial licence (check the repo)",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Monocular depth estimation widely used to make the depth map for depth controlnets.",
+     "good_at": "Sharp, stable relative depth maps; the Small model is light enough for CPU.",
+     "weak_at": "Relative rather than metric depth unless you use the metric variants; large-model licence is non-commercial.",
+     "people_say": "Users use it to make depth maps but ask how to get metric distances from the output, and several have struggled to fine-tune it on their own sparse-label data. One user hit distortion when converting the depth output to a point cloud, and another found saves are always 8-bit.",
+     "links": {
+      "repo": "https://github.com/DepthAnything/Depth-Anything-V2"
+     },
+     "community_links": [
+      "https://github.com/DepthAnything/Depth-Anything-V2/issues/93",
+      "https://github.com/DepthAnything/Depth-Anything-V2/issues/99",
+      "https://github.com/DepthAnything/Depth-Anything-V2/issues/128",
+      "https://github.com/DepthAnything/Depth-Anything-V2/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DWPose",
+     "org": "IDEA Research",
+     "kind": "neural-model",
+     "params": "small (distilled whole-body pose)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-07",
+     "status": "stale",
+     "does": "Whole-body pose estimation (body, hands, face keypoints) distilled for speed; the default pose preprocessor feeding openpose controlnets.",
+     "good_at": "Reliable hands and face keypoints compared with the original OpenPose preprocessor.",
+     "weak_at": "Repo untouched since 2023; weak on unusual poses and crowded scenes.",
+     "people_say": "Became the default pose preprocessor in ComfyUI node packs.",
+     "links": {
+      "repo": "https://github.com/IDEA-Research/DWPose"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/xinsir",
+    "huggingface.co/InstantX",
+    "huggingface.co/Shakker-Labs",
+    "huggingface.co/alibaba-pai",
+    "github.com/Fannovel16/comfyui_controlnet_aux",
+    "r/StableDiffusion",
+    "r/comfyui"
+   ],
+   "gap": "No official controlnet from the base-model labs for the newest families (Qwen-Image-2.1, FLUX.2 klein); control now comes mostly from third parties or instruction-edit models."
+  },
+  {
+   "name": "Layout-controlled and structured-prompt image generation (JSON captions, boxes, palettes: Bria FIBO, MOSS-Image)",
+   "does": "Image generators that take a structured description (JSON with objects, positions, camera, lighting, colour palette or text boxes) instead of, or beside, free text so each attribute can be edited independently.",
+   "uses": [
+    "Reproducible product and brand imagery",
+    "Edit one attribute (camera angle, colour) without changing the scene",
+    "Place text and objects in exact positions for posters and infographics",
+    "Drive generation from a design tool or script"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "2025-26 produced the first open models trained directly on structured captions. Bria FIBO (8B, trained only on long JSON captions) needs a vision-language bridge to expand short prompts into JSON; Fibo 2.0 merged generation and editing. MOSS-Image from OpenMOSS (5B, Apache-2.0) accepts natural language, tag lists or JSON layouts that place text and objects. Older box-based methods (GLIGEN, InstanceDiffusion, MIGC) and region prompting extensions work on SD1.x/SDXL and remain useful on small GPUs. Open problems: licences (Bria weights are non-commercial and gated), the JSON bridge often assumes a cloud LLM, and tooling beyond ComfyUI is thin.",
+   "entries": [
+    {
+     "name": "Bria FIBO",
+     "org": "Bria AI",
+     "kind": "neural-model",
+     "params": "8.3B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Bria non-commercial licence, gated on Hugging Face; commercial use via Bria",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "A text-to-image model trained only on long structured JSON captions (1,000+ words covering lighting, camera, composition, depth of field), with a Generate, Refine and Inspire workflow driven by a vision-language bridge.",
+     "good_at": "Changing one attribute (angle, light, colour) while keeping the rest of the scene; repeatable outputs; trained on licensed data.",
+     "weak_at": "Does not work with free-form prompts without the bridge; non-commercial weights; the default bridge in the README is Gemini (cloud), local use needs FIBO-VLM.",
+     "people_say": "The repo's early issues ask for an editing version and a technical report, which Bria answered with Fibo-Edit and later Fibo 2.0.",
+     "links": {
+      "repo": "https://github.com/Bria-AI/FIBO",
+      "hf": "https://huggingface.co/briaai/FIBO",
+      "paper": "https://arxiv.org/pdf/2511.06876"
+     },
+     "community_links": [
+      "https://github.com/Bria-AI/FIBO/issues/6",
+      "https://github.com/Bria-AI/FIBO/issues/4"
+     ]
+    },
+    {
+     "name": "Fibo 2.0 dev / Fibo-2.0-edit-turbo",
+     "org": "Bria AI",
+     "kind": "neural-model",
+     "params": "8.1B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Bria licence (non-commercial, gated); a ComfyUI repack is tagged CC-BY-NC-4.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "One model for text-to-image and image editing (masked and multi-reference) that uses the same structured JSON prompts; an edit-turbo variant is distilled for few steps.",
+     "good_at": "Structured editing and generation in one checkpoint; community GGUF Q4_K_M files are about 5.5 GB.",
+     "weak_at": "Gated, non-commercial; JSON prompt authoring has a learning curve.",
+     "people_say": "The Comfy-Org repack passed 270k downloads and many community GGUF and MLX quants appeared within weeks, so people clearly run it locally; a face-swap LoRA thread even asks to try it on Fibo-2.0-dev.",
+     "links": {
+      "hf": "https://huggingface.co/briaai/Fibo-2.0-dev",
+      "repo": "https://github.com/Bria-AI/FIBO"
+     },
+     "community_links": [
+      "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap/discussions"
+     ]
+    },
+    {
+     "name": "FIBO-VLM (structured-prompt bridge)",
+     "org": "Bria AI",
+     "kind": "neural-model",
+     "params": "4.4B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not stated on the card; see Bria licence",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "The local vision-language model that turns a short prompt or an image into the long JSON FIBO expects, replacing the Gemini API option.",
+     "good_at": "Makes the FIBO pipeline fully local.",
+     "weak_at": "Adds a second multi-GB model to load; only useful with FIBO-family generators.",
+     "people_say": "Bria says pairing it with the lite model makes the whole pipeline local; there is little independent discussion yet.",
+     "links": {
+      "hf": "https://huggingface.co/briaai/FIBO-vlm"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MOSS-Image (Base and SFT)",
+     "org": "OpenMOSS Team",
+     "kind": "neural-model",
+     "params": "5.1B DiT plus an LLM text encoder",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A 5B base DiT that accepts natural-language prompts, tag sequences and JSON layouts for placing text and objects; Base and SFT checkpoints, with SFT giving cleaner text grouping.",
+     "good_at": "Readable text and layout control through JSON; permissive licence; Q4_K_M GGUF of the DiT is about 3.2 GB.",
+     "weak_at": "The text encoder is large (about 17 GB in bf16 per the repo files) so you need a quantized encoder or offload; SFT shows vertical stripe artefacts; no official edit model yet.",
+     "people_say": "Very popular (millions of downloads of the ComfyUI repack). Threads ask for an edit model, report stripe artefacts in SFT with workarounds from the community, and ask for a Mac Mini 16 GB build.",
+     "links": {
+      "hf": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT",
+      "repo": "https://github.com/OpenMOSS/MOSS-Image"
+     },
+     "community_links": [
+      "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT/discussions/2",
+      "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT/discussions/1",
+      "https://github.com/OpenMOSS/MOSS-Image/issues/16",
+      "https://github.com/OpenMOSS/MOSS-Image/issues/9"
+     ]
+    },
+    {
+     "name": "GLIGEN",
+     "org": "Microsoft / Wisconsin / Columbia",
+     "kind": "neural-model",
+     "params": "adapter layers on SD1.4/1.5",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-01",
+     "status": "stale",
+     "does": "Adds gated attention layers so you can ground phrases to bounding boxes (and keypoints or depth) while keeping the base SD weights frozen.",
+     "good_at": "Placing named objects in boxes on small SD1.x models.",
+     "weak_at": "Old base model, often crude object shapes; no major update since 2024.",
+     "people_say": "Supported in diffusers and some UIs, but newer instance-level methods and modern base models get more attention.",
+     "links": {
+      "repo": "https://github.com/gligen/GLIGEN"
+     },
+     "community_links": []
+    },
+    {
+     "name": "InstanceDiffusion",
+     "org": "UC Berkeley / Meta (frank-xwang)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "Instance-level control: each object gets its own prompt plus a box, point, scribble or mask.",
+     "good_at": "Per-object prompts and shapes in crowded scenes.",
+     "weak_at": "Research code on an older base model.",
+     "people_say": "Referred to in layout-to-image surveys; no active user community found.",
+     "links": {
+      "repo": "https://github.com/frank-xwang/InstanceDiffusion"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MIGC / MIGC++",
+     "org": "limuloo",
+     "kind": "neural-model",
+     "params": "attention controller on SD1.x",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not clearly stated in the repo",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "Multi-instance generation controller: each box-and-description pair is handled by a dedicated attention step so attributes do not leak between objects.",
+     "good_at": "Keeping attributes (colour, class) attached to the right object when several are requested.",
+     "weak_at": "Research release tied to SD1.x; unclear licence.",
+     "people_say": "Cited as a CVPR 2024 highlight; no practitioner threads found.",
+     "links": {
+      "repo": "https://github.com/limuloo/MIGC"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Regional Prompter (sd-webui-regional-prompter)",
+     "org": "hako-mikan",
+     "kind": "tool-app",
+     "params": "n/a (attention-masking extension)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2023-03",
+     "status": "maintained",
+     "does": "A WebUI extension that splits the canvas into regions (rows, columns or masks) and applies a different prompt to each, without any extra model.",
+     "good_at": "Simple left-right or top-bottom layouts and keeping two characters apart on SD1.5/SDXL.",
+     "weak_at": "Region borders can bleed; LoRA interactions are fragile; Forge support needed workarounds.",
+     "people_say": "The most commented issues cover LoRA key errors, quality loss in latent mode with two LoRAs, and Forge compatibility.",
+     "links": {
+      "repo": "https://github.com/hako-mikan/sd-webui-regional-prompter"
+     },
+     "community_links": [
+      "https://github.com/hako-mikan/sd-webui-regional-prompter/issues/42",
+      "https://github.com/hako-mikan/sd-webui-regional-prompter/issues/342",
+      "https://github.com/hako-mikan/sd-webui-regional-prompter/issues/191"
+     ]
+    }
+   ],
+   "watch": [
+    "huggingface.co/briaai",
+    "github.com/Bria-AI/FIBO",
+    "github.com/OpenMOSS/MOSS-Image",
+    "huggingface.co/Comfy-Org",
+    "r/StableDiffusion",
+    "r/comfyui"
+   ],
+   "gap": "No small open model offers drag-and-drop palette or box control with a local JSON bridge that is permissively licensed and fully tested; palette-specific control is mostly done through prompts or controlnets."
+  },
+  {
+   "name": "Subject-driven and multi-reference image generation (UNO, USO, DreamO)",
+   "does": "Models that take one or more reference images of a subject, character, product or style and generate new images that keep it consistent, usually without per-subject training.",
+   "uses": [
+    "Put a product or character into new scenes",
+    "Combine several references (person plus object plus style)",
+    "Keep a character consistent across a comic or storyboard",
+    "Restyle a subject to a reference style"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The 2025 wave of ByteDance releases (UNO, USO, DreamO) built on FLUX.1 dev with LoRA-like adapters and offered fp8 or Nunchaku modes to squeeze into consumer cards. The field has since shifted toward general instruction-editing models that take several images (FLUX.1 Kontext, Qwen-Image-Edit 2509/2511, FLUX.2 klein, Fibo 2.0) which are easier to use. Face-identity adapters (InstantID, PuLID, IP-Adapter-FaceID) remain separate and carry InsightFace licence issues. Open problems: identity fidelity, licences inherited from FLUX.1 dev, and slow or fragile installs.",
+   "entries": [
+    {
+     "name": "UNO",
+     "org": "ByteDance",
+     "kind": "neural-model",
+     "params": "LoRA-style adapters on FLUX.1 dev (12B)",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 code; FLUX.1-dev base licence applies",
+     "released": "2025-04",
+     "status": "stale",
+     "does": "Universal customization for single and multi-subject images using in-context generation with a progressive data pipeline; the repo's fp8 plus offload mode brings peak memory to about 16 GB.",
+     "good_at": "Multi-subject consistency without per-subject training.",
+     "weak_at": "Slow on consumer cards (a user reported 30 minutes on a 24 GB 3090 before the fp8 mode) and awkward installs with Blackwell GPUs.",
+     "people_say": "Issues show install problems on RTX 50-series, meta-device errors, and a user video tutorial for WSL2 deployment.",
+     "links": {
+      "repo": "https://github.com/bytedance/UNO",
+      "hf": "https://huggingface.co/bytedance-research/UNO"
+     },
+     "community_links": [
+      "https://github.com/bytedance/UNO/issues/19",
+      "https://github.com/bytedance/UNO/issues/42",
+      "https://github.com/bytedance/UNO/issues/30"
+     ]
+    },
+    {
+     "name": "USO",
+     "org": "ByteDance",
+     "kind": "neural-model",
+     "params": "adapters on FLUX.1 dev (12B)",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 code; FLUX.1-dev base licence applies",
+     "released": "2025-08",
+     "status": "stale",
+     "does": "Unified style- and subject-driven generation that disentangles content from style so you can use style references, subject references or both.",
+     "good_at": "Style transfer plus subject reference in one model; fp8 plus offload mode peaks around 16 GB for one reference and about 18 GB for several.",
+     "weak_at": "Identity fidelity can be disappointing; multi-reference mode exceeds 16 GB.",
+     "people_say": "Users asked for ComfyUI support, quantized checkpoints, and reported that likeness from a selfie looked unrecognisable to family; another said a character does not blend naturally into a reference scene.",
+     "links": {
+      "repo": "https://github.com/bytedance/USO",
+      "hf": "https://huggingface.co/bytedance-research/USO"
+     },
+     "community_links": [
+      "https://github.com/bytedance/USO/issues/14",
+      "https://github.com/bytedance/USO/issues/13",
+      "https://github.com/bytedance/USO/issues/9"
+     ]
+    },
+    {
+     "name": "DreamO",
+     "org": "ByteDance",
+     "kind": "neural-model",
+     "params": "adapters on FLUX.1 dev (12B)",
+     "footprint_gb": 7,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 code; FLUX.1-dev base licence applies",
+     "released": "2025-04",
+     "status": "stale",
+     "does": "A unified customization framework that handles identity, subject, style and try-on references in one model, with a Nunchaku plus offload mode.",
+     "good_at": "Most flexible of the ByteDance trio; the README says Nunchaku plus offload cuts the original 24 GB need to about 6.5 GB.",
+     "weak_at": "Depends on specific diffusers versions; installs failed for several users.",
+     "people_say": "Issues are dominated by ComfyUI requests (later supported), a failed install on Windows with an RTX 3090 and diffusers version errors; a pull request reports around 20 seconds per 1024px image on a 3080.",
+     "links": {
+      "repo": "https://github.com/bytedance/DreamO"
+     },
+     "community_links": [
+      "https://github.com/bytedance/DreamO/issues/15",
+      "https://github.com/bytedance/DreamO/issues/20",
+      "https://github.com/bytedance/DreamO/issues/35"
+     ]
+    },
+    {
+     "name": "OminiControl",
+     "org": "Yuanshi9815 (NUS)",
+     "kind": "neural-model",
+     "params": "small LoRA on FLUX.1",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "A minimal framework that gives FLUX subject-driven and spatial control (edges, depth) using the model's own attention and a tiny set of extra parameters.",
+     "good_at": "Lightweight approach that works for both subject and spatial conditions; repo still receiving commits in 2026.",
+     "weak_at": "Quality on faces and fine detail is below newer editing models.",
+     "people_say": "Referenced as the ancestor of several later in-context customisation methods; no active user threads found in this sweep.",
+     "links": {
+      "repo": "https://github.com/Yuanshi9815/OminiControl"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OmniGen2",
+     "org": "VectorSpaceLab (BAAI)",
+     "kind": "neural-model",
+     "params": "multimodal LLM plus DiT (about 7B total)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "A unified multimodal model for text-to-image, instruction editing and in-context generation from several reference images.",
+     "good_at": "One model for editing and multi-image composition; the README documents CPU offload modes that cut VRAM roughly in half (or below 3 GB with sequential offload, but slow).",
+     "weak_at": "Natively wants about 17 GB; quality trails larger editors.",
+     "people_say": "Users report that instruction editing often changes the subject's identity, including with multi-image editing, and that it is very slow on an RTX 3060 with CPU offload. Setup has hit missing Triton and model download problems.",
+     "links": {
+      "repo": "https://github.com/VectorSpaceLab/OmniGen2",
+      "paper": "https://arxiv.org/abs/2506.18871"
+     },
+     "community_links": [
+      "https://github.com/VectorSpaceLab/OmniGen2/issues/47",
+      "https://github.com/VectorSpaceLab/OmniGen2/issues/30",
+      "https://github.com/VectorSpaceLab/OmniGen2/issues/81",
+      "https://github.com/VectorSpaceLab/OmniGen2/issues/26"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "InstantID",
+     "org": "InstantX",
+     "kind": "neural-model",
+     "params": "IdentityNet plus adapter on SDXL",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0; needs InsightFace antelopev2 models which are non-commercial research only",
+     "released": "2024-01",
+     "status": "stale",
+     "does": "Zero-shot identity-preserving generation: one face photo drives an IdentityNet controlnet plus an image adapter on SDXL.",
+     "good_at": "Stronger likeness than IP-Adapter-FaceID in many demos; works with a single reference photo.",
+     "weak_at": "SDXL only, InsightFace licence limits commercial use, and the repo has been quiet since mid-2024.",
+     "people_say": "One of the most starred repos in the category and widely supported in ComfyUI; the licence dependency is the main complaint.",
+     "links": {
+      "repo": "https://github.com/instantX-research/InstantID",
+      "hf": "https://huggingface.co/InstantX/InstantID"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PuLID (SDXL and FLUX)",
+     "org": "ByteDance / Tsinghua (ToTheBeginning)",
+     "kind": "neural-model",
+     "params": "ID adapter",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 code; InsightFace models are non-commercial",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "Tuning-free ID customization with a contrastive alignment loss so identity is injected without wrecking the base model's style or prompt following.",
+     "good_at": "Identity transfer that still follows the prompt, on both SDXL and FLUX.",
+     "weak_at": "FLUX variant is heavy; InsightFace licence.",
+     "people_say": "Commonly used through ComfyUI node packs; fewer direct user threads found in this sweep.",
+     "links": {
+      "repo": "https://github.com/ToTheBeginning/PuLID"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FLUX.2 klein 4B",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "3.9B",
+     "footprint_gb": 13,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (4B); the 9B model uses a FLUX non-commercial licence",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A compact FLUX.2 model that does text-to-image, instruction editing and multi-reference editing in one checkpoint, running in about 4 steps.",
+     "good_at": "Fast multi-reference edits on a single consumer GPU (card says about 13 GB VRAM); permissive licence for the 4B size.",
+     "weak_at": "Smaller model than FLUX.2 dev, so fine detail and complex scenes are limited.",
+     "people_say": "Very high download counts (millions across repacks and GGUFs); many identity and face-swap LoRAs now target it.",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B"
+     },
+     "community_links": [
+      "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap/discussions"
+     ]
+    },
+    {
+     "name": "FLUX.1 Kontext dev",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "11.9B",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "FLUX.1-dev non-commercial licence, gated",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "In-context image editing with FLUX.1: give an image and an instruction, or stitch several references into one input.",
+     "good_at": "Character and object consistency across edits; many GGUF and Nunchaku quants make it fit 12 GB.",
+     "weak_at": "Non-commercial licence; needs careful prompting for multi-reference input.",
+     "people_say": "The most-liked open editing model of mid-2025 (about 3k likes); it spawned many LoRAs including relighting and face-related ones.",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen-Image-Edit 2509 / 2511",
+     "org": "Qwen (Alibaba)",
+     "kind": "neural-model",
+     "params": "20.4B",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A 20B instruction-edit model that takes multiple input images and keeps person, product and text consistent; 2509 added multi-image input and 2511 improved consistency.",
+     "good_at": "Multi-image composition and edits with readable text; Apache-2.0; community GGUF quants plus Lightning LoRAs make it practical.",
+     "weak_at": "Big: Q4-class GGUF is still around 12 GB plus a text encoder, so 16 GB cards need offload.",
+     "people_say": "Over a million downloads of the Unsloth GGUF; most face, head and relight LoRAs target this model.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/bytedance",
+    "huggingface.co/black-forest-labs",
+    "huggingface.co/Qwen",
+    "huggingface.co/bytedance-research",
+    "r/StableDiffusion",
+    "r/comfyui"
+   ],
+   "gap": "No fully open, small (under 8 GB) multi-reference model with strong identity fidelity; the best options are 12-20B editors that need quantization."
+  },
+  {
+   "name": "Layer decomposition and transparent RGBA generation (LayerDiffuse, Qwen-Image RGBA, See-through image-to-PSD)",
+   "does": "Models that produce images with a real alpha channel, or split a flat image into editable transparent layers (foreground, background, parts) for Photoshop-style editing.",
+   "uses": [
+    "Generate stickers, game assets and icons on transparent backgrounds",
+    "Split a flat illustration into editable PSD-like layers",
+    "Separate an anime character into body-part layers for Live2D-style rigging",
+    "Decompose graphic designs into text and shape layers"
+   ],
+   "maturity": "early",
+   "state_of_play": "LayerDiffuse (2024) established transparent generation on SDXL/SD1.5 through a latent transparency encoding and remains the reference, though its Forge extension is stale. Qwen-Image-Layered (2025-12) decomposes an image into variable RGBA layers with a 20B model that fits 16 GB only with 4-bit quantization and offload. See-through (2026) is a smaller SDXL-based pipeline that splits anime characters into body-part layers. Community RGBA VAE plus LoRA kits are appearing for newer base models (Anima-RGBA). Open problems: layer ordering and consistency, speed, memory, and hair or semi-transparent edges.",
+   "entries": [
+    {
+     "name": "LayerDiffuse",
+     "org": "Lvmin Zhang (lllyasviel)",
+     "kind": "neural-model",
+     "params": "LoRA plus transparent VAE on SDXL/SD1.5",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 code; CreativeML OpenRAIL weights",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "Latent transparency: adds an alpha-aware encoding so SDXL or SD1.5 can generate a transparent foreground, a background for a foreground, or a foreground for a background.",
+     "good_at": "Clean transparent PNGs including semi-transparent glass and hair on SDXL.",
+     "weak_at": "No FLUX or newer base support; Forge extension needs old WebUI code and had install issues.",
+     "people_say": "Issues show users asking for SD1.5 support, hitting 'ldm_patched' import errors in A1111, and getting only a grey-background result instead of the transparent one.",
+     "links": {
+      "repo": "https://github.com/lllyasviel/LayerDiffuse",
+      "hf": "https://huggingface.co/lllyasviel/LayerDiffuse_Diffusers"
+     },
+     "community_links": [
+      "https://github.com/lllyasviel/sd-forge-layerdiffuse/issues/18",
+      "https://github.com/lllyasviel/sd-forge-layerdiffuse/issues/5",
+      "https://github.com/lllyasviel/sd-forge-layerdiffuse/issues/45"
+     ]
+    },
+    {
+     "name": "diffuser_layerdiffuse (diffusers port)",
+     "org": "rootonchair",
+     "kind": "library",
+     "params": "same weights as LayerDiffuse",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (port; weights follow the original licence)",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "A port of LayerDiffuse to the Hugging Face diffusers pipeline so it can be used from Python scripts without WebUI code.",
+     "good_at": "Scriptable transparent generation.",
+     "weak_at": "Small community project; limited maintenance and docs.",
+     "people_say": "Few direct threads; used by ComfyUI nodes and tutorials.",
+     "links": {
+      "hf": "https://huggingface.co/rootonchair/diffuser_layerdiffuse"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen-Image-Layered",
+     "org": "Qwen (Alibaba)",
+     "kind": "neural-model",
+     "params": "20.4B",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "Decomposes a single image into a stack of RGBA layers with a diffusion transformer, so each layer can be edited, moved or recoloured independently.",
+     "good_at": "Variable number of layers for general images, including posters and product shots.",
+     "weak_at": "Large and slow: Q4_0 GGUF is 11.9 GB before the text encoder; users report out-of-memory on 16 GB cards and backgrounds not separating from products.",
+     "people_say": "On the model page one user ran NF4 on a 24 GB card and found it slow, while another reported sageattention plus triton letting bf16 run on about 10 GB VRAM with 64 GB RAM at several seconds per step. Issues ask for MLX support, training scripts and how to recombine layers.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen-Image-Layered",
+      "repo": "https://github.com/QwenLM/Qwen-Image-Layered"
+     },
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen-Image-Layered/discussions/8",
+      "https://github.com/QwenLM/Qwen-Image-Layered/issues/8",
+      "https://github.com/QwenLM/Qwen-Image-Layered/issues/29"
+     ]
+    },
+    {
+     "name": "See-through (LayerDiff 3D + Marigold depth)",
+     "org": "shitagaki-lab (layerdifforg)",
+     "kind": "neural-model",
+     "params": "4.1B (LayerDiff 3D) plus a depth model",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 code; weights Apache-2.0 for the authors' parts but inherit OpenRAIL++ / OpenRAIL-M restrictions",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Single-image layer decomposition for anime characters: generates transparent body-part layers (hair, face, clothes) and a depth ordering that can be assembled into a layered PSD for Live2D-style work.",
+     "good_at": "Character illustrations to rig-ready layers; NF4 versions total about 3.8 GB plus 1.9 GB for depth, and a ComfyUI port exists.",
+     "weak_at": "Anime characters only; depth-based layer ordering can break (a NaN-depth sorting bug was reported); built on SDXL-era models.",
+     "people_say": "Over 6,000 GitHub stars for a young repo. Users ask for an image-to-Live2D flow on newer bases like Flux 2 and Z-Image and have already built a ComfyUI integration.",
+     "links": {
+      "repo": "https://github.com/shitagaki-lab/see-through",
+      "hf": "https://huggingface.co/layerdifforg/seethroughv0.0.2_layerdiff3d"
+     },
+     "community_links": [
+      "https://github.com/shitagaki-lab/see-through/issues/8",
+      "https://github.com/shitagaki-lab/see-through/issues/1",
+      "https://github.com/shitagaki-lab/see-through/issues/25"
+     ]
+    },
+    {
+     "name": "LayerD",
+     "org": "CyberAgent AI Lab",
+     "kind": "neural-model",
+     "params": "0.22B matting module (BiRefNet-based) plus pipeline",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "stale",
+     "does": "Decomposes raster graphic designs (posters, banners) into layers by repeatedly peeling off the top layer with matting and inpainting.",
+     "good_at": "Flat graphic designs with text and shapes; light enough for modest GPUs.",
+     "weak_at": "Not for photos; repo archived in 2026.",
+     "people_say": "Appeared at ICCV 2025; there is little community discussion beyond the paper.",
+     "links": {
+      "repo": "https://github.com/CyberAgentAILab/LayerD",
+      "hf": "https://huggingface.co/cyberagent/layerd-birefnet",
+      "paper": "https://arxiv.org/abs/2509.25134"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Anima-RGBA (RGBA VAE plus LoRA)",
+     "org": "localai0301 (community)",
+     "kind": "neural-model",
+     "params": "508 MB VAE plus 184 MB LoRA",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 for these files; the Anima base model is under a non-commercial licence",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A four-channel version of the Qwen-Image VAE plus a LoRA that makes the Anima anime model decode transparent images, used in ComfyUI with no custom nodes.",
+     "good_at": "Drop-in alpha output for an existing Anima workflow.",
+     "weak_at": "Only for Anima; stray semi-transparent pixels at high LoRA strength.",
+     "people_say": "Thousands of downloads in its first weeks, showing demand for RGBA on newer bases.",
+     "links": {
+      "hf": "https://huggingface.co/localai0301/Anima-RGBA"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/QwenLM/Qwen-Image-Layered",
+    "github.com/shitagaki-lab/see-through",
+    "huggingface.co/lllyasviel",
+    "r/StableDiffusion",
+    "r/comfyui"
+   ],
+   "gap": "No small, permissively licensed text-to-RGBA model for FLUX-class or Z-Image-class bases; a Qwen-Image-2.1 RGBA port exists only as a 25 GB+ Apple Core AI bundle (non-commercial)."
+  },
+  {
+   "name": "Step-distillation LoRAs and few-step samplers (Lightning, Hyper-SD, DMD2, turbo LoRAs)",
+   "does": "Distilled models or LoRAs that let a diffusion model make a good image in 1-8 steps instead of 20-50, trading some diversity and fine detail for speed.",
+   "uses": [
+    "Fast previews on small GPUs",
+    "Interactive and live generation",
+    "Cheaper batch generation",
+    "Speeding up large editors such as Qwen-Image-Edit"
+   ],
+   "maturity": "mature",
+   "state_of_play": "For SD1.5 and SDXL the main options are LCM-LoRA, SDXL-Turbo, SDXL-Lightning, Hyper-SD, DMD2 and PCM, usually loaded as LoRAs. For newer big models the speed-up is a LoRA from the community (Qwen-Image-Lightning from lightx2v, FLUX.1 Turbo-Alpha, MOSS-Image DMD) or the model ships natively distilled (FLUX.1 schnell, Z-Image-Turbo, ERNIE-Image-Turbo, FLUX.2 klein). Known tradeoffs: lower diversity, CFG disabled or limited, and some LoRAs make negative prompts ineffective or produce blur when paired with the wrong host version. Open problems: licences (DMD2 is CC-BY-NC), mixing distillation LoRAs with style LoRAs, and keeping fine text sharp.",
+   "entries": [
+    {
+     "name": "LCM / LCM-LoRA",
+     "org": "Tsinghua IIIS / Hugging Face",
+     "kind": "neural-model",
+     "params": "LoRA about 0.07B (SD1.5), about 0.2B (SDXL)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "OpenRAIL++ (LoRAs), MIT (LCM Dreamshaper v7 and code)",
+     "released": "2023-11",
+     "status": "superseded",
+     "does": "Latent Consistency Models and the LoRA version that turn most SD1.5, SDXL and SSD-1B checkpoints into 2-8 step generators.",
+     "good_at": "Works with almost any fine-tuned checkpoint; first practical real-time diffusion.",
+     "weak_at": "Softer detail and lower diversity than newer methods; superseded by Lightning, Hyper-SD and DMD2 for quality.",
+     "people_say": "Hugging Face counts show LCM-LoRA SD1.5 still getting over 100k downloads, mainly from legacy workflows and live-canvas tools.",
+     "links": {
+      "repo": "https://github.com/luosiallen/latent-consistency-model",
+      "hf": "https://huggingface.co/latent-consistency/lcm-lora-sdv1-5"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SDXL-Turbo / SD-Turbo",
+     "org": "Stability AI",
+     "kind": "neural-model",
+     "params": "2.6B (SDXL-Turbo), 0.87B (SD-Turbo)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Stability AI community licence (non-commercial by default; commercial use needs the Stability licence)",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "Adversarial Diffusion Distillation models that generate a 512px (SD-Turbo) or 512-768px (SDXL-Turbo) image in 1-4 steps.",
+     "good_at": "Very fast single-step previews; small enough for phones and CPUs (GGUF, LiteRT and CoreML ports exist).",
+     "weak_at": "Low resolution, limited prompt understanding, non-commercial by default.",
+     "people_say": "Still downloaded hundreds of thousands of times a month; used as the engine for most real-time webcam demos.",
+     "links": {
+      "hf": "https://huggingface.co/stabilityai/sdxl-turbo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SDXL-Lightning",
+     "org": "ByteDance",
+     "kind": "neural-model",
+     "params": "LoRA and full UNet checkpoints",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "OpenRAIL++",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "Progressive adversarial distillation of SDXL into 1, 2, 4 and 8 step checkpoints and LoRAs.",
+     "good_at": "Keeps SDXL detail at 4-8 steps; widely supported in UIs.",
+     "weak_at": "Little negative-prompt effect; 1-step output is rough.",
+     "people_say": "Very high download counts (about 285k) and over 2k likes show it is a default for fast SDXL.",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance/SDXL-Lightning"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hyper-SD",
+     "org": "ByteDance",
+     "kind": "neural-model",
+     "params": "LoRAs for SD1.5, SDXL, SD3 and FLUX.1 dev",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "not stated on the card (users ask about it in the discussions)",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "A trajectory-segmented consistency distillation framework released as LoRAs (1 to 16 steps, with CFG-preserving 12-step variants) for several base models.",
+     "good_at": "Wide coverage of bases; CFG-preserved versions keep guidance control.",
+     "weak_at": "Reports of colour blotches in CFG variants, stylised faces in the SD3 8-step LoRA and prompt-understanding loss.",
+     "people_say": "Discussion threads cover ComfyUI weight settings, Flux 8-step LoRA not loading in diffusers, GGUF requests, requests for HiDream and video versions, and a licence question.",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance/Hyper-SD",
+      "paper": "https://arxiv.org/abs/2404.13686"
+     },
+     "community_links": [
+      "https://huggingface.co/ByteDance/Hyper-SD/discussions",
+      "https://huggingface.co/ByteDance/Hyper-SD/discussions/79",
+      "https://huggingface.co/ByteDance/Hyper-SD/discussions/82"
+     ]
+    },
+    {
+     "name": "DMD2",
+     "org": "MIT / Adobe (tianweiy)",
+     "kind": "neural-model",
+     "params": "SDXL UNet/LoRA",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0 on Hugging Face",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "Distribution Matching Distillation 2 that makes SDXL a 4-step (or 1-step) generator with no GAN-free instabilities and high diversity compared with older distillations.",
+     "good_at": "Visually strong 4-step SDXL; community 'DMD2 speed LoRA' versions exist for Pony and Illustrious.",
+     "weak_at": "Non-commercial licence; CFG behaves differently, so prompts need retuning.",
+     "people_say": "Users training 4-step SDXL with DMD2 hit distributed-training assertion and CUDA kernel errors, and some asked for a single-file checkpoint export for the Krita plugin. One user saw generator loss rise while discriminator loss fell in stage 2 and was unsure whether that was expected.",
+     "links": {
+      "repo": "https://github.com/tianweiy/DMD2",
+      "hf": "https://huggingface.co/tianweiy/DMD2"
+     },
+     "community_links": [
+      "https://github.com/tianweiy/DMD2/issues/41",
+      "https://github.com/tianweiy/DMD2/issues/47",
+      "https://github.com/tianweiy/DMD2/issues/39",
+      "https://github.com/tianweiy/DMD2/issues/20"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PCM (Phased Consistency Model) LoRAs",
+     "org": "CUHK / community (G-U-N)",
+     "kind": "neural-model",
+     "params": "LoRAs for SD1.5 and SDXL",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "Consistency distillation split into phases so that 1-8 steps work with CFG and negative prompts intact.",
+     "good_at": "Keeps negative prompts and CFG usable at low step counts.",
+     "weak_at": "Overtaken in mindshare by Hyper-SD and DMD2; repo quiet since late 2024.",
+     "people_say": "Appears in ComfyUI sampler lists, with less discussion than Lightning or Hyper-SD.",
+     "links": {
+      "repo": "https://github.com/G-U-N/Phased-Consistency-Model"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TCD (Trajectory Consistency Distillation)",
+     "org": "Zheng et al.",
+     "kind": "neural-model",
+     "params": "LoRA",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not stated in the repo",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "A distillation method with a sampler that adds a 'gamma' stochasticity control so fewer steps keep more detail.",
+     "good_at": "Adjustable detail-versus-smoothness at 4-8 steps; a sampler is included in diffusers.",
+     "weak_at": "Small community; quiet repo.",
+     "people_say": "Mentioned in samplers lists in diffusers and ComfyUI but rarely discussed.",
+     "links": {
+      "repo": "https://github.com/jabir-zheng/TCD"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FLUX.1 Turbo-Alpha",
+     "org": "AlimamaCreative",
+     "kind": "neural-model",
+     "params": "0.35B LoRA",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "FLUX.1-dev non-commercial licence",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "An 8-step LoRA for FLUX.1 dev trained with adversarial distillation.",
+     "good_at": "Cuts FLUX.1 dev from about 28 steps to 8.",
+     "weak_at": "Non-commercial; some quality loss in fine textures.",
+     "people_say": "Moderate use (about 15k downloads) beside Hyper-SD's FLUX LoRAs; many switched to schnell or Z-Image-Turbo.",
+     "links": {
+      "hf": "https://huggingface.co/alimama-creative/FLUX.1-Turbo-Alpha"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FLUX.1 schnell",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "11.9B",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "A 1-4 step distilled FLUX.1 for fast local generation under a permissive licence.",
+     "good_at": "Permissive licence with decent prompt following; GGUF and Nunchaku builds exist.",
+     "weak_at": "Large for 16 GB without quantization; less detail than dev.",
+     "people_say": "Users hit out-of-memory errors that were worked around with sequential CPU offload or quantization. On Apple silicon, float64 tensors blocked the GPU path until changed to float32, and one user found its content restrictions limiting.",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "repo": "https://github.com/black-forest-labs/flux"
+     },
+     "community_links": [
+      "https://github.com/black-forest-labs/flux/issues/185",
+      "https://github.com/black-forest-labs/flux/issues/30",
+      "https://github.com/black-forest-labs/flux/issues/25",
+      "https://github.com/black-forest-labs/flux/issues/9"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Qwen-Image-Lightning (and Edit / 2512 / 2.1 variants)",
+     "org": "lightx2v (ModelTC)",
+     "kind": "neural-model",
+     "params": "LoRAs on 20B Qwen-Image and Qwen-Image-Edit",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "4-step and 8-step distillation LoRAs for Qwen-Image, Qwen-Image-Edit 2509/2511, Qwen-Image 2512 and Qwen-Image 2.1.",
+     "good_at": "Turns a slow 20B model into a few-step workflow; the Edit 2511 LoRA is one of the most downloaded LoRAs of its kind.",
+     "weak_at": "Blurry output when the host UI version is wrong or the Edit LoRA is used for text-to-image; limited training data transparency.",
+     "people_say": "Over 900k downloads of the Edit-2511 LoRA. Threads cover blurry 4-step results (maintainer blamed the ComfyUI version), LoRA key errors, and questions about training data.",
+     "links": {
+      "hf": "https://huggingface.co/lightx2v/Qwen-Image-Lightning",
+      "repo": "https://github.com/ModelTC/LightX2V-Qwen-Image-Lightning"
+     },
+     "community_links": [
+      "https://huggingface.co/lightx2v/Qwen-Image-Lightning/discussions/11",
+      "https://huggingface.co/lightx2v/Qwen-Image-Lightning/discussions/7",
+      "https://huggingface.co/lightx2v/Qwen-Image-Lightning/discussions/17"
+     ]
+    },
+    {
+     "name": "Z-Image-Turbo",
+     "org": "Tongyi-MAI (Alibaba)",
+     "kind": "neural-model",
+     "params": "6.15B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "A distilled 6B image model that renders in 8 steps and the card says fits within 16 GB VRAM; good at bilingual Chinese-English text.",
+     "good_at": "Fast photoreal output and text rendering on consumer GPUs; GGUF builds are widely used.",
+     "weak_at": "Less diverse than the full model; limited native editing in the Turbo checkpoint.",
+     "people_say": "Over 5k likes and more than 11 million downloads of the ComfyUI repack, making it one of the most used local image models.",
+     "links": {
+      "hf": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ERNIE-Image-Turbo",
+     "org": "Baidu",
+     "kind": "neural-model",
+     "params": "8.0B",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "The DMD plus RL distilled version of ERNIE-Image that works in 8 steps, aimed at dense text and layout-sensitive images.",
+     "good_at": "Text-heavy images (posters, infographics, UI-like) at 8 steps; GGUF and MLX quants available.",
+     "weak_at": "The card quotes 24 GB for plain use, so 16 GB needs a quant.",
+     "people_say": "Community quants (Unsloth GGUF, MLX) and a prompt-enhancer GGUF followed within weeks.",
+     "links": {
+      "hf": "https://huggingface.co/baidu/ERNIE-Image-Turbo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MOSS-Image DMD LoRAs (8-step and 4-step)",
+     "org": "lodestones and community",
+     "kind": "neural-model",
+     "params": "LoRA on 5B MOSS-Image",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Data-space DMD distillation of MOSS-Image SFT to 8 steps without CFG (a 4-step eDMD plus LADD LoRA also exists), loaded through a normal ComfyUI LoRA loader.",
+     "good_at": "Cuts the 50-step, CFG-3 MOSS-Image workflow to 8 evaluations.",
+     "weak_at": "Marked work in progress; the full weights need fp32 for the distillation delta to survive, so the LoRA route is recommended.",
+     "people_say": "The 8-step SFT LoRA has about 80k downloads, and a 4-step LoRA announcement is in the model-page discussions.",
+     "links": {
+      "hf": "https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd"
+     },
+     "community_links": [
+      "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT/discussions/21",
+      "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT/discussions/7"
+     ]
+    },
+    {
+     "name": "SANA-Sprint",
+     "org": "NVIDIA / MIT (Efficient-Large-Model)",
+     "kind": "neural-model",
+     "params": "0.6B and 1.6B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (0.6B card)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "A 1-4 step distillation of the efficient SANA linear-attention model for 1024px output, with GGUF builds for sd.cpp.",
+     "good_at": "Very small and fast; suited to low-VRAM and live use.",
+     "weak_at": "Less prompt understanding and fine detail than FLUX-class models.",
+     "people_say": "Training attempts have hit out-of-memory errors on A40 setups. Users report bf16 training with loss spikes and poor samples, fp16 with occasional NaN losses, and ask about Windows support without Triton.",
+     "links": {
+      "repo": "https://github.com/NVlabs/Sana",
+      "hf": "https://huggingface.co/Efficient-Large-Model/Sana_Sprint_0.6B_1024px"
+     },
+     "community_links": [
+      "https://github.com/NVlabs/Sana/issues/49",
+      "https://github.com/NVlabs/Sana/issues/47",
+      "https://github.com/NVlabs/Sana/issues/27"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "huggingface.co/lightx2v",
+    "huggingface.co/ByteDance",
+    "huggingface.co/tianweiy",
+    "github.com/mit-han-lab/nunchaku",
+    "r/StableDiffusion",
+    "r/comfyui"
+   ],
+   "gap": "No single permissively licensed, drop-in distillation LoRA works across base models; DMD2 is non-commercial and most FLUX-family LoRAs inherit the FLUX.1 dev licence."
+  },
+  {
+   "name": "Real-time image-to-image (StreamDiffusion, SD-Turbo, LCM live canvas and webcam)",
+   "does": "Pipelines and apps that run a distilled diffusion model fast enough (several to tens of frames per second) to restyle a webcam, screen or sketch live.",
+   "uses": [
+    "Live painting where a rough sketch turns into an image",
+    "Webcam restyling for streaming and VJ work",
+    "Interactive installations in TouchDesigner",
+    "Fast ideation with instant feedback"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "StreamDiffusion (2023) set the pattern: stream batching, residual CFG, an input queue, TensorRT and a tiny VAE with SD-Turbo or LCM. Its repo has been quiet since late 2024, and attention moved to StreamDiffusionV2 for video, Krita AI Diffusion's live painting, and Daydream's Scope for real-time pipelines. SD-Turbo and SDXL-Turbo remain the usual engines; newer few-step models (SANA-Sprint, FLUX.2 klein, Z-Image-Turbo) are starting to make live use feasible on bigger cards. Open problems: temporal consistency, SDXL support in StreamDiffusion, Blackwell/50-series and Mac support, and virtual-camera plumbing.",
+   "entries": [
+    {
+     "name": "StreamDiffusion",
+     "org": "cumulo-autumn (Tokyo group)",
+     "kind": "library",
+     "params": "n/a (pipeline around SD-Turbo / LCM)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-11",
+     "status": "stale",
+     "does": "A pipeline-level solution for real-time interactive generation with stream batching, residual classifier-free guidance, input-output queues and optional TensorRT acceleration.",
+     "good_at": "Webcam and canvas img2img at interactive frame rates on a consumer NVIDIA GPU.",
+     "weak_at": "Repo untouched since 2024; SDXL support was a long-standing request; TensorRT builds break between versions.",
+     "people_say": "Highly commented issues are about adding ControlNet, TensorRT build errors, SDXL support and NaN output with SDXL VAEs.",
+     "links": {
+      "repo": "https://github.com/cumulo-autumn/StreamDiffusion"
+     },
+     "community_links": [
+      "https://github.com/cumulo-autumn/StreamDiffusion/issues/132",
+      "https://github.com/cumulo-autumn/StreamDiffusion/issues/19",
+      "https://github.com/cumulo-autumn/StreamDiffusion/issues/20"
+     ]
+    },
+    {
+     "name": "StreamDiffusionV2",
+     "org": "Berkeley / MIT-led team (chenfengxu714)",
+     "kind": "library",
+     "params": "built on a Wan 1.3B-class video model",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "A streaming video-to-video system with rolling KV cache, sink tokens and motion-aware noise control for real-time video diffusion.",
+     "good_at": "Temporally consistent live video restyling when compared with frame-by-frame methods.",
+     "weak_at": "Heavier than SD-Turbo; Blackwell GPU and Windows support questions; quality complaints against other video editors.",
+     "people_say": "Issues ask for evaluation code, report poor results on a handstand pixel-art prompt, and ask about RTX 50-series support.",
+     "links": {
+      "repo": "https://github.com/chenfengxu714/StreamDiffusionV2",
+      "hf": "https://huggingface.co/daydreamlive/StreamDiffusionV2"
+     },
+     "community_links": [
+      "https://github.com/chenfengxu714/StreamDiffusionV2/issues/20",
+      "https://github.com/chenfengxu714/StreamDiffusionV2/issues/23"
+     ]
+    },
+    {
+     "name": "SD-Turbo / SDXL-Turbo as live engines",
+     "org": "Stability AI",
+     "kind": "neural-model",
+     "params": "0.87B / 2.6B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Stability AI community licence (non-commercial by default)",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "The single-step distilled SD 2.1 and SDXL models used by most real-time pipelines; mobile (LiteRT INT8), GGUF and Nunchaku versions exist.",
+     "good_at": "One-step img2img at low resolution on small GPUs, phones and even CPUs.",
+     "weak_at": "Fixed small resolutions and modest prompt adherence.",
+     "people_say": "Hundreds of thousands of monthly downloads; community mobile ports appeared in 2026.",
+     "links": {
+      "hf": "https://huggingface.co/stabilityai/sd-turbo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Real-Time Latent Consistency Model app",
+     "org": "radames (Hugging Face)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-10",
+     "status": "stale",
+     "does": "A diffusers-based web app showing LCM and other fast pipelines with webcam and image input.",
+     "good_at": "Easy-to-read reference code for webcam LCM demos with ControlNet options.",
+     "weak_at": "Dependencies pinned to 2023 versions; macOS and virtual camera trouble.",
+     "people_say": "Issues are about Apple-silicon installs, OBS virtual cameras not showing up, and the webcam selector missing in a browser.",
+     "links": {
+      "repo": "https://github.com/radames/Real-Time-Latent-Consistency-Model"
+     },
+     "community_links": [
+      "https://github.com/radames/Real-Time-Latent-Consistency-Model/issues/15",
+      "https://github.com/radames/Real-Time-Latent-Consistency-Model/issues/20",
+      "https://github.com/radames/Real-Time-Latent-Consistency-Model/issues/17"
+     ]
+    },
+    {
+     "name": "Krita AI Diffusion (Live Painting)",
+     "org": "Acly",
+     "kind": "tool-app",
+     "params": "n/a (drives ComfyUI)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023-09",
+     "status": "active",
+     "does": "A Krita plugin with a Live Painting mode where the canvas is reinterpreted by a few-step model as you draw, plus inpaint, outpaint and regions; supports SD1.5, SDXL, Illustrious, Flux 2 and Z-Image.",
+     "good_at": "The best-integrated live canvas for artists; needs at least 6 GB of NVIDIA VRAM per the README; AMD via ROCm and Apple via MPS.",
+     "weak_at": "CPU mode is very slow; live speed depends on picking a distilled model.",
+     "people_say": "Users call it a fun way to paint with Stable Diffusion models inside Krita, running against a ComfyUI backend often set up through Stability Matrix. One user advises avoiding it for commercial use, and others ask for Kontext support.",
+     "links": {
+      "repo": "https://github.com/Acly/krita-ai-diffusion"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46579560",
+      "https://news.ycombinator.com/item?id=46176039",
+      "https://news.ycombinator.com/item?id=44886958",
+      "https://news.ycombinator.com/item?id=44389535"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Daydream Scope",
+     "org": "Daydream (Livepeer ecosystem)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "see repo (GitHub reports no standard licence)",
+     "released": "2025-10",
+     "status": "active",
+     "does": "A tool for running and customising real-time, interactive generative AI pipelines, including StreamDiffusionV2.",
+     "good_at": "Packaging real-time video models for live streaming workflows.",
+     "weak_at": "Licence unclear; young project.",
+     "people_say": "Hosts StreamDiffusionV2 weights on Hugging Face; few independent reviews found.",
+     "links": {
+      "repo": "https://github.com/daydreamlive/scope"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TouchDiffusion",
+     "org": "olegchomp",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not stated",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "A TouchDesigner implementation for real-time Stable Diffusion with StreamDiffusion-style acceleration.",
+     "good_at": "Live visuals inside TouchDesigner.",
+     "weak_at": "No updates since mid-2024.",
+     "people_say": "Used mostly by creative-coding artists; little forum discussion found in this sweep.",
+     "links": {
+      "repo": "https://github.com/olegchomp/TouchDiffusion"
+     },
+     "community_links": []
+    },
+    {
+     "name": "stable-fast and Nunchaku (speed engines)",
+     "org": "chengzeyi / MIT HAN Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (stable-fast), Apache-2.0 (Nunchaku)",
+     "released": "2023-10",
+     "status": "active",
+     "does": "Inference accelerators: stable-fast compiles diffusers pipelines, while Nunchaku runs 4-bit SVDQuant versions of FLUX, Qwen-Image and SDXL-Turbo.",
+     "good_at": "Lowering VRAM and latency so live use is practical on 12-16 GB cards.",
+     "weak_at": "NVIDIA-only and fragile across CUDA/PyTorch versions.",
+     "people_say": "Users report it can be slower than plain diffusers for SDXL, fails to install with SD.Next, and conflicts with xformers when IP-Adapter is used. One user calls it the best optimization framework they have tested.",
+     "links": {
+      "repo": "https://github.com/chengzeyi/stable-fast",
+      "home": "https://github.com/mit-han-lab/nunchaku"
+     },
+     "community_links": [
+      "https://github.com/chengzeyi/stable-fast/issues/81",
+      "https://github.com/chengzeyi/stable-fast/issues/16",
+      "https://github.com/chengzeyi/stable-fast/issues/119",
+      "https://github.com/chengzeyi/stable-fast/issues/49"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/cumulo-autumn/StreamDiffusion",
+    "github.com/Acly/krita-ai-diffusion",
+    "github.com/daydreamlive",
+    "r/StableDiffusion",
+    "r/TouchDesigner"
+   ],
+   "gap": "No maintained real-time pipeline for SDXL or FLUX-class models with temporal consistency that runs cleanly on AMD, Apple and Blackwell cards; StreamDiffusion itself is no longer updated."
+  },
+  {
+   "name": "Typography and visual text rendering in images (AnyText, Glyph-ByT5)",
+   "does": "Models and encoders that make diffusion models spell text correctly inside an image, in many fonts and languages, or edit text already in a picture.",
+   "uses": [
+    "Posters, logos and social graphics with exact wording",
+    "Chinese and multilingual signage",
+    "Editing text in existing images",
+    "Infographics and UI-like mockups"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Early open work (TextDiffuser, AnyText, Glyph-ByT5) added glyph-aware control modules or character-level encoders to SD1.5 and SDXL. Since 2025 the big general models (Qwen-Image, Z-Image-Turbo, ERNIE-Image, MOSS-Image) do dense bilingual text natively, which has shifted practice away from special adapters. The older projects are still the options on small SD1.5/SDXL hardware and for font and colour control (AnyText2). Open problems: long paragraphs, rare scripts, exact font matching, and stable results on small models.",
+   "entries": [
+    {
+     "name": "AnyText",
+     "org": "Alibaba Tongyi Lab",
+     "kind": "neural-model",
+     "params": "SD1.5-based with glyph and text-embedding modules",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "Multilingual visual text generation and editing: a text-control diffusion pipeline with an auxiliary latent module, a text embedding module and a text-perceptual loss; trained on the AnyWord-3M dataset.",
+     "good_at": "Chinese and English text in scenes, and editing text in images; you can merge weights from other SD1.5 checkpoints and LoRAs.",
+     "weak_at": "SD1.5 resolution and aesthetics; the README says one 512px image takes about 7.5 GB in fp16 without the translation model.",
+     "people_say": "Issues show people failing to download checkpoints, getting no output for Chinese prompts, and trying to reproduce training; the README advertises a meme-sticker app built on it.",
+     "links": {
+      "repo": "https://github.com/tyxsspa/AnyText",
+      "home": "https://modelscope.cn/studios/damo/studio_anytext/summary"
+     },
+     "community_links": [
+      "https://github.com/tyxsspa/AnyText/issues/118",
+      "https://github.com/tyxsspa/AnyText/issues/25",
+      "https://github.com/tyxsspa/AnyText/issues/16"
+     ]
+    },
+    {
+     "name": "AnyText2",
+     "org": "Alibaba Tongyi Lab",
+     "kind": "neural-model",
+     "params": "WriteNet+AttnX added to a pretrained text-to-image model",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "stale",
+     "does": "A follow-up that adds per-text control of font and colour and is faster than AnyText.",
+     "good_at": "Setting font and colour for each text region.",
+     "weak_at": "Small community; research release with limited tooling.",
+     "people_say": "The AnyText README promotes it as faster and better; little third-party discussion found.",
+     "links": {
+      "repo": "https://github.com/tyxsspa/AnyText2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Glyph-ByT5 / Glyph-SDXL",
+     "org": "Microsoft Research and partners (AIGText)",
+     "kind": "neural-model",
+     "params": "byT5-small glyph encoder plus SDXL adapters",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-03",
+     "status": "stale",
+     "does": "A customised byT5 character-level text encoder aligned with glyph images, integrated into SDXL through a region-wise attention mechanism for design-style text rendering; v2 extends languages but dropped the editing feature.",
+     "good_at": "Accurate short text in graphic-design images.",
+     "weak_at": "Needs bounding boxes and glyph-specific prompts; early releases had missing inference code.",
+     "people_say": "Issues ask for checkpoints, missing code in the diffusers folder, ComfyUI usage and why v2 removed text editing.",
+     "links": {
+      "repo": "https://github.com/AIGText/Glyph-ByT5",
+      "hf": "https://huggingface.co/nlpcvcode/Glyph-SDXL-v2"
+     },
+     "community_links": [
+      "https://github.com/AIGText/Glyph-ByT5/issues/10",
+      "https://github.com/AIGText/Glyph-ByT5/issues/17",
+      "https://github.com/AIGText/Glyph-ByT5/issues/7"
+     ]
+    },
+    {
+     "name": "TextDiffuser-2",
+     "org": "Microsoft (JingyeChen)",
+     "kind": "neural-model",
+     "params": "LLM layout planner plus fine-tuned diffusion model",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (unilm repo)",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "Uses a language model as a layout planner to place text and then a diffusion model fine-tuned (full or LoRA) to render it.",
+     "good_at": "Planning where text should go before drawing.",
+     "weak_at": "Old base model; checkpoints have few downloads.",
+     "people_say": "Mostly cited in papers; Hub numbers show very low usage.",
+     "links": {
+      "repo": "https://github.com/microsoft/unilm",
+      "hf": "https://huggingface.co/JingyeChen22/textdiffuser2_layout_planner"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen-Image",
+     "org": "Qwen (Alibaba)",
+     "kind": "neural-model",
+     "params": "20B",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "A 20B text-to-image model known for rendering dense English and Chinese text; the same family includes Qwen-Image-Edit and Layered variants, with GGUF quants and Lightning LoRAs.",
+     "good_at": "Long, accurate text in posters and signs.",
+     "weak_at": "Needs quantization and offload on 16 GB cards; slow without a Lightning LoRA.",
+     "people_say": "Its family dominates recent LoRA activity on the Hub; Lightning LoRAs have hundreds of thousands of downloads.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511",
+      "repo": "https://github.com/QwenLM/Qwen-Image-Layered"
+     },
+     "community_links": [
+      "https://huggingface.co/lightx2v/Qwen-Image-Lightning/discussions/17"
+     ]
+    },
+    {
+     "name": "Z-Image-Turbo",
+     "org": "Tongyi-MAI (Alibaba)",
+     "kind": "neural-model",
+     "params": "6.15B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "A fast 6B model that the card says renders complex Chinese and English text accurately.",
+     "good_at": "Short to medium bilingual text with photoreal scenes on small hardware.",
+     "weak_at": "Long paragraphs and rare scripts remain hit and miss.",
+     "people_say": "Very widely run locally (millions of downloads).",
+     "links": {
+      "hf": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ERNIE-Image / ERNIE-Image-Turbo",
+     "org": "Baidu",
+     "kind": "neural-model",
+     "params": "8.0B",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "A single-stream DiT whose card highlights dense, long-form and layout-sensitive text for posters, infographics and UI-like images.",
+     "good_at": "Text-heavy layouts at 8 steps (Turbo) or 50 steps (SFT).",
+     "weak_at": "Card quotes 24 GB for plain use, so 16 GB needs a quant.",
+     "people_say": "Fast community uptake with GGUF and MLX quants.",
+     "links": {
+      "hf": "https://huggingface.co/baidu/ERNIE-Image-Turbo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MOSS-Image (text placement via JSON)",
+     "org": "OpenMOSS Team",
+     "kind": "neural-model",
+     "params": "5.1B",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A 5B DiT built for high-quality text rendering that can also place text with a JSON layout.",
+     "good_at": "Clear multi-line text and layout control, including Chinese handwriting-style notes in the model card's example.",
+     "weak_at": "Stripe artefacts in SFT; large text encoder.",
+     "people_say": "See the layout category for the community threads.",
+     "links": {
+      "hf": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base",
+      "repo": "https://github.com/OpenMOSS/MOSS-Image"
+     },
+     "community_links": [
+      "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT/discussions/2"
+     ]
+    }
+   ],
+   "watch": [
+    "huggingface.co/Qwen",
+    "huggingface.co/Tongyi-MAI",
+    "huggingface.co/baidu",
+    "github.com/tyxsspa",
+    "r/StableDiffusion"
+   ],
+   "gap": "No small (under 4 GB) model handles long paragraphs or arbitrary fonts reliably; the dedicated adapters are all SD1.5/SDXL-era."
+  },
+  {
+   "name": "Face swap and live face replacement (Deep-Live-Cam, FaceFusion, ReActor; consent and licence notes)",
+   "does": "Tools and models that replace one person's face (or head) with another's in images, video or a live webcam feed.",
+   "uses": [
+    "Face replacement in video for film and parody with consent",
+    "Virtual avatars and privacy masking",
+    "Creative live streaming",
+    "Restoring or standing in a person in photos with their permission"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Most open tools still use the InsightFace inswapper_128 model (128px) with a face enhancer: Deep-Live-Cam (real-time, 99k stars), FaceFusion (many swappers including newer ones) and ReActor for ComfyUI and WebUI. The inswapper weights are non-commercial research only and InsightFace asks for contact for licensing. Cleaner, higher-resolution options are emerging as LoRAs for editing models (BFS for Qwen-Image-Edit, Qwen Image 2.1, FLUX.2 klein). Tools are split on safeguards: Deep-Live-Cam ships a built-in content check, a consent and deepfake-labelling reminder, and warns it may add watermarks if required; ReActor ships an NSFW filter to respect GitHub rules; GitHub has blocked at least one fork (roop-unleashed). Consent is both an ethical and a legal matter: non-consensual intimate deepfakes are illegal in many places (for example the US TAKE IT DOWN Act of 2025), and EU rules require labelling deepfakes. Check local law before any use of a real person's face.",
+   "entries": [
+    {
+     "name": "Deep-Live-Cam",
+     "org": "hacksider (community)",
+     "kind": "tool-app",
+     "params": "uses inswapper_128 (about 0.5 GB ONNX) plus GFPGAN-style enhancer",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "AGPL-3.0 (code); the inswapper weights are non-commercial research only",
+     "released": "2023-09",
+     "status": "active",
+     "does": "Real-time face swap on a webcam or one-click video swap from a single source image, with CUDA, CoreML, DirectML and OpenVINO execution providers and an OBS virtual camera route.",
+     "good_at": "Easiest real-time swap with one photo; runs on CPU, NVIDIA, AMD, Apple silicon and Intel.",
+     "weak_at": "Low-resolution swap (128px) so close-ups look soft; low frame rates on CPU or Apple silicon; install and Tkinter UI errors.",
+     "people_say": "The most commented issues are run-time errors with OBS virtual camera, the app starting transparent, a 'face enhancer not found' error on a no-GPU server and under 10 fps on an M1 Pro. The README asks users to get consent and label output as a deepfake, and says it may shut down or add watermarks if legally required.",
+     "links": {
+      "repo": "https://github.com/hacksider/Deep-Live-Cam"
+     },
+     "community_links": [
+      "https://github.com/hacksider/Deep-Live-Cam/issues/527",
+      "https://github.com/hacksider/Deep-Live-Cam/issues/120",
+      "https://github.com/hacksider/Deep-Live-Cam/issues/266"
+     ]
+    },
+    {
+     "name": "FaceFusion",
+     "org": "Henry Ruhs",
+     "kind": "tool-app",
+     "params": "bundles several swapper, enhancer and detector models (inswapper and newer swappers)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "OpenRAIL-AS (use-restricted licence)",
+     "released": "2023-08",
+     "status": "active",
+     "does": "An all-in-one face manipulation platform with face swap, lip sync, age and expression editors and enhancers, with a GUI and CLI.",
+     "good_at": "Wide model choice and polished UI; actively updated (last commit December 2026).",
+     "weak_at": "Licence is use-restricted and model weights carry their own terms; heavy GPU use for the best swappers.",
+     "people_say": "People describe it as the continuation of the roop project and say it produces some of the most convincing face swaps they have seen, including real-time webcam swapping. One user says it is by far the best option.",
+     "links": {
+      "repo": "https://github.com/facefusion/facefusion"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41210407",
+      "https://news.ycombinator.com/item?id=39395518",
+      "https://news.ycombinator.com/item?id=37274608"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ReActor (ComfyUI-ReActor, sd-webui-reactor)",
+     "org": "Gourieff",
+     "kind": "tool-app",
+     "params": "inswapper_128 or new core without InsightFace",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2025-01",
+     "status": "active",
+     "does": "Face-swap nodes for ComfyUI (and an A1111/Forge extension) that swap faces inside a diffusion workflow, with face restoration, masks and an NSFW detector.",
+     "good_at": "Integrates swap into generation pipelines; the new core removes the InsightFace and C++ build-tool dependency.",
+     "weak_at": "Install and import failures are frequent; a recent update broke Hyperswap for some users; some updates change results slightly.",
+     "people_say": "Top issues are node failing to import, 'impossible to install', Hyperswap broken and swaps that run without changing the image.",
+     "links": {
+      "repo": "https://github.com/Gourieff/ComfyUI-ReActor"
+     },
+     "community_links": [
+      "https://github.com/Gourieff/ComfyUI-ReActor/issues/183",
+      "https://github.com/Gourieff/ComfyUI-ReActor/issues/133",
+      "https://github.com/Gourieff/ComfyUI-ReActor/issues/216"
+     ]
+    },
+    {
+     "name": "InsightFace inswapper_128",
+     "org": "InsightFace",
+     "kind": "neural-model",
+     "params": "about 0.5 GB ONNX (size from common downloads)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "non-commercial research only; InsightFace asks for contact for licensing",
+     "released": "2023-06",
+     "status": "maintained",
+     "does": "The one-shot face-swap model behind roop, Rope, Deep-Live-Cam, FaceFusion and ReActor; the project also lists a newer inswapper-512-live.",
+     "good_at": "Fast, one source photo, runs almost anywhere through ONNX Runtime.",
+     "weak_at": "128px output; licence blocks commercial use; the official release is not open source.",
+     "people_say": "The InsightFace README states plainly that the inswapper series needs a licence for non-commercial-only models; every downstream tool inherits that.",
+     "links": {
+      "repo": "https://github.com/deepinsight/insightface"
+     },
+     "community_links": [
+      "https://huggingface.co/h94/IP-Adapter-FaceID/discussions/77"
+     ]
+    },
+    {
+     "name": "roop",
+     "org": "s0md3v",
+     "kind": "tool-app",
+     "params": "uses inswapper_128",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2023-06",
+     "status": "superseded",
+     "does": "The original one-click face-swap tool that popularised the inswapper workflow; the repo has been archived.",
+     "good_at": "Historical reference point.",
+     "weak_at": "Archived and replaced by newer tools.",
+     "people_say": "Its forks (Rope, roop-unleashed, Deep-Live-Cam) now carry the work; the roop-unleashed repo shows 'repository access blocked' on GitHub for terms-of-service reasons.",
+     "links": {
+      "repo": "https://github.com/s0md3v/roop"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Rope",
+     "org": "Hillobar",
+     "kind": "tool-app",
+     "params": "inswapper_128 plus enhancers",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "no licence file on the repo",
+     "released": "2023-07",
+     "status": "maintained",
+     "does": "A GUI-focused roop descendant with a timeline editor for face swapping in video.",
+     "good_at": "Good manual control over which faces are swapped and when.",
+     "weak_at": "Windows and NVIDIA oriented; no licence file.",
+     "people_say": "Little is said about it. One contributor fixed a Tkinter mousewheel scrolling bug on Linux.",
+     "links": {
+      "repo": "https://github.com/Hillobar/Rope"
+     },
+     "community_links": [
+      "https://github.com/Hillobar/Rope/pull/25"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BFS: Best Face Swap (face, head and body LoRAs)",
+     "org": "Alissonerdx (community)",
+     "kind": "neural-model",
+     "params": "LoRAs on Qwen Image 2.1, Qwen-Image-Edit 2509/2511, FLUX.2 klein, Krea 2",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (LoRAs); each base model's licence still applies",
+     "released": "2025-11",
+     "status": "active",
+     "does": "LoRAs that make editing models replace a face, a whole head or a selected person's body from a reference, including a magenta-mask version for group photos.",
+     "good_at": "Higher resolution and better blending than inswapper-based tools; head swaps keep hair and head shape.",
+     "weak_at": "Needs the matching base model and workflow for each version; people report oily skin and oversized heads.",
+     "people_say": "Over 240k downloads. Threads ask for GPU requirements, multi-head swaps, selective swaps on a masked person, ports to other bases and complain about oily or greasy skin and bigger heads.",
+     "links": {
+      "hf": "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap"
+     },
+     "community_links": [
+      "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap/discussions",
+      "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap/discussions/26",
+      "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap/discussions/34"
+     ]
+    },
+    {
+     "name": "SimSwap",
+     "org": "NeuralChen (neuralchen)",
+     "kind": "neural-model",
+     "params": "arbitrary-identity swapper",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not clearly stated (GitHub reports non-standard licence)",
+     "released": "2021-06",
+     "status": "stale",
+     "does": "An arbitrary identity face-swap framework that preserves attributes like expression and pose.",
+     "good_at": "Open research baseline with video support.",
+     "weak_at": "Dated results; unclear licence for use.",
+     "people_say": "Still around 5k stars; superseded in practice by inswapper-based tools.",
+     "links": {
+      "repo": "https://github.com/neuralchen/SimSwap"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GHOST",
+     "org": "ai-forever (Sber AI)",
+     "kind": "neural-model",
+     "params": "one-shot face-swap model",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-12",
+     "status": "stale",
+     "does": "A one-shot face swap pipeline for images and video with an Apache-licensed code base.",
+     "good_at": "Permissive licence on the code.",
+     "weak_at": "Dated; weights may carry other terms.",
+     "people_say": "About 1.6k stars; few current user threads.",
+     "links": {
+      "repo": "https://github.com/ai-forever/ghost"
+     },
+     "community_links": []
+    },
+    {
+     "name": "faceswap (deepfakes/faceswap)",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "trains autoencoder models per identity pair",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2017-12",
+     "status": "maintained",
+     "does": "The classic train-your-own face-swap software with extract, train and convert stages; produces higher quality than one-shot tools when trained for hours on a specific pair.",
+     "good_at": "Best quality for long, controlled projects; GUI and CLI.",
+     "weak_at": "Slow, needs many images and training time.",
+     "people_say": "A contributor reworked the GAN64 model to v2 because the earlier mask results were unusable, building on a fork's GAN128 draft.",
+     "links": {
+      "repo": "https://github.com/deepfakes/faceswap"
+     },
+     "community_links": [
+      "https://github.com/deepfakes/faceswap/pull/217"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DeepFaceLab",
+     "org": "iperov",
+     "kind": "tool-app",
+     "params": "trains autoencoder models",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2018-06",
+     "status": "superseded",
+     "does": "A once-leading deepfake pipeline with trainable high-resolution models; archived.",
+     "good_at": "High-quality results when trained for a specific pair.",
+     "weak_at": "Archived since 2024, complex workflow.",
+     "people_say": "19k stars; the repo is archived.",
+     "links": {
+      "repo": "https://github.com/iperov/DeepFaceLab"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/hacksider/Deep-Live-Cam",
+    "github.com/facefusion/facefusion",
+    "github.com/Gourieff",
+    "huggingface.co/Alissonerdx",
+    "r/StableDiffusion",
+    "r/comfyui"
+   ],
+   "gap": "No open face-swap model with a commercial-friendly licence at usable quality; inswapper is research-only, and LoRA-based editors inherit base-model licences."
+  },
+  {
+   "name": "Image relighting (IC-Light and relighting models)",
+   "does": "Models that change the lighting of an existing image (direction, colour, mood, background-matching light) while keeping the subject's identity and shape.",
+   "uses": [
+    "Product and portrait photo relighting",
+    "Matching a subject to a new background",
+    "Cinematic or studio lighting looks",
+    "Fixing flat lighting"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "IC-Light (lllyasviel, 2024) was the first widely used open relighter, built on SD1.5 with text-conditioned and background-conditioned variants. Its SDXL and FLUX versions were not released with open weights: IC-Light V2 was shown as a hosted demo and API with a non-commercial licence, and the demo later broke. Practice now centres on LoRAs for instruction-edit models (Qwen-Image-Edit relight, FLUX.1 Kontext relighting) and research models such as LBM (one-step bridge matching, non-commercial) and DiLightNet. Open problems: consistent colour and skin tone, full-body subjects, and licences.",
+   "entries": [
+    {
+     "name": "IC-Light (v1, SD1.5)",
+     "org": "Lvmin Zhang (lllyasviel)",
+     "kind": "neural-model",
+     "params": "SD1.5 UNet with extra input channels",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 repo; weights CreativeML OpenRAIL-M",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "Relights a foreground image using a text prompt (and light direction) or a background image, with models for foreground-conditioned and background-conditioned relighting.",
+     "good_at": "Dramatic, plausible relighting of portraits and products; ComfyUI and Forge nodes exist.",
+     "weak_at": "SD1.5 resolution, tendency toward dark low-key looks, no SDXL or FLUX open weights, and install compatibility problems.",
+     "people_say": "Issues ask for SDXL support, how to avoid dramatic low-key outputs, and how to light faces from the front; the maintainer posted an 'alternative' stronger V2-Vary model as a demo and a FLUX note, but weights were not released. The README warns that 'iclightai dot com' is a scam site.",
+     "links": {
+      "repo": "https://github.com/lllyasviel/IC-Light",
+      "hf": "https://huggingface.co/lllyasviel/IC-Light"
+     },
+     "community_links": [
+      "https://github.com/lllyasviel/IC-Light/issues/37",
+      "https://github.com/lllyasviel/IC-Light/issues/56",
+      "https://github.com/lllyasviel/IC-Light/discussions/98",
+      "https://github.com/lllyasviel/IC-Light/discussions/109"
+     ]
+    },
+    {
+     "name": "Qwen-Image-Edit relight LoRA",
+     "org": "dx8152 (community)",
+     "kind": "neural-model",
+     "params": "LoRA on 20B Qwen-Image-Edit 2509",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "A LoRA triggered with a relighting phrase (for example soft light through curtains) that makes Qwen-Image-Edit change the light of a picture; used together with Lightning LoRAs.",
+     "good_at": "Natural-language lighting instructions; the card also points to relight LoRAs for Kontext.",
+     "weak_at": "Needs a 20B editor (quantized on 16 GB cards); instructions in the card are partly in Chinese.",
+     "people_say": "Over 230 likes on the Hub; part of a larger set of Qwen-Edit LoRAs from the same author.",
+     "links": {
+      "hf": "https://huggingface.co/dx8152/Qwen-Image-Edit-2509-Relight"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FLUX.1 Kontext relighting LoRAs",
+     "org": "kontext-community and others (prithivMLmods, linoyts)",
+     "kind": "neural-model",
+     "params": "LoRAs on FLUX.1 Kontext dev",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "FLUX.1-dev non-commercial licence (and 'other' on the community repo)",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "LoRAs that teach FLUX.1 Kontext to relight an input image from a short instruction (cinematic, studio, window light).",
+     "good_at": "Quick relighting with a fast-moving ecosystem; Kontext is a 12 GB-class model with GGUF builds.",
+     "weak_at": "Non-commercial licence; results vary across LoRAs.",
+     "people_say": "Several rival LoRAs appeared within weeks of the Kontext release with modest download counts, showing it is a craft area rather than a single winner.",
+     "links": {
+      "hf": "https://huggingface.co/kontext-community/relighting-kontext-dev-lora-v3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LBM relighting (Latent Bridge Matching)",
+     "org": "Jasper Research",
+     "kind": "neural-model",
+     "params": "2.5B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "A fast image-to-image translation method (one-step) applied to controllable relighting and shadow generation; the released model handles relighting for product images.",
+     "good_at": "Single-step relighting that is fast and keeps shapes.",
+     "weak_at": "Non-commercial; fewer prompt controls than LoRA editors.",
+     "people_say": "Issues show users 'eager to play with the model', asking for a demo of controllable relighting and shadow generation, and pointing out possible bugs in the training math.",
+     "links": {
+      "repo": "https://github.com/gojasper/LBM",
+      "hf": "https://huggingface.co/jasperai/LBM_relighting"
+     },
+     "community_links": [
+      "https://github.com/gojasper/LBM/issues/4",
+      "https://github.com/gojasper/LBM/issues/16"
+     ]
+    },
+    {
+     "name": "DiLightNet",
+     "org": "Microsoft / HKU (iamNCJ)",
+     "kind": "neural-model",
+     "params": "controlnet-style network on SD",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-03",
+     "status": "stale",
+     "does": "Fine-grained lighting control for diffusion models using radiance hints rendered from a proxy geometry, so you can specify exact light positions.",
+     "good_at": "Precise lighting direction and material cues.",
+     "weak_at": "Needs a geometry estimate and a two-step pipeline; research code.",
+     "people_say": "SIGGRAPH 2024 paper; little user discussion.",
+     "links": {
+      "repo": "https://github.com/iamNCJ/DiLightNet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RGB<->X",
+     "org": "Adobe / Zheng et al.",
+     "kind": "neural-model",
+     "params": "SD-based intrinsic decomposition and rendering",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not clearly stated (GitHub reports non-standard licence)",
+     "released": "2024-09",
+     "status": "stale",
+     "does": "Decomposes an image into intrinsic maps (albedo, normals, roughness, irradiance) and can re-synthesise the image under new lighting.",
+     "good_at": "Explicit lighting and material control.",
+     "weak_at": "Research release; licence unclear.",
+     "people_say": "Mentioned in relighting surveys; no practitioner threads found.",
+     "links": {
+      "repo": "https://github.com/zheng95z/rgbx"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Classical lighting correction (Retinex, CLAHE, normal-map shading)",
+     "org": "community / OpenCV",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "various (OpenCV is Apache-2.0)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Non-neural ways to adjust illumination: Retinex-style shading separation, adaptive histogram equalisation (CLAHE), gamma curves, and simple shading from estimated normals.",
+     "good_at": "Instant, deterministic exposure fixes on any device.",
+     "weak_at": "Cannot invent new light sources, cast shadows or change direction.",
+     "people_say": "Mentioned as pre-processing steps before neural relighters; no dedicated threads read.",
+     "links": {},
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/lllyasviel/IC-Light",
+    "huggingface.co/dx8152",
+    "huggingface.co/kontext-community",
+    "github.com/gojasper/LBM",
+    "r/StableDiffusion"
+   ],
+   "gap": "No open-weights SDXL or FLUX-class IC-Light; IC-Light V2 is not downloadable, and LTX's 22B relight IC-LoRA for video is too big for 16 GB."
+  },
+  {
+   "name": "Prompt enhancers and text-encoder LLMs for image and video generators",
+   "does": "Small language models that rewrite short prompts into detailed ones, and the encoder models (T5, Qwen, SmolLM, Gemma-class LLMs) that turn prompts into the conditioning a generator reads.",
+   "uses": [
+    "Expand a short idea into a detailed prompt",
+    "Convert prompts to a model's structured format (JSON, tags)",
+    "Run the heavy text encoder in 4-bit so a big model fits in 16 GB",
+    "Caption an image back into a prompt"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Newer image models use LLMs as the text encoder (Qwen3 and Qwen-VL class, SmolLM3 for FIBO, Mistral-class for FLUX.2 dev), which is why quantized text-encoder GGUFs and 'text-encoder only' repos are common. Prompt enhancers moved from tiny GPT-2 models (Promptist, MagicPrompt) to model-specific rewriters: Hunyuan PromptEnhancer (7B and 32B), the ERNIE-Image Ministral 3B enhancer and TIPO for anime tag and natural-language expansion. Most people simply use any local chat model with a system prompt. Open problems: enhancers tuned for one generator transfer poorly, uncensored variants are community-made and uneven, and text encoders cost more memory than the image model in some stacks.",
+   "entries": [
+    {
+     "name": "Hunyuan PromptEnhancer (7B)",
+     "org": "Tencent Hunyuan",
+     "kind": "neural-model",
+     "params": "7B (32B variant also released)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Tencent Hunyuan community licence (GitHub reports non-standard)",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "A prompt-rewriting model (Qwen2.5-VL based) that turns prompts into clearer, structured ones; the README recommends the 7B (13 GB bf16, 8 GB+) and lists GGUF builds; an image-editing variant also exists.",
+     "good_at": "Detailed Chinese and English prompt rewriting for Hunyuan and other generators.",
+     "weak_at": "The 32B needs 20 GB even at Q4_K_M, so it is out of scope for 16 GB; no Gradio UI in the repo at first.",
+     "people_say": "Issues ask for a Gradio UI, whether the 32B accepts image input, and for the evaluator code.",
+     "links": {
+      "repo": "https://github.com/Hunyuan-PromptEnhancer/PromptEnhancer"
+     },
+     "community_links": [
+      "https://github.com/Hunyuan-PromptEnhancer/PromptEnhancer/issues/5",
+      "https://github.com/Hunyuan-PromptEnhancer/PromptEnhancer/issues/8"
+     ]
+    },
+    {
+     "name": "ERNIE-Image Prompt Enhancer (Ministral 3B)",
+     "org": "Baidu (GGUF by Green-Sky)",
+     "kind": "neural-model",
+     "params": "about 3.8B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "A Ministral 3B fine-tune that rewrites a short prompt (or a JSON request with width and height) into a rich description for ERNIE-Image, packaged as a llama.cpp GGUF.",
+     "good_at": "Small enough to run beside the image model with llama.cpp; JSON in/out.",
+     "weak_at": "Tuned for ERNIE-Image; community conversion, not an official release.",
+     "people_say": "A small but visible set of GGUF downloads; the card shows a one-line llama-cli invocation.",
+     "links": {
+      "hf": "https://huggingface.co/Green-Sky/Ernie-Image-Prompt-Enhancer-Ministral-3B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TIPO (text presampling for prompts)",
+     "org": "KohakuBlueleaf",
+     "kind": "neural-model",
+     "params": "100M to 1B (v2.1: 991M total, about 200M active)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Kohaku licence on the 500M model; Apache-2.0 for the KGen library",
+     "released": "2024-09",
+     "status": "active",
+     "does": "A tiny language model that expands a short prompt into a detailed one in the tag and natural-language mix anime models like; usable from the KGen library or ComfyUI.",
+     "good_at": "Runs on CPU or a phone-class GPU; fits anime and booru-tag models.",
+     "weak_at": "Not for photoreal long-prose models; tool integration issues (llama.dll errors, nondeterministic outputs).",
+     "people_say": "Issues report nondeterministic outputs between the tipo runner and the same GGUF run directly, always getting tags from local examples compared with the demo page, and llama.dll errors in ComfyUI.",
+     "links": {
+      "repo": "https://github.com/KohakuBlueleaf/KGen",
+      "hf": "https://huggingface.co/KBlueLeaf/TIPO-v2.1-1B-A200M"
+     },
+     "community_links": [
+      "https://github.com/KohakuBlueleaf/KGen/issues/8",
+      "https://github.com/KohakuBlueleaf/KGen/issues/12",
+      "https://github.com/KohakuBlueleaf/KGen/issues/14"
+     ]
+    },
+    {
+     "name": "Promptist",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "GPT-2 sized",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not stated on the card (MIT for the LMOps repo, now archived)",
+     "released": "2022-12",
+     "status": "superseded",
+     "does": "A language model trained with reinforcement learning to rewrite prompts into ones that Stable Diffusion v1.4 prefers.",
+     "good_at": "Historical baseline for automatic prompt optimisation.",
+     "weak_at": "Tied to SD 1.4 style; the repo is archived.",
+     "people_say": "Superseded by general chat models; people mention it mainly as an origin of prompt-enhancer ideas.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/Promptist",
+      "repo": "https://github.com/microsoft/LMOps"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MagicPrompt (Stable Diffusion)",
+     "org": "Gustavosta",
+     "kind": "neural-model",
+     "params": "0.14B (GPT-2)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2022-09",
+     "status": "superseded",
+     "does": "A GPT-2 model fine-tuned on Lexica prompts to continue a short prompt in Stable Diffusion style.",
+     "good_at": "Instant, tiny prompt continuation on CPU.",
+     "weak_at": "Produces keyword-pile prompts that newer models do not need.",
+     "people_say": "Still downloaded thousands of times a month (about 6.9k) and has GGUF conversions.",
+     "links": {
+      "hf": "https://huggingface.co/Gustavosta/MagicPrompt-Stable-Diffusion"
+     },
+     "community_links": []
+    },
+    {
+     "name": "T5-XXL and umT5-XXL encoder GGUFs",
+     "org": "city96 (ComfyUI-GGUF)",
+     "kind": "neural-model",
+     "params": "about 4.7B encoder",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "GGUF-quantized T5 v1.1 XXL (for FLUX.1 and SD3) and umT5-XXL (for Wan video) text encoders used through the ComfyUI-GGUF node pack.",
+     "good_at": "Cuts the encoder from about 9 GB (fp16) to roughly 5 GB at Q5; the umT5 GGUF has over a million downloads.",
+     "weak_at": "Non-imatrix quants so Q5_K_M or larger is recommended; quality drops below that.",
+     "people_say": "Users load these GGUF text encoders through the ComfyUI-GGUF nodes, and one contributor found Q4_K_M results comparable to NF4 with LoRA support. Reported problems include a slow AMD ROCm setup and a Qwen Image Edit CLIP loader error.",
+     "links": {
+      "hf": "https://huggingface.co/city96/t5-v1_1-xxl-encoder-gguf",
+      "repo": "https://github.com/city96/ComfyUI-GGUF"
+     },
+     "community_links": [
+      "https://github.com/city96/ComfyUI-GGUF/pull/63",
+      "https://github.com/city96/ComfyUI-GGUF/issues/48",
+      "https://github.com/city96/ComfyUI-GGUF/issues/317",
+      "https://github.com/city96/ComfyUI-GGUF/pull/402"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LLM text encoders for new image models (Qwen3-4B / Qwen3-VL, SmolLM3-3B)",
+     "org": "Alibaba / Hugging Face (used by Z-Image, FLUX.2 klein, FIBO, Krea 2 and others)",
+     "kind": "neural-model",
+     "params": "3B to 8B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (Qwen3, SmolLM3)",
+     "released": "2025-07",
+     "status": "active",
+     "does": "General LLMs used as the prompt encoder: FIBO's pipeline uses SmolLM3 as its text encoder, and community repos for FLUX.2 klein and Krea 2 name Qwen3-4B and Qwen3-VL-4B encoders in quantized forms.",
+     "good_at": "Much better prompt understanding than CLIP or T5; 4-bit versions of the encoder are only 2-3 GB.",
+     "weak_at": "Encoders are big relative to small image models; quantizing them can hurt prompt following.",
+     "people_say": "The Hub has many text-encoder-only GGUF, NVFP4 and OpenVINO repos, showing people quantize the encoder separately to save memory.",
+     "links": {
+      "hf": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B",
+      "home": "https://huggingface.co/docs/diffusers/en/api/pipelines/bria_fibo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ELLA",
+     "org": "Tencent (TencentQQGYLab)",
+     "kind": "neural-model",
+     "params": "adapter bridging an LLM to SD",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-03",
+     "status": "stale",
+     "does": "A lightweight adapter that connects a decoder LLM text encoder to a frozen SD model for better long-prompt and attribute binding.",
+     "good_at": "Dense prompts on older SD bases.",
+     "weak_at": "Superseded by models that use LLM encoders natively.",
+     "people_say": "Referenced in ComfyUI node packs; low recent activity.",
+     "links": {
+      "repo": "https://github.com/TencentQQGYLab/ELLA"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Long-CLIP",
+     "org": "Beijing / Shanghai research team",
+     "kind": "neural-model",
+     "params": "CLIP-L sized",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-03",
+     "status": "stale",
+     "does": "Extends CLIP's text input beyond 77 tokens so SD and SDXL can use longer prompts; community fine-tunes (LongCLIP-GmP) are popular.",
+     "good_at": "Longer prompts with CLIP-based generators.",
+     "weak_at": "Only helps CLIP-based models.",
+     "people_say": "Mostly used through zer0int's fine-tunes in ComfyUI.",
+     "links": {
+      "repo": "https://github.com/beichenzbc/Long-CLIP",
+      "hf": "https://huggingface.co/zer0int/LongCLIP-GmP-ViT-L-14"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Florence-2 and JoyCaption (image-to-prompt)",
+     "org": "Microsoft / fancyfeast",
+     "kind": "neural-model",
+     "params": "0.23B-0.77B (Florence-2) and 8.5B (JoyCaption beta one)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT (Florence-2), Apache-2.0 code for JoyCaption",
+     "released": "2024-06",
+     "status": "active",
+     "does": "Captioners that turn an image into a prompt or tags, which then drives a generator or a training set; Florence-2 is small and runs in a browser, JoyCaption makes long, detailed captions.",
+     "good_at": "Building prompts from reference images and captioning LoRA datasets; Florence-2-large has over 260k monthly downloads.",
+     "weak_at": "Florence captions are terse; JoyCaption needs a quantized build to fit smaller GPUs.",
+     "people_say": "Users run JoyCaption for detailed captions but say it sometimes skips features they want described, and 4-bit bitsandbytes loading has failed for some. Others have asked for a Gradio UI and hit errors serving it with vLLM.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/Florence-2-large",
+      "repo": "https://github.com/fpgaminer/joycaption"
+     },
+     "community_links": [
+      "https://github.com/fpgaminer/joycaption/issues/3",
+      "https://github.com/fpgaminer/joycaption/issues/13",
+      "https://github.com/fpgaminer/joycaption/issues/35",
+      "https://github.com/fpgaminer/joycaption/issues/28"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "huggingface.co/Hunyuan-PromptEnhancer",
+    "huggingface.co/KBlueLeaf",
+    "github.com/city96/ComfyUI-GGUF",
+    "huggingface.co/unsloth",
+    "r/LocalLLaMA",
+    "r/StableDiffusion"
+   ],
+   "gap": "No single open prompt enhancer is validated across image generators; most enhancers are tied to one model family, and there is no standard format for JSON or structured prompts."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Instruction-driven image editing models",
+   "family": "Generation: image, 3D & animation",
+   "why": "FLUX.1 Kontext, Qwen-Image-Edit 2509/2511, FLUX.2 klein, Fibo-Edit and OmniGen2 take over from controlnets and inpainting for many tasks and deserve their own category with fit-in-16GB notes.",
+   "examples": [
+    "FLUX.1 Kontext dev",
+    "Qwen-Image-Edit 2511",
+    "FLUX.2 klein",
+    "Fibo-Edit",
+    "OmniGen2"
+   ]
+  },
+  {
+   "name": "Natively distilled few-step base models",
+   "family": "Generation: image, 3D & animation",
+   "why": "Z-Image-Turbo, ERNIE-Image-Turbo, FLUX.1 schnell, SANA-Sprint and FLUX.2 klein are base models rather than LoRAs and are now the default local choice.",
+   "examples": [
+    "Z-Image-Turbo",
+    "ERNIE-Image-Turbo",
+    "FLUX.1 schnell",
+    "SANA-Sprint"
+   ]
+  },
+  {
+   "name": "Diffusion inference engines and quantization (GGUF, SVDQuant, stable-diffusion.cpp)",
+   "family": "Generation: image, 3D & animation",
+   "why": "Quantized DiT builds decide what fits in 16 GB; stable-diffusion.cpp, ComfyUI-GGUF, Nunchaku and stable-fast keep coming up.",
+   "examples": [
+    "stable-diffusion.cpp",
+    "ComfyUI-GGUF",
+    "Nunchaku (SVDQuant)",
+    "stable-fast"
+   ]
+  },
+  {
+   "name": "Identity-preserving generation (face-ID adapters)",
+   "family": "Generation: image, 3D & animation",
+   "why": "InstantID, PuLID and IP-Adapter-FaceID form a distinct group with shared InsightFace licence and consent issues.",
+   "examples": [
+    "InstantID",
+    "PuLID",
+    "IP-Adapter-FaceID"
+   ]
+  },
+  {
+   "name": "Anime character rigging and layered illustration assets",
+   "family": "Generation: image, 3D & animation",
+   "why": "See-through and related work convert an illustration into Live2D-style layers, which is neither plain layer decomposition nor 3D.",
+   "examples": [
+    "See-through",
+    "LayerD"
+   ]
+  },
+  {
+   "name": "Video IC-LoRA and control adapters (LTX)",
+   "family": "Generation: video",
+   "why": "Lightricks ships many IC-LoRAs (relight, colourization, layout-to-render, alpha) for LTX-2.x video, but they need 22B bases and mostly exceed 16 GB.",
+   "examples": [
+    "LTX-2.5 IC-LoRA Relight",
+    "LTX-2.5 IC-LoRA Alpha-Gen"
+   ]
+  }
+ ]
+}

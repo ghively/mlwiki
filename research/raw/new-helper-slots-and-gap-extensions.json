@@ -1,0 +1,550 @@
+{
+ "chunk": "new-helper-slots-and-gap-extensions",
+ "researched": "2026-12-05",
+ "family": "Agents & safety",
+ "categories": [
+  {
+   "name": "Safety and content-moderation guards",
+   "family": "Agents & safety",
+   "gap": "No open guard is robust to adaptive attacks, multilingual quality outside major languages is thin, and there is still no small open model that judges full multi-turn agent trajectories for safety. Nothing open is built to approve or block a single agent action (for example one shell command); guard models, including Granite Guardian's custom-criteria mode, are the nearest substitutes and only the authors' own tests exist for that use. Llama Guard 3 and 4 ship under Meta community licences and ShieldGemma under Gemma terms (all gated), so Qwen3Guard and Granite Guardian are the plain Apache-2.0 options. Nothing open was found that is built to stop instructions hidden in that text from steering a small model, and one security-triage model card reported that a further training round for prompt-injection resistance did not help at its size and that defence stays outside the model.",
+   "entries": []
+  },
+  {
+   "name": "Tool / function calling small LLMs",
+   "family": "Agents & safety",
+   "gap": "There is no sub-1B open model that reliably refuses out-of-scope requests and handles multi-turn tool chains without fine-tuning on your tools; chat-template and parser bugs across llama.cpp, Ollama and vLLM remain the main source of local failures. Licence traps for commercial use: xLAM-2 and Hammer 2.1 are CC-BY-NC-4.0 (non-commercial), Arch-Function carries a custom Katanemo licence, and FunctionGemma is under Gemma terms (gated); the plainly permissive choices are the Apache-2.0 and MIT general instruct models such as Phi-4-mini-instruct.",
+   "entries": []
+  },
+  {
+   "name": "Small vision-language models (image chat)",
+   "family": "Vision",
+   "gap": "No open vision model under about 1B is yet trusted for counting or dense scene text; very few sub-2B models have independent, non-vendor evaluations; Qwen3.8 27B, Gemma 4 26B-A4B and Qwen3.6 35B-A3B sit at or above the 16 GB line even quantized. Licence traps: Aya Vision 8B is CC-BY-NC-4.0 (non-commercial, gated) and Moondream 3.1 uses the Moondream Model License 1.0, which bars offering it as a hosted general-purpose service; the Qwen3.5, Qwen3-VL, SmolVLM2 and Moondream 2 entries are Apache-2.0.",
+   "entries": []
+  },
+  {
+   "name": "Memory extraction and query expansion",
+   "family": "Agents & safety",
+   "gap": "No trained memory-writer model under about 8B is widely adopted and independently validated; the 4B options come from single authors with their own benchmarks. Nothing open decides what is worth remembering without cloud-grade LLM judgement, and no neutral test set exists for 'junk memory rate' on small models. The memory-writer step reads untrusted text (web pages, tool output, other people's messages). Nothing open was found that is built to stop instructions hidden in that text from steering a small model, and one security-triage model card reported that a further training round for prompt-injection resistance did not help at its size and that defence stays outside the model. Letta, MemOS, LangMem and OpenViking are listed in one combined entry; check each repository's licence before use, and OpenViking is AGPL-3.0.",
+   "entries": [
+    {
+     "name": "Letta",
+     "org": "Letta",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Platform for stateful agents with memory that persists and improves over time (the MemGPT lineage); run as a self-hosted server.",
+     "good_at": "Open source and self-hostable.",
+     "weak_at": "The page does not say whether local OpenAI-compatible endpoints are supported; it depends on an LLM to decide what to store.",
+     "people_say": "No practitioner reports gathered for this entry.",
+     "links": {
+      "repo": "https://github.com/letta-ai/letta",
+      "home": "https://pypi.org/project/letta/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MemOS (PyPI package MemoryOS)",
+     "org": "MemTensor",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Memory operating system for LLM agents with hybrid retrieval and cross-task skill reuse; self-hosted through a docker environment file that sets LLM, embedder, vector and graph databases.",
+     "good_at": "Open source and self-hostable.",
+     "weak_at": "Local model endpoints are not mentioned on the page; needs an LLM and several backing services.",
+     "people_say": "No practitioner reports gathered for this entry.",
+     "links": {
+      "repo": "https://github.com/MemTensor/MemOS",
+      "home": "https://pypi.org/project/MemoryOS/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LangMem",
+     "org": "LangChain",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Toolkit that helps agents learn from interactions over time, with memory extraction and prompt-refinement helpers for LangGraph-style agents.",
+     "good_at": "Open source and self-hostable.",
+     "weak_at": "Examples use hosted Anthropic and OpenAI models; local use is not documented on the page. Version is 0.0.x.",
+     "people_say": "No practitioner reports gathered for this entry.",
+     "links": {
+      "repo": "https://github.com/langchain-ai/langmem",
+      "home": "https://pypi.org/project/langmem/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenViking",
+     "org": "Volcengine",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 (main server, frontend and VikingBot); Apache-2.0 (SDKs, CLI, plugins)",
+     "released": "2026-12",
+     "status": "active",
+     "does": "Context database that unifies agent memory, knowledge retrieval and skills; its setup wizard supports local Ollama among other providers.",
+     "good_at": "Open source and self-hostable.",
+     "weak_at": "The AGPL-3.0 server licence constrains network-service redistribution; arbitrary OpenAI-compatible endpoints are not stated.",
+     "people_say": "No practitioner reports gathered for this entry.",
+     "links": {
+      "repo": "https://github.com/volcengine/OpenViking",
+      "home": "https://pypi.org/project/openviking/"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  {
+   "name": "HTML to Markdown conversion",
+   "family": "Documents & text",
+   "gap": "No permissively licensed small model that is both fast and faithful on arbitrary HTML including tables, code and math; ReaderLM-v2 is non-commercial and MinerU-HTML is CUDA/vLLM-first. Page text is untrusted: a converter model can be steered by instructions hidden in the page, so keep its output as data and do not let it grant permissions or trigger actions. ReaderLM-v2 is CC-BY-NC-4.0.",
+   "entries": []
+  },
+  {
+   "name": "Prompt compression and context pruning",
+   "family": "Documents & text",
+   "gap": "No permissively licensed, multilingual, query-aware pruner that is both small and independently validated; the best-known pruners (Provence, XProvence, PISCO) are non-commercial, and soft-compression methods require specific 7B readers without quantised builds. None of the open compressors is built for agent histories (tool calls, errors, decisions): they were trained on documents or meeting transcripts, and all of them raise hallucination risk because details are lost. Compressors read untrusted text (documents, web pages, tool output), and an attacker's hidden instructions can survive compression, so treat compressed output as data and never as permission to act.",
+   "entries": []
+  },
+  {
+   "name": "Shell-command risk classification",
+   "family": "Agents & safety",
+   "gap": "No independently validated open classifier for shell risk exists. Tiny classifiers (Interlock, Cat Shell Risk Commander) have only the authors' own tests, and there is no shared benchmark of real agent traffic. Vendor auto-mode classifiers are closed and cloud-hosted. Interlock is described in the wiki twice with conflicting licence data: its own page entry says MIT including embedded weights, while commenters on its Show HN asked to see the code and licence before installing a binary, and the page does not link a reviewable source repository. Treat Interlock as unreviewed until its source and licence are confirmed in a repository you can read; the open options with readable code are the rule engines and the Apache-2.0 or MIT classifiers listed here.",
+   "entries": []
+  },
+  {
+   "name": "Judges and reward models",
+   "family": "Agents & safety",
+   "gap": "Very few judges under 2B are trained on modern data; most are 4B-8B. There is no maintained neutral leaderboard for small judges now that RewardBench is unmaintained, and no good open judge trained specifically on agent or tool-use behaviour beyond the OpenHands critic. Nothing open is built to decide whether an agent's loop goal is met or whether a single agent action should be approved; small general instruct models are used instead, and practitioners report they can be consistent across reruns yet poorly correlated with human ratings, so deterministic checks should come first. One practitioner found a small local judge consistent across reruns but poorly correlated with human ratings, harsher than humans and confident when wrong; keep a loop-turn limit and test any judge against a couple of dozen outcomes you have labelled yourself.",
+   "entries": [
+    {
+     "name": "Ragas",
+     "org": "Ragas (explodinggradients)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Evaluation toolkit for LLM and RAG applications with metrics and test-set generation; judge metrics call an LLM you configure.",
+     "good_at": "Open source and self-hostable.",
+     "weak_at": "The page's example uses a hosted OpenAI model; local judges are not described, and metrics were tuned on large judges. The repository page showed a different organisation name, so it may have moved.",
+     "people_say": "No practitioner reports gathered for this entry.",
+     "links": {
+      "repo": "https://github.com/explodinggradients/ragas",
+      "home": "https://pypi.org/project/ragas/"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  {
+   "name": "Helper model slots for local agents (vision, compression, web extract, approval, delegation, titles, MCP routing, goal judge, memory flush)",
+   "family": "How people use them (app-level categories)",
+   "maturity": "early",
+   "does": "Small side models that a local agent harness calls for chores around the main model: read an image or screenshot, compress long context, convert or summarise a web page, score whether an action should be approved, take a delegated sub-task, write a session title, choose among MCP tools, judge whether a goal or loop condition is met, and write or flush memories and search past skills and sessions.",
+   "state_of_play": "Each slot already has a home elsewhere in the wiki: vision (Small vision-language models), compression (Prompt compression and context pruning), web extract (HTML to Markdown conversion), approval (Safety and content-moderation guards and Shell-command risk classification), delegation and MCP tool choice (Tool / function calling small LLMs and Tool and skill retrieval for agents), titles (Background task models for chat apps and Tiny title generation), goal judging (Judges and reward models), and memory flush and session search (Memory extraction and query expansion). Chat front ends already advise one small, fast, non-reasoning model for housekeeping calls, and a small multimodal general model such as Qwen3.5 4B is a common stand-in for several slots at once; the entries below are the purpose-built or general options the catalog lists for these jobs.",
+   "gap": "No independent evidence was found on whether one small model can cover all of these slots well or whether per-slot models do better, so any combined setup is a hypothesis to test on your own traffic. No open model is built for approval or for goal judging; guard and judge models are substitutes. Slots that read untrusted text (web extract, compression, memory flush) need their output treated as data. Several well-known purpose-built options are non-commercial or custom-licensed (ReaderLM-v2, xLAM-2, Hammer 2.1, Aya Vision, Llama Guard, Arch-Function, Moondream 3.1).",
+   "uses": [
+    "Choosing a model per helper slot in a local agent harness",
+    "Deciding whether one small model can serve several light slots",
+    "Checking licences before shipping a helper model in a product"
+   ],
+   "watch": [
+    "Model cards of the entries below",
+    "huggingface.co/Qwen and huggingface.co/ibm-granite small models",
+    "r/LocalLLaMA threads on auxiliary and task models"
+   ],
+   "entries": [
+    {
+     "name": "Qwen3.5 4B and 9B",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "4B / 9B",
+     "footprint_gb": 3.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "The mid-size natively multimodal Qwen3.5 models; the 4B fits in about 3.5 GB at 4-bit and the 9B in about 6.5 GB, both with image and video input and hybrid thinking.",
+     "good_at": "Best general local image understanding per gigabyte for many users: OCR, charts, screenshots, photo labelling and captioning with tool-use ability in the same model.",
+     "weak_at": "Thinking-on mode on dense images can time out or return empty output; Q8 builds of the 9B were reported unreliable in one community test; occasional wrong-subject labels.",
+     "people_say": "A June 2026 r/LocalLLaMA vision test mirrored on prismix put the 4B at Q4 with thinking off as the best 4-8 GB pick and the 9B at Q4 as solid but its Q8 as unusable. A PhotoPrism test found the 4B the strongest self-hosted photo labeller but sometimes naming the wrong subject.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "home": "https://qwen.ai/blog?id=qwen3.5"
+     },
+     "community_links": [
+      "https://prismix.dev/news/ec6b5490ed7e",
+      "https://www.reddit.com/r/LocalLLaMA/comments/1ubx4rw/best_local_model_for_vision_2nd_benchmark_update/",
+      "https://docs.photoprism.app/developer-guide/vision/model-comparison/"
+     ],
+     "popularity": {
+      "downloads": 5354462,
+      "licence": "apache-2.0",
+      "likes": 2390,
+      "updated": "2026-03-02"
+     }
+    },
+    {
+     "name": "Phi-4-mini-instruct",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "3.8B",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Small dense instruct model with native function-calling format, widely pitched as a single-pick small agent model.",
+     "good_at": "Permissive licence; native tool tokens; fits an 8 GB GPU quantized.",
+     "weak_at": "Weaker multilingual and knowledge; reliability still drops on multi-step plans.",
+     "people_say": "A July 2026 agent-capability review ranked it the top small pick, paired with grammar-constrained decoding; footprint is an estimate for Q4.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/Phi-4-mini-instruct"
+     },
+     "community_links": [
+      "https://d-central.tech/local-llm-agent-capability/"
+     ],
+     "popularity": {
+      "downloads": 300316,
+      "licence": "mit",
+      "likes": 889,
+      "updated": "2025-12-10"
+     }
+    },
+    {
+     "name": "Chat-Titles-230M",
+     "org": "OleFranz",
+     "kind": "neural-model",
+     "params": "0.23B (LFM2.5-230M)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 declared on the fine-tune; base LFM2.5 licence is listed as other",
+     "released": "2026-05",
+     "status": "active",
+     "does": "LFM2.5-230M fine-tuned on a chat-titles dataset to give short chat titles; GGUF build available.",
+     "good_at": "Drop-in small model for local chat UIs, with training script on GitHub.",
+     "weak_at": "Base model licence needs checking; small user base.",
+     "people_say": "A couple of hundred downloads of the GGUF; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/OleFranz/Chat-Titles-230M",
+      "repo": "https://github.com/OleFranz/Chat-Titles-230M"
+     },
+     "community_links": [],
+     "popularity": {
+      "licence": "apache-2.0",
+      "updated": "2026-06-27",
+      "downloads": 32,
+      "likes": 2
+     }
+    },
+    {
+     "name": "MCP ToolRank 33M",
+     "org": "Christian Engel",
+     "kind": "neural-model",
+     "params": "33M",
+     "footprint_gb": 0.15,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "bge-small fine-tuned on tool name-and-description text to retrieve MCP tools, with a 34 MB int8 ONNX file and a gateway CLI that offers BM25 plus an optional ToolRank hybrid.",
+     "good_at": "Millisecond-level routing on CPU for MCP tool catalogues.",
+     "weak_at": "Trained on a limited set of tool families, evaluated on answerable queries only, and its own card says gains on some sets are within noise.",
+     "people_say": "Very new with a few hundred downloads.",
+     "links": {
+      "hf": "https://huggingface.co/christianengel/mcp-toolrank-33m"
+     },
+     "community_links": [],
+     "popularity": {
+      "downloads": 411,
+      "licence": "apache-2.0",
+      "likes": 1,
+      "updated": "2026-11-20"
+     }
+    },
+    {
+     "name": "MiniCheck (Flan-T5-Large, DeBERTa-v3-Large, RoBERTa-Large)",
+     "org": "UT Austin / NYU (Tang, Laban, Durrett)",
+     "kind": "neural-model",
+     "params": "770M / 435M / 355M",
+     "footprint_gb": 1.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "Sentence-level fact checkers that take a document and a claim and say whether the claim is supported, trained on synthetic multi-sentence reasoning data.",
+     "good_at": "Strong small checker per its authors; GGUF and ONNX ports; available through Ollama as bespoke-minicheck.",
+     "weak_at": "Claim-by-claim (you split the answer into sentences); documents beyond the context window must be chunked.",
+     "people_say": "One commenter describes the Bespoke-MiniCheck model as a pretty good detector of whether a claim is supported by its context, and calls it very useful for RAG. GitHub users mostly raise practical questions: how to run the 7B model under vLLM, how to enable GPU use now that the device parameter is gone, and how to reproduce the fine-tuning recipe.",
+     "links": {
+      "hf": "https://huggingface.co/lytang/MiniCheck-Flan-T5-Large",
+      "repo": "https://github.com/Liyan06/MiniCheck"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42325209",
+      "https://github.com/Liyan06/MiniCheck/issues/12",
+      "https://github.com/Liyan06/MiniCheck/issues/7",
+      "https://github.com/Liyan06/MiniCheck/issues/15"
+     ],
+     "voices_checked": "2026-12-03",
+     "popularity": {
+      "licence": "mit",
+      "stars": 234,
+      "updated": "2024-12-20",
+      "downloads": 27642,
+      "likes": 16
+     }
+    },
+    {
+     "name": "Hindsight (agent memory system) and hs-decide-1-flash",
+     "org": "Vectorize (hindsight.ai)",
+     "kind": "neural-model",
+     "params": "0.8B decision model",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (hs-decide); MIT (Hindsight code)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "hs-decide-1-flash is a 0.8B Qwen3.5-based model that answers small memory decisions (is this new, does it matter, is the evidence enough) as typed probabilities in one forward pass; it runs at recall pruning, deduplication, consolidation and reflection steps inside the Hindsight memory system.",
+     "good_at": "Replaces many small LLM calls with one cheap one; serve on vLLM, MLX or Transformers.",
+     "weak_at": "Off by default in open-source Hindsight 1.2; on the cheapest LLMs its own cost can raise the total; reflect quality dips for some LLMs.",
+     "people_say": "Hindsight itself is one of the most-starred agent-memory projects (about 64k stars); the decision-model release was announced on Hacker News with little discussion.",
+     "links": {
+      "hf": "https://huggingface.co/hindsight-ai/hs-decide-1-flash",
+      "repo": "https://github.com/hindsightai/hindsight",
+      "home": "https://hindsight.ai/oss/blog/2026/11/03/hindsight-models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50354353"
+     ],
+     "popularity": {
+      "licence": "apache-2.0",
+      "stars": 64571,
+      "updated": "2026-11-27",
+      "downloads": 3068,
+      "likes": 34
+     }
+    },
+    {
+     "name": "FastEmbed",
+     "org": "Qdrant",
+     "kind": "library",
+     "params": "e.g. bge-small 33M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-07",
+     "status": "active",
+     "does": "Python library on ONNX Runtime for dense, sparse (SPLADE++), late-interaction (ColBERT, ColPali), image embeddings and cross-encoder reranking without PyTorch; fastembed-gpu adds CUDA and CoreML works on Apple silicon.",
+     "good_at": "Lightweight, no GPU needed, default bge-small model; good fit for serverless and containers.",
+     "weak_at": "Only listed models work out of the box; CoreML compiles per token length and falls back to CPU for small batches; GPU setup can need troubleshooting.",
+     "people_say": "A container user reports memory growing until the pod is killed when embedding many texts with a small bge model, echoing an older report of high memory on large texts.",
+     "links": {
+      "repo": "https://github.com/qdrant/fastembed"
+     },
+     "community_links": [
+      "https://github.com/qdrant/fastembed/issues/222"
+     ],
+     "popularity": {
+      "licence": "Apache-2.0",
+      "stars": 3320,
+      "updated": "2026-12-02"
+     }
+    },
+    {
+     "name": "trafilatura",
+     "org": "Adrien Barbaresi (adbar)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (GPLv3+ before v1.8)",
+     "released": "2019",
+     "status": "active",
+     "does": "Python and CLI tool for crawling, main-text extraction and metadata, outputting TXT, Markdown, JSON, XML-TEI and more, with readability and jusText fallbacks.",
+     "good_at": "Robust article extraction including old hand-written HTML, non-English pages and metadata such as dates; the usual pick for RAG preprocessing.",
+     "weak_at": "Does not render JavaScript; occasional smashed words or truncated pages on odd markup; markdown fidelity for tables and code is basic.",
+     "people_say": "HN users call it the most reliable extractor they have tried, especially on 1990s HTML and non-English pages, and one chose it over Readability ports for quality and metadata. The long-running bug-list issue shows missing text or smashed words on some pages.",
+     "links": {
+      "repo": "https://github.com/adbar/trafilatura",
+      "home": "https://trafilatura.readthedocs.io/en/latest/evaluation.html"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37124424",
+      "https://news.ycombinator.com/item?id=44067409",
+      "https://github.com/adbar/trafilatura/issues/4"
+     ],
+     "popularity": {
+      "licence": "Apache-2.0",
+      "stars": 7281,
+      "updated": "2026-12-02"
+     }
+    },
+    {
+     "name": "LLMLingua-2",
+     "org": "Microsoft Research",
+     "kind": "neural-model",
+     "params": "177M (BERT multilingual base) / 559M (XLM-RoBERTa large)",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (XLM-R large) / Apache-2.0 (BERT-base model card)",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "Task-agnostic prompt compressor: a token-classification encoder trained on GPT-4-distilled MeetingBank data predicts which tokens to keep, giving 2x-5x shorter prompts without a causal LM.",
+     "good_at": "Fast CPU-friendly compression of long documents or transcripts with a controllable rate and no query needed.",
+     "weak_at": "512-token limit per pass (same as base model); compression raises hallucination risk because details are lost; trained on meeting data.",
+     "people_say": "A maintainer states the context limit equals the base model's 512 tokens. An independent 2025 study ranks the LLMLingua family near the top at high compression but reports all methods increase hallucination.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/llmlingua-2-xlm-roberta-large-meetingbank",
+      "repo": "https://github.com/microsoft/LLMLingua",
+      "paper": "https://arxiv.org/abs/2403.12968",
+      "home": "https://www.microsoft.com/en-us/research/project/llmlingua/"
+     },
+     "community_links": [
+      "https://huggingface.co/microsoft/llmlingua-2-xlm-roberta-large-meetingbank/discussions/2"
+     ],
+     "popularity": {
+      "licence": "mit",
+      "stars": 6932,
+      "updated": "2025-01-08",
+      "downloads": 304893,
+      "likes": 30
+     }
+    },
+    {
+     "name": "Granite Guardian 4.1 (8B)",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "An 8B judge that checks harm, jailbreaks, RAG groundedness and relevance, function-call hallucination and any custom criteria you write, with a thinking and a non-thinking mode.",
+     "good_at": "One model for safety and agent/RAG checks; Apache-2.0; official GGUF; usable as a reward model.",
+     "weak_at": "English only per its card; heavier than encoder guards.",
+     "people_say": "Reviewers single it out as the guard that also checks tool calls and groundedness; few forum threads yet.",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-guardian-4.1-8b"
+     },
+     "community_links": [
+      "https://vdf.ai/blog/open-weight-guard-models-on-premises-ai/"
+     ],
+     "popularity": {
+      "downloads": 9601,
+      "licence": "apache-2.0",
+      "likes": 52,
+      "updated": "2026-08-27"
+     }
+    },
+    {
+     "name": "Qwen3Guard-Gen (0.6B / 4B / 8B)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "0.6B / 4B / 8B",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Generative safety classifiers built on Qwen3 that label a prompt or a reply as safe, controversial or unsafe, with violated categories, across 119 languages and dialects.",
+     "good_at": "Three-level severity (lets you choose strictness), very wide language coverage, a 0.6B size that fits on a phone, GGUF and NPU builds on the Hub.",
+     "weak_at": "Fixed category list; the tokenizer and config disagree about context length; template problems in vLLM reported.",
+     "people_say": "In one independent open-source guard comparison the 4B model had the highest recall while the 12B Llama Guard and 20B gpt-oss-safeguard were more conservative. Hub threads are mostly about chat-template errors in vLLM and the unsafe categories list.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B",
+      "paper": "https://huggingface.co/papers/2510.14276"
+     },
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B/discussions/8",
+      "https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B/discussions/7",
+      "https://arxiv.org/html/2605.28830v1"
+     ],
+     "popularity": {
+      "downloads": 90442,
+      "licence": "apache-2.0",
+      "likes": 97,
+      "updated": "2025-11-07"
+     }
+    }
+   ]
+  }
+ ]
+}

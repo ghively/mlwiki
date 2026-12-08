@@ -1,0 +1,3593 @@
+{
+ "chunk": "ecosystems-hubs-catalogs-2",
+ "family": "Ecosystems, hubs & catalogs",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "MediaPipe task bundles",
+   "does": "Ready-made, single-file model bundles (.task, .tflite, .litertlm) that Google's MediaPipe Tasks API loads to run vision, audio, text, embedding and small generative jobs on phones, browsers, desktops and boards.",
+   "uses": [
+    "hand, face and body tracking in webcams and phones",
+    "background blur and selfie segmentation",
+    "on-device sound, text and language classification",
+    "offline dictation, speech synthesis and RAG on a phone",
+    "gesture control of apps and games"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "MediaPipe is now at 1.x (1.2.3 shipped 2026-11-11) and the Solutions guide lists 22 Tasks across vision, audio, text, retrieval and decision. The classic landmark and detector bundles (BlazeFace, Face Mesh, hand, pose, holistic, selfie segmentation, YAMNet, EfficientDet-Lite) are unchanged workhorses, and the 2023-era legacy mp.solutions API is officially unsupported since March 2023 even though old tutorials still use it. The new 2026 wave is generative and semantic: an on-device Audio Transcriber (Parakeet TDT), Text-to-Speech (Kokoro, PocketTTS, Phonon), Decision Maker (single-pass scoring of choices, booleans and rubrics), Semantic Retriever and Universal Embedder (EmbeddingGemma 2, text/image/audio in one space), and 200M Gemma proofreader and summarizer models. Bundles are now mirrored on Hugging Face under litert-community, which makes them easy to fetch without Google's CDN. Open problems people raise are landmark jitter, GPU delegates that silently fall back to CPU or fail on Jetson, Python-version wheel lag, and Model Maker (last PyPI release 2024-04) not covering pose or audio fine-tuning.",
+   "entries": [
+    {
+     "name": "MediaPipe Face Detector (BlazeFace short and full range)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "n/a (sub-1M)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0 (per litert-community HF card)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Finds faces and returns a box plus six keypoints (eyes, nose, mouth, ear tragions). Two bundles: short range for selfie-distance faces and full range for faces further away.",
+     "good_at": "Very small and fast, so it works as the first stage in front of a landmarker or a face-recognition model on any phone or browser.",
+     "weak_at": "Boxes and six points only; no identity, age or expression. Short-range version misses small distant faces.",
+     "people_say": "Qualcomm AI Hub republishes it as MediaPipe-Face-Detection for Snapdragon NPUs. One GitHub user reports the Python face detection task running on CPU even though the GPU delegate was requested.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/MediaPipe-FaceDetector-BlazeFace-Short-Range",
+      "home": "https://developers.google.com/edge/mediapipe/solutions/guide"
+     },
+     "community_links": [
+      "https://github.com/google-ai-edge/mediapipe/issues/5742"
+     ]
+    },
+    {
+     "name": "MediaPipe Face Landmarker (Face Mesh V2 with blendshapes)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "n/a (few M)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0 (per litert-community HF card)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Predicts 478 3D face landmarks, 52 ARKit-style expression blendshape weights and a head transformation matrix in real time from ordinary video.",
+     "good_at": "Driving avatars, face filters and gaze or expression tracking with no depth camera; the blendshapes plug straight into 3D character rigs.",
+     "weak_at": "Landmarks jitter on a still face unless you add your own smoothing; metric conversion of the normalised output is fiddly in the web build; one face model for every skin tone and camera is never perfect.",
+     "people_say": "The long-running complaint on GitHub is jitter in the landmark stream, and Google's answer has been to filter rather than retrain. Web developers ask how to turn normalised landmarks into metric space and end up reverse-engineering the facial transformation matrix.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/MediaPipe-FaceLandmarker",
+      "home": "https://developers.google.com/edge/mediapipe/solutions/guide"
+     },
+     "community_links": [
+      "https://github.com/google-ai-edge/mediapipe/issues/4756",
+      "https://github.com/google-ai-edge/mediapipe/issues/4507"
+     ]
+    },
+    {
+     "name": "MediaPipe Hand Landmarker",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "n/a (palm detector plus landmark net)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0 (per litert-community HF card)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Palm detector plus a 21-point 3D hand landmark model that also reports left or right hand, for several hands at once.",
+     "good_at": "Webcam hand tracking, finger counting, air-drawing, sign-language and VR-style interaction on laptops and phones with no special hardware.",
+     "weak_at": "Hands held close to other hands or only partly in frame; first-person camera scenes; no wrist-to-forearm or full-arm pose.",
+     "people_say": "Hobbyist Show HN projects (a Linux desktop gesture controller, a webcam game controller, a vibe-coded physics demo driven by hand tracking) keep picking it as the first choice. An egocentric hand-tracking comparison reported it too weak to score when bystander hands were in view.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/MediaPipe-HandLandmarker-Full",
+      "paper": "https://research.google/blog/on-device-real-time-hand-tracking-with-mediapipe/",
+      "home": "https://developers.google.com/edge/mediapipe/solutions/guide"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50183076",
+      "https://news.ycombinator.com/item?id=40037619"
+     ]
+    },
+    {
+     "name": "MediaPipe Gesture Recognizer",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "n/a (hand landmarker plus small classifier)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0 (per litert-community HF card)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Chains the hand landmarker with a classifier that names common hand gestures (open palm, fist, thumbs up and similar) and returns them with the landmarks.",
+     "good_at": "Quick gesture-control prototypes; the classifier can be retrained for custom gestures with Model Maker.",
+     "weak_at": "A fixed small gesture vocabulary; custom gestures need your own labelled images and the aging Model Maker.",
+     "people_say": "Qualcomm AI Hub republishes the hand-gesture model as MediaPipe-Hand-Gesture-Recognition for Snapdragon NPUs. Model Maker users ask for newer backbones such as MobileNetV4 and say the tooling has not kept pace.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/MediaPipe-GestureRecognizer",
+      "home": "https://developers.google.com/edge/mediapipe/solutions/guide"
+     },
+     "community_links": [
+      "https://github.com/google-ai-edge/mediapipe/issues/5538"
+     ]
+    },
+    {
+     "name": "MediaPipe Pose Landmarker (BlazePose GHUM lite, full, heavy)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "n/a (three sizes)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0 (per litert-community HF card)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Tracks 33 body landmarks in image and world coordinates for one or a few people, with an optional person segmentation mask.",
+     "good_at": "Fitness, physio and dance apps where one person stands in front of a camera; the lite model is light enough for old phones.",
+     "weak_at": "Crowds, unusual or acrobatic poses and views from behind; jitter in the web build; not compatible with the 17-point COCO skeleton.",
+     "people_say": "Users want to fine-tune it because it underperforms on posterior views, but Model Maker does not support pose. Several GitHub threads over years say the jitter must be fixed in the model, not by filters.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Lite",
+      "paper": "https://arxiv.org/abs/2006.10204",
+      "home": "https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker"
+     },
+     "community_links": [
+      "https://github.com/google-ai-edge/mediapipe/issues/5295",
+      "https://github.com/google-ai-edge/mediapipe/issues/4507"
+     ]
+    },
+    {
+     "name": "MediaPipe Holistic Landmarker",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "n/a (face, hand and pose nets combined)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0 (per litert-community HF card)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "One pipeline that outputs face, both hands and body pose landmarks together for a single person.",
+     "good_at": "VTuber-style avatar driving and full-body motion capture from a plain webcam.",
+     "weak_at": "Only one person at a time and heavier than running one landmarker alone.",
+     "people_say": "Web developers asked early for a way to run Holistic in a Web Worker, which is still a common integration pain. It is the usual base for browser mocap toys.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/MediaPipe-HolisticLandmarker",
+      "home": "https://developers.google.com/edge/mediapipe/solutions/guide"
+     },
+     "community_links": [
+      "https://github.com/google-ai-edge/mediapipe/issues/2506"
+     ]
+    },
+    {
+     "name": "MediaPipe Image Segmenter (selfie, multiclass, hair, DeepLab-V3)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "n/a (about 16 MB multiclass model)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0 (per litert-community HF card)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Pixel-level masks. The selfie multiclass bundle splits a person into background, hair, body skin, face skin, clothes and others; DeepLab-V3 gives general 20-class scenes; selfie square and landscape give a plain person mask.",
+     "good_at": "Video-call background blur and AR hair or clothes recolouring on-device at camera frame rate.",
+     "weak_at": "Small 256x256 masks have soft edges; fixed class sets; poor for anything but people and a few common objects.",
+     "people_say": "The selfie model is also published by ONNX-community, Qualcomm AI Hub and Software Mansion (ExecuTorch), so many runtimes carry it.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Selfie-Multiclass",
+      "home": "https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "MediaPipe Interactive Segmenter (MagicTouch)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "n/a (30.5 MB INT8 encoder plus decoder)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0 (per litert-community HF card)",
+     "released": "2026",
+     "status": "active",
+     "does": "Tap or scribble on an object and get its cut-out mask; the image is encoded once and each stroke only runs a small decoder, SAM-style but tiny.",
+     "good_at": "Photo-editing cut-outs in a browser or phone app at interactive speed.",
+     "weak_at": "768x768 working resolution; masks are coarser than SAM-class models; one object per stroke set.",
+     "people_say": "No sizeable forum thread yet; the bundle only reached the community hub in November 2026. Devs comparing with MobileSAM, EdgeTAM and FastSAM on Snapdragon will treat it as the smallest official option.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/MediaPipe-InteractiveSegmenter-MagicTouch",
+      "home": "https://developers.google.com/edge/mediapipe/solutions/vision/interactive_segmenter"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MediaPipe Object Detector (EfficientDet-Lite0 and Lite2)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "about 4M (Lite0)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple",
+      "mcu"
+     ],
+     "licence": "Apache-2.0 (per litert-community HF card)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "COCO-style 80-class box detector in float16, float32 and int8 variants, wrapped with labels so the Tasks API can load it directly.",
+     "good_at": "Raspberry Pi and phone object detection with a one-line API; custom classes can be trained with Model Maker.",
+     "weak_at": "Older architecture than YOLO-family and RT-DETR models; accuracy on small objects is modest.",
+     "people_say": "Newer detectors (YOLO family, RF-DETR) are what Qualcomm AI Hub and Intel Geti now ship. Model Maker support for newer backbones such as MobileNetV4 is an open feature request.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/MediaPipe-ObjectDetector-EfficientDet-Lite0",
+      "home": "https://developers.google.com/edge/mediapipe/solutions/guide"
+     },
+     "community_links": [
+      "https://github.com/google-ai-edge/mediapipe/issues/5538"
+     ]
+    },
+    {
+     "name": "MediaPipe Image Classifier and Image Embedder (EfficientNet-Lite0, MobileNet-V3)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "about 5M",
+     "footprint_gb": 0.03,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple",
+      "mcu"
+     ],
+     "licence": "Apache-2.0 (per litert-community HF card)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Classifier labels an image with one of 1,000 ImageNet classes (5.4 MB int8). Embedder returns a feature vector for visual similarity search and can compare two images by cosine.",
+     "good_at": "Tiny download and trivial deployment; fine-tune the classifier head on a few hundred of your own photos with Model Maker.",
+     "weak_at": "ImageNet-era labels and features; modern CLIP or SigLIP embedders understand far more concepts.",
+     "people_say": "Used mostly as teaching examples and for quick custom classifiers. For open-vocabulary search the community has moved to CLIP-family models, which Qualcomm AI Hub and Core ML both also ship.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/MediaPipe-ImageClassifier-EfficientNet-Lite0",
+      "home": "https://developers.google.com/edge/mediapipe/solutions/vision/image_classifier"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MediaPipe Audio Classifier (YAMNet)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "about 3.7M",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple",
+      "mcu",
+      "npu"
+     ],
+     "licence": "Apache-2.0 (per litert-community HF card)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Labels audio clips or a live stream against 521 everyday sound classes such as speech, dog bark, siren and glass breaking.",
+     "good_at": "Sound-event awareness on a phone or Pi, on clips or a live stream.",
+     "weak_at": "Fixed AudioSet classes; mixed sound scenes get several weak labels instead of clean separation.",
+     "people_say": "A Model Maker thread says a custom audio classifier is not supported and the poster fell back to plain TensorFlow Lite training. YAMNet is also on Qualcomm AI Hub, which shows how widely it is reused.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/MediaPipe-AudioClassifier-YAMNet",
+      "home": "https://developers.google.com/edge/mediapipe/solutions/guide"
+     },
+     "community_links": [
+      "https://github.com/google-ai-edge/mediapipe/issues/5162"
+     ]
+    },
+    {
+     "name": "MediaPipe Text Classifier, Text Embedder and Language Detector",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "6M to 300M (MobileBERT 25.7 MB, USE 6.1 MB, EmbeddingGemma-300M)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple"
+     ],
+     "licence": "Apache-2.0 for MobileBERT, USE and language detector; Gemma Terms for the EmbeddingGemma bundle",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Three small text tools: a MobileBERT sentiment classifier, a text embedder (100-dim Universal Sentence Encoder or the new EmbeddingGemma-300M bundle) and a detector for over 110 languages.",
+     "good_at": "Offline sentiment, language routing and semantic similarity inside apps with a few MB of model.",
+     "weak_at": "The sentiment model is English movie-review trained; USE vectors are short and old compared with modern embedders.",
+     "people_say": "No forum threads found for these three tasks. The EmbeddingGemma bundle, under Gemma Terms rather than Apache-2.0, is where Google's text-embedding path now points.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/MediaPipe-LanguageDetector",
+      "home": "https://developers.google.com/edge/mediapipe/solutions/guide"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MediaPipe Audio Transcriber (Parakeet TDT 0.6B v3 INT8)",
+     "org": "Google (model by NVIDIA)",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "CC-BY-4.0 (credit NVIDIA in your open-source notices)",
+     "released": "2026",
+     "status": "active",
+     "does": "Speech-to-text with punctuation and capitalisation for 25 European languages, packaged as one INT8 .litertlm file of about 615 MB with optional interim streaming results.",
+     "good_at": "Dictation and offline transcription inside an Android, iOS, web or Python app with one API.",
+     "weak_at": "Large first download; European languages only; Flutter GPU is limited to Apple platforms; the docs publish no accuracy or speed limits.",
+     "people_say": "Parakeet V3 is the model many Mac dictation tools already use, and users praise its near-instant output but note occasional stutter issues.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/parakeet-tdt-0.6b-v3",
+      "home": "https://developers.google.com/edge/mediapipe/solutions/audio/audio_transcriber"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47040375"
+     ]
+    },
+    {
+     "name": "MediaPipe Text-to-Speech (Kokoro-82M, PocketTTS, Phonon-31M)",
+     "org": "Google (models by hexgrad, Kyutai and community)",
+     "kind": "neural-model",
+     "params": "31M to 100M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple"
+     ],
+     "licence": "Kokoro and Phonon Apache-2.0; PocketTTS CC-BY-4.0 (credit Kyutai)",
+     "released": "2026",
+     "status": "active",
+     "does": "Local text-to-speech that returns 24 kHz mono audio. Kokoro-82M (about 295 MB, 54 voices, 9 language variants), PocketTTS 100M (163 MB English or 760 MB multilingual) and the tiny English-only Phonon 31M (87 MB).",
+     "good_at": "One API across web, Android, iOS, Python and Flutter, so an app can ship offline voice without choosing a runtime.",
+     "weak_at": "You download and name the model files yourself; GPU only helps Kokoro and only on some platforms; each model covers a short language list.",
+     "people_say": "Kokoro-82M already has Core ML (FluidInference and others) and OpenVINO conversions on Hugging Face. The tiny Phonon bundle is new enough that threads about it do not yet exist.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/Kokoro-82M",
+      "home": "https://developers.google.com/edge/mediapipe/solutions/audio/text_to_speech"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MediaPipe Decision Maker (Laya, GLiNER2.5-Decide, EmbeddingGemma)",
+     "org": "Google (Laya by Convai Innovations)",
+     "kind": "neural-model",
+     "params": "149M to 740M (Laya 149M; Gemma 4 E2B or E4B optional)",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple"
+     ],
+     "licence": "Laya bundle Apache-2.0; EmbeddingGemma and Gemma bundles under Gemma Terms",
+     "released": "2026",
+     "status": "active",
+     "does": "Scores structured decisions in one forward pass instead of generating text: pick one of several options, answer a yes or no condition with a probability, or grade a rubric as an expected score.",
+     "good_at": "Fast, calibrated routing, triage and tagging where a small cross-encoder beats prompting a generative model; works on text and, with the larger EmbeddingGemma 2, on images and audio.",
+     "weak_at": "Cross-encoder windows are only 256 or 512 tokens; negated or unless-style conditions confuse the bi-encoder variants; Laya bundle is about 679 MB.",
+     "people_say": "Hacker News commenters discussing Google's cloud decisions API pointed straight at this on-device task as the local equivalent. A practitioner there warned that LLM yes and no log-probabilities are badly calibrated, which is the gap these models target, and another noted NLI models were the older version of the same idea.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/MediaPipe-DecisionMaker-Laya",
+      "home": "https://developers.google.com/edge/mediapipe/solutions/decision/decision_maker"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50456791"
+     ]
+    },
+    {
+     "name": "MediaPipe Universal Embedder and Semantic Retriever (EmbeddingGemma 2)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "270M, 440M or 740M",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (per MediaPipe docs)",
+     "released": "2026",
+     "status": "active",
+     "does": "Embeds text, images and (in the 740M model) 16 kHz audio into one 768-dim space, and a retriever task stores vectors in SQLite or in memory and returns the nearest chunks for on-device RAG.",
+     "good_at": "Private semantic search over notes, photos and recordings on a phone or laptop without a vector-database server.",
+     "weak_at": "Vision needs the 440M or 740M model and audio only the 740M one; browsers keep the index in memory only; video is mentioned but not an accepted input.",
+     "people_say": "A developer indexed the entire Hacker News archive on a laptop integrated GPU through OpenVINO using EmbeddingGemma 2, a sign the family runs well outside Google runtimes. Commenters on the Decision API thread noted Google is plainly going multimedia with these embedders.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/embeddinggemma-2-740m-litert-lm",
+      "home": "https://developers.google.com/edge/mediapipe/solutions/retrieval/universal_embedder"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50290767",
+      "https://news.ycombinator.com/item?id=50456791"
+     ]
+    },
+    {
+     "name": "MediaPipe Text Proofreader and Text Summarizer (200M Gemma)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "0.2B",
+     "footprint_gb": 0.35,
+     "runs_on": [
+      "phone",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Gemma Terms of Use (Hugging Face cards; one Google page says Apache-2.0, so check the card)",
+     "released": "2026",
+     "status": "active",
+     "does": "Two tiny mixed int4 and int8 Gemma models of about 118 MB each: one fixes spelling, grammar and style; the other writes a one or two sentence TLDR or 3 to 5 key points.",
+     "good_at": "Peak RAM around 200 to 350 MB, so they fit any phone and run offline.",
+     "weak_at": "No web build yet; English-centric small models; summaries and corrections are shallow compared with 1B-plus models.",
+     "people_say": "Too new for forum discussion. The licence mismatch between Google's page and the Hugging Face cards is worth watching before shipping.",
+     "links": {
+      "hf": "https://huggingface.co/litert-community/MediaPipe-TextProofreader-200M",
+      "home": "https://developers.google.com/edge/mediapipe/solutions/text/text_proofreader"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MediaPipe framework and Tasks SDK",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "The runtime and graph framework behind all Tasks, with Python, Web, Android, iOS and Flutter packages. It now runs on LiteRT, the successor to TensorFlow Lite.",
+     "good_at": "One consistent API across five platforms; frequent releases (1.2.3 on 2026-11-11).",
+     "weak_at": "Python wheel lag for new Python versions; GPU delegate falls back to CPU or fails on Jetson; Bazel builds are heavy; Model Maker is effectively frozen.",
+     "people_say": "The classic error 'module mediapipe has no attribute solutions' still tops support threads because old tutorials use the legacy API. A Jetson user reports that GPU mode fails to initialise on arm64 and the team recorded it as a feature request.",
+     "links": {
+      "repo": "https://github.com/google-ai-edge/mediapipe",
+      "home": "https://developers.google.com/edge/mediapipe/solutions/guide"
+     },
+     "community_links": [
+      "https://github.com/google-ai-edge/mediapipe/issues/1928",
+      "https://github.com/google-ai-edge/mediapipe/issues/5690",
+      "https://github.com/google-ai-edge/mediapipe/issues/5742"
+     ]
+    },
+    {
+     "name": "MediaPipe legacy Solutions (mp.solutions: Face Mesh, Hands, Pose, Holistic, Selfie Segmentation)",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "superseded",
+     "does": "The original ready-made Python and JS solutions that wrapped each model in one call. Google ended support on 2023-03-01, kept the code and binaries as-is, and points to the matching Tasks (Face Landmarker, Hand Landmarker, Pose Landmarker, Holistic Landmarker).",
+     "good_at": "Still the shortest code for a webcam demo and the basis of thousands of tutorials and GitHub projects.",
+     "weak_at": "No fixes, no new Python versions, and a project that depends on it can break on a mediapipe upgrade.",
+     "people_say": "The import error 'module mediapipe has no attribute solutions' is a long-running GitHub thread, and its latest comment asks for Python 3.14 support.",
+     "links": {
+      "home": "https://developers.google.com/edge/mediapipe/solutions/guide"
+     },
+     "community_links": [
+      "https://github.com/google-ai-edge/mediapipe/issues/1928"
+     ]
+    },
+    {
+     "name": "MediaPipe Model Maker",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "stale",
+     "does": "Python transfer-learning toolkit that retrains MediaPipe image classifiers, object detectors, gesture recognisers and text classifiers on your own labelled data and exports a task bundle.",
+     "good_at": "Getting a custom classifier or gesture set working with a few hundred images and no deep-learning code.",
+     "weak_at": "Last PyPI release is 0.2.1.4 from April 2024; no pose, audio or newer backbones; install on Windows is a recurring complaint.",
+     "people_say": "Open requests ask for pose fine-tuning, MobileNetV4, and custom audio classifiers, and one poster went back to plain TensorFlow Lite. Nothing suggests Google plans to extend it.",
+     "links": {
+      "repo": "https://github.com/google-ai-edge/mediapipe",
+      "home": "https://developers.google.com/edge/mediapipe/solutions/guide"
+     },
+     "community_links": [
+      "https://github.com/google-ai-edge/mediapipe/issues/5162",
+      "https://github.com/google-ai-edge/mediapipe/issues/5295",
+      "https://github.com/google-ai-edge/mediapipe/issues/5538"
+     ]
+    }
+   ],
+   "watch": [
+    "github.com/google-ai-edge/mediapipe releases and issues",
+    "huggingface.co/litert-community (new bundles land here first)",
+    "github.com/google-ai-edge/LiteRT-LM and litert-samples",
+    "github.com/google-ai-edge/gallery (demo app)",
+    "developers.google.com/edge/mediapipe/solutions/guide",
+    "mediapipe-samples-web demo site"
+   ],
+   "gap": "No open pose model with COCO-17 skeleton, no multi-person landmark task, and no official fine-tuning path for the newer generative and decision tasks. Pose jitter is still unsolved in the model itself."
+  },
+  {
+   "name": "Qualcomm AI Hub",
+   "does": "A catalog of open models that Qualcomm has already converted, quantized and tested for Snapdragon and Dragonwing NPUs, plus the Python tooling and hosted Workbench used to compile your own.",
+   "uses": [
+    "phone and Snapdragon X laptop speech, vision and LLM features on the NPU",
+    "industrial and robotics cameras on Dragonwing and QCS boards",
+    "automotive perception on SA-series chips",
+    "benchmarking a model on real Snapdragon hardware before shipping"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The qualcomm/ai-hub-models repo (BSD-3 code, release 0.68.0 on 2026-12-02) lists about 273 models and 714 device variants across audio, vision, multimodal and generative AI, and every Hugging Face card under the qualcomm org carries the upstream model's own licence rather than BSD. Coverage has swung toward generative models: Qwen3 and Qwen3.5, Gemma 4 E2B and E4B, Llama 3.2, Phi-4-mini, LFM2.5 and LFM3, Granite 4.0 and Qwen3-VL ship as w4a16 bundles, and the older Genie runtime is being replaced by GenieX (QAIRT or llama.cpp backends). Classic edge models are the deepest part of the catalog: YOLO families, MediaPipe ports, Whisper, Real-ESRGAN, depth, segmentation and pose. Compile, quantize, profile and on-device evaluation run through the hosted AI Hub Workbench, so a Qualcomm ID is needed even though the resulting assets run locally. The loudest community complaints are that the model list lags the newest releases, that big LLM bundles can wedge the Hexagon NPU on Snapdragon X, and that some YOLO ports carry AGPL terms.",
+   "entries": [
+    {
+     "name": "Qualcomm AI Hub Models (qai-hub-models)",
+     "org": "Qualcomm",
+     "kind": "library",
+     "params": "n/a (about 273 models, 714 variants)",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone",
+      "npu",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause for the code; each model keeps its upstream licence (Apache-2.0, MIT, CC-BY-4.0, AGPL-3.0, GPL-3.0 and Llama terms all appear)",
+     "released": "2024-02",
+     "status": "active",
+     "does": "Python package and CLI that browses the catalog, downloads precompiled assets (LiteRT, ONNX, QNN context binaries, Genie bundles) and exports, quantizes and evaluates models for Snapdragon, Dragonwing and automotive chips.",
+     "good_at": "Getting a recognisable open model onto a Snapdragon NPU without writing QNN code; asset downloads are per-chipset and per-precision.",
+     "weak_at": "Custom export needs a hosted Workbench account; Windows on Arm needs an x64 Python for the full package; catalog trails upstream releases.",
+     "people_say": "At launch Hacker News readers asked why Whisper-base was actually the tiny-en checkpoint, and a Qualcomm engineer promised a fix. A 2026 issue complains that all current models look a year old compared with Gemma 4 and Qwen, and Qualcomm replied that the list is driven by customer requests.",
+     "links": {
+      "repo": "https://github.com/qualcomm/ai-hub-models",
+      "hf": "https://huggingface.co/qualcomm",
+      "home": "https://aihub.qualcomm.com/models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39537995",
+      "https://github.com/qualcomm/ai-hub-models/issues/299",
+      "https://github.com/qualcomm/ai-hub-models/issues/221"
+     ]
+    },
+    {
+     "name": "Qualcomm AI Hub Workbench",
+     "org": "Qualcomm",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "Free hosted service under Qualcomm terms (Qualcomm ID required)",
+     "released": "2024-02",
+     "status": "active",
+     "does": "Cloud service that quantizes, compiles, profiles and runs inference on real hosted Snapdragon devices for models you upload; outputs are files you deploy locally.",
+     "good_at": "Seeing how a model behaves on a specific phone or laptop chip without owning one, and bringing your own PyTorch or ONNX model (BYOM).",
+     "weak_at": "The compile step is cloud-only and account-gated; very large uploads (a 30 GB checkpoint) are an open question for users; compile can succeed but produce a bundle the device cannot load.",
+     "people_say": "A Snapdragon X Plus user documented a 4.35 GB Phi-4-mini bundle that compiled fine, then wedged the Hexagon NPU on load until reboot, and asked for a pre-flight memory check. A Rubik Pi 3 user's YOLO conversion via the BYOM notebook failed on dependency versions.",
+     "links": {
+      "home": "https://workbench.aihub.qualcomm.com",
+      "repo": "https://github.com/qualcomm/ai-hub-models"
+     },
+     "community_links": [
+      "https://github.com/qualcomm/ai-hub-models/issues/374",
+      "https://github.com/qualcomm/ai-hub-models/issues/237"
+     ]
+    },
+    {
+     "name": "Qualcomm AI Hub Apps",
+     "org": "Qualcomm",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2024-02",
+     "status": "active",
+     "does": "Native sample apps and tutorials (for example LLM on Genie) that run catalog models with their pre- and post-processing on device.",
+     "good_at": "Copy-ready pipelines for camera, speech and LLM use on Snapdragon.",
+     "weak_at": "Samples are reference quality; the Genie tutorial is marked for deprecation in favour of GenieX.",
+     "people_say": "No notable community threads beyond issues filed against the main models repo.",
+     "links": {
+      "repo": "https://github.com/qualcomm/ai-hub-apps"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GenieX and Genie (Qualcomm LLM runtimes)",
+     "org": "Qualcomm",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu",
+      "phone",
+      "cpu"
+     ],
+     "licence": "Qualcomm SDK terms (QAIRT); not verified here, check before redistribution",
+     "released": "unknown",
+     "status": "active",
+     "does": "On-device LLM runtimes for Hexagon NPUs. The model cards now say Genie support will be deprecated soon and point to GenieX, which offers a QAIRT backend (precompiled context binaries) and a llama.cpp backend using plain GGUF files.",
+     "good_at": "The llama.cpp backend gives a universal GGUF fallback while the QAIRT backend targets the NPU for w4a16 models.",
+     "weak_at": "Multi-part context binaries have to fit the NPU memory budget; new models such as Qwen3.5 and gpt-oss-20b are requested in issues before they are supported.",
+     "people_say": "Users file requests to add GenieX-QAIRT support for gpt-oss-20b and Gemma 4 E2B, and report QAIRT 2.50 compile errors on Qwen3-0.6B w4a16.",
+     "links": {
+      "home": "https://geniex.aihub.qualcomm.com/en/get-started/quickstart",
+      "hf": "https://huggingface.co/qualcomm/Qwen3-4B"
+     },
+     "community_links": [
+      "https://github.com/qualcomm/ai-hub-models/issues/375",
+      "https://github.com/qualcomm/ai-hub-models/issues/370"
+     ]
+    },
+    {
+     "name": "Whisper family on AI Hub (Tiny to Large-V3-Turbo, quantized and Distil)",
+     "org": "Qualcomm (model by OpenAI)",
+     "kind": "neural-model",
+     "params": "39M to 809M",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "phone",
+      "npu",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 for Large-V3-Turbo; some cards say 'other' (Whisper-Tiny-En); original Whisper is MIT",
+     "released": "2024-03",
+     "status": "active",
+     "does": "Speech recognition models precompiled to QNN ONNX or LiteRT, including quantized Small, Medium and Large-V3-Turbo variants, intended to run through Qualcomm's Voice AI SDK.",
+     "good_at": "Snapdragon laptops and phones that want Whisper-quality transcription on the NPU instead of the CPU.",
+     "weak_at": "Needs the Voice AI SDK from Qualcomm Package Manager; Whisper itself hallucinates on silence.",
+     "people_say": "Whisper-Tiny-En remains the most downloaded model in the whole qualcomm HF org. The launch-day HN criticism that Whisper-base was really tiny-en was acknowledged and later fixed with proper Base and Small releases.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/Whisper-Large-V3-Turbo",
+      "home": "https://aihub.qualcomm.com/models/whisper_large_v3_turbo"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39537995"
+     ]
+    },
+    {
+     "name": "Speech recognition beyond Whisper on AI Hub (Parakeet-TDT-0.6B-v3, Qwen3-ASR, Zipformer, FunASR)",
+     "org": "Qualcomm (models by NVIDIA, Alibaba and others)",
+     "kind": "neural-model",
+     "params": "0.1B to 1.7B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "Parakeet CC-BY-4.0; Qwen3-ASR Apache-2.0; others per upstream",
+     "released": "2026",
+     "status": "active",
+     "does": "Newer ASR bundles: Parakeet TDT 0.6B v3 (marked real-time on the card), Qwen3-ASR 0.6B and 1.7B, Zipformer, FunASR Conformer-EN, DeepSpeech2 and Wav2Vec2-Conformer.",
+     "good_at": "Gives Snapdragon developers a choice of ASR families rather than only Whisper.",
+     "weak_at": "Smaller user base than Whisper bundles; some run through the generic QNN runtime only.",
+     "people_say": "No dedicated threads found; the presence of Parakeet and Qwen3-ASR mirrors Mac and Windows dictation apps that have moved off Whisper.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/Parakeet-TDT-0.6B-v3",
+      "home": "https://aihub.qualcomm.com/models/parakeet_tdt"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "TTS, VAD and diarization on AI Hub (MeloTTS, PiperTTS, NeuTTS-2E, Silero-VAD, Pyannote)",
+     "org": "Qualcomm (models by MyShell, Rhasspy, Neuphonic, Silero, pyannote)",
+     "kind": "neural-model",
+     "params": "1M to 150M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "phone",
+      "npu",
+      "cpu"
+     ],
+     "licence": "MeloTTS MIT; Piper MIT; NeuTTS-2E Apache-2.0; Silero-VAD MIT; Pyannote bundle MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "Voice building blocks ported to the NPU: MeloTTS in English, Spanish, Japanese, Korean and Chinese, Piper voices in English, German and Italian, NeuTTS-2E, Silero VAD and pyannote speaker diarization.",
+     "good_at": "A complete on-device voice stack (VAD, ASR, TTS) from one catalog.",
+     "weak_at": "Piper and Melo voices sound older than Kokoro-class models; diarization quality depends on audio conditions.",
+     "people_say": "No community threads found for these specific bundles.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/MeloTTS-EN",
+      "home": "https://aihub.qualcomm.com/models/melotts_en"
+     },
+     "community_links": []
+    },
+    {
+     "name": "YOLO and DETR detectors on AI Hub (YOLO26, YOLOv11, v8, YOLOX, YOLO-World, RF-DETR, D-FINE, RTMDet)",
+     "org": "Qualcomm (models by Ultralytics, Roboflow, Megvii and others)",
+     "kind": "neural-model",
+     "params": "2M to 100M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "Mixed: YOLOv11 and YOLO26 AGPL-3.0, YOLO-World GPL-3.0, RF-DETR Apache-2.0, YOLOX Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Dozens of object detectors (and segmentation and pose variants) precompiled for NPUs, covering classic YOLO v3 to v10, the new YOLO26, open-vocabulary YOLO-World and OWL-ViT, and transformer detectors.",
+     "good_at": "Fastest route to a real-time detector on a Snapdragon camera device.",
+     "weak_at": "Ultralytics-derived weights are AGPL, which is a trap for closed-source apps; accuracy depends on how the model was quantized.",
+     "people_say": "Qualcomm's own HF cards show the AGPL-3.0 and GPL-3.0 tags plainly. PhotonVision users on Rubik Pi 3 report the YOLO export notebook breaking on dependencies.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/YOLO26-Detection",
+      "home": "https://aihub.qualcomm.com/models"
+     },
+     "community_links": [
+      "https://github.com/qualcomm/ai-hub-models/issues/237"
+     ]
+    },
+    {
+     "name": "MediaPipe model ports on AI Hub (face, hand, pose, selfie segmentation)",
+     "org": "Qualcomm (models by Google)",
+     "kind": "neural-model",
+     "params": "n/a (small)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-02",
+     "status": "active",
+     "does": "Google's BlazeFace, hand, gesture, pose and selfie-segmentation networks recompiled for Hexagon, shipped without the MediaPipe graph framework.",
+     "good_at": "MediaPipe Pose Estimation is among the most-liked models in the qualcomm org; they are tiny and run fine on NPU.",
+     "weak_at": "You have to rebuild the MediaPipe tracking logic yourself because only the networks are ported.",
+     "people_say": "Likes counts on the Hugging Face cards (115 for Pose, 43 for Hand Detection, 41 for Face Detection) show these are the models people actually open.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/MediaPipe-Pose-Estimation",
+      "home": "https://aihub.qualcomm.com/models"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Depth and stereo on AI Hub (Depth-Anything-V2, Depth-Anything-V3, MiDaS, CREStereo, StereoNet)",
+     "org": "Qualcomm (models by HKU/ByteDance, Intel ISL and others)",
+     "kind": "neural-model",
+     "params": "25M to 100M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "Depth-Anything-V3 Apache-2.0; Depth-Anything-V2 card says MIT (upstream larger sizes are non-commercial, so check)",
+     "released": "2024-12",
+     "status": "active",
+     "does": "Monocular depth (relative) and stereo depth maps from phone cameras, precompiled for NPU.",
+     "good_at": "Portrait modes, AR occlusion and robotics obstacle awareness on a phone-class NPU.",
+     "weak_at": "Relative depth only for monocular models; scale needs calibration.",
+     "people_say": "One issue evaluates near and far ordering with Depth Anything V2 on Snapdragon, showing people use the port for ranking tasks.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/Depth-Anything-V2",
+      "home": "https://aihub.qualcomm.com/models/depth_anything_v2"
+     },
+     "community_links": [
+      "https://github.com/qualcomm/ai-hub-models/issues/368"
+     ]
+    },
+    {
+     "name": "Segmentation on AI Hub (MobileSAM, EdgeTAM, FastSAM, Mask2Former, DeepLabV3+, FFNet)",
+     "org": "Qualcomm (models from several labs)",
+     "kind": "neural-model",
+     "params": "10M to 200M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "MobileSAM and EdgeTAM Apache-2.0; others per upstream",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Promptable segmentation (MobileSAM, EdgeTAM video tracker, FastSAM) and classic semantic and panoptic segmenters recompiled for the NPU.",
+     "good_at": "On-device cut-outs and video object tracking in camera apps.",
+     "weak_at": "Mask quality below full SAM models; some ports split encoder and decoder across files.",
+     "people_say": "No major complaint threads found; the full Segment-Anything-Model port is the most downloaded segmentation bundle in the org.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/MobileSam",
+      "home": "https://aihub.qualcomm.com/models/mobilesam"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Image restoration on AI Hub (Real-ESRGAN, QuickSRNet, XLSR, SESR, NAFNet, DnCNN, LaMa, DDColor)",
+     "org": "Qualcomm (models from several labs)",
+     "kind": "neural-model",
+     "params": "0.05M to 17M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "Real-ESRGAN BSD-3-Clause; others per upstream",
+     "released": "2024-02",
+     "status": "active",
+     "does": "Super-resolution, deblur, denoise, inpainting and colourisation networks, with extremely small Qualcomm-designed super-resolution nets (QuickSRNet, XLSR, SESR).",
+     "good_at": "Real-time upscaling and camera cleanup that would otherwise drain CPU; Real-ESRGAN x4plus has more than 140 likes on its card.",
+     "weak_at": "Small super-resolution nets cannot invent detail like diffusion upscalers; tiles are needed for large images.",
+     "people_say": "One commenter built a free web photo colorizer on DDColor (optionally paired with GFPGAN) to bring old black-and-white family photos to life, aiming for something fast and open compared with paywalled tools. Another cautions that AI restoration can drift into imagination when much of the image is missing, so users must judge how much the tool is adding and say so.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/Real-ESRGAN-x4plus",
+      "home": "https://aihub.qualcomm.com/models/real_esrgan_x4plus"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45149368",
+      "https://news.ycombinator.com/item?id=49025192"
+     ],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Pose, face and feature matching on AI Hub (RTMPose, MoveNet, HRNet, LiteHRNet, EyeGaze, SuperPoint, LightGlue)",
+     "org": "Qualcomm (models from several labs)",
+     "kind": "neural-model",
+     "params": "1M to 70M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "RTMPose Apache-2.0; others per upstream",
+     "released": "2024",
+     "status": "active",
+     "does": "Body, face and head pose, gaze estimation, face and plate detection, and local feature extraction and matching for SLAM or AR.",
+     "good_at": "Covers the full vision pipeline for fitness, driver monitoring and AR from one source.",
+     "weak_at": "Per-model licences and training data restrictions vary and some are research-only upstream.",
+     "people_say": "No notable community threads found.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/RTMPose-Body2d",
+      "home": "https://aihub.qualcomm.com/models"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Image classification backbones on AI Hub (MobileNet v2 to v4, EfficientNet, ResNet, ConvNeXt, Swin, ViT, RepViT)",
+     "org": "Qualcomm (models from several labs)",
+     "kind": "neural-model",
+     "params": "1M to 90M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "per upstream (mostly Apache-2.0, BSD and MIT)",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "About forty ImageNet classifiers precompiled for NPU, used mainly as backbones and for hardware profiling.",
+     "good_at": "Standard baselines that profile identically across Snapdragon chips.",
+     "weak_at": "ImageNet-1k labels are rarely what a product needs; newer SigLIP2 and CLIP bundles do more.",
+     "people_say": "A user who ran FP32 and INT8 variants on Snapdragon 8 Gen 3 reported that latency barely changed and peak memory even went up slightly, a reminder to measure on device rather than assume quantization helps.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/MNASNet05",
+      "home": "https://aihub.qualcomm.com/models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47038969"
+     ]
+    },
+    {
+     "name": "Small LLMs on AI Hub (Qwen3, Qwen3.5, Gemma 4 E2B and E4B, Llama 3.2, Phi-4-mini, LFM, Granite 4.0 Micro)",
+     "org": "Qualcomm (models from Alibaba, Google, Meta, Microsoft, Liquid AI, IBM)",
+     "kind": "neural-model",
+     "params": "0.6B to 8B (gpt-oss-20B also listed)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "Qwen3, Gemma 4 and Qwen3-VL Apache-2.0; Phi-4-mini MIT; Llama 3.2 under Llama licence; LFM under Liquid licence",
+     "released": "2026",
+     "status": "active",
+     "does": "w4a16 quantized language models compiled as multi-part context binaries for Snapdragon 8 Elite, X Elite, X2 Elite and Dragonwing chips, plus a GGUF path through the GenieX llama.cpp backend.",
+     "good_at": "Private on-device assistants on a phone or Copilot+ PC with the NPU doing the work.",
+     "weak_at": "Catalog lags upstream (Qwen3.5 and newer Gemma sizes arrive by request); one memory-heavy bundle wedged the NPU until reboot; 8B-class models need most of a laptop's RAM budget.",
+     "people_say": "A frustrated user said every model looked outdated and asked for the latest Qwen, Gemma and Arcee, even though Gemma 4 had shipped. Qualcomm replied the list is request-driven and that they are working on more. Another community thread tracks Snapdragon X NPU LLM work by hobbyists getting 3B and 8B models running.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/Qwen3-4B",
+      "home": "https://aihub.qualcomm.com/models/qwen3_4b"
+     },
+     "community_links": [
+      "https://github.com/qualcomm/ai-hub-models/issues/299",
+      "https://github.com/qualcomm/ai-hub-models/issues/374",
+      "https://news.ycombinator.com/item?id=42150933"
+     ]
+    },
+    {
+     "name": "Vision-language models on AI Hub (Qwen3-VL 2B to 8B, Qwen2.5-VL-7B, SmolVLM2, Intern3.5-VL, LFM3-VL)",
+     "org": "Qualcomm (models from Alibaba, Hugging Face, Shanghai AI Lab, Liquid AI)",
+     "kind": "neural-model",
+     "params": "2B to 8B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "Qwen3-VL Apache-2.0; others per upstream",
+     "released": "2026",
+     "status": "active",
+     "does": "Image-and-text models precompiled for the NPU so a phone can describe or answer questions about its camera feed.",
+     "good_at": "Offline visual question answering in the 2B to 4B range.",
+     "weak_at": "8B VLMs eat most of a 16 GB device's memory; slow prefill on image tokens.",
+     "people_say": "No dedicated threads found; the same NPU-memory failure reports for large bundles apply.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/Qwen3-VL-4B-Instruct",
+      "home": "https://aihub.qualcomm.com/models/qwen3_vl_4b_instruct"
+     },
+     "community_links": [
+      "https://github.com/qualcomm/ai-hub-models/issues/374"
+     ]
+    },
+    {
+     "name": "Stable Diffusion v1.5, v2.1 and ControlNet-Canny on AI Hub",
+     "org": "Qualcomm (models by Stability AI and Zhang et al.)",
+     "kind": "neural-model",
+     "params": "about 1B total pipeline",
+     "footprint_gb": 4,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "CreativeML Open RAIL-M",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Text-to-image pipelines split into text encoder, UNet and VAE components compiled to run on Snapdragon.",
+     "good_at": "Demonstrates image generation fully on a phone NPU.",
+     "weak_at": "SD 1.5 and 2.1 are two generations behind current small image models; the licence restricts some uses.",
+     "people_say": "ControlNet shows 11 likes and SD v2.1 28, small compared with Real-ESRGAN, so the catalog's image-generation side is less used.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/Stable-Diffusion-v2.1",
+      "home": "https://aihub.qualcomm.com/models/stable_diffusion_v2_1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OCR, translation and embeddings on AI Hub (EasyOCR, TrOCR, OpusMT pairs, MiniLM-v2, OpenAI-CLIP, SigLIP2)",
+     "org": "Qualcomm (models from JaidedAI, Microsoft, Helsinki-NLP, Microsoft, OpenAI, Google)",
+     "kind": "neural-model",
+     "params": "20M to 400M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "EasyOCR Apache-2.0; OpusMT CC-BY-4.0; MiniLM and SigLIP2 Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Text recognition, 14 OpusMT translation directions between English and German, Spanish, French, Italian, Japanese, Korean and Chinese, sentence embeddings and image-text embedding models, all precompiled for NPU.",
+     "good_at": "Offline translation and photo search on a phone; EasyOCR is one of the more downloaded models in the org.",
+     "weak_at": "OpusMT quality trails large LLM translators; fixed language pairs.",
+     "people_say": "No dedicated threads found; TrOCR and EasyOCR downloads are among the higher counts in the org.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/EasyOCR",
+      "home": "https://aihub.qualcomm.com/models/easyocr"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    },
+    {
+     "name": "Robotics and driving models on AI Hub (GR00T N1.5 and N1.7, Pi0.5, ACT, BEVFusion, BEVFormer, CenterPoint)",
+     "org": "Qualcomm (models from NVIDIA, Physical Intelligence, Tsinghua and others)",
+     "kind": "neural-model",
+     "params": "30M to 3B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "npu",
+      "phone"
+     ],
+     "licence": "GR00T N1.7 Apache-2.0; others per upstream",
+     "released": "2026",
+     "status": "active",
+     "does": "Vision-language-action robot policies and bird's-eye-view driving perception networks compiled for Dragonwing IoT and SA-series automotive chips.",
+     "good_at": "Prototyping manipulation or perception stacks on Qualcomm robotics boards.",
+     "weak_at": "Robot policies need task-specific fine-tuning and a real robot; automotive models target specific SA chips.",
+     "people_say": "No community threads found; this section is new and sparsely used.",
+     "links": {
+      "hf": "https://huggingface.co/qualcomm/GR00TN1.7",
+      "home": "https://aihub.qualcomm.com/models/grootn17"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-03"
+    }
+   ],
+   "watch": [
+    "github.com/qualcomm/ai-hub-models releases and issue #221 (model request list)",
+    "huggingface.co/qualcomm",
+    "github.com/qualcomm/ai-hub-apps",
+    "aihub.qualcomm.com/community/slack",
+    "geniex.aihub.qualcomm.com (LLM runtime docs)"
+   ],
+   "gap": "Catalog trails upstream by months for LLMs; no embedding or reranker models newer than MiniLM-v2; no open model for Qualcomm's Hexagon on Linux outside IoT boards; no transparent NPU memory pre-check before compile."
+  },
+  {
+   "name": "Apple Core ML models and Foundation Models adapters",
+   "does": "Models converted to run on Apple silicon (CPU, GPU and Neural Engine) through Core ML or the newer Core AI, plus the toolkit that trains small LoRA adapters for Apple's on-device Foundation Models language model.",
+   "uses": [
+    "on-device dictation, diarization and TTS on Mac and iPhone",
+    "depth, segmentation and image-text search in photo apps",
+    "private LLM features through Apple's Foundation Models framework",
+    "porting a PyTorch model to run on the Neural Engine"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Apple's stack is in transition. Core ML (coremltools 9.0, Nov 2025) is the long-standing path, but OS 27 brings a new Core AI framework with its own PyTorch bridge (coreai-torch), compressor (coreai-optimization) and a model-export catalog (apple/coreai-models) covering Qwen, Gemma 4, Whisper, Parakeet, YOLO, SAM 3, Depth Anything and FLUX.2; those .aimodel files need macOS or iOS 27 and Xcode 27. Apple's own 3B on-device language model is reachable only through the Foundation Models framework and is closed weights, and the LoRA Adapter Training Toolkit (26.0.0, gated behind a developer-program agreement) is the last release: an Apple designer said on the forums that adapters are no longer supported as of OS 27. The open ecosystem is community-led: Argmax WhisperKit, FluidAudio (Parakeet, Kokoro, Silero VAD, diarization on the Neural Engine), Anemll for ANE LLMs, plus Apple Research releases on Hugging Face (Depth Pro 2, FastVLM, MobileCLIP, Sharp) that mostly ship under a research-only licence. Open problems are Neural Engine fallbacks to GPU, intermittent OS-level crashes on iOS 27 betas, and the Core ML to Core AI migration. The Apple system language model behind Foundation Models is closed-weights and is no longer listed here; only the open adapter-training and SDK tooling around it are kept.",
+   "entries": [
+    {
+     "name": "Core ML and coremltools",
+     "org": "Apple",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "phone"
+     ],
+     "licence": "BSD-3-Clause (coremltools); Core ML framework ships with Apple OSes",
+     "released": "2017",
+     "status": "maintained",
+     "does": "Apple's on-device inference framework and the Python converter that turns PyTorch, TensorFlow and ONNX models into .mlpackage files with quantization, palettization and pruning options.",
+     "good_at": "Mature route to the Neural Engine with stateful model support and a very large body of converted models.",
+     "weak_at": "Missing PyTorch operators force manual workarounds; the Neural Engine silently falls back to GPU or CPU; coremltools 9.0 dates from Nov 2025 and attention has shifted to Core AI.",
+     "people_say": "Long-running coremltools threads are about unsupported PyTorch ops (for example rfftn) and framework load errors. The ANE-for-LLMs community says the Neural Engine path is hard to keep on the ANE and often lands on the GPU.",
+     "links": {
+      "repo": "https://github.com/apple/coremltools",
+      "home": "https://developer.apple.com/machine-learning/core-ml/"
+     },
+     "community_links": [
+      "https://github.com/apple/coremltools/issues/1311",
+      "https://github.com/Anemll/Anemll/issues/58"
+     ]
+    },
+    {
+     "name": "Core AI and coreai-torch, coreai-optimization",
+     "org": "Apple",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "phone"
+     ],
+     "licence": "BSD-3-Clause (the Python and Swift tooling); framework ships with macOS and iOS 27",
+     "released": "2026",
+     "status": "active",
+     "does": "Apple's OS 27 framework for running models on-device with its own model format (.aimodel), a PyTorch converter (coreai-torch, which can also author ops with inline Metal kernels) and a compression library (coreai-opt: palettization, quantization, pruning).",
+     "good_at": "Direct PyTorch to device path with GPU-first execution and per-layer compression; Anemll maintainers say it is aimed primarily at the GPU.",
+     "weak_at": "Requires macOS or iOS 27 and Xcode 27; Neural Engine path is not mature according to ANE developers; early OS 27 betas had crashes in the Metal and BNNS routes.",
+     "people_say": "Anemll's maintainer answered a request to migrate to Core AI by saying it is primarily for the GPU and that the ANE path was not mature when tested, while another commenter showed you can configure it to prefer the ANE. FluidAudio reported libBNNS and MPSGraph crashes on iOS 27 beta that block both of its Kokoro routes.",
+     "links": {
+      "repo": "https://github.com/apple/coreai-torch",
+      "home": "https://developer.apple.com/documentation/coreai"
+     },
+     "community_links": [
+      "https://github.com/Anemll/Anemll/issues/58",
+      "https://github.com/FluidInference/FluidAudio/issues/889"
+     ]
+    },
+    {
+     "name": "Core AI Models (apple/coreai-models export recipes)",
+     "org": "Apple",
+     "kind": "library",
+     "params": "n/a (catalog of open models)",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "phone"
+     ],
+     "licence": "BSD-3-Clause for the recipes; each exported model keeps its upstream licence",
+     "released": "2026",
+     "status": "active",
+     "does": "Export recipes, Python primitives and a Swift runtime package that convert open models from Hugging Face or ModelScope into Core AI .aimodel bundles, with presets for iOS and macOS. Catalog includes Qwen2 and Qwen3 and 3.5, Gemma 3 and 4, Phi, SmolLM, Mistral, OLMo2, gpt-oss, Whisper, Parakeet, Wav2Vec2, CLAP, CLIP, SAM 3, YOLO, Depth Anything, EDSR, FLUX.2, Wan, SANA, T5 and embeddings.",
+     "good_at": "The first-party list of which open models are known to export cleanly; one-command LLM export that picks compression and context length for known presets.",
+     "weak_at": "Only models in the catalog or registry are supported; needs OS 27; open issues show ANE compile errors that crash the host app instead of returning an error.",
+     "people_say": "Early issues report FLUX failing spuriously until the iPad is restarted, an ANE compile failure that kills the app with an MPSGraph assertion, and an O(N squared) streaming detokenization cost.",
+     "links": {
+      "repo": "https://github.com/apple/coreai-models"
+     },
+     "community_links": [
+      "https://github.com/apple/coreai-models/issues/387",
+      "https://github.com/apple/coreai-models/issues/77",
+      "https://github.com/apple/coreai-models/issues/341"
+     ]
+    },
+    {
+     "name": "Foundation Models Adapter Training Toolkit",
+     "org": "Apple",
+     "kind": "library",
+     "params": "n/a (adapter about 160 MB, base model not stated)",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Gated: Apple Developer Program membership and toolkit terms; bundled base weights may only be used to train adapters",
+     "released": "2025-06",
+     "status": "superseded",
+     "does": "Python toolkit with sample training code, system model assets and exporters that produce .fmadapter LoRA packages (about 160 MB each) for Apple's on-device model; deployment needs a separate entitlement.",
+     "good_at": "Teaching the system model a narrow tone or format without shipping a whole model.",
+     "weak_at": "Needs a Mac with 32 GB or more or a Linux GPU box; each adapter matches one exact base model version; 26.0.0 is the last release and does not work on OS 27; adapter identifiers with hyphens failed validation in the 26 betas.",
+     "people_say": "An Apple designer wrote on the forums: 'Sorry, we're no longer supporting adapters as of OS 27. I'll update the page.' Developers hit a confusing 'adapter is not compatible with the system base model' error that turned out to be a hyphen in the adapter name.",
+     "links": {
+      "home": "https://developer.apple.com/apple-intelligence/foundation-models-adapter"
+     },
+     "community_links": [
+      "https://developer.apple.com/forums/thread/831314",
+      "https://developer.apple.com/forums/thread/794839"
+     ]
+    },
+    {
+     "name": "Foundation Models SDK for Python (apple-fm-sdk)",
+     "org": "Apple",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Python bindings that let you run batch inference, guided generation and transcript analysis against the same on-device model, mostly for evaluating Swift app features.",
+     "good_at": "Evaluating prompts and outputs of a Foundation Models feature in a notebook.",
+     "weak_at": "Needs macOS 26 and an Apple Intelligence-enabled Mac; not taking contributions yet.",
+     "people_say": "No notable forum threads found.",
+     "links": {
+      "repo": "https://github.com/apple/python-apple-fm-sdk"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Apple Core ML gallery vision models (FastViT, MobileNetV2, ResNet-50, DeepLabV3, DETR-ResNet50 segmentation, YOLOv3)",
+     "org": "Apple (models from several labs)",
+     "kind": "neural-model",
+     "params": "3M to 60M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "apple",
+      "phone"
+     ],
+     "licence": "Not stated on the gallery page; check each model's source repo",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Apple's own model gallery of ready .mlmodel files: classifiers, segmentation, a YOLOv3 80-class detector with Tiny and int8 lookup-table variants, and a 395 KB MNIST digit classifier.",
+     "good_at": "Tiny starter models that open in Xcode with no conversion step.",
+     "weak_at": "Gallery has only ten entries and has not kept pace with modern detectors.",
+     "people_say": "Developers use these mainly as tutorial and testing models; no community praise or complaint threads found.",
+     "links": {
+      "home": "https://developer.apple.com/machine-learning/models/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Depth Anything V2 Small (Core ML) and BERT-SQuAD and Updatable Drawing Classifier",
+     "org": "Apple (Depth Anything by HKU and TikTok)",
+     "kind": "neural-model",
+     "params": "25M (Depth Anything V2 Small); 110M (BERT-SQuAD)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "apple",
+      "phone"
+     ],
+     "licence": "Depth Anything V2 Core ML Apache-2.0; others not stated",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Apple-hosted Core ML packages: Depth Anything V2 Small in fp16 and 6-bit palettised forms (19 to 50 MB), the 218 MB BERT-SQuAD question answerer, and an on-device updatable KNN drawing classifier.",
+     "good_at": "Quick depth maps in a photo app; the updatable classifier can learn new classes on the device.",
+     "weak_at": "Relative depth only; the QA model is an old extractive BERT.",
+     "people_say": "The Core ML Depth Anything V2 repo is one of the most-downloaded under the apple org on Hugging Face (29,920 downloads, 106 likes).",
+     "links": {
+      "hf": "https://huggingface.co/apple/coreml-depth-anything-v2-small",
+      "home": "https://developer.apple.com/machine-learning/models/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Depth Pro 2 (S, B, L, H) and Core ML packages",
+     "org": "Apple",
+     "kind": "neural-model",
+     "params": "24M (S); B, L and H are larger",
+     "footprint_gb": 2,
+     "runs_on": [
+      "apple",
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apple Machine Learning Research Model License (research purposes only, no commercial use)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Sharp, temporally consistent metric depth from a single camera for photos and video, with a separate field-of-view estimator for cameras that do not report focal length; Core ML packages from 51 MB (S) to 1.6 GB (H) with a 4-frame temporal window.",
+     "good_at": "Video-stable metric depth on a Mac; Apple says the S model needs about 1.5 GB at 854x480 and L about 4 GB, so a 16 GB Mac should use S or B.",
+     "weak_at": "Research-only licence blocks products; memory grows fast with resolution (L needs about 18 GB at 1280x720); Apple silicon and macOS 15 required for Core ML.",
+     "people_say": "Depth Pro 2 (all sizes) was released in November 2026 and the umbrella repo has 584 likes; the first Depth Pro had 569, so interest carries over. Too new for sustained forum feedback.",
+     "links": {
+      "hf": "https://huggingface.co/apple/DepthPro2-coreml",
+      "repo": "https://github.com/apple-aiml-research/ml-depth-pro-2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SHARP (single-image view synthesis to 3D Gaussians)",
+     "org": "Apple",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apple Machine Learning Research Model License (research purposes only)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Predicts a metric 3D Gaussian scene from one photo in a single forward pass, so you can render nearby viewpoints in real time.",
+     "good_at": "Turning a still photo into a parallax-able 3D scene in under a second on a GPU.",
+     "weak_at": "Only nearby viewpoints; research-only licence; not a Core ML package.",
+     "people_say": "434 likes on Hugging Face, among the most-liked in the Apple org, so people try it even under the research licence.",
+     "links": {
+      "hf": "https://huggingface.co/apple/Sharp",
+      "repo": "https://github.com/apple-aiml-research/ml-sharp",
+      "paper": "https://arxiv.org/abs/2512.10685"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FastVLM (0.5B, 1.5B, 7B) and MobileCLIP / MobileCLIP2",
+     "org": "Apple",
+     "kind": "neural-model",
+     "params": "0.5B to 7B (FastVLM); several small sizes (MobileCLIP)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "apple",
+      "phone",
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apple Machine Learning Research Model License (research only); MobileCLIP Core ML under Apple sample-code licence",
+     "released": "2024",
+     "status": "maintained",
+     "does": "FastVLM uses a hybrid vision encoder (FastViTHD) that emits few image tokens, so a small VLM answers high-resolution image questions fast. MobileCLIP is a family of small image-text encoders with Core ML and OpenCLIP builds.",
+     "good_at": "Low time-to-first-token VLM on a Mac or phone; MobileCLIP gives open-vocabulary photo search on-device.",
+     "weak_at": "Research-only terms prevent shipping in a commercial app.",
+     "people_say": "FastVLM-0.5B has 408 likes, high for a research-licensed model. The MobileCLIP Core ML repo has 56 likes and thousands of downloads.",
+     "links": {
+      "hf": "https://huggingface.co/apple/FastVLM-0.5B",
+      "repo": "https://github.com/apple-aiml-research/ml-mobileclip",
+      "paper": "https://www.arxiv.org/abs/2412.13303"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SAM 2.1 Core ML (tiny and small)",
+     "org": "Apple (model by Meta)",
+     "kind": "neural-model",
+     "params": "39M and 46M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "Core ML conversions of Meta's SAM 2.1 promptable segmentation models for images and video on Apple silicon.",
+     "good_at": "Tap-to-segment and video masks in iOS and macOS apps.",
+     "weak_at": "Only tiny and small sizes; SAM 3 export is now in the Core AI catalog instead.",
+     "people_say": "Quiet repos with a few thousand downloads; community has produced further w8 Core AI conversions.",
+     "links": {
+      "hf": "https://huggingface.co/apple/coreml-sam2.1-tiny"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenELM (270M to 3B)",
+     "org": "Apple",
+     "kind": "neural-model",
+     "params": "0.27B to 3B",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apple Machine Learning Research Model License plus sample code licence",
+     "released": "2024-04",
+     "status": "superseded",
+     "does": "Apple's open small language models with layer-wise scaling, released with the CoreNet training framework and instruct variants.",
+     "good_at": "A fully open training recipe (weights, logs, code) that researchers can study.",
+     "weak_at": "Long overtaken by Qwen3, Gemma and SmolLM at the same sizes; research-style licence.",
+     "people_say": "The 270M instruct model has 146 likes yet only hundreds of monthly downloads, so it is cited more than used.",
+     "links": {
+      "hf": "https://huggingface.co/apple/OpenELM-270M-Instruct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "WhisperKit and Argmax open-source Swift speech kits",
+     "org": "Argmax",
+     "kind": "library",
+     "params": "39M to 809M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "apple",
+      "phone"
+     ],
+     "licence": "MIT (kits and whisperkit-coreml models); Pro variants are commercial",
+     "released": "2024-02",
+     "status": "active",
+     "does": "Swift package (now argmax-oss-swift) that runs Whisper as Core ML on the Neural Engine, with companions SpeakerKit (diarization) and TTSKit, and published Core ML model repos that have been downloaded more than 100 million times.",
+     "good_at": "Production-grade Whisper on iPhone and Mac; many open dictation apps are built on it.",
+     "weak_at": "Initialization errors on some devices; memory leak reports with the GPU compute option on M1; non-English quality issues reported in early issues.",
+     "people_say": "Show HN dictation apps such as AIYO Wisper (open source) and Pindrop advertise WhisperKit as their engine. GitHub issues cover an 'unknown error' on model initialisation and a memory leak with cpuAndGPU on the Turbo model on M1.",
+     "links": {
+      "repo": "https://github.com/argmaxinc/argmax-oss-swift",
+      "hf": "https://huggingface.co/argmaxinc/whisperkit-coreml"
+     },
+     "community_links": [
+      "https://github.com/argmaxinc/argmax-oss-swift/issues/265",
+      "https://github.com/argmaxinc/argmax-oss-swift/issues/39",
+      "https://news.ycombinator.com/item?id=47728834",
+      "https://news.ycombinator.com/item?id=46828586"
+     ]
+    },
+    {
+     "name": "FluidAudio (Parakeet, Kokoro, Silero VAD and diarization as Core ML)",
+     "org": "FluidInference",
+     "kind": "library",
+     "params": "0.1B to 0.6B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0 for the SDK; models Apache-2.0, MIT or CC-BY-4.0 (the diarization repo uses a scoped CC-BY-4.0)",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Swift SDK plus Hugging Face Core ML conversions that run Parakeet TDT 0.6B v2 and v3, a real-time end-of-utterance Parakeet, Silero VAD, speaker diarization, Sortformer streaming diarization and Kokoro TTS on the Neural Engine.",
+     "good_at": "Always-on speech tasks with low CPU and GPU use; popular in Mac dictation apps such as Hex, VoiceInk and Spokenly.",
+     "weak_at": "Kokoro on the ANE hit libBNNS and MPSGraph crashes on iOS 27 betas; model-support requests pile up (a 92-comment thread).",
+     "people_say": "HN users call Parakeet V3 on a Mac with Hex 'stunningly fast' and 'much faster than Handy', and one says Hex leverages CoreML and the Neural Engine. The repo's support-request thread is its most active.",
+     "links": {
+      "repo": "https://github.com/FluidInference/FluidAudio",
+      "hf": "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46731068",
+      "https://news.ycombinator.com/item?id=46999285",
+      "https://github.com/FluidInference/FluidAudio/issues/49",
+      "https://github.com/FluidInference/FluidAudio/issues/889"
+     ]
+    },
+    {
+     "name": "Anemll (LLMs on the Apple Neural Engine)",
+     "org": "Anemll",
+     "kind": "library",
+     "params": "0.6B to 27B (small models fit in 16 GB)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "apple",
+      "phone"
+     ],
+     "licence": "Not detected by GitHub; check repo",
+     "released": "2025",
+     "status": "active",
+     "does": "Open library and converted model repos that put Qwen, Llama and Gemma models on the Apple Neural Engine for low-power inference, with a test app for iPad and iPhone.",
+     "good_at": "Neural Engine-only inference at low power; offers Gemma 3 QAT int4 and Qwen3 builds.",
+     "weak_at": "Older M1/A14 chips limited to 512-context monolithic models; transfers to Core AI debated; some features such as stateful models behaved differently on ANE than CPU or GPU.",
+     "people_say": "Maintainers push back that the Neural Engine route is hard to keep from falling back to the GPU, and users ask for TTS and STT support.",
+     "links": {
+      "repo": "https://github.com/Anemll/Anemll",
+      "hf": "https://huggingface.co/anemll"
+     },
+     "community_links": [
+      "https://github.com/Anemll/Anemll/issues/58",
+      "https://github.com/Anemll/Anemll/issues/27",
+      "https://github.com/Anemll/Anemll/issues/34"
+     ]
+    },
+    {
+     "name": "Core ML Stable Diffusion (apple/ml-stable-diffusion) and coreml-community SD models",
+     "org": "Apple and community",
+     "kind": "library",
+     "params": "about 1B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "apple",
+      "phone"
+     ],
+     "licence": "MIT (Apple code); model weights keep CreativeML OpenRAIL-M",
+     "released": "2022-12",
+     "status": "stale",
+     "does": "Swift and Python package plus converted Stable Diffusion 1.x and 2.x checkpoints (many community fine-tunes on the coreml-community HF org) for on-device image generation.",
+     "good_at": "Historical reference for putting diffusion on the Neural Engine.",
+     "weak_at": "SD 1.5-era only; community repos date from December 2022; newer diffusion (FLUX.2, SANA) is now exported through Core AI.",
+     "people_say": "It remains one of the most-starred Apple ML repos (about 18k) but receives mainly maintenance.",
+     "links": {
+      "repo": "https://github.com/apple-aiml-research/ml-stable-diffusion",
+      "hf": "https://huggingface.co/coreml-community"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MLX (Apple array framework and mlx-community conversions)",
+     "org": "Apple",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-12",
+     "status": "active",
+     "does": "NumPy-like array framework for Apple silicon with unified memory; the mlx-community Hugging Face org hosts thousands of converted LLM, speech, vision and diffusion models.",
+     "good_at": "The default Mac path for running and fine-tuning open LLMs outside Core ML.",
+     "weak_at": "Mac-only and not a Core ML or Core AI artifact; no Neural Engine use.",
+     "people_say": "About 29,000 GitHub stars and pushes within the last day (checked 2026-12-02) make it the most-starred repo in this category.",
+     "links": {
+      "repo": "https://github.com/ml-explore/mlx",
+      "hf": "https://huggingface.co/mlx-community"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/apple/coreai-models, coreai-torch and coreai-optimization",
+    "github.com/apple/coremltools releases",
+    "huggingface.co/apple (research releases and Core ML packages)",
+    "huggingface.co/FluidInference and huggingface.co/argmaxinc",
+    "developer.apple.com/forums (Foundation Models, Core ML, Core AI tags)",
+    "github.com/Anemll/Anemll issues"
+   ],
+   "gap": "No open-weights or adapter-capable Apple on-device LLM; adapters are deprecated on OS 27 with no stated replacement. Core AI's Neural Engine path is described as immature and few Core AI models are published as ready downloads."
+  },
+  {
+   "name": "NVIDIA NGC (Riva, TAO)",
+   "does": "NVIDIA's catalog and tooling for GPU-optimised pretrained models: NGC hosts TAO vision models and Riva speech assets, while the same company now publishes most new open models (Parakeet, Canary, Nemotron) on Hugging Face under its open-model licences.",
+   "uses": [
+    "real-time people, vehicle and face detection on Jetson and DeepStream",
+    "license plate and pose pipelines in video analytics",
+    "streaming speech recognition, diarization and TTS on a single GPU",
+    "fine-tuning a detector on your own images with TAO",
+    "small local assistants on an RTX card"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "NGC (catalog.ngc.nvidia.com) still lists containers, collections and the older TAO and Riva models such as PeopleNet, TrafficCamNet, FaceDetect, LPRNet and BodyPoseNet, many last modified in 2024 or mid-2025, in encrypted or load-key formats that only run through TAO, DeepStream or TensorRT on NVIDIA hardware. TAO Toolkit is at 7.3.0 (docs updated Oct 2026) and TAO 7.0 moved workflows from a CLI to agent prompts; it now centres on PyTorch models (DINOv2/v3, Grounding DINO, RT-DETR, SegFormer, depth, BEVFusion, ReID, Cosmos-Reason and Cosmos-Embed) and has deprecated TensorFlow models and BYOM. Riva Skills is at 2.26.0 as a Docker and Kubernetes ASR/TTS/NMT stack, but the interesting speech models now arrive first on Hugging Face under the NeMo repo: Parakeet TDT v3, Canary, the cache-aware Nemotron ASR Streaming (English, then 40 language-locales in June 2026), Nemotron 3 Diarization and MagpieTTS. Licences have split into NVIDIA Open Model License, CC-BY-4.0, and the newer OpenMDW-1.1, so each card must be read. NeMo is awkward to install on new Python versions but its models are widely repackaged to ONNX, Core ML, LiteRT, OpenVINO and Ryzen AI.",
+   "entries": [
+    {
+     "name": "NGC Catalog (NVIDIA GPU Cloud models and containers)",
+     "org": "NVIDIA",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Catalog access is free; each asset has its own licence (NVIDIA Open Model License, NGC terms, Apache-2.0)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "NVIDIA's hub for containers, Helm charts, collections and pretrained models. For small models it is the home of the TAO vision zoo and some Riva speech models, and it increasingly points to build.nvidia.com and Hugging Face for new releases.",
+     "good_at": "Authoritative, versioned model cards with input sizes, training data and limitations spelled out; ONNX and deployable variants for DeepStream.",
+     "weak_at": "Many models run only on NVIDIA hardware through TAO, DeepStream or TensorRT and use encrypted files with a published load key; a developer account is often needed; the catalog page itself carries no migration notice.",
+     "people_say": "One HN commenter points to the NGC catalog as NVIDIA's source of ready containers; I found no threads praising NGC as a place to discover models.",
+     "links": {
+      "home": "https://catalog.ngc.nvidia.com/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45947437"
+     ]
+    },
+    {
+     "name": "TAO Toolkit (Train, Adapt, Optimize) and tao-pytorch",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "tao-pytorch Apache-2.0; toolkit terms not stated on the docs home page",
+     "released": "unknown",
+     "status": "active",
+     "does": "Fine-tuning, pruning, quantization and export toolkit for vision models (detection, segmentation, depth, 3D perception, re-identification, OCR, embeddings) that outputs TensorRT-ready engines. Version 7.3.0; 7.0 moved from a CLI to agent prompts.",
+     "good_at": "Turning a handful of labelled images into a pruned, int8, DeepStream-ready detector with one workflow; includes auto-labeling and data services.",
+     "weak_at": "Tied to NVIDIA GPUs; TensorFlow models and BYOM are deprecated; the open repo has packaging issues such as missing modules and no tagged releases.",
+     "people_say": "tao-pytorch issues include missing-module errors, a request for tagged releases and CI failures flagged by automated agents. A 2023 HN post titled 'Nvidia Tao Guide for Model Comparison in Object Detection' shows interest, but there is little forum chatter.",
+     "links": {
+      "repo": "https://github.com/NVIDIA-TAO/tao-pytorch",
+      "home": "https://docs.nvidia.com/tao/tao-toolkit/latest/index.html"
+     },
+     "community_links": [
+      "https://github.com/NVIDIA-TAO/tao-pytorch/issues/26",
+      "https://github.com/NVIDIA-TAO/tao-pytorch/issues/41",
+      "https://news.ycombinator.com/item?id=36139776"
+     ]
+    },
+    {
+     "name": "PeopleNet (DetectNet_v2 ResNet34)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "n/a (8.4 MB pruned INT8 download)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "npu"
+     ],
+     "licence": "NVIDIA Open Model License (card says ready for commercial use); a Renesas ONNX port exists on Hugging Face",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "3-class detector for people, bags and faces at 960x544, trained on retail footage; pruned INT8 build is only 8.4 MB.",
+     "good_at": "Dependable person counting in indoor and retail cameras, and as a reference primary detector in DeepStream pipelines.",
+     "weak_at": "Misses objects under about 10x10 pixels; weaker in low light, IR, fisheye or moving cameras; bag and face classes less accurate than person; needs clustering post-processing.",
+     "people_say": "The NVIDIA-AI-IOT deepstream_tao_apps repo (456 stars) is the main public set of sample apps for running TAO models in DeepStream. Renesas published an ONNX port of the ResNet34 variant on Hugging Face, so it is reused beyond NVIDIA hardware.",
+     "links": {
+      "home": "https://catalog.ngc.nvidia.com/orgs/nvidia/teams/tao/models/peoplenet",
+      "repo": "https://github.com/NVIDIA-AI-IOT/deepstream_tao_apps",
+      "hf": "https://huggingface.co/Renesas/TAO-PeopleNet-R34-ONNX"
+     },
+     "community_links": [
+      "https://github.com/NVIDIA-AI-IOT/deepstream_tao_apps/issues/67"
+     ]
+    },
+    {
+     "name": "TrafficCamNet and other NGC TAO detectors (DashCamNet, FaceDetect, LPDNet)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "n/a (5 MB compressed)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "TrafficCamNet: NVIDIA terms (card names no licence, says ready for commercial use); FaceDetect: NVIDIA Model EULA",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "DetectNet_v2 ResNet18 detectors from 5 MB. TrafficCamNet detects cars, persons, road signs and two-wheelers from traffic cameras; FaceDetect finds faces at 736x416.",
+     "good_at": "Small, fast, TensorRT-optimised detectors for fixed traffic and entrance cameras.",
+     "weak_at": "Trained mostly on North American data; the card reports metrics for cars only and is inconsistent about the primary use; small or heavily occluded faces are missed; model files are encrypted.",
+     "people_say": "NVIDIA's own card warns about algorithmic bias and says the data would ideally cover more geographies. Community use is mostly through DeepStream sample apps.",
+     "links": {
+      "home": "https://catalog.ngc.nvidia.com/orgs/nvidia/teams/tao/models/trafficcamnet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LPRNet, BodyPoseNet and other NGC TAO recognisers",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "n/a (LPRNet 110 MB, BodyPoseNet 64 MB compressed)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA NGC terms (cards say ready for commercial use; no named open licence)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "LPRNet reads characters from a 3x48x96 licence-plate crop (US and China variants); BodyPoseNet is a bottom-up multi-person 2D pose model with 18 keypoints and INT8 calibration files.",
+     "good_at": "Drop-in recognition stages after a detector in DeepStream pipelines.",
+     "weak_at": "Plates need to be larger than 16x16 pixels and within limited camera angles; only runs via TAO, DeepStream or TensorRT; last updates were in late 2024.",
+     "people_say": "No community threads found for these two; the cards themselves warn that accuracy was measured on NVIDIA's own California and CCPD data and recommend checking fit for your use.",
+     "links": {
+      "home": "https://catalog.ngc.nvidia.com/orgs/nvidia/teams/tao/models/lprnet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NVIDIA Riva Skills (ASR, TTS, NMT server)",
+     "org": "NVIDIA",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA EULA (docs link an AI Enterprise trial; free-tier terms are not stated on the guide page)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "GPU-accelerated Docker and Kubernetes server version 2.26.0 offering streaming and batch speech recognition, TTS including zero-shot voice, translation and punctuation, with models pulled from NGC or built with NeMo.",
+     "good_at": "Low-latency production speech on a single NVIDIA GPU with gRPC clients (the python-clients library is MIT).",
+     "weak_at": "Container-first deployment; licence terms for production are unclear from the docs; python clients have dependency issues such as a missing protobuf requirement in 2.25.1.",
+     "people_say": "GitHub issues for the Python client talk about relaxing pinned dependencies, missing tags and an import failure from a missing protobuf dependency. The most common remark online is that open Parakeet and Canary models are easier to use than the Riva stack.",
+     "links": {
+      "home": "https://docs.nvidia.com/deeplearning/riva/user-guide/docs/index.html",
+      "repo": "https://github.com/nvidia-riva/python-clients"
+     },
+     "community_links": [
+      "https://github.com/nvidia-riva/python-clients/issues/172",
+      "https://github.com/nvidia-riva/python-clients/issues/165"
+     ]
+    },
+    {
+     "name": "NeMo Speech (NVIDIA-NeMo/Speech framework)",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "Training and inference framework behind Parakeet, Canary and the Nemotron ASR, diarization and TTS models; the repository was renamed from NeMo to Speech and has about 18.8k stars.",
+     "good_at": "Fine-tuning ASR on your own language or domain; the home of every NVIDIA speech checkpoint.",
+     "weak_at": "Heavy dependency stack; Python 3.13 unsupported at one point; fine-tuning Parakeet on non-English data and intermittent CUDA OOM during Parakeet-TDT-0.6B fine-tuning are common issue topics; .nemo files are packaged blobs.",
+     "people_say": "A HN user said NeMo is a little awkward though they were amazed it ran on a laptop CPU, and another asked why there is no plain PyTorch code for the architectures. Issues describe poor results fine-tuning Parakeet v2 TDT on Hindi, and random CUDA OOM.",
+     "links": {
+      "repo": "https://github.com/NVIDIA-NeMo/Speech"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44942731",
+      "https://github.com/NVIDIA-NeMo/Speech/issues/13825",
+      "https://github.com/NVIDIA-NeMo/Speech/issues/15037"
+     ]
+    },
+    {
+     "name": "Parakeet TDT 0.6B v3 (and v2)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "npu",
+      "phone",
+      "browser",
+      "amd"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "FastConformer TDT speech recogniser with punctuation and capitalisation; v3 covers 25 European languages and v2 is English only.",
+     "good_at": "Very fast offline transcription on GPU and even laptop CPU; widely repackaged (LiteRT for MediaPipe, Core ML, OpenVINO, Ryzen AI NPU, Qualcomm).",
+     "weak_at": "European languages only (no Asian languages); users report occasional stutter or dropped words; NeMo install friction.",
+     "people_say": "HN users call it amazing and faster than Whisper on a laptop CPU, say it works great on CPU on Intel, and that it changed how they dictate to coding agents. One notes stuttering issues.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44942731",
+      "https://news.ycombinator.com/item?id=47363754",
+      "https://news.ycombinator.com/item?id=44886647",
+      "https://news.ycombinator.com/item?id=47040375"
+     ]
+    },
+    {
+     "name": "Canary family (canary-1b-v2, canary-qwen-2.5b, canary-1b-flash, canary-180m-flash)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.18B to 2.5B",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Multi-task speech models. canary-1b-v2 (978M) does speech recognition and translation across 25 languages; canary-qwen-2.5b transcribes English and can also act as an LLM on the transcript (summaries, Q and A); the Flash models cover English, German, French and Spanish, and canary-180m-flash is only 182M.",
+     "good_at": "Speech translation and a tiny multilingual ASR (the 180M model); Canary-Qwen lets one model transcribe then reason about the transcript.",
+     "weak_at": "GPU-oriented NeMo models; Portuguese training data is European Portuguese, not Brazilian.",
+     "people_say": "Canary-1b-v2 has more than 230k downloads and 445 likes on Hugging Face. Few forum threads discuss it directly.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/canary-1b-v2"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Nemotron ASR Streaming (English 0.6B and Nemotron 3.5 ASR multilingual 40 locales)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "English model NVIDIA Open Model License; Nemotron 3.5 ASR OpenMDW-1.1",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Cache-aware FastConformer-RNNT streaming recognisers that process only new audio with reused encoder context. The 3.5 version, released June 2026, adds language-ID prompting and covers 40 language-locales in one model.",
+     "good_at": "True low-latency streaming with configurable chunk size and many concurrent streams per GPU; the English model has 638 likes and the multilingual 1,284.",
+     "weak_at": "Streaming engine expects NeMo or a derived runtime; Core ML ports are community-made.",
+     "people_say": "Users who run Nemotron streaming ASR locally are happy with it: one uses it daily through Handy and says it works wonderfully well, another built a local closed-caption overlay on the 3.5 0.6B model, and others use it in voice-agent pipelines (paired with Magpie TTS and an LLM) and in a community C++ port. It's often named alongside Parakeet streaming as a good English option, though one comparison found Moonshine streaming subjectively faster at similar accuracy, and a developer notes that streaming models in general trade some accuracy for latency compared with offline ones.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50036811",
+      "https://news.ycombinator.com/item?id=50532784",
+      "https://news.ycombinator.com/item?id=46742667",
+      "https://news.ycombinator.com/item?id=46889613",
+      "https://news.ycombinator.com/item?id=48757798",
+      "https://news.ycombinator.com/item?id=47189303"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Nemotron 3 Diarization",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.1B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "OpenMDW-1.1",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Open-weight 'who spoke when' model following Sortformer, handling up to eight speakers in offline or streaming mode with latency as low as 80 ms per chunk and arbitrary audio length through chunking.",
+     "good_at": "Streaming diarization paired with streaming ASR; one checkpoint covers both low-latency and offline settings.",
+     "weak_at": "Caps at eight speakers; first released in September 2026 so tooling is young.",
+     "people_say": "810 likes and about 219k downloads within three months; community Core ML ports exist. Earlier NeMo MSDD diarization drew a 57-comment issue about slowness.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Nemotron-3-Diarization"
+     },
+     "community_links": [
+      "https://github.com/NVIDIA-NeMo/Speech/issues/7101"
+     ]
+    },
+    {
+     "name": "MagpieTTS Multilingual 357M and legacy FastPitch plus HiFi-GAN",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.36B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MagpieTTS NVIDIA Open Model License; FastPitch CC-BY-4.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "MagpieTTS is an encoder-decoder codec-token TTS covering 12 languages with five English voices. Older FastPitch plus HiFi-GAN and BigVGAN vocoders (BigVGAN has 1.9M downloads) are the classic NeMo TTS stack.",
+     "good_at": "Production-style multilingual speech inside the Riva ecosystem.",
+     "weak_at": "Few voices; older FastPitch checkpoints date from 2022; BigVGAN is mainly used as a vocoder in other projects.",
+     "people_say": "BigVGAN v2 (MIT) has more than 1.9M downloads, which suggests it is pulled in as a vocoder by other projects.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/magpie_tts_multilingual_357m"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Riva-Translate-4B-Instruct-v2",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "NVIDIA Open Model License",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Instruction-tuned translation model for English and 36 other languages that handles sentence and document level translation.",
+     "good_at": "Offline multi-language translation in one 4B model that fits 16 GB comfortably.",
+     "weak_at": "Card warns of grammar and semantic slips and suggests changing the prompt; not as widely adopted as Opus-MT or LLM translators (about 2.6k downloads).",
+     "people_say": "No community threads found; downloads are modest compared with NVIDIA's speech models.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Riva-Translate-4B-Instruct-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Nemotron 3.5 Bolt E4B (4GB) and Nemotron 3 Nano 4B",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "8B total (4B effective) for Bolt E4B; 4B for Nano",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple",
+      "amd"
+     ],
+     "licence": "Bolt: OpenMDW-1.1; Nano 4B: NVIDIA Nemotron Open Model License",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Bolt E4B is NVIDIA's post-trained Gemma-4-E4B tuned for low-latency voice and device assistants, tool use and grounding, shipped as a Q4_K_M GGUF of about 4 GB with a DFlash speculative-decoding drafter. Nano 4B is trained from scratch with switchable reasoning.",
+     "good_at": "Fast time-to-first-token local assistants with headroom left for ASR and TTS in the same 16 GB box.",
+     "weak_at": "Bolt inherits Gemma 4 limits; llama.cpp recipe was marked pending on the card; reasoning mode adds latency.",
+     "people_say": "Bolt E4B 4GB reached about 200k downloads and 689 likes within two months; Nano 4B has about 300k downloads.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kumo Tabular (tabular foundation model)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "OpenMDW-1.1",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Pretrained in-context model for classification and regression on a table: you pass labelled rows as context and it returns class probabilities, through the structured-data-models package.",
+     "good_at": "Zero-training predictions on small tables; fits the TabPFN-style workflow.",
+     "weak_at": "Context size is limited to what fits in memory; model size not stated on the card.",
+     "people_say": "More than 460k downloads in under three months; no forum commentary found.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Kumo-Tabular",
+      "repo": "https://github.com/NVIDIA/structured-data-models"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Nemotron Parse 2.0 (document parsing VLM)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "about 0.9B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "OpenMDW-1.1",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Turns a page image into structured text with layout classes, bounding boxes, reading order, tables and charts, with an expanded multilingual vocabulary.",
+     "good_at": "Small enough to run on a consumer GPU for PDF and screenshot parsing.",
+     "weak_at": "Needs layout-specific prompts; relatively new.",
+     "people_say": "One commenter holds it up as an example of a small 0.9B model that is very accurate at a narrow task, document feature classification. They imagine it baked into dedicated chips that could process tens of thousands of documents a second, as part of a broader trend of small models getting smarter.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-2.0"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49218509"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Nemotron retrieval (llama-nemotron-embed-1b-v2, Nemotron-3.5-Rerank-1B)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "1B to 1.5B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "NVIDIA Open Model License (embed v2); OpenMDW-1.1 (rerank)",
+     "released": "2025-10",
+     "status": "active",
+     "does": "A multilingual text embedder with 8192-token context and Matryoshka sizes, and a multimodal reranker for text and page images.",
+     "good_at": "Multilingual and visual-document RAG on one consumer GPU.",
+     "weak_at": "Larger than tiny CPU embedders; licences differ between members of the family.",
+     "people_say": "Embed 1B v2 has 350k downloads; I found no community comparison threads.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/llama-nemotron-embed-1b-v2"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "EgoHand v1 and Cosmos-Reason2-2B",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "EgoHand unknown; Cosmos-Reason2-2B 2B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "EgoHand OpenMDW-1.1; Cosmos-Reason2-2B NVIDIA Open Model License and gated on Hugging Face",
+     "released": "2026-09",
+     "status": "active",
+     "does": "EgoHand predicts 3D hand mesh and pose parameters from a single hand crop for robotics data. Cosmos-Reason2-2B is a small physical-reasoning vision-language model that TAO can fine-tune.",
+     "good_at": "Robotics training data and physical-AI scene understanding within a few GB.",
+     "weak_at": "Specialist use; Cosmos weights require accepting terms.",
+     "people_say": "Cosmos-Reason2-2B has about 406k downloads and 461 likes; EgoHand about 113k downloads.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/EgoHand-v1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Jetson AI Lab and DeepStream TAO apps",
+     "org": "NVIDIA",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "deepstream_tao_apps MIT; Jetson AI Lab repo has no detected licence",
+     "released": "unknown",
+     "status": "active",
+     "does": "NVIDIA-AI-IOT sample repos with ready-to-run pipelines for Jetson boards, plus the Jetson AI Lab site cataloguing small models and containers that run on them.",
+     "good_at": "Copy-paste DeepStream configs for PeopleNet, TrafficCamNet and pose models on Jetson.",
+     "weak_at": "Issues are often unanswered or about specific JetPack versions.",
+     "people_say": "deepstream_tao_apps has 456 stars; users ask how to use BodyPoseNet or a trained PoseClassificationNet on Jetson.",
+     "links": {
+      "repo": "https://github.com/NVIDIA-AI-IOT/deepstream_tao_apps",
+      "home": "https://github.com/NVIDIA-AI-IOT/jetson-ai-lab"
+     },
+     "community_links": [
+      "https://github.com/NVIDIA-AI-IOT/deepstream_tao_apps/issues/67",
+      "https://github.com/NVIDIA-AI-IOT/deepstream_tao_apps/issues/95"
+     ]
+    }
+   ],
+   "watch": [
+    "huggingface.co/nvidia (new speech and Nemotron releases appear here first)",
+    "github.com/NVIDIA-NeMo/Speech",
+    "github.com/NVIDIA-TAO/tao-pytorch",
+    "catalog.ngc.nvidia.com",
+    "docs.nvidia.com/tao/tao-toolkit release notes",
+    "github.com/NVIDIA-AI-IOT",
+    "forums.developer.nvidia.com (TAO Toolkit and Riva categories; blocked to automated fetches)"
+   ],
+   "gap": "NGC TAO models are encrypted, NVIDIA-only and mostly last updated in 2024 or 2025; no open (non-encrypted, non-TAO) versions of PeopleNet or LPRNet exist apart from third-party ONNX ports."
+  },
+  {
+   "name": "Intel Geti and OpenVINO Open Model Zoo",
+   "does": "Intel's open-source stack for computer-vision and generative models on Intel CPUs, GPUs and NPUs: the Geti platform and getitune library to train custom vision models, the OpenVINO runtime to run them, and the older Open Model Zoo of pretrained detectors and recognisers.",
+   "uses": [
+    "training a custom detector or segmenter from a few hundred labelled images and exporting to OpenVINO",
+    "retail, traffic and safety cameras on Intel CPUs and iGPUs",
+    "factory anomaly detection from only good samples",
+    "running small LLMs, Whisper, TTS and VLMs on Intel laptops and NPUs",
+    "int4 and int8 compression of models before deployment"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Intel's model story has moved. The Open Model Zoo repo is in maintenance mode and its README points users to the OpenVINO Notebooks, though commits still land (October 2026 added a Fun-ASR path to the accuracy checker and a fix landed on 2026-11-27); its 2019-2021 era Intel face, person, vehicle, pose, text and super-resolution nets remain the smallest ready-made models for Intel CPUs. Geti (open-edge-platform/geti, Apache-2.0, app 3.3.1 on 2026-11-30) is now a fully open-source end-to-end vision platform with a Windows MSIX app, Docker image and a Python library called getitune; it ships recipes for modern detectors (RF-DETR, D-FINE, DEIMv2, EdgeCrafter, RT-DETR, YOLOX), segmenters, RTMPose and classifiers, with Ultralytics YOLO available only through an AGPL-3.0 extra. The Geti SDK for v2.x is archived and deprecated. Generative and speech models arrive through OpenVINO GenAI, the OpenVINO/ Hugging Face org of pre-converted int4 and int8 models, and 100-plus notebooks (the 2026.5.0 release added Gemma 4, Qwen3.5, LFM3, PP-OCR-v6, Fun-ASR-Nano and NPU support for several mid-size models). Complaints concentrate on Windows and NPU setup, abrupt deprecations, and Ultralytics licence friction.",
+   "entries": [
+    {
+     "name": "OpenVINO toolkit (runtime)",
+     "org": "Intel",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "npu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "active",
+     "does": "Inference runtime and converters for PyTorch, ONNX, TensorFlow and GGUF models on Intel CPUs, integrated and discrete GPUs and NPUs; version 2026.5.0 shipped 2026-11-30.",
+     "good_at": "Good CPU and iGPU performance on ordinary laptops without a discrete GPU; a developer on an Intel 258V laptop says OpenVINO has come a very long way; used to embed the entire HN archive on an iGPU with EmbeddingGemma 2.",
+     "weak_at": "NPU setup and driver errors on Windows; frequent removal of deprecated APIs (the runtime namespace, TF Serving, Python 3.10 support); ARM and Raspberry Pi builds historically difficult.",
+     "people_say": "Users report that the hello-npu notebook fails at compile_model(NPU) until a workaround is applied. Raspberry Pi users found the old CMake build route and the Myriad plugin gone by 2023.",
+     "links": {
+      "repo": "https://github.com/openvinotoolkit/openvino",
+      "home": "https://docs.openvino.ai"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49926773",
+      "https://news.ycombinator.com/item?id=50290767",
+      "https://github.com/openvinotoolkit/openvino_notebooks/issues/2167"
+     ]
+    },
+    {
+     "name": "OpenVINO Open Model Zoo (repository, downloader and demos)",
+     "org": "Intel",
+     "kind": "library",
+     "params": "n/a (hundreds of small models)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "npu"
+     ],
+     "licence": "Apache-2.0 for the repo; individual model READMEs were not all checked; public models keep their upstream licences",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Collection of Intel pre-trained models and links to public ones, plus a Model Downloader, an Accuracy Checker and C++ and Python demos. The README says it is in maintenance mode as a source of models and points to the OpenVINO Notebooks.",
+     "good_at": "Smallest ready-made face, person, vehicle, plate, pose and text models for Intel CPUs; the Accuracy Checker is still extended for new models.",
+     "weak_at": "Old architectures (many are 2019 era); not the place for new models; some demos break on current OpenVINO, and Myriad (NCS2) support is gone.",
+     "people_say": "Issues are mainly build and demo breakages, for example a Raspberry Pi 64-bit plus NCS2 user who could not load the Myriad plugin. The repo still got a Fun-ASR accuracy-checker commit in October 2026, so it is not abandoned.",
+     "links": {
+      "repo": "https://github.com/openvinotoolkit/open_model_zoo",
+      "home": "https://docs.openvino.ai"
+     },
+     "community_links": [
+      "https://github.com/openvinotoolkit/open_model_zoo/issues/3703"
+     ]
+    },
+    {
+     "name": "Open Model Zoo face models (face-detection-0200 to 0206, retail-0004, adas-0001, landmarks, re-identification)",
+     "org": "Intel",
+     "kind": "neural-model",
+     "params": "0.2M to 70M (0206 is the large one)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "npu"
+     ],
+     "licence": "Apache-2.0 repo licence (per-model READMEs not individually checked)",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Family of face detectors from sub-1 GFLOP nets (0200 to 0205) to a large 0206, plus 35- and 98-point landmark models, face re-identification and head-pose, age-gender and emotion recognisers.",
+     "good_at": "Real-time face finding on CPU-only cameras with tiny models that run on an old laptop.",
+     "weak_at": "Old training data and low accuracy compared with modern detectors; emotion and age-gender classifiers have fairness concerns; no active development.",
+     "people_say": "Appears in OpenVINO tutorials and legacy interactive-face-detection demos; community questions today are about getting the old demos to build.",
+     "links": {
+      "repo": "https://github.com/openvinotoolkit/open_model_zoo/tree/master/models/intel",
+      "home": "https://docs.openvino.ai"
+     },
+     "community_links": [
+      "https://github.com/openvinotoolkit/open_model_zoo/issues/3703"
+     ]
+    },
+    {
+     "name": "Open Model Zoo person, vehicle and re-identification detectors (person-detection-0200 to 0303, person-vehicle-bike-detection-2000 to 2004, vehicle-license-plate-detection-barrier-0106, person-reidentification-retail)",
+     "org": "Intel",
+     "kind": "neural-model",
+     "params": "0.2M to 70M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "npu"
+     ],
+     "licence": "Apache-2.0 repo licence (per-model READMEs not individually checked)",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Ready-made detectors for people, vehicles, bikes and plates in retail, ADAS and crossroad scenes, plus appearance embedding nets for tracking people across cameras.",
+     "good_at": "Lightweight multi-class counting and tracking pipelines on CPU.",
+     "weak_at": "Trained on specific camera views; modern YOLO, RT-DETR and RF-DETR models trained with Geti are more accurate.",
+     "people_say": "Geti users now ask to fine-tune a trained model and to add MobileNetV4 backbones for small-dataset performance, showing the community expects newer models than the zoo ships.",
+     "links": {
+      "repo": "https://github.com/openvinotoolkit/open_model_zoo/tree/master/models/intel"
+     },
+     "community_links": [
+      "https://github.com/open-edge-platform/geti/issues/4289"
+     ]
+    },
+    {
+     "name": "Open Model Zoo pose, gaze, text and super-resolution models (human-pose-estimation-0001 to 0007, gaze-estimation-adas-0002, text-detection-0003/0004, single-image-super-resolution-1032/1033, text-image-super-resolution-0001, instance-segmentation-security)",
+     "org": "Intel",
+     "kind": "neural-model",
+     "params": "0.003M to 100M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "npu"
+     ],
+     "licence": "Apache-2.0 repo licence (per-model READMEs not individually checked)",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Compact networks for body pose, gaze direction, scene text detection and recognition, road and instance segmentation, and single-image upscaling (including a text-image super-resolution net of about 3K parameters).",
+     "good_at": "CPU-only prototypes where a few MB of model is a requirement.",
+     "weak_at": "Dated architectures; text recognition limited to older Latin and Chinese models.",
+     "people_say": "No active community discussion found; the OpenVINO Notebooks now steer new users toward PP-OCR-v6, Florence-2 and RTMPose instead.",
+     "links": {
+      "repo": "https://github.com/openvinotoolkit/open_model_zoo/tree/master/models/intel"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Geti (open-source computer vision platform)",
+     "org": "Intel (open-edge-platform)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "Apache-2.0 (third-party notices include AGPL-3.0 Ultralytics YOLO as an optional extra)",
+     "released": "2022",
+     "status": "active",
+     "does": "No-code application (Windows MSIX, Docker or script install) that covers annotation, fine-tuning, optimisation and inference for detection, classification and segmentation with more than 1,600 model variants, optimised by OpenVINO and also running on CUDA.",
+     "good_at": "Small-team vision projects: label, train and export an OpenVINO model without writing training code; app release 3.3.1 on 2026-11-30.",
+     "weak_at": "Memory and disk needs are not stated plainly on the readme; Windows CUDA YOLO export hung in one user's report; the 2.x-era SDK was deprecated.",
+     "people_say": "A user reported that ONNX FP16 export of a YOLO26n-seg model hung indefinitely in Geti 3.3.0 on Windows CUDA and the trained model disappeared after about an hour. Other threads ask to fine-tune trained models and improve DINOv2 classification.",
+     "links": {
+      "repo": "https://github.com/open-edge-platform/geti",
+      "home": "https://docs.geti.intel.com/"
+     },
+     "community_links": [
+      "https://github.com/open-edge-platform/geti/issues/7874",
+      "https://github.com/open-edge-platform/geti/issues/4288",
+      "https://github.com/open-edge-platform/geti/issues/601"
+     ]
+    },
+    {
+     "name": "getitune (Geti training and optimisation library)",
+     "org": "Intel (open-edge-platform)",
+     "kind": "library",
+     "params": "0.3M to 300M (varies by recipe)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "Apache-2.0 (Ultralytics YOLO extra is AGPL-3.0)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Python library on PyPI with recipe YAMLs for detection (RF-DETR, D-FINE, DEIM and DEIMv2, EdgeCrafter, RT-DETR, YOLOX, ATSS, SSD), instance segmentation (Mask2Former, EoMT, MaskRCNN, RTMDet-Inst, RF-DETR-seg), semantic segmentation (SegNeXt, LiteHRNet, SegFormer-b0, DINOv2), keypoints (RTMPose-tiny) and classification (MobileNet, EfficientNet, ConvNeXtV2, DINOv3); trains then exports to OpenVINO with INT8 optimisation.",
+     "good_at": "One code path from dataset to INT8 OpenVINO model; training on Intel XPU, CUDA or CPU.",
+     "weak_at": "Intel-first documentation; Ultralytics models are intentionally not installed by default because of the AGPL licence.",
+     "people_say": "Maintainers added Ultralytics YOLO26 and YOLO12 as opt-in recipes, and a Windows CUDA user hit an ONNX export hang with them, which illustrates the friction of mixing AGPL models into an Apache stack.",
+     "links": {
+      "repo": "https://github.com/open-edge-platform/geti",
+      "home": "https://docs.geti.intel.com/docs/user-guide/library/get-started/intro"
+     },
+     "community_links": [
+      "https://github.com/open-edge-platform/geti/issues/7874"
+     ]
+    },
+    {
+     "name": "Geti SDK (v2.x client) and OpenVINO Training Extensions (OTX)",
+     "org": "Intel",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "superseded",
+     "does": "The Python SDK for the older Geti 2.x server is archived and marked deprecated; the OTX training_extensions repo now redirects into the Geti repo and became getitune.",
+     "good_at": "Reference for how to drive a Geti 2.x server from scripts.",
+     "weak_at": "Archived since mid-2026; only works with Geti v2.x.",
+     "people_say": "No new discussion; the archive notice is the news.",
+     "links": {
+      "repo": "https://github.com/open-edge-platform/geti-sdk"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Anomalib",
+     "org": "Intel (open-edge-platform)",
+     "kind": "library",
+     "params": "n/a (PatchCore, PaDiM, STFPM, EfficientAD, FastFlow, WinCLIP and others)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "active",
+     "does": "Library of unsupervised anomaly-detection and localisation algorithms for visual inspection that need only normal images, with experiment management and OpenVINO export; release 2.8.0 on 2026-11-30.",
+     "good_at": "Factory defect detection where defects are rare; one API across many published methods; Intel XPU training works.",
+     "weak_at": "Exported ONNX or OpenVINO predictions can differ from engine predictions; v2 had a FIPS self-test failure on locked-down machines via cv2; CLI sub-command and padding bugs in older versions.",
+     "people_say": "A user asked why Padim predictions from an exported ONNX model differ from engine.predict, and the issue was closed as stale without a fix. A user who must run on FIPS-enabled devices reported the v2 package fails with a fatal FIPS self-test failure that was still open with cv2 still blamed.",
+     "links": {
+      "repo": "https://github.com/open-edge-platform/anomalib"
+     },
+     "community_links": [
+      "https://github.com/open-edge-platform/anomalib/issues/2944",
+      "https://github.com/open-edge-platform/anomalib/issues/2613"
+     ]
+    },
+    {
+     "name": "OpenVINO GenAI",
+     "org": "Intel",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "C++ and Python API for text, vision-language, speech, image-generation and TTS pipelines on OpenVINO, with speculative decoding (MTP, DFlash), prefix caching, LoRA adapters and audio input for Gemma 4.",
+     "good_at": "Running int4 LLMs and Whisper on Intel CPUs, iGPUs and NPUs with a short API.",
+     "weak_at": "Frequent API removals (start_chat, static Whisper pipeline); NPU model coverage trails CPU and GPU.",
+     "people_say": "The long list of 'Good First Issue' threads (such as verifying individual LLMs) shows Intel is crowdsourcing model coverage.",
+     "links": {
+      "repo": "https://github.com/openvinotoolkit/openvino.genai"
+     },
+     "community_links": [
+      "https://github.com/openvinotoolkit/openvino.genai/issues/268",
+      "https://github.com/openvinotoolkit/openvino.genai/issues/3805"
+     ]
+    },
+    {
+     "name": "OpenVINO model hub on Hugging Face (LLMs, Whisper, Kokoro, rerankers as -ov repos)",
+     "org": "Intel (OpenVINO org)",
+     "kind": "neural-model",
+     "params": "0.1B to 35B (many under 9B)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "npu"
+     ],
+     "licence": "Per upstream (Gemma 4 and Qwen3 Apache-2.0; Whisper MIT; Kokoro Apache-2.0; LFM3 under Liquid licence)",
+     "released": "2024",
+     "status": "active",
+     "does": "Pre-converted int4, int8 and fp16 OpenVINO IR versions of Gemma 4 E4B (int8 is the org's most-downloaded), Qwen3 and Qwen3.5, Phi-4-mini, LFM3, Whisper tiny to large-v3-turbo, distil-whisper, Kokoro-82M, Qwen3 Embedding and Qwen3 Reranker.",
+     "good_at": "Skip-the-conversion downloads that work directly with OpenVINO GenAI or Optimum Intel; a quick way to get a small private assistant onto an Intel laptop.",
+     "weak_at": "Some entries are old (2024) or mirrors of larger models than 16 GB (27B and 35B MoE variants listed too); only Intel runtimes read them.",
+     "people_say": "Gemma-4-E4B-it int8 has about 45k downloads, far above other repos in the org, so that is what people actually pull.",
+     "links": {
+      "hf": "https://huggingface.co/OpenVINO/gemma-4-E4B-it-int8-ov",
+      "home": "https://huggingface.co/OpenVINO"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenVINO Notebooks",
+     "org": "Intel",
+     "kind": "library",
+     "params": "n/a (100-plus examples)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Jupyter tutorials that now function as the de facto model catalogue: Gemma 4, Granite 4.0, LFM3, MiniCPM-V and OCR, Kokoro and CosyVoice TTS, Laya decision models, Whisper, SAM, Depth Anything, Florence-2, PaddleOCR-style PP-OCR-v6, FLUX.2 and LTX video.",
+     "good_at": "Each notebook is a runnable conversion recipe, so it shows which new models have working OpenVINO paths.",
+     "weak_at": "Notebooks break when dependencies move; NPU notebooks need the right Windows driver.",
+     "people_say": "Recurring issues: hello-npu error, text-to-speech notebook not working, and low fps on many-core machines.",
+     "links": {
+      "repo": "https://github.com/openvinotoolkit/openvino_notebooks"
+     },
+     "community_links": [
+      "https://github.com/openvinotoolkit/openvino_notebooks/issues/2167",
+      "https://github.com/openvinotoolkit/openvino_notebooks/issues/3278"
+     ]
+    },
+    {
+     "name": "NNCF, Optimum Intel and Intel AutoRound",
+     "org": "Intel and Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "active",
+     "does": "NNCF compresses models for OpenVINO (3-bit weight compression and quantization-aware distillation in preview), Optimum Intel converts Hugging Face models, and Intel AutoRound produces int4 checkpoints published under the Intel/ HF org (Qwen3.5, Qwen3.6, Gemma 4).",
+     "good_at": "Accuracy-preserving int4 and int8 for CPUs, GPUs and NPUs; AutoRound is also used outside Intel hardware.",
+     "weak_at": "NNCF 3.0 removed TensorFlow and several experimental methods.",
+     "people_say": "No forum threads found; adoption is visible in AutoRound repos on Hugging Face with tens of thousands of downloads.",
+     "links": {
+      "repo": "https://github.com/openvinotoolkit/nncf",
+      "hf": "https://huggingface.co/Intel"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenVINO Model Server and Model API",
+     "org": "Intel",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "OVMS serves OpenVINO models over KServe and OpenAI-style APIs (now with audio and video input for VLMs); Model API is a small Python wrapper that runs Geti and anomaly models with simple code.",
+     "good_at": "Running a local OpenAI-compatible endpoint on Intel hardware.",
+     "weak_at": "TensorFlow Serving API and stateful Kaldi support were dropped in 2026.3; Kubernetes operator deprecated for KServe.",
+     "people_say": "No community threads found.",
+     "links": {
+      "repo": "https://github.com/openvinotoolkit/model_server"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Intel Labs older Hugging Face models (DPT and ZoeDepth depth, neural-chat, sd-1.5 quantized)",
+     "org": "Intel",
+     "kind": "neural-model",
+     "params": "0.1B to 7B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (DPT, ZoeDepth); CreativeML OpenRAIL-M (sd-1.5 quantized)",
+     "released": "2022",
+     "status": "superseded",
+     "does": "Intel Labs depth estimators (DPT-hybrid-MiDaS, DPT-large, ZoeDepth) and a 7B neural-chat model; the DPT family still pulls tens of thousands of downloads.",
+     "good_at": "DPT-hybrid-MiDaS is the stock Hugging Face monocular-depth example.",
+     "weak_at": "Succeeded by Depth Anything V2 and V3; neural-chat-7b is from 2023.",
+     "people_say": "DPT-hybrid-midas has 110 likes and 88k downloads, so it is still the reference many tutorials load.",
+     "links": {
+      "hf": "https://huggingface.co/Intel/dpt-hybrid-midas"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/open-edge-platform/geti releases (app and getitune)",
+    "github.com/openvinotoolkit/openvino release notes (2026.5.0)",
+    "github.com/openvinotoolkit/openvino_notebooks (new model recipes)",
+    "huggingface.co/OpenVINO and huggingface.co/Intel",
+    "github.com/open-edge-platform/anomalib",
+    "docs.geti.intel.com"
+   ],
+   "gap": "No new Intel-trained pretrained vision models since the zoo went into maintenance; there is no updated face, person or plate detector from Intel, and users are pointed to train their own with Geti or take third-party models. NPU coverage still trails CPU and GPU."
+  },
+  {
+   "name": "AMD Ryzen AI / Vitis AI",
+   "does": "AMD's software and model bundles for running AI on the XDNA NPU and integrated GPU of Ryzen AI PCs, plus the older Vitis AI stack for Xilinx FPGAs and adaptive SoCs.",
+   "uses": [
+    "local Whisper and Parakeet transcription on a Ryzen AI laptop",
+    "small private LLMs and VLMs running on the NPU while the GPU stays free",
+    "ResNet and YOLO inference on Windows through ONNX Runtime",
+    "NPU image generation with SD-Turbo and SDXL variants",
+    "FPGA and Versal edge inference through Vitis AI"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Ryzen AI Software is at 1.9.0 (2026-10-31) and the Windows route is ONNX Runtime with the Vitis AI execution provider for CNN and transformer models (quantized with AMD Quark), and ONNX Runtime GenAI or Lemonade for LLMs. Release 1.9 adds Gemma-4-E2B and E4B, Hy-MT2-1.8B, longer NPU contexts and dynamic LoRA for Qwen2.5-3B, Qwen3-4B and Qwen3.5-4B, while Phi-4-14B, Qwen3.5-9B, Granite-4.1-8B and Gemma-4-12B work without optimisation. BF16 and LLM paths run only on the newer XDNA 2 parts (Strix, Strix Halo, Krackan, Gorgon Point), while INT8 CNNs also run on Phoenix and Hawk Point. Linux NPU use has long been the loudest request (a 1,100-comment issue titled 'Linux?'), and in 2026 it arrived through the amdxdna kernel driver and the FastFlowLM runtime, not the official SDK. Lemonade is the open server that unifies NPU, iGPU and Vulkan backends. Vitis AI is on a slow path (5.0 in Feb 2026, 'no update' to the model zoo and no Vitis AI Library) and is relevant mainly to FPGA users. Open problems are closed or account-gated SDK downloads, proprietary NPU kernels, XRT errors that persist for several releases, and breaking changes inside patch versions of FastFlowLM.",
+   "entries": [
+    {
+     "name": "Ryzen AI Software (ONNX Runtime Vitis AI EP and OGA)",
+     "org": "AMD",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu",
+      "amd"
+     ],
+     "licence": "AMD EULA for the Windows installer (AMD account required); MIT for the RyzenAI-SW examples repo",
+     "released": "2023",
+     "status": "active",
+     "does": "AMD's SDK that compiles and runs quantized or BF16 models on the XDNA NPU and iGPU of Ryzen AI PCs. Version 1.9.0 supports Phoenix, Hawk Point, Strix, Strix Halo, Krackan and Gorgon Point chips; LLM and BF16 paths need the newer XDNA 2 chips.",
+     "good_at": "The supported way to get Windows applications onto the NPU, with ResNet, YOLOv8, DistilBERT, Whisper, Parakeet and vision-language examples.",
+     "weak_at": "Installer and model-generation tools are behind an AMD account; the Linux release in 1.6.1 required old distributions and compiler or library workarounds; model generation is not supported on Linux in 1.8.",
+     "people_say": "The 1.6.1 Linux feedback thread complained about outdated distribution requirements and unusual library linking, saying it was nonetheless a step toward Linux use. A user with Ryzen AI 1.6, 1.7 and 1.8 reported the same XRT 'no such process' error on quicktest.py across releases.",
+     "links": {
+      "home": "https://ryzenai.docs.amd.com/en/latest/index.html",
+      "repo": "https://github.com/amd/RyzenAI-SW"
+     },
+     "community_links": [
+      "https://github.com/amd/RyzenAI-SW/issues/313",
+      "https://github.com/amd/RyzenAI-SW/issues/334",
+      "https://github.com/amd/RyzenAI-SW/issues/2"
+     ]
+    },
+    {
+     "name": "RyzenAI-SW examples and demos",
+     "org": "AMD",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "Public repo with tutorials and demos: ResNet and YOLOv8 CNN examples, DistilBERT text classification in BF16, super-resolution, Nemotron OCR v2 on the NPU, an NPU plus GPU pipeline, Whisper and Parakeet-TDT speech demos with an OpenAI-compatible API, and WinML samples.",
+     "good_at": "Copyable end-to-end Ryzen AI recipes, including a Parakeet demo that splits encoder, decoder and mel work across NPU, GPU and CPU.",
+     "weak_at": "Git LFS needed; examples assume the closed SDK is installed.",
+     "people_say": "The repo's most active issue, titled 'Linux?', started in June 2023 and was still collecting comments in 2026, including a user who got FastFlowLM running on Linux in March 2026 and reports about 60 tokens a second on the NPU.",
+     "links": {
+      "repo": "https://github.com/amd/RyzenAI-SW"
+     },
+     "community_links": [
+      "https://github.com/amd/RyzenAI-SW/issues/2"
+     ]
+    },
+    {
+     "name": "Ryzen AI LLM, VLM and translation bundles on Hugging Face (amd/*_rai_1.9.0_npu and hybrid)",
+     "org": "AMD",
+     "kind": "neural-model",
+     "params": "0.135B to 14B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "npu",
+      "amd"
+     ],
+     "licence": "Per upstream: Qwen3.5, Gemma 4, Hy-MT2 and SmolLM2 Apache-2.0; Phi-4 MIT; Llama 3.2 under the Llama licence",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Pre-built NPU-only and NPU-plus-iGPU 'hybrid' ONNX bundles for Qwen3.5 (4B and 9B), Gemma 4 (E2B, 12B), Phi-4, Llama 3.2 1B, Mistral 7B, Hy-MT2-1.8B translation, Qwen3-VL-4B and SmolLM2-135M. Older 1.8.0 hybrid and 2025 'onnx-ryzenai-npu' versions still sit beside them.",
+     "good_at": "Gives Ryzen AI users a tested model list; the 3B to 4B class runs comfortably in 16 GB of shared memory.",
+     "weak_at": "Downloads are low (tens to hundreds each) because most users go through Lemonade or FastFlowLM instead; 1.9 releases may be incompatible with older SDK versions; Phi-4 14B and Qwen3.5-9B are functional but not tuned.",
+     "people_say": "Download counts of 100 to 270 per bundle suggest these are mostly consumed through AMD's tools. No forum threads compare them with GGUF on the iGPU.",
+     "links": {
+      "hf": "https://huggingface.co/amd/Qwen3.5_4B_rai_1.9.0_npu",
+      "home": "https://ryzenai.docs.amd.com/en/latest/relnotes.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Whisper and Parakeet on the Ryzen AI NPU (amd/whisper-*-onnx-npu, NPU-Whisper-Base-Small)",
+     "org": "AMD (models by OpenAI and NVIDIA)",
+     "kind": "neural-model",
+     "params": "39M to 809M (Whisper); 0.6B (Parakeet)",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "npu",
+      "amd"
+     ],
+     "licence": "Whisper bundles MIT; Parakeet CC-BY-4.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "ONNX Whisper tiny, small, medium and large-turbo builds for the NPU, plus a Parakeet TDT 0.6B demo that runs the Conformer encoder on the NPU, the decoder on the iGPU and feature extraction on the CPU. Release 1.8 also reports faster short-audio whisper.cpp transcription.",
+     "good_at": "Low-power dictation and meeting transcription without using the GPU.",
+     "weak_at": "NPU builds target specific chips and SDK versions; whisper-medium encoder BF16 needs an extra compiler option.",
+     "people_say": "The comments are about the Ryzen AI software stack in general, not these Whisper or Parakeet builds, and they mostly report friction. Users complain that the demo code was Windows-only, that Linux support in 1.6.1 needed a gated package and was tied to outdated distributions, and that the NPU was not detected on some machines (a 7940HS mini PC). Others hit XRT errors running the quicktest even after upgrading to 1.7, and one could not run a quantized model on the NPU.",
+     "links": {
+      "hf": "https://huggingface.co/amd/whisper-large-turbo-onnx-npu",
+      "repo": "https://github.com/amd/RyzenAI-SW/tree/main/Demos/ASR/Parakeet-TDT"
+     },
+     "community_links": [
+      "https://github.com/amd/RyzenAI-SW/issues/2",
+      "https://github.com/amd/RyzenAI-SW/issues/5",
+      "https://github.com/amd/RyzenAI-SW/issues/313",
+      "https://github.com/amd/RyzenAI-SW/issues/334",
+      "https://github.com/amd/RyzenAI-SW/issues/172"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NPU image generation bundles (amd/sd-turbo-amdnpu, sdxl-turbo-amdnpu, sdxl-base, sd1.5-controlnet-canny) and Nitro",
+     "org": "AMD",
+     "kind": "neural-model",
+     "params": "about 1B to 3.5B pipelines (Nitro models not checked)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "npu",
+      "amd"
+     ],
+     "licence": "Nitro-E MIT; Stable Diffusion variants under their upstream licences",
+     "released": "2026",
+     "status": "active",
+     "does": "Stable Diffusion Turbo, SDXL, ControlNet-canny and SD3-inpainting pipelines compiled for the NPU (release 1.8 adds dynamic resolutions and FLUX.2-Klein-4B text-to-image) along with AMD's own efficient diffusion Nitro-1-SD and Nitro-E.",
+     "good_at": "Running diffusion on the NPU so the iGPU stays free; 1.8 supports big models on low-memory machines.",
+     "weak_at": "Need the Ryzen AI SDK; SDXL-class pipelines compete with other apps for 16 GB.",
+     "people_say": "Nitro-E has 101 likes on Hugging Face; the NPU SD bundles have zero download counts because they are fetched through SDK tools.",
+     "links": {
+      "hf": "https://huggingface.co/amd/Nitro-E",
+      "home": "https://ryzenai.docs.amd.com/en/latest/relnotes.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NPU TTS, embedding and translation bundles (neutts-air, neutts-nano, embeddinggemma-300m, translategemma-4b-it)",
+     "org": "AMD (models by Neuphonic and Google)",
+     "kind": "neural-model",
+     "params": "0.1B to 4B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "npu",
+      "amd"
+     ],
+     "licence": "Per upstream (Gemma Terms for EmbeddingGemma and TranslateGemma)",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Ryzen AI 1.8 added NeuTTS-Air and NeuTTS-Nano voice models, EmbeddingGemma-300M and TranslateGemma-4B bundles built for the NPU.",
+     "good_at": "A complete on-NPU voice and retrieval toolkit for a Windows laptop agent.",
+     "weak_at": "Very low download counts so far; 4K-context variants only.",
+     "people_say": "No threads found; bundles are about 20 to 25 downloads each.",
+     "links": {
+      "hf": "https://huggingface.co/amd/embeddinggemma-300m_npu_rai_1.8.0_npu_4K"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lemonade (local AI server and SDK)",
+     "org": "AMD-supported community project (lemonade-sdk)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu",
+      "amd",
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Local server exposing OpenAI, Anthropic and Ollama-compatible APIs that auto-selects backends (FastFlowLM on the NPU, llama.cpp with ROCm or Vulkan, Stable Diffusion, speech) and an embeddable binary; runs on Windows, Linux, macOS and Docker and has iOS and Android clients.",
+     "good_at": "The simplest way to try NPU and iGPU models on a Ryzen AI box and plug them into apps such as Open WebUI, n8n, AnythingLLM, OpenHands and Claude Code.",
+     "weak_at": "NPU detection regressed for unprivileged Docker containers; large prompts timed out in version 10.0 through AnythingLLM; users report the rocm backend setting being lost after upgrade.",
+     "people_say": "Open issues describe an NPU permission problem for /dev/accel in Docker and a long-running timeout with large prompts on Windows. The original Linux request issue gathered 127 comments before closing.",
+     "links": {
+      "repo": "https://github.com/lemonade-sdk/lemonade"
+     },
+     "community_links": [
+      "https://github.com/lemonade-sdk/lemonade/issues/2742",
+      "https://github.com/lemonade-sdk/lemonade/issues/1364",
+      "https://github.com/lemonade-sdk/lemonade/issues/5"
+     ]
+    },
+    {
+     "name": "FastFlowLM (NPU-native LLM runtime)",
+     "org": "FastFlowLM (now under AMD ROCm)",
+     "kind": "tool-app",
+     "params": "n/a (runs 0.1B to 27B models; small ones fit 16 GB)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "npu",
+      "amd"
+     ],
+     "licence": "Runtime MIT; NPU kernels and engine libraries are proprietary binaries that may be redistributed unmodified (not open source)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Command-line runtime built only for XDNA 2 NPUs (Strix, Strix Halo, Krackan, Gorgon Point) that runs LLMs with vision, audio, embedding and MoE support; v1.0.13 added an iGPU backend and v1.0.14 shipped 2026-11-25; also runs a SmolVLA robot policy.",
+     "good_at": "Easiest path to LLMs on the NPU with one command; works on Linux (one report needed kernel 6.17) and underpins Lemonade's NPU backend; a user reports about 60 tokens per second on the NPU.",
+     "weak_at": "Closed kernels; converting your own fine-tuned models is not documented, and the GitHub plea to open the converters collected 43 comments; breaking changes hidden in patch versions; NPU firmware mismatches on Linux.",
+     "people_say": "A user wrote that anyone wanting a custom fine-tune is stuck on version 1.0.1 or must pay for conversion, and asked AMD to document breaking changes. Another thread, 'No Linux like Fedora', ended with a Fedora on Strix Halo guide.",
+     "links": {
+      "repo": "https://github.com/ROCm/FastFlowLM",
+      "home": "https://fastflowlm.com"
+     },
+     "community_links": [
+      "https://github.com/ROCm/FastFlowLM/issues/690",
+      "https://github.com/ROCm/FastFlowLM/issues/103",
+      "https://github.com/amd/RyzenAI-SW/issues/2"
+     ]
+    },
+    {
+     "name": "AMD Quark (quantizer) and Ryzen AI model compression",
+     "org": "AMD",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "AMD's PyTorch and ONNX quantization toolkit that produces INT8, BF16, int4 AWQ and MXFP4 models; used to prepare Ryzen AI NPU models and the many MXFP4 checkpoints under amd/ on Hugging Face.",
+     "good_at": "Official route to 8-bit CNNs and 4-bit LLMs for Ryzen AI.",
+     "weak_at": "Most amd/ Quark checkpoints on Hugging Face are datacentre-sized (hundreds of billions of parameters) and irrelevant to 16 GB boxes.",
+     "people_say": "No community threads found.",
+     "links": {
+      "repo": "https://github.com/amd/Quark"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AMD GAIA (local agent factory)",
+     "org": "AMD",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu",
+      "amd",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Open-source desktop app and SDK for building local agents with coding-agent skills, evals and an auto-fix loop on Lemonade, with optional cloud providers that can be disabled entirely.",
+     "good_at": "A fully local agent stack for Ryzen AI machines on Windows, Linux or macOS.",
+     "weak_at": "Cloud chat options exist and send history to the provider if enabled.",
+     "people_say": "Listed on Lemonade's marketplace; no independent threads found.",
+     "links": {
+      "repo": "https://github.com/amd/gaia"
+     },
+     "community_links": []
+    },
+    {
+     "name": "amdxdna Linux driver, MLIR-AIE and XDNA toolchain",
+     "org": "AMD",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu",
+      "amd"
+     ],
+     "licence": "Driver and tools mostly open (some components NOASSERTION in GitHub); Xilinx/mlir-air MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "The amdxdna Linux kernel driver and XRT shim library, and mlir-aie, a Python API and MLIR compiler for writing kernels directly for Ryzen AI NPUs.",
+     "good_at": "Gives Linux and hobbyists a way to use the NPU without Windows and to write custom kernels.",
+     "weak_at": "Firmware and kernel version mismatches (a user's flm validate failed on an NPU firmware check); little tooling for model conversion.",
+     "people_say": "A user on Linux with kernel 6.19 hit an 'NPU firmware version is incompatible' error in April 2026 and asked how to update firmware.",
+     "links": {
+      "repo": "https://github.com/amd/xdna-driver",
+      "home": "https://github.com/Xilinx/mlir-aie"
+     },
+     "community_links": [
+      "https://github.com/lemonade-sdk/lemonade/issues/5"
+     ]
+    },
+    {
+     "name": "Vitis AI (Xilinx FPGA and Versal inference stack)",
+     "org": "AMD (Xilinx)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Development stack for deploying neural networks on AMD adaptable SoCs and Alveo cards, with a DPU IP, quantizer, compiler, runtime and the Vitis ONNX Runtime EP. Release 5.0 (2026-02) targets Vitis and PetaLinux 2025.1 and says the model zoo and compiler have no update.",
+     "good_at": "FPGA-based fixed-latency vision inference and the lineage of the VitisAI EP now used by Ryzen AI.",
+     "weak_at": "Vitis AI Library is not available in 5.0; the stack has seen few model updates since 3.5 (2023); needs Vivado and PetaLinux.",
+     "people_say": "I found no active community threads; Ryzen AI users have effectively moved to the NPU path while FPGA users stay on older releases.",
+     "links": {
+      "repo": "https://github.com/Xilinx/Vitis-AI",
+      "home": "https://xilinx.github.io/Vitis-AI/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Vitis AI Model Zoo CNNs on Hugging Face (amd/resnet50, yolov8m, yolov5s, yolov3, yolox-s)",
+     "org": "AMD (Xilinx)",
+     "kind": "neural-model",
+     "params": "7M to about 62M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "npu",
+      "amd",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "Quantized ResNet50 and YOLO models from the Vitis AI zoo re-published on Hugging Face for use with Ryzen AI and Vitis AI Execution Provider.",
+     "good_at": "Reference models for getting a CNN onto the NPU or a DPU.",
+     "weak_at": "Dated architectures; effectively unmaintained (YOLOv8m last updated January 2024).",
+     "people_say": "Near-zero download counts; Ryzen AI users generally quantize a current model with Quark instead.",
+     "links": {
+      "hf": "https://huggingface.co/amd/resnet50"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AMD small research models (AMD-Llama-135m, PARD draft models)",
+     "org": "AMD",
+     "kind": "neural-model",
+     "params": "0.135B to 1B",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "amd",
+      "nvidia"
+     ],
+     "licence": "AMD-Llama-135m Apache-2.0; PARD-Qwen3-0.6B MIT (check the other PARD cards)",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "AMD's 135M language model trained from scratch as a speculative-decoding draft, and PARD parallel-draft models (Qwen3-0.6B, Llama-3.2-1B) that speed up their larger siblings.",
+     "good_at": "Cheap draft models for speculative decoding.",
+     "weak_at": "Limited standalone use; 135M model dates from 2024.",
+     "people_say": "AMD-Llama-135m has 121 likes and about 7k downloads; threads about it are scarce.",
+     "links": {
+      "hf": "https://huggingface.co/amd/AMD-Llama-135m"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/amd/RyzenAI-SW releases (1.9.0 on 2026-10-31) and issue #2 (Linux)",
+    "github.com/lemonade-sdk/lemonade",
+    "github.com/ROCm/FastFlowLM releases",
+    "huggingface.co/amd (rai_1.9.0 bundles)",
+    "ryzenai.docs.amd.com release notes",
+    "github.com/amd/xdna-driver",
+    "Phoronix coverage of amdxdna"
+   ],
+   "gap": "No fully open NPU kernel stack and no official Linux Ryzen AI SDK; custom fine-tunes cannot be converted for FastFlowLM without help; no open small speech-to-speech or vision models designed specifically for XDNA beyond the demos."
+  },
+  {
+   "name": "Espressif ESP-SR / ESP-DL / ESP-WHO",
+   "does": "Espressif's microcontroller-class AI stack: ESP-SR for wake words, voice activity, noise and echo handling and offline voice commands; ESP-DL for running quantized neural networks on ESP32-S3, ESP32-P4 and ESP32-S31; and ESP-WHO for ready camera applications built on ESP-DL.",
+   "uses": [
+    "always-on wake word and offline voice commands on a few-dollar chip",
+    "smart speakers and toys with echo cancellation and beamforming",
+    "face, person, hand-gesture and pet detection on camera boards",
+    "tiny OCR and object detection on ESP32-P4 dev kits",
+    "custom sensor models such as EEG or motion classifiers"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "ESP-SR 2.x is active: v2.6.0 (Oct 2026) adds WakeNet10s that runs on chips without SIMD such as ESP32, ESP32-C3, C5 and C6, WakeNet10 now covers eight languages, a new AEC for full-duplex use and GSC beamforming arrived in 2026, and TTS Pipeline V3 trains wake words from synthetic speech for Chinese, English, Japanese and French. ESP-DL 3.3 uses a FlatBuffers .espdl format and the ESP-PPQ quantizer with 8-bit, 16-bit and mixed w8a16 schemes, and its model zoo is a set of ESP-IDF components: YOLO11n and YOLO26 detection, pose and segmentation, face detection and recognition, tiny 0.36M-parameter ESPDet-Pico detectors, hand gestures, a MobileNetV2 classifier, person re-identification, speaker verification, classical motion and colour detection, and PP-OCR v6 tiny on ESP32-P4. ESP-WHO was refactored around ESP-DL and ESP32-P4 and drops several older chips. Licensing is the main trap: ESP-SR and ESP-WHO use an 'Espressif MIT' licence whose permission is granted for use on Espressif products, and the Ultralytics-derived esp-detection is AGPL-3.0. Practitioners report that wake word training is closed (custom wake words need Espressif's service or the free community-request process), and that quantizing custom models still takes patient debugging.",
+   "entries": [
+    {
+     "name": "ESP-SR speech recognition framework",
+     "org": "Espressif",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Espressif MIT licence (permission granted for use on Espressif products; GitHub reports no standard SPDX id); wake word models share the licence and are free for commercial use per Espressif",
+     "released": "2018",
+     "status": "active",
+     "does": "ESP-IDF component bundling the audio front-end (AFE), WakeNet wake word engine, VADNet voice activity detector, MultiNet offline command recognition and a speech synthesis module. V2.0 shipped in Feb 2025 and v2.6.0 in Oct 2026.",
+     "good_at": "Full offline voice pipeline on an ESP32-S3 or ESP32-P4 board; the two-mic AFE is qualified for Amazon Alexa built-in devices.",
+     "weak_at": "Licence is tied to Espressif hardware; training code for wake words is not open, and the GitHub thread asking for local training got the answer that the training part is not open-sourced.",
+     "people_say": "On HN a commenter says wake word is not expensive because it can be done on an ESP32, while another notes that generating wake word data is a heavy process. A Chinese-language issue asking to train wake words locally was answered that you may swap in other open wake word models but Espressif's training is not open.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-sr",
+      "home": "https://docs.espressif.com/projects/esp-sr/en/latest/esp32s3/index.html"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46629682",
+      "https://news.ycombinator.com/item?id=36481263",
+      "https://github.com/espressif/esp-sr/issues/146"
+     ]
+    },
+    {
+     "name": "WakeNet (WakeNet9, 9s, 9l, 10, 10s wake word models)",
+     "org": "Espressif",
+     "kind": "neural-model",
+     "params": "n/a (sub-megabyte class)",
+     "footprint_gb": 0.001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Same Espressif MIT licence as ESP-SR; free for commercial use per the wake word thread",
+     "released": "2018",
+     "status": "active",
+     "does": "Small always-on wake word detectors. WakeNet9 and 9l (9l is tuned for very fast speech and costs about 1.3x the CPU and memory) are the full versions; 9s and 10s run without PSRAM or SIMD (ESP32-C3, C5, C6, ESP32). WakeNet10 comes in w16a16 and w8a16 quantization and covers Chinese, English, Japanese, French, German, Spanish, Portuguese and Russian.",
+     "good_at": "Ready wake words such as Hi ESP, Hi Lexin, Alexa, Nihao Xiaozhi and localized Hello ESP phrases at no cost.",
+     "weak_at": "Only the supplied wake words and Espressif-trained custom ones; Arabic and Korean still planned; brand wake words need rights holders' permission.",
+     "people_say": "The community request thread has 617 comments; Espressif says TTS-trained models reach a large fraction of the quality of human-recorded ones and new wake words now require a project link or more than five upvotes.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-sr",
+      "home": "https://docs.espressif.com/projects/esp-sr/en/latest/esp32s3/wake_word_engine/README.html"
+     },
+     "community_links": [
+      "https://github.com/espressif/esp-sr/issues/88",
+      "https://github.com/espressif/esp-sr/issues/146"
+     ]
+    },
+    {
+     "name": "MultiNet (offline speech command recognition: mn5q8, mn6, mn7)",
+     "org": "Espressif",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.005,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Espressif MIT licence",
+     "released": "unknown",
+     "status": "active",
+     "does": "Recognises up to 300 Chinese or English spoken commands you add at run time as text, with no retraining; mn7 is the newest and the only version on ESP32-P4 and ESP32-S31, while ESP32-S3 also supports mn5q8 and mn6.",
+     "good_at": "Smart-home style commands (turn on the bedroom light) completely offline on a microcontroller.",
+     "weak_at": "Chinese and English only; limited command count; no free-form speech (use a cloud or larger ASR for that).",
+     "people_say": "ESP-Skainet ships WakeNet plus MultiNet examples; no threads found comparing it with other open command recognisers.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-sr",
+      "home": "https://docs.espressif.com/projects/esp-sr/en/latest/esp32s3/speech_command_recognition/README.html"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Audio Front-End (AFE) and VADNet",
+     "org": "Espressif",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.003,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Espressif MIT licence",
+     "released": "unknown",
+     "status": "active",
+     "does": "Pipeline of acoustic echo cancellation, voice activity detection, blind source separation, noise suppression (classic and NSNet deep suppression), GSC beamforming and direction of arrival. VADNet (Feb 2025) replaces WebRTC VAD with a small neural detector.",
+     "good_at": "Clean microphone input for wake words in devices that also play audio; the two-mic AFE is certified for Alexa built-in.",
+     "weak_at": "Echo residue is common when the audio hardware path is not ideal; VAD cache returned silence in some versions until fixed in 2.1.5.",
+     "people_say": "An issue from a user of the xiaozhi-esp32 open assistant project reports leftover echo after AEC with a single mic plus a loopback channel and posted raw, loopback and processed recordings. A VAD issue about the cache containing silence was fixed in v2.1.5.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-sr",
+      "home": "https://docs.espressif.com/projects/esp-sr/en/latest/esp32s3/audio_front_end/README.html"
+     },
+     "community_links": [
+      "https://github.com/espressif/esp-sr/issues/206",
+      "https://github.com/espressif/esp-sr/issues/168"
+     ]
+    },
+    {
+     "name": "Espressif wake word customization and TTS-trained wake words",
+     "org": "Espressif",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Free community wake words under a submission agreement; custom wake words go through Espressif's customization service (fees not verified)",
+     "released": "2024",
+     "status": "active",
+     "does": "Espressif trains WakeNet models for requested wake words using synthetic TTS samples (Pipeline V2, then V3 for Chinese, English, Japanese and French), or through a separate customization service for more exclusive wake words.",
+     "good_at": "Quickly getting a branded or localised wake word without recording thousands of people.",
+     "weak_at": "No open training script; a submission agreement and project or vote requirement apply.",
+     "people_say": "Users keep requesting wake words in the megathread and ask for local training; Espressif says the training pipeline is not open-sourced.",
+     "links": {
+      "home": "https://docs.espressif.com/projects/esp-sr/en/latest/esp32s3/wake_word_engine/ESP_Wake_Words_Customization.html"
+     },
+     "community_links": [
+      "https://github.com/espressif/esp-sr/issues/88",
+      "https://github.com/espressif/esp-sr/issues/146"
+     ]
+    },
+    {
+     "name": "ESP-Skainet (voice assistant examples)",
+     "org": "Espressif",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Espressif licence (GitHub reports NOASSERTION)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Example projects that combine wake word, command recognition and AFE for ESP32-S3 boards such as the Korvo family.",
+     "good_at": "Starting point for building a voice-controlled device.",
+     "weak_at": "README claim of up to 200 commands is older than ESP-SR's 300; ESP32-S3 recommended.",
+     "people_say": "No notable threads found.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-skainet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ESP-DL (deep learning inference library) and ESP-PPQ",
+     "org": "Espressif",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "MIT (ESP-DL); Apache-2.0 (ESP-PPQ)",
+     "released": "unknown",
+     "status": "active",
+     "does": "ESP-IDF inference library with a FlatBuffers .espdl model format, int8, int16 and mixed w8a16 quantization, a static memory planner, dual-core scheduling, 8-bit LUT activations and per-channel quantization on ESP32-P4. ESP-PPQ quantizes ONNX, PyTorch and TensorFlow models; AutoQuant and agent skills search quantization settings automatically.",
+     "good_at": "Getting a small CNN or GRU model running on ESP32-S3 or P4 with a documented path from PyTorch; Oct 2026 operator work gave up to roughly 3x speedups on S3.",
+     "weak_at": "Operator coverage gaps (unsupported-operator reports are common); quantized output can differ from the simulated graph; a 5-class model quantized to always output one class; some Chinese-language only discussions.",
+     "people_say": "Open issues include a GRU model whose ESP32-S3 result differs from the quantized graph, a TCN failing to quantize with 'input does not bind exponents', and an EEGNet quantization problem. Espressif replies that int8 operators align with ESP-PPQ and int16 differ by about one unit.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-dl",
+      "home": "https://docs.espressif.com/projects/esp-dl/en/latest/index.html"
+     },
+     "community_links": [
+      "https://github.com/espressif/esp-dl/issues/287",
+      "https://github.com/espressif/esp-dl/issues/251",
+      "https://github.com/espressif/esp-dl/issues/241",
+      "https://github.com/espressif/esp-dl/issues/194"
+     ]
+    },
+    {
+     "name": "ESP-DL YOLO11n and YOLO26 detection, pose and segmentation models",
+     "org": "Espressif (models from Ultralytics)",
+     "kind": "neural-model",
+     "params": "about 2.6M (YOLO11n); YOLO26 nano class",
+     "footprint_gb": 0.016,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "ESP-DL code MIT; Ultralytics-derived weights follow AGPL-3.0 (confirm before shipping; esp-detection states AGPL)",
+     "released": "2025-02",
+     "status": "active",
+     "does": "int8 COCO 80-class YOLO11n detector (640 and 320 input), YOLO11n-Pose, YOLO11n-Seg and the NMS-free YOLO26 for ESP32-S3, ESP32-S31 and ESP32-P4 as ESP-IDF components.",
+     "good_at": "Proof that a full COCO detector runs on a microcontroller; useful at the 320 input size on P4.",
+     "weak_at": "At 640x640 on ESP32-S3 a frame takes multiple seconds, so it is not real-time there; needs 8 to 32 MB PSRAM.",
+     "people_say": "A contributor PR for YOLO26n on ESP32-P4/S3 says the NMS-free model runs faster and a bit more accurately than the existing yolo11n baseline once a full quantization pipeline (PTQ, TQT, LUT fusion) is used. Other issue reports are about general ESP-DL quantization problems, such as a quantized model always outputting one class and wrong forward results, rather than these YOLO models specifically.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-dl/tree/master/models/coco_detect"
+     },
+     "community_links": [
+      "https://github.com/espressif/esp-dl/pull/286",
+      "https://github.com/espressif/esp-dl/issues/241",
+      "https://github.com/espressif/esp-dl/issues/66"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Human face detection and recognition (MSR+MNP two-stage and ESPDet-Pico face)",
+     "org": "Espressif",
+     "kind": "neural-model",
+     "params": "sub-1M",
+     "footprint_gb": 0.008,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "ESP-DL MIT; ESPDet-Pico derived from Ultralytics (AGPL per esp-detection)",
+     "released": "unknown",
+     "status": "active",
+     "does": "A two-stage face detector (candidate finder MSR then refiner MNP) and single-stage ESPDet-Pico face detectors at 224 or 416 input, plus a feature-extraction and ID-matching face recognition model with an on-device feature database.",
+     "good_at": "Face lock, attendance and access-control demos on camera boards without a server.",
+     "weak_at": "Low-resolution inputs on a microcontroller; recognition depends on lighting and enrolment quality.",
+     "people_say": "ESP-WHO's most common issues are build failures and camera pin configuration rather than model quality.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-dl/tree/master/models/human_face_detect"
+     },
+     "community_links": [
+      "https://github.com/espressif/esp-who/issues/188",
+      "https://github.com/espressif/esp-who/issues/314"
+     ]
+    },
+    {
+     "name": "ESP-Detection and ESPDet-Pico (cat, dog, hand, pedestrian detectors)",
+     "org": "Espressif",
+     "kind": "neural-model",
+     "params": "0.36M",
+     "footprint_gb": 0.004,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "AGPL-3.0 (based on Ultralytics YOLO11)",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Training repo and ultra-light single-class detectors (0.36M parameters at 224 input) for cats, dogs, hands and pedestrians, exportable to ESP-DL.",
+     "good_at": "Training a custom single-object detector (for example a pet feeder trigger) that runs on an ESP32-S3 or P4.",
+     "weak_at": "AGPL-3.0 licence is a barrier to closed products; one class per model; repo has had few updates since March 2026.",
+     "people_say": "The comments are all GitHub issues, mostly about setup and deployment friction rather than praise. Users report dependency conflicts on pip install (onnxruntime vs esp-ppq), Python 3.8 compatibility bugs in the training script, and an out-of-box cat detection example that didn't work on the ESP32-P4 board. Others hit problems after quantizing and deploying: detection boxes came out much too small, and a custom YOLO11 digit model crashed with TIE728 acceleration on ESP32-S3 and ran slowly without it; one user also asked for the Pico model to be updated to YOLO26.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-detection"
+     },
+     "community_links": [
+      "https://github.com/espressif/esp-detection/issues/16",
+      "https://github.com/espressif/esp-detection/issues/2",
+      "https://github.com/espressif/esp-detection/issues/8",
+      "https://github.com/espressif/esp-detection/issues/7",
+      "https://github.com/espressif/esp-detection/issues/11",
+      "https://github.com/espressif/esp-detection/issues/17"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ESP-DL hand gesture, MobileNetV2 classifier, person re-identification and speaker verification models",
+     "org": "Espressif",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.008,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "ESP-DL MIT (per-model upstream licences not individually checked)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Hand gesture classifier (8-plus gestures) fed by a hand detector, a 1000-class MobileNetV2, a person re-identification feature extractor and a voiceprint verification model (ESP32-S31 and P4 only).",
+     "good_at": "Gesture control and voice-print unlock demos on camera or mic boards.",
+     "weak_at": "Small gesture vocabulary; ImageNet labels rarely match a product; speaker verification needs the newer chips.",
+     "people_say": "The comments are about quantizing and deploying custom models with ESP-DL in general, not about these gesture, MobileNetV2, re-identification or speaker verification models. They report problems such as a quantized 5-class model always outputting the same class, wrong forward results, and quantization tool errors, so they say nothing useful about this entry.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-dl/tree/master/models"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ESP-DL motion detection and colour detection (classical methods)",
+     "org": "Espressif",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.002,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "MIT (ESP-DL); colour detection uses OpenCV-mobile",
+     "released": "unknown",
+     "status": "active",
+     "does": "Frame-differencing motion detection and colour-threshold object tracking that run on all ESP32 chips including the ones with no AI acceleration.",
+     "good_at": "Cheap triggers (is something moving, track the red ball) before spending cycles on a neural model.",
+     "weak_at": "Sensitive to lighting and camera noise; no object identity.",
+     "people_say": "No community threads found; ESP-WHO's refactor note says its old colour-detection example is not available in the new branch.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-dl/tree/master/models/motion_detect"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PP-OCRv6 tiny on ESP32-P4",
+     "org": "Espressif (model by Baidu PaddlePaddle)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.03,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Apache-2.0 upstream PaddleOCR; check Espressif component",
+     "released": "2026-07",
+     "status": "active",
+     "does": "On-device recognition of Chinese, English and 46 Latin-script languages from camera frames on an ESP32-P4.",
+     "good_at": "Reading labels, meters and signs without a network.",
+     "weak_at": "ESP32-P4 only.",
+     "people_say": "New in July 2026, with an ESP-WHO example; no forum threads yet.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-dl/tree/master/models/pp_ocr_v6"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ESP-WHO (camera AI application framework)",
+     "org": "Espressif",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Espressif MIT licence (GitHub reports NOASSERTION)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Example-driven framework built on ESP-DL for face detection and recognition, pedestrian detection, object detection and tracking, QR-code recognition and PP-OCR, for ESP32-S3-EYE, Korvo-2 and ESP32-P4 boards; supports ESP-IDF 5.4 to 6.1 and LVGL displays.",
+     "good_at": "Ready camera applications with an asynchronous camera and model pipeline for higher frame rates.",
+     "weak_at": "ESP32, ESP32-S2 and some old examples (cat face, colour detect) are not available in the refactored branch; build and pin-configuration issues dominate the tracker.",
+     "people_say": "Open issues ask where to configure the LCD, camera and buttons on an ESP32-S3 and report a compilation error with ESP-IDF 6.0 (xCoreID).",
+     "links": {
+      "repo": "https://github.com/espressif/esp-who"
+     },
+     "community_links": [
+      "https://github.com/espressif/esp-who/issues/314",
+      "https://github.com/espressif/esp-who/issues/331"
+     ]
+    },
+    {
+     "name": "ESP-NN, esp-tflite-micro and ESP-DSP",
+     "org": "Espressif",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "ESP-NN supplies optimised neural-network kernels, esp-tflite-micro is TensorFlow Lite for Microcontrollers for ESP chips, and ESP-DSP gives FFT, filters and other classical signal-processing blocks.",
+     "good_at": "TFLite Micro compatibility for existing models and classical DSP (FFT, filters) before or instead of a neural net.",
+     "weak_at": "ESP-DSP was last pushed in May 2026.",
+     "people_say": "No dedicated threads found.",
+     "links": {
+      "repo": "https://github.com/espressif/esp-tflite-micro"
+     },
+     "community_links": []
+    },
+    {
+     "name": "microWakeWord (community TFLite wake words for ESP32-S3)",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a (microcontroller scale)",
+     "footprint_gb": 0.001,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-02",
+     "status": "active",
+     "does": "A TensorFlow wake word training framework using synthetic sample generation, aimed at microcontrollers; an open alternative to Espressif's closed wake word training.",
+     "good_at": "Training your own wake word with open code and running it as a TFLite Micro model on ESP32-S3 devices.",
+     "weak_at": "I did not verify device support or accuracy claims beyond the repo description.",
+     "people_say": "A Show HN in February 2024 introduced it as a TensorFlow Lite for microcontrollers model; I found no deeper discussion.",
+     "links": {
+      "repo": "https://github.com/kahrendt/microWakeWord"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39462845"
+     ]
+    }
+   ],
+   "watch": [
+    "github.com/espressif/esp-sr (CHANGELOG and issue #88 wake word requests)",
+    "github.com/espressif/esp-dl (news section)",
+    "github.com/espressif/esp-who",
+    "components.espressif.com (model components)",
+    "github.com/espressif/esp-detection",
+    "github.com/78/xiaozhi-esp32 (large community voice-assistant project built on ESP-SR)",
+    "Espressif developer forum and ESP32.com"
+   ],
+   "gap": "No open recipe for training WakeNet models locally and no permissively licensed (non-AGPL) object-detection models for ESP chips. ESP-SR offers wake words and commands only; there is no general speech-to-text model for ESP chips, and command recognition covers Chinese and English only."
+  },
+  {
+   "name": "Hailo Model Zoo and Raspberry Pi AI HAT",
+   "does": "Pre-trained, pre-compiled vision models and a compiler toolchain for Hailo NPU accelerators sold as Raspberry Pi AI Kit and AI HAT boards.",
+   "uses": [
+    "Raspberry Pi camera detection",
+    "Frigate NVR object detection",
+    "edge pose and face recognition"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Hailo's model zoo ships ONNX/TensorFlow models plus compiled HEF binaries, driven by the hailomz CLI. Hailo-8 and 8L support lives on the older v2.x branch while master targets Hailo-10 and Hailo-15. The accelerators are vision-first: Hailo staff say most users pair them with cameras, and a user who bought one for audio and text found the zoo has no NLP models and BERT is out of scope, though YAMNet and Whisper can be coerced through with model-specific patches. The newer AI HAT+ 2 uses the Hailo-10H for generative models. The compile-your-own-model workflow needs calibration data and often model edits.",
+   "entries": [
+    {
+     "name": "Hailo Model Zoo (hailo_model_zoo)",
+     "org": "Hailo",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "active",
+     "does": "Repository of public and in-house pre-trained models with a CLI that evaluates, quantizes and compiles them into HEF files for Hailo accelerators.",
+     "good_at": "Ready-made detection, classification, segmentation and pose models for Hailo-8, 8L, 10H and 15; reproducing quantized accuracy in the Hailo emulator.",
+     "weak_at": "Vision-only in practice; Hailo-8/8L users must stay on the v2.x branch; the repo has no GitHub releases and no stated model count.",
+     "people_say": "Forum users report the zoo has no audio or NLP examples and that YAMNet fails to compile on the 1D waveform input without Hailo's workaround; another asks where Hailo-8L models are when some are missing. Hailo staff reply that vision is the focus and BERT is not supported.",
+     "links": {
+      "repo": "https://github.com/hailo-ai/hailo_model_zoo",
+      "home": "https://hailo.ai"
+     },
+     "community_links": [
+      "https://community.hailo.ai/t/raspberry-pi-ai-hat-disappointment/18099",
+      "https://community.hailo.ai/t/model-zoo-for-hailo-8l/6155",
+      "https://community.hailo.ai/t/using-unsupported-ai-models-on-hailo8l-rpi5/12178"
+     ]
+    },
+    {
+     "name": "Raspberry Pi AI HAT+ and AI HAT+ 2 (Hailo-8L/8/10H boards)",
+     "org": "Raspberry Pi / Hailo",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu",
+      "cpu"
+     ],
+     "licence": "Hardware; Hailo runtime is proprietary, rpicam-apps are BSD",
+     "released": "2024",
+     "status": "active",
+     "does": "M.2 accelerator boards for the Raspberry Pi 5; the original AI Kit is out of production, and the HAT+ 2 uses a Hailo-10H aimed at small generative models.",
+     "good_at": "Cheap camera-pipeline detection and pose at low power.",
+     "weak_at": "Mostly useful for models Hailo has already compiled; arbitrary models need conversion work.",
+     "people_say": "Frigate users are discussing the Hailo-10H HAT+ 2 and Raspberry Pi 5 performance on GitHub, and Hailo's own forum has a long thread of disappointed non-vision users.",
+     "links": {
+      "home": "https://www.raspberrypi.com/news/raspberry-pi-ai-kit/"
+     },
+     "community_links": [
+      "https://github.com/blakeblackshear/frigate/discussions/21667",
+      "https://github.com/blakeblackshear/frigate/discussions/21137"
+     ]
+    },
+    {
+     "name": "Raspberry Pi IMX500 AI camera model zoo",
+     "org": "Raspberry Pi / Sony",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "Mixed per model: Apache-2.0, BSD-3-Clause, MIT, AGPL-3.0, Apple sample code",
+     "released": "2024",
+     "status": "maintained",
+     "does": "25 pre-compiled .rpk models (classification, YOLO11n/YOLOv8n and other detectors, DeepLabv3Plus segmentation, HigherHRNet pose) that run on the Sony IMX500 sensor itself, installed with apt.",
+     "good_at": "Inference inside the camera with zero host load; apt-installable with picamera2 demo scripts.",
+     "weak_at": "Small fixed model list; AGPL-3.0 entries matter for products.",
+     "people_say": "Raspberry Pi points Hailo users to this separate repo as its own model zoo for the camera.",
+     "links": {
+      "repo": "https://github.com/raspberrypi/imx500-models"
+     },
+     "community_links": [
+      "https://community.hailo.ai/t/model-zoo-for-hailo-8l/6155"
+     ]
+    }
+   ],
+   "watch": [
+    "hailo-ai GitHub",
+    "community.hailo.ai",
+    "r/raspberry_pi",
+    "Frigate discussions"
+   ],
+   "gap": "No open audio or text models ship in the Hailo zoo."
+  },
+  {
+   "name": "Rockchip RKNN Model Zoo and RKLLM",
+   "does": "Vendor toolchains and examples for running vision, speech and small language models on Rockchip RK35xx NPUs found in cheap ARM boards.",
+   "uses": [
+    "Orange Pi / Radxa Rock 5 boards",
+    "NPU object detection",
+    "small local LLMs on SBCs"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "airockchip maintains rknn_model_zoo for vision, OCR, speech and translation, and a separate rknn-llm repo whose list now includes Qwen, Gemma, Phi, MiniCPM, InternVL and SmolVLM families. Conversion runs on an x86 Linux PC and then the model is copied to the board. Community write-ups say the RK3588 only does W8A8 for LLMs and reach roughly 10-15 tokens per second on 1-2B models; larger ones such as ChatGLM3 6B are single-digit. The kernel driver is open source but the userspace stack is closed, and an open driver is in progress.",
+   "entries": [
+    {
+     "name": "RKNN Model Zoo (rknn_model_zoo)",
+     "org": "Rockchip (airockchip)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "Export and inference examples (Python and C API) for classification, detection, pose, segmentation, face keypoints, plate recognition, OCR, translation, image-text matching and speech on RK3562 to RK3588 and RV1126B.",
+     "good_at": "Broad vision-and-speech coverage on very cheap boards.",
+     "weak_at": "Needs the proprietary RKNN-Toolkit2 conversion; no LLMs in this repo; older RV11xx chips have limited support.",
+     "people_say": "The MNT Research forum notes the ecosystem is in flux and points to a RockchipNPU Reddit community.",
+     "links": {
+      "repo": "https://github.com/airockchip/rknn_model_zoo"
+     },
+     "community_links": [
+      "https://community.mnt.re/t/has-anyone-done-any-local-llm-inference-on-the-rk3588-whats-the-performance-like/2996"
+     ]
+    },
+    {
+     "name": "RKLLM (rknn-llm toolkit and runtime)",
+     "org": "Rockchip (airockchip)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "see repo LICENSE",
+     "released": "2024",
+     "status": "active",
+     "does": "PC-side toolkit converts and quantizes Hugging Face LLMs and VLMs to .rkllm; a C/C++ runtime runs them on RK3588, RK3576, RK3562 and RV1126B NPUs. Supported families include Qwen2 to Qwen3.5, Gemma 2 to 4, Phi, MiniCPM, InternVL, SmolVLM, RWKV7 and DeepSeekOCR.",
+     "good_at": "Running 0.5B-4B LLMs and VLMs at modest speed on a few-watt board.",
+     "weak_at": "W8A8 only on RK3588; 4096-token context limit reported; throughput low; closed-source userspace.",
+     "people_say": "A Turing Pi write-up and Radxa docs describe the x86 convert step; CNX Software found a DeepSeek R1 1.5B distill at about 15 tokens/s but called it quite dumb at that size.",
+     "links": {
+      "repo": "https://github.com/airockchip/rknn-llm"
+     },
+     "community_links": [
+      "https://www.cnx-software.com/2024/07/15/rockchip-rkllm-toolkit-npu-accelerated-large-language-models-rk3588-rk3588s-rk3576/",
+      "https://cnx-software.com/2025/02/09/deepseek-rockchip-rk3588-npu-ai-acceleration-15-tokens-per-second",
+      "https://forum.armbian.com/topic/56993-npu-and-rkllm-support-on-rockchip-rk3588-nanopc-t6-and-rk3576-nanopi-m5/",
+      "https://docs.radxa.com/en/rock5/rock5b/app-development/rkllm_usage"
+     ]
+    }
+   ],
+   "watch": [
+    "airockchip GitHub",
+    "Armbian forum",
+    "Radxa docs",
+    "r/RockchipNPU"
+   ],
+   "gap": "Proprietary userspace; open NPU driver incomplete."
+  },
+  {
+   "name": "Luxonis OAK and Coral Edge TPU model zoos",
+   "does": "Pre-compiled vision models for camera modules (Luxonis OAK) and Google Coral Edge TPU accelerators.",
+   "uses": [
+    "depth cameras",
+    "embedded detection",
+    "legacy Coral Frigate installs"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Luxonis now publishes a Model Zoo at models.luxonis.com for DepthAI V3, with dozens of vision models (YOLO, MediaPipe ports, Depth Anything V2, RF-DETR Nano, OCR, denoising) and has deprecated its old depthai-model-zoo repo. Google's Coral test_data repo with EfficientDet-Lite, EfficientNet-EdgeTPU and DeepLab was archived in April 2026, signalling that Coral is in maintenance only.",
+   "entries": [
+    {
+     "name": "Luxonis Model Zoo (HubAI)",
+     "org": "Luxonis",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "varies per model; not stated on the catalog page",
+     "released": "2024",
+     "status": "active",
+     "does": "Catalog of pre-trained vision models converted for OAK cameras covering detection, keypoints, segmentation, classification, OCR, depth, embeddings and low-light enhancement.",
+     "good_at": "Models ready for DepthAI V3 on OAK devices.",
+     "weak_at": "Per-model licences not shown on the index; tied to Luxonis hardware.",
+     "people_say": "No community thread read.",
+     "links": {
+      "home": "https://models.luxonis.com/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "depthai-model-zoo (legacy)",
+     "org": "Luxonis",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "superseded",
+     "does": "Older open collection of OAK models and datasets; repo now flagged deprecated in favour of the new zoo.",
+     "good_at": "Historical reference with blobconverter.",
+     "weak_at": "Deprecated.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/luxonis/depthai-model-zoo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Google Coral Edge TPU models (google-coral/test_data)",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "TFLite and Edge-TPU-compiled EfficientDet-Lite, EfficientNet-EdgeTPU, DeepLab v3, MobileNet, Inception and PoseNet files used with the Coral runtime.",
+     "good_at": "Cheap USB and PCIe INT8 detection for NVRs.",
+     "weak_at": "Repository archived read-only on 2026-04-19; INT8 TFLite only.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/google-coral/test_data"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Luxonis docs",
+    "google-coral GitHub",
+    "Frigate docs"
+   ],
+   "gap": "Coral toolchain unmaintained."
+  },
+  {
+   "name": "Microsoft Foundry Local and Windows on-device AI",
+   "does": "Microsoft's local runtime and curated catalog that downloads the model variant matching the PC's CPU, GPU or NPU.",
+   "uses": [
+    "shipping offline Windows apps",
+    "NPU LLMs on Copilot+ PCs"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Foundry Local reached general availability in April 2026. The SDK is MIT but the CLI is under Microsoft software licence terms, and model licences are per model. It picks NPU variants for Qualcomm, AMD Vitis and Intel NPUs on Windows and runs offline after download. Microsoft frames it for shipping apps rather than experimentation.",
+   "entries": [
+    {
+     "name": "Foundry Local",
+     "org": "Microsoft",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "SDK MIT; CLI under Microsoft Software License Terms; models per model",
+     "released": "2025",
+     "status": "active",
+     "does": "On-device runtime, CLI, SDK and curated model catalog with OpenAI-compatible API that auto-selects hardware-optimised variants.",
+     "good_at": "Zero-setup hardware matching on Windows including NPUs.",
+     "weak_at": "Curated catalog only; CLI is not open source.",
+     "people_say": "No community thread read.",
+     "links": {
+      "repo": "https://github.com/microsoft/Foundry-Local",
+      "home": "https://learn.microsoft.com/en-us/azure/foundry-local/what-is-foundry-local"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "devblogs.microsoft.com/foundry"
+   ],
+   "gap": ""
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "On-device inference runtimes and NPU toolchains",
+   "family": "Ecosystems, hubs & catalogs",
+   "why": "Every vendor hub in this chunk is really a runtime plus a model list (LiteRT and LiteRT-LM, Apple Core ML and the new Core AI, Qualcomm QAIRT with Genie and GenieX, OpenVINO and OpenVINO GenAI, ONNX Runtime with the Vitis AI EP, FastFlowLM, Anemll, ExecuTorch, ESP-DL). Which runtime a model has a build for decides where it can run, so the catalog needs a place to compare them.",
+   "examples": [
+    "LiteRT / LiteRT-LM",
+    "Apple Core AI and coreai-torch",
+    "Qualcomm GenieX / QAIRT",
+    "OpenVINO GenAI",
+    "FastFlowLM",
+    "Anemll",
+    "ExecuTorch",
+    "ONNX Runtime execution providers"
+   ]
+  },
+  {
+   "name": "Model compression and quantization toolkits",
+   "family": "Ecosystems, hubs & catalogs",
+   "why": "Each vendor now ships its own quantizer and people pick models by which quantizer produced the build: NNCF, Intel AutoRound, AMD Quark, ESP-PPQ, coreai-optimization, LiteRT Quantizer, llm-compressor, QAT checkpoints.",
+   "examples": [
+    "NNCF",
+    "Intel AutoRound",
+    "AMD Quark",
+    "ESP-PPQ",
+    "coreai-optimization",
+    "llm-compressor"
+   ]
+  },
+  {
+   "name": "Other hardware vendor model zoos and edge hubs",
+   "family": "Ecosystems, hubs & catalogs",
+   "why": "This chunk covers only seven hubs. Other zoos with their own pre-compiled models and community threads exist and were not researched here: Hailo Model Zoo (Raspberry Pi AI kits), Rockchip RKNN Model Zoo, MediaTek NeuroPilot, Samsung Exynos AI, Google Coral Edge TPU models, Luxonis OAK / HubAI, Arm and Ethos-U model zoos, Sony IMX500, Kneron, Axelera, Windows ML / Foundry Local, Edge Impulse, ONNX Model Zoo (archived), Kaggle Models and ModelScope.",
+   "examples": [
+    "Hailo Model Zoo",
+    "Rockchip RKNN Model Zoo",
+    "Luxonis HubAI",
+    "Coral Edge TPU models",
+    "Windows ML / Foundry Local",
+    "Edge Impulse"
+   ]
+  },
+  {
+   "name": "Wake word and keyword spotting on microcontrollers",
+   "family": "Speech & audio",
+   "why": "ESP-SR WakeNet and the community microWakeWord show a distinct niche: always-on neural detectors that fit in a few hundred KB, with licence and training-pipeline issues (closed Espressif training, synthetic-TTS training). Also covers Picovoice-style, openWakeWord and Edge Impulse keyword spotters.",
+   "examples": [
+    "ESP-SR WakeNet",
+    "microWakeWord",
+    "openWakeWord",
+    "Edge Impulse keyword spotting"
+   ]
+  },
+  {
+   "name": "Anomaly detection (unsupervised visual inspection)",
+   "family": "Vision",
+   "why": "Anomalib is a mature library of PatchCore, PaDiM, STFPM, EfficientAD, WinCLIP and similar models trained only on good images; the catalog has object detection and segmentation but no category for defect detection from normal samples.",
+   "examples": [
+    "Anomalib",
+    "PatchCore",
+    "EfficientAD",
+    "WinCLIP"
+   ]
+  },
+  {
+   "name": "Tabular foundation models (in-context prediction)",
+   "family": "Time series, tabular & classic ML",
+   "why": "NVIDIA's Kumo-Tabular (OpenMDW-1.1) joins TabPFN-style models that predict from labelled rows given as context with no training; worth a category next to gradient boosting.",
+   "examples": [
+    "Kumo-Tabular",
+    "TabPFN",
+    "TabICL"
+   ]
+  },
+  {
+   "name": "Speculative decoding draft models",
+   "family": "Language & reasoning",
+   "why": "Small draft or adapter models exist purely to speed up a larger one and have their own releases: AMD PARD and AMD-Llama-135m, NVIDIA DFlash drafters and Qwen3.8-27B draft models, Apple dStreamer, and the Nemotron Bolt DFlash drafter.",
+   "examples": [
+    "PARD-Qwen3-0.6B",
+    "AMD-Llama-135m",
+    "NVIDIA Bolt DFlash drafter",
+    "Apple dStreamer"
+   ]
+  },
+  {
+   "name": "Zero-shot decision and routing cross-encoders",
+   "family": "Documents & text",
+   "why": "MediaPipe Decision Maker, Laya (149M mmBERT) and GLiNER2.5-Decide score choices, booleans and rubrics in one forward pass with calibrated probabilities; this is a new niche between zero-shot classifiers and LLM judges, with Core AI, Core ML and OpenVINO conversions already appearing.",
+   "examples": [
+    "Laya",
+    "GLiNER2.5-Decide",
+    "MediaPipe Decision Maker",
+    "EmbeddingGemma 2 as decision backend"
+   ]
+  },
+  {
+   "name": "Edge NPU vendor zoos on microcontrollers and SoCs (ST Edge AI Model Explorer, NXP eIQ, Renesas, Arm Ethos-U, Syntiant)",
+   "family": "Tiny / TinyML on-device",
+   "why": "STMicroelectronics deprecated its stm32ai-modelzoo repo in favour of ST Edge AI Model Explorer; similar vendor zoos exist and were not covered.",
+   "examples": [
+    "ST Edge AI Model Explorer",
+    "NXP eIQ",
+    "Arm Ethos-U model zoo"
+   ]
+  },
+  {
+   "name": "Edge-camera sensor-resident inference",
+   "family": "Vision",
+   "why": "Sony IMX500 / Raspberry Pi AI Camera runs models inside the sensor with its own .rpk model format and licences.",
+   "examples": [
+    "IMX500 model zoo"
+   ]
+  },
+  {
+   "name": "Open NPU drivers and reverse-engineered stacks",
+   "family": "Ecosystems, hubs & catalogs",
+   "why": "Rockchip RK3588 userspace is closed and an open driver is in progress; amdxdna and Mesa Teflon style efforts decide long-term support.",
+   "examples": [
+    "Rocket/Teflon RK3588",
+    "amdxdna"
+   ]
+  }
+ ]
+}

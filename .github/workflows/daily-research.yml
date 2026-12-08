@@ -1,0 +1,127 @@
+name: Daily research
+
+on:
+  # The daily schedule is paused. To resume, put back:   schedule: [{cron: "17 8 * * *"}]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build the batch and print its cost, send nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-research
+  cancel-in-progress: false
+
+jobs:
+  # Reads untrusted input, installs third-party packages and holds the API key. Cannot write to the repo.
+  research:
+    if: github.repository == 'ghively/mlwiki'   # forks have no key and must not run this
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      sha: ${{ steps.base.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main              # a re-run must see the latest state, not the original commit
+          persist-credentials: false
+      - id: base
+        # dotted, because GitHub silently drops a job output that happens to contain a secret's text
+        run: echo "sha=$(git rev-parse HEAD | sed 's/./&./g')" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: agent/requirements.txt
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/fastembed
+          key: fastembed-bge-small-en-v1.5
+      - run: pip install --require-hashes -r agent/requirements.txt
+      - name: Collect yesterday's batch, sweep, gather, submit today's
+        shell: bash   # explicit bash runs with pipefail, so a crash is not hidden by tee
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BUDGET_USD: ${{ secrets.BUDGET_USD }}   # a secret, not a variable: variables are printed in run logs
+          GITHUB_TOKEN: ${{ github.token }}
+          FASTEMBED_CACHE_PATH: ~/.cache/fastembed
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: python agent/daily.py $DRY_RUN 2>&1 | tee run.log
+      - name: Run summary
+        if: always()
+        run: python3 tools/summary.py >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: research-result
+          path: |
+            research/raw
+            agent/state.json
+            run.log
+
+  # Can write, but runs only standard-library code from this repo and never sees the API key.
+  publish:
+    needs: research
+    # also after a failed research step: a submitted batch must still be recorded
+    if: ${{ !cancelled() && !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Read the commit the first job worked on
+        id: base
+        env:
+          DOTTED: ${{ needs.research.outputs.sha }}
+        run: |
+          sha="${DOTTED//./}"
+          if ! [[ "$sha" =~ ^[0-9a-f]{7,64}$ ]]; then echo "::error::no commit id from the first job: see docs/runbook.md"; exit 1; fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.base.outputs.sha }}
+          fetch-depth: 0
+      - name: Refuse a commit that is not on main
+        # the first job is untrusted, so the commit it names must already be part of main
+        env:
+          SHA: ${{ steps.base.outputs.sha }}
+        run: |
+          git fetch -q origin main
+          git merge-base --is-ancestor "$SHA" origin/main || { echo "::error::commit $SHA is not on main"; exit 1; }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: research-result
+          path: ${{ runner.temp }}/incoming
+      - name: Take only data files from the research job
+        run: |
+          # the research job is untrusted: copy plain data files, never code or symlinks
+          cd "$RUNNER_TEMP/incoming"
+          find research/raw -maxdepth 1 -type f -name '*.json' -exec cp {} "$GITHUB_WORKSPACE/research/raw/" \;
+          [ -f agent/state.json ] && [ ! -L agent/state.json ] && cp agent/state.json "$GITHUB_WORKSPACE/agent/state.json"
+          if [ -f run.log ] && [ ! -L run.log ]; then cp run.log "$GITHUB_WORKSPACE/"; fi
+      - name: Validate and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "mlwiki-research-agent"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash tools/publish.sh
+
+  alert:
+    needs: [research, publish]
+    if: ${{ failure() && !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue create -R "$GITHUB_REPOSITORY" --title "Daily research run failed ($(date -u +%F))" \
+            --body "Run: $RUN_URL"$'\n\n'"Follow docs/runbook.md."

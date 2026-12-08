@@ -1,0 +1,3210 @@
+{
+ "chunk": "generation-image-3d-animation-2",
+ "family": "Generation: image, 3D & animation",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Pixel art and sprites",
+   "does": "Produces or cleans up small-grid pixel art (icons, sprites, tiles) either by drawing natively on a tiny pixel grid or by repairing the 'fake pixel' output of ordinary image models.",
+   "uses": [
+    "Game icons and item sprites",
+    "Placeholder and prototype game art",
+    "Cleaning AI-generated 'pixel art' into a real pixel grid",
+    "Palette-limited retro art"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two camps coexist. Native pixel models (RD Flow 64, LiliPixel, the pixelsprite autoregressive pair, sprite-diffusion, pixel-forge) draw the real grid directly and run in 0.1-2 GB, even on phones and in browsers; most are non-commercial or very new. The other camp is style LoRAs on general image models (SDXL, FLUX.2 klein, Z-Image Turbo, Krea 2, MOSS-Image) that draw at 1024 px and need a downscale step. Because general models draw 'fake' pixels (blurry blocks, drifting grid), a whole family of classical clean-up tools (proper-pixel-art, unfake, PixelOE, pyxelate) is still widely used and is often the real quality step. Open problem: consistent palettes, commercial-safe training data, and licences; several of the small native models are non-commercial or trained partly on outputs of restricted models. A second tier of tiny from-scratch models has appeared on the Hub (a 50M icon model, a 190M model, 16x16 LoRAs), mostly trained on CC0 sprites, which is the cleanest route if licence matters. Search over sprite libraries is also now covered by a 39M pixel-art CLIP.",
+   "entries": [
+    {
+     "name": "RD Flow 64",
+     "org": "Retro Diffusion",
+     "kind": "neural-model",
+     "params": "0.27B (plus a 3.1B text encoder cut from Qwen3-VL-4B, read on CPU)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "custom rd-flow-64-model-license; non-commercial, may not sell the model, access to it or derivatives",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A flow-matching model that works directly on a 64x64 grid and picks each pixel from a palette it generates with the image, so output is real pixel art with true transparency.",
+     "good_at": "Clean 64x64 sprites and small scenes with limited palettes; fast on small hardware (a 2 GB GPU, a laptop CPU, an 8 GB Mac mini).",
+     "weak_at": "Fixed 64x64 size; licence forbids commercial sale of the model and fine-tunes.",
+     "people_say": "Very new (released days before this check); the model page only had a request for a Spaces demo so far, so public practitioner feedback is thin. Dotsmith (a pixel-art studio app) already lists it as one of its engines.",
+     "links": {
+      "hf": "https://huggingface.co/Retro-Diffusion/rd-flow-64",
+      "repo": "https://github.com/Retro-Diffusion/rd-flow-64",
+      "home": "https://retrodiffusion.ai"
+     },
+     "community_links": [
+      "https://huggingface.co/Retro-Diffusion/rd-flow-64/discussions/1"
+     ]
+    },
+    {
+     "name": "LiliPixel-V1-190M",
+     "org": "Pinkstack",
+     "kind": "neural-model",
+     "params": "0.19B (frozen 0.35B text encoder downloaded separately)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "OpenMDW-1.1",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A from-scratch single-stream diffusion transformer that generates native 16x16, 32x32 or 64x64 RGBA pixel art from text, in about 1 GB with BF16.",
+     "good_at": "Tiny native sprites and icons; extremely cheap to run; a community port runs it on a low-end 32-bit Android phone CPU.",
+     "weak_at": "Nothing above 64x64; prompts truncated at 96 tokens; 64x64 on very weak hardware is slow.",
+     "people_say": "A community member reported adapting it to run CPU-only on a low-end 32-bit Samsung Galaxy A02 with a NumPy/OpenBLAS port; the author called it a cool edge showcase and noted 64x64 is the demanding size.",
+     "links": {
+      "hf": "https://huggingface.co/Pinkstack/LiliPixel-V1-190M"
+     },
+     "community_links": [
+      "https://huggingface.co/Pinkstack/LiliPixel-V1-190M/discussions/2"
+     ]
+    },
+    {
+     "name": "pixelsprite canvas v3",
+     "org": "ihor-umanets (community)",
+     "kind": "neural-model",
+     "params": "101M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "An autoregressive transformer that writes a 16x16 or 32x32 sprite pixel by pixel from a caption, choosing one of 1,024 palette colours or transparent per pixel; 'with outline' or 'no outline' in the caption controls the outline.",
+     "good_at": "Small sprites with optional silhouette-locked colouring; multilingual captions; ONNX export for browsers.",
+     "weak_at": "Only 16/32 px (24 px is a window in a 32 px canvas); non-commercial licence; supersedes canvas v2 (older 39M version).",
+     "people_say": "Too new for forum threads (about 160 downloads at check time); its sibling AnimGPT v3 is the intended animation partner.",
+     "links": {
+      "hf": "https://huggingface.co/ihor-umanets/pixelsprite-canvas-v3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pixelsprite canvas v2",
+     "org": "ihor-umanets (community)",
+     "kind": "neural-model",
+     "params": "39M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial; training data included Qwen-Image outputs)",
+     "released": "2026-11",
+     "status": "superseded",
+     "does": "The first version of the autoregressive pixel-by-pixel sprite drawer, 2.6x smaller than v3.",
+     "good_at": "Fast tiny sprite drafts from a caption.",
+     "weak_at": "Superseded by canvas v3; outline is not a caption word; non-commercial.",
+     "people_say": "No community threads found; superseded within weeks by v3.",
+     "links": {
+      "hf": "https://huggingface.co/ihor-umanets/pixelsprite-canvas-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "sprite-diffusion",
+     "org": "Cyronius (community)",
+     "kind": "neural-model",
+     "params": "24M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A small category-conditioned rectified-flow transformer that draws 32x32 RGBA sprites from one of eight class labels, with ONNX exports that run in a browser.",
+     "good_at": "A tiny, permissively licensed browser sprite toy and a clear small-model teaching example.",
+     "weak_at": "Not a text model: only eight category labels.",
+     "people_say": "No forum discussion found; zero downloads at check time.",
+     "links": {
+      "hf": "https://huggingface.co/Cyronius/sprite-diffusion",
+      "repo": "https://github.com/Cyronius/model-experiments/tree/main/sprite-diffusion"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pixel-forge",
+     "org": "cochranblock (community)",
+     "kind": "neural-model",
+     "params": "1M-17M (three models, EDM diffusion)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "Unlicense",
+     "released": "2026-03",
+     "status": "active",
+     "does": "A pure-Rust trainer and runner for three tiny Karras-EDM diffusion models that generate 32x32 pixel-art sprites on CPU, Metal, CUDA or Vulkan, with no Python and no cloud.",
+     "good_at": "Offline, dependency-free generation; the Hacker News title advertises it as a pixel-art diffusion app running on a mobile phone.",
+     "weak_at": "Fixed 32x32 output; a pull request documents Windows installation blockers and unavailable model assets.",
+     "people_say": "Posted to Hacker News with almost no discussion (3 points, 1 comment); the only issue-tracker activity is a PR about Windows install problems and missing model files.",
+     "links": {
+      "repo": "https://github.com/cochranblock/pixel-forge",
+      "home": "https://cochranblock.github.io/pixel-forge/"
+     },
+     "community_links": [
+      "https://github.com/cochranblock/pixel-forge/pull/1"
+     ]
+    },
+    {
+     "name": "sprite-flow",
+     "org": "mradovic38 (community)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "stale",
+     "does": "A flow-based generative model for unguided generation of 128x128 RGBA pixel-art characters (no text prompt).",
+     "good_at": "A compact study of unconditional sprite generation at 128x128.",
+     "weak_at": "Unprompted and unmaintained since late 2025.",
+     "people_say": "Hobby repo with a handful of stars; no community discussion found.",
+     "links": {
+      "repo": "https://github.com/mradovic38/sprite-flow"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pixel Art XL (LoRA)",
+     "org": "nerijs",
+     "kind": "neural-model",
+     "params": "LoRA on SDXL (0.17 GB file)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "CreativeML OpenRAIL-M",
+     "released": "2023-08",
+     "status": "maintained",
+     "does": "The most-downloaded pixel-art LoRA for SDXL; generates 1024 px images that you downscale 8x with nearest neighbour to get the pixel look; pairs with an LCM LoRA for 8-step generation.",
+     "good_at": "Wide ecosystem support, easy in ComfyUI/A1111, runs on a 6-8 GB GPU.",
+     "weak_at": "Output is a 'fake' pixel grid until you downscale; a community thread asks how to get 16x16 or 32x32 directly (the model does not do that).",
+     "people_say": "A commenter shared a tip: after the 8x nearest downscale, remap every pixel to a fixed console palette (PICO-8, Game Boy, CGA, EGA) in OKLab with light Floyd-Steinberg dithering to remove near-duplicate colours.",
+     "links": {
+      "hf": "https://huggingface.co/nerijs/pixel-art-xl"
+     },
+     "community_links": [
+      "https://huggingface.co/nerijs/pixel-art-xl/discussions/24",
+      "https://huggingface.co/nerijs/pixel-art-xl/discussions/21"
+     ]
+    },
+    {
+     "name": "SD PixelArt SpriteSheet Generator",
+     "org": "Onodofthenorth",
+     "kind": "neural-model",
+     "params": "SD 1.x checkpoint (0.86B)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-11",
+     "status": "superseded",
+     "does": "An early Stable Diffusion checkpoint that makes pixel-art sprite sheets showing a character from four angles; the author suggests merging with a character model and mirroring left/right.",
+     "good_at": "Historic reference for four-angle sheets on very modest GPUs.",
+     "weak_at": "Murky colours, needs manual clean-up and background removal; replaced by FLUX.2 klein LoRAs and native pixel models.",
+     "people_say": "Still among the most-liked pixel/sprite repos on the Hub (several hundred likes) but largely a legacy pick now.",
+     "links": {
+      "hf": "https://huggingface.co/Onodofthenorth/SD_PixelArt_SpriteSheet_Generator"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Krea 2 Pixel Art LoRAs (32/64/128)",
+     "org": "e-n-v-y (community)",
+     "kind": "neural-model",
+     "params": "LoRA (0.07 GB each) on Krea 2 Raw (12.8B)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (LoRA); base Krea 2 has its own gated 'other' licence",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Three LoRAs for the Krea 2 image model that draw 32x32, 64x64 or 128x128 style pixel art at 1024 px; the author recommends a companion ComfyUI refiner node for post-processing.",
+     "good_at": "Higher-fidelity pixel looks than older SDXL LoRAs.",
+     "weak_at": "The 12.8B base needs 8-bit or GGUF-style quantization to fit 16 GB; base weights are gated.",
+     "people_say": "Popular on the Hub (about 4,500 downloads, 68 likes); the author says the 64x64 version works best without the trigger word.",
+     "links": {
+      "hf": "https://huggingface.co/e-n-v-y/Krea-2-Pixel-Art",
+      "repo": "https://github.com/envy-ai/ComfyUI-Krea2-Pixel-Art-Refiner"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pixel Art Style LoRA for Z-Image Turbo",
+     "org": "tarn59 (community)",
+     "kind": "neural-model",
+     "params": "LoRA (0.17 GB) on Z-Image Turbo (6.2B)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "maintained",
+     "does": "A pixel-art style LoRA for the Apache-licensed Z-Image Turbo model; trigger phrase 'Pixel art style.'",
+     "good_at": "Permissive licence chain and a base model that fits in 12-16 GB; used inside the SpriteKiln ComfyUI pack for text-to-pixel-art.",
+     "weak_at": "Draws at full resolution, so it still needs a grid-snap clean-up step.",
+     "people_say": "About 18,000 downloads, which makes it one of the more used Z-Image LoRAs of any kind.",
+     "links": {
+      "hf": "https://huggingface.co/tarn59/pixel_art_style_lora_z_image_turbo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MOSS-Image PixelArt 16x16",
+     "org": "Angais (community)",
+     "kind": "neural-model",
+     "params": "LoRA (0.15 GB) on MOSS-Image-Base (5.1B)",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A LoRA that draws 16x16 pixel-art game icons, one item per image with dark outline and flat shading, on a flat magenta background that a colour key removes cleanly (including holes in handles and rings).",
+     "good_at": "Icon sets with easy cut-out; Apache-2.0 base and data synthesised from another open model.",
+     "weak_at": "Icons only, 16x16 grid, a base model that is new and less supported than SDXL/FLUX.",
+     "people_say": "Modest uptake so far (about 1,300 downloads); no threads found.",
+     "links": {
+      "hf": "https://huggingface.co/Angais/MOSS-Image-PixelArt-16x16",
+      "repo": "https://github.com/OpenMOSS/MOSS-Image"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Pixel art LoRA for FLUX.2 klein 4B",
+     "org": "adirik (community)",
+     "kind": "neural-model",
+     "params": "LoRA on FLUX.2 klein 4B (3.9B)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "unstated on card (base FLUX.2 klein 4B is Apache-2.0)",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A trigger-word (PXART4) pixel-art LoRA for the 4B FLUX.2 klein model, one of several klein pixel LoRAs; AssetFurnace notes a 'klein Light' build at about 5 GB.",
+     "good_at": "Small base model (fits well under 16 GB) with Apache-2.0 terms and image-edit abilities that SpriteKiln uses for rotations and inpainting.",
+     "weak_at": "Licence of the LoRA itself is not stated on the card.",
+     "people_say": "Few downloads so far; most practical use is through packaged workflows such as SpriteKiln and Dotsmith rather than the raw LoRA.",
+     "links": {
+      "hf": "https://huggingface.co/adirik/pixel-art-lora-flux.2-klein-4B",
+      "repo": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PixelWave FLUX.1-dev",
+     "org": "mikeyandfriends (community)",
+     "kind": "neural-model",
+     "params": "12B fine-tune",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "FLUX.1-dev non-commercial licence",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "A general-purpose art/photo fine-tune of FLUX.1-dev popular with pixel-art users.",
+     "good_at": "Painterly and stylised looks on a 12 GB-class card with 8-bit weights.",
+     "weak_at": "Not pixel-grid aware; non-commercial base licence; overtaken by klein/Z-Image-based options.",
+     "people_say": "About 200 likes; used mostly as a style checkpoint in ComfyUI rather than a dedicated sprite tool.",
+     "links": {
+      "hf": "https://huggingface.co/mikeyandfriends/PixelWave_FLUX.1-dev_03"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Dotsmith",
+     "org": "michyaraque (community)",
+     "kind": "tool-app",
+     "params": "n/a (bundles Qwen-Image 2.1, Krea 2, LiliPixel, RD Flow)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (free desktop app, Windows; own Rust + CUDA engine)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A native desktop pixel-art studio that makes sprites (16-192 px, transparent), item packs, wall sets, 8-frame walk cycles in 1 or 4 directions, variants, angle changes and region repaints, all locally.",
+     "good_at": "One app that front-ends several local models and exports GIFs; no account or per-image cost.",
+     "weak_at": "Windows and NVIDIA only; days old with only a handful of stars.",
+     "people_say": "Too new for outside discussion; only dependency-bump PRs on the tracker.",
+     "links": {
+      "repo": "https://github.com/michyaraque/dotsmith"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SpriteKiln",
+     "org": "brunocpf (community)",
+     "kind": "tool-app",
+     "params": "n/a (ComfyUI pack; Z-Image Turbo, FLUX.2 klein, Qwen-Image-Edit)",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A ComfyUI node pack with 41 nodes and 30 workflows for local text-to-pixel-art, image-to-pixel-art, rotations, spritesheets, tilesets, equipment layers, cutout-rig parts and normal maps, modelled on hosted tools like Retro Diffusion and PixelLab.",
+     "good_at": "The most complete open local equivalent of the hosted pixel-art services; Apple Silicon tested.",
+     "weak_at": "About 73 GB of models for the full install; developed on a 48 GB M5 Pro and NVIDIA is untested per the README.",
+     "people_say": "Quick traction (about 40 stars in its first week); no issue threads yet.",
+     "links": {
+      "repo": "https://github.com/brunocpf/spritekiln"
+     },
+     "community_links": []
+    },
+    {
+     "name": "proper-pixel-art",
+     "org": "KennethJAllen (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-09",
+     "status": "active",
+     "does": "A Python tool (CLI and web upload) that detects the real pixel grid in blurry AI pixel art, images or video and snaps it to true pixels.",
+     "good_at": "Fixing fake-pixel output from diffusion models with no GPU; actively maintained.",
+     "weak_at": "Palette quantization can shift colours on some inputs; a documented counter-example shows colours drifting even with a high -c value.",
+     "people_say": "Issue threads show active maintenance: one user found colours shifted and the author explained the trade-off between quantizer methods (fast octree vs k-means) and test-case results.",
+     "links": {
+      "repo": "https://github.com/KennethJAllen/proper-pixel-art"
+     },
+     "community_links": [
+      "https://github.com/KennethJAllen/proper-pixel-art/issues/12"
+     ]
+    },
+    {
+     "name": "unfake.js / unfake.py",
+     "org": "jenissimo / painebenjamin (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Browser (unfake.js) and Python (unfake.py) tools that turn fake or blurry AI pixel art and vector images into pixel-perfect art with scale detection, downscale and palette options; wrapped as ComfyUI nodes.",
+     "good_at": "Runs entirely in the browser; the maintainer responds fast (raised the colour cap to 1024 within a day of a request).",
+     "weak_at": "Quality depends on picking the right downscale method per image.",
+     "people_say": "Over 1,000 stars on GitHub; users report that it works well and the maintainer ships requested options quickly.",
+     "links": {
+      "repo": "https://github.com/jenissimo/unfake.js"
+     },
+     "community_links": [
+      "https://github.com/jenissimo/unfake.js/issues/2"
+     ]
+    },
+    {
+     "name": "PixelOE",
+     "org": "KohakuBlueleaf",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "Contrast-aware outline expansion: a detail-preserving way to pixelize any image to a chosen pixel size.",
+     "good_at": "Keeps small features and outlines visible when shrinking photos or renders to pixel art.",
+     "weak_at": "Install friction on newer Python versions (the most-commented issue is a Python 3.11 error).",
+     "people_say": "Around 600 stars; a ComfyUI wrapper, browser JS port and GLSL shader exist, which suggests wide reuse.",
+     "links": {
+      "repo": "https://github.com/KohakuBlueleaf/PixelOE"
+     },
+     "community_links": [
+      "https://github.com/KohakuBlueleaf/PixelOE/issues/2"
+     ]
+    },
+    {
+     "name": "pyxelate",
+     "org": "sedthh (community)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Classic Python class that downsamples a photo to pixel art using histogram-of-gradients patching and Bayesian Gaussian-mixture palette fitting.",
+     "good_at": "No neural net, predictable output, works offline on any CPU.",
+     "weak_at": "Aimed at photos rather than repairing AI output; slower than newer tools and reported hard to set up for non-Python users.",
+     "people_say": "Beginner issue threads show non-Python users struggle with installation; a community helper had to walk one through installing Python and pip from git.",
+     "links": {
+      "repo": "https://github.com/sedthh/pyxelate"
+     },
+     "community_links": [
+      "https://github.com/sedthh/pyxelate/issues/23"
+     ]
+    },
+    {
+     "name": "ComfyUI-PixelArt-Detector",
+     "org": "dimtoneff (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-08",
+     "status": "maintained",
+     "does": "ComfyUI nodes (built on Astropulse's pixeldetector) to downscale, re-palette and restore pixel art from SDXL images.",
+     "good_at": "Drop-in clean-up and palette-swapping inside a ComfyUI graph.",
+     "weak_at": "Breaks when ComfyUI changes; the top issues are import failures and missing-dependency errors.",
+     "people_say": "Users report repeated import/dependency failures after ComfyUI updates; the maintainer confirms upstream changes broke an input and points to older Comfy commits as a workaround.",
+     "links": {
+      "repo": "https://github.com/dimtoneff/ComfyUI-PixelArt-Detector"
+     },
+     "community_links": [
+      "https://github.com/dimtoneff/ComfyUI-PixelArt-Detector/issues/8"
+     ]
+    },
+    {
+     "name": "pixelart-50m",
+     "org": "azygod (community)",
+     "kind": "neural-model",
+     "params": "49.8M (plus frozen CLIP ViT-B/32 text encoder)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A small flow-matching UNet trained from scratch on about 175,000 sprites that draws native 32x32 RGBA game icons with transparent backgrounds; output is thresholded and quantised to at most 16 colours.",
+     "good_at": "Single-object icons (potions, armchairs, crowns, slimes) on a laptop CPU; clean native pixel grids with real transparency; style prefixes that switch to the look of one CC0 source pack.",
+     "weak_at": "Fixed 32x32 size and one object per prompt; no characters in poses, scenes or animation; vocabulary limited to what the training sprites cover.",
+     "people_say": "The card is candid about scope (icons only, CPU is slow but works) and the training data is almost all CC0, which makes it one of the few commercially clean pixel models; Hub traction is small so far and no forum threads were found.",
+     "links": {
+      "hf": "https://huggingface.co/azygod/pixelart-50m",
+      "home": "https://huggingface.co/datasets/azyg0s/pixelart-172k"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pixel Art Sprite LoRA for FLUX.2-klein-4B (Limbicnation)",
+     "org": "Limbicnation (community)",
+     "kind": "neural-model",
+     "params": "LoRA on a 4B base",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (card); trained on CC0 public-domain data per the card",
+     "released": "2026",
+     "status": "active",
+     "does": "A LoRA for the distilled FLUX.2 klein 4B model that makes 512x512 RGBA pixel-art character sprites on transparent backgrounds in four steps.",
+     "good_at": "Quick character and monster sprite drafts with a clean trigger-phrase workflow (\"pixel art sprite, ... game asset, transparent background\"); training data stated to be fully public domain.",
+     "weak_at": "Output is a pixel-style render at 512x512, not a true small pixel grid, so it still wants a down-scaler such as proper-pixel-art or PixelOE; diffusers needs a recent git build.",
+     "people_say": "The card pitches it at Godot and Unity users who want no copyright worry; it is a newer, more permissive alternative to the adirik klein LoRA, and no community threads were found yet.",
+     "links": {
+      "hf": "https://huggingface.co/Limbicnation/pixel-art-lora"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pixel Art Redmond (SD 1.5 / SDXL / FLUX.2 klein 9B LoRAs)",
+     "org": "artificialguybr",
+     "kind": "neural-model",
+     "params": "LoRAs (SD1.5, SDXL, klein 9B bases)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 on the klein 9B card; older SD LoRAs inherit their base licence",
+     "released": "2023-2026",
+     "status": "maintained",
+     "does": "A long-running family of pixel-art style LoRAs, refreshed in 2026 for FLUX.2 klein 9B, so one author covers old SD 1.5 hardware through current bases.",
+     "good_at": "A general retro 8/16-bit look with a trigger word; the SD 1.5 version runs on very small GPUs.",
+     "weak_at": "Style, not true pixel grids; the klein 9B base is about 18 GB in bf16 so it needs a quantised build to fit 16 GB.",
+     "people_say": "Among the most-liked pixel-art LoRAs on the Hub (about 90 likes on the main repo); common first stop in ComfyUI pixel workflows.",
+     "links": {
+      "hf": "https://huggingface.co/artificialguybr/PixelArtRedmond"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Krea 2 PixelArt 16x16 (Angais, single-icon and 2x2 sheet LoRAs)",
+     "org": "Angais (community)",
+     "kind": "neural-model",
+     "params": "LoRAs on Krea 2 (Turbo)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Krea 2 Community Licence (custom, link on card)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Two LoRAs that draw 16x16 pixel-art game icons with dark outlines on a flat magenta key colour, one icon or a 2x2 sheet; you sample one pixel from each 32x32 block and key out the magenta.",
+     "good_at": "Small icon sets with consistent outlines; objects outside the training set (snowman, anchor, teapot) reportedly come out as well as trained ones; 8 steps, no guidance.",
+     "weak_at": "Needs the Krea 2 base (size not confirmed here, so footprint is unknown); fixed 16x16 grid and a licence that is not OSI-open.",
+     "people_say": "Same author as the MOSS-Image 16x16 LoRA and the large Angais pixel-art atlas dataset; uptake is modest (about 800 downloads) and no threads were found.",
+     "links": {
+      "hf": "https://huggingface.co/Angais/Krea-2-PixelArt-16x16"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TinyCLIP-39M-PixelArt",
+     "org": "tomaarsen (Hugging Face)",
+     "kind": "neural-model",
+     "params": "39M (text tower exported separately)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A CLIP-style embedder fine-tuned on a 1.4M pixel-art image atlas so short English descriptions find matching pixel-art images; Matryoshka sizes 512/256/128.",
+     "good_at": "Searching and de-duplicating a large sprite or icon library by text on CPU; text-only tower available for cheap query encoding.",
+     "weak_at": "A retrieval model, not a generator; English only; tuned to pixel art, so general photos search worse.",
+     "people_say": "A clean reference example of fine-tuning a tiny CLIP for a niche art style; practitioners would use it as the search layer over a generated sprite library. No outside threads found.",
+     "links": {
+      "hf": "https://huggingface.co/tomaarsen/TinyCLIP-39M-PixelArt"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/Retro-Diffusion",
+    "Pinkstack and ihor-umanets on the Hub",
+    "r/PixelArt and r/aseprite",
+    "github.com/topics/pixel-art",
+    "ComfyUI custom-node registry (sprite and pixel nodes)",
+    "Angais pixel-art datasets on the Hub",
+    "huggingface.co/Angais, azygod and Limbicnation (small, CC0-trained pixel models)",
+    "Hub filters: tags pixel-art / sprites sorted by likes and recent",
+    "OpenGameArt CC0 packs (the training source for several small models)"
+   ],
+   "gap": "No commercially clean native pixel model above 64x64: RD Flow 64 and the pixelsprite pair are non-commercial, LiliPixel's OpenMDW terms need review, and the permissive ones (sprite-diffusion, pixel-forge) are toys. No open model enforces a user-supplied palette and a consistent tile style across a set."
+  },
+  {
+   "name": "Sprite animation",
+   "does": "Turns a still sprite or character description into walk cycles, attack frames or multi-direction sheets, using small autoregressive models, image/video LoRAs, or deterministic rig-and-warp tools.",
+   "uses": [
+    "Walk/run/attack cycles from one sprite",
+    "Four- or eight-direction character sheets",
+    "Ambient loops (fire, glow) on props",
+    "Unity or Godot sprite import"
+   ],
+   "maturity": "early",
+   "state_of_play": "There is no single mature open sprite-animation model. The practical options are (1) tiny autoregressive models that redraw a sprite turned or posed (pixelsprite AnimGPT), (2) FLUX.2 klein LoRAs that paint an entire 4x4 walk sheet in one image, (3) Wan 2.2 video LoRAs that animate a pixel image, and (4) deterministic rig-and-warp pipelines that move the original pixels so the palette never changes (AI Sprite Animation for Unity). Studios such as SpriteKiln and Dotsmith stitch these together. Pixel editors (Aseprite, Pixelorama, LibreSprite) remain where final frames are fixed by hand. Open problems are frame-to-frame palette consistency and commercial-safe training data.",
+   "entries": [
+    {
+     "name": "pixelsprite AnimGPT v3",
+     "org": "ihor-umanets (community)",
+     "kind": "neural-model",
+     "params": "39M",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial; trained on Qwen-Image outputs)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "An autoregressive transformer that takes one 16/24/32 px sprite and draws it turned to another direction and doing an action (walk, run, punch, fly) frame by frame.",
+     "good_at": "Direction changes and short action strips from a single sprite with a tiny model that runs on CPU.",
+     "weak_at": "Tiny sprite sizes only and non-commercial licence.",
+     "people_say": "No threads yet (a few downloads at check time); pairs with canvas v3 as an author-designed text-to-sprite-to-animation chain.",
+     "links": {
+      "hf": "https://huggingface.co/ihor-umanets/pixelsprite-animgpt-v3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pixel_spritesheet_4walk LoRAs (small and combat)",
+     "org": "svntax-dev (community)",
+     "kind": "neural-model",
+     "params": "LoRA (0.19 GB) on FLUX.2 klein base 4B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "LoRAs that paint a 4x4 spritesheet in one image: three walk frames each facing down, left, right and up plus a pose frame per row, for 32x32 characters; a sibling targets 32x48 combat sprites.",
+     "good_at": "Fast four-direction RPG character sheets from a text description; several community retrains exist (v2 appeared 2026-11).",
+     "weak_at": "Grid layout is fixed (4x4) and each frame still needs clean-up and palette snapping.",
+     "people_say": "Among the most-downloaded sprite-sheet LoRAs (about 2,400 downloads) with multiple user re-uploads, which suggests people are actually using it.",
+     "links": {
+      "hf": "https://huggingface.co/svntax-dev/pixel_spritesheet_4walk_small_lora_v1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FLUX.2 klein 4B 2x2 Sprite Sheet LoRA",
+     "org": "fal",
+     "kind": "neural-model",
+     "params": "LoRA on FLUX.2 klein 4B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "An image-to-image LoRA that turns a single object image into a consistent 2x2 multi-view sprite sheet (isometric, top-down, side views).",
+     "good_at": "Turnaround views of vehicles and props for 2D games or as multi-view input to 3D tools.",
+     "weak_at": "Views, not animation frames.",
+     "people_say": "Over 100 likes; community re-trains already exist (e.g. a klein 9B-based tile LoRA).",
+     "links": {
+      "hf": "https://huggingface.co/fal/flux-2-klein-4b-spritesheet-lora"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Wan2.2 Pixel Animate adapter",
+     "org": "styly-agents (community)",
+     "kind": "neural-model",
+     "params": "LoRA rank 256 (2.3 GB) on Wan2.2 I2V A14B",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "A LoRA for Wan 2.2 image-to-video trained on 226 pixel-art sprite animation clips (characters, spell VFX, attack cycles, idles) at 600x370, up to 2 seconds.",
+     "good_at": "Attack, idle and walk loops and VFX from a static pixel image in ComfyUI.",
+     "weak_at": "14B base is heavy for 16 GB (needs offload or GGUF); output is video frames that need grid clean-up.",
+     "people_say": "About 11,000 downloads; the practical path for people who want sprite motion without hand animating.",
+     "links": {
+      "hf": "https://huggingface.co/styly-agents/Wan2-2-pixel-animate"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Wan Video Attack Sprite Animation LoRA",
+     "org": "Teluv (community)",
+     "kind": "neural-model",
+     "params": "LoRA on Wan2.2 TI2V-5B and I2V-A14B",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "A LoRA that makes Wan 2.2 produce attack-style sprite animations from a reference image and a prompt, tested on both the 5B and 14B bases.",
+     "good_at": "Works with the lighter 5B text-image-to-video base, which is easier to fit on a consumer GPU.",
+     "weak_at": "Attack animations only; example set small.",
+     "people_say": "Moderate uptake (about 600 downloads); card shows on/off comparisons rather than threads.",
+     "links": {
+      "hf": "https://huggingface.co/Teluv/Wan_Video_Attack_Sprite_Animation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sprite-Sheet-Diffusion",
+     "org": "Hsieh, Zhang, Yan (research)",
+     "kind": "neural-model",
+     "params": "SD 1.5-family UNets (AnimateAnyone style)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (community re-host)",
+     "released": "2024-12",
+     "status": "stale",
+     "does": "AnimateAnyone-style weights fine-tuned on game sprite data that animate a character from a pose sequence (arXiv 2412.03685).",
+     "good_at": "Pose-guided game-character animation on SD 1.5 hardware.",
+     "weak_at": "The pose guider was never released and the upstream issue is unanswered; a community member had to rescue the weights from a stale Drive link.",
+     "people_say": "The re-host notes the authors only released files on Google Drive with dead README links, and that the pose guider issue (#3) is open and unanswered.",
+     "links": {
+      "hf": "https://huggingface.co/fszontagh/sprite-sheet-diffusion",
+      "repo": "https://github.com/chenganhsieh/Sprite-Sheet-Diffusion",
+      "paper": "https://arxiv.org/abs/2412.03685"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AI Sprite Animation (Unity package)",
+     "org": "JatCool (community)",
+     "kind": "tool-app",
+     "params": "n/a (default method has no model)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A Unity editor package that animates a pixel sprite from one image using a bone rig that moves the original pixels (idle, walk, run, attack, jump), with optional AnimateDiff/ComfyUI methods; no pixel is redrawn by default.",
+     "good_at": "Keeps the sprite's own palette and hard edges; deterministic default method needs no GPU.",
+     "weak_at": "Unity only; AI methods need a local ComfyUI.",
+     "people_say": "One practitioner called the procedural approach very cool and planned to try it for background and tile creation in their own asset pipeline, asking whether it would also work for sprite animation.",
+     "links": {
+      "repo": "https://github.com/JatCool/AI-Sprite-Animation"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50218793"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "spritehatch",
+     "org": "ymc-crow (community)",
+     "kind": "tool-app",
+     "params": "n/a (Z-Image-Turbo on a 768x320 canvas)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Generates one pixel-art character in every direction with the same look by painting all views on one canvas with a pose lock, mirroring one side view, and downscaling to a 48 px sprite with palette voting.",
+     "good_at": "Direction consistency, which plain text-to-image fails at.",
+     "weak_at": "Single-frame turnarounds rather than animation; brand-new project.",
+     "people_say": "No threads yet; the README explains why per-direction generation produces different characters, a complaint common in sprite workflows.",
+     "links": {
+      "repo": "https://github.com/ymc-crow/spritehatch"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Aseprite",
+     "org": "Igara Studio (David Capello)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "source-available EULA (paid binary; build from source for personal use)",
+     "released": "2014",
+     "status": "active",
+     "does": "The standard animated-sprite and pixel-art editor: frame timeline, onion skin, tilemaps and a Lua scripting API that AI plugins and MCP servers attach to.",
+     "good_at": "Hand-finishing frames; a large ecosystem of AI extensions (local diffusion in ComfyUI, MCP bridges).",
+     "weak_at": "Not a generator itself and not free or open source in the strict sense.",
+     "people_say": "Very widely used (41,000 GitHub stars); the open issue/PR threads concern a revamped scripting-permissions system and a standalone Lua engine, which matters for AI extensions.",
+     "links": {
+      "repo": "https://github.com/aseprite/aseprite",
+      "home": "https://www.aseprite.org"
+     },
+     "community_links": [
+      "https://github.com/aseprite/aseprite/pull/5965"
+     ]
+    },
+    {
+     "name": "LibreSprite",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2016",
+     "status": "maintained",
+     "does": "A free fork of the last GPLv2 Aseprite commit; animated sprite editor and pixel-art tool.",
+     "good_at": "Fully free software for sprite animation and pixel editing.",
+     "weak_at": "Lags behind current Aseprite features (no new scripting engine).",
+     "people_say": "The founding threads (purpose of the fork, wanting maintainers) have the most comments, reflecting an ongoing community effort to keep it alive.",
+     "links": {
+      "repo": "https://github.com/LibreSprite/LibreSprite"
+     },
+     "community_links": [
+      "https://github.com/LibreSprite/LibreSprite/issues/1"
+     ]
+    },
+    {
+     "name": "Pixelorama",
+     "org": "Orama Interactive",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "An MIT-licensed pixel-art multitool built in Godot with animation timeline, tilemaps and extensions, including a Voxelorama extension that turns 2D pixel art into 3D voxel art.",
+     "good_at": "Free, scriptable and extensible; runs in a browser and on desktop.",
+     "weak_at": "Some performance complaints (high CPU use, GIF/APNG playback speed).",
+     "people_say": "About 11,000 stars; long-running issues include High CPU usage and a request for a Snap package.",
+     "links": {
+      "repo": "https://github.com/Orama-Interactive/Pixelorama"
+     },
+     "community_links": [
+      "https://github.com/Orama-Interactive/Pixelorama/issues/85"
+     ]
+    }
+   ],
+   "watch": [
+    "huggingface.co/svntax-dev",
+    "ComfyUI Wan 2.2 LoRA channels",
+    "r/PixelArt and r/gamedev",
+    "Aseprite scripting extensions",
+    "github.com/topics/sprite-animation"
+   ],
+   "gap": "No open model produces consistent, commercially licensed multi-frame pixel animation with a locked palette. The best tools are either non-commercial (pixelsprite) or large video-model LoRAs that need clean-up."
+  },
+  {
+   "name": "Text-to-3D",
+   "does": "Creates a 3D asset (mesh, point cloud or Gaussian splat) from a text prompt, either directly or by chaining a small image model into an image-to-3D model.",
+   "uses": [
+    "Game props and placeholder assets",
+    "Concept 3D from a sentence",
+    "Prompt-driven geometry with constraints",
+    "Robotics and AR scene objects"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The most productive local recipe is a two-step pipeline: draw the object with a small image model (FLUX.2 klein, Z-Image Turbo), cut out the background, then run an image-to-3D model such as TRELLIS.2, Pixal3D or Hunyuan3D; AssetFurnace, AstraForge and similar studios package exactly that. Direct text-conditioned 3D models still exist (TRELLIS text, LGM, Roblox Cube 3D, Arbor, LLaMA-Mesh) but are smaller and more limited. Recent change: constraint-controlled generation (Arbor) and mesh-as-text language models (LLaMA-Mesh GGUF) fit in 14-16 GB. Open problems: topology quality, watertightness, texture sharpness, and licences (several leading models carry regional or revenue limits). Two other routes now sit beside mesh generators: tiny code-writing models (a 4B Qwen3.5 fine-tune that writes Three.js scenes, 1.7B GLB exporters, a 0.5B Blender planner) that return editable programs rather than triangles, and fast 1-2B single-image models (Stable Fast 3D, SPAR3D) that fit about 6-7 GB. Larger 3D-native models were left out: Step1X-3D needs about 27 GB for geometry plus texture and MIDI-3D about 30 GB for textured scenes.",
+   "entries": [
+    {
+     "name": "TRELLIS text (base / large / xlarge)",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "xlarge repo 4.1 GB fp16",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "The text-conditioned member of the original TRELLIS family: structured 3D latents that decode to Gaussians, radiance fields or meshes from a prompt.",
+     "good_at": "A permissively licensed direct text-to-3D baseline; also the frozen backbone of Stability's Arbor.",
+     "weak_at": "Upstream says an NVIDIA GPU with at least 16 GB is needed; output needs remeshing for printing; superseded for quality by image-conditioned TRELLIS.2 pipelines.",
+     "people_say": "On the original TRELLIS repo, a Hacker News commenter called TRELLIS 1 hugely influential because it is fully open (data, training, inference), which let follow-up research exist.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/TRELLIS-text-xlarge",
+      "repo": "https://github.com/microsoft/TRELLIS",
+      "home": "https://trellis3d.github.io/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46295295"
+     ]
+    },
+    {
+     "name": "Arbor",
+     "org": "Stability AI",
+     "kind": "neural-model",
+     "params": "adapters on frozen TRELLIS text xlarge (about 4 GB weights)",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Stability AI Community licence (free under US $1M annual revenue; enterprise licence above that)",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Text-to-3D that also accepts constraint meshes (hull, avoidance and touch regions with optional part labels) so the object fits given geometry; ships a Blender add-on.",
+     "good_at": "Controllable props that must fit a volume, avoid regions or touch targets; peaks at about 14 GB.",
+     "weak_at": "Needs a CUDA GPU with at least 16 GB; revenue-based licence; 25-55 s per object on an H200.",
+     "people_say": "Very new; no outside discussion found yet beyond the repo and demo page, so judge it from its own sample output.",
+     "links": {
+      "hf": "https://huggingface.co/StabilityLabs/arbor",
+      "repo": "https://github.com/Stability-AI/arbor",
+      "home": "https://arbor.jdihlmann.com/"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Cube 3D v0.5",
+     "org": "Roblox",
+     "kind": "neural-model",
+     "params": "autoregressive shape tokenizer plus text-to-shape model (size not stated on the card)",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "OpenRAIL",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "An autoregressive text-to-shape model with a shape tokenizer; v0.5 adds better multi-concept composition and bounding-box conditioning.",
+     "good_at": "Text-faithful geometry with box control; community ONNX and TensorRT exports appeared in 2026.",
+     "weak_at": "Recommends 16 GB (24 GB for fast inference); geometry only; the open code for box control was asked about in an issue.",
+     "people_say": "Active repo (1,300+ stars) with community PRs for MPS support and sampling options.",
+     "links": {
+      "hf": "https://huggingface.co/Roblox/cube3d-v0.5",
+      "repo": "https://github.com/Roblox/cube",
+      "paper": "https://arxiv.org/abs/2503.15475"
+     },
+     "community_links": [
+      "https://github.com/Roblox/cube/issues/60"
+     ]
+    },
+    {
+     "name": "LGM (Large Multi-View Gaussian Model)",
+     "org": "Tang et al. (3DTopia)",
+     "kind": "neural-model",
+     "params": "415M",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "Builds a Gaussian-splat 3D object from text or an image in about 5 seconds by running a multi-view diffusion model (MVDream/ImageDream) and then a U-Net that predicts Gaussians.",
+     "good_at": "Very fast and small final network; MIT licence.",
+     "weak_at": "Needs about 10 GB because it loads the multi-view diffusion models too; output is a splat that needs conversion for meshes; training-issue threads dominate and the repo is dormant since 2024.",
+     "people_say": "Issue activity is mostly about reproducing training (camera poses in Gobjaverse, convergence), showing it is mainly used as a research baseline.",
+     "links": {
+      "hf": "https://huggingface.co/ashawkey/LGM",
+      "repo": "https://github.com/3DTopia/LGM",
+      "home": "https://me.kiui.moe/lgm/"
+     },
+     "community_links": [
+      "https://github.com/3DTopia/LGM/issues/19"
+     ]
+    },
+    {
+     "name": "LLaMA-Mesh (GGUF builds)",
+     "org": "NVIDIA / Tsinghua (Zhengyi Wang et al.)",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Llama 3.1 Community Licence",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "Fine-tunes Llama 3.1 8B to read and write OBJ mesh text, so a language model emits vertices and faces directly; GGUF quantizations let it run in llama.cpp-style tools.",
+     "good_at": "Runs wherever LLMs run; mesh output is plain text, easy to edit in a chat.",
+     "weak_at": "Low-poly, small meshes only; geometry quality is basic compared with diffusion-based 3D models.",
+     "people_say": "Popular as a curiosity (about 190 likes and several GGUF re-uploads), but little production use.",
+     "links": {
+      "hf": "https://huggingface.co/Zhengyi/LLaMA-Mesh",
+      "repo": "https://github.com/nv-tlabs/LLaMA-Mesh",
+      "paper": "https://arxiv.org/abs/2411.09595"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hunyuan3D-2 mini (text via image)",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "shape DiT 3.8 GB fp16 (Tencent calls it the small model)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Tencent Hunyuan Community Licence (custom; does not apply in the EU, UK and South Korea)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "A small, fast shape generator in the Hunyuan3D-2 family; text prompts go through a text-to-image step first, and a Turbo/FlashVDM variant makes shapes in about a second on a 4090.",
+     "good_at": "Fast, high-detail geometry in about 6 GB for shape-only; large ComfyUI/GGUF/MLX/ONNX ecosystem.",
+     "weak_at": "Texture generation needs much more memory (16 GB or more with texturing); licence restricts territories; meshes are very dense and hard to retopologize.",
+     "people_say": "A Hacker News commenter said Hunyuan3D v2 meshes are very face-rich and do not reduce well in current tools, while a skilled Blender user can make better meshes with far fewer vertices; an early GitHub issue complained released texture quality was far below the demo. Sibling checkpoints on the Hub include Hunyuan3D-2mv (multi-view input) and Hunyuan3D-Omni (control inputs such as pose or point cloud); Comfy-Org hosts repacked weights used by ComfyUI, which is where most local users meet it.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hunyuan3D-2mini",
+      "repo": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43419237",
+      "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/issues/42"
+     ]
+    },
+    {
+     "name": "Hunyuan3D-2.1 (shape stage)",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "DiT 7.4 GB fp16",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Tencent Hunyuan 3D 2.1 Community Licence (custom; expressly does not apply in the EU, UK and South Korea; the licence text also treats distilled or synthetic-data derivatives as Model Derivatives)",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Image-to-3D with PBR textures; the shape stage needs about 10 GB, texture 21 GB, and 29 GB for both.",
+     "good_at": "Production-style PBR assets; shape-only mode fits a 12-16 GB card.",
+     "weak_at": "Full textured pipeline does not fit 16 GB; custom licence.",
+     "people_say": "Widely re-hosted (many mirrors) and wrapped in ComfyUI nodes; see the HN thread on the 2.0 release for general reception.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hunyuan3D-2.1",
+      "repo": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43419237"
+     ]
+    },
+    {
+     "name": "3DTopia-XL",
+     "org": "3DTopia",
+     "kind": "neural-model",
+     "params": "DiT 1.8 GB fp16",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "stale",
+     "does": "A primitive-diffusion model that generates PBR 3D assets from images (and, per its card, text).",
+     "good_at": "Permissive licence and a compact checkpoint.",
+     "weak_at": "Dormant since mid-2025; overtaken by TRELLIS/Hunyuan3D.",
+     "people_say": "Research baseline (about 1,000 GitHub stars); no recent discussion.",
+     "links": {
+      "hf": "https://huggingface.co/3DTopia/3DTopia-XL",
+      "repo": "https://github.com/3DTopia/3DTopia-XL"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Shap-E",
+     "org": "OpenAI",
+     "kind": "neural-model",
+     "params": "fp16 weights about 1.3 GB",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-07",
+     "status": "superseded",
+     "does": "Generates implicit 3D functions (meshes and radiance fields) from text or an image in seconds; the original small open text-to-3D model.",
+     "good_at": "Runs on modest hardware and in diffusers; easy to understand.",
+     "weak_at": "Low fidelity compared with 2025-26 models; repo dormant since June 2024.",
+     "people_say": "Issue threads are dominated by install failures (Colab, PyTorch3D missing, stuck at 0%), a sign that few people still run it.",
+     "links": {
+      "hf": "https://huggingface.co/openai/shap-e",
+      "repo": "https://github.com/openai/shap-e",
+      "paper": "https://arxiv.org/abs/2305.02463"
+     },
+     "community_links": [
+      "https://github.com/openai/shap-e/issues/38",
+      "https://github.com/openai/shap-e/issues/27"
+     ]
+    },
+    {
+     "name": "ldm3d-4c",
+     "org": "Intel",
+     "kind": "neural-model",
+     "params": "0.86B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CreativeML OpenRAIL-M",
+     "released": "2023-06",
+     "status": "stale",
+     "does": "A latent diffusion model that outputs an RGB image and aligned depth map from text, usable for 2.5D scenes and panoramas (not a full mesh).",
+     "good_at": "Depth-aware backgrounds and parallax scenes on small GPUs.",
+     "weak_at": "RGB-D only, no real 3D geometry.",
+     "people_say": "Low usage (tens of downloads); mostly cited as a depth-from-text curiosity.",
+     "links": {
+      "hf": "https://huggingface.co/Intel/ldm3d-4c"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DiffSplat",
+     "org": "chenguolin (research)",
+     "kind": "neural-model",
+     "params": "unknown (repurposes a 2D image diffusion model)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "maintained",
+     "does": "Generates 3D Gaussian splats directly from text or images by repurposing an image diffusion model (ICLR 2025).",
+     "good_at": "Text-to-splat in one pass using a standard 2D diffusion backbone.",
+     "weak_at": "Research code; no packaged app.",
+     "people_say": "No practitioner threads read.",
+     "links": {
+      "repo": "https://github.com/chenguolin/DiffSplat"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GaussianDreamer and Kiss3DGen",
+     "org": "HUST / EnVision research",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (GaussianDreamer) / MIT (Kiss3DGen)",
+     "released": "2023-2025",
+     "status": "stale",
+     "does": "Research pipelines that bridge 2D and 3D diffusion to make Gaussians (GaussianDreamer) or full 3D assets (Kiss3DGen) from text.",
+     "good_at": "Historical baselines for text-to-3D with permissive licences.",
+     "weak_at": "Not updated since 2025; superseded by feed-forward models.",
+     "people_say": "Mentioned mostly in survey papers; no recent community discussion found.",
+     "links": {
+      "repo": "https://github.com/hustvl/GaussianDreamer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "threestudio",
+     "org": "threestudio-project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "stale",
+     "does": "A unified framework implementing optimization-based text-to-3D methods (DreamFusion-style) so they can be compared in one codebase.",
+     "good_at": "Reproducing classic score-distillation methods.",
+     "weak_at": "Slow (minutes to hours per object) and quality below current feed-forward models.",
+     "people_say": "Still the reference framework for older optimization methods (about 7,000 stars) but no commits since December 2024.",
+     "links": {
+      "repo": "https://github.com/threestudio-project/threestudio"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AssetFurnace (image-to-3dlab)",
+     "org": "Bingeljell (community)",
+     "kind": "tool-app",
+     "params": "n/a (wraps Pixal3D, TRELLIS.2, Hunyuan3D, FLUX.2 klein, SkinTokens)",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0 (app); records licences of every bundled asset",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A local studio that turns a sentence or picture into a textured, rigged, animated game character: it draws the picture with FLUX.2 klein, picks a 3D engine, rigs with SkinTokens and exports to Unity, Roblox and others.",
+     "good_at": "Prompt-to-rigged-character in one app with licence provenance for every file; a 'klein Light' mode drops the image stage to about 5 GB.",
+     "weak_at": "Install problems on Windows and a Trellis.2 freeze on Mac appear among the most-commented issues.",
+     "people_say": "Over 1,300 stars within months; the issue tracker shows users hitting Windows installer failures and Mac freezes.",
+     "links": {
+      "repo": "https://github.com/Bingeljell/image-to-3dlab",
+      "home": "https://assetfurnace.com"
+     },
+     "community_links": [
+      "https://github.com/Bingeljell/image-to-3dlab/issues/154",
+      "https://github.com/Bingeljell/image-to-3dlab/issues/192"
+     ]
+    },
+    {
+     "name": "AstraForge",
+     "org": "Snodrod (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT for the archived 0.3.0 source; newer builds free for personal use, commercial licence US $9.49/month or $99/year",
+     "released": "2026-10",
+     "status": "maintained",
+     "does": "A local 3D asset studio: concept image or text prompt to game-ready geometry, rig, animation, effects, and Godot/Unity/Unreal/Bevy packages, with isometric sprite-sheet export.",
+     "good_at": "End-to-end game-asset workflow on an 8 GB NVIDIA or AMD card.",
+     "weak_at": "The repo is an archive; current versions are closed and licensed from the vendor site.",
+     "people_say": "Only one external PR (AMD ROCm support) so far; too new for forum feedback.",
+     "links": {
+      "repo": "https://github.com/Snodrod/AstraForge"
+     },
+     "community_links": [
+      "https://github.com/Snodrod/AstraForge/pull/1"
+     ]
+    },
+    {
+     "name": "Qwen3.5-4B-3D-Coder (CCORE)",
+     "org": "CCORE (independent; not an official Qwen release)",
+     "kind": "neural-model",
+     "params": "4.5B (Q4_K_M about 2.7 GB)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A 4B coding fine-tune of Qwen3.5 that writes a self-contained Three.js HTML page for a text scene description; GGUF builds can take a reference image with the original Qwen3.5 vision projector. It makes scene code, not meshes.",
+     "good_at": "Browser-viewable procedural scenes, low-poly props and voxel-style worlds that you can open and edit as code; runs in a few GB with llama.cpp, Ollama or LM Studio, and even a LiteRT build.",
+     "weak_at": "Scenes are procedural primitives, not sculpted assets; long LoRA runs on the 4B base reportedly distorted proportions; the card calls it an early preview and says to pin the Three.js 0.160 core module.",
+     "people_say": "One of the most-liked small 3D-themed models on the Hub (about 1,000 likes and 680k downloads at check time) with GGUF, MTP, LiteRT and Ollama re-uploads; coverage is mostly news posts and the author notes that quality is judged by eye. No independent benchmark threads found.",
+     "links": {
+      "hf": "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder",
+      "home": "https://ollama.com/maternion/qwen3.5-3d-coder:4b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3.5-4B-GLB-3D-Coder and Qwen3-1.7B-GLB-3D-Coder (CCORE)",
+     "org": "CCORE",
+     "kind": "neural-model",
+     "params": "4B and 1.7B (1.7B Q8_0 about 1.8 GB)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Sibling coders trained on 3,918 validated examples that write a Three.js page with an Export GLB button, so the asset can go straight into Godot or any GLB-capable editor.",
+     "good_at": "Low-poly game props and characters with an actual exportable GLB; the 1.7B Q8_0 file is a usable CPU or low-VRAM starting point.",
+     "weak_at": "Hand-built primitive geometry, not organic or high-detail shapes; the 1.7B author says Q4_K_M quality dropped substantially versus F16 and Q8_0.",
+     "people_say": "The card advises deleting pre-5-November downloads because GGUF filenames were reused with updated weights, a practical trap for anyone with cached copies; a playable browser arena was built from its output as a showcase.",
+     "links": {
+      "hf": "https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder",
+      "home": "https://huggingface.co/datasets/ccore/ThreeJS-3D-GLB-Assets"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Maris3D SLM Blender 0.5B",
+     "org": "slm4apps (community)",
+     "kind": "neural-model",
+     "params": "0.5B (531 MB GGUF plus 23 MB adapter)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (code and weights); files that import bpy are GPL-3.0-or-later",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A 0.5B model plus a Blender add-on that turns a plain sentence into an object plan (names, counts, materials, relations) which ordinary code turns into Blender tool calls; the model never writes coordinates.",
+     "good_at": "Furniture, buildings, vehicles and plants assembled offline in Blender from a sentence; also has an MCP server and Ollama/llama-server options.",
+     "weak_at": "Early: by its own numbers only about a quarter of 180 benchmark requests fully passed though most were usable; edits and geometry nodes are weakest; no lights or cameras from plain requests.",
+     "people_say": "Notable for the design choice of keeping numbers out of the model, which makes a 0.5B model viable; no forum threads found yet.",
+     "links": {
+      "hf": "https://huggingface.co/slm4apps/Maris3D-Blender",
+      "repo": "https://github.com/slm4apps/maris3d"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Stable Fast 3D (SF3D)",
+     "org": "Stability AI",
+     "kind": "neural-model",
+     "params": "1.0B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Stability AI Community Licence (free for research and for use under US $1M annual revenue; enterprise licence above that; HF repo is gated)",
+     "released": "2024-08",
+     "status": "maintained",
+     "does": "A single-image to UV-unwrapped, textured low-poly mesh model that predicts roughness and metallic maps and removes baked-in lighting; the usual text route is a text-to-image model first.",
+     "good_at": "Very fast, game-ready low-poly assets with delighted textures; about 6 GB VRAM by the repo, with experimental CPU and Apple MPS paths.",
+     "weak_at": "Geometry is simpler than the newer 3D-native models; MPS uses more memory than CUDA and the repo advises CPU below 32 GB unified memory; revenue-gated licence.",
+     "people_say": "Practitioners note that SF3D's main selling point is speed rather than peak quality, and the Hugging Face demo made it easy to try. Results are mixed: good on simple objects like a pancake, an iPhone or pool balls, but poor on real cats, a rocket, Ikea chairs and a Donald Duck image. On the GitHub side, many users hit setup problems, including texture baker/CUDA build errors, a pynim wheel failure, Windows errors, and ComfyUI nodes not appearing, and one asked about exporting quad-remeshed textured meshes.",
+     "links": {
+      "hf": "https://huggingface.co/stabilityai/stable-fast-3d",
+      "repo": "https://github.com/Stability-AI/stable-fast-3d",
+      "paper": "https://arxiv.org/abs/2408.00653"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41209048",
+      "https://news.ycombinator.com/item?id=41132813",
+      "https://news.ycombinator.com/item?id=41131460",
+      "https://news.ycombinator.com/item?id=41130660",
+      "https://github.com/Stability-AI/stable-fast-3d/issues/39",
+      "https://github.com/Stability-AI/stable-fast-3d/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Stable Point-Aware 3D (SPAR3D)",
+     "org": "Stability AI",
+     "kind": "neural-model",
+     "params": "2.0B",
+     "footprint_gb": 7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Stability AI Community Licence (same revenue terms as SF3D; HF repo is gated)",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Builds on SF3D by first predicting an editable point cloud, then meshing it, so you can fix the unseen back of an object before the mesh is made.",
+     "good_at": "Better back-of-object geometry and an editable intermediate step; about 10.5 GB by default or about 7 GB in low-VRAM mode.",
+     "weak_at": "Slower in low-VRAM mode; Windows and Mac paths are experimental; the same revenue-gated licence.",
+     "people_say": "One user found the Windows 10 install painless (unlike Trellis) and generation fast on a 4090, but judged results fine only as a rough starting point and short of Trellis. Another early commenter called the output quality possibly the best so far, while noting the demo's default background remover is weak. Others hit setup snags, such as a missing uv_unwrapper and a failing ComfyUI example workflow, and a pull request adds Mac MPS support.",
+     "links": {
+      "hf": "https://huggingface.co/stabilityai/stable-point-aware-3d",
+      "repo": "https://github.com/Stability-AI/stable-point-aware-3d",
+      "paper": "https://arxiv.org/abs/2501.04689"
+     },
+     "community_links": [
+      "https://github.com/Stability-AI/stable-point-aware-3d/issues/8",
+      "https://github.com/Stability-AI/stable-point-aware-3d/issues/4",
+      "https://github.com/Stability-AI/stable-point-aware-3d/issues/20",
+      "https://github.com/Stability-AI/stable-point-aware-3d/issues/31",
+      "https://github.com/Stability-AI/stable-point-aware-3d/pull/7"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "huggingface.co/tencent and microsoft (TRELLIS)",
+    "github.com/VAST-AI-Research",
+    "github.com/Roblox/cube",
+    "r/StableDiffusion and r/3Dprinting for local 3D threads",
+    "ComfyUI 3D custom nodes",
+    "Hacker News posts tagged TRELLIS/Hunyuan3D",
+    "huggingface.co/ccore (small Three.js/GLB coders)",
+    "huggingface.co/stabilityai (SF3D, SPAR3D)",
+    "Hub tags text-to-3d and image-to-3d sorted by recent"
+   ],
+   "gap": "No small model reliably makes clean-topology, watertight, well-textured meshes from text in one step; every strong result still goes through an image model and a 4B-class image-to-3D model that approaches or exceeds 16 GB unless quantized."
+  },
+  {
+   "name": "Image-to-Gaussian splat",
+   "does": "Predicts a 3D Gaussian splat (a cloud of coloured, oriented blobs) from one image or a few images in a single feed-forward pass, without per-scene optimization.",
+   "uses": [
+    "Quick 3D view of a product or object from one photo",
+    "Parallax viewing of a photo",
+    "AR/VR assets",
+    "Splat input to game engines and viewers"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Single-image splats are now a seconds-long step: Apple SHARP regresses a metric-scale scene from one photo (research-only licence), while object-centric models (Idol, TripoSplat, Splatter Image, TriplaneGaussian) generate full objects including unseen sides. FreeSplatter, AnySplat, MVSplat and DepthSplat take a handful of views and need no camera poses or only rough ones. Viewing and editing is handled by existing tools (SuperSplat, Brush, gsplat). Recent change: Idol and TripoSplat (2026) are permissively licensed and run in 7 GB or on MLX. Open problems: reliability for arbitrary images (practitioners still see noise or wrong-class objects when moving the camera) and gated encoder dependencies. Outside the single-image generators, most hands-on work is multi-photo training and cleanup: Brush trains on AMD, Apple, Android and in the browser, gsplat is the memory-lean CUDA library most papers build on, and SuperSplat is the free browser editor for cleaning results.",
+   "entries": [
+    {
+     "name": "Idol (and Idol Turbo)",
+     "org": "Sperid Labs",
+     "kind": "neural-model",
+     "params": "about 0.37B generator plus gated DINOv3-H+ and FLUX.2 VAE encoders",
+     "footprint_gb": 7.2,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (weights); needs gated Meta DINOv3 and FLUX.2-dev VAE access",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Turns one picture of an object into up to 1,048,576 Gaussians as a standard 3DGS .ply, including unseen sides, after removing the background; Idol Turbo adds few-step LoRAs.",
+     "good_at": "Object splats on consumer GPUs in 7.2 GB; MLX and ComfyUI ports exist.",
+     "weak_at": "Requires accepting two gated encoder licences; not for full scenes; speed varies widely (a 12 GB RTX 5070 user measured a median of 41.8 s per image at 262,144 Gaussians).",
+     "people_say": "A Gaussian-splat veteran noted single-image output has fewer references than a photo set and suggested multi-image input; another community benchmark reported 41.8 s on an RTX 5070.",
+     "links": {
+      "hf": "https://huggingface.co/speridlabs/idol",
+      "repo": "https://github.com/speridlabs/idol-sdk",
+      "home": "https://speridlabs.com/research/idol"
+     },
+     "community_links": [
+      "https://huggingface.co/speridlabs/idol/discussions/6",
+      "https://huggingface.co/speridlabs/idol/discussions/7"
+     ]
+    },
+    {
+     "name": "TripoSplat",
+     "org": "VAST-AI (Tripo)",
+     "kind": "neural-model",
+     "params": "flow transformer 0.74 GB fp16 plus VAE decoder 0.58 GB (MLX port) with DINOv3 encoder",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Converts a single image into a variable number (up to 262,144) of 3D Gaussians; minimal two-file inference code, official ComfyUI template and an MLX port for Apple Silicon.",
+     "good_at": "Tiny dependency footprint and an MIT licence; arbitrary Gaussian count lets you trade quality for speed.",
+     "weak_at": "Image content is sometimes misread (a user's spaceship came out as an organic creature); training-code release was asked about.",
+     "people_say": "A user posted poor output on an 'unclear' source image; others advised simplifying the input or changing the view angle, which is the usual workaround.",
+     "links": {
+      "hf": "https://huggingface.co/VAST-AI/TripoSplat",
+      "repo": "https://github.com/VAST-AI-Research/TripoSplat"
+     },
+     "community_links": [
+      "https://github.com/VAST-AI-Research/TripoSplat/issues/1"
+     ]
+    },
+    {
+     "name": "SHARP (ml-sharp)",
+     "org": "Apple",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apple ML Research Model licence (research only)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Regresses a metric-scale 3D Gaussian scene from a single photograph in a single feed-forward pass (under a second on a GPU) for real-time nearby-view rendering.",
+     "good_at": "Scene-level splats from any photo; prediction runs on CPU, CUDA or Apple MPS (video rendering needs CUDA).",
+     "weak_at": "Research-only licence; good only for small camera moves.",
+     "people_say": "On a Hacker News launch of a web demo, one commenter said that once the view moved more than a little the render was mostly noise; another asked for multi-photo fusion and was told that is photogrammetry (COLMAP, NeRF tools).",
+     "links": {
+      "hf": "https://huggingface.co/apple/Sharp",
+      "repo": "https://github.com/apple/ml-sharp",
+      "home": "https://apple.github.io/ml-sharp/",
+      "paper": "https://arxiv.org/abs/2512.10685"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46557352"
+     ]
+    },
+    {
+     "name": "FreeSplatter",
+     "org": "Tencent ARC",
+     "kind": "neural-model",
+     "params": "object model 0.6 GB as f16 GGUF",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (HF card)",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Pose-free feed-forward model that turns 2-4 views of an object (or a scene) into Gaussians; a GGUF port (free-splatter.cpp) runs without PyTorch.",
+     "good_at": "No camera poses needed; the GGUF port runs on modest hardware.",
+     "weak_at": "Wants several views, not one image; users ask how to feed in their own multi-image sets.",
+     "people_say": "Issue threads ask how to use multiple own images and how to reproduce object-benchmark numbers.",
+     "links": {
+      "hf": "https://huggingface.co/TencentARC/FreeSplatter",
+      "repo": "https://github.com/TencentARC/FreeSplatter"
+     },
+     "community_links": [
+      "https://github.com/TencentARC/FreeSplatter/issues/14"
+     ]
+    },
+    {
+     "name": "Splatter Image",
+     "org": "Oxford VGG (Szymanowicz et al.)",
+     "kind": "neural-model",
+     "params": "small U-Net (single view)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "Ultra-fast single-view object reconstruction that outputs one Gaussian per pixel of a U-Net feature map (CVPR 2024).",
+     "good_at": "Very fast and simple; a reference design for later splat predictors.",
+     "weak_at": "Object classes it was trained on; repo dormant since 2024.",
+     "people_say": "Issue threads are about preprocessing CO3D and reproducing paper results rather than new use.",
+     "links": {
+      "repo": "https://github.com/szymanowiczs/splatter-image",
+      "hf": "https://huggingface.co/szymanowiczs/splatter-image-v1"
+     },
+     "community_links": [
+      "https://github.com/szymanowiczs/splatter-image/issues/11"
+     ]
+    },
+    {
+     "name": "TriplaneGaussian",
+     "org": "VAST-AI",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-01",
+     "status": "stale",
+     "does": "Single-view reconstruction with a hybrid point-cloud and triplane Gaussian representation.",
+     "good_at": "Permissive licence and early feed-forward single-view splat.",
+     "weak_at": "Unmaintained; build problems with pointnet2 CUDA kernels were a top issue.",
+     "people_say": "One user called setup 'very unstable' (CUDA kernel not found for the GPU); the maintainers said Windows was untested and a user fixed it by setting the CUDA arch in setup.py.",
+     "links": {
+      "repo": "https://github.com/VAST-AI-Research/TriplaneGaussian",
+      "hf": "https://huggingface.co/VAST-AI/TriplaneGaussian"
+     },
+     "community_links": [
+      "https://github.com/VAST-AI-Research/TriplaneGaussian/issues/1"
+     ]
+    },
+    {
+     "name": "AnySplat",
+     "org": "InternRobotics / Sage Physical AI",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Feed-forward 3D Gaussian splatting from unposed images, predicting splats and camera poses together (SIGGRAPH Asia 2025).",
+     "good_at": "Pose-free reconstruction from casual photo sets.",
+     "weak_at": "Trained on up to about 24 views; far larger sets (hundreds) degrade, per a maintainer reply.",
+     "people_say": "A maintainer advised that 300 images is far too many for AnySplat and that disabling voxelization hurts rendering; users ask about clustering inputs.",
+     "links": {
+      "repo": "https://github.com/Sage-PhysicalAI/AnySplat"
+     },
+     "community_links": [
+      "https://github.com/Sage-PhysicalAI/AnySplat/issues/45"
+     ]
+    },
+    {
+     "name": "DepthSplat and MVSplat",
+     "org": "Xu et al. (DepthSplat) / Chen et al. (MVSplat)",
+     "kind": "neural-model",
+     "params": "unknown (research-sized)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-2025",
+     "status": "maintained",
+     "does": "Feed-forward Gaussian splatting from sparse (two or more) posed views, using multi-view depth (DepthSplat) or cost volumes (MVSplat).",
+     "good_at": "Fast two-view novel-view synthesis; both MIT licensed and actively cited.",
+     "weak_at": "Need known camera poses; research code.",
+     "people_say": "Standard comparison baselines in later papers; no practitioner threads read.",
+     "links": {
+      "repo": "https://github.com/cvg/depthsplat"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Open-DiffusionGS",
+     "org": "caiyuanhao1998 (research)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Open reimplementation of DiffusionGS: a single-stage diffusion denoiser that bakes Gaussian splats into the denoising step for image-to-3D.",
+     "good_at": "Single-stage image-to-3D with splat output; updated in late November 2026.",
+     "weak_at": "Research code; hardware needs not verified.",
+     "people_say": "About 870 stars; no practitioner discussion read.",
+     "links": {
+      "repo": "https://github.com/caiyuanhao1998/Open-DiffusionGS"
+     },
+     "community_links": []
+    },
+    {
+     "name": "StereoSplat",
+     "org": "Meta FAIR",
+     "kind": "neural-model",
+     "params": "unknown (needs frozen FoundationStereo ViT-S)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial); FoundationStereo carries NVIDIA terms",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Predicts metric-scale Gaussians from a calibrated stereo pair in one pass and renders novel views and depth (NeurIPS 2026).",
+     "good_at": "Stereo cameras and robotics; metric scale.",
+     "weak_at": "Non-commercial; needs a stereo pair, not a single image.",
+     "people_say": "Brand new; no community discussion.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/stereo-splat"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Brush",
+     "org": "ArthurBrussee (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "A Rust and WebGPU Gaussian-splat trainer and viewer that fits splats from COLMAP or Nerfstudio-format photo sets on nearly any GPU vendor, including Android and in the browser (Chrome/Edge).",
+     "good_at": "Training your own splats without CUDA: AMD, Intel, Apple, mobile and WASM targets all work; doubles as a viewer and CLI.",
+     "weak_at": "Needs many posed photos rather than one image; browser WebGPU limited to recent Chrome/Edge; VRAM needs not stated.",
+     "people_say": "About 5,400 GitHub stars with an active Discord and Discussions tab; widely named as the non-NVIDIA answer to splat training.",
+     "links": {
+      "repo": "https://github.com/ArthurBrussee/brush"
+     },
+     "community_links": []
+    },
+    {
+     "name": "gsplat",
+     "org": "Nerfstudio project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023",
+     "status": "active",
+     "does": "A CUDA Gaussian-splat rasteriser library with Python bindings that cuts training memory (project claims up to 4x less than the original implementation) and underpins many newer feed-forward and training tools.",
+     "good_at": "Memory-lean splat training and as a building block in research code and Nerfstudio.",
+     "weak_at": "CUDA only; a library, not a one-click app; the 1.6 changes were still unreleased on main at check time.",
+     "people_say": "The de facto rasteriser dependency of most 2025-2026 splat papers; users report drop-in speed and memory gains over the original 3DGS code.",
+     "links": {
+      "repo": "https://github.com/nerfstudio-project/gsplat"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SuperSplat Editor",
+     "org": "PlayCanvas",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "A free browser editor for inspecting, cleaning, cropping and publishing Gaussian splats, with a timeline for camera keyframes.",
+     "good_at": "Cleaning floaters and cropping splats made by any generator or trainer, with nothing to install.",
+     "weak_at": "Editing only: it does not generate splats; large scenes depend on browser GPU memory.",
+     "people_say": "Users use it in the browser to crop and combine Gaussian splats. One reported that compressing a splat in SuperSplat moved the splat positions in one area, and another asked for measurement tools like those in Potree.",
+     "links": {
+      "repo": "https://github.com/playcanvas/supersplat",
+      "home": "https://superspl.at/editor"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43419290",
+      "https://github.com/playcanvas/supersplat/issues/356",
+      "https://github.com/playcanvas/supersplat/issues/35"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "huggingface.co/speridlabs and VAST-AI",
+    "github.com/playcanvas/supersplat (viewer/editor)",
+    "github.com/nerfstudio-project/gsplat and ArthurBrussee/brush (optimization side)",
+    "r/GaussianSplatting",
+    "Pinokio and ComfyUI splat nodes",
+    "github.com/ArthurBrussee/brush and nerfstudio-project/gsplat (non-NVIDIA and library layers)",
+    "playcanvas/supersplat (editing)",
+    "huggingface.co/facebook (gated splat research releases such as free-range-gaussians; weights not readable without access)"
+   ],
+   "gap": "No open single-image model gives dependable, commercially usable, scene-scale splats with large camera movement; SHARP is research-only and object models are limited to centred objects."
+  },
+  {
+   "name": "Part-aware and artist-style meshes",
+   "does": "Generates or converts 3D shapes into separated, semantically meaningful parts or into clean, low-poly 'artist-like' meshes with sensible topology.",
+   "uses": [
+    "Multi-colour or multi-part 3D printing",
+    "Editable game assets split into parts",
+    "Retopology of AI-generated or scanned meshes",
+    "Rigging-ready parts (hands, wheels, doors)"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Part-aware generation has become a crowded research area with several open options (PartCrafter, PartPacker, OmniPart, HoloPart, Hunyuan3D-Part, Roblox CubePart), most of them in 8-12 GB. Artist-style mesh generators (MeshAnything V1/V2, BPT, SATO, MeshAxiom) predict triangles token by token and mostly accept point clouds or meshes as input. Classical retopology (Instant Meshes, QuadriFlow, commercial Quad Remesher) remains the dependable path for clean quads. Licences are a trap: PartPacker is NVIDIA non-commercial, MeshCoder CC-BY-NC-SA, and MeshAxiom's weights have no separate public licence. Open problem: clean topology that survives rigging for arbitrary shapes.",
+   "entries": [
+    {
+     "name": "PartCrafter",
+     "org": "Lin et al. (Peking Univ., ByteDance, CMU)",
+     "kind": "neural-model",
+     "params": "1.44B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "A compositional latent diffusion transformer (fine-tuned from TripoSG) that generates a 3D mesh already split into separate parts from one RGB image in one pass; a scene variant handles multi-object layouts.",
+     "good_at": "Separate parts in one shot; needs only about 8 GB (reduce parts or tokens to save memory).",
+     "weak_at": "Install problems (missing diso module, metadata errors) and a report that Apple MPS runs but outputs nonsense.",
+     "people_say": "The most-commented issues are install failures (missing src/diso, build errors) and one user whose MPS run produced nonsense output, so CUDA is the practical path.",
+     "links": {
+      "hf": "https://huggingface.co/wgsxm/PartCrafter",
+      "repo": "https://github.com/wgsxm/PartCrafter",
+      "home": "https://wgsxm.github.io/projects/partcrafter/"
+     },
+     "community_links": [
+      "https://github.com/wgsxm/PartCrafter/issues/19",
+      "https://github.com/wgsxm/PartCrafter/issues/25"
+     ]
+    },
+    {
+     "name": "PartPacker",
+     "org": "NVIDIA Research",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA Non-Commercial licence",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Generates part-level 3D objects from a single image by packing all parts into two complementary volumes so each part stays complete and interleaved.",
+     "good_at": "Arbitrary numbers of complete parts; under 12 GB in fp16 per the maintainer (tested on 3090 and 4090).",
+     "weak_at": "Non-commercial; results vary by seed and a bad background removal can produce a blob.",
+     "people_say": "A maintainer said inference should take under 12 GB at float16 and that part results can vary a lot across random seeds; a user traced one bad result to rembg defaults leaving a black area.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/PartPacker",
+      "repo": "https://github.com/NVlabs/PartPacker",
+      "paper": "https://arxiv.org/abs/2506.09980"
+     },
+     "community_links": [
+      "https://github.com/NVlabs/PartPacker/issues/3",
+      "https://github.com/NVlabs/PartPacker/issues/4"
+     ]
+    },
+    {
+     "name": "OmniPart",
+     "org": "HKU MMLab",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Part-aware 3D generation that decouples semantic planning from structural cohesion, with an interactive demo and released training code (SIGGRAPH Asia 2025).",
+     "good_at": "MIT licence and training code and data pipeline release.",
+     "weak_at": "Early-access issues such as a floating point exception in command-line inference.",
+     "people_say": "Issue threads cover crashes in CLI inference and questions about Blender versions and training.",
+     "links": {
+      "hf": "https://huggingface.co/omnipart/OmniPart",
+      "repo": "https://github.com/HKU-MMLab/OmniPart"
+     },
+     "community_links": [
+      "https://github.com/HKU-MMLab/OmniPart/issues/5"
+     ]
+    },
+    {
+     "name": "HoloPart",
+     "org": "VAST-AI Research",
+     "kind": "neural-model",
+     "params": "1.6B",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Generative 3D part amodal segmentation: given a mesh and a face mask, it completes each segmented part into a full closed part including hidden interior surfaces.",
+     "good_at": "Decomposing an existing shape into complete, editable parts.",
+     "weak_at": "Needs a segmentation step first (SAMesh or similar); a user reported problems with thin surfaces.",
+     "people_say": "Users asked for an easier install (Pinokio, ComfyUI) and reported that the Hugging Face demo was not working at one point.",
+     "links": {
+      "hf": "https://huggingface.co/VAST-AI/HoloPart",
+      "repo": "https://github.com/VAST-AI-Research/HoloPart"
+     },
+     "community_links": [
+      "https://github.com/VAST-AI-Research/HoloPart/issues/11",
+      "https://github.com/VAST-AI-Research/HoloPart/issues/2"
+     ]
+    },
+    {
+     "name": "Hunyuan3D-Part (P3-SAM and X-Part)",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "X-Part model 6.6 GB; P3-SAM 0.45 GB",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not stated on the HF card (repo licence listed as other)",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "A two-step pipeline: P3-SAM segments any mesh into semantic parts and bounding boxes, then a light version of X-Part generates complete, structure-coherent parts.",
+     "good_at": "Part segmentation that handles any input mesh; best input for X-Part is a scanned or AI-generated mesh.",
+     "weak_at": "Only a light X-Part is released; users hit out-of-memory errors even on large GPUs until they reduce the batch size.",
+     "people_say": "A user reported OOM on a 95 GB GPU for X-Part; another found setting a smaller batch size (32) fixed it. A thread asks whether the 'full-blood' version will be open.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hunyuan3D-Part",
+      "repo": "https://github.com/Tencent-Hunyuan/Hunyuan3D-Part"
+     },
+     "community_links": [
+      "https://github.com/Tencent-Hunyuan/Hunyuan3D-Part/issues/9",
+      "https://github.com/Tencent-Hunyuan/Hunyuan3D-Part/issues/1"
+     ]
+    },
+    {
+     "name": "PartField",
+     "org": "NVIDIA / Toronto",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "see repo (listed as other)",
+     "released": "2025",
+     "status": "maintained",
+     "does": "A feed-forward model that predicts a part-based feature field for any 3D shape; clustering the features gives a quality part decomposition quickly.",
+     "good_at": "Fast part segmentation of meshes and point clouds.",
+     "weak_at": "Segmentation only, not generation; licence terms need checking.",
+     "people_say": "Frequently used as the segmentation front end in 2026 part-generation pipelines; no issue threads read.",
+     "links": {
+      "repo": "https://github.com/nv-tlabs/PartField",
+      "hf": "https://huggingface.co/cad-weights/PartField"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CubePart",
+     "org": "Roblox",
+     "kind": "neural-model",
+     "params": "multi-part DiT plus VAE (size not stated)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "OpenRAIL",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Open-vocabulary, part-controllable text-to-3D: from a global prompt and a user-defined parts schema it generates meshes that assemble into one object while respecting the schema.",
+     "good_at": "Text-driven generation where you decide which parts exist.",
+     "weak_at": "Very new; hardware needs not stated.",
+     "people_say": "No outside discussion yet; sits beside Roblox's Cube 3D release.",
+     "links": {
+      "hf": "https://huggingface.co/Roblox/cubepart",
+      "repo": "https://github.com/Roblox/cube/tree/main/cubepart",
+      "paper": "https://huggingface.co/papers/2605.28763"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MeshAnything V2",
+     "org": "Chen et al. (NTU / Shanghai AI Lab)",
+     "kind": "neural-model",
+     "params": "0.5B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (HF card; GitHub licence field is unspecified)",
+     "released": "2024-08",
+     "status": "stale",
+     "does": "Autoregressive transformer that converts a dense mesh or point cloud into a compact artist-style low-poly mesh with hand-made-looking topology, using adjacent-mesh tokenization.",
+     "good_at": "Turning dense scans or AI meshes into game-ready low-poly shapes (about 8 GB and 45 s per mesh on an A6000).",
+     "weak_at": "Limited face count; fails on very complex shapes; training code not released.",
+     "people_say": "A user testing it on AI-generated meshes found the result unsatisfactory and asked if it is worse than V1; another with a scanned OBJ hit a vertex-colour error. The author said a 4090 works on Linux but was unsure about Windows.",
+     "links": {
+      "hf": "https://huggingface.co/Yiwen-ntu/MeshAnythingV2",
+      "repo": "https://github.com/buaacyw/MeshAnythingV2",
+      "home": "https://buaacyw.github.io/meshanything-v2/"
+     },
+     "community_links": [
+      "https://github.com/buaacyw/MeshAnythingV2/issues/5",
+      "https://github.com/buaacyw/MeshAnythingV2/issues/2"
+     ]
+    },
+    {
+     "name": "MeshAnything (V1)",
+     "org": "Chen et al.",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "unspecified on card (repo NOASSERTION)",
+     "released": "2024-06",
+     "status": "superseded",
+     "does": "The first MeshAnything: artist-created mesh generation from point clouds with a shape-conditioned autoregressive transformer.",
+     "good_at": "Reference baseline; some users prefer it over V2 on certain inputs.",
+     "weak_at": "Lower face budget and older tokenization than V2.",
+     "people_say": "A V2 issue thread asks whether V2 is better than V1, so both are still in circulation.",
+     "links": {
+      "hf": "https://huggingface.co/Yiwen-ntu/MeshAnything",
+      "repo": "https://github.com/buaacyw/MeshAnything"
+     },
+     "community_links": [
+      "https://github.com/buaacyw/MeshAnythingV2/issues/5"
+     ]
+    },
+    {
+     "name": "BPT (Blocked and Patchified Tokenization)",
+     "org": "Tencent Hunyuan",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (HF weights card); repo licence unspecified",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "Compressive mesh tokenization that lets an autoregressive model emit much denser artist-style meshes (CVPR 2025).",
+     "good_at": "Higher-density point-cloud-conditioned meshes than earlier tokenizers.",
+     "weak_at": "Image-conditioned inference and training code not released at check time.",
+     "people_say": "Mentioned as the tokenizer lineage behind later artist-mesh work; no practitioner threads read.",
+     "links": {
+      "hf": "https://huggingface.co/whaohan/bpt",
+      "repo": "https://github.com/Tencent-Hunyuan/bpt"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SATO (Strips as Tokens)",
+     "org": "Xu et al.",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "GPL-3.0 (code)",
+     "released": "2026",
+     "status": "active",
+     "does": "Artist-style mesh generation that tokenizes triangle strips and gives native UV-segmentation (SIGGRAPH 2026, ACM TOG).",
+     "good_at": "Meshes that come with usable UV islands.",
+     "weak_at": "GPL code; very new.",
+     "people_say": "No community discussion found.",
+     "links": {
+      "repo": "https://github.com/Xrvitd/SATO"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MeshAxiom-Base",
+     "org": "AlayaLab",
+     "kind": "neural-model",
+     "params": "unknown (vertex and topology diffusion checkpoints)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "code Apache-2.0; no separate public licence for the weights; DINOv3 tensors under Meta's licence",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Generates a triangle mesh from one image and a target face count by placing vertices on a sparse octree and predicting which vertices form each triangle; records a manifest with face counts and boundary-edge reports.",
+     "good_at": "Controllable face budgets (for example 4K to 8K triangles) and geometry reports; has a sequential low-VRAM mode for ROCm.",
+     "weak_at": "Linux with CUDA PyTorch 2.7; unclear weight licence; the authors say the 2026-11-30 update's chamfer improvement interval includes zero.",
+     "people_say": "Fresh release (updated the day of this check); authors are cautious about claims in the model card.",
+     "links": {
+      "hf": "https://huggingface.co/AlayaLab/MeshAxiom-Base",
+      "repo": "https://github.com/AlayaLab/MeshAxiom",
+      "home": "https://alaya-lab.github.io/MeshAxiom/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MeshCoder",
+     "org": "InternRobotics",
+     "kind": "neural-model",
+     "params": "LLM-based (size not verified)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (HF card); repo lists MIT",
+     "released": "2025-11",
+     "status": "maintained",
+     "does": "Generates structured, editable Blender-style code from a point cloud so an object is returned as parts with parameters; a 2026 follow-up (MegaParts) scales this to part-aware objects with up to 300 parts.",
+     "good_at": "Editable, structured part code rather than frozen triangles.",
+     "weak_at": "Licence conflict between repo and HF card; needs point-cloud input.",
+     "people_say": "No practitioner threads read.",
+     "links": {
+      "hf": "https://huggingface.co/InternRobotics/MeshCoder",
+      "repo": "https://github.com/InternRobotics/MeshCoder"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Instant Meshes",
+     "org": "Jakob et al.",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-style (GitHub lists NOASSERTION)",
+     "released": "2015",
+     "status": "stale",
+     "does": "Field-aligned quad remeshing with an interactive GUI; computes a direction field and extracts clean quad topology.",
+     "good_at": "Dependable quad retopology for organic meshes; no GPU needed.",
+     "weak_at": "No upstream commits since early 2022; needs a watertight-ish input and some manual guidance.",
+     "people_say": "A Hacker News thread about Hunyuan3D noted that remeshing tools struggle with dense AI meshes; commercial Quad Remesher was recommended but was reported to destroy fidelity on Hunyuan3D v2 output.",
+     "links": {
+      "repo": "https://github.com/wjakob/instant-meshes"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43419237"
+     ]
+    },
+    {
+     "name": "QuadriFlow",
+     "org": "Huang et al.",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "NOASSERTION (custom text)",
+     "released": "2018",
+     "status": "stale",
+     "does": "A scalable quadrangulation method using network flow; the algorithm behind Blender's Quadriflow remesh.",
+     "good_at": "Robust, watertight quad meshes with controllable face count.",
+     "weak_at": "Not updated since 2019; no semantic awareness.",
+     "people_say": "Used mostly inside Blender; no recent community threads read.",
+     "links": {
+      "repo": "https://github.com/hjwdzh/QuadriFlow"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/VAST-AI-Research",
+    "github.com/NVlabs and nv-tlabs",
+    "github.com/Tencent-Hunyuan",
+    "github.com/Roblox/cube",
+    "r/blender and r/3Dprinting for retopology complaints",
+    "SIGGRAPH and SIGGRAPH Asia paper code releases"
+   ],
+   "gap": "No open artist-quality mesh generator handles full-complexity assets (face counts in the tens of thousands) with consistent quad topology and rig-friendly edge loops; commercial retopology still wins."
+  },
+  {
+   "name": "Voxel and brick models",
+   "does": "Generates or builds from voxel grids and toy-brick assemblies (LEGO, Minecraft-style) from text or images, sometimes with physical stability or buildability constraints.",
+   "uses": [
+    "Buildable LEGO designs from a prompt",
+    "Minecraft builds and structure completion",
+    "Voxel art assets",
+    "Toy and novelty printables"
+   ],
+   "maturity": "early",
+   "state_of_play": "The field is small but has a clear leader: BrickGPT (ICCV 2025 best paper), a fine-tuned 1B Llama that places bricks token by token with a stability check, plus VAST's LegoACE (text or multi-view conditioning). Minecraft is covered by transformer structure-completion models, and tiny voxel diffusion models (VoxelModel-v1) show 32^3 generation in 40M parameters. Most practical voxel workflows are still classical: voxelizers, editors (Goxel, vengi) and pixel-to-voxel extensions. Setup friction is common (gated Llama access, a Gurobi licence for stability checks, an LDraw parts library). Open problem: higher resolution and coloured voxels from text with a small model.",
+   "entries": [
+    {
+     "name": "BrickGPT",
+     "org": "Pun et al. (CMU)",
+     "kind": "neural-model",
+     "params": "1B (Llama-3.2-1B-Instruct fine-tune)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT (repo and card); base Llama 3.2 Community Licence also applies",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Generates physically stable, buildable toy-brick structures from text on a 20x20x20 grid, checking stability with an integer-programming solver and rolling back unstable bricks.",
+     "good_at": "Designs that can actually be built from real bricks; very small model.",
+     "weak_at": "Grid is limited to 20x20x20 of 1-unit-tall bricks; needs gated Llama access and (recommended) a Gurobi licence; LDraw parts library required for rendering.",
+     "people_say": "GitHub threads show new users stuck on the gated Llama 401 error, the Gurobi licence step and missing LDraw parts files; the author answered each and updated the README. The top of the Hacker News launch thread was mostly about page behaviour on iPhone and robots assembling bricks rather than model quality.",
+     "links": {
+      "hf": "https://huggingface.co/AvaLovelace/BrickGPT",
+      "repo": "https://github.com/AvaLovelace1/BrickGPT",
+      "home": "https://avalovelace1.github.io/LegoGPT/"
+     },
+     "community_links": [
+      "https://github.com/AvaLovelace1/BrickGPT/issues/3",
+      "https://github.com/AvaLovelace1/BrickGPT/issues/19",
+      "https://news.ycombinator.com/item?id=43933891"
+     ]
+    },
+    {
+     "name": "LegoACE",
+     "org": "VAST-AI Research",
+     "kind": "neural-model",
+     "params": "32-layer Llama-style transformer, hidden 768, about 16K vocabulary (text and 4-view variants)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-05",
+     "status": "active",
+     "does": "An autoregressive transformer that generates LEGO assemblies as sequences of placed bricks, conditioned on four multi-view images (DINOv2) or text (CLIP), with Blender LDR-to-GLB export (SIGGRAPH Asia 2025).",
+     "good_at": "More expressive assemblies than BrickGPT, with image-conditioned and text-conditioned checkpoints.",
+     "weak_at": "Sample data was missing at release (issue thread) and the pipeline needs Blender and several dependencies.",
+     "people_say": "The top issue is that users could not run inference because the sample dataset was missing, indicating early-adopter friction.",
+     "links": {
+      "hf": "https://huggingface.co/VAST-AI/LegoACE",
+      "repo": "https://github.com/VAST-AI-Research/LegoACE"
+     },
+     "community_links": [
+      "https://github.com/VAST-AI-Research/LegoACE/issues/1"
+     ]
+    },
+    {
+     "name": "VoxelModel-v1",
+     "org": "bench-labs",
+     "kind": "neural-model",
+     "params": "40M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-07",
+     "status": "active",
+     "does": "A tiny text-to-3D diffusion model that outputs a 32x32x32 occupancy grid (Minecraft-style voxels), trained in under ten hours on a single A100.",
+     "good_at": "Quick Minecraft-style props and as a small-model teaching example.",
+     "weak_at": "32^3 grid only, no colour; custom-code repo.",
+     "people_say": "Very few downloads (about 200); no threads.",
+     "links": {
+      "hf": "https://huggingface.co/bench-labs/VoxelModel-v1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Minecraft Structure Generator",
+     "org": "mmmfrieddough (community)",
+     "kind": "neural-model",
+     "params": "79M (6-layer decoder-only transformer, about 20,000 block types, several size variants)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "A transformer that completes partially built Minecraft structures by predicting missing blocks; backbone of the Craftpilot in-game assistant.",
+     "good_at": "Structure completion that respects the style of the existing build.",
+     "weak_at": "Completes rather than creates from text; a user could not run the CUDA build in one issue.",
+     "people_say": "Small hobby project (about 24 stars); one open request suggested moving to a custom tokenizer with a Llama architecture.",
+     "links": {
+      "hf": "https://huggingface.co/mmmfrieddough/minecraft-schematic-generator",
+      "repo": "https://github.com/mmmfrieddough/minecraft-schematic-generator"
+     },
+     "community_links": [
+      "https://github.com/mmmfrieddough/minecraft-schematic-generator/issues/5"
+     ]
+    },
+    {
+     "name": "Voxel-art style adapters (Fictiverse Voxel Art, Qwen-Image Voxel Style)",
+     "org": "Fictiverse / prithivMLmods",
+     "kind": "neural-model",
+     "params": "SD 1.x checkpoint and SDXL LoRA; LoRA on Qwen-Image 2.1",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "CreativeML OpenRAIL-M (Fictiverse); other (Qwen-Image LoRA)",
+     "released": "2022-2026",
+     "status": "maintained",
+     "does": "Image models steered to draw voxel-art looking pictures; they do not make real voxel data.",
+     "good_at": "Voxel-look concept art that can be traced in a voxel editor.",
+     "weak_at": "2D images only, not editable voxels.",
+     "people_say": "The Fictiverse model has the most Hub likes among voxel models (about 160) but is aging.",
+     "links": {
+      "hf": "https://huggingface.co/Fictiverse/Stable_Diffusion_VoxelArt_Model"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Voxelorama (Pixelorama extension)",
+     "org": "Orama Interactive",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "maintained",
+     "does": "An extension for the Pixelorama editor that generates 3D voxel art out of 2D pixel art using Bresenham-based shapes and fills.",
+     "good_at": "Deterministic 2D-to-voxel creation without a neural network.",
+     "weak_at": "Not text- or image-generative.",
+     "people_say": "Small but active (PRs for undo/redo, fill and line tools in 2026).",
+     "links": {
+      "repo": "https://github.com/Orama-Interactive/VoxeloramaExtension"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Goxel",
+     "org": "Guillaume Chereau",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2015",
+     "status": "maintained",
+     "does": "A free open-source 3D voxel editor for Linux, Windows, macOS and mobile with export to common voxel and mesh formats.",
+     "good_at": "Simple, light voxel modelling and format conversion.",
+     "weak_at": "Not generative; long-running feature requests for more file formats.",
+     "people_say": "The most-discussed issues are export format requests (.kvx) and a marching-cubes bug, showing it is used as an interchange tool.",
+     "links": {
+      "repo": "https://github.com/guillaumechereau/goxel"
+     },
+     "community_links": [
+      "https://github.com/guillaumechereau/goxel/issues/57"
+     ]
+    },
+    {
+     "name": "vengi (voxedit)",
+     "org": "vengi-voxel (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "NOASSERTION (mixed, see repo)",
+     "released": "2015",
+     "status": "active",
+     "does": "Free and open-source voxel art tools: an editor (voxedit), thumbnailer and a format converter between many voxel and mesh formats.",
+     "good_at": "Converting between voxel formats and exporting to glTF for engines.",
+     "weak_at": "Engine-import issues (UE5 vertex colours) were among the most-discussed threads.",
+     "people_say": "Active (commits on the day of this check); issue threads concern exporting glTF with vertex colours to Unreal Engine 5.",
+     "links": {
+      "repo": "https://github.com/vengi-voxel/vengi"
+     },
+     "community_links": [
+      "https://github.com/vengi-voxel/vengi/issues/294"
+     ]
+    }
+   ],
+   "watch": [
+    "github.com/AvaLovelace1/BrickGPT",
+    "github.com/VAST-AI-Research (LegoACE)",
+    "r/lego and r/Minecraft for build-generation tools",
+    "huggingface.co/datasets/AvaLovelace/StableText2Brick",
+    "Craftpilot and Minecraft modding communities"
+   ],
+   "gap": "No small open model makes coloured, high-resolution voxel models from text, and none targets MagicaVoxel-style scenes; brick models are limited to small grids and need an external solver for stability checks."
+  },
+  {
+   "name": "Printable (watertight) 3D generation",
+   "does": "Produces or repairs 3D models that are closed, manifold meshes a slicer accepts without hand repair, either by generating them that way or by remeshing generator output.",
+   "uses": [
+    "3D printing AI-generated models",
+    "Fixing holes and non-manifold edges",
+    "Game-ready low-poly with clean topology",
+    "Toy and miniature printing"
+   ],
+   "maturity": "unsolved",
+   "state_of_play": "No open generator reliably outputs print-ready meshes. Practitioners report that TRELLIS.2 and Pixal3D use O-Voxel surfaces that are not manifold by design, with Pixal3D producing thin double shells and small leaks, so the standard workaround is a watertight remesher afterwards. Community ComfyUI workflows (PixelArtistry's Watertight Meshes with the WTiVo node and CuMesh) automate that step; classical libraries (Manifold, Trimesh, PyMeshLab, fTetWild, ManifoldPlus) and new Rust or Blender tools (Sutura, MeshPrep) do the repair. Hole-filling and shell-thickening tools are mature, but they either lose detail or need a fast NVIDIA GPU. Open problem: end-to-end generation with watertightness and wall thickness built in.",
+   "entries": [
+    {
+     "name": "PixelArtistry Watertight Meshes (ComfyUI workflows)",
+     "org": "PixelArtistry (community)",
+     "kind": "tool-app",
+     "params": "n/a (workflows on TRELLIS.2 / Pixal3D with WTiVo and CuMesh)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NOASSERTION (repo licence unspecified); node packs carry their own licences",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Free local ComfyUI workflows plus a Windows installer that turn one image into a watertight, print-ready 3D model (1536 or 2048 resolution) and into a game-ready low-poly asset with baked textures.",
+     "good_at": "A packaged recipe: 8 GB+ GPUs use 1536 resolution; 16 GB+ and 32 GB RAM are recommended for the 2K workflow.",
+     "weak_at": "Windows installer targeted at RTX 20-50 series; one user reports it does not work on the latest torch and CUDA with a 5090 and sees no reliable workaround.",
+     "people_say": "The first issue says it fails on current torch/CUDA with an RTX 5090 and that a downgrade is too time-consuming, pointing to the same CuMesh/sm120 problems seen in the TRELLIS community.",
+     "links": {
+      "repo": "https://github.com/pixelartistry/PixelArtistry-Watertight-Meshes"
+     },
+     "community_links": [
+      "https://github.com/pixelartistry/PixelArtistry-Watertight-Meshes/issues/1"
+     ]
+    },
+    {
+     "name": "WTiVo (Watertight Voxel) ComfyUI node",
+     "org": "Mstafa-awad (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A ComfyUI node that converts defective, non-manifold or open triangle meshes (such as raw TRELLIS output) into dense closed manifold meshes using sparse voxel fields, tetrahedral cuts and manifold contouring.",
+     "good_at": "Closing AI-generated meshes at 1536 or 2K resolution; prebuilt CUDA 12.8 binaries mean no compilers needed.",
+     "weak_at": "GPL-3.0; Windows/CUDA binaries; 16 GB or more VRAM recommended for high-detail 2K with 25 million proxy points.",
+     "people_say": "Users report that it fails on some setups: one RTX 3090 with torch 2.8 and CUDA 12.8 did not work, and another hit a subprocess crash with exit code 1 in the WTiVoNativeMeshToMesh node.",
+     "links": {
+      "repo": "https://github.com/Mstafa-awad/WTiVo-WatertightVoxel-ComfyuiNode"
+     },
+     "community_links": [
+      "https://github.com/Mstafa-awad/WTiVo-WatertightVoxel-ComfyuiNode/issues/1",
+      "https://github.com/Mstafa-awad/WTiVo-WatertightVoxel-ComfyuiNode/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CuMesh",
+     "org": "Jianfeng Xiang (TRELLIS author)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "A CUDA/PyTorch mesh library for cleaning, decimation, hole filling, non-manifold edge repair, UDF remeshing and UV unwrapping; the geometry tool underneath TRELLIS.2.",
+     "good_at": "Fast GPU hole filling and repair of generator output.",
+     "weak_at": "Needs CUDA toolkit 12.4+; an ROCm/HIP user reported cudaMemcpy2D failures above about 1M rows.",
+     "people_say": "TRELLIS.2 users trace platform issues (HIP, new Blackwell architectures) to CuMesh and file fixes there.",
+     "links": {
+      "repo": "https://github.com/JeffreyXiang/CuMesh"
+     },
+     "community_links": [
+      "https://github.com/microsoft/TRELLIS.2/issues/169"
+     ]
+    },
+    {
+     "name": "TRELLIS.2 (O-Voxel meshes) and trellis2.cpp",
+     "org": "Microsoft / LocalAI",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT (code and weights); NVIDIA nvdiffrast/nvdiffrec dependencies carry their own terms",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Image-to-3D with an O-Voxel field-free structure producing PBR meshes at up to 1536 cubed; official guidance asks for 24 GB, but GGUF/ggml ports (trellis2.cpp, trellis.cpp) and community quantizations bring it to consumer GPUs and Vulkan. The 16 GB footprint is an estimate for the ggml/quantized ports; the official figure is 24 GB.",
+     "good_at": "The best-regarded open image-to-3D geometry for watertight-after-welding results on NVIDIA; the official HF Space output became fully watertight after welding UV seams in one user's test.",
+     "weak_at": "Not manifold by design per a commenter; non-CUDA ports show scattered holes (tens of thousands of boundary edges on one ROCm port); a Hacker News commenter called results from arbitrary photos worse than the showcase.",
+     "people_say": "An AMD ROCm tester found about 220K boundary edges on their port versus zero on the official Space after welding; a Hacker News commenter said TRELLIS 2 needs a 24 GB GPU and another called the HF demo output far below the showcase.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/TRELLIS.2-4B",
+      "repo": "https://github.com/microsoft/TRELLIS.2",
+      "paper": "https://arxiv.org/abs/2512.14692"
+     },
+     "community_links": [
+      "https://github.com/microsoft/TRELLIS.2/issues/169",
+      "https://news.ycombinator.com/item?id=46295295",
+      "https://github.com/TencentARC/Pixal3D/issues/18"
+     ]
+    },
+    {
+     "name": "Pixal3D",
+     "org": "Tencent ARC",
+     "kind": "neural-model",
+     "params": "about 1.3B per DiT (several variants, 46 GB of checkpoints in total)",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Pixel-aligned image-to-3D that builds on the TRELLIS.2 pipeline with multi-view support, a low-VRAM mode (default resolution 1024) and a standard mode at 1536.",
+     "good_at": "Strong image alignment; low-VRAM mode loads models on demand; AstraForge states 10+ GB VRAM.",
+     "weak_at": "Thin double-shell surfaces with tiny holes; it is not watertight by default.",
+     "people_say": "An issue reports double parallel surfaces with small leaks; a commenter explained that O-Voxel surfaces are not manifold, tightening the shell by changing remesh_project will not make it printable, and they fused RGBD renders into a TSDF to keep only the outer surface at the cost of detail.",
+     "links": {
+      "hf": "https://huggingface.co/TencentARC/Pixal3D",
+      "repo": "https://github.com/TencentARC/Pixal3D",
+      "home": "https://ldyang694.github.io/projects/pixal3d/"
+     },
+     "community_links": [
+      "https://github.com/TencentARC/Pixal3D/issues/18"
+     ]
+    },
+    {
+     "name": "Manifold",
+     "org": "Emmett Lalish (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "active",
+     "does": "A geometry library for creating and operating on manifold triangle meshes with guaranteed topological robustness, in C++, Python (manifold3d) and WASM.",
+     "good_at": "Boolean operations that never leave non-manifold output; the engine behind several CAD tools.",
+     "weak_at": "It operates on meshes that are already manifold; it does not repair broken input.",
+     "people_say": "The one linked pull request adds Minkowski sum and difference operations, and its author says the naive method gives cleaner output mesh topology without needing surface simplification.",
+     "links": {
+      "repo": "https://github.com/elalish/manifold",
+      "home": "https://manifoldcad.org"
+     },
+     "community_links": [
+      "https://github.com/elalish/manifold/pull/666"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Trimesh",
+     "org": "Michael Dawson-Haggerty",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2013",
+     "status": "active",
+     "does": "Python library for loading and analysing triangular meshes, including watertightness checks, hole filling, normal fixing and conversion between formats.",
+     "good_at": "The glue library of 3D generation pipelines; simple watertight tests and basic repair.",
+     "weak_at": "Repair is basic (fill small holes, fix winding); no heavy remeshing.",
+     "people_say": "Practitioners suggest that for some mesh tasks it is easier to generate the geometry in Python with trimesh than to rely on a language model. Users report that mesh.contains gave inaccurate results, which they suspected came from PyEmbree.",
+     "links": {
+      "repo": "https://github.com/mikedh/trimesh"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46802536",
+      "https://github.com/mikedh/trimesh/issues/242"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PyMeshLab / MeshLab",
+     "org": "ISTI-CNR VCLab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2005 (MeshLab) / 2020 (PyMeshLab)",
+     "status": "active",
+     "does": "The long-running open mesh processing system and its Python bindings, with filters for hole closing, remeshing, decimation and manifold cleaning.",
+     "good_at": "A deep filter library for mesh cleanup before printing.",
+     "weak_at": "GPL; PyMeshLab updates have slowed (last pushed early 2026).",
+     "people_say": "Installing the Python bindings is the common pain point: DLL and Qt_5 symbol errors on Windows and Linux, no M1 wheel at the time, a core dump in texture parametrization on Arch, and absolute paths written into the OBJ mtllib line on Windows. MeshLab itself is described as open source and capable.",
+     "links": {
+      "repo": "https://github.com/cnr-isti-vclab/PyMeshLab"
+     },
+     "community_links": [
+      "https://github.com/cnr-isti-vclab/PyMeshLab/issues/47",
+      "https://github.com/cnr-isti-vclab/PyMeshLab/issues/167",
+      "https://github.com/cnr-isti-vclab/PyMeshLab/issues/207",
+      "https://github.com/cnr-isti-vclab/PyMeshLab/issues/225",
+      "https://github.com/cnr-isti-vclab/PyMeshLab/issues/343",
+      "https://github.com/cnr-isti-vclab/PyMeshLab/issues/341"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PyMeshFix",
+     "org": "PyVista (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2018",
+     "status": "maintained",
+     "does": "A Python wrapper around MeshFix to repair holes in surface meshes automatically.",
+     "good_at": "Fast hole filling and cleanup of triangle soups from scans or AI output.",
+     "weak_at": "GPL; may change fine detail near repaired areas.",
+     "people_say": "It is described as a useful mesh repair project, and practitioners note that some slicers only offer mesh repair on Windows. Reported problems include the wrapper requiring PyVista, an access violation on Windows, and missing Python 3.10 wheels, with NumPy 2 support added later.",
+     "links": {
+      "repo": "https://github.com/pyvista/pymeshfix"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42793695",
+      "https://github.com/pyvista/pymeshfix/issues/21",
+      "https://github.com/pyvista/pymeshfix/issues/16",
+      "https://github.com/pyvista/pymeshfix/issues/41",
+      "https://github.com/pyvista/pymeshfix/pull/42",
+      "https://github.com/pyvista/pymeshfix/pull/66"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "fTetWild and ManifoldPlus",
+     "org": "Yixin Hu / Jiahui Huang et al.",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MPL-2.0 (fTetWild); unspecified (ManifoldPlus)",
+     "released": "2020 / 2020",
+     "status": "maintained",
+     "does": "Robust tetrahedral meshing that can turn messy meshes into clean closed surfaces (fTetWild, MPL-2.0) and a watertight manifold generator for triangle soups (ManifoldPlus).",
+     "good_at": "Turning very dirty input into guaranteed watertight output; fTetWild is bundled inside Sutura.",
+     "weak_at": "Alter geometry and can be slow on huge meshes; ManifoldPlus repo is unmaintained since 2023.",
+     "people_say": "Users praise it as an even better implementation of TetWild. Build problems come up often, including CMake and GMP errors and linker errors on Windows, a result that differs between the binary and library builds on Linux, and a missing binary after CMake. A pull request fixed building on Apple silicon.",
+     "links": {
+      "repo": "https://github.com/wildmeshing/fTetWild"
+     },
+     "community_links": [
+      "https://github.com/wildmeshing/fTetWild/issues/26",
+      "https://github.com/wildmeshing/fTetWild/issues/12",
+      "https://github.com/wildmeshing/fTetWild/issues/33",
+      "https://github.com/wildmeshing/fTetWild/issues/10",
+      "https://github.com/wildmeshing/fTetWild/issues/65",
+      "https://github.com/wildmeshing/fTetWild/pull/86"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Sutura",
+     "org": "Krateian (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "NOASSERTION (see repo)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A Rust STL/3MF/OBJ repair tool (CLI, GUI, file-manager right-click and an OrcaSlicer plugin) with 19 ranked repair methods and bundled fTetWild, built because the usual one-click repairs (3D Builder, Bambu Studio's Netfabb-based Fix model) are Windows-only.",
+     "good_at": "Linux and macOS, small install (45-66 MB), repairs only what is broken and keeps the original file.",
+     "weak_at": "Brand-new; licence not clearly stated.",
+     "people_say": "Its README explains the gap: common repair paths are Windows-only, which is the reason it exists.",
+     "links": {
+      "repo": "https://github.com/Krateian/Sutura"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MeshPrep and Kido-Mesh-Watertight",
+     "org": "DragonAceNL / sdujack2012 (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unspecified (MeshPrep) / MIT (Kido)",
+     "released": "2026",
+     "status": "maintained",
+     "does": "Small community tools: MeshPrep automatically fixes broken 3D models for printing and verifies the result; Kido-Mesh-Watertight is a Linux-native ComfyUI node that closes AI-3D triangle soups without a Windows-only dependency.",
+     "good_at": "Fill the Windows-only gap for ComfyUI watertight remeshing.",
+     "weak_at": "Single-developer projects with a handful of stars.",
+     "people_say": "No outside discussion found; they exist because the other ComfyUI watertight nodes are Windows or CUDA-binary only.",
+     "links": {
+      "repo": "https://github.com/DragonAceNL/MeshPrep"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Open3D",
+     "org": "Intel ISL / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "active",
+     "does": "A C++ and Python library for 3D data: meshes, point clouds, registration, reconstruction and visualisation, with CPU wheels for Python 3.10-3.14.",
+     "good_at": "Scripted mesh clean-up, simplification and surface reconstruction in a pipeline when Trimesh or PyMeshLab are not enough; CPU-only wheel exists.",
+     "weak_at": "Not a dedicated manifold or print-repair tool; Python wheels can lag new Python versions.",
+     "people_say": "Treated as the general-purpose 3D toolbox; people combine it with Trimesh and PyMeshLab rather than choosing one.",
+     "links": {
+      "repo": "https://github.com/isl-org/Open3D"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ADMesh",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "1995",
+     "status": "maintained",
+     "does": "A command-line tool and C library that repairs STL files: joins nearby facets within a tolerance, fills holes, fixes normal directions and removes degenerate facets.",
+     "good_at": "Quick, deterministic STL repair before slicing, with a report of unconnected facets and bad normals.",
+     "weak_at": "Reads only STL; mends simple defects but not self-intersections or thin walls.",
+     "people_say": "The ancestor of repair steps inside several slicers; still mentioned as a no-GPU first pass.",
+     "links": {
+      "repo": "https://github.com/admesh/admesh"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/microsoft/TRELLIS.2 and TencentARC/Pixal3D issues (watertight and thin-shell threads)",
+    "ComfyUI 3D post-processing nodes (WTiVo, CuMesh wrappers)",
+    "r/3Dprinting and r/StableDiffusion",
+    "github.com/elalish/manifold and mikedh/trimesh releases",
+    "PrusaSlicer and OrcaSlicer repair plugins",
+    "github.com/admesh/admesh and isl-org/Open3D (classical repair)"
+   ],
+   "gap": "No open model generates print-ready (manifold, enough wall thickness) meshes end to end; everything runs a generator then a separate remesher, and the best remeshers are CUDA-only. A small model trained to emit watertight SDFs with wall-thickness constraints is missing."
+  },
+  {
+   "name": "Automatic rigging",
+   "does": "Predicts a skeleton and skinning weights for a 3D character or object mesh so it can be posed and animated.",
+   "uses": [
+    "Rigging AI-generated characters",
+    "Game and AR avatars",
+    "Animating creatures and props",
+    "Mixamo-style retargeting"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Learned rigging has moved from RigNet (2020) to autoregressive skeleton-plus-skin models: UniRig, MagicArticulate, Puppeteer, RigAnything and SkinTokens (which also ships GGUF, ONNX, MLX and WebGPU ports that run on CPU/Vulkan/browser). Make-It-Animatable is the practical humanoid-specific option. Classical tools (Blender's automatic weights, Rigify, geodesic-weight rigs in a browser) remain the reliable baseline. Common pain points are bone naming (mapping to Mixamo/Unity names), mesh pose and scale errors, and licence caveats such as a GPL sub-folder inside an MIT repo. Open problem: robust rigging of quadrupeds and non-humanoids and faithful hand/face bones.",
+   "entries": [
+    {
+     "name": "UniRig",
+     "org": "VAST-AI / Tsinghua",
+     "kind": "neural-model",
+     "params": "unknown (HF repo about 11.5 GB)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Autoregressive skeleton prediction plus a skinning model for diverse meshes; the public HF checkpoint covers only the skeleton and skinning component trained on Articulation-XL2.0.",
+     "good_at": "Rigging varied characters and creatures with a CUDA GPU of 8 GB or more; large ecosystem of ports (ONNX, WebGPU, MLX).",
+     "weak_at": "Bones come out numbered (bone_0...) and need mapping to Mixamo or Unity names; some users report the merged mesh placed wrongly; the full paper-scale checkpoints were not released.",
+     "people_say": "Users ask how to map generated bones to Mixamo format (answers: use the repo's mixamo.yaml mapping or a pelvis-based heuristic); another thread reports wrong merged-mesh position; a Hub thread asks about the full checkpoints. The skeleton stage has since been re-exported to ONNX for desktop tools (QtMeshEditor, a browser/WebGPU build and an MLX port exist on the Hub); the ONNX re-export notes that UniRig's skin-weight head depends on spconv/PTv3 and has no ONNX lowering, so ported versions predict the skeleton only.",
+     "links": {
+      "hf": "https://huggingface.co/VAST-AI/UniRig",
+      "repo": "https://github.com/VAST-AI-Research/UniRig",
+      "paper": "https://zjp-shadow.github.io/works/UniRig/static/supp/UniRig.pdf"
+     },
+     "community_links": [
+      "https://github.com/VAST-AI-Research/UniRig/issues/34",
+      "https://github.com/VAST-AI-Research/UniRig/issues/44"
+     ]
+    },
+    {
+     "name": "SkinTokens (TokenRig)",
+     "org": "VAST-AI",
+     "kind": "neural-model",
+     "params": "about 0.6B (Qwen3-0.6B architecture; GGUF F16 about 1.25 GB for tokenrig, skin VAE and mesh encoder)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple",
+      "amd",
+      "browser"
+     ],
+     "licence": "MIT (a Michelangelo sub-folder is GPL per the maintainers)",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Unifies skeleton and skin-weight prediction into one autoregressive sequence via learned discrete skin tokens; the official demo needs an NVIDIA GPU with 14 GB but GGUF/ONNX/MLX ports run on CPU, Vulkan, Apple GPUs and browsers.",
+     "good_at": "The most portable learned rigger: used inside AssetFurnace and in browser/phone demos.",
+     "weak_at": "Slow progress bars on some setups; a licence clarification thread shows commercial users unsure about the GPL Michelangelo portion.",
+     "people_say": "A maintainer answered a commercial developer that only the michelangelo subfolder is GPL; another user on a 24 GB 4090 asked why generation is slow. A Hub thread shows someone putting SkinTokens-rigged TRELLIS.2 goblins into a Unity AR scene on a phone.",
+     "links": {
+      "hf": "https://huggingface.co/VAST-AI/SkinTokens",
+      "repo": "https://github.com/VAST-AI-Research/SkinTokens",
+      "home": "https://huggingface.co/LocalAI-io/SkinTokens-GGUF"
+     },
+     "community_links": [
+      "https://github.com/VAST-AI-Research/SkinTokens/issues/9",
+      "https://github.com/VAST-AI-Research/SkinTokens/issues/3",
+      "https://huggingface.co/microsoft/TRELLIS.2-4B/discussions/21"
+     ]
+    },
+    {
+     "name": "Puppeteer",
+     "org": "ByteDance Seed3D",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "A pipeline that rigs a mesh (skeleton and skinning) and then animates it using video-guided optimization (NeurIPS 2025 Spotlight).",
+     "good_at": "Rig plus animation in one open framework with an Apache-2.0 licence.",
+     "weak_at": "Heavy repo (about 19 GB) and build errors for the optical-flow dependency (alt_cuda_corr); exported FBX bones can look misaligned until the export convention is understood.",
+     "people_say": "Users report FBX bone misalignment (the author explained leaf joints are saved as separate tail bones) and compile errors for alt_cuda_corr.",
+     "links": {
+      "hf": "https://huggingface.co/Seed3D/Puppeteer",
+      "repo": "https://github.com/Seed3D/Puppeteer",
+      "home": "https://chaoyuesong.github.io/Puppeteer/"
+     },
+     "community_links": [
+      "https://github.com/Seed3D/Puppeteer/issues/17",
+      "https://github.com/Seed3D/Puppeteer/issues/11"
+     ]
+    },
+    {
+     "name": "MagicArticulate",
+     "org": "ByteDance Seed3D",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Makes 3D models articulation-ready by predicting skeletons and skinning weights with an autoregressive model trained on the Articulation-XL dataset (CVPR 2025).",
+     "good_at": "Skeleton prediction for varied models; Blender import was a top question.",
+     "weak_at": "Evaluation scripts break easily and there are questions about root joint position and weights that do not sum to one.",
+     "people_say": "Issue threads cover Blender import, root-joint placement and non-normalized skinning data.",
+     "links": {
+      "hf": "https://huggingface.co/Seed3D/MagicArticulate",
+      "repo": "https://github.com/Seed3D/MagicArticulate"
+     },
+     "community_links": [
+      "https://github.com/Seed3D/MagicArticulate/issues/17"
+     ]
+    },
+    {
+     "name": "RigAnything",
+     "org": "Isabella Liu et al. (SIGGRAPH TOG 2025)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NOASSERTION (not stated on HF card)",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "Template-free autoregressive rigging that predicts skeleton and skinning for diverse assets and exports a rigged GLB via Blender's bpy.",
+     "good_at": "No fixed skeleton template; inference scripts included.",
+     "weak_at": "Users report weak results on the provided examples, for example condensed legs and poor weights across disconnected parts.",
+     "people_say": "A user tested the examples and got poor results; another confirmed a leg collapsed into the wrong position and weight painting failed across separate pieces.",
+     "links": {
+      "hf": "https://huggingface.co/Isabellaliu/RigAnything",
+      "repo": "https://github.com/Isabella98Liu/RigAnything",
+      "paper": "https://arxiv.org/abs/2502.09615"
+     },
+     "community_links": [
+      "https://github.com/Isabella98Liu/RigAnything/issues/3"
+     ]
+    },
+    {
+     "name": "Make-It-Animatable",
+     "org": "jasongzy and co-authors (CVPR 2025)",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (code), Apache-2.0 (HF weights)",
+     "released": "2024-12",
+     "status": "active",
+     "does": "A fast framework that makes humanoid 3D characters (meshes or 3D Gaussian splats) animation-ready, trained with Mixamo-style data and Blender-based motion pairing (CVPR 2025 Highlight).",
+     "good_at": "Humanoid characters of any shape, including splats; updated in November 2026 with better skin-weight post-processing and Blender integration.",
+     "weak_at": "Humanoids only; the author said quadruped animals are not supported because there is no consistent-topology training data.",
+     "people_say": "Users asked about quadrupeds; the maintainer said that is a data problem, not a framework limit.",
+     "links": {
+      "hf": "https://huggingface.co/jasongzy/Make-It-Animatable",
+      "repo": "https://github.com/jasongzy/Make-It-Animatable"
+     },
+     "community_links": [
+      "https://github.com/jasongzy/Make-It-Animatable/issues/2"
+     ]
+    },
+    {
+     "name": "riggen (UniRig ONNX models)",
+     "org": "baker76 (community)",
+     "kind": "tool-app",
+     "params": "UniRig skeleton and skin models exported to ONNX (about 3 GB)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (UniRig licence carried over)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "ONNX exports of UniRig's skeleton and skin-weight networks used by a C++ command-line tool (riggen) that adds a skeleton and skin weights to a 3D model with no Python.",
+     "good_at": "Python-free, GPU-optional deployment of a UniRig-class rigger.",
+     "weak_at": "Third-party export; model files total several GB.",
+     "people_say": "Example of the ecosystem building ports; the repo states nothing was retrained.",
+     "links": {
+      "hf": "https://huggingface.co/baker76/riggen-models"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "RigNet",
+     "org": "Zhan Xu et al. (UMass / Adobe)",
+     "kind": "neural-model",
+     "params": "small GNNs",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2020",
+     "status": "superseded",
+     "does": "The SIGGRAPH 2020 neural rigging method that predicts skeleton joints and skinning for articulated characters; a Blender add-on (brignet) wraps it.",
+     "good_at": "Historical baseline; runs on older GPUs.",
+     "weak_at": "Obsolete preprocessing and path issues dominate its issue tracker (Open3D read errors, preprocessing); GPL.",
+     "people_say": "Its most-discussed issues are file-read and data preprocessing failures; users report disappointing results on their own OBJ files.",
+     "links": {
+      "repo": "https://github.com/zhan-xu/RigNet"
+     },
+     "community_links": [
+      "https://github.com/zhan-xu/RigNet/issues/9"
+     ]
+    },
+    {
+     "name": "Rig-Tool (browser geodesic rigging)",
+     "org": "TanerTalas (community)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-09",
+     "status": "maintained",
+     "does": "A browser tool where you place joint landmarks on a GLB, build a skeleton and compute geodesic skin weights; no neural network.",
+     "good_at": "Predictable, fully local rigging for simple characters.",
+     "weak_at": "Manual landmark placement.",
+     "people_say": "Hobby project; shows demand for non-ML rigging.",
+     "links": {
+      "repo": "https://github.com/TanerTalas/Rig-Tool"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Blender automatic weights and Rigify",
+     "org": "Blender Foundation",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "GPL (Blender)",
+     "released": "2010",
+     "status": "active",
+     "does": "Blender's built-in rig-generation add-on (Rigify, from meta-rig templates) and 'parent with automatic weights' skinning, the non-ML baseline for character rigging.",
+     "good_at": "Predictable results for humanoid and well-prepared meshes with no model downloads.",
+     "weak_at": "Needs clean meshes and manual setup; not automatic for arbitrary creatures.",
+     "people_say": "Referenced in UniRig and Make-It-Animatable workflows, which use Blender (bpy) for rig export and post-processing.",
+     "links": {},
+     "community_links": []
+    },
+    {
+     "name": "AccuRig",
+     "org": "Reallusion",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "free download, closed source; terms not stated on the product page",
+     "released": "2022",
+     "status": "active",
+     "does": "A free desktop rigging tool that auto-rigs humanoids, cartoon figures, avatars and some non-human figures (e.g. birds, minotaurs) and exports FBX or USD for Unreal, Unity, Blender and Maya.",
+     "good_at": "No model setup for common character types; exports to engines.",
+     "weak_at": "Closed; usage terms for generated rigs not stated on the page; platform details not confirmed.",
+     "people_say": "No forum threads read; included because it is the common free non-ML option next to open rigging models.",
+     "links": {
+      "home": "https://www.reallusion.com/auto-rig/accurig/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "QtMeshEditor",
+     "org": "fernandotonon (community)",
+     "kind": "tool-app",
+     "params": "bundles a ~350M UniRig skeleton model via ONNX",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "active",
+     "does": "A free desktop and CLI 3D asset tool for indie developers that validates, converts and fixes models and offers AI rigging (UniRig skeleton stage via ONNX Runtime with a template-rig fallback), 52 ARKit blendshapes and local audio-to-face.",
+     "good_at": "Rigging inside a GUI, CLI or CI pipeline without Python or CUDA; also exposes an MCP tool for agents.",
+     "weak_at": "Skin weights are a distance-based heuristic, not ML (UniRig skin head is not exported to ONNX); a separate SkinTokens ONNX repo exists for ML weights.",
+     "people_say": "Recent pull requests extend it with Audio2Face lip-sync, a rigged character generator with a Hair Studio, bone display and layer options, and mesh-buffer quality rules for scanning.",
+     "links": {
+      "repo": "https://github.com/fernandotonon/QtMeshEditor",
+      "hf": "https://huggingface.co/fernandotonon/QtMeshEditor-unirig-onnx"
+     },
+     "community_links": [
+      "https://github.com/fernandotonon/QtMeshEditor/pull/1067",
+      "https://github.com/fernandotonon/QtMeshEditor/pull/1121",
+      "https://github.com/fernandotonon/QtMeshEditor/pull/1153",
+      "https://github.com/fernandotonon/QtMeshEditor/pull/1159",
+      "https://github.com/fernandotonon/QtMeshEditor/pull/1183",
+      "https://github.com/fernandotonon/QtMeshEditor/pull/1142"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/VAST-AI-Research (UniRig, SkinTokens)",
+    "github.com/Seed3D (Puppeteer, MagicArticulate)",
+    "huggingface.co/LocalAI-io (GGUF rigging ports)",
+    "r/blender and r/gamedev rigging threads",
+    "SIGGRAPH rigging papers",
+    "huggingface.co/fernandotonon (ONNX rigging exports)",
+    "Hub search \"unirig\" (ONNX, WebGPU and MLX ports)"
+   ],
+   "gap": "No open model rigs quadrupeds, creatures with unusual anatomy and hands/faces with production-quality weights and consistent bone naming; Make-It-Animatable is humanoid-only and the generic riggers need manual clean-up."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Mesh repair and remeshing (watertight, retopology)",
+   "family": "Generation: image, 3D & animation",
+   "why": "Every 3D generator pipeline ends in a repair or retopology step (Manifold, Trimesh, PyMeshLab, fTetWild, CuMesh, WTiVo, Sutura, Instant Meshes, QuadriFlow), mostly classical and not covered by any generator category.",
+   "examples": [
+    "Manifold",
+    "Trimesh",
+    "PyMeshLab",
+    "fTetWild",
+    "CuMesh",
+    "Sutura",
+    "Instant Meshes",
+    "QuadriFlow"
+   ]
+  },
+  {
+   "name": "Pixel-art clean-up and downscaling (de-fake pixel art)",
+   "family": "Generation: image, 3D & animation",
+   "why": "A distinct, widely used set of classical tools turns blurry AI pixel art into true pixel grids with palettes; it is a different job from generation.",
+   "examples": [
+    "proper-pixel-art",
+    "unfake.js / unfake.py",
+    "PixelOE",
+    "pyxelate",
+    "ComfyUI-PixelArt-Detector"
+   ]
+  },
+  {
+   "name": "Pixel-art and sprite editors",
+   "family": "Generation: image, 3D & animation",
+   "why": "Aseprite, Pixelorama and LibreSprite host most AI extensions and MCP bridges and deserve their own tool-app listing.",
+   "examples": [
+    "Aseprite",
+    "Pixelorama",
+    "LibreSprite"
+   ]
+  },
+  {
+   "name": "3D part segmentation",
+   "family": "Generation: image, 3D & animation",
+   "why": "Segmentation models (P3-SAM, PartField, SAMPart3D) are the front end for part-aware generation and rigging but are not generators.",
+   "examples": [
+    "P3-SAM",
+    "PartField",
+    "SAMPart3D",
+    "SAMesh"
+   ]
+  },
+  {
+   "name": "Prompt-to-game-asset local studios",
+   "family": "Generation: image, 3D & animation",
+   "why": "AssetFurnace, AstraForge, Dotsmith and SpriteKiln bundle image, 3D, rigging and sprite models into one local workflow; users pick these rather than individual models.",
+   "examples": [
+    "AssetFurnace",
+    "AstraForge",
+    "Dotsmith",
+    "SpriteKiln"
+   ]
+  },
+  {
+   "name": "Multi-view and turnaround image generators for 3D pipelines",
+   "family": "Generation: image, 3D & animation",
+   "why": "Multi-view sheets (klein 2x2 sprite LoRA, spritehatch, Qwen multiple-angles LoRA) are the input stage for splat and image-to-3D models.",
+   "examples": [
+    "FLUX.2 klein 2x2 sprite sheet LoRA",
+    "spritehatch",
+    "Qwen-Image-Edit multiple-angles LoRA"
+   ]
+  },
+  {
+   "name": "Mesh-to-code and structured 3D programs",
+   "family": "Generation: image, 3D & animation",
+   "why": "MeshCoder and Blender-coder LLMs return editable parametric code instead of triangles; it overlaps Text-to-CAD and the bpy coder gap.",
+   "examples": [
+    "MeshCoder",
+    "BlenderLLM",
+    "Qwen3.5-4B-3D-Coder"
+   ]
+  },
+  {
+   "name": "Skeleton retargeting and bone naming (Mixamo/Unity mapping)",
+   "family": "Generation: image, 3D & animation",
+   "why": "Repeated rigging pain: mapping generated bones to Mixamo or Unity humanoid names and fixing FBX export tails.",
+   "examples": [
+    "UniRig mixamo.yaml mapping",
+    "AssetFurnace Unity humanoid naming"
+   ]
+  },
+  {
+   "name": "Tiny code-writing models for 3D scenes and assets",
+   "family": "Generation: image, 3D & animation",
+   "why": "Small LLM fine-tunes that emit Three.js, GLB export code or Blender tool calls (Qwen3.5-4B-3D-Coder, GLB-3D-Coder, Maris3D, BlenderLLM) behave differently from mesh generators and need their own comparison.",
+   "examples": [
+    "Qwen3.5-4B-3D-Coder",
+    "Qwen3-1.7B-GLB-3D-Coder",
+    "Maris3D SLM Blender 0.5B",
+    "BlenderLLM"
+   ]
+  },
+  {
+   "name": "Gaussian-splat training, editing and viewing tools",
+   "family": "Generation: image, 3D & animation",
+   "why": "Photo-set splat trainers, rasterisers and editors (Brush, gsplat, SuperSplat, Nerfstudio) form a toolchain that is separate from single-image generators.",
+   "examples": [
+    "Brush",
+    "gsplat",
+    "SuperSplat",
+    "Nerfstudio"
+   ]
+  },
+  {
+   "name": "Sprite and icon retrieval embedders",
+   "family": "Retrieval & embeddings",
+   "why": "Niche CLIP fine-tunes such as TinyCLIP-39M-PixelArt make large generated asset libraries searchable on CPU.",
+   "examples": [
+    "TinyCLIP-39M-PixelArt"
+   ]
+  },
+  {
+   "name": "Scene-level image-to-3D (multi-object)",
+   "family": "Generation: image, 3D & animation",
+   "why": "MIDI-3D and SAM 3D Objects build whole scenes or segmented objects from one image; many need 24-30 GB so only trimmed or quantised variants qualify for the 16 GB limit.",
+   "examples": [
+    "MIDI-3D",
+    "SAM 3D Objects"
+   ]
+  }
+ ]
+}

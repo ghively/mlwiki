@@ -1,0 +1,285 @@
+{
+ "chunk": "new-small-model-teams-b",
+ "researched": "2026-12-05",
+ "categories": [
+  {
+   "name": "Ensembles, voting and mixture-of-agents with small models",
+   "family": "Agents & safety",
+   "does": "Combine the outputs of several weak models, or many samples from one model, to get a better answer than a single pass: rank candidates with a small judge, vote, debate, aggregate in layers, or merge weights.",
+   "uses": [
+    "Pick the best of N sampled answers with a small reward model",
+    "Majority voting for math and multiple choice",
+    "Layered aggregation of several local models",
+    "Combining specialist fine-tunes by search or merging"
+   ],
+   "maturity": "growing",
+   "state_of_play": "The best-supported local recipes are cheap ones: sample several times from one small model and vote (self-consistency), or rank samples with a small judge such as PairRM or a 0.6B to 1B Skywork reward model. Hugging Face's search-and-learn packages best-of-N and tree search with a process reward model. Mixture-of-Agents and debate have open reference code, but the official repos call hosted APIs; only a few small community projects run them on local models. A later paper (Self-MoA) reports that mixing different models often lowers average quality compared with aggregating samples from the single best one, which weakens the case for teams of unlike weak models. Weight merging (mergekit, already in the catalog) is the zero-runtime-cost alternative; Model Swarms adds search over merges.",
+   "gap": "Almost none of the open code was tested with generators under 4B and a reward model of similar size on laptop-class hardware. The Hugging Face cookbook pairs a 1B generator with an 8B reward model on an A100. I found a paper claiming a 1B model can beat a much larger one with test-time scaling (arXiv 2502.06703) and a Hugging Face blog claim for a 3B vs 70B on math, but those are from the method authors, on math with verifiers, and I found no independent replication that a team of small models beats one larger model on general tasks. I found no practitioner threads on this either.",
+   "watch": [
+    "https://github.com/huggingface/search-and-learn",
+    "https://github.com/togethercomputer/MoA",
+    "https://github.com/yuchenlin/LLM-Blender",
+    "https://github.com/SkyworkAI/Skywork-Reward-V2"
+   ],
+   "entries": [
+    {
+     "name": "PairRM",
+     "org": "Yuchen Lin, Dongfu Jiang and collaborators (LLM-Blender project)",
+     "kind": "neural-model",
+     "params": "0.4B",
+     "footprint_gb": 1.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "A small pairwise ranker built on DeBERTa-v3-Large. It reads an instruction and two candidate answers and says which is better, so it can pick the best of several answers from other models.",
+     "good_at": "Cheap best-of-N reranking of candidate answers; usable as a light evaluator or as a preference signal for RLHF tooling; runs on a laptop.",
+     "weak_at": "Total context is only 2048 tokens (about 1224 for the prompt and 412 per candidate), so long answers get cut. Model card has no dedicated limitations section.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": "https://github.com/yuchenlin/LLM-Blender",
+      "hf": "https://huggingface.co/llm-blender/PairRM",
+      "paper": "https://arxiv.org/abs/2306.02561",
+      "home": null
+     },
+     "community_links": []
+    },
+    {
+     "name": "LLM-Blender (PairRanker and GenFuser)",
+     "org": "Dongfu Jiang, Xiang Ren, Bill Yuchen Lin",
+     "kind": "library",
+     "params": "0.4B ranker plus 3B fuser",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-06",
+     "status": "maintained",
+     "does": "An ensembling framework in two steps: PairRanker ranks candidate answers from several models by pairwise comparison, then GenFuser (a Flan-T5-XL model, about 3B) merges the top answers into one. Installs with pip install llm-blender.",
+     "good_at": "Combining outputs of several different open models without retraining them; rank-only mode is light.",
+     "weak_at": "Needs every member model to be run separately first, so total cost is the sum of all members. The GenFuser model page on Hugging Face has no model card, so its licence and size are not confirmed there; the footprint is an estimate from the 3B size reported in the repo.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": "https://github.com/yuchenlin/LLM-Blender",
+      "hf": "https://huggingface.co/llm-blender/gen_fuser_3b",
+      "paper": "https://arxiv.org/abs/2306.02561",
+      "home": null
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mixture-of-Agents (MoA) reference code",
+     "org": "Together AI",
+     "kind": "library",
+     "params": null,
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Layered scheme: several models each answer, later layers read those answers and rewrite them, and a final aggregator model writes the output. The official scripts call the Together API with an API key, so they are not local as shipped.",
+     "good_at": "A clear reference for the method; the layers and members can be pointed at any open model if you rewrite the model-calling part.",
+     "weak_at": "Default scripts need a hosted API key and the evaluation needs an OpenAI key; no local-serving path is documented on the repo page I opened. Release month is taken from the paper citation year and arXiv number (2024-06), not from a repo date.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": "https://github.com/togethercomputer/MoA",
+      "hf": null,
+      "paper": "https://arxiv.org/abs/2406.04692",
+      "home": null
+     },
+     "community_links": []
+    },
+    {
+     "name": "MoA-MLC-Chat",
+     "org": "severian42 (community)",
+     "kind": "tool-app",
+     "params": "0.5B to 8B (example config)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "unknown",
+     "does": "Gradio chat app that runs a Mixture-of-Agents setup on local models through MLC. The example config uses small reference models (Qwen2 0.5B and 1.5B, Phi-3 mini) and an 8B aggregator; rounds and models are set in a .env file.",
+     "good_at": "A ready local MoA demo that mixes small reference models with one aggregator.",
+     "weak_at": "Tiny project (5 commits, 6 stars when read). Licence is only stated as 'the terms of the original MoA repository'. Supported hardware and latest commit date are not given on the page. Footprint is an estimate for the example config.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": "https://github.com/severian42/MoA-MLC-Chat",
+      "hf": null,
+      "paper": "https://arxiv.org/abs/2406.04692",
+      "home": null
+     },
+     "community_links": []
+    },
+    {
+     "name": "Skywork-Reward-V2 (0.6B and 1B models)",
+     "org": "Skywork AI",
+     "kind": "neural-model",
+     "params": "0.6B and 1B (also 1.7B to 8B in the series)",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Llama 3.2 community licence for the 1B model; Apache-2.0 for the Qwen3-0.6B model",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Small reward models that score a conversation with a single number, trained on 26 million preference pairs. Used to choose the best of N sampled answers or to filter data.",
+     "good_at": "Best-of-N selection with a model small enough for a laptop; the 0.6B and 1B sizes suit pairing with a 1B to 4B generator.",
+     "weak_at": "The 1B card says it is weaker than the larger models in the series. Trained for up to 16,384 tokens; the card says not to use system prompts with the chat template. Judges overall preference, not step-by-step math correctness.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": "https://github.com/SkyworkAI/Skywork-Reward-V2",
+      "hf": "https://huggingface.co/Skywork/Skywork-Reward-V2-Llama-3.2-1B",
+      "paper": "https://arxiv.org/abs/2507.01352",
+      "home": null
+     },
+     "community_links": []
+    },
+    {
+     "name": "search-and-learn",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": null,
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Recipes to spend more compute at answer time with open models: best-of-N, beam search and diverse verifier tree search, scored by a process reward model. Built on vLLM, configured by YAML recipes.",
+     "good_at": "The most complete open code for test-time scaling with a small generator (the cookbook example uses Llama-3.2-1B-Instruct); aimed at verifiable math and code.",
+     "weak_at": "The cookbook example pairs the 1B generator with an 8B process reward model and is meant for an A100 on Colab, so it is not a light laptop setup. The 1B generator is a gated model needing a login. Math-focused; hardware needs not stated on the repo page.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": "https://github.com/huggingface/search-and-learn",
+      "hf": null,
+      "paper": null,
+      "home": "https://huggingface.co/learn/cookbook/search_and_learn"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Self-consistency (majority voting over sampled answers)",
+     "org": "Wang et al.",
+     "kind": "classical-method",
+     "params": null,
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "unknown (method, no code in the paper page opened)",
+     "released": "2022-03",
+     "status": "active",
+     "does": "Sample several reasoning paths at non-zero temperature from the same model and take the most common final answer. Needs nothing but your own inference server and a few lines of code.",
+     "good_at": "The simplest way for a small model to trade time for accuracy on questions with a short checkable answer.",
+     "weak_at": "Needs answers that can be compared exactly (numbers, choices); costs N times the tokens; does not help open-ended writing without a variant.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": null,
+      "hf": null,
+      "paper": "https://arxiv.org/abs/2203.11171",
+      "home": null
+     },
+     "community_links": []
+    },
+    {
+     "name": "AgentForest (More Agents Is All You Need)",
+     "org": "Junyou Li et al.",
+     "kind": "library",
+     "params": null,
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "unknown",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "Code for sampling many agent answers and voting, tested on math, grade-school math, MMLU, chess and HumanEval. Models are reached over remote endpoints via environment variables (a hosted GPT endpoint or an address for your own deployed open model).",
+     "good_at": "A reference for the many-samples-then-vote idea with a run.sh experiment script.",
+     "weak_at": "Two commits, no licence shown on the page, no local-run guide; basically a paper-reproduction repo.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": "https://github.com/MoreAgentsIsAllYouNeed/AgentForest",
+      "hf": null,
+      "paper": "https://arxiv.org/abs/2402.05120",
+      "home": null
+     },
+     "community_links": []
+    },
+    {
+     "name": "llm_multiagent_debate and LLM-Agora",
+     "org": "Du et al. and gauss5930 (community)",
+     "kind": "library",
+     "params": null,
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "unknown",
+     "released": "2023-05",
+     "status": "stale",
+     "does": "Multi-agent debate: several model instances each answer, read the others' answers and revise over rounds. The official repo is a preliminary paper implementation on math, grade-school math, biography and MMLU. LLM-Agora adapts it to open models (7B to 13B GPTQ in its list).",
+     "good_at": "Studying how debate works; LLM-Agora gives an open-model starting point.",
+     "weak_at": "Neither page states a licence. The official repo does not describe local models. LLM-Agora uses gpt-3.5-turbo as the summariser (not open), was deployed on hosted Hugging Face endpoints, and lists no models under 7B.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": "https://github.com/composable-models/llm_multiagent_debate",
+      "hf": null,
+      "paper": "https://arxiv.org/abs/2305.14325",
+      "home": "https://github.com/gauss5930/LLM-Agora"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Model Swarms",
+     "org": "Shangbin Feng and collaborators",
+     "kind": "library",
+     "params": "7B experts (Gemma-7B LoRA adapters)",
+     "footprint_gb": 18,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "Treats several fine-tuned versions of a model as particles in a swarm and moves their weights toward better ones using a small dataset, producing an adapted expert. It is model merging by search, not by running a team at answer time.",
+     "good_at": "Tuning-free adaptation from as few as 200 examples, according to the paper summary I read.",
+     "weak_at": "Starter experts are 7B and the default setup uses five GPUs (a reduced config is given); no test with sub-4B models documented. Repo points to a newer implementation called MoCo. Footprint is a rough estimate.",
+     "people_say": "No practitioner reports found.",
+     "links": {
+      "repo": "https://github.com/BunsenFeng/model_swarm",
+      "hf": null,
+      "paper": "https://arxiv.org/abs/2410.11163",
+      "home": null
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ]
+}

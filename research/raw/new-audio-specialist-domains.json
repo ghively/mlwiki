@@ -1,0 +1,1751 @@
+{
+ "chunk": "new-audio-specialist-domains",
+ "family": "Speech & audio",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Underwater and marine passive acoustic monitoring",
+   "does": "Detects and classifies whale, dolphin, fish and reef sounds in hydrophone recordings, either with purpose-built detectors or with general bioacoustic embeddings and a small classifier on top.",
+   "uses": [
+    "Real-time killer whale alerts from a hydrophone network",
+    "Counting baleen whale calls in multi-year ocean recordings",
+    "Judging coral reef health from reef soundscapes",
+    "Building a new call classifier from a handful of labelled examples"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Google's open route went from single-purpose detectors (a humpback model in 2018, an orca model, then a 12-class multispecies whale model on Kaggle Models) to bird-trained embedding models: Google's own follow-up work found Perch 2.0 embeddings plus a simple linear classifier a better start for new marine tasks than the earlier whale model, despite almost no underwater training audio. SurfPerch (2024) did the same job for tropical reefs and is now mostly a historical step. Survey work and regulatory monitoring still lean on classical suites (PAMGuard, Raven) with deep-learning detectors bolted on, while orca-specific systems (OrcaHello, ORCA-SPOT, ANIMAL-SPOT) are small ResNet-style CNNs run by conservation groups. Open problems are narrow species coverage (the whale model saw 8 of roughly 94 cetacean species), killer whale ecotypes that stay tangled in embeddings, shifts between hydrophone types and sites, and a thin supply of open models for fish, invertebrates and ship noise.",
+   "entries": [
+    {
+     "name": "Perch 2.0",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "about 100M (inferred from a 409 MB fp32 file; not stated by Google)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Classifies about 14,800 classes (mostly birds, plus frogs, insects and some mammals) from 5-second, 32 kHz clips and emits 1,536-number embeddings built to be linearly separable. Google's NeurIPS 2025 workshop paper shows those embeddings transfer to underwater tasks such as baleen whale species and killer whale populations.",
+     "good_at": "Few-label transfer: a linear classifier or an agile-modelling loop on its embeddings gets a new marine classifier going quickly, even though it saw almost no underwater audio. Community TFLite and ONNX conversions run on a Raspberry Pi 5.",
+     "weak_at": "Species logits are uncalibrated and unreliable for rare species, so thresholds need tuning on your own data. It has no dedicated whale output classes, and some killer whale ecotypes stay intermixed in the embeddings. The first released SavedModel only ran on GPU.",
+     "people_say": "A user trying it on a CPU-only work laptop hit an error; the maintainer replied that the SavedModel change made it GPU-only and later posted a CPU-compatible version on Kaggle Models. Community quantised builds (fp16 about 205 MB, int8 about 105 MB) are aimed at Raspberry Pi 4 and 5.",
+     "links": {
+      "hf": "https://huggingface.co/cgeorgiaw/Perch",
+      "repo": "https://github.com/google-research/perch-hoplite",
+      "paper": "https://arxiv.org/abs/2512.03219",
+      "home": "https://research.google/blog/how-ai-trained-on-birds-is-surfacing-underwater-mysteries/"
+     },
+     "community_links": [
+      "https://github.com/google-research/perch-hoplite/issues/35",
+      "https://huggingface.co/ernensbjorn/perch-v2-int8-tflite"
+     ]
+    },
+    {
+     "name": "Multispecies whale model",
+     "org": "Google Research",
+     "kind": "neural-model",
+     "params": "n/a (not stated)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Not stated on the pages I could open (Kaggle Models listing); the training code repo is Apache-2.0",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Multi-label whale call classifier over 5-second spectrogram windows with 12 classes across 8 species (humpback, killer, blue, fin, minke, Bryde's, North Atlantic right, North Pacific right), including the Bryde's Biotwang and separate orca whistle and echolocation classes. Grew out of Google's 2018 humpback detector built with NOAA.",
+     "good_at": "Ready-made species-level labels for the main baleen whales and orcas, plus pretrained embeddings that the Perch tooling can reuse for new sounds.",
+     "weak_at": "Covers 8 of roughly 94 cetacean species. Orca echolocation and whistles trade false positives against false negatives more sharply, and some blue and fin whale labels were pseudo-labels. Google's own later comparison favours Perch 2.0 embeddings for new tasks.",
+     "people_say": "No practitioner threads found; the maintainers' own blog lists the limits above. The companion training-code repo (examplegen) is flagged as not an officially supported Google product and was last pushed in 2022.",
+     "links": {
+      "repo": "https://github.com/matt-har-vey/multispecies-whale-detection",
+      "home": "https://research.google/blog/whistles-songs-boings-and-biotwangs-recognizing-whale-vocalizations-with-ai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SurfPerch",
+     "org": "Google Research / UCL",
+     "kind": "neural-model",
+     "params": "n/a (about 128 MB download)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-4.0 (Zenodo record)",
+     "released": "2024-04",
+     "status": "superseded",
+     "does": "Embedding model trained on birds, tropical reef recordings (the ReefSet library) and general audio, for classifying reef sounds and judging reef health with few labels.",
+     "good_at": "Reef soundscapes and fish or snapping-shrimp style events when you only have a small labelled set; the Zenodo record ships a tutorial notebook.",
+     "weak_at": "Reef library is small next to bird libraries, and Google's later paper recommends Perch 2.0 embeddings over it for new marine classifiers.",
+     "people_say": "UCL and Google presented it as quickly trainable on a handful of examples. No independent forum threads found.",
+     "links": {
+      "repo": "https://github.com/google-research/perch",
+      "paper": "https://arxiv.org/abs/2404.16436",
+      "home": "https://zenodo.org/records/11060189"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Perch-Hoplite",
+     "org": "Google Research",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "active",
+     "does": "Stores large volumes of audio embeddings in a vector database and runs an agile-modelling loop on top: search by example, label results, train a linear classifier, repeat. Includes a model zoo wrapper so Perch, SurfPerch, the whale model and BirdNET can all feed it.",
+     "good_at": "Turning a big unlabelled hydrophone archive into a working classifier for a new sound in a short session after the one-off embedding pass.",
+     "weak_at": "Embedding a large archive takes a while up front; maintainers call the older Perch repo partly out of date and point to Hoplite for practical use.",
+     "people_say": "Issue threads are mostly about install and database edge cases (stereo query audio, duplicate windows) and the CPU-only Perch 2.0 request, which was fixed by updating the dependency to TF 2.20.",
+     "links": {
+      "repo": "https://github.com/google-research/perch-hoplite"
+     },
+     "community_links": [
+      "https://github.com/google-research/perch-hoplite/issues/35"
+     ]
+    },
+    {
+     "name": "AVES / AVEX animal vocalization encoders",
+     "org": "Earth Species Project",
+     "kind": "neural-model",
+     "params": "about 95M (HuBERT-base class)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (code); check the checkpoint terms before commercial use",
+     "released": "2022-10",
+     "status": "active",
+     "does": "Self-supervised audio encoders trained on animal sounds that give embeddings for downstream probes; the AVEX library now wraps newer checkpoints (ESP-AVES2) and probe heads. Google's marine transfer paper used AVES-bio as one of its comparison embeddings.",
+     "good_at": "General animal-sound embeddings with a simple linear probe, covering species beyond birds.",
+     "weak_at": "Not a ready classifier: you supply labels and a probe. Marine coverage depends on which checkpoint you load.",
+     "people_say": "Used mainly as a research baseline; no practitioner threads read.",
+     "links": {
+      "repo": "https://github.com/earthspecies/avex",
+      "home": "https://github.com/earthspecies/aves"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "BioLingual",
+     "org": "Earth Species Project (David Robinson et al.)",
+     "kind": "neural-model",
+     "params": "n/a (CLAP architecture)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Not stated on the Hugging Face card",
+     "released": "2023-07",
+     "status": "stale",
+     "does": "A CLAP-style audio-text model trained on the AnimalSpeak dataset, so you can score recordings against text descriptions of animal sounds without training a classifier.",
+     "good_at": "Zero-shot tagging and audio-to-text retrieval across many animal groups.",
+     "weak_at": "Hub repo not updated since 2023; zero-shot labels on hydrophone data are untested against purpose-built detectors, so check on your own recordings.",
+     "people_say": "Roughly 100K downloads on Hugging Face suggest it is used as an embedding backbone; no forum threads read.",
+     "links": {
+      "hf": "https://huggingface.co/davidrrobinson/BioLingual"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NatureLM-audio",
+     "org": "Earth Species Project",
+     "kind": "neural-model",
+     "params": "about 665M trained weights on top of Llama-3.1-8B-Instruct and a BEATs encoder",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial); needs the separately licensed Llama 3.1 base",
+     "released": "2025-03",
+     "status": "active",
+     "does": "An audio-language model for bioacoustics that can name species, detect calls, caption sounds and guess life stage from a prompt plus a recording.",
+     "good_at": "Asking free-form questions about an animal recording and getting a species-level answer for many taxa.",
+     "weak_at": "Heavy: it needs the 8B Llama base and no official quantised build was seen, so I could not confirm a 16 GB fit. Non-commercial licence.",
+     "people_say": "About 109K Hub downloads and two community demo Spaces; repo issues are CLI details such as a missing merging-alpha option.",
+     "links": {
+      "hf": "https://huggingface.co/EarthSpeciesProject/NatureLM-audio",
+      "repo": "https://github.com/earthspecies/NatureLM-audio",
+      "paper": "https://arxiv.org/abs/2411.07186"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OrcaHello",
+     "org": "Orcasound (community, Microsoft hackathon contributors)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "active",
+     "does": "Real-time killer whale call detector for Orcasound's Puget Sound hydrophone network: classifies overlapping 2-second segments from live streams, emails moderators on detections and has a public moderator portal.",
+     "good_at": "A working end-to-end community system, from Raspberry Pi hydrophone nodes to expert-moderated alerts.",
+     "weak_at": "Tuned to Southern Resident orcas in one location; the hosted pipeline is built around Azure and AWS services.",
+     "people_say": "No outside threads read. The README credits annual hackathons and volunteers, and the repo is still being pushed to.",
+     "links": {
+      "repo": "https://github.com/orcasound/orcahello",
+      "home": "https://ai4orcas.net/portfolio/orcahello/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ORCA-SPOT",
+     "org": "Christian Bergler (FAU Erlangen)",
+     "kind": "neural-model",
+     "params": "about 11M (ResNet18-based)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "Killer whale sound detection toolkit using a ResNet18-style CNN on spectrograms.",
+     "good_at": "A compact, trainable orca detector with a published method.",
+     "weak_at": "Last pushed in 2022; ANIMAL-SPOT is its more general successor.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/ChristianBergler/ORCA-SPOT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ANIMAL-SPOT",
+     "org": "Christian Bergler (FAU Erlangen)",
+     "kind": "neural-model",
+     "params": "about 11M (ResNet18-based)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Animal-independent framework for target/noise detection, species identification and call-type classification, with a detailed user guide.",
+     "good_at": "Training your own detector for any species from labelled clips without writing the pipeline yourself.",
+     "weak_at": "You must bring labelled data; installation notes are still marked to-do for some operating systems.",
+     "people_say": "Users mostly report setup and training problems: pickling errors on macOS, config audio parameters not applied during training, and dataset splitting that leaves the training set empty. One user also reports that tensorboard summaries do not work.",
+     "links": {
+      "repo": "https://github.com/ChristianBergler/ANIMAL-SPOT"
+     },
+     "community_links": [
+      "https://github.com/ChristianBergler/ANIMAL-SPOT/issues/2",
+      "https://github.com/ChristianBergler/ANIMAL-SPOT/issues/12",
+      "https://github.com/ChristianBergler/ANIMAL-SPOT/issues/3",
+      "https://github.com/ChristianBergler/ANIMAL-SPOT/issues/10",
+      "https://github.com/ChristianBergler/ANIMAL-SPOT/issues/5"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PAMGuard",
+     "org": "PAMGuard project (University of St Andrews and partners)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022",
+     "status": "active",
+     "does": "Open-source Java program for detecting, classifying and localising marine mammal and other bioacoustic signals in real time or in large datasets, with detector modules and visual checking tools.",
+     "good_at": "Real-time operation on a standard laptop for surveys and mitigation, plus review displays for human analysts.",
+     "weak_at": "Setup and module configuration are fiddly; issues show detector warnings and data-acquisition errors.",
+     "people_say": "The most-discussed issues are a data reset after a DAQ error, a Debian installer scaling problem and detector error messages.",
+     "links": {
+      "repo": "https://github.com/PAMGuard/PAMGuard",
+      "home": "http://www.pamguard.org"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Koogu",
+     "org": "Shyam Madhusudhana",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Python package for preparing audio, training TensorFlow models, evaluating them and running them over large datasets in animal bioacoustics.",
+     "good_at": "A full train-and-apply workflow for low-frequency calls such as those of baleen whales.",
+     "weak_at": "TensorFlow-based and GPL-licensed, which limits some uses.",
+     "people_say": "One user reported that pip install said the requirements were satisfied, yet the imports still failed after installing.",
+     "links": {
+      "repo": "https://github.com/shyamblast/Koogu"
+     },
+     "community_links": [
+      "https://github.com/shyamblast/Koogu/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "OpenSoundscape",
+     "org": "Kitzes Lab (University of Pittsburgh)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2018",
+     "status": "active",
+     "does": "Python utilities for loading audio, building spectrograms, training and running CNNs, reading Raven annotations, and RIBBIT, a signal-processing detector for periodic calls.",
+     "good_at": "Gluing bioacoustic pipelines together, including a classical non-neural detector for pulsed calls.",
+     "weak_at": "A toolbox, not a pretrained marine model.",
+     "people_say": "Users apply OpenSoundscape to sound localisation, and one builder credits its localisation algorithm. The project's own tracker says Windows installation is difficult, and the 0.7.0 release simplified CNN training and prediction.",
+     "links": {
+      "repo": "https://github.com/kitzeslab/opensoundscape",
+      "home": "https://opensoundscape.org"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40499060",
+      "https://news.ycombinator.com/item?id=41119521",
+      "https://github.com/kitzeslab/opensoundscape/issues/210",
+      "https://github.com/kitzeslab/opensoundscape/pull/499"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Raven Pro and Raven Lite",
+     "org": "Cornell Lab of Ornithology",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Proprietary. Raven Lite is free; Raven Pro is paid (vendor page gives a range of $50 to $800; licence terms not shown)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Desktop sound analysis software with a band-limited energy detector and a Learning Detector that runs ML models (examples include BirdNET, blue whale and North Atlantic right whale models), with spreadsheet-style selection tables.",
+     "good_at": "Manual annotation and checking detector output against human labels; its table format is widely used in the field.",
+     "weak_at": "Closed source and mostly a viewer and annotation tool, not a model.",
+     "people_say": "Referenced by OpenSoundscape and other tools as an annotation format; no threads read.",
+     "links": {
+      "home": "https://www.ravensoundsoftware.com/software/raven-pro/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "google-research/perch and perch-hoplite on GitHub",
+    "Google Research blog (bioacoustics and whale posts)",
+    "Kaggle Models google/ namespace for Perch, SurfPerch and multispecies whale",
+    "Earth Species Project (AVES, NatureLM-audio)",
+    "Orcasound and ai4orcas.net",
+    "NeurIPS AI for Non-Human Animal Communication workshop",
+    "PAMGuard releases"
+   ],
+   "gap": "DolphinGemma (Google, about 400M parameters, designed for a Pixel phone) was announced in April 2025 with an open release promised for that summer; I could not confirm weights on Hugging Face or Kaggle, so it is left out. There is no open fish, invertebrate or ship-noise classifier with the polish of the whale model, and the multispecies whale model's licence was not confirmed from a primary page."
+  },
+  {
+   "name": "Laboratory ultrasonic vocalisation analysis",
+   "does": "Finds and classifies rodent ultrasonic calls (above 20 kHz) in lab recordings, turning spectrograms into call counts, call types and repertoires.",
+   "uses": [
+    "Measuring pup isolation calls or adult courtship calls in mouse models",
+    "Rat 22 kHz and 50 kHz call studies in addiction and affect research",
+    "Clustering call syllables into repertoires",
+    "Syncing calls with tracked behaviour"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Lab practice is still dominated by MATLAB tools: DeepSqueak (a YOLO-style detector plus variational-autoencoder clustering, with pretrained mouse and rat networks), VocalMat, MUPET and USVSEG. Python options are catching up, including a USVSEG port, the general-purpose Deep Audio Segmenter, SqueakOut and autoencoder-based latent analysis. The recurring pains are MATLAB version and toolbox compatibility, retraining when your noise differs from the pretrained set, and call-type schemes that differ between labs. Most projects are academic and lightly maintained.",
+   "entries": [
+    {
+     "name": "DeepSqueak",
+     "org": "Kevin Coffey, Ruby Marx and collaborators",
+     "kind": "neural-model",
+     "params": "n/a (several small detection networks)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause (needs MATLAB, which is paid)",
+     "released": "2018",
+     "status": "maintained",
+     "does": "MATLAB GUI that detects calls with a YOLOv2-based network, lets you review and add boxes, retrain on your own recordings, and cluster calls with variational autoencoders. Ships general, mouse, short-rat and long 22 kHz rat networks.",
+     "good_at": "The most widely adopted open USV tool, with a GUI for non-programmers and a way to train a detector for a new species by hand-boxing calls.",
+     "weak_at": "Tied to specific MATLAB versions and toolboxes; multi-call overlaps and noisy files can be missed; pretrained networks failed on dolphin whistles in one user's test.",
+     "people_say": "Issue threads are dominated by 'Error in Network, Skipping Audio Chunk' across MATLAB 2017b to 2020a, and by users asking how to train on other species. The maintainer once told a user it did not work in MATLAB 2019b and to stick to 2019a or 2018b.",
+     "links": {
+      "repo": "https://github.com/DrCoffey/DeepSqueak",
+      "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6461910",
+      "home": "https://www.mathworks.com/matlabcentral/fileexchange/71421-deepsqueak"
+     },
+     "community_links": [
+      "https://github.com/DrCoffey/DeepSqueak/issues/77",
+      "https://github.com/DrCoffey/DeepSqueak/issues/82"
+     ]
+    },
+    {
+     "name": "VocalMat",
+     "org": "Antonio Fonseca et al. (Yale)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (needs MATLAB and Git LFS)",
+     "released": "2021",
+     "status": "stale",
+     "does": "MATLAB pipeline that segments mouse USVs from spectrogram images with image processing and classifies each into call types with a CNN; the eLife paper counts 11 types and the README lists 12.",
+     "good_at": "Mouse call types, with a training script included to retrain on your own labelled images.",
+     "weak_at": "Constant narrowband noise can be read as one very long call and swallow real calls; last pushed in mid-2023.",
+     "people_say": "One user compared it with a corrected DeepSqueak run and found a gap where calls were missed; the author traced it to background noise computed across the whole frequency range rather than per band and said they had not found a clean fix.",
+     "links": {
+      "repo": "https://github.com/ahof1704/VocalMat",
+      "paper": "https://elifesciences.org/articles/59161"
+     },
+     "community_links": [
+      "https://github.com/ahof1704/VocalMat/issues/20",
+      "https://github.com/ahof1704/VocalMat/issues/8"
+     ]
+    },
+    {
+     "name": "MUPET (Mouse Ultrasonic Profile ExTractor)",
+     "org": "Maarten Van Segbroeck et al. (USC)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (needs MATLAB)",
+     "released": "2017",
+     "status": "stale",
+     "does": "Signal-processing tool that extracts syllables, builds unsupervised syllable repertoires, compares repertoires between studies and exports CSV.",
+     "good_at": "Repertoire-level comparisons across groups without any labelled training data.",
+     "weak_at": "No new code since 2020 and MATLAB only.",
+     "people_say": "Cited as a baseline in later USV papers; no threads read.",
+     "links": {
+      "repo": "https://github.com/mvansegbroeck/mupet"
+     },
+     "community_links": []
+    },
+    {
+     "name": "USVSEG and USVSEG for Python",
+     "org": "Ryosuke Tachibana (original), Jumpei Matsumoto (Python port)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "maintained",
+     "does": "GUI-based spectrogram-processing script for robust segmentation of rodent USVs; the MATLAB original is joined by a pip-installable Python version with the same GUI.",
+     "good_at": "Segmentation that does not need training data or a GPU, now available without MATLAB.",
+     "weak_at": "Segments calls but does not classify call types.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/MatsumotoJ/usvseg_python",
+      "home": "https://github.com/rtachi-lab/usvseg"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DAS (Deep Audio Segmenter)",
+     "org": "Jan Clemens lab (Steinfath et al.)",
+     "kind": "neural-model",
+     "params": "n/a (small temporal convolutional networks)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "Annotates animal vocalizations in raw audio with a deep network, usable through a GUI, the terminal or Python; the docs cover training your own model from manual annotations.",
+     "good_at": "A modern Python route to train a segmenter for any call type, including ultrasonic ones.",
+     "weak_at": "General-purpose, so there are no ready-made mouse USV call-type labels; the maintainers moved to a PyTorch backend and left TensorFlow on a final release.",
+     "people_say": "Installation is the main complaint, with tensorflow version conflicts and a Fedora GUI failure reported. Institutions that block the anaconda channel led to a release built without anaconda, and users ask how to fit different configurations from Python.",
+     "links": {
+      "repo": "https://github.com/janclemenslab/das",
+      "home": "https://janclemenslab.org/das/"
+     },
+     "community_links": [
+      "https://github.com/janclemenslab/das/issues/72",
+      "https://github.com/janclemenslab/das/issues/78",
+      "https://github.com/janclemenslab/das/issues/63",
+      "https://github.com/janclemenslab/das/issues/42",
+      "https://github.com/janclemenslab/das/issues/77"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SqueakOut",
+     "org": "Gustavo Menezes and collaborators",
+     "kind": "neural-model",
+     "params": "n/a (autoencoder-based segmenter)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Autoencoder-style network that segments mouse USVs in spectrogram images, with a pretrained checkpoint, a CLI and an open segmentation dataset on OSF.",
+     "good_at": "A small Python inference-first option for pixel-level call masks.",
+     "weak_at": "Takes spectrogram images as input and is segmentation only; very young and small community.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/gumadeiras/squeakout",
+      "paper": "https://doi.org/10.1101/2024.04.19.590368"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-04"
+    },
+    {
+     "name": "Autoencoded Vocal Analysis (AVA)",
+     "org": "Jack Goffinet and Pearson Lab (Duke)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "stale",
+     "does": "Trains variational autoencoders on syllable spectrograms to give low-dimensional latent features of mouse and songbird vocalizations for clustering and comparison.",
+     "good_at": "Label-free comparison of vocal repertoires.",
+     "weak_at": "No call detection of its own and no new commits since 2024.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/pearsonlab/autoencoded-vocal-analysis"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LMT-USV-Toolbox",
+     "org": "Fabrice de Chaumont (Institut Pasteur)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023",
+     "status": "active",
+     "does": "Detects and analyses USVs in recordings synchronised with Live Mouse Tracker behaviour data; files must be at 300 kHz and a web demo and standalone detector are linked from the README.",
+     "good_at": "Linking calls to who-did-what-with-whom tracking in group-housed mice.",
+     "weak_at": "Built around the Live Mouse Tracker ecosystem; recordings need resampling to 300 kHz.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/fdechaumont/LMT-USV-Toolbox",
+      "home": "https://usv.pasteur.cloud"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TrackUSF",
+     "org": "Shai Netser and colleagues (Haifa)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "No licence file listed",
+     "released": "2020",
+     "status": "stale",
+     "does": "Software for automated analysis of rodent USVs.",
+     "good_at": "Rodent call extraction in the authors' own paradigms.",
+     "weak_at": "No licence stated and no updates since 2020.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/shainetser/TrackUSF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "USV_AutoDetection (XBAT template matching)",
+     "org": "D. James Barker et al.",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2017",
+     "status": "stale",
+     "does": "Template-matching detector for 50 kHz rat calls built on the XBAT MATLAB toolbox.",
+     "good_at": "A transparent non-neural detector for one call class.",
+     "weak_at": "Single call type, MATLAB and XBAT dependent, and dormant since 2017.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/djamesbarker/USV_AutoDetection"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "DrCoffey/DeepSqueak wiki and Gitter community",
+    "mouseTube (shared USV datasets and metadata)",
+    "bioRxiv and eLife for new USV segmentation papers",
+    "janclemenslab/das releases"
+   ],
+   "gap": "No maintained, non-MATLAB tool that both detects and classifies mouse and rat calls and is validated across labs. Call-type taxonomies and training sets are not shared, so reported accuracies do not transfer."
+  },
+  {
+   "name": "Medical audio: cough, heart and lung sound classification",
+   "does": "Detects coughs and classifies heart sounds and lung sounds from microphones or digital stethoscopes, mostly as screening or research tools.",
+   "uses": [
+    "Cough counting for symptom tracking",
+    "Heart murmur or normal-versus-abnormal screening from phonocardiograms",
+    "Wheeze and crackle flagging in lung auscultation",
+    "Building embeddings for TB or COPD research"
+   ],
+   "maturity": "research-only",
+   "state_of_play": "Open work splits into foundation models (Google's gated HeAR, trained on health sounds, and OPERA, trained on respiratory audio), fine-tuned general audio transformers (AST on the ICBHI lung-sound set) and classical pipelines (the PhysioNet 2016 heart-sound segmentation plus feature classifiers). Public datasets are small and licences vary, so results rarely carry over to new devices or clinics. Many GitHub and Hub uploads are student projects with a few downloads. None of the open models I found is a cleared clinical device, and none should be treated as one.",
+   "entries": [
+    {
+     "name": "HeAR (Health Acoustic Representations)",
+     "org": "Google (Health AI Developer Foundations)",
+     "kind": "neural-model",
+     "params": "n/a (ViT-based; size not confirmed)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Gated; Health AI Developer Foundations terms of use (not an OSI licence)",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Embedding model trained on more than 300 million 2-second clips of coughs, breathing, throat clearing, laughs and speech, meant for classifiers on small labelled sets such as TB, COPD or cough detection.",
+     "good_at": "Starting point for health-sound classifiers when you have little labelled data; Google lists event detection (coughs, wheezes, snores) and respiratory severity as intended uses.",
+     "weak_at": "Access must be requested, the terms are not a standard open licence, and I could not read the card to confirm limits or size.",
+     "people_say": "No forum threads found; the PyTorch port shows only about a thousand downloads, so practitioner experience is thin.",
+     "links": {
+      "hf": "https://huggingface.co/google/hear-pytorch",
+      "home": "https://developers.google.com/health-ai-developer-foundations/hear"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OPERA (OPEn Respiratory Acoustic foundation models)",
+     "org": "University of Cambridge (Evelyn Zhang et al.)",
+     "kind": "neural-model",
+     "params": "three encoders (OPERA-CE, CT, GT); checkpoint files 60 to 413 MB",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Code MIT; weights CC-BY-NC-4.0 (non-commercial) per the Hugging Face repo",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Respiratory-sound foundation models pretrained on about 136K samples (440 hours) with a benchmark of 19 downstream respiratory health tasks.",
+     "good_at": "Open weights plus a benchmark suite for cough, breath and lung-sound research.",
+     "weak_at": "Non-commercial weights, research code (conda environment scripts) and no clinical validation; some source datasets have custom licences.",
+     "people_say": "One user could not get the conda environment from the repo's environment.yml to build on Windows and asked the maintainers to refresh the file, which they felt still contained the author's personal machine details.",
+     "links": {
+      "hf": "https://huggingface.co/evelyn0414/OPERA",
+      "repo": "https://github.com/evelyn0414/OPERA",
+      "paper": "https://arxiv.org/abs/2406.16148"
+     },
+     "community_links": [
+      "https://github.com/evelyn0414/OPERA/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Patch-Mix Contrastive Learning with AST (ICBHI lung sounds)",
+     "org": "KAIST and collaborators",
+     "kind": "neural-model",
+     "params": "about 87M (Audio Spectrogram Transformer)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Fine-tunes an AudioSet-pretrained Audio Spectrogram Transformer for respiratory-sound classification, using patch mixing and contrastive learning to cope with the small ICBHI dataset.",
+     "good_at": "A reproducible research baseline for crackle and wheeze classification; follow-up code (BTS) adds patient metadata via text.",
+     "weak_at": "Trained on one small public dataset, so behaviour on other stethoscopes is unknown.",
+     "people_say": "Users say the ICBHI training script does not reproduce the reported score, with one run landing near 60.2 against the paper's higher figure. Others ask how the spectrogram normalisation values were derived and how to swap in their own dataset.",
+     "links": {
+      "repo": "https://github.com/raymin0223/patch-mix_contrastive_learning",
+      "paper": "https://arxiv.org/abs/2305.14032"
+     },
+     "community_links": [
+      "https://github.com/raymin0223/patch-mix_contrastive_learning/issues/3",
+      "https://github.com/raymin0223/patch-mix_contrastive_learning/issues/8",
+      "https://github.com/raymin0223/patch-mix_contrastive_learning/issues/6"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PhysioNet 2016 heart sound segmentation and classifier (Springer HSMM)",
+     "org": "PhysioNet / Computing in Cardiology Challenge",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Sample code GPL; data Open Data Commons Attribution 1.0",
+     "released": "2016",
+     "status": "stale",
+     "does": "MATLAB (and Octave for the older variant) sample entry that segments heart sounds with Springer's hidden semi-Markov model, extracts 20 timing features and classifies with logistic regression, alongside 3,126 training recordings at 2 kHz.",
+     "good_at": "A transparent, tiny, non-neural baseline and the standard public heart-sound dataset.",
+     "weak_at": "Ten years old, MATLAB based, recordings from a handful of sources.",
+     "people_say": "Used as the reference baseline in many later papers and student repos; no threads read.",
+     "links": {
+      "home": "https://physionet.org/content/challenge-2016/1.0.0/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "General audio taggers as cough detectors (YAMNet, PANNs)",
+     "org": "Google (YAMNet); Qiuqiang Kong et al. (PANNs)",
+     "kind": "neural-model",
+     "params": "3.7M (YAMNet) to about 80M (PANNs CNN14)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "browser"
+     ],
+     "licence": "YAMNet in Apache-2.0 TensorFlow Models; PANNs code MIT",
+     "released": "2019",
+     "status": "maintained",
+     "does": "AudioSet-trained sound-event taggers whose label set includes cough, breathing and snore, usable as a cheap detector or as a feature extractor for a small classifier.",
+     "good_at": "Spotting that a cough happened on a phone or edge device with no training.",
+     "weak_at": "Says a cough occurred, not what kind or whether it signals disease.",
+     "people_say": "Users of the PANNs tagging code report that the AudioSet download step fails, either because youtube-dl is missing or because YouTube rate-limits requests. Others hit shape errors when loading the 16 kHz Cnn14 checkpoint and asked about NaN outputs under mixed precision.",
+     "links": {
+      "repo": "https://github.com/qiuqiangkong/audioset_tagging_cnn"
+     },
+     "community_links": [
+      "https://github.com/qiuqiangkong/audioset_tagging_cnn/issues/23",
+      "https://github.com/qiuqiangkong/audioset_tagging_cnn/issues/2",
+      "https://github.com/qiuqiangkong/audioset_tagging_cnn/issues/18",
+      "https://github.com/qiuqiangkong/audioset_tagging_cnn/issues/17"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Community fine-tunes of AST and wav2vec2 for heart sounds",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "about 87M (AST) to about 95M (wav2vec2 base)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Varies by upload; not checked",
+     "released": "2025",
+     "status": "active",
+     "does": "Hugging Face uploads (for example Vladimirlv and ParasaPicha model repos) that fine-tune AST, wav2vec2 or HuBERT for normal-versus-abnormal heart sounds.",
+     "good_at": "Quick starting points for experiments with the Hub audio-classification pipeline.",
+     "weak_at": "Cards are sparse, downloads are in the tens, and training data and splits are often unclear.",
+     "people_say": "No threads read; treat as student-grade experiments.",
+     "links": {
+      "hf": "https://huggingface.co/Vladimirlv/ast-finetuned-audioset-10-10-0.4593-heart-sounds"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Community cough and COVID classifiers on COUGHVID-style data",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Varies by repo",
+     "released": "2021",
+     "status": "stale",
+     "does": "GitHub projects that classify cough recordings (COVID versus healthy, or cough types) with CRNNs or EfficientNet on log-mel images, trained on the public COUGHVID set and similar data.",
+     "good_at": "Teaching examples of the spectrogram-plus-CNN recipe.",
+     "weak_at": "Labels come partly from crowd experts; one repo preparing the data warns the class labels need manual checking because the experts' opinions are sometimes wrong.",
+     "people_say": "Repo descriptions repeat that this is screening-style research, not diagnosis.",
+     "links": {
+      "repo": "https://github.com/toborobot/CoughDataset"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Wavelet or MFCC features with an SVM or gradient boosting",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "Varies by repo (libraries such as librosa and scikit-learn are permissive)",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Classical pipelines that turn lung or cough audio into wavelet or MFCC features and classify with an SVM or boosted trees, for example a stacked-autoencoder plus SVM lung-sound project.",
+     "good_at": "Tiny models that run on microcontrollers and phones and are easy to inspect.",
+     "weak_at": "Hand-built features struggle with new recording devices and noise.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/adnanhf/Lung-Sounds-Classification-SAE-SVM"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Google Health AI Developer Foundations (HeAR)",
+    "evelyn0414/OPERA",
+    "PhysioNet challenges (heart sounds, CirCor murmurs)",
+    "SPRSound database and the IEEE BioCAS respiratory sound challenge",
+    "Virufy and COUGHVID datasets"
+   ],
+   "gap": "No open, clinically validated and permissively licensed cough, heart-murmur or lung-sound model. The strongest foundation models are gated (HeAR) or non-commercial (OPERA weights), and public datasets are small and uneven."
+  },
+  {
+   "name": "Voice moderation and scam-call detection",
+   "does": "Flags toxic or abusive speech in live voice chat and spots scam-style calls, using audio classifiers, speech-to-text plus text classifiers, or simple behavioural rules.",
+   "uses": [
+    "Moderating in-game and social voice chat at scale",
+    "Warning a user mid-call about a likely scam",
+    "Screening for synthetic or cloned voices",
+    "Flagging a call when a banking app is opened during an unknown call"
+   ],
+   "maturity": "early",
+   "state_of_play": "The one serious open release is Roblox's voice-safety classifier, shipped three times: a WavLM-base fine-tune, a distilled eight-language version and a 30-language version, each scoring toxicity classes directly from 16 kHz audio. Scam-call detection is far thinner: phone vendors run it on closed on-device models, while the open side is mostly small community repos, text classifiers on call transcripts and a rule-based Android app. A practical open stack is speech-to-text, then a text toxicity or scam classifier, plus an anti-spoofing model for cloned voices; separate catalog entries cover speech recognition and audio deepfake detection. Open problems are thresholds tuned to one platform's policy, language coverage, false positives on banter, and a lack of real scam-call audio to train on.",
+   "entries": [
+    {
+     "name": "Roblox voice-safety-classifier v3",
+     "org": "Roblox",
+     "kind": "neural-model",
+     "params": "320M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Transformer distilled from a larger teacher on about 300K hours of Roblox voice chat. It scores up to 30 seconds of 16 kHz audio against abuse heads (discrimination, harassment, sexual content, illegal and regulated content, dating and romantic, profanity, privacy and personal-information requests, disruptive audio) and reports language.",
+     "good_at": "Direct audio-in toxicity scoring across 30 languages without a transcription step; calibrated per language to a low false-positive operating point.",
+     "weak_at": "Calibrated to Roblox's voice chat and policy; recall is much lower in some languages than others and the labels reflect one platform's rules.",
+     "people_say": "Earlier-version discussions asked for the smaller distilled model, and the team's later releases answered that. No third-party deployment reports found.",
+     "links": {
+      "hf": "https://huggingface.co/Roblox/voice-safety-classifier-v3",
+      "repo": "https://github.com/Roblox/voice-safety-classifier"
+     },
+     "community_links": [
+      "https://huggingface.co/Roblox/voice-safety-classifier/discussions/1"
+     ]
+    },
+    {
+     "name": "Roblox voice-safety-classifier v2",
+     "org": "Roblox",
+     "kind": "neural-model",
+     "params": "120M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-SA-3.0",
+     "released": "2025-04",
+     "status": "superseded",
+     "does": "WavLM-architecture model distilled from a larger teacher on over 100K hours of voice chat; supports English, Spanish, German, French, Portuguese, Italian, Korean and Japanese with six toxicity classes.",
+     "good_at": "Smaller than v3 and still multilingual for the major languages.",
+     "weak_at": "Superseded by v3, and the share-alike licence is stricter than v3's Apache-2.0.",
+     "people_say": "Community ONNX conversions exist on the Hub for browser or CPU use.",
+     "links": {
+      "hf": "https://huggingface.co/Roblox/voice-safety-classifier-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Roblox voice-safety-classifier v1",
+     "org": "Roblox",
+     "kind": "neural-model",
+     "params": "95M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC-BY-SA-3.0",
+     "released": "2024-06",
+     "status": "superseded",
+     "does": "WavLM base-plus fine-tuned on 2,374 hours of voice chat for six labels: profanity, dating and sexting, racist, bullying, other and no violation.",
+     "good_at": "The original open release with a published human-labelled evaluation set and an explanatory blog post.",
+     "weak_at": "English only, labels came from a synthetic pipeline, and it has been replaced twice.",
+     "people_say": "A reader of the blog post asked whether the distilled model would be published; that arrived with v2.",
+     "links": {
+      "hf": "https://huggingface.co/Roblox/voice-safety-classifier"
+     },
+     "community_links": [
+      "https://huggingface.co/Roblox/voice-safety-classifier/discussions/1"
+     ]
+    },
+    {
+     "name": "Detoxify (text toxicity on transcripts)",
+     "org": "Unitary",
+     "kind": "neural-model",
+     "params": "about 110M to 280M depending on variant",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "active",
+     "does": "Text classifiers trained on the Jigsaw toxic-comment challenges, used after speech-to-text to moderate voice chat or call transcripts.",
+     "good_at": "A standard, light second stage after any ASR model.",
+     "weak_at": "Loses tone and non-lexical cues, inherits ASR errors, and was trained on comment threads rather than speech.",
+     "people_say": "Users hit import errors when loading Detoxify models through torch.hub, which was addressed in a later change. Another change added the ability to load the model offline from a local path.",
+     "links": {
+      "repo": "https://github.com/unitaryai/detoxify"
+     },
+     "community_links": [
+      "https://github.com/unitaryai/detoxify/pull/20",
+      "https://github.com/unitaryai/detoxify/pull/39"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Caller-dialogue scam classifiers (BothBosu)",
+     "org": "community (BothBosu)",
+     "kind": "neural-model",
+     "params": "about 110M (BERT variant); smaller for LSTM, GRU and CNN variants",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (BERT variant)",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "Several text classifiers (BERT, LSTM, GRU, CNN) that label a caller-dialogue transcript as scam or legitimate.",
+     "good_at": "A simple starting point for a transcript-based scam flag.",
+     "weak_at": "The cards report flawless results on their own split and are otherwise blank, which suggests small easy data; do not trust on real calls without testing.",
+     "people_say": "Downloads are in single digits; no threads found.",
+     "links": {
+      "hf": "https://huggingface.co/BothBosu/bert-caller-dialogue-scam-classifier-v1.0"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Saaya (on-device scam-call warning for Android)",
+     "org": "community (OrangeAKA)",
+     "kind": "tool-app",
+     "params": "n/a (rule engine, no ML model)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "phone"
+     ],
+     "licence": "No licence file listed",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Android service that, after you answer a call from an unknown number, watches whether you open a banking, UPI or remote-access app, then shows a warning overlay, speaks a Hindi warning and texts a guardian contact, all on the device.",
+     "good_at": "A privacy-friendly rule-based approach that targets the moment of money transfer rather than the audio.",
+     "weak_at": "Does not listen to the call, is tuned to Indian scam patterns, and is a one-person project.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/OrangeAKA/saaya"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AASIST (anti-spoofing)",
+     "org": "NAVER CLOVA",
+     "kind": "neural-model",
+     "params": "about 0.3M (AASIST-L about 0.1M)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "Graph-attention network over raw audio that tells bona fide speech from spoofed or synthetic speech, the standard baseline for call screening against cloned voices.",
+     "good_at": "Very small and fast; easy to reproduce.",
+     "weak_at": "Trained on ASVspoof-style data, so new voice generators and phone codecs hurt it; no commits since 2023.",
+     "people_say": "No threads read; the Audio deepfake detection category covers this area in more depth.",
+     "links": {
+      "repo": "https://github.com/clovaai/aasist"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SSL anti-spoofing (wav2vec 2.0 plus AASIST)",
+     "org": "Hemlata Tak et al.",
+     "kind": "neural-model",
+     "params": "about 300M+ (XLS-R front end)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "stale",
+     "does": "Feeds wav2vec 2.0 XLS-R features into an AASIST back end with data augmentation to detect speech deepfakes.",
+     "good_at": "More robust to unseen attacks than raw-audio baselines in the authors' tests.",
+     "weak_at": "Much heavier than AASIST and dormant since 2023.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/TakHemlata/SSL_Anti-spoofing"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "Roblox research blog and the Roblox/voice-safety-classifier repos",
+    "ASVspoof and Interspeech source-tracing challenges",
+    "r/LocalLLaMA and r/selfhosted for call-screening pipelines",
+    "Hugging Face audio-classification and deepfake tags"
+   ],
+   "gap": "No open, real-audio scam-call classifier from a serious team. Phone-vendor scam detection is closed, so open options are community text classifiers, behavioural rule engines and the general-purpose pipeline of speech-to-text plus an LLM or text classifier. Roblox's classifiers are policy-specific, not general moderation models."
+  },
+  {
+   "name": "Voice agent frameworks and pipeline orchestration",
+   "does": "Provides the plumbing for real-time voice agents: audio transport, voice activity detection, turn handling, interruption, and swappable speech-to-text, LLM and text-to-speech stages.",
+   "uses": [
+    "Building a phone or browser voice assistant on local models",
+    "Handing a call between specialist agents",
+    "Running a voice agent against an OpenAI Realtime-style endpoint on your own machine",
+    "Home Assistant style local voice pipelines"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two Python frameworks lead: Pipecat (Daily and community) and LiveKit Agents, both with big plugin lists covering cloud and local services such as Whisper, Moonshine, Kokoro, Piper and Ollama. LiveKit adds a WebRTC server and telephony, and its semantic turn-detection models carry a separate model licence. Hugging Face's speech-to-speech is the open-model, one-command alternative that speaks the OpenAI Realtime protocol. Newer self-hosted platforms (Dograh, FireRedChat, TEN) add visual builders or full-duplex options, and older ones such as Vocode have gone quiet. Open problems are latency on consumer hardware, echo and interruption handling, and keeping the whole stack off the cloud.",
+   "entries": [
+    {
+     "name": "Pipecat",
+     "org": "Daily and community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2023-12",
+     "status": "active",
+     "does": "Python framework of composable pipelines for voice and multimodal agents with WebRTC and WebSocket transports, many STT, LLM and TTS services (including local ones such as Whisper, Moonshine, Kokoro, Piper and Ollama), Silero VAD, RNNoise and multi-agent handoff.",
+     "good_at": "Broad service coverage, client SDKs for web and mobile, and structured conversation flows through the Pipecat Flows add-on.",
+     "weak_at": "Python pipelines take time to learn; the integration list is mostly cloud services, so a fully local stack needs choosing the right extras.",
+     "people_say": "A voice-agent builder says they revisit Pipecat often because it is relevant to voice agents, but they never adopted it since their custom solutions worked better. Others point to its turn-finalisation utilities as a reference for end-of-turn detection.",
+     "links": {
+      "repo": "https://github.com/pipecat-ai/pipecat",
+      "home": "https://docs.pipecat.ai"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50045090",
+      "https://news.ycombinator.com/item?id=50043018"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LiveKit Agents",
+     "org": "LiveKit",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (LiveKit turn-detection models use a separate LiveKit Model License)",
+     "released": "2023-10",
+     "status": "active",
+     "does": "Framework for realtime voice agents that join a LiveKit room as participants, with job dispatch, telephony via SIP, MCP tool support, tests and a transformer-based semantic turn detector; a JS and TypeScript version exists.",
+     "good_at": "Production-style deployment with the open-source LiveKit WebRTC server and phone integration.",
+     "weak_at": "Works best with the LiveKit server stack, and the turn-detection model licence is not Apache.",
+     "people_say": "Builders run voice agents that join LiveKit rooms, and one published a tutorial wiring a speech API into a LiveKit voice agent. A team running production voice agents on LiveKit built an open-source observability layer for per-stage latency and cost per call, because debugging was hard without it.",
+     "links": {
+      "repo": "https://github.com/livekit/agents"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44951292",
+      "https://news.ycombinator.com/item?id=44873367"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Hugging Face speech-to-speech",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Open-model voice agent that runs on your machine: Silero VAD, Parakeet TDT, Qwen3.5-4B and Qwen3-TTS by default, every stage swappable, serving the OpenAI Realtime protocol over WebSocket and WebRTC. It is the conversation backend for Reachy Mini robots.",
+     "good_at": "One-command local setup and a drop-in Realtime-compatible endpoint for apps built for the OpenAI API.",
+     "weak_at": "NVIDIA and Apple are the supported paths; an AMD user found the default Qwen3-TTS failed on missing CUDA libraries and fell back to Kokoro on CPU. Early threads reported choppy audio on slower GPUs.",
+     "people_say": "The AMD ROCm request has a user saying the pipeline works but slower on CPU, and another commenter praising that it does one thing and gets out of the way. Older threads cover choppy audio and Mac setup problems.",
+     "links": {
+      "repo": "https://github.com/huggingface/speech-to-speech"
+     },
+     "community_links": [
+      "https://github.com/huggingface/speech-to-speech/issues/296",
+      "https://github.com/huggingface/speech-to-speech/issues/24"
+     ]
+    },
+    {
+     "name": "TEN Framework",
+     "org": "TEN-framework (Agora)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 with extra conditions (no hosting on end-user devices, no deployment that competes with Agora)",
+     "released": "2024-06",
+     "status": "active",
+     "does": "Framework for real-time conversational voice agents with RTC and WebSocket examples, plus companion TEN VAD and TEN Turn Detection projects.",
+     "good_at": "Agent examples with memory, VAD and turn detection extensions, and a polyglot extension system.",
+     "weak_at": "The licence restrictions are unusual for open source, so read them before shipping.",
+     "people_say": "Developers describe TEN Framework as an open-source framework for real-time multimodal agents with reusable extensions, and recent releases added extension SDKs for C++, Go, Python and Node.js. Its companion TEN VAD is pitched as a fast voice activity detector with ONNX support for deployment across platforms.",
+     "links": {
+      "repo": "https://github.com/TEN-framework/ten-framework"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44274544",
+      "https://news.ycombinator.com/item?id=41623998",
+      "https://news.ycombinator.com/item?id=44441459"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Dograh",
+     "org": "Dograh",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Self-hosted voice agent platform pitched as an open alternative to Vapi and Retell, with a visual workflow builder, MCP support and telephony.",
+     "good_at": "Low-code agent building and call flows for business use.",
+     "weak_at": "Platform-style stack, so more moving parts than a library.",
+     "people_say": "Users describe Dograh as a self-hostable, open-source alternative to Vapi and Retell with telephony, a knowledge base and MCP support. One team moved from Vapi to self-hosted open-source stacks to cut platform fees, and latency was raised as a concern, which the maintainers attribute to system resources and LLM providers.",
+     "links": {
+      "repo": "https://github.com/dograh-hq/dograh",
+      "home": "https://docs.dograh.com"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48020642",
+      "https://news.ycombinator.com/item?id=47354282",
+      "https://news.ycombinator.com/item?id=46189900",
+      "https://news.ycombinator.com/item?id=46285393",
+      "https://news.ycombinator.com/item?id=47235885"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Kyutai Unmute",
+     "org": "Kyutai",
+     "kind": "library",
+     "params": "n/a (wraps Kyutai STT and TTS around any text LLM)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Wraps Kyutai's low-latency speech-to-text and text-to-speech around any text LLM, with a web front end and backend connected over WebSocket.",
+     "good_at": "Natural-feeling turn-taking with a model of your choice.",
+     "weak_at": "The reference setup serves the LLM through OpenRouter; going fully local means pointing it at your own server.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/kyutai-labs/unmute"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RealtimeSTT",
+     "org": "Kolja Beigel (KoljaB)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 for the library; engines and models carry their own licences",
+     "released": "2023-08",
+     "status": "active",
+     "does": "Python speech-to-text library with voice activity detection, wake words and live transcript updates, built for assistants; defaults to faster-whisper and adds faster pause transcripts for turn judging.",
+     "good_at": "Quick start for a local assistant front end.",
+     "weak_at": "Only the listening half; you add the LLM and TTS.",
+     "people_say": "Used for real-time speech-to-text on older Nvidia cards, reported to work without noticeable delay in German and English. It has wake-word support for pvporcupine and openWakeWord, and its silence detection feeds sentence-completion turn detection. One reported problem is that very long continuous real-time transcription produces huge sentence chunks that are slow to process, even on CUDA.",
+     "links": {
+      "repo": "https://github.com/KoljaB/RealtimeSTT"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37974122",
+      "https://news.ycombinator.com/item?id=38683449",
+      "https://github.com/KoljaB/RealtimeSTT/issues/117",
+      "https://news.ycombinator.com/item?id=43903581",
+      "https://news.ycombinator.com/item?id=43900517"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Open-LLM-VTuber",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT per the LICENSE file",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "Offline-capable voice companion with hands-free voice interaction, interruption, vision and a Live2D avatar, using Ollama or other local LLM back ends.",
+     "good_at": "A packaged, friendly local voice assistant with avatar.",
+     "weak_at": "Companion-oriented rather than a general framework; remote use needs https for the microphone.",
+     "people_say": "A Qwen3-TTS engine with voice cloning has been added as a TTS option, and an MCP plus tool-calling module was proposed for it. One reported problem is that microphone speech got no response on Windows 11 with Whisper large-v3 and Qwen2.5, while the same setup worked on Windows 10. Docker support was merged into the main branch.",
+     "links": {
+      "repo": "https://github.com/Open-LLM-VTuber/Open-LLM-VTuber"
+     },
+     "community_links": [
+      "https://github.com/Open-LLM-VTuber/Open-LLM-VTuber/issues/24",
+      "https://github.com/Open-LLM-VTuber/Open-LLM-VTuber/pull/378",
+      "https://github.com/Open-LLM-VTuber/Open-LLM-VTuber/pull/334"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FireRedChat",
+     "org": "FireRedTeam",
+     "kind": "library",
+     "params": "n/a (bundles TTS, ASR, personalised VAD and end-of-turn models)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "stale",
+     "does": "Self-hosted stack for real-time voice agents built on a LiveKit server, with its own pVAD, end-of-turn detector, ASR and TTS services and no external APIs.",
+     "good_at": "A zero-cloud pipeline with personalised VAD to ignore other speakers.",
+     "weak_at": "Last pushed September 2025; heavier multi-service deployment.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/FireRedTeam/FireRedChat"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Wyoming protocol",
+     "org": "Open Home Foundation",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2023-09",
+     "status": "active",
+     "does": "Peer-to-peer JSONL-plus-PCM protocol Home Assistant uses to connect voice services (wake word, speech-to-text, text-to-speech, satellites).",
+     "good_at": "Mixing and matching local voice components across machines in a home network.",
+     "weak_at": "No authentication or encryption by design, so keep it on a trusted network.",
+     "people_say": "Used as the Wyoming transport in Home Assistant's voice pipeline, typically with wyoming-faster-whisper for speech-to-text, wyoming-piper for text-to-speech and an Ollama or OpenAI-compatible LLM. Community wrappers reportedly exist for other engines such as Kokoro. A GitHub issue reports that the Wyoming Whisper and Piper services have no documented HTTP endpoint, so they are hard to call with curl.",
+     "links": {
+      "repo": "https://github.com/OHF-Voice/wyoming"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49253849",
+      "https://news.ycombinator.com/item?id=48826675",
+      "https://news.ycombinator.com/item?id=43368983",
+      "https://github.com/OHF-Voice/wyoming/issues/14"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Vocode (vocode-core)",
+     "org": "Vocode",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-02",
+     "status": "stale",
+     "does": "Library for voice-based LLM apps that connects to phone calls and meetings.",
+     "good_at": "Was an early popular option for phone agents.",
+     "weak_at": "No commits since late 2024 and the README asks for community maintainers.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/vocodedev/vocode-core"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Bolna",
+     "org": "Bolna",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Open-source conversational voice agent framework aimed at telephony agents.",
+     "good_at": "Phone-call agent building with swappable providers.",
+     "weak_at": "Smaller community than Pipecat or LiveKit; I only read the repo summary.",
+     "people_say": "An open-source orchestration framework for voice agents, aimed at telephony. One user built a dockerized stack from its examples with Whisper, Llama 3 and MeloTTS and reports that Whisper and MeloTTS work fine for their use. A GitHub issue shows its conversation config, with options for latency optimisation, hang-up after silence and interruption handling.",
+     "links": {
+      "repo": "https://github.com/bolna-ai/bolna"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40870160",
+      "https://github.com/bolna-ai/bolna/issues/225",
+      "https://news.ycombinator.com/item?id=41259336"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "EdgeVox",
+     "org": "nrl-ai",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Offline voice agent framework for robots with agents, skills, workflows, ROS2 integration and 16 languages, running on CPU, CUDA or Metal with no cloud.",
+     "good_at": "Fully offline robot voice pipelines.",
+     "weak_at": "Very new and tiny community; I only read the repo summary.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/nrl-ai/edgevox"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "pipecat-ai/pipecat and pipecat-flows",
+    "livekit/agents and agents-js",
+    "huggingface/speech-to-speech",
+    "TEN-framework and TEN VAD",
+    "Home Assistant voice and the Open Home Foundation",
+    "r/LocalLLaMA and r/selfhosted voice threads"
+   ],
+   "gap": "A single open framework with fully local defaults and strong echo cancellation and barge-in is still missing: Pipecat and LiveKit lean on cloud services by default, and the fully local options are younger or narrower. Latency on consumer hardware is not published in comparable form."
+  },
+  {
+   "name": "Small omni (any-to-any) models with text, image and audio in and speech out",
+   "does": "Single models that take text, images, audio and sometimes video and answer in text and spoken audio, replacing a separate recogniser, vision model, LLM and speech synthesiser.",
+   "uses": [
+    "On-device voice assistant that can see through the camera",
+    "Asking spoken questions about a photo or video",
+    "Real-time voice chat on a phone, laptop or robot",
+    "Talking game characters or kiosks"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Quantised omni models that actually speak back now fit in about 2 to 8 GB: Liquid AI's LFM3-Omni-2B, MiniCPM-o 4.5 (9B), and Alibaba's Qwen2.5-Omni 3B and 7B. Support is uneven: llama.cpp builds exist, but many only cover the text-generating part, and full speech output usually needs the original Transformers code or a model-specific runtime (llama.cpp-omni, MNN, Llama.app). Google's Gemma 4 E2B, E4B and 12B take audio and images but output text only, so they are neighbours rather than members. Larger omni models (Qwen3-Omni 30B-A3B, Nemotron 3 Nano Omni 30B-A3B) do not fit 16 GB even at 4-bit. Watch licences: the 3B Qwen model is research-only while the 7B is Apache-2.0.",
+   "entries": [
+    {
+     "name": "LFM3-Omni-2B",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "2.2B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "LFM Open License v1.0 (custom; free below a $10M annual revenue threshold, see the LICENSE file)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "End-to-end model that understands text, images, video and audio and answers in text and speech, built for on-device use. GGUF builds (Q4 about 1.1 GB plus a 0.3 GB vision and audio projector) run in llama.cpp 0.8.0 or newer, LM Studio and Ollama.",
+     "good_at": "Smallest speaking omni model in this list, with 20-odd languages and a one-model pipeline; reported running voice in real time on a Quest 3S headset after custom llama.cpp tuning, and quickly on a Mac with oMLX.",
+     "weak_at": "Non-reasoning model. At least one tester called it loopy and unimpressive, and tool support differs by app (LM Studio handled image input only at release).",
+     "people_say": "One tester wrote that it loops and is dumb, even after their own fine-tune; another praised its speed on an M3 Max; a Quest 3S developer got voice to 1.17x real time only after rewriting the audio path.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM3-Omni-2B",
+      "home": "https://www.liquid.ai/blog/lfm3"
+     },
+     "community_links": [
+      "https://huggingface.co/LiquidAI/LFM3-Omni-2B/discussions/11",
+      "https://huggingface.co/LiquidAI/LFM3-Omni-2B/discussions/14",
+      "https://huggingface.co/LiquidAI/LFM3-Omni-2B/discussions/10"
+     ]
+    },
+    {
+     "name": "Qwen2.5-Omni-3B",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "5.5B (Thinker 3B plus Talker and encoders)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Qwen Research License (non-commercial; the 7B sibling is Apache-2.0)",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Thinker-Talker model that perceives text, images, audio and video and streams text plus speech (two built-in voices). Q4_K_M GGUF is about 2.1 GB with a 1.5 GB projector; a 4-bit MNN build runs in the MNN Chat Android app.",
+     "good_at": "A well-trodden small omni model with GGUF, MLX and phone builds; the Talker can be switched off to save about 2 GB and return text only.",
+     "weak_at": "The 3B licence blocks commercial use without asking Alibaba. BF16 needs about 18 GB for a 15-second video in Transformers. Speech replies are slow in Transformers, and llama.cpp GGUFs cover the text-generating part.",
+     "people_say": "A Hub thread asks why the 3B repo keeps the research licence when the 7B is Apache-2.0. On GitHub, people report 20 seconds or more from voice in to voice out on a local Docker deployment, with voice-in even to text-out also slow, and vLLM batching problems on a 40 GB A100.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen2.5-Omni-3B",
+      "repo": "https://github.com/QwenLM/Qwen2.5-Omni"
+     },
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen2.5-Omni-3B/discussions/16",
+      "https://github.com/QwenLM/Qwen2.5-Omni/issues/279",
+      "https://github.com/QwenLM/Qwen2.5-Omni/issues/211"
+     ]
+    },
+    {
+     "name": "Qwen2.5-Omni-7B",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "10.7B (Thinker 7B plus Talker and encoders)",
+     "footprint_gb": 7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Larger Thinker-Talker omni model with the same inputs and speech output as the 3B. Q4_K_M GGUF is 4.7 GB plus a 1.6 GB projector; MNN Chat on Android added 3B and 7B support in May 2025.",
+     "good_at": "Apache-licensed omni model with the widest tooling; stronger language ability than the 3B.",
+     "weak_at": "Needs about 31 GB in BF16 for a 15-second video; GGUF in llama.cpp is text-out.",
+     "people_say": "Same GitHub threads as the 3B: slow speech output, device placement errors across two GPUs, and no batch inference in vLLM at the time.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen2.5-Omni-7B",
+      "repo": "https://github.com/QwenLM/Qwen2.5-Omni"
+     },
+     "community_links": [
+      "https://github.com/QwenLM/Qwen2.5-Omni/issues/211"
+     ]
+    },
+    {
+     "name": "MiniCPM-o 4.5",
+     "org": "OpenBMB",
+     "kind": "neural-model",
+     "params": "9B (SigLIP2, Whisper-medium, CosyVoice2 and Qwen3-8B)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Vision, speech and full-duplex live-streaming model: it takes continuous video and audio and can talk back at the same time, with configurable voices, voice cloning from a reference clip and English-Chinese conversation. Quantised GGUFs (Q4_K_M about 5 GB) run in llama.cpp-omni, with a realtime web demo for Mac or GPU.",
+     "good_at": "Strongest open omni option that fits 16 GB, with real-time duplex conversation and strong document and image reading for its size.",
+     "weak_at": "PyTorch on an NVIDIA GPU is the recommended path for full precision; speech is bilingual (English and Chinese); the full-duplex runtime is a separate C++ project.",
+     "people_say": "In the MiniCPM-V issue tracker, users ask whether the family runs in Ollama or llama.cpp. One reports the F16 GGUF answered noticeably worse than the hosted demo, and another found that when audio and video arrived together the output ignored the audio.",
+     "links": {
+      "hf": "https://huggingface.co/openbmb/MiniCPM-o-4_5",
+      "repo": "https://github.com/OpenBMB/MiniCPM-V"
+     },
+     "community_links": [
+      "https://github.com/OpenBMB/MiniCPM-V/issues/97",
+      "https://github.com/OpenBMB/MiniCPM-V/issues/447",
+      "https://github.com/OpenBMB/MiniCPM-V/issues/848"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MiniCPM-o 2.6",
+     "org": "OpenBMB",
+     "kind": "neural-model",
+     "params": "8.7B",
+     "footprint_gb": 7,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "superseded",
+     "does": "Earlier 8B omni model with vision, streaming audio and speech output; Q4_K_M GGUF about 4.7 GB plus a 1 GB projector.",
+     "good_at": "Still widely mirrored and quantised; solid for image plus voice tasks.",
+     "weak_at": "Superseded by 4.5 and lacks its full-duplex mode.",
+     "people_say": "An older issue on the OpenBMB repo is titled as the F16 GGUF quality being worse than the online demo; the same repo's most-commented thread asks for Ollama support.",
+     "links": {
+      "hf": "https://huggingface.co/openbmb/MiniCPM-o-2_6"
+     },
+     "community_links": [
+      "https://github.com/OpenBMB/MiniCPM-V/issues/447"
+     ]
+    },
+    {
+     "name": "Mini-Omni2",
+     "org": "gpt-omni (Tsinghua and collaborators)",
+     "kind": "neural-model",
+     "params": "about 0.5B language model plus Whisper-small and CLIP encoders",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "Small omni model that takes images, speech and text and answers by voice in real time, with an interruption mechanism described in the repo; weights are about 3.6 GB.",
+     "good_at": "Tiny and permissively licensed; a fine base for experiments.",
+     "weak_at": "Dormant since early 2025; setup issues (audio devices, Mac support, crashes on start) dominate its tracker.",
+     "people_say": "Open issues ask whether it works on Mac and report intermittent real-time dialogue problems.",
+     "links": {
+      "hf": "https://huggingface.co/gpt-omni/mini-omni2",
+      "repo": "https://github.com/gpt-omni/mini-omni2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EMOVA (Qwen2.5-3B)",
+     "org": "EMOVA team (HKUST and collaborators)",
+     "kind": "neural-model",
+     "params": "3.8B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "stale",
+     "does": "Vision-language model with speech understanding and generation through a speech tokenizer, CVPR 2025; 3B, 7B and 72B checkpoints exist and only the small ones fit.",
+     "good_at": "Emotion-aware speech output alongside image understanding.",
+     "weak_at": "Little tooling beyond the research repo, no quantised build seen and very low download counts.",
+     "people_say": "No threads read.",
+     "links": {
+      "hf": "https://huggingface.co/Emova-ollm/emova-qwen-2-5-3b-hf",
+      "repo": "https://github.com/emova-ollm/EMOVA"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 4 E2B and E4B (audio and image in, text out)",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "about 2B and 4B effective (E4B is 8B with embeddings)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Small multimodal models that take text, images, video and audio (speech recognition and speech-to-translated-text through a roughly 300M audio encoder) and produce text only; the 4-bit QAT E4B GGUF is about 5.2 GB plus a 1 GB projector.",
+     "good_at": "The easiest small model to run for see-and-hear understanding, with wide tooling and a permissive licence.",
+     "weak_at": "No speech output, so you add a separate text-to-speech model to complete the loop.",
+     "people_say": "Commenters see E2B and E4B as strong small on-device models, saying they beat Gemini Nano and Apple's iOS foundation model, and that Google is basing Gemini Nano 4 on them. For audio, one user notes they accept speech and can do transcription via MLX, but only up to 30 seconds. Tool use on a phone was shaky: E2B got stuck in a loop on a web search skill, and E4B needed very specific phrasing and then hallucinated the weather result.",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-4-E4B-it"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49329901",
+      "https://news.ycombinator.com/item?id=47919278",
+      "https://news.ycombinator.com/item?id=48816443",
+      "https://news.ycombinator.com/item?id=47921309",
+      "https://news.ycombinator.com/item?id=48417823"
+     ],
+     "voices_by": "claude-sonnet-5-5/f6441a07",
+     "voices_checked": "2026-12-05"
+    },
+    {
+     "name": "llama.cpp-omni",
+     "org": "OpenBMB",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "active",
+     "does": "C and C++ inference for MiniCPM-o that handles the speech and full-duplex parts that ordinary llama.cpp builds do not.",
+     "good_at": "Running MiniCPM-o 4.5 on PCs and Macs without a Python stack.",
+     "weak_at": "Small project; the one open issue is a Windows build error.",
+     "people_say": "A llama.cpp fork for MiniCPM-o that adds the speech and full-duplex parts that stock llama.cpp builds lack. One reported issue is that it does not compile on Windows with the CUDA backend, because the iovec type is undefined under MSVC, and a user posted a patch that fixes it.",
+     "links": {
+      "repo": "https://github.com/OpenBMB/llama.cpp-omni"
+     },
+     "community_links": [
+      "https://github.com/OpenBMB/llama.cpp-omni/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MNN and MNN Chat (Qwen2.5-Omni on phones)",
+     "org": "Alibaba",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "phone",
+      "cpu",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Mobile inference engine whose Android MNN Chat app added Qwen2.5-Omni 3B and 7B support in May 2025, using 4-bit MNN exports such as taobao-mnn/Qwen2.5-Omni-3B-MNN.",
+     "good_at": "The clearest route to run a speaking omni model on a phone.",
+     "weak_at": "Android-focused, and the 3B export inherits Qwen's 3B licence terms on the model itself.",
+     "people_say": "The MNN engine is used as the on-device runtime for at least one launched offline Android document assistant, which runs its LLM and embeddings on MNN. A GitHub issue lists the TensorFlow ops that MNN needs to support during conversion.",
+     "links": {
+      "repo": "https://github.com/alibaba/MNN",
+      "hf": "https://huggingface.co/taobao-mnn/Qwen2.5-Omni-3B-MNN"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47016560",
+      "https://github.com/alibaba/MNN/issues/74"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "Qwen, OpenBMB, Liquid AI and Google DeepMind model pages",
+    "ggml-org GGUF repos and llama.cpp multimodal releases",
+    "r/LocalLLaMA omni threads",
+    "inclusionAI (Ming) and NVIDIA Nemotron omni releases"
+   ],
+   "gap": "Omni models that speak and fit 16 GB are still few. Qwen3-Omni 30B-A3B (Q4_K_M GGUF 18.6 GB) and Nemotron 3 Nano Omni 30B-A3B are too big, and Ming-Lite-Omni 1.5 (20B total) and Baichuan-Omni 1.5 (11B) have no quantised build I could confirm, so they are left out. Speech output is also the weakest-supported part in common runtimes, and the 3B Qwen licence is research-only."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Bioacoustic embedding search and agile modelling",
+   "family": "Speech & audio",
+   "why": "Perch-Hoplite, OpenSoundscape and AVEX turn a pretrained embedding model plus a vector database into a quick-to-train classifier for any animal sound; this workflow is distinct from fixed species classifiers.",
+   "examples": [
+    "Perch-Hoplite",
+    "OpenSoundscape",
+    "AVEX"
+   ]
+  },
+  {
+   "name": "Animal communication language models",
+   "family": "Speech & audio",
+   "why": "Audio-language and sequence models aimed at decoding or predicting animal vocalisations are a new niche with a few open releases and one announced-but-unconfirmed one.",
+   "examples": [
+    "NatureLM-audio",
+    "BioLingual",
+    "DolphinGemma (announced; release unconfirmed)"
+   ]
+  },
+  {
+   "name": "OpenAI-Realtime-compatible local voice servers and protocols",
+   "family": "Speech & audio",
+   "why": "Servers that speak the OpenAI Realtime protocol on local models, and open protocols like Wyoming, let existing voice apps point at your own machine; they sit between frameworks and models.",
+   "examples": [
+    "Hugging Face speech-to-speech",
+    "Wyoming protocol"
+   ]
+  },
+  {
+   "name": "On-device omni model runtimes",
+   "family": "Speech & audio",
+   "why": "Speaking omni models need model-specific runtimes (llama.cpp-omni, MNN Chat, Llama.app) that differ from ordinary text and vision runtimes, so they deserve their own tracking.",
+   "examples": [
+    "llama.cpp-omni",
+    "MNN Chat",
+    "Llama.app"
+   ]
+  },
+  {
+   "name": "Respiratory and body-sound foundation models",
+   "family": "Speech & audio",
+   "why": "HeAR and OPERA are pretrained embedding models for coughs, breathing and lung sounds, and are likely to attract more entries as health-audio research grows.",
+   "examples": [
+    "HeAR",
+    "OPERA"
+   ]
+  }
+ ]
+}

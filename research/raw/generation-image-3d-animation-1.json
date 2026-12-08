@@ -1,0 +1,4417 @@
+{
+ "chunk": "generation-image-3d-animation-1",
+ "family": "Generation: image, 3D & animation",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Text-to-image (general)",
+   "does": "Turns a text prompt (and sometimes a layout or reference) into a picture; the open field is now mostly 4-12B diffusion transformers with an LLM text encoder.",
+   "uses": [
+    "Concept art, posters and marketing images made on a home GPU",
+    "Game and app asset drafts",
+    "Base model for LoRA and style fine-tunes",
+    "Text-in-image work such as signs, packaging and UI mock-ups",
+    "Local, private image generation without an API"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The local field in December 2026 is DiT-based and led by a handful of labs: Tongyi's Z-Image Turbo (6B, Apache), Black Forest Labs' FLUX.2 klein 4B/9B and the newer FLUX 3 Image Klein (5.6B), Alibaba's Qwen-Image 2.1 (7B, research licence), OpenMOSS's MOSS-Image (5B, Apache) and Krea 2 (12B, community licence). Memory is now driven as much by the LLM text encoder (Qwen3, Qwen3.5-9B, Qwen3-VL, even GPT-OSS-20B for Lens) as by the DiT, so 'fits in 16 GB' depends on offloading and GGUF/FP8 builds; stable-diffusion.cpp and ComfyUI announce day-0 support for most releases. Licence is the sharpest practical split: Qwen-Image 2.1 drew the most-reacted complaint threads on its Hub page, klein 9B and Ideogram 4 are non-commercial, Anima restricts the model but not its images. Several 2026 releases are unified or pixel-space (HiDream-O1, Iris-3B, SenseNova-U1.6) and layout-controlled (JSON or bounding-box prompts in MOSS, Ideogram 4, Fibo). MiniMax-H3-Image (33B, 16-megapixel output, GGUF builds from about 7 to 14 GB for the DiT plus a 32B text encoder) is borderline and is now listed; FLUX.2 dev, Nemotron-Labs-Image-30B-A3B (NVIDIA licence, autoregressive 32.6B) and WeGen2 (61B total) stay out of scope for 16 GB, and the old SDXL/Illustrious/NoobAI line is still the anime and LoRA workhorse. By Hub likes in November 2026 the MiniMax-H3 family, Qwen-Image 2.1 and its quantised repacks, Z-Image Turbo and Krea 2 dominate, with many near-duplicate uncensored or quantised repacks that are best ignored in favour of the originals.",
+   "entries": [
+    {
+     "name": "Z-Image Turbo",
+     "org": "Tongyi-MAI (Alibaba)",
+     "kind": "neural-model",
+     "params": "6B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Distilled single-stream DiT that makes an image in 8 forward passes with no CFG; uses a Qwen3 text encoder and the FLUX.1 VAE. Card says it fits 16 GB consumer GPUs; Q4_K_M GGUF is about 3.9 GB.",
+     "good_at": "Photorealism, fast turnaround, English and Chinese text rendering, a large LoRA and GGUF ecosystem, runs on 8 GB cards with quantisation.",
+     "weak_at": "Low seed-to-seed diversity (the card admits it), weaker on non-photo styles and complex prompts; base and Edit releases were long awaited.",
+     "people_say": "One reviewer on a 16 GB 4060 Ti calls it excellent at photorealism but weaker elsewhere. Hub threads mostly ask for the base/edit models, sub-4 GB and Mac runtimes; others worry it will drift toward a 'Flux look'.",
+     "links": {
+      "hf": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+      "repo": "https://github.com/Tongyi-MAI/Z-Image"
+     },
+     "community_links": [
+      "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/discussions",
+      "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/discussions/135",
+      "https://diffusiondoodles.substack.com/p/open-source-diffusion-model-summary"
+     ]
+    },
+    {
+     "name": "Z-Image (base)",
+     "org": "Tongyi-MAI (Alibaba)",
+     "kind": "neural-model",
+     "params": "6B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "The non-distilled Z-Image checkpoint that needs 25-35 steps; meant as the fine-tuning and LoRA base behind Turbo.",
+     "good_at": "Fine-tuning, LoRA training, more diverse outputs than Turbo.",
+     "weak_at": "Slower than Turbo and, per one reviewer, weaker for photorealism; the team went quiet for long stretches.",
+     "people_say": "Hub users repeatedly asked when base and Edit would ship ('All this waiting is just annoying'); one thread argued klein could become 'the next SDXL' meanwhile.",
+     "links": {
+      "hf": "https://huggingface.co/Tongyi-MAI/Z-Image",
+      "repo": "https://github.com/Tongyi-MAI/Z-Image"
+     },
+     "community_links": [
+      "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/discussions/135",
+      "https://diffusiondoodles.substack.com/p/open-source-diffusion-model-summary"
+     ]
+    },
+    {
+     "name": "FLUX.2 klein 4B",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Step-distilled rectified-flow transformer that does text-to-image, single and multi-reference editing in one model in 4 steps; official figure is about 13 GB, Q4_K_M DiT is 2.6 GB. Only Apache-licensed klein size.",
+     "good_at": "Speed, one model for generate plus edit, runs on a 3090/4070 or smaller with GGUF, small-footprint VAE and TAE options.",
+     "weak_at": "Thin world knowledge and anatomy on odd prompts, text can be distorted, short prompts give generic results.",
+     "people_say": "HN: it is 'basically a response to Z-Image Turbo' and small models 'have very little knowledge compared to their big brothers' (one could not get a pogo stick on its own). A Reddit poster found its edits fast but changed lighting and faces; Hub threads ask for Mac, CPU and <4 GB builds.",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+      "repo": "https://github.com/black-forest-labs/flux2",
+      "home": "https://bfl.ai/blog/flux2-klein-towards-interactive-visual-intelligence"
+     },
+     "community_links": [
+      "https://hn.svelte.dev/item/46653721",
+      "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/discussions",
+      "https://t.me/s/rStableDiffusion/62961"
+     ]
+    },
+    {
+     "name": "FLUX.2 klein 9B",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "9B (+8B Qwen3 encoder)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "FLUX Non-Commercial License",
+     "released": "2026-01",
+     "status": "active",
+     "does": "The larger klein: 4-step generation and multi-reference editing; card says about 29 GB in bf16, Q4_K_M GGUF is 5.7 GB plus the Qwen3-8B encoder.",
+     "good_at": "Better prompt following and style range than Z-Image Turbo per one reviewer; strong reference editing; hot-swappable with klein LoRAs.",
+     "weak_at": "Non-commercial licence, weaker anime composition, anatomy complaints in forum threads.",
+     "people_say": "One 16 GB reviewer puts it near Z-Image Turbo speed with a wider style range; a Hub commenter says 'Flux2K has no understanding of anatomy' while another says its edit beats Qwen's.",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/FLUX.2-klein-9B"
+     },
+     "community_links": [
+      "https://diffusiondoodles.substack.com/p/open-source-diffusion-model-summary",
+      "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/discussions/135"
+     ]
+    },
+    {
+     "name": "FLUX 3 Image Klein",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "5.6B (+Qwen3-VL-4B encoder)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "FLUX Kommunity License v1.0 (non-commercial; commercial output allowed under US$5M revenue)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Successor klein that handles text-to-image, instruction editing and up to 10 reference images, and accepts bounding boxes on a 0-1000 grid to place elements. Q4_K_M GGUF is 3.7 GB.",
+     "good_at": "Layout-box placement, multi-reference compositing, small GGUF footprint.",
+     "weak_at": "Edits can spill outside the requested area, short prompts need the (separate, large) prompt upsampler, boxes are guidance not hard masks.",
+     "people_say": "Early testers are largely disappointed with text-to-image: they report half-melted faces, wrong finger proportions and anatomy that looks like early SD 1.5, even with the stock ComfyUI template, and some say it is worse than Flux 2 Klein 9B. Others note Klein is mainly an editing model and say the bounding-box placement control looks appealing, and one commenter says the model needs the official prompt upsampler to work well.",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/flux-3-image-klein"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50125288",
+      "https://news.ycombinator.com/item?id=50124336",
+      "https://news.ycombinator.com/item?id=50120144",
+      "https://news.ycombinator.com/item?id=50105565",
+      "https://news.ycombinator.com/item?id=50124372"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Qwen-Image 2.1",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "7B visual generator",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Qwen Research License (non-commercial / research)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Compact successor to the 20B Qwen-Image: native RGBA output, up to 10 reference images, mask or annotation edits and better typography, with prefix-KV reuse. It is the most-downloaded text-to-image repack on the Hub.",
+     "good_at": "Typography and layout text, editing with references, transparent output, runs in 4-8 GB through quantisation or ncnn/Vulkan.",
+     "weak_at": "Licence blocks commercial use, muddy textures and checkerboard/grid VAE artefacts reported, hands and feet still wrong.",
+     "people_say": "The Hub page's most-reacted thread is 'License renders this model useless'; others ask Alibaba to restore Apache-2.0. Positive threads report full BF16 in 2 GB VRAM via ncnn and a 4060 Ti 16 GB 'faster than I thought'; quality threads call output 'noisy and muddy'.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen-Image-2.1"
+     },
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen-Image-2.1/discussions"
+     ]
+    },
+    {
+     "name": "Qwen-Image 2.1 Turbo",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Qwen Research License (non-commercial / research)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Accelerated 8-step checkpoint of Qwen-Image 2.1 with CFG 1 and a baked schedule; Q4_K_M GGUF is 4.2 GB.",
+     "good_at": "Four-fold faster than the base, same text and edit abilities.",
+     "weak_at": "Needs Diffusers from source and a very recent transformers; same non-commercial licence.",
+     "people_say": "Its GGUF repack is one of the top downloads on the Hub; community interest is mostly in running it on small GPUs.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo"
+     },
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen-Image-2.1/discussions"
+     ]
+    },
+    {
+     "name": "Qwen-Image (original / 2512)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "20B",
+     "footprint_gb": 14,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (Qwen-Image repo)",
+     "released": "2025-08",
+     "status": "superseded",
+     "does": "The 20B first-generation Qwen-Image and its December 2025 '2512' refresh; still the last Apache-licensed Qwen image model and the base for many LoRAs, ControlNets and edit models.",
+     "good_at": "Prompt following, many styles, text rendering; Q8 GGUF is a common 16 GB choice.",
+     "weak_at": "Large and slow; realism not its strength.",
+     "people_say": "A 16 GB 4060 Ti user runs 2512 as Q8 GGUF and calls it a strong all-rounder but slow.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen-Image",
+      "repo": "https://github.com/QwenLM/Qwen-Image"
+     },
+     "community_links": [
+      "https://diffusiondoodles.substack.com/p/open-source-diffusion-model-summary"
+     ]
+    },
+    {
+     "name": "MOSS-Image (Base / SFT)",
+     "org": "OpenMOSS",
+     "kind": "neural-model",
+     "params": "5B DiT (+Qwen3.5-9B encoder)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "5B DiT that takes natural language, tags or JSON layouts with boxes and exact text strings; official low-memory mode peaks at 3.65 GiB of GPU but needs about 14 GiB of system RAM. Comfy int8 build is 5.4 GB.",
+     "good_at": "Text rendering and layout, Apache licence, fast-growing LoRA ecosystem (it leads LoRA counts on Civitai), 8-step community DMD LoRAs.",
+     "weak_at": "Anime feels less lively than Anima to LoRA authors, large Qwen3.5-9B encoder, 1024 training on ROCm iGPUs is very slow.",
+     "people_say": "A ROCm (gfx1151) trainer reports about 34 s per training step at 1024 px and 50-60 s per image with a 4-step LoRA, and could not say whether Anima tag habits transfer. Civitai authors say MOSS SFT gives less lively anime than Anima.",
+     "links": {
+      "hf": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT",
+      "repo": "https://github.com/OpenMOSS/MOSS-Image"
+     },
+     "community_links": [
+      "https://lilting.ch/en/articles/moss-image-kana-lora-evo-x2-rocm"
+     ]
+    },
+    {
+     "name": "Krea 2 (Turbo / Raw)",
+     "org": "Krea",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 10,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Krea 2 Community License (gated)",
+     "released": "2026-06",
+     "status": "active",
+     "does": "12B DiT; Turbo is the 8-step, CFG-free distilled model and Raw is the base for fine-tuning; known for a gritty, less 'AI-glossy' look.",
+     "good_at": "Creative, textured aesthetics, an active LoRA scene (it is the base for pixel-art and albedo LoRAs), runs through sd.cpp and ComfyUI.",
+     "weak_at": "Gated licence, weak on anime and Chinese text per Hub threads, 'no expressions' and symmetry complaints, no ControlNets yet.",
+     "people_say": "Hub thread titles include 'Krea 2 is really bad with anime', 'bad image when rendering Chinese text' and requests for <4 GB VRAM; a finetuning thread says a full finetune would need about 48 GB.",
+     "links": {
+      "hf": "https://huggingface.co/krea/Krea-2-Turbo",
+      "repo": "https://github.com/krea-ai/krea-2"
+     },
+     "community_links": [
+      "https://huggingface.co/krea/Krea-2-Turbo/discussions",
+      "https://huggingface.co/circlestone-labs/Anima/discussions/209"
+     ]
+    },
+    {
+     "name": "Anima",
+     "org": "CircleStone Labs",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "CircleStone Non-Commercial License (model); generated images may be sold",
+     "released": "2026",
+     "status": "active",
+     "does": "2B anime and illustration model derived from NVIDIA Cosmos-Predict2-2B with a small Qwen3-0.6B encoder; cheap to run and train.",
+     "good_at": "Anime and illustration, LoRA training on small cards, very low footprint.",
+     "weak_at": "Weak at realism by design, short vague prompts misbehave, only short text, model licence is non-commercial.",
+     "people_say": "Krea 2 finetune threads treat Anima as the reference small anime model; one commenter notes the lab 'was already running low on funds'. LoRA trainers still use it as the baseline.",
+     "links": {
+      "hf": "https://huggingface.co/circlestone-labs/Anima"
+     },
+     "community_links": [
+      "https://huggingface.co/circlestone-labs/Anima/discussions/209",
+      "https://lilting.ch/en/articles/moss-image-kana-lora-evo-x2-rocm"
+     ]
+    },
+    {
+     "name": "Chroma1-HD",
+     "org": "lodestones",
+     "kind": "neural-model",
+     "params": "8.9B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "maintained",
+     "does": "De-distilled, 250M-FFN-trimmed FLUX.1-schnell derivative trained as an unaligned, neutral base for fine-tuning (no safety filter); successor 'Radiance' pixel-space variant is in sd.cpp.",
+     "good_at": "Open fine-tuning base, wide content range, Apache licence.",
+     "weak_at": "Slow without low-step LoRAs, no inpaint/ControlNet from the author, an unfinished tech report.",
+     "people_say": "Hub threads ask for ControlNets, inpainting, regional prompting and 'Chroma2', and one asks 'Is this project really apache or not?'.",
+     "links": {
+      "hf": "https://huggingface.co/lodestones/Chroma1-HD"
+     },
+     "community_links": [
+      "https://huggingface.co/lodestones/Chroma1-HD/discussions"
+     ]
+    },
+    {
+     "name": "Ming-Image-0.2-Design",
+     "org": "inclusionAI (Ant Group)",
+     "kind": "neural-model",
+     "params": "6B DiT",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Graphic-design oriented model for e-commerce hero images, UI drafts, lighting and in-image text; ships with a sibling that decomposes designs into transparent RGBA layers.",
+     "good_at": "Posters, UI mock-ups, text-heavy layouts, layer decomposition for editing.",
+     "weak_at": "New; GGUF and ComfyUI quants are community-made.",
+     "people_say": "Only community GGUF/Comfy repacks and HF likes seen; no practitioner threads read in this pass.",
+     "links": {
+      "hf": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ERNIE-Image / Turbo",
+     "org": "Baidu",
+     "kind": "neural-model",
+     "params": "8B (Ministral-3B encoder)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "8B DiT with an 8-step Turbo variant; strong on dense and long-form text, posters and comics. stable-diffusion.cpp says it runs on 4 GB VRAM; Q4_K_M GGUF is 5.0 GB.",
+     "good_at": "Long text rendering, structured layouts, bilingual Chinese-English.",
+     "weak_at": "Weaker on counting, position and attribute binding than single-object prompts; low diversity.",
+     "people_say": "Mostly seen as repacks and GGUFs on the Hub; no first-hand threads read.",
+     "links": {
+      "hf": "https://huggingface.co/baidu/ERNIE-Image-Turbo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SenseNova-U1.6 8B MoT",
+     "org": "SenseTime (OpenSenseNova)",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Native multimodal model that understands, generates and edits images and interleaves text with pictures, with a VAE-free visual path; U1.6 targets aesthetics and self-correction.",
+     "good_at": "Posters, portraits and illustrations, one model for chat plus image, GGUF available.",
+     "weak_at": "New and unproven in forums; larger than single-purpose generators.",
+     "people_say": "The one report available is a deployment problem: following the Docker deployment guide, a user could chat with the model through text but text-to-image calls failed with a \"'NoneType' object has no attribute 'get_conv_template'\" error. No resolution or wider praise or comparison appears in the comments.",
+     "links": {
+      "hf": "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT",
+      "repo": "https://github.com/OpenSenseNova/SenseNova-U1"
+     },
+     "community_links": [
+      "https://github.com/OpenSenseNova/SenseNova-U1/issues/170"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Mage-Flow",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "4B (+Qwen3-VL-4B)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-07",
+     "status": "active",
+     "does": "4B native-resolution multimodal DiT with Turbo and Edit variants, part of the Mage family aimed at being easy to train and deploy.",
+     "good_at": "Research-friendly, MIT, small, text-to-image and editing in one family.",
+     "weak_at": "128-channel VAE and custom encoder; little community mileage yet.",
+     "people_say": "Early testers on GitHub are mostly underwhelmed: they report distorted human figures, with limb errors, blurry details and messy faces. One person who added ComfyUI support found the Turbo variant weak because it can't use negative prompts at CFG 1, multi-reference ability almost absent, and editing merely passable with no clear edge over other open models. Hugging Face built a free demo Space, but one user also asked why the weights disappeared from the Hub.",
+     "links": {
+      "hf": "https://huggingface.co/Comfy-Org/Mage-Flow",
+      "repo": "https://github.com/microsoft/Mage"
+     },
+     "community_links": [
+      "https://github.com/microsoft/Mage/issues/12",
+      "https://github.com/microsoft/Mage/issues/16",
+      "https://github.com/microsoft/Mage/issues/17",
+      "https://github.com/microsoft/Mage/issues/11",
+      "https://github.com/microsoft/Mage/issues/26"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SeFi-Image (1B / 2B / 5B)",
+     "org": "SeFi-Image org",
+     "kind": "neural-model",
+     "params": "1B, 2B, 5B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "CC BY-NC 4.0 (gated)",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Semantic-first diffusion family with Base, RL and 4-step Turbo variants paired to Qwen3-VL 2B/4B encoders and the FLUX.2 VAE.",
+     "good_at": "Small sizes that still use a modern LLM encoder, quick Turbo.",
+     "weak_at": "Non-commercial and gated; tiny community.",
+     "people_say": "Few likes and no discussion threads were found.",
+     "links": {
+      "hf": "https://huggingface.co/SeFi-Image/SeFi-Image-5B-turbo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LLaDA-Image",
+     "org": "inclusionAI",
+     "kind": "neural-model",
+     "params": "6B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Text-to-image and editing model whose text encoder is a diffusion language model (LLaDA2); Base is 50 steps, Turbo 4 steps.",
+     "good_at": "Unusual diffusion-LM conditioning, Apache, edit in the same checkpoint.",
+     "weak_at": "Four files per checkpoint that must not be mixed; training code not yet out.",
+     "people_say": "One user runs LLaDA-Image locally alongside FLUX.2 klein and dev, Ideogram and SenseNova, in podman containers set up by a coding agent, and says it works great. That is the only comment about the model itself, so there are no further details on quality or speed.",
+     "links": {
+      "hf": "https://huggingface.co/inclusionAI/LLaDA-Image"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49778587"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Iris-3B",
+     "org": "speridlabs",
+     "kind": "neural-model",
+     "params": "3B (+Qwen3-VL-4B)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Pixel-space generator with no VAE; a 4-step Turbo exists and the same backbone is fine-tuned for depth and restoration. A LiteRT on-device build exists.",
+     "good_at": "No VAE artefacts, Apache, small.",
+     "weak_at": "Base needs 100 steps; text and counting unreliable; CUDA only in the reference code.",
+     "people_say": "Hub listing shows over 300 likes; sd.cpp added support; no thread read.",
+     "links": {
+      "hf": "https://huggingface.co/speridlabs/iris-3b"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Nucleus-Image",
+     "org": "NucleusAI",
+     "kind": "neural-model",
+     "params": "17B total / ~2B active (MoE)",
+     "footprint_gb": 14,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Sparse mixture-of-experts DiT with 64 routed experts; released as a pretraining-only base with no preference tuning. Q5_1 DiT is 12.7 GB plus a Qwen3-VL-8B Q4 encoder.",
+     "good_at": "Large capacity at 2B-class compute per step.",
+     "weak_at": "Base only (no RL/DPO), still needs ~13 GB of weights.",
+     "people_say": "Seen as a sd.cpp community conversion; little discussion.",
+     "links": {
+      "hf": "https://huggingface.co/NucleusAI/Nucleus-Image"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Ovis-Image-7B",
+     "org": "AIDC-AI (Alibaba)",
+     "kind": "neural-model",
+     "params": "7B (+2B Ovis encoder)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "Text-rendering-focused generator built from Ovis-U1; card claims text quality near 20B models.",
+     "good_at": "Posters and text-in-image.",
+     "weak_at": "Lower scores than Qwen-Image on counting and position; older now.",
+     "people_say": "Small steady interest; GGUF by the sd.cpp author.",
+     "links": {
+      "hf": "https://huggingface.co/ATH-MaaS/Ovis-Image-7B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Ideogram 4 (open fp8)",
+     "org": "Ideogram",
+     "kind": "neural-model",
+     "params": "~9.3B (+Qwen3-VL-8B)",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Ideogram 4 Non-Commercial (gated)",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Ideogram's first open-weight model: JSON-caption flow-matching DiT with bounding-box layout and hex palettes; FP8 weights run directly in sd.cpp.",
+     "good_at": "Design layouts, palette control, text.",
+     "weak_at": "Non-commercial, plain prompts perform worse than JSON, extras need API keys.",
+     "people_say": "Commenters highlight Ideogram 4's layout control, since you can specify where each entity goes via bounding boxes in the JSON schema, and count it among June's strong open-weight releases that are narrowing the gap with proprietary models. One benchmark runner found its prompt adherence comparable to Krea 2 and Boogu Image 0.1, while others complain that it ships under a bespoke non-commercial license.",
+     "links": {
+      "hf": "https://huggingface.co/ideogram-ai/ideogram-4-fp8"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50725451",
+      "https://news.ycombinator.com/item?id=50222117",
+      "https://news.ycombinator.com/item?id=50127184"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Bria FIBO 2.0",
+     "org": "Bria AI",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "CC BY-NC 4.0 (commercial needs a Bria agreement)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Licensed-data-only model driven by structured JSON captions so lighting, camera and attributes can be edited independently; one model for generation and editing.",
+     "good_at": "Controllable attributes, clean data provenance, editing.",
+     "weak_at": "Non-commercial, 50 steps for base, prompt tool needs a Gemini key.",
+     "people_say": "StableGen lists it as experimental; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/briaai/Fibo-2.0-dev"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HiDream-O1-Image",
+     "org": "HiDream.ai",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Pixel-level unified transformer with no external VAE or text encoder, usable for editing; nine community quantisations exist.",
+     "good_at": "Unified generate/edit, MIT, sd.cpp support.",
+     "weak_at": "Reference code needs CUDA and flash-attn tweaks; the optional prompt agent needs Gemma weights.",
+     "people_say": "Moderate Hub download numbers; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/HiDream-ai/HiDream-O1-Image"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Jeveration",
+     "org": "linlinlinlinsdada",
+     "kind": "neural-model",
+     "params": "LoRA on Qwen3.5-4B (~4 GB + 1.2 GB decoder)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Frozen VLM with LoRA that emits a whole 512x512 image in a single forward pass, also doing image-to-image and dense prediction.",
+     "good_at": "One-pass generation, multi-task.",
+     "weak_at": "512 px, English only, dense heads trained on indoor scenes.",
+     "people_say": "Well liked on the Hub for a one-person release (≈100 likes); GGUF and MLX conversions appeared within days.",
+     "links": {
+      "hf": "https://huggingface.co/linlinlinlinsdada/Jeveration"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "dflow 2B",
+     "org": "data-archetype",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MG-BY-NC-2.0 (non-commercial); ComfyUI nodes GPL-3.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A 2B text-to-image denoiser trained from scratch on one GPU, reading plain captions or JSON layout captions with exact quoted text; Gemma text encoder.",
+     "good_at": "Photography and classical-art looks, letter-accurate quoted text, 8 GB cards.",
+     "weak_at": "Preview-stage: hands, anatomy, small text and >1 MP are unreliable; non-commercial.",
+     "people_say": "New release; only likes and quantisations seen.",
+     "links": {
+      "hf": "https://huggingface.co/data-archetype/dflow_2b"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LongCat-Image",
+     "org": "Meituan LongCat",
+     "kind": "neural-model",
+     "params": "~6B (not on card)",
+     "footprint_gb": 10,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (Edit card)",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "Bilingual image generator with a matching edit model; sd.cpp supports both and GGUF builds exist. Edit card says about 18 GB with CPU offload.",
+     "good_at": "Chinese-English prompts, consistency in multi-turn edits.",
+     "weak_at": "Text must be quoted to render well.",
+     "people_say": "Steady but small interest; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/meituan-longcat/LongCat-Image"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Stable Diffusion XL 1.0 + Illustrious / NoobAI-XL",
+     "org": "Stability AI; Onoma AI; Laxhar Dream Lab",
+     "kind": "neural-model",
+     "params": "3.5B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "CreativeML OpenRAIL++-M (SDXL); Fair AI Public License 1.0-SD (Illustrious, NoobAI)",
+     "released": "2023-07",
+     "status": "maintained",
+     "does": "The UNet generation that still anchors the ecosystem: SDXL base is still a top-five download, and the anime fine-tune family (Illustrious XL, NoobAI-XL 1.1, Pony V6, Animagine XL 4) plus Juggernaut XL v9 carry most LoRAs.",
+     "good_at": "Huge model and LoRA library, 6-8 GB VRAM, ControlNet/IP-Adapter support, seamless tiling and inpainting tools all assume it.",
+     "weak_at": "Weak prompt following and text vs 2026 DiTs; fine-tune licences carry usage clauses.",
+     "people_say": "StableGen still recommends SDXL for 8 GB cards and a reviewer on a 16 GB card still calls Flux.1/SDXL-class models fine on modest hardware.",
+     "links": {
+      "hf": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+      "home": "https://huggingface.co/Laxhar/noobai-XL-1.1"
+     },
+     "community_links": [
+      "https://diffusiondoodles.substack.com/p/open-source-diffusion-model-summary",
+      "https://github.com/leejet/stable-diffusion.cpp/issues/761"
+     ]
+    },
+    {
+     "name": "Stable Diffusion 3.5 Medium",
+     "org": "Stability AI",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Stability Community License (free under US$1M revenue)",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "2B MMDiT with T5 text encoder; card suggests NF4 and CPU offload to cut VRAM.",
+     "good_at": "Lower VRAM than SD3.5 Large, broad style.",
+     "weak_at": "Edge artefacts past 256 T5 tokens; ecosystem moved to newer DiTs.",
+     "people_say": "Mostly seen as an older option now.",
+     "links": {
+      "hf": "https://huggingface.co/stabilityai/stable-diffusion-3.5-medium"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Stable Diffusion 1.5",
+     "org": "RunwayML / Stability (mirror)",
+     "kind": "neural-model",
+     "params": "0.86B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "CreativeML OpenRAIL-M",
+     "released": "2022-10",
+     "status": "superseded",
+     "does": "The original latent-diffusion workhorse; runs in 2-4 GB and on phones and NPUs through Core ML, MNN and QNN builds.",
+     "good_at": "Tiny footprint, enormous LoRA/ControlNet/embedding catalogue, phone and NPU ports (Local Dream, Qualcomm AI Hub).",
+     "weak_at": "Poor text, hands and prompt adherence by 2026 standards.",
+     "people_say": "Still the model local-on-phone apps target first.",
+     "links": {
+      "hf": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FLUX.1 schnell / dev",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (schnell); FLUX.1 [dev] Non-Commercial License (dev)",
+     "released": "2024-08",
+     "status": "superseded",
+     "does": "Previous-generation 12B flow transformer; schnell is the Apache 4-step version, dev the higher-quality non-commercial one with the biggest LoRA library.",
+     "good_at": "Large community catalogue, GGUF everywhere, still a good fit for 12 GB cards.",
+     "weak_at": "Plastic skin and the 'Flux chin', slower than klein.",
+     "people_say": "A 16 GB reviewer still considers it 'good on lower-spec hardware' with 'many LoRAs and finetunes'.",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/FLUX.1-schnell"
+     },
+     "community_links": [
+      "https://diffusiondoodles.substack.com/p/open-source-diffusion-model-summary"
+     ]
+    },
+    {
+     "name": "Lumina-Image 2.0",
+     "org": "Alpha-VLLM (Shanghai AI Lab)",
+     "kind": "neural-model",
+     "params": "2B/2.6B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Flow-based DiT with a Gemma encoder; NetaYume Lumina is a widely used anime fine-tune.",
+     "good_at": "Anime fine-tunes, Apache.",
+     "weak_at": "Smaller ecosystem than SDXL or Flux.",
+     "people_say": "Mostly encountered via the Neta/NetaYume anime fine-tunes.",
+     "links": {
+      "hf": "https://huggingface.co/Alpha-VLLM/Lumina-Image-2.0"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kolors",
+     "org": "Kuaishou",
+     "kind": "neural-model",
+     "params": "~2.6B UNet + ChatGLM3",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-07",
+     "status": "stale",
+     "does": "Bilingual SDXL-style UNet with a ChatGLM3-6B encoder.",
+     "good_at": "Chinese prompts, photorealism.",
+     "weak_at": "Overtaken by DiTs.",
+     "people_say": "Rarely discussed in 2026.",
+     "links": {
+      "hf": "https://huggingface.co/Kwai-Kolors/Kolors"
+     },
+     "community_links": []
+    },
+    {
+     "name": "stable-diffusion.cpp",
+     "org": "leejet / community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2023-08",
+     "status": "active",
+     "does": "Plain C/C++ ggml runtime for SD, SDXL, FLUX, Qwen-Image, Z-Image, MOSS, Krea 2, Chroma, PixArt and more, with GGUF, Vulkan/CUDA/Metal/OpenCL/SYCL backends, a built-in web UI, TAESD and VAE tiling. Day-0 support follows major releases.",
+     "good_at": "Low-VRAM and CPU use (even 4 GB for ERNIE-Image), single binary, quantised models.",
+     "weak_at": "Fast-moving CLI, VAE allocations can fail on Vulkan, no training.",
+     "people_say": "Vulkan users on 8 GB AMD cards hit large single VAE allocations; maintainers advise --vae-tiling. Early issues show people squeezing 128x128 nano-SD onto laptop CPUs.",
+     "links": {
+      "repo": "https://github.com/leejet/stable-diffusion.cpp"
+     },
+     "community_links": [
+      "https://github.com/leejet/stable-diffusion.cpp/issues/28",
+      "https://github.com/leejet/stable-diffusion.cpp/issues/761"
+     ]
+    },
+    {
+     "name": "ComfyUI",
+     "org": "Comfy Org",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023-01",
+     "status": "active",
+     "does": "Node-graph front-end and backend that gets day-0 support for nearly every model above and is the target for Comfy-Org repacks, TAESD previews and Krita/Blender add-ons. Free to run locally.",
+     "good_at": "Every new model, quantised loaders, workflows, offload.",
+     "weak_at": "Steep learning curve, breaking updates.",
+     "people_say": "Users run ComfyUI locally for image and video work, and one says most new workflows they see include a prompt-improvement stage. A common complaint is that the default Load Video node decodes every frame into VRAM, which exhausts memory on longer clips. Another user recommends the SeedVR2 upscaler inside ComfyUI.",
+     "links": {
+      "repo": "https://github.com/Comfy-Org/ComfyUI"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50729384",
+      "https://news.ycombinator.com/item?id=50712262",
+      "https://news.ycombinator.com/item?id=50707596"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "InvokeAI / SD.Next / Fooocus",
+     "org": "Invoke; Vlad Mandic; Illyasviel",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (InvokeAI, SD.Next); GPL-3.0 (Fooocus)",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Friendlier front-ends: InvokeAI (canvas editing), SD.Next (all-in-one with video), Fooocus (SDXL only, now in bug-fix long-term-support mode).",
+     "good_at": "Approachable UIs and inpaint canvases.",
+     "weak_at": "Fooocus will not add new architectures; fewer day-0 models than ComfyUI.",
+     "people_say": "Early InvokeAI issues show users getting Stable Diffusion running on Apple MPS, and one M1 user reported textual inversion training working on a work-in-progress branch.",
+     "links": {
+      "repo": "https://github.com/invoke-ai/InvokeAI"
+     },
+     "community_links": [
+      "https://github.com/invoke-ai/InvokeAI/issues/431",
+      "https://github.com/invoke-ai/InvokeAI/issues/517"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "mflux / Draw Things / Local Dream",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "apple",
+      "phone",
+      "npu"
+     ],
+     "licence": "MIT (mflux); Local Dream: see repo (no SPDX identified)",
+     "released": "2024",
+     "status": "active",
+     "does": "Native Mac (MLX) and Android (Snapdragon NPU via QNN/MNN) runtimes for local image generation; Local Dream targets SD1.5 and SDXL on Hexagon NPUs.",
+     "good_at": "Phones and Apple Silicon without Python.",
+     "weak_at": "Phone support is SD1.5/SDXL-class only; Mac engines track a subset of models.",
+     "people_say": "Hub threads for Z-Image, klein and Krea 2 repeatedly feature Metal/Swift and ncnn-Vulkan runtimes for Macs and phones.",
+     "links": {
+      "repo": "https://github.com/mflux-community/mflux",
+      "home": "https://github.com/xororz/local-dream"
+     },
+     "community_links": [
+      "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/discussions",
+      "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/discussions"
+     ]
+    },
+    {
+     "name": "MiniMax-H3-Image",
+     "org": "MiniMax",
+     "kind": "neural-model",
+     "params": "33.1B DiT (+Qwen3-VL-32B text encoder)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MiniMax-H3-Image Community License (not an OSI licence; read before commercial use)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Single-checkpoint text-to-image and multi-reference editing that makes about 16-megapixel images (up to 4096x4096) in 6 distilled steps with no CFG. Borderline for 16 GB: community GGUF builds of the pruned DiT run 6.9 GB (Q2_K) to 14.1 GB (Q5_K_M), but the Qwen3-VL-32B text encoder and a 24-channel VAE are separate downloads that must be quantised or offloaded.",
+     "good_at": "Very high resolution straight from the model, instruction following, one checkpoint for generate and edit, native ComfyUI-GGUF loading.",
+     "weak_at": "Heavy companion encoder, short English-only card, custom (non-standard) licence, quantised quality below Q4 is untested by anyone independent.",
+     "people_say": "The Hub shows it as the most-liked 2026 image release in this sweep (about 1,575 likes on the official repo, millions of downloads of the Comfy-Org repack and a GGUF repack with several hundred thousand), so people are clearly running it locally on 12-16 GB cards; the GGUF card recommends Q4_K_M for 16 GB.",
+     "links": {
+      "hf": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
+      "repo": "https://github.com/MiniMax-AI/MiniMax-H3-Image"
+     },
+     "community_links": [
+      "https://huggingface.co/Abiray/MiniMax-H3-Image-GGUF",
+      "https://huggingface.co/Comfy-Org/MiniMax-H3-Image"
+     ]
+    },
+    {
+     "name": "Kromoss (MOSS-Image full fine-tune)",
+     "org": "lodestones (community)",
+     "kind": "neural-model",
+     "params": "5.1B (+Qwen3.5-9B encoder)",
+     "footprint_gb": 7,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Full 1024 px fine-tune of OpenMOSS MOSS-Image-Base, drop-in for MOSS-Image-SFT, shipped with two 8-step CFG-1 turbo LoRAs (DMD and DMD2) and an INT8 build of 5.4 GB.",
+     "good_at": "Open licence, 8-step turbo path, small DiT, native in current ComfyUI.",
+     "weak_at": "Still needs the 9B text encoder, a single community author, no independent comparison to MOSS-Image-SFT.",
+     "people_say": "About 442 likes and 100K downloads on the Hub within weeks; the card itself says it is a drop-in replacement for MOSS-Image-SFT.",
+     "links": {
+      "hf": "https://huggingface.co/lodestones/Kromoss"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "HiDream-I1 (Full / Dev / Fast)",
+     "org": "HiDream.ai",
+     "kind": "neural-model",
+     "params": "17B (+Llama-3.1-8B and CLIP/T5 encoders)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Sparse-DiT text-to-image family from 2025 that used four text encoders; fits 16 GB only through GGUF or NF4 builds with encoder offloading.",
+     "good_at": "MIT licence, strong prompt adherence for its era, large LoRA and GGUF ecosystem.",
+     "weak_at": "Four-encoder stack is memory hungry, slow, largely overtaken by Z-Image, Qwen-Image 2.1 and klein.",
+     "people_say": "Commenters describe HiDream-I1 as strong on prompt adherence, with one tester finding it comparable to Flux and another saying it gives even better results than a competing model they name. Users run it on consumer hardware (one used the Dev variant for comparison images) and one reports getting better results from their own implementation in Draw Things. It is also discussed in the context of image-to-image workflows, where one user still wants better multi-image guidance than it offers.",
+     "links": {
+      "hf": "https://huggingface.co/HiDream-ai/HiDream-I1-Full",
+      "paper": "https://arxiv.org/abs/2505.22705"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43689015",
+      "https://news.ycombinator.com/item?id=43620781",
+      "https://news.ycombinator.com/item?id=43923070",
+      "https://news.ycombinator.com/item?id=43922383",
+      "https://news.ycombinator.com/item?id=43687779"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "CogView4-6B",
+     "org": "Zhipu AI / Tsinghua (THUDM)",
+     "kind": "neural-model",
+     "params": "6.4B (GLM-4-9B text encoder)",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Bilingual (Chinese and English) text-to-image DiT using a GLM-4 text encoder; good at Chinese text rendering and arbitrary resolutions.",
+     "good_at": "Chinese prompts and in-image Chinese text, Apache licence, diffusers support.",
+     "weak_at": "Heavier encoder than DiT, less community tooling than Flux or Qwen-Image.",
+     "people_say": "About 1.8M Hub downloads show steady use, mostly through diffusers pipelines rather than ComfyUI.",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/CogView4-6B",
+      "paper": "https://arxiv.org/abs/2403.05121"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OmniGen2",
+     "org": "VectorSpaceLab (BAAI)",
+     "kind": "neural-model",
+     "params": "~4B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Unified multimodal generator: text-to-image, instruction editing and in-context generation with several reference images from one model.",
+     "good_at": "Multi-image subject-driven generation without per-subject training, Apache licence.",
+     "weak_at": "Quality now trails the 2026 klein and Qwen-Image releases, slower than distilled models.",
+     "people_say": "Practitioners mention OmniGen2 mostly as one of the open options in model comparisons. It was among the local models that came reasonably close on a hard prompt involving an unusual object, though smaller models like it need extra prompting to describe the object physically. It's also listed among the edit models in a comparison, where careful prompting can limit its tendency to alter the image globally, and one commenter wishes open models like it got as much attention as Flux Kontext.",
+     "links": {
+      "hf": "https://huggingface.co/OmniGen2/OmniGen2",
+      "paper": "https://arxiv.org/abs/2506.18871"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46655718",
+      "https://news.ycombinator.com/item?id=45217118",
+      "https://news.ycombinator.com/item?id=44561199"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Kandinsky 5.0 Image Lite",
+     "org": "Kandinsky Lab (Sber)",
+     "kind": "neural-model",
+     "params": "6B",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-11",
+     "status": "maintained",
+     "does": "Russian-built 6B text-to-image DiT at about 1K resolution with strong text writing and Russian-culture concepts.",
+     "good_at": "MIT licence, Russian and English prompts, text in images.",
+     "weak_at": "Needs 100 sampling steps in the SFT release, smaller community than Flux or Qwen.",
+     "people_say": "The comments are mostly GitHub issues about setup and ecosystem support rather than image quality. Users report ComfyUI trouble (custom nodes not showing up, a hard FlashAttention2 requirement with no SDPA fallback) and ask for a core ComfyUI integration, T2I/I2I workflows, and example LoRA training code so community trainers can support it.",
+     "links": {
+      "hf": "https://huggingface.co/kandinskylab/Kandinsky-5.0-T2I-Lite",
+      "paper": "https://arxiv.org/abs/2511.14993",
+      "repo": "https://github.com/kandinskylab/kandinsky-5"
+     },
+     "community_links": [
+      "https://github.com/kandinskylab/kandinsky-5/issues/112",
+      "https://github.com/kandinskylab/kandinsky-5/issues/18",
+      "https://github.com/kandinskylab/kandinsky-5/issues/56",
+      "https://github.com/kandinskylab/kandinsky-5/issues/69",
+      "https://github.com/kandinskylab/kandinsky-5/issues/12"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FLUX.1 Krea [dev]",
+     "org": "Black Forest Labs with Krea",
+     "kind": "neural-model",
+     "params": "11.9B (+T5-XXL, CLIP)",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "FLUX.1-dev Non-Commercial License (gated)",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Opinionated aesthetic fine-tune of FLUX.1 dev aimed at less plastic, more photographic images; same architecture and ecosystem as FLUX.1 dev.",
+     "good_at": "Less over-smoothed look than FLUX.1 dev, works with FLUX LoRAs, GGUF and Nunchaku builds.",
+     "weak_at": "Non-commercial licence, gated, 12B is large without quantisation.",
+     "people_say": "The makers describe it as an opinionated model that aims for realistic, diverse images without oversaturated textures. It was distilled so that existing FLUX.1 dev finetuning code and workflows can be reused. Reception in the comments is mixed: one user hit gated-repo access errors when setting it up, and another reported that it scored worse than stock FLUX.1 dev in their own comparison. Someone from the team suggested a 4-8 bit SVDQuant version would make it friendlier to consumer hardware.",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44748454",
+      "https://news.ycombinator.com/item?id=44750403",
+      "https://news.ycombinator.com/item?id=44758552",
+      "https://news.ycombinator.com/item?id=48127133",
+      "https://news.ycombinator.com/item?id=44750448"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Playground v2.5",
+     "org": "Playground",
+     "kind": "neural-model",
+     "params": "2.6B (SDXL architecture)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Playground v2.5 Community License (non-OSI, see card)",
+     "released": "2024-02",
+     "status": "superseded",
+     "does": "SDXL-architecture model trained for more vivid, aesthetic images; loads as a normal StableDiffusionXL pipeline.",
+     "good_at": "Drop-in for SDXL tooling, vivid colour and contrast.",
+     "weak_at": "Dated prompt understanding, fixed to SDXL-class text handling.",
+     "people_say": "Still about 9.4M downloads on the Hub, mostly pipeline defaults and Spaces rather than new work.",
+     "links": {
+      "hf": "https://huggingface.co/playgroundai/playground-v2.5-1024px-aesthetic"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Janus-Pro-7B",
+     "org": "DeepSeek",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-01",
+     "status": "stale",
+     "does": "Unified autoregressive multimodal model that both understands images and generates them, with separate vision encoders for each task.",
+     "good_at": "One 7B model for captioning and generation, MIT-licensed code.",
+     "weak_at": "Image generation is low resolution and far behind diffusion models; no longer a quality option.",
+     "people_say": "It still has 3.6K likes and 2M downloads from the January 2025 launch, but most image-generation use has moved to diffusion DiTs.",
+     "links": {
+      "hf": "https://huggingface.co/deepseek-ai/Janus-Pro-7B",
+      "paper": "https://arxiv.org/abs/2501.17811"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Stable Cascade",
+     "org": "Stability AI",
+     "kind": "neural-model",
+     "params": "~1B stage C + stage B/A",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Stability AI non-commercial research licence (Hub tag: other)",
+     "released": "2024-02",
+     "status": "superseded",
+     "does": "Three-stage Wuerstchen-style pipeline that works in a very compressed latent space so training and fine-tuning are cheap.",
+     "good_at": "Cheap fine-tuning, fast decoding for its quality.",
+     "weak_at": "Non-commercial licence, abandoned by Stability in favour of SD3.",
+     "people_say": "Still 1.5M downloads and 1.3K likes but no new releases since early 2024.",
+     "links": {
+      "hf": "https://huggingface.co/stabilityai/stable-cascade"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SVDQuant / Nunchaku (4-bit FLUX and Qwen-Image builds)",
+     "org": "MIT Han Lab / Nunchaku team",
+     "kind": "library",
+     "params": "4-bit builds of 12B-20B DiTs",
+     "footprint_gb": 7,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Weights follow the base model licence (FLUX.1-dev non-commercial); check repo for code licence",
+     "released": "2025",
+     "status": "active",
+     "does": "SVDQuant 4-bit inference engine and prequantised checkpoints that cut DiT memory by several times and speed up RTX-class cards.",
+     "good_at": "Makes FLUX-class and 20B models practical on 8-12 GB, fast on recent NVIDIA GPUs.",
+     "weak_at": "NVIDIA-only, tied to supported model list, ComfyUI node must be kept in sync.",
+     "people_say": "Users got the 4-bit SVDQuant FLUX checkpoints loading, though early attempts were only 'almost working' and logged warnings. Defenders argue the method goes beyond routine compression, and the authors claim better image quality than INT4 on NVFP4 Blackwell GPUs.",
+     "links": {
+      "hf": "https://huggingface.co/nunchaku-ai/nunchaku-flux.1-dev",
+      "paper": "https://arxiv.org/abs/2411.05007"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42095628",
+      "https://news.ycombinator.com/item?id=42095276",
+      "https://news.ycombinator.com/item?id=43134908"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "Hugging Face text-to-image trending",
+    "Comfy-Org repacks on the Hub",
+    "leejet/stable-diffusion.cpp release notes",
+    "unsloth GGUF repos",
+    "r/StableDiffusion and r/comfyui",
+    "Civitai base-model tally",
+    "BFL, Tongyi-MAI, OpenMOSS, Krea, inclusionAI, Baidu ERNIE",
+    "Comfy-Org repack pages (fastest day-0 ComfyUI files)",
+    "lodestones, Kohaku and ostris on Hugging Face",
+    "Hugging Face text-to-image sorted by likes30d"
+   ],
+   "gap": "No open ≤16 GB model reliably matches closed leaders on world knowledge and long text; distilled models lack seed diversity; no ControlNet/edit variants yet for Krea 2 or MOSS beyond community LoRAs; independent, reproducible side-by-side comparisons are mostly missing."
+  },
+  {
+   "name": "Tiny / trainable text-to-image",
+   "does": "Small (roughly 0.2-2B) text-to-image models that run on phones, CPUs or 4-6 GB GPUs, or that can be trained or fine-tuned from scratch on a hobbyist or small-lab budget.",
+   "uses": [
+    "Phones, Raspberry Pi and laptop CPUs",
+    "Training a house-style model from scratch on a single node",
+    "Pixel-art and sprite specialists",
+    "Real-time one-step previews",
+    "Teaching and research on diffusion training"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "General-purpose text-to-image below about 1B parameters is still mostly a research or hobby tier, but the 'trainable from scratch' corner is lively: AMD's Nitro-E (304M, MIT) trains in about 1.5 days on 8 MI300X, MicroDiT (1.16B) cost about US$1,900, Photoroom's PRX (1.3B) was trained entirely from scratch, and hobbyists release 166M-333M models. The other direction is compression: Prism ML's Bonsai Image squeezes FLUX.2 klein 4B to a ternary 1.2 GB transformer (4.5 GB total on CUDA), and a ternary port runs on a phone Adreno GPU. One-step distillations (SANA-Sprint 0.6B, SDXS, NitroFusion2, SD-Turbo) remain the practical route to real-time. Below about 200M parameters the results are specialist tools (pixel art, sprites) rather than general generators, and the text encoder often outweighs the denoiser.",
+   "entries": [
+    {
+     "name": "Nitro-E",
+     "org": "AMD",
+     "kind": "neural-model",
+     "params": "304M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Tiny E-MMDiT text-to-image model (512 px) trained from scratch in about 1.5 days on one 8x MI300X node; 20 steps base and a 4-step distilled version. Sister models Nitro-T 0.6B/1.2B and Nitro-1 distill SD and PixArt.",
+     "good_at": "Cheap to train and fine-tune, MIT, DC-AE latent, fits any GPU.",
+     "weak_at": "512 px general quality limited; training instructions are in the repo, not the card.",
+     "people_say": "Users on the repo reported odd samples on A100/3090 until the AMD team fixed a bug, and others asked about ONNX export and diffusers integration; reviewers called samples 'surprisingly not bad for 300M'.",
+     "links": {
+      "hf": "https://huggingface.co/amd/Nitro-E",
+      "repo": "https://github.com/AMD-AGI/Nitro-E"
+     },
+     "community_links": [
+      "https://github.com/AMD-AGI/Nitro-E/issues/2",
+      "https://github.com/AMD-AGI/Nitro-E/issues/7"
+     ]
+    },
+    {
+     "name": "Nitro-T 0.6B / 1.2B",
+     "org": "AMD",
+     "kind": "neural-model",
+     "params": "0.6B / 1.2B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "PixArt-alpha-like DiT trained from scratch in under a day on 32 MI300X with a Llama-3.2-1B text encoder; 512 px.",
+     "good_at": "Reproducible low-cost training recipe.",
+     "weak_at": "Needs diffusers 0.34+ and a separate Llama encoder; modest quality.",
+     "people_say": "Very low download counts; mostly read as a training recipe.",
+     "links": {
+      "hf": "https://huggingface.co/amd/Nitro-T-0.6B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MicroDiT (micro_diffusion)",
+     "org": "Sony Research / Vikash Sehwag et al.",
+     "kind": "neural-model",
+     "params": "1.16B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "stale",
+     "does": "Sparse DiT trained from scratch on a micro budget (about US$1,890, 2.6 days on 8xH100 per the card) at 256 then 512 px.",
+     "good_at": "Full public recipe and four checkpoints.",
+     "weak_at": "Older and the 16-channel VAE variant scores worse.",
+     "people_say": "Cited as the reference 'diffusion for a couple of thousand dollars' study; the Hub repo has a few dozen likes.",
+     "links": {
+      "hf": "https://huggingface.co/VSehwag24/MicroDiT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PRX (Photoroom Experimental)",
+     "org": "Photoroom",
+     "kind": "neural-model",
+     "params": "1.3B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 with Gemma use restrictions",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Open text-to-image DiT trained entirely from scratch at 256/512/1024 px with T5-Gemma-2B encoder; 8-step distilled 512 px SFT variants exist and the training write-up is published in parts.",
+     "good_at": "Open training story, 8-step distilled variants, Apache.",
+     "weak_at": "1024 px model still beta; training posts incomplete.",
+     "people_say": "Small Hub following; the 1024 beta has the most likes.",
+     "links": {
+      "hf": "https://huggingface.co/Photoroom/prx-512-t2i-sft-distilled"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SANA-Sprint 0.6B",
+     "org": "NVIDIA / MIT HAN Lab",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (card says research use only)",
+     "released": "2025",
+     "status": "maintained",
+     "does": "One-to-four-step distillation of SANA using a Gemma-2-2B text encoder and a 32x DC-AE; 1024 px images in a fraction of a second on a 4090; GGUF builds exist for stable-diffusion.cpp.",
+     "good_at": "Real-time generation at 1024 px, small.",
+     "weak_at": "Cannot render complex text; fingers; lossy autoencoder; card says research purposes.",
+     "people_say": "Mostly seen through GGUF/ComfyUI repacks; it is regarded as the smallest generally useful current model.",
+     "links": {
+      "hf": "https://huggingface.co/Efficient-Large-Model/Sana_Sprint_0.6B_1024px"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SANA 1.5 / SANA 1.6B",
+     "org": "NVIDIA / MIT HAN Lab",
+     "kind": "neural-model",
+     "params": "1.6B / 4.8B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (see cards)",
+     "released": "2025",
+     "status": "maintained",
+     "does": "Linear-attention DiT family with DC-AE (32x) latents; the 1.6B model was the original efficiency pitch and has a Nunchaku 4-bit build.",
+     "good_at": "High resolution (up to 4K) at small size.",
+     "weak_at": "Superseded in quality by 2026 DiTs.",
+     "people_say": "Little 2026 discussion; Hub listing shows 1.6B at ~220 likes.",
+     "links": {
+      "hf": "https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Bonsai Image (ternary / binary 4B)",
+     "org": "Prism ML",
+     "kind": "neural-model",
+     "params": "4B (transformer 1.21 GB packed)",
+     "footprint_gb": 7,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-06",
+     "status": "active",
+     "does": "FLUX.2 klein 4B turned into a ternary (about 1.7 bits per weight) transformer with Qwen3-4B 4-bit encoder, 4 steps and no CFG; about 6.8 GiB peak at 1024 px on an RTX 3080; also a 1-bit binary variant and MLX 2-bit builds.",
+     "good_at": "Smallest klein-quality model; 6 GB-class GPUs and Macs.",
+     "weak_at": "Not bit-identical to klein; small text and fine detail need checking; ternary kernels not hardware-native yet.",
+     "people_say": "People are intrigued that it runs on small devices: one commenter got a WebGPU demo producing an image in about 7 seconds at 4 steps on an M4, and another has had some success porting it to Android. Others push back on the claim of being the first image model of its size to run directly on an iPhone, pointing to FLUX.2 klein 4B in Draw Things (8-bit or 6-bit) and SDXL as already running there. The paper's reported memory use is also noted as low, around 2 GB for the 1-bit model and a bit over 2 GB for the ternary one.",
+     "links": {
+      "hf": "https://huggingface.co/prism-ml/bonsai-image-ternary-4B-gemlite-2bit"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48356675",
+      "https://news.ycombinator.com/item?id=49073766",
+      "https://news.ycombinator.com/item?id=48350290",
+      "https://news.ycombinator.com/item?id=48347711",
+      "https://news.ycombinator.com/item?id=48347454"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Bonsai Image Ternary 4B OpenCL (Android)",
+     "org": "nnopt-dev",
+     "kind": "neural-model",
+     "params": "~4B ternary",
+     "footprint_gb": 6,
+     "runs_on": [
+      "phone",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-12",
+     "status": "active",
+     "does": "A custom C++ OpenCL runtime that runs the Bonsai ternary model on a Snapdragon 8 Elite Adreno GPU; needs about 6 GB free RAM and 7.7 GB of weights.",
+     "good_at": "First sign of a >1B-class diffusion model on a phone GPU.",
+     "weak_at": "Verified on a single phone; full-image timing unclear.",
+     "people_say": "Brand-new, no discussion.",
+     "links": {
+      "hf": "https://huggingface.co/nnopt-dev/Bonsai-Image-Ternary-4B-OpenCL"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NitroFusion2",
+     "org": "ChenDY (Chen et al.)",
+     "kind": "neural-model",
+     "params": "6B (Z-Image-Turbo base)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "1-2 step adversarial distillation of Z-Image-Turbo; GGUF tiers from 2.0 GB (Q2) to 7.2 GB (Q8).",
+     "good_at": "One-step previews and live-prompt tools; very small GGUF.",
+     "weak_at": "Two-step artefacts need a de-distillation LoRA; depends on a ComfyUI bypass node.",
+     "people_say": "The only practitioner feedback is a complaint from someone who tried the 1-step demo on Hugging Face and could not get results that looked as good as the README images, and asked what the trick is for writing good prompts. Another comment only links to the project page and paper.",
+     "links": {
+      "hf": "https://huggingface.co/ChenDY/NitroFusion2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42380119"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SDXS-512",
+     "org": "IDKiro",
+     "kind": "neural-model",
+     "params": "0.3B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "openrail++",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "One-step SD-Turbo-distilled model at 512 px with a TAESD decoder; the DreamShaper version is faster and better, and GGUF builds exist.",
+     "good_at": "Real-time on weak GPUs and CPUs.",
+     "weak_at": "Lower quality, fp16 TAESD can be poor, decoder not compatible with new diffusers.",
+     "people_say": "Still the model people reach for on phones and Raspberry-class boards; a koboldcpp-style GGUF has ~10k downloads.",
+     "links": {
+      "hf": "https://huggingface.co/IDKiro/sdxs-512-0.9"
+     },
+     "community_links": [
+      "https://github.com/leejet/stable-diffusion.cpp/issues/28"
+     ]
+    },
+    {
+     "name": "SD-Turbo / SDXL-Turbo",
+     "org": "Stability AI",
+     "kind": "neural-model",
+     "params": "0.9B / 3.5B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Stability AI community terms (card: non-commercial and commercial per licence page)",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "Adversarial-distilled SD2.1 and SDXL for one-step 512 px generation; SD-Turbo has about 340k monthly downloads.",
+     "good_at": "Fast previews and img2img.",
+     "weak_at": "512 px, cannot render legible text, faces off.",
+     "people_say": "Widely used as a speed baseline.",
+     "links": {
+      "hf": "https://huggingface.co/stabilityai/sd-turbo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Segmind Vega / SSD-1B",
+     "org": "Segmind",
+     "kind": "neural-model",
+     "params": "0.7B (Vega) / 1.3B (SSD-1B)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (Vega card)",
+     "released": "2023-12",
+     "status": "stale",
+     "does": "Pruned and distilled SDXL (Vega is 70% smaller) usable in sd.cpp and ONNX, with a 'VegaRT' realtime LCM variant.",
+     "good_at": "Smaller SDXL-compatible LoRA host.",
+     "weak_at": "Struggles with photorealism and text.",
+     "people_say": "Listed in sd.cpp docs as a distilled-SD option; one sd.cpp issue about Tiny-SD drew 33 comments.",
+     "links": {
+      "hf": "https://huggingface.co/segmind/Segmind-Vega"
+     },
+     "community_links": [
+      "https://github.com/leejet/stable-diffusion.cpp/issues/28"
+     ]
+    },
+    {
+     "name": "MiniT2I (B-16-MF compact)",
+     "org": "lox9973 (MiniT2I port)",
+     "kind": "neural-model",
+     "params": "0.3B pipeline (315M)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Compact 512 px MeanFlow text-to-image model distilled in 4 steps, with FLAN-T5 conditioning; supported in stable-diffusion.cpp.",
+     "good_at": "Smallest runnable general text-to-image in sd.cpp.",
+     "weak_at": "Fixed 512x512, weak anatomy and text, no safety checker.",
+     "people_say": "No discussion; appears in sd.cpp model list.",
+     "links": {
+      "hf": "https://huggingface.co/lox9973/MiniT2I-B-16-MF-compact"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "HobbyLM-image-2",
+     "org": "rootxhacker",
+     "kind": "neural-model",
+     "params": "333M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "One 333M flow-matching DiT that does text-to-image, instruction editing and glyph-guided text rendering at 512/768 px.",
+     "good_at": "A hobbyist-scale one-in-all model.",
+     "weak_at": "Edits are unreliable, text only 1-3 words, small faces and hands fail.",
+     "people_say": "New solo release; no threads.",
+     "links": {
+      "hf": "https://huggingface.co/rootxhacker/HobbyLM-image-2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Otaku TTI 1.1",
+     "org": "OtakuTTI",
+     "kind": "neural-model",
+     "params": "166M UNet",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "CC BY-NC 4.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Anime-only 512 px latent diffusion model trained under a 60 W laptop budget; 333 MB fp16, about 1.4 GB VRAM, 1-1.5 s per image on a laptop GPU.",
+     "good_at": "Runs in a second on entry laptops and on CPU.",
+     "weak_at": "Non-commercial; below ~200M parameters the results are modest.",
+     "people_say": "An earlier community thread cited in the sweep answered with 'I dont see any value in this'; no first-hand thread read this pass.",
+     "links": {
+      "hf": "https://huggingface.co/OtakuTTI/Otaku-TTI-1.1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LiliPixel V1 190M",
+     "org": "Pinkstack",
+     "kind": "neural-model",
+     "params": "191M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "openmdw-1.1",
+     "released": "2026-11",
+     "status": "active",
+     "does": "From-scratch text-to-pixel-art DiT producing 16/32/64 px RGBA sprites in about 1 GB of memory with a frozen 346M text encoder.",
+     "good_at": "Native tiny sprites that run on CPU.",
+     "weak_at": "Complex scenes fail; 64 px hallucinates, so generate 8-16 and pick.",
+     "people_say": "A 'pixel-art' bucket model; cross-listed with the pixel-art category.",
+     "links": {
+      "hf": "https://huggingface.co/Pinkstack/LiliPixel-V1-190M"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RD Flow 64",
+     "org": "Retro Diffusion",
+     "kind": "neural-model",
+     "params": "271M (+3.1B prompt reader)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "RD Flow 64 Model License (non-commercial; outputs yours)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Draws true 64x64 pixel art from a generated palette; the 271M drawer fits a 2 GB GPU while the Qwen3-VL-derived prompt reader (6.2 GB) can run on CPU.",
+     "good_at": "Real pixel grids with transparency.",
+     "weak_at": "Needs long captions, limited subject range, low seed variety.",
+     "people_say": "The one commenter guessed that Retro Diffusion's project is about generating pixel art for games from prompts, via a site plus the published rd-flow-64 weights. They didn't report using the model directly, so there's no firsthand feedback on quality or performance here.",
+     "links": {
+      "hf": "https://huggingface.co/Retro-Diffusion/rd-flow-64"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50665115"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PixArt-Sigma 0.6B (and 900M)",
+     "org": "PixArt-alpha team",
+     "kind": "neural-model",
+     "params": "0.6B / 0.9B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "openrail++",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "Low-cost-training DiT with a T5 encoder; 4K variants; a 900M community enlargement exists and sd.cpp supports PixArt.",
+     "good_at": "Cheap to run, nice base for hobby training.",
+     "weak_at": "Outpaced by Flux/Z-Image-class models; T5-XXL encoder dominates VRAM.",
+     "people_say": "Mentioned in sd.cpp docs; little 2026 chatter.",
+     "links": {
+      "hf": "https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-1024-MS"
+     },
+     "community_links": []
+    },
+    {
+     "name": "miniSD / nano-SD (256 and 128 px SD fine-tunes)",
+     "org": "justinpinkney; bguisard",
+     "kind": "neural-model",
+     "params": "0.86B (UNet)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "CreativeML OpenRAIL-M",
+     "released": "2023-08",
+     "status": "stale",
+     "does": "SD 1.x/2.x fine-tuned to coherent 256 and 128 px output so CPU and laptop inference is feasible (about 63 s for a 128 px face at 40 steps on a Ryzen 7 4700U in the 2023 thread).",
+     "good_at": "Makes standard SD runtimes usable on weak CPUs.",
+     "weak_at": "Tiny output sizes; SD2 variants not supported by early sd.cpp.",
+     "people_say": "The sd.cpp thread shows people comparing laptop CPUs, a phone taking ~55 minutes for 512 px on CPU vs 13 minutes with Vulkan.",
+     "links": {
+      "hf": "https://huggingface.co/justinpinkney/miniSD"
+     },
+     "community_links": [
+      "https://github.com/leejet/stable-diffusion.cpp/issues/28"
+     ]
+    },
+    {
+     "name": "ai-toolkit and KohakuMossTrainer",
+     "org": "ostris; KohakuBlueleaf",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (ai-toolkit)",
+     "released": "2024",
+     "status": "active",
+     "does": "Training toolkits for LoRA and full fine-tuning of FLUX.2, Qwen-Image, Z-Image, MOSS and Krea 2 on one GPU; the practical route to a house-style model.",
+     "good_at": "Low-VRAM LoRA recipes, adapters for distilled models.",
+     "weak_at": "Hardware needs vary (a Krea 2 full finetune is reported at ~48 GB).",
+     "people_say": "Krea 2 and Anima LoRA threads use AI-Toolkit; ROCm training of MOSS on an iGPU worked but was very slow.",
+     "links": {
+      "repo": "https://github.com/ostris/ai-toolkit"
+     },
+     "community_links": [
+      "https://huggingface.co/krea/Krea-2-Turbo/discussions",
+      "https://lilting.ch/en/articles/moss-image-kana-lora-evo-x2-rocm"
+     ]
+    },
+    {
+     "name": "Tessera-small",
+     "org": "thejagstudio (Jagrat Patel)",
+     "kind": "neural-model",
+     "params": "47.6M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Masked discrete-diffusion transformer that treats a 16x16 sprite as 256 palette tokens and unmasks them in parallel in about 16 steps, conditioned on a frozen CLIP text encoder; no VAE and no autoregression. An ONNX build (226 MB) runs in the browser on WebGPU.",
+     "good_at": "Tiny pixel-art icons and emoji, inpainting, runs in a browser tab.",
+     "weak_at": "Only 16x16 output, non-commercial licence, trained on one pixel-art dataset.",
+     "people_say": "The Hub card reports it as a one-evening 5.5 h training run and the author ships a WebGPU Space; the repo has about 100 likes and is used by several emoji-maker Spaces.",
+     "links": {
+      "hf": "https://huggingface.co/thejagstudio/tessera-small"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "P-JiT 21K (Linum)",
+     "org": "Linum AI",
+     "kind": "neural-model",
+     "params": "2.2B (+Qwen3.5-4B encoder)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "research-only",
+     "does": "Pixel-space (no VAE) text-to-image diffusion model trained from scratch for about US$21K of compute on 660M samples, released as a research artefact.",
+     "good_at": "Shows how cheaply a decent 1 MP model can be trained, fully open weights and code.",
+     "weak_at": "Cannot write text (text images were deliberately filtered out), needs long 50-80 word captions, 50 sampling steps, rough edges per the authors.",
+     "people_say": "The authors say the results surprised them for the size and that it is an experimental stepping stone for a video model, not a product.",
+     "links": {
+      "hf": "https://huggingface.co/Linum-AI/pjit-21k",
+      "repo": "https://github.com/Linum-AI/pjit-21k",
+      "home": "https://www.linum.ai/field-notes/pjit-21k"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Meissonic",
+     "org": "MeissonFlow (academic authors, see paper)",
+     "kind": "neural-model",
+     "params": "1.0B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "Non-autoregressive masked generative transformer that makes about 1024 px images without a diffusion loop; designed to run on consumer cards.",
+     "good_at": "Small, fast token-based generator, Apache licence.",
+     "weak_at": "Quality is below modern DiTs, small community, low download counts.",
+     "people_say": "Only about 3.7K downloads, so it is mostly a research reference for non-diffusion image generators.",
+     "links": {
+      "hf": "https://huggingface.co/MeissonFlow/Meissonic",
+      "paper": "https://arxiv.org/abs/2410.08261",
+      "repo": "https://github.com/viiika/Meissonic"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SDXL-Lightning / Hyper-SD (step-distillation LoRAs)",
+     "org": "ByteDance",
+     "kind": "neural-model",
+     "params": "LoRA or UNet on SDXL, SD1.5, FLUX.1",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "openrail++ (SDXL-Lightning); see Hyper-SD card",
+     "released": "2024",
+     "status": "maintained",
+     "does": "1-8 step distilled checkpoints and LoRAs that make SDXL, SD1.5 and FLUX.1 dev generate in a few steps.",
+     "good_at": "Large speed-up on old checkpoints, plug in as LoRAs.",
+     "weak_at": "Lower diversity and contrast than the full-step model, superseded by built-in turbo models for new releases.",
+     "people_say": "Between them over 10M downloads, and Spaces still use them for real-time demos.",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance/SDXL-Lightning",
+      "paper": "https://arxiv.org/abs/2402.13929"
+     },
+     "community_links": [
+      "https://huggingface.co/ByteDance/Hyper-SD"
+     ]
+    }
+   ],
+   "watch": [
+    "amd/Nitro-* on Hugging Face",
+    "prism-ml (Bonsai)",
+    "Photoroom PRX posts",
+    "stable-diffusion.cpp new-model list",
+    "r/StableDiffusion hobby training posts",
+    "madebyollin and pixel-art model authors",
+    "Linum AI field notes",
+    "thejagstudio and other WebGPU image-model authors on Hugging Face"
+   ],
+   "gap": "No tiny (<1B) model competes on general prompts with 4-6B models; a reported ternary SANA release could not be found on the Hub; no independent quality tests of the ternary/binary Bonsai models."
+  },
+  {
+   "name": "Unconditional / class-conditional image generation",
+   "does": "Generates images from noise alone or from a class label (such as an ImageNet class) with no text prompt.",
+   "uses": [
+    "Teaching and benchmarking generative models",
+    "Synthetic training data and augmentation",
+    "Domain-specific generators (medical, textures) trained on one dataset",
+    "Research baselines"
+   ],
+   "maturity": "mature",
+   "state_of_play": "This is the textbook tier: DDPM on CIFAR-10 (35.7M parameters, Apache) is still the most-downloaded unconditional pipeline on the Hub, and class-conditional ImageNet research continues through DiT, SiT, VAR, LlamaGen and MAR rather than through products. Almost all useful generation moved to text conditioning, so the Hub's 'unconditional-image-generation' tag is now mostly course exercises (butterflies, handwritten digits), mislabeled repos and a few domain models such as NVIDIA's synthetic brain-MRI generator. GANs (StyleGAN2/3, StyleGAN-XL) remain the fastest one-pass option for narrow domains like faces. The licence trap is NVIDIA's StyleGAN code licence and DiT's CC-BY-NC weights.",
+   "entries": [
+    {
+     "name": "DDPM CIFAR-10 / CelebA-HQ / LSUN (google)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "35.7M (CIFAR-10)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "stale",
+     "does": "The original denoising-diffusion pipelines in diffusers for 32x32 CIFAR-10 and 256x256 faces, bedrooms, churches and cats.",
+     "good_at": "Learning how diffusion works, tiny and fast to sample with DDIM.",
+     "weak_at": "Low resolution, no control.",
+     "people_say": "The CIFAR-10 repo has ~26k monthly downloads, far above the others; used for teaching.",
+     "links": {
+      "hf": "https://huggingface.co/google/ddpm-cifar10-32"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NCSN++ / ScoreSDE (google)",
+     "org": "Google Research",
+     "kind": "neural-model",
+     "params": "unknown (not on card)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "see model card",
+     "released": "2022",
+     "status": "stale",
+     "does": "Score-based SDE models for CelebA-HQ, FFHQ (up to 1024), church and bedroom.",
+     "good_at": "Historic high-res unconditional faces.",
+     "weak_at": "Slow samplers; superseded.",
+     "people_say": "A few thousand downloads each.",
+     "links": {
+      "hf": "https://huggingface.co/google/ncsnpp-celebahq-256"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LDM CelebA-HQ 256",
+     "org": "CompVis",
+     "kind": "neural-model",
+     "params": "unknown (not on card)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "see model card",
+     "released": "2022",
+     "status": "stale",
+     "does": "Latent diffusion model (the architecture behind Stable Diffusion) trained unconditionally on faces.",
+     "good_at": "Reference for latent diffusion.",
+     "weak_at": "Old.",
+     "people_say": "Occasional teaching use.",
+     "links": {
+      "hf": "https://huggingface.co/CompVis/ldm-celebahq-256"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DiT-XL/2 (256 and 512)",
+     "org": "Meta (Peebles and Xie)",
+     "kind": "neural-model",
+     "params": "675M",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0",
+     "released": "2022-12",
+     "status": "superseded",
+     "does": "The diffusion transformer that started the DiT line; class-conditional ImageNet at 256 and 512 px; the GitHub repo is now archived.",
+     "good_at": "Canonical class-conditional baseline.",
+     "weak_at": "Non-commercial; archived code.",
+     "people_say": "About 10k monthly downloads for the 256 model.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/DiT-XL-2-256",
+      "repo": "https://github.com/facebookresearch/DiT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SiT (Scalable Interpolant Transformers)",
+     "org": "NYU (Ma et al.)",
+     "kind": "neural-model",
+     "params": "up to 675M (XL/2)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-01",
+     "status": "maintained",
+     "does": "DiT-architecture with flow/interpolant training; MIT code and class-conditional ImageNet weights.",
+     "good_at": "Clean MIT-licensed class-conditional baseline.",
+     "weak_at": "Research code.",
+     "people_say": "Users of the SiT repo report trouble reproducing the paper's numbers: one found that the released SiT-XL/2 checkpoint scored worse without guidance than the paper states, and another could not match the headline results while experimenting with the SDE sampler's diffusion term. Other issues describe an out-of-memory error during XL/2 training on 8 A100s, NaN outputs when sampling with the SDE (the ODE worked), and confusion that the sampling-steps argument does not actually set the number of function evaluations in ODE mode. People still praise the paper and the stochastic interpolant idea.",
+     "links": {
+      "repo": "https://github.com/willisma/SiT"
+     },
+     "community_links": [
+      "https://github.com/willisma/SiT/issues/31",
+      "https://github.com/willisma/SiT/issues/14",
+      "https://github.com/willisma/SiT/issues/11",
+      "https://github.com/willisma/SiT/issues/22",
+      "https://github.com/willisma/SiT/issues/21",
+      "https://github.com/willisma/SiT/issues/24"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "VAR (Visual AutoRegressive modeling)",
+     "org": "FoundationVision (ByteDance)",
+     "kind": "neural-model",
+     "params": "310M-2.3B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "Next-scale prediction transformer for class-conditional ImageNet at 256 and 512 px (d16 310M to d36 2.3B).",
+     "good_at": "Fast AR class-conditional generation, MIT, NeurIPS 2024 best paper.",
+     "weak_at": "ImageNet classes only; tokenizer training code requests.",
+     "people_say": "The most-commented issues ask about parallel token generation and VAE training code.",
+     "links": {
+      "repo": "https://github.com/FoundationVision/VAR"
+     },
+     "community_links": [
+      "https://github.com/FoundationVision/VAR/issues/28"
+     ]
+    },
+    {
+     "name": "LlamaGen",
+     "org": "FoundationVision (HKU/ByteDance)",
+     "kind": "neural-model",
+     "params": "111M-3.1B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "Llama-architecture autoregressive image generator with class-conditional ImageNet models from 111M to 3.1B and text-conditional variants; vLLM-compatible.",
+     "good_at": "Uses LLM serving stacks, wide size range.",
+     "weak_at": "Last push 2024; ImageNet only for class-conditional.",
+     "people_say": "Cited as proof that vanilla LLM architectures can generate images.",
+     "links": {
+      "repo": "https://github.com/FoundationVision/LlamaGen"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MAR (autoregressive without vector quantisation)",
+     "org": "MIT / Google (Li et al.)",
+     "kind": "neural-model",
+     "params": "0.2B and up (base/large/huge)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "Masked autoregressive model with a per-token diffusion head; class-conditional ImageNet base/large/huge; Diffusers custom pipeline.",
+     "good_at": "Continuous tokens, no VQ.",
+     "weak_at": "Class conditional only.",
+     "people_say": "Small Hub following (<2k monthly downloads).",
+     "links": {
+      "hf": "https://huggingface.co/jadechoghari/mar",
+      "repo": "https://github.com/LTH14/mar"
+     },
+     "community_links": []
+    },
+    {
+     "name": "StyleGAN2-ADA / StyleGAN3",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "tens of millions (not on repo page)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA Source Code License (non-commercial)",
+     "released": "2021",
+     "status": "stale",
+     "does": "One-pass GANs for narrow domains (faces, animals, art) that you train on your own dataset; ADA works with a few thousand images.",
+     "good_at": "Real-time sampling, latent editing, tiny datasets.",
+     "weak_at": "CUDA build issues dominate issue threads; licence prohibits commercial use.",
+     "people_say": "StyleGAN3's most-commented issues are about the custom CUDA plugin failing to compile and utf-8 decoding errors.",
+     "links": {
+      "repo": "https://github.com/NVlabs/stylegan3"
+     },
+     "community_links": [
+      "https://github.com/NVlabs/stylegan3/issues/124"
+     ]
+    },
+    {
+     "name": "StyleGAN-XL",
+     "org": "Sauer et al.",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-02",
+     "status": "stale",
+     "does": "Scales StyleGAN to class-conditional ImageNet up to 1024 px.",
+     "good_at": "MIT-licensed class-conditional GAN.",
+     "weak_at": "Heavy training, aging.",
+     "people_say": "Little modern discussion.",
+     "links": {
+      "repo": "https://github.com/autonomousvision/stylegan-xl"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NV-Generate-MR-Brain",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "~240M",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA Open Model License (listed as commercial-ready)",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Latent diffusion model that generates synthetic 3D brain MRI volumes in T1, FLAIR, T2 or SWI by modality label for data augmentation; not a clinical device.",
+     "good_at": "Privacy-friendly synthetic medical training data.",
+     "weak_at": "Linux and Ampere+ NVIDIA only; v0.1; cross-modality synthesis not yet.",
+     "people_say": "Early release with ~37 likes; no discussion.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/NV-Generate-MR-Brain"
+     },
+     "community_links": []
+    },
+    {
+     "name": "diffusers training examples / sd-class",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022",
+     "status": "active",
+     "does": "The Diffusion Models Class and diffusers unconditional examples that produce the butterflies, digits and sprite models filling the Hub tag; 'pokemon-diffusion' is a common example (CC-BY-NC).",
+     "good_at": "Learning to train a small model in a notebook.",
+     "weak_at": "Toy-scale results.",
+     "people_say": "Dozens of identical sd-class-butterflies-32 uploads appear each week.",
+     "links": {
+      "repo": "https://github.com/huggingface/diffusers"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "Hugging Face unconditional-image-generation tag",
+    "FoundationVision",
+    "NVIDIA domain models (NV-Generate)",
+    "arXiv cs.CV class-conditional ImageNet"
+   ],
+   "gap": "Nothing new and useful is happening here for products; the open gap is a permissively licensed, current-generation class-conditional or domain model (textures, sprites) trained recently and under 1B parameters."
+  },
+  {
+   "name": "Image editing and inpainting",
+   "does": "Changes an existing picture from a text instruction, reference images or a painted mask: swap an object, restyle, fill or remove a region, extend the canvas, or move the camera.",
+   "uses": [
+    "Object removal and background clean-up",
+    "Instruction edits ('make the jacket red')",
+    "Reference-based compositing and character consistency",
+    "Outpainting and canvas extension",
+    "Face or head swap workflows (with consent)",
+    "Retouching inside Krita, Blender or Photoshop-style tools"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Instruction editing is now built into the main generation families: Qwen-Image-Edit-2511 (20B, Apache, 12.8 GB at Q4 plus a 4-step Lightning LoRA), FLUX.2 klein and FLUX 3 Image Klein (multi-reference, up to 10 images), Mage-Flow-Edit, Boogu-Image-0.1-Edit (10B), LongCat-Image-Edit, JoyAI-Image-Edit (spatial move/rotate/camera) and Qwen-Image 2.1 edit modes. Community opinion is split: Qwen 2511 is praised by some as the best open editor while klein is faster but accused of changing lighting and faces; 2511 users report a text-quality regression versus 2509 and multi-reference artefacts. LoRAs are the long tail (BFS head/face swap, multi-angle, relight, texture apply, outpaint). Classic inpainting still has real users: LaMa through IOPaint (the project is now archived), SD/SDXL inpaint checkpoints, BrushNet/PowerPaint and Krita's AI plugin, and non-neural OpenCV or PatchMatch fills remain fine for small holes. The big open-weights editors (Qwen Edit 20B, JoyAI 16B, FLUX.1 Kontext/Fill 12B) need Q4-Q8 GGUFs and offload to fit 16 GB. Community all-in-one merges such as Phr00t's Qwen-Image-Edit Rapid AIO (fp8, 4 steps, about 2.6K likes) were popular but the author announced in 2026 that he is winding down updates because newer editors arrived; the fp8 file is about 20 GB, so it needs offloading and is not listed.",
+   "entries": [
+    {
+     "name": "Qwen-Image-Edit-2511",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "20B",
+     "footprint_gb": 14,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "20B instruction editor with built-in popular LoRAs (lighting, new viewpoint), better identity consistency in group photos and geometric reasoning; Q4_K_M GGUF is 12.8 GB with the Qwen2.5-VL encoder offloaded.",
+     "good_at": "Locking pose and details, group-photo consistency, text edits, the Apache licence for commercial work.",
+     "weak_at": "Heavy for 16 GB cards, some users saw worse text than 2509, multi-reference artefacts at true CFG, OpenPose control from 2509 no longer works.",
+     "people_say": "A Chinese-language Hub thread calls it the best open-source image model 'without exception', yet others report 'The quality of text generation has dropped significantly compared to 2509v' and multi-image artefacts; a 16 GB local reviewer finds it keeps characters fairly consistent but is large, can misread instructions and sometimes mismatches edited and unedited areas.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511"
+     },
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen-Image-Edit-2511/discussions",
+      "https://diffusiondoodles.substack.com/p/open-source-diffusion-model-summary"
+     ]
+    },
+    {
+     "name": "Qwen-Image-Edit-2511 Lightning (4-step)",
+     "org": "lightx2v",
+     "kind": "neural-model",
+     "params": "LoRA / FP8 fuse",
+     "footprint_gb": 12,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Step-distilled LoRA and an FP8 fused model that cuts 40-step editing to 4 steps (roughly 10x faster per the card) and halves FP8 memory.",
+     "good_at": "Makes 20B editing usable on a 16 GB card.",
+     "weak_at": "Depends on the Lightning/LightX2V stack; true-CFG multi-reference edits behave differently.",
+     "people_say": "About 930k downloads, the most-used 2511 add-on on the Hub; a thread notes 'artifacts at true CFG, fine on Lightning' for multi-reference edits.",
+     "links": {
+      "hf": "https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning"
+     },
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen-Image-Edit-2511/discussions"
+     ]
+    },
+    {
+     "name": "Qwen-Image 2.1 (edit modes)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Qwen Research License (non-commercial / research)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "The 2.1 base itself accepts up to 10 reference images and mask or annotation edits in the same checkpoint. Non-commercial.",
+     "good_at": "Smaller than 2511 with similar editing tools.",
+     "weak_at": "Distorted reference results reported; non-commercial.",
+     "people_say": "Threads report 'Editing issue - getting distorted reference as a result'.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen-Image-2.1"
+     },
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen-Image-2.1/discussions"
+     ]
+    },
+    {
+     "name": "FLUX.2 klein 4B / 9B (edit)",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "4B / 9B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (4B); FLUX Non-Commercial (9B)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Same checkpoint generates and edits, including multi-reference edits in 4 steps; a webcam low-latency pipeline and head-swap LoRAs exist.",
+     "good_at": "Speed, reference compositing, LoRA breadth.",
+     "weak_at": "A Reddit poster says it 'changes the lighting, distorts faces, and gives weird anatomy' compared with Qwen Edit.",
+     "people_say": "GT123 on Hub: 'Flux Klein edit is better than Qwen'; the Reddit poster disagrees, so opinion is split.",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B"
+     },
+     "community_links": [
+      "https://t.me/s/rStableDiffusion/62961",
+      "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/discussions/135",
+      "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/discussions"
+     ]
+    },
+    {
+     "name": "FLUX 3 Image Klein (edit)",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "5.6B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "FLUX Kommunity License v1.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Edits with up to 10 references plus bounding-box placement on a 0-1000 grid; GGUF/FP8 builds exist.",
+     "good_at": "Box-guided placement, multi-reference.",
+     "weak_at": "Edits can leak outside the target; needs a large prompt upsampler for best results.",
+     "people_say": "Commenters say Flux 3 Klein is smaller than Flux 2 Klein and is mainly an editing model, and the bounding-box source and target placement looks like a nice fine-grained control. Many who tested text-to-image report poor results, such as half-melted faces and malformed hands and fingers, worse than Flux 2 Klein 9B. One suggests it needs the official prompt upsampler to work well, though its own example image reportedly shows a man with six fingers.",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/flux-3-image-klein"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50105565",
+      "https://news.ycombinator.com/item?id=50125288",
+      "https://news.ycombinator.com/item?id=50124336",
+      "https://news.ycombinator.com/item?id=50124372",
+      "https://news.ycombinator.com/item?id=50128928",
+      "https://news.ycombinator.com/item?id=50120144"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "FLUX.1 Kontext dev",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 10,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "FLUX.1 [dev] Non-Commercial License",
+     "released": "2025-06",
+     "status": "superseded",
+     "does": "The first widely used open instruction editor, strong on character consistency and partial edits.",
+     "good_at": "Character consistency, still a fallback if you cannot run Qwen Edit.",
+     "weak_at": "Older, non-commercial, 12B.",
+     "people_say": "A 16 GB reviewer still values it 'for character consistency and partial edits' while newer models beat it on prompt following.",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev"
+     },
+     "community_links": [
+      "https://diffusiondoodles.substack.com/p/open-source-diffusion-model-summary"
+     ]
+    },
+    {
+     "name": "FLUX.1 Fill dev",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 10,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "FLUX.1 [dev] Non-Commercial License",
+     "released": "2024-11",
+     "status": "superseded",
+     "does": "Mask-based inpainting and outpainting for FLUX.1; slight colour shifts and seam lines on complex textures.",
+     "good_at": "Clean mask inpaint in the FLUX family.",
+     "weak_at": "Non-commercial, colour shift in unfilled areas.",
+     "people_say": "Largely replaced by klein-based edit workflows.",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mage-Flow-Edit",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Edit and Edit-Turbo variants of the 4B Mage-Flow with a Qwen3-VL encoder.",
+     "good_at": "Small and MIT.",
+     "weak_at": "Little community validation.",
+     "people_say": "Early reports are mostly disappointing: testers say human figures come out with distorted faces and limb errors, and one ComfyUI implementer found the editing merely passable with no clear edge over other open-source models. They also say the Turbo variant does poorly because negative prompts don't work at CFG 1, and multi-reference ability is nearly absent. Another user noted the weights have disappeared from Hugging Face.",
+     "links": {
+      "hf": "https://huggingface.co/Comfy-Org/Mage-Flow",
+      "repo": "https://github.com/microsoft/Mage"
+     },
+     "community_links": [
+      "https://github.com/microsoft/Mage/issues/12",
+      "https://github.com/microsoft/Mage/issues/16",
+      "https://github.com/microsoft/Mage/issues/17",
+      "https://github.com/microsoft/Mage/issues/26"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Boogu-Image-0.1-Edit (+Turbo)",
+     "org": "Boogu team",
+     "kind": "neural-model",
+     "params": "10B",
+     "footprint_gb": 12,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "10B editor for object insertion/removal, material and style change and Chinese/English text edits; Turbo is 4 steps; card says 12-16 GB cards need CPU offload and FP8.",
+     "good_at": "Apache, text edits, 4-step Turbo.",
+     "weak_at": "One reference image only, weak world knowledge, unstable consistency; the card calls it a research project.",
+     "people_say": "~190 likes but no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/Boogu/Boogu-Image-0.1-Edit"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LongCat-Image-Edit",
+     "org": "Meituan LongCat",
+     "kind": "neural-model",
+     "params": "~6B (not on card)",
+     "footprint_gb": 10,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "Bilingual instruction editor that keeps layout, texture, tone and identity in untouched areas across multi-turn edits; 18 GB with CPU offload per the card.",
+     "good_at": "Consistency over multi-turn edits.",
+     "weak_at": "Target text must be in quotation marks.",
+     "people_say": "~190 likes; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/meituan-longcat/LongCat-Image-Edit"
+     },
+     "community_links": []
+    },
+    {
+     "name": "JoyAI-Image-Edit",
+     "org": "JD.com Open Source",
+     "kind": "neural-model",
+     "params": "16B",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Spatial editing: move an object into a red box, rotate it to a canonical view or change camera yaw and pitch; needs diffusers from source.",
+     "good_at": "Object rotation, camera moves.",
+     "weak_at": "Template-bound prompts, 16B BF16.",
+     "people_say": "Has over 100k downloads of the Diffusers repo but no first-hand threads read.",
+     "links": {
+      "hf": "https://huggingface.co/jdopensource/JoyAI-Image-Edit-Diffusers"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Step1X-Edit",
+     "org": "StepFun",
+     "kind": "neural-model",
+     "params": "unknown (not on card)",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "stale",
+     "does": "Uses an MLLM to read the instruction and a DiT to decode edit tokens; FP8 community builds exist.",
+     "good_at": "Early strong open editor.",
+     "weak_at": "Large; overtaken by Qwen 2509/2511.",
+     "people_say": "Quiet in 2026.",
+     "links": {
+      "hf": "https://huggingface.co/stepfun-ai/Step1X-Edit"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Bria FIBO 2.0 Edit",
+     "org": "Bria AI",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "CC BY-NC 4.0 (commercial needs Bria agreement)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Structured-JSON editing and masked edits with up to 4 references and five style modes; Edit Turbo is the few-step variant.",
+     "good_at": "Attribute-wise control, licensed training data.",
+     "weak_at": "Non-commercial, prompt builder needs a Gemini key, multi-turn editing 'coming soon'.",
+     "people_say": "Listed as experimental in StableGen; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/briaai/Fibo-2.0-dev"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MOSS-Image edit LoRAs (chinoll, HQ)",
+     "org": "community on MOSS-Image",
+     "kind": "neural-model",
+     "params": "LoRA on 5B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "see repos (base Apache-2.0)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Community LoRAs that turn MOSS-Image SFT/Base into an editor, supported by sd.cpp with a Qwen3.5 vision projector.",
+     "good_at": "Apache base, cheap to run.",
+     "weak_at": "Unofficial and unevenly documented.",
+     "people_say": "chinoll's repo has ~160 likes within weeks of release.",
+     "links": {
+      "hf": "https://huggingface.co/chinoll/Moss-Image-Edit"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BFS Best Face/Head Swap LoRAs",
+     "org": "Alissonerdx",
+     "kind": "neural-model",
+     "params": "LoRAs",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "LoRA family for face, head and body replacement on Qwen-Image 2.1, Qwen Edit 2509/2511, FLUX.2 klein (4B/9B) and Krea 2.",
+     "good_at": "Very popular head-swap workflow, MIT.",
+     "weak_at": "Must match base/encoder/VAE family; misuse on non-consenting people.",
+     "people_say": "~1.6k likes and ~246k monthly downloads; failures are usually mismatched components.",
+     "links": {
+      "hf": "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen-Image-Edit multiple-angles / relight / texture-apply LoRAs",
+     "org": "fal; dx8152; tarn59",
+     "kind": "neural-model",
+     "params": "LoRAs",
+     "footprint_gb": 12,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 / see repos",
+     "released": "2025-11",
+     "status": "maintained",
+     "does": "Add-on LoRAs for Qwen Edit: new camera angles, relighting, upscale/unblur and 'Apply wood siding texture to building walls' style material edits.",
+     "good_at": "Specific one-trick edits.",
+     "weak_at": "Fixed prompt formats, tied to one base version.",
+     "people_say": "The multiple-angles LoRA has ~1.6k likes.",
+     "links": {
+      "hf": "https://huggingface.co/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA"
+     },
+     "community_links": []
+    },
+    {
+     "name": "InstantX Qwen-Image ControlNet Inpainting",
+     "org": "InstantX",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "Mask inpaint and outpaint ControlNet for Qwen-Image (six copied blocks, trained 65k steps on 10M images).",
+     "good_at": "Mask-driven fills on Qwen-Image.",
+     "weak_at": "Prompt-sensitive; want full-image descriptions.",
+     "people_say": "Krita users keep asking for Qwen support (request has 28 comments).",
+     "links": {
+      "hf": "https://huggingface.co/InstantX/Qwen-Image-ControlNet-Inpainting"
+     },
+     "community_links": [
+      "https://github.com/Acly/krita-ai-diffusion/issues/1939"
+     ]
+    },
+    {
+     "name": "SDXL / SD1.5 inpainting checkpoints (+ControlNet inpaint)",
+     "org": "diffusers; RunwayML; lllyasviel",
+     "kind": "neural-model",
+     "params": "0.9B-3.5B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "CreativeML OpenRAIL(-M/++)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Dedicated 9-channel inpaint UNets and ControlNet-inpaint for the SD1.5/SDXL ecosystem; the basis of Fooocus, Krita and countless fine-tuned inpaint models.",
+     "good_at": "Tiny memory, works with any SD LoRA, mature masks.",
+     "weak_at": "Weak prompt adherence, resolution limits.",
+     "people_say": "SD1.5 inpaint remains a six-figure monthly download.",
+     "links": {
+      "hf": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LaMa (Large Mask Inpainting) / IOPaint",
+     "org": "Samsung AI; Sanster",
+     "kind": "neural-model",
+     "params": "~50M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Fourier-convolution inpainting network that erases people, watermarks and objects without a prompt; IOPaint wraps it (and SD inpaint, PowerPaint) in a web UI, but the IOPaint repo is archived.",
+     "good_at": "Fast object removal on CPU or GPU, batch CLI.",
+     "weak_at": "Fills with texture, not new content; high-resolution needs cropping.",
+     "people_say": "An old IOPaint thread: 'We can crop the image, use lama and paste back'; the project's open issues are mostly install and server problems.",
+     "links": {
+      "repo": "https://github.com/advimman/lama",
+      "home": "https://github.com/Sanster/IOPaint"
+     },
+     "community_links": [
+      "https://github.com/Sanster/IOPaint/issues/18"
+     ]
+    },
+    {
+     "name": "Inpaint-Anything / BrushNet / PowerPaint / MagicQuill",
+     "org": "assorted research labs",
+     "kind": "neural-model",
+     "params": "SD-based",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (Inpaint-Anything); MIT (PowerPaint); others see repos",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Research inpaint stacks: SAM-plus-inpaint pipelines, plug-and-play BrushNet branch, task-aware PowerPaint and the interactive MagicQuill.",
+     "good_at": "Click-to-remove or brush-guided edits.",
+     "weak_at": "Built on SD1.5/SDXL; slow-moving.",
+     "people_say": "The comments are all GitHub issues on Inpaint-Anything, and they are mostly about getting it to run. People hit dependency and version problems (a missing Detectron, a torchtext.legacy import error on Colab, a Hydra dataclass error on Python 3.12), an import error launching the local web UI, errors running the video removal script, and confusion over passing multiple point coordinates to the SAM-plus-LaMa remove pipeline. Setup friction is the main theme; the comments say little about output quality.",
+     "links": {
+      "repo": "https://github.com/geekyutao/Inpaint-Anything"
+     },
+     "community_links": [
+      "https://github.com/geekyutao/Inpaint-Anything/issues/26",
+      "https://github.com/geekyutao/Inpaint-Anything/issues/15",
+      "https://github.com/geekyutao/Inpaint-Anything/issues/60",
+      "https://github.com/geekyutao/Inpaint-Anything/issues/35",
+      "https://github.com/geekyutao/Inpaint-Anything/issues/107",
+      "https://github.com/geekyutao/Inpaint-Anything/issues/154"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Krita AI Diffusion",
+     "org": "Acly",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023",
+     "status": "active",
+     "does": "Krita plugin for inpaint, outpaint, live painting and upscaling with a ComfyUI server (local or remote); the most-used GUI for selection-based generative fill.",
+     "good_at": "Real painting workflow, local models.",
+     "weak_at": "New models arrive only after the author adds them; many install-related issues.",
+     "people_say": "The Qwen-Image feature request has 28 comments, top issues are missing-node errors and Windows DLL problems.",
+     "links": {
+      "repo": "https://github.com/Acly/krita-ai-diffusion"
+     },
+     "community_links": [
+      "https://github.com/Acly/krita-ai-diffusion/issues/1939"
+     ]
+    },
+    {
+     "name": "Fooocus inpaint",
+     "org": "lllyasviel",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "SDXL front-end with its own inpaint and outpaint models; the repo is now bug-fix-only.",
+     "good_at": "One-click inpaint on 8 GB.",
+     "weak_at": "SDXL only; no new architectures planned.",
+     "people_say": "A contributor's PR adds macOS install steps, saying the Linux steps work on an M1 Mac once PyTorch is installed and that the first run was error-free.",
+     "links": {
+      "repo": "https://github.com/lllyasviel/Fooocus"
+     },
+     "community_links": [
+      "https://github.com/lllyasviel/Fooocus/pull/129"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "WindowSeat reflection removal",
+     "org": "Huawei Bayer Lab",
+     "kind": "neural-model",
+     "params": "LoRA on Qwen-Image-Edit-2509",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Single-step latent-diffusion LoRA that removes window reflections from one photo.",
+     "good_at": "A narrow edit done in one step.",
+     "weak_at": "No limitations listed on the card.",
+     "people_say": "~47 likes; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/huawei-bayerlab/windowseat-reflection-removal-v1-0"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenCV inpaint (Telea / Navier-Stokes) and PatchMatch / Resynthesizer",
+     "org": "OpenCV; bootchk (GIMP)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "browser",
+      "phone",
+      "mcu"
+     ],
+     "licence": "Apache-2.0 (OpenCV); GPL-3.0 (Resynthesizer)",
+     "released": "2004",
+     "status": "maintained",
+     "does": "Non-neural fills: fast-marching/PDE inpainting in OpenCV and patch-based texture synthesis in GIMP's Resynthesizer; no GPU, no weights.",
+     "good_at": "Scratches, small holes and repeating textures; instant on a CPU.",
+     "weak_at": "Smears or repeats on large semantic gaps.",
+     "people_say": "Users praise Resynthesizer as an amazing tool, but report that heal selection sometimes fills only part of the selected area. A GIMP flatpak user hit a 'procedure not found' error on Linux, and a library user found its output differed from the GIMP plugin.",
+     "links": {
+      "repo": "https://github.com/bootchk/resynthesizer"
+     },
+     "community_links": [
+      "https://github.com/bootchk/resynthesizer/issues/63",
+      "https://github.com/bootchk/resynthesizer/issues/55",
+      "https://github.com/bootchk/resynthesizer/issues/30"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Open Vision Banana",
+     "org": "FunAILab",
+     "kind": "neural-model",
+     "params": "9B (FLUX.2 klein base fine-tune)",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "FLUX Non-Commercial License",
+     "released": "2026-11",
+     "status": "research-only",
+     "does": "Fine-tune of FLUX.2 klein base 9B that turns the image editor into a generalist visual perception model: semantic, instance and referring segmentation, depth and surface-normal estimation by generating the answer as an image.",
+     "good_at": "One generative model for many perception tasks, open recipe.",
+     "weak_at": "Non-commercial, much slower than purpose-built segmenters and depth models.",
+     "people_say": "New in November 2026 with 58 likes; the paper and a demo Space are the only discussion so far.",
+     "links": {
+      "hf": "https://huggingface.co/FunAILab/Open-Vision-Banana",
+      "paper": "https://arxiv.org/abs/2611.15844",
+      "repo": "https://github.com/OpenVisionBanana/OpenVisionBanana"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Kandinsky ImageSR 2.0 (and Prune-2.7B)",
+     "org": "Kandinsky Lab",
+     "kind": "neural-model",
+     "params": "4.0B (community prune 2.7B)",
+     "footprint_gb": 7,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Diffusion image super-resolution and enhancement model with x1 (same-size clean-up), x2 and x4 modes; official GGUF Q8_0, INT8 and W4A8 builds and a ComfyUI node.",
+     "good_at": "Detail-adding restoration with permissive licence and small quantised builds.",
+     "weak_at": "Diffusion-based so it can invent detail; heavier than ESRGAN-class upscalers.",
+     "people_say": "About 554 likes within weeks and a community pruned 2.7B variant, so it is in many upscaling workflows already.",
+     "links": {
+      "hf": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
+      "repo": "https://github.com/kandinskylab/kandinsky-image-sr"
+     },
+     "community_links": [
+      "https://huggingface.co/lvladikov/Kandinsky-ImageSR-2.0-Prune-2.7B"
+     ]
+    }
+   ],
+   "watch": [
+    "Hugging Face image-to-image and image-text-to-image trending",
+    "r/StableDiffusion edit threads",
+    "Comfy-Org repacks",
+    "lightx2v",
+    "Acly (Krita)",
+    "stable-diffusion.cpp edit-model list"
+   ],
+   "gap": "No open ≤16 GB editor reliably preserves identity, lighting and text at once; JoyAI/Boogu/Step1X are large; consistent video-length edits and mask-guided non-diffusion fixes remain open."
+  },
+  {
+   "name": "Fast preview decoders",
+   "does": "Replaces a diffusion model's heavy VAE decoder with a tiny network so latents can be shown (or decoded) in milliseconds with little memory.",
+   "uses": [
+    "Live step-by-step previews in ComfyUI, sd.cpp, Krita",
+    "Cutting VAE decode time and VRAM at high resolution",
+    "Real-time or webcam-style pipelines",
+    "Low-memory runtimes on phones and iGPUs"
+   ],
+   "maturity": "mature",
+   "state_of_play": "madebyollin's TAESD family set the pattern and still gets real use: about 2.4M parameters for SD1.x, with TAESDXL, TAESD3 and TAEF1 for newer latents, all MIT. Every new VAE now needs its own matching tiny decoder, which the community supplies quickly: TAEF2 for FLUX.2, TAEQI2.1 for Qwen-Image 2.1 and AcademiaSD's TAE-Krea-2 (1.23M, decoder-only). Black Forest Labs shipped its own FLUX.2 small decoder (~28M vs ~50M, about 1.4x faster and lighter) and fal released a 2.9M FLUX.2 tiny autoencoder. In the other direction, finetuned full-size VAEs fix texture problems (madebyollin's Qwen-Image 2.1 texture-fix VAE; Ostris's MiniMax-H3 decoder), and NVIDIA's PiD replaces decode-and-upscale with pixel diffusion. ComfyUI falls back to a Latent2RGB linear approximation when no tiny decoder is wired, and some tiny decoders (Krea 2) need a separate node.",
+   "entries": [
+    {
+     "name": "TAESD",
+     "org": "madebyollin",
+     "kind": "neural-model",
+     "params": "2.45M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Tiny AutoEncoder for Stable Diffusion 1.x/2.x with the same latent API as the real VAE; used for real-time previews and as a fast encoder/decoder.",
+     "good_at": "Millisecond previews, tiny memory, works inside diffusers (AutoencoderTiny), ComfyUI and sd.cpp.",
+     "weak_at": "Slightly reduced quality, not for SDXL (use TAESDXL), fp16 can be poor.",
+     "people_say": "Practitioners suggest hooking TAESD into the sampling loop to decode intermediate latents, which makes few-step generation (e.g. LCM LoRAs in ComfyUI) feel more responsive, and one real-time demo exposes it as a toggle. GitHub issues mostly ask for the training code and for versions covering newer VAEs (FLUX.2, Qwen, SANA). One user reports previews turning black with the Flux Kontext variant, which they traced to NaNs in the latent.",
+     "links": {
+      "hf": "https://huggingface.co/madebyollin/taesd",
+      "repo": "https://github.com/madebyollin/taesd"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=38351275",
+      "https://news.ycombinator.com/item?id=39477290",
+      "https://github.com/madebyollin/taesd/issues/2",
+      "https://github.com/madebyollin/taesd/issues/11",
+      "https://github.com/madebyollin/taesd/issues/35",
+      "https://github.com/madebyollin/taesd/issues/32"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TAESDXL",
+     "org": "madebyollin",
+     "kind": "neural-model",
+     "params": "~2.4M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Tiny decoder for the SDXL VAE latent; OpenVINO and MLX ports exist.",
+     "good_at": "SDXL previews.",
+     "weak_at": "SDXL only.",
+     "people_say": "Commenters mention TAESD-style tiny decoders mainly as a way to improve perceived latency: one suggests hooking into the generation steps and decoding intermediate latents with TAESD alongside few-step LCM LoRAs on SD/SDXL in ComfyUI. Another builds a real-time SDXL Lightning demo with a switch for using TAESD, but the comments say little else about quality or experience.",
+     "links": {
+      "hf": "https://huggingface.co/madebyollin/taesdxl"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=38351275",
+      "https://news.ycombinator.com/item?id=39477290"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TAESD3",
+     "org": "madebyollin",
+     "kind": "neural-model",
+     "params": "~2.4M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Tiny 16-channel decoder for the SD3/SD3.5 latent.",
+     "good_at": "SD3 previews.",
+     "weak_at": "Few users since SD3.5 faded.",
+     "people_say": "The comments don't discuss TAESD3 specifically. One commenter suggests using the original TAESD to decode intermediate latents during generation to make interactive, few-step SD/SDXL setups feel lower-latency, and another shows a demo with a toggle for TAESD, but neither gives feedback on the SD3 variant.",
+     "links": {
+      "hf": "https://huggingface.co/madebyollin/taesd3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=38351275",
+      "https://news.ycombinator.com/item?id=39477290"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TAEF1",
+     "org": "madebyollin",
+     "kind": "neural-model",
+     "params": "2.46M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Tiny decoder/encoder for FLUX.1's VAE latent, also used for previewing models that reuse FLUX.1's VAE.",
+     "good_at": "FLUX.1-family previews.",
+     "weak_at": "Slightly reduced quality.",
+     "people_say": "~10.7k monthly downloads; ComfyUI Impact Pack exposes a TAEF1 preview option.",
+     "links": {
+      "hf": "https://huggingface.co/madebyollin/taef1"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TAEF2",
+     "org": "madebyollin",
+     "kind": "neural-model",
+     "params": "~2-3M (not on card)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Tiny autoencoder for the FLUX.2 VAE (32-channel latent), also used for klein; not yet integrated into Diffusers.",
+     "good_at": "Previews for FLUX.2 klein/dev and models that share the FLUX.2 VAE.",
+     "weak_at": "Needs wrapper code; Klein needs diffusers from GitHub.",
+     "people_say": "~35 likes soon after release.",
+     "links": {
+      "hf": "https://huggingface.co/madebyollin/taef2"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TAEQI2.1 (and Tinier)",
+     "org": "madebyollin",
+     "kind": "neural-model",
+     "params": "~few M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Tiny autoencoder for Qwen-Image 2.1's 64-channel, 16x-compressed RGBA latent, plus a Tinier variant.",
+     "good_at": "Previews and RGBA latents for Qwen-Image 2.1.",
+     "weak_at": "Encoder only mimics the original; needs wrapper code.",
+     "people_say": "~26 likes soon after release.",
+     "links": {
+      "hf": "https://huggingface.co/madebyollin/taeqi2_1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TAE Krea 2",
+     "org": "AcademiaSD",
+     "kind": "neural-model",
+     "params": "1.23M",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "2.5 MB decoder-only preview model for Krea 2; ComfyUI's built-in TAESD option does not load it, so KJNodes' Model Preview Override node is needed.",
+     "good_at": "Sharper Krea 2 previews than the default Latent2RGB.",
+     "weak_at": "Preview only, decoder only, Krea 2 only.",
+     "people_say": "The model card documents the extra-node workaround.",
+     "links": {
+      "hf": "https://huggingface.co/AcademiaSD/TAE-Krea-2"
+     },
+     "community_links": [
+      "https://huggingface.co/AcademiaSD/TAE-Krea-2"
+     ]
+    },
+    {
+     "name": "FLUX.2 Tiny AutoEncoder",
+     "org": "fal",
+     "kind": "neural-model",
+     "params": "2.92M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Distilled stand-in for the FLUX.2-dev autoencoder; fal says up to 20x faster with 28x fewer parameters at a small quality loss.",
+     "good_at": "Real-time FLUX.2 decode; Apache.",
+     "weak_at": "Needs custom code, trust_remote_code.",
+     "people_say": "~64 likes; fine-tunes for klein 4B appear.",
+     "links": {
+      "hf": "https://huggingface.co/fal/FLUX.2-Tiny-AutoEncoder"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FLUX.2 small decoder",
+     "org": "Black Forest Labs",
+     "kind": "neural-model",
+     "params": "~28M decoder",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Official distilled decoder (about 28M vs ~50M) compatible with klein 4B/9B and dev; about 1.4x faster and uses about 1.4x less VRAM at decode.",
+     "good_at": "Near-identical output with lower decode cost; drop-in; MOSS-Image also uses it.",
+     "weak_at": "Decoder only; text rendering unaffected.",
+     "people_say": "~160k downloads: widely adopted.",
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/FLUX.2-small-decoder"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Texture-fix VAE for Qwen-Image 2.1",
+     "org": "madebyollin",
+     "kind": "neural-model",
+     "params": "~0.3B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Qwen Research License (non-commercial)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Fine-tuned Qwen-Image 2.1 VAE that removes checkerboard artefacts and fp16 NaNs; there is a separate one for Qwen-Image 1 and Krea 2.",
+     "good_at": "Cleaner fine textures, fp16-safe.",
+     "weak_at": "Slightly lower reconstruction accuracy; non-commercial.",
+     "people_say": "~267k downloads; answers the 'diamond grid pattern caused by VAE' complaints on the Qwen page.",
+     "links": {
+      "hf": "https://huggingface.co/madebyollin/texture-fix-vae-for-qwen-image-2.1"
+     },
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen-Image-2.1/discussions"
+     ]
+    },
+    {
+     "name": "Ostris H3 Image VAE",
+     "org": "ostris",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MiniMax-H3 image community licence",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Decoder fine-tune of MiniMax-H3-Image's VAE that smooths over-sharp details and improves small text and faces.",
+     "good_at": "Example of per-model decoder fixes.",
+     "weak_at": "Only helps the (33B) H3 family.",
+     "people_say": "~100 likes.",
+     "links": {
+      "hf": "https://huggingface.co/ostris/ostris_h3_image_vae"
+     },
+     "community_links": []
+    },
+    {
+     "name": "KVAE-2D 3.0",
+     "org": "Kandinsky Lab",
+     "kind": "neural-model",
+     "params": "85.6M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Compact image VAE (8x down, 32 latent channels) trained for latent diffusion.",
+     "good_at": "Small, MIT VAE for new from-scratch models.",
+     "weak_at": "Trained on an undisclosed internal set; mixed generation gains.",
+     "people_say": "New; no threads.",
+     "links": {
+      "hf": "https://huggingface.co/kandinskylab/KVAE-2D-3.0"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PiD (Pixel Diffusion Decoder)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVSCLv1 non-commercial (per sd.cpp docs; check card)",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Replaces VAE decode (and decode-then-upscale) with a pixel-space diffusion decoder conditioned on the latent and prompt; sd.cpp supports it as an edit-style pipeline with a Gemma-2-2B encoder.",
+     "good_at": "Sharper detail at decode time, 4x-style upscaling.",
+     "weak_at": "Not a preview tool; slower than a VAE and non-commercial.",
+     "people_say": "~420 likes on the Hub; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/PiD"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Latent2RGB (linear latent preview)",
+     "org": "ComfyUI / community",
+     "kind": "classical-method",
+     "params": "n/a (a 3x4 matrix)",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "browser",
+      "phone",
+      "mcu"
+     ],
+     "licence": "GPL-3.0 (part of ComfyUI)",
+     "released": "2023",
+     "status": "maintained",
+     "does": "A fixed linear projection from latent channels to RGB; instant and free but blurry, used when no tiny VAE is available.",
+     "good_at": "Zero cost.",
+     "weak_at": "Looks muddy.",
+     "people_say": "It is ComfyUI's default 'Auto' preview and the reason TAE-Krea-2 was made.",
+     "links": {
+      "repo": "https://github.com/Comfy-Org/ComfyUI"
+     },
+     "community_links": [
+      "https://huggingface.co/AcademiaSD/TAE-Krea-2"
+     ]
+    },
+    {
+     "name": "VAE tiling and AutoencoderTiny (diffusers / sd.cpp)",
+     "org": "Hugging Face; leejet",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 / MIT",
+     "released": "2023",
+     "status": "active",
+     "does": "Tiled decoding and the AutoencoderTiny class that loads TAESD-style models; --vae-tiling and --taesd in stable-diffusion.cpp.",
+     "good_at": "Fixes out-of-memory at decode on 8 GB cards.",
+     "weak_at": "Tile seams on some models.",
+     "people_say": "Maintainers answer large-allocation Vulkan errors with 'VAE tiling is the usual solution'.",
+     "links": {
+      "repo": "https://github.com/huggingface/diffusers"
+     },
+     "community_links": [
+      "https://github.com/leejet/stable-diffusion.cpp/issues/761"
+     ]
+    }
+   ],
+   "watch": [
+    "madebyollin on the Hub and GitHub",
+    "black-forest-labs small decoders",
+    "fal tiny autoencoders",
+    "KJNodes preview overrides",
+    "stable-diffusion.cpp docs/taesd.md"
+   ],
+   "gap": "No generic tiny decoder: each new VAE (FLUX.2, Qwen 2.1, Krea 2, H3) needs its own; tooling does not auto-detect them; no tiny decoders yet for MOSS-Image beyond reusing the FLUX.2 small decoder."
+  },
+  {
+   "name": "PBR texture and material generation",
+   "does": "Produces physically based rendering maps (albedo, normal, height, roughness, metalness) from text, a photo or a flat colour texture.",
+   "uses": [
+    "Game and 3D-print texture authoring",
+    "De-lighting photos into albedo",
+    "Normal and height maps for sprites and surfaces",
+    "Per-view PBR channels for AI-textured meshes",
+    "Material libraries for Blender, Unity and Godot"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two routes coexist. The classic route estimates normals/height from a colour image (DeepBump, Materialize, Laigter, AwesomeBump), and the neural route uses diffusion priors: Marigold V2 (September 2026, Apache) now rides on Qwen-Image-Edit-2509 for depth, normals and albedo but needs about 17 GB at 1024 px unquantised, while the older SD2-based Marigold IID v1.1 predicts albedo, roughness and metallicity under a RAIL++-M licence. Ubisoft's CHORD is the current texture-to-PBR research model (gated, research-only copyleft) and says metalness is the weak point; StableMaterials (0.9B) and MatFuse (0.4B) generate tileable maps from text or sketches. Specialists appear weekly as LoRAs, such as Spellcast3D's albedo LoRA and an experimental Marigold roughness adapter, while per-object and in-scene PBR (StableGen, UltraTex) lives in the scene-texturing category. Roughness and metal are still hit-and-miss and artists call neural output 'not production-ready'; procedural tools (Material Maker) remain the reliable path. NVIDIA's DiffusionRenderer needs over 22 GB and is out of scope.",
+   "entries": [
+    {
+     "name": "Marigold V2 (depth / normals / albedo)",
+     "org": "Huawei Bayer Lab",
+     "kind": "neural-model",
+     "params": "built on Qwen-Image-Edit-2509 (20B class)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (base keeps Qwen's licence)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Diffusion-transformer 'Marigold' that predicts depth, camera-space normals and linear albedo (not roughness/metal) from a single image; official needs about 17 GB at 1024², community NF4 and Comfy repacks exist.",
+     "good_at": "Clean albedo and normals, ComfyUI workflow templates, Apache weights.",
+     "weak_at": "Heavy; no roughness/metal; depth is affine-invariant.",
+     "people_say": "StableGen uses Marigold for PBR; the Comfy-Org repack has ~70k monthly downloads.",
+     "links": {
+      "hf": "https://huggingface.co/huawei-bayerlab/marigold-v2-0",
+      "home": "https://huggingface.co/Comfy-Org/marigold-v2-0"
+     },
+     "community_links": [
+      "https://github.com/sakalond/StableGen/issues/79"
+     ]
+    },
+    {
+     "name": "Marigold IID (Appearance v1.1 / Lighting v1.1)",
+     "org": "ETH Zurich PRS lab",
+     "kind": "neural-model",
+     "params": "SD2-based (~1B)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "RAIL++-M (models); Apache-2.0 (code)",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Intrinsic image decomposition: Appearance predicts albedo, roughness and metallicity; Lighting predicts albedo, diffuse shading and non-diffusing residual; 4 steps by default.",
+     "good_at": "Small, includes roughness and metallic, fast.",
+     "weak_at": "RAIL++-M use restrictions; estimates are ambiguous under unknown lighting.",
+     "people_say": "Appearance v1.1 has ~50k downloads; used under StableGen's PBR toggle.",
+     "links": {
+      "hf": "https://huggingface.co/prs-eth/marigold-iid-appearance-v1-1",
+      "repo": "https://github.com/prs-eth/Marigold"
+     },
+     "community_links": [
+      "https://github.com/sakalond/StableGen/issues/79"
+     ]
+    },
+    {
+     "name": "Marigold V2 roughness adapter (test)",
+     "org": "lefze",
+     "kind": "neural-model",
+     "params": "LoRA r128 on Qwen-Image-Edit-2511",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Experimental roughness head for Marigold V2 trained 10.5k steps at 512 px; used in a Substance Designer plugin.",
+     "good_at": "Fills the roughness gap in Marigold V2.",
+     "weak_at": "Test checkpoint, no benchmarks, needs Marigold inference code.",
+     "people_say": "~40 downloads.",
+     "links": {
+      "hf": "https://huggingface.co/lefze/Marigold-V2-roughness-test"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Spellcast3D Marigold albedo (Qwen-Image 2.1)",
+     "org": "IgorAherne",
+     "kind": "neural-model",
+     "params": "LoRA 684 MB + VAE 518 MB",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Qwen Research License (non-commercial)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Albedo/de-lighting LoRA on Qwen-Image 2.1 Turbo for AI-painted views of 3D props.",
+     "good_at": "Cleaner albedo than Marigold V2 by its own tests.",
+     "weak_at": "Dark glossy metals come out too light, needs masks, non-commercial.",
+     "people_say": "~3.5k downloads.",
+     "links": {
+      "hf": "https://huggingface.co/IgorAherne/spellcast3d-marigold-albedo-qwen-image-2.1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CHORD (Ubisoft Generative Base Material)",
+     "org": "Ubisoft La Forge",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Ubisoft Machine Learning License (research-only, copyleft; gated)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Predicts base colour, normal, height, roughness and metalness from a generated texture image in a chain (colour, then normal/height, then roughness/metal); ComfyUI nodes exist; optimised for 1024 px.",
+     "good_at": "Complete five-map output; trained on MatSynth.",
+     "weak_at": "Metals and strong speculars are weak; artists call it 'not production-ready'; research-only licence.",
+     "people_say": "Ubisoft's own post says it is a first step; a Minecraft-PBR demo Space exists.",
+     "links": {
+      "hf": "https://huggingface.co/Ubisoft/ubisoft-laforge-chord",
+      "repo": "https://github.com/ubisoft/ubisoft-laforge-chord"
+     },
+     "community_links": []
+    },
+    {
+     "name": "StableMaterials",
+     "org": "Giuseppe Vecchio (gvecchio)",
+     "kind": "neural-model",
+     "params": "0.9B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "OpenRAIL",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "Text- or image-conditioned diffusion model that outputs 512 px tileable basecolor, normal, height, roughness and metallic; 4-step LCM variant.",
+     "good_at": "Tileable PBR sets straight from text.",
+     "weak_at": "512 px, refiner not released, incorrect reflectance on some materials.",
+     "people_say": "~37 likes; modest downloads.",
+     "links": {
+      "hf": "https://huggingface.co/gvecchio/StableMaterials"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MatFuse",
+     "org": "Giuseppe Vecchio (gvecchio)",
+     "kind": "neural-model",
+     "params": "0.4B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "Diffusion model for tileable svBRDFs that takes any mix of text, reference image, sketch and colour palette to output diffuse, normal, roughness and specular.",
+     "good_at": "Multi-modal control, MIT.",
+     "weak_at": "Specular rather than metallic workflow; old.",
+     "people_say": "Small following.",
+     "links": {
+      "hf": "https://huggingface.co/gvecchio/MatFuse"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RGB<->X (rgb-to-x)",
+     "org": "Zheng Zeng et al.",
+     "kind": "neural-model",
+     "params": "0.9B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "see GitHub (no SPDX identified)",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "Diffusion model that decomposes a photo into albedo, normal, roughness, metallic and irradiance and can render back; the Hub card is empty.",
+     "good_at": "Early all-in-one inverse rendering.",
+     "weak_at": "Documentation is missing on the Hub.",
+     "people_say": "~6k monthly downloads.",
+     "links": {
+      "hf": "https://huggingface.co/zheng95z/rgb-to-x",
+      "repo": "https://github.com/zheng95z/rgbx"
+     },
+     "community_links": []
+    },
+    {
+     "name": "StableNormal",
+     "org": "Stable-X / CUHK",
+     "kind": "neural-model",
+     "params": "SD-based",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "Diffusion normal estimator tuned for sharp, low-variance single-step-style normals.",
+     "good_at": "Sharper normals than Marigold v1.",
+     "weak_at": "Hub card is empty; stale.",
+     "people_say": "~1.3k downloads.",
+     "links": {
+      "hf": "https://huggingface.co/Stable-X/stable-normal-v0-1",
+      "repo": "https://github.com/Stable-X/StableNormal"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lotus (depth and normal)",
+     "org": "EnVision Research",
+     "kind": "neural-model",
+     "params": "SD-based",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "One-step diffusion dense predictor for depth and normals.",
+     "good_at": "Single-step speed.",
+     "weak_at": "No materials.",
+     "people_say": "Users of the GitHub repo call the dense-prediction results very impressive and appreciate the released training code, while asking for training scripts, Hugging Face hosting, and why it uses a U-Net rather than a DiT backbone like SD3 or Flux. Practical reports include a CUDA out-of-memory error despite free GPU memory and a question about getting more than a single view.",
+     "links": {
+      "repo": "https://github.com/EnVision-Research/Lotus"
+     },
+     "community_links": [
+      "https://github.com/EnVision-Research/Lotus/issues/42",
+      "https://github.com/EnVision-Research/Lotus/issues/33",
+      "https://github.com/EnVision-Research/Lotus/issues/4",
+      "https://github.com/EnVision-Research/Lotus/issues/10",
+      "https://github.com/EnVision-Research/Lotus/issues/19"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DeepBump",
+     "org": "Hugo Tini",
+     "kind": "neural-model",
+     "params": "tiny ONNX (not stated)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "GPL-3.0 (Blender add-on)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Blender add-on with ONNX models that generate normal maps from a colour image, height from normals, curvature and 256 px-tile upscaling.",
+     "good_at": "Instant, CPU-friendly normal and height maps for any photo.",
+     "weak_at": "Training code not released; Windows dependency installs fail often.",
+     "people_say": "Its top issues are 'can't install dependencies' on Blender 3.4 with the pip step failing; workaround is to run the command by hand.",
+     "links": {
+      "repo": "https://github.com/HugoTini/DeepBump"
+     },
+     "community_links": [
+      "https://github.com/HugoTini/DeepBump/issues/6"
+     ]
+    },
+    {
+     "name": "Materialize",
+     "org": "Bounding Box Software",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Unity-built free tool that converts photos into height, normal, metallic, smoothness and AO maps using image-processing filters.",
+     "good_at": "Free, artist-friendly, offline.",
+     "weak_at": "Last repo push 2024; heuristic maps.",
+     "people_say": "~1.8k stars; still recommended for quick maps.",
+     "links": {
+      "repo": "https://github.com/BoundingBoxSoftware/Materialize"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Laigter",
+     "org": "Azagaya",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Sprite-oriented generator of normal, specular, parallax and occlusion maps with live lighting preview and a CLI batch mode.",
+     "good_at": "2D game sprites and pixel art, batch exports.",
+     "weak_at": "Not for photo materials.",
+     "people_say": "One commenter says Laigter is pretty good for quick normal and bump map creation, and it is free.",
+     "links": {
+      "repo": "https://github.com/azagaya/laigter"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40181674"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AwesomeBump",
+     "org": "Krzysztof Kolasinski",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Qt/OpenGL texture-to-normal/AO/height tool.",
+     "good_at": "Offline material prep.",
+     "weak_at": "Last push 2023.",
+     "people_say": "Older reference tool.",
+     "links": {
+      "repo": "https://github.com/kmkolasinski/AwesomeBump"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Material Maker",
+     "org": "Rodolphe Suescun (RodZill4)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (free on itch.io and Steam)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Godot-based node-graph procedural material authoring and 3D painting with exports of PBR maps; no AI but fully tileable and deterministic.",
+     "good_at": "Production-ready, tileable, resolution-independent PBR.",
+     "weak_at": "Authoring effort; no photo input.",
+     "people_say": "Practitioners call Material Maker the standout free PBR material tool and say it is easier to use than Substance Designer. Its limits are the lack of Substance Painter integration and a full painting app. One user reported the font is too small on 4K screens.",
+     "links": {
+      "repo": "https://github.com/RodZill4/material-maker"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44663316",
+      "https://news.ycombinator.com/item?id=36614669",
+      "https://news.ycombinator.com/item?id=35958907",
+      "https://github.com/RodZill4/material-maker/issues/82"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PBR-aware upscalers (e.g. 4x-PBRify)",
+     "org": "community on Real-ESRGAN-style nets",
+     "kind": "neural-model",
+     "params": "<100M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "varies per model",
+     "released": "2023",
+     "status": "maintained",
+     "does": "ESRGAN-family models trained to upscale game textures and normal maps; CHORD's own pipeline ends with a 2-4x map upscaler.",
+     "good_at": "Lifts 1024 px AI materials to 2K-4K.",
+     "weak_at": "Can accumulate errors across maps (per Ubisoft).",
+     "people_say": "A few tiny GGUF/PTH repos are on the Hub.",
+     "links": {
+      "hf": "https://huggingface.co/f13d/4x-pbrify-rplksrd-v3-fp16.gguf"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "prs-eth/Marigold and huawei-bayerlab",
+    "Ubisoft La Forge",
+    "gvecchio (MatSynth, StableMaterials, MatFuse)",
+    "StableGen releases",
+    "Comfy-Org repacks",
+    "Substance-style plugins on GitHub"
+   ],
+   "gap": "No open ≤16 GB model produces production-quality roughness and metalness; most 'full PBR' stacks are research-only (CHORD) or exceed 16 GB (DiffusionRenderer, TRELLIS.2's native material); no Apache text-to-PBR model newer than 2024."
+  },
+  {
+   "name": "Seamless texture tiling",
+   "does": "Makes images whose left/right and top/bottom edges match so they repeat without visible seams, either at generation time or as a post-process.",
+   "uses": [
+    "Game and 3D tileable textures",
+    "Wallpapers and patterns",
+    "Terrain and material maps",
+    "Repeating sprite backgrounds"
+   ],
+   "maturity": "early",
+   "state_of_play": "Seamless generation is still dominated by a UNet-era trick: circular padding in the convolution layers plus a circular VAE decode, packaged as ComfyUI-seamless-tiling and A1111's old 'Tiling' option. That trick does not carry to diffusion transformers, as the node's maintainer says; users ask for Flux, SD3 and Qwen Image support and get no commitment. For DiT models, people rely on LoRAs (a FLUX.1 seamless-texture LoRA, a Krea 2/MOSS/Z-Image albedo-tileable LoRA) and on post-processing: radial-mask offset-and-blend nodes, delighting plus seam repair, or inpaint along the wrap seam. Purpose-built models (StableMaterials, MatFuse, Ubisoft's texture stage) tile by design but are small, older or only partly released; classic procedural tools (Material Maker) and texture-synthesis algorithms (Resynthesizer, WFC) remain reliable. A tile that is seamless on its edges can still show repetition or uneven lighting.",
+   "entries": [
+    {
+     "name": "ComfyUI-seamless-tiling (circular padding + circular VAE)",
+     "org": "spinagon",
+     "kind": "classical-method",
+     "params": "n/a (a model patch)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "ComfyUI nodes that patch a UNet's convolutions and VAE to wrap, with independent X/Y tiling and an Offset Image node to check seams.",
+     "good_at": "Works with SD1.5/SDXL/Juggernaut-style UNets.",
+     "weak_at": "Does not work on DiT architectures; may degrade quality ('messes quality') in img2img; broken on some ComfyUI versions.",
+     "people_say": "Maintainer: 'Flux has a different architecture, so this trick doesn't work'; a user reports it flawless on SDXL; another asked for Qwen Image support and got 'I have no idea'.",
+     "links": {
+      "repo": "https://github.com/spinagon/ComfyUI-seamless-tiling"
+     },
+     "community_links": [
+      "https://github.com/spinagon/ComfyUI-seamless-tiling/issues/11",
+      "https://github.com/spinagon/ComfyUI-seamless-tiling/issues/16",
+      "https://github.com/spinagon/ComfyUI-seamless-tiling/issues/15"
+     ]
+    },
+    {
+     "name": "ComfyUI-MakeSeamlessTexture",
+     "org": "SparknightLLC",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "no licence listed",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Offset-and-blend nodes with a radial mask, pre-crop and lighting correction to make any image seamless; its README recommends klein 4B or Z-Image Turbo with the circular-VAE node first, then this to repair seams.",
+     "good_at": "Model-agnostic cleanup that works on DiT outputs.",
+     "weak_at": "Blends can look soft or smeary; 32 stars.",
+     "people_say": "Author claims it is the only offline open implementation of the radial-mask web-tool technique.",
+     "links": {
+      "repo": "https://github.com/SparknightLLC/ComfyUI-MakeSeamlessTexture"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ComfyUI-Seamless-Texture (delight + tile)",
+     "org": "vanillasoap",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "no licence listed",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Custom nodes for texture delighting and seamless tiling for production PBR work.",
+     "good_at": "Combines de-lighting and tiling.",
+     "weak_at": "Tiny project (3 stars).",
+     "people_say": "Little feedback.",
+     "links": {
+      "repo": "https://github.com/vanillasoap/ComfyUI-Seamless-Texture"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Flux Seamless Texture LoRA",
+     "org": "gokaygokay",
+     "kind": "neural-model",
+     "params": "LoRA on FLUX.1-dev",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (base is non-commercial)",
+     "released": "2026",
+     "status": "maintained",
+     "does": "LoRA that generates tileable stone, wood, metal, fabric and foliage patterns with the trigger 'smlstxtr'.",
+     "good_at": "Seamless output without a model patch on a DiT.",
+     "weak_at": "Tied to FLUX.1-dev (non-commercial base); no listed limits.",
+     "people_say": "~54 likes.",
+     "links": {
+      "hf": "https://huggingface.co/gokaygokay/Flux-Seamless-Texture-LoRA"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Sint Albedo Tileable Textures LoRA",
+     "org": "Sapiensinteticos",
+     "kind": "neural-model",
+     "params": "LoRA on Krea 2 / MOSS / Z-Image / Qwen 2.1",
+     "footprint_gb": 10,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Sint.fyi Model License plus base licence",
+     "released": "2026-12",
+     "status": "active",
+     "does": "Flat, top-down unlit albedo LoRA with variants for Krea 2, MOSS-Image, Z-Image Turbo and Qwen-Image 2.1; some organic materials tile without a node.",
+     "good_at": "Game-ready albedo style on modern DiTs.",
+     "weak_at": "Albedo only, square only, seams vary (MOSS 1.0 does not wrap).",
+     "people_say": "Brand-new, no thread; card candidly lists seam failures.",
+     "links": {
+      "hf": "https://huggingface.co/Sapiensinteticos/Krea-2-Sint-Albedo-Tileable-Textures"
+     },
+     "community_links": []
+    },
+    {
+     "name": "StableMaterials (tileable mode)",
+     "org": "gvecchio",
+     "kind": "neural-model",
+     "params": "0.9B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "OpenRAIL",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "Feature-rolling inside UNet convolution and attention (tileable=True) for seamless PBR sets at 512 px.",
+     "good_at": "Tiles by construction.",
+     "weak_at": "512 px; older.",
+     "people_say": "Small following.",
+     "links": {
+      "hf": "https://huggingface.co/gvecchio/StableMaterials"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MatFuse (tileable svBRDF)",
+     "org": "gvecchio",
+     "kind": "neural-model",
+     "params": "0.4B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "Tileable material generator with sketch, text, image and palette inputs.",
+     "good_at": "MIT, controllable.",
+     "weak_at": "Old, small.",
+     "people_say": "Little discussion.",
+     "links": {
+      "hf": "https://huggingface.co/gvecchio/MatFuse"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Ubisoft Generative Base Material (texture stage)",
+     "org": "Ubisoft La Forge",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "research-only (CHORD); stage-1 licence not stated",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Stage 1 of the pipeline generates a seamless tileable 2D texture from text or sketches; CHORD then estimates PBR maps.",
+     "good_at": "Tileable synthesis feeding PBR.",
+     "weak_at": "Not clear that the first-stage weights are public; PBR stage is research-only.",
+     "people_say": "Artists call the whole pipeline 'not production-ready yet'.",
+     "links": {
+      "home": "https://www.ubisoft.com/en-us/studio/laforge/news/1i3YOvQX2iArLlScBPqBZs/generative-base-material-an-opensource-prototype-for-pbr-material-estimation-debuting-at-siggraph-asia-2025"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Dream Textures (Seamless option)",
+     "org": "Carson Katri",
+     "kind": "tool-app",
+     "params": "SD-based",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Blender add-on running Stable Diffusion locally with a Seamless toggle, depth-to-image projection, inpaint and 4x upscale; >4 GB VRAM recommended.",
+     "good_at": "Blender-native tiling and projection.",
+     "weak_at": "SD-era models only; install issues dominate.",
+     "people_say": "~8.3k stars; most-commented issues are Linux/Snap installs and model downloads.",
+     "links": {
+      "repo": "https://github.com/carson-katri/dream-textures"
+     },
+     "community_links": [
+      "https://github.com/carson-katri/dream-textures/issues/446"
+     ]
+    },
+    {
+     "name": "Resynthesizer (GIMP) / image quilting",
+     "org": "bootchk; research lineage",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2005",
+     "status": "maintained",
+     "does": "Patch-based texture synthesis for GIMP that fills and extends textures, including 'Make seamless'-style tiling.",
+     "good_at": "Deterministic, no GPU.",
+     "weak_at": "Repetition and artefacts on structured images.",
+     "people_say": "Users praise the Resynthesizer heal-selection tool, but one reports it heals only part of a selection. A PR was filed to keep the plugin working on GIMP 2.99.",
+     "links": {
+      "repo": "https://github.com/bootchk/resynthesizer"
+     },
+     "community_links": [
+      "https://github.com/bootchk/resynthesizer/issues/63",
+      "https://github.com/bootchk/resynthesizer/pull/136"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Wave Function Collapse",
+     "org": "Maxim Gumin (mxgmn)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "browser",
+      "mcu"
+     ],
+     "licence": "see repo (MIT-style, no SPDX)",
+     "released": "2016",
+     "status": "maintained",
+     "does": "Constraint-solving algorithm that generates bitmaps and tilemaps from a single example with local pattern matching; periodic output is seamless.",
+     "good_at": "Perfectly tileable tilemaps and pixel textures.",
+     "weak_at": "Needs a good example and tuned patterns.",
+     "people_say": "One GitHub user shared build steps for running the project on a Mac with Mono, noting that it starts using the CPU once running.",
+     "links": {
+      "repo": "https://github.com/mxgmn/WaveFunctionCollapse"
+     },
+     "community_links": [
+      "https://github.com/mxgmn/WaveFunctionCollapse/issues/3"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "tgen (JS procedural texture generator)",
+     "org": "schalkt",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "see repo",
+     "released": "2020",
+     "status": "maintained",
+     "does": "Browser-side seamless texture generator in JavaScript.",
+     "good_at": "Tiny and instant.",
+     "weak_at": "Procedural patterns only.",
+     "people_say": "One GitHub user found the generator hard to use because its functions and input parameters are undocumented, and asked for a help page or wiki.",
+     "links": {
+      "repo": "https://github.com/schalkt/tgen"
+     },
+     "community_links": [
+      "https://github.com/schalkt/tgen/issues/15"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "spinagon/ComfyUI-seamless-tiling issues",
+    "ComfyUI node registry search 'seamless'",
+    "Civitai 'tileable' LoRAs for MOSS/Krea 2/Z-Image",
+    "gvecchio on the Hub",
+    "Material Maker releases"
+   ],
+   "gap": "No model-patch method for DiTs equals the UNet circular-padding trick; no open model that natively generates tileable PBR at 1K-4K from text; a maintained seamless tool covering Flux.2, Z-Image, Qwen and MOSS does not exist."
+  },
+  {
+   "name": "Scene texturing / projection",
+   "does": "Paints textures onto an existing 3D mesh or whole scene by rendering depth/normal views, generating images with a diffusion model and projecting them back onto UVs.",
+   "uses": [
+    "Texturing meshes and scenes in Blender",
+    "AI-generated game props with PBR",
+    "Retexturing or restyling environments",
+    "Multi-view consistent textures for generated meshes"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "StableGen (GPL-3.0 Blender add-on, ~1.8k stars) is now the practical open tool: it renders guidance from scene cameras, sends them to a ComfyUI server (local or LAN), projects results with inpaint-based Masked Edit, and bakes PBR through Marigold or StableDelight; it textures with SDXL (about 8 GB) or Qwen Image (16 GB+), and flags Qwen 2.1, Bria FIBO 2.0 and TRELLIS.2's DINOv3 as non-commercial. A user requested FLUX.2 klein support as 'the best for texture projection' and the maintainer worried about FLUX licensing; Dream Textures (8.3k stars, SD-based) is the older Blender route with a known multi-view blending weakness. Academic multi-view methods (UltraTex on FLUX.2 klein 9B, MV-Adapter on SD2.1 or SDXL) are available but gated or limited, while the strongest mesh-texturing models (Hunyuan3D-Paint 2.1, about 21 GB; TRELLIS.2, 24 GB) exceed 16 GB and Hunyuan's licence excludes the EU, UK and South Korea. Seams between views, lighting baked into albedo and back-face coverage are the recurring failures.",
+   "entries": [
+    {
+     "name": "StableGen",
+     "org": "sakalond",
+     "kind": "tool-app",
+     "params": "n/a (uses SDXL / Qwen Image / klein via ComfyUI)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "GPL-3.0 (add-on); models keep their licences",
+     "released": "2025",
+     "status": "active",
+     "does": "Blender 4.2-4.5/5.1+ add-on that textures meshes and whole scenes from a prompt via ComfyUI, with Masked Edit repaint, Marigold/StableDelight PBR, TRELLIS.2 mesh generation, SkinTokens rigging and glTF/FBX/3MF export.",
+     "good_at": "Whole-scene projection with seam inpaint, PBR toggle, 8 GB SDXL path, Blender-native workflow.",
+     "weak_at": "NVIDIA preferred, Blender 5.0 unsupported, FLUX.2 klein not (yet) supported, Qwen 2.1 non-commercial, install friction in WSL.",
+     "people_say": "A user wants klein support because 'I think it's the best for texture projection'; the maintainer is 'not too fond of FLUX because of their proprietary licensing'. The most-commented issue is a WSL networking error to ComfyUI.",
+     "links": {
+      "repo": "https://github.com/sakalond/StableGen"
+     },
+     "community_links": [
+      "https://github.com/sakalond/StableGen/issues/79"
+     ]
+    },
+    {
+     "name": "Dream Textures",
+     "org": "Carson Katri",
+     "kind": "tool-app",
+     "params": "SD-based",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022",
+     "status": "maintained",
+     "does": "Blender add-on with depth-to-image texture projection onto models and scenes, inpainting, outpainting and 4x upscale on local Stable Diffusion.",
+     "good_at": "Simple projection, no ComfyUI needed.",
+     "weak_at": "Projection does not continue well across several viewing angles; SD-era models.",
+     "people_say": "Feature thread: 'great for assets that will only be seen from one angle, and kinda bad for assets that will be seen from many angles'.",
+     "links": {
+      "repo": "https://github.com/carson-katri/dream-textures"
+     },
+     "community_links": [
+      "https://github.com/carson-katri/dream-textures/issues/446"
+     ]
+    },
+    {
+     "name": "UltraTex (FLUX.2 klein 9B LoRAs)",
+     "org": "Yibo Zhang et al.",
+     "kind": "neural-model",
+     "params": "klein 9B + LoRAs",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "FLUX Non-Commercial License",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Cascaded multi-view method that textures a mesh from one reference image, predicting albedo and shading normals first, then metallic-roughness with a VLM adapter; Comfy-Org repack has albedo and MR LoRAs.",
+     "good_at": "Physically-aware PBR channels per view.",
+     "weak_at": "Non-commercial; metallic-roughness is the hard part; normals not exposed in the Comfy pack.",
+     "people_say": "Comfy-Org repack passed 100k downloads quickly; no first-hand threads read.",
+     "links": {
+      "hf": "https://huggingface.co/Comfy-Org/UltraTex",
+      "paper": "https://arxiv.org/abs/2611.24941"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MV-Adapter",
+     "org": "VAST-AI Research",
+     "kind": "neural-model",
+     "params": "SDXL or SD2.1 adapter",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Multi-view consistent image generation adapter with a full text/image-to-texture pipeline; the SD2.1 geometry variant needs under 10 GB.",
+     "good_at": "Apache multi-view texturing with geometry guidance.",
+     "weak_at": "SDXL variant needs more memory; 768 px.",
+     "people_say": "One user reports very good results training the adapter on SDXL, though another found convergence slow when porting the training code to SD2.1. Users also hit practical snags: the Textured GLB output in the Gradio demo failed, with no released code for converting multi-view images to a texture map. Others reported a stall in the UV atlas step, a ComfyUI node that ignored manually downloaded model files, and a limitation to horizontal views with no top view. One user also asked about stacking multiple LoRAs as in SDXL pipelines.",
+     "links": {
+      "repo": "https://github.com/huanngzh/MV-Adapter"
+     },
+     "community_links": [
+      "https://github.com/huanngzh/MV-Adapter/issues/36",
+      "https://github.com/huanngzh/MV-Adapter/issues/33",
+      "https://github.com/huanngzh/MV-Adapter/issues/40",
+      "https://github.com/huanngzh/MV-Adapter/issues/49",
+      "https://github.com/huanngzh/MV-Adapter/issues/68",
+      "https://github.com/huanngzh/MV-Adapter/issues/43"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Apply Texture LoRA (Qwen-Image-Edit 2509)",
+     "org": "tarn59",
+     "kind": "neural-model",
+     "params": "LoRA",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "maintained",
+     "does": "LoRA that applies a described texture to an object, building or sprite in an image ('Apply wood siding texture to building walls').",
+     "good_at": "Cheap material swaps on 2D views before projection.",
+     "weak_at": "Fixed prompt format.",
+     "people_say": "~86 likes.",
+     "links": {
+      "hf": "https://huggingface.co/tarn59/apply_texture_qwen_image_edit_2509"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TEXTure / Text2Tex",
+     "org": "TEXTurePaper; Daveredrum",
+     "kind": "neural-model",
+     "params": "SD1.x depth",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT (TEXTure); research (Text2Tex)",
+     "released": "2023",
+     "status": "stale",
+     "does": "Early text-guided mesh texturing by painting from views with depth-conditioned SD; the ancestors of today's tools.",
+     "good_at": "Reference implementation.",
+     "weak_at": "Seams, old models, unmaintained since 2023-24.",
+     "people_say": "Cited as the baseline in newer papers.",
+     "links": {
+      "repo": "https://github.com/TEXTurePaper/TEXTurePaper"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ComfyUI-3D-Pack",
+     "org": "MrForExample",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "ComfyUI node suite for 3D inputs (meshes and UV textures) with multi-view and texture projection nodes.",
+     "good_at": "Glue for texture workflows inside ComfyUI.",
+     "weak_at": "Dependency fragility.",
+     "people_say": "Installs are the recurring complaint: users hit pytorch3d build and version mismatches (including with torch 2.9.1), DLL load failures, embedded Python environment errors, and breakage after an update to torch 2.4. One practitioner noted the meshes it generates are not very clean and suggested cleaning them up in MeshLab.",
+     "links": {
+      "repo": "https://github.com/MrForExample/ComfyUI-3D-Pack"
+     },
+     "community_links": [
+      "https://github.com/MrForExample/ComfyUI-3D-Pack/issues/487",
+      "https://github.com/MrForExample/ComfyUI-3D-Pack/issues/547",
+      "https://github.com/MrForExample/ComfyUI-3D-Pack/issues/151",
+      "https://github.com/MrForExample/ComfyUI-3D-Pack/issues/61",
+      "https://github.com/MrForExample/ComfyUI-3D-Pack/issues/502",
+      "https://github.com/MrForExample/ComfyUI-3D-Pack/issues/306"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Manual camera-projection texturing (Blender / Substance-style)",
+     "org": "n/a",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "n/a",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Classic artist workflow: project a photo or painted image through a camera onto UVs, fix seams with clone/inpaint; the baseline AI tools try to automate.",
+     "good_at": "Predictable and controllable.",
+     "weak_at": "Slow manual work.",
+     "people_say": "Dream Textures users describe projection as a good start and ask for triplanar blending.",
+     "links": {},
+     "community_links": [
+      "https://github.com/carson-katri/dream-textures/issues/446"
+     ]
+    }
+   ],
+   "watch": [
+    "sakalond/StableGen releases and Discord",
+    "carson-katri/dream-textures",
+    "VAST-AI-Research",
+    "Comfy-Org UltraTex and texture repacks",
+    "r/blender and r/StableDiffusion",
+    "arXiv cs.GR texture papers"
+   ],
+   "gap": "The best mesh-texturing models (Hunyuan3D-Paint 2.1 ~21 GB, TRELLIS.2 24 GB) do not fit 16 GB even quantised in the sources read, and Hunyuan's licence excludes EU/UK/South Korea; there is no permissively licensed, small, multi-view PBR texturer."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Layer decomposition and transparent (RGBA) image generation",
+   "family": "Generation: image, 3D & animation",
+   "why": "Ming-Image-0.1-Design-Layer splits designs into transparent layers, Qwen-Image 2.1 outputs native RGBA, and LayerDiff/SeeThrough models separate anime characters into depth-ordered layers; used for editing, Live2D and animation assets.",
+   "examples": [
+    "Ming-Image-0.1-Design-Layer",
+    "Qwen-Image 2.1 RGBA",
+    "layerdifforg/seethrough marigold depth",
+    "AlphaAnything"
+   ]
+  },
+  {
+   "name": "Intrinsic decomposition and de-lighting (albedo, shading, normals from photos)",
+   "family": "Vision / Generation: image, 3D & animation",
+   "why": "Marigold IID/V2, RGB<->X, StableDelight and Lotus are a distinct task feeding PBR, relighting and texturing but not covered by depth/normal categories.",
+   "examples": [
+    "Marigold IID",
+    "Marigold V2",
+    "RGB<->X",
+    "StableNormal",
+    "Lotus"
+   ]
+  },
+  {
+   "name": "Layout-controlled / structured-prompt image generation",
+   "family": "Generation: image, 3D & animation",
+   "why": "MOSS-Image, Ideogram 4, FIBO and FLUX 3 Klein accept JSON captions, bounding boxes and hex palettes instead of plain prompts; a growing prompt interface.",
+   "examples": [
+    "MOSS-Image layout editor",
+    "Ideogram 4 JSON prompts",
+    "Bria FIBO 2.0 VGL",
+    "FLUX 3 Klein boxes"
+   ]
+  },
+  {
+   "name": "Pixel-space and VAE-free image generators",
+   "family": "Generation: image, 3D & animation",
+   "why": "HiDream-O1, Iris-3B, SenseNova-U1 and PiD drop the VAE; a distinct architecture trend with its own memory and artefact profile.",
+   "examples": [
+    "HiDream-O1-Image",
+    "Iris-3B",
+    "NVIDIA PiD",
+    "SenseNova-U1.6"
+   ]
+  },
+  {
+   "name": "Image-model LoRA and fine-tune training toolkits",
+   "family": "Training and fine-tuning",
+   "why": "ai-toolkit, KohakuMossTrainer and DiffSynth-Studio are how most 2026 image models are specialised on a single GPU; fits 'trainable' small models.",
+   "examples": [
+    "ostris/ai-toolkit",
+    "KohakuMossTrainer",
+    "DiffSynth-Studio",
+    "diffusers training scripts"
+   ]
+  },
+  {
+   "name": "Local diffusion runtimes and inference engines",
+   "family": "Runtimes and deployment",
+   "why": "stable-diffusion.cpp, mflux, Local Dream, Draw Things, ncnn-Vulkan and Core ML ports decide whether a model runs in 16 GB, 4 GB or on a phone; they get day-0 support from model labs.",
+   "examples": [
+    "stable-diffusion.cpp",
+    "mflux",
+    "Local Dream",
+    "ncnn-vulkan",
+    "Nunchaku",
+    "LiteRT"
+   ]
+  },
+  {
+   "name": "Face, head and character swap LoRAs",
+   "family": "Generation: image, 3D & animation",
+   "why": "BFS and similar LoRAs for Qwen Edit, klein and Krea 2 are among the most-downloaded edit adapters and have consent/safety implications.",
+   "examples": [
+    "BFS Best Face Swap",
+    "Qwen Edit multi-angle LoRAs",
+    "Anything2Real"
+   ]
+  },
+  {
+   "name": "Synthetic medical and scientific image generators",
+   "family": "Domain image generation",
+   "why": "NVIDIA NV-Generate-MR and similar domain-trained unconditional generators live under the unconditional tag but are a separate use case.",
+   "examples": [
+    "NV-Generate-MR-Brain",
+    "NV-Generate-MR"
+   ]
+  },
+  {
+   "name": "Image upscaling and restoration (diffusion and GAN)",
+   "family": "Generation: image, 3D & animation",
+   "why": "Kandinsky ImageSR 2.0, SeedVR2, AuraSR and ESRGAN-family models show up in every pipeline here (including PBR map upscaling) and need their own sweep.",
+   "examples": [
+    "Kandinsky-ImageSR-2.0",
+    "SeedVR2",
+    "4x-PBRify",
+    "Real-ESRGAN"
+   ]
+  },
+  {
+   "name": "Step-distillation LoRAs and few-step samplers",
+   "family": "Generation: image, 3D & animation",
+   "why": "Lightning, Hyper-SD, DMD2 and turbo LoRAs decide whether a model is interactive on a 16 GB card; they are a separate artefact type from base models.",
+   "examples": [
+    "SDXL-Lightning",
+    "Hyper-SD",
+    "Kromoss 8-step DMD2 LoRA",
+    "Qwen-Image-Edit Lightning"
+   ]
+  },
+  {
+   "name": "Image-model quantisation (GGUF, SVDQuant, INT8 ConvRot, ternary)",
+   "family": "Runtimes and deployment",
+   "why": "The 16 GB claim for 6-33B DiTs depends on quantised builds and their quality loss; Nunchaku, city96 GGUF, Kromoss INT8 ConvRot and Bonsai ternary are the real deliverables.",
+   "examples": [
+    "Nunchaku / SVDQuant",
+    "ComfyUI-GGUF",
+    "INT8 ConvRot",
+    "Bonsai Image"
+   ]
+  },
+  {
+   "name": "Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)",
+   "family": "Generation: image, 3D & animation",
+   "why": "ControlNet union, IP-Adapter-FaceID and pose-control LoRAs for MOSS, Krea 2 and Anima are among the most downloaded image artefacts and had no category.",
+   "examples": [
+    "xinsir controlnet-union-sdxl",
+    "h94 IP-Adapter / FaceID",
+    "MOSS-Image pose-control LoRA",
+    "Anima-Control-Pose"
+   ]
+  },
+  {
+   "name": "Generative visual perception (segmentation, depth and normals from image generators)",
+   "family": "Vision",
+   "why": "Open Vision Banana and Marigold/Lotus reuse image generators as perception models; a distinct approach from classic detectors.",
+   "examples": [
+    "Open Vision Banana",
+    "Marigold",
+    "Lotus"
+   ]
+  },
+  {
+   "name": "Masked-diffusion, token-based and discrete image generators",
+   "family": "Generation: image, 3D & animation",
+   "why": "Meissonic, Tessera, VAR, MAR and Janus show a non-diffusion lineage that is cheap enough for browsers and phones.",
+   "examples": [
+    "Meissonic",
+    "Tessera-small",
+    "Janus-Pro",
+    "MaskGIT-style models"
+   ]
+  },
+  {
+   "name": "Image captioners and taggers for training datasets",
+   "family": "Training and fine-tuning",
+   "why": "LoRA and fine-tune pipelines depend on captioners and taggers (WD14, JoyCaption, Florence-2, Qwen-VL) and the dense 50-80 word captions newer models like P-JiT expect.",
+   "examples": [
+    "WD14 tagger",
+    "JoyCaption",
+    "Florence-2",
+    "Qwen3-VL captioning"
+   ]
+  },
+  {
+   "name": "Prompt expanders and text-encoder LLMs for image models",
+   "family": "Generation: image, 3D & animation",
+   "why": "Qwen3, Qwen3.5, GLM-4 and Qwen3-VL encoders account for most of the memory in 2026 image pipelines, and MiniMax and Z-Image ship prompt-enhancer models.",
+   "examples": [
+    "MiniMax-H3-Image-PE",
+    "Qwen3.5-9B encoder",
+    "Z-Image prompt enhancer"
+   ]
+  },
+  {
+   "name": "Low-step real-time image-to-image (live canvas, webcam, stream)",
+   "family": "Generation: image, 3D & animation",
+   "why": "SD-Turbo / LCM real-time Spaces and StreamDiffusion-style pipelines are a use case of their own.",
+   "examples": [
+    "StreamDiffusion",
+    "Real-Time-Latent-Consistency-Model",
+    "pix2pix-turbo"
+   ]
+  }
+ ]
+}

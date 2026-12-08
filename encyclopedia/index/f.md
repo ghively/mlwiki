@@ -1,0 +1,434 @@
+# F
+
+430 entries. [All letters](../INDEX.md) · [families](../README.md)
+
+- [F2LLM-v2 (80M to 4B)](../retrieval-embeddings/text-embeddings.md#f2llm-v2-80m-to-4b) — Text embeddings
+- [F5-TTS](../speech-audio/voice-cloning-and-expressive-speech.md#f5-tts) — Voice cloning and expressive speech
+- [F5-TTS](../tiny-tinyml-on-device/tiny-text-to-speech.md#f5-tts) — Tiny text-to-speech
+- [fable / fpp3 (tidyverts)](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#fable--fpp3-tidyverts) — Classic statistical forecasting (ARIMA, ETS, Theta)
+- [Face parsing (BiSeNet, yakhyo and zllrunning ports)](../vision/semantic-and-panoptic-segmentation.md#face-parsing-bisenet-yakhyo-and-zllrunning-ports) — Semantic and panoptic segmentation
+- [face-alignment (FAN)](../vision/facial-landmarks-blendshapes-expression-and-blink-detection.md#face-alignment-fan) — Facial landmarks, blendshapes, expression and blink detection
+- [face-antispoof-onnx (MiniFAS)](../security-ops/face-liveness-anti-spoofing.md#face-antispoof-onnx-minifas) — Face liveness / anti-spoofing
+- [face_recognition (dlib)](../vision/face-recognition-and-clustering.md#face_recognition-dlib) — Face recognition and clustering
+- [FaceFusion](../generation-image-3d-animation/face-swap-and-live-face-replacement-deep-live-cam-facefusion-reactor-c.md#facefusion) — Face swap and live face replacement (Deep-Live-Cam, FaceFusion, ReActor; consent and licence notes)
+- [FaceFusion (lip syncer processor)](../generation-video-music-sound/lip-sync.md#facefusion-lip-syncer-processor) — Lip-sync
+- [Facemap](../science-bio-medical/lab-animal-pose-and-behaviour-tracking.md#facemap) — Lab animal pose and behaviour tracking
+- [FaceNet (facenet-pytorch, Inception-ResNet-V1)](../vision/face-recognition-and-clustering.md#facenet-facenet-pytorch-inception-resnet-v1) — Face recognition and clustering
+- [faceswap (deepfakes/faceswap)](../generation-image-3d-animation/face-swap-and-live-face-replacement-deep-live-cam-facefusion-reactor-c.md#faceswap-deepfakesfaceswap) — Face swap and live face replacement (Deep-Live-Cam, FaceFusion, ReActor; consent and licence notes)
+- [Facet](../long-tail-domains/photo-culling-bursts-blinks-best-shot.md#facet) — Photo culling (bursts, blinks, best shot)
+- [Facet](../long-tail-domains/photo-quality-metrics.md#facet) — Photo quality metrics
+- [Facet](../vision/aesthetic-scoring-and-photo-culling.md#facet) — Aesthetic scoring and photo culling
+- [facexlib](../vision/face-restoration.md#facexlib) — Face restoration
+- [FActScore atomic-fact pipeline](../documents-text/claim-extraction.md#factscore-atomic-fact-pipeline) — Claim extraction
+- [fail2ban](../security-ops/host-intrusion-detection-and-file-integrity-monitoring-wazuh-ossec-fai.md#fail2ban) — Host intrusion detection and file integrity monitoring (Wazuh, OSSEC, fail2ban, OpenSnitch)
+- [fail2ban](../security-ops/bot-and-scraper-defence.md#fail2ban) — Bot and scraper defence
+- [FailSpy abliterator](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#failspy-abliterator) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
+- [FairMOT / JDE (joint detection and embedding)](../vision/multi-object-tracking-detector-agnostic-sort-family-bytetrack-boxmot-n.md#fairmot--jde-joint-detection-and-embedding) — Multi-object tracking, detector-agnostic (SORT family, ByteTrack, BoxMOT, Norfair, Roboflow trackers)
+- [Fairy-Stockfish](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#fairy-stockfish) — Game-tree search engines (chess, Go)
+- [FAISS](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#faiss) — Vector indexes and local vector databases
+- [Faiss (k-means and similarity search)](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#faiss-k-means-and-similarity-search) — Clustering and dimensionality reduction
+- [FAISS product, scalar and binary quantisation (PQ, OPQ, SQ, IVFPQ)](../retrieval-embeddings/embedding-compression.md#faiss-product-scalar-and-binary-quantisation-pq-opq-sq-ivfpq) — Embedding compression
+- [FAISS, USearch and sqlite-vec (vector index)](../vision/zero-shot-image-classification-and-image-search-clip.md#faiss-usearch-and-sqlite-vec-vector-index) — Zero-shot image classification and image search (CLIP)
+- [fake-bpy-module](../mid-size-single-job-llms/blender-bpy-and-3d-scripting-coders.md#fake-bpy-module) — Blender / bpy and 3D scripting coders
+- [Falco](../security-ops/network-and-runtime-intrusion-detection.md#falco) — Network and runtime intrusion detection
+- [Falcon (remote-sensing vision-language model)](../geospatial-earth-observation/earth-observation-foundation-models.md#falcon-remote-sensing-vision-language-model) — Earth-observation foundation models
+- [Falcon-E 1B / 3B and Falcon3 1.58-bit](../tiny-tinyml-on-device/1-bit-ternary-llms.md#falcon-e-1b--3b-and-falcon3-158-bit) — 1-bit / ternary LLMs
+- [Falcon-H1 (0.5B to 7B instruct)](../mid-size-single-job-llms/long-context-specialists.md#falcon-h1-05b-to-7b-instruct) — Long-context specialists
+- [Falcon-H1 (up to 7B)](../long-tail-domains/book-and-long-document-summarisation.md#falcon-h1-up-to-7b) — Book and long-document summarisation
+- [Falcon-H1-0.5B-Instruct](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#falcon-h1-05b-instruct) — Tiny language models (100-600M)
+- [Falcon-H1-Tiny (90M family)](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#falcon-h1-tiny-90m-family) — Tiny language models (100-600M)
+- [Falcon-H1-Tiny-Multilingual-100M-Instruct](../mid-size-single-job-llms/multilingual-small-chat.md#falcon-h1-tiny-multilingual-100m-instruct) — Multilingual small chat
+- [Falcon-H1-Tiny-Tool-Calling 90M](../agents-safety/tool-function-calling-small-llms.md#falcon-h1-tiny-tool-calling-90m) — Tool / function calling small LLMs
+- [Falcon-H1-Tiny-Tool-Calling-90M](../tiny-tinyml-on-device/tiny-tool-callers.md#falcon-h1-tiny-tool-calling-90m) — Tiny tool callers
+- [Falcon-OCR](../documents-text/cpu-only-ocr.md#falcon-ocr) — CPU-only OCR
+- [Falcon-OCR](../how-people-use-them-app-level-categories/classic-ocr-engines.md#falcon-ocr) — Classic OCR engines
+- [Falconsai text_summarization (T5-small)](../documents-text/summarization.md#falconsai-text_summarization-t5-small) — Summarization
+- [Falconsai/nsfw_image_detection](../vision/nsfw-image-detection.md#falconsainsfw_image_detection) — NSFW image detection
+- [FallLab v2.1 (dual ESP32-S3 Wi-Fi CSI fall detector)](../tiny-tinyml-on-device/fall-detection.md#falllab-v21-dual-esp32-s3-wi-fi-csi-fall-detector) — Fall detection
+- [FamNet (Learning To Count Everything)](../vision/class-agnostic-and-exemplar-based-object-counting-including-crowd-dens.md#famnet-learning-to-count-everything) — Class-agnostic and exemplar-based object counting (including crowd density counting)
+- [FantasyPortrait](../generation-image-3d-animation/portrait-animation.md#fantasyportrait) — Portrait animation
+- [FantasyTalking](../generation-image-3d-animation/portrait-animation.md#fantasytalking) — Portrait animation
+- [FantasyTalking](../generation-video-music-sound/speech-to-video-full-body-avatars.md#fantasytalking) — Speech-to-video full-body avatars
+- [Fara-7B](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#fara-7b) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [Fara1.5 (4B / 9B)](../vision/screen-and-gui-parsing.md#fara15-4b--9b) — Screen and GUI parsing
+- [Fara1.5 (4B and 9B)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#fara15-4b-and-9b) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [Fara1.5-27B (Q4_K_M)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#fara15-27b-q4_k_m) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [FashionCLIP](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#fashionclip) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
+- [FASHN Human Parser](../vision/human-parsing-and-human-centric-dense-prediction.md#fashn-human-parser) — Human parsing and human-centric dense prediction
+- [FASHN VTON v1.5](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#fashn-vton-v15) — Virtual try-on (CatVTON, IDM-VTON class)
+- [Fast Downward](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#fast-downward) — Pathfinding and classic game AI
+- [Fast Downward](../classic-cv-audio-signal-search-engines-pre-deep-learning/classical-ai-planning-pddl-planners-fast-downward.md#fast-downward) — Classical AI planning (PDDL planners: Fast Downward)
+- [Fast Neural Style (PyTorch example, ExecuTorch exports)](../generation-image-3d-animation/neural-style-transfer.md#fast-neural-style-pytorch-example-executorch-exports) — Neural style transfer
+- [Fast Stylometry](../documents-text/authorship-attribution-and-stylometry.md#fast-stylometry) — Authorship attribution and stylometry
+- [FAST, Harris, Shi-Tomasi corners and MSER regions](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#fast-harris-shi-tomasi-corners-and-mser-regions) — Classic feature detection and image processing (OpenCV)
+- [fast-alpr](../vision/licence-plate-recognition.md#fast-alpr) — Licence plate recognition
+- [fast-alpr and fast-plate-ocr (adjacent: plate reading)](../vision/vehicle-make-model-colour-and-vehicle-re-identification.md#fast-alpr-and-fast-plate-ocr-adjacent-plate-reading) — Vehicle make, model, colour and vehicle re-identification
+- [Fast-DetectGPT](../documents-text/ai-text-slop-detection.md#fast-detectgpt) — AI-text ("slop") detection
+- [Fast-dLLM v2 (1.5B and 7B)](../mid-size-single-job-llms/diffusion-language-models.md#fast-dllm-v2-15b-and-7b) — Diffusion language models
+- [fast-forced-aligner (CUDA kernels)](../speech-audio/forced-alignment.md#fast-forced-aligner-cuda-kernels) — Forced alignment
+- [FAST-LIO / FAST-LIO2](../classic-cv-audio-signal-search-engines-pre-deep-learning/point-cloud-processing-and-registration-open3d-pcl-cloudcompare-pdal-k.md#fast-lio--fast-lio2) — Point-cloud processing and registration (Open3D, PCL, CloudCompare, PDAL, KISS-ICP)
+- [FAST-LIO / FAST-LIO2](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#fast-lio--fast-lio2) — Kalman filters and state estimation
+- [FAST-LIO and FAST-LIO2 (with Point-LIO)](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#fast-lio-and-fast-lio2-with-point-lio) — SLAM (live mapping and localisation)
+- [FAST-LIVO2](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#fast-livo2) — SLAM (live mapping and localisation)
+- [fast-plate-ocr](../vision/licence-plate-recognition.md#fast-plate-ocr) — Licence plate recognition
+- [Fast-SAM3D](../generation-image-3d-animation/scene-level-image-to-3d-multi-object.md#fast-sam3d) — Scene-level image-to-3D (multi-object)
+- [fast-simplification / pyfqmr](../generation-image-3d-animation/mesh-repair-remeshing-and-retopology.md#fast-simplification--pyfqmr) — Mesh repair, remeshing and retopology
+- [Fast3R](../classic-cv-audio-signal-search-engines-pre-deep-learning/photogrammetry-photos-to-3d.md#fast3r) — Photogrammetry (photos to 3D)
+- [Fast3R](../vision/multi-view-3d-reconstruction.md#fast3r) — Multi-view 3D reconstruction
+- [fastai](../vision/image-classification.md#fastai) — Image classification
+- [fastchess and cutechess](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#fastchess-and-cutechess) — Game-tree search engines (chess, Go)
+- [fastcoref (FCoref)](../documents-text/coreference-resolution.md#fastcoref-fcoref) — Coreference resolution
+- [FastEmbed](../how-people-use-them-app-level-categories/helper-model-slots-for-local-agents-vision-compression-web-extract-app.md#fastembed) — Helper model slots for local agents (vision, compression, web extract, approval, delegation, titles, MCP routing, goal judge, memory flush)
+- [FastEmbed](../runtimes-tooling-serving/embedding-and-reranker-serving-runtimes-tei-fastembed-llama-cpp-rerank.md#fastembed) — Embedding and reranker serving runtimes (TEI, FastEmbed, llama.cpp rerank)
+- [FastEmbed](../retrieval-embeddings/text-embeddings.md#fastembed) — Text embeddings
+- [FastEmbed](../retrieval-embeddings/sparse-retrieval-encoders.md#fastembed) — Sparse retrieval encoders
+- [Faster cascades via speculative decoding](../agents-safety/small-model-cascades-and-escalation-answer-cheaply-escalate-on-low-con.md#faster-cascades-via-speculative-decoding) — Small-model cascades and escalation (answer cheaply, escalate on low confidence)
+- [Faster-WeatherNext](../geospatial-earth-observation/ml-weather-prediction.md#faster-weathernext) — ML weather prediction
+- [faster-whisper](../long-tail-domains/subtitle-generation.md#faster-whisper) — Subtitle generation
+- [faster-whisper](../speech-audio/speech-to-text-offline-transcription.md#faster-whisper) — Speech-to-text (offline transcription)
+- [faster-whisper](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#faster-whisper) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
+- [faster-whisper](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#faster-whisper) — Tiny speech recognition (CPU/phone)
+- [FasterLivePortrait](../generation-image-3d-animation/portrait-animation.md#fasterliveportrait) — Portrait animation
+- [FastFit](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#fastfit) — Virtual try-on (CatVTON, IDM-VTON class)
+- [FastFlow / CFlow / STFPM / Reverse Distillation (Anomalib models)](../vision/visual-anomaly-detection-for-industrial-inspection-anomalib-patchcore-.md#fastflow--cflow--stfpm--reverse-distillation-anomalib-models) — Visual anomaly detection for industrial inspection (Anomalib: PatchCore, PaDiM, EfficientAD, WinCLIP)
+- [FastFlowLM (NPU-native LLM runtime)](../ecosystems-hubs-catalogs/amd-ryzen-ai-vitis-ai.md#fastflowlm-npu-native-llm-runtime) — AMD Ryzen AI / Vitis AI
+- [FastFrames-S (and LingBot camera control)](../generation-video-music-sound/real-time-streaming-video-generation.md#fastframes-s-and-lingbot-camera-control) — Real-time / streaming video generation
+- [fastmrz](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#fastmrz) — Barcode, QR code and machine-readable-zone reading
+- [FastNoiseLite and FastNoise2](../robotics-games-simulation/level-and-content-generation.md#fastnoiselite-and-fastnoise2) — Level and content generation
+- [FASTopic](../time-series-tabular-classic-ml/topic-modelling.md#fastopic) — Topic modelling
+- [FastReID](../vision/vehicle-make-model-colour-and-vehicle-re-identification.md#fastreid) — Vehicle make, model, colour and vehicle re-identification
+- [FastReID](../vision/person-re-identification-and-tracking.md#fastreid) — Person re-identification and tracking
+- [FastSAM](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#fastsam) — Aerial building and feature segmentation
+- [FastSAM](../vision/promptable-segmentation-cut-out-by-click-or-text.md#fastsam) — Promptable segmentation (cut out by click or text)
+- [FastSpell](../documents-text/language-identification.md#fastspell) — Language identification
+- [fastText](../retrieval-embeddings/static-lookup-table-embeddings.md#fasttext) — Static (lookup-table) embeddings
+- [fastText (library)](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#fasttext-library) — Classic NLP pipelines
+- [fastText hashed n-gram embeddings](../tiny-tinyml-on-device/hash-embeddings.md#fasttext-hashed-n-gram-embeddings) — Hash embeddings
+- [fastText language identification (Hub model)](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#fasttext-language-identification-hub-model) — Classic NLP pipelines
+- [fastText LID-218 (lid218e from NLLB)](../documents-text/language-identification.md#fasttext-lid-218-lid218e-from-nllb) — Language identification
+- [fastText lid.176](../documents-text/language-identification.md#fasttext-lid176) — Language identification
+- [fastText lid.176](../documents-text/code-switching-and-token-level-language-identification.md#fasttext-lid176) — Code-switching and token-level language identification
+- [fastText supervised classifier](../documents-text/zero-shot-and-few-shot-text-classification.md#fasttext-supervised-classifier) — Zero-shot and few-shot text classification
+- [fastText supervised classifier](../tiny-tinyml-on-device/intent-classification-voice-assistants.md#fasttext-supervised-classifier) — Intent classification (voice assistants)
+- [fastText text classifier](../agents-safety/decision-pick-one-of-n-encoders.md#fasttext-text-classifier) — Decision / pick-one-of-N encoders
+- [FastViT / MobileOne](../vision/image-classification.md#fastvit--mobileone) — Image classification
+- [FastViT and MobileOne](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#fastvit-and-mobileone) — Tiny image backbones and zero-shot
+- [FastVLM (0.5B, 1.5B, 7B)](../vision/small-vision-language-models-image-chat.md#fastvlm-05b-15b-7b) — Small vision-language models (image chat)
+- [FastVLM (0.5B, 1.5B, 7B) and MobileCLIP / MobileCLIP2](../ecosystems-hubs-catalogs/apple-core-ml-models-and-foundation-models-adapters.md#fastvlm-05b-15b-7b-and-mobileclip--mobileclip2) — Apple Core ML models and Foundation Models adapters
+- [FastVLM 0.5B](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#fastvlm-05b) — Tiny image backbones and zero-shot
+- [FastWan / FastVideo](../generation-video-music-sound/stylised-distilled-fast-animation.md#fastwan--fastvideo) — Stylised / distilled fast animation
+- [FATE](../tiny-tinyml-on-device/federated-and-on-device-training-flower-on-device-fine-tuning.md#fate) — Federated and on-device training (Flower, on-device fine-tuning)
+- [Fathom-R1-14B](../mid-size-single-job-llms/small-math-reasoners.md#fathom-r1-14b) — Small math reasoners
+- [fathomnet-py and VARS annotation](../science-bio-medical/insect-and-marine-species-identification.md#fathomnet-py-and-vars-annotation) — Insect and marine species identification
+- [FBCNN](../vision/photo-and-footage-restoration-and-colourisation.md#fbcnn) — Photo and footage restoration and colourisation
+- [FeatherNets](../security-ops/face-liveness-anti-spoofing.md#feathernets) — Face liveness / anti-spoofing
+- [Feature-engine](../time-series-tabular-classic-ml/automated-feature-engineering-featuretools-tsfresh.md#feature-engine) — Automated feature engineering (featuretools, tsfresh)
+- [featuretools](../time-series-tabular-classic-ml/automated-feature-engineering-featuretools-tsfresh.md#featuretools) — Automated feature engineering (featuretools, tsfresh)
+- [Featuretools](../time-series-tabular-classic-ml/automl.md#featuretools) — AutoML
+- [featurewiz](../time-series-tabular-classic-ml/automated-feature-engineering-featuretools-tsfresh.md#featurewiz) — Automated feature engineering (featuretools, tsfresh)
+- [FedML](../tiny-tinyml-on-device/federated-and-on-device-training-flower-on-device-fine-tuning.md#fedml) — Federated and on-device training (Flower, on-device fine-tuning)
+- [FedScale](../tiny-tinyml-on-device/federated-and-on-device-training-flower-on-device-fine-tuning.md#fedscale) — Federated and on-device training (Flower, on-device fine-tuning)
+- [FeitCSI](../tiny-tinyml-on-device/wi-fi-csi-and-radio-sensing-presence-breathing-falls-claims-weakly-val.md#feitcsi) — Wi-Fi CSI and radio sensing (presence, breathing, falls; claims weakly validated)
+- [FengWu](../geospatial-earth-observation/ml-weather-prediction.md#fengwu) — ML weather prediction
+- [Ferret](../vision/visual-grounding-and-pointing-referring-expressions-to-boxes-or-points.md#ferret) — Visual grounding and pointing (referring expressions to boxes or points)
+- [Festival](../speech-audio/classic-speech-synthesis.md#festival) — Classic speech synthesis
+- [Festvox](../speech-audio/classic-speech-synthesis.md#festvox) — Classic speech synthesis
+- [FeyNoBg and nobg library](../vision/background-removal-and-matting.md#feynobg-and-nobg-library) — Background removal and matting
+- [FFDNet-L and FFDNet-S (CommonForms)](../documents-text/marks-signatures-stamps-and-checkbox-detection.md#ffdnet-l-and-ffdnet-s-commonforms) — Marks, signatures, stamps and checkbox detection
+- [ffmpeg / PySceneDetect frame sampling + local VLM or ASR](../vision/video-question-answering-small-video-llms.md#ffmpeg--pyscenedetect-frame-sampling--local-vlm-or-asr) — Video question answering (small video LLMs)
+- [FFmpeg detection filters (blackdetect, silencedetect, freezedetect, scdet)](../classic-cv-audio-signal-search-engines-pre-deep-learning/media-segment-markers-intros-credits-ads.md#ffmpeg-detection-filters-blackdetect-silencedetect-freezedetect-scdet) — Media segment markers (intros, credits, ads)
+- [FFmpeg minterpolate (motion-compensated interpolation)](../generation-video-music-sound/frame-interpolation.md#ffmpeg-minterpolate-motion-compensated-interpolation) — Frame interpolation
+- [FFmpeg scene detection filters (scdet and select scene score)](../classic-cv-audio-signal-search-engines-pre-deep-learning/shot-boundary-and-scene-detection-pyscenedetect-transnet-v2-autoshot.md#ffmpeg-scene-detection-filters-scdet-and-select-scene-score) — Shot boundary and scene detection (PySceneDetect, TransNet V2, AutoShot)
+- [FFmpeg stereo3d / v360 filters](../generation-video-music-sound/2d-to-stereo-3d-video.md#ffmpeg-stereo3d--v360-filters) — 2D-to-stereo 3D video
+- [ffsubsync](../long-tail-domains/subtitle-translation-and-matching.md#ffsubsync) — Subtitle translation and matching
+- [FFTW](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-dsp-filtering-and-spectral-analysis-scipy-signal-wavelets-filt.md#fftw) — Classic DSP filtering and spectral analysis (SciPy signal, wavelets, filter design)
+- [fg-data-synthetic (formerly ydata-synthetic)](../time-series-tabular-classic-ml/synthetic-tabular-data-generation-sdv-ctgan.md#fg-data-synthetic-formerly-ydata-synthetic) — Synthetic tabular data generation (SDV, CTGAN)
+- [FgSegNet_v2 (neural background subtraction)](../classic-cv-audio-signal-search-engines-pre-deep-learning/motion-and-background-subtraction-detection.md#fgsegnet_v2-neural-background-subtraction) — Motion and background-subtraction detection
+- [Fibo 2.0 dev / Fibo-2.0-edit-turbo](../generation-image-3d-animation/layout-controlled-and-structured-prompt-image-generation-json-captions.md#fibo-20-dev--fibo-20-edit-turbo) — Layout-controlled and structured-prompt image generation (JSON captions, boxes, palettes: Bria FIBO, MOSS-Image)
+- [FIBO-VLM (structured-prompt bridge)](../generation-image-3d-animation/layout-controlled-and-structured-prompt-image-generation-json-captions.md#fibo-vlm-structured-prompt-bridge) — Layout-controlled and structured-prompt image generation (JSON captions, boxes, palettes: Bria FIBO, MOSS-Image)
+- [fickling](../security-ops/model-provenance-licence-and-supply-chain-checks.md#fickling) — Model provenance, licence and supply-chain checks
+- [FIDES (Flow Integrity Deterministic Enforcement System)](../agents-safety/agent-defence-frameworks.md#fides-flow-integrity-deterministic-enforcement-system) — Agent defence frameworks
+- [Fields of the Planet (FTP-PRUE+ B3 and B7)](../geospatial-earth-observation/field-boundary-and-agricultural-parcel-delineation-delineate-anything-.md#fields-of-the-planet-ftp-prue-b3-and-b7) — Field boundary and agricultural parcel delineation (Delineate Anything, Fields of the World)
+- [Fields of the World (FTW) baselines](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#fields-of-the-world-ftw-baselines) — Aerial building and feature segmentation
+- [Fields of the World baselines and ftw CLI](../geospatial-earth-observation/field-boundary-and-agricultural-parcel-delineation-delineate-anything-.md#fields-of-the-world-baselines-and-ftw-cli) — Field boundary and agricultural parcel delineation (Delineate Anything, Fields of the World)
+- [FiftyOne](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#fiftyone) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
+- [FiftyOne (with model zoo)](../vision/auto-labelling-and-teacher-student-distillation-pipelines-sam-3-ground.md#fiftyone-with-model-zoo) — Auto-labelling and teacher-student distillation pipelines (SAM 3, Grounding DINO, autodistill to a tiny closed-set model)
+- [FILM (Frame Interpolation for Large Motion)](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#film-frame-interpolation-for-large-motion) — 2D in-betweening (cartoon frame interpolation)
+- [FILM (Frame Interpolation for Large Motion)](../generation-video-music-sound/frame-interpolation.md#film-frame-interpolation-for-large-motion) — Frame interpolation
+- [FilterPy](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-dsp-filtering-and-spectral-analysis-scipy-signal-wavelets-filt.md#filterpy) — Classic DSP filtering and spectral analysis (SciPy signal, wavelets, filter design)
+- [FilterPy](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#filterpy) — Home statistical sensors (Bayesian, filters)
+- [FilterPy](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#filterpy) — Kalman filters and state estimation
+- [Fin-R1](../mid-size-single-job-llms/finance-llms.md#fin-r1) — Finance LLMs
+- [FinanceGemma-E4B](../mid-size-single-job-llms/finance-llms.md#financegemma-e4b) — Finance LLMs
+- [Financial sentiment alternatives (FinTwitBERT, DistilRoBERTa financial-news)](../documents-text/sentiment-and-emotion-classification.md#financial-sentiment-alternatives-fintwitbert-distilroberta-financial-news) — Sentiment and emotion classification
+- [FinBERT](../documents-text/sentiment-and-emotion-classification.md#finbert) — Sentiment and emotion classification
+- [FinBERT (ProsusAI)](../mid-size-single-job-llms/finance-llms.md#finbert-prosusai) — Finance LLMs
+- [FinCast](../time-series-tabular-classic-ml/financial-candlestick-models.md#fincast) — Financial candlestick models
+- [Find3D](../generation-image-3d-animation/3d-part-segmentation.md#find3d) — 3D part segmentation
+- [Fine-tuned small BERTs (CLINC150 / Banking77 / MASSIVE)](../tiny-tinyml-on-device/intent-classification-voice-assistants.md#fine-tuned-small-berts-clinc150--banking77--massive) — Intent classification (voice assistants)
+- [Fine-tuned small grammar LLMs (LFM2-700M, SmolLM2-135M, Qwen3.5-0.8B proofreaders, Qwen3.6 grammar distill)](../documents-text/spelling-and-grammar-checking.md#fine-tuned-small-grammar-llms-lfm2-700m-smollm2-135m-qwen35-08b-proofreaders-qwen36-grammar-distill) — Spelling and grammar checking
+- [Fine-tuned small LLMs for scam and phishing (Llama-3.1-8B GGUF, Qwen2.5-1.5B scam-detector, scamshield-0.5b)](../documents-text/phishing-and-spam-email-classification.md#fine-tuned-small-llms-for-scam-and-phishing-llama-31-8b-gguf-qwen25-15b-scam-detector-scamshield-05b) — Phishing and spam email classification
+- [Fine-tuned small LLMs for stance (Llama-3.2-1B stance fine-tunes)](../documents-text/stance-detection-and-argument-mining.md#fine-tuned-small-llms-for-stance-llama-32-1b-stance-fine-tunes) — Stance detection and argument mining
+- [FinePDFs OCR quality classifier (English)](../documents-text/ocr-quality-estimation-and-post-correction.md#finepdfs-ocr-quality-classifier-english) — OCR quality estimation and post-correction
+- [FINER-SQL (0.5B, 3B, 4B)](../documents-text/text-to-sql.md#finer-sql-05b-3b-4b) — Text-to-SQL
+- [FinerWeb quality classifier (line level)](../documents-text/readability-and-text-quality-scoring-readability-formulas-fineweb-edu-.md#finerweb-quality-classifier-line-level) — Readability and text-quality scoring (readability formulas, FineWeb-Edu-style quality classifiers)
+- [finetrainers](../runtimes-tooling-serving/generative-model-lora-trainers-for-image-video-and-music-ai-toolkit-mu.md#finetrainers) — Generative-model LoRA trainers for image, video and music (ai-toolkit, musubi-tuner, diffusion-pipe, stable-audio-tools)
+- [FineWeb-Edu classifier](../documents-text/readability-and-text-quality-scoring-readability-formulas-fineweb-edu-.md#fineweb-edu-classifier) — Readability and text-quality scoring (readability formulas, FineWeb-Edu-style quality classifiers)
+- [FineWeb2-HQ-Plus classifier](../documents-text/readability-and-text-quality-scoring-readability-formulas-fineweb-edu-.md#fineweb2-hq-plus-classifier) — Readability and text-quality scoring (readability formulas, FineWeb-Edu-style quality classifiers)
+- [Fingerbank](../security-ops/network-protocol-and-tls-fingerprinting-ja3-ja4-p0f-dhcp-fingerprints.md#fingerbank) — Network protocol and TLS fingerprinting (JA3/JA4+, p0f, DHCP fingerprints)
+- [FingerprintJS (open-source library)](../security-ops/fraud-account-abuse-and-user-behaviour-ueba-scoring-tirreno-and-simila.md#fingerprintjs-open-source-library) — Fraud, account-abuse and user-behaviour (UEBA) scoring (tirreno and similar)
+- [FingerprintJS BotD](../security-ops/bot-and-scraper-defence.md#fingerprintjs-botd) — Bot and scraper defence
+- [Fingerprints plus gradient boosting or random forest](../science-bio-medical/molecular-property-prediction.md#fingerprints-plus-gradient-boosting-or-random-forest) — Molecular property prediction
+- [FinGPT](../mid-size-single-job-llms/finance-llms.md#fingpt) — Finance LLMs
+- [FinGPT Forecaster (Llama-2 7B LoRA)](../time-series-tabular-classic-ml/financial-candlestick-models.md#fingpt-forecaster-llama-2-7b-lora) — Financial candlestick models
+- [FINN](../tiny-tinyml-on-device/fpga-machine-learning-compilers-hls4ml-finn-brevitas.md#finn) — FPGA machine-learning compilers (hls4ml, FINN, Brevitas)
+- [finn-examples](../tiny-tinyml-on-device/fpga-machine-learning-compilers-hls4ml-finn-brevitas.md#finn-examples) — FPGA machine-learning compilers (hls4ml, FINN, Brevitas)
+- [Fino1-8B](../mid-size-single-job-llms/finance-llms.md#fino1-8b) — Finance LLMs
+- [FinRL](../time-series-tabular-classic-ml/financial-candlestick-models.md#finrl) — Financial candlestick models
+- [FinText TimesFM finance variants (8M, 20M)](../time-series-tabular-classic-ml/financial-candlestick-models.md#fintext-timesfm-finance-variants-8m-20m) — Financial candlestick models
+- [FIORA](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#fiora) — Spectroscopy and mass-spec machine learning
+- [Fire-Detection-Siglip2 and vit-fire-detection](../vision/fire-and-smoke-detection.md#fire-detection-siglip2-and-vit-fire-detection) — Fire and smoke detection
+- [Firecracker](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#firecracker) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
+- [Firecrawl (self-hosted)](../documents-text/html-to-markdown-conversion.md#firecrawl-self-hosted) — HTML to Markdown conversion
+- [Firejail](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#firejail) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
+- [FireNET and YOLOv5 fire detection repos](../vision/fire-and-smoke-detection.md#firenet-and-yolov5-fire-detection-repos) — Fire and smoke detection
+- [FireRed-OCR](../documents-text/document-ocr-and-parsing-small-vlms.md#firered-ocr) — Document OCR and parsing (small VLMs)
+- [FireRedASR2 (AED and LLM)](../speech-audio/speech-to-text-offline-transcription.md#fireredasr2-aed-and-llm) — Speech-to-text (offline transcription)
+- [FireRedChat](../speech-audio/voice-agent-frameworks-and-pipeline-orchestration.md#fireredchat) — Voice agent frameworks and pipeline orchestration
+- [FireRedChat turn detector](../speech-audio/end-of-turn-turn-taking-detection.md#fireredchat-turn-detector) — End-of-turn (turn-taking) detection
+- [FireRedVAD](../speech-audio/voice-activity-detection.md#fireredvad) — Voice activity detection
+- [Fish Audio S2 Pro](../speech-audio/voice-cloning-and-expressive-speech.md#fish-audio-s2-pro) — Voice cloning and expressive speech
+- [FitDiT](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#fitdit) — Virtual try-on (CatVTON, IDM-VTON class)
+- [fixelart](../generation-image-3d-animation/pixel-art-clean-up-and-downscaling.md#fixelart) — Pixel-art clean-up and downscaling
+- [FlagEmbedding](../retrieval-embeddings/embedding-fine-tuning-and-distillation-toolkits.md#flagembedding) — Embedding fine-tuning and distillation toolkits
+- [FlagEmbedding (BGE)](../runtimes-tooling-serving/embedding-and-reranker-serving-runtimes-tei-fastembed-llama-cpp-rerank.md#flagembedding-bge) — Embedding and reranker serving runtimes (TEI, FastEmbed, llama.cpp rerank)
+- [Flair](../documents-text/named-entity-and-relation-extraction.md#flair) — Named-entity and relation extraction
+- [Flair](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#flair) — Classic NLP pipelines
+- [FLAIR (retina vision-language)](../science-bio-medical/ophthalmology-and-dermatology-image-models.md#flair-retina-vision-language) — Ophthalmology and dermatology image models
+- [flair ner-german-legal](../long-tail-domains/legal-text-models.md#flair-ner-german-legal) — Legal text models
+- [FLAML](../time-series-tabular-classic-ml/automl.md#flaml) — AutoML
+- [FLAML](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#flaml) — Evolutionary and black-box optimisation
+- [Flan-T5 (base, large)](../documents-text/summarization.md#flan-t5-base-large) — Summarization
+- [Flan-T5 level-generation fine-tunes](../robotics-games-simulation/level-and-content-generation.md#flan-t5-level-generation-fine-tunes) — Level and content generation
+- [flan-t5-large-grammar-synthesis (and base, small, XL)](../documents-text/spelling-and-grammar-checking.md#flan-t5-large-grammar-synthesis-and-base-small-xl) — Spelling and grammar checking
+- [FlashDepth](../vision/video-depth-with-temporal-consistency.md#flashdepth) — Video depth with temporal consistency
+- [FlashDrive DFlash draft models for Alpamayo](../robotics-games-simulation/autonomous-driving-vla-and-driving-world-models-alpamayo-cosmos-deriva.md#flashdrive-dflash-draft-models-for-alpamayo) — Autonomous-driving VLA and driving world models (Alpamayo, Cosmos derivatives)
+- [FlashRank](../retrieval-embeddings/rerankers.md#flashrank) — Rerankers
+- [FlashRank](../tiny-tinyml-on-device/tiny-rerankers.md#flashrank) — Tiny rerankers
+- [FlashSR](../speech-audio/audio-super-resolution-bandwidth-extension.md#flashsr) — Audio super-resolution (bandwidth extension)
+- [FlashText](../documents-text/fuzzy-string-matching-and-text-clean-up-utilities.md#flashtext) — Fuzzy string matching and text clean-up utilities
+- [FlashText](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#flashtext) — Classic NLP pipelines
+- [FlashVSR v1.1](../generation-video-music-sound/video-to-video-and-video-upscaling.md#flashvsr-v11) — Video-to-video and video upscaling
+- [FlavorGraph (FlavorGraph2Vec)](../long-tail-domains/ingredient-substitution-and-food-pairing.md#flavorgraph-flavorgraph2vec) — Ingredient substitution and food pairing
+- [Flax](../neural-networks-and-graph-learning/neural-network-training-toolkits-lightning-flax-optax-einops.md#flax) — Neural network training toolkits (Lightning, Flax, Optax, einops)
+- [FlexSearch](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#flexsearch) — Classic keyword search ranking (BM25)
+- [Flite](../speech-audio/classic-speech-synthesis.md#flite) — Classic speech synthesis
+- [FLOAT](../generation-image-3d-animation/portrait-animation.md#float) — Portrait animation
+- [Flock](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#flock) — Graph ML and graph foundation models
+- [Flood foundation Prithvi 600M (chrimerss)](../geospatial-earth-observation/land-cover-flood-and-change-detection-from-satellite-imagery.md#flood-foundation-prithvi-600m-chrimerss) — Land cover, flood and change detection from satellite imagery
+- [floorplan-to-3d-walls](../vision/floor-plan-raster-parsing.md#floorplan-to-3d-walls) — Floor-plan raster parsing
+- [FloorplanToBlender3d](../vision/floor-plan-raster-parsing.md#floorplantoblender3d) — Floor-plan raster parsing
+- [Florence-2 (base / large)](../vision/visual-grounding-and-pointing-referring-expressions-to-boxes-or-points.md#florence-2-base--large) — Visual grounding and pointing (referring expressions to boxes or points)
+- [Florence-2 (base 0.23B / large 0.77B)](../vision/screen-and-gui-parsing.md#florence-2-base-023b--large-077b) — Screen and GUI parsing
+- [Florence-2 (base 0.23B, large 0.77B)](../vision/small-vision-language-models-image-chat.md#florence-2-base-023b-large-077b) — Small vision-language models (image chat)
+- [Florence-2 (phrase grounding and open-vocabulary detection)](../vision/open-vocabulary-detection.md#florence-2-phrase-grounding-and-open-vocabulary-detection) — Open-vocabulary detection
+- [Florence-2 and JoyCaption (image-to-prompt)](../generation-image-3d-animation/prompt-enhancers-and-text-encoder-llms-for-image-and-video-generators.md#florence-2-and-joycaption-image-to-prompt) — Prompt enhancers and text-encoder LLMs for image and video generators
+- [Florence-2 base](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#florence-2-base) — Tiny object detection (CPU/NPU)
+- [Florence-2 captions (base and large, plus SD3 captioner fine-tune)](../vision/image-captioning.md#florence-2-captions-base-and-large-plus-sd3-captioner-fine-tune) — Image captioning
+- [Florence-2 car-damage fine-tunes](../long-tail-domains/car-damage-and-vehicle-diagnostics.md#florence-2-car-damage-fine-tunes) — Car damage and vehicle diagnostics
+- [Florence-2 DocVQA fine-tune](../documents-text/document-question-answering-legacy.md#florence-2-docvqa-fine-tune) — Document question answering (legacy)
+- [Florence-2-base](../ecosystems-hubs-catalogs/hugging-face-hub.md#florence-2-base) — Hugging Face Hub
+- [FlorisBoard](../documents-text/swipe-keyboard-decoding.md#florisboard) — Swipe-keyboard decoding
+- [FlorisBoard](../documents-text/keyboard-next-word-prediction-and-autocorrect-language-models.md#florisboard) — Keyboard next-word prediction and autocorrect language models
+- [FLOSS](../security-ops/malware-classification.md#floss) — Malware classification
+- [Flow-Judge-v0.1](../agents-safety/judges-and-reward-models.md#flow-judge-v01) — Judges and reward models
+- [FlowDroid](../security-ops/android-app-malware-analysis.md#flowdroid) — Android app malware analysis
+- [Flower](../tiny-tinyml-on-device/federated-and-on-device-training-flower-on-device-fine-tuning.md#flower) — Federated and on-device training (Flower, on-device fine-tuning)
+- [FlowFormer++](../vision/optical-flow-and-point-tracking.md#flowformer) — Optical flow and point tracking
+- [Flowframes](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#flowframes) — 2D in-betweening (cartoon frame interpolation)
+- [Flowframes](../generation-video-music-sound/frame-interpolation.md#flowframes) — Frame interpolation
+- [FLowHigh](../speech-audio/audio-super-resolution-bandwidth-extension.md#flowhigh) — Audio super-resolution (bandwidth extension)
+- [FlowPic and tcbench](../security-ops/encrypted-traffic-classification-et-bert-netmamba-flowpic.md#flowpic-and-tcbench) — Encrypted traffic classification (ET-BERT, NetMamba, FlowPic)
+- [FlowState](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#flowstate) — Time-series foundation models (zero-shot forecasting)
+- [Fluid Speech Pro](../speech-audio/speech-to-text-offline-transcription.md#fluid-speech-pro) — Speech-to-text (offline transcription)
+- [FluidAudio](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#fluidaudio) — OS built-in and SDK speech recognition
+- [FluidAudio](../how-people-use-them-app-level-categories/meeting-transcription-and-notes-apps-diarization-plus-asr-plus-summary.md#fluidaudio) — Meeting transcription and notes apps (diarization plus ASR plus summary, including LFM2-Transcript-style models)
+- [FluidAudio (Parakeet, Kokoro, Silero VAD and diarization as Core ML)](../ecosystems-hubs-catalogs/apple-core-ml-models-and-foundation-models-adapters.md#fluidaudio-parakeet-kokoro-silero-vad-and-diarization-as-core-ml) — Apple Core ML models and Foundation Models adapters
+- [FluidAudio (Swift / Core ML diarization)](../speech-audio/speaker-diarization-who-spoke-when.md#fluidaudio-swift--core-ml-diarization) — Speaker diarization (who spoke when)
+- [FluidVoice](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#fluidvoice) — Desktop dictation apps
+- [FLUNG 8B](../mid-size-single-job-llms/diffusion-language-models.md#flung-8b) — Diffusion language models
+- [Flux](../security-ops/config-drift-detection.md#flux) — Config drift detection
+- [FLUX 3 Image Klein](../generation-image-3d-animation/text-to-image-general.md#flux-3-image-klein) — Text-to-image (general)
+- [FLUX 3 Image Klein (edit)](../generation-image-3d-animation/image-editing-and-inpainting.md#flux-3-image-klein-edit) — Image editing and inpainting
+- [Flux Seamless Texture LoRA](../generation-image-3d-animation/seamless-texture-tiling.md#flux-seamless-texture-lora) — Seamless texture tiling
+- [FLUX sprite and game-asset LoRAs](../robotics-games-simulation/level-and-content-generation.md#flux-sprite-and-game-asset-loras) — Level and content generation
+- [FLUX.1 Canny / Depth dev LoRA](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#flux1-canny--depth-dev-lora) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
+- [FLUX.1 ControlNet Union Pro 2.0 (and InstantX Union)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#flux1-controlnet-union-pro-20-and-instantx-union) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
+- [FLUX.1 Fill dev](../generation-image-3d-animation/image-editing-and-inpainting.md#flux1-fill-dev) — Image editing and inpainting
+- [FLUX.1 IP-Adapters (InstantX, XLabs)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#flux1-ip-adapters-instantx-xlabs) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
+- [FLUX.1 Kontext dev](../generation-image-3d-animation/image-editing-and-inpainting.md#flux1-kontext-dev) — Image editing and inpainting
+- [FLUX.1 Kontext dev](../generation-image-3d-animation/identity-preserving-portraits.md#flux1-kontext-dev) — Identity-preserving portraits
+- [FLUX.1 Kontext dev](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#flux1-kontext-dev) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
+- [FLUX.1 Kontext dev (bf16)](../vision/photo-and-footage-restoration-and-colourisation.md#flux1-kontext-dev-bf16) — Photo and footage restoration and colourisation
+- [FLUX.1 Kontext relighting LoRAs](../generation-image-3d-animation/image-relighting-ic-light-and-relighting-models.md#flux1-kontext-relighting-loras) — Image relighting (IC-Light and relighting models)
+- [FLUX.1 Krea [dev]](../generation-image-3d-animation/text-to-image-general.md#flux1-krea-dev) — Text-to-image (general)
+- [FLUX.1 schnell](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#flux1-schnell) — Step-distillation LoRAs and few-step samplers (Lightning, Hyper-SD, DMD2, turbo LoRAs)
+- [FLUX.1 schnell / dev](../generation-image-3d-animation/text-to-image-general.md#flux1-schnell--dev) — Text-to-image (general)
+- [FLUX.1 Turbo-Alpha](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#flux1-turbo-alpha) — Step-distillation LoRAs and few-step samplers (Lightning, Hyper-SD, DMD2, turbo LoRAs)
+- [FLUX.1-dev (bf16 transformer)](../generation-image-3d-animation/text-to-image-general.md#flux1-dev-bf16-transformer) — Text-to-image (general)
+- [FLUX.1-Fill-dev (bf16)](../generation-image-3d-animation/image-editing-and-inpainting.md#flux1-fill-dev-bf16) — Image editing and inpainting
+- [FLUX.1-Kontext-dev (bf16)](../generation-image-3d-animation/image-editing-and-inpainting.md#flux1-kontext-dev-bf16) — Image editing and inpainting
+- [FLUX.1-Krea-dev (bf16)](../generation-image-3d-animation/text-to-image-general.md#flux1-krea-dev-bf16) — Text-to-image (general)
+- [FLUX.2 [dev] (Q4_K_M GGUF)](../generation-image-3d-animation/text-to-image-general.md#flux2-dev-q4_k_m-gguf) — Text-to-image (general)
+- [FLUX.2 klein 4B](../generation-image-3d-animation/text-to-image-general.md#flux2-klein-4b) — Text-to-image (general)
+- [FLUX.2 klein 4B](../generation-image-3d-animation/identity-preserving-portraits.md#flux2-klein-4b) — Identity-preserving portraits
+- [FLUX.2 klein 4B](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#flux2-klein-4b) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
+- [FLUX.2 klein 4B / 9B (edit)](../generation-image-3d-animation/image-editing-and-inpainting.md#flux2-klein-4b--9b-edit) — Image editing and inpainting
+- [FLUX.2 klein 4B 2x2 Sprite Sheet LoRA](../generation-image-3d-animation/sprite-animation.md#flux2-klein-4b-2x2-sprite-sheet-lora) — Sprite animation
+- [FLUX.2 klein 9B](../generation-image-3d-animation/text-to-image-general.md#flux2-klein-9b) — Text-to-image (general)
+- [FLUX.2 klein try-on LoRAs (fal 9B, xocialize 4B)](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#flux2-klein-try-on-loras-fal-9b-xocialize-4b) — Virtual try-on (CatVTON, IDM-VTON class)
+- [FLUX.2 small decoder](../generation-image-3d-animation/fast-preview-decoders.md#flux2-small-decoder) — Fast preview decoders
+- [FLUX.2 Tiny AutoEncoder](../generation-image-3d-animation/fast-preview-decoders.md#flux2-tiny-autoencoder) — Fast preview decoders
+- [FLUX.2-dev (Q4_K_M GGUF)](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#flux2-dev-q4_k_m-gguf) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
+- [FLUX.3 Action](../robotics-games-simulation/robot-vision-language-action-policies.md#flux3-action) — Robot vision-language-action policies
+- [Flux.jl](../neural-networks-and-graph-learning/deep-learning-frameworks-pytorch-tensorflow-jax-keras-mlx.md#fluxjl) — Deep learning frameworks (PyTorch, TensorFlow, JAX, Keras, MLX)
+- [Fmask 5 (Physics-informed ML)](../geospatial-earth-observation/satellite-cloud-and-shadow-masking-omnicloudmask.md#fmask-5-physics-informed-ml) — Satellite cloud and shadow masking (OmniCloudMask)
+- [FMCW gesture recognition for BGT60TR13C (CNN + LSTM)](../tiny-tinyml-on-device/radar-gesture-and-presence-sensing.md#fmcw-gesture-recognition-for-bgt60tr13c-cnn--lstm) — Radar gesture and presence sensing
+- [FOCAL](../security-ops/image-forgery-localisation-and-tamper-detection-trufor-claim-photo-and.md#focal) — Image forgery localisation and tamper detection (TruFor, claim-photo and receipt edit detection)
+- [FocalCodec](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#focalcodec) — Neural audio codecs and vocoders
+- [Foldseek](../science-bio-medical/protein-structure-and-complex-prediction.md#foldseek) — Protein structure and complex prediction
+- [Foldseek](../science-bio-medical/protein-language-models.md#foldseek) — Protein language models
+- [Foley-Omni](../generation-video-music-sound/video-to-audio-foley.md#foley-omni) — Video-to-audio (foley)
+- [Foley-Omni](../generation-video-music-sound/unified-audio-scene-generation.md#foley-omni) — Unified audio scene generation
+- [FoleyCrafter](../generation-video-music-sound/video-to-audio-foley.md#foleycrafter) — Video-to-audio (foley)
+- [folivox](../long-tail-domains/ebook-to-audiobook.md#folivox) — Ebook to audiobook
+- [followsci bert-ai-text-detector](../documents-text/ai-text-slop-detection.md#followsci-bert-ai-text-detector) — AI-text ("slop") detection
+- [FOMO (Faster Objects, More Objects)](../ecosystems-hubs-catalogs/edge-impulse.md#fomo-faster-objects-more-objects) — Edge Impulse
+- [FoMo-0D](../time-series-tabular-classic-ml/tabular-foundation-models.md#fomo-0d) — Tabular foundation models
+- [FoMo-0D](../time-series-tabular-classic-ml/classic-anomaly-detection-isolation-forest-lof.md#fomo-0d) — Classic anomaly detection (isolation forest, LOF)
+- [FOMO-AD (visual anomaly detection)](../ecosystems-hubs-catalogs/edge-impulse.md#fomo-ad-visual-anomaly-detection) — Edge Impulse
+- [FontDiffuser](../generation-image-3d-animation/font-generation.md#fontdiffuser) — Font generation
+- [FontForge](../generation-image-3d-animation/font-generation.md#fontforge) — Font generation
+- [fontTools](../generation-image-3d-animation/font-generation.md#fonttools) — Font generation
+- [Food-101 classifiers (Swin, SigLIP2, MobileNet)](../long-tail-domains/meal-photo-calorie-estimation.md#food-101-classifiers-swin-siglip2-mobilenet) — Meal photo calorie estimation
+- [FoodBaseBERT-NER](../long-tail-domains/ingredient-parsing.md#foodbasebert-ner) — Ingredient parsing
+- [FoodExtract Gemma-3-270M](../long-tail-domains/ingredient-parsing.md#foodextract-gemma-3-270m) — Ingredient parsing
+- [Fooocus inpaint](../generation-image-3d-animation/image-editing-and-inpainting.md#fooocus-inpaint) — Image editing and inpainting
+- [ForAINet](../geospatial-earth-observation/aerial-lidar-and-forest-point-cloud-segmentation-segmentanytree-forest.md#forainet) — Aerial LiDAR and forest point-cloud segmentation (SegmentAnyTree, ForestFormer3D, lasR)
+- [forecast (R)](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#forecast-r) — Classic statistical forecasting (ARIMA, ETS, Theta)
+- [Forecast-residual and control-chart detectors (CUSUM, EWMA, robust z-score on STL residuals)](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#forecast-residual-and-control-chart-detectors-cusum-ewma-robust-z-score-on-stl-residuals) — Time-series anomaly, imputation and classification
+- [ForestFormer3D](../geospatial-earth-observation/tree-crowns-and-aerial-wildlife-counting.md#forestformer3d) — Tree crowns and aerial wildlife counting
+- [ForestFormer3D](../geospatial-earth-observation/aerial-lidar-and-forest-point-cloud-segmentation-segmentanytree-forest.md#forestformer3d) — Aerial LiDAR and forest point-cloud segmentation (SegmentAnyTree, ForestFormer3D, lasR)
+- [Forge (tool-call reliability layer)](../agents-safety/tool-function-calling-small-llms.md#forge-tool-call-reliability-layer) — Tool / function calling small LLMs
+- [Forgetti](../long-tail-domains/3d-print-failure-detection.md#forgetti) — 3D-print failure detection
+- [Formatron](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#formatron) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
+- [FormulaLM (Qwen3-1.7B GGUF)](../documents-text/text-to-regex-and-spreadsheet-formula-generation.md#formulalm-qwen3-17b-gguf) — Text-to-regex and spreadsheet formula generation
+- [Fortress-XS v1 (Mobius Guard)](../agents-safety/prompt-injection-detection.md#fortress-xs-v1-mobius-guard) — Prompt-injection detection
+- [Fortuna (AWS)](../time-series-tabular-classic-ml/conformal-prediction-and-calibrated-uncertainty-mapie-crepes.md#fortuna-aws) — Conformal prediction and calibrated uncertainty (MAPIE, crepes)
+- [Foundation Models Adapter Training Toolkit](../ecosystems-hubs-catalogs/apple-core-ml-models-and-foundation-models-adapters.md#foundation-models-adapter-training-toolkit) — Apple Core ML models and Foundation Models adapters
+- [Foundation Models SDK for Python (apple-fm-sdk)](../ecosystems-hubs-catalogs/apple-core-ml-models-and-foundation-models-adapters.md#foundation-models-sdk-for-python-apple-fm-sdk) — Apple Core ML models and Foundation Models adapters
+- [Foundation-1 (original, 1.2 Samples, 1.2 Keybeds)](../generation-video-music-sound/loops-and-samples.md#foundation-1-original-12-samples-12-keybeds) — Loops and samples
+- [Foundation-1 VST3 / AU plugin](../generation-video-music-sound/loops-and-samples.md#foundation-1-vst3--au-plugin) — Loops and samples
+- [Foundation-Sec-8B](../security-ops/soc-alert-triage.md#foundation-sec-8b) — SOC alert triage
+- [Foundation-Sec-8B (base)](../security-ops/security-domain-and-offensive-security-llms.md#foundation-sec-8b-base) — Security-domain and offensive-security LLMs
+- [Foundation-Sec-8B-Instruct and 1.1-8B-Instruct](../security-ops/security-domain-and-offensive-security-llms.md#foundation-sec-8b-instruct-and-11-8b-instruct) — Security-domain and offensive-security LLMs
+- [Foundation-Sec-8B-Instruct and Reasoning](../security-ops/soc-alert-triage.md#foundation-sec-8b-instruct-and-reasoning) — SOC alert triage
+- [Foundation-Sec-8B-Reasoning](../security-ops/security-domain-and-offensive-security-llms.md#foundation-sec-8b-reasoning) — Security-domain and offensive-security LLMs
+- [FoundationPose](../robotics-games-simulation/6-dof-object-pose-estimation-foundationpose-and-similar.md#foundationpose) — 6-DoF object pose estimation (FoundationPose and similar)
+- [FoundationStereo](../vision/stereo-matching-and-disparity.md#foundationstereo) — Stereo matching and disparity
+- [Foundry Local](../ecosystems-hubs-catalogs/microsoft-foundry-local-and-windows-on-device-ai.md#foundry-local) — Microsoft Foundry Local and Windows on-device AI
+- [FourCastNet 3 (and Makani)](../geospatial-earth-observation/ml-weather-prediction.md#fourcastnet-3-and-makani) — ML weather prediction
+- [fpocket](../science-bio-medical/molecular-docking-and-virtual-screening.md#fpocket) — Molecular docking and virtual screening
+- [Frame differencing and optical flow (OpenCV)](../vision/video-understanding-action-recognition.md#frame-differencing-and-optical-flow-opencv) — Video understanding (action recognition)
+- [Frame differencing and running-average background](../classic-cv-audio-signal-search-engines-pre-deep-learning/motion-and-background-subtraction-detection.md#frame-differencing-and-running-average-background) — Motion and background-subtraction detection
+- [Frame-difference and SSIM stall checks](../long-tail-domains/3d-print-failure-detection.md#frame-difference-and-ssim-stall-checks) — 3D-print failure detection
+- [FramePack](../generation-video-music-sound/image-to-video.md#framepack) — Image-to-video
+- [FramePack](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#framepack) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
+- [Fraud Detection Handbook](../security-ops/fraud-account-abuse-and-user-behaviour-ueba-scoring-tirreno-and-simila.md#fraud-detection-handbook) — Fraud, account-abuse and user-behaviour (UEBA) scoring (tirreno and similar)
+- [Free Law Project ModernBERT embeddings and caselaw tagger](../long-tail-domains/legal-text-models.md#free-law-project-modernbert-embeddings-and-caselaw-tagger) — Legal text models
+- [FreeMoCap](../vision/3d-human-pose-mesh-recovery-and-markerless-motion-capture.md#freemocap) — 3D human pose, mesh recovery and markerless motion capture
+- [Freepik/nsfw_image_detector](../vision/nsfw-image-detection.md#freepiknsfw_image_detector) — NSFW image detection
+- [FreeSplatter](../generation-image-3d-animation/image-to-gaussian-splat.md#freesplatter) — Image-to-Gaussian splat
+- [FreeVC](../speech-audio/voice-and-singing-conversion.md#freevc) — Voice and singing conversion
+- [Freqtrade (with FreqAI)](../time-series-tabular-classic-ml/financial-candlestick-models.md#freqtrade-with-freqai) — Financial candlestick models
+- [FretNet](../long-tail-domains/guitar-tab-conversion-and-transcription.md#fretnet) — Guitar tab conversion and transcription
+- [FriCAS](../time-series-tabular-classic-ml/computer-algebra-systems-sympy-maxima-pari-gp.md#fricas) — Computer algebra systems (SymPy, Maxima, PARI/GP)
+- [FRIDA](../retrieval-embeddings/language-specific-retrieval-models.md#frida) — Language-specific retrieval models
+- [FRIDA (Russian/English)](../retrieval-embeddings/text-embeddings.md#frida-russianenglish) — Text embeddings
+- [FRIDA-Decisions](../retrieval-embeddings/language-specific-retrieval-models.md#frida-decisions) — Language-specific retrieval models
+- [FRIDA-Embeddings-V2-2B](../retrieval-embeddings/language-specific-retrieval-models.md#frida-embeddings-v2-2b) — Language-specific retrieval models
+- [Frigate](../classic-cv-audio-signal-search-engines-pre-deep-learning/motion-and-background-subtraction-detection.md#frigate) — Motion and background-subtraction detection
+- [Frigate](../long-tail-domains/pet-breed-and-animal-pose.md#frigate) — Pet breed and animal pose
+- [Frigate](../tiny-tinyml-on-device/person-detection-visual-wake-word.md#frigate) — Person detection / visual wake word
+- [Frigate (NVR, open source core)](../ecosystems-hubs-catalogs/frigate-and-roboflow-universe.md#frigate-nvr-open-source-core) — Frigate+ and Roboflow Universe
+- [Frigate audio detection](../speech-audio/sound-event-tagging.md#frigate-audio-detection) — Sound-event tagging
+- [Frigate bird classification (MobileNet iNat)](../science-bio-medical/bird-photo-classification.md#frigate-bird-classification-mobilenet-inat) — Bird photo classification
+- [Frigate default detectors (SSD MobileDet on Coral, CPU TFLite)](../ecosystems-hubs-catalogs/frigate-and-roboflow-universe.md#frigate-default-detectors-ssd-mobiledet-on-coral-cpu-tflite) — Frigate+ and Roboflow Universe
+- [Frigate face recognition](../vision/face-recognition-and-clustering.md#frigate-face-recognition) — Face recognition and clustering
+- [Frigate GenAI (object and review descriptions)](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#frigate-genai-object-and-review-descriptions) — NVR / camera AI descriptions
+- [Frigate GenAI review](../vision/visual-yes-no-verification-and-decision-models-cropped-detection-check.md#frigate-genai-review) — Visual yes/no verification and decision models (cropped-detection checks, false-alarm filtering, typed answers over image state)
+- [Frigate license plate recognition (YOLOv9 plate detector + PaddleOCR)](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#frigate-license-plate-recognition-yolov9-plate-detector--paddleocr) — NVR / camera AI descriptions
+- [Frigate LPR](../vision/licence-plate-recognition.md#frigate-lpr) — Licence plate recognition
+- [Frigate NVR](../vision/object-detection.md#frigate-nvr) — Object detection
+- [Frigate NVR](../vision/video-understanding-action-recognition.md#frigate-nvr) — Video understanding (action recognition)
+- [Frigate object classification](../ecosystems-hubs-catalogs/few-shot-camera-state-sensors-local-vision.md#frigate-object-classification) — Few-shot camera-state sensors (Local vision)
+- [Frigate object detectors (YOLOv9, YOLO-NAS, YOLOv6n, SSD MobileNet)](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#frigate-object-detectors-yolov9-yolo-nas-yolov6n-ssd-mobilenet) — NVR / camera AI descriptions
+- [Frigate Semantic Search (Jina CLIP)](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#frigate-semantic-search-jina-clip) — NVR / camera AI descriptions
+- [Frigate state classification](../ecosystems-hubs-catalogs/few-shot-camera-state-sensors-local-vision.md#frigate-state-classification) — Few-shot camera-state sensors (Local vision)
+- [Frigate+ (service)](../ecosystems-hubs-catalogs/frigate-and-roboflow-universe.md#frigate-service) — Frigate+ and Roboflow Universe
+- [Frigate+ mobiledet](../ecosystems-hubs-catalogs/frigate-and-roboflow-universe.md#frigate-mobiledet) — Frigate+ and Roboflow Universe
+- [Frigate+ yolonas](../ecosystems-hubs-catalogs/frigate-and-roboflow-universe.md#frigate-yolonas) — Frigate+ and Roboflow Universe
+- [Frigate+ yolov9 (t, s, m, c and Edge TPU)](../ecosystems-hubs-catalogs/frigate-and-roboflow-universe.md#frigate-yolov9-t-s-m-c-and-edge-tpu) — Frigate+ and Roboflow Universe
+- [Frouros](../time-series-tabular-classic-ml/data-and-model-drift-monitoring-evidently-nannyml-alibi-detect-frouros.md#frouros) — Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)
+- [FrugalGPT](../agents-safety/small-model-cascades-and-escalation-answer-cheaply-escalate-on-low-con.md#frugalgpt) — Small-model cascades and escalation (answer cheaply, escalate on low confidence)
+- [FSCT (Forest Structural Complexity Tool)](../geospatial-earth-observation/aerial-lidar-and-forest-point-cloud-segmentation-segmentanytree-forest.md#fsct-forest-structural-complexity-tool) — Aerial LiDAR and forest point-cloud segmentation (SegmentAnyTree, ForestFormer3D, lasR)
+- [FSMN-VAD](../speech-audio/voice-activity-detection.md#fsmn-vad) — Voice activity detection
+- [FSMN-VAD (fsmn-vad)](../ecosystems-hubs-catalogs/modelscope.md#fsmn-vad-fsmn-vad) — ModelScope
+- [FSRCNN (and FSRCNNX shaders)](../tiny-tinyml-on-device/tiny-super-resolution.md#fsrcnn-and-fsrcnnx-shaders) — Tiny super-resolution
+- [FSRS (Free Spaced Repetition Scheduler)](../long-tail-domains/tutoring-and-question-generation.md#fsrs-free-spaced-repetition-scheduler) — Tutoring and question generation
+- [FSRS (Free Spaced Repetition Scheduler)](../long-tail-domains/spaced-repetition-and-knowledge-tracing-fsrs-pykt.md#fsrs-free-spaced-repetition-scheduler) — Spaced repetition and knowledge tracing (FSRS, pyKT)
+- [fsrs-optimizer](../long-tail-domains/spaced-repetition-and-knowledge-tracing-fsrs-pykt.md#fsrs-optimizer) — Spaced repetition and knowledge tracing (FSRS, pyKT)
+- [fsrs-rs](../long-tail-domains/spaced-repetition-and-knowledge-tracing-fsrs-pykt.md#fsrs-rs) — Spaced repetition and knowledge tracing (FSRS, pyKT)
+- [FT-Transformer (rtdl-revisiting-models)](../time-series-tabular-classic-ml/tabular-deep-learning-trained-per-dataset-tabm-realmlp-ft-transformer-.md#ft-transformer-rtdl-revisiting-models) — Tabular deep learning trained per dataset (TabM, RealMLP, FT-Transformer, pytorch-frame)
+- [FT-Transformer / ResNet / MLP (rtdl_revisiting_models)](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#ft-transformer--resnet--mlp-rtdl_revisiting_models) — Gradient-boosted trees for tables
+- [fTetWild (and TetWild)](../generation-image-3d-animation/mesh-repair-remeshing-and-retopology.md#ftetwild-and-tetwild) — Mesh repair, remeshing and retopology
+- [fTetWild and ManifoldPlus](../generation-image-3d-animation/printable-watertight-3d-generation.md#ftetwild-and-manifoldplus) — Printable (watertight) 3D generation
+- [ftfy](../documents-text/fuzzy-string-matching-and-text-clean-up-utilities.md#ftfy) — Fuzzy string matching and text clean-up utilities
+- [ftfy](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#ftfy) — Classic NLP pipelines
+- [FTRL-Proximal and Hoeffding trees (online learners)](../time-series-tabular-classic-ml/contextual-bandits-and-online-learning-vowpal-wabbit-river.md#ftrl-proximal-and-hoeffding-trees-online-learners) — Contextual bandits and online learning (Vowpal Wabbit, River)
+- [fugashi (MeCab wrapper)](../documents-text/morphological-analysers-and-language-specific-tokenisers.md#fugashi-mecab-wrapper) — Morphological analysers and language-specific tokenisers
+- [fugashi (MeCab wrapper)](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#fugashi-mecab-wrapper) — Classic NLP pipelines
+- [fullstop-punctuation (deepmultilingualpunctuation)](../speech-audio/text-normalisation-inverse-text-normalisation-and-truecasing.md#fullstop-punctuation-deepmultilingualpunctuation) — Text normalisation, inverse text normalisation and truecasing
+- [fullstop-punctuation-multilang-large](../how-people-use-them-app-level-categories/dictation-transcript-clean-up-and-rewrite-models.md#fullstop-punctuation-multilang-large) — Dictation transcript clean-up and rewrite models
+- [fullstop-punctuation-multilang-large (deepmultilingualpunctuation)](../documents-text/punctuation-restoration.md#fullstop-punctuation-multilang-large-deepmultilingualpunctuation) — Punctuation restoration
+- [Fully convolutional Siamese change detection (FC-EF, FC-Siam-conc, FC-Siam-diff)](../geospatial-earth-observation/land-cover-flood-and-change-detection-from-satellite-imagery.md#fully-convolutional-siamese-change-detection-fc-ef-fc-siam-conc-fc-siam-diff) — Land cover, flood and change detection from satellite imagery
+- [Fun-ASR-Nano](../speech-audio/speech-to-text-offline-transcription.md#fun-asr-nano) — Speech-to-text (offline transcription)
+- [Fun-ASR-Nano](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#fun-asr-nano) — Tiny speech recognition (CPU/phone)
+- [Fun-ASR-Nano and Fun-ASR-MLT-Nano](../ecosystems-hubs-catalogs/modelscope.md#fun-asr-nano-and-fun-asr-mlt-nano) — ModelScope
+- [Fun-Audio-Chat-8B (bf16)](../speech-audio/small-audio-llms-and-speech-to-speech.md#fun-audio-chat-8b-bf16) — Small audio LLMs and speech-to-speech
+- [Fun-CosyVoice3 0.5B](../speech-audio/voice-cloning-and-expressive-speech.md#fun-cosyvoice3-05b) — Voice cloning and expressive speech
+- [FunASR CT-Transformer punctuation (and sherpa-onnx exports)](../speech-audio/text-normalisation-inverse-text-normalisation-and-truecasing.md#funasr-ct-transformer-punctuation-and-sherpa-onnx-exports) — Text normalisation, inverse text normalisation and truecasing
+- [FunASR toolkit](../ecosystems-hubs-catalogs/modelscope.md#funasr-toolkit) — ModelScope
+- [FunASR toolkit](../speech-audio/streaming-speech-to-text.md#funasr-toolkit) — Streaming speech-to-text
+- [Functionary small v3.2](../agents-safety/tool-function-calling-small-llms.md#functionary-small-v32) — Tool / function calling small LLMs
+- [functiongemma](../ecosystems-hubs-catalogs/ollama-library.md#functiongemma) — Ollama library
+- [FunctionGemma 270M](../agents-safety/tool-function-calling-small-llms.md#functiongemma-270m) — Tool / function calling small LLMs
+- [FunctionGemma 270M](../tiny-tinyml-on-device/task-distilled-specialist-small-lms-teacher-to-student-single-task-270.md#functiongemma-270m) — Task-distilled specialist small LMs (teacher-to-student single-task 270M-4B models)
+- [FunctionGemma 270M](../tiny-tinyml-on-device/tiny-tool-callers.md#functiongemma-270m) — Tiny tool callers
+- [FunctionGemma 270M (LM Studio listing)](../ecosystems-hubs-catalogs/lm-studio-catalog.md#functiongemma-270m-lm-studio-listing) — LM Studio catalog
+- [FunctionGemma 270M game fine-tune](../robotics-games-simulation/npc-dialogue-fine-tunes.md#functiongemma-270m-game-fine-tune) — NPC dialogue fine-tunes
+- [FungiTastic baselines (BVRA timm checkpoints)](../science-bio-medical/fungi-identification.md#fungitastic-baselines-bvra-timm-checkpoints) — Fungi identification
+- [FungiTastic DINOv3 ViT-S/16 (TFLite, Android)](../science-bio-medical/fungi-identification.md#fungitastic-dinov3-vit-s16-tflite-android) — Fungi identification
+- [Fuse.js, uFuzzy and nucleo](../documents-text/fuzzy-string-matching-and-text-clean-up-utilities.md#fusejs-ufuzzy-and-nucleo) — Fuzzy string matching and text clean-up utilities
+- [fuseji-ja-pii-310m](../documents-text/pii-detection-and-scrubbing.md#fuseji-ja-pii-310m) — PII detection and scrubbing
+- [Fusion (x-io Technologies)](../tiny-tinyml-on-device/imu-orientation-and-ahrs-filters-madgwick-mahony-complementary.md#fusion-x-io-technologies) — IMU orientation and AHRS filters (Madgwick, Mahony, complementary)
+- [Fusion (xioTechnologies)](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#fusion-xiotechnologies) — Kalman filters and state estimation
+- [FUTO Keyboard](../documents-text/swipe-keyboard-decoding.md#futo-keyboard) — Swipe-keyboard decoding
+- [FUTO Keyboard (transformer LM)](../documents-text/keyboard-next-word-prediction-and-autocorrect-language-models.md#futo-keyboard-transformer-lm) — Keyboard next-word prediction and autocorrect language models
+- [FUTO Voice Input](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#futo-voice-input) — Desktop dictation apps
+- [FuXi (and FuXi-2.1)](../geospatial-earth-observation/ml-weather-prediction.md#fuxi-and-fuxi-21) — ML weather prediction
+- [FuxiCTR / RecZoo](../time-series-tabular-classic-ml/recommender-systems.md#fuxictr--reczoo) — Recommender systems
+- [FuzzyAI](../agents-safety/llm-red-teaming-scanners-and-guard-evaluation-harnesses-garak-pyrit-pr.md#fuzzyai) — LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)
+- [fuzzywuzzy](../documents-text/fuzzy-string-matching-and-text-clean-up-utilities.md#fuzzywuzzy) — Fuzzy string matching and text clean-up utilities
+- [FxNorm-automix](../speech-audio/automatic-mixing-and-mastering.md#fxnorm-automix) — Automatic mixing and mastering
+- [fzf](../documents-text/fuzzy-string-matching-and-text-clean-up-utilities.md#fzf) — Fuzzy string matching and text clean-up utilities

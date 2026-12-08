@@ -1,0 +1,590 @@
+{
+ "chunk": "band32-generation-video-music-sound",
+ "family": "Generation: video, music & sound",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Text-to-video",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "The 12-20B open DiTs fit 24 GB cards only as fp8, GGUF Q4-Q8 or with text-encoder offload; Wan 2.2 A14B is the common default and the others trade on speed or native audio.",
+   "entries": [
+    {
+     "name": "Wan 2.2 T2V A14B (GGUF Q4_K_M-Q8, two experts)",
+     "org": "Alibaba Wan-AI",
+     "kind": "neural-model",
+     "params": "27B MoE (14B active)",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Two-expert MoE video DiT (high-noise then low-noise) plus UMT5-XXL encoder; experts load one at a time.",
+     "good_at": "Strongest open prompt following and motion at 480p-720p; huge LoRA and ComfyUI ecosystem.",
+     "weak_at": "Slow; needs expert swapping to fit; 5s clips.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF",
+      "repo": "https://github.com/Wan-Video/Wan2.2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HunyuanVideo 13B (fp8)",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "13B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Tencent Hunyuan community licence",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Dual-stream video DiT with an LLaVA-LLaMA3 text encoder; fp8 transformer 13.2 GB plus fp8 encoder 9.1 GB.",
+     "good_at": "Cinematic look, good physics and people.",
+     "weak_at": "Older than Wan 2.2/HunyuanVideo 1.5; licence excludes EU/UK/SK.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/tencent/HunyuanVideo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LTX-Video 13B 0.9.8 (fp8)",
+     "org": "Lightricks",
+     "kind": "neural-model",
+     "params": "13B",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "LTX Video licence (free under revenue cap)",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Fast latent video DiT, fp8 checkpoint 15.7 GB plus T5-XXL; bf16 is 28.6 GB, over the band.",
+     "good_at": "Much faster than Wan at similar size; multiscale upsampling.",
+     "weak_at": "Less coherent on complex motion.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Lightricks/LTX-Video",
+      "repo": "https://github.com/Lightricks/LTX-Video"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mochi 1 preview (10B, bf16 with offload)",
+     "org": "Genmo",
+     "kind": "neural-model",
+     "params": "10B",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "Asymmetric DiT; ComfyUI/diffusers run it around 20-24 GB with T5 offload and tiled VAE.",
+     "good_at": "Fluid motion, permissive licence.",
+     "weak_at": "480p only; superseded by Wan and Hunyuan.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/genmo/mochi-1-preview",
+      "repo": "https://github.com/genmoai/mochi"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kandinsky 5.0 T2V Pro (19B, GGUF Q8)",
+     "org": "Kandinsky Lab",
+     "kind": "neural-model",
+     "params": "19B",
+     "footprint_gb": 26,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Largest open Russian video DiT; Q8_0 GGUF is 20.5 GB, plus encoders.",
+     "good_at": "Strong 5s sft/distilled variants, MIT licence.",
+     "weak_at": "Needs 24 GB with offload; small community.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/kandinskylab/Kandinsky-5.0-T2V-Pro-sft-5s-Diffusers"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kandinsky 6.0 Lite (distilled 5s)",
+     "org": "Kandinsky Lab",
+     "kind": "neural-model",
+     "params": "~11B",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Distilled Lite model, 26.6 GB repo in bf16, runs on 24 GB with offload; footprint estimated.",
+     "good_at": "Fast few-step generation.",
+     "weak_at": "Params and footprint not verified.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LongCat-Video 13.6B (quantized)",
+     "org": "Meituan",
+     "kind": "neural-model",
+     "params": "13.6B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Unified T2V/I2V/continuation DiT; checkpoint is shipped large (about 54 GB), so run a fp8 or GGUF quant.",
+     "good_at": "Minutes-long coherent continuation.",
+     "weak_at": "Official repo is unquantized; footprint is an estimate.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/meituan-longcat/LongCat-Video"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "MAGI-1 24B distill fp8 (borderline)"
+   ],
+   "gap": "No standard quant below 20 GB for most; low end is Q4 GGUF."
+  },
+  {
+   "name": "Image-to-video",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Same 14B class as text-to-video, usually the I2V checkpoints of the same families.",
+   "entries": [
+    {
+     "name": "Wan 2.2 I2V A14B (GGUF Q4_K_M-Q8)",
+     "org": "Alibaba Wan-AI",
+     "kind": "neural-model",
+     "params": "27B MoE (14B active)",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Image-conditioned two-expert Wan 2.2.",
+     "good_at": "Best open image fidelity and camera motion at 720p.",
+     "weak_at": "Slow; two experts.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Wan 2.1 I2V 14B 480P/720P (fp8)",
+     "org": "Alibaba Wan-AI",
+     "kind": "neural-model",
+     "params": "14B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "fp8 about 16 GB plus UMT5 and CLIP vision.",
+     "good_at": "Mature LoRA support.",
+     "weak_at": "Superseded by 2.2.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HunyuanVideo I2V 13B (fp8)",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "13B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Tencent Hunyuan community licence",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Image-to-video variant of HunyuanVideo.",
+     "good_at": "Good style retention.",
+     "weak_at": "Heavy; regional licence limits.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/tencent/HunyuanVideo-I2V"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LTX-Video 13B I2V (fp8)",
+     "org": "Lightricks",
+     "kind": "neural-model",
+     "params": "13B",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "LTX Video licence",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Same checkpoints handle image conditioning.",
+     "good_at": "Speed.",
+     "weak_at": "Drift on long clips.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Lightricks/LTX-Video"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Joint video + audio generation",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Native audio-video DiTs are the 19-22B LTX family; only the 4-bit or GGUF quants land inside 28 GB.",
+   "entries": [
+    {
+     "name": "LTX-2 19B (fp4)",
+     "org": "Lightricks",
+     "kind": "neural-model",
+     "params": "19B",
+     "footprint_gb": 26,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "LTX-2 community licence",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Joint audio-video DiT; fp4 checkpoint 20 GB, fp8 27 GB, plus Gemma text encoder.",
+     "good_at": "Synchronized dialogue and sound.",
+     "weak_at": "fp4 wants Blackwell; tight on 24 GB.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Lightricks/LTX-2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LTX-2.3 22B distilled (GGUF Q4_0)",
+     "org": "Lightricks / unsloth",
+     "kind": "neural-model",
+     "params": "22B",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "LTX-2 community licence",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Updated joint audio-video model; unsloth GGUF distilled Q4_0 is 12.7 GB, plus Gemma encoder and VAE.",
+     "good_at": "Runs in ComfyUI on 24 GB cards.",
+     "weak_at": "Quant quality loss; footprint estimated.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/LTX-2.3-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Speech-to-video full-body avatars",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Wan-based audio-driven avatars at 14B.",
+   "entries": [
+    {
+     "name": "Wan 2.2 S2V 14B (GGUF Q4)",
+     "org": "Alibaba Wan-AI",
+     "kind": "neural-model",
+     "params": "14B",
+     "footprint_gb": 20,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Audio-driven video from image plus speech.",
+     "good_at": "Expressive cinematic characters.",
+     "weak_at": "Slow.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "InfiniteTalk (Wan 2.1 14B base)",
+     "org": "MeiGen-AI",
+     "kind": "neural-model",
+     "params": "14B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Sparse-frame audio-to-video dubbing with unlimited length.",
+     "good_at": "Long talking videos, body motion follows speech.",
+     "weak_at": "Heavy for 24 GB without quant.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/MeiGen-AI/InfiniteTalk"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LongCat-Video-Avatar (quantized)",
+     "org": "Meituan",
+     "kind": "neural-model",
+     "params": "13.6B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Avatar extension of LongCat-Video with GGUF ports.",
+     "good_at": "Long avatar clips.",
+     "weak_at": "Footprint estimated.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.5"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Character and pose-driven animation",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Wan 2.2 Animate and Fun-control checkpoints at 14B.",
+   "entries": [
+    {
+     "name": "Wan 2.2 Animate 14B (int8/fp8)",
+     "org": "Alibaba Wan-AI",
+     "kind": "neural-model",
+     "params": "14B",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Character animation and replacement from a driving video; bf16 34.5 GB, int8 18.4 GB.",
+     "good_at": "Motion transfer with identity hold.",
+     "weak_at": "bf16 out of band.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Wan-AI/Wan2.2-Animate-14B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Wan 2.2 Fun Control/Camera 14B (fp8)",
+     "org": "Alibaba PAI",
+     "kind": "neural-model",
+     "params": "14B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Pose, depth and camera-trajectory control; fp8 about 14-15 GB per expert.",
+     "good_at": "Controlled motion.",
+     "weak_at": "Two experts to swap.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Video editing, inpainting and camera re-direction",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "14B VACE and ChronoEdit are the in-band editors.",
+   "entries": [
+    {
+     "name": "Wan 2.2 VACE Fun A14B (fp8/GGUF)",
+     "org": "Alibaba PAI",
+     "kind": "neural-model",
+     "params": "14B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "All-in-one video creation and editing, reference-to-video, inpaint.",
+     "good_at": "One model for many edits.",
+     "weak_at": "Heavy.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ChronoEdit 14B (fp8)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "14B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "see repo",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Image/video editing with temporal reasoning on a Wan 14B base; fp16 32.8 GB so use fp8.",
+     "good_at": "Physically plausible edits.",
+     "weak_at": "Licence not verified.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Instrumental music generation",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "Nothing large is required here; only the 7B-class generators fit the band.",
+   "entries": [
+    {
+     "name": "YuE (7B stage-1 plus 1B stage-2, bf16)",
+     "org": "HKUST / M-A-P",
+     "kind": "neural-model",
+     "params": "7B+1B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (YuE-s1); YuE2 CC-BY-NC",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Lyrics-to-song LM, around 16-24 GB at bf16; quantized ports run less.",
+     "good_at": "Full songs with vocals.",
+     "weak_at": "Slow; long sessions need 24 GB.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/m-a-p/YuE-s1-7B-anneal-en-cot",
+      "repo": "https://github.com/multimodal-art-projection/YuE"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  },
+  {
+   "name": "Video-to-audio (foley)",
+   "does": "",
+   "uses": [],
+   "maturity": "",
+   "state_of_play": "The large foley models need around 20+ GB.",
+   "entries": [
+    {
+     "name": "HunyuanVideo-Foley XXL",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "XXL (~10B)",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Tencent Hunyuan community licence",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Text-video-to-audio foley; MLX 8-bit port exists.",
+     "good_at": "Synced sound effects for video.",
+     "weak_at": "Heavy encoders; footprint estimated.",
+     "people_say": "no thread read",
+     "links": {
+      "hf": "https://huggingface.co/tencent/HunyuanVideo-Foley"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [],
+   "gap": ""
+  }
+ ],
+ "new_categories": []
+}

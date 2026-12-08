@@ -1,0 +1,1924 @@
+{
+ "chunk": "new-midsize-verified-coders",
+ "family": "Mid-size single-job LLMs",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Hardware description (Verilog/RTL) coders",
+   "does": "Language models fine-tuned to write, repair and test hardware description code (Verilog, SystemVerilog, VHDL, Chisel) from a plain-English spec.",
+   "uses": [
+    "Draft a Verilog module from a written spec and check it in a simulator",
+    "Fix syntax or lint errors in existing RTL",
+    "Write SystemVerilog assertions or testbenches from a spec",
+    "Translate between HDLs (Verilog to Chisel, C to Verilog)"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Almost every open model here is an academic fine-tune of a 7B-class coder (Qwen2.5-Coder, DeepSeek-Coder, CodeLlama, now Qwen3 and Gemma 4) and all of them fit in 16 GB once quantized. The recipe changed fast: 2023-24 work (VGen, RTLCoder, CodeV, OriGen) was plain supervised tuning on scraped Verilog, while 2025-26 work (CodeV-R1, VeriReason, VeriPrefer, ChipSeek, SiliconMind) uses simulator or synthesis feedback as a reward, usually with open EDA tools (Icarus Verilog, Yosys, Verilator). Quantized GGUF builds of the popular ones are mostly made by third parties, and the original repos see little discussion beyond requests for training data. Community voices stress that getting code that passes simulation is only a fraction of real FPGA/ASIC work (timing, board bring-up). Open problems are large multi-module designs, timing and power-aware output, and datasets that are actually clean (one RTLCoder issue reports a wrong ground-truth answer in the training set).",
+   "entries": [
+    {
+     "name": "RTLCoder (Mistral-7B and DeepSeek-Coder-6.7B versions)",
+     "org": "HKUST (Zhiyao Xie group)",
+     "kind": "neural-model",
+     "params": "7B / 6.7B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (model card); training data had separate access rules",
+     "released": "2024-01",
+     "status": "stale",
+     "does": "One of the first fully open Verilog code generators: a 7B model trained on an automatically generated set of Verilog problems and answers, with data-generation and training scripts published. A 4-bit GGUF build exists.",
+     "good_at": "Short to medium Verilog modules from a plain spec; a simple, well-documented baseline that runs on a laptop-class GPU or CPU.",
+     "weak_at": "Does not reason step by step, ignores simulator feedback, and has been overtaken by the reasoning/RL models from 2025 onward.",
+     "people_say": "The GitHub issues are mostly people asking how to obtain the 80K/verified-7K training sets, and one user warns not to use the released dataset for research because they found an instance where the stated answer contradicts the instruction.",
+     "links": {
+      "hf": "https://huggingface.co/ishorn5/RTLCoder-Deepseek-v1.1",
+      "repo": "https://github.com/hkust-zhiyao/RTL-Coder",
+      "paper": "https://zhiyaoxie.github.io/files/TCAD25_RTLCoder.pdf"
+     },
+     "community_links": [
+      "https://github.com/hkust-zhiyao/RTL-Coder/issues/17",
+      "https://github.com/hkust-zhiyao/RTL-Coder/issues/16"
+     ]
+    },
+    {
+     "name": "CodeV (original series)",
+     "org": "Chinese Academy of Sciences, IPRC-DIP group",
+     "kind": "neural-model",
+     "params": "6.7B-7B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-07",
+     "status": "superseded",
+     "does": "Instruction-tuned Verilog generators built on DeepSeek-Coder-6.7B, CodeLlama-7B and CodeQwen1.5-7B, trained on Verilog paired with multi-level summaries written by another LLM.",
+     "good_at": "Plain spec-to-Verilog generation with small hardware needs.",
+     "weak_at": "No reasoning traces and no simulator feedback loop; the authors themselves moved on to CodeV-R1.",
+     "people_say": "The model card still says the repo is under development; no practitioner threads found, uptake is mainly through third-party GGUF quants.",
+     "links": {
+      "hf": "https://huggingface.co/yang-z/CodeV-QW-7B",
+      "paper": "https://arxiv.org/abs/2407.10424"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CodeV-R1 (Distill and RL 7B)",
+     "org": "Chinese Academy of Sciences, IPRC-DIP group",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "RL model card states no licence; the Distill sibling is Apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "A reasoning Verilog model on Qwen2.5-Coder-7B: first distilled from a large reasoning model for a cold start, then trained with reinforcement learning whose reward comes from a rule-based testbench generator that checks equivalence against golden reference code. Training code, SFT data and RL data are published.",
+     "good_at": "Spec-to-Verilog with a long chain of thought; the most reproducible RL-for-Verilog recipe, with an open testbench generator reused by others.",
+     "weak_at": "Long reasoning output is slow on a small GPU, and it is trained on single-module problems rather than whole designs.",
+     "people_say": "GitHub issues ask for the 180k dataset and for the cleaning method, report an Arrow offset-overflow crash when running SFT on the full set, and note a broken model link at one point. One outside design house shared that a hosted frontier model solved most of a hard problem subset in one try and asked whether the team would distill it; the maintainers said no plans.",
+     "links": {
+      "hf": "https://huggingface.co/zhuyaoyu/CodeV-R1-RL-Qwen-7B",
+      "repo": "https://github.com/IPRC-DIP/CodeV-R1",
+      "paper": "https://arxiv.org/abs/2505.24183",
+      "home": "https://iprc-dip.github.io/CodeV-R1/"
+     },
+     "community_links": [
+      "https://github.com/IPRC-DIP/CodeV-R1/issues/3",
+      "https://github.com/IPRC-DIP/CodeV-R1/issues/4"
+     ]
+    },
+    {
+     "name": "VeriReason (1.5B, 3B, 7B)",
+     "org": "Nellyw888 (university research group)",
+     "kind": "neural-model",
+     "params": "1.5B / 3B / 7B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "not stated on the model cards",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Qwen2.5-Coder and CodeLlama models trained with supervised reasoning traces and then GRPO reinforcement learning using testbench feedback. The 3B model is the smallest useful RTL model of this generation and has GGUF builds.",
+     "good_at": "Verilog generation on very small hardware; the 1.5B and 3B sizes run on a phone-class or CPU-only machine.",
+     "weak_at": "Small models lose track on larger modules, and the cards give no licence, which matters for commercial use.",
+     "people_say": "No substantive discussion found; the GitHub repo has no issues and uptake shows up as downloads of third-party GGUF quants.",
+     "links": {
+      "hf": "https://huggingface.co/Nellyw888/VeriReason-Qwen2.5-3b-RTLCoder-Verilog-GRPO-reasoning-tb",
+      "repo": "https://github.com/NellyW8/VeriReason",
+      "paper": "https://arxiv.org/abs/2505.11849",
+      "home": "https://nellyw8.github.io/VeriReason/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OriGen / OriGen_Fix (and later OriGent)",
+     "org": "Peking University (pku-liang)",
+     "kind": "neural-model",
+     "params": "7B (later 8B and 35B-A3B variants)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "GPL-3.0 (OriGen LoRA); later variants Apache-2.0 or other",
+     "released": "2024-08",
+     "status": "maintained",
+     "does": "A LoRA on DeepSeek-Coder-7B trained on code-to-code augmented data with self-reflection, plus OriGen_Fix, a companion that repairs syntax errors from compiler messages. The authors later published an 8B Qwen3 reasoning version and a 35B-A3B RL release (the 35B is too large for 16 GB).",
+     "good_at": "The generate-then-fix loop: draft with OriGen, feed compiler errors back to OriGen_Fix.",
+     "weak_at": "Older base model; results are sensitive to the simulator version used.",
+     "people_say": "A GitHub issue shows a user whose reproduced score was far below the reference until they replaced apt Icarus Verilog 10.3 with a source-built 12.0, a warning that old iverilog skews every Verilog eval.",
+     "links": {
+      "hf": "https://huggingface.co/henryen/OriGen",
+      "repo": "https://github.com/pku-liang/OriGen",
+      "paper": "https://arxiv.org/abs/2407.16237"
+     },
+     "community_links": [
+      "https://github.com/pku-liang/OriGen/issues/2"
+     ]
+    },
+    {
+     "name": "VeriCoder (Qwen 14B and Gemma 12B)",
+     "org": "LLM4Code (university research group)",
+     "kind": "neural-model",
+     "params": "14B / 12B",
+     "footprint_gb": 9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Larger Verilog coders fine-tuned on an expanded OriGen-derived set of about 126k examples; Qwen2.5-14B-Instruct and Gemma-2-12B bases, with GGUF quants available.",
+     "good_at": "Higher-capacity spec-to-RTL than the 7B models while still fitting a 16 GB card at 4-bit.",
+     "weak_at": "Model cards are thin; no reasoning mode and no tool loop.",
+     "people_say": "No practitioner discussion found; popularity is visible only through third-party quant downloads.",
+     "links": {
+      "hf": "https://huggingface.co/LLM4Code/VeriCoder_Qwen14B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VeriThoughts reasoning models",
+     "org": "NYU DICE Lab",
+     "kind": "neural-model",
+     "params": "7B / 8B / 14B (also 32B, too big)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Reasoning Verilog models trained on a reasoning-trace dataset, in Qwen2.5 and later Qwen3-8B and Qwen3-14B variants.",
+     "good_at": "Reasoning-style RTL on commodity hardware.",
+     "weak_at": "Model cards are untouched auto-generated trainer stubs, so little is documented about data or limits.",
+     "people_say": "No community discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/nyu-dice-lab/VeriThoughts-Reasoning-7B-Qwen3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SiliconMind-V1 (4B, 7B, 8B)",
+     "org": "AS-SiliconMind",
+     "kind": "neural-model",
+     "params": "4B / 7B / 8B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A family on Qwen3-4B-Thinking, Qwen3-8B, Qwen2.5-Coder-7B and Olmo-3-7B-Think that is trained to generate Verilog, write its own test report and debug without calling external EDA tools, with regular, deep-thinking and agentic inference modes. GGUF builds in several quant sizes and an Ollama one-liner are published.",
+     "good_at": "Self-contained generate-test-debug loop on a single consumer GPU; wide choice of base sizes.",
+     "weak_at": "Its own testing is model-written, so it can be fooled where a real simulator would catch an error.",
+     "people_say": "The only GitHub issue asks whether the 36k training set will be released.",
+     "links": {
+      "hf": "https://huggingface.co/AS-SiliconMind/SiliconMind-V1-Qwen3-8B",
+      "repo": "https://github.com/AS-SiliconMind/SiliconMind-V1",
+      "paper": "https://arxiv.org/abs/2603.08719"
+     },
+     "community_links": [
+      "https://github.com/AS-SiliconMind/SiliconMind-V1/issues/1"
+     ]
+    },
+    {
+     "name": "ChipSeek-R1",
+     "org": "rong-hash / zhirongchen",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Reinforcement learning for Verilog where the reward also comes from synthesis and place-and-route style analysis (Icarus Verilog, Yosys, OpenROAD in Docker), aiming at functionally correct and efficient hardware; weights on Qwen2.5 and DeepSeek-Coder bases. Repo notes an ACL 2026 paper.",
+     "good_at": "Optimising for area/power feedback, not only passing a testbench.",
+     "weak_at": "Very new; the HF cards are empty apart from the licence and training needs Docker toolchains.",
+     "people_say": "No outside discussion found yet.",
+     "links": {
+      "hf": "https://huggingface.co/zhirongchen/chipseek-r1-qwen2.5",
+      "repo": "https://github.com/rong-hash/chipseek"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VeriPrefer (preference-tuned Verilog coders)",
+     "org": "LLM-EDA",
+     "kind": "neural-model",
+     "params": "7B / 14B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (Qwen2.5-Coder-7B build)",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Preference-optimised Verilog models on Qwen2.5-Coder-7B, DeepSeek-Coder-7B, CodeLlama-7B, Mistral-7B and Qwen2.5-14B, trained from simulator-checked good/bad pairs; GGUF quants available.",
+     "good_at": "Giving a choice of base model for the same preference recipe.",
+     "weak_at": "Single-turn, no reasoning mode.",
+     "people_say": "One user found that GRPO fine-tuning on top of the SFT model did not beat the SFT model, with negative rewards during training. Others have asked where the evaluation script for the generated Verilog is, and for the SFT checkpoint to be released for RL work.",
+     "links": {
+      "hf": "https://huggingface.co/LLM-EDA/VeriPrefer-Qwen2.5-Coder-7B",
+      "repo": "https://github.com/CatIIIIIIII/VeriPrefer",
+      "paper": "https://arxiv.org/abs/2504.15804"
+     },
+     "community_links": [
+      "https://github.com/CatIIIIIIII/VeriPrefer/issues/3",
+      "https://github.com/CatIIIIIIII/VeriPrefer/issues/1",
+      "https://github.com/CatIIIIIIII/VeriPrefer/issues/2"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "HeliosLM HDL E4B",
+     "org": "Bitstar Inc.",
+     "kind": "neural-model",
+     "params": "about 8B total (Gemma 4 E4B, text only)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A Gemma 4 E4B fine-tune for Verilog and SystemVerilog that also covers fixing bugs from compiler or test logs, UPF low-power descriptions, UVM testbenches, SVA assertions and regression failure analysis; made by RL on simulator rewards, a chat-vector merge and several LoRA rounds. A GGUF build targets 8 GB cards.",
+     "good_at": "Widest task coverage of any small HDL model (RTL, UVM, UPF, assertions); keeps chat ability.",
+     "weak_at": "Brand new; claims are unverified by outsiders.",
+     "people_say": "No discussion found; the card itself says bf16 needs a 16 GB GPU and points 8 GB users to the GGUF.",
+     "links": {
+      "hf": "https://huggingface.co/chienhsinlin/helioslm-hdl-e4b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CodeV-SVA (8B, 14B)",
+     "org": "IPRC-DIP group",
+     "kind": "neural-model",
+     "params": "8B / 14B (also a 27B vision variant)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Qwen3-based models that turn a natural-language verification property into a SystemVerilog Assertion, trained on data synthesised from real RTL, with a formal-verification server used to check outputs.",
+     "good_at": "Writing assertions, a different job from writing RTL and one with few open models.",
+     "weak_at": "Needs a commercial or open formal tool to be sure an assertion is right.",
+     "people_say": "No outside threads found.",
+     "links": {
+      "hf": "https://huggingface.co/wyt2000/CodeV-SVA-8B",
+      "repo": "https://github.com/wyt2000/CodeV-SVA",
+      "paper": "https://arxiv.org/abs/2603.14239"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ChiseLLM (7B, 32B)",
+     "org": "observerw (community)",
+     "kind": "neural-model",
+     "params": "7B (32B too large)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Reasoning models on Qwen2.5-Coder for Chisel (the Scala hardware construction language): spec to Chisel, and Verilog decompiled into Chisel.",
+     "good_at": "The only widely quantized open model aimed at Chisel.",
+     "weak_at": "Narrow: Chisel only, and a small user base.",
+     "people_say": "No discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/observerw/ChiseLLM-7B",
+      "repo": "https://github.com/observerw/ChiseLLM"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HaVen",
+     "org": "Intelligent Computing Research Group",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MuLan PSL 2.0 (per the repo badge)",
+     "released": "2024-12",
+     "status": "stale",
+     "does": "A CodeQwen1.5-7B fine-tune built to reduce hallucinated Verilog (wrong symbols, wrong logic) with data aligned to how HDL engineers write specs.",
+     "good_at": "Attacking specific hallucination types in RTL.",
+     "weak_at": "Dated base model; not updated since release.",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/yangyiyao/HaVen-CodeQwen",
+      "repo": "https://github.com/Intelligent-Computing-Research-Group/HaVen",
+      "paper": "https://arxiv.org/pdf/2501.04908"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VeriGen / VGen (CodeGen fine-tunes)",
+     "org": "Shailja Thakur et al. (NYU)",
+     "kind": "neural-model",
+     "params": "2B / 6B / 16B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "bigcode-openrail-m (gated; use restrictions apply)",
+     "released": "2022-09",
+     "status": "superseded",
+     "does": "The first open Verilog-specific code models, CodeGen-multi fine-tuned on GitHub Verilog; the 2B is tiny enough for CPU.",
+     "good_at": "Historical baseline and very small footprint.",
+     "weak_at": "Code completion style only; far behind modern models.",
+     "people_say": "No threads found; cited mainly as a baseline in later papers.",
+     "links": {
+      "hf": "https://huggingface.co/shailja/fine-tuned-codegen-2B-Verilog"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CodeT5+ 770M VHDL",
+     "org": "OSS-forge",
+     "kind": "neural-model",
+     "params": "770M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "A very small CodeT5+ fine-tune for VHDL; the card only states the base model and licence, so the name is the main documentation.",
+     "good_at": "Runs anywhere, including CPU, for VHDL experiments.",
+     "weak_at": "No documentation of training data, tasks or limits.",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/OSS-forge/codet5p-770m-vhdl"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Open EDA verification loop (Icarus Verilog, Yosys, Verilator)",
+     "org": "community / YosysHQ / Verilator project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0 (Icarus), ISC (Yosys), LGPL-3.0 / Artistic-2.0 (Verilator)",
+     "released": "2008",
+     "status": "active",
+     "does": "The non-neural tools every open RTL model above relies on to judge its own output: Icarus Verilog to simulate testbenches, Yosys to synthesise and check equivalence, Verilator to lint and run fast simulation.",
+     "good_at": "Giving a hard pass/fail signal so a small model can be run in a generate-compile-fix loop.",
+     "weak_at": "Version differences change results (an old iverilog from apt silently skewed one reproduction) and they cover only the open subset of SystemVerilog.",
+     "people_say": "A GitHub reproduction thread showed that upgrading iverilog from 10.3 to a source-built 12.0 fixed mismatched scores. On Hacker News one commenter said writing HDL was only 10-30 percent of real FPGA work, with timing and board debugging taking the rest.",
+     "links": {
+      "repo": "https://github.com/YosysHQ/yosys",
+      "home": "https://steveicarus.github.io/iverilog/"
+     },
+     "community_links": [
+      "https://github.com/pku-liang/OriGen/issues/2",
+      "https://news.ycombinator.com/item?id=47648299"
+     ]
+    }
+   ],
+   "watch": [
+    "huggingface.co/LLM-EDA, huggingface.co/rtl-llm, huggingface.co/nyu-dice-lab",
+    "github.com/qhy991/Awesome-LLM-Circuit-Agent (curated list of RTL and circuit LLM papers)",
+    "github.com/HPAI-BSC/TuRTLe (unified RTL evaluation harness)",
+    "github.com/NVlabs/verilog-eval",
+    "IPRC-DIP (CodeV family), HKUST zhiyao group",
+    "mradermacher and bartowski on Hugging Face for GGUF quants"
+   ],
+   "gap": "No open model that handles whole multi-module designs, timing-aware or power-aware RTL, or analog/mixed-signal; most cards lack licences or data details, and independent practitioner reviews are almost absent."
+  },
+  {
+   "name": "Formal verification of code (Dafny, Verus, Lean program proofs)",
+   "does": "Models and verifiers that write or repair the annotations, specifications and proofs a program verifier needs, so a program is machine-checked as correct rather than just tested.",
+   "uses": [
+    "Add loop invariants and assertions so Dafny verifies an existing method",
+    "Generate Dafny or Verus code together with a proof",
+    "Prove Lean 4 statements about a program",
+    "Check a Lean proof attempt with a local server"
+   ],
+   "maturity": "early",
+   "state_of_play": "The verifiers themselves (Dafny, Verus, Lean 4 with Z3 or the kernel) are mature, MIT or Apache licensed and run on any CPU. The model side is early: there is a small Dafny line (Re:Form, 0.5B to 14B), research code for Verus (AlphaVerus, and Microsoft AutoVerus which as published needs a hosted API), and a larger set of Lean provers (DeepSeek-Prover-V2, Goedel-Prover-V2, Kimina-Prover, BFS-Prover) that are trained mainly on competition maths rather than program proofs. The Verina benchmark of 189 Lean coding tasks found proof generation the hard part, which matches the thin open model supply. In practice people drive a verifier loop with a general coder model and let the verifier reject bad output; a Hacker News thread on a small SAT solver proved in Dafny with LLMs shows both the promise and the joke that you must still check the theorem statements yourself. Open problems are end-to-end Verus proof generation with local models and Lean program-proof models trained on code instead of maths.",
+   "entries": [
+    {
+     "name": "Re:Form (Dafny SFT and RL models)",
+     "org": "Veri-Code",
+     "kind": "neural-model",
+     "params": "0.5B / 1.5B / 3B / 7B / 14B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Qwen2.5-family models trained on 18k Python-to-Dafny examples with supervised tuning and reinforcement learning rewarded by the real Dafny verifier, to generate verifiable Dafny code and specifications. Released from 0.5B up to a 14B RL model; the repo bundles a Dafny binary for a smoke test.",
+     "good_at": "Producing syntactically valid, verifiable Dafny even at tiny sizes; the only open size ladder for this job.",
+     "weak_at": "Trained on a narrow synthetic set (Python-to-Dafny), and the README lists no hardware needs or limitations.",
+     "people_say": "No outside threads found; the single GitHub issue is a Hugging Face staffer inviting the authors to upload the DafnyComp dataset.",
+     "links": {
+      "hf": "https://huggingface.co/Veri-Code/ReForm-SFT-0.5B",
+      "repo": "https://github.com/Veri-Code/ReForm",
+      "paper": "https://huggingface.co/papers/2507.16331",
+      "home": "https://veri-code.github.io/ReForm-page/"
+     },
+     "community_links": [
+      "https://github.com/Veri-Code/ReForm/issues/1"
+     ]
+    },
+    {
+     "name": "Dafny GRPO fine-tunes of Qwen2.5-Coder (0.5B, 1.5B)",
+     "org": "ThuraAung1601 (individual researcher)",
+     "kind": "neural-model",
+     "params": "0.5B / 1.5B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "cc-by-nc-4.0 (non-commercial)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "A set of task-specific Dafny models (hint generation, loop-invariant generation, multitask) built on Qwen2.5-Coder with GRPO on the Re:Form recipe.",
+     "good_at": "Single-purpose helpers for invariant or hint generation that run on CPU.",
+     "weak_at": "Non-commercial licence; no model cards or write-up found.",
+     "people_say": "No threads found.",
+     "links": {
+      "hf": "https://huggingface.co/ThuraAung1601/Qwen2.5-Coder-0.5B-Instruct_reform-dafny-hint-gen-alldata_GRPO"
+     },
+     "community_links": []
+    },
+    {
+     "name": "dafny-annotator",
+     "org": "metareflection",
+     "kind": "library",
+     "params": "n/a (trains 7-8B models)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "A tool that has a model add assertions, invariants and decreases clauses to Dafny methods until they verify, plus DafnySynth, a way to generate training programs; experiments used Llama 3.1 8B and CodeLlama 7B and DafnyBench.",
+     "good_at": "Closing the gap between a correct-but-unannotated Dafny method and a verified one.",
+     "weak_at": "Needs training and a Hugging Face gated model; data generation scripts touch a hosted model.",
+     "people_say": "One issue shows a user hit a crash demanding an OpenAI API key even though the README describes Llama; the author explained that line was older code unused in the paper experiments.",
+     "links": {
+      "repo": "https://github.com/metareflection/dafny-annotator",
+      "paper": "https://arxiv.org/abs/2411.15143"
+     },
+     "community_links": [
+      "https://github.com/metareflection/dafny-annotator/issues/1"
+     ]
+    },
+    {
+     "name": "AlphaVerus",
+     "org": "CMU L3",
+     "kind": "library",
+     "params": "n/a (uses a served LLM)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "not stated in the repo",
+     "released": "2024-12",
+     "status": "stale",
+     "does": "A self-improving loop for Verus (verified Rust): translate programs from a higher-resource language, search over fixes with verifier feedback (treefinement), and filter out reward-hacked specs. The README says to host the model locally with SGLang and set the Verus path.",
+     "good_at": "The clearest open recipe for bootstrapping Verus data without human proofs.",
+     "weak_at": "Needs a Verus build and a hosted model; a file the code requires is missing from the repo.",
+     "people_say": "A GitHub issue from someone trying to reproduce notes a required prompt file (final_system_prompt.rs) is not in the repository.",
+     "links": {
+      "repo": "https://github.com/cmu-l3/alphaverus",
+      "paper": "https://arxiv.org/abs/2412.06176",
+      "home": "https://alphaverus.github.io/"
+     },
+     "community_links": [
+      "https://github.com/cmu-l3/alphaverus/issues/3"
+     ]
+    },
+    {
+     "name": "Dafny (language and verifier)",
+     "org": "Microsoft / Dafny community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2009",
+     "status": "active",
+     "does": "A verification-aware language that checks code against pre- and post-conditions with the Z3 solver and compiles to several targets; the checker every Dafny model above relies on.",
+     "good_at": "Fast, deterministic verification of small programs on a laptop CPU, with a strong IDE and language server.",
+     "weak_at": "Verification can need hand-written helper lemmas and annotations, which is exactly the gap LLMs try to fill.",
+     "people_say": "Long-running GitHub issues cover hangs when Z3 cannot be run and high idle CPU and RAM use in the language server.",
+     "links": {
+      "repo": "https://github.com/dafny-lang/dafny",
+      "home": "https://dafny.org"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46907643"
+     ]
+    },
+    {
+     "name": "Verus (verified Rust)",
+     "org": "Verus community (CMU / Microsoft and others)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "active",
+     "does": "A SMT-based verifier for Rust code with specs and proofs written inline, aimed at low-level systems code.",
+     "good_at": "Verifying systems-level Rust with a familiar syntax.",
+     "weak_at": "Proof effort is high; open LLM support is research-grade only (AlphaVerus, and Microsoft AutoVerus/VeruSAGE which documents an OpenAI or Azure API key).",
+     "people_say": "The only related discussion is a GitHub pull request that ports Dafny's standard library lemmas about sequences, sets, maps and multisets into Verus, so users do not have to re-prove basic facts about those types.",
+     "links": {
+      "repo": "https://github.com/verus-lang/verus"
+     },
+     "community_links": [
+      "https://github.com/verus-lang/verus/pull/622"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Lean 4 (with Mathlib)",
+     "org": "Lean FRO / Lean community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "active",
+     "does": "A theorem prover and programming language; a small trusted kernel checks every proof, so it is the referee for Lean program-proof and prover models.",
+     "good_at": "Absolute certainty about a checked proof; both code and proofs live in the same language.",
+     "weak_at": "Steep learning curve; Mathlib is maths-heavy, with little code-verification library coverage.",
+     "people_say": "Hacker News readers note a prover that checks your theorem statement is not the same as a correct specification, so reading the statements still matters.",
+     "links": {
+      "repo": "https://github.com/leanprover/lean4",
+      "home": "https://lean-lang.org"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46907643"
+     ]
+    },
+    {
+     "name": "Lean Copilot",
+     "org": "LeanDojo team",
+     "kind": "library",
+     "params": "n/a (runs 300M-7B models locally)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-09",
+     "status": "maintained",
+     "does": "A Lean 4 package that runs a language model inside the editor to suggest tactics, search proofs and select premises, with local models.",
+     "good_at": "Interactive proof help without a cloud call.",
+     "weak_at": "Default models are small and maths-trained rather than program-proof trained.",
+     "people_say": "A GitHub pull request adds support for external models through vLLM, Hugging Face and OpenAI, and its author reports testing current strong LLMs on Lean code to suggest tactics. A commenter points to LeanDojo and the LeanCopilot project as the place to start reading about LLM-assisted Lean proving.",
+     "links": {
+      "repo": "https://github.com/lean-dojo/LeanCopilot",
+      "home": "https://leandojo.org/leancopilot.html"
+     },
+     "community_links": [
+      "https://github.com/lean-dojo/LeanCopilot/pull/97",
+      "https://news.ycombinator.com/item?id=40134736"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LeanDojo ReProver (ByT5-small tactic generator)",
+     "org": "LeanDojo team",
+     "kind": "neural-model",
+     "params": "300M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-06",
+     "status": "superseded",
+     "does": "A 300M byte-level model that proposes the next Lean tactic from the current goal; a retriever companion finds relevant premises.",
+     "good_at": "Tiny, CPU-friendly proof step suggestions.",
+     "weak_at": "Surpassed by the 7B-8B prover models; trained on mathlib, not code.",
+     "people_say": "Still downloaded as the default for Lean Copilot; no live discussions.",
+     "links": {
+      "hf": "https://huggingface.co/kaiyuy/leandojo-lean4-tacgen-byt5-small"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepSeek-Prover-V2-7B",
+     "org": "DeepSeek",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "DeepSeek Model License (code MIT)",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A Lean 4 prover that writes full proofs from a formal statement, distilled from the 671B version, with GGUF quants.",
+     "good_at": "Whole-proof generation for competition-style statements on a 16 GB card.",
+     "weak_at": "Trained on maths rather than program verification.",
+     "people_say": "A GitHub issue reports that a user could not reproduce the paper's non-chain-of-thought and chain-of-thought numbers and asks for exact inference settings.",
+     "links": {
+      "hf": "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V2-7B",
+      "repo": "https://github.com/deepseek-ai/DeepSeek-Prover-V2"
+     },
+     "community_links": [
+      "https://github.com/deepseek-ai/DeepSeek-Prover-V2/issues/8"
+     ]
+    },
+    {
+     "name": "Goedel-Prover-V2-8B",
+     "org": "Princeton Goedel-LM",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "A Qwen3-8B Lean 4 prover trained with self-correction using compiler feedback; GGUF builds are widely downloaded.",
+     "good_at": "Lean proof generation with a permissive licence.",
+     "weak_at": "Maths-focused; users ask for evaluation parameters and tool use.",
+     "people_say": "GitHub issues ask for miniF2F evaluation parameters, training scripts and tool use.",
+     "links": {
+      "hf": "https://huggingface.co/Goedel-LM/Goedel-Prover-V2-8B",
+      "repo": "https://github.com/Goedel-LM/Goedel-Prover-V2"
+     },
+     "community_links": [
+      "https://github.com/Goedel-LM/Goedel-Prover-V2/issues/8"
+     ]
+    },
+    {
+     "name": "Kimina-Prover-Distill (0.6B, 1.7B, 8B) and Kimina Lean Server",
+     "org": "Project Numina / Moonshot",
+     "kind": "neural-model",
+     "params": "0.6B / 1.7B / 8B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (models), MIT (server)",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Distilled Lean 4 provers from Qwen3 bases, usable at very small sizes, with a Lean checking server and client that lets you verify proofs in batches.",
+     "good_at": "Sub-2B provers for a laptop plus an open way to batch-check Lean code.",
+     "weak_at": "Server users report time-outs and memory growth under heavy loads.",
+     "people_say": "GitHub issues describe about 8 percent server errors and request time-outs despite idle CPU, plus a possible memory leak.",
+     "links": {
+      "hf": "https://huggingface.co/project-numina/Kimina-Prover-Distill-1.7B",
+      "repo": "https://github.com/project-numina/kimina-lean-server"
+     },
+     "community_links": [
+      "https://github.com/project-numina/kimina-lean-server/issues/58",
+      "https://github.com/project-numina/kimina-lean-server/issues/25"
+     ]
+    },
+    {
+     "name": "BFS-Prover-V2-7B",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "A step-by-step tactic model for Lean 4 meant to be driven by best-first tree search against the Lean checker, on a Qwen2.5-Math-7B base.",
+     "good_at": "Search-based proving where each step is verified.",
+     "weak_at": "Needs the search harness, not a drop-in chat model; maths-focused.",
+     "people_say": "No discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance-Seed/BFS-Prover-V2-7B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CBMC and ESBMC (bounded model checkers)",
+     "org": "Diffblue / ESBMC community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-style (CBMC); mixed, see repo licence (ESBMC)",
+     "released": "2016",
+     "status": "active",
+     "does": "Non-neural checkers that search C/C++ programs for assertion failures and memory errors up to a bound; frequently used as the oracle in LLM-plus-verifier research on C code.",
+     "good_at": "Push-button checking of C code with no annotations.",
+     "weak_at": "Bounded: proves safety only up to the unrolling depth; loops need care.",
+     "people_say": "Commenters use CBMC for C and ESBMC for C++ or for full formal proofs, after limiting loop counts and recursion depth and adding verifier-only ifdefs. One says ESBMC was better than CBMC on 8 and 16-bit firmware, though its libraries needed fixing. Another notes ESBMC is a fork of CBMC that uses the clang front end.",
+     "links": {
+      "repo": "https://github.com/diffblue/cbmc",
+      "home": "http://esbmc.org/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48903831",
+      "https://news.ycombinator.com/item?id=46301654",
+      "https://news.ycombinator.com/item?id=42013981",
+      "https://news.ycombinator.com/item?id=40258698",
+      "https://news.ycombinator.com/item?id=49681367"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/dafny-lang/dafny, github.com/verus-lang/verus, github.com/leanprover/lean4",
+    "github.com/sun-wendy/DafnyBench (benchmark and dataset)",
+    "github.com/microsoft/verus-proof-synthesis (AutoVerus and VeruSAGE)",
+    "Verina benchmark paper (arxiv.org/abs/2505.23135)",
+    "huggingface.co/Veri-Code, huggingface.co/project-numina, huggingface.co/Goedel-LM",
+    "Lean Zulip and the Dafny GitHub discussions"
+   ],
+   "gap": "No open model that writes Verus proofs end to end with local weights, no Lean model trained on program proofs instead of competition maths, and the Microsoft AutoVerus tooling as published depends on a hosted API."
+  },
+  {
+   "name": "Competitive-programming reasoners (14B and under, RL-trained)",
+   "does": "Reasoning models tuned with reinforcement learning on code problems with test cases, so they think at length before writing a solution to a contest-style algorithm problem.",
+   "uses": [
+    "Solve LeetCode or Codeforces-style problems locally",
+    "Practice algorithm contests with a private model",
+    "Generate and sanity-check hard algorithm code before putting it in a project",
+    "Study RL-for-code recipes with open data"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "In 2025 the field settled on reinforcement learning from test-case pass/fail rewards on top of a distilled reasoning model: DeepCoder-14B, AceReason-Nemotron, Skywork-OR1, Klear-Reasoner, MiMo-7B-RL, Seed-Coder-8B-Reasoning and Nemotron-Cascade all use some variant of GRPO. Tiny models (VibeThinker-1.5B and the June 2026 VibeThinker-3B) claim to compete far above their size on contest problems. Practitioners repeatedly say these models are for contest-style puzzles, think for a very long time (tens of thousands of tokens), and do not replace a general coder model for real projects or agentic editing. Several (OlympicCoder, OpenCodeReasoning) are distillation-only, not RL, and appear here as the contrast. The open problems are token cost of the thinking, python-only training, and no tool use.",
+   "entries": [
+    {
+     "name": "DeepCoder-14B-Preview",
+     "org": "Agentica / Together AI",
+     "kind": "neural-model",
+     "params": "14B",
+     "footprint_gb": 9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A DeepSeek-R1-Distill-Qwen-14B further trained with distributed RL (GRPO+ with long-context scaling) on about 24K verified coding problems; weights, data and the rllm training code are open.",
+     "good_at": "Contest-style Python problems at a size that fits a 16 GB card at 4-bit.",
+     "weak_at": "Overthinks simple requests; one tester asked it to write a short regex script and watched it loop for minutes.",
+     "people_say": "On Hacker News one user with 16 GB VRAM got a solid Delphi method in Q4 but not fully correct; another thought it far from useful after a simple regex task. HF users ask what sampling to use; the answer was temperature 0.6, top_p 0.95 and long max tokens.",
+     "links": {
+      "hf": "https://huggingface.co/agentica-org/DeepCoder-14B-Preview",
+      "repo": "https://github.com/agentica-project/rllm"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43629058",
+      "https://huggingface.co/agentica-org/DeepCoder-14B-Preview/discussions/1"
+     ]
+    },
+    {
+     "name": "DeepCoder-1.5B-Preview",
+     "org": "Agentica / Together AI",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "The same RL recipe as the 14B applied to a 1.5B distilled base, so contest-style reasoning runs on CPU or a phone.",
+     "good_at": "Small enough for any hardware.",
+     "weak_at": "Quality drops sharply with size on harder problems.",
+     "people_say": "No dedicated threads found beyond the shared DeepCoder discussion.",
+     "links": {
+      "hf": "https://huggingface.co/agentica-org/DeepCoder-1.5B-Preview",
+      "repo": "https://github.com/agentica-project/rllm"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AceReason-Nemotron (1.0 7B and 14B, 1.1 7B)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "7B / 14B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "NVIDIA Open Model License (non-Apache; read terms)",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Math and code reasoning models trained with SFT and then RL, first on math and then on code; version 1.1 builds RL on a stronger SFT base.",
+     "good_at": "Contest-style code and maths with the RL data recipe documented in a technical report.",
+     "weak_at": "Custom licence; the code RL data was not initially released.",
+     "people_say": "On the HF repo a user asked NVIDIA to open-source the code training data and the hard maths subset.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/AceReason-Nemotron-1.1-7B",
+      "paper": "https://arxiv.org/abs/2506.13284"
+     },
+     "community_links": [
+      "https://huggingface.co/nvidia/AceReason-Nemotron-14B/discussions/2"
+     ]
+    },
+    {
+     "name": "OlympicCoder-7B",
+     "org": "Hugging Face Open-R1",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "A Qwen2.5-Coder-7B fine-tuned on C++ solutions to Codeforces problems (SFT on R1-written traces, not RL), released with its dataset.",
+     "good_at": "C++ contest problems; fully open data.",
+     "weak_at": "Overthinks even a plain hello, and forgets the think tag in some chat setups; not RL-trained.",
+     "people_say": "HF users reported it producing minutes of reasoning for a greeting and omitting the opening think tag in LM Studio; an Open-R1 maintainer said it is not trained for anything but competitive programming and that the template pre-fills the tag.",
+     "links": {
+      "hf": "https://huggingface.co/open-r1/OlympicCoder-7B",
+      "repo": "https://github.com/huggingface/open-r1"
+     },
+     "community_links": [
+      "https://huggingface.co/open-r1/OlympicCoder-7B/discussions/3",
+      "https://huggingface.co/open-r1/OlympicCoder-7B/discussions/2"
+     ]
+    },
+    {
+     "name": "Seed-Coder-8B-Reasoning",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "The RL-trained reasoning version of the Seed-Coder 8B family with a 64K context, trained on public data.",
+     "good_at": "MIT licence and long context for contest problems.",
+     "weak_at": "Mixed outside reports; one user said the Instruct sibling underperformed its published numbers on several benchmarks.",
+     "people_say": "A GitHub issue from a Chinese-speaking user says their own runs of the sibling Instruct model with each benchmark's official harness looked mediocre; chat-template inconsistencies across the family were also raised.",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Reasoning",
+      "repo": "https://github.com/ByteDance-Seed/Seed-Coder"
+     },
+     "community_links": [
+      "https://github.com/ByteDance-Seed/Seed-Coder/issues/16"
+     ]
+    },
+    {
+     "name": "Klear-Reasoner-8B",
+     "org": "Kuaishou Kwai-Klear",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "A Qwen3-8B based long-reasoning model trained with GPPO, which keeps gradients from clipped tokens, on about 30K maths and 15K code problems with open data.",
+     "good_at": "Reproducible open RL recipe for maths and code.",
+     "weak_at": "Little independent feedback.",
+     "people_say": "No practitioner threads found.",
+     "links": {
+      "hf": "https://huggingface.co/Kwai-Klear/Klear-Reasoner-8B",
+      "paper": "https://arxiv.org/pdf/2508.07629"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MiMo-7B-RL (and RL-0530)",
+     "org": "Xiaomi",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A 7B model pretrained for reasoning and then post-trained with RL on maths and code; the 0530 refresh scales SFT data and the RL window.",
+     "good_at": "Strong small-size maths and contest code.",
+     "weak_at": "Long thinking; HF repo mainly carries evaluation tables.",
+     "people_say": "Heavily downloaded; the GitHub issues I saw are about Xiaomi's hosted token plan and an easy-data filter question rather than the open weights.",
+     "links": {
+      "hf": "https://huggingface.co/XiaomiMiMo/MiMo-7B-RL",
+      "repo": "https://github.com/XiaomiMiMo/MiMo"
+     },
+     "community_links": [
+      "https://github.com/XiaomiMiMo/MiMo/issues/12"
+     ]
+    },
+    {
+     "name": "Skywork-OR1-7B",
+     "org": "Skywork AI",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (repo; the HF card sets none)",
+     "released": "2025-05",
+     "status": "stale",
+     "does": "A DeepSeek-R1-Distill-Qwen-7B further trained with large-scale rule-based RL on maths and code, with open data and training code.",
+     "good_at": "Open RL data and code for a 7B model.",
+     "weak_at": "Not updated since mid-2025.",
+     "people_say": "No practitioner threads read.",
+     "links": {
+      "hf": "https://huggingface.co/Skywork/Skywork-OR1-7B",
+      "repo": "https://github.com/SkyworkAI/Skywork-OR1",
+      "paper": "https://arxiv.org/abs/2505.22312"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Phi-4-reasoning-plus",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "14B",
+     "footprint_gb": 9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Phi-4 fine-tuned on chain-of-thought traces and then RL, focused on maths, science and coding, with common GGUF and MLX builds.",
+     "good_at": "Fits a 16 GB card; permissive licence; broader than pure contest code.",
+     "weak_at": "Long reasoning; general code is not its only job.",
+     "people_say": "A Hacker News thread with about 130 points discusses the Phi reasoning release; I did not extract coding-specific verdicts.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/Phi-4-reasoning-plus"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43852564"
+     ]
+    },
+    {
+     "name": "Nemotron-Cascade (8B and 14B Thinking)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "8B / 14B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "NVIDIA Open Model License",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Qwen3 base models post-trained with sequential domain-wise RL (Cascade RL), including a code stage; the card notes RL for alignment boosts reasoning.",
+     "good_at": "General reasoning plus contest code in a single model.",
+     "weak_at": "Custom licence; a general model, not a pure contest specialist.",
+     "people_say": "No practitioner threads found.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking",
+      "paper": "https://arxiv.org/abs/2512.13607"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VibeThinker-1.5B",
+     "org": "Weibo AI",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2025-11",
+     "status": "maintained",
+     "does": "A 1.5B Qwen2.5-Math model trained with a Spectrum-to-Signal pipeline (diverse SFT, then RL) for competition-style maths and algorithm coding; the card says to use it only for that.",
+     "good_at": "Runs on CPU at usable speed and is surprisingly good on simple Python and maths.",
+     "weak_at": "Rambling thinking, nonsense on general explanation tasks, no tool use; contest time-out risk.",
+     "people_say": "Hacker News users found it far better than expected at small Python and maths but not comparable to Qwen3 Coder for real code; one saw nonsense on explanation tasks. An HF tester spent over 45K tokens on a Div. 3 Codeforces A problem without a conclusion.",
+     "links": {
+      "hf": "https://huggingface.co/WeiboAI/VibeThinker-1.5B",
+      "repo": "https://github.com/WeiboAI/VibeThinker"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45910410",
+      "https://huggingface.co/WeiboAI/VibeThinker-1.5B/discussions/10",
+      "https://huggingface.co/WeiboAI/VibeThinker-1.5B/discussions/7"
+     ]
+    },
+    {
+     "name": "VibeThinker-3B",
+     "org": "Weibo AI",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2026-06",
+     "status": "active",
+     "does": "The 3B follow-up on Qwen2.5-Coder-3B with the same SSP post-training; the card states it has no tool-calling or agent training and recommends it for LeetCode-style problems.",
+     "good_at": "Small contest-problem reasoner with GGUF, LiteRT and quant builds.",
+     "weak_at": "No agentic coding, and benchmark claims are contested.",
+     "people_say": "A Hacker News thread of around 400 points argued over its claims; one commenter noted it has no tool calling and another found a simple drawing task failed.",
+     "links": {
+      "hf": "https://huggingface.co/WeiboAI/VibeThinker-3B",
+      "paper": "https://arxiv.org/abs/2606.16140"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48639240"
+     ]
+    },
+    {
+     "name": "OpenCodeReasoning-Nemotron (7B and 14B)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "7B / 14B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "Distillation-only (SFT) reasoning coders on Qwen2.5 trained on a large open set of contest solutions; included as the non-RL contrast to the models above.",
+     "good_at": "Clean Apache-2.0 contest-code reasoners with open data.",
+     "weak_at": "Not RL-trained; Python and C++ contest style only.",
+     "people_say": "No practitioner threads found.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/OpenCodeReasoning-Nemotron-14B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CodeRL (CodeT5 770M)",
+     "org": "Salesforce Research",
+     "kind": "neural-model",
+     "params": "770M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2022-06",
+     "status": "superseded",
+     "does": "The original deep-RL-for-code work: pretrained CodeT5 models improved with unit-test feedback and a critic, with a generate-repair-sample loop at inference.",
+     "good_at": "Historical reference point for RL on code with test rewards.",
+     "weak_at": "Far below current reasoners.",
+     "people_say": "Repo still has a long issue list; viewed as a research artefact.",
+     "links": {
+      "repo": "https://github.com/salesforce/CodeRL"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AlphaCodium flow",
+     "org": "Qodo (CodiumAI)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2024-01",
+     "status": "stale",
+     "does": "A multi-step flow for contest code: restate the problem, generate tests, iterate on solutions against them. Built and reported with hosted models, so using it locally needs you to supply your own.",
+     "good_at": "Showing that test-driven iteration helps any model.",
+     "weak_at": "Not updated since 2024, with a hosted-model setup.",
+     "people_say": "Mostly cited as a paper rather than discussed.",
+     "links": {
+      "repo": "https://github.com/Codium-ai/AlphaCodium",
+      "paper": "https://arxiv.org/abs/2401.08500"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Open-R1 and rllm training libraries",
+     "org": "Hugging Face / Agentica",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "The training code that produced OlympicCoder and DeepCoder (Open-R1 and rllm), including evaluation and RL scripts.",
+     "good_at": "Reproducing or adapting the recipes for your own coding RL.",
+     "weak_at": "Needs multi-GPU hardware for real training.",
+     "people_say": "Open-R1 is among the most-starred reproduction projects; no deep community review read.",
+     "links": {
+      "repo": "https://github.com/huggingface/open-r1"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/agentica-org, huggingface.co/open-r1, huggingface.co/nvidia",
+    "github.com/huggingface/open-r1 and github.com/agentica-project/rllm",
+    "WeiboAI (VibeThinker), Kwai-Klear, XiaomiMiMo, ByteDance-Seed",
+    "r/LocalLLaMA for sampling and quant reports",
+    "livecodebench.github.io (evaluation harness)"
+   ],
+   "gap": "No small RL-trained model that also handles tool use or agentic editing; most training data is Python or C++ contest style; the thinking length makes them slow on consumer GPUs."
+  },
+  {
+   "name": "Model editing and steering (control vectors, abliteration toolchains, weight edits)",
+   "does": "Methods that change a model's behaviour or stored facts without ordinary training, by adding vectors to activations, projecting a direction out of the weights, or directly editing weights.",
+   "uses": [
+    "Remove refusals (abliteration) or shift tone with a control vector at inference time",
+    "Correct a stored fact with ROME, MEMIT or AlphaEdit",
+    "Apply a writing-style control vector in llama.cpp",
+    "Probe and steer a small model with sparse-autoencoder features"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Abliteration went from a 2024 blog post and a TransformerLens notebook to a crowded toolchain: Heretic became the dominant tool (about 45k GitHub stars, thousands of derived models on Hugging Face) before its author archived it on 28 November 2026 with a farewell note; the community says it will continue in Discord and Matrix. Alternatives include llm-abliteration, abliterix, Apostate, ErisForge and publishers such as huihui-ai. Control vectors are older and quieter: llama.cpp can apply and generate them, repeng and jukofyork's tools exist, but the author of the biggest control-vector set says few new models suit them. Classic fact-editing (ROME, MEMIT, AlphaEdit via EasyEdit) works mostly on older models and reproductions are shaky. Most tools only suit models you can load in 16 GB with 4-bit loading, and the abliteration entries below are widely used to strip safeguards, which the tools' own READMEs flag.",
+   "entries": [
+    {
+     "name": "Heretic",
+     "org": "p-e-w (community, archived)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2025-09",
+     "status": "stale",
+     "does": "A training-free tool that edits a model to remove refusals by default, or with config files reduce slop, humour, sycophancy or verbosity; supports 4-bit loading via bitsandbytes and many dense, MoE and hybrid models. The repo was archived on 2026-11-28 with a farewell notice; a heretic-org on Hugging Face and forks exist.",
+     "good_at": "Zero-to-edited-model in one command on a gaming PC; widest model coverage and the most-used abliteration tool.",
+     "weak_at": "The original repo no longer takes changes; later forks and the community's own governance are still forming.",
+     "people_say": "An independent comparison on Qwen2.5-7B by a third party concluded Heretic was the most effective and least damaging of three abliteration tools.",
+     "links": {
+      "repo": "https://github.com/p-e-w/heretic",
+      "home": "https://heretic-project.org"
+     },
+     "community_links": [
+      "https://github.com/p-e-w/heretic/issues/601",
+      "https://huggingface.co/DreamFast/Qwen-2.5-7b-abliterlitics"
+     ]
+    },
+    {
+     "name": "Abliteration (refusal-direction ablation) method and mlabonne guide",
+     "org": "community (mlabonne, FailSpy and others)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "n/a (method; guide is a blog post)",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Find the single direction in the residual stream that mediates refusal by contrasting harmful and harmless prompts, then project it out of the weights. The Hugging Face blog by mlabonne is the standard walkthrough.",
+     "good_at": "A cheap weight-level edit with no training and no inference cost.",
+     "weak_at": "The guide itself warns it degraded benchmark quality, which a follow-up DPO pass only partly recovered.",
+     "people_say": "A Hacker News thread of about 586 points debated ethics more than technique; the main practical caveat is from the author's own text.",
+     "links": {
+      "home": "https://huggingface.co/blog/mlabonne/abliteration",
+      "paper": "https://www.alignmentforum.org/posts/jGuXSZgv6qfdhMCuJ/refusal-in-llms-is-mediated-by-a-single-direction"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40665721"
+     ]
+    },
+    {
+     "name": "FailSpy abliterator",
+     "org": "FailSpy",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "A Python library built on TransformerLens that ablates features such as refusal in supported models.",
+     "good_at": "Reference implementation others forked.",
+     "weak_at": "Last pushed June 2024; tied to TransformerLens-supported architectures.",
+     "people_say": "An open GitHub thread titled Towards Generalization collects links to the precursor papers and shows the community still discussing method choices there.",
+     "links": {
+      "repo": "https://github.com/FailSpy/abliterator"
+     },
+     "community_links": [
+      "https://github.com/FailSpy/abliterator/issues/10"
+     ]
+    },
+    {
+     "name": "remove-refusals-with-transformers",
+     "org": "Sumandora",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "A compact refusal-removal implementation in pure Hugging Face Transformers, no TransformerLens.",
+     "good_at": "A short readable codebase many other tools borrowed from.",
+     "weak_at": "Single-purpose and minimal.",
+     "people_say": "Cited in a control-vector discussion as the source of a PCA-based abliteration script.",
+     "links": {
+      "repo": "https://github.com/Sumandora/remove-refusals-with-transformers"
+     },
+     "community_links": [
+      "https://huggingface.co/jukofyork/creative-writing-control-vectors-v3.0/discussions/16"
+     ]
+    },
+    {
+     "name": "llm-abliteration (norm-preserving)",
+     "org": "jim-plus (grimjim)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "A Transformers-based abliteration tool with batch inference and support for dense and some MoE models, loading one shard on CPU and ablating one layer at a time on the GPU, 4-bit supported; tested on Llama-3.2, Qwen2.5-Coder, Ministral-8B, Mistral-7B, Gemma-3-27B and Mistral-Nemo.",
+     "good_at": "Low-VRAM abliteration of larger models.",
+     "weak_at": "README warns refusal is diffuse so removal is not guaranteed.",
+     "people_say": "Commenters describe it as a way to remove or weaken the refusal direction of a model on an ordinary desktop, and one suggests it can be baked into weights or applied at run time. A contributor added MPS support and says it was tested on a Mac Studio with gemma-3-12b. Another added cleanup so VRAM is released between measurement runs.",
+     "links": {
+      "repo": "https://github.com/jim-plus/llm-abliteration"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44909705",
+      "https://github.com/jim-plus/llm-abliteration/pull/7",
+      "https://github.com/jim-plus/llm-abliteration/pull/10"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "abliterix",
+     "org": "wuwangzhang1216",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Uses Optuna search to pick abliteration parameters that trade off refusals against drift from the original model; ships 150+ configs for dense, MoE, SSM and vision-language models, with direct steering, LoRA and MoE-expert options and its own benchmark.",
+     "good_at": "Automatic tuning across many architectures.",
+     "weak_at": "Very new; the README states its own claims.",
+     "people_say": "One commenter reports that heretic and abliterix models they tried were worse than the originals, getting stuck in loops and falling apart in longer contexts of 8k tokens or more, even though short tests looked fine. A pull request fixes baseline restore idempotency, resource leaks and eval metrics.",
+     "links": {
+      "repo": "https://github.com/wuwangzhang1216/abliterix"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48535988",
+      "https://github.com/wuwangzhang1216/abliterix/pull/107"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Apostate",
+     "org": "heterodoxin",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-05",
+     "status": "active",
+     "does": "A fast abliteration tool described as original work, tested mostly on Qwen2.5-7B.",
+     "good_at": "Quick runs with low drift on the tested model.",
+     "weak_at": "Narrow testing.",
+     "people_say": "A third-party comparison says all three tools tested worked, that Heretic did best, and that Apostate and the huihui models found almost unrelated refusal directions yet landed similarly.",
+     "links": {
+      "repo": "https://github.com/heterodoxin/apostate"
+     },
+     "community_links": [
+      "https://huggingface.co/DreamFast/Qwen-2.5-7b-abliterlitics"
+     ]
+    },
+    {
+     "name": "ErisForge",
+     "org": "Tsadoq",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "not stated",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "A small Python library for abliterating LLMs in a few lines.",
+     "good_at": "Simplicity.",
+     "weak_at": "No licence stated; limited updates.",
+     "people_say": "The Show HN thread turned into a debate about censored DeepSeek behaviour in distilled versions rather than the tool itself.",
+     "links": {
+      "repo": "https://github.com/Tsadoq/ErisForge"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42842123"
+     ]
+    },
+    {
+     "name": "huihui-ai abliterated model releases",
+     "org": "huihui-ai (community)",
+     "kind": "neural-model",
+     "params": "varies (4B to 35B)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "follows each base model",
+     "released": "2025-02",
+     "status": "active",
+     "does": "A prolific Hugging Face publisher of already-abliterated checkpoints and GGUFs for many popular base models, so you can skip running the tool.",
+     "good_at": "Convenience: ready-to-run uncensored versions of new releases within days.",
+     "weak_at": "Quality varies per model and each carries the base licence and safety concerns.",
+     "people_say": "The control-vector author asked about huihui-ai in a thread and replied that abliteration helps little with some recent models.",
+     "links": {
+      "hf": "https://huggingface.co/huihui-ai"
+     },
+     "community_links": [
+      "https://huggingface.co/jukofyork/creative-writing-control-vectors-v3.0/discussions/16"
+     ]
+    },
+    {
+     "name": "AbliteratedOutTheBox (llama.cpp fork)",
+     "org": "heterodoxin",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A llama.cpp fork whose llama-abliterate tool reduces refusals and disclaimers by editing activations at inference time, with weights untouched; needs no training or calibration corpus.",
+     "good_at": "No new weights file and works on GGUF.",
+     "weak_at": "Only for architectures exposing the shared control-vector hook.",
+     "people_say": "A GitHub issue reports that a rank-1 activation edit on a Gemma 4 26B-A4B QAT model on an M1 Pro Mac worked for the gate but produced evasive non-compliance instead of clean answers, so the approach did not carry over cleanly to MoE models.",
+     "links": {
+      "repo": "https://github.com/heterodoxin/AbliteratedOutTheBox"
+     },
+     "community_links": [
+      "https://github.com/heterodoxin/AbliteratedOutTheBox/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "phantom-kv",
+     "org": "lordx64",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Loads a small KV-cache graft that changes refusal behaviour without editing weights or using projection; the graft can be hot-swapped or unloaded to restore the original model.",
+     "good_at": "Fully reversible, megabytes not gigabytes.",
+     "weak_at": "Experimental.",
+     "people_say": "No outside discussion read.",
+     "links": {
+      "repo": "https://github.com/lordx64/phantom-kv"
+     },
+     "community_links": []
+    },
+    {
+     "name": "llama.cpp control vectors (cvector-generator and --control-vector)",
+     "org": "llama.cpp community (vgel and contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "llama.cpp can generate a control vector from paired prompts with PCA or mean and apply it with a scale and layer range at run time.",
+     "good_at": "Runs on CPU and any GGUF; no Python stack.",
+     "weak_at": "Per-model vectors only; the docs say it works better on layers above 10.",
+     "people_say": "In an HF thread the exllama users note the control-vector support needed forked tabbyAPI and exui builds and does not work with tensor parallel.",
+     "links": {
+      "repo": "https://github.com/ggml-org/llama.cpp"
+     },
+     "community_links": [
+      "https://huggingface.co/jukofyork/creative-writing-control-vectors-v3.0/discussions/13"
+     ]
+    },
+    {
+     "name": "creative-writing-control-vectors (jukofyork)",
+     "org": "jukofyork (community)",
+     "kind": "neural-model",
+     "params": "vector files for 7B-123B models",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "maintained",
+     "does": "Ready-made llama.cpp control vectors for writing style (less flowery, more dialogue, more storytelling), with matching de-bias vectors that must be applied alongside.",
+     "good_at": "Style tweaks for creative writing without any fine-tuning; combinable.",
+     "weak_at": "Per-model files; the author says few new models suit this because releases are huge MoE or synthetic-data small models.",
+     "people_say": "Tester feedback in HF threads says the de-bias vectors alone are subtle and the dialogue vector is the most obvious; the author explained why new vectors have slowed.",
+     "links": {
+      "hf": "https://huggingface.co/jukofyork/creative-writing-control-vectors-v3.0",
+      "repo": "https://github.com/jukofyork/control-vectors"
+     },
+     "community_links": [
+      "https://huggingface.co/jukofyork/creative-writing-control-vectors-v3.0/discussions/1",
+      "https://huggingface.co/jukofyork/creative-writing-control-vectors-v3.0/discussions/16"
+     ]
+    },
+    {
+     "name": "repeng",
+     "org": "vgel",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-01",
+     "status": "maintained",
+     "does": "A Python library to train a RepE control vector in under a minute from contrastive prompts and attach it to a Hugging Face model.",
+     "good_at": "Fast experiments; export to GGUF for llama.cpp.",
+     "weak_at": "MPS back-end failures and Qwen3 incompatibilities reported.",
+     "people_say": "Hacker News commenters saw control vectors as a way to avoid keeping several fine-tuned copies; others replied LoRA adapters already solve that cheaply. GitHub issues report that training does not work on Apple MPS.",
+     "links": {
+      "repo": "https://github.com/vgel/repeng",
+      "home": "https://vgel.me/posts/representation-engineering/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39414532",
+      "https://github.com/vgel/repeng/issues/35"
+     ]
+    },
+    {
+     "name": "Representation Engineering (RepE) and CAA",
+     "org": "Center for AI Safety / nrimsky",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-09",
+     "status": "stale",
+     "does": "Research code for reading and steering concepts like honesty with activation vectors (RepE) and Contrastive Activation Addition (CAA) on Llama 2.",
+     "good_at": "The method source for most later steering tools.",
+     "weak_at": "Research code, last updated 2024.",
+     "people_say": "Mostly cited through repeng and the abliteration precursor threads.",
+     "links": {
+      "repo": "https://github.com/andyzoujm/representation-engineering"
+     },
+     "community_links": [
+      "https://github.com/FailSpy/abliterator/issues/10"
+     ]
+    },
+    {
+     "name": "steering-vectors and llm_steer-oobabooga",
+     "org": "David Chanin / Hellisotherpeople",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-01",
+     "status": "stale",
+     "does": "A PyTorch/Hugging Face steering-vector library, and a text-generation-webui extension that adds steering vectors to a local chat UI.",
+     "good_at": "GUI-friendly steering for tinkerers.",
+     "weak_at": "Both were last pushed in 2024 and 2025.",
+     "people_say": "Shared on Hacker News in March 2024; no ongoing community.",
+     "links": {
+      "repo": "https://github.com/steering-vectors/steering-vectors"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39832062"
+     ]
+    },
+    {
+     "name": "EasyEdit (knowledge editing and EasyEdit2 steering)",
+     "org": "Zhejiang University (zjunlp)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-05",
+     "status": "maintained",
+     "does": "A unified framework for editing facts in LLMs (ROME, MEMIT, MEND and others) with benchmarks, plus EasyEdit2 for steering behaviour at inference time.",
+     "good_at": "One API to try many edit methods and evaluate them.",
+     "weak_at": "Reproducing published numbers has proved hard.",
+     "people_say": "A long GitHub thread documents someone failing to reproduce KnowEdit results with ROME and AdaLoRA, citing an unspecified generation config and metric-summary problems.",
+     "links": {
+      "repo": "https://github.com/zjunlp/EasyEdit",
+      "home": "https://zjunlp.github.io/project/KnowEdit"
+     },
+     "community_links": [
+      "https://github.com/zjunlp/EasyEdit/issues/390"
+     ]
+    },
+    {
+     "name": "ROME, MEMIT and AlphaEdit",
+     "org": "Bau Lab / USTC and collaborators",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-02",
+     "status": "stale",
+     "does": "Locate-and-edit fact injection methods: ROME edits one fact in a mid-layer MLP, MEMIT scales to thousands, AlphaEdit constrains edits to a null space to protect old knowledge.",
+     "good_at": "Changing a specific stored fact with no training run.",
+     "weak_at": "Mostly validated on GPT-J, Llama-2 and Llama-3-8B; open issues about GPU memory, missing model support and threshold sensitivity.",
+     "people_say": "AlphaEdit issues cover CUDA out-of-memory and Qwen usage; ROME and MEMIT have unresolved GPT-J and multi-GPU issues.",
+     "links": {
+      "repo": "https://github.com/kmeng01/memit"
+     },
+     "community_links": [
+      "https://github.com/jianghoucheng/AlphaEdit/issues/3"
+     ]
+    },
+    {
+     "name": "pyreft and pyvene",
+     "org": "Stanford NLP",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "Representation fine-tuning (ReFT) trains small interventions on hidden states instead of weights, and pyvene is the general library for intervening on PyTorch models.",
+     "good_at": "Tiny trainable edits with few parameters; documented with a TinyLlama demo.",
+     "weak_at": "Smaller user base than LoRA tooling.",
+     "people_say": "Users report pyreft issues: a reproduction of the GLUE CoLA result fell well short of the paper, bfloat16 failed, saving and reloading a ReftModel raised errors, and a recent update broke loading of trained models. Others hit dependency conflicts and could not reproduce the instruction-training recipe.",
+     "links": {
+      "repo": "https://github.com/stanfordnlp/pyreft"
+     },
+     "community_links": [
+      "https://github.com/stanfordnlp/pyreft/issues/114",
+      "https://github.com/stanfordnlp/pyreft/issues/102",
+      "https://github.com/stanfordnlp/pyreft/issues/51",
+      "https://github.com/stanfordnlp/pyreft/issues/125",
+      "https://github.com/stanfordnlp/pyreft/issues/35",
+      "https://github.com/stanfordnlp/pyreft/issues/50"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TransformerLens and nnsight",
+     "org": "TransformerLens community / NDIF",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2022-08",
+     "status": "active",
+     "does": "General interpretability libraries to cache, read and modify activations of local models; the substrate under most abliteration and steering notebooks.",
+     "good_at": "Direct access to activations for custom edits.",
+     "weak_at": "Supported-architecture lists lag new releases, which is why newer tools use plain Transformers.",
+     "people_say": "A user filed a bug report that Mixtral generated nonsense in TransformerLens. A researcher built HookedSAETransformer for their own work and found it useful enough to open-source. A pull request adds bloom-560m support with ALiBi positional embeddings.",
+     "links": {
+      "repo": "https://github.com/TransformerLensOrg/TransformerLens"
+     },
+     "community_links": [
+      "https://github.com/TransformerLensOrg/TransformerLens/issues/570",
+      "https://github.com/TransformerLensOrg/TransformerLens/pull/536",
+      "https://github.com/TransformerLensOrg/TransformerLens/pull/434"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Gemma Scope 2 and SAELens",
+     "org": "Google DeepMind / SAELens community",
+     "kind": "library",
+     "params": "SAEs for 270M to 27B Gemma 3 models",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-4.0 (SAE weights), MIT (SAELens)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Open sparse autoencoders for the Gemma 3 family and a library to train and use them; features can be read or amplified to steer behaviour of small Gemma models.",
+     "good_at": "Interpretable steering knobs on 270M to 4B models.",
+     "weak_at": "Only Gemma-family models; needs interpretability knowledge.",
+     "people_say": "Contributors are refactoring SAELens so SAE training is decoupled from the LLM activation store and evals, with per-architecture configs and activation caching moved to Hugging Face datasets. A fix saves the estimated norm scaling factor at checkpoint time.",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-scope-2",
+      "repo": "https://github.com/decoderesearch/SAELens"
+     },
+     "community_links": [
+      "https://github.com/decoderesearch/SAELens/pull/496",
+      "https://github.com/decoderesearch/SAELens/pull/468",
+      "https://github.com/decoderesearch/SAELens/pull/321",
+      "https://github.com/decoderesearch/SAELens/pull/395"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Persona Vectors",
+     "org": "Safety Research (Anthropic Fellows)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Code to extract vectors for character traits (such as sycophancy), monitor them during fine-tuning and steer them at inference.",
+     "good_at": "Monitoring behaviour drift before a fine-tune is deployed.",
+     "weak_at": "Research code; tested on open Qwen and Llama models.",
+     "people_say": "Commenters cite Anthropic's persona vectors work as showing that character traits such as an evil trait can be monitored and pushed toward or away from during generation. One argues that context will sway a model's persona to some degree.",
+     "links": {
+      "repo": "https://github.com/safety-research/persona_vectors"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47053908",
+      "https://news.ycombinator.com/item?id=45785580",
+      "https://news.ycombinator.com/item?id=48291685"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "mergekit",
+     "org": "Arcee AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "LGPL-3.0",
+     "released": "2023-08",
+     "status": "maintained",
+     "does": "Combines the weights of several models (linear, SLERP, task-arithmetic and other methods), a different kind of weight edit than abliteration; can run on CPU.",
+     "good_at": "Cheap way to blend skills or undo drift.",
+     "weak_at": "Outcomes depend heavily on the models merged.",
+     "people_say": "A commenter says mergekit merges in a hacky, heuristic way, and another calls a trainable alternative similar to mergekit. A GitHub issue proposes downscaling K and Q matrices for repeated layers in franken-merges.",
+     "links": {
+      "repo": "https://github.com/arcee-ai/mergekit"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39972073",
+      "https://news.ycombinator.com/item?id=39972018",
+      "https://github.com/arcee-ai/mergekit/issues/198"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/p-e-w/heretic and its Discord, Matrix and the heretic-org on Hugging Face",
+    "r/LocalLLaMA for new abliteration and control-vector tools",
+    "github.com/zjunlp/EasyEdit, github.com/vgel/repeng",
+    "huggingface.co/huihui-ai and huggingface.co/DreamFast (comparison write-ups)",
+    "Alignment Forum posts on refusal directions"
+   ],
+   "gap": "No standard, independent way to compare edit quality (published comparisons come from tool authors or a single reviewer), little tooling for models beyond dense decoders on 16 GB, and the maintained successor to Heretic is not settled."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Hardware assertion and verification-code generation (SVA, UVM testbenches)",
+   "family": "Mid-size single-job LLMs",
+   "why": "CodeV-SVA and HeliosLM HDL E4B target assertions and testbenches, a separate job from writing RTL.",
+   "examples": [
+    "CodeV-SVA-8B",
+    "HeliosLM HDL E4B"
+   ]
+  },
+  {
+   "name": "Interpretability toolkits and sparse autoencoders",
+   "family": "Tooling and infrastructure",
+   "why": "TransformerLens, nnsight, SAELens and Gemma Scope underpin steering and editing and are used on their own for probing small models.",
+   "examples": [
+    "TransformerLens",
+    "nnsight",
+    "SAELens",
+    "Gemma Scope 2"
+   ]
+  },
+  {
+   "name": "Formal theorem provers (Lean 4 maths)",
+   "family": "Mid-size single-job LLMs",
+   "why": "DeepSeek-Prover, Goedel-Prover, Kimina-Prover and BFS-Prover are a distinct maths-proof family that only overlaps with program verification.",
+   "examples": [
+    "DeepSeek-Prover-V2-7B",
+    "Goedel-Prover-V2-8B",
+    "Kimina-Prover-Distill-1.7B"
+   ]
+  },
+  {
+   "name": "Model merging",
+   "family": "Tooling and infrastructure",
+   "why": "mergekit and related merge methods are a big weight-editing practice with their own community.",
+   "examples": [
+    "mergekit"
+   ]
+  },
+  {
+   "name": "Uncensored and abliterated model publishers",
+   "family": "Mid-size single-job LLMs",
+   "why": "huihui-ai and the Heretic-derived uploads are a major class of pre-edited checkpoints on Hugging Face.",
+   "examples": [
+    "huihui-ai",
+    "heretic-org"
+   ]
+  }
+ ]
+}

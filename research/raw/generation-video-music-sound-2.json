@@ -1,0 +1,3593 @@
+{
+ "chunk": "generation-video-music-sound-2",
+ "family": "Generation: video, music & sound",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Text and image to video generation",
+   "does": "Generates short video clips from a text prompt or a still image.",
+   "uses": [
+    "short clips and b-roll",
+    "animating illustrations",
+    "storyboards",
+    "LoRA-styled animation"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Open video models now run on consumer cards: Wan 2.1 1.3B and Wan 2.2 TI2V-5B are the practical 8 GB choices, LTX-Video is the fast option, and the 13B-19B models (Wan 2.2 A14B, LTX-2) only fit 16 GB through GGUF or fp8 quantization and offload. Guides stress system RAM (24-32 GB) as much as VRAM when offloading. Older models like CogVideoX, Mochi and Pyramid Flow are mostly superseded. Clips remain a few seconds long at modest resolution. Second pass: added from Hub model cards and vendor-neutral guides; community-thread reading was limited because search quota ran out.",
+   "entries": [
+    {
+     "name": "Wan 2.1 T2V-1.3B",
+     "org": "Wan-AI (Alibaba)",
+     "kind": "neural-model",
+     "params": "1.4B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "The small Wan 2.1 text-to-video model; makes short 480p clips and is the usual starting point for 8 GB GPUs.",
+     "good_at": "Low VRAM, short 480p clips, large LoRA and ComfyUI ecosystem.",
+     "weak_at": "Low resolution, limited motion and prompt detail versus the 14B sibling.",
+     "people_say": "One guide says the checkpoint needs about 8 GB VRAM with no tricks and takes several minutes per 5-second 480p clip on an RTX 4060 8GB.",
+     "links": {
+      "hf": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B"
+     },
+     "community_links": [
+      "https://dev.to/jovan_chan_9500711396d4e6/wan-21-22-and-27-for-local-ai-video-generation-which-gpu-can-actually-run-it-2026-guide-12ka"
+     ]
+    },
+    {
+     "name": "Wan 2.2 TI2V-5B",
+     "org": "Wan-AI (Alibaba)",
+     "kind": "neural-model",
+     "params": "5B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "A 5B text-and-image-to-video model in one checkpoint; a compact high-compression VAE makes 720p clips feasible on consumer cards.",
+     "good_at": "One model for text and image prompts, runs on 8 GB with offloading, permissive licence.",
+     "weak_at": "Needs 24-32 GB of system RAM when offloading; slow on small cards.",
+     "people_say": "A June 2026 guide recommends it as the pick for low-end hardware once ComfyUI offloading is on, with at least 24 GB system RAM.",
+     "links": {
+      "hf": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+      "paper": "https://arxiv.org/abs/2503.20314"
+     },
+     "community_links": [
+      "https://dev.to/jovan_chan_9500711396d4e6/wan-21-22-and-27-for-local-ai-video-generation-which-gpu-can-actually-run-it-2026-guide-12ka",
+      "https://localaimaster.com/blog/local-text-to-video-low-vram"
+     ]
+    },
+    {
+     "name": "Wan 2.2 T2V-A14B / I2V-A14B (quantized GGUF or fp8)",
+     "org": "Wan-AI (Alibaba)",
+     "kind": "neural-model",
+     "params": "14B (mixture of two experts)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "The larger Wan 2.2 mixture-of-experts video model; only fits 16 GB or less with community GGUF or fp8 quantization and heavy offloading.",
+     "good_at": "Best motion and detail of the Wan open line when it does fit.",
+     "weak_at": "Borderline on 16 GB, slow, needs lots of system RAM.",
+     "people_say": "Guides say the 14B class needs far more memory than the 5B and is the quality tier for 16-24 GB cards.",
+     "links": {
+      "hf": "https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B"
+     },
+     "community_links": [
+      "https://dev.to/jovan_chan_9500711396d4e6/wan-21-22-and-27-for-local-ai-video-generation-which-gpu-can-actually-run-it-2026-guide-12ka",
+      "https://insiderllm.com/guides/local-ai-video-generation/"
+     ]
+    },
+    {
+     "name": "CogVideoX-2B",
+     "org": "Zhipu AI / THUDM (now zai-org)",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "stale",
+     "does": "Early open text-to-video diffusion transformer producing short low-fps clips.",
+     "good_at": "Small, diffusers-native, easy to fine-tune.",
+     "weak_at": "Older and lower quality than Wan and LTX; superseded.",
+     "people_say": "A guide lists the 2B as running in about 12 GB with headroom, so it does not reach 8 GB cards.",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/CogVideoX-2b",
+      "paper": "https://arxiv.org/abs/2408.06072"
+     },
+     "community_links": [
+      "https://localaimaster.com/blog/local-text-to-video-low-vram"
+     ]
+    },
+    {
+     "name": "CogVideoX-5B (and I2V)",
+     "org": "Zhipu AI / THUDM (now zai-org)",
+     "kind": "neural-model",
+     "params": "5.6B",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CogVideoX licence (HF tag 'other'; read the model licence for commercial use)",
+     "released": "2024-08",
+     "status": "superseded",
+     "does": "Bigger CogVideoX with better quality; runs on 16 GB with offload and 8-bit tricks.",
+     "good_at": "Fine-tuning ecosystem, image-to-video variant.",
+     "weak_at": "Superseded by Wan 2.x; licence is not plain Apache.",
+     "people_say": "Mostly mentioned in guides as the older option next to Wan.",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/CogVideoX-5b"
+     },
+     "community_links": [
+      "https://insiderllm.com/guides/local-ai-video-generation/"
+     ]
+    },
+    {
+     "name": "LTX-Video (2B original line)",
+     "org": "Lightricks",
+     "kind": "neural-model",
+     "params": "1.9B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "LTX Video community licence (HF tag 'other')",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "Real-time-class latent video diffusion; makes short clips quickly on small GPUs, with image-to-video and keyframe conditioning.",
+     "good_at": "Speed, low VRAM, runs in ComfyUI and diffusers.",
+     "weak_at": "Quality and prompt adherence below Wan; licence is not OSI open.",
+     "people_say": "Guides say LTX Video runs on 8 GB-plus cards and is the fast option.",
+     "links": {
+      "hf": "https://huggingface.co/Lightricks/LTX-Video"
+     },
+     "community_links": [
+      "https://dev.to/jovan_chan_9500711396d4e6/wan-21-22-and-27-for-local-ai-video-generation-which-gpu-can-actually-run-it-2026-guide-12ka",
+      "https://insiderllm.com/guides/local-ai-video-generation/"
+     ]
+    },
+    {
+     "name": "LTX-Video 0.9.8 13B distilled",
+     "org": "Lightricks",
+     "kind": "neural-model",
+     "params": "13B",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "LTX Video community licence (HF tag 'other')",
+     "released": "2025-07",
+     "status": "superseded",
+     "does": "A 13B distilled LTX model that makes video in a few steps; quantized builds target 16 GB cards.",
+     "good_at": "Few-step generation, good quality for the speed.",
+     "weak_at": "Borderline on 16 GB without fp8; superseded by LTX-2.",
+     "people_say": "Little first-hand discussion read; quantized community builds are the way it is run on consumer cards.",
+     "links": {
+      "hf": "https://huggingface.co/Lightricks/LTX-Video-0.9.8-13B-distilled"
+     },
+     "community_links": [
+      "https://insiderllm.com/guides/local-ai-video-generation/"
+     ]
+    },
+    {
+     "name": "LTX-2 (19B audio-video, GGUF/fp8 builds)",
+     "org": "Lightricks",
+     "kind": "neural-model",
+     "params": "19B",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "LTX community licence (HF tag 'other')",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A joint text/image-to-video-and-audio model that generates synchronized sound with the picture; only fits 16 GB via aggressive quantization and offload.",
+     "good_at": "Native audio plus video from one prompt, camera-control LoRAs.",
+     "weak_at": "Heavy for 16 GB; a guide calls the 22B LTX-2.3 point release unlikely to fit 8 GB.",
+     "people_say": "Guides treat LTX-2.x as the current leading open local video family, but one notes its size makes 8 GB unrealistic.",
+     "links": {
+      "hf": "https://huggingface.co/Lightricks/LTX-2",
+      "paper": "https://arxiv.org/abs/2601.03233"
+     },
+     "community_links": [
+      "https://dev.to/jovan_chan_9500711396d4e6/wan-21-22-and-27-for-local-ai-video-generation-which-gpu-can-actually-run-it-2026-guide-12ka",
+      "https://insiderllm.com/guides/local-ai-video-generation/"
+     ]
+    },
+    {
+     "name": "Mochi 1 (preview)",
+     "org": "Genmo",
+     "kind": "neural-model",
+     "params": "10B",
+     "footprint_gb": 16,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "A 10B text-to-video diffusion model with fluid motion; community fp8 and GGUF builds squeeze it near 16 GB.",
+     "good_at": "Natural motion, permissive licence.",
+     "weak_at": "Large, 480p, slow, overtaken by Wan and LTX.",
+     "people_say": "Mentioned as a historical option; runs on 16 GB only with quantization.",
+     "links": {
+      "hf": "https://huggingface.co/genmo/mochi-1-preview"
+     },
+     "community_links": [
+      "https://insiderllm.com/guides/local-ai-video-generation/"
+     ]
+    },
+    {
+     "name": "Pyramid Flow (miniflux)",
+     "org": "Rain1011 / PKU and Kuaishou researchers",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "Autoregressive pyramidal flow-matching video model that generates up to about 10 seconds with image-to-video.",
+     "good_at": "Efficient training and long clips for its size.",
+     "weak_at": "Older, lower fidelity than Wan.",
+     "people_say": "Little current discussion read.",
+     "links": {
+      "hf": "https://huggingface.co/rain1011/pyramid-flow-miniflux",
+      "paper": "https://arxiv.org/abs/2410.05954"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Stable Video Diffusion (img2vid-xt)",
+     "org": "Stability AI",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Stability AI licence (HF tag 'other'; originally non-commercial, check current terms)",
+     "released": "2023-11",
+     "status": "superseded",
+     "does": "Image-to-video model that animates a still into a 25-frame clip; no text prompt.",
+     "good_at": "Image animation on 8 GB cards, huge adapter ecosystem (keyframe interpolation, depth, motion).",
+     "weak_at": "Short clips, no text control, superseded.",
+     "people_say": "Still the most downloaded video repo on the Hub, mostly as a base for derived research projects.",
+     "links": {
+      "hf": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AnimateDiff (motion adapter v1.5.3)",
+     "org": "Guoyww / CUHK and Shanghai AI Lab",
+     "kind": "neural-model",
+     "params": "0.4B adapter",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "No licence tag on the HF repo (repo licence is Apache-2.0 per project page; verify)",
+     "released": "2023-07",
+     "status": "maintained",
+     "does": "A plug-in motion module that turns any Stable Diffusion 1.5 image model into a short video generator.",
+     "good_at": "Runs on 6-8 GB cards, works with thousands of SD1.5 checkpoints and LoRAs.",
+     "weak_at": "Short loops, flicker, SD1.5 resolution.",
+     "people_say": "Commenters treat AnimateDiff as an early, accessible step in open text-to-video: something you plug together in ComfyUI or diffusers with SD, and the ecosystem is expected to adapt it to newer image models like Flux. One hobbyist director called it a cool start but still too time-consuming to use at home, and others note newer local models like Hunyuan and Wan 2.2 have since made it feel dated. The AnimateDiff-Lightning variant is mentioned as heavily downloaded on HuggingFace.",
+     "links": {
+      "hf": "https://huggingface.co/guoyww/animatediff-motion-adapter-v1-5-3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39828994",
+      "https://news.ycombinator.com/item?id=41256850",
+      "https://news.ycombinator.com/item?id=40696354",
+      "https://news.ycombinator.com/item?id=45433152",
+      "https://news.ycombinator.com/item?id=42368898"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "huggingface.co/Wan-AI",
+    "huggingface.co/Lightricks",
+    "r/StableDiffusion",
+    "ComfyUI",
+    "Kijai ComfyUI wrappers"
+   ],
+   "gap": "Long, coherent clips and fine audio sync under 8 GB; few open models below 2B."
+  },
+  {
+   "name": "Song generation (with vocals)",
+   "does": "Turns lyrics plus a style description into a complete song with sung vocals and accompaniment, sometimes steered by a melody or score.",
+   "uses": [
+    "Demo songs and jingles",
+    "Personal or gift songs",
+    "Game and video soundtracks with vocals",
+    "Covers and remixes of a reference track",
+    "Idea sketching before a human recording"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Open song generators went from research toys to usable tools in about a year. ACE-Step 1.5 (MIT, runs in under 4 GB) is the default local choice, YuE2-3B and MiniMax-Music3 are the heavier quality-first options, and HeartMuLa is the permissively licensed 3B alternative. Most of the real runtime work now happens in C++/GGUF ports (acestep.cpp, audio.cpp) and ComfyUI nodes that make 8 to 16 GB cards viable. The recurring complaints are dropped or skipped lyric lines, vocals that still sound obviously synthetic, narrow genre range, and licence confusion: YuE2, MuLaCover, JAM and OpenBeats are non-commercial, MiniMax uses its own licence, and some MIT weights repos ship no licence file. Nobody has settled how to edit a finished song; ACE-Step cover/repaint and YuE2's editable score are the two serious attempts.",
+   "entries": [
+    {
+     "name": "ACE-Step 1.5 (Turbo / SFT / Base + 5Hz LM)",
+     "org": "ACE-Step team (ACE Studio)",
+     "kind": "neural-model",
+     "params": "2B DiT + 0.6B/1.7B/4B planner LM",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (HF tag and GitHub; the weights repo has no LICENSE file, which users have asked the authors to add)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Hybrid model: a Qwen3-based language model plans the song (caption, lyrics, structure) and a diffusion transformer renders 48 kHz stereo. Also does cover, repaint and vocal-to-accompaniment, in 50+ languages, with LoRA training from a few songs.",
+     "good_at": "Speed and small memory (card claims under 4 GB VRAM and a full song in seconds on a consumer GPU); LoRA personalisation; editing tasks; the widest tooling (ComfyUI, GGUF, MLX, desktop apps).",
+     "weak_at": "Skips or slurs lyric lines and syllables, especially on long or syllable-heavy lyrics; the 4B planner in Simple mode can ignore the requested style; 'Enhance caption' is called unhelpful; first-named instrument tends to take over the lead.",
+     "people_say": "Users report dropped words and sections (the maintainers advise the Turbo/SFT model, an LM planner and tighter prompting) and one user found the musicality well below commercial tools. Others run it happily on 8 GB cards via the C++ port.",
+     "links": {
+      "hf": "https://huggingface.co/ACE-Music/Ace-Step1.5",
+      "repo": "https://github.com/ACE-Step/ACE-Step-1.5",
+      "paper": "https://arxiv.org/abs/2602.00744"
+     },
+     "community_links": [
+      "https://github.com/ACE-Music/ACE-Step-1.5/issues/391",
+      "https://github.com/ACE-Music/ACE-Step-1.5/issues/424",
+      "https://huggingface.co/ACE-Music/Ace-Step1.5/discussions/26",
+      "https://huggingface.co/ACE-Music/Ace-Step1.5/discussions/27",
+      "https://news.ycombinator.com/item?id=46948483"
+     ]
+    },
+    {
+     "name": "ACE-Step 1.5 XL (Turbo / SFT / Base)",
+     "org": "ACE-Step team (ACE Studio)",
+     "kind": "neural-model",
+     "params": "4B DiT + same LM options",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (HF tag)",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Larger 4B diffusion backbone for the same ACE-Step 1.5 pipeline, aimed at fuller, cleaner mixes; turbo, sft and base variants.",
+     "good_at": "Higher fidelity than the 2B model; still runs on 8 GB through the C++ port (one field report on an RX 6600).",
+     "weak_at": "Heavier to load alongside the 4B planner; one user asked why SFT plus the 4B LM would not fit together on a 24 GB card.",
+     "people_say": "A Radeon RX 6600 8 GB owner wrote up weeks of use with XL-Turbo through acestep.cpp on Vulkan, including that every melody needs a named lead instrument listed first.",
+     "links": {
+      "hf": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo",
+      "repo": "https://github.com/ACE-Step/ACE-Step-1.5"
+     },
+     "community_links": [
+      "https://huggingface.co/ACE-Music/Ace-Step1.5/discussions/31",
+      "https://github.com/ACE-Music/ACE-Step-1.5/issues/1041"
+     ]
+    },
+    {
+     "name": "acestep.cpp",
+     "org": "ServeurpersoCom (community)",
+     "kind": "library",
+     "params": "n/a (runs ACE-Step 1.5 in GGUF)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Portable C++17/GGML implementation of ACE-Step 1.5 with pre-quantised GGUF files and a built-in web UI server.",
+     "good_at": "No Python stack; CUDA, Metal, Vulkan and CPU; Q8_0 files shrink the planner and DiT; models swap on demand from the web UI.",
+     "weak_at": "The 4B planner has no Q4_K_M build because aggressive quantisation breaks audio-code generation, so the floor is Q5/Q6 for that part.",
+     "people_say": "The 8 GB AMD field report used this port; it is the usual route for people without a big NVIDIA card.",
+     "links": {
+      "hf": "https://huggingface.co/Serveurperso/ACE-Step-1.5-GGUF",
+      "repo": "https://github.com/ServeurpersoCom/acestep.cpp"
+     },
+     "community_links": [
+      "https://huggingface.co/ACE-Music/Ace-Step1.5/discussions/31",
+      "https://news.ycombinator.com/item?id=47446742"
+     ]
+    },
+    {
+     "name": "YuE2-3B",
+     "org": "M-A-P (HKUST, NYU, Stanford, MBZUAI and others)",
+     "kind": "neural-model",
+     "params": "3.6B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Lyrics plus style to full song, with an optional symbolic planning step in ABC notation (melody and chords) that you can edit, then re-render the performance. Also melody-conditioned covers.",
+     "good_at": "Controllability through the editable score; covers in other genres with changed lyrics; strong in several languages (reviewers single out Portuguese, French, Tagalog, Bengali); Q4 GGUF is only about 2.7 GB.",
+     "weak_at": "Vocals are still audibly synthetic to many listeners; quality varies by language (Hindi and Urdu reported weaker); non-commercial licence; the yue2.cpp port clips peaks by default.",
+     "people_say": "Hacker News split between people who value the score-as-controlnet workflow and people who find the output soulless; one user said it finally lets them make proper covers in other genres with changed lyrics. A Hugging Face thread warns yue2.cpp hard-clips the loudest peaks unless you change a default.",
+     "links": {
+      "hf": "https://huggingface.co/m-a-p/YuE2-3B",
+      "repo": "https://github.com/multimodal-art-projection/YuE",
+      "paper": "https://arxiv.org/abs/2609.33757",
+      "home": "https://map-yue2.github.io/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49652028",
+      "https://huggingface.co/m-a-p/YuE2-3B/discussions/34",
+      "https://huggingface.co/m-a-p/YuE2-3B/discussions/36"
+     ]
+    },
+    {
+     "name": "MiniMax-Music3",
+     "org": "MiniMax",
+     "kind": "neural-model",
+     "params": "~8B global LM + 0.6B local LM + flow-matching decoder",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MiniMax licence (not an SPDX licence; reported to require written permission for commercial use above $20M revenue, read the LICENSE file)",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Open-weight song model producing up to five minutes of 32 kHz stereo audio from lyrics with section tags and a structured style caption.",
+     "good_at": "Long coherent songs with verse/chorus structure; the audio.cpp Q4 mix peaks near 9.8 GiB VRAM on an RTX 5090 for a 30 s clip, so it fits 16 GB.",
+     "weak_at": "Large download (about 57 GB of upstream weights); bf16 needs roughly 19 GB; only safetensors are published, no training code; component licences needed a clarification request.",
+     "people_say": "One early HF commenter said quality looks like Suno v3.5, 'pretty good for open source'; another replied Stable Audio 3 beats ACE on harder genres. Others asked for the training code, which is not published.",
+     "links": {
+      "hf": "https://huggingface.co/MiniMaxAI/MiniMax-Music3",
+      "home": "https://minimax-ai.github.io/music3-demo/"
+     },
+     "community_links": [
+      "https://huggingface.co/MiniMaxAI/MiniMax-Music3/discussions/4",
+      "https://huggingface.co/MiniMaxAI/MiniMax-Music3/discussions/26",
+      "https://huggingface.co/MiniMaxAI/MiniMax-Music3/discussions/27"
+     ]
+    },
+    {
+     "name": "HeartMuLa-oss-3B (with HeartCodec)",
+     "org": "MuLa Labs",
+     "kind": "neural-model",
+     "params": "3.9B (plus 1.7B HeartCodec)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Music language model that writes full songs from lyrics and style tags; ships with its own codec and a lyric transcriber, plus an RL-tuned variant.",
+     "good_at": "Permissive licence; lyric intelligibility is the project's focus; a community NF4 build (about 4.9 GB) runs on a 16 GB GPU; GGUF and MLX ports exist.",
+     "weak_at": "Tags are often ignored and many genres collapse to a similar sound; slow on some setups; the first GitHub release was labelled CC-BY-NC, which caused an 'not open source' dispute that predates the Apache relicence.",
+     "people_say": "GitHub users said tags have little influence and funk or trance requests come out generic; one RTX 3090 owner reports roughly real-time generation at about 20 GB VRAM, while an RTX 5080 user saw hours, probably running on CPU.",
+     "links": {
+      "hf": "https://huggingface.co/HeartMuLa/HeartMuLa-oss-3B",
+      "repo": "https://github.com/HeartMuLa/heartlib",
+      "paper": "https://arxiv.org/abs/2601.10547",
+      "home": "https://heartmula.github.io/"
+     },
+     "community_links": [
+      "https://github.com/HeartMuLa/heartlib/issues/9",
+      "https://github.com/HeartMuLa/heartlib/issues/14",
+      "https://github.com/HeartMuLa/heartlib/issues/2",
+      "https://huggingface.co/HeartMuLa/HeartMuLa-oss-3B/discussions/3",
+      "https://huggingface.co/HeartMuLa/HeartMuLa-oss-3B/discussions/6"
+     ]
+    },
+    {
+     "name": "MuLaCover",
+     "org": "MuLa Labs",
+     "kind": "neural-model",
+     "params": "4.4B",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Cover and remix generator: takes reference music plus lyrics and a structured style prompt, or melody/chord MIDI, and renders a new version.",
+     "good_at": "Cover and remix of an existing track; also generates from MIDI.",
+     "weak_at": "Non-commercial; large for its job; little independent testing yet.",
+     "people_say": "Not much discussion found yet (about 900 downloads); audio.cpp lists a GGUF 16-bit/Q8 port.",
+     "links": {
+      "hf": "https://huggingface.co/HeartMuLa/MuLaCover",
+      "repo": "https://github.com/HeartMuLa/MuLaCover"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SongGeneration v2 (LeVo, medium / large)",
+     "org": "Tencent AI Lab",
+     "kind": "neural-model",
+     "params": "about 5B (large)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Not stated on the community mirrors (HF shows 'unknown'); check the official Tencent repo before use",
+     "released": "2026-02",
+     "status": "maintained",
+     "does": "Language-model-plus-diffusion song generator with separate vocal and accompaniment tracks, released in base, large and v2 medium/large sizes.",
+     "good_at": "Two-track vocals plus backing; Q6/Q8 GGUF and 4/8-bit MLX conversions exist.",
+     "weak_at": "Licence is unclear from the mirrors; the mirror model cards are empty, so setup depends on the official repo; the MLX route still needs the PyTorch decoder.",
+     "people_say": "Little community discussion found; the ports come from individual contributors.",
+     "links": {
+      "hf": "https://huggingface.co/lglg666/SongGeneration-v2-large"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DiffRhythm 2",
+     "org": "ASLP-lab (Northwestern Polytechnical University)",
+     "kind": "neural-model",
+     "params": "1.1B",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "maintained",
+     "does": "Semi-autoregressive block flow-matching song generator with strong lyric alignment and long-form structure.",
+     "good_at": "Permissive licence; efficient full-length songs; ONNX conversion exists.",
+     "weak_at": "Instrumental mode, song extension and Gradio support are still listed as TODO.",
+     "people_say": "Not much hands-on feedback found; the Hacker News thread on v1 was mostly about AI displacing creatives.",
+     "links": {
+      "hf": "https://huggingface.co/ASLP-lab/DiffRhythm2",
+      "paper": "https://arxiv.org/abs/2510.22950"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43255467"
+     ]
+    },
+    {
+     "name": "DiffRhythm (v1 / 1.2)",
+     "org": "ASLP-lab (Northwestern Polytechnical University)",
+     "kind": "neural-model",
+     "params": "about 1B-class (base checkpoint 2.2 GB)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "First open latent-diffusion model to write full-length songs with vocals; v1.2 refreshed the weights in 2025-09.",
+     "good_at": "Very fast full-length generation; permissive licence.",
+     "weak_at": "Superseded in ambition by DiffRhythm 2; no fine control over structure.",
+     "people_say": "Frequently mentioned as the fast Apache option; no fresh community reports found.",
+     "links": {
+      "hf": "https://huggingface.co/ASLP-lab/DiffRhythm-base",
+      "repo": "https://github.com/ASLP-lab/DiffRhythm",
+      "paper": "https://arxiv.org/abs/2503.01183"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43255467"
+     ]
+    },
+    {
+     "name": "SongBloom",
+     "org": "Cypress Yang et al. (community research release)",
+     "kind": "neural-model",
+     "params": "about 2B (150 s checkpoint 7.8 GB fp32)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 on the community mirror; the original may differ",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Interleaved autoregressive sketching and diffusion refinement for coherent full-length songs up to 150 seconds, with a DPO-tuned checkpoint.",
+     "good_at": "Coherent long songs; DPO variant available.",
+     "weak_at": "Model card is mostly empty; the licence differs between mirrors.",
+     "people_say": "Only a small amount of discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/rsxdalv/SongBloom",
+      "paper": "https://arxiv.org/abs/2506.07634"
+     },
+     "community_links": []
+    },
+    {
+     "name": "JAM-0.5",
+     "org": "declare-lab (SUTD)",
+     "kind": "neural-model",
+     "params": "530M",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Non-commercial, academic and entertainment use only (Jamify licence)",
+     "released": "2025-07",
+     "status": "stale",
+     "does": "Tiny rectified-flow song generator with word- and phoneme-level timing control, so you can place each sung word.",
+     "good_at": "Precise vocal timing; small model; 8 GB+ GPU recommended.",
+     "weak_at": "Licence restricts commercial use; older and less capable than the 2026 models.",
+     "people_say": "No community threads found beyond the model page and demo.",
+     "links": {
+      "hf": "https://huggingface.co/declare-lab/JAM-0.5",
+      "paper": "https://arxiv.org/abs/2507.20880",
+      "repo": "https://github.com/declare-lab/jamify"
+     },
+     "community_links": []
+    },
+    {
+     "name": "YuE (v1, 7B)",
+     "org": "M-A-P",
+     "kind": "neural-model",
+     "params": "7B-class stage-1 model plus a smaller stage-2 model",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 per the GitHub repo; v1 code and licence are preserved on the YuE-v1 branch",
+     "released": "2025-03",
+     "status": "superseded",
+     "does": "The original open lyrics-to-song model that started this wave; replaced by YuE2-3B.",
+     "good_at": "Proved open full-song generation was possible; an exllamav2 port gets it down to about 8 GB at 4.25 bits.",
+     "weak_at": "Slow, heavy, and hard to install; repetition-penalty tuning could degrade the audio.",
+     "people_say": "Early issues are mostly 'took half the day to install' and requests for fp8/q4 builds; an exllamav2 fork reports 2x to 10x speedups and an 8 GB floor.",
+     "links": {
+      "repo": "https://github.com/multimodal-art-projection/YuE",
+      "paper": "https://arxiv.org/abs/2503.08638"
+     },
+     "community_links": [
+      "https://github.com/multimodal-art-projection/YuE/issues/44",
+      "https://github.com/multimodal-art-projection/YuE/issues/8"
+     ]
+    },
+    {
+     "name": "ACE-Step v1 (3.5B)",
+     "org": "ACE-Step team (ACE Studio)",
+     "kind": "neural-model",
+     "params": "3.5B",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "superseded",
+     "does": "First ACE-Step release: diffusion transformer with a music autoencoder, text-to-music with lyrics.",
+     "good_at": "Still has Chinese-rap and other community LoRAs.",
+     "weak_at": "Superseded by 1.5, which is faster, smaller and MIT licensed.",
+     "people_say": "756 likes on the repo; most current discussion has moved to 1.5.",
+     "links": {
+      "hf": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "YuE2 community fine-tunes (OpenBeats-1, Ruach Studio merges, genre LoRAs)",
+     "org": "community",
+     "kind": "neural-model",
+     "params": "3.6B (merged LoRAs)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0 (inherited from YuE2)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Fine-tune merges and style LoRAs of YuE2-3B, for example OpenBeats-1 (an acoustic-branch LoRA merge), Ruach Studio's RS-FW and RS-TW merges, and 1980s eurodisco, italo-disco and ska LoRAs.",
+     "good_at": "Cheap way to get a house sound or period genre.",
+     "weak_at": "Inherit the non-commercial licence and have no independent benchmarks; OpenBeats-1 itself says it is unbenchmarked.",
+     "people_say": "The Ruach Studio team posts GGUF merges and blind rings against Suno on the YuE2 repo; treat their quality claims as self-reported.",
+     "links": {
+      "hf": "https://huggingface.co/OpenModel-Labs/OpenBeats-1"
+     },
+     "community_links": [
+      "https://huggingface.co/m-a-p/YuE2-3B/discussions/36"
+     ]
+    },
+    {
+     "name": "Remiqora",
+     "org": "community (inikolax)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Open local music studio for Windows, macOS and Linux that runs YuE2-3B on audio.cpp and ACE-Step 1.5 (swapping them on a single GPU), with Demucs stem split, a multitrack editor, effects rack and LoRA training.",
+     "good_at": "All-in-one front end so you do not touch the command line.",
+     "weak_at": "Young project; footprint depends on which engine is loaded.",
+     "people_say": "One install report says the Windows installer failed because it tried to fetch a Linux flash-attn wheel during the Stable Audio environment setup.",
+     "links": {
+      "repo": "https://github.com/inikolax/remiqora"
+     },
+     "community_links": [
+      "https://github.com/inikolax/remiqora/issues/54"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Ruach Studio",
+     "org": "community (igrbible)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Free local studio built around YuE2-3B, shipping its own fine-tuned YuE2 merges.",
+     "good_at": "Opinionated studio workflow around YuE2.",
+     "weak_at": "AGPL licence on the app, non-commercial licence on the underlying model.",
+     "people_say": "The authors post version updates and listening comparisons on the YuE2 model page; claims are self-reported.",
+     "links": {
+      "repo": "https://github.com/igrbible/Ruach_Studio"
+     },
+     "community_links": [
+      "https://huggingface.co/m-a-p/YuE2-3B/discussions/36"
+     ]
+    }
+   ],
+   "watch": [
+    "huggingface.co/ACE-Music and ACE-Step GitHub releases",
+    "m-a-p (YuE2) and the WildSongBench dataset",
+    "HeartMuLa/heartlib issues",
+    "audio.cpp releases (ports of new song models)",
+    "acestep.cpp and HOT-Step CPP",
+    "Hugging Face text-to-audio sorted by recent",
+    "r/StableDiffusion and r/LocalLLaMA music threads (not reachable by this research run)",
+    "ACE-Step Discord"
+   ],
+   "gap": "No open model yet matches the best closed song tools on vocal realism and genre breadth; none lets you edit a finished song as flexibly as a DAW, and there is no strong open model under 2B parameters that sings well."
+  },
+  {
+   "name": "Instrumental music generation",
+   "does": "Makes music without vocals from a text description, optionally conditioned on chords, melody or a reference clip.",
+   "uses": [
+    "Background music for video, podcasts and games",
+    "Lo-fi and ambient beds",
+    "Idea sketching and stems for producers",
+    "Royalty-free-style loops for small creators"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Stable Audio 3 (May 2026) reset the small-model baseline: a 0.57B small music model that generates minutes of audio in seconds on CPU or a laptop, trained on licensed and Creative Commons data, with inpainting for extension. MusicGen from 2023 is still the most downloaded model but is non-commercial and sounds dated. ACE-Step 1.5 is widely used for instrumentals too, and Magenta RealTime 2 covers the streaming case. People praise Stable Audio 3's speed and licensing hygiene and criticise a 'general MIDI' timbre and limited frequency range. Genre range is the open problem: Stable Audio is described as best for electronica, ACE-Step as defaulting to ambient and pop.",
+   "entries": [
+    {
+     "name": "Stable Audio 3 Small-Music",
+     "org": "Stability AI",
+     "kind": "neural-model",
+     "params": "0.57B (433M DiT + autoencoder)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd",
+      "phone"
+     ],
+     "licence": "Stability AI Community Licence (gated; free below $1M annual revenue, enterprise licence above)",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Latent diffusion model that writes up to about two minutes of stereo instrumental music from text, with variable-length output and inpainting to edit or extend.",
+     "good_at": "Very fast (a 3090 user reports under 2 s for 120 s of audio; a MacBook M4 takes a few seconds); runs on CPU; trained on licensed and Creative Commons data; LoRA docs published.",
+     "weak_at": "Sounds like general-MIDI to some; stronger on electronic styles than others; limited high-frequency range in the online samples; gated download.",
+     "people_say": "Hacker News reaction was 'insanely fast' but 'too much like general MIDI', and several people were glad about the licensed-data approach; one groovebox developer got it running within a day.",
+     "links": {
+      "hf": "https://huggingface.co/stabilityai/stable-audio-3-small-music",
+      "repo": "https://github.com/Stability-AI/stable-audio-3",
+      "paper": "https://arxiv.org/abs/2605.17991",
+      "home": "https://stability.ai/news-updates/meet-stable-audio-3-the-model-family-built-for-artistic-experimentation-with-open-weight-models"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48209105"
+     ]
+    },
+    {
+     "name": "Stable Audio 3 Medium",
+     "org": "Stability AI",
+     "kind": "neural-model",
+     "params": "2.3B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Stability AI Community Licence (gated)",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Larger Stable Audio 3 model with better structure, melody and phrasing, up to about 6 minutes 20 seconds; GGUF and fp16 community builds exist.",
+     "good_at": "Longer tracks and more musical phrasing than Small.",
+     "weak_at": "About 10 GB of fp32 files; heavier than Small; same licence limits.",
+     "people_say": "Same Hacker News thread; ComfyUI and GGUF conversions are the most downloaded community versions.",
+     "links": {
+      "hf": "https://huggingface.co/stabilityai/stable-audio-3-medium",
+      "paper": "https://arxiv.org/abs/2605.17991"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48209105"
+     ]
+    },
+    {
+     "name": "ACE-Step 1.5 (used for instrumentals)",
+     "org": "ACE-Step team (ACE Studio)",
+     "kind": "neural-model",
+     "params": "2B DiT + optional LM",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (HF tag)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "The same ACE-Step 1.5 stack run without lyrics for instrumentals, including loops, covers and repainting.",
+     "good_at": "Fast, tiny memory, large tooling and LoRA ecosystem.",
+     "weak_at": "A field report says every melody needs a named lead instrument listed first; critics say it defaults to ambient and pop on harder genres.",
+     "people_say": "The 8 GB AMD field report did blind tests against Stable Audio 3 and found the lead-instrument rule matters; a Hugging Face commenter said Stable Audio 3 handles dubstep better.",
+     "links": {
+      "hf": "https://huggingface.co/ACE-Music/Ace-Step1.5",
+      "repo": "https://github.com/ACE-Step/ACE-Step-1.5"
+     },
+     "community_links": [
+      "https://huggingface.co/ACE-Music/Ace-Step1.5/discussions/31",
+      "https://huggingface.co/MiniMaxAI/MiniMax-Music3/discussions/4"
+     ]
+    },
+    {
+     "name": "Stable Audio Open 1.0",
+     "org": "Stability AI",
+     "kind": "neural-model",
+     "params": "1.2B",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Stability AI Community Licence (HF tag 'other'; repo is gated, accept terms before download)",
+     "released": "2024-05",
+     "status": "superseded",
+     "does": "First open Stable Audio: text to stereo music and sounds up to about 47 seconds, trained only on Creative Commons audio.",
+     "good_at": "Fine-tunable; good for drums, textures and field recordings; widely used in ComfyUI and stable-audio-tools.",
+     "weak_at": "Weaker at full coherent music than 2026 models; superseded by Stable Audio 3.",
+     "people_say": "At launch Hacker News argued about whether the licence counts as open and about the Creative Commons training data.",
+     "links": {
+      "hf": "https://huggingface.co/stabilityai/stable-audio-open-1.0",
+      "repo": "https://github.com/Stability-AI/stable-audio-tools"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40587685"
+     ]
+    },
+    {
+     "name": "MusicGen (small / medium / large / melody / stereo)",
+     "org": "Meta (AudioCraft)",
+     "kind": "neural-model",
+     "params": "0.3B to 3.3B (small is 0.59B in safetensors)",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "CC-BY-NC-4.0 weights; MIT code (non-commercial for the weights)",
+     "released": "2023-06",
+     "status": "superseded",
+     "does": "Single-stage autoregressive transformer over EnCodec tokens that turns text (and optionally a melody) into 30 s of music.",
+     "good_at": "Easy to run everywhere (including in the browser via Transformers.js); thousands of fine-tunes and a huge tutorial base.",
+     "weak_at": "Dated sound ('played in a cardboard box'), generic beats, 30 s limit, non-commercial weights.",
+     "people_say": "The 2023 launch thread liked the text following but called the output safe and low-fidelity; it remains the most downloaded music model anyway.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/musicgen-small",
+      "repo": "https://github.com/facebookresearch/audiocraft"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=36271926"
+     ]
+    },
+    {
+     "name": "AudioCraft",
+     "org": "Meta",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT code; CC-BY-NC-4.0 for the model weights",
+     "released": "2023",
+     "status": "maintained",
+     "does": "PyTorch library with training and inference code for MusicGen, AudioGen, JASCO, MAGNeT and EnCodec.",
+     "good_at": "Reference code for a whole family of audio generators.",
+     "weak_at": "Python 3.9 / PyTorch 2.1 era; weights are non-commercial.",
+     "people_say": "Referenced by almost every older music-generation tutorial.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/audiocraft"
+     },
+     "community_links": []
+    },
+    {
+     "name": "JASCO (chords, drums, melody conditioned)",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "400M and 1B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2024-12",
+     "status": "stale",
+     "does": "Flow-matching music model that follows chord progressions, a drum track and optionally a melody while following a text prompt.",
+     "good_at": "Control by chords and drums, unusual for open models.",
+     "weak_at": "Non-commercial; low usage; AudioCraft-era tooling.",
+     "people_say": "Almost no downloads and no recent discussion found.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/jasco-chords-drums-melody-400M"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mustango",
+     "org": "declare-lab",
+     "kind": "neural-model",
+     "params": "unknown (about 12 GB of files)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (HF tag)",
+     "released": "2023-11",
+     "status": "stale",
+     "does": "Text-to-music with explicit control over chords, beats, key and tempo.",
+     "good_at": "Music-theory style prompting; permissive tag on the weights.",
+     "weak_at": "Old, heavy for the quality; little updated since 2023.",
+     "people_say": "Modest downloads; most current discussion favours newer models.",
+     "links": {
+      "hf": "https://huggingface.co/declare-lab/mustango"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AudioLDM 2 (music)",
+     "org": "CVSSP, University of Surrey",
+     "kind": "neural-model",
+     "params": "0.35B base; large variants",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2023-08",
+     "status": "superseded",
+     "does": "Latent diffusion with a language-of-audio intermediate, with speech, sound and music checkpoints.",
+     "good_at": "Still in diffusers; handles a range of audio types.",
+     "weak_at": "Short clips, dated quality, share-alike non-commercial licence.",
+     "people_say": "No fresh community reports found.",
+     "links": {
+      "hf": "https://huggingface.co/cvssp/audioldm2-music"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Instrumenta-2",
+     "org": "community (Maxilicious20)",
+     "kind": "neural-model",
+     "params": "0.29B total (126M decoder)",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "MusicGen-architecture model trained from scratch on instrumentals on a single RTX 4060 8 GB; 20 s mono at 32 kHz.",
+     "good_at": "Shows how small a from-scratch instrumental model can be; Apache licence.",
+     "weak_at": "20 s limit; mono; tempo and key prompts only loosely followed.",
+     "people_say": "Brand new (about 30 downloads); no discussion yet.",
+     "links": {
+      "hf": "https://huggingface.co/Maxilicious20/Instrumenta-2"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Magenta RealTime 2 (as an instrumental generator)",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "230M small / 2.4B base",
+     "footprint_gb": 1,
+     "runs_on": [
+      "apple",
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Weights CC-BY-4.0, code Apache-2.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Streaming instrumental generator steered by text style, audio examples or MIDI; see the live music jamming category for detail.",
+     "good_at": "Endless continuous music; small version runs on phones.",
+     "weak_at": "Text names a style rather than a full song description; no vocals.",
+     "people_say": "See the live jamming category.",
+     "links": {
+      "hf": "https://huggingface.co/google/magenta-realtime-2",
+      "repo": "https://github.com/magenta/magenta-realtime"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48407815"
+     ]
+    },
+    {
+     "name": "MusicLDM / MAGNeT / QA-MDT (older research models)",
+     "org": "various academic labs",
+     "kind": "neural-model",
+     "params": "varies",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Mostly CC-BY-NC or CC-BY-NC-SA",
+     "released": "2023 to 2024",
+     "status": "stale",
+     "does": "A cluster of 2023 to 2024 research models: MusicLDM (beat-synchronous mixup), MAGNeT (masked non-autoregressive, 10 to 30 s) and QA-MDT (quality-aware masked diffusion).",
+     "good_at": "Useful as baselines or for studying other architectures.",
+     "weak_at": "None are competitive with 2026 releases; mostly non-commercial.",
+     "people_say": "Low download counts and no recent threads found.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/magnet-small-10secs"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "huggingface.co/stabilityai (Stable Audio 3 variants and LoRAs)",
+    "Stability-AI/stable-audio-tools and stable-audio-3 GitHub",
+    "google/magenta-realtime-2",
+    "ACE-Step releases",
+    "audio.cpp (stable_audio port)",
+    "Hacker News Show HN music threads",
+    "Hugging Face text-to-audio, recent sort"
+   ],
+   "gap": "Genre range and mix quality still trail the closed tools; there are few permissively licensed instrumental models, and nothing reliably follows BPM and key instructions except the loop-focused Foundation-1."
+  },
+  {
+   "name": "Loops and samples",
+   "does": "Generates tempo-synced musical loops and individual one-shot sounds or playable instruments, usually controlled by BPM, bar count, key and instrument tags.",
+   "uses": [
+    "Producers filling a sampler or DAW with fresh material",
+    "Game developers needing looping beds",
+    "Building sample packs",
+    "Text-to-instrument keyboards"
+   ],
+   "maturity": "early",
+   "state_of_play": "This category went from a 2022-2024 niche of fine-tuned Stable Audio Open checkpoints to a real producer workflow in 2026. Foundation-1 (March 2026) is the first widely used model built around structured production tags (instrument, timbre, FX, BPM, bars, key), with variants for one-shots and pitch-consistent keybeds, and DAW plugins and ComfyUI/audio.cpp ports have already appeared. Stable Audio 3's variable-length output and inpainting make short loops cheap, and one community project generated ten thousand drum one-shots and five thousand multi-zone instruments with it as downloadable packs. The weak spots are licence terms (the best models sit under the Stability Community licence), uneven loop quality across genres, and tooling that still needs Python or a rented GPU. Classic signal-processing tools (Rubber Band, librosa) are still what actually fits generated audio to a project tempo and key.",
+   "entries": [
+    {
+     "name": "Foundation-1 (original, 1.2 Samples, 1.2 Keybeds)",
+     "org": "RoyalCities (community, built on Stability's stable-audio-tools)",
+     "kind": "neural-model",
+     "params": "about 1.2B (2.4 GB fp16 checkpoints)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu",
+      "amd"
+     ],
+     "licence": "Stability AI Community Licence plus its base-model terms (HF shows 'other'); read the model LICENSE before commercial use",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Text-conditioned model trained around production vocabulary: instrument, timbre, FX, musical behaviour, pitch, BPM, bars and key. The original makes loops, Samples handles loops and one-shots, and Keybeds generates pitch-consistent notes assembled into a playable sampler instrument.",
+     "good_at": "BPM-, bar- and key-aware loops; individual one-shots; text-to-synth keybeds that keep one timbre across the keyboard; runs through audio.cpp, a ComfyUI path and a DAW plugin.",
+     "weak_at": "Keybed checkpoint trades some general loop quality for cross-pitch consistency; the intended keybed workflow depends on the author's RC Stable Audio Tools; community ComfyUI nodes may not cover the text-to-synth part.",
+     "people_say": "People built a local VST3/AU plugin (about 20 s per generation on an M4 Mac), asked about a Neural Sampler VST and about ComfyUI support, and the author points ComfyUI users to the keybed strategy document and tells them to have an LLM write a node.",
+     "links": {
+      "hf": "https://huggingface.co/RoyalCities/Foundation-1",
+      "home": "https://github.com/0xShug0/audio.cpp/blob/main/docs/models/foundation_1.md"
+     },
+     "community_links": [
+      "https://huggingface.co/RoyalCities/Foundation-1/discussions/14",
+      "https://huggingface.co/RoyalCities/Foundation-1/discussions/16",
+      "https://huggingface.co/RoyalCities/Foundation-1/discussions/15"
+     ]
+    },
+    {
+     "name": "Foundation-1 VST3 / AU plugin",
+     "org": "community (annsts)",
+     "kind": "tool-app",
+     "params": "n/a (wraps Foundation-1)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "GPL (per LICENSE file); the model keeps its own licence",
+     "released": "2026-06",
+     "status": "active",
+     "does": "macOS plugin and standalone that runs a local Python inference server and generates or transforms loops inside a DAW from text prompts with BPM, key and bar conditioning.",
+     "good_at": "Fully offline after first launch; works in Ableton and Logic; transform mode.",
+     "weak_at": "macOS only; about 20 s per generation on an M4.",
+     "people_say": "Posted on the Foundation-1 page for feedback; no independent reviews found.",
+     "links": {
+      "repo": "https://github.com/annsts/foundation-1-vst"
+     },
+     "community_links": [
+      "https://huggingface.co/RoyalCities/Foundation-1/discussions/14"
+     ]
+    },
+    {
+     "name": "sas-sample-generator (Stable Audio 3 one-shot and instrument packs)",
+     "org": "community (shiehn / Signals & Sorcery)",
+     "kind": "tool-app",
+     "params": "n/a (drives Stable Audio 3 Medium)",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Pipeline that batch-generates drum one-shots and pitched multi-zone instruments with Stable Audio 3 on a rented GPU, quality-gates and trims them, and publishes pre-built packs (about 10,000 drum one-shots and 5,000 instruments).",
+     "good_at": "Ready-made sample packs; prompt files for 52 categories; costs a few cents per slice on a rented GPU.",
+     "weak_at": "Large downloads (the instrument pack is about 27 GB); assumes an Apple Silicon control machine and a rented CUDA pod; Stable Audio 3 licence still applies to the output.",
+     "people_say": "The Show HN post (titled with 'a 110 GB download') drew a sound engineer's praise and a question about running generation on Apple Silicon instead of a rented GPU, which the author had not tried.",
+     "links": {
+      "repo": "https://github.com/shiehn/sas-sample-generator"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48345377"
+     ]
+    },
+    {
+     "name": "Stable Audio 3 Small-Music (loop and one-shot use)",
+     "org": "Stability AI",
+     "kind": "neural-model",
+     "params": "0.57B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd",
+      "phone"
+     ],
+     "licence": "Stability AI Community Licence (gated)",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Variable-length generation means a two-second one-shot or an eight-bar loop costs almost nothing; inpainting edits transients or extends a short recording.",
+     "good_at": "Speed, CPU use, licensed training data, editing by inpainting.",
+     "weak_at": "No built-in BPM and key grid like Foundation-1; gated weights.",
+     "people_say": "See the instrumental category; a groovebox developer reports integrating it in a morning.",
+     "links": {
+      "hf": "https://huggingface.co/stabilityai/stable-audio-3-small-music",
+      "paper": "https://arxiv.org/abs/2605.17991"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48209105"
+     ]
+    },
+    {
+     "name": "Stable Audio Open Small",
+     "org": "Stability AI",
+     "kind": "neural-model",
+     "params": "0.5B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "apple",
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Stability AI Community Licence ('other' on HF)",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Compact version of Stable Audio Open built for on-device use, making short stereo clips and one-shots in a few diffusion steps; Arm-optimised TFLite files ship in the repo. The HF repo includes a TFLite build for on-device use and is gated.",
+     "good_at": "Runs on phones: users report an iOS app via Core ML and an Android/OpenCL port; very short generation time.",
+     "weak_at": "Clip length is short; the TFLite GPU delegates did not run all submodels on iOS, so the app needed Core ML for the autoencoder.",
+     "people_say": "Two Hugging Face threads describe real on-device ports (iOS with Core ML, Android with OpenCL on older Adreno phones), and one early thread reports problems running on CPU.",
+     "links": {
+      "hf": "https://huggingface.co/stabilityai/stable-audio-open-small"
+     },
+     "community_links": [
+      "https://huggingface.co/stabilityai/stable-audio-open-small/discussions/5",
+      "https://huggingface.co/stabilityai/stable-audio-open-small/discussions/6"
+     ]
+    },
+    {
+     "name": "RC Infinite Pianos and Vocal Textures (Stable Audio Open fine-tunes)",
+     "org": "RoyalCities (community)",
+     "kind": "neural-model",
+     "params": "1.2B (full) and a smaller variant",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Stability AI Community Licence ('other')",
+     "released": "2024-07",
+     "status": "stale",
+     "does": "Stable Audio Open fine-tunes that make BPM-synced, key-locked piano loops (three piano types, tremolo and reverb in the prompt) and vocal textures, trained on a custom FL Studio dataset.",
+     "good_at": "Precisely controlled piano loops in any key.",
+     "weak_at": "Narrow in scope; superseded in spirit by Foundation-1 from the same author.",
+     "people_say": "47 likes for the piano model; no active threads found.",
+     "links": {
+      "hf": "https://huggingface.co/RoyalCities/RC_Infinite_Pianos"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MusicGen Songstarter v0.2",
+     "org": "nateraw (community)",
+     "kind": "neural-model",
+     "params": "3.3B (fine-tune of musicgen-stereo-melody-large)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2024-04",
+     "status": "stale",
+     "does": "MusicGen melody-large fine-tuned on melody loops from a sample library to give producers song ideas in stereo at 32 kHz.",
+     "good_at": "Loop-like song seeds; melody conditioning.",
+     "weak_at": "Non-commercial; heavy for what it does; superseded by newer models.",
+     "people_say": "171 likes; the author wrote a detailed training post; little recent discussion.",
+     "links": {
+      "hf": "https://huggingface.co/nateraw/musicgen-songstarter-v0.2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Riffusion",
+     "org": "Riffusion",
+     "kind": "neural-model",
+     "params": "about 1B (Stable Diffusion 1.5 based)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "CreativeML OpenRAIL-M",
+     "released": "2022-12",
+     "status": "stale",
+     "does": "Stable Diffusion fine-tuned on spectrogram images, then inverted to audio; produced the first widely seen text-to-loop demos.",
+     "good_at": "Seamless-ish looping and prompt interpolation; historical interest.",
+     "weak_at": "Low audio quality from spectrogram inversion; clearly dated.",
+     "people_say": "649 likes; people cite it as the origin of spectrogram diffusion for music.",
+     "links": {
+      "hf": "https://huggingface.co/riffusion/riffusion-model-v1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "tiny-audio-diffusion (kicks, snares, hi-hats, percussion)",
+     "org": "crlandsc (community)",
+     "kind": "neural-model",
+     "params": "small (checkpoints about 0.5 GB)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Not stated on the model cards",
+     "released": "2023-06",
+     "status": "stale",
+     "does": "Small unconditional diffusion models, one per drum type, that generate one-shot kick, snare, hi-hat and percussion samples.",
+     "good_at": "Tiny, trains on a laptop GPU; one model per instrument.",
+     "weak_at": "Unconditional (no text control); 2023 quality; no licence stated.",
+     "people_say": "Only a few dozen downloads each; mostly a teaching and research reference.",
+     "links": {
+      "hf": "https://huggingface.co/crlandsc/tiny-audio-diffusion-kicks",
+      "repo": "https://github.com/crlandsc/tiny-audio-diffusion"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Rubber Band Library",
+     "org": "Breakfast Quay",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "GPL-2.0 (commercial licence available from the publisher)",
+     "released": "2007",
+     "status": "maintained",
+     "does": "Classical time-stretching and pitch-shifting library used to fit generated loops to a project tempo and key.",
+     "good_at": "Good-quality, real-time, no model needed.",
+     "weak_at": "GPL unless you buy a commercial licence.",
+     "people_say": "Developers mention Rubber Band for real-time clip warping and as one of the time-stretch algorithms used in Reaper. One commenter says the rubberband command-line tool is good enough that they would not notice a gain from higher-sample-rate source material, and a CMake build script was proposed.",
+     "links": {
+      "repo": "https://github.com/breakfastquay/rubberband"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40893889",
+      "https://news.ycombinator.com/item?id=46904051",
+      "https://news.ycombinator.com/item?id=32515519",
+      "https://github.com/breakfastquay/rubberband/pull/18"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "librosa",
+     "org": "librosa development team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "ISC",
+     "released": "2013",
+     "status": "active",
+     "does": "Python library for beat tracking, tempo and chroma/key estimation, onset detection and slicing; the usual front end for checking BPM and key of generated loops.",
+     "good_at": "Standard, well documented, ISC licence.",
+     "weak_at": "Beat and key estimates are heuristic and can be wrong on sparse loops.",
+     "people_say": "Users reach for librosa for pitch detection and feature extraction, and one says its built-in algorithms got them pretty close to what they needed. Another calls it incredible for offline Python audio processing. A pull request added YIN and pYIN pitch tracking to it.",
+     "links": {
+      "repo": "https://github.com/librosa/librosa"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50585511",
+      "https://news.ycombinator.com/item?id=46405427",
+      "https://news.ycombinator.com/item?id=46647227",
+      "https://github.com/librosa/librosa/pull/1063"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "huggingface.co/RoyalCities",
+    "audio.cpp releases (foundation_1, stable_audio)",
+    "Stability-AI/stable-audio-tools issues",
+    "r/WeAreTheMusicMakers and r/edmproduction (not reachable by this run)",
+    "Foundation-1 discussions on Hugging Face",
+    "Signals & Sorcery / sas-sample-generator"
+   ],
+   "gap": "No fully permissively licensed (Apache/MIT) loop and one-shot model exists; BPM/key-conditioned models all descend from Stable Audio under the Stability Community licence."
+  },
+  {
+   "name": "Live music jamming",
+   "does": "Generates or transforms music continuously in real time, responding to your playing, MIDI, text or audio prompts while you perform.",
+   "uses": [
+    "Improvisation partner",
+    "Live performance and installations",
+    "Adaptive game soundtracks",
+    "Accessible music-making and therapy",
+    "Timbre transfer through a DAW or Max patch"
+   ],
+   "maturity": "early",
+   "state_of_play": "Magenta RealTime 2 (June 2026) is the first open model designed for streaming, frame-by-frame music on a laptop, steered by text, audio examples and MIDI. Its 230M small model already runs in real time on phones (an iPhone 15 Pro Max Core ML port and an Android OpenCL port on a Galaxy phone). DEMON turns ACE-Step 1.5 diffusion into a playable streaming engine, and RAVE, DDSP and Notochord remain the reference tools for timbre transfer and MIDI-performance models in artist workflows. The honest limits: official apps are Mac-first, buffered playback is not the same as low-latency control, and there is no open model that reliably listens to a live instrument and plays back a stylistically matched accompaniment. Rule-based tools such as Band-in-a-Box and iReal Pro are still what many jazz students actually use.",
+   "entries": [
+    {
+     "name": "Magenta RealTime 2 (Small 230M / Base 2.4B)",
+     "org": "Google DeepMind (Magenta)",
+     "kind": "neural-model",
+     "params": "230M small / 2.4B base",
+     "footprint_gb": 1,
+     "runs_on": [
+      "apple",
+      "cpu",
+      "nvidia",
+      "amd",
+      "phone"
+     ],
+     "licence": "Weights CC-BY-4.0, code Apache-2.0 (plus responsible-use terms)",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Streaming music generator: a codec (SpectroStream), a text/audio style embedder (MusicCoCa) and a decoder LLM produce 48 kHz stereo audio frame by frame, steered by text prompts, audio examples and 128-pitch MIDI state, with about 20 s of context.",
+     "good_at": "Real-time continuous output; MIDI control; small model fits a phone; audio.cpp adds GGUF Q8 and streaming with CPU, CUDA and Vulkan; an iPhone port reaches about 1.03x real time and an Android OpenCL port about 1.28x.",
+     "weak_at": "Style prompts name a genre rather than describe a song; the phone ports are buffered and reset state every ~10 s; no vocals; control latency is seconds on phones.",
+     "people_say": "Hacker News compared it to an auto-accompanist like Band-in-a-Box, asked for tempo and key controls for guitar backing tracks, and noted the first-party app is Mac-only; developers ported the small model to iOS and Android and wrote honest limits (not live, not on older phones).",
+     "links": {
+      "hf": "https://huggingface.co/google/magenta-realtime-2",
+      "repo": "https://github.com/magenta/magenta-realtime",
+      "home": "https://magenta.withgoogle.com/magenta-realtime-2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48407815",
+      "https://news.ycombinator.com/item?id=48483562",
+      "https://huggingface.co/google/magenta-realtime-2/discussions/3",
+      "https://huggingface.co/mattmireles/magenta-realtime-2-iphone"
+     ]
+    },
+    {
+     "name": "Magenta RealTime (v1)",
+     "org": "Google DeepMind (Magenta)",
+     "kind": "neural-model",
+     "params": "about 0.8B (base and large checkpoints)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Weights CC-BY-4.0, code Apache-2.0",
+     "released": "2025-06",
+     "status": "superseded",
+     "does": "First open-weights live music model, generating in two-second chunks steered by text or audio style; precursor to the Lyria RealTime API.",
+     "good_at": "Colab demo; opened the category.",
+     "weak_at": "Chunk-wise rather than frame-wise, so latency is higher; replaced by version 2.",
+     "people_say": "The 2025 Hacker News thread said it was fun to play with and asked for tempo and key controls for guitarists.",
+     "links": {
+      "hf": "https://huggingface.co/google/magenta-realtime",
+      "paper": "https://arxiv.org/abs/2508.04651"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44331897"
+     ]
+    },
+    {
+     "name": "audio.cpp",
+     "org": "ShugoAI (0xShug0) and contributors",
+     "kind": "library",
+     "params": "n/a (runtime for 160 model families)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0 for the code (each model keeps its own licence)",
+     "released": "2026-06",
+     "status": "active",
+     "does": "C++/GGML runtime with a CLI, server and web UI for TTS, ASR, separation, music generation and more, including streaming Magenta RealTime 2, ACE-Step, YuE2, HeartMuLa, MiniMax-Music3, Stable Audio 3 and Foundation-1.",
+     "good_at": "One native runtime instead of a Python environment per model; GGUF Q8/Q4 packages; CUDA, ROCm, Vulkan, Metal, WebGPU and SYCL.",
+     "weak_at": "Many music ports are labelled experimental; memory use for long generations is still being optimised.",
+     "people_say": "Fast-growing (about 4.5k stars); the author posted it on Hacker News and Reddit, and Unsloth Studio uses it for audio.",
+     "links": {
+      "repo": "https://github.com/0xShug0/audio.cpp",
+      "hf": "https://huggingface.co/audio-cpp/audio.cpp-gguf"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48860134"
+     ]
+    },
+    {
+     "name": "DEMON (Diffusion Engine for Musical Orchestrated Noise)",
+     "org": "Daydream",
+     "kind": "library",
+     "params": "n/a (engine on ACE-Step 1.5)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Streaming runtime that keeps several diffusion generations in flight in a ring buffer so ACE-Step 1.5 can be steered live: prompts, LoRAs, denoise and guidance change while it plays, including transforming an incoming source.",
+     "good_at": "Makes a diffusion model feel playable; control changes land in tens to hundreds of milliseconds on a 5090; hosted demo available.",
+     "weak_at": "About a 12 GB working set and a TensorRT build for the quoted speeds; MiniMax-Music3 mode needs a 32 GB card.",
+     "people_say": "A team member introduced it as open source in the Ask HN thread about sound generation; independent reviews were not found.",
+     "links": {
+      "hf": "https://huggingface.co/daydreamlive/DEMON",
+      "repo": "https://github.com/daydreamlive/DEMON",
+      "paper": "https://arxiv.org/abs/2605.28657",
+      "home": "https://music.daydream.live"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49972125"
+     ]
+    },
+    {
+     "name": "RAVE (Realtime Audio Variational autoEncoder) and RAVE VST",
+     "org": "IRCAM ACIDS team",
+     "kind": "neural-model",
+     "params": "tiny per-dataset models (a Raspberry Pi 4 configuration exists)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2021",
+     "status": "active",
+     "does": "Variational autoencoder you train on a few hours of sound, then run in real time through Max, Pure Data (nn~), a VST or Python for timbre transfer and neural synthesis.",
+     "good_at": "Real-time on CPU; widely used in performance and installations; v2.4 beta with a VST for Windows, Mac and Linux.",
+     "weak_at": "Non-commercial licence; each model needs its own training; forgetting streaming mode causes clicking in Max.",
+     "people_say": "The relevant reports are GitHub issues from users who train their own models, and they are mostly about friction. One user trained on about 14 hours of a composer's work and found the TensorBoard preview sounded promising but the model came out stuttery in Max's nn~ object. Others hit installation and training errors: version 2.3.1 failing on Ubuntu, \"No data found\" when launching training, and reshape or kernel-size errors when training the prior or decoding. One user was also confused about why a model showed 127 latent dimensions in nn_tilde.",
+     "links": {
+      "repo": "https://github.com/acids-ircam/RAVE",
+      "paper": "https://arxiv.org/abs/2111.05011",
+      "home": "https://acids-rave.readthedocs.io"
+     },
+     "community_links": [
+      "https://github.com/acids-ircam/RAVE/issues/158",
+      "https://github.com/acids-ircam/RAVE/issues/273",
+      "https://github.com/acids-ircam/RAVE/issues/27",
+      "https://github.com/acids-ircam/RAVE/issues/45",
+      "https://github.com/acids-ircam/RAVE/issues/15",
+      "https://github.com/acids-ircam/RAVE/issues/181"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "DDSP (Differentiable Digital Signal Processing)",
+     "org": "Google Magenta",
+     "kind": "library",
+     "params": "small (a few MB per instrument)",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "Library of differentiable synthesisers and filters so small neural networks can drive harmonic synthesis for real-time instrument timbre transfer.",
+     "good_at": "Tiny models; interpretable controls; real-time capable.",
+     "weak_at": "TensorFlow-era project; last activity was not re-checked in this run.",
+     "people_say": "Cited as the origin of lightweight neural instruments; no recent threads read in this run.",
+     "links": {
+      "repo": "https://github.com/magenta/ddsp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Notochord",
+     "org": "Intelligent Instruments Lab (Iceland)",
+     "kind": "neural-model",
+     "params": "small MIDI transformer",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Neural model of MIDI performances that predicts the next note, time, instrument and velocity, with interactive apps (for example 'homunculus') for jamming with a MIDI controller.",
+     "good_at": "Fine-grained per-note control and real-time MIDI interaction; installable with uv.",
+     "weak_at": "MIDI only (no audio); research-lab maintenance pace.",
+     "people_say": "Not much community discussion found; mostly used in artistic research.",
+     "links": {
+      "repo": "https://github.com/Intelligent-Instruments-Lab/notochord"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Aria (aria-medium-gen)",
+     "org": "EleutherAI",
+     "kind": "neural-model",
+     "params": "0.66B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Llama-3.2-style model trained on about 60k hours of transcribed solo-piano MIDI; the repo includes a real-time piano continuation demo.",
+     "good_at": "Realistic continuations of piano performances; Apache licence; embedding variant for search.",
+     "weak_at": "Best at continuing existing MIDI, not generating from scratch; memorises well-known pieces; mostly solo piano.",
+     "people_say": "Introduced at ISMIR 2025; adopted by hobbyists as the open piano-continuation model; no heavy discussion yet.",
+     "links": {
+      "hf": "https://huggingface.co/loubb/aria-medium-base",
+      "repo": "https://github.com/EleutherAI/aria",
+      "paper": "https://arxiv.org/abs/2506.23869"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Magenta.js (MusicRNN, ImprovRNN, Piano Genie, MusicVAE)",
+     "org": "Google Magenta",
+     "kind": "library",
+     "params": "tiny (browser models)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "maintained",
+     "does": "Browser TypeScript library running small Magenta models for melody and drum continuation, chord-conditioned improvisation and Piano Genie (8 buttons to a full piano).",
+     "good_at": "Runs in any browser with no install; good for interactive web instruments.",
+     "weak_at": "2018-2019 era models sound simple; limited musicality.",
+     "people_say": "A developer built a web app on the Magenta.js VAE model. Repository pull requests add Piano Genie, a GANSynth demo, Coconet and DDSP features, and the GANSynth one notes a memory leak that had not yet been tracked down.",
+     "links": {
+      "repo": "https://github.com/magenta/magenta-js"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=31969476",
+      "https://github.com/magenta/magenta-js/pull/193",
+      "https://github.com/magenta/magenta-js/pull/270",
+      "https://github.com/magenta/magenta-js/pull/267"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Band-in-a-Box and iReal Pro (rule-based accompaniment)",
+     "org": "PG Music / Technimo",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "Paid commercial local apps",
+     "released": "1990s (Band-in-a-Box); 2008 (iReal Pro)",
+     "status": "active",
+     "does": "Non-neural auto-accompaniment: you enter chords and the app plays a backing band from style templates and recorded loops.",
+     "good_at": "Instant, predictable backing for practising; huge style libraries.",
+     "weak_at": "Mechanical feel in many styles; not generative or responsive to what you play.",
+     "people_say": "Hacker News commenters compared Magenta RT 2 to them and said casual jazz students rely on iReal Pro while Band-in-a-Box styles feel stronger but its website looks dated.",
+     "links": {
+      "home": "https://www.bandinabox.com/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48407815"
+     ]
+    }
+   ],
+   "watch": [
+    "google/magenta-realtime-2 and magenta GitHub org",
+    "audio.cpp releases (streaming music ports)",
+    "daydreamlive/DEMON",
+    "acids-ircam RAVE and nn~",
+    "Intelligent Instruments Lab",
+    "Hugging Face discussions on Magenta RT 2 (phone ports)",
+    "NIME and ISMIR proceedings"
+   ],
+   "gap": "No open model both listens to a live instrument and plays a stylistically matched, low-latency accompaniment; real-time control with sub-100 ms response exists only in research engines and on big GPUs."
+  },
+  {
+   "name": "Sound effects generation",
+   "does": "Makes sound effects, ambiences and short non-musical audio from a text description such as 'door creak, wooden'.",
+   "uses": [
+    "Game and app sound design",
+    "Film, podcast and video post-production",
+    "Ambient beds and Foley layers",
+    "Rapid prototyping of audio ideas"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "2026 brought several genuinely small open sound-effect models: TinyAudio (87M parameters, MIT, real time on four CPU cores), Stable Audio 3 Small-SFX (CPU and phone friendly), MOSS-SoundEffect v2 (1.3B diffusion transformer, Apache-2.0, 48 kHz, up to 30 s, bilingual) and Sony AI's Woosh (text and video to audio, non-commercial weights). Unified generators such as MiDashengLM-Gen and Dasheng-AudioGen can mix speech, music, effects and room tone in one prompt. The older field (AudioGen, AudioLDM 2, Tango 2, TangoFlux, EzAudio) is mostly non-commercial or research-licensed. Gaps people mention: effects conditioned on a reference sound plus text, true one-shot cleanliness without background bed, and licence clarity for commercial studios. For retro game blips and synthetic effects, classic procedural tools (jsfxr, SuperCollider) still beat models.",
+   "entries": [
+    {
+     "name": "TinyAudio and TinyAudio-MF",
+     "org": "TinyAudio authors (junxiliu)",
+     "kind": "neural-model",
+     "params": "87M (text encoder, generator and decoder together)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Complete text-to-audio system at 44.1 kHz with a flow-matching generator (25 steps) and a one-step MeanFlow variant (TinyAudio-MF) that runs in real time on a four-core CPU; an ONNX CPU path avoids PyTorch.",
+     "good_at": "Tiny and fast; 0.48 GB peak GPU memory; MIT licence; ONNX export.",
+     "weak_at": "Very new with few users; quality ceiling below the larger models.",
+     "people_say": "Very early (a couple of hundred downloads); no discussion threads found yet.",
+     "links": {
+      "hf": "https://huggingface.co/junxiliu/TinyAudio",
+      "repo": "https://github.com/junxi25liu/TinyAudio",
+      "paper": "https://arxiv.org/abs/2609.31525",
+      "home": "https://tinyaudio-project.github.io/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Stable Audio 3 Small-SFX",
+     "org": "Stability AI",
+     "kind": "neural-model",
+     "params": "0.57B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd",
+      "phone"
+     ],
+     "licence": "Stability AI Community Licence (gated; enterprise licence above $1M revenue)",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Variable-length text-to-sound-effect model designed for on-device use, trained on licensed and Creative Commons audio, with inpainting for editing.",
+     "good_at": "Very fast; runs on laptops and phones; ONNX and MLX int8 community builds already published.",
+     "weak_at": "Gated download; a Hacker News commenter called one of Stability's own example scenes 'remarkably nonsensical'; no reference-audio conditioning.",
+     "people_say": "Reaction thread called it insanely fast and welcomed the licensing care; an Ask HN a few months later still found no open model for text plus a reference sound.",
+     "links": {
+      "hf": "https://huggingface.co/stabilityai/stable-audio-3-small-sfx",
+      "paper": "https://arxiv.org/abs/2605.17991"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48209105",
+      "https://news.ycombinator.com/item?id=49972125"
+     ]
+    },
+    {
+     "name": "MOSS-SoundEffect v2.0",
+     "org": "OpenMOSS / MOSS AI",
+     "kind": "neural-model",
+     "params": "1.3B DiT (+ Qwen3 text encoder, DAC VAE)",
+     "footprint_gb": 7,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (a user has asked the authors to confirm it covers the Qwen3 encoder and DAC VAE for commercial use)",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Flow-matching diffusion transformer that makes environmental, urban, creature and human-action sounds and short musical or percussive clips, up to 30 s at 48 kHz, from English or Chinese prompts.",
+     "good_at": "Broad coverage; bilingual prompts; Apache licence; BF16 GGUF (about 7 GB) and MLX 4/8-bit builds exist.",
+     "weak_at": "Heavier than TinyAudio; v1 was an 8B autoregressive model and is superseded.",
+     "people_say": "The GGUF build is the most downloaded variant (about 94k downloads); companies are asking for licence clarification before adopting.",
+     "links": {
+      "hf": "https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "repo": "https://github.com/OpenMOSS/MOSS-TTS"
+     },
+     "community_links": [
+      "https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0/discussions/2",
+      "https://news.ycombinator.com/item?id=49972125"
+     ]
+    },
+    {
+     "name": "Woosh (Woosh-Flow, Woosh-DFlow)",
+     "org": "Sony AI",
+     "kind": "neural-model",
+     "params": "flow models of about 1.4 GB each plus CLAP and autoencoder",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Weights CC-BY-NC-4.0 on the mirrors read; code Apache-2.0 on GitHub",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Sound-effects foundation model: a base text-to-audio flow model (50 steps) and a distilled 4-step version, plus video-to-audio variants (see that category).",
+     "good_at": "High-fidelity effects with a very fast distilled model; ComfyUI node; Gradio demos and an API server in the repo.",
+     "weak_at": "Non-commercial weights; trained only on public datasets.",
+     "people_say": "Mirrored widely within days; no hands-on forum reviews found.",
+     "links": {
+      "hf": "https://huggingface.co/drbaph/Woosh",
+      "repo": "https://github.com/SonyResearch/Woosh",
+      "paper": "https://arxiv.org/abs/2604.01929"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "TangoFlux",
+     "org": "declare-lab (SUTD)",
+     "kind": "neural-model",
+     "params": "about 0.5B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "No licence tag on the HF card (verified); treat as non-commercial research until the authors state otherwise",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Rectified-flow text-to-audio model aligned with CLAP-ranked preference optimisation, up to 30 s at 44.1 kHz.",
+     "good_at": "Fast; follows prompts faithfully for its size.",
+     "weak_at": "Unclear licence; stuck on 2024 training data.",
+     "people_say": "No recent threads found.",
+     "links": {
+      "hf": "https://huggingface.co/declare-lab/TangoFlux"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "EzAudio",
+     "org": "OpenSound (academic)",
+     "kind": "neural-model",
+     "params": "large and XL DiT (checkpoints 2.4 to 3.5 GB)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "Efficient diffusion-transformer text-to-audio model with CFG rescaling and an energy ControlNet for sound effects.",
+     "good_at": "MIT licence; ControlNet for envelope control; efficient.",
+     "weak_at": "Less active than 2026 models.",
+     "people_say": "The only usable feedback is from someone trying the Hugging Face demo, who found that asking it to produce speech (e.g. a person saying \"hello\") yields what sounds like a hallucinated, made-up language rather than real words. Other comments are off-topic or about unrelated products.",
+     "links": {
+      "hf": "https://huggingface.co/OpenSound/EzAudio",
+      "paper": "https://arxiv.org/abs/2409.10819",
+      "home": "https://haidog-yaqub.github.io/EzAudio-Page/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41640490"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MiDashengLM-Gen",
+     "org": "Xiaomi (xiaomi-research / mispeech)",
+     "kind": "neural-model",
+     "params": "2.9B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "LLM-driven autoregressive flow-matching model that generates a mixed audio scene (speech, music, sound effects and environment) from tagged text; 16 kHz output.",
+     "good_at": "One prompt for a whole scene; audio.cpp port with Q8.",
+     "weak_at": "16 kHz output; tagged-prompt format is fiddly.",
+     "people_say": "Early; no community threads found.",
+     "links": {
+      "hf": "https://huggingface.co/mispeech/midashenglm-gen",
+      "repo": "https://github.com/xiaomi-research/midashenglm-gen",
+      "paper": "https://arxiv.org/abs/2608.11804"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Dasheng-AudioGen",
+     "org": "Xiaomi (xiaomi-research / mispeech)",
+     "kind": "neural-model",
+     "params": "2.2B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Unified text-to-audio model that jointly produces intelligible speech, music, sound effects and ambience; a Q4 GGUF diffusion part is only about 1.3 GB.",
+     "good_at": "Mixed scenes in one pass; multilingual variant; GGUF Q4/Q8.",
+     "weak_at": "Needs structured tags; not compatible with transformers 5.x at release.",
+     "people_say": "Only about 1,400 downloads on the GGUF; no threads found.",
+     "links": {
+      "hf": "https://huggingface.co/mispeech/Dasheng-AudioGen",
+      "repo": "https://github.com/xiaomi-research/dasheng-audiogen",
+      "paper": "https://arxiv.org/abs/2605.27838"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AudioGen (medium)",
+     "org": "Meta (AudioCraft)",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0 weights, MIT code",
+     "released": "2023-07",
+     "status": "superseded",
+     "does": "Autoregressive text-to-sound-effect model over EnCodec tokens from the MusicGen team.",
+     "good_at": "Easy to run through AudioCraft.",
+     "weak_at": "Dated; non-commercial.",
+     "people_say": "About 48k monthly downloads but mostly legacy pipelines.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/audiogen-medium",
+      "repo": "https://github.com/facebookresearch/audiocraft"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Tango 2 and AudioLDM 2",
+     "org": "declare-lab; CVSSP (Surrey)",
+     "kind": "neural-model",
+     "params": "0.35B to about 1B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
+     "released": "2023-08",
+     "status": "superseded",
+     "does": "Latent diffusion text-to-audio models; Tango 2 added direct preference optimisation on top of AudioLDM-style components.",
+     "good_at": "Still in diffusers and many tutorials.",
+     "weak_at": "Short clips, non-commercial share-alike licence, 2023-24 quality.",
+     "people_say": "Superseded; people now compare newer flow-matching models.",
+     "links": {
+      "hf": "https://huggingface.co/declare-lab/tango2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "jsfxr / sfxr",
+     "org": "Chris McCormick (port of Dr Petter's sfxr)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "Unlicense (public domain, per the UNLICENSE file)",
+     "released": "2007 (sfxr); jsfxr later",
+     "status": "maintained",
+     "does": "Parameter-based procedural generator for retro game blips, explosions, power-ups and hits that runs entirely in the browser or as a JS library.",
+     "good_at": "Instant, tiny, deterministic and free for any use; ideal for 8-bit style effects.",
+     "weak_at": "Only produces retro synthetic sounds, not realistic effects.",
+     "people_say": "A Hacker News thread on a sibling (Jfxr) traces sfxr's clones, and people ask how to make bell sounds, where FM synthesis is suggested instead.",
+     "links": {
+      "repo": "https://github.com/chr15m/jsfxr",
+      "home": "https://sfxr.me"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=8128291"
+     ]
+    },
+    {
+     "name": "SuperCollider",
+     "org": "SuperCollider community",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "1996",
+     "status": "active",
+     "does": "Programming language and audio server for real-time synthesis; the standard way to build procedural sound design and generative effects without a trained model.",
+     "good_at": "Full control and low CPU use; physical-modelling and FM sounds.",
+     "weak_at": "Steep learning curve; no text-prompt interface.",
+     "people_say": "Forum answers to 'how do I make a bell sound' in generator threads point to FM/phase modulation rather than machine learning.",
+     "links": {
+      "repo": "https://github.com/supercollider/supercollider",
+      "home": "https://supercollider.github.io/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=8128291"
+     ]
+    }
+   ],
+   "watch": [
+    "huggingface.co/OpenMOSS-Team",
+    "huggingface.co/stabilityai",
+    "SonyResearch/Woosh",
+    "junxi25liu/TinyAudio",
+    "mispeech (Xiaomi MiLM Plus)",
+    "audio.cpp (moss_soundeffect, stable_audio ports)",
+    "Ask HN threads on sound generation"
+   ],
+   "gap": "No open model takes both a text description and a reference sound well, and none is guaranteed clean one-shot output (no background bed); small models with an unambiguous commercial licence beyond MIT/Apache TinyAudio and MOSS are rare."
+  },
+  {
+   "name": "Video-to-audio (foley)",
+   "does": "Watches a silent video clip and generates synchronised sound effects, ambience and sometimes speech or music to match it, usually with an optional text prompt.",
+   "uses": [
+    "Adding sound to AI-generated or silent video clips",
+    "Film and game Foley drafts",
+    "Social video sound design",
+    "Editing and refining sound by object or instruction"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "MMAudio (Dec 2024) became the default open video-to-audio model because it is small, fast and easy to run in ComfyUI, but its checkpoints are non-commercial. Since then Tencent's HunyuanVideo-Foley (with an XL version and offload mode), ThinkSound and PrismAudio (chain-of-thought and RL), Xiaomi's ControlFoley (reference-audio control) and Sony's Woosh V2A models arrived. ThinkSound now has a C++/GGUF runtime and MLX ports of HunyuanVideo-Foley run in about 9 GB on a Mac. Most share the Synchformer encoder for timing and are tuned for roughly 8-second clips. Open problems: long videos, clean speech, commercial licences (only ThinkSound's Apache code and PrismAudio's MIT licence are clear) and VRAM for the best models.",
+   "entries": [
+    {
+     "name": "MMAudio (small / medium / large)",
+     "org": "Hkchengrex (University of Illinois / Sony AI)",
+     "kind": "neural-model",
+     "params": "about 0.16B to 1B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Checkpoints CC-BY-NC-4.0 (non-commercial); code MIT",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Joint-training multimodal transformer that generates audio from video and text together, with Synchformer for timing; also usable as text-to-audio.",
+     "good_at": "Small and quick (the large 44 kHz model needs about 6 GB in 16-bit); well integrated in ComfyUI and Gradio; good sync on typical clips.",
+     "weak_at": "Non-commercial weights; best on 8-second clips; the training data's own licences are not guaranteed commercial-safe.",
+     "people_say": "Hugely popular as the default; community fine-tunes including NSFW variants have appeared. A Hacker News user pointed out a commercial product that was built on Wan plus MMAudio, raising licence questions.",
+     "links": {
+      "hf": "https://huggingface.co/hkchengrex/MMAudio",
+      "repo": "https://github.com/hkchengrex/MMAudio",
+      "paper": "https://arxiv.org/abs/2412.15322"
+     },
+     "community_links": [
+      "https://github.com/hkchengrex/MMAudio/issues/42",
+      "https://news.ycombinator.com/item?id=45681558",
+      "https://huggingface.co/phazei/NSFW_MMaudio"
+     ]
+    },
+    {
+     "name": "HunyuanVideo-Foley (XL and XXL)",
+     "org": "Tencent Hunyuan",
+     "kind": "neural-model",
+     "params": "XXL about 5B (10.3 GB checkpoint); XL smaller (5.9 GB checkpoint)",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Tencent Hunyuan community licence ('other' on HF)",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Multimodal diffusion transformer with representation alignment that generates 48 kHz Foley synchronised to video, balancing the visual and text prompts.",
+     "good_at": "High-fidelity layered sound; XL with offload needs about 8 GB; MLX 8-bit build peaks near 8.6 GB and makes an 8-second clip in about 60 s on an M3 Max; ComfyUI nodes with FP8 and CPU offload.",
+     "weak_at": "XXL needs about 20 GB (12 GB with offload); downloads several extra encoders at first run; custom licence.",
+     "people_say": "One early GitHub user complained that 'everything below a 4090 is out' at close to 20 GB; the authors answered with an XL model and offload mode that fit in under 8 GB.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/HunyuanVideo-Foley",
+      "repo": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley",
+      "home": "https://huggingface.co/mlx-community/HunyuanVideo-Foley-XXL-mlx-8bit"
+     },
+     "community_links": [
+      "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley/issues/6"
+     ]
+    },
+    {
+     "name": "ThinkSound (and thinksound.cpp)",
+     "org": "Alibaba Tongyi / FunAudioLLM",
+     "kind": "neural-model",
+     "params": "full checkpoint 21 GB fp32; a light checkpoint 5.7 GB",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (the bundled VAE comes from Stable Audio Open under the Stability Community licence)",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Chain-of-thought V2A: a multimodal LLM reasons about visual dynamics and timing, then the model generates Foley, supports object-level refinement and instruction-based audio editing.",
+     "good_at": "Interactive step-by-step generation and editing; a C++/GGML port (Q8 and bf16, CUDA and Vulkan, usable through Lemonade) fits about 7 GB.",
+     "weak_at": "Complex three-stage pipeline; full model is heavy; the VAE licence needs checking for commercial use.",
+     "people_say": "Practitioners mostly report setup trouble: install and demo errors (missing pandas, a failed demo.npz load, a 401 when fetching a gated Hugging Face text encoder). One user found local results far worse than the Hugging Face demo for the same video, while another reproduced it in ComfyUI and shared extracted model weights. Early on, people also asked for code and dataset release for follow-up research.",
+     "links": {
+      "hf": "https://huggingface.co/FunAudioLLM/ThinkSound",
+      "repo": "https://github.com/FunAudioLLM/ThinkSound",
+      "paper": "https://arxiv.org/abs/2506.21448",
+      "home": "https://huggingface.co/ilintar/thinksound-gguf"
+     },
+     "community_links": [
+      "https://github.com/QwenAudio/ThinkSound/issues/13",
+      "https://github.com/QwenAudio/ThinkSound/issues/15",
+      "https://github.com/QwenAudio/ThinkSound/issues/54",
+      "https://github.com/QwenAudio/ThinkSound/issues/11",
+      "https://github.com/QwenAudio/ThinkSound/issues/32",
+      "https://github.com/QwenAudio/ThinkSound/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PrismAudio",
+     "org": "Alibaba Tongyi / FunAudioLLM",
+     "kind": "neural-model",
+     "params": "about 1.3B (2.7 GB checkpoint)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Successor to ThinkSound that splits reasoning into semantic, temporal, aesthetic and spatial chains-of-thought and trains each with reinforcement-learning rewards.",
+     "good_at": "MIT licence; smaller checkpoint than ThinkSound; RL-tuned for several quality aspects.",
+     "weak_at": "Research code lives on a ThinkSound branch with a conda build script.",
+     "people_say": "84 likes on the repo; no forum threads found yet.",
+     "links": {
+      "hf": "https://huggingface.co/FunAudioLLM/PrismAudio",
+      "repo": "https://github.com/FunAudioLLM/ThinkSound"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ControlFoley",
+     "org": "Xiaomi MiLM Plus",
+     "kind": "neural-model",
+     "params": "about 2.8B (11 GB fp32 checkpoint)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Unified controllable V2A model that accepts text, a reference audio clip and video, and handles conflicts between those signals; accepted at ACM MM 2026.",
+     "good_at": "Reference-audio control for matching a specific sound; audio.cpp port with F32/Q8.",
+     "weak_at": "Non-commercial; large checkpoint.",
+     "people_say": "Only about 200 downloads; no threads found.",
+     "links": {
+      "hf": "https://huggingface.co/YJX-Xiaomi/ControlFoley",
+      "paper": "https://arxiv.org/abs/2604.15086",
+      "home": "https://yjx-research.github.io/ControlFoley_web_page/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Woosh-VFlow and Woosh-DVFlow",
+     "org": "Sony AI",
+     "kind": "neural-model",
+     "params": "about 1.7 GB per model plus encoders",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Weights CC-BY-NC-4.0 on the mirrors read; code Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Video-to-audio variants of Sony's sound-effects model: a 50-step base and a 4-step distilled version for 8-second clips with optional text prompts.",
+     "good_at": "Small footprint; distilled version is very quick.",
+     "weak_at": "Non-commercial weights; 8-second clips.",
+     "people_say": "Released with ComfyUI support; no forum reviews found.",
+     "links": {
+      "hf": "https://huggingface.co/drbaph/Woosh",
+      "repo": "https://github.com/SonyResearch/Woosh",
+      "paper": "https://arxiv.org/abs/2604.01929"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AudioX / AudioX-Turbo",
+     "org": "HKUST Audio",
+     "kind": "neural-model",
+     "params": "multi-billion (10.6 GB fp32 checkpoint)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Anything-to-audio multimodal diffusion transformer taking text, video or audio; the Turbo student needs only 4 sampling steps and no classifier-free guidance.",
+     "good_at": "One model for text-to-audio, text-to-music and video-to-audio.",
+     "weak_at": "Large; non-commercial.",
+     "people_say": "138 likes on the base model; no forum threads read.",
+     "links": {
+      "hf": "https://huggingface.co/HKUSTAudio/AudioX-Turbo",
+      "paper": "https://arxiv.org/abs/2606.12555"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Foley-Omni",
+     "org": "NJU Speech (Nanjing University)",
+     "kind": "neural-model",
+     "params": "5.5B",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Video-to-soundtrack: jointly generates synchronised speech, sound effects and music from video and optional text.",
+     "good_at": "Covers speech and music as well as effects.",
+     "weak_at": "Borderline for 16 GB (the umT5-XXL text encoder alone is about 11 GB in bf16, so it needs offload); brand new.",
+     "people_say": "About 40 downloads; too new for community feedback.",
+     "links": {
+      "hf": "https://huggingface.co/CocoBro/Foley-Omni",
+      "repo": "https://github.com/NJU-Speech/Foley-Omni",
+      "paper": "https://arxiv.org/abs/2606.03672"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FoleyCrafter",
+     "org": "Zhang et al. (academic)",
+     "kind": "neural-model",
+     "params": "adapters on a pretrained text-to-audio diffusion model",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "Text-to-audio pipeline extended with a temporal adapter and timestamp detector to sync Foley to video.",
+     "good_at": "Apache licence; early reference for V2A.",
+     "weak_at": "Surpassed by MMAudio and later models.",
+     "people_say": "Rarely mentioned now.",
+     "links": {
+      "hf": "https://huggingface.co/ymzhang319/FoleyCrafter"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "hkchengrex/MMAudio",
+    "Tencent-Hunyuan/HunyuanVideo-Foley and mlx-audio v2a",
+    "FunAudioLLM (ThinkSound, PrismAudio)",
+    "SonyResearch/Woosh",
+    "audio.cpp (controlfoley and other ports)",
+    "pwilkin/thinksound.cpp",
+    "ComfyUI audio nodes",
+    "Hugging Face text-to-audio recent"
+   ],
+   "gap": "Almost every capable open V2A model is non-commercial or under a custom licence, none handles long videos natively, and the LTX-2.3 Foley LoRA is tied to a 22B base model that does not fit in 16 GB."
+  },
+  {
+   "name": "Text-to-MIDI and symbolic music",
+   "does": "Generates notes (MIDI, ABC or sheet-music text) rather than audio, from a text prompt or by continuing and filling in existing music.",
+   "uses": [
+    "Composition aids and melody ideas",
+    "Accompaniment and infilling inside a DAW",
+    "Classical-style sheet music",
+    "Game music sketches",
+    "Controllable scores that a song or synth model then performs"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Symbolic generators are small enough to run anywhere and are the editable middle layer people say they want ('an AI DAW, not Suno'). MIDI-LLM (Llama 3.2 1B with MIDI tokens, ISMIR 2026) is the current text-to-MIDI reference; text2midi (Dec 2024) was the first end-to-end model, and Aria and the Anticipatory Music Transformer cover continuation and accompaniment. NotaGen targets classical sheet music in ABC notation, and YuE2's editable ABC melody-and-chords score shows the symbolic stage becoming the control surface for audio models. Licences are a trap here: MIDI-LLM inherits the Llama 3.2 licence, MIDI-GPT and others are CC-BY-NC, while Aria, skytnt's midi-model and Moonbeam are Apache-2.0. Quality complaints are about generic cliches and long-range structure; musicians ask for tools that hand back editable intermediate assets.",
+   "entries": [
+    {
+     "name": "MIDI-LLM",
+     "org": "MIT, Hooktheory, CMU (Sean Wu et al.)",
+     "kind": "neural-model",
+     "params": "1.4B (HF safetensors reports 1.7B)",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Llama 3.2 Community Licence",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Llama 3.2 1B with an extended vocabulary of 55k MIDI tokens (onset, duration, instrument-pitch), continued-pretrained on music text and MIDI then fine-tuned on text-captioned MIDI to turn prompts into multi-instrument MIDI.",
+     "good_at": "Real text-to-MIDI with instrument choice; GGUF quantised builds exist; live demo.",
+     "weak_at": "Llama licence restrictions; prompts are descriptive rather than precise (no bar-level control).",
+     "people_say": "Feedback specific to MIDI-LLM is limited to GitHub issues. One user praised the demo quality but said the anticipation-transformer codebase is weak at long-term structure, and suggested a seq2seq-style setup instead. Others hit practical snags: the model's 55K-token vocabulary exceeds what the anticipation library's MIDI conversion supports, which raises an AssertionError, and one person asked whether it runs on Apple Silicon via MPS.",
+     "links": {
+      "hf": "https://huggingface.co/slseanwu/MIDI-LLM_Llama-3.2-1B",
+      "repo": "https://github.com/slSeanWU/MIDI-LLM",
+      "paper": "https://arxiv.org/abs/2511.03942",
+      "home": "https://midi-llm-demo.vercel.app"
+     },
+     "community_links": [
+      "https://github.com/slSeanWU/MIDI-LLM/issues/4",
+      "https://github.com/slSeanWU/MIDI-LLM/issues/2",
+      "https://github.com/slSeanWU/MIDI-LLM/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "text2midi",
+     "org": "AMAAI Lab (SUTD)",
+     "kind": "neural-model",
+     "params": "about 0.25B plus a FLAN-T5-base encoder",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 on the HF card; MIT in the GitHub repo",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "First end-to-end text-to-MIDI model: a FLAN-T5 text encoder feeds an autoregressive transformer decoder that writes REMI-tokenised MIDI with chords, tempo and style, trained on the MidiCaps dataset.",
+     "good_at": "Tiny; runs on CPU; permissive licence; live demo space; MidiCaps dataset is reusable.",
+     "weak_at": "Short pieces; less instrument control than MIDI-LLM.",
+     "people_say": "Practitioners who mention it welcome text-to-MIDI as a more useful direction than text-to-song, since it leaves room for sound designers. In the GitHub issues, users call the work inspiring but ask for the SymphonyNet preprocessing pipeline and processed data to be open-sourced, and for Mac MPS support because it currently only runs on CUDA.",
+     "links": {
+      "hf": "https://huggingface.co/amaai-lab/text2midi",
+      "repo": "https://github.com/AMAAI-Lab/Text2midi",
+      "paper": "https://arxiv.org/abs/2412.16526"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=38745085",
+      "https://github.com/AMAAI-Lab/Text2midi/issues/5",
+      "https://github.com/AMAAI-Lab/Text2midi/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "skytnt midi-model (tv2o-medium)",
+     "org": "SkyTNT (community)",
+     "kind": "neural-model",
+     "params": "234M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-08",
+     "status": "maintained",
+     "does": "MIDI event transformer that continues, infills and composes multi-instrument MIDI, with an ONNX export, a Windows app and a Hugging Face composer space.",
+     "good_at": "Small, permissive, ONNX; good for in-app use; trained on the Los Angeles and Monster MIDI datasets.",
+     "weak_at": "No text prompting; research-grade musical quality.",
+     "people_say": "Another MIDI-model author thanked SkyTNT for the code and Hugging Face app, built their own Allegro Music Transformer space on it, and suggested collaborating on custom MIDI input and inpainting. Users trying to train or run it report rough edges: a DataLoader error on a small dataset, a validation-interval error when training on 160 files, and NaN probabilities that crash sampling during generation. One user also asked whether the tokenizer could encode tracks one instrument at a time rather than all at once, to make continuing a single part easier.",
+     "links": {
+      "hf": "https://huggingface.co/skytnt/midi-model-tv2o-medium",
+      "repo": "https://github.com/SkyTNT/midi-model"
+     },
+     "community_links": [
+      "https://github.com/SkyTNT/midi-model/issues/6",
+      "https://github.com/SkyTNT/midi-model/issues/5",
+      "https://github.com/SkyTNT/midi-model/issues/7",
+      "https://github.com/SkyTNT/midi-model/issues/27",
+      "https://github.com/SkyTNT/midi-model/issues/8",
+      "https://github.com/SkyTNT/midi-model/issues/11"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Aria (aria-medium)",
+     "org": "EleutherAI",
+     "kind": "neural-model",
+     "params": "0.66B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Llama-style model trained on about 60k hours of solo-piano MIDI transcriptions, with a generation checkpoint for continuations and an embedding checkpoint.",
+     "good_at": "Expressive piano continuations; Apache licence; Aria-MIDI dataset available.",
+     "weak_at": "Piano-focused; memorises famous pieces; best at continuing, not starting from scratch.",
+     "people_say": "See the live jamming category.",
+     "links": {
+      "hf": "https://huggingface.co/loubb/aria-medium-base",
+      "repo": "https://github.com/EleutherAI/aria",
+      "paper": "https://arxiv.org/abs/2506.23869"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Anticipatory Music Transformer",
+     "org": "Stanford CRFM (Thickstun et al.)",
+     "kind": "neural-model",
+     "params": "128M small; medium; 780M large",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (HF cards)",
+     "released": "2023-06",
+     "status": "maintained",
+     "does": "Controllable infilling model that interleaves 'anticipated' control events so it can write accompaniment, fill gaps and extend MIDI.",
+     "good_at": "Real accompaniment and infilling; its tokenisation is reused by MIDI-LLM.",
+     "weak_at": "No text prompting; 2023 training data.",
+     "people_say": "Commenters hold it up as a good example of musician-centric, controllable music generation, one worth studying or distilling for its representation choices, and as the successor to OpenAI's MuseNet. On GitHub, users praise the results but report friction: fine-tuning is hard without JAX/Levanter expertise, there are environment setup problems, intermittent channel errors on longer prompts, and requests for instrument-specific conditioning and faster inference.",
+     "links": {
+      "hf": "https://huggingface.co/stanford-crfm/music-large-800k",
+      "repo": "https://github.com/jthickstun/anticipation"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49377302",
+      "https://news.ycombinator.com/item?id=39996058",
+      "https://news.ycombinator.com/item?id=37497959",
+      "https://github.com/jthickstun/anticipation/issues/14",
+      "https://github.com/jthickstun/anticipation/issues/9",
+      "https://github.com/jthickstun/anticipation/issues/7"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NotaGen",
+     "org": "Yashan Wang et al. (academic)",
+     "kind": "neural-model",
+     "params": "110M small, 244M medium, 516M large",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "LLM-style model for classical sheet music in ABC notation, pretrained on 1.6M pieces, fine-tuned on about 9k classical works and optimised with CLaMP-DPO reinforcement learning; a NotaGenX variant exists.",
+     "good_at": "Style-conditioned classical scores (period, composer, instrumentation); MIT licence.",
+     "weak_at": "Classical focus; listeners call outputs a 'list of clichés' without a distinct voice.",
+     "people_say": "Hacker News praised the idea of editable symbolic output ('we need an AI DAW, not Suno') but critics said the waltz sounded like elevator Chopin and liked the human performance more.",
+     "links": {
+      "hf": "https://huggingface.co/ElectricAlexis/NotaGen",
+      "repo": "https://github.com/ElectricAlexis/NotaGen",
+      "home": "https://electricalexis.github.io/notagen-demo/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43452990"
+     ]
+    },
+    {
+     "name": "MIDI-GPT",
+     "org": "Metacreation Lab (Simon Fraser University)",
+     "kind": "neural-model",
+     "params": "unknown (about 1.9 GB of files)",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Multitrack MIDI infilling model that can control instrument, style, density and drum or note-level inpainting inside a bar or track.",
+     "good_at": "Fine-grained track and bar control, including drums.",
+     "weak_at": "Non-commercial; hard to find hands-on reports.",
+     "people_say": "47 likes on the repo; no discussion threads found.",
+     "links": {
+      "hf": "https://huggingface.co/Metacreation/MIDI-GPT"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Moonbeam MIDI foundation model",
+     "org": "Guo et al. (academic)",
+     "kind": "neural-model",
+     "params": "309M and 839M",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Pretrained MIDI foundation model published in 309M and 839M checkpoints for fine-tuning on generation and understanding tasks.",
+     "good_at": "Apache licence; small sizes; good base for custom fine-tunes.",
+     "weak_at": "Research release without a polished app.",
+     "people_say": "Small audience; no threads read.",
+     "links": {
+      "hf": "https://huggingface.co/guozixunnicolas/moonbeam-midi-foundation-model"
+     },
+     "community_links": []
+    },
+    {
+     "name": "asigalov61 MIDI transformers (Allegro, Ultimate Accompaniment, Guided Accompaniment)",
+     "org": "Alex Lev (asigalov61)",
+     "kind": "neural-model",
+     "params": "small hobbyist transformers",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (HF tags)",
+     "released": "2023-05",
+     "status": "maintained",
+     "does": "A family of single-author transformers for MIDI composition, accompaniment and classification, with Colab demos.",
+     "good_at": "Tiny and easy to run; permissive licence; many task-specific variants.",
+     "weak_at": "Quality varies and documentation is thin.",
+     "people_say": "Frequently shows up in hobbyist MIDI projects; no formal reviews.",
+     "links": {
+      "hf": "https://huggingface.co/asigalov61/Ultimate-Accompaniment-Transformer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "llama-midi (dx2102)",
+     "org": "dx2102 (community)",
+     "kind": "neural-model",
+     "params": "1.2B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Not stated on the card (base model is Llama 3.2 1B)",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Llama 3.2 1B fine-tuned to write MIDI scores as plain text, using the score title as a loose prompt.",
+     "good_at": "Drop-in replacement for the Llama checkpoint in standard code; hosted space.",
+     "weak_at": "Title-only prompting; Llama licence applies.",
+     "people_say": "Small following; GGUF versions exist.",
+     "links": {
+      "hf": "https://huggingface.co/dx2102/llama-midi"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "ChatMusician",
+     "org": "M-A-P",
+     "kind": "neural-model",
+     "params": "6.7B (LLaMA-2 based)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT (HF card)",
+     "released": "2023-11",
+     "status": "stale",
+     "does": "LLM that reads and writes music as ABC notation and answers music-theory questions, trained on MusicPile.",
+     "good_at": "Understands theory as well as writing; quantised GGUFs run on CPU.",
+     "weak_at": "2023-era 7B; weaker than newer symbolic models.",
+     "people_say": "161 likes; replaced in practice by smaller specialised models.",
+     "links": {
+      "hf": "https://huggingface.co/m-a-p/ChatMusician"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MuseCoco",
+     "org": "MuseCoco authors (released as XinXuNLPer)",
+     "kind": "neural-model",
+     "params": "two-stage text-to-attribute and attribute-to-music models",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (HF tags)",
+     "released": "2023-06",
+     "status": "stale",
+     "does": "Two-stage pipeline: a model turns text into musical attributes, then a second model turns the attributes into MIDI.",
+     "good_at": "Interpretable attribute control.",
+     "weak_at": "2023 research code, little maintenance.",
+     "people_say": "Historic baseline; no new threads found.",
+     "links": {
+      "hf": "https://huggingface.co/XinXuNLPer/MuseCoco_text2attribute"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MidiTok",
+     "org": "Nathan Fradet (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "active",
+     "does": "Python package that tokenises MIDI for language-model training and inference (REMI, TSD, Octuple and others).",
+     "good_at": "The standard tokenizer layer for symbolic music models.",
+     "weak_at": "Only a toolkit; no generator.",
+     "people_say": "One issue notes that MIDI parsing speed has long been the bottleneck of its preprocessing and points to a faster C++ parser, symusic, as an alternative to miditoolkit.",
+     "links": {
+      "repo": "https://github.com/Natooz/MidiTok"
+     },
+     "community_links": [
+      "https://github.com/Natooz/MidiTok/issues/112"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "pretty_midi and music21",
+     "org": "Colin Raffel; Michael Cuthbert (MIT)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (pretty_midi); BSD-3-Clause (music21)",
+     "released": "2014 (pretty_midi); 2006 (music21)",
+     "status": "active",
+     "does": "Classical symbolic-music toolkits for reading, editing and writing MIDI and MusicXML, plus rule-based analysis and algorithmic composition such as Markov chains and chord grammars.",
+     "good_at": "Deterministic, editable and licence-friendly; the glue around every model here.",
+     "weak_at": "No learned generation of their own.",
+     "people_say": "Standard references in every symbolic-music pipeline.",
+     "links": {
+      "repo": "https://github.com/cuthbertLab/music21"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "slSeanWU/MIDI-LLM",
+    "AMAAI-Lab (text2midi, MidiCaps)",
+    "EleutherAI/aria",
+    "Metacreation Lab (GigaMIDI, MIDI-GPT)",
+    "M-A-P (SheetSage2, MusicPile)",
+    "projectlosangeles and asigalov61 datasets and transformers",
+    "ISMIR proceedings"
+   ],
+   "gap": "Nothing combines precise bar-level text control, multitrack structure and a permissive licence; MIDI-LLM carries the Llama licence and the strongest alternatives are non-commercial or piano-only."
+  },
+  {
+   "name": "Drum pattern generation",
+   "does": "Writes new drum patterns as MIDI or step-sequencer data (kick, snare, hats and fills) for a given style, tempo and feel.",
+   "uses": [
+    "Beat making and song sketching",
+    "Hardware sequencer and Eurorack patterns",
+    "Humanising or varying existing grooves",
+    "Game and loop-pack generation",
+    "Rhythm ideas for producers"
+   ],
+   "maturity": "unsolved",
+   "state_of_play": "This is a genuinely thin category. The only widely used neural drum generators are Google Magenta's 2018-2019 models (GrooVAE, MusicVAE drum loops, DrumsRNN), which run in the browser through Magenta.js but are no longer developed. Newer general MIDI models can write drum parts (MIDI-LLM, MIDI-GPT, the skytnt MIDI transformer) but none is tuned or evaluated for drum patterns specifically. Most practical open tools are rule-based or stochastic: Euclidean rhythm generators, probabilistic 'psychoacoustic' generators like Beatstoch, and style-engine pattern builders for hardware such as the Squarp Hapax. A few hobbyist projects wrap a general LLM with few-shot examples (pydrums). Audio models only touch drums indirectly: dettato-drums transcribes drum audio to MIDI, JASCO conditions on a drum track to make audio, and RAVE has a funk-drum timbre model. A Hacker News generative drum machine got attention in 2025 but is closed source.",
+   "entries": [
+    {
+     "name": "GrooVAE and MusicVAE drum loop models (Magenta)",
+     "org": "Google Magenta",
+     "kind": "neural-model",
+     "params": "about 60 MB per checkpoint",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "browser",
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "Variational autoencoders for 2-bar and 4-bar drum loops that can sample new patterns, interpolate between grooves, humanise quantised drums and add hi-hats; mirrored as TensorFlow checkpoints by community apps.",
+     "good_at": "Tiny; runs in the browser via Magenta.js; humanising and tap-to-drum are real, distinctive features.",
+     "weak_at": "TensorFlow-era, no maintenance of the original repository (archived); limited to short loops in a few styles.",
+     "people_say": "Still the model that hobbyist drum tools quote; a community 'Drum Studio' project mirrored the GrooVAE checkpoints for its AI groove generator.",
+     "links": {
+      "hf": "https://huggingface.co/AEmotionStudio/drumstudio-groovae-models",
+      "repo": "https://github.com/magenta/magenta-js"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DrumsRNN and the Neural Drum Machine (Magenta.js)",
+     "org": "Google Magenta",
+     "kind": "neural-model",
+     "params": "tiny (browser models)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "maintained",
+     "does": "LSTM drum-continuation model, with browser demos such as Neural Drum Machine and Drumbot, available through Magenta.js MusicRNN.",
+     "good_at": "Runs with no install; good teaching example.",
+     "weak_at": "Simple patterns; 2018 model class.",
+     "people_say": "Remains the first answer when someone asks for a neural drum machine in the browser.",
+     "links": {
+      "repo": "https://github.com/magenta/magenta-js"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Magenta Studio (Max for Live plugins)",
+     "org": "Google Magenta",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (repo LICENSE)",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Set of five plugins in a Max for Live device built on Magenta models; Magenta's documentation lists drum tools (Drumify, Groove) among them, which this run did not re-read.",
+     "good_at": "Works inside Ableton with no model setup.",
+     "weak_at": "Requires Ableton Live with Max for Live; models date from 2018-2019.",
+     "people_say": "Users recommend it inside Ableton Live and say it generates interesting melodic content at the click of a button. Complaints include a roughly 900 MB Max for Live device that struggled on a modest machine, and a request for Linux support.",
+     "links": {
+      "repo": "https://github.com/magenta/magenta-studio",
+      "home": "https://magenta.tensorflow.org/studio/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=36276589",
+      "https://news.ycombinator.com/item?id=20525018",
+      "https://news.ycombinator.com/item?id=23159574",
+      "https://github.com/magenta/magenta-studio/issues/13"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "GrooveTransformer",
+     "org": "Behzad Haki (Music Technology Group, UPF)",
+     "kind": "neural-model",
+     "params": "small (research model)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "No licence stated in the repository",
+     "released": "2022",
+     "status": "stale",
+     "does": "Variational version of the Monotonic Groove Transformer for generating drum grooves from rhythmic input (research code).",
+     "good_at": "Research prototype for interactive groove generation.",
+     "weak_at": "No licence; last pushed in 2023; setup is research-lab style.",
+     "people_say": "A few dozen GitHub stars; no forum discussion found.",
+     "links": {
+      "repo": "https://github.com/behzadhaki/GrooveTransformer"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Beatstoch",
+     "org": "James See (community)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Unlicense (public domain)",
+     "released": "2025-10",
+     "status": "active",
+     "does": "BPM-aware stochastic drum MIDI generator: probabilistic house, breaks and generic patterns with swing, ghost notes, golden-ratio microtiming and velocity curves, available as a pip package and CLI.",
+     "good_at": "Instant, no model; tempo-aware; humanise mode; public domain.",
+     "weak_at": "Only a few styles; the 'psychoacoustic' claims are the author's own and unproven.",
+     "people_say": "Posted on Hacker News in 2025 with no discussion.",
+     "links": {
+      "repo": "https://github.com/james-see/beatstoch"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45549718"
+     ]
+    },
+    {
+     "name": "pydrums",
+     "org": "Scribbletune contributors",
+     "kind": "tool-app",
+     "params": "uses any Ollama LLM (for example Llama 3.1 8B)",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-09",
+     "status": "stale",
+     "does": "Few-shot prompting of a local Ollama LLM with 200+ example drum patterns across 15+ styles to write a pattern from a description, then convert it to MIDI.",
+     "good_at": "Natural-language to drum MIDI with any local model; CLI and interactive mode.",
+     "weak_at": "Quality depends on the general LLM; tiny community; last push 2025-09.",
+     "people_say": "Eight GitHub stars; no discussion.",
+     "links": {
+      "repo": "https://github.com/scribbletune/pydrums"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Euclidean rhythm generators (Bjorklund algorithm; A-RYTH-MATIK)",
+     "org": "community (Modulove and others)",
+     "kind": "classical-method",
+     "params": "n/a (runs on a microcontroller)",
+     "footprint_gb": 0.001,
+     "runs_on": [
+      "mcu",
+      "cpu"
+     ],
+     "licence": "MIT (A-RYTH-MATIK; other implementations vary, for example GPL-3.0 for an Arduino one)",
+     "released": "2005 (algorithm); 2026 (A-RYTH-MATIK push)",
+     "status": "active",
+     "does": "Classical algorithm that spreads N hits across M steps as evenly as possible to produce world-music rhythms; implemented in Eurorack modules, Arduino sketches and plug-ins.",
+     "good_at": "Deterministic, tiny, hardware friendly; the well-understood non-neural baseline.",
+     "weak_at": "Rhythmic skeletons only; no style, fills or dynamics.",
+     "people_say": "Commenters use Euclidean generators as iPad and browser sequencers, and point to Toussaint's paper arguing that many traditional world rhythms are Euclidean patterns. One A-RYTH-MATIK user reported the gate-sequencer firmware's encoder and button stopped working while the euclid firmware worked.",
+     "links": {
+      "repo": "https://github.com/modulove/A-RYTH-MATIK"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46369942",
+      "https://news.ycombinator.com/item?id=33581942",
+      "https://github.com/modulove/A-RYTH-MATIK/issues/39"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Drum Pattern Generator for Squarp Hapax",
+     "org": "pokidokiman (community)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "Standalone HTML pattern engine with eight lanes, twelve styles, drop/fill/buildup/break variations, swing and seeded randomness for the Hapax sequencer.",
+     "good_at": "Works offline in a browser; reproducible seeds; research-backed rule sets.",
+     "weak_at": "Hardware-specific; rule-based, not learned.",
+     "people_say": "One star; no discussion.",
+     "links": {
+      "repo": "https://github.com/pokidokiman/drum-pattern-generator"
+     },
+     "community_links": []
+    },
+    {
+     "name": "General MIDI models used for drums (MIDI-LLM, MIDI-GPT, skytnt midi-model)",
+     "org": "various",
+     "kind": "neural-model",
+     "params": "0.2B to 1.4B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Llama 3.2 licence / CC-BY-NC / Apache-2.0 respectively",
+     "released": "2023 to 2026",
+     "status": "maintained",
+     "does": "Multi-instrument MIDI transformers whose token vocabularies include drum channels, so they can write or infill drum parts when prompted with a drum-heavy description or surrounding tracks.",
+     "good_at": "Can generate a whole arrangement with drums in context.",
+     "weak_at": "Not specialised or evaluated for drum feel; no controls like swing or groove templates.",
+     "people_say": "No drum-specific threads found; users ask for 'a DAW with autopilot', which these approximate.",
+     "links": {
+      "hf": "https://huggingface.co/slseanwu/MIDI-LLM_Llama-3.2-1B"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "magenta/magenta-js and the Groove MIDI Dataset",
+    "Music Technology Group, UPF (Behzad Haki)",
+    "Hugging Face search for 'drum' and 'groove'",
+    "r/edmproduction and r/WeAreTheMusicMakers (not reachable by this run)",
+    "Show HN beat-maker and sequencer posts",
+    "MIDI-GPT (Metacreation Lab) for drum infill"
+   ],
+   "gap": "No maintained, permissively licensed neural model is built specifically for drum patterns; the best learned option is Google's 2019 GrooVAE and everything newer is generic MIDI or rule-based."
+  },
+  {
+   "name": "Neural audio codecs and vocoders",
+   "does": "Compresses audio into a few tokens or a compact latent and turns it back into sound, or turns spectrograms into waveforms; the plumbing inside TTS, music and speech-LLM models.",
+   "uses": [
+    "Back-end of TTS and music generators",
+    "Low-bitrate voice and music compression",
+    "Audio tokens for speech language models",
+    "Latent spaces for diffusion audio models",
+    "Spectrogram-to-waveform conversion"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Vocoders are a solved commodity: BigVGAN v2, Vocos and HiFi-GAN are MIT-licensed, run on CPU and sit inside most TTS and music stacks. The action moved to codecs designed for language models: low-frame-rate, few-codebook tokenizers such as Mimi, SNAC, WavTokenizer, FocalCodec, NeuCodec, X-codec2 and the MOSS tokenizers, plus continuous 48 kHz autoencoders (KVAE-Audio, the Stable Audio autoencoder) that serve as latent spaces for diffusion. Music generators now ship their own codecs (HeartCodec, SpectroStream, the YuE2 VAE). People explain the appeal as getting audio into LLMs, with the caveat that audio tokens cost several times more than text. Licences matter: X-codec2 is non-commercial, Mimi is CC-BY-4.0, Stable Codec is under the Stability Community licence. Classical codecs (Opus, Codec2) remain the answer when you need bit-exact streaming, tiny CPUs or radio.",
+   "entries": [
+    {
+     "name": "BigVGAN v2",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "about 0.1B",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "Universal GAN vocoder with anti-aliased periodic activations, released at 22, 24 and 44 kHz with fused CUDA kernels; turns mel spectrograms into waveforms.",
+     "good_at": "Robust across speech, music and sound; very high download counts; fused CUDA kernel for speed.",
+     "weak_at": "Heavier than Vocos; the repo releases include training state so the downloads look large.",
+     "people_say": "The comments are mostly community pull requests on the repo rather than user reviews. Contributors who fine-tuned the models on their own datasets hit bugs around wav scaling, padding of short clips, and mismatched mel and waveform lengths. Others sent cleanups and fixes, such as input validation in save_audio, and noted that the fused CUDA kernel load test never actually imported the kernels.",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/bigvgan_v2_44khz_128band_512x",
+      "repo": "https://github.com/NVIDIA/BigVGAN",
+      "paper": "https://arxiv.org/abs/2206.04658"
+     },
+     "community_links": [
+      "https://github.com/NVIDIA/BigVGAN/pull/7",
+      "https://github.com/NVIDIA/BigVGAN/pull/29",
+      "https://github.com/NVIDIA/BigVGAN/pull/22",
+      "https://github.com/NVIDIA/BigVGAN/pull/4",
+      "https://github.com/NVIDIA/BigVGAN/pull/28"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Vocos",
+     "org": "Charactr / Gemelo AI",
+     "kind": "neural-model",
+     "params": "about 14M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-06",
+     "status": "maintained",
+     "does": "Fast neural vocoder that predicts Fourier spectral coefficients and uses an inverse FFT, so it generates audio in one pass; mel and EnCodec-token variants.",
+     "good_at": "Very fast on CPU; tiny; the default in several open TTS projects.",
+     "weak_at": "Mel versions are tied to 24 kHz or the trained mel settings; less robust than BigVGAN on odd audio.",
+     "people_say": "Practitioners praise Vocos's quality at very low bitrates, with several calling the 1.5 kbps EnCodec-token voice samples \"amazing\" and suggesting it as a comparison point against codecs like DAC, which one commenter says has better reconstruction from the same EnCodec tokens. It is also used as the final upsampling/enhancement stage in open TTS pipelines such as WhisperSpeech. GitHub issues show people trying to extend it, asking about ONNX export and training at other sample rates like 32k and 48k, and hitting mismatches when plugging it into Matcha-TTS (robotic, quiet output) and config errors when training.",
+     "links": {
+      "hf": "https://huggingface.co/charactr/vocos-mel-24khz",
+      "repo": "https://github.com/gemelo-ai/vocos",
+      "paper": "https://arxiv.org/abs/2306.00814"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39982446",
+      "https://news.ycombinator.com/item?id=39978412",
+      "https://news.ycombinator.com/item?id=39548028",
+      "https://news.ycombinator.com/item?id=39547944",
+      "https://news.ycombinator.com/item?id=39038487",
+      "https://github.com/gemelo-ai/vocos/issues/38"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "HiFi-GAN",
+     "org": "Jungil Kong et al.",
+     "kind": "neural-model",
+     "params": "about 14M",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "maintained",
+     "does": "The classic GAN vocoder family (V1, V2, V3) that made real-time neural vocoding practical; pretrained checkpoints ship in SpeechBrain, ESPnet, NeMo and SpeechT5.",
+     "good_at": "Lightweight; runs on CPU and phones; thousands of pretrained voices.",
+     "weak_at": "Older and less robust than BigVGAN or Vocos on unseen audio.",
+     "people_say": "Practitioners recommend HiFi-GAN as the default neural vocoder to pair with Tacotron 2-style synthesizers. One says it is faster and much higher quality than Griffin-Lim or WaveGlow, and it is still widely built into newer TTS stacks such as XTTS and an iSTFTNet/Snake variant. Some suggest BigVGAN as a better alternative, or MelGAN/MB-MelGAN for CPU-only boards. GitHub issues mostly show people struggling with practical details: mel settings that don't match other TTS systems and give distorted audio, adapting it to 16k data, fine-tuning from the pretrained checkpoints, and TorchScript export.",
+     "links": {
+      "repo": "https://github.com/jik876/hifi-gan",
+      "paper": "https://arxiv.org/abs/2010.05646",
+      "hf": "https://huggingface.co/microsoft/speecht5_hifigan"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=34215252",
+      "https://news.ycombinator.com/item?id=34002768",
+      "https://news.ycombinator.com/item?id=40438594",
+      "https://news.ycombinator.com/item?id=34215570",
+      "https://news.ycombinator.com/item?id=37969612",
+      "https://news.ycombinator.com/item?id=47311520"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "EnCodec",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "19M to 23M",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT (code and the 48 kHz card; check each checkpoint)",
+     "released": "2022",
+     "status": "stale",
+     "does": "Streaming convolutional audio codec with residual vector quantisation at 1.5 to 24 kbps; supplies the audio tokens for MusicGen and AudioGen.",
+     "good_at": "Small and simple; widely integrated (Transformers, MLX, GGUF).",
+     "weak_at": "Quality at low bitrates is surpassed by DAC and newer codecs; last repository push was January 2024.",
+     "people_say": "Still the tokenizer inside many older music and TTS models.",
+     "links": {
+      "hf": "https://huggingface.co/facebook/encodec_24khz",
+      "repo": "https://github.com/facebookresearch/encodec"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DAC (Descript Audio Codec)",
+     "org": "Descript",
+     "kind": "neural-model",
+     "params": "about 0.08B (44 kHz)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-06",
+     "status": "maintained",
+     "does": "High-fidelity RVQGAN codec that compresses 44.1 kHz audio to roughly 8 kbps and is reused as a decoder or tokenizer in many generators.",
+     "good_at": "Excellent reconstruction of music and speech; MLX versions exist.",
+     "weak_at": "Many codebooks make it awkward for language models; heavier than SNAC.",
+     "people_say": "Users on GitHub praise the release as great, clean work, and report that encoding and decoding work out of the box. Pain points are that training can hang, that chunked inference gives different discrete codes depending on chunk length (a problem for training models on the codes), and requests for discriminator checkpoints, comparisons with other open codecs like HiFi-Codec, and guidance on varying codebook counts.",
+     "links": {
+      "hf": "https://huggingface.co/descript/descript-audio-codec",
+      "repo": "https://github.com/descriptinc/descript-audio-codec"
+     },
+     "community_links": [
+      "https://github.com/descriptinc/descript-audio-codec/issues/3",
+      "https://github.com/descriptinc/descript-audio-codec/issues/26",
+      "https://github.com/descriptinc/descript-audio-codec/issues/39",
+      "https://github.com/descriptinc/descript-audio-codec/issues/18",
+      "https://github.com/descriptinc/descript-audio-codec/issues/9"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SNAC (Multi-Scale Neural Audio Codec)",
+     "org": "Hubert Siuzdak",
+     "kind": "neural-model",
+     "params": "19.8M (24 kHz speech), 54.5M (32 kHz music/SFX), 44 kHz",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "Hierarchical RVQ codec whose coarse tokens run at lower rates (12, 23 and 47 Hz), giving about 1 to 2.6 kbps; separate speech and music models.",
+     "good_at": "Very low bitrate; small enough for CPU; GGUF and ONNX ports.",
+     "weak_at": "Speech model is not for music; 24 kHz limit on the speech checkpoint.",
+     "people_say": "Users on GitHub praise the work and ask practical questions: whether LLM-generated SNAC tokens can be decoded into audio for synthesis, whether pretrained weights can run in streaming chunks, and for example reconstruction code. One person who replicated the training following DAC could not quite match the released results, especially on STFT loss, and asked for the training script. Another who built a similar coarse-to-fine structure reported low reconstruction quality from a 12.5 Hz first layer for TTS and moved to 25 Hz, thinking 12.5 Hz may be enough for music.",
+     "links": {
+      "hf": "https://huggingface.co/hubertsiuzdak/snac_24khz",
+      "repo": "https://github.com/hubertsiuzdak/snac",
+      "paper": "https://arxiv.org/abs/2410.14411"
+     },
+     "community_links": [
+      "https://github.com/hubertsiuzdak/snac/issues/24",
+      "https://github.com/hubertsiuzdak/snac/issues/5",
+      "https://github.com/hubertsiuzdak/snac/issues/31",
+      "https://github.com/hubertsiuzdak/snac/issues/20",
+      "https://github.com/hubertsiuzdak/snac/issues/1"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Mimi",
+     "org": "Kyutai",
+     "kind": "neural-model",
+     "params": "96M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2024-09",
+     "status": "active",
+     "does": "Streaming neural codec at a 12.5 Hz frame rate and about 1.1 kbps that distils semantic information into its first codebook; the audio front end of the Moshi speech model.",
+     "good_at": "Streaming, semantically meaningful tokens, very low rate; ONNX version.",
+     "weak_at": "Speech-oriented; attribution licence.",
+     "people_say": "Kyutai's explainer on putting audio into LLMs drew a large Hacker News thread, where people noted audio tokens cost several times more than text and asked why speech is not tokenised end-to-end.",
+     "links": {
+      "hf": "https://huggingface.co/kyutai/mimi",
+      "repo": "https://github.com/kyutai-labs/moshi",
+      "paper": "https://arxiv.org/pdf/2410.00037",
+      "home": "https://kyutai.org/next/codec-explainer"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45655161"
+     ]
+    },
+    {
+     "name": "WavTokenizer",
+     "org": "Ji et al. (academic; ggml and Swiss AI ports)",
+     "kind": "neural-model",
+     "params": "76M (large unified); small and medium variants",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Acoustic codec using a single codebook at 40 to 75 tokens per second, so an LLM needs only one token per frame; a ggml build exists for llama.cpp-style use.",
+     "good_at": "One codebook per frame; tiny; MIT licence.",
+     "weak_at": "Lower reconstruction fidelity than multi-codebook codecs.",
+     "people_say": "Ports from ggml-org and Swiss AI keep it alive in llama.cpp-style TTS projects.",
+     "links": {
+      "hf": "https://huggingface.co/swiss-ai/wavtokenizer-large-unify-40token"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FocalCodec",
+     "org": "Luca Della Libera (academic)",
+     "kind": "neural-model",
+     "params": "142M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Low-bitrate speech codec with 50, 25 and 12.5 Hz variants and causal streaming versions.",
+     "good_at": "Very low bitrate with decent quality; Apache licence; streaming variants.",
+     "weak_at": "Speech only; modest uptake.",
+     "people_say": "Small download counts; used in speech-codec comparison papers.",
+     "links": {
+      "hf": "https://huggingface.co/lucadellalib/focalcodec_50hz"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "NeuCodec",
+     "org": "Neuphonic",
+     "kind": "neural-model",
+     "params": "0.63B (distilled and int8 ONNX decoder variants)",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Speech codec with a distilled version and an int8 ONNX decoder for CPU use.",
+     "good_at": "Apache licence; tiny decoder for on-device TTS; 59k monthly downloads.",
+     "weak_at": "Speech-only.",
+     "people_say": "The few relevant comments are about licensing and openness. One commenter notes the codec is released openly on Hugging Face, but others point out that it was trained on proprietary data and that the model card still calls it a \"proprietary\" codec, which they think should be corrected. It is also described as the codec behind a speech language model that sounds more realistic than the robotic Piper.",
+     "links": {
+      "hf": "https://huggingface.co/neuphonic/neucodec"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45452015",
+      "https://news.ycombinator.com/item?id=45451266",
+      "https://news.ycombinator.com/item?id=45451109"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "X-codec2",
+     "org": "HKUST Audio",
+     "kind": "neural-model",
+     "params": "0.82B",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Single-codebook semantic-aware speech codec used to make speech tokens for LLM-based TTS (Llasa and variants).",
+     "good_at": "One token per frame; strong semantic content; many fine-tunes (anime voices).",
+     "weak_at": "Non-commercial; large for a codec.",
+     "people_say": "Practitioners describe X-codec2 as a simpler 16 kHz single-codebook codec that makes Llasa well suited to one-shot voice cloning, since reference audio isn't degraded as much during tokenization as with Orpheus's SNAC codec. One commenter pushes back that it is still a lossy neural codec (about 50 tokens/s) and asks what people use to upsample its output to 44.1 or 48 kHz.",
+     "links": {
+      "hf": "https://huggingface.co/HKUSTAudio/xcodec2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43865729",
+      "https://news.ycombinator.com/item?id=43866934"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MOSS-Audio-Tokenizer (Nano and full)",
+     "org": "OpenMOSS",
+     "kind": "neural-model",
+     "params": "22M Nano; 1.77B full",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Causal transformer audio tokenizer for 48 kHz stereo at 12.5 Hz with 16 residual codebooks, used by MOSS-TTS; a 22M Nano version is the lightweight option.",
+     "good_at": "Stereo 48 kHz at a very low frame rate; Apache licence; Nano is tiny (about 259k monthly downloads).",
+     "weak_at": "Full version is large; relatively new.",
+     "people_say": "The Nano build is among the most downloaded new codecs of 2026.",
+     "links": {
+      "hf": "https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano",
+      "paper": "https://arxiv.org/abs/2602.10934"
+     },
+     "community_links": []
+    },
+    {
+     "name": "KVAE-Audio",
+     "org": "Kandinsky Lab",
+     "kind": "neural-model",
+     "params": "167M",
+     "footprint_gb": 1,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-06",
+     "status": "active",
+     "does": "Continuous full-band 48 kHz audio autoencoder designed as a latent space for generative models; available in Hugging Face Diffusers as AutoencoderKLKVAEAudio.",
+     "good_at": "Improves generation under a fixed generator in the authors' tests; integrates with diffusers.",
+     "weak_at": "Continuous latents, not tokens, so not for language-model use.",
+     "people_say": "Introduced with a Habr article and technical report; a few hundred monthly downloads.",
+     "links": {
+      "hf": "https://huggingface.co/kandinskylab/KVAE-Audio"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "SpectroStream",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "decoder 0.2 GB in the Magenta RT 2 repo",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "apple",
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "CC-BY-4.0 weights (inside Magenta RealTime 2)",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Residual-vector-quantised codec for stereo 48 kHz music at 25 Hz frame rate and 16 kbps; the audio tokenizer used by Magenta RealTime.",
+     "good_at": "Music-grade stereo codec that is streaming friendly.",
+     "weak_at": "Distributed only inside Magenta repositories.",
+     "people_say": "Ported to phones as part of the Magenta RT 2 on-device work.",
+     "links": {
+      "hf": "https://huggingface.co/google/magenta-realtime-2",
+      "paper": "https://arxiv.org/abs/2508.05207"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HeartCodec",
+     "org": "MuLa Labs",
+     "kind": "neural-model",
+     "params": "1.7B",
+     "footprint_gb": 6,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "The audio codec shipped with HeartMuLa music models, with an encoder-only release for extracting tokens.",
+     "good_at": "Apache licence; matched to HeartMuLa.",
+     "weak_at": "Large for a codec; used almost only with HeartMuLa.",
+     "people_say": "The only relevant comment is from the HeartMuLa team itself, who describe HeartCodec as a new 12.5 Hz codec that achieves higher compression without losing musicality. No independent practitioner feedback on it appears in these comments.",
+     "links": {
+      "hf": "https://huggingface.co/HeartMuLa/HeartCodec-oss-20260123"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46955725"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Stable Codec (TAAE) speech 16k",
+     "org": "Stability AI",
+     "kind": "neural-model",
+     "params": "0.95B",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Stability AI Community Licence ('other')",
+     "released": "2025-01",
+     "status": "stale",
+     "does": "Transformer audio autoencoder producing very low-rate speech tokens at 16 kHz.",
+     "good_at": "Extreme compression for speech language models.",
+     "weak_at": "Large; Stability licence; little ecosystem.",
+     "people_say": "Very low download numbers.",
+     "links": {
+      "hf": "https://huggingface.co/stabilityai/stable-codec-speech-16k"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Opus",
+     "org": "Xiph.Org / IETF",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2012",
+     "status": "active",
+     "does": "Standard low-latency lossy audio codec for voice and music from 6 to 510 kbps, used in WebRTC and many streaming systems; no neural model needed.",
+     "good_at": "Ubiquitous, tiny CPU cost, hardware and browser support.",
+     "weak_at": "At very low bitrates neural codecs can sound better.",
+     "people_say": "The practical default whenever bit-exact streaming or a standard is needed.",
+     "links": {
+      "repo": "https://github.com/xiph/opus"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Codec 2",
+     "org": "David Rowe",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.001,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "LGPL-2.1",
+     "released": "2010",
+     "status": "active",
+     "does": "Open source very-low-bitrate speech codec (700 to 3200 bps) written in C99, used by the FreeDV digital voice radio protocol and an STM32 build.",
+     "good_at": "Runs on microcontrollers; tiny; open and patent-free.",
+     "weak_at": "Speech only; robotic compared with neural codecs.",
+     "people_say": "Core of amateur-radio digital voice.",
+     "links": {
+      "repo": "https://github.com/drowe67/codec2"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "LPCNet and FARGAN",
+     "org": "Xiph.Org (Jean-Marc Valin)",
+     "kind": "neural-model",
+     "params": "very small (FARGAN about 0.6 GFLOPs)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "mcu"
+     ],
+     "licence": "BSD-style (Mozilla and Xiph copyright notices)",
+     "released": "2018",
+     "status": "stale",
+     "does": "Hybrid DSP-plus-small-network vocoders for low-bitrate speech; LPCNet's repository says it is no longer developed and recommends the more efficient FARGAN.",
+     "good_at": "Very low compute; designed to run on phones and edge devices.",
+     "weak_at": "Speech only; LPCNet itself is no longer maintained.",
+     "people_say": "The authors point users to FARGAN, which is described as better quality at a fifth of the optimised LPCNet cost.",
+     "links": {
+      "repo": "https://github.com/xiph/LPCNet",
+      "paper": "https://arxiv.org/abs/2405.21069"
+     },
+     "community_links": []
+    },
+    {
+     "name": "WORLD vocoder and PyWorld",
+     "org": "Masanori Morise; Jeremy Hsu (Python wrapper)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Modified BSD (WORLD); MIT (PyWorld)",
+     "released": "2016",
+     "status": "maintained",
+     "does": "Classical analysis and resynthesis system that splits speech or singing into pitch, spectral envelope and aperiodicity for editing or resynthesis with no neural network.",
+     "good_at": "Deterministic, fast, patent-free; still used for feature extraction in voice and singing pipelines.",
+     "weak_at": "Audible vocoder buzz compared with neural vocoders.",
+     "people_say": "Users report good audio quality from WORLD synthesis but slow speed on phones, and ask how to cut the FFT work in realtime synthesis. Others find that f0 extracted from different microphones varies widely.",
+     "links": {
+      "repo": "https://github.com/mmorise/World",
+      "home": "https://github.com/JeremyCCHsu/Python-Wrapper-for-World-Vocoder"
+     },
+     "community_links": [
+      "https://github.com/mmorise/World/issues/134",
+      "https://github.com/mmorise/World/issues/77",
+      "https://github.com/mmorise/World/issues/47"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "huggingface.co/nvidia and kyutai",
+    "OpenMOSS-Team audio tokenizers",
+    "kandinskylab (KVAE-Audio)",
+    "audio.cpp codecs (miocodec and others)",
+    "Hugging Face audio-to-audio and feature-extraction tags",
+    "Interspeech and ICASSP codec papers"
+   ],
+   "gap": ""
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Cover, remix and repaint of existing songs",
+   "family": "Generation: video, music & sound",
+   "why": "Several 2026 open models now take a reference track and rewrite it (new genre, changed lyrics, repainted section) rather than generating from scratch, which is a different workflow from text-to-song and from stem separation.",
+   "examples": [
+    "MuLaCover",
+    "ACE-Step 1.5 cover and repaint",
+    "YuE2 melody-conditioned covers",
+    "Stable Audio 3 inpainting and continuation"
+   ]
+  },
+  {
+   "name": "Unified audio scene generation (speech, music and effects in one prompt)",
+   "family": "Generation: video, music & sound",
+   "why": "MiDashengLM-Gen, Dasheng-AudioGen and Foley-Omni generate mixed scenes with dialogue, music, effects and room tone together, which does not fit cleanly under sound effects, TTS or music generation.",
+   "examples": [
+    "MiDashengLM-Gen",
+    "Dasheng-AudioGen",
+    "Foley-Omni"
+   ]
+  },
+  {
+   "name": "Lyrics transcription and lyric-to-audio alignment",
+   "family": "Speech & audio",
+   "why": "Song generators and cover tools need lyric transcription from music and forced alignment of lyrics to sung audio; models like HeartTranscriptor and MMS forced aligners are shipped alongside song models but are not catalogued.",
+   "examples": [
+    "HeartTranscriptor-oss",
+    "MMS forced aligner (used in YuE2 pipelines)",
+    "Whisper-family lyric transcription"
+   ]
+  },
+  {
+   "name": "Beat, downbeat and tempo tracking",
+   "family": "Speech & audio",
+   "why": "Loop, drum and jamming tools depend on beat and downbeat detection; Beat This ports (ONNX, GGUF) are already downloaded in the thousands, alongside classical librosa and madmom trackers.",
+   "examples": [
+    "Beat This (ONNX and GGUF ports)",
+    "librosa beat tracker",
+    "madmom"
+   ]
+  },
+  {
+   "name": "Music model fine-tuning and LoRA training tools",
+   "family": "Tools & runtimes",
+   "why": "ACE-Step, YuE2, Stable Audio and Foundation-1 communities fine-tune with LoRA on a few songs or samples; trainers such as Side-Step, HOT-Step CPP and stable-audio-tools are a distinct tooling layer.",
+   "examples": [
+    "Side-Step (ACE-Step LoRA/LoKR trainer)",
+    "HOT-Step CPP joint AR/NAR adapter trainer",
+    "stable-audio-tools",
+    "Ruach Studio"
+   ]
+  },
+  {
+   "name": "Local music studios and audio runtimes (GGUF / ggml front ends)",
+   "family": "Tools & runtimes",
+   "why": "audio.cpp, acestep.cpp, Remiqora, Ruach Studio and ComfyUI nodes are how most people actually run these models on 8 to 16 GB hardware, and they carry their own licences and bugs (for example peak clipping in yue2.cpp).",
+   "examples": [
+    "audio.cpp",
+    "acestep.cpp",
+    "Remiqora",
+    "Ruach Studio",
+    "thinksound.cpp",
+    "ComfyUI music and audio nodes"
+   ]
+  },
+  {
+   "name": "Real-time and on-device music inference on phones",
+   "family": "Tiny, TinyML & on-device",
+   "why": "Magenta RealTime 2 small and Stable Audio Open Small have community Core ML and OpenCL ports running on iPhone and Android, which suggests a phone-music category distinct from desktop generation.",
+   "examples": [
+    "Magenta RT 2 iPhone Core ML port",
+    "Magenta RT 2 Android OpenCL port",
+    "Stable Audio Open Small on iOS and Android"
+   ]
+  },
+  {
+   "name": "Singing voice synthesis and conversion",
+   "family": "Generation: video, music & sound",
+   "why": "Local singing synthesis (DiffSinger-style engines) and voice conversion are distinct from song generation.",
+   "examples": [
+    "DiffSinger / OpenUtau",
+    "RVC",
+    "SoulX-Singer (unverified)"
+   ]
+  },
+  {
+   "name": "Video frame interpolation and upscaling",
+   "family": "Generation: video, music & sound",
+   "why": "Small models and classic methods that make generated clips smoother and sharper.",
+   "examples": [
+    "RIFE",
+    "FILM",
+    "Real-ESRGAN video",
+    "FFmpeg minterpolate"
+   ]
+  },
+  {
+   "name": "Talking-head, lip-sync and avatar video",
+   "family": "Generation: video, music & sound",
+   "why": "Audio-driven face animation fits small GPUs and is widely used.",
+   "examples": [
+    "Wav2Lip",
+    "LivePortrait",
+    "MuseTalk",
+    "Wan S2V"
+   ]
+  },
+  {
+   "name": "Video editing, v2v and controllable video",
+   "family": "Generation: video, music & sound",
+   "why": "Video-to-video, camera-control and ControlNet-style tools are used with the base generators.",
+   "examples": [
+    "VACE",
+    "Wan Fun-Control",
+    "ReCamMaster"
+   ]
+  },
+  {
+   "name": "Stem separation",
+   "family": "Generation: video, music & sound",
+   "why": "Source separation is a core tool in local music workflows.",
+   "examples": [
+    "Demucs",
+    "Spleeter",
+    "BS-RoFormer"
+   ]
+  },
+  {
+   "name": "Text-to-video LoRA and fine-tuning trainers",
+   "family": "Generation: video, music & sound",
+   "why": "Training tooling (musubi-tuner, diffusion-pipe) is how most people customise Wan and LTX.",
+   "examples": [
+    "musubi-tuner",
+    "diffusion-pipe",
+    "AI-Toolkit"
+   ]
+  }
+ ]
+}

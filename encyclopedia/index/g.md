@@ -1,0 +1,492 @@
+# G
+
+488 entries. [All letters](../INDEX.md) · [families](../README.md)
+
+- [g2o](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#g2o) — SLAM (live mapping and localisation)
+- [g2o](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#g2o) — Kalman filters and state estimation
+- [g2p-en (Kyubyong g2p)](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#g2p-en-kyubyong-g2p) — Grapheme-to-phoneme and phonemizers
+- [GAGAvatar](../generation-image-3d-animation/3d-gaussian-head-and-body-avatars.md#gagavatar) — 3D Gaussian head and body avatars
+- [Galaxy Zoo label sets](../science-bio-medical/galaxy-morphology.md#galaxy-zoo-label-sets) — Galaxy morphology
+- [Galaxy10 DECaLS community classifiers](../science-bio-medical/galaxy-morphology.md#galaxy10-decals-community-classifiers) — Galaxy morphology
+- [Galileo](../geospatial-earth-observation/earth-observation-foundation-models.md#galileo) — Earth-observation foundation models
+- [Galvanize 3](../agents-safety/prompt-injection-detection.md#galvanize-3) — Prompt-injection detection
+- [Galvanize-3](../agents-safety/agent-defence-frameworks.md#galvanize-3) — Agent defence frameworks
+- [Gambit](../classic-cv-audio-signal-search-engines-pre-deep-learning/imperfect-information-game-solvers-cfr-postflop-solver-openspiel-cfr.md#gambit) — Imperfect-information game solvers (CFR, postflop-solver, OpenSpiel CFR)
+- [GameScaling and GameDojo (THUSI-Lab)](../robotics-games-simulation/game-playing-and-npc-agents.md#gamescaling-and-gamedojo-thusi-lab) — Game-playing and NPC agents
+- [GameSoul-AI-NPC-4B](../robotics-games-simulation/npc-dialogue-fine-tunes.md#gamesoul-ai-npc-4b) — NPC dialogue fine-tunes
+- [GantMan nsfw_model](../vision/nsfw-image-detection.md#gantman-nsfw_model) — NSFW image detection
+- [GAP](../time-series-tabular-classic-ml/computer-algebra-systems-sympy-maxima-pari-gp.md#gap) — Computer algebra systems (SymPy, Maxima, PARI/GP)
+- [garak](../agents-safety/llm-red-teaming-scanners-and-guard-evaluation-harnesses-garak-pyrit-pr.md#garak) — LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)
+- [Gated recurrent unit (GRU)](../neural-networks-and-graph-learning/core-neural-network-architectures-mlp-cnn-lstm-transformer-autoencoder.md#gated-recurrent-unit-gru) — Core neural network architectures (MLP, CNN, LSTM, transformer, autoencoder)
+- [Gaussian Head Avatar](../generation-image-3d-animation/3d-gaussian-head-and-body-avatars.md#gaussian-head-avatar) — 3D Gaussian head and body avatars
+- [Gaussian-splatting SLAM (MonoGS and SplaTAM)](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#gaussian-splatting-slam-monogs-and-splatam) — SLAM (live mapping and localisation)
+- [gaussian-vrm](../generation-image-3d-animation/3d-gaussian-head-and-body-avatars.md#gaussian-vrm) — 3D Gaussian head and body avatars
+- [GaussianAvatars](../generation-image-3d-animation/3d-gaussian-head-and-body-avatars.md#gaussianavatars) — 3D Gaussian head and body avatars
+- [GaussianDreamer and Kiss3DGen](../generation-image-3d-animation/text-to-3d.md#gaussiandreamer-and-kiss3dgen) — Text-to-3D
+- [gaze-estimation-adas-0002 (OpenVINO Open Model Zoo)](../long-tail-domains/gaze-tracking.md#gaze-estimation-adas-0002-openvino-open-model-zoo) — Gaze tracking
+- [Gaze-LLE](../long-tail-domains/gaze-tracking.md#gaze-lle) — Gaze tracking
+- [GazeAnywhere](../long-tail-domains/gaze-tracking.md#gazeanywhere) — Gaze tracking
+- [GazeFollower](../long-tail-domains/gaze-tracking.md#gazefollower) — Gaze tracking
+- [GazeInception-Lite](../long-tail-domains/gaze-tracking.md#gazeinception-lite) — Gaze tracking
+- [GazeMoE](../long-tail-domains/gaze-tracking.md#gazemoe) — Gaze tracking
+- [GazeTracking (antoinelame)](../long-tail-domains/gaze-tracking.md#gazetracking-antoinelame) — Gaze tracking
+- [GB-GA (graph genetic algorithm)](../science-bio-medical/molecular-generation-and-de-novo-design.md#gb-ga-graph-genetic-algorithm) — Molecular generation and de novo design
+- [gCastle (trustworthyAI)](../time-series-tabular-classic-ml/causal-discovery-learning-cause-and-effect-graphs-from-data.md#gcastle-trustworthyai) — Causal discovery: learning cause-and-effect graphs from data
+- [GCC-PHAT, SRP-PHAT and MUSIC direction finding](../speech-audio/microphone-array-beamforming-and-sound-source-localisation.md#gcc-phat-srp-phat-and-music-direction-finding) — Microphone-array beamforming and sound source localisation
+- [GDScript Toolkit (gdlint, gdformat)](../mid-size-single-job-llms/engine-verified-language-coders.md#gdscript-toolkit-gdlint-gdformat) — Engine-verified language coders
+- [gdx-ai](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#gdx-ai) — Pathfinding and classic game AI
+- [GEAR-SONIC](../robotics-games-simulation/robot-locomotion-and-whole-body-control-policies-rl-trained-onnx-polic.md#gear-sonic) — Robot locomotion and whole-body control policies (RL-trained ONNX policies, GEAR-SONIC)
+- [GEARS](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#gears) — Single-cell and transcriptomics foundation models
+- [GeCo2](../vision/class-agnostic-and-exemplar-based-object-counting-including-crowd-dens.md#geco2) — Class-agnostic and exemplar-based object counting (including crowd density counting)
+- [Gecode](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#gecode) — Constraint, SAT and optimisation solvers
+- [GECToR](../documents-text/spelling-and-grammar-checking.md#gector) — Spelling and grammar checking
+- [GECToR](../documents-text/controllable-text-rewriting-and-detoxification-coedit-paradetox-style.md#gector) — Controllable text rewriting and detoxification (CoEdIT, ParaDetox style)
+- [gediDB](../geospatial-earth-observation/canopy-height-and-above-ground-biomass-estimation.md#gedidb) — Canopy height and above-ground biomass estimation
+- [GEKKO](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#gekko) — Constraint, SAT and optimisation solvers
+- [GEM-X](../vision/3d-human-pose-mesh-recovery-and-markerless-motion-capture.md#gem-x) — 3D human pose, mesh recovery and markerless motion capture
+- [Gemma 3 (4B) as Karakeep text model](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#gemma-3-4b-as-karakeep-text-model) — Bookmark and note auto-tagging
+- [Gemma 3 1B (instruction-tuned)](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#gemma-3-1b-instruction-tuned) — Tiny language models (100-600M)
+- [Gemma 3 270M](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#gemma-3-270m) — Tiny language models (100-600M)
+- [Gemma 3 270M (270M-it)](../tiny-tinyml-on-device/task-distilled-specialist-small-lms-teacher-to-student-single-task-270.md#gemma-3-270m-270m-it) — Task-distilled specialist small LMs (teacher-to-student single-task 270M-4B models)
+- [Gemma 3 270M and 1B](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#gemma-3-270m-and-1b) — Background task models for chat apps
+- [Gemma 3 270M and T5Gemma 2](../documents-text/summarization.md#gemma-3-270m-and-t5gemma-2) — Summarization
+- [Gemma 3 27B IT QAT (Q4_0 GGUF)](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#gemma-3-27b-it-qat-q4_0-gguf) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
+- [Gemma 3 27B-it (Q4_K_M)](../long-tail-domains/subtitle-translation-and-matching.md#gemma-3-27b-it-q4_k_m) — Subtitle translation and matching
+- [Gemma 3 27B-it (Q4_K_M)](../vision/small-vision-language-models-image-chat.md#gemma-3-27b-it-q4_k_m) — Small vision-language models (image chat)
+- [Gemma 3 27B-it QAT (Q4_0 / Q5_K_M)](../documents-text/document-ocr-and-parsing-small-vlms.md#gemma-3-27b-it-qat-q4_0--q5_k_m) — Document OCR and parsing (small VLMs)
+- [Gemma 3 27B-it QAT (Q4_0 / Q5_K_M)](../documents-text/machine-translation.md#gemma-3-27b-it-qat-q4_0--q5_k_m) — Machine translation
+- [Gemma 3 27B-it QAT (Q4_0 / Q5_K_M)](../documents-text/summarization.md#gemma-3-27b-it-qat-q4_0--q5_k_m) — Summarization
+- [Gemma 3 27B-it QAT (Q4_0 / Q5_K_M)](../documents-text/controllable-text-rewriting-and-detoxification-coedit-paradetox-style.md#gemma-3-27b-it-qat-q4_0--q5_k_m) — Controllable text rewriting and detoxification (CoEdIT, ParaDetox style)
+- [Gemma 3 27B-it QAT (Q4_0)](../mid-size-single-job-llms/creative-writing-and-roleplay.md#gemma-3-27b-it-qat-q4_0) — Creative writing and roleplay
+- [Gemma 3 4B and 12B (QAT)](../vision/small-vision-language-models-image-chat.md#gemma-3-4b-and-12b-qat) — Small vision-language models (image chat)
+- [Gemma 3n (E2B / E4B)](../vision/video-question-answering-small-video-llms.md#gemma-3n-e2b--e4b) — Video question answering (small video LLMs)
+- [Gemma 3n E2B](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#gemma-3n-e2b) — Tiny language models (100-600M)
+- [Gemma 3n E2B / E4B](../speech-audio/small-audio-llms-and-speech-to-speech.md#gemma-3n-e2b--e4b) — Small audio LLMs and speech-to-speech
+- [Gemma 3n E2B / E4B](../vision/small-vision-language-models-image-chat.md#gemma-3n-e2b--e4b) — Small vision-language models (image chat)
+- [Gemma 4 (E2B / E4B / 12B)](../vision/video-question-answering-small-video-llms.md#gemma-4-e2b--e4b--12b) — Video question answering (small video LLMs)
+- [Gemma 4 (E2B to 12B) in LM Studio](../ecosystems-hubs-catalogs/lm-studio-catalog.md#gemma-4-e2b-to-12b-in-lm-studio) — LM Studio catalog
+- [Gemma 4 (E2B, E4B, 12B)](../mid-size-single-job-llms/multilingual-small-chat.md#gemma-4-e2b-e4b-12b) — Multilingual small chat
+- [Gemma 4 (E2B, E4B, 12B, 26B-A4B)](../agents-safety/tool-function-calling-small-llms.md#gemma-4-e2b-e4b-12b-26b-a4b) — Tool / function calling small LLMs
+- [Gemma 4 12B Unified](../vision/small-vision-language-models-image-chat.md#gemma-4-12b-unified) — Small vision-language models (image chat)
+- [Gemma 4 12B-it (bf16)](../vision/small-vision-language-models-image-chat.md#gemma-4-12b-it-bf16) — Small vision-language models (image chat)
+- [Gemma 4 12B-it (QAT q4_0)](../documents-text/summarization.md#gemma-4-12b-it-qat-q4_0) — Summarization
+- [Gemma 4 26B-A4B IT (UD-Q4_K_M GGUF)](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#gemma-4-26b-a4b-it-ud-q4_k_m-gguf) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
+- [Gemma 4 26B-A4B-it (UD-Q4_K_M)](../agents-safety/tool-function-calling-small-llms.md#gemma-4-26b-a4b-it-ud-q4_k_m) — Tool / function calling small LLMs
+- [Gemma 4 26B-A4B-it (UD-Q4_K_M)](../long-tail-domains/book-and-long-document-summarisation.md#gemma-4-26b-a4b-it-ud-q4_k_m) — Book and long-document summarisation
+- [Gemma 4 26B-A4B-it (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-26b-a4b-it-ud-q4_k_m) — Small coding agents
+- [Gemma 4 26B-A4B-it (UD-Q4_K_M, MoE)](../vision/small-vision-language-models-image-chat.md#gemma-4-26b-a4b-it-ud-q4_k_m-moe) — Small vision-language models (image chat)
+- [Gemma 4 31B IT (Q4_K_M GGUF)](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#gemma-4-31b-it-q4_k_m-gguf) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
+- [Gemma 4 31B-it (Q4_K_M)](../agents-safety/tool-function-calling-small-llms.md#gemma-4-31b-it-q4_k_m) — Tool / function calling small LLMs
+- [Gemma 4 31B-it (Q4_K_M)](../long-tail-domains/subtitle-translation-and-matching.md#gemma-4-31b-it-q4_k_m) — Subtitle translation and matching
+- [Gemma 4 31B-it (Q4_K_M)](../long-tail-domains/book-and-long-document-summarisation.md#gemma-4-31b-it-q4_k_m) — Book and long-document summarisation
+- [Gemma 4 31B-it (Q4_K_M)](../long-tail-domains/tutoring-and-question-generation.md#gemma-4-31b-it-q4_k_m) — Tutoring and question generation
+- [Gemma 4 31B-it (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-31b-it-q4_k_m) — Small coding agents
+- [Gemma 4 31B-it (Q4_K_M)](../mid-size-single-job-llms/multilingual-small-chat.md#gemma-4-31b-it-q4_k_m) — Multilingual small chat
+- [Gemma 4 31B-it (Q4_K_M)](../vision/small-vision-language-models-image-chat.md#gemma-4-31b-it-q4_k_m) — Small vision-language models (image chat)
+- [Gemma 4 assistant drafters (E2B, E4B, 12B, 26B-A4B; MTP)](../agents-safety/speculative-decoding-drafters.md#gemma-4-assistant-drafters-e2b-e4b-12b-26b-a4b-mtp) — Speculative-decoding drafters
+- [Gemma 4 E2B (as a captioner)](../vision/image-captioning.md#gemma-4-e2b-as-a-captioner) — Image captioning
+- [Gemma 4 E2B / E4B](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#gemma-4-e2b--e4b) — Background task models for chat apps
+- [Gemma 4 E2B / E4B (audio input)](../speech-audio/small-audio-llms-and-speech-to-speech.md#gemma-4-e2b--e4b-audio-input) — Small audio LLMs and speech-to-speech
+- [Gemma 4 E2B and E4B](../vision/small-vision-language-models-image-chat.md#gemma-4-e2b-and-e4b) — Small vision-language models (image chat)
+- [Gemma 4 E2B and E4B (audio and image in, text out)](../speech-audio/small-omni-any-to-any-models-with-text-image-and-audio-in-and-speech-o.md#gemma-4-e2b-and-e4b-audio-and-image-in-text-out) — Small omni (any-to-any) models with text, image and audio in and speech out
+- [Gemma 4 E2B web bundle (LiteRT-LM and WebLLM)](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#gemma-4-e2b-web-bundle-litert-lm-and-webllm) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
+- [Gemma 4 E4B (instruction-tuned)](../long-tail-domains/book-and-long-document-summarisation.md#gemma-4-e4b-instruction-tuned) — Book and long-document summarisation
+- [Gemma 4 E4B and 12B](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#gemma-4-e4b-and-12b) — NVR / camera AI descriptions
+- [Gemma 4 E4B-it (and E2B-it)](../documents-text/summarization.md#gemma-4-e4b-it-and-e2b-it) — Summarization
+- [Gemma 4 on Kaggle (E2B, E4B, QAT and drafters)](../ecosystems-hubs-catalogs/kaggle-models.md#gemma-4-on-kaggle-e2b-e4b-qat-and-drafters) — Kaggle Models
+- [Gemma 4 vision (E2B, E4B, 12B, 26B-A4B) with token budgets](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#gemma-4-vision-e2b-e4b-12b-26b-a4b-with-token-budgets) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
+- [Gemma Scope 2 and SAELens](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#gemma-scope-2-and-saelens) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
+- [Gemma Translator (offline voice translator appliance)](../tiny-tinyml-on-device/on-device-translation.md#gemma-translator-offline-voice-translator-appliance) — On-device translation
+- [Gemma-3-1B text-to-SQL (LiteRT) and MNN-Pocket-0.3B-Text2SQL](../documents-text/text-to-sql.md#gemma-3-1b-text-to-sql-litert-and-mnn-pocket-03b-text2sql) — Text-to-SQL
+- [gemma-3-4b-it-shell-risk (QLoRA adapter)](../agents-safety/shell-command-risk-classification.md#gemma-3-4b-it-shell-risk-qlora-adapter) — Shell-command risk classification
+- [Gemma-4 E4B tutor fine-tune (WintsWorks)](../long-tail-domains/tutoring-and-question-generation.md#gemma-4-e4b-tutor-fine-tune-wintsworks) — Tutoring and question generation
+- [gemma-4-12b-heretic-abliterated-GGUF](../mid-size-single-job-llms/abliterated-uncensored-builds.md#gemma-4-12b-heretic-abliterated-gguf) — Abliterated / uncensored builds
+- [Gemma-4-12B-it](../mid-size-single-job-llms/creative-writing-and-roleplay.md#gemma-4-12b-it) — Creative writing and roleplay
+- [Gemma-4-12B-it AEON Abliterated (K4 biprojection)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#gemma-4-12b-it-aeon-abliterated-k4-biprojection) — Abliterated / uncensored builds
+- [Gemma-4-12B-StyleTune](../mid-size-single-job-llms/creative-writing-and-roleplay.md#gemma-4-12b-styletune) — Creative writing and roleplay
+- [Gemma-4-26B-A4B sigma-rules (Q4_K_M)](../security-ops/detection-rule-generation-sigma-yara-suricata.md#gemma-4-26b-a4b-sigma-rules-q4_k_m) — Detection-rule generation (Sigma, YARA, Suricata)
+- [Gemma-4-26B-A4B-StyleTune-V2](../mid-size-single-job-llms/creative-writing-and-roleplay.md#gemma-4-26b-a4b-styletune-v2) — Creative writing and roleplay
+- [gemma-4-31B-it uncensored heretic (Q4_K_M)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#gemma-4-31b-it-uncensored-heretic-q4_k_m) — Abliterated / uncensored builds
+- [Gemma-4-E4B Godot (bekoozkan)](../mid-size-single-job-llms/engine-verified-language-coders.md#gemma-4-e4b-godot-bekoozkan) — Engine-verified language coders
+- [Gemma-SEA-LION-Guard v2 (E2B / E4B / 31B)](../agents-safety/safety-and-content-moderation-guards.md#gemma-sea-lion-guard-v2-e2b--e4b--31b) — Safety and content-moderation guards
+- [Gemma-SEA-LION-v3-9B-IT](../mid-size-single-job-llms/multilingual-small-chat.md#gemma-sea-lion-v3-9b-it) — Multilingual small chat
+- [gemma4 (E2B, E4B)](../ecosystems-hubs-catalogs/ollama-library.md#gemma4-e2b-e4b) — Ollama library
+- [Gemma4-BLIP3o-Captioner (5B, 8B)](../vision/image-captioning.md#gemma4-blip3o-captioner-5b-8b) — Image captioning
+- [gemma4-E2B-recipe-vision](../long-tail-domains/recipe-generation.md#gemma4-e2b-recipe-vision) — Recipe generation
+- [GemmaX2-28 (2B, 9B)](../documents-text/machine-translation.md#gemmax2-28-2b-9b) — Machine translation
+- [Gen.jl](../time-series-tabular-classic-ml/probabilistic-programming-and-bayesian-modelling-pymc-stan-numpyro.md#genjl) — Probabilistic programming and Bayesian modelling (PyMC, Stan, NumPyro)
+- [Gen6D](../robotics-games-simulation/6-dof-object-pose-estimation-foundationpose-and-similar.md#gen6d) — 6-DoF object pose estimation (FoundationPose and similar)
+- [GENA-LM](../science-bio-medical/dna-rna-and-genomic-language-models.md#gena-lm) — DNA, RNA and genomic language models
+- [GenCast (WeatherNext Gen)](../geospatial-earth-observation/ml-weather-prediction.md#gencast-weathernext-gen) — ML weather prediction
+- [Geneformer](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#geneformer) — Single-cell and transcriptomics foundation models
+- [General audio taggers as cough detectors (YAMNet, PANNs)](../speech-audio/medical-audio-cough-heart-and-lung-sound-classification.md#general-audio-taggers-as-cough-detectors-yamnet-panns) — Medical audio: cough, heart and lung sound classification
+- [General local VLM as a policy judge (Gemma 3, Qwen-VL, etc.)](../vision/image-safety-moderation-beyond-nudity.md#general-local-vlm-as-a-policy-judge-gemma-3-qwen-vl-etc) — Image safety moderation beyond nudity
+- [General MIDI models used for drums (MIDI-LLM, MIDI-GPT, skytnt midi-model)](../generation-video-music-sound/drum-pattern-generation.md#general-midi-models-used-for-drums-midi-llm-midi-gpt-skytnt-midi-model) — Drum pattern generation
+- [General time-series foundation models on price series (Chronos-2, TimesFM, Timestral)](../time-series-tabular-classic-ml/financial-candlestick-models.md#general-time-series-foundation-models-on-price-series-chronos-2-timesfm-timestral) — Financial candlestick models
+- [general-verifier (TIGER-Lab)](../agents-safety/answer-verifiers-and-process-reward-models-math-verify-general-verifie.md#general-verifier-tiger-lab) — Answer verifiers and process reward models (Math-Verify, general-verifier, step-level PRMs)
+- [general-verifier (TIGER-Lab) and Math-Verify](../agents-safety/judges-and-reward-models.md#general-verifier-tiger-lab-and-math-verify) — Judges and reward models
+- [Generative adversarial network (GAN)](../neural-networks-and-graph-learning/core-neural-network-architectures-mlp-cnn-lstm-transformer-autoencoder.md#generative-adversarial-network-gan) — Core neural network architectures (MLP, CNN, LSTM, transformer, autoencoder)
+- [Genesis](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#genesis) — Reinforcement learning (agents that learn by trial and error)
+- [Genesis](../robotics-games-simulation/physics-simulators-and-rl-environments-mujoco-brax-isaac-lab-maniskill.md#genesis) — Physics simulators and RL environments (MuJoCo, Brax, Isaac Lab, ManiSkill, Gymnasium, Pgx, JaxMARL)
+- [GenieX (Qualcomm; formerly the Nexa SDK)](../runtimes-tooling-serving/mobile-and-edge-llm-runtimes-with-npu-delegates-litert-lm-executorch-m.md#geniex-qualcomm-formerly-the-nexa-sdk) — Mobile and edge LLM runtimes with NPU delegates (LiteRT-LM, ExecuTorch, MLC, Cactus)
+- [GenieX and Genie (Qualcomm LLM runtimes)](../ecosystems-hubs-catalogs/qualcomm-ai-hub.md#geniex-and-genie-qualcomm-llm-runtimes) — Qualcomm AI Hub
+- [GENMO / GEM (SMPL variant)](../vision/3d-human-pose-mesh-recovery-and-markerless-motion-capture.md#genmo--gem-smpl-variant) — 3D human pose, mesh recovery and markerless motion capture
+- [GenMol](../science-bio-medical/molecular-generation-and-de-novo-design.md#genmol) — Molecular generation and de novo design
+- [Genos](../science-bio-medical/dna-rna-and-genomic-language-models.md#genos) — DNA, RNA and genomic language models
+- [GenPercept](../vision/relative-depth-estimation.md#genpercept) — Relative depth estimation
+- [GenPRM (1.5B and 7B)](../agents-safety/answer-verifiers-and-process-reward-models-math-verify-general-verifie.md#genprm-15b-and-7b) — Answer verifiers and process reward models (Math-Verify, general-verifier, step-level PRMs)
+- [GENRE / mGENRE](../documents-text/entity-linking-and-knowledge-graph-triple-extraction.md#genre--mgenre) — Entity linking and knowledge-graph triple extraction
+- [GenRepASD (BEATs generic representations for ASD)](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#genrepasd-beats-generic-representations-for-asd) — Machine sound anomaly on microcontrollers
+- [Gensim](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#gensim) — Classic NLP pipelines
+- [Gensim LDA / LdaMulticore](../time-series-tabular-classic-ml/topic-modelling.md#gensim-lda--ldamulticore) — Topic modelling
+- [Gentle](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#gentle) — Classic speech recognition (Kaldi-era)
+- [Gentle](../speech-audio/forced-alignment.md#gentle) — Forced alignment
+- [geoai (geoai-py)](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#geoai-geoai-py) — Aerial building and feature segmentation
+- [GeoAI.js building-footprint model (geobase)](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#geoaijs-building-footprint-model-geobase) — Aerial building and feature segmentation
+- [GeoCalib](../vision/single-image-camera-calibration.md#geocalib) — Single-image camera calibration
+- [GeoChat](../geospatial-earth-observation/remote-sensing-vision-language-models-geochat-earthdial-skysensegpt.md#geochat) — Remote-sensing vision-language models (GeoChat, EarthDial, SkySenseGPT)
+- [GeoChat (7B) and EarthDial (4B)](../geospatial-earth-observation/earth-observation-foundation-models.md#geochat-7b-and-earthdial-4b) — Earth-observation foundation models
+- [GeoCLIP](../geospatial-earth-observation/photo-geolocation-geoclip-streetclip.md#geoclip) — Photo geolocation (GeoCLIP, StreetCLIP)
+- [GeoCLIP](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#geoclip) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
+- [GeoCLIP ONNX (Xenova build)](../geospatial-earth-observation/photo-geolocation-geoclip-streetclip.md#geoclip-onnx-xenova-build) — Photo geolocation (GeoCLIP, StreetCLIP)
+- [GeoGround](../geospatial-earth-observation/remote-sensing-vision-language-models-geochat-earthdial-skysensegpt.md#geoground) — Remote-sensing vision-language models (GeoChat, EarthDial, SkySenseGPT)
+- [GeoLM base toponym recognition](../documents-text/address-parsing-and-toponym-normalisation.md#geolm-base-toponym-recognition) — Address parsing and toponym normalisation
+- [GeoRSCLIP (RS5M)](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#georsclip-rs5m) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
+- [GEOS-Chem Classic](../geospatial-earth-observation/air-quality-wildfire-and-ocean-wave-forecasting.md#geos-chem-classic) — Air quality, wildfire and ocean-wave forecasting
+- [GeoSAM2](../generation-image-3d-animation/3d-part-segmentation.md#geosam2) — 3D part segmentation
+- [GeoStats.jl](../geospatial-earth-observation/geostatistics-and-spatial-interpolation-kriging-pykrige-gstools.md#geostatsjl) — Geostatistics and spatial interpolation (kriging: PyKrige, gstools)
+- [GeostatsPy](../geospatial-earth-observation/geostatistics-and-spatial-interpolation-kriging-pykrige-gstools.md#geostatspy) — Geostatistics and spatial interpolation (kriging: PyKrige, gstools)
+- [GeoTransformer](../classic-cv-audio-signal-search-engines-pre-deep-learning/point-cloud-processing-and-registration-open3d-pcl-cloudcompare-pdal-k.md#geotransformer) — Point-cloud processing and registration (Open3D, PCL, CloudCompare, PDAL, KISS-ICP)
+- [GeoWizard](../vision/surface-normals-and-intrinsic-image-decomposition.md#geowizard) — Surface normals and intrinsic image decomposition
+- [GEPA](../time-series-tabular-classic-ml/llm-driven-program-and-algorithm-evolution-openevolve-shinkaevolve-lla.md#gepa) — LLM-driven program and algorithm evolution (OpenEvolve, ShinkaEvolve, LLaMEA)
+- [GEPA](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#gepa) — Evolutionary and black-box optimisation
+- [Gepard 1.0](../speech-audio/voice-cloning-and-expressive-speech.md#gepard-10) — Voice cloning and expressive speech
+- [german-sentiment-bert](../documents-text/sentiment-and-emotion-classification.md#german-sentiment-bert) — Sentiment and emotion classification
+- [GestureLSM](../generation-image-3d-animation/audio-driven-gesture-and-dance-generation.md#gesturelsm) — Audio-driven gesture and dance generation
+- [Geti (open-source computer vision platform)](../ecosystems-hubs-catalogs/intel-geti-and-openvino-open-model-zoo.md#geti-open-source-computer-vision-platform) — Intel Geti and OpenVINO Open Model Zoo
+- [Geti SDK (v2.x client) and OpenVINO Training Extensions (OTX)](../ecosystems-hubs-catalogs/intel-geti-and-openvino-open-model-zoo.md#geti-sdk-v2x-client-and-openvino-training-extensions-otx) — Intel Geti and OpenVINO Open Model Zoo
+- [getitune (Geti training and optimisation library)](../ecosystems-hubs-catalogs/intel-geti-and-openvino-open-model-zoo.md#getitune-geti-training-and-optimisation-library) — Intel Geti and OpenVINO Open Model Zoo
+- [GFM-checkpoints (graph foundation model benchmark)](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#gfm-checkpoints-graph-foundation-model-benchmark) — Graph ML and graph foundation models
+- [GFPGAN](../vision/photo-and-footage-restoration-and-colourisation.md#gfpgan) — Photo and footage restoration and colourisation
+- [GFPGAN](../vision/face-restoration.md#gfpgan) — Face restoration
+- [GG-CNN and GR-ConvNet](../robotics-games-simulation/robot-grasp-detection-graspnet-contact-graspnet.md#gg-cnn-and-gr-convnet) — Robot grasp detection (GraspNet, Contact-GraspNet)
+- [GGIR](../tiny-tinyml-on-device/human-activity-recognition-imu.md#ggir) — Human activity recognition (IMU)
+- [GGUF format with llama.cpp quant types (K-quants, IQ-quants, MXFP4, NVFP4)](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#gguf-format-with-llamacpp-quant-types-k-quants-iq-quants-mxfp4-nvfp4) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
+- [gguf-parser-go](../runtimes-tooling-serving/hardware-fit-and-memory-estimators-hf-mem-llmfit-hub-hardware-panel.md#gguf-parser-go) — Hardware-fit and memory estimators (hf-mem, llmfit, Hub hardware panel)
+- [Ghidra BSim and Version Tracking](../security-ops/binary-code-similarity-and-function-matching.md#ghidra-bsim-and-version-tracking) — Binary code similarity and function matching
+- [Ghidra decompiler](../security-ops/neural-decompilation.md#ghidra-decompiler) — Neural decompilation
+- [GhidraMCP and ReVa](../security-ops/neural-decompilation.md#ghidramcp-and-reva) — Neural decompilation
+- [GhidrAssist](../security-ops/neural-decompilation.md#ghidrassist) — Neural decompilation
+- [ghidriff](../security-ops/binary-code-similarity-and-function-matching.md#ghidriff) — Binary code similarity and function matching
+- [GHOST](../generation-image-3d-animation/face-swap-and-live-face-replacement-deep-live-cam-facefusion-reactor-c.md#ghost) — Face swap and live face replacement (Deep-Live-Cam, FaceFusion, ReActor; consent and licence notes)
+- [GhostNet](../vision/image-classification.md#ghostnet) — Image classification
+- [GhostNet and EfficientNet-Lite](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#ghostnet-and-efficientnet-lite) — Tiny image backbones and zero-shot
+- [giacomoarienti/nsfw-classifier](../vision/nsfw-image-detection.md#giacomoarientinsfw-classifier) — NSFW image detection
+- [GigaAM (v3 and Multilingual)](../speech-audio/low-resource-and-dialect-speech-recognition.md#gigaam-v3-and-multilingual) — Low-resource and dialect speech recognition
+- [GigaAM Multilingual v2](../speech-audio/low-resource-and-dialect-speech-recognition.md#gigaam-multilingual-v2) — Low-resource and dialect speech recognition
+- [GigaAM v3 / v4](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#gigaam-v3--v4) — Desktop dictation apps
+- [GigaAM v3 / v4](../speech-audio/speech-to-text-offline-transcription.md#gigaam-v3--v4) — Speech-to-text (offline transcription)
+- [GigaAM-v3](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#gigaam-v3) — Tiny speech recognition (CPU/phone)
+- [GigaBrain-0.7 and Giga-World-Policy](../robotics-games-simulation/robot-vision-language-action-policies.md#gigabrain-07-and-giga-world-policy) — Robot vision-language-action policies
+- [GigaPose](../robotics-games-simulation/6-dof-object-pose-estimation-foundationpose-and-similar.md#gigapose) — 6-DoF object pose estimation (FoundationPose and similar)
+- [Gigax NPC-LLM (3.8B / 7B)](../robotics-games-simulation/npc-dialogue-fine-tunes.md#gigax-npc-llm-38b--7b) — NPC dialogue fine-tunes
+- [GIM](../vision/feature-matching.md#gim) — Feature matching
+- [GIMM-VFI](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#gimm-vfi) — 2D in-betweening (cartoon frame interpolation)
+- [GIMM-VFI](../generation-video-music-sound/frame-interpolation.md#gimm-vfi) — Frame interpolation
+- [GiNZA](../documents-text/morphological-analysers-and-language-specific-tokenisers.md#ginza) — Morphological analysers and language-specific tokenisers
+- [Giskard (open-source)](../agents-safety/llm-red-teaming-scanners-and-guard-evaluation-harnesses-garak-pyrit-pr.md#giskard-open-source) — LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)
+- [GISMo (InverseCooking 2.0 substitution module)](../long-tail-domains/ingredient-substitution-and-food-pairing.md#gismo-inversecooking-20-substitution-module) — Ingredient substitution and food pairing
+- [GISMo ingredient substitution](../long-tail-domains/recipe-generation.md#gismo-ingredient-substitution) — Recipe generation
+- [GIT base (COCO, TextCaps)](../vision/image-captioning.md#git-base-coco-textcaps) — Image captioning
+- [GIT base VQAv2 / TextVQA](../vision/visual-question-answering-classic.md#git-base-vqav2--textvqa) — Visual question answering (classic)
+- [Git LFS](../runtimes-tooling-serving/dataset-versioning-and-data-validation-dvc-lakefs-great-expectations-p.md#git-lfs) — Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)
+- [git-commit-3B](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#git-commit-3b) — Commit message and PR review models
+- [git-commit-message (reasoning version)](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#git-commit-message-reasoning-version) — Commit message and PR review models
+- [git-commit-message-splitter (Qwen3 4B / 14B)](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#git-commit-message-splitter-qwen3-4b--14b) — Commit message and PR review models
+- [git-diff-to-commit (Gemma 3 270M)](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#git-diff-to-commit-gemma-3-270m) — Commit message and PR review models
+- [git-secrets](../security-ops/secret-detection-in-code-and-logs.md#git-secrets) — Secret detection in code and logs
+- [GitHub Linguist and hyperpolyglot](../security-ops/file-type-identification.md#github-linguist-and-hyperpolyglot) — File type identification
+- [Gitleaks](../security-ops/secret-detection-in-code-and-logs.md#gitleaks) — Secret detection in code and logs
+- [GLaMM](../vision/reasoning-and-referring-segmentation-llm-driven-masks-lisa-style-model.md#glamm) — Reasoning and referring segmentation (LLM-driven masks: LISA-style models)
+- [GLiClass (edge, base, large, multilingual, v4-edge)](../documents-text/zero-shot-and-few-shot-text-classification.md#gliclass-edge-base-large-multilingual-v4-edge) — Zero-shot and few-shot text classification
+- [GLiClass (knowledgator)](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#gliclass-knowledgator) — Bookmark and note auto-tagging
+- [GLiClass (v3 and v4 edge)](../agents-safety/decision-pick-one-of-n-encoders.md#gliclass-v3-and-v4-edge) — Decision / pick-one-of-N encoders
+- [GLiClass v4 edge (and family)](../tiny-tinyml-on-device/intent-classification-voice-assistants.md#gliclass-v4-edge-and-family) — Intent classification (voice assistants)
+- [GLIDER](../agents-safety/judges-and-reward-models.md#glider) — Judges and reward models
+- [GLIGEN](../generation-image-3d-animation/layout-controlled-and-structured-prompt-image-generation-json-captions.md#gligen) — Layout-controlled and structured-prompt image generation (JSON captions, boxes, palettes: Bria FIBO, MOSS-Image)
+- [GLiGuard-300M](../documents-text/toxicity-and-profanity-detection.md#gliguard-300m) — Toxicity and profanity detection
+- [GLIM](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#glim) — SLAM (live mapping and localisation)
+- [GLIM](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#glim) — Kalman filters and state estimation
+- [Glimpse C1 2B](../how-people-use-them-app-level-categories/dictation-transcript-clean-up-and-rewrite-models.md#glimpse-c1-2b) — Dictation transcript clean-up and rewrite models
+- [GLiNER](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#gliner) — Bookmark and note auto-tagging
+- [GLiNER (original v2.1 family)](../documents-text/named-entity-and-relation-extraction.md#gliner-original-v21-family) — Named-entity and relation extraction
+- [GLiNER (v1 family)](../documents-text/schema-driven-structured-information-extraction.md#gliner-v1-family) — Schema-driven structured information extraction
+- [GLiNER / GLiNER2 (small and tiny)](../tiny-tinyml-on-device/intent-classification-voice-assistants.md#gliner--gliner2-small-and-tiny) — Intent classification (voice assistants)
+- [GLiNER Guard (omni)](../agents-safety/safety-and-content-moderation-guards.md#gliner-guard-omni) — Safety and content-moderation guards
+- [GLiNER inference ports (gline-rs, GLiNER.cpp, ONNX)](../documents-text/named-entity-and-relation-extraction.md#gliner-inference-ports-gline-rs-glinercpp-onnx) — Named-entity and relation extraction
+- [GLiNER medium news v2.1](../documents-text/named-entity-and-relation-extraction.md#gliner-medium-news-v21) — Named-entity and relation extraction
+- [GLiNER multitask (Knowledgator)](../documents-text/schema-driven-structured-information-extraction.md#gliner-multitask-knowledgator) — Schema-driven structured information extraction
+- [GLiNER PII models (urchade multi_pii-v1, knowledgator gliner-pii, nvidia/gliner-PII, fastino privacy filter)](../agents-safety/child-safety-grooming-and-personal-information-detection-roblox-pii-cl.md#gliner-pii-models-urchade-multi_pii-v1-knowledgator-gliner-pii-nvidiagliner-pii-fastino-privacy-filter) — Child-safety grooming and personal-information detection (Roblox PII classifier, grooming-risk classifiers)
+- [GLiNER RelEx and GLiREL](../documents-text/entity-linking-and-knowledge-graph-triple-extraction.md#gliner-relex-and-glirel) — Entity linking and knowledge-graph triple extraction
+- [GLiNER-biomed](../science-bio-medical/clinical-and-biomedical-text-nlp-including-de-identification.md#gliner-biomed) — Clinical and biomedical text NLP, including de-identification
+- [GLiNER-Guard Omni](../documents-text/named-entity-and-relation-extraction.md#gliner-guard-omni) — Named-entity and relation extraction
+- [gliner-stream-pii-v1.0](../documents-text/pii-detection-and-scrubbing.md#gliner-stream-pii-v10) — PII detection and scrubbing
+- [GLiNER2 (base, large)](../documents-text/schema-driven-structured-information-extraction.md#gliner2-base-large) — Schema-driven structured information extraction
+- [GLiNER2 (first generation)](../documents-text/named-entity-and-relation-extraction.md#gliner2-first-generation) — Named-entity and relation extraction
+- [GLiNER2 (large-v1 and variants)](../documents-text/zero-shot-and-few-shot-text-classification.md#gliner2-large-v1-and-variants) — Zero-shot and few-shot text classification
+- [GLiNER2 / GLiNER2.5 (74M, 194M, 287M extraction and classification)](../agents-safety/decision-pick-one-of-n-encoders.md#gliner2--gliner25-74m-194m-287m-extraction-and-classification) — Decision / pick-one-of-N encoders
+- [GLiNER2 and GLiNER2.5](../documents-text/keyword-and-keyphrase-extraction.md#gliner2-and-gliner25) — Keyword and keyphrase extraction
+- [GLiNER2-Guardrails-PII-Multi](../documents-text/pii-detection-and-scrubbing.md#gliner2-guardrails-pii-multi) — PII detection and scrubbing
+- [GLiNER2-PII (privacy-filter-PII-multi)](../documents-text/pii-detection-and-scrubbing.md#gliner2-pii-privacy-filter-pii-multi) — PII detection and scrubbing
+- [GLiNER2.5 (base, multi)](../documents-text/schema-driven-structured-information-extraction.md#gliner25-base-multi) — Schema-driven structured information extraction
+- [GLiNER2.5 (small 74M, base 194M, multi) and GLiNER](../agents-safety/memory-extraction-and-query-expansion.md#gliner25-small-74m-base-194m-multi-and-gliner) — Memory extraction and query expansion
+- [GLiNER2.5 (small, base, multi)](../documents-text/named-entity-and-relation-extraction.md#gliner25-small-base-multi) — Named-entity and relation extraction
+- [GLiNER2.5 Multi](../documents-text/zero-shot-and-few-shot-text-classification.md#gliner25-multi) — Zero-shot and few-shot text classification
+- [GLiNER2.5-Decide](../documents-text/zero-shot-and-few-shot-text-classification.md#gliner25-decide) — Zero-shot and few-shot text classification
+- [GLiNER2.5-Decide (340M)](../agents-safety/decision-pick-one-of-n-encoders.md#gliner25-decide-340m) — Decision / pick-one-of-N encoders
+- [GLiNER2.5-multi-Decide (287M) and Decide-1B](../agents-safety/decision-pick-one-of-n-encoders.md#gliner25-multi-decide-287m-and-decide-1b) — Decision / pick-one-of-N encoders
+- [gliner_multi_pii-v1](../documents-text/pii-detection-and-scrubbing.md#gliner_multi_pii-v1) — PII detection and scrubbing
+- [GLiREL](../documents-text/named-entity-and-relation-extraction.md#glirel) — Named-entity and relation extraction
+- [Glissando, Expressive Keyboard and OpenSwift](../documents-text/swipe-keyboard-decoding.md#glissando-expressive-keyboard-and-openswift) — Swipe-keyboard decoding
+- [GLM-4-32B-0414 (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#glm-4-32b-0414-q4_k_m) — Small coding agents
+- [GLM-4-Voice-9B](../speech-audio/small-audio-llms-and-speech-to-speech.md#glm-4-voice-9b) — Small audio LLMs and speech-to-speech
+- [GLM-4-Voice-9B (bf16)](../speech-audio/small-audio-llms-and-speech-to-speech.md#glm-4-voice-9b-bf16) — Small audio LLMs and speech-to-speech
+- [GLM-4.1V-9B-Thinking](../vision/small-vision-language-models-image-chat.md#glm-41v-9b-thinking) — Small vision-language models (image chat)
+- [GLM-4.6V-Flash](../ecosystems-hubs-catalogs/lm-studio-catalog.md#glm-46v-flash) — LM Studio catalog
+- [GLM-4.6V-Flash](../vision/small-vision-language-models-image-chat.md#glm-46v-flash) — Small vision-language models (image chat)
+- [GLM-4.7-Flash (Q4_K_M)](../agents-safety/tool-function-calling-small-llms.md#glm-47-flash-q4_k_m) — Tool / function calling small LLMs
+- [GLM-4.7-Flash (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#glm-47-flash-q4_k_m) — Small coding agents
+- [GLM-4.7-Flash REAP 23B-A3B](../mid-size-single-job-llms/small-coding-agents.md#glm-47-flash-reap-23b-a3b) — Small coding agents
+- [GLM-ASR-Nano-2512](../speech-audio/speech-to-text-offline-transcription.md#glm-asr-nano-2512) — Speech-to-text (offline transcription)
+- [GLM-OCR](../documents-text/document-ocr-and-parsing-small-vlms.md#glm-ocr) — Document OCR and parsing (small VLMs)
+- [glm-ocr](../ecosystems-hubs-catalogs/ollama-library.md#glm-ocr) — Ollama library
+- [GLM-OCR](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#glm-ocr) — Document-management AI (paperless pipelines)
+- [GLM-OCR (schema extraction mode)](../documents-text/receipt-and-invoice-extraction-to-json.md#glm-ocr-schema-extraction-mode) — Receipt and invoice extraction to JSON
+- [gLM2 650M (genomic language model with proteins)](../science-bio-medical/protein-language-models.md#glm2-650m-genomic-language-model-with-proteins) — Protein language models
+- [Global canopy height model (ETH Zurich, Lang et al.)](../geospatial-earth-observation/canopy-height-and-above-ground-biomass-estimation.md#global-canopy-height-model-eth-zurich-lang-et-al) — Canopy height and above-ground biomass estimation
+- [Global Canopy Height Model (Lang et al.)](../geospatial-earth-observation/tree-crowns-and-aerial-wildlife-counting.md#global-canopy-height-model-lang-et-al) — Tree crowns and aerial wildlife counting
+- [GLOMAP](../classic-cv-audio-signal-search-engines-pre-deep-learning/photogrammetry-photos-to-3d.md#glomap) — Photogrammetry (photos to 3D)
+- [GLOMAP (global SfM)](../vision/multi-view-3d-reconstruction.md#glomap-global-sfm) — Multi-view 3D reconstruction
+- [GlotLID](../documents-text/code-switching-and-token-level-language-identification.md#glotlid) — Code-switching and token-level language identification
+- [GlotLID (v4)](../documents-text/language-identification.md#glotlid-v4) — Language identification
+- [GloVe](../retrieval-embeddings/static-lookup-table-embeddings.md#glove) — Static (lookup-table) embeddings
+- [GloVe 6B quantized (NeuML)](../tiny-tinyml-on-device/hash-embeddings.md#glove-6b-quantized-neuml) — Hash embeddings
+- [Glow and tinymlgen (legacy converters)](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#glow-and-tinymlgen-legacy-converters) — Microcontroller model compilers and quantisers
+- [GLTR (Giant Language Model Test Room)](../documents-text/ai-text-slop-detection.md#gltr-giant-language-model-test-room) — AI-text ("slop") detection
+- [GluonCV model zoo](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#gluoncv-model-zoo) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
+- [GluonTS](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#gluonts) — Classic statistical forecasting (ARIMA, ETS, Theta)
+- [Glyph-ByT5 / Glyph-SDXL](../generation-image-3d-animation/typography-and-visual-text-rendering-in-images-anytext-glyph-byt5.md#glyph-byt5--glyph-sdxl) — Typography and visual text rendering in images (AnyText, Glyph-ByT5)
+- [GMapping and Hector SLAM](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#gmapping-and-hector-slam) — SLAM (live mapping and localisation)
+- [GMFSS (Fortuna / union)](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#gmfss-fortuna--union) — 2D in-betweening (cartoon frame interpolation)
+- [gmft](../documents-text/layout-and-table-structure-detection.md#gmft) — Layout and table structure detection
+- [GMR (General Motion Retargeting)](../generation-image-3d-animation/motion-retargeting-and-skeleton-mapping.md#gmr-general-motion-retargeting) — Motion retargeting and skeleton mapping
+- [GNINA](../science-bio-medical/molecular-docking-and-virtual-screening.md#gnina) — Molecular docking and virtual screening
+- [GNU Backgammon (gnubg)](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#gnu-backgammon-gnubg) — Game-tree search engines (chess, Go)
+- [GNU Go](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#gnu-go) — Game-tree search engines (chess, Go)
+- [GNU Radio](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-dsp-filtering-and-spectral-analysis-scipy-signal-wavelets-filt.md#gnu-radio) — Classic DSP filtering and spectral analysis (SciPy signal, wavelets, filter design)
+- [go-away](../security-ops/bot-and-scraper-defence.md#go-away) — Bot and scraper defence
+- [go-trafilatura and go-readability](../documents-text/web-main-content-extraction-and-boilerplate-removal.md#go-trafilatura-and-go-readability) — Web main-content extraction and boilerplate removal
+- [GOAP (crashkonijn)](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#goap-crashkonijn) — Pathfinding and classic game AI
+- [Godot AStarGrid2D and NavigationServer](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#godot-astargrid2d-and-navigationserver) — Pathfinding and classic game AI
+- [Godot Engine headless mode](../mid-size-single-job-llms/engine-verified-language-coders.md#godot-engine-headless-mode) — Engine-verified language coders
+- [Godot MCP servers (godot-mcp and godot-ai)](../mid-size-single-job-llms/engine-verified-language-coders.md#godot-mcp-servers-godot-mcp-and-godot-ai) — Engine-verified language coders
+- [Godot RL Agents](../robotics-games-simulation/game-playing-and-npc-agents.md#godot-rl-agents) — Game-playing and NPC agents
+- [godot-llm](../robotics-games-simulation/game-engine-llm-plugins-nobodywho-llmunity-godot-llm.md#godot-llm) — Game-engine LLM plugins (NobodyWho, LLMUnity, godot-llm)
+- [godot-llm](../robotics-games-simulation/npc-dialogue-fine-tunes.md#godot-llm) — NPC dialogue fine-tunes
+- [Goedel-Code-Prover 8B](../mid-size-single-job-llms/theorem-proving-lean-4.md#goedel-code-prover-8b) — Theorem proving (Lean 4)
+- [Goedel-Prover-V2 8B](../mid-size-single-job-llms/theorem-proving-lean-4.md#goedel-prover-v2-8b) — Theorem proving (Lean 4)
+- [Goedel-Prover-V2-32B (Q4_K_M)](../mid-size-single-job-llms/theorem-proving-lean-4.md#goedel-prover-v2-32b-q4_k_m) — Theorem proving (Lean 4)
+- [Goedel-Prover-V2-8B](../mid-size-single-job-llms/formal-verification-of-code-dafny-verus-lean-program-proofs.md#goedel-prover-v2-8b) — Formal verification of code (Dafny, Verus, Lean program proofs)
+- [Goedel-Prover-V2-8B](../time-series-tabular-classic-ml/automated-theorem-provers-and-classical-proof-assistants-vampire-e-isa.md#goedel-prover-v2-8b) — Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)
+- [Goodness-of-Pronunciation scoring (Kaldi recipes)](../speech-audio/phoneme-recognition-pronunciation-assessment-and-phonetic-analysis.md#goodness-of-pronunciation-scoring-kaldi-recipes) — Phoneme recognition, pronunciation assessment and phonetic analysis
+- [Google AI Edge Gallery](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#google-ai-edge-gallery) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
+- [Google AI Edge Gallery](../runtimes-tooling-serving/mobile-and-edge-llm-runtimes-with-npu-delegates-litert-lm-executorch-m.md#google-ai-edge-gallery) — Mobile and edge LLM runtimes with NPU delegates (LiteRT-LM, ExecuTorch, MLC, Cactus)
+- [Google Coral Edge TPU (USB, M.2, PCIe) with pycoral and libedgetpu](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#google-coral-edge-tpu-usb-m2-pcie-with-pycoral-and-libedgetpu) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
+- [Google Coral Edge TPU models (google-coral/test_data)](../ecosystems-hubs-catalogs/luxonis-oak-and-coral-edge-tpu-model-zoos.md#google-coral-edge-tpu-models-google-coraltest_data) — Luxonis OAK and Coral Edge TPU model zoos
+- [Google Coral Edge TPU models (test_data) + pycoral](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#google-coral-edge-tpu-models-test_data--pycoral) — Other hardware-vendor edge model zoos
+- [Google Dataset Search](../ecosystems-hubs-catalogs/dataset-discovery-and-open-data-repositories-kaggle-datasets-openml-ze.md#google-dataset-search) — Dataset discovery and open-data repositories (Kaggle Datasets, OpenML, Zenodo, Google Dataset Search)
+- [Google MedASR](../speech-audio/speech-to-text-offline-transcription.md#google-medasr) — Speech-to-text (offline transcription)
+- [Google ML Kit Text Recognition v2](../how-people-use-them-app-level-categories/classic-ocr-engines.md#google-ml-kit-text-recognition-v2) — Classic OCR engines
+- [Google Open Buildings v3](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#google-open-buildings-v3) — Aerial building and feature segmentation
+- [Google OR-Tools](../time-series-tabular-classic-ml/scheduling-and-vehicle-routing-solvers-or-tools-routing-timefold-pyvrp.md#google-or-tools) — Scheduling and vehicle routing solvers (OR-Tools routing, Timefold, PyVRP, VROOM)
+- [Google OR-Tools (CP-SAT, routing, linear solver)](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#google-or-tools-cp-sat-routing-linear-solver) — Constraint, SAT and optimisation solvers
+- [Google Satellite Embedding V1 (AlphaEarth Foundations)](../geospatial-earth-observation/precomputed-earth-embedding-data-products-tessera-clay-alphaearth-olmo.md#google-satellite-embedding-v1-alphaearth-foundations) — Precomputed Earth embedding data products (TESSERA, Clay, AlphaEarth, OlmoEarth)
+- [Google Vizier (open-source)](../time-series-tabular-classic-ml/gaussian-processes-bayesian-and-hyperparameter-optimisation-gpytorch-b.md#google-vizier-open-source) — Gaussian processes, Bayesian and hyperparameter optimisation (GPyTorch, BoTorch/Ax, SMAC3, Optuna, Hyperopt)
+- [Google Vizier (OSS)](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#google-vizier-oss) — Evolutionary and black-box optimisation
+- [Goose](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#goose) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
+- [goose3](../documents-text/html-to-markdown-conversion.md#goose3) — HTML to Markdown conversion
+- [Goose3](../documents-text/web-main-content-extraction-and-boilerplate-removal.md#goose3) — Web main-content extraction and boilerplate removal
+- [Gorilla and BFCL tooling](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#gorilla-and-bfcl-tooling) — Tool and skill retrieval for agents
+- [Gorse](../time-series-tabular-classic-ml/recommender-systems.md#gorse) — Recommender systems
+- [Gorse](../retrieval-embeddings/learning-to-rank-and-personalised-reranking.md#gorse) — Learning-to-rank and personalised reranking
+- [GoRules ZEN Engine](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#gorules-zen-engine) — Rule engines and expert systems
+- [Goss](../security-ops/config-drift-detection.md#goss) — Config drift detection
+- [GOT-OCR 2.0](../how-people-use-them-app-level-categories/classic-ocr-engines.md#got-ocr-20) — Classic OCR engines
+- [GOT-OCR2.0](../documents-text/document-ocr-and-parsing-small-vlms.md#got-ocr20) — Document OCR and parsing (small VLMs)
+- [GoTestWAF](../security-ops/web-attack-and-waf-request-classification-coraza-plus-owasp-crs-crowds.md#gotestwaf) — Web attack and WAF request classification (Coraza plus OWASP CRS, CrowdSec AppSec)
+- [Goxel](../generation-image-3d-animation/voxel-and-brick-models.md#goxel) — Voxel and brick models
+- [GP-MoLFormer](../science-bio-medical/molecular-generation-and-de-novo-design.md#gp-molformer) — Molecular generation and de novo design
+- [GPD (Grasp Pose Detection)](../robotics-games-simulation/robot-grasp-detection-graspnet-contact-graspnet.md#gpd-grasp-pose-detection) — Robot grasp detection (GraspNet, Contact-GraspNet)
+- [GPEN](../vision/face-restoration.md#gpen) — Face restoration
+- [GPflow](../time-series-tabular-classic-ml/gaussian-processes-bayesian-and-hyperparameter-optimisation-gpytorch-b.md#gpflow) — Gaussian processes, Bayesian and hyperparameter optimisation (GPyTorch, BoTorch/Ax, SMAC3, Optuna, Hyperopt)
+- [GPJax](../time-series-tabular-classic-ml/gaussian-processes-bayesian-and-hyperparameter-optimisation-gpytorch-b.md#gpjax) — Gaussian processes, Bayesian and hyperparameter optimisation (GPyTorch, BoTorch/Ax, SMAC3, Optuna, Hyperopt)
+- [gplearn](../time-series-tabular-classic-ml/symbolic-regression-and-equation-discovery-pysr-gplearn-pysindy.md#gplearn) — Symbolic regression and equation discovery (PySR, gplearn, PySINDy)
+- [GPN](../science-bio-medical/dna-rna-and-genomic-language-models.md#gpn) — DNA, RNA and genomic language models
+- [GPT-2 small (124M)](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#gpt-2-small-124m) — Tiny language models (100-600M)
+- [gpt-oss-20b](../mid-size-single-job-llms/small-coding-agents.md#gpt-oss-20b) — Small coding agents
+- [gpt-oss-20b abliterated NEO-Imatrix (DavidAU)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#gpt-oss-20b-abliterated-neo-imatrix-davidau) — Abliterated / uncensored builds
+- [gpt-oss-20b as a local agent model](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#gpt-oss-20b-as-a-local-agent-model) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
+- [gpt-oss-safeguard-20b](../agents-safety/safety-and-content-moderation-guards.md#gpt-oss-safeguard-20b) — Safety and content-moderation guards
+- [gpt-oss-safeguard-20b](../agents-safety/agent-defence-frameworks.md#gpt-oss-safeguard-20b) — Agent defence frameworks
+- [gpt-oss-safeguard-20b](../long-tail-domains/kids-safe-text-filtering.md#gpt-oss-safeguard-20b) — Kids-safe text filtering
+- [gpt-oss-safeguard-20b](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#gpt-oss-safeguard-20b) — Tiny jailbreak / guard classifiers
+- [GPT-SoVITS](../speech-audio/voice-cloning-and-expressive-speech.md#gpt-sovits) — Voice cloning and expressive speech
+- [GPT4All](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#gpt4all) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
+- [GPTQ and GPTQModel](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#gptq-and-gptqmodel) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
+- [GPy](../time-series-tabular-classic-ml/gaussian-processes-bayesian-and-hyperparameter-optimisation-gpytorch-b.md#gpy) — Gaussian processes, Bayesian and hyperparameter optimisation (GPyTorch, BoTorch/Ax, SMAC3, Optuna, Hyperopt)
+- [GPyTorch](../geospatial-earth-observation/geostatistics-and-spatial-interpolation-kriging-pykrige-gstools.md#gpytorch) — Geostatistics and spatial interpolation (kriging: PyKrige, gstools)
+- [GPyTorch](../time-series-tabular-classic-ml/gaussian-processes-bayesian-and-hyperparameter-optimisation-gpytorch-b.md#gpytorch) — Gaussian processes, Bayesian and hyperparameter optimisation (GPyTorch, BoTorch/Ax, SMAC3, Optuna, Hyperopt)
+- [GR00T N1.7 (and N1.5 / N1.6)](../robotics-games-simulation/robot-vision-language-action-policies.md#gr00t-n17-and-n15--n16) — Robot vision-language-action policies
+- [GrabCut (OpenCV)](../vision/promptable-segmentation-cut-out-by-click-or-text.md#grabcut-opencv) — Promptable segmentation (cut out by click or text)
+- [Gradient boosting and anomaly detection on engineered features](../time-series-tabular-classic-ml/predictive-maintenance-and-remaining-useful-life-estimation.md#gradient-boosting-and-anomaly-detection-on-engineered-features) — Predictive maintenance and remaining-useful-life estimation
+- [Gradient boosting and anomaly detection on OBD data](../long-tail-domains/car-damage-and-vehicle-diagnostics.md#gradient-boosting-and-anomaly-detection-on-obd-data) — Car damage and vehicle diagnostics
+- [Gradient-boosting and random-forest regression on GEDI footprints](../geospatial-earth-observation/canopy-height-and-above-ground-biomass-estimation.md#gradient-boosting-and-random-forest-regression-on-gedi-footprints) — Canopy height and above-ground biomass estimation
+- [grafana/augurs](../security-ops/metric-anomaly-detection.md#grafanaaugurs) — Metric anomaly detection
+- [grafana/promql-anomaly-detection](../security-ops/metric-anomaly-detection.md#grafanapromql-anomaly-detection) — Metric anomaly detection
+- [GRAM / GRAM-R2 generative reward models](../agents-safety/judges-and-reward-models.md#gram--gram-r2-generative-reward-models) — Judges and reward models
+- [Granite 4.0 (350M, H-Micro 3B)](../documents-text/summarization.md#granite-40-350m-h-micro-3b) — Summarization
+- [Granite 4.0 1B Speech](../speech-audio/speech-to-text-offline-transcription.md#granite-40-1b-speech) — Speech-to-text (offline transcription)
+- [Granite 4.0 350M (and H-350M)](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#granite-40-350m-and-h-350m) — Tiny language models (100-600M)
+- [Granite 4.0 H 1B](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#granite-40-h-1b) — Tiny language models (100-600M)
+- [Granite 4.0 Micro and H-Tiny](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#granite-40-micro-and-h-tiny) — Background task models for chat apps
+- [Granite 4.0-H-Tiny](../long-tail-domains/book-and-long-document-summarisation.md#granite-40-h-tiny) — Book and long-document summarisation
+- [Granite 4.1 (3B, 8B)](../ecosystems-hubs-catalogs/lm-studio-catalog.md#granite-41-3b-8b) — LM Studio catalog
+- [Granite 4.2 (3B, 8B)](../documents-text/summarization.md#granite-42-3b-8b) — Summarization
+- [Granite 4.x (3B and 8B)](../agents-safety/tool-function-calling-small-llms.md#granite-4x-3b-and-8b) — Tool / function calling small LLMs
+- [Granite Docling V2 (500M and 2B)](../documents-text/document-ocr-and-parsing-small-vlms.md#granite-docling-v2-500m-and-2b) — Document OCR and parsing (small VLMs)
+- [Granite Embedding 30M Sparse](../retrieval-embeddings/sparse-retrieval-encoders.md#granite-embedding-30m-sparse) — Sparse retrieval encoders
+- [Granite geospatial biomass](../geospatial-earth-observation/canopy-height-and-above-ground-biomass-estimation.md#granite-geospatial-biomass) — Canopy height and above-ground biomass estimation
+- [Granite geospatial canopy height](../geospatial-earth-observation/canopy-height-and-above-ground-biomass-estimation.md#granite-geospatial-canopy-height) — Canopy height and above-ground biomass estimation
+- [Granite geospatial land-surface-temperature](../geospatial-earth-observation/earth-observation-foundation-models.md#granite-geospatial-land-surface-temperature) — Earth-observation foundation models
+- [Granite geospatial UKI flood detection](../geospatial-earth-observation/land-cover-flood-and-change-detection-from-satellite-imagery.md#granite-geospatial-uki-flood-detection) — Land cover, flood and change detection from satellite imagery
+- [Granite geospatial WxC downscaling](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#granite-geospatial-wxc-downscaling) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
+- [Granite Guardian 3.2 3B-A800M and 4.1 8B](../long-tail-domains/kids-safe-text-filtering.md#granite-guardian-32-3b-a800m-and-41-8b) — Kids-safe text filtering
+- [Granite Guardian 3.3 8B](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#granite-guardian-33-8b) — Tiny jailbreak / guard classifiers
+- [Granite Guardian 3.x (2B, 3B-A800M MoE, 5B) and Guardian LoRA library](../agents-safety/safety-and-content-moderation-guards.md#granite-guardian-3x-2b-3b-a800m-moe-5b-and-guardian-lora-library) — Safety and content-moderation guards
+- [Granite Guardian 4.1 (8B)](../agents-safety/safety-and-content-moderation-guards.md#granite-guardian-41-8b) — Safety and content-moderation guards
+- [Granite Guardian 4.1 (8B)](../how-people-use-them-app-level-categories/helper-model-slots-for-local-agents-vision-compression-web-extract-app.md#granite-guardian-41-8b) — Helper model slots for local agents (vision, compression, web extract, approval, delegation, titles, MCP routing, goal judge, memory flush)
+- [Granite Guardian 4.1 8B (custom-criteria checks)](../agents-safety/shell-command-risk-classification.md#granite-guardian-41-8b-custom-criteria-checks) — Shell-command risk classification
+- [Granite Guardian 4.1 groundedness and function-call checks](../agents-safety/hallucination-and-grounding-checks.md#granite-guardian-41-groundedness-and-function-call-checks) — Hallucination and grounding checks
+- [Granite Guardian HAP (38M and 125M)](../agents-safety/safety-and-content-moderation-guards.md#granite-guardian-hap-38m-and-125m) — Safety and content-moderation guards
+- [Granite Guardian HAP 125M](../long-tail-domains/kids-safe-text-filtering.md#granite-guardian-hap-125m) — Kids-safe text filtering
+- [Granite Guardian HAP 38M / 125M](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#granite-guardian-hap-38m--125m) — Tiny jailbreak / guard classifiers
+- [Granite PatchTST-FM r1/r2](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#granite-patchtst-fm-r1r2) — Time-series foundation models (zero-shot forecasting)
+- [Granite Speech 3.3 2B](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#granite-speech-33-2b) — Tiny speech recognition (CPU/phone)
+- [Granite Speech 3.3 8B (bf16)](../speech-audio/speech-to-text-offline-transcription.md#granite-speech-33-8b-bf16) — Speech-to-text (offline transcription)
+- [Granite Speech 5.0 TurboCTC 470M](../speech-audio/speech-to-text-offline-transcription.md#granite-speech-50-turboctc-470m) — Speech-to-text (offline transcription)
+- [Granite Timeseries Ensemble r1](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#granite-timeseries-ensemble-r1) — Time-series foundation models (zero-shot forecasting)
+- [Granite TTM (TinyTimeMixer) r1/r2/r3](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#granite-ttm-tinytimemixer-r1r2r3) — Time-series foundation models (zero-shot forecasting)
+- [Granite Vision 3.3 2B chart2csv (preview)](../documents-text/chart-and-figure-to-data-table.md#granite-vision-33-2b-chart2csv-preview) — Chart and figure to data table
+- [Granite Vision 3.3 2B embedding and granite-embedding-748m-vision-r2](../retrieval-embeddings/visual-document-retrieval.md#granite-vision-33-2b-embedding-and-granite-embedding-748m-vision-r2) — Visual document retrieval
+- [Granite Vision 5.0 4B (and 4.1, 4.0-3B)](../vision/small-vision-language-models-image-chat.md#granite-vision-50-4b-and-41-40-3b) — Small vision-language models (image chat)
+- [Granite-3.3-8B Math PRM v2](../agents-safety/answer-verifiers-and-process-reward-models-math-verify-general-verifie.md#granite-33-8b-math-prm-v2) — Answer verifiers and process reward models (Math-Verify, general-verifier, step-level PRMs)
+- [Granite-4.0-H-Tiny (and Micro, 1B)](../mid-size-single-job-llms/long-context-specialists.md#granite-40-h-tiny-and-micro-1b) — Long-context specialists
+- [Granite-Docling 258M](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#granite-docling-258m) — Document-management AI (paperless pipelines)
+- [Granite-Docling v2 (500M and 2B)](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#granite-docling-v2-500m-and-2b) — Document-management AI (paperless pipelines)
+- [Granite-Docling-258M](../documents-text/document-ocr-and-parsing-small-vlms.md#granite-docling-258m) — Document OCR and parsing (small VLMs)
+- [granite-embedding 30M](../ecosystems-hubs-catalogs/ollama-library.md#granite-embedding-30m) — Ollama library
+- [granite-embedding-748m-vision-r2](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#granite-embedding-748m-vision-r2) — Multimodal embeddings (text + image + audio)
+- [granite-embedding-97m-multilingual-r2](../retrieval-embeddings/text-embeddings.md#granite-embedding-97m-multilingual-r2) — Text embeddings
+- [granite-embedding-english-r2 / small-english-r2](../retrieval-embeddings/text-embeddings.md#granite-embedding-english-r2--small-english-r2) — Text embeddings
+- [granite-embedding-reranker-english-r2](../tiny-tinyml-on-device/tiny-rerankers.md#granite-embedding-reranker-english-r2) — Tiny rerankers
+- [granite-excel-formula-qlora](../documents-text/text-to-regex-and-spreadsheet-formula-generation.md#granite-excel-formula-qlora) — Text-to-regex and spreadsheet formula generation
+- [Granite-Speech-4.1-2B-Plus](../speech-audio/joint-transcription-diarization.md#granite-speech-41-2b-plus) — Joint transcription + diarization
+- [Graph attention network (GAT)](../neural-networks-and-graph-learning/graph-neural-network-architectures-gcn-graphsage-gat-gin-message-passi.md#graph-attention-network-gat) — Graph neural network architectures (GCN, GraphSAGE, GAT, GIN, message passing)
+- [Graph attention network v2 (GATv2)](../neural-networks-and-graph-learning/graph-neural-network-architectures-gcn-graphsage-gat-gin-message-passi.md#graph-attention-network-v2-gatv2) — Graph neural network architectures (GCN, GraphSAGE, GAT, GIN, message passing)
+- [Graph convolutional network (GCN)](../neural-networks-and-graph-learning/graph-neural-network-architectures-gcn-graphsage-gat-gin-message-passi.md#graph-convolutional-network-gcn) — Graph neural network architectures (GCN, GraphSAGE, GAT, GIN, message passing)
+- [Graph isomorphism network (GIN)](../neural-networks-and-graph-learning/graph-neural-network-architectures-gcn-graphsage-gat-gin-message-passi.md#graph-isomorphism-network-gin) — Graph neural network architectures (GCN, GraphSAGE, GAT, GIN, message passing)
+- [Graph of Skills](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#graph-of-skills) — Tool and skill retrieval for agents
+- [Graph-LLM hybrids (G-Retriever, GraphGPT)](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#graph-llm-hybrids-g-retriever-graphgpt) — Graph ML and graph foundation models
+- [graph-tool](../time-series-tabular-classic-ml/classic-graph-algorithms-and-community-detection-networkx-igraph-rustw.md#graph-tool) — Classic graph algorithms and community detection (NetworkX, igraph, rustworkx, Leiden)
+- [GraphAny](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#graphany) — Graph ML and graph foundation models
+- [GraphCast and GraphCast_small](../geospatial-earth-observation/ml-weather-prediction.md#graphcast-and-graphcast_small) — ML weather prediction
+- [GraphCast-Lite](../geospatial-earth-observation/ml-weather-prediction.md#graphcast-lite) — ML weather prediction
+- [graphemes_to_phonemes_en_us](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#graphemes_to_phonemes_en_us) — Grapheme-to-phoneme and phonemizers
+- [GraphGPS](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#graphgps) — Graph ML and graph foundation models
+- [GraphHopper](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#graphhopper) — Pathfinding and classic game AI
+- [GraphHopper](../geospatial-earth-observation/geocoding-and-routing-non-ml-infrastructure.md#graphhopper) — Geocoding and routing (non-ML infrastructure)
+- [GraphINVENT](../science-bio-medical/molecular-generation-and-de-novo-design.md#graphinvent) — Molecular generation and de novo design
+- [Graphiti, Cognee, Letta, MemOS, LangMem, OpenViking](../agents-safety/memory-extraction-and-query-expansion.md#graphiti-cognee-letta-memos-langmem-openviking) — Memory extraction and query expansion
+- [Graphormer](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#graphormer) — Graph ML and graph foundation models
+- [GraphPFN-1.3](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#graphpfn-13) — Graph ML and graph foundation models
+- [GraphSAGE](../neural-networks-and-graph-learning/graph-neural-network-architectures-gcn-graphsage-gat-gin-message-passi.md#graphsage) — Graph neural network architectures (GCN, GraphSAGE, GAT, GIN, message passing)
+- [GraphScope](../neural-networks-and-graph-learning/graph-neural-network-libraries-and-toolkits.md#graphscope) — Graph neural network libraries and toolkits
+- [GraphStorm](../retrieval-embeddings/knowledge-graph-embeddings-and-link-prediction.md#graphstorm) — Knowledge-graph embeddings and link prediction
+- [GraphVite](../retrieval-embeddings/knowledge-graph-embeddings-and-link-prediction.md#graphvite) — Knowledge-graph embeddings and link prediction
+- [GraspGen](../robotics-games-simulation/robot-grasp-detection-graspnet-contact-graspnet.md#graspgen) — Robot grasp detection (GraspNet, Contact-GraspNet)
+- [GraspMolmo](../robotics-games-simulation/robot-grasp-detection-graspnet-contact-graspnet.md#graspmolmo) — Robot grasp detection (GraspNet, Contact-GraspNet)
+- [GraspNet-1Billion baseline](../robotics-games-simulation/robot-grasp-detection-graspnet-contact-graspnet.md#graspnet-1billion-baseline) — Robot grasp detection (GraspNet, Contact-GraspNet)
+- [graspologic](../time-series-tabular-classic-ml/classic-graph-algorithms-and-community-detection-networkx-igraph-rustw.md#graspologic) — Classic graph algorithms and community detection (NetworkX, igraph, rustworkx, Leiden)
+- [graspologic](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#graspologic) — Graph ML and graph foundation models
+- [gravitee bert-small-pii-detection](../documents-text/pii-detection-and-scrubbing.md#gravitee-bert-small-pii-detection) — PII detection and scrubbing
+- [GReaT (be_great)](../time-series-tabular-classic-ml/synthetic-tabular-data-generation-sdv-ctgan.md#great-be_great) — Synthetic tabular data generation (SDV, CTGAN)
+- [Great Expectations (GX Core)](../runtimes-tooling-serving/dataset-versioning-and-data-validation-dvc-lakefs-great-expectations-p.md#great-expectations-gx-core) — Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)
+- [gretel-synthetics](../time-series-tabular-classic-ml/synthetic-tabular-data-generation-sdv-ctgan.md#gretel-synthetics) — Synthetic tabular data generation (SDV, CTGAN)
+- [grex](../documents-text/text-to-regex-and-spreadsheet-formula-generation.md#grex) — Text-to-regex and spreadsheet formula generation
+- [Greykite / Silverkite](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#greykite--silverkite) — Classic statistical forecasting (ARIMA, ETS, Theta)
+- [grf (generalized random forests)](../time-series-tabular-classic-ml/treatment-effects-and-quasi-experiments-grf-matchit-causalimpact-synth.md#grf-generalized-random-forests) — Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)
+- [GRID (Generative Recommendation with Semantic IDs)](../time-series-tabular-classic-ml/recommender-systems.md#grid-generative-recommendation-with-semantic-ids) — Recommender systems
+- [GRM (Ray2333) reward models, Llama-3.2-3B and Gemma-2-2B](../agents-safety/judges-and-reward-models.md#grm-ray2333-reward-models-llama-32-3b-and-gemma-2-2b) — Judges and reward models
+- [GROBID](../documents-text/scholarly-pdf-and-reference-parsing.md#grobid) — Scholarly PDF and reference parsing
+- [Grok patterns and dissect (Logstash, vjeantet/grok)](../security-ops/log-template-mining.md#grok-patterns-and-dissect-logstash-vjeantetgrok) — Log template mining
+- [GrooVAE and MusicVAE drum loop models (Magenta)](../generation-video-music-sound/drum-pattern-generation.md#groovae-and-musicvae-drum-loop-models-magenta) — Drum pattern generation
+- [GrooveTransformer](../generation-video-music-sound/drum-pattern-generation.md#groovetransformer) — Drum pattern generation
+- [Grounded-SAM, Grounded-SAM-2 and lang-segment-anything](../vision/promptable-segmentation-cut-out-by-click-or-text.md#grounded-sam-grounded-sam-2-and-lang-segment-anything) — Promptable segmentation (cut out by click or text)
+- [Grounded-SAM-2](../vision/auto-labelling-and-teacher-student-distillation-pipelines-sam-3-ground.md#grounded-sam-2) — Auto-labelling and teacher-student distillation pipelines (SAM 3, Grounding DINO, autodistill to a tiny closed-set model)
+- [Grounded-SAM-2 (VLM + SAM 2 chain)](../vision/reasoning-and-referring-segmentation-llm-driven-masks-lisa-style-model.md#grounded-sam-2-vlm--sam-2-chain) — Reasoning and referring segmentation (LLM-driven masks: LISA-style models)
+- [Grounded-Segment-Anything](../vision/auto-labelling-and-teacher-student-distillation-pipelines-sam-3-ground.md#grounded-segment-anything) — Auto-labelling and teacher-student distillation pipelines (SAM 3, Grounding DINO, autodistill to a tiny closed-set model)
+- [Grounding DINO (tiny / base)](../vision/visual-grounding-and-pointing-referring-expressions-to-boxes-or-points.md#grounding-dino-tiny--base) — Visual grounding and pointing (referring expressions to boxes or points)
+- [Grounding DINO (tiny, base)](../vision/open-vocabulary-detection.md#grounding-dino-tiny-base) — Open-vocabulary detection
+- [Grule](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#grule) — Rule engines and expert systems
+- [gruut](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#gruut) — Grapheme-to-phoneme and phonemizers
+- [gsplat](../generation-image-3d-animation/image-to-gaussian-splat.md#gsplat) — Image-to-Gaussian splat
+- [gsplat](../vision/gaussian-splat-and-nerf-training-from-posed-photos.md#gsplat) — Gaussian-splat and NeRF training from posed photos
+- [gstat (R)](../geospatial-earth-observation/geostatistics-and-spatial-interpolation-kriging-pykrige-gstools.md#gstat-r) — Geostatistics and spatial interpolation (kriging: PyKrige, gstools)
+- [gstlearn](../geospatial-earth-observation/geostatistics-and-spatial-interpolation-kriging-pykrige-gstools.md#gstlearn) — Geostatistics and spatial interpolation (kriging: PyKrige, gstools)
+- [GSTools](../geospatial-earth-observation/geostatistics-and-spatial-interpolation-kriging-pykrige-gstools.md#gstools) — Geostatistics and spatial interpolation (kriging: PyKrige, gstools)
+- [GSTools-Core](../geospatial-earth-observation/geostatistics-and-spatial-interpolation-kriging-pykrige-gstools.md#gstools-core) — Geostatistics and spatial interpolation (kriging: PyKrige, gstools)
+- [GT4SD multitask-text-and-chemistry-t5-base-augm](../mid-size-single-job-llms/chemistry-llms.md#gt4sd-multitask-text-and-chemistry-t5-base-augm) — Chemistry LLMs
+- [GTCRN](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#gtcrn) — Speech enhancement, isolation and echo cancellation
+- [GTCRN](../tiny-tinyml-on-device/tiny-audio-event-tagging-and-denoise.md#gtcrn) — Tiny audio event tagging and denoise
+- [gte-base-en-v1.5](../retrieval-embeddings/text-embeddings.md#gte-base-en-v15) — Text embeddings
+- [GTE-ModernColBERT-v1](../retrieval-embeddings/late-interaction-retrieval-colbert.md#gte-moderncolbert-v1) — Late-interaction retrieval (ColBERT)
+- [gte-multilingual-base / gte-modernbert-base](../retrieval-embeddings/text-embeddings.md#gte-multilingual-base--gte-modernbert-base) — Text embeddings
+- [gte-multilingual-reranker-base](../tiny-tinyml-on-device/tiny-rerankers.md#gte-multilingual-reranker-base) — Tiny rerankers
+- [gte-Qwen2-1.5B-instruct](../retrieval-embeddings/text-embeddings.md#gte-qwen2-15b-instruct) — Text embeddings
+- [gte-reranker-modernbert-base](../retrieval-embeddings/rerankers.md#gte-reranker-modernbert-base) — Rerankers
+- [gte-reranker-modernbert-base](../tiny-tinyml-on-device/tiny-rerankers.md#gte-reranker-modernbert-base) — Tiny rerankers
+- [gte-small and bge-small-en-v1.5 (baselines)](../retrieval-embeddings/command-line-embeddings.md#gte-small-and-bge-small-en-v15-baselines) — Command-line embeddings
+- [GTO+](../classic-cv-audio-signal-search-engines-pre-deep-learning/imperfect-information-game-solvers-cfr-postflop-solver-openspiel-cfr.md#gto) — Imperfect-information game solvers (CFR, postflop-solver, OpenSpiel CFR)
+- [gtrsnipe](../long-tail-domains/guitar-tab-conversion-and-transcription.md#gtrsnipe) — Guitar tab conversion and transcription
+- [GTSAM](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#gtsam) — SLAM (live mapping and localisation)
+- [GTSAM](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#gtsam) — Kalman filters and state estimation
+- [GTSRB-style traffic sign classifiers](../robotics-games-simulation/lane-and-road-scene-perception-lane-detection-traffic-sign-recognition.md#gtsrb-style-traffic-sign-classifiers) — Lane and road-scene perception (lane detection, traffic sign recognition)
+- [GuacaMol and MOSES](../science-bio-medical/molecular-generation-and-de-novo-design.md#guacamol-and-moses) — Molecular generation and de novo design
+- [Guardrails AI](../agents-safety/safety-and-content-moderation-guards.md#guardrails-ai) — Safety and content-moderation guards
+- [Guardrails AI, LLM Guard (archived), Invariant Guardrails and Snyk agent-scan](../agents-safety/agent-defence-frameworks.md#guardrails-ai-llm-guard-archived-invariant-guardrails-and-snyk-agent-scan) — Agent defence frameworks
+- [Guesslang and vscode-languagedetection](../security-ops/file-type-identification.md#guesslang-and-vscode-languagedetection) — File type identification
+- [GUI-Actor (2B / 3B / 7B)](../vision/screen-and-gui-parsing.md#gui-actor-2b--3b--7b) — Screen and GUI parsing
+- [GUI-Actor (2B verifier, 3B and 7B)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#gui-actor-2b-verifier-3b-and-7b) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [GUI-Owl 1.5 (2B, 4B, 8B, Instruct and Think)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#gui-owl-15-2b-4b-8b-instruct-and-think) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [GUI-Owl-1.5-32B-Instruct (Q4, approx)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#gui-owl-15-32b-instruct-q4-approx) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [Guidance](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#guidance) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
+- [GuidedLDA and lda (Gibbs LDA)](../time-series-tabular-classic-ml/topic-modelling.md#guidedlda-and-lda-gibbs-lda) — Topic modelling
+- [Guitar tablature CRNN (trimplexx)](../long-tail-domains/guitar-tab-conversion-and-transcription.md#guitar-tablature-crnn-trimplexx) — Guitar tab conversion and transcription
+- [guitar-tab-omr (Tabbox)](../long-tail-domains/guitar-tab-conversion-and-transcription.md#guitar-tab-omr-tabbox) — Guitar tab conversion and transcription
+- [GuitarML Proteus, NeuralPi and SmartGuitarAmp](../speech-audio/neural-amp-and-audio-effect-modelling.md#guitarml-proteus-neuralpi-and-smartguitaramp) — Neural amp and audio-effect modelling
+- [Gustking wav2vec2-large-xlsr deepfake classifier](../speech-audio/audio-deepfake-and-ai-music-detection.md#gustking-wav2vec2-large-xlsr-deepfake-classifier) — Audio deepfake and AI-music detection
+- [GVHMR](../vision/3d-human-pose-mesh-recovery-and-markerless-motion-capture.md#gvhmr) — 3D human pose, mesh recovery and markerless motion capture
+- [gVisor](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#gvisor) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
+- [Gymnasium](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#gymnasium) — Reinforcement learning (agents that learn by trial and error)
+- [Gymnasium and Gymnasium-Robotics](../robotics-games-simulation/physics-simulators-and-rl-environments-mujoco-brax-isaac-lab-maniskill.md#gymnasium-and-gymnasium-robotics) — Physics simulators and RL environments (MuJoCo, Brax, Isaac Lab, ManiSkill, Gymnasium, Pgx, JaxMARL)
+- [Gymnax and PureJaxRL](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#gymnax-and-purejaxrl) — Reinforcement learning (agents that learn by trial and error)

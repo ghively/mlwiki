@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "mlwiki": {"command": "uv", "args": ["run", "lookup/server.py"]}
+  }
+}

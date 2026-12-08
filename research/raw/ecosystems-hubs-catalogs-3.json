@@ -1,0 +1,2773 @@
+{
+ "chunk": "ecosystems-hubs-catalogs-3",
+ "family": "Ecosystems, hubs & catalogs",
+ "researched": "2026-12-02",
+ "categories": [
+  {
+   "name": "Edge Impulse",
+   "does": "A hosted studio plus open on-device runtimes for training small sensor, audio and camera models and exporting them as C++ libraries or Linux binaries for microcontrollers and small boards.",
+   "uses": [
+    "Keyword spotting and sound classification on microcontrollers",
+    "Accelerometer and vibration anomaly detection on factory machines",
+    "Tiny object counting with a camera on an ESP32 or Cortex-M board",
+    "Visual defect detection trained on good parts only"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Edge Impulse is a closed web platform for training, with the on-device side (C++ inferencing SDK, CLIs, Linux runner, firmware repos) published on GitHub under BSD-3-Clause-Clear. Qualcomm announced the acquisition in March 2025 and Edge Impulse says it stays hardware agnostic, while Arduino UNO Q and Qualcomm Dragonwing boards, Zephyr support and a VLM cascade demo show where it is heading. New model blocks since 2025 include YOLO-Pro (a family of its own edge detectors), FOMO-AD for visual anomalies, and on-device object tracking; YOLOv5 stopped being a built-in block on 2025-02-28 and now has to be pushed as a custom block. The free Developer plan is limited to internal research and pre-production use, and the licence wording on generated code is a recurring source of confusion in the forum. There is no open re-implementation of the Studio itself; the closest open pieces are the DSP blocks, the exported runtime and the community TinyML toolchains.",
+   "entries": [
+    {
+     "name": "Edge Impulse Studio",
+     "org": "Edge Impulse (Qualcomm)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "proprietary hosted service; free Developer plan for internal R&D and pre-production use, Enterprise subscription for distribution to third parties",
+     "released": "2019",
+     "status": "active",
+     "does": "Web studio that takes labelled sensor, audio or image data, runs DSP blocks and a learning block, and exports a model plus signal processing as an Arduino library, C++ library, WebAssembly or Linux binary. Developer plan limits listed on the pricing page include 60 minutes of compute per job, 3 private projects and 3 collaborators per project.",
+     "good_at": "Getting from raw sensor data to a deployable MCU model without writing training code; hardware-aware search of model and DSP settings; broad board support.",
+     "weak_at": "Training lives on the vendor's servers so you cannot self-host the Studio; free-plan terms limit what you may ship; some features such as RAM-optimised compiling are Enterprise only.",
+     "people_say": "Forum users keep asking how older 'Apache 2.0, royalty-free' statements square with the current non-commercial wording on the free tier, and one 2026 poster found a generated C++ file saying it needs an active paid subscription. The only reply advised treating the file's licence text as binding and getting written confirmation. Others mostly post board-specific build and memory errors.",
+     "links": {
+      "home": "https://edgeimpulse.com/pricing",
+      "repo": "https://github.com/edgeimpulse"
+     },
+     "community_links": [
+      "https://forum.edgeimpulse.com/t/license-price/784",
+      "https://forum.edgeimpulse.com/latest",
+      "https://edgeimpulse.com/blog/edge-impulse-2025-in-review/",
+      "https://edgeimpulse.com/blog/edge-impulse-qualcomm-acquisition/"
+     ]
+    },
+    {
+     "name": "FOMO (Faster Objects, More Objects)",
+     "org": "Edge Impulse",
+     "kind": "neural-model",
+     "params": "MobileNetV2 trunk cut early; alpha 0.1-0.35 typical",
+     "footprint_gb": 0.0003,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "usable through Edge Impulse terms (platform); exported code BSD-3-Clause-Clear in the SDK",
+     "released": "2022",
+     "status": "active",
+     "does": "Fully convolutional detector that outputs a coarse heat map of class centroids instead of bounding boxes, so it counts and locates objects on devices with a few hundred kilobytes of RAM. Accepts any square input and greyscale.",
+     "good_at": "Counting small, similar-sized objects from a fixed camera on very constrained hardware; scales from microcontrollers to a Raspberry Pi or GPU.",
+     "weak_at": "No box sizes; overlapping or touching objects cannot be separated; very small or dense objects are limited by the heat-map resolution; rare classes need tuning of the object weight.",
+     "people_say": "Forum threads are mostly about centroid offsets, arena-allocation failures on Nano 33 BLE and heap crashes on ESP32-S3 boards. In one thread the cause of badly placed centroids was a changed MobileNet cut point, and the helpers said the default 1/8 resolution should be kept.",
+     "links": {
+      "home": "https://docs.edgeimpulse.com/studio/projects/learning-blocks/blocks/object-detection/fomo.md"
+     },
+     "community_links": [
+      "https://forum.edgeimpulse.com/t/object-detection-fomo-model-not-predicting-centroids-correctly/6137"
+     ]
+    },
+    {
+     "name": "FOMO-AD (visual anomaly detection)",
+     "org": "Edge Impulse",
+     "kind": "neural-model",
+     "params": "n/a (backbone plus PatchCore or GMM scorer)",
+     "footprint_gb": null,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "usable through Edge Impulse terms (platform)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Learns what normal images look like from good samples only and scores each grid cell of a new image, so defects show up as hot cells. Gaussian-mixture scoring is the default for low-power targets and PatchCore for stronger hardware.",
+     "good_at": "Factory-style defect finding when defect examples are scarce; gives a location, not just a yes/no.",
+     "weak_at": "Treats any change in lighting, fixtures or orientation as anomalous unless that variation is in the training set; thresholds must be tuned per project.",
+     "people_say": "No forum threads about it were read in this pass; the docs themselves warn about background and orientation sensitivity and show a project where the suggested threshold had to be lowered by hand.",
+     "links": {
+      "home": "https://docs.edgeimpulse.com/studio/projects/learning-blocks/blocks/visual-anomaly-detection-fomo-ad.md"
+     },
+     "community_links": []
+    },
+    {
+     "name": "YOLO-Pro",
+     "org": "Edge Impulse",
+     "kind": "neural-model",
+     "params": "682K (pico) to 35M (xlarge)",
+     "footprint_gb": null,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "not stated in the docs; check Edge Impulse terms",
+     "released": "2025",
+     "status": "active",
+     "does": "Edge Impulse's own YOLO-style box detector family, created because standard YOLO licences are awkward for commercial products. Six sizes from pico to xlarge, with an attention-free ReLU variant for hardware that handles attention or SiLU poorly.",
+     "good_at": "Bounding-box detection on edge targets from high-end MCUs to GPUs, with an auto-configure button that picks a size from the target's memory.",
+     "weak_at": "Described as an initial release; no published benchmarks or example projects in the docs; docs say it does better at int8 than float32.",
+     "people_say": "Edge Impulse's own 2025 year-in-review presents it as the answer to YOLO licensing headaches; no independent practitioner write-ups were found yet.",
+     "links": {
+      "home": "https://docs.edgeimpulse.com/studio/projects/learning-blocks/blocks/object-detection/yolo-pro.md"
+     },
+     "community_links": [
+      "https://edgeimpulse.com/blog/edge-impulse-2025-in-review/"
+     ]
+    },
+    {
+     "name": "MobileNetV2 SSD FPN block",
+     "org": "Edge Impulse (Google architecture)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "usable through Edge Impulse terms; architecture Apache-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Classic single-shot box detector with a fixed 320x320 input, offered for Linux-class and GPU targets only.",
+     "good_at": "Plain bounding boxes for objects that are large in the frame.",
+     "weak_at": "Not for microcontrollers; compute heavy for edge boards; struggles with small objects.",
+     "people_say": "The docs steer small-device users to FOMO or YOLO-Pro instead.",
+     "links": {
+      "home": "https://docs.edgeimpulse.com/studio/projects/learning-blocks/blocks/object-detection.md"
+     },
+     "community_links": []
+    },
+    {
+     "name": "YOLOv5 custom learning block",
+     "org": "Edge Impulse / Ultralytics",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "block code BSD-3-Clause-Clear; the Ultralytics YOLOv5 training code it calls is AGPL-3.0",
+     "released": "2021",
+     "status": "superseded",
+     "does": "Repository that pushes a YOLOv5 training pipeline into your own Edge Impulse organisation as a custom block and converts the result to TFLite.",
+     "good_at": "Lets you keep using YOLOv5-format workflows inside the Studio.",
+     "weak_at": "No longer a built-in block since 2025-02-28; you maintain it yourself, and the AGPL on the underlying trainer is your problem.",
+     "people_say": "The repo README states the removal was due to a new policy on hosting third-party training pipelines; YOLO-Pro was introduced as the in-house replacement.",
+     "links": {
+      "repo": "https://github.com/edgeimpulse/learning-block-yolov5"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Image transfer learning block (MobileNetV1/V2, EfficientNet)",
+     "org": "Edge Impulse",
+     "kind": "neural-model",
+     "params": "MobileNetV1 96x96, MobileNetV2 96/160, EfficientNet B0-B5 (4M-28M)",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "usable through Edge Impulse terms; backbones Apache-2.0",
+     "released": "2019",
+     "status": "active",
+     "does": "Fine-tunes an ImageNet-pretrained classifier on your labelled images. Docs list RAM for the smallest MobileNetV1 variant around 53K and about 683K for MobileNetV2 160x160 at 0.35 alpha.",
+     "good_at": "Small image classifiers from a few hundred labelled frames on MCUs and Linux boards.",
+     "weak_at": "160x160 variants are RGB only; EfficientNet is too big for tiny MCUs; no guidance on minimum image counts.",
+     "people_say": "Forum users with their own quantised TFLite models report constant-output problems on ESP32-S3 when running outside the Studio flow, which is why most stay inside the provided blocks.",
+     "links": {
+      "home": "https://docs.edgeimpulse.com/studio/projects/learning-blocks/blocks/transfer-learning-images.md"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "MFCC / MFE audio DSP blocks",
+     "org": "Edge Impulse",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "phone"
+     ],
+     "licence": "BSD-3-Clause-Clear (in the inferencing SDK)",
+     "released": "2019",
+     "status": "active",
+     "does": "Non-neural feature extractors: MFE builds a Mel filter-bank spectrogram, MFCC adds a discrete cosine transform and keeps about 13 coefficients. Tunable frame length, stride, FFT size and filter count, with an autotuner.",
+     "good_at": "Cheap, deterministic front end for keyword spotting and sound classification on MCUs.",
+     "weak_at": "Parameters strongly affect results and must be tuned to the data; no guidance on microcontroller budgets in the docs.",
+     "people_say": "Forum posts ask how Studio resizing and feature extraction can be replicated exactly on ESP32-S3 firmware, which is the usual gotcha when moving off the exported library.",
+     "links": {
+      "home": "https://docs.edgeimpulse.com/studio/projects/processing-blocks/blocks/audio-mfcc.md",
+      "repo": "https://github.com/edgeimpulse/inferencing-sdk-cpp"
+     },
+     "community_links": [
+      "https://forum.edgeimpulse.com/latest"
+     ]
+    },
+    {
+     "name": "Keyword spotting transfer-learning block",
+     "org": "Edge Impulse",
+     "kind": "neural-model",
+     "params": "MobileNetV1/V2 backbones",
+     "footprint_gb": null,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "phone"
+     ],
+     "licence": "usable through Edge Impulse terms",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Applies image-style transfer learning (ImageNet MobileNets) to audio spectrograms for custom keyword models; the docs say it can beat the plain classification block on small keyword datasets.",
+     "good_at": "Custom wake or command words from small recorded datasets.",
+     "weak_at": "Docs give no sample counts or memory figures; keywords are fixed at training time.",
+     "people_say": "No threads read; most hobbyist wake-word work in Home Assistant has moved to microWakeWord and openWakeWord instead.",
+     "links": {
+      "home": "https://docs.edgeimpulse.com/studio/projects/learning-blocks/blocks/transfer-learning-keyword.md"
+     },
+     "community_links": []
+    },
+    {
+     "name": "K-means and GMM anomaly blocks",
+     "org": "Edge Impulse",
+     "kind": "classical-method",
+     "params": "n/a (K clusters or Gaussian components)",
+     "footprint_gb": 0.0001,
+     "runs_on": [
+      "mcu",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause-Clear (SDK)",
+     "released": "2020",
+     "status": "active",
+     "does": "Unsupervised anomaly detection on DSP features: K-means stores cluster centres and sizes and reports distance from the nearest cluster edge; a Gaussian mixture variant models normal data as several Gaussians.",
+     "good_at": "Spotting abnormal vibration or sensor behaviour with training data that contains only normal operation.",
+     "weak_at": "Choosing K is hard as the data drifts; outliers can be absorbed into clusters; accuracy cannot be measured during training.",
+     "people_say": "The docs themselves caution that many outliers can pass under the radar and that the right K may change over time.",
+     "links": {
+      "home": "https://docs.edgeimpulse.com/studio/projects/learning-blocks/blocks/anomaly-detection-k-means.md"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EON Tuner",
+     "org": "Edge Impulse",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "proprietary (part of Studio)",
+     "released": "2021",
+     "status": "active",
+     "does": "Hardware-aware search that varies the input, DSP, learning block and augmentation of a whole impulse against RAM, flash and latency budgets of the chosen device. Bayesian optimisation replaced the earlier random search in 2025.",
+     "good_at": "Finding a configuration that fits a specific MCU without hand-tuning.",
+     "weak_at": "Needs data and a target device first; runs are bounded by compute time on your plan; the closely related EON Compiler has failed on some ESP32-S3 boards in forum reports.",
+     "people_say": "A September 2026 forum thread reports the EON Compiler consistently failing on a XIAO ESP32-S3 Sense.",
+     "links": {
+      "home": "https://docs.edgeimpulse.com/studio/projects/eon-tuner.md"
+     },
+     "community_links": [
+      "https://forum.edgeimpulse.com/latest"
+     ]
+    },
+    {
+     "name": "Edge Impulse inferencing SDK (C++)",
+     "org": "Edge Impulse",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "npu"
+     ],
+     "licence": "BSD-3-Clause-Clear for most files; bundled third-party folders keep their own licences (Apache-2.0, BSD-3-Clause); generated model files may carry a separate subscription notice",
+     "released": "unknown",
+     "status": "active",
+     "does": "Portable C++ library containing the DSP blocks and the glue for TensorFlow Lite Micro, CMSIS-NN, ESP-NN and Ethos drivers; every exported library embeds it.",
+     "good_at": "Running a trained impulse on almost any C++ target with a permissive licence on the runtime.",
+     "weak_at": "Useless without a model exported from the Studio; Wear OS and other less common ABIs have had missing-library problems.",
+     "people_say": "A 2026 forum post notes generated SDK files claiming a paid subscription is required to use the software for any purpose, which clashes with the open repo licence.",
+     "links": {
+      "repo": "https://github.com/edgeimpulse/inferencing-sdk-cpp"
+     },
+     "community_links": [
+      "https://forum.edgeimpulse.com/t/license-price/784"
+     ]
+    },
+    {
+     "name": "Edge Impulse for Linux (EIM runner, SDKs, GStreamer plugin)",
+     "org": "Edge Impulse",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "BSD-3-Clause-Clear (CLI, Python and Go SDKs, GStreamer plugin)",
+     "released": "2020",
+     "status": "active",
+     "does": "A .eim file is a self-contained native Linux or macOS binary with an impulse inside; CLI, Python, Go and Node SDKs launch it and talk to it over a socket, and a GStreamer plugin runs models in video pipelines.",
+     "good_at": "Dropping a trained model onto a Raspberry Pi, Jetson or similar without a Python ML stack; only glibc needed.",
+     "weak_at": "Each file is built for one CPU architecture and one project; first download needs an account login.",
+     "people_say": "Forum posts show people running .eim files for FOMO people detection on a Jetson Nano and hitting questions about missing bounding boxes, reflecting FOMO's centroid-only output.",
+     "links": {
+      "home": "https://docs.edgeimpulse.com/hardware/deployments/run-linux-eim.md",
+      "repo": "https://github.com/edgeimpulse/edge-impulse-linux-cli"
+     },
+     "community_links": [
+      "https://forum.edgeimpulse.com/latest"
+     ]
+    },
+    {
+     "name": "On-device object tracking post-processor",
+     "org": "Edge Impulse",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "mcu",
+      "cpu"
+     ],
+     "licence": "usable through Edge Impulse terms",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Post-processing layer that turns per-frame detections into persistent object IDs. The September 2025 version targeted conveyor belts; a general-purpose algorithm was announced in the forum in November 2026.",
+     "good_at": "Counting objects that pass a fixed camera at steady speed and direction.",
+     "weak_at": "The first version assumed steady linear motion; details of the new general-purpose tracker were not available beyond the forum stub.",
+     "people_say": "Only the announcement stub was readable; no user feedback found yet.",
+     "links": {
+      "home": "https://forum.edgeimpulse.com/t/new-in-studio-a-general-purpose-object-tracking-algorithm/18920"
+     },
+     "community_links": [
+      "https://forum.edgeimpulse.com/t/new-in-studio-a-general-purpose-object-tracking-algorithm/18920"
+     ]
+    }
+   ],
+   "watch": [
+    "github.com/edgeimpulse (inferencing-sdk-cpp, edge-impulse-sdk-pack, learning-block repos)",
+    "forum.edgeimpulse.com",
+    "edgeimpulse.com blog and Qualcomm Dragonwing / Arduino UNO Q announcements",
+    "docs.edgeimpulse.com/llms.txt for new learning blocks"
+   ],
+   "gap": "No open, self-hostable equivalent of the Studio's data-to-MCU pipeline with hardware-aware search; the pieces exist separately (emlearn, TFLite Micro, CMSIS-NN, vendor model zoos) but are not one tool. Licence terms for generated code remain unclear to practitioners."
+  },
+  {
+   "name": "Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)",
+   "does": "First-generation collections of pretrained vision, language and speech models that were the default way to fetch weights before Hugging Face, now mostly frozen or archived.",
+   "uses": [
+    "Finding an old, well-documented baseline (ResNet, SSD, UNet-style nets) in a specific framework",
+    "Running a small detector or pose model through MMDetection, MMPose or PaddleDetection configs",
+    "Reproducing a paper from its original zoo checkpoint",
+    "Pulling pre-converted ONNX, TFLite or OpenVINO variants for edge runtimes"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The ONNX Model Zoo repo is kept for history only: its Git LFS downloads ended on 2025-07-01 and people are pointed to the onnxmodelzoo organisation on Hugging Face, which lists 2,326 converted models last touched in late 2025. TensorFlow Hub moved to Kaggle Models in November 2023 and still redirects old URLs. PyTorch Hub still takes pull requests and CI bumps but does not host weights, PaddleHub has had no new models since 2022 and a user issue in 2025 asks the maintainers to say plainly that it is abandoned, and OpenMMLab's main toolboxes stopped releasing in 2024 (MMDetection 3.3.0 in January 2024), with a community fork called OneDL now carrying compatibility fixes. Intel's Open Model Zoo is in maintenance mode, with notebooks as the replacement. The models that still matter from these zoos are small: RTMDet, RTMPose, the PaddleOCR line (now covered elsewhere) and PINTO's converted models. For new work most people take weights from Hugging Face, torchvision, timm or vendor hubs instead.",
+   "entries": [
+    {
+     "name": "ONNX Model Zoo",
+     "org": "ONNX / Linux Foundation community",
+     "kind": "library",
+     "params": "varies (hundreds of models)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0 for the repo; each model keeps its upstream licence",
+     "released": "2018",
+     "status": "superseded",
+     "does": "Curated pretrained models in ONNX format (classification, detection, segmentation, face and pose, translation, language modelling). The repo now carries a deprecation notice and is preserved for historical purposes.",
+     "good_at": "A known-good ONNX file for classic architectures, usable with ONNX Runtime on almost any hardware.",
+     "weak_at": "Frozen; LFS downloads ended 2025-07-01; many models target old opsets and old preprocessing.",
+     "people_say": "Older issues are about broken links and models that fail in ONNX Runtime; a 2023 request to move storage off Git LFS shows how awkward browsing and downloading had become.",
+     "links": {
+      "repo": "https://github.com/onnx/models",
+      "hf": "https://huggingface.co/onnxmodelzoo"
+     },
+     "community_links": [
+      "https://github.com/onnx/models/issues/632"
+     ]
+    },
+    {
+     "name": "onnxmodelzoo on Hugging Face",
+     "org": "ONNX community",
+     "kind": "library",
+     "params": "varies (2,326 models listed)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser"
+     ],
+     "licence": "per model; check each card",
+     "released": "2025",
+     "status": "stale",
+     "does": "The place the ONNX Model Zoo's models were moved to, exported from timm, torchvision, torch hub and transformers with the TurnkeyML toolchain across several opsets.",
+     "good_at": "Many pre-converted vision backbones in ONNX at several opset versions.",
+     "weak_at": "Latest updates are from late 2025; model cards are thin.",
+     "people_say": "No practitioner commentary found; the main reference is the deprecation notice in the old repo.",
+     "links": {
+      "hf": "https://huggingface.co/onnxmodelzoo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PyTorch Hub",
+     "org": "PyTorch (Meta)",
+     "kind": "library",
+     "params": "varies",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "repo has no licence file; each hubconf repo and model has its own",
+     "released": "2019",
+     "status": "stale",
+     "does": "A submission index plus torch.hub.load convention: repos publish a hubconf.py and a page on pytorch.org/hub; weights are hosted by the model's authors.",
+     "good_at": "One-line loading of a model straight from its GitHub repo.",
+     "weak_at": "Does not host weights; the index has had no meaningful new models for years; loading runs code from third-party repos.",
+     "people_say": "The README states pretrained weights are not hosted, and recent commits are CI runner bumps only.",
+     "links": {
+      "repo": "https://github.com/pytorch/hub",
+      "home": "https://pytorch.org/hub"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TensorFlow Hub (tfhub.dev)",
+     "org": "Google",
+     "kind": "library",
+     "params": "varies",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "Apache-2.0 for the library; per model for weights",
+     "released": "2018",
+     "status": "superseded",
+     "does": "The old TensorFlow model hub; since 2023-11-15 tfhub.dev links redirect to Kaggle Models and the tensorflow_hub package still downloads models originally uploaded there.",
+     "good_at": "Still serves older TFLite, TF.js and SavedModel files used by many tutorials and apps (Recognize, for one, cites EfficientNetV2 and MoViNet collections from it).",
+     "weak_at": "Redirect-based, so old URLs can break; the ecosystem moved to Kaggle and Hugging Face.",
+     "people_say": "GitHub issues from 2023 and 2024 report sudden 403 and CORS errors on tfjs model URLs.",
+     "links": {
+      "repo": "https://github.com/tensorflow/hub",
+      "home": "https://kaggle.com/models"
+     },
+     "community_links": [
+      "https://github.com/tensorflow/hub/issues/889"
+     ]
+    },
+    {
+     "name": "TensorFlow Model Garden",
+     "org": "Google / TensorFlow",
+     "kind": "library",
+     "params": "varies",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (repo licence reported as unasserted by the API)",
+     "released": "2018",
+     "status": "maintained",
+     "does": "Reference implementations of official, research and community TensorFlow 2 models with an Orbit training loop.",
+     "good_at": "Reading and reusing reference training code for MobileNet-class and detection models.",
+     "weak_at": "TensorFlow-only and slow-moving relative to PyTorch ecosystems.",
+     "people_say": "No fresh practitioner threads read.",
+     "links": {
+      "repo": "https://github.com/tensorflow/models"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PaddleHub",
+     "org": "PaddlePaddle (Baidu)",
+     "kind": "library",
+     "params": "varies (400+ modules)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "stale",
+     "does": "Pip package and module index offering 400+ pretrained Paddle models in vision, NLP, speech, video and text-to-image behind three-line calls.",
+     "good_at": "Older Chinese-language NLP and vision modules that were easy to call.",
+     "weak_at": "Last feature release was in 2022 (v2.3.0 added ERNIE-ViLG and Stable Diffusion); newer PaddlePaddle versions are not compatible.",
+     "people_say": "A 2025 GitHub issue (in Chinese) says many old modules were useful, the library is hard to find, newer PaddlePaddle breaks it, and asks the README to say it is abandoned and ship a pinned requirements file.",
+     "links": {
+      "repo": "https://github.com/PaddlePaddle/PaddleHub"
+     },
+     "community_links": [
+      "https://github.com/PaddlePaddle/PaddleHub/issues/13"
+     ]
+    },
+    {
+     "name": "PaddleX",
+     "org": "PaddlePaddle (Baidu)",
+     "kind": "tool-app",
+     "params": "varies",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "active",
+     "does": "All-in-one development tool for the Paddle ecosystem; the active successor path for PaddleHub-style pretrained pipelines, alongside PaddleOCR, PaddleDetection and PaddleClas.",
+     "good_at": "End-to-end train, export and deploy flow for Paddle vision and OCR models.",
+     "weak_at": "Paddle ecosystem lock-in; documentation is stronger in Chinese.",
+     "people_say": "Repository was still receiving commits in December 2026 while PaddleHub was not.",
+     "links": {
+      "repo": "https://github.com/PaddlePaddle/PaddleX"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MMDetection (OpenMMLab)",
+     "org": "OpenMMLab (Shanghai AI Laboratory)",
+     "kind": "library",
+     "params": "varies (RTMDet-tiny 4.8M and up)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "stale",
+     "does": "The largest open detection and instance-segmentation toolbox, with a zoo of configs and checkpoints; v3.3.0 (January 2024) added MM-Grounding-DINO.",
+     "good_at": "Reproducing many detector families from one config system; strong tiny and small RTMDet models.",
+     "people_say": "A 2025 issue asks outright whether the library is still maintained, citing unresolved issues, expired certificates and missing support for newer libraries; a community member replies pointing to the OneDL fork.",
+     "weak_at": "No release since January 2024; heavy dependency on specific PyTorch, mmcv and Python versions.",
+     "links": {
+      "repo": "https://github.com/open-mmlab/mmdetection"
+     },
+     "community_links": [
+      "https://github.com/open-mmlab/mmdetection/issues/12405"
+     ]
+    },
+    {
+     "name": "RTMDet (tiny and small)",
+     "org": "OpenMMLab",
+     "kind": "neural-model",
+     "params": "4.8M (tiny), 8.9M (s)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-12",
+     "status": "maintained",
+     "does": "Real-time single-stage detector family built on large-kernel depthwise convolutions, with detection, instance segmentation and rotated-box variants; the small sizes are the practical ones for edge boards.",
+     "good_at": "Compact, fast detection with permissively licensed weights, an alternative to AGPL YOLO models.",
+     "weak_at": "Tied to the MMDetection stack unless exported; project is no longer actively released.",
+     "people_say": "Mostly recommended in discussions about escaping AGPL YOLO licences; its home toolbox's slowdown is the main worry.",
+     "links": {
+      "repo": "https://github.com/open-mmlab/mmdetection",
+      "paper": "https://arxiv.org/abs/2212.07784"
+     },
+     "community_links": [
+      "https://github.com/open-mmlab/mmdetection/issues/12405"
+     ]
+    },
+    {
+     "name": "RTMPose (MMPose)",
+     "org": "OpenMMLab",
+     "kind": "neural-model",
+     "params": "tiny to large; small variants run on phones",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-03",
+     "status": "maintained",
+     "does": "Real-time multi-person pose estimator with MMDeploy export to ONNX Runtime, TensorRT and ncnn; the authors report a small variant running on a Snapdragon 865 phone.",
+     "good_at": "Body and hand keypoints on CPU or phone with an Apache licence.",
+     "weak_at": "MMPose last released v1.3.2 in July 2024; needs MMDeploy for non-PyTorch runtimes.",
+     "people_say": "No fresh community threads read in this pass.",
+     "links": {
+      "repo": "https://github.com/open-mmlab/mmpose",
+      "paper": "https://arxiv.org/abs/2303.07399"
+     },
+     "community_links": [],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Other OpenMMLab toolboxes (MMPretrain, MMSegmentation, MMOCR, MMRotate, MMAction2, MMDeploy)",
+     "org": "OpenMMLab",
+     "kind": "library",
+     "params": "varies",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "stale",
+     "does": "The rest of the family covering classification, segmentation, text, rotated boxes, video and deployment; most had final releases or pushes in 2023 to 2025 (MMAction2 pushed 2026-03, mmcv 2026-09 for compatibility).",
+     "good_at": "Consistent configs across tasks and a large set of older checkpoints.",
+     "weak_at": "Mostly unmaintained; version pinning pain.",
+     "people_say": "See the MMDetection maintenance thread; users reproduce results by moving to the OneDL forks.",
+     "links": {
+      "repo": "https://github.com/open-mmlab/mmpretrain"
+     },
+     "community_links": [
+      "https://github.com/open-mmlab/mmdetection/issues/12405"
+     ]
+    },
+    {
+     "name": "MMYOLO",
+     "org": "OpenMMLab",
+     "kind": "library",
+     "params": "varies",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022",
+     "status": "stale",
+     "does": "YOLO-series toolbox implementing RTMDet, YOLOv5, YOLOv6, YOLOv7 and YOLOv8 on the MM stack.",
+     "good_at": "Comparing YOLO variants under one training recipe.",
+     "weak_at": "GPL-3.0, unlike the rest of OpenMMLab; no pushes since July 2024.",
+     "people_say": "No practitioner threads read.",
+     "links": {
+      "repo": "https://github.com/open-mmlab/mmyolo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OneDL (community forks of OpenMMLab)",
+     "org": "VBTI development",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Forks of MMDetection, MMPretrain, mmcv and others updated to current PyTorch, with a prebuilt wheel index; the maintainers say they will keep the repos maintained.",
+     "good_at": "Getting OpenMMLab code to run on a modern PyTorch and Python.",
+     "weak_at": "Small project (dozens of stars); wheels not available for every PyTorch and Python combination; Python 3.12 problems were reported in the thread.",
+     "people_say": "In the MMDetection maintenance thread, users who tried it hit install errors on Colab until pointed at the right package names and wheel index.",
+     "links": {
+      "repo": "https://github.com/VBTI-development/onedl-mmdetection"
+     },
+     "community_links": [
+      "https://github.com/open-mmlab/mmdetection/issues/12405"
+     ]
+    },
+    {
+     "name": "OpenVINO Open Model Zoo",
+     "org": "Intel",
+     "kind": "library",
+     "params": "varies",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "maintained",
+     "does": "Intel and public pretrained models with demos, downloader and accuracy checker. The README says it is in maintenance mode as a source of models and points to OpenVINO notebooks.",
+     "good_at": "Reference demos for face, pose, text and speech models on Intel CPUs and iGPUs.",
+     "weak_at": "No new models; recent commits are tooling fixes (accuracy checker and ASR support).",
+     "people_say": "Maintenance-mode notice in the README is the main signal; no thread read.",
+     "links": {
+      "repo": "https://github.com/openvinotoolkit/open_model_zoo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GluonCV model zoo",
+     "org": "DMLC / Amazon",
+     "kind": "library",
+     "params": "varies",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "stale",
+     "does": "MXNet-based toolkit with pretrained vision models; last push November 2024.",
+     "good_at": "Historical MXNet baselines.",
+     "weak_at": "MXNet is effectively gone from active use.",
+     "people_say": "No commentary read.",
+     "links": {
+      "repo": "https://github.com/dmlc/gluon-cv"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Detectron2 model zoo",
+     "org": "Meta FAIR",
+     "kind": "library",
+     "params": "varies",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "maintained",
+     "does": "Detection and segmentation platform with a checkpoint zoo; still receives occasional pushes (October 2026).",
+     "good_at": "Research baselines and instance segmentation recipes.",
+     "weak_at": "Models are mostly large; slow release cadence.",
+     "people_say": "No commentary read.",
+     "links": {
+      "repo": "https://github.com/facebookresearch/detectron2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Wolfram Neural Net Repository",
+     "org": "Wolfram Research",
+     "kind": "tool-app",
+     "params": "varies (ImageIdentify net is about 14.7M)",
+     "footprint_gb": 0.07,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "proprietary platform; models are fetched with NetModel in Wolfram Language, licence is in each resource's Rights metadata, not stated on the pages read",
+     "released": "2017",
+     "status": "maintained",
+     "does": "Curated trained and untrained nets in 14 task types across audio, image, numeric, text and video, loaded with NetModel; the ImageIdentify net is 65 MB and can be exported to MXNet format.",
+     "good_at": "Ready-to-compute nets with transfer-learning and feature-extraction examples inside the Wolfram environment.",
+     "weak_at": "Requires Wolfram Language; licence terms are unclear on the public pages; training data for some nets is not public.",
+     "people_say": "One commenter called Wolfram's Neural Net Repository worth checking out for its Caffe and Keras net examples, though it was unreleased at the time.",
+     "links": {
+      "home": "https://resources.wolframcloud.com/NeuralNetRepository/",
+      "repo": "https://reference.wolfram.com/language/ref/NetModel.html"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=16373206"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "PINTO_model_zoo",
+     "org": "community (Katsuya Hyodo)",
+     "kind": "library",
+     "params": "varies",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "browser",
+      "npu",
+      "mcu"
+     ],
+     "licence": "MIT for conversion scripts; each folder's LICENSE follows the source model",
+     "released": "2020",
+     "status": "active",
+     "does": "Hobbyist-maintained store of models inter-converted between TensorFlow, PyTorch, ONNX, OpenVINO, TFJS, TF-TRT, TFLite (fp32, fp16, int8), Edge TPU and Core ML, covering many small vision and pose models.",
+     "good_at": "Pre-quantised edge-ready versions of popular small models for Coral, OpenVINO and mobile.",
+     "weak_at": "No sample code for many models; licences vary and must be checked per folder.",
+     "people_say": "The most commented issues are about conversion failures and operator support (MoveNet on OpenVINO, NCHW to NHWC), which shows the value is the conversion work itself.",
+     "links": {
+      "repo": "https://github.com/PINTO0309/PINTO_model_zoo"
+     },
+     "community_links": [
+      "https://github.com/PINTO0309/PINTO_model_zoo/issues/15"
+     ]
+    },
+    {
+     "name": "TensorFlow.js models",
+     "org": "Google",
+     "kind": "library",
+     "params": "varies",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "maintained",
+     "does": "Pretrained models packaged for TensorFlow.js (pose, face, object detection, speech commands); some weights were hosted on tfhub.dev.",
+     "good_at": "In-browser demos with no server.",
+     "weak_at": "Model URLs that depended on tfhub.dev have had 403 and CORS failures.",
+     "people_say": "See the tfhub 403 issue.",
+     "links": {
+      "repo": "https://github.com/tensorflow/tfjs-models"
+     },
+     "community_links": [
+      "https://github.com/tensorflow/hub/issues/889"
+     ]
+    },
+    {
+     "name": "Coral test_data (Edge TPU models)",
+     "org": "Google Coral",
+     "kind": "library",
+     "params": "varies",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019",
+     "status": "superseded",
+     "does": "Archived repo of trained and compiled Edge TPU TFLite models and test data; the MobileDet COCO model that Frigate uses by default is still downloaded from it.",
+     "good_at": "The default small detector for Coral accelerators.",
+     "weak_at": "Archived since 2021; the Coral line itself is stagnant.",
+     "people_say": "Frigate users compare the default MobileDet with newer YOLOv9 builds for Coral in discussions.",
+     "links": {
+      "repo": "https://github.com/google-coral/test_data"
+     },
+     "community_links": [
+      "https://github.com/blakeblackshear/frigate/discussions/24865"
+     ]
+    }
+   ],
+   "watch": [
+    "github.com/onnx/models and huggingface.co/onnxmodelzoo",
+    "github.com/open-mmlab and github.com/VBTI-development (OneDL forks)",
+    "github.com/PINTO0309/PINTO_model_zoo",
+    "github.com/PaddlePaddle/PaddleX release feed",
+    "github.com/openvinotoolkit/openvino_notebooks"
+   ],
+   "gap": ""
+  },
+  {
+   "name": "Home Assistant add-ons and HACS",
+   "does": "Models and rule engines packaged as Home Assistant apps (formerly add-ons) and HACS custom integrations so that voice, camera and energy features run locally in a smart home.",
+   "uses": [
+    "Local speech-to-text, text-to-speech and wake word for Assist voice control",
+    "Camera snapshot and event analysis with local vision-language models",
+    "Learned solar production forecasts and occupancy probability",
+    "Small local LLM conversation agents that call Home Assistant services"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Home Assistant renamed add-ons to apps, and the official repo (home-assistant/apps) now ships Whisper, Piper, openWakeWord, Speech-to-Phrase and voice support apps, while newer voice apps and the Assist Satellite live in OHF-Voice/apps. The Whisper app now fronts several backends (faster-whisper, Hugging Face transformers, sherpa-onnx for Parakeet, onnx-asr for GigaAM) and the Speech-to-Phrase repo says its development has moved to a rewrite that replaces Kaldi with a constrained CTC decoder. The HACS default list holds more than 6,100 integrations, with only a small share being ML: LLM Vision, Home LLM, a learned PV forecast, Bayesian-style occupancy and wake word tooling. Wake words are the sore point: Porcupine's free tier ended on 2026-06-30, pushing users to openWakeWord, microWakeWord and new zero-shot projects. Apps are unavailable on Container and Core installs, so those users run the same engines as plain Docker containers over the Wyoming protocol.",
+   "entries": [
+    {
+     "name": "Whisper app (faster-whisper, Parakeet, GigaAM backends)",
+     "org": "Home Assistant / Open Home Foundation",
+     "kind": "tool-app",
+     "params": "depends on model chosen",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 for the app repo; each backend model carries its own licence",
+     "released": "2023",
+     "status": "active",
+     "does": "Wyoming speech-to-text server for Assist with multiple backends; version 3.6.1 lists faster-whisper, transformers, sherpa-onnx (Parakeet TDT 0.6B v3 only) and onnx-asr (GigaAM only).",
+     "good_at": "Open-ended local transcription for Assist and satellites.",
+     "weak_at": "Needs more than a Raspberry Pi 4 for comfortable latency; Speech-to-Phrase exists because small boards struggle.",
+     "people_say": "In the Speech-to-Phrase announcement thread, people say fully local Whisper voice previously needed at least an Intel N100, and one user with an NVIDIA GPU reports fast fully local responses.",
+     "links": {
+      "repo": "https://github.com/home-assistant/apps"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/speech-to-phrase-brings-voice-home-voice-chapter-9/846993"
+     ]
+    },
+    {
+     "name": "Piper (Home Assistant app)",
+     "org": "Open Home Foundation",
+     "kind": "tool-app",
+     "params": "per voice (tens of millions)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0 (OHF-Voice/piper1-gpl); the original rhasspy/piper repo is MIT and archived; voices carry their own licences",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Fast local neural text-to-speech for Assist, embedding espeak-ng for phonemisation, run through the Wyoming protocol.",
+     "good_at": "Local voices on a Raspberry Pi class CPU in many languages.",
+     "weak_at": "Maintenance is thin; users ask for streaming output to satellites.",
+     "people_say": "The Piper repo header says the Open Home Foundation is looking for maintainers; forum users report the app breaking after core updates and asking how to stop speech already playing.",
+     "links": {
+      "repo": "https://github.com/OHF-Voice/piper1-gpl",
+      "home": "https://github.com/rhasspy/piper"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/speech-to-phrase-brings-voice-home-voice-chapter-9/846993"
+     ]
+    },
+    {
+     "name": "openWakeWord (Home Assistant app)",
+     "org": "David Scripka / Open Home Foundation",
+     "kind": "neural-model",
+     "params": "small per-word classifiers on a shared audio embedding",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "code Apache-2.0; bundled pre-trained models CC BY-NC-SA 4.0",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Open wake word detector with ready English models and a Colab flow to train a custom word from synthetic speech in about an hour.",
+     "good_at": "Free, fully local wake words with synthetic-data training.",
+     "weak_at": "Built-in models are English only; custom words perform reasonably but not as well as bundled ones; pre-trained weights are non-commercial.",
+     "people_say": "In the 2026 Porcupine shutdown thread, a Japanese user found openWakeWord's recognition for a custom Japanese word not good enough for daily use, while another reply called it reliable and suggested a custom model trained on Piper-generated clips.",
+     "links": {
+      "repo": "https://github.com/dscripka/openWakeWord"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/porcupine-free-tier-shutdown-alternatives-for-home-assistant-voice-users/1012382",
+      "https://community.home-assistant.io/t/year-of-the-voice-chapter-4-wake-words/625584"
+     ]
+    },
+    {
+     "name": "microWakeWord",
+     "org": "Open Home Foundation (Kevin Ahrendt)",
+     "kind": "neural-model",
+     "params": "tiny streaming MixConv model",
+     "footprint_gb": null,
+     "runs_on": [
+      "mcu",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "maintained",
+     "does": "Training framework and tiny TensorFlow Lite Micro wake word models that run on ESP32-S3 voice satellites; uses 40 spectrogram features every 10 ms and a streaming model.",
+     "good_at": "On-device wake word on a microcontroller with synthetic training data.",
+     "weak_at": "README calls training an advanced-user task and still an early release.",
+     "people_say": "Users in the Speech-to-Phrase thread say microWakeWord feels weaker than commercial wake words and want custom words without hand-editing ESPHome configs; Wake Word Studio was built to fill that gap.",
+     "links": {
+      "repo": "https://github.com/OHF-Voice/micro-wake-word"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/speech-to-phrase-brings-voice-home-voice-chapter-9/846993"
+     ]
+    },
+    {
+     "name": "Wake Word Studio",
+     "org": "community (Wadim-dev)",
+     "kind": "tool-app",
+     "params": "n/a (microWakeWord models)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "HACS integration that reviews what voice devices heard, trains a better microWakeWord model at home and rolls it out, English and German, no YAML.",
+     "good_at": "Custom wake words for ESPHome voice devices inside Home Assistant.",
+     "weak_at": "Very new (single-digit stars); two languages.",
+     "people_say": "No forum thread read.",
+     "links": {
+      "repo": "https://github.com/Wadim-dev/WakeWordStudio_ha"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hark (zero-shot wake word)",
+     "org": "community (pioborgelt)",
+     "kind": "neural-model",
+     "params": "Stage 1 about 540 KB quantised; Stage 2 verifier built on Whisper-base",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "mcu"
+     ],
+     "licence": "code MIT; weights CC BY-NC 4.0 (personal use)",
+     "released": "2026",
+     "status": "active",
+     "does": "Type any phrase and it listens for it, with no recordings or training: a tiny always-on model proposes, a Whisper-based verifier confirms; supports 8 Latin-script languages, with a Home Assistant app and Wyoming server.",
+     "good_at": "Arbitrary phrases without training, including mixed languages.",
+     "weak_at": "Alpha; weights are non-commercial; the author says Porcupine is still ahead on the benchmark they used and German is weaker than English.",
+     "people_say": "Posted in the forum after Porcupine's free tier ended; the author asks for reports of phrases that never trigger or trigger falsely and says it is an early alpha built in spare time.",
+     "links": {
+      "repo": "https://github.com/pioborgelt/hark"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/porcupine-killed-its-free-tier-so-i-built-a-local-wake-word-alternative/1034564"
+     ]
+    },
+    {
+     "name": "Speech-to-Phrase",
+     "org": "Open Home Foundation",
+     "kind": "neural-model",
+     "params": "Kaldi-based (v1.4.3); rewrite uses a constrained CTC decoder",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Local speech-to-text that only recognises phrases generated from Assist sentence templates plus your device, area and floor names, sized for a Raspberry Pi 4 or Home Assistant Green.",
+     "good_at": "Fast, accurate recognition of home-control commands on very small hardware.",
+     "weak_at": "Not general speech recognition: free-form lists, named timers and broadcasts do not work, and misses give no feedback.",
+     "people_say": "Some say it works far better than faster-whisper for lamp names; others removed it after hours because brightness percentages and cover positions needed awkward wording; many ask for a fallback to Whisper or an LLM.",
+     "links": {
+      "repo": "https://github.com/OHF-Voice/speech-to-phrase",
+      "home": "https://github.com/OHF-Voice/apps"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/speech-to-phrase-brings-voice-home-voice-chapter-9/846993"
+     ]
+    },
+    {
+     "name": "HassIL and Home Assistant intents",
+     "org": "Open Home Foundation",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "HassIL Apache-2.0; intents data CC-BY-4.0",
+     "released": "2023",
+     "status": "active",
+     "does": "Template-based intent parser and the community sentence set behind default Assist: sentences with optional words, lists and ranges are matched to intents with no neural network.",
+     "good_at": "Deterministic, instant, explainable command matching in 60-plus languages.",
+     "weak_at": "Phrasing must fit a template; spoken numbers and wildcards are a recurring complaint.",
+     "people_say": "Forum posts ask for a standard way to parse spoken numbers and report fewer matches than expected; new languages and sentences are contributed to the intents repo.",
+     "links": {
+      "repo": "https://github.com/OHF-Voice/hassil",
+      "home": "https://github.com/OHF-Voice/intents"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/speech-to-phrase-brings-voice-home-voice-chapter-9/846993"
+     ]
+    },
+    {
+     "name": "Assist Satellite and Linux Voice Assistant",
+     "org": "Open Home Foundation",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "App and runtime that turn a Linux box with a mic and speaker into a Home Assistant voice satellite over the ESPHome protocol, replacing the deprecated Wyoming Satellite and Assist Microphone app.",
+     "good_at": "Cheap satellites from old PCs and single-board computers.",
+     "weak_at": "Timers and some languages depend on what Speech-to-Phrase or the pipeline supports.",
+     "people_say": "Forum posts show satellites running linux-voice-assistant failing timers in languages missing Speech-to-Phrase sentences.",
+     "links": {
+      "repo": "https://github.com/OHF-Voice/linux-voice-assistant",
+      "home": "https://github.com/OHF-Voice/apps"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/speech-to-phrase-brings-voice-home-voice-chapter-9/846993"
+     ]
+    },
+    {
+     "name": "LLM Vision",
+     "org": "community (Valentin Fröhlich)",
+     "kind": "tool-app",
+     "params": "depends on backend model",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "HACS integration that sends images, video, live camera feeds and Frigate events to a multimodal model of your choice (Ollama, Open WebUI, LocalAI or cloud providers), keeps an event timeline and updates sensors from what it sees.",
+     "good_at": "Natural-language camera summaries and sensor values from small local vision-language models.",
+     "weak_at": "Quality and memory use depend wholly on the model you point it at; cloud backends are optional but available.",
+     "people_say": "Widely installed and in the HACS default list; the maintainer runs beta feedback threads in GitHub discussions.",
+     "links": {
+      "repo": "https://github.com/valentinfrlch/ha-llmvision"
+     },
+     "community_links": [
+      "https://github.com/valentinfrlch/ha-llmvision/discussions/213"
+     ]
+    },
+    {
+     "name": "Home LLM (Home-FunctionGemma-270m, Home-Llama-3.2-3B)",
+     "org": "community (Alex O'Connell)",
+     "kind": "neural-model",
+     "params": "270M and 3.2B",
+     "footprint_gb": 0.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "integration code MIT; models follow their base licences (Gemma terms, Llama licence); older models are research-only because of CC BY-NC training data",
+     "released": "2023",
+     "status": "active",
+     "does": "HACS integration plus small fine-tuned models that translate natural language into Home Assistant service calls; runs through built-in llama.cpp, Ollama or any OpenAI-compatible server, and needs Home Assistant 2026.5 or newer.",
+     "good_at": "Fully local smart-home control with no GPU on a small model.",
+     "weak_at": "Limited device types (lights, switches, fans, covers, locks, climate and a few more); model licences are not all permissive.",
+     "people_say": "The usable reports come from GitHub issues, and they are mostly about setup and compatibility rather than model quality. Users ask whether it works with other backends such as LocalAI and LM Studio, and contributors have added further backends like the Anthropic API. Reported problems include Home Assistant crashing when the integration is created, a new model version failing to load in text-generation-webui, and a template TypeError that stopped Assist from processing prompts after updates.",
+     "links": {
+      "repo": "https://github.com/acon96/home-llm",
+      "hf": "https://hf.co/acon96/Home-FunctionGemma-270m"
+     },
+     "community_links": [
+      "https://github.com/acon96/home-llm/issues/3",
+      "https://github.com/acon96/home-llm/issues/99",
+      "https://github.com/acon96/home-llm/issues/27",
+      "https://github.com/acon96/home-llm/pull/334",
+      "https://github.com/acon96/home-llm/issues/302"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Machine-Learning-Based PV Forecast",
+     "org": "community (dominikamann)",
+     "kind": "neural-model",
+     "params": "one small model per plant",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "HACS integration that learns each solar plant from its own recorder history plus Open-Meteo weather, issues P10/P50/P90 forecasts for the next 72 hours, corrects itself from live output and only swaps in a retrained model when it measurably beats the old one.",
+     "good_at": "Forecasts that capture shading and odd panel layouts without entering tilt or azimuth.",
+     "weak_at": "Small project; depends on Open-Meteo data and years of history for best results.",
+     "people_say": "No forum thread read; it is in the HACS default list.",
+     "links": {
+      "repo": "https://github.com/dominikamann/ha-machine-learning-based-pv-forecast"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Area Occupancy Detection",
+     "org": "community (Hankanman)",
+     "kind": "classical-method",
+     "params": "n/a (Bayesian probability model)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Integration that combines motion, TV, doors, appliances and history into a learned probability that a room is occupied, with sleep and activity states.",
+     "good_at": "Keeping lights on while you sit still, without piles of templates.",
+     "weak_at": "Needs history and tuning; probabilities are estimates.",
+     "people_say": "Tracks installs via Home Assistant analytics and has several hundred stars.",
+     "links": {
+      "repo": "https://github.com/Hankanman/Area-Occupancy-Detection"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Bayesian binary sensor (built in)",
+     "org": "Home Assistant core",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.001,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018",
+     "status": "maintained",
+     "does": "Combines other sensors with Bayes' rule from hand-set prior and per-sensor true and false probabilities and turns on above a threshold.",
+     "good_at": "Transparent evidence fusion for presence and similar states.",
+     "weak_at": "Probabilities are entered by hand; the docs warn against tweaking them to force outcomes and advise avoiding 0 and 1.",
+     "people_say": "Docs advise estimating values from Home Assistant history; no learning is built in, which is why Area Occupancy Detection exists.",
+     "links": {
+      "home": "https://www.home-assistant.io/integrations/bayesian/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Viseron",
+     "org": "community (roflcoopter)",
+     "kind": "tool-app",
+     "params": "depends on components chosen",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2019",
+     "status": "active",
+     "does": "Self-hosted, local-only NVR with pluggable object detection, motion detection and face recognition components.",
+     "good_at": "A Frigate alternative with a component system and a web configuration UI.",
+     "weak_at": "Smaller community than Frigate.",
+     "people_say": "Support runs mainly through Discord; v3.7.0 shipped in September 2026.",
+     "links": {
+      "repo": "https://github.com/roflcoopter/viseron"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DOODS2",
+     "org": "community (snowzach)",
+     "kind": "tool-app",
+     "params": "ships COCO SSD MobileNet (quantised), Faster R-CNN, YOLOv5s",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "npu",
+      "nvidia"
+     ],
+     "licence": "MIT; bundled YOLOv5 is AGPL-3.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "REST service that detects objects in images and RTSP streams with TFLite, TensorFlow or PyTorch detectors, with Edge TPU and GPU support; used by many HA object-detection setups.",
+     "good_at": "A tiny, simple detection API on low-end hardware.",
+     "weak_at": "Detectors are old COCO models; 32-bit ARM images lack PyTorch and TF object detection.",
+     "people_say": "A v2 user praised the DOODS2 rewrite, but reported that DeepStack model support failed with an error on two different .pt models.",
+     "links": {
+      "repo": "https://github.com/snowzach/doods2"
+     },
+     "community_links": [
+      "https://github.com/snowzach/doods2/issues/38"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Double Take",
+     "org": "community (jakowenko)",
+     "kind": "tool-app",
+     "params": "n/a (front end for face engines)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021",
+     "status": "stale",
+     "does": "Unified UI and API that sends NVR snapshots to face-recognition back ends and publishes results over MQTT.",
+     "good_at": "Combining several face engines behind one interface.",
+     "weak_at": "No push since August 2025; the engines it fronted (Deepstack, CompreFace) have faded; Frigate now does face recognition natively.",
+     "people_say": "No fresh threads read.",
+     "links": {
+      "repo": "https://github.com/jakowenko/double-take"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CodeProject.AI Server",
+     "org": "CodeProject",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "custom CodeProject licence (reported as unasserted)",
+     "released": "2021",
+     "status": "stale",
+     "does": "Self-contained AI server with object, face and plate modules, used by Blue Iris and some Home Assistant setups.",
+     "good_at": "Drop-in detection service for Windows NVR users.",
+     "weak_at": "No push since July 2025.",
+     "people_say": "No fresh threads read.",
+     "links": {
+      "repo": "https://github.com/codeproject/CodeProject.AI-Server"
+     },
+     "community_links": []
+    },
+    {
+     "kind": "library",
+     "runs_on": [
+      "cpu"
+     ],
+     "status": "active",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49253849",
+      "https://news.ycombinator.com/item?id=43368983",
+      "https://news.ycombinator.com/item?id=48826675",
+      "https://github.com/OHF-Voice/wyoming/issues/14"
+     ],
+     "name": "Wyoming protocol (OHF-Voice/wyoming)",
+     "org": "Open Home Foundation",
+     "params": "n/a",
+     "footprint_gb": 0.0,
+     "licence": "MIT",
+     "released": "2023",
+     "does": "Small JSONL-plus-PCM TCP protocol that lets Home Assistant talk to separate speech-to-text, text-to-speech and wake-word servers, so each model can run on a different machine.",
+     "good_at": "Swapping speech engines without touching Home Assistant; mixing CPU and GPU hosts.",
+     "weak_at": "No authentication or encryption by design; meant for trusted networks only.",
+     "people_say": "Commenters describe Wyoming as the link that lets Home Assistant use separate speech-to-text (Whisper, faster-whisper) and text-to-speech (Piper, plus a Kokoro wrapper) servers. One user found the docs for calling Wyoming Whisper or Piper with curl hard to locate.",
+     "links": {
+      "repo": "https://github.com/OHF-Voice/wyoming"
+     },
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "kind": "tool-app",
+     "runs_on": [
+      "cpu"
+     ],
+     "status": "active",
+     "community_links": [],
+     "name": "Linux Voice Assistant (OHF-Voice)",
+     "org": "Open Home Foundation",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "does": "Turns any Linux machine into a Home Assistant voice satellite over the ESPHome protocol, with local openWakeWord or microWakeWord detection.",
+     "good_at": "Cheap DIY satellites on Raspberry Pi class boards; two wake words active at once.",
+     "weak_at": "README labels it experimental; second-pass wake word verification not yet supported.",
+     "people_say": "Described by its own README as experimental software; open issue and PR counts were still sizeable when checked.",
+     "links": {
+      "repo": "https://github.com/OHF-Voice/linux-voice-assistant"
+     },
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/home-assistant/apps and github.com/OHF-Voice/apps",
+    "github.com/hacs/default (integration and app lists)",
+    "community.home-assistant.io Voice and Share-your-projects categories",
+    "Home Assistant monthly release notes (voice, AI tasks)",
+    "r/homeassistant"
+   ],
+   "gap": "Few HACS projects ship real trained models with clear licences; most ML items are thin wrappers over cloud or Ollama endpoints. No open, commercially licensed, training-free wake word with strong non-English support."
+  },
+  {
+   "name": "Few-shot camera-state sensors (Local vision)",
+   "does": "Turns a handful of example frames per state (garage door open, car parked, meter reading) into a sensor, without training a big model or sending images to a cloud.",
+   "uses": [
+    "Garage door, gate and mailbox-flag state sensors",
+    "Parked-car and bin-at-curb detection",
+    "Reading water, gas and power meters from a camera",
+    "Smoke-alarm and doorbell sound sensors from a camera microphone"
+   ],
+   "maturity": "early",
+   "state_of_play": "A cluster of small projects appeared in late 2026. Frigate 0.17 added built-in state and object classification that trains a small MobileNetV2 on your own crops. Outside Frigate, Local vision (HACS, with the tarsius library) and VisionState (a Home Assistant app) both compare frames of a chosen region against a few examples you confirm, and both add experimental meter reading. VisionState uses DINOv2 features with a tiny per-sensor classifier and also does objects, faces, plates and sounds; tarsius uses ncnn image features and an edge-based baseline. Older routes still in use are AI-on-the-edge-device on an ESP32-CAM for utility meters (with a non-commercial licence), Teachable Machine models loaded into Home Assistant, and classical HOG plus random-forest classifiers. Open problems are drift across light, seasons and infrared night mode, and the fact that most projects have a single maintainer.",
+   "entries": [
+    {
+     "name": "Local vision",
+     "org": "community (RaHehl)",
+     "kind": "tool-app",
+     "params": "n/a (tarsius features, small classifier)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "HACS helper for Home Assistant 2026.10 or newer: pick a camera and region, teach one frame per state, and get a binary sensor (garage door, car, gate, mailbox flag). Also an experimental meter reader for mechanical wheels and pointer dials. Reads a frame every 5 minutes by default.",
+     "good_at": "No cloud, no account, no GPU; stays unknown until both states are taught; meter readings are rejected when wheels disagree or a value goes down.",
+     "weak_at": "Personal project, not official; needs light or infrared at night; meter suggestion of regions worked on about half of varied photos; no LCD meters.",
+     "people_say": "Only a handful of stars and one open meter-sample issue; no forum discussion found.",
+     "links": {
+      "repo": "https://github.com/RaHehl/local-vision"
+     },
+     "community_links": [
+      "https://github.com/RaHehl/local-vision/issues/8"
+     ]
+    },
+    {
+     "name": "tarsius",
+     "org": "community (RaHehl)",
+     "kind": "library",
+     "params": "n/a (ncnn features, edge baseline, small wheel reader)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Python library for training-free state detection of a camera region (confident, unsure or not ready) and for reading meters with wheels and dials plus a plausibility guard; works on Alpine and Home Assistant OS.",
+     "good_at": "Fast, small state classification from confirmed example frames; tolerates clutter and light change when using the ncnn backend.",
+     "weak_at": "Edge-only backend needs a tight region; meter models were trained by the author on generated meters and one public water-meter dataset, so other meter types may fail.",
+     "people_say": "Author's own tests are on one household's two garage cameras and one water meter and are described as not a guarantee.",
+     "links": {
+      "repo": "https://github.com/RaHehl/tarsius",
+      "home": "https://pypi.org/project/tarsius/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VisionState",
+     "org": "community (oleost)",
+     "kind": "tool-app",
+     "params": "DINOv2 features, D-FINE objects, YuNet and SFace faces, CED-Tiny sounds",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Home Assistant app that makes sensors from cameras and microphones: states you teach with a few clicks, 80 objects, named people and your own cars, about 80 sounds, and meter readings (wheels and LCD digits) with an ESP32-CAM firmware. Runs on any CPU including Raspberry Pi 4 and 5 with no telemetry.",
+     "good_at": "Quick setup; garage-door states reached high confidence from small numbers of frames; checks values before publishing a meter reading.",
+     "weak_at": "Region and line-crossing triggers can cause false alerts; cannot ignore your own recognised cars by itself; sound sensor detects sound types, never speech.",
+     "people_say": "Forum users say detection is surprisingly fast, one trained a garage sensor on a few images and liked the small footprint, another got a gas meter running in about 15 minutes after days of failed DIY attempts. Another user compared migrating from AI-on-the-edge-device and needed a flash-then-capture trigger, which the author added in a beta.",
+     "links": {
+      "repo": "https://github.com/oleost/VisionState"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/visionstate-app-for-creating-sensors-from-camera-feed-example-garage-door-closed/1026733",
+      "https://community.home-assistant.io/t/finally-an-integration-not-just-for-pet-owners-visionstate-teach-a-local-ai-what-your-camera-sees-create-a-sensor-from-that/1027467",
+      "https://github.com/oleost/VisionState/issues/32"
+     ]
+    },
+    {
+     "name": "Frigate state classification",
+     "org": "Frigate (Blake Blackshear and contributors)",
+     "kind": "neural-model",
+     "params": "MobileNetV2 trained on your crop",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (Frigate)",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Train a MobileNetV2 in the Frigate UI on a fixed crop of a camera (door open or closed, bins out, pool cover on) and run it on a schedule or on motion; the state goes to MQTT and Home Assistant.",
+     "good_at": "Lightweight on CPU after a 1 to 3 minute training run; built into software people already run.",
+     "weak_at": "Needs a CPU with AVX2 and internet for the first weight download; near-identical training frames overfit; tiny crops are unreliable; cannot be triggered on demand by an outside event.",
+     "people_say": "A user reported a classifier trained on a roughly 79 by 79 pixel gate crop returning the same state for every frame, traced to differing resize behaviour in training and inference. Another had training fail with an illegal-instruction error on a machine whose CPU lacked usable AVX2 support.",
+     "links": {
+      "home": "https://docs.frigate.video/configuration/custom_classification/state_classification/",
+      "repo": "https://github.com/blakeblackshear/frigate"
+     },
+     "community_links": [
+      "https://github.com/blakeblackshear/frigate/discussions/24986",
+      "https://github.com/blakeblackshear/frigate/discussions/24778"
+     ]
+    },
+    {
+     "name": "Frigate object classification",
+     "org": "Frigate",
+     "kind": "neural-model",
+     "params": "MobileNetV2 trained on your crops",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (Frigate)",
+     "released": "2026",
+     "status": "active",
+     "does": "Custom classifier run on tracked objects to give a sub label (a pet's name) or an attribute (helmet on or off), accepted only if confidence is above a threshold and most attempts agree.",
+     "good_at": "Naming your own pets, vehicles or bins from detected crops with little data.",
+     "weak_at": "One sub label per object; crops need to be at least about 100 pixels; class imbalance biases borderline results.",
+     "people_say": "Users trying to pick which of three bins was set out found it unclear whether state or object classification fits; the docs steer such cases to attributes or state models.",
+     "links": {
+      "home": "https://docs.frigate.video/configuration/custom_classification/object_classification/",
+      "repo": "https://github.com/blakeblackshear/frigate"
+     },
+     "community_links": [
+      "https://github.com/blakeblackshear/frigate/discussions/24114"
+     ]
+    },
+    {
+     "name": "Image Classifier RFHOG",
+     "org": "community (pbreuss, Smart Home Rewired)",
+     "kind": "classical-method",
+     "params": "n/a (HOG features plus random forest)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "no licence file stated in the repository",
+     "released": "2026",
+     "status": "active",
+     "does": "Home Assistant app that classifies a snapshot on demand with histogram-of-oriented-gradients features and a random forest trained on your own pictures, built to answer is there mail in the mailbox.",
+     "good_at": "Fixed-camera, fixed-scene, few-class questions on a small NAS with no GPU or cloud.",
+     "weak_at": "Not a general vision system; camera position and lighting must match training.",
+     "people_say": "The author asked if Frigate could do on-demand classification; a Frigate maintainer replied that 0.17 state classification covers similar needs but cannot be triggered by an outside event.",
+     "links": {
+      "repo": "https://github.com/pbreuss/smart-home-rewired"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/local-on-demand-image-classification-for-home-assistant-automations/1029726",
+      "https://github.com/blakeblackshear/frigate/discussions/24778"
+     ]
+    },
+    {
+     "name": "Snapshot Classifier (Teachable Machine)",
+     "org": "community (mauro-midolo)",
+     "kind": "tool-app",
+     "params": "n/a (user-trained Teachable Machine model)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026",
+     "status": "active",
+     "does": "HACS integration that classifies camera snapshots locally with a Google Teachable Machine model you train in the browser, producing status, confidence and per-class sensors with an optional crop.",
+     "good_at": "Training with a point-and-click tool, then running without TensorFlow in Home Assistant.",
+     "weak_at": "Tiny project; relies on exporting models from a Google-hosted trainer.",
+     "people_say": "No community threads found.",
+     "links": {
+      "repo": "https://github.com/mauro-midolo/Snapshot-Classifier-home-assistant"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AI-on-the-edge-device",
+     "org": "community (jomjol)",
+     "kind": "tool-app",
+     "params": "small TFLite digit and dial models on an ESP32-CAM",
+     "footprint_gb": 0.0005,
+     "runs_on": [
+      "mcu"
+     ],
+     "licence": "Dual Use License: free for private non-commercial use, commercial use needs a separate agreement",
+     "released": "2020",
+     "status": "active",
+     "does": "ESP32-CAM firmware that photographs a water, gas or power meter, cuts regions of interest, reads them with TensorFlow Lite models and sends values to MQTT, InfluxDB or a REST API, with Home Assistant support.",
+     "good_at": "A cheap, battery-free way to digitise old meters; large user base; v16.1.0 was released in January 2026.",
+     "weak_at": "Non-commercial licence; ESP32 power and lighting constraints; training-data licensing questions were raised in 2026.",
+     "people_say": "VisionState users migrating from it say they like the concept; a 2026 issue asks for licence clarity on the training data repositories so someone can publish an inference service.",
+     "links": {
+      "repo": "https://github.com/jomjol/AI-on-the-edge-device",
+      "home": "https://jomjol.github.io/AI-on-the-edge-device-docs/"
+     },
+     "community_links": [
+      "https://github.com/jomjol/AI-on-the-edge-device/issues/4041",
+      "https://github.com/oleost/VisionState/issues/32"
+     ]
+    }
+   ],
+   "watch": [
+    "github.com/RaHehl/local-vision and github.com/RaHehl/tarsius",
+    "github.com/oleost/VisionState releases (beta channel)",
+    "Frigate release notes for classification features",
+    "community.home-assistant.io Share-your-projects",
+    "jomjol/AI-on-the-edge-device releases"
+   ],
+   "gap": "No standard benchmark or shared set of camera frames across seasons and infrared; most projects are single-maintainer and weeks to months old. No open few-shot option that handles on-demand triggering plus drift detection together."
+  },
+  {
+   "name": "Frigate+ and Roboflow Universe",
+   "does": "A paid fine-tuning service that trains a detector on your own camera frames for Frigate, and a community hub of datasets and trained detectors that you can pull into your own pipelines.",
+   "uses": [
+    "Package, delivery-logo, animal and bin detection in home security cameras",
+    "Fine-tuning a small detector to cut false alerts at night and in rain",
+    "Finding a labelled dataset or starting checkpoint for an odd object class",
+    "Running permissively licensed real-time detectors on edge boards"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Frigate+ is a $50 per year subscription with 12 trainings per year, adding $5 per extra training; its yolov9 models are recommended, yolonas is for hardware that cannot run yolov9, and mobiledet is legacy and planned for removal in 2027. Models are drop-in replacements trained from images users submit, and trained models stay downloadable after cancelling. In late 2026 a community project published free open-data YOLOv9 models for Coral and for ONNX and OpenVINO, and the Frigate maintainer welcomed it. Roboflow Universe claims over a million datasets and about 50,000 trained models, and weights can be downloaded through the Python SDK even on the free plan, but licences follow the model: RF-DETR Nano to Large are Apache-2.0, while Atto, Femto, Pico, XL and 2XL are under Roboflow's Platform Model License, and AGPL YOLO weights need an enterprise add-on for commercial self-hosting. Open problems are the cost of a closed training service, licence traps, and detectors not supported by every Frigate accelerator.",
+   "entries": [
+    {
+     "name": "Frigate+ (service)",
+     "org": "Frigate",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "npu"
+     ],
+     "licence": "proprietary subscription ($50 per year, 12 trainings, $5 per extra); models usable on cameras you own or operate, commercial licence needed to serve customers or bundle with hardware",
+     "released": "2023-09",
+     "status": "active",
+     "does": "You verify images from your own cameras, request a fine-tuned detector from a shared base model (new base models roughly twice a year), and download it as plus:// model; supports faces, plates, packages, delivery logos, animals and bins with fixed labels.",
+     "good_at": "Much fewer false positives for Frigate users; base models trained on real surveillance images, not COCO.",
+     "weak_at": "Fixed label set, no custom classes yet; model requests can take up to 36 hours; needs a subscription to train new models; only verified images count.",
+     "people_say": "Subscribers say they get more than their share of value and a new base model gave an immediate improvement in night-time vehicle detection. A 2026 asker wants to know whether Frigate+ is the only Frigate-provided path to models that keep improving.",
+     "links": {
+      "home": "https://frigate.video/plus/",
+      "repo": "https://github.com/blakeblackshear/frigate"
+     },
+     "community_links": [
+      "https://github.com/blakeblackshear/frigate/discussions/21659",
+      "https://github.com/blakeblackshear/frigate/discussions/23982",
+      "https://docs.frigate.video/plus/faq/"
+     ]
+    },
+    {
+     "name": "Frigate+ yolov9 (t, s, m, c and Edge TPU)",
+     "org": "Frigate",
+     "kind": "neural-model",
+     "params": "tiny, small, medium, compact variants",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "npu"
+     ],
+     "licence": "delivered by Frigate+ subscription; see FAQ for use terms",
+     "released": "2025",
+     "status": "active",
+     "does": "Recommended Frigate+ architecture, with small at 320x320 as a starting point; pairs with OpenVINO, ONNX, ROCm, Hailo, Rockchip RKNN and Coral Edge TPU detectors.",
+     "good_at": "Broad hardware coverage and the best default for most users.",
+     "weak_at": "Larger sizes on iGPUs can misbehave: one user's yolov9m returned no detections on an Intel Arc with OpenVINO until an OpenVINO bug fix in Frigate 0.19 development builds.",
+     "people_say": "The Intel Arc report was resolved after the fixed OpenVINO packages arrived; the user confirmed it worked on 0.19.",
+     "links": {
+      "home": "https://docs.frigate.video/plus/"
+     },
+     "community_links": [
+      "https://github.com/blakeblackshear/frigate/discussions/25096"
+     ]
+    },
+    {
+     "name": "Frigate+ yolonas",
+     "org": "Frigate / Deci",
+     "kind": "neural-model",
+     "params": "S, M, L",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "delivered by Frigate+ subscription",
+     "released": "2023",
+     "status": "maintained",
+     "does": "Frigate+ option for Intel and NVIDIA/AMD GPUs where yolov9 will not run.",
+     "good_at": "Hardware where yolov9 is unsupported.",
+     "weak_at": "Frigate docs say YOLO-NAS models are known to run poorly on integrated GPUs under ROCm.",
+     "people_say": "Frigate docs describe yolov9 as more accurate at similar speeds, so yolonas is a fallback.",
+     "links": {
+      "home": "https://docs.frigate.video/plus/",
+      "repo": "https://github.com/Deci-AI/super-gradients"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Frigate+ mobiledet",
+     "org": "Frigate / Google",
+     "kind": "neural-model",
+     "params": "about 4 MB class",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "npu",
+      "cpu"
+     ],
+     "licence": "delivered by Frigate+ subscription; architecture Apache-2.0",
+     "released": "2023",
+     "status": "superseded",
+     "does": "Legacy Coral and CPU detector; base model 2026.3 is the last update and removal is planned for 2027.",
+     "good_at": "Fast on Coral with tiny memory use.",
+     "weak_at": "Superseded by yolov9 Edge TPU models, which Frigate+ users on Coral are told to request instead.",
+     "people_say": "Coral users compare it with newer YOLOv9 builds in the late-2026 Coral model discussions.",
+     "links": {
+      "home": "https://docs.frigate.video/plus/"
+     },
+     "community_links": [
+      "https://github.com/blakeblackshear/frigate/discussions/24865"
+     ]
+    },
+    {
+     "name": "Open-data YOLOv9 for Frigate (frigate-detector-edgetpu-yolo9)",
+     "org": "community (dbro)",
+     "kind": "neural-model",
+     "params": "t, s, m, c at 320 and 640; slim s for Coral",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu",
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT for the repo; trained from the GPL-licensed YOLOv9 codebase on open-licensed public surveillance datasets",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Free YOLOv9 models for Frigate: a Coral Edge TPU model with a custom detector plugin and ONNX models for OpenVINO, ONNX and ROCm detectors, with PyTorch checkpoints and an in-browser tester; 18 classes.",
+     "good_at": "A free middle ground between COCO defaults and paid Frigate+ models, especially for Coral and iGPU users.",
+     "weak_at": "Fewer classes than Frigate+ and no licence-plate support; the Coral plugin is not in official Frigate yet; recommended threshold is lower than the Frigate default.",
+     "people_say": "One user swapped yolo11s for the v2.2 small model on an old iGPU and said it felt like an upgrade for cats. The Frigate maintainer said models trained on different data are hard to compare and that he would look at incorporating the optimisations into Frigate+.",
+     "links": {
+      "repo": "https://github.com/dbro/frigate-detector-edgetpu-yolo9"
+     },
+     "community_links": [
+      "https://github.com/blakeblackshear/frigate/discussions/25135",
+      "https://github.com/blakeblackshear/frigate/discussions/24865"
+     ]
+    },
+    {
+     "name": "RF-DETR (Nano, Small, Medium, Large; segmentation sizes)",
+     "org": "Roboflow",
+     "kind": "neural-model",
+     "params": "about 30M to 34M (detection), up to 39M (seg)",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "npu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Real-time DETR-style detector and segmenter on a DINOv2 backbone, found with architecture search; the pip package rfdetr ships only Apache-licensed weights and supports fine-tuning, keypoints in preview and export.",
+     "good_at": "Commercially usable real-time detection and fine-tuning on your own dataset.",
+     "weak_at": "Larger than tiny YOLO models; Frigate does not list DETR-family support yet.",
+     "people_say": "A user questioned the 1.4.0 licence change; a maintainer clarified that all models except XL and 2XL stay Apache-2.0 and promised to keep Apache models Apache in perpetuity. Third-party posts show people exporting it to ONNX, TensorRT and CoreML and splitting it across a Rockchip NPU.",
+     "links": {
+      "repo": "https://github.com/roboflow/rf-detr",
+      "paper": "https://arxiv.org/abs/2511.09554"
+     },
+     "community_links": [
+      "https://github.com/roboflow/rf-detr/issues/592"
+     ]
+    },
+    {
+     "name": "RF-DETR Atto, Femto, Pico, XL and 2XL (rfdetr[plus])",
+     "org": "Roboflow",
+     "kind": "neural-model",
+     "params": "7.4M to 8.4M (Atto to Pico), about 126M (XL, 2XL)",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "npu"
+     ],
+     "licence": "Roboflow Platform Model License 1.0: commercial use included on Roboflow, commercial self-hosting needs the Enterprise add-on",
+     "released": "2026",
+     "status": "active",
+     "does": "The smallest and largest RF-DETR sizes. The tiny three are the ones that would suit very small boards, but they sit under the platform licence.",
+     "good_at": "Very small DETR models for edge use.",
+     "weak_at": "Not freely usable for commercial self-hosting.",
+     "people_say": "Maintainers explain the XL line moved to the new licence because it uses a larger DINOv2 backbone; the pull request adding plain-language licence docs shows the confusion this caused.",
+     "links": {
+      "repo": "https://github.com/roboflow/rf-detr",
+      "home": "https://github.com/roboflow/rf-detr_plus/blob/main/LICENSE"
+     },
+     "community_links": [
+      "https://github.com/roboflow/rf-detr/issues/592",
+      "https://github.com/roboflow/rf-detr/pull/1623"
+     ]
+    },
+    {
+     "name": "Roboflow Universe",
+     "org": "Roboflow",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser",
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "service terms; datasets carry their own per-project licences; model weights follow each model's licence",
+     "released": "2021",
+     "status": "active",
+     "does": "Public hub of more than a million datasets and about 50,000 trained models you can search, fork into your workspace, test in the browser, or run through Roboflow Inference by model ID.",
+     "good_at": "Finding labelled data for odd object classes; forking a dataset and training a small detector.",
+     "weak_at": "Quality varies widely; Universe models are normally run via Roboflow cloud or local Inference with an API key; classification weights need separate workspace access.",
+     "people_say": "No reliable practitioner threads could be read; a 2022 Show HN introduced it as 90k datasets and 7k pretrained models and drew a single comment.",
+     "links": {
+      "home": "https://universe.roboflow.com/",
+      "repo": "https://docs.roboflow.com/datasets/universe/universe/what-is-roboflow-universe"
+     },
+     "community_links": [
+      "https://docs.roboflow.com/models/model-weights/download-roboflow-model-weights",
+      "https://docs.roboflow.com/models/model-licenses"
+     ]
+    },
+    {
+     "name": "Roboflow Inference",
+     "org": "Roboflow",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "npu"
+     ],
+     "licence": "core Apache-2.0; enterprise folder source-available under a separate licence; models follow their own licences",
+     "released": "2023",
+     "status": "active",
+     "does": "Self-hosted inference server and Python package that runs pretrained detectors, foundation models and Workflows on Jetson, Raspberry Pi, Windows, macOS and Docker; local inference does not use credits.",
+     "good_at": "One server for many CV models and chained workflows; runs offline with cached models on enterprise setups.",
+     "weak_at": "Cloud features need an API key; commercial self-hosting of AGPL or platform-licensed models requires an Enterprise add-on.",
+     "people_say": "Docs say a commercial licence for self-hosted deployment of AGPL YOLO weights is an Enterprise add-on, otherwise the model's own licence applies.",
+     "links": {
+      "repo": "https://github.com/roboflow/inference"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Supervision",
+     "org": "Roboflow",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022",
+     "status": "active",
+     "does": "Model-agnostic Python toolkit for drawing, filtering, counting and tracking detections from any detector, with dataset loaders and converters.",
+     "good_at": "Glue code around detection output; very widely starred.",
+     "weak_at": "No models of its own.",
+     "people_say": "Widely adopted across detection projects; pushed daily in December 2026.",
+     "links": {
+      "repo": "https://github.com/roboflow/supervision"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Roboflow Trackers",
+     "org": "Roboflow",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Clean re-implementations of leading multi-object tracking algorithms released under permissive licences, designed to plug into any detector.",
+     "good_at": "Adding tracking to a detector without AGPL code.",
+     "weak_at": "Smaller than older tracking libraries.",
+     "people_say": "No threads read.",
+     "links": {
+      "repo": "https://github.com/roboflow/trackers"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Frigate default detectors (SSD MobileDet on Coral, CPU TFLite)",
+     "org": "Frigate / Google",
+     "kind": "neural-model",
+     "params": "MobileDet small SSD",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "npu",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020",
+     "status": "maintained",
+     "does": "COCO-trained default for Coral and the CPU detector. Frigate docs call the CPU detector not recommended and suggest OpenVINO in CPU mode instead.",
+     "good_at": "Runs on almost anything including a Coral stick.",
+     "weak_at": "Trained on COCO daytime images, so it is weaker in night, rain and IR footage than surveillance-trained models.",
+     "people_say": "In the late-2026 Coral discussion, the free model's author argues COCO-only training is the reason for the gap and Frigate's maintainer agreed that models trained on different sets are hard to compare.",
+     "links": {
+      "repo": "https://github.com/google-coral/test_data"
+     },
+     "community_links": [
+      "https://github.com/blakeblackshear/frigate/discussions/25135"
+     ]
+    },
+    {
+     "kind": "tool-app",
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "npu"
+     ],
+     "status": "active",
+     "community_links": [
+      "https://github.com/blakeblackshear/frigate/issues/8470"
+     ],
+     "name": "Frigate (NVR, open source core)",
+     "org": "Frigate / Blake Blackshear",
+     "params": "n/a",
+     "footprint_gb": 2.0,
+     "licence": "MIT (code); Frigate name and logo are trademarks",
+     "released": "2019",
+     "does": "Self-hosted network video recorder that runs object detection locally on camera streams, with a pluggable detector backend (CPU, Coral, GPU and other accelerators per its detector docs).",
+     "good_at": "Local real-time person/car/animal alerts without cloud.",
+     "weak_at": "A GPU or accelerator is recommended by the README; CPU detection is slow at scale.",
+     "people_say": "A user reported Frigate with a Coral TPU repeatedly freezing an entire Docker host, roughly every 48 hours, and tried moving the container to a second host that also had a Coral.",
+     "links": {
+      "repo": "https://github.com/blakeblackshear/frigate"
+     },
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/blakeblackshear/frigate discussions (Frigate+ base model announcements)",
+    "github.com/dbro/frigate-detector-edgetpu-yolo9 releases",
+    "github.com/roboflow/rf-detr releases and licence issues",
+    "docs.roboflow.com changelog",
+    "r/frigate_nvr"
+   ],
+   "gap": "No fully open, community-trained detector with Frigate+-scale surveillance data and licence-plate and face labels. Roboflow Universe lacks a clear, uniform dataset licence page, so provenance of hosted models needs checking per project."
+  },
+  {
+   "name": "Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)",
+   "does": "Small models bundled inside self-hosted photo, file and media servers so search, tagging, faces, subtitles and music similarity run on your own box.",
+   "uses": [
+    "Free-text photo search and duplicate or similar-photo finding",
+    "Face detection and clustering into named people",
+    "Auto-tagging objects, landmarks, video actions and music genres in Nextcloud",
+    "Local subtitles, intro detection and music analysis for Jellyfin and other media servers"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Immich ships a separate machine-learning service that downloads CLIP or SigLIP models for smart search, an InsightFace detector and recogniser for faces, and PaddleOCR PP-OCRv5 models for text in images; clustering is a DBSCAN-derived algorithm. Its model memory estimates range from about 1 GB for a ViT-B-32 class model to roughly 4 GB for the largest multilingual ones, so everything fits well under 16 GB. Nextcloud Recognize runs TensorFlow.js models (EfficientNet v2, landmark model, face-api.js, MoViNet, Musicnn) and is weighed down by memory use on big libraries; newer Nextcloud ExApps run llama.cpp, Whisper and translation back ends. PhotoPrism bundles YuNet, SFace, FaceNet, EfficientFormerV2 and an NSFW classifier, LibrePhotos uses InsightFace and OpenCLIP, and Ente runs its ML on the user's device. The big licence trap is that Immich's face models come from InsightFace, whose packaged models are for non-commercial research. In the Jellyfin ecosystem the ML sits in plugins: Whisper subtitles, Chromaprint-based intro detection and music analysis.",
+   "entries": [
+    {
+     "name": "Immich machine-learning service",
+     "org": "Immich",
+     "kind": "tool-app",
+     "params": "pluggable models",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "npu"
+     ],
+     "licence": "AGPL-3.0; each downloaded model carries its own licence",
+     "released": "2022",
+     "status": "active",
+     "does": "Separate container that serves smart-search embeddings, face detection and recognition, and OCR; hardware acceleration backends are CUDA, ROCm, OpenVINO, ARM NN on Mali and RKNN, marked experimental.",
+     "good_at": "Local semantic photo search, people grouping and text search without a cloud.",
+     "weak_at": "Large libraries need hours of CPU time; some models do not work on all accelerators; face model cannot be switched without redoing named faces.",
+     "people_say": "Users ask for pet detection (cats in particular are not picked up and one cat was detected as a person), new face back ends, and EmbeddingGemma 2 as a search model; a maintainer ran benchmarks and found the small-hardware claims did not hold up and the extra complexity was not worth it.",
+     "links": {
+      "repo": "https://github.com/immich-app/immich",
+      "hf": "https://huggingface.co/immich-app"
+     },
+     "community_links": [
+      "https://github.com/immich-app/immich/discussions/32173",
+      "https://github.com/immich-app/immich/discussions/7151",
+      "https://github.com/immich-app/immich/discussions/25851"
+     ]
+    },
+    {
+     "name": "Immich ViT-B-32 (openai) smart search",
+     "org": "Immich (OpenAI CLIP export)",
+     "kind": "neural-model",
+     "params": "about 150M",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "npu"
+     ],
+     "licence": "MIT (OpenAI CLIP weights)",
+     "released": "2023-10",
+     "status": "maintained",
+     "does": "English-focused CLIP image and text towers, the fast default for contextual photo search; the converted model has the most downloads of any Immich model.",
+     "good_at": "Small and quick, runs on modest CPUs.",
+     "weak_at": "English only; weaker than newer SigLIP models.",
+     "people_say": "Immich's own docs say the default is fast but better options exist at a speed and memory cost.",
+     "links": {
+      "hf": "https://huggingface.co/immich-app/ViT-B-32__openai"
+     },
+     "community_links": [
+      "https://github.com/immich-app/immich/discussions/32173"
+     ]
+    },
+    {
+     "name": "Immich SigLIP and SigLIP2 models",
+     "org": "Google via Immich",
+     "kind": "neural-model",
+     "params": "B-16 to SO400M",
+     "footprint_gb": 3.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0 (upstream SigLIP)",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Newer, stronger smart-search embeddings including ViT-B-16-SigLIP2 and ViT-SO400M-16-SigLIP2-384; docs list peak memory around 3 GB to about 4 GB at fp32 on CPU.",
+     "good_at": "Better multilingual and general search than the default, understanding queries regardless of language setting.",
+     "weak_at": "Several times the memory of the default; re-running the Smart Search job on the whole library is required when switching.",
+     "people_say": "Used by those who want better search; the docs warn memory and time numbers are estimates.",
+     "links": {
+      "hf": "https://huggingface.co/immich-app"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Immich multilingual CLIP (nllb-clip, XLM-Roberta)",
+     "org": "community research models via Immich",
+     "kind": "neural-model",
+     "params": "base and large variants",
+     "footprint_gb": 4.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "per model card (open_clip releases)",
+     "released": "2023-12",
+     "status": "maintained",
+     "does": "Multilingual CLIP families; nllb models expect the query in the language set in user settings and xlm and siglip2 models understand any language.",
+     "good_at": "Searching photos in non-English languages.",
+     "weak_at": "Starts around 4 GB of model memory, which puts them out of reach for small boxes.",
+     "people_say": "A user request notes the good multilingual options all need a decent server while those that fit small hardware are the weak ones.",
+     "links": {
+      "hf": "https://huggingface.co/immich-app"
+     },
+     "community_links": [
+      "https://github.com/immich-app/immich/discussions/32173"
+     ]
+    },
+    {
+     "name": "InsightFace buffalo_l / antelopev2 (Immich face models)",
+     "org": "InsightFace",
+     "kind": "neural-model",
+     "params": "detector plus ArcFace-style recogniser",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "npu"
+     ],
+     "licence": "code MIT, but models and training data are for non-commercial research use only; commercial licensing by request",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Face detection and embedding models that Immich and LibrePhotos use; Immich offers buffalo_s, buffalo_m, buffalo_l and antelopev2.",
+     "good_at": "Reliable face boxes and embeddings on CPUs.",
+     "weak_at": "Non-commercial weights; changing model requires rerunning recognition and loses tagged faces; babies and young children are merged easily.",
+     "people_say": "Users ask how to move from buffalo_l to antelopev2 without losing hundreds of named faces and which one to choose; another reports kids' baby photos being merged as one person.",
+     "links": {
+      "repo": "https://github.com/deepinsight/insightface",
+      "hf": "https://huggingface.co/immich-app/buffalo_l"
+     },
+     "community_links": [
+      "https://github.com/immich-app/immich/discussions/5028",
+      "https://github.com/immich-app/immich/discussions/4440"
+     ]
+    },
+    {
+     "name": "Immich face clustering (DBSCAN-derived)",
+     "org": "Immich",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2023",
+     "status": "active",
+     "does": "Incremental density-based clustering over face embeddings: a face becomes a person if enough near neighbours exist (minimum recognised faces, default 3), and leftovers are resolved in a nightly job.",
+     "good_at": "Handling growing libraries without reclustering everything; leaves strangers unassigned.",
+     "weak_at": "Tuning the distance and minimum-faces settings is manual.",
+     "people_say": "Feature requests ask for pluggable face back ends such as DeepFace; maintainers say the current design was chosen for reasons.",
+     "links": {
+      "repo": "https://github.com/immich-app/immich"
+     },
+     "community_links": [
+      "https://github.com/immich-app/immich/discussions/25851"
+     ]
+    },
+    {
+     "name": "PP-OCRv5 models in Immich",
+     "org": "PaddlePaddle via Immich",
+     "kind": "neural-model",
+     "params": "mobile and server sizes",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Text detection and recognition models used for searching text in photos, with English, Chinese, Korean, Greek and East Slavic mobile variants on the Immich Hugging Face page.",
+     "good_at": "Light text search over photo libraries.",
+     "weak_at": "Language coverage is limited to the listed variants.",
+     "people_say": "A maintainer-adjacent request proposes MNN to speed OCR on Rockchip boards.",
+     "links": {
+      "hf": "https://huggingface.co/immich-app",
+      "repo": "https://github.com/PaddlePaddle/PaddleOCR"
+     },
+     "community_links": [
+      "https://github.com/immich-app/immich/discussions/30449"
+     ]
+    },
+    {
+     "name": "Nextcloud Recognize",
+     "org": "Nextcloud community (Marcel Klehr)",
+     "kind": "tool-app",
+     "params": "object 1 GB, landmarks 300 MB, video actions 50 MB, music 50 MB (download sizes)",
+     "footprint_gb": 4.0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2021",
+     "status": "maintained",
+     "does": "Tags photos, video and music in Nextcloud with Collaborative Tags using EfficientNet v2 for objects, a landmarks model, face-api.js for faces, MoViNet for actions and Musicnn for genres, all via TensorFlow.js inside Node.js.",
+     "good_at": "Fully local tagging inside Nextcloud with open training data for most models.",
+     "weak_at": "About 4 GB RAM recommended; native speed needs AVX and glibc; large batch sizes have stalled face jobs for weeks; results can be lost when files move between users.",
+     "people_say": "The most commented issues are about face jobs blocked by large batches, classifier processes killed by out-of-memory on big images, and clusters merging many people into one.",
+     "links": {
+      "repo": "https://github.com/nextcloud/recognize"
+     },
+     "community_links": [
+      "https://github.com/nextcloud/recognize/issues/967",
+      "https://github.com/nextcloud/recognize/issues/111",
+      "https://github.com/nextcloud/recognize/issues/475"
+     ]
+    },
+    {
+     "name": "Nextcloud Face Recognition",
+     "org": "community (Matias De lellis)",
+     "kind": "tool-app",
+     "params": "dlib-based models via php-pdlib",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2018",
+     "status": "maintained",
+     "does": "Nextcloud app that queues new images, detects faces and groups them by similarity with PHP dlib bindings; needs about 1 GB of RAM and a memory limit configured with occ.",
+     "good_at": "Dedicated face grouping with per-user opt-in.",
+     "weak_at": "Dependence on the pdlib PHP extension has caused PHP version and packaging pain; last release April 2025.",
+     "people_say": "Top issues are asking for pdlib packages for new Ubuntu and Debian releases and PHP 8 support.",
+     "links": {
+      "repo": "https://github.com/matiasdelellis/facerecognition"
+     },
+     "community_links": [
+      "https://github.com/matiasdelellis/facerecognition/issues/275",
+      "https://github.com/matiasdelellis/facerecognition/issues/456"
+     ]
+    },
+    {
+     "name": "Nextcloud local AI ExApps (llm2, stt_whisper2, translate2, context_chat)",
+     "org": "Nextcloud",
+     "kind": "tool-app",
+     "params": "any GGUF model (llm2); Whisper models",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "llm2 MIT, stt_whisper2 AGPL-3.0, translate2 MIT, context_chat AGPL-3.0",
+     "released": "2024",
+     "status": "active",
+     "does": "On-premises backends for the Nextcloud Assistant: a llama.cpp text processor for any GGUF model, local Whisper speech-to-text, translation and a document chat; Nextcloud rates Whisper yellow on its ethical AI scale because training data is not open.",
+     "good_at": "Keeping Assistant features on your own hardware through the AppAPI.",
+     "weak_at": "You choose and supply the model; performance depends on that choice.",
+     "people_say": "No practitioner threads read.",
+     "links": {
+      "repo": "https://github.com/nextcloud/llm2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PhotoPrism bundled models",
+     "org": "PhotoPrism",
+     "kind": "tool-app",
+     "params": "YuNet, SFace, FaceNet, EfficientFormerV2-S2, Yahoo OpenNSFW",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 with membership and trademark terms; bundled models keep upstream licences (Apache-2.0, MIT, BSD-2)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Photo app whose NOTICE file lists the models it ships: YuNet face detection and SFace recognition from the OpenCV Zoo, a FaceNet model, an ImageNet classifier and the Yahoo OpenNSFW classifier.",
+     "good_at": "Clear model provenance documented in-repo.",
+     "weak_at": "Commercial and membership terms sit around the AGPL code.",
+     "people_say": "No threads read; the NOTICE file is notable for being unusually explicit about every model's licence.",
+     "links": {
+      "repo": "https://github.com/photoprism/photoprism"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LibrePhotos",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "InsightFace, OpenCLIP ViT-B/32, LFM2.5-VL 450M captioning",
+     "footprint_gb": 8.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Self-hosted photo manager with face detection (InsightFace plus hdbscan and an MLP ported to numpy), OpenCLIP tagging and semantic search, and image captioning, all on ONNX Runtime without PyTorch.",
+     "good_at": "Permissively licensed full ML photo stack.",
+     "weak_at": "README says ML features are memory-intensive and recommends 8 GB or more.",
+     "people_say": "Commenters call LibrePhotos feature-complete and easy to run, but a little buggy and less polished than Immich. One user reported a scan that stopped after one file when reading from an NFS mount.",
+     "links": {
+      "repo": "https://github.com/LibrePhotos/librephotos"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42534154",
+      "https://news.ycombinator.com/item?id=32974953",
+      "https://github.com/LibrePhotos/librephotos/issues/167"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Ente on-device ML",
+     "org": "Ente",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone",
+      "browser",
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "End-to-end encrypted photo cloud whose face detection and semantic search run on the user's device; Ente's blog describes CLIP via GGML on desktop and on-device face search.",
+     "good_at": "Privacy: the server never sees plaintext images.",
+     "weak_at": "Mobile and web ML details are thinly documented on the blog.",
+     "people_say": "Blog posts in 2026 say its on-device ML is now faster.",
+     "links": {
+      "repo": "https://github.com/ente-io/ente",
+      "home": "https://ente.com/blog/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Intro Skipper (Jellyfin)",
+     "org": "community",
+     "kind": "classical-method",
+     "params": "n/a (Chromaprint audio fingerprints, silence and black-frame detection)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2022",
+     "status": "active",
+     "does": "Jellyfin plugin that fingerprints the audio of episodes with Chromaprint through jellyfin-ffmpeg to find intro and credit sequences and adds skip buttons.",
+     "good_at": "Intro skipping with no neural network.",
+     "weak_at": "Needs jellyfin-ffmpeg with Chromaprint support; since Jellyfin 10.10 it no longer modifies the UI by itself.",
+     "people_say": "Users say the Intro Skipper plugin is straightforward to install and detects intros well enough to run on auto-skip. Others found the beta buggy, and some clients did not add skip buttons because the plugin was not official.",
+     "links": {
+      "repo": "https://github.com/intro-skipper/intro-skipper"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39236557",
+      "https://news.ycombinator.com/item?id=36380939",
+      "https://news.ycombinator.com/item?id=36381967"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "WhisperSubs (Jellyfin)",
+     "org": "community (GeiserX)",
+     "kind": "tool-app",
+     "params": "Whisper models or Qwen3-ASR 1.7B",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2026",
+     "status": "active",
+     "does": "Jellyfin plugin that writes missing subtitles by transcribing audio locally (via an akou server or local whisper-cli), can translate to English or from English into 24 languages, make forced subtitles and lyrics.",
+     "good_at": "Subtitles for titles that have none, with GPU support through CUDA, Vulkan or ROCm.",
+     "weak_at": "Experimental features (Qwen3-ASR, lyrics, translation); requires an extra server by default.",
+     "people_say": "A GitHub PR adds Qwen3-ASR as a transcription engine for the plugin. Its author says the model beats Whisper large-v3 on English and most European languages, and that the plugin previously had no way to run it.",
+     "links": {
+      "repo": "https://github.com/GeiserX/whisper-subs"
+     },
+     "community_links": [
+      "https://github.com/GeiserX/whisper-subs/pull/217"
+     ],
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "AudioMuse-AI",
+     "org": "community (NeptuneHub)",
+     "kind": "tool-app",
+     "params": "MusiCNN, DCLAP, Whisper, gte-multilingual-base via ONNX Runtime",
+     "footprint_gb": 4.0,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2025",
+     "status": "active",
+     "does": "Self-hosted sonic analysis for music libraries on Navidrome, Jellyfin, Emby, Plex, LMS and Lyrion: clustering, similar-song playlists, text search by mood, lyrics search, and finding a library track from a 20-second recording.",
+     "good_at": "Smart playlists across several media servers with one deployment, analysed locally.",
+     "weak_at": "Needs a first full analysis pass; a Postgres plus workers architecture is heavy for tiny boxes.",
+     "people_say": "Users say AudioMuse-AI does a good job generating playlists and populating similar artists, and its Jellyfin plugin automates playlist creation. One bug report describes albums that show up in search but cannot be used to build playlists.",
+     "links": {
+      "repo": "https://github.com/NeptuneHub/AudioMuse-AI",
+      "home": "https://github.com/NeptuneHub/audiomuse-ai-plugin"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50189241",
+      "https://news.ycombinator.com/item?id=49521343",
+      "https://github.com/NeptuneHub/AudioMuse-AI/issues/327"
+     ],
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/immich-app/immich releases and discussions",
+    "huggingface.co/immich-app",
+    "github.com/nextcloud/recognize and github.com/nextcloud (ExApps)",
+    "Jellyfin plugin repositories (intro-skipper.org manifest and GitHub topic jellyfin-plugin)",
+    "r/selfhosted, r/immich, r/jellyfin"
+   ],
+   "gap": "Commercially clean face recognition for these suites: InsightFace models are non-commercial, so permissive options (YuNet plus SFace as in PhotoPrism) are the open alternative. No suite ships a pet recogniser."
+  },
+  {
+   "name": "Picovoice (proprietary voice stack)",
+   "does": "Commercial on-device voice engines (wake word, speech-to-intent, speech-to-text, TTS, noise suppression, speaker tools) that run offline but are gated by an online AccessKey.",
+   "uses": [
+    "Always-listening custom wake words on microcontrollers and Raspberry Pi",
+    "Fixed-domain voice commands without cloud speech recognition",
+    "On-device streaming transcription for apps",
+    "Enterprise voice products that must run offline"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Picovoice publishes its engines on GitHub under Apache-2.0 for the SDK code, but the engines themselves need an AccessKey that is checked online when the engine starts, and Picovoice says it focuses on enterprise deployments with no personal or non-commercial plan. The free tier was discontinued: Picovoice told Home Assistant users that free-tier AccessKeys stop working after 2026-06-30. Before that, the free plan allowed one device per 30-day period and users complained that moving between a dev and a production machine used up the allowance. Porcupine, Rhino, Cheetah, Leopard, Orca, Koala, Eagle, Falcon, Cobra, Bat, Zebra and picoLLM are still actively released, mostly v3 and v4 in December 2025 to November 2026. For hobbyists the replacements are openWakeWord, microWakeWord and new zero-shot projects, and the old Porcupine v1 build without keys survives as an archived Home Assistant add-on with built-in keywords only.",
+   "entries": [
+    {
+     "name": "Porcupine",
+     "org": "Picovoice",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "proprietary engine and models; SDK wrappers Apache-2.0; AccessKey required; no free tier since 2026-06-30",
+     "released": "2018",
+     "status": "active",
+     "does": "Wake word engine with self-service custom wake words trained in Picovoice Console (.ppn files) in English, Mandarin, French, German, Italian, Japanese, Korean, Portuguese and Spanish; runs on Cortex-M, STM32, Arduino, Raspberry Pi, phones, browsers and desktops. v4.0 shipped in December 2025.",
+     "good_at": "Small, accurate always-on detection on tiny hardware; many keywords with no added runtime footprint.",
+     "weak_at": "Needs an online AccessKey check at startup; no non-commercial plan; custom words depend on Picovoice Console.",
+     "people_say": "A Porcupine-using Home Assistant owner says it was more reliable than openWakeWord for custom Japanese; a hobbyist wrote a replacement after the free tier ended. In the GitHub licensing issue, a commenter argued the Apache licence on the repo is wrong because it would allow stripping the AccessKey check.",
+     "links": {
+      "repo": "https://github.com/Picovoice/porcupine",
+      "home": "https://picovoice.ai/docs/"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/fyi-picovoice-confirmed-free-tier-accesskeys-will-stop-working-after-june-30-2026/1012744",
+      "https://community.home-assistant.io/t/porcupine-free-tier-shutdown-alternatives-for-home-assistant-voice-users/1012382",
+      "https://github.com/Picovoice/porcupine/issues/1241",
+      "https://github.com/Picovoice/porcupine/issues/1433"
+     ]
+    },
+    {
+     "name": "Porcupine v1 (legacy, no AccessKey)",
+     "org": "Picovoice",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "phone"
+     ],
+     "licence": "Apache-2.0 (old releases); Wyoming wrapper MIT and archived",
+     "released": "2018",
+     "status": "superseded",
+     "does": "The pre-AccessKey Porcupine used by Home Assistant's porcupine1 add-on with built-in keywords in English, French, Spanish and German (29 words) but no custom words.",
+     "good_at": "Offline with no key and no account.",
+     "weak_at": "No custom wake words; wrapper repo archived in 2024; old engine no longer maintained.",
+     "people_say": "In a September 2026 forum reply, someone benchmarking free wake word detectors said the older Porcupine still performs well but cannot do custom words, and suggested OpenWakeWord or local-wake.",
+     "links": {
+      "repo": "https://github.com/rhasspy/wyoming-porcupine1"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/porcupine-free-tier-shutdown-alternatives-for-home-assistant-voice-users/1012382"
+     ]
+    },
+    {
+     "name": "Rhino (speech-to-intent)",
+     "org": "Picovoice",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "proprietary engine; SDK Apache-2.0; AccessKey required",
+     "released": "unknown",
+     "status": "active",
+     "does": "Infers intent and slots directly from speech inside a context you define in Console (phrases mapped to intents), with no separate transcription step.",
+     "good_at": "Accurate fixed-domain commands on very small devices.",
+     "weak_at": "Only for limited voice domains; context must be authored in the vendor console.",
+     "people_say": "The README itself says to use the wider platform for Alexa-style assistants and Porcupine for a few static commands.",
+     "links": {
+      "repo": "https://github.com/Picovoice/rhino"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Cheetah (streaming speech-to-text)",
+     "org": "Picovoice",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "proprietary; SDK Apache-2.0; AccessKey required",
+     "released": "unknown",
+     "status": "active",
+     "does": "On-device streaming speech-to-text for English, French, German, Italian, Portuguese, Spanish and release notes mention Mandarin, Korean and Japanese; v3 can use a GPU or several CPU cores.",
+     "good_at": "Low-latency local transcription on commodity CPUs.",
+     "weak_at": "Language lists are inconsistent in the docs; usage tied to the account's AccessKey limits.",
+     "people_say": "AccessKey validation needs internet even though recognition is offline.",
+     "links": {
+      "repo": "https://github.com/Picovoice/cheetah"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Leopard (batch speech-to-text)",
+     "org": "Picovoice",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "proprietary; SDK Apache-2.0; AccessKey required",
+     "released": "unknown",
+     "status": "active",
+     "does": "Offline transcription of recorded audio in English, French, German, Italian, Japanese, Korean, Portuguese and Spanish; v3.0 was released in December 2025.",
+     "good_at": "File transcription without a cloud.",
+     "weak_at": "Same licensing constraints as the rest of the stack.",
+     "people_say": "No independent commentary read.",
+     "links": {
+      "repo": "https://github.com/Picovoice/leopard"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Orca (streaming text-to-speech)",
+     "org": "Picovoice",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "proprietary; SDK Apache-2.0; AccessKey required",
+     "released": "unknown",
+     "status": "active",
+     "does": "Streaming text-to-speech designed for LLM output that starts speaking while tokens are still arriving; supports English, French, German, Japanese, Korean, Mandarin, Spanish, Italian and Portuguese; v3.2 was released in November 2026.",
+     "good_at": "Low-latency voice for local LLM assistants.",
+     "weak_at": "Not open weights; voices limited to Picovoice's set.",
+     "people_say": "No independent commentary read.",
+     "links": {
+      "repo": "https://github.com/Picovoice/orca"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Koala (noise suppression)",
+     "org": "Picovoice",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "proprietary; SDK Apache-2.0; AccessKey required",
+     "released": "unknown",
+     "status": "active",
+     "does": "Real-time on-device noise suppression for speech audio.",
+     "good_at": "Cleaning microphone input ahead of recognition.",
+     "weak_at": "Closed engine.",
+     "people_say": "No independent commentary read.",
+     "links": {
+      "repo": "https://github.com/Picovoice/koala"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Eagle (speaker recognition) and Falcon (diarization)",
+     "org": "Picovoice",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "proprietary; SDK Apache-2.0; AccessKey required",
+     "released": "unknown",
+     "status": "active",
+     "does": "Eagle enrols and identifies speakers by voice; Falcon works out who spoke when and works with any speech-to-text engine.",
+     "good_at": "Offline speaker features without a cloud service.",
+     "weak_at": "Closed engines; usage tied to AccessKey.",
+     "people_say": "No independent commentary read.",
+     "links": {
+      "repo": "https://github.com/Picovoice/eagle"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Cobra (voice activity detection)",
+     "org": "Picovoice",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "mcu",
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "proprietary; SDK Apache-2.0; AccessKey required",
+     "released": "unknown",
+     "status": "active",
+     "does": "Detects speech presence in an audio stream; v3.0.0 released in December 2025.",
+     "good_at": "Gating audio pipelines.",
+     "weak_at": "Open VAD models exist that need no key.",
+     "people_say": "No independent commentary read.",
+     "links": {
+      "repo": "https://github.com/Picovoice/cobra"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Bat (language identification) and Zebra (translation)",
+     "org": "Picovoice",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "licence": "proprietary; SDK Apache-2.0; AccessKey required",
+     "released": "2026",
+     "status": "active",
+     "does": "Bat identifies the spoken language in real time (English, French, Spanish, Italian, German, Portuguese, Japanese, Korean); Zebra is on-device translation. Both are young repos with few stars.",
+     "good_at": "Offline language ID and translation inside the same stack.",
+     "weak_at": "Early; small user bases.",
+     "people_say": "No independent commentary read.",
+     "links": {
+      "repo": "https://github.com/Picovoice/bat"
+     },
+     "community_links": []
+    },
+    {
+     "name": "picoLLM inference engine",
+     "org": "Picovoice",
+     "kind": "tool-app",
+     "params": "compressed Llama, Gemma, Phi, Mistral, Qwen3-VL, DeepSeek-OCR-2, EmbeddingGemma models",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "phone",
+      "browser"
+     ],
+     "licence": "proprietary engine, described as free for open-weight models; AccessKey required; models from Picovoice Console",
+     "released": "2024",
+     "status": "active",
+     "does": "Runs Picovoice's X-bit quantised versions of open-weight LLMs and OCR models on desktops, Raspberry Pi, phones and browsers; inference is offline but AccessKey validation needs internet.",
+     "good_at": "Compressed models that run on phones and browsers.",
+     "weak_at": "Closed engine and compression; llama.cpp and MLX are the open alternatives; no memory figures published on the README.",
+     "people_say": "No independent commentary read.",
+     "links": {
+      "repo": "https://github.com/Picovoice/picollm"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": [
+    "github.com/Picovoice repositories and release feed",
+    "picovoice.ai/docs and the FAQ for plan changes",
+    "community.home-assistant.io wake word threads",
+    "github.com/dscripka/openWakeWord, github.com/OHF-Voice/micro-wake-word, github.com/pioborgelt/hark as open replacements"
+   ],
+   "gap": "Open weights that match Porcupine's tiny footprint with clear commercial licences for custom wake words; openWakeWord's pre-trained models are non-commercial and microWakeWord training is described as advanced-user only."
+  },
+  {
+   "name": "Open-source NVR hubs (Scrypted)",
+   "does": "Platforms that wrap cameras and local detectors into one self-hosted NVR/automation hub.",
+   "uses": [
+    "HomeKit camera bridging",
+    "local smart detections"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Scrypted is a very active home video integration platform and NVR with smart detections and HomeKit/Google/Alexa bridging (about 6k stars, thousands of commits). Its licence is linked from LICENSE.md in the repo and was not confirmed in this pass, so check before redistributing. It sits next to Frigate, Viseron and Double Take as a middle layer.",
+   "entries": [
+    {
+     "kind": "tool-app",
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "npu"
+     ],
+     "status": "active",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49982554",
+      "https://news.ycombinator.com/item?id=49053289",
+      "https://github.com/koush/scrypted/issues/533"
+     ],
+     "name": "Scrypted",
+     "org": "koush",
+     "params": "n/a",
+     "footprint_gb": 2.0,
+     "licence": "see LICENSE.md in repo (unverified)",
+     "released": "2021",
+     "does": "Home video integration platform and NVR with smart detections and bridging to HomeKit, Google Home and Alexa.",
+     "good_at": "Getting cheap cameras into HomeKit Secure Video style workflows.",
+     "weak_at": "Detection plugins and their licences vary and were not verified here.",
+     "people_say": "Users run Scrypted to bridge cameras into HomeKit and proxy their streams, often with cheap ONVIF cameras and an Apple TV as the HomeKit hub. One user found a Hikvision doorbell's button and call state never reached HomeKit and had to poll it with a script.",
+     "links": {
+      "repo": "https://github.com/koush/scrypted"
+     },
+     "voices_checked": "2026-12-02"
+    }
+   ],
+   "watch": [
+    "github.com/koush/scrypted"
+   ],
+   "gap": "Plugin-level detector models and licences not enumerated."
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Meter and gauge reading (utility meters, analogue dials)",
+   "family": "Vision",
+   "why": "AI-on-the-edge-device, tarsius's meter reader and VisionState's reading sensors form a distinct small-model niche with its own datasets, plausibility checks and licence traps (non-commercial dual-use licence on the best-known one).",
+   "examples": [
+    "AI-on-the-edge-device (jomjol)",
+    "tarsius meter reader (RaHehl)",
+    "VisionState wheel reader (oleost)",
+    "Word-Wheel Water Meter Dataset (Dryad, CC0)"
+   ]
+  },
+  {
+   "name": "MCU vendor model zoos and TinyML toolchains",
+   "family": "Ecosystems, hubs & catalogs",
+   "why": "The Edge Impulse category sits next to several open equivalents that the catalog does not cover: STM32 AI Model Zoo, Espressif ESP-DL, TFLite Micro, CMSIS-NN and emlearn (classical models compiled to C). Note: the STM32 AI Model Zoo GitHub repo now says it is deprecated and has moved to ST Edge AI Model Explorer.",
+   "examples": [
+    "github.com/STMicroelectronics/stm32ai-modelzoo",
+    "github.com/emlearn/emlearn",
+    "github.com/tensorflow/tflite-micro",
+    "github.com/ARM-software/CMSIS-NN"
+   ]
+  },
+  {
+   "name": "Free and open-data detectors for NVR software",
+   "family": "Vision",
+   "why": "Open-data YOLOv9 builds for Frigate and DETR-family models are a distinct track from paid Frigate+ fine-tuning and generic COCO detectors; licence provenance (GPL code, open surveillance datasets, no Ultralytics) is the selling point.",
+   "examples": [
+    "dbro/frigate-detector-edgetpu-yolo9",
+    "RF-DETR Apache-2.0 sizes",
+    "RTMDet tiny and small"
+   ]
+  },
+  {
+   "name": "Licence and provenance traps in bundled weights",
+   "family": "Cross-cutting",
+   "why": "Several apps redistribute weights under stricter terms than the app: InsightFace buffalo_l (non-commercial research) inside Immich and LibrePhotos, openWakeWord's CC BY-NC-SA models, Hark's CC BY-NC weights, RF-DETR PML sizes, and AGPL YOLO weights. A catalog page listing these would save readers from mistakes.",
+   "examples": [
+    "InsightFace models",
+    "openWakeWord pre-trained models",
+    "RF-DETR Atto/Femto/Pico/XL/2XL",
+    "Ultralytics YOLO weights"
+   ]
+  },
+  {
+   "name": "Music library analysis and recommendation",
+   "family": "Speech & audio",
+   "why": "AudioMuse-AI combines MusiCNN, CLAP-style audio-text models and Whisper-based lyrics for local playlists across Navidrome, Jellyfin and Plex; Nextcloud Recognize adds Musicnn genre tags. This is its own small-model niche.",
+   "examples": [
+    "AudioMuse-AI",
+    "Musicnn in Nextcloud Recognize",
+    "Essentia models"
+   ]
+  },
+  {
+   "name": "Rule and template intent engines for voice control",
+   "family": "Agents & safety",
+   "why": "Home Assistant's HassIL and intents data, Rhino's fixed-domain grammars and Speech-to-Phrase's constrained decoding are non-LLM classical alternatives to small LLM agents for command and control.",
+   "examples": [
+    "OHF-Voice/hassil",
+    "OHF-Voice/intents",
+    "Speech-to-Phrase",
+    "Picovoice Rhino"
+   ]
+  },
+  {
+   "name": "Self-hosted NVR and camera AI servers",
+   "family": "Vision",
+   "why": "Viseron, DOODS2, Double Take, CodeProject.AI and Scrypted are a distinct middle layer between detectors and Home Assistant; their maintenance status differs sharply (some stale since 2025).",
+   "examples": [
+    "Viseron",
+    "DOODS2",
+    "Double Take",
+    "CodeProject.AI Server"
+   ]
+  }
+ ]
+}

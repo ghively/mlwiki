@@ -1,0 +1,1166 @@
+{
+ "chunk": "daily-2026-12",
+ "family": null,
+ "researched": "2026-12-07",
+ "categories": [
+  {
+   "name": "Small vision-language models (image chat)",
+   "family": "Vision",
+   "entries": [
+    {
+     "name": "Inkling-2-Mini-Ora-GGUF",
+     "org": "Ora Computing",
+     "params": "26.07B language-model parameters (mixture-of-experts); vision encoder included",
+     "licence": "apache-2.0",
+     "released": "2026-11",
+     "does": "Chat model that takes text and images and produces text, with reasoning and tool-calling support. Two llama.cpp GGUF quantized builds of Inkling-2-Mini at about 2.4 and 2.6 bits per weight.",
+     "good_at": "Keeps most of the original model's quality at roughly half the size, with strong results on instruction following, maths, coding and tool calling.",
+     "weak_at": "Quantization costs some accuracy, most visibly on multi-turn tool calling and coding tests. Benchmarks reported only by the publisher.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 7.76,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF"
+     },
+     "community_links": [],
+     "added": "2026-12-03",
+     "voices_checked": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "name": "Fast preview decoders",
+   "family": "Generation: image, 3D & animation",
+   "entries": [
+    {
+     "name": "Steppe H3 to FLUX.2 latent translator",
+     "org": "TensorForger",
+     "params": "193M (1-step); 192M (base)",
+     "licence": "other",
+     "released": "2026-11",
+     "does": "Translates a MiniMax-H3-Image VAE latent into the FLUX.2 VAE latent of the same image, so it can be decoded by a FLUX.2 decoder without a second sampling pass of the base model.",
+     "good_at": "Recovers fine detail such as small faces, text and textures that the MiniMax-H3 decoder smooths away. Runs in one step, works at any resolution and aspect ratio, and chains with the Steppe-Flux.2 upscaler.",
+     "weak_at": "Images only, with no H3 video latents. Other VAEs are not supported, and it is labelled experimental.",
+     "people_say": "The only report found is a write-up of the author's own Reddit release post, not independent user feedback. It describes the translator as an experimental way to generate with MiniMax H3 Image and decode through the FLUX.2 VAE, avoiding the native decoder's token-border seams and dirty fine detail. The author says it beats other H3 decoder fixes, which are blurrier or over-smoothed, and that it runs slightly slower than the native decode.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 1.0,
+     "runs_on": [],
+     "links": {
+      "hf": "https://huggingface.co/TensorForger/Steppe-H3-to-Flux.2"
+     },
+     "community_links": [
+      "https://agihunt.info/p/1a22ef65f01b91217ce77669cc1"
+     ],
+     "added": "2026-12-03",
+     "voices_by": "claude-sonnet-5-5/57da5452",
+     "voices_checked": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "name": "Character and pose-driven animation",
+   "family": "Generation: video, music & sound",
+   "entries": [
+    {
+     "name": "SnapRef Moss PRE1",
+     "org": "0ppxnhximxr (SnapRef project, ArcAnima)",
+     "params": "unknown",
+     "licence": "apache-2.0",
+     "released": "2026-12",
+     "does": "Reference-image adapter for MOSS-Image: give one to four pictures of a character and write only the scene, and the character appears in a new pose or place while keeping the look of its reference pictures. Works as a ComfyUI custom node; no LoRA training or captions needed.",
+     "good_at": "Keeping a character's identity and drawing style consistent across new scenes from a single reference picture, and combining several views of one character.",
+     "weak_at": "Small details such as hats or outfit pieces can drift between scenes, and a new outfit may need lowered fidelity to take hold. It is a preview with a single mode.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 16,
+     "runs_on": [],
+     "links": {
+      "hf": "https://huggingface.co/0ppxnhximxr/SnapRef-Moss-PRE1"
+     },
+     "community_links": [],
+     "added": "2026-12-03",
+     "voices_checked": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "name": "Tiny language models (100-600M)",
+   "family": "Tiny, TinyML & on-device",
+   "entries": [
+    {
+     "name": "KLM 1.6-Chat",
+     "org": "MinimaLabs",
+     "params": "99M",
+     "licence": "Apache-2.0",
+     "released": "2026-11-28",
+     "does": "Small English chat model with tool calling and a 32K context window, built as a hybrid of Gated DeltaNet-2 and attention layers and tuned for conversation, instruction following and reasoning.",
+     "good_at": "Following detailed instructions and multi-turn chat, and making function calls, for a model of its size.",
+     "weak_at": "Knowledge-heavy and arithmetic tasks such as MMLU and GSM8K, and some harder instruction benchmarks; it is English-only and can still fall into repetitive loops on some prompts.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "phone"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/MinimaLabs/KLM-1.6-Chat"
+     },
+     "community_links": [],
+     "added": "2026-12-03",
+     "voices_checked": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "name": "Low-resource and dialect speech recognition",
+   "family": "Speech & audio",
+   "entries": [
+    {
+     "name": "GigaAM Multilingual v2",
+     "org": "ai-sage",
+     "params": "776M",
+     "licence": "MIT",
+     "released": "2026-11",
+     "does": "Transcribes speech in 21 languages, producing both raw unformatted and formatted transcripts, in full-context or streaming mode with short look-ahead settings.",
+     "good_at": "Broad coverage of Russian, major European languages and many Central Asian, Caucasian and Turkic languages, with formatted output and streaming support.",
+     "weak_at": "Streaming at the shortest latency settings loses some accuracy, and it needs a GPU or ONNX runtime setup with custom code rather than a simple plug-in.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 1.6,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/ai-sage/GigaAM-Multilingual-v2"
+     },
+     "community_links": [],
+     "added": "2026-12-03",
+     "voices_checked": "2026-12-04"
+    },
+    {
+     "name": "Shenava Rizeh v1.5",
+     "org": "Reza2kn",
+     "params": "60M",
+     "licence": "GPL-3.0-or-later",
+     "released": "2026-12-03",
+     "does": "Transcribes Persian (Farsi) speech to text offline, using a 60M-parameter streaming-capable Zipformer2 transducer fine-tuned from the tinyasr Persian model; optionally adds a Persian KenLM language model.",
+     "good_at": "Persian speech recognition running locally on CPU, including on Android, iOS, desktop and in the browser; small download size.",
+     "weak_at": "English is kept from the original bilingual model and is slightly worse than the original; scores depend on whether the optional language model is used.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/Reza2kn/Shenava-Rizeh-v1.5"
+     },
+     "community_links": [],
+     "added": "2026-12-06",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    },
+    {
+     "name": "OpenThai2.1 ASR Edge",
+     "org": "iApp Technology",
+     "params": "33 million",
+     "licence": "OpenThai Community License 1.0 (free for research and personal use; commercial",
+     "released": "2026-12-05",
+     "does": "Transcribes Thai speech to text on a CPU, with no punctuation and numbers written as words. Offers two output heads, a TDT head and a faster CTC head, and ships as a NeMo file and ONNX graphs.",
+     "good_at": "Thai speech including read speech, TV talk shows, the Isan dialect and near-microphone meetings; fast on ordinary CPUs.",
+     "weak_at": "Far-microphone meetings and noisy recordings are much harder; it reads whole utterances and is not streaming; output has no punctuation.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/iapp/OpenThai2.1-ASR-Edge-20261205"
+     },
+     "community_links": [],
+     "added": "2026-12-07",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    }
+   ]
+  },
+  {
+   "name": "Tiny text-to-speech",
+   "family": "Tiny, TinyML & on-device",
+   "entries": [
+    {
+     "name": "VelvetVoice",
+     "org": "YatharthS",
+     "params": "unknown",
+     "licence": "CC-BY-4.0 (model); Apache 2.0 (code)",
+     "released": "2026-11",
+     "does": "Lightweight text-to-speech built on a one-step flow-matching architecture. Supports voice cloning, preset voices, text-prompted voices (emotion, pitch, timbre, speed), streaming, and neural text normalization that turns symbols and formatting into natural speech.",
+     "good_at": "Very fast generation on both GPU and CPU, low memory use, voice cloning, and handling of messy text through built-in normalization.",
+     "weak_at": "The card gives no detailed quality or language coverage beyond English, and no formal limitations are listed.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 0.25,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/YatharthS/VelvetVoice"
+     },
+     "community_links": [],
+     "added": "2026-12-03",
+     "voices_checked": "2026-12-02"
+    },
+    {
+     "name": "Mithi Tiny",
+     "org": "Oomni",
+     "params": "13.2M",
+     "licence": "Apache-2.0",
+     "released": "2026-11-28",
+     "does": "Turns text into speech in 11 Indian languages plus English, with two voices (male Satvik and female Charvi), outputting 24 kHz mono audio. Runs fully on device.",
+     "good_at": "Very small size, works on phones, laptops, small boards and in a web browser, covers many Indian languages in one model, free for commercial use.",
+     "weak_at": "Flatter intonation and emotion than natural speech, some rare names and loanwords mispronounced, numbers and dates only as well as its text normaliser handles them, no published evaluation yet.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "browser",
+      "mcu",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/Oomni/mithi-tiny"
+     },
+     "community_links": [],
+     "added": "2026-12-03",
+     "drafted_by": "claude-haiku-5-5/77cdc76b",
+     "voices_checked": "2026-12-04"
+    },
+    {
+     "name": "tiny-voca-arabic-code-switching",
+     "org": "oddadmix",
+     "params": "4.54M",
+     "licence": "Apache-2.0",
+     "released": "2026-12",
+     "does": "Text-to-speech for Modern Standard Arabic with English words mixed in, with two synthetic voices (male and female). Runs from PyTorch or as an ONNX graph with Python text front end.",
+     "good_at": "Reading Arabic sentences with embedded English terms such as tech and work words, with the Arabic article attached to English words; small enough for CPU use.",
+     "weak_at": "English is spoken with an Arabic accent; long all-English sentences are outside training; pauses run longer than in the recordings; the front end depends on a diacritizer that sometimes picks the wrong vowelling.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching"
+     },
+     "community_links": [],
+     "added": "2026-12-06",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    }
+   ]
+  },
+  {
+   "name": "Memory extraction and query expansion",
+   "family": "Agents & safety",
+   "entries": [
+    {
+     "name": "DR-Tulu2-4B",
+     "org": "Allen Institute for AI (Ai2)",
+     "params": "4B",
+     "licence": "Apache 2.0",
+     "released": "December 2026",
+     "does": "Acts as a Deep Research agent that answers questions over multiple turns by issuing search queries, reading documents and reasoning over results until it gives a short answer or long-form report.",
+     "good_at": "Multi-turn research over search and web tools, trained in simulated local search environments for reproducible searching, including general web, science and finance domains.",
+     "weak_at": "Not meant for open-ended coding or answering from its own knowledge alone; outputs need checking for citation accuracy and unsupported claims.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 9,
+     "runs_on": [
+      "apple",
+      "cpu"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/allenai/DR-Tulu2-4B"
+     },
+     "community_links": [],
+     "added": "2026-12-03",
+     "voices_checked": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "name": "Instrumental music generation",
+   "family": "Generation: video, music & sound",
+   "entries": [
+    {
+     "name": "YuE2-RS-FTW-4.6B",
+     "org": "Ruach Studio (goldhub)",
+     "params": "4.64B",
+     "licence": "cc-by-nc-sa-4.0",
+     "released": "2026-11-26",
+     "does": "Generates full songs from style lines and lyrics in several languages, growing YuE2-3B by adding ten new layers to 28 original ones.",
+     "good_at": "Lyrics-to-song generation with sung vocals across many musical styles and languages, from a model that runs locally.",
+     "weak_at": "Non-commercial licence only; the card gives no independent evaluation, and its listening samples are the authors' own selections.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 5,
+     "runs_on": [],
+     "links": {
+      "hf": "https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B"
+     },
+     "community_links": [],
+     "added": "2026-12-03",
+     "voices_checked": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "name": "Image upscaling (super-resolution)",
+   "family": "Vision",
+   "entries": [
+    {
+     "name": "Kandinsky-ImageSR-2.0-Prune-2.7B",
+     "org": "lvladikov (pruned from kandinskylab's Kandinsky ImageSR 2.0)",
+     "params": "2.7B as first release stores it, 2.1B as latest does",
+     "licence": "MIT",
+     "released": "2026-11-29",
+     "does": "One-step diffusion upscaler that enhances an image at its own size or upscales it x2 and x4, redrawing lost detail such as skin, hair, fur, foliage and fabric. A pruned and distilled version of kandinskylab's model, with 12 of 20 attention heads and half the feed-forward width kept in every block, plus an int8 build.",
+     "good_at": "Uses less GPU memory and runs faster than the official model while keeping similar fidelity and fine detail at x1, x2 and x4. Int8 build fits GPUs with 8 to 12 GB VRAM. Comes with ComfyUI nodes for PyTorch and Apple MLX.",
+     "weak_at": "Pruned blocks do not load in standard ComfyUI loaders, so it needs the custom nodes provided. Fidelity is within 0.3 dB of the official model rather than identical.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 2.17,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/lvladikov/Kandinsky-ImageSR-2.0-Prune-2.7B"
+     },
+     "community_links": [],
+     "added": "2026-12-03",
+     "voices_checked": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "name": "Game-playing and NPC agents",
+   "family": "Robotics, games & simulation",
+   "entries": [
+    {
+     "name": "Lumine 2",
+     "org": "LumineResearch",
+     "params": "9.65B",
+     "licence": "Apache-2.0",
+     "released": "2026-12",
+     "does": "Open generalist game agent that watches the screen at 5 Hz, plays with keyboard and mouse at 30 Hz, and optionally reasons before acting, completing full-length AAA game storylines.",
+     "good_at": "Playing unseen modern AAA games in real time using only screenshots and keyboard/mouse actions, with long-term episode memory over tens of hours.",
+     "weak_at": "Thinks mostly in Chinese even for English-UI games in the default model; the English variant is less thoroughly evaluated; needs a capable GPU alongside the game.",
+     "people_say": "The only relevant comment is a brief mention from a commenter who called Lumine their favorite recent release from ByteDance, in a remark about how aggressively the company publishes research. It offers no details on hands-on use, performance, or comparisons.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 14.1,
+     "runs_on": [
+      "nvidia"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/LumineResearch/Lumine2"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46183087"
+     ],
+     "added": "2026-12-03",
+     "voices_checked": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "name": "Robot motion planning and control (OMPL, MoveIt 2, Pinocchio, CasADi MPC)",
+   "family": "Robotics, games & simulation",
+   "entries": [
+    {
+     "name": "Motubrain2.0-Base",
+     "org": "GensPI (Shengshu AI, Motubrain project)",
+     "params": "20B (about 19.5B in checkpoint)",
+     "licence": "cc-by-nc-sa-4.0",
+     "released": "2026-11-27",
+     "does": "Given synchronized camera views and a language instruction, jointly predicts future video latents and a chunk of robot actions; a controller can use the action chunk without decoding the video. Base variant uses 30 Euler sampling steps.",
+     "good_at": "Zero-shot language-instructed manipulation on the Astribot S1 robot across several tabletop tasks, using head and wrist camera views.",
+     "weak_at": "Success drops sharply under visual distractions and changed lighting; large size; needs CUDA GPUs with BF16 support and several frozen encoders; requires GitHub and gated T5Gemma access to set up.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 39.05,
+     "runs_on": [
+      "nvidia"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/GensPI/Motubrain2.0-Base"
+     },
+     "community_links": [],
+     "added": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "name": "Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)",
+   "family": "Runtimes, tooling & serving",
+   "entries": [
+    {
+     "name": "Tess-4.5-26B-A3B-GGUF",
+     "org": "Continuity Research (Migel Tissera)",
+     "params": "26.4B total, 3.4B active per token",
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "does": "Runs the Tess-4.5 agentic coding model locally in llama.cpp, with optional vision projector and speculative-decoding draft. Built for working in a terminal, reading the working directory and the tools it is given, and keeping reasoning across agent turns.",
+     "good_at": "Agentic coding with declared tools, multi-turn agent loops that preserve reasoning, and long-context work.",
+     "weak_at": "Needs careful sandboxing when given command-running tools; the card notes no model is a guarantee against wrong actions.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 17.6,
+     "runs_on": [
+      "apple",
+      "nvidia"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/migtissera/Tess-4.5-26B-A3B-GGUF"
+     },
+     "community_links": [],
+     "added": "2026-12-03"
+    },
+    {
+     "name": "Qwen4-35B-A3B GGUF (Unsloth)",
+     "org": "Unsloth (quantised from Qwen)",
+     "params": "35B total, about 3B active (mixture of",
+     "licence": "apache-2.0",
+     "released": "2026-12-03",
+     "does": "Provides GGUF quantised builds of the Qwen4-35B-A3B image-and-text model, a mixture-of-experts language model with a vision encoder and a 1 million token context window, for local use with llama.cpp or Unsloth Desktop.",
+     "good_at": "Running a large sparse model locally at reduced memory cost, with optional multi-token prediction for faster generation and long-context work.",
+     "weak_at": "Benchmark results were not yet published on the card, so its quality versus other models is unverified; the card's memory claim comes from the vendor.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 18,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
+     },
+     "community_links": [],
+     "added": "2026-12-04",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    },
+    {
+     "name": "Swift Inkling 2 Mini GSQ-RCO GGUF",
+     "org": "UkisAI",
+     "params": "unknown",
+     "licence": "apache-2.0",
+     "released": "2026-11-30",
+     "does": "Compact mixed-precision GGUF quantisation of Swift Inkling 2 Mini, a reasoning model trained to use fewer thinking tokens while keeping accuracy close to its base model.",
+     "good_at": "Producing shorter reasoning traces with less overthinking, running locally in llama.cpp-compatible tools.",
+     "weak_at": "Card reports benchmark results only for the BF16 model; the card gives no detailed quality figures for this quantised build.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 10,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/ukisai/Swift-Inkling-2-GSQ-RCO-GGUF"
+     },
+     "community_links": [],
+     "added": "2026-12-07",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    }
+   ]
+  },
+  {
+   "name": "Multilingual small chat",
+   "family": "Mid-size single-job LLMs",
+   "entries": [
+    {
+     "name": "Inkling-2-Mini GSQ-RCO GGUF",
+     "org": "ISTA-DASLab (IST Austria)",
+     "params": "26.4B total (looped sparse MoE, 128 experts, 8 active per token)",
+     "licence": "Apache-2.0",
+     "released": "2026-11-26",
+     "does": "Provides non-uniform GGUF quantizations of Inkling-2-Mini at four sizes (IQ2_S, Q2_K_XL, IQ3_XXS, IQ3_S), with each tensor assigned its own quantization type by a gradient-based search under a size budget. Includes a vision projector and a draft model for speculative decoding.",
+     "good_at": "Keeping quality close to the base model at low bit-widths; the IQ3_S build is described as closest to the base model.",
+     "weak_at": "Needs about 9 to 11 GB for the builds listed, and the card gives no notes on languages or other limits beyond the benchmarks it omits.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 8.98,
+     "runs_on": [],
+     "links": {
+      "hf": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF"
+     },
+     "community_links": [],
+     "added": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "name": "Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)",
+   "family": "Agents & safety",
+   "entries": [
+    {
+     "name": "Tess-4.5-26B-A3B-GGUF",
+     "org": "Continuity Research (Migel Tissera)",
+     "params": "26.4B total, 3.4B active per token (looped Mixture-of-Experts)",
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "does": "Runs locally as an agentic coding assistant: it reads the working directory and the tools it is given, reasons before acting, and keeps that reasoning across turns of an agent loop. Includes an optional vision projector and a draft model for speculative decoding.",
+     "good_at": "Agentic coding work in a terminal-style loop, tool use from declared tool definitions, and keeping reasoning across turns when served with llama.cpp.",
+     "weak_at": "Needs a supervised setup for destructive actions; the publisher says it should run with permission prompts, in a sandbox, or in a container. Best served through llama.cpp; vLLM or SGLang need the separate merged checkpoint.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 17.6,
+     "runs_on": [
+      "apple",
+      "nvidia"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/migtissera/Tess-4.5-26B-A3B-GGUF"
+     },
+     "community_links": [],
+     "added": "2026-12-02"
+    },
+    {
+     "name": "Tess-4.5-26B-A3B",
+     "org": "Continuity Research (migtissera)",
+     "params": "26.4B total, 3.4B active (MoE)",
+     "licence": "Apache 2.0",
+     "released": "November 2026",
+     "does": "Agentic coding model that reads the working directory, uses the tools it is given, reasons before acting, keeps reasoning across agent-loop turns, and answers plainly when no tools are needed. Built as a looped mixture-of-experts with a million-token context window.",
+     "good_at": "Multi-step software engineering tasks, tool calling in agent loops, and very long context reading.",
+     "weak_at": "Its own card reports weaker results on some sandboxed multi-turn CLI and agent packs than on core tool-calling tests. Independent testing is not yet available.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 17.6,
+     "runs_on": [
+      "apple",
+      "nvidia"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/migtissera/Tess-4.5-26B-A3B"
+     },
+     "community_links": [],
+     "added": "2026-12-04",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    }
+   ]
+  },
+  {
+   "name": "Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)",
+   "family": "Runtimes, tooling & serving",
+   "entries": [
+    {
+     "name": "YuE2-RS-FTW-4.6B",
+     "org": "Ruach Studio (goldhub)",
+     "params": "4.64B",
+     "licence": "CC BY-NC-SA 4.0",
+     "released": "2026-11-26",
+     "does": "Generates full songs with sung vocals from style prompts and lyrics, in several languages. It is a depth-expanded version of m-a-p's YuE2-3B, with 38 layers instead of 28.",
+     "good_at": "Lyrics-to-song generation across many genres and languages, with sung vocals, and it runs from GGUF builds on local hardware.",
+     "weak_at": "Long or complex arrangements may drift, and the non-commercial licence rules out commercial use. Output quality is shown only through the author's own curated examples.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B"
+     },
+     "community_links": [],
+     "added": "2026-12-02"
+    },
+    {
+     "name": "Qwen-Audio-3.1-Jev-Tiny",
+     "org": "FunAudioLLM (Qwen Audio)",
+     "params": "0.93B",
+     "licence": "CC BY-NC-SA 4.0",
+     "released": "2026-11-30",
+     "does": "Takes audio plus a natural-language question and returns a structured decision rather than text. It offers three interfaces: choosing from candidate categories with probabilities, judging whether a proposition about the audio is true (0 to 1), and rating an ordered attribute such as quality on a level scale. It supports whole-file and streaming analysis in 160 ms steps.",
+     "good_at": "Yes/no audio questions, picking the most prominent sound from a list, and rating ordered qualities such as speech quality, including frame-by-frame streaming decisions.",
+     "weak_at": "It does not generate text responses. Streaming recomputes the causal prefix and does not promise real-time latency. Non-commercial licence limits use.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny"
+     },
+     "community_links": [],
+     "added": "2026-12-03",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    }
+   ]
+  },
+  {
+   "name": "Visual yes/no verification and decision models (cropped-detection checks, false-alarm filtering, typed answers over image state)",
+   "family": "Vision",
+   "entries": [
+    {
+     "name": "ocr-decision-0.8b",
+     "org": "davanstrien (built on OmniJev/OneJev1.6-0.8B, Qwen3.5-0.8B base)",
+     "params": "0.85B",
+     "licence": "apache-2.0",
+     "released": "2026-11",
+     "does": "Answers yes/no and multiple-choice questions about a page image and an optional OCR or PDF text transcription in one forward pass, without generating text. Used for pre-OCR page triage, checking embedded PDF text layers, and flagging hallucinated text, omissions and repetition loops in OCR output.",
+     "good_at": "Fast routing decisions on pages (blank, tables, equations, script, handwriting) and checking whether an existing transcription matches the page, with low per-page latency that allows many checks per page.",
+     "weak_at": "Catching omissions of only one or two lines on dense pages; default threshold is miscalibrated on dense prose, so users must set thresholds on their own validation sample.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 1.7,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/davanstrien/ocr-decision-0.8b"
+     },
+     "community_links": [],
+     "added": "2026-12-03",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    }
+   ]
+  },
+  {
+   "name": "Robot vision-language-action policies",
+   "family": "Robotics, games & simulation",
+   "entries": [
+    {
+     "name": "LightNav-0.5",
+     "org": "Light Origins",
+     "params": "4.5B",
+     "licence": "other",
+     "released": "2026-12",
+     "does": "Navigation model that follows long language instructions, searches for open-vocabulary objects, tracks people, and outputs short chains of robot-local waypoints. It works across camera types (pinhole, fisheye, panorama, multi-camera rigs) and robot bodies.",
+     "good_at": "Instruction-following navigation, object-goal search, person tracking, and adapting to different cameras and robot body sizes and speeds, all with one set of weights.",
+     "weak_at": "Needs a robot-style setup with egocentric video at about 10 Hz and a body description; it is a navigation policy, not a general chat model. Needs the project's own inference code and vLLM serving.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 9.1,
+     "runs_on": [
+      "nvidia"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/LightOriginsHQ/LightNav-0.5"
+     },
+     "community_links": [],
+     "added": "2026-12-03",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    },
+    {
+     "name": "Alpamayo 2 Edge for Robotics",
+     "org": "NVIDIA",
+     "params": "2.6B",
+     "licence": "NVIDIA One-Way Noncommercial License (weights); Apache 2.0 (source code)",
+     "released": "2026-12-01",
+     "does": "Predicts eight body-frame waypoints for robot navigation from a short history of camera frames and a goal, either a natural-language instruction (indoor) or a point ahead on a path (offroad). It can also answer text questions about camera images.",
+     "good_at": "Compact pretrained starting point for waypoint-based navigation from camera views, and for fine-tuning to a specific robot's camera setup and dynamics.",
+     "weak_at": "Non-commercial research use only. Needs a separate motion controller to execute the waypoints. Its embodiment-specific fine-tuning is required for new robots, and the code repo uses only the front camera view.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 5.3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics"
+     },
+     "community_links": [],
+     "added": "2026-12-04",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    }
+   ]
+  },
+  {
+   "name": "Medical LLMs",
+   "family": "Mid-size single-job LLMs",
+   "entries": [
+    {
+     "name": "MedGemma 2 26B A4B it",
+     "org": "Google",
+     "params": "25.8B total, about 4B active (mixture",
+     "licence": "Other (custom licence, see repo)",
+     "released": "2026-12",
+     "does": "Image-and-text medical assistant, instruction-tuned for chat (inferred from name and tags; model card is empty)",
+     "good_at": "Not stated in the card",
+     "weak_at": "Not stated in the card",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 15,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/google/medgemma-2-26B-A4B-it"
+     },
+     "community_links": [],
+     "added": "2026-12-04",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    },
+    {
+     "name": "MedGemma 2 E4B (instruction-tuned) GGUF",
+     "org": "Unsloth (quantised build of Google MedGemma 2)",
+     "params": "~4B effective (about 8B total with",
+     "licence": "HAI-DEF Terms of Use (other)",
+     "released": "2026-12",
+     "does": "Multimodal medical question answering and reasoning over text and images, with some medical audio support, in a compact instruction-tuned model built on Gemma 4 for local and edge use.",
+     "good_at": "Medical text and image comprehension, clinical-style reasoning, and running on a laptop or phone-class device in quantised GGUF form with a long context window.",
+     "weak_at": "Not for clinical use; outputs can be wrong or incomplete and need expert checking. Not a substitute for a clinician.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/unsloth/medgemma-2-E4B-it-GGUF"
+     },
+     "community_links": [],
+     "added": "2026-12-05",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    }
+   ]
+  },
+  {
+   "name": "Diffusion language models",
+   "family": "Mid-size single-job LLMs",
+   "entries": [
+    {
+     "name": "FLUNG 8B",
+     "org": "Black Forest Labs",
+     "params": "9.0B total (7.9B non-embedding)",
+     "licence": "CC BY-NC 4.0 (non-commercial research use)",
+     "released": "2026-12",
+     "does": "Chat and general text generation by drafting 128-token blocks as noise and refining them in parallel, rather than one token at a time.",
+     "good_at": "Math, code and instruction following at open-source diffusion-model level; decodes several tokens per forward pass.",
+     "weak_at": "Not for commercial or production use; the authors describe it as a research artifact.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 18,
+     "runs_on": [
+      "nvidia"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/black-forest-labs/flung-8b"
+     },
+     "community_links": [],
+     "added": "2026-12-05",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    }
+   ]
+  },
+  {
+   "name": "Time-series foundation models (zero-shot forecasting)",
+   "family": "Time series, tabular & classic ML",
+   "entries": [
+    {
+     "name": "Chronos-3 Base",
+     "org": "Amazon",
+     "params": "473M",
+     "licence": "Apache-2.0",
+     "released": "2026-11-30",
+     "does": "Zero-shot time series forecasting for univariate, multivariate and covariate-informed series, with optional steering by natural language text and aggregate forecasts (sum, max, min).",
+     "good_at": "Accurate probabilistic forecasts without training on your data, with a long context window and many quantile levels.",
+     "weak_at": "Needs a GPU for practical use; fine-tuning is not yet available.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/amazon/chronos-3-base"
+     },
+     "community_links": [],
+     "added": "2026-12-06",
+     "drafted_by": "claude-haiku-5-5/77cdc76b",
+     "voices_checked": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "name": "Text-to-speech",
+   "family": "Speech & audio",
+   "entries": [
+    {
+     "name": "Spero-1",
+     "org": "PatientDesk AI / Spero Voice Lab",
+     "params": "1.7B base with LoRA adapters",
+     "licence": "Apache-2.0",
+     "released": "2026-12",
+     "does": "Generates English speech from text, with two voices (spero-f1 and spero-m1) and a streaming inference stack.",
+     "good_at": "Natural-sounding English narration, support calls, emails and numbers or dates in short prompts, with low latency streaming.",
+     "weak_at": "English only; training data and code are not released, and the card reports results mainly from its own samples and vendor claims.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/cloud0day3/spero-1"
+     },
+     "community_links": [],
+     "added": "2026-12-06",
+     "drafted_by": "claude-haiku-5-5/77cdc76b",
+     "voices_checked": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "name": "Speculative-decoding drafters",
+   "family": "Agents & safety",
+   "entries": [
+    {
+     "name": "Qwen4-35B-A3B-Dflash2",
+     "org": "RadixArk",
+     "params": "395M",
+     "licence": "Unknown (not stated on the model card)",
+     "released": "2026-12",
+     "does": "A draft model that proposes several tokens in parallel, which the larger Qwen4-35B-A3B target model then verifies, speeding up generation in SGLang. It has five causal attention layers and ships as one BF16 safetensors file; the target model must be served alongside it.",
+     "good_at": "Raising output speed for the Qwen4-35B-A3B target on SGLang, with strong acceptance on math and coding prompts and weaker acceptance on multi-turn chat.",
+     "weak_at": "It cannot generate useful text alone, needs the target model and an SGLang build with Qwen4 support, and acceptance quality at the full configured context length is not established.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 0.8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2"
+     },
+     "community_links": [],
+     "added": "2026-12-06",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    },
+    {
+     "name": "Amazon Ergo DSpark",
+     "org": "Amazon",
+     "params": "3.24B",
+     "licence": "Amazon Ergo Open-Weights License (other)",
+     "released": "2026-11-30",
+     "does": "Draft model for speculative decoding: it proposes blocks of 8 tokens that the larger Amazon Ergo target model then verifies, speeding up generation.",
+     "good_at": "Acting as a fast companion to the Ergo target model in serving runtimes that support the DSparkDraftModel implementation.",
+     "weak_at": "Only useful alongside the Ergo target model and a runtime that provides its custom draft implementation; it does not generate useful output on its own.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 6.48,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/Amazon-FMR/Ergo-dspark"
+     },
+     "community_links": [],
+     "added": "2026-12-07",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    }
+   ]
+  },
+  {
+   "name": "Abliterated / uncensored builds",
+   "family": "Mid-size single-job LLMs",
+   "entries": [
+    {
+     "name": "Qwen4-35B-A3B abliterated-Strata",
+     "org": "SC117",
+     "params": "35B total, 3B active (MoE)",
+     "licence": "apache-2.0",
+     "released": "2026-12-04",
+     "does": "An uncensored chat and reasoning model made by abliterating a Qwen4-based MoE model with a tensor-transplant method, with the refusal-related dense writers and routed expert down projections re-encoded in Strata's quantised block format. Also offered as llama.cpp-compatible GGUF builds at several quantisation tiers.",
+     "good_at": "General chat and reasoning with long context, with fewer refusals than the base model. Quantised GGUF tiers allow running on consumer GPUs and CPUs.",
+     "weak_at": "The native .strata packs are slower at prompt processing and have some engine feature limits, so the GGUF releases are recommended. Output quality depends on the chosen quantisation tier.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 12,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata"
+     },
+     "community_links": [],
+     "added": "2026-12-07",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    },
+    {
+     "name": "Qwen4-35B-A3B-Heretic-GGUF",
+     "org": "synthetic0x",
+     "params": "35B total, about 3B active (mixture of",
+     "licence": "apache-2.0",
+     "released": "2026-12-04",
+     "does": "Runs a Heretic-abliterated Qwen 4 mixture-of-experts model in several GGUF quantisations, including two hardware-aware mixed-precision builds, plus an optional small dense-only LoRA that further reduces refusals.",
+     "good_at": "General chat and reasoning with far fewer refusals than the stock model, usable locally through llama.cpp at a range of memory sizes.",
+     "weak_at": "The card says the LoRA version is not lossless: unfinished thinking blocks, some repetition loops and a small drop on hard science questions. Early V1 refusal counts were underestimated.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 16,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/synthetic0x/Qwen4-35B-A3B-Heretic-GGUF"
+     },
+     "community_links": [],
+     "added": "2026-12-07",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    },
+    {
+     "name": "Qwen4-35B-A3B-UNCENSORED-GGUF",
+     "org": "DealignAI",
+     "params": "56.8B total (3B active MoE)",
+     "licence": "other",
+     "released": "2026-12-04",
+     "does": "Runs as an uncensored vision-language chat and reasoning model in llama.cpp, with image and video input, optional multi-token draft decoding and swappable memory tables. Offered in Q8_0, Q6_K, Q4_K_M and IQ2_XXS quants.",
+     "good_at": "Long-context chat and reasoning with few refusals, image and short video understanding, and tool calling.",
+     "weak_at": "Its memory footprint is large for its active size, and the full-precision and higher quants need more memory than the smallest quant.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 16,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF"
+     },
+     "community_links": [],
+     "added": "2026-12-07",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    }
+   ]
+  },
+  {
+   "name": "Long-context specialists",
+   "family": "Mid-size single-job LLMs",
+   "entries": [
+    {
+     "name": "EKA-1",
+     "org": "Soket Labs",
+     "params": "26.3B total, 3.6B active per token",
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "does": "A text model for maths, code and reasoning, designed to stay efficient over long inputs (up to about 64K tokens). It mixes Mamba-2 state-space layers, sparse mixture-of-experts layers and attention.",
+     "good_at": "Efficient handling of long contexts, with speed advantages that grow as the input gets longer. Its tokenizer suits morphologically rich Indian and other Global South languages.",
+     "weak_at": "The reinforcement learning phase is not yet done. Native vLLM support is still in progress, so it needs a patch to run there. Quantized it still needs a fair amount of memory for its size.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 15,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/soketlabs/EKA-1"
+     },
+     "community_links": [],
+     "added": "2026-12-07",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    }
+   ]
+  },
+  {
+   "name": "Multi-view 3D reconstruction",
+   "family": "Vision",
+   "entries": [
+    {
+     "name": "4DAnything",
+     "org": "ncc2 (4DAnything project)",
+     "params": "unknown",
+     "licence": "SAM License (derived from SAM 3D Objects)",
+     "released": "2026-11",
+     "does": "Feed-forward 4D reconstruction from video: builds a canonical set of 3D Gaussians plus per-frame deformation so a scene can be replayed over time, using a fine-tuned SAM 3D Objects video backbone with sparse-structure, structured-latent and decoder stages.",
+     "good_at": "Turning in-the-wild video into a time-varying 3D Gaussian representation without per-scene optimisation.",
+     "weak_at": "Requires gated SAM 3D Objects access and its weights are unpublished in size; the card gives no hardware figures.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 24,
+     "runs_on": [
+      "nvidia"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/ncc2/4DAnything"
+     },
+     "community_links": [],
+     "added": "2026-12-07",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    }
+   ]
+  },
+  {
+   "name": "GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)",
+   "family": "Agents & safety",
+   "entries": [
+    {
+     "name": "Sico-GUI-4B",
+     "org": "Microsoft Sico",
+     "params": "4.5B",
+     "licence": "MIT",
+     "released": "2026-12-04",
+     "does": "Multimodal Android GUI agent. Reads phone screenshots plus a task and emits structured actions such as tap, type, scroll, navigate and answer, with a short reasoning block. Fine-tuned from Qwen3.5-4B over seven rounds of data-model co-evolution.",
+     "good_at": "Multi-step Android phone tasks driven by screenshots, with a structured action output and a long context window.",
+     "weak_at": "Needs a specific system prompt and a harness to run end-to-end on a device. Its published score on the AndroidWorld benchmark is well below the larger 9B sibling, and it is not built for general image chat.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 9,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/microsoft/Sico-GUI-4B"
+     },
+     "community_links": [],
+     "added": "2026-12-07",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    }
+   ]
+  },
+  {
+   "name": "Text-to-3D",
+   "family": "Generation: image, 3D & animation",
+   "entries": [
+    {
+     "name": "Inkling 2 Mini-3D-Coder",
+     "org": "ccore",
+     "params": "About 26B (LoRA fine-tune of Inkling 2",
+     "licence": "apache-2.0",
+     "released": "2026-11-29",
+     "does": "Turns a text scene description into a standalone Three.js HTML file that can be opened in a browser and explored.",
+     "good_at": "Writing interactive Three.js scenes in one HTML file, often using fewer output tokens than the base model in the author's tests.",
+     "weak_at": "Early preview with a small set of tested scenes; the author reports some scenes still fail the browser check, and the model is large for a small-model encyclopedia.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 15,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder"
+     },
+     "community_links": [],
+     "added": "2026-12-07",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    }
+   ]
+  },
+  {
+   "name": "Decision / pick-one-of-N encoders",
+   "family": "Agents & safety",
+   "entries": [
+    {
+     "name": "Martelo-1",
+     "org": "Fabrício Carraro (independent, fine-tuned from maritaca-ai/S5-nano)",
+     "params": "4.2B",
+     "licence": "apache-2.0",
+     "released": "2026-12-02",
+     "does": "Reads a text or JSON state in Brazilian Portuguese and answers typed questions about it (a choice among options, yes or no, or a score), giving each option a calibrated probability and a decided flag. It generates no free text.",
+     "good_at": "Routing Brazilian public administration texts, such as which ministry a Diário Oficial act comes from, and asking for missing information when a question needs it.",
+     "weak_at": "Generating text, since it outputs only option probabilities; it is a specialist for Portuguese decision tasks and is not a general chat model.",
+     "people_say": "New; no community discussion read yet.",
+     "kind": "neural-model",
+     "status": "active",
+     "footprint_gb": 8.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "links": {
+      "hf": "https://huggingface.co/fabriciocarraro/Martelo-1"
+     },
+     "community_links": [],
+     "added": "2026-12-07",
+     "drafted_by": "claude-haiku-5-5/77cdc76b"
+    }
+   ]
+  }
+ ]
+}
